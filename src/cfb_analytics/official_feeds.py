@@ -1,0 +1,131 @@
+"""Free, deterministic results acquisition from official athletics feeds (issue #74).
+
+Schools publish football schedules as public ICS calendar subscriptions (most FBS sites run on the same platform)
+and post recaps to public RSS feeds. After a game the calendar event's description carries the result line, for
+example ``W 24-21`` or ``L 21-40 (OT)``, from that school's perspective. This module reads only those publicly
+offered feeds, honours robots.txt, identifies itself, and makes at most a few small requests per due game. It needs
+no API key and no language model, and runs inside the existing GitHub Actions watcher at no additional cost.
+
+Each school's site is an independent official publisher, so matching results from both schools confirm a game; one
+official final is the official tier of ``ai_research.verify``. Output claims feed the same verification, inbox and
+PR #79 lifecycle as the optional AI research adapter. CFBD remains the authoritative reconciliation source.
+"""
+from __future__ import annotations
+
+import json
+import re
+import time
+import urllib.robotparser
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+from . import ai_research as ar
+
+USER_AGENT = 'cfb-analytics-results/1.0 (+https://github.com/landrumc16/College-Football-Analytics)'
+FEEDS_PATH = Path(__file__).resolve().parents[2] / 'operations' / 'official-feeds.json'
+RESULT_LINE = re.compile(r'(?:^|\\n|\n)\s*\[?([WLT])\]?\s*,?\s*(\d{1,3})\s*-\s*(\d{1,3})\s*(\((?:\d)?OT\))?', re.I)
+
+
+def load_feeds(path=FEEDS_PATH):
+    try:
+        return json.loads(Path(path).read_text()).get('teams', {})
+    except (OSError, ValueError):
+        return {}
+
+
+def _unfold(ics):
+    """RFC 5545 line unfolding."""
+    return re.sub(r'\r?\n[ \t]', '', ics)
+
+
+def parse_ics(ics):
+    events, current = [], None
+    for line in _unfold(ics).splitlines():
+        if line == 'BEGIN:VEVENT':
+            current = {}
+        elif line == 'END:VEVENT' and current is not None:
+            events.append(current); current = None
+        elif current is not None and ':' in line:
+            key, value = line.split(':', 1)
+            current[key.split(';', 1)[0]] = value
+    return events
+
+
+def _ics_time(value):
+    try:
+        return datetime.strptime(value.rstrip('Z'), '%Y%m%dT%H%M%S').replace(tzinfo=timezone.utc)
+    except (ValueError, AttributeError):
+        return None
+
+
+def result_from_ics(ics, game, team, opponent_names, *, tolerance=timedelta(hours=36)):
+    """The school's own result line for this game, oriented to the scheduled home/away teams, or None."""
+    kickoff = ar._parse(game.get('start_date') or '')
+    if kickoff is None:
+        return None
+    for event in parse_ics(ics):
+        start = _ics_time(event.get('DTSTART', ''))
+        text = (event.get('SUMMARY', '') + ' ' + event.get('DESCRIPTION', '')).replace('\\,', ',')
+        if not start or abs(start - kickoff) > tolerance or not any(n.lower() in text.lower() for n in opponent_names):
+            continue
+        match = RESULT_LINE.search(event.get('DESCRIPTION', '').replace('\\,', ','))
+        if not match:
+            return {'status': 'no_result_yet'}
+        outcome, a, b, overtime = match.group(1).upper(), int(match.group(2)), int(match.group(3)), bool(match.group(4))
+        own, other = (max(a, b), min(a, b)) if outcome == 'W' else (min(a, b), max(a, b)) if outcome == 'L' else (a, b)
+        home = team == game['home']
+        return {'status': 'final', 'home_score': own if home else other, 'away_score': other if home else own,
+                'overtime': overtime, 'game_date': (kickoff - timedelta(hours=6)).date().isoformat()}
+    return None
+
+
+class OfficialFeedResearcher:
+    """Drop-in ``researcher`` for ai_research.research_round / ResearchStep: free, deterministic, no LLM."""
+
+    def __init__(self, feeds=None, *, fetch=None, pause=0.5):
+        self.feeds = load_feeds() if feeds is None else feeds
+        self.fetch = fetch or self._fetch
+        self.pause, self.requests, self._robots = pause, 0, {}
+
+    def _allowed(self, url):
+        site = '/'.join(url.split('/')[:3])
+        if site not in self._robots:
+            parser = urllib.robotparser.RobotFileParser(site + '/robots.txt')
+            try:
+                parser.read()
+            except Exception:
+                parser = None
+            self._robots[site] = parser
+        parser = self._robots[site]
+        return parser is None or parser.can_fetch(USER_AGENT, url)
+
+    def _fetch(self, url):
+        if not self._allowed(url):
+            raise PermissionError('robots.txt disallows ' + url)
+        self.requests += 1
+        with urlopen(Request(url, headers={'User-Agent': USER_AGENT}), timeout=20) as response:
+            body = response.read(2_000_000).decode('utf-8', 'replace')
+        time.sleep(self.pause)
+        return body
+
+    def __call__(self, games, now):
+        reports = {}
+        for game in games:
+            claims = []
+            for team, opponent in ((game['home'], game['away']), (game['away'], game['home'])):
+                feed = self.feeds.get(team)
+                if not feed or not feed.get('ics'):
+                    continue
+                names = [opponent] + self.feeds.get(opponent, {}).get('aliases', [])
+                url = feed['site'].rstrip('/') + feed['ics']
+                try:
+                    found = result_from_ics(self.fetch(url), game, team, names)
+                except Exception:
+                    continue
+                if found and found['status'] == 'final':
+                    claims.append({'url': url, 'publisher': feed['site'], 'home_score': found['home_score'],
+                                   'away_score': found['away_score'], 'published_at': None, 'attribution': None,
+                                   'overtime': found['overtime'], 'final_stated': True, 'game_date': found['game_date']})
+            reports[str(game['game_id'])] = {'status': 'final' if claims else 'unknown', 'claims': claims}
+        return reports
