@@ -23,7 +23,8 @@ def test_mobile_frame_stops_above_the_fixed_bottom_navigation():
 
 def test_hype_and_trajectory_tables_explain_their_columns_with_expandable_methods():
     card = Path('web/src/ProgramReportCard.tsx').read_text()
-    for text in ('How to read this table', 'Preseason Top 25</strong>: seasons the program started ranked',
-                 'Retained</strong>: started ranked and finished ranked', 'How the Hype Grade Is Calculated',
-                 'How the Trajectory Grade Is Calculated', '2026 season is added once it is complete'):
+    for text in ('How to read:', 'Preseason Top 25</strong>: started ranked',
+                 'Retained</strong>: started and finished ranked', 'How the Hype Grade Is Calculated',
+                 'How the Trajectory Grade Is Calculated', 'aria-label="Report Card seasons"',
+                 'Completed seasons only', 'is provisional, using the latest AP and Coaches polls'):
         assert text in card
