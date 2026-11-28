@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python scripts/discover_official_feeds.py | tee probe.json
+      - run: python scripts/discover_official_feeds.py > probe.json && echo FEEDS-JSON-BEGIN && cat official-feeds.json && echo FEEDS-JSON-END
       - uses: actions/upload-artifact@v4
         with:
           name: free-source-probe
