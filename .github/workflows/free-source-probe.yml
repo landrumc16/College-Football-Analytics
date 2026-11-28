@@ -7,16 +7,16 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Use the adapter code and current main data
+        run: |
+          git fetch -q origin ai-research-adapter main
+          git checkout FETCH_HEAD -- src operations scripts/v5_fast_updates_cli.py 2>/dev/null || git checkout origin/ai-research-adapter -- src operations
+          git checkout origin/main -- data/cfbd-2026-games.json data/season-2026-report.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python scripts/discover_official_feeds.py > probe.json && echo FEEDS-JSON-BEGIN && cat official-feeds.json && echo FEEDS-JSON-END
-      - uses: actions/upload-artifact@v4
-        with:
-          name: free-source-probe
-          path: |
-            probe.json
-            official-feeds.json
+      - run: pip install -q -e .
+      - run: python scripts/official_feed_live_test.py
