@@ -28,7 +28,26 @@ STATUSES = {'final', 'in_progress', 'scheduled', 'postponed', 'canceled', 'suspe
 AP_SYNDICATORS = {'apnews.com', 'washingtonpost.com', 'usnews.com', 'abcnews.go.com', 'sfgate.com', 'startribune.com'}
 # Never evidence: user-generated, social, encyclopedic or wagering pages.
 EXCLUDED = {'wikipedia.org', 'reddit.com', 'x.com', 'twitter.com', 'facebook.com', 'instagram.com', 'tiktok.com',
-            'youtube.com', 'draftkings.com', 'fanduel.com', 'covers.com', 'actionnetwork.com', 'oddsshark.com'}
+            'youtube.com', 'draftkings.com', 'fanduel.com', 'covers.com', 'actionnetwork.com', 'oddsshark.com',
+            # Prediction markets and AI pick sites: observed showing "FINAL" or predicted scores (2026-11-28 live test)
+            'polymarket.com', 'kalshi.com', 'scoregpt.app', 'dimers.com', 'scores24.live', 'vegasinsider.com',
+            'youwager.lv', 'thegruelingtruth.com'}
+# Families that always count. Every other publisher counts only when listed in the reviewed publisher registry
+# (operations/ai-research-publishers.json); unlisted sites are kept as supporting evidence but never confirm.
+CORE_FAMILIES = {'espn', 'cbs', 'ap', 'ncaa'}
+PUBLISHERS_PATH = Path(__file__).resolve().parents[2] / 'operations' / 'ai-research-publishers.json'
+
+
+def load_publishers(path=PUBLISHERS_PATH):
+    try:
+        data = json.loads(Path(path).read_text())
+    except (OSError, ValueError):
+        return set()
+    return {d.lower() for group in data.get('vetted', {}).values() for d in group}
+
+
+def vetted(family_name, publishers):
+    return family_name in CORE_FAMILIES or family_name in publishers
 TWO_LEVEL_SUFFIXES = {'co.uk', 'com.au', 'co.nz', 'co.za', 'go.com'}
 
 
@@ -106,12 +125,14 @@ def _stats(claims):
     return out
 
 
-def verify(game, report):
+def verify(game, report, publishers=None):
     """Decide whether one researched game may be published provisionally.
 
-    Rule: the leading score needs at least two independent families, every alternative score at most one
-    family, and the leader at least two more families than any alternative. Anything else is withheld.
+    Rule: the leading score needs at least two independent *vetted* families, every alternative score at most one
+    vetted family, and the leader at least two more vetted families than any alternative. Syndicated copies count
+    once; unvetted sites never count. Anything else is withheld.
     """
+    publishers = load_publishers() if publishers is None else publishers
     status = report.get('status') if report.get('status') in STATUSES else 'unknown'
     claims, rejected = _claims(report.get('claims'))
     if status != 'final':
@@ -121,10 +142,12 @@ def verify(game, report):
         payloads.setdefault((claim['home_score'], claim['away_score']), []).append(claim)
     if not payloads:
         return {'game_id': game['game_id'], 'decision': 'insufficient', 'status': status, 'families': 0, 'rejected': rejected}
-    ranked = sorted(payloads.items(), key=lambda item: -len({c['family'] for c in item[1]}))
+    count = lambda rows: sorted({c['family'] for c in rows if vetted(c['family'], publishers)})
+    ranked = sorted(payloads.items(), key=lambda item: (-len(count(item[1])), -len({c['family'] for c in item[1]})))
     (home_score, away_score), support = ranked[0]
-    families = sorted({c['family'] for c in support})
-    alternatives = [{'home_score': h, 'away_score': a, 'families': sorted({c['family'] for c in rows}),
+    families = count(support)
+    alternatives = [{'home_score': h, 'away_score': a, 'families': count(rows),
+                     'unvetted': sorted({c['family'] for c in rows} - set(count(rows))),
                      'urls': sorted({c['url'] for c in rows})} for (h, a), rows in ranked[1:]]
     worst = max((len(alt['families']) for alt in alternatives), default=0)
     if len(families) < 2:
@@ -134,7 +157,7 @@ def verify(game, report):
     else:
         decision = 'publish'
     evidence = [{'url': c['url'], 'family': c['family'], 'publisher': c.get('publisher'),
-                 'published_at': c.get('published_at')} for c in support]
+                 'published_at': c.get('published_at'), 'vetted': vetted(c['family'], publishers)} for c in support]
     return {'game_id': game['game_id'], 'decision': decision, 'status': status, 'home_score': home_score,
             'away_score': away_score, 'families': families, 'evidence': evidence, 'conflicts': alternatives,
             'overtime': any(c.get('overtime') is True for c in support), 'basic_stats': _stats(support),
@@ -184,7 +207,8 @@ def intake_authorized(observation_row):
         return False
     claims, _ = _claims([{**e, 'home_score': observation_row.get('home_score'), 'away_score': observation_row.get('away_score')}
                          for e in evidence if isinstance(e, dict)])
-    families = {c['family'] for c in claims}
+    publishers = load_publishers()
+    families = {c['family'] for c in claims if vetted(c['family'], publishers)}
     conflicts = observation_row.get('conflicts') or []
     worst = max((len(set(c.get('families', []))) for c in conflicts if isinstance(c, dict)), default=0)
     return len(families) >= 2 and worst <= 1 and len(families) >= worst + 2

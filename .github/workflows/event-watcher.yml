@@ -40,9 +40,17 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -e .
+      - name: Install the AI research client only when the owner enabled it (issue #74)
+        if: vars.AI_RESEARCH_ENABLED == 'true'
+        run: python -m pip install anthropic
       - name: Watch (or one real-provider dry run when requested)
         env:
           RAPID_RESULTS_ENABLED: ${{ vars.RAPID_RESULTS_ENABLED || 'false' }}
+          # AI-assisted research (issue #74): off unless the owner sets the variable and adds the paid API key.
+          AI_RESEARCH_ENABLED: ${{ vars.AI_RESEARCH_ENABLED || 'false' }}
+          AI_RESEARCH_MODEL: ${{ vars.AI_RESEARCH_MODEL || '' }}
+          AI_RESEARCH_MAX_REQUESTS: ${{ vars.AI_RESEARCH_MAX_REQUESTS || '120' }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |

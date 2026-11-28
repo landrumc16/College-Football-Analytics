@@ -95,7 +95,7 @@ def test_reviewed_release_manifests_and_selection_are_per_branch():
     # Temporary v7-development event-driven release manifest (release preparation); remove after that merge.
     # The freshness-reliability manifest is the reviewed exception for that pull request (see the test below).
     manifests = guard.load_manifests(MANIFEST_DIR)
-    assert [m["head_ref"] for m in manifests] == ["fix/essential-quota-floor", "freshness-alert-flapping", "freshness-reliability", "fix/game-day-final-detection", "fix/multisource-lifecycle", "fix/shared-acquisition-control", "fix/timely-acquisition", "v7-development", "v9-development"]
+    assert [m["head_ref"] for m in manifests] == ["ai-research-adapter", "fix/essential-quota-floor", "freshness-alert-flapping", "freshness-reliability", "fix/game-day-final-detection", "fix/multisource-lifecycle", "fix/shared-acquisition-control", "fix/timely-acquisition", "v7-development", "v9-development"]
     release = next(m for m in manifests if m["head_ref"] == "v7-development")
     assert release["added_file_patterns"] == {} and release["modified_additive_only"] == {} and release["modified_exact"] == {}
     assert guard.select_manifest(manifests, "v7-development", True) is release
@@ -265,6 +265,9 @@ def test_timely_acquisition_manifest_is_narrow(monkeypatch):
 def test_multisource_manifest_rejects_drift_and_other_branches(monkeypatch):
     m = _manifest('fix/multisource-lifecycle')
     rows = [('A', p) for p in m['added_files']] + [('M', p) for p in m['modified_exact']]
+    # Released fixture: later reviewed work (the AI research adapter) is pinned by its own manifest.
+    original = guard.file_sha256
+    monkeypatch.setattr(guard, 'file_sha256', lambda p: m['modified_exact'][p]['sha256'] if p in m['modified_exact'] else original(p))
     assert not guard.evaluate(rows, m, m['head_ref'], True, none_removed)[1]
     assert len(guard.evaluate(rows, m, 'main', True, none_removed)[1]) == len(rows)
     assert len(guard.evaluate(rows, m, m['head_ref'], False, none_removed)[1]) == len(rows)
@@ -286,3 +289,14 @@ def test_essential_quota_floor_manifest_pins_only_the_quota_correction(monkeypat
     assert len(guard.evaluate(others, m, m['head_ref'], True, none_removed)[1]) == 3
     monkeypatch.setattr(guard, 'file_sha256', lambda p: '0' * 64)                # any later edit fails
     assert len(guard.evaluate(rows, m, m['head_ref'], True, none_removed)[1]) == 2
+
+
+def test_ai_research_manifest_pins_only_the_adapter_integration(monkeypatch):
+    m = _manifest('ai-research-adapter')
+    rows = [('A', p) for p in m['added_files']] + [('M', p) for p in m['modified_exact']]
+    assert 'src/cfb_analytics/ai_research.py' in m['added_files']
+    assert not guard.evaluate(rows, m, m['head_ref'], True, none_removed)[1]
+    assert len(guard.evaluate(rows, m, 'main', True, none_removed)[1]) == len(rows)
+    assert len(guard.evaluate(rows, m, m['head_ref'], False, none_removed)[1]) == len(rows)
+    monkeypatch.setattr(guard, 'file_sha256', lambda p: '0' * 64)
+    assert len(guard.evaluate([('M', p) for p in m['modified_exact']], m, m['head_ref'], True, none_removed)[1]) == len(m['modified_exact'])
