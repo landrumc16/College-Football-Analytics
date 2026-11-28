@@ -56,3 +56,24 @@ def test_feed_failures_and_missing_feeds_never_raise():
     out = of.OfficialFeedResearcher({'Central Michigan': {'site': 'https://x.edu', 'ics': '/c.ics'}}, fetch=broken)([GAME], NOW)
     assert out[str(GAME['game_id'])] == {'status': 'unknown', 'claims': []}
     assert of.OfficialFeedResearcher({}, fetch=broken)([GAME], NOW)[str(GAME['game_id'])]['claims'] == []
+
+
+def test_official_feed_rows_publish_only_when_their_own_adapter_is_enabled():
+    feeds = {'Central Michigan': {'site': 'https://cmuchippewas.com', 'ics': '/c.ics'},
+             'Ball State': {'site': 'https://ballstatesports.com', 'ics': '/b.ics'}}
+    pages = {'https://cmuchippewas.com/c.ics': ics('at Ball State\\nW 17-10'),
+             'https://ballstatesports.com/b.ics': ics('vs Central Michigan\\nL 10-17', summary='[L] Ball State Football vs Central Michigan')}
+    researcher = of.OfficialFeedResearcher(feeds, fetch=pages.__getitem__)
+    rows, ledger, _ = ar.research_round([GAME], None, researcher, NOW, adapter='official_feeds')
+    assert len(rows) == 1 and rows[0]['adapter'] == 'official_feeds' and rows[0]['source'].startswith('https://')
+    only_ai = {'enabled': True, 'sources': {}, 'adapters': {'ai_research': True, 'official_feeds': False}}
+    only_official = {'enabled': True, 'sources': {}, 'adapters': {'ai_research': False, 'official_feeds': True}}
+    assert ar.authorized_sources(only_ai, rows) == {}
+    assert list(ar.authorized_sources(only_official, rows).values()) == ['official_feeds']
+
+
+def test_registry_ships_with_both_research_adapters_disabled():
+    import json
+    from pathlib import Path
+    registry = json.loads(Path('operations/rapid-sources.json').read_text())
+    assert registry['enabled'] is False and registry['adapters'] == {'official_feeds': False, 'ai_research': False}

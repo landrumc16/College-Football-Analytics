@@ -894,7 +894,16 @@ def main(argv=None):
         postseason = dict(postseason, games=[g for g in postseason['games'] if {g['home'], g['away']} & monitored_names])
     watcher = Watcher(snapshot, polls, providers, dry_run=args.dry_run, postseason=postseason, known_teams=known)
     watcher.monitored_teams = monitored_names
-    if os.environ.get("AI_RESEARCH_ENABLED") == "true" and os.environ.get("RAPID_RESULTS_ENABLED") == "true":
+    if os.environ.get("OFFICIAL_RESULTS_ENABLED") == "true" and os.environ.get("RAPID_RESULTS_ENABLED") == "true":
+        # Free, deterministic official-feed results (no API key, no language model); the paid AI adapter stays optional.
+        from . import ai_research, official_feeds
+        report_schedule = json.loads(Path("data/season-2026-report.json").read_text())["schedule"]
+        watcher.research = ai_research.ResearchStep(
+            providers, watcher.clock, ai_research.research_schedule(report_schedule, snapshot["games"]),
+            official_feeds.OfficialFeedResearcher(), enabled=True, dry_run=args.dry_run, adapter="official_feeds",
+            max_requests=int(os.environ.get("OFFICIAL_RESULTS_MAX_REQUESTS", 400)),
+            on_batch=lambda: setattr(watcher.rapid, "next_check", None))
+    elif os.environ.get("AI_RESEARCH_ENABLED") == "true" and os.environ.get("RAPID_RESULTS_ENABLED") == "true":
         from . import ai_research
         try:
             researcher = ai_research.AnthropicResearcher(os.environ.get("AI_RESEARCH_MODEL") or "claude-haiku-5-5")

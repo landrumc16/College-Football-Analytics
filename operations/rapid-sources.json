@@ -4,6 +4,7 @@
     "https://api.collegefootballdata.com/games": "cfbd"
   },
   "adapters": {
+    "official_feeds": false,
     "ai_research": false
   }
 }

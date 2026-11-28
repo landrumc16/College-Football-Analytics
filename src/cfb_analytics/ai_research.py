@@ -22,6 +22,8 @@ from urllib.parse import urlsplit
 from .v5_fast_updates import _provider, _timestamp
 
 ADAPTER = 'ai_research'
+# Free deterministic official-feed acquisition (official_feeds.py) shares this verification and inbox path.
+ADAPTERS = {'ai_research', 'official_feeds'}
 STAT_KEYS = ('total_yards', 'passing_yards', 'rushing_yards', 'turnovers', 'first_downs')
 STATUSES = {'final', 'in_progress', 'scheduled', 'postponed', 'canceled', 'suspended', 'unknown'}
 # Outlets that normally carry the Associated Press game story; several of them are one report, not several.
@@ -50,13 +52,19 @@ def vetted(family_name, publishers):
     return family_name in CORE_FAMILIES or family_name in publishers
 
 
-def load_official(path=PUBLISHERS_PATH):
-    """Official university, conference and NCAA result publishers (tier 1)."""
+def load_official(path=PUBLISHERS_PATH, feeds_path=None):
+    """Official university, conference and NCAA result publishers (tier 1), plus verified official feed sites."""
     try:
         data = json.loads(Path(path).read_text())
     except (OSError, ValueError):
-        return {'ncaa'}
-    return {d.lower() for d in data.get('vetted', {}).get('conference_and_official', [])} | {'ncaa'}
+        data = {}
+    feeds_path = feeds_path or Path(path).with_name('official-feeds.json')
+    try:
+        feeds = json.loads(Path(feeds_path).read_text()).get('teams', {})
+    except (OSError, ValueError):
+        feeds = {}
+    sites = {_registrable(_host(v['site'])) for v in feeds.values() if isinstance(v, dict) and v.get('site')}
+    return {d.lower() for d in data.get('vetted', {}).get('conference_and_official', [])} | sites | {'ncaa'}
 
 
 def _official_ok(claim, game, official):
@@ -202,7 +210,7 @@ def _primary(evidence):
     return ranked[0]['url']
 
 
-def observation(game, decision, observed_at):
+def observation(game, decision, observed_at, adapter=ADAPTER):
     """Build a rapid-inbox observation (``rapid_results`` schema) for a ``publish`` decision."""
     if decision['decision'] != 'publish':
         raise ValueError('Only verified research decisions are publishable')
@@ -217,7 +225,7 @@ def observation(game, decision, observed_at):
             times.append(stamp)
     row = {'kind': 'game_final', 'status': 'final', 'game_id': game['game_id'], 'home': game['home'],
            'away': game['away'], 'home_score': decision['home_score'], 'away_score': decision['away_score'],
-           'source': _primary(decision['evidence']), 'adapter': ADAPTER,
+           'source': _primary(decision['evidence']), 'adapter': adapter,
            # Earliest dated corroborating report; otherwise the time this adapter first saw the final.
            'published_at': (min(times) if times else observed_at).isoformat(),
            'observed_at': observed_at.isoformat(), 'independent_families': decision['families'],
@@ -230,7 +238,7 @@ def observation(game, decision, observed_at):
 
 def intake_authorized(observation_row):
     """Re-check an inbox observation at publication time; the inbox file is never trusted on its own."""
-    if observation_row.get('adapter') != ADAPTER:
+    if observation_row.get('adapter') not in ADAPTERS:
         return False
     source = observation_row.get('source')
     if not isinstance(source, str) or not source.startswith('https://') or _registrable(_host(source)) == 'collegefootballdata.com':
@@ -255,10 +263,10 @@ def authorized_sources(registry, observations):
     if registry.get('enabled') is not True:
         return {}
     sources = dict(registry.get('sources', {}))
-    if (registry.get('adapters') or {}).get(ADAPTER) is True:
-        for row in observations:
-            if intake_authorized(row) and row['source'] not in sources:
-                sources[row['source']] = ADAPTER
+    enabled = {name for name, on in (registry.get('adapters') or {}).items() if on is True and name in ADAPTERS}
+    for row in observations:
+        if row.get('adapter') in enabled and intake_authorized(row) and row['source'] not in sources:
+            sources[row['source']] = row['adapter']
     return sources
 
 
@@ -318,7 +326,7 @@ def batch_id(observations, now):
     return f"ai-{now.strftime('%Y%m%dT%H%M%SZ')}-{digest}"
 
 
-def research_round(schedule, state, researcher, now, *, attempts=None, batch_size=8, max_games=40):
+def research_round(schedule, state, researcher, now, *, attempts=None, batch_size=8, max_games=40, adapter=ADAPTER):
     """One adapter pass: research due games, verify, and return publishable observations plus a ledger."""
     attempts = dict(attempts or {})
     due = due_games(schedule, state, now, attempts)[:max_games]
@@ -336,14 +344,14 @@ def research_round(schedule, state, researcher, now, *, attempts=None, batch_siz
             decision = verify(game, report)
             ledger.append(decision)
             if decision['decision'] == 'publish':
-                observations.append(observation(game, decision, now))
+                observations.append(observation(game, decision, now, adapter))
     return observations, ledger, attempts
 
 
 def prevalidate(observations, schedule, state, registry):
     """Drop rows the publisher would reject, so one bad row cannot block a whole batch."""
     from .rapid_results import transition
-    sources = authorized_sources({**registry, 'enabled': True, 'adapters': {ADAPTER: True}}, observations)
+    sources = authorized_sources({**registry, 'enabled': True, 'adapters': {name: True for name in ADAPTERS}}, observations)
     kept, dropped, trial = [], [], copy.deepcopy(state) if state else None
     for row in observations:
         try:
@@ -509,10 +517,10 @@ class ResearchStep:
     """
 
     def __init__(self, providers, clock, schedule, researcher, *, enabled=False, dry_run=False,
-                 interval=timedelta(minutes=3), max_requests=120, batch_size=8, on_batch=None):
+                 interval=timedelta(minutes=3), max_requests=120, batch_size=8, on_batch=None, adapter=ADAPTER):
         self.p, self.clock, self.schedule, self.researcher = providers, clock, schedule, researcher
         self.enabled, self.dry_run, self.interval = enabled and researcher is not None, dry_run, interval
-        self.max_requests, self.batch_size, self.on_batch = max_requests, batch_size, on_batch
+        self.max_requests, self.batch_size, self.on_batch, self.adapter = max_requests, batch_size, on_batch, adapter
         self.requests, self.attempts, self.queued = 0, {}, set()
         self.next_run, self.ledger, self.batches, self.alerts = None, [], [], []
 
@@ -531,7 +539,7 @@ class ResearchStep:
         self.next_run = now + self.interval
         try:
             registry, _ = self.p.rapid_inbox(published=())
-            if registry.get('enabled') is not True or (registry.get('adapters') or {}).get(ADAPTER) is not True:
+            if registry.get('enabled') is not True or (registry.get('adapters') or {}).get(self.adapter) is not True:
                 return
             live = self.p.live_fast_results()
             known = [e for e in live.get('events', []) if isinstance(e, dict)]
@@ -539,7 +547,7 @@ class ResearchStep:
             if not due_games(self.schedule, state, now, self.attempts):
                 return
             rows, ledger, self.attempts = research_round(self.schedule, state, self._counting, now,
-                                                         attempts=self.attempts, batch_size=self.batch_size)
+                                                         attempts=self.attempts, batch_size=self.batch_size, adapter=self.adapter)
             self.ledger.extend({**d, 'researched_at': now.isoformat()} for d in ledger)
             rows, dropped = prevalidate(rows, self.schedule, None, registry)
             self.ledger.extend({'game_id': d['game_id'], 'decision': 'publisher_rejected', 'reason': d['reason']} for d in dropped)
