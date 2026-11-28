@@ -897,7 +897,7 @@ def main(argv=None):
     if os.environ.get("AI_RESEARCH_ENABLED") == "true" and os.environ.get("RAPID_RESULTS_ENABLED") == "true":
         from . import ai_research
         try:
-            researcher = ai_research.AnthropicResearcher(os.environ.get("AI_RESEARCH_MODEL") or "claude-opus-5-5")
+            researcher = ai_research.AnthropicResearcher(os.environ.get("AI_RESEARCH_MODEL") or "claude-haiku-5-5")
         except Exception as error:   # missing SDK or key: the watcher continues without research
             researcher = None
             watcher._alert(f"AI research unavailable: {str(error)[:120]}")

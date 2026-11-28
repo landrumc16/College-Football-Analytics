@@ -48,6 +48,30 @@ def load_publishers(path=PUBLISHERS_PATH):
 
 def vetted(family_name, publishers):
     return family_name in CORE_FAMILIES or family_name in publishers
+
+
+def load_official(path=PUBLISHERS_PATH):
+    """Official university, conference and NCAA result publishers (tier 1)."""
+    try:
+        data = json.loads(Path(path).read_text())
+    except (OSError, ValueError):
+        return {'ncaa'}
+    return {d.lower() for d in data.get('vetted', {}).get('conference_and_official', [])} | {'ncaa'}
+
+
+def _official_ok(claim, game, official):
+    """Tier 1: an official result page that states the game is final, for the right date."""
+    if claim['family'] not in official or claim.get('final_stated') is not True:
+        return False
+    kickoff = _parse(game.get('start_date') or '')
+    date = claim.get('game_date')
+    if not kickoff or not isinstance(date, str):
+        return False
+    try:
+        stated = datetime.fromisoformat(date[:10]).date()
+    except ValueError:
+        return False
+    return abs((stated - (kickoff - timedelta(hours=6)).date()).days) <= 1  # US local date of kickoff
 TWO_LEVEL_SUFFIXES = {'co.uk', 'com.au', 'co.nz', 'co.za', 'go.com'}
 
 
@@ -125,7 +149,7 @@ def _stats(claims):
     return out
 
 
-def verify(game, report, publishers=None):
+def verify(game, report, publishers=None, *, policy='tiered', official=None):
     """Decide whether one researched game may be published provisionally.
 
     Rule: the leading score needs at least two independent *vetted* families, every alternative score at most one
@@ -133,6 +157,8 @@ def verify(game, report, publishers=None):
     once; unvetted sites never count. Anything else is withheld.
     """
     publishers = load_publishers() if publishers is None else publishers
+    official = load_official() if official is None else official
+    publishers = set(publishers) | set(official)      # official result pages are always vetted publishers
     status = report.get('status') if report.get('status') in STATUSES else 'unknown'
     claims, rejected = _claims(report.get('claims'))
     if status != 'final':
@@ -150,15 +176,21 @@ def verify(game, report, publishers=None):
                      'unvetted': sorted({c['family'] for c in rows} - set(count(rows))),
                      'urls': sorted({c['url'] for c in rows})} for (h, a), rows in ranked[1:]]
     worst = max((len(alt['families']) for alt in alternatives), default=0)
-    if len(families) < 2:
-        decision = 'insufficient'
-    elif worst > 1 or len(families) < worst + 2:
+    official_support = [c for c in support if _official_ok(c, game, official)]
+    tier = None
+    if worst > 1 or (worst and len(families) < worst + 2):
         decision = 'conflict'
+    elif len(families) >= 2:
+        decision, tier = 'publish', 'two_source'
+    elif policy == 'tiered' and official_support and worst == 0:
+        # One official final (school, conference or NCAA) with no vetted disagreement at all.
+        decision, tier = 'publish', 'official'
     else:
-        decision = 'publish'
+        decision = 'insufficient'
     evidence = [{'url': c['url'], 'family': c['family'], 'publisher': c.get('publisher'),
-                 'published_at': c.get('published_at'), 'vetted': vetted(c['family'], publishers)} for c in support]
-    return {'game_id': game['game_id'], 'decision': decision, 'status': status, 'home_score': home_score,
+                 'published_at': c.get('published_at'), 'vetted': vetted(c['family'], publishers),
+                 'official_final': c in official_support} for c in support]
+    return {'game_id': game['game_id'], 'decision': decision, 'tier': tier, 'status': status, 'home_score': home_score,
             'away_score': away_score, 'families': families, 'evidence': evidence, 'conflicts': alternatives,
             'overtime': any(c.get('overtime') is True for c in support), 'basic_stats': _stats(support),
             'rejected': rejected}
@@ -189,7 +221,8 @@ def observation(game, decision, observed_at):
            # Earliest dated corroborating report; otherwise the time this adapter first saw the final.
            'published_at': (min(times) if times else observed_at).isoformat(),
            'observed_at': observed_at.isoformat(), 'independent_families': decision['families'],
-           'evidence': decision['evidence'], 'conflicts': decision['conflicts'], 'overtime': decision['overtime']}
+           'evidence': decision['evidence'], 'conflicts': decision['conflicts'], 'overtime': decision['overtime'],
+           'confirmation_tier': decision.get('tier')}
     if decision['basic_stats']:
         row['basic_stats'] = decision['basic_stats']
     return row
@@ -207,11 +240,14 @@ def intake_authorized(observation_row):
         return False
     claims, _ = _claims([{**e, 'home_score': observation_row.get('home_score'), 'away_score': observation_row.get('away_score')}
                          for e in evidence if isinstance(e, dict)])
-    publishers = load_publishers()
+    publishers, official = load_publishers(), load_official()
     families = {c['family'] for c in claims if vetted(c['family'], publishers)}
     conflicts = observation_row.get('conflicts') or []
     worst = max((len(set(c.get('families', []))) for c in conflicts if isinstance(c, dict)), default=0)
-    return len(families) >= 2 and worst <= 1 and len(families) >= worst + 2
+    if len(families) >= 2 and worst <= 1 and len(families) >= worst + 2:
+        return True
+    official_final = any(c['family'] in official and c.get('official_final') is True for c in claims)
+    return observation_row.get('confirmation_tier') == 'official' and official_final and worst == 0
 
 
 def authorized_sources(registry, observations):
@@ -226,9 +262,27 @@ def authorized_sources(registry, observations):
     return sources
 
 
-def due_games(schedule, state, now, attempts=None, *, settle=timedelta(minutes=150), horizon=timedelta(hours=12),
-              retry=timedelta(minutes=5)):
-    """Games past their likely final whistle that have no rapid result yet (event-window focus)."""
+ADAPTIVE_SETTLE = timedelta(minutes=210)        # measured: no confirmation earlier than kickoff + 3h31m
+ADAPTIVE_FIRST_RETRY = timedelta(minutes=6)
+ADAPTIVE_MAX_RETRY = timedelta(minutes=20)
+
+
+def retry_after(count):
+    """Adaptive interval: 6, 12, 20, 20 ... minutes. Search indexing, not polling, limits discovery, so repeated
+    misses back off instead of searching more often."""
+    return min(ADAPTIVE_FIRST_RETRY * (2 ** max(0, count - 1)), ADAPTIVE_MAX_RETRY)
+
+
+def _attempt(value):
+    if isinstance(value, dict):
+        return datetime.fromisoformat(value['last']), int(value.get('count', 1))
+    return datetime.fromisoformat(value), 1
+
+
+def due_games(schedule, state, now, attempts=None, *, settle=ADAPTIVE_SETTLE, horizon=timedelta(hours=12), retry=None):
+    """Games past their likely final whistle that have no rapid result yet (event-window focus).
+
+    ``retry`` fixes the interval; by default the interval adapts to the number of unsuccessful attempts."""
     attempts = attempts or {}
     known = {str(e['game_id']) for e in (state or {}).get('events', [])}
     due = []
@@ -238,9 +292,11 @@ def due_games(schedule, state, now, attempts=None, *, settle=timedelta(minutes=1
         kickoff = _parse(game['start_date'])
         if kickoff is None or not kickoff + settle <= now <= kickoff + horizon:
             continue
-        last = attempts.get(str(game['game_id']))
-        if last and now - datetime.fromisoformat(last) < retry:
-            continue
+        previous = attempts.get(str(game['game_id']))
+        if previous:
+            last, count = _attempt(previous)
+            if now - last < (retry or retry_after(count)):
+                continue
         due.append(game)
     return sorted(due, key=lambda g: (g['start_date'], str(g['game_id'])))
 
@@ -274,7 +330,8 @@ def research_round(schedule, state, researcher, now, *, attempts=None, batch_siz
             ledger.extend({'game_id': g['game_id'], 'decision': 'research_error', 'error': str(error)[:200]} for g in group)
             continue
         for game in group:
-            attempts[str(game['game_id'])] = now.isoformat()
+            previous = attempts.get(str(game['game_id']))
+            attempts[str(game['game_id'])] = {'last': now.isoformat(), 'count': (_attempt(previous)[1] + 1) if previous else 1}
             report = reports.get(str(game['game_id']), {'status': 'unknown', 'claims': []})
             decision = verify(game, report)
             ledger.append(decision)
@@ -333,12 +390,14 @@ REPORT_TOOL = {
                 'status': {'type': 'string', 'enum': sorted(STATUSES)},
                 'claims': {'type': 'array', 'items': {
                     'type': 'object', 'additionalProperties': False,
-                    'required': ['url', 'publisher', 'home_score', 'away_score', 'published_at', 'attribution', 'overtime'],
+                    'required': ['url', 'publisher', 'home_score', 'away_score', 'published_at', 'attribution', 'overtime',
+                                 'final_stated', 'game_date'],
                     'properties': {
                         'url': {'type': 'string'}, 'publisher': {'type': 'string'},
                         'home_score': {'type': ['integer', 'null']}, 'away_score': {'type': ['integer', 'null']},
                         'published_at': {'type': ['string', 'null']}, 'attribution': {'type': ['string', 'null']},
                         'overtime': {'type': ['boolean', 'null']},
+                        'final_stated': {'type': 'boolean'}, 'game_date': {'type': ['string', 'null']},
                         'basic_stats': {'type': 'object', 'additionalProperties': False, 'properties': {
                             side: {'type': 'object', 'additionalProperties': False,
                                    'properties': {k: {'type': 'integer'} for k in STAT_KEYS}} for side in ('home', 'away')}},
@@ -352,7 +411,8 @@ SYSTEM = (
     'public sources report right now. Prefer the two schools\' official athletics sites, the conference, NCAA.com, '
     'ESPN, Fox Sports, CBS Sports and AP. Report one claim per source page that explicitly states a final score, with '
     'its exact URL, the score oriented to the requested home and away teams, the page\'s publication time if shown, '
-    'and the wire attribution if the page carries an AP story. Do not infer, compute or recall scores; never report a '
+    'and the wire attribution if the page carries an AP story. Set final_stated only when the page itself says the game '
+    'is final, and game_date to the game date the page states (YYYY-MM-DD). Do not infer, compute or recall scores; never report a '
     'preview, prediction, betting line or a different season. If no source states a final, report the game status '
     '(in_progress, scheduled, postponed, canceled, suspended or unknown) with no claims. Include basic_stats only '
     'when a cited box score states them. Then call report_results once.'
@@ -362,7 +422,10 @@ SYSTEM = (
 class AnthropicResearcher:
     """Calls the Messages API with web search. Needs ANTHROPIC_API_KEY (an owner-provided, paid credential)."""
 
-    def __init__(self, model='claude-opus-5-5', *, searches_per_game=3, effort='low', client=None):
+    # Dynamic-filtering web search is available on Opus 5.5 / Sonnet 5.5 and newer; Haiku uses the basic tool.
+    DYNAMIC_SEARCH_MODELS = ('claude-opus', 'claude-sonnet', 'claude-fable', 'claude-mythos')
+
+    def __init__(self, model='claude-haiku-5-5', *, searches_per_game=2, effort='low', client=None):
         if client is None:
             import anthropic  # optional dependency: pip install 'cfb-analytics[research]'
             client = anthropic.Anthropic()
@@ -374,7 +437,8 @@ class AnthropicResearcher:
         lines = [f"- game_id {g['game_id']}: {g['away']} at {g['home']}" + (' (neutral site)' if g.get('neutral_site') else '')
                  + f", kickoff {g['start_date']}" for g in games]
         messages = [{'role': 'user', 'content': f"Current time {now.isoformat()}. Research these games:\n" + '\n'.join(lines)}]
-        tools = [{'type': 'web_search_20260209', 'name': 'web_search',
+        search_type = 'web_search_20260209' if self.model.startswith(self.DYNAMIC_SEARCH_MODELS) else 'web_search_20250305'
+        tools = [{'type': search_type, 'name': 'web_search',
                   'max_uses': max(2, self.searches_per_game * len(games)), 'blocked_domains': sorted(EXCLUDED)}, REPORT_TOOL]
         for _ in range(4):
             response = self.client.messages.create(
@@ -445,7 +509,7 @@ class ResearchStep:
     """
 
     def __init__(self, providers, clock, schedule, researcher, *, enabled=False, dry_run=False,
-                 interval=timedelta(minutes=5), max_requests=120, batch_size=8, on_batch=None):
+                 interval=timedelta(minutes=3), max_requests=120, batch_size=8, on_batch=None):
         self.p, self.clock, self.schedule, self.researcher = providers, clock, schedule, researcher
         self.enabled, self.dry_run, self.interval = enabled and researcher is not None, dry_run, interval
         self.max_requests, self.batch_size, self.on_batch = max_requests, batch_size, on_batch

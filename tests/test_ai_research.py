@@ -180,8 +180,12 @@ def test_production_researcher_uses_web_search_only_and_parses_the_report_tool()
     researcher = ar.AnthropicResearcher(client=client)
     out = researcher([GAME], NOW)
     assert list(out) == ['401858311']                                          # unrequested games dropped
-    tools = client.messages.calls[0]['tools']
-    assert tools[0]['type'] == 'web_search_20260209' and 'polymarket.com' in tools[0]['blocked_domains']
+    call = client.messages.calls[0]
+    tools = call['tools']
+    assert call['model'] == 'claude-haiku-5-5' and tools[0]['type'] == 'web_search_20250305'   # lightweight default
+    assert 'polymarket.com' in tools[0]['blocked_domains'] and tools[0]['max_uses'] == 2
+    ar.AnthropicResearcher(model='claude-sonnet-5-5', client=client)([GAME], NOW)
+    assert client.messages.calls[-1]['tools'][0]['type'] == 'web_search_20260209'
     assert not any(t.get('type', '').startswith('web_fetch') for t in tools)    # no direct page fetching
 
 
@@ -232,3 +236,53 @@ def test_watcher_step_respects_its_request_cap():
     step = ar.ResearchStep(providers, lambda: NOW, sched, lambda games, now: {}, enabled=True, max_requests=1, batch_size=8)
     step.step()
     assert step.requests == 1 and any(d['decision'] == 'research_error' for d in step.ledger)
+
+
+OFFICIAL = {'ukathletics.com', 'gopsusports.com', 'ncaa'}
+
+
+def test_tiered_policy_lets_one_official_final_publish_but_two_source_policy_waits():
+    official = report(claim('https://ukathletics.com/news/2026/11/28/last-second-field-goal', 45, 11,
+                            final_stated=True, game_date='2026-11-28'))
+    tiered = ar.verify(GAME, official, PUBLISHERS, official=OFFICIAL)
+    assert (tiered['decision'], tiered['tier']) == ('publish', 'official')
+    assert ar.verify(GAME, official, PUBLISHERS, policy='two_source', official=OFFICIAL)['decision'] == 'insufficient'
+    row = ar.observation(GAME, tiered, NOW)
+    assert row['confirmation_tier'] == 'official'
+
+
+def test_official_tier_requires_explicit_final_matching_date_and_no_vetted_conflict():
+    base = dict(final_stated=True, game_date='2026-11-28')
+    url = 'https://ukathletics.com/news/x'
+    for bad in (dict(base, final_stated=False), dict(base, game_date='2026-11-21'), dict(base, game_date=None)):
+        assert ar.verify(GAME, report(claim(url, 45, 11, **bad)), PUBLISHERS, official=OFFICIAL)['decision'] == 'insufficient'
+    disputed = report(claim(url, 45, 11, **base), claim('https://www.espn.com/x', 38, 11))
+    assert ar.verify(GAME, disputed, PUBLISHERS, official=OFFICIAL)['decision'] == 'conflict'
+    farm = report(claim('https://thelibraryestate.com/x', 45, 11, **base))       # aggregators never qualify
+    assert ar.verify(GAME, farm, PUBLISHERS, official=OFFICIAL)['decision'] == 'insufficient'
+    news = report(claim('https://www.local10.com/x', 45, 11, **base))           # one news report is not enough
+    assert ar.verify(GAME, news, PUBLISHERS, official=OFFICIAL)['decision'] == 'insufficient'
+
+
+def test_intake_reverifies_the_official_tier():
+    d = ar.verify(GAME, report(claim('https://rolltide.com/news/x', 45, 11, final_stated=True, game_date='2026-11-28')),
+                  PUBLISHERS)                                                      # registry official list
+    assert d['tier'] == 'official'
+    row = ar.observation(GAME, d, NOW)
+    assert ar.intake_authorized(row)
+    forged = dict(row, evidence=[dict(e, official_final=False) for e in row['evidence']])
+    assert not ar.intake_authorized(forged)
+    assert not ar.intake_authorized(dict(row, conflicts=[{'families': ['espn']}]))
+
+
+def test_adaptive_intervals_back_off_instead_of_searching_more_often():
+    assert [ar.retry_after(n).seconds // 60 for n in (1, 2, 3, 4, 8)] == [6, 12, 20, 20, 20]
+    sched = [dict(GAME, game_id=1, start_date='2026-11-28T17:00:00Z')]
+    early = datetime(2026, 11, 28, 20, 25, tzinfo=timezone.utc)                   # kickoff + 3h25m: too early
+    assert ar.due_games(sched, None, early) == []
+    seen = {'1': {'last': (NOW - timedelta(minutes=10)).isoformat(), 'count': 2}}  # second miss: wait 12 minutes
+    assert ar.due_games(sched, None, NOW, seen) == []
+    seen['1']['last'] = (NOW - timedelta(minutes=13)).isoformat()
+    assert [g['game_id'] for g in ar.due_games(sched, None, NOW, seen)] == [1]
+    rows, ledger, attempts = ar.research_round(sched, None, lambda games, now: {}, NOW, attempts=seen)
+    assert attempts['1']['count'] == 3
