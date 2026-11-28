@@ -7,7 +7,7 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 170
     steps:
       - uses: actions/checkout@v4
       - name: Use the adapter code and current main data
@@ -20,3 +20,4 @@ jobs:
           python-version: '3.11'
       - run: pip install -q -e .
       - run: python scripts/official_feed_live_test.py
+      - run: python scripts/official_feed_watch.py 2026-11-29T00:45:00+00:00
