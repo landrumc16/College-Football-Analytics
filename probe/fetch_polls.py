@@ -1,43 +1,31 @@
 """One-off: read public 2026 AP/Coaches poll pages and print their ranking text (no data written)."""
 import hashlib, html, re, time
 from urllib.request import Request, urlopen
-
 UA = 'cfb-analytics-research/1.0 (+https://github.com/landrumc16/College-Football-Analytics)'
-
 def get(url):
     try:
         with urlopen(Request(url, headers={'User-Agent': UA}), timeout=30) as r:
             body = r.read().decode('utf-8', 'replace')
-        print(f'\n##### {url} -> {len(body)} bytes sha256={hashlib.sha256(body.encode()).hexdigest()}')
-        time.sleep(2)
-        return body
+        print(f'\n##### {url} -> {len(body)} bytes sha256={hashlib.sha256(body.encode()).hexdigest()}'); time.sleep(2); return body
     except Exception as e:
-        print(f'\n##### {url} -> FAILED {e}')
-        return ''
-
+        print(f'\n##### {url} -> FAILED {e}'); return ''
 def text(body):
     body = re.sub(r'(?is)<(script|style).*?</\1>', ' ', body)
-    body = re.sub(r'(?i)<(br|tr|p|li|h\d)[^>]*>', '\n', body)
-    return re.sub(r'[ \t]+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', body)))
-
-def show(body, start_pat=r'(?i)\b1\b', limit=4000):
-    t = text(body)
-    lines = [l.strip() for l in t.splitlines() if l.strip()]
-    joined = '\n'.join(lines)
-    i = joined.find('Rank')
-    print(joined[max(0, i - 300):max(0, i - 300) + limit] if i >= 0 else joined[:limit])
-
-base = 'https://www.collegepollarchive.com/football'
-for poll, path in (('ap', 'ap/seasons.cfm?seasonid=2026'), ('coaches', 'coaches/seasons.cfm?seasonid=2026')):
-    page = get(f'{base}/{path}')
-    links = list(dict.fromkeys(re.findall(r'href="([^"]*(?:pollid|appollid|cpollid|seasons\.cfm)[^"]*)"', page)))
-    print('LINKS', poll, links[:60])
-    show(page)
-    polls = [l for l in links if re.search(r'pollid=\d+', l)]
-    for link in polls[:1] + polls[-1:]:
-        url = link if link.startswith('http') else f'{base}/{poll}/{link.lstrip("/")}' if not link.startswith('/') else 'https://www.collegepollarchive.com' + link
-        show(get(url))
-for url in ('https://fbschedules.com/college-football-rankings-2026-preseason-ap-poll-released/',
-            'https://fbschedules.com/college-football-rankings-2026-preseason-coaches-poll-released/'):
-    b = get(url)
-    t = text(b); i = t.find('1.'); print(re.sub(r'\n\s*\n+', '\n', t[i - 200:i + 3500]) if b else '')
+    body = re.sub(r'(?i)<(br|tr|p|li|h\d|td)[^>]*>', '\n', body)
+    t = re.sub(r'[ \t]+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', body)))
+    return '\n'.join(l.strip() for l in t.splitlines() if l.strip())
+def table(body, n=2600):
+    t = text(body); i = t.find('Team (FPV)'); print(t[max(0, i-200):i+n] if i >= 0 else t[:1500])
+cpa = 'https://www.collegepollarchive.com'
+season = get(cpa + '/football/ap/seasons.cfm?seasonid=2026')
+print('OPTIONS', re.findall(r'<option[^>]*value="([^"]*)"[^>]*>\s*([^<]*)', season)[-40:])
+print('NAV', sorted(set(re.findall(r'href="(/[^"]*(?:coach|usa|afca)[^"]*)"', season, re.I)))[:30])
+for value, label in re.findall(r'<option[^>]*value="([^"]*)"[^>]*>\s*(Preseason)', season):
+    u = value if value.startswith('http') else cpa + (value if value.startswith('/') else '/football/ap/seasons.cfm?appollid=' + value)
+    table(get(u))
+for u in sorted(set(re.findall(r'href="(/[^"]*(?:coach|usa|afca)[^"]*)"', season, re.I)))[:3]:
+    page = get(cpa + u); print('COPTIONS', re.findall(r'<option[^>]*value="([^"]*)"[^>]*>\s*([^<]*)', page)[-20:])
+fb = get('https://fbschedules.com/college-football-rankings-2026-preseason-coaches-poll-released/')
+print('FBLINKS', sorted(set(re.findall(r'href="(https://fbschedules\.com/[^"]*(?:ap-poll|ap-top|preseason)[^"]*)"', fb)))[:30])
+for u in sorted(set(re.findall(r'href="(https://fbschedules\.com/[^"]*2026[^"]*(?:ap-poll|ap-top)[^"]*)"', fb)))[:2]:
+    t = text(get(u)); i = t.find('1. '); print(t[max(0, i-300):i+1400])
