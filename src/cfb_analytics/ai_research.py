@@ -248,7 +248,8 @@ def intake_authorized(observation_row):
         return False
     claims, _ = _claims([{**e, 'home_score': observation_row.get('home_score'), 'away_score': observation_row.get('away_score')}
                          for e in evidence if isinstance(e, dict)])
-    publishers, official = load_publishers(), load_official()
+    official = load_official()
+    publishers = load_publishers() | official          # same vetting as verify()
     families = {c['family'] for c in claims if vetted(c['family'], publishers)}
     conflicts = observation_row.get('conflicts') or []
     worst = max((len(set(c.get('families', []))) for c in conflicts if isinstance(c, dict)), default=0)
