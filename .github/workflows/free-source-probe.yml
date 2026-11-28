@@ -1,0 +1,20 @@
+name: Free official results source probe (one-off, issue #74)
+on:
+  push:
+    branches: [probe/free-results-sources]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python scripts/free_source_probe.py | tee probe.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: free-source-probe
+          path: probe.json
