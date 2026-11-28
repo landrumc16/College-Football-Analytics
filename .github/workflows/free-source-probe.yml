@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python scripts/free_source_probe.py | tee probe.json
+      - run: python scripts/free_source_probe2.py | tee probe.json
       - uses: actions/upload-artifact@v4
         with:
           name: free-source-probe
