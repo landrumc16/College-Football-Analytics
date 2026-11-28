@@ -3,13 +3,14 @@
   "head_ref": "ai-research-adapter",
   "added_files": {
     "src/cfb_analytics/ai_research.py": "Research adapter: cited claims, vetted independent confirmation, inbox batches; no model changes",
-    "operations/ai-research-publishers.json": "Reviewed publisher registry for independent confirmation"
+    "operations/ai-research-publishers.json": "Reviewed publisher registry for independent confirmation",
+    "src/cfb_analytics/official_feeds.py": "Free deterministic official ICS results acquisition; no key, no model"
   },
   "added_file_patterns": {},
   "modified_additive_only": {},
   "modified_exact": {
     "src/cfb_analytics/event_watcher.py": {
-      "sha256": "b28aad76a55446e0dcf3d2e13f1c1343c1c9bf04880f88dab9f23bb21f8c474d",
+      "sha256": "1768421ae9b793d28878d98e87a7a30576a39253fe584d96b10d43cc735632f0",
       "reason": "AI-assisted rapid results research adapter (issue #74), disabled by default; pending owner approval"
     },
     "src/cfb_analytics/rapid_monitor.py": {
@@ -21,7 +22,7 @@
       "reason": "AI-assisted rapid results research adapter (issue #74), disabled by default; pending owner approval"
     },
     ".github/workflows/event-watcher.yml": {
-      "sha256": "57bbf9811caf1850fd918781f500f96d8db25181edfbfd3e124c7f1d7819dd72",
+      "sha256": "6846b77e977d7a2ecd96387fd2106bbb2175c66792a1001fb6ede0a364d2e7d9",
       "reason": "AI-assisted rapid results research adapter (issue #74), disabled by default; pending owner approval"
     },
     "pyproject.toml": {
@@ -29,7 +30,7 @@
       "reason": "AI-assisted rapid results research adapter (issue #74), disabled by default; pending owner approval"
     },
     "operations/rapid-sources.json": {
-      "sha256": "e03d4a3247e94c372d5fdfd86a6552f55baaaac7505025236f8e7bcfc04eca59",
+      "sha256": "84d09182de501b014da4c720b6226dfd95527773822771ac8668c72ca6d5211f",
       "reason": "AI-assisted rapid results research adapter (issue #74), disabled by default; pending owner approval"
     }
   }
