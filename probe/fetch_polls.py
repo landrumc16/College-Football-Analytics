@@ -1,4 +1,4 @@
-"""Read-only: NCAA.com Coaches poll page structure around the table (robots-checked, no CFBD, no ESPN)."""
+"""Read-only: NCAA.com rankings navigation links and the Coaches table via the page's own link (robots-checked)."""
 import hashlib, html, json, re, time
 from urllib.request import Request, urlopen
 UA = 'cfb-analytics-research/1.0 (+https://github.com/landrumc16/College-Football-Analytics)'
@@ -11,8 +11,12 @@ def text(body):
     body = re.sub(r'(?i)<(br|tr|p|li|h\d|td|th|div)[^>]*>', '\n', body)
     t = html.unescape(re.sub(r'<[^>]+>', ' ', body))
     return [l.strip() for l in re.sub(r'[ \t]+', ' ', t).splitlines() if l.strip()]
-for url in ('https://www.ncaa.com/rankings/football/fbs/usa-today-coaches', 'https://www.ncaa.com/rankings/football/fbs/associated-press'):
-    body = get(url); ls = text(body)
-    i = next((k for k, l in enumerate(ls) if re.match(r'Georgia', l)), None)
-    print('NCAA', json.dumps({'url': url, 'sha256': hashlib.sha256(body.encode()).hexdigest(),
-        'through': re.findall(r'(?i)through games[^<]{0,30}', body)[:2], 'around': ls[max(0, (i or 0) - 25):(i or 0) + 140]}, separators=(',', ':')))
+ap = get('https://www.ncaa.com/rankings/football/fbs/associated-press')
+links = sorted(set(re.findall(r'href="(/rankings/football/fbs/[^"#?]+)"', ap)))
+print('LINKS', json.dumps(links))
+for path in links:
+    if 'coach' not in path: continue
+    body = get('https://www.ncaa.com' + path); ls = text(body)
+    i = next((k for k, l in enumerate(ls) if l == 'RANK'), None)
+    print('COACHES', json.dumps({'path': path, 'sha256': hashlib.sha256(body.encode()).hexdigest(),
+        'through': re.findall(r'(?i)through games[^<\n]{0,30}', body)[:2], 'rows': ls[i:i + 135] if i is not None else ls[100:160]}, separators=(',', ':')))
