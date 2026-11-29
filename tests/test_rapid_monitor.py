@@ -133,3 +133,24 @@ def test_two_indexed_batches_both_independently_publish():
         now[0] += timedelta(minutes=2); m.step()
     assert [e['status'] for e in m.events] == ['published', 'published']
     assert [c[1]['rapid_batch'] for c in p.calls if isinstance(c, tuple)] == ['batch-a', 'batch-b']
+
+
+def test_enabled_official_feed_batch_from_production_is_dispatched():
+    """Nov 29 2026 regression: official_feeds batches were acquired but the monitor refused them as unlicensed."""
+    import json
+    root = Path(__file__).resolve().parents[1]
+    registry = json.loads((root / 'operations/rapid-sources.json').read_text())
+    batch = 'ai-20261129T060959Z-93eec732b262'
+    now, p, m = setup()
+    p.registry = registry
+    p.inbox = json.loads((root / f'operations/rapid-inbox/{batch}.json').read_text())
+    m.step()
+    assert not m.alerts, m.alerts
+    assert m.events[0]['status'] == 'dispatched'
+    assert p.calls[-1] == ('refresh-data.yml', {'season': '2026', 'essential_only': 'true', 'rapid_only': 'true', 'rapid_batch': batch})
+    # The same batch is refused when its adapter is switched off.
+    now, p, m = setup()
+    p.registry = dict(registry, adapters=dict(registry['adapters'], official_feeds=False))
+    p.inbox = json.loads((root / f'operations/rapid-inbox/{batch}.json').read_text())
+    m.step()
+    assert m.alerts and not m.events

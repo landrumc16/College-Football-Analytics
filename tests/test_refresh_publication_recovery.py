@@ -96,3 +96,21 @@ def test_refresh_workflow_uses_current_branch_and_tested_publication_script():
     workflow = (SCRIPT.parents[1] / ".github/workflows/refresh-data.yml").read_text()
     assert workflow.count("ref: ${{ github.ref }}") == 2
     assert "bash scripts/publish_refresh_snapshot.sh" in workflow
+
+
+def test_automation_started_refreshes_deploy_the_site_themselves():
+    """Nov 29 2026: a watcher-dispatched refresh committed every final, but GitHub raises no workflow_run event for
+    GITHUB_TOKEN-started runs, so dashboard.yml never deployed it. Both publishing jobs now dispatch the deploy."""
+    import re
+    from pathlib import Path
+    text = (Path(__file__).resolve().parents[1] / '.github/workflows/refresh-data.yml').read_text()
+    assert re.search(r'^  actions: write', text, re.M)
+    refresh, rapid = text.split('\n  rapid_publication:\n')
+    for job in (refresh.split('\n  refresh:\n')[1], rapid):
+        commit = job.index('bash scripts/publish_refresh_snapshot.sh')
+        deploy = job.index('- name: Deploy the site when automation started this run')
+        assert deploy > commit
+        step = job[deploy:].split('\n      - ')[0]
+        assert "if: success() && github.ref == 'refs/heads/main' && github.triggering_actor == 'github-actions[bot]'" in step
+        assert 'GH_TOKEN: ${{ github.token }}' in step
+        assert 'gh workflow run dashboard.yml --ref main' in step
