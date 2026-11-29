@@ -1,7 +1,8 @@
 {
   "batch_digests": {
     "ai-20261129T060959Z-93eec732b262": "279282fc0891ddca98a929bb14beed8e4b82220883018638f9a0a55b3d5567c8",
-    "ai-20261129T062005Z-367427e7861b": "8c53775f9767fae24c23738361bac240354e3de7196c34a793a85cd9863ba800"
+    "ai-20261129T062005Z-367427e7861b": "8c53775f9767fae24c23738361bac240354e3de7196c34a793a85cd9863ba800",
+    "ai-20261129T063221Z-5e46dd43d4b6": "9333244d88f9ea2903d2e8bb207c57c538d182f4042e19bb4518bba201911e6f"
   },
   "events": [
     {
@@ -28,20 +29,20 @@
       }
     },
     {
+      "away": "Baylor",
+      "away_score": 27,
+      "basic_stats": {},
       "game_id": 401856874,
       "home": "Houston",
-      "away": "Baylor",
       "home_score": 30,
-      "away_score": 27,
-      "source": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
-      "observed_at": "2026-11-29T06:20:05.743538+00:00",
-      "status": "provisional",
-      "basic_stats": {},
-      "statistics_verified": false,
-      "statistics_source": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
-      "verified_at": null,
-      "statistics_pending": true,
       "model_ingestion_allowed": false,
+      "observed_at": "2026-11-29T06:20:05.743538+00:00",
+      "source": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
       "display": {
         "label": "Provisional Final",
         "note": "Statistics pending.",
@@ -49,14 +50,61 @@
           "Baylor: 6\u20136 (provisional) \u00b7 Houston: 9\u20133 (provisional)"
         ]
       }
+    },
+    {
+      "game_id": 401864548,
+      "home": "UNLV",
+      "away": "Nevada",
+      "home_score": 34,
+      "away_score": 14,
+      "source": "https://nevadawolfpack.com/calendar.ashx/calendar.ics?sport_id=2",
+      "observed_at": "2026-11-29T06:32:21.545878+00:00",
+      "status": "provisional",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://nevadawolfpack.com/calendar.ashx/calendar.ics?sport_id=2",
+      "verified_at": null,
+      "statistics_pending": true,
+      "model_ingestion_allowed": false,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Nevada: 5\u20137 (provisional) \u00b7 UNLV: 8\u20134 (provisional)"
+        ]
+      }
+    },
+    {
+      "game_id": 401860927,
+      "home": "Fresno State",
+      "away": "Oregon State",
+      "home_score": 10,
+      "away_score": 38,
+      "source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+      "observed_at": "2026-11-29T06:32:21.545878+00:00",
+      "status": "provisional",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+      "verified_at": null,
+      "statistics_pending": true,
+      "model_ingestion_allowed": false,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Oregon State: 7\u20135 (provisional) \u00b7 Fresno State: 6\u20136 (provisional)"
+        ]
+      }
     }
   ],
-  "generated_at": "2026-11-29T06:20:05.743538+00:00",
+  "generated_at": "2026-11-29T06:32:21.545878+00:00",
   "processed_batch_ids": [
     "ai-20261129T060959Z-93eec732b262",
-    "ai-20261129T062005Z-367427e7861b"
+    "ai-20261129T062005Z-367427e7861b",
+    "ai-20261129T063221Z-5e46dd43d4b6"
   ],
-  "revision": 2,
+  "revision": 4,
   "schema_version": 1,
   "records": {
     "Alabama": {
@@ -347,7 +395,7 @@
     "Oregon State": {
       "wins": 7,
       "losses": 5,
-      "provisional_games": 0
+      "provisional_games": 1
     },
     "Iowa State": {
       "wins": 6,
@@ -612,7 +660,7 @@
     "Fresno State": {
       "wins": 6,
       "losses": 6,
-      "provisional_games": 0
+      "provisional_games": 1
     },
     "Washington": {
       "wins": 8,
@@ -677,7 +725,7 @@
     "UNLV": {
       "wins": 8,
       "losses": 4,
-      "provisional_games": 0
+      "provisional_games": 1
     },
     "Memphis": {
       "wins": 8,
@@ -782,7 +830,7 @@
     "Nevada": {
       "wins": 5,
       "losses": 7,
-      "provisional_games": 0
+      "provisional_games": 1
     },
     "Western Kentucky": {
       "wins": 4,

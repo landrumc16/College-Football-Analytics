@@ -1,7 +1,8 @@
 {
   "batch_digests": {
     "ai-20261129T060959Z-93eec732b262": "279282fc0891ddca98a929bb14beed8e4b82220883018638f9a0a55b3d5567c8",
-    "ai-20261129T062005Z-367427e7861b": "8c53775f9767fae24c23738361bac240354e3de7196c34a793a85cd9863ba800"
+    "ai-20261129T062005Z-367427e7861b": "8c53775f9767fae24c23738361bac240354e3de7196c34a793a85cd9863ba800",
+    "ai-20261129T063221Z-5e46dd43d4b6": "9333244d88f9ea2903d2e8bb207c57c538d182f4042e19bb4518bba201911e6f"
   },
   "events": [
     {
@@ -35,9 +36,41 @@
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
+    },
+    {
+      "away": "Nevada",
+      "away_score": 14,
+      "basic_stats": {},
+      "game_id": 401864548,
+      "home": "UNLV",
+      "home_score": 34,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-11-29T06:32:21.545878+00:00",
+      "source": "https://nevadawolfpack.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://nevadawolfpack.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
+    },
+    {
+      "away": "Oregon State",
+      "away_score": 38,
+      "basic_stats": {},
+      "game_id": 401860927,
+      "home": "Fresno State",
+      "home_score": 10,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-11-29T06:32:21.545878+00:00",
+      "source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2026-11-29T06:20:05.743538+00:00",
+  "generated_at": "2026-11-29T06:32:21.545878+00:00",
   "history": [
     {
       "authoritative": false,
@@ -165,12 +198,131 @@
         "verified_at": null
       },
       "revision": 2
+    },
+    {
+      "authoritative": false,
+      "id": "e9ea1308dafb1e10da0587da3a7d08c177efcf4e620be2c3482aeac581e4127d",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Nevada",
+        "away_score": 14,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "unlvrebels.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://unlvrebels.com",
+            "url": "https://unlvrebels.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          },
+          {
+            "family": "nevadawolfpack.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://nevadawolfpack.com",
+            "url": "https://nevadawolfpack.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          }
+        ],
+        "game_id": 401864548,
+        "home": "UNLV",
+        "home_score": 34,
+        "independent_families": [
+          "nevadawolfpack.com",
+          "unlvrebels.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-11-29T06:32:21.545878+00:00",
+        "overtime": false,
+        "published_at": "2026-11-29T06:32:21.545878+00:00",
+        "source": "https://nevadawolfpack.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      },
+      "result": {
+        "away": "Nevada",
+        "away_score": 14,
+        "basic_stats": {},
+        "game_id": 401864548,
+        "home": "UNLV",
+        "home_score": 34,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-11-29T06:32:21.545878+00:00",
+        "source": "https://nevadawolfpack.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_pending": true,
+        "statistics_source": "https://nevadawolfpack.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 3
+    },
+    {
+      "authoritative": false,
+      "id": "a67564c190fd37c49456bdd8e6a89fa6e3d1ac8055652dfb2c4133e669644f8c",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Oregon State",
+        "away_score": 38,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "osubeavers.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://osubeavers.com",
+            "url": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "pac-12.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://pac-12.com",
+            "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401860927,
+        "home": "Fresno State",
+        "home_score": 10,
+        "independent_families": [
+          "osubeavers.com",
+          "pac-12.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-11-29T06:32:21.545878+00:00",
+        "overtime": false,
+        "published_at": "2026-11-29T06:32:21.545878+00:00",
+        "source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      },
+      "result": {
+        "away": "Oregon State",
+        "away_score": 38,
+        "basic_stats": {},
+        "game_id": 401860927,
+        "home": "Fresno State",
+        "home_score": 10,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-11-29T06:32:21.545878+00:00",
+        "source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_pending": true,
+        "statistics_source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 4
     }
   ],
   "processed_batch_ids": [
     "ai-20261129T060959Z-93eec732b262",
-    "ai-20261129T062005Z-367427e7861b"
+    "ai-20261129T062005Z-367427e7861b",
+    "ai-20261129T063221Z-5e46dd43d4b6"
   ],
-  "revision": 2,
+  "revision": 4,
   "schema_version": 1
 }
