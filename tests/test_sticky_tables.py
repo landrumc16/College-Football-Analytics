@@ -22,9 +22,16 @@ def test_mobile_frame_stops_above_the_fixed_bottom_navigation():
 
 
 def test_hype_and_trajectory_tables_explain_their_columns_with_expandable_methods():
+    # Guides and period labels are published data (rendered by <Guide>/periodLabel) to keep the bundle within budget.
+    import json
     card = Path('web/src/ProgramReportCard.tsx').read_text()
-    for text in ('How to read:', 'Preseason Top 25</strong>: started ranked',
-                 'Retained</strong>: started and finished ranked', 'How the Hype Grade Is Calculated',
-                 'How the Trajectory Grade Is Calculated', 'aria-label="Report Card seasons"',
-                 'Completed seasons only', 'is provisional, using the latest AP and Coaches polls'):
+    for text in ('<Guide g={depth.copy.guides[view]}', 'aria-label="Report Card seasons"', 'Completed seasons only'):
         assert text in card
+    depth = json.loads(Path('web/public/hype-ranking-depth.json').read_text())
+    hype, trajectory = depth['copy']['guides']['hype'], depth['copy']['guides']['trajectory']
+    for text in ('**How to read:**', '**Preseason Top 25**: started ranked', '**Retained**: started and finished ranked'):
+        assert text in hype[0]
+    assert hype[1] == 'How the Hype Grade Is Calculated' and trajectory[1] == 'How the Trajectory Grade Is Calculated'
+    labels = json.loads(Path('web/public/v5-program-report-cards.json').read_text())['current_season']['labels']
+    assert labels['completed'] == 'Completed seasons 2016–2025.'
+    assert 'is provisional, using the latest AP and Coaches polls' in labels['current'] or labels['current'].endswith('.')

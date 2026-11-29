@@ -1,0 +1,22 @@
+{
+ "schedule": [
+  "**Model rank** orders all {teams} FBS teams by an equal mix of projected wins and team strength rating.",
+  "**Projected wins** are the games already won plus the model's win chances in each remaining game added together. A 60% chance counts as 0.6 of a win, so the total is an average, not a guaranteed record.",
+  "Projections change after every game as the ratings update."
+ ],
+ "performance": [
+  "These numbers cover only the **{games} completed {gamesWord}** for which our prediction was saved before kickoff. Earlier games are left out because no pregame prediction was archived for them, and recreating one after the result is known would not be a fair test.",
+  "**Expected wins** add up our pregame win chances for those games. A 70% favorite contributes 0.7, so a team that wins every game it was favored in usually beats its expected total slightly. **Above expected** is games won minus expected wins.",
+  "With only {games} {gamesWord}, one upset can move this by most of a win. Treat it as an early signal, not a judgment on the season."
+ ],
+ "rankings": [
+  "**Rating** is the model's team strength in points. The difference between two ratings is roughly the expected margin on a neutral field, so a team rated 7 points higher is expected to win by about a touchdown. Ratings come from game margins adjusted for opponent strength, blended with a preseason starting point that fades as games are played.",
+  "**Projected wins** are current wins plus the win chances in each remaining game added together. **Rank** weighs projected wins and rating equally (the Explain button shows each team's split).",
+  "These are model estimates, not polls or committee rankings. They do not include injuries or quarterback changes."
+ ],
+ "cfp": [
+  "Each row comes from {simulations} simulated seasons. Every remaining game is played out using the model's win chances, conference champions are decided, and a 12-team field is picked. **CFP field** is the share of simulations in which the team made the playoff. The later columns show how far it went.",
+  "**Avg wins** and the **80% wins range** describe the simulated final records. In 8 of 10 simulations the team finished inside that range.",
+  "The simulation's selection rules are simplified (see the simulation notice below) and do not model the committee's judgment, so treat these as estimates, not predictions of the committee."
+ ]
+}

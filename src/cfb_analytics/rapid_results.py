@@ -89,7 +89,25 @@ def public_snapshot(state, schedule):
             r = records.setdefault(game[side], {'wins': 0, 'losses': 0, 'provisional_games': 0})
             r['wins' if game[side+'_score'] > game[other+'_score'] else 'losses'] += 1
             r['provisional_games'] += game.get('status') == 'provisional'
-    return {k: v for k, v in state.items() if k != 'history'} | {'records': records}
+    return {k: v for k, v in state.items() if k != 'history'} | {'records': records,
+            'events': [dict(e, display=display(e, records)) for e in state['events']]}
+
+
+STATUS_LABELS = {'provisional': 'Provisional Final', 'corrected': 'Corrected — CFBD Verified', 'confirmed': 'Verified Final'}
+
+
+def display(event, records):
+    """Presentation strings for the page (rendered as text; the page keeps its own fail-closed validation)."""
+    status = event['status']
+    label = STATUS_LABELS.get(status) or ('Verified Final — Update Disputed' if event.get('model_ingestion_allowed') else 'Disputed — Pending')
+    stats = event.get('basic_stats') or {}
+    note = ('Statistics pending. ' if event.get('statistics_pending') else 'Advanced stats separate. ') + (
+        'Provisional statistics.' if stats and not event.get('statistics_verified') else '')
+    lines = [f"{event[side]} · " + ' · '.join(f"{k.replace('_', ' ')}: {v if isinstance(v, int) else 'Pending'}" for k, v in stats[side].items())
+             for side in ('away', 'home') if side in stats]
+    teams = ' · '.join(f"{t}: {records[t]['wins']}–{records[t]['losses']}{' (provisional)' if records[t]['provisional_games'] else ''}"
+                       for t in (event['away'], event['home']) if t in records)
+    return {'label': label, 'note': note.strip(), 'lines': lines + ([teams] if teams else [])}
 
 
 def save_state(path, state, *, expected_revision):

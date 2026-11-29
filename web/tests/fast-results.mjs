@@ -17,6 +17,12 @@ try {
   const retained=report.schedule.find(g=>g.home==='Texas Tech' && g.away==='TCU')
   assert.ok(retained)
   const event={game_id:retained.game_id,home:'Texas Tech',away:'TCU',home_score:48,away_score:27,status:'provisional',observed_at:'2026-11-26T20:00:00Z',verified_at:null,statistics_pending:true,source:'https://authorized.example/game/999',model_ingestion_allowed:false,basic_stats:{home:{total_yards:400}}}
+  // Presentation strings exactly as rapid_results.display publishes them (tests/test_rapid_results.py pins the Python side).
+  const show=()=>({label:{provisional:'Provisional Final',corrected:'Corrected — CFBD Verified',confirmed:'Verified Final'}[event.status],
+    note:((event.statistics_pending?'Statistics pending. ':'Advanced stats separate. ')+(event.basic_stats&&!event.statistics_verified?'Provisional statistics.':'')).trim(),
+    lines:[...(event.basic_stats?['away','home'].filter(s=>event.basic_stats[s]).map(s=>`${event[s]} · `+Object.entries(event.basic_stats[s]).map(([k,v])=>`${k.replaceAll('_',' ')}: ${Number.isInteger(v)?v:'Pending'}`).join(' · ')):[]),
+      `Texas Tech: 11–1${event.status==='provisional'?' (provisional)':''}`]})
+  event.display=show()
   const feed={schema_version:1,revision:1,generated_at:'2026-11-26T20:01:00Z',events:[event],records:{'Texas Tech':{wins:11,losses:1,provisional_games:1}}}
   await page.route('**/fast-results.json',r=>r.fulfill({json:feed}))
   await page.goto('http://127.0.0.1:4198/',{waitUntil:'networkidle'})
@@ -26,7 +32,7 @@ try {
   assert.match(await panel.innerText(),/Statistics pending/)
   assert.match(await panel.innerText(),/400/)
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
-  event.status='corrected';event.verified_at='2026-11-26T21:00:00Z';event.model_ingestion_allowed=true;event.home_score=49;feed.revision=2
+  event.status='corrected';event.verified_at='2026-11-26T21:00:00Z';event.model_ingestion_allowed=true;event.home_score=49;feed.revision=2;event.display=show()
   await page.reload({waitUntil:'networkidle'});await panel.getByText('Corrected — CFBD Verified').waitFor()
   assert.match(await panel.innerText(),/Texas Tech 49/)
   await page.unroute('**/fast-results.json');await page.route('**/fast-results.json',r=>r.fulfill({status:404,body:''}))
