@@ -264,6 +264,8 @@ def test_timely_acquisition_manifest_is_narrow(monkeypatch):
 
 def test_multisource_manifest_rejects_drift_and_other_branches(monkeypatch):
     m = _manifest('fix/multisource-lifecycle')
+    # Released (PR #79); later reviewed changes to these files are pinned by their own manifests.
+    monkeypatch.setattr(guard, 'file_sha256', lambda p: m['modified_exact'][p]['sha256'])
     rows = [('A', p) for p in m['added_files']] + [('M', p) for p in m['modified_exact']]
     # Released fixture: later reviewed work (the AI research adapter) is pinned by its own manifest.
     original = guard.file_sha256
