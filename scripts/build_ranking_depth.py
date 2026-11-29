@@ -22,9 +22,13 @@ METHOD = ("Weekly AP and Coaches polls from 2016, each week confirmed by two pub
           "preseason-unranked season is expected to stay unranked, so staying scores 0 and finishing ranked earns 26 "
           "minus the final rank. Poll Standing averages weekly poll points (26 minus rank; 0 when unranked) across every "
           "week. Both are percentiles among FBS programs with full coverage and are kept separate. Dropout and entry "
-          "sizes treat unranked as No. 26. Consistency, dropouts and entries are shown, not graded, to avoid "
-          "double-counting.")
-COPY = {'tiles': ['Average rank when ranked', 'Best / worst ranking', 'Longest ranked streak', 'Elite expectations met',
+          "sizes treat unranked as No. 26. Administrative removals (at least five ranked teams leaving one poll without "
+          "having played, as in 2020 when postponed conferences were dropped) are reported separately and never "
+          "counted as dropouts or entries. Streaks count consecutive ranked poll releases, across seasons from the final "
+          "poll to the next preseason poll; a missing or disputed poll ends the confirmed streak, and any longer "
+          "possible streak is shown with its unconfirmed polls. Consistency, dropouts and entries are shown, not "
+          "graded, to avoid double-counting.")
+COPY = {'tiles': ['Average rank when ranked', 'Best / worst ranking', 'Longest run of ranked poll releases', 'Elite expectations met',
                   'Top 25 dropouts (average / worst)', 'Top 25 entries (average / best)'],
         'columns': ['Season', 'Preseason', 'End', 'Best', 'Worst', 'Weeks Ranked'],
         'table': ['Expectation', 'Poll Standing', 'Weeks Ranked'],
@@ -72,7 +76,8 @@ def show(entry, poll, period, provisional, latest):
     streak = s['streak']
     tiles = [s['avg_rank_ranked'] or 'Never ranked',
              f"{rk(s['best'][0])} ({s['best'][1]}) / {rk(s['worst'][0])} ({s['worst'][1]})" if s['best'] else 'Never ranked',
-             (plural(streak[0], 'week') + (f" ({streak[1]})" if streak[1] == streak[2] else f" ({streak[1]}–{streak[2]})")) if streak else 'None',
+             (f"{streak[0]} in a row " + (f"({streak[1]})" if streak[1] == streak[2] else f"({streak[1]}–{streak[2]})")
+              + (f"; possibly {s['streak_unconfirmed'][0]} with {plural(s['streak_unconfirmed'][3], 'unconfirmed poll')}" if s['streak_unconfirmed'] else '')) if streak else 'None',
              f"{s['elite_met']} of {s['elite_seasons']}" if s['elite_seasons'] else 'No preseason Top 10',
              f"{s['exits']} ({s['dropout_avg']} / {s['dropout_max'][0]} places)" if s['exits'] else 'None',
              f"{s['entries']} ({s['entry_avg']} / {s['entry_max'][0]} places)" if s['entries'] else 'None']
@@ -82,6 +87,9 @@ def show(entry, poll, period, provisional, latest):
               + (f"; average severity {s['dropout_avg']} places; worst {s['dropout_max'][0]} places ({s['dropout_max'][1]}, from {rk(s['dropout_max'][2])})." if s['exits'] else '.'),
               f"Top 25 entries: {s['entries']}" + (f"; average {s['entry_avg']} places; best entered at {rk(s['entry_max'][2])} ({s['entry_max'][1]})." if s['entries'] else '.')
               + (f" Seasons that began unranked and finished ranked: {s['breakthroughs']} (best: {rk(s['best_breakthrough'][1])} in {s['best_breakthrough'][0]})." if s['breakthroughs'] else ''),
+              *([f"Administrative poll removals (not performance dropouts): "
+                 + '; '.join(f"{y}, from {rk(r)}" for y, r in s['administrative_removals'])
+                 + f"; returned to the poll {plural(s['reinstatements'], 'time')}."] if s['administrative_removals'] else []),
               f"Largest single-week rise: {move(s['largest_weekly_rise'], 'rise')}; drop: {move(s['largest_weekly_drop'], 'drop')}. "
               f"While ranked: {s['places_gained']} places gained, {s['places_lost']} lost; average weekly move {s['volatility'] if s['volatility'] is not None else 'N/A'} places."]
     out = {'head': f"Ranking Depth · {poll}, {period[0]}–{period[1]}", 'say': say, 'tiles': tiles, 'detail': detail,

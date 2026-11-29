@@ -152,8 +152,10 @@ def test_dropout_entry_and_streak_measures():
     assert m['dropout_max'] == [19, 2016, 7] and m['dropouts_top10'] == 2 and m['dropouts_top5'] == 0
     assert m['entries'] == 1 and m['entry_avg'] == 8 and m['entry_max'] == [8, 2016, 18]
     assert m['largest_weekly_rise'] == [15, 2016, 18, 3] and m['largest_weekly_drop'] == [19, 2016, 7, None]
-    # Missing and disputed weeks neither break nor extend a ranked streak: 18, 3, 7 is three observed weeks.
-    assert m['streak'] == [3, 2016, 2016]
+    # A missing or disputed poll ends the confirmed run (18, 3 = 2 releases); the possible run (18, 3, ?, ?, 7 = 3
+    # ranked releases with 2 unconfirmed polls) is reported separately, never as confirmed.
+    assert m['streak'] == [2, 2016, 2016]
+    assert m['streak_unconfirmed'] == [3, 2016, 2016, 2]
     assert m['weeks'] == 7 and m['weeks_ranked'] == 5
 
 
@@ -177,3 +179,29 @@ def test_latest_official_poll_is_appended_once():
     newer['ap_top25'][0]['rank'], newer['ap_top25'][1]['rank'] = 1, 2
     assert weekly.append_latest(season, newer, 'ap_top25') is True
     assert season[-1]['status'] == 'official_latest' and weekly.append_latest(season, newer, 'ap_top25') is False
+
+
+def test_administrative_removals_are_not_performance_dropouts():
+    weeks = [{'ranks': {'A': 2}, 'excluded': []}, {'ranks': {}, 'excluded': [], 'ineligible': ['A']},
+             {'ranks': {}, 'excluded': [], 'ineligible': ['A']}, {'ranks': {'A': 6}, 'excluded': []},
+             {'ranks': {}, 'excluded': []}]
+    m, _ = rd.program_poll_metrics(_season(weeks), 'A', 'AP', [2016])
+    assert m['administrative_removals'] == [[2016, 2]] and m['reinstatements'] == 1
+    assert m['exits'] == 1 and m['dropout_max'] == [20, 2016, 6]          # only the later, real dropout
+    assert m['entries'] == 0 and m['weeks'] == 3                           # ineligible weeks are not unranked
+    assert m['streak'] == [1, 2016, 2016]                                  # removal breaks the run
+
+
+def test_2020_postponement_removals_are_detected_from_the_archive_only():
+    removed = {(y, poll, w['label']): w['administrative_removal'] for y, s in ARCHIVE['seasons'].items()
+               for poll, weeks in s.items() for w in weeks if w.get('administrative_removal')}
+    assert set(removed) == {('2020', 'AP', 'September 13'), ('2020', 'Coaches', 'September 13')}
+    assert 'Ohio State' in removed[('2020', 'AP', 'September 13')] and len(removed[('2020', 'AP', 'September 13')]) == 9
+    osu = FULL['views']['completed']['programs']['Ohio State']['AP']
+    assert osu['administrative_removals'] == [[2020, 2]] and osu['exits'] == 0
+
+
+def test_streak_uncertainty_is_preserved_across_a_missing_poll():
+    bama = FULL['views']['current']['programs']['Alabama']['Coaches']
+    assert bama['streak_unconfirmed'][3] == 1 and bama['streak_unconfirmed'][0] > bama['streak'][0]
+    assert 'unconfirmed poll' in PUBLISHED['views']['current']['programs']['Alabama']['show']['Coaches']['tiles'][2]

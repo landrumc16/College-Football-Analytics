@@ -40,14 +40,25 @@ def tier(rank):
     return 4 if rank is None else 1 if rank <= 5 else 2 if rank <= 10 else 3
 
 
+UNKNOWN, INELIGIBLE = 'unknown', 'ineligible'
+
+
 def season_series(weeks, team):
-    """Observed weekly ranks for a team: list of rank-or-None, skipping missing weeks and disputed team-weeks."""
+    """Weekly status per poll release: a rank, None (unranked), UNKNOWN (missing poll or disputed team-week) or
+    INELIGIBLE (administratively removed from the poll, e.g. 2020 postponements). Only ranks and None are observed."""
     series = []
     for week in weeks:
         if week['ranks'] is None or team in week['excluded']:
-            continue
-        series.append(week['ranks'].get(team))
+            series.append(UNKNOWN)
+        elif team in week.get('ineligible', ()):
+            series.append(INELIGIBLE)
+        else:
+            series.append(week['ranks'].get(team))
     return series
+
+
+def observed(series):
+    return [r for r in series if r not in (UNKNOWN, INELIGIBLE)]
 
 
 def endpoints(weeks, team):
@@ -63,23 +74,34 @@ def program_poll_metrics(archive, team, poll, seasons):
          'best': None, 'worst': None, 'largest_fall': None, 'largest_rise': None, 'movement': 0,
          'elite_seasons': 0, 'elite_met': 0, 'dropouts_top5': 0, 'dropouts_top10': 0, 'dropout_max': None,
          'entry_max': None, 'largest_weekly_rise': None, 'largest_weekly_drop': None, 'places_gained': 0,
-         'places_lost': 0, 'streak': None, 'breakthroughs': 0, 'best_breakthrough': None}
+         'places_lost': 0, 'streak': None, 'streak_unconfirmed': None, 'breakthroughs': 0, 'best_breakthrough': None,
+         'administrative_removals': [], 'reinstatements': 0}
     ranks, moves, rows, drops, entries = [], [], [], [], []
-    run = None                                           # current consecutive ranked run [length, first, last season]
+    confirmed = provisional = None                       # [length, first season, last season(, unconfirmed polls)]
     for season in seasons:
         weeks = archive['seasons'][str(season)][poll]
         series = season_series(weeks, team)
         pre, end = endpoints(weeks, team)
         if pre == 'unknown' or end == 'unknown':
             continue
+        seen = observed(series)
         m['seasons'] += 1
-        m['weeks'] += len(series)
-        ranked = [r for r in series if r is not None]
+        m['weeks'] += len(seen)
+        ranked = [r for r in seen if r is not None]
         m['weeks_ranked'] += len(ranked)
         m['top5'] += sum(r <= 5 for r in ranked)
         m['top10'] += sum(r <= 10 for r in ranked)
         ranks += ranked
-        for a, b in zip(series, series[1:]):                # consecutive observed weeks within the season
+        known = [r for r in series if r != UNKNOWN]      # transitions skip unknown releases, never treat them as unranked
+        for a, b in zip(known, known[1:]):
+            if b == INELIGIBLE and a not in (None, INELIGIBLE):
+                m['administrative_removals'].append([season, a])     # not a performance dropout
+                continue
+            if a == INELIGIBLE:
+                m['reinstatements'] += b not in (None, INELIGIBLE)    # back in the poll: not an entry
+                continue
+            if b == INELIGIBLE:
+                continue
             if a is not None and b is None:                 # weekly Top 25 dropout; severity with unranked = 26
                 severity = UNRANKED - a
                 drops.append(severity)
@@ -104,13 +126,22 @@ def program_poll_metrics(archive, team, poll, seasons):
                     m['largest_weekly_rise'] = [change, season, a, b]
                 if change < 0 and (m['largest_weekly_drop'] is None or -change > m['largest_weekly_drop'][0]):
                     m['largest_weekly_drop'] = [-change, season, a, b]
-        for r in series:                                    # longest run of consecutive observed ranked weeks
-            if r is None:
-                run = None
+        for r in series:   # consecutive ranked poll releases, in release order across seasons (final -> next preseason)
+            if r in (None, INELIGIBLE):
+                confirmed = provisional = None
                 continue
-            run = [run[0] + 1, run[1], season] if run else [1, season, season]
-            if m['streak'] is None or run[0] > m['streak'][0]:
-                m['streak'] = list(run)
+            if r == UNKNOWN:                                # cannot confirm: the confirmed run ends, the provisional run waits
+                confirmed = None
+                if provisional:
+                    provisional[3] += 1
+                continue
+            confirmed = [confirmed[0] + 1, confirmed[1], season] if confirmed else [1, season, season]
+            provisional = [provisional[0] + 1, provisional[1], season, provisional[3]] if provisional else [1, season, season, 0]
+            if m['streak'] is None or confirmed[0] > m['streak'][0]:
+                m['streak'] = list(confirmed)
+            if provisional[3] and provisional[0] > m['streak'][0] and (
+                    m['streak_unconfirmed'] is None or provisional[0] > m['streak_unconfirmed'][0]):
+                m['streak_unconfirmed'] = list(provisional)
         if ranked:
             if m['best'] is None or min(ranked) < m['best'][0]:
                 m['best'] = [min(ranked), season]
@@ -130,7 +161,7 @@ def program_poll_metrics(archive, team, poll, seasons):
             if m['best_breakthrough'] is None or end < m['best_breakthrough'][1]:
                 m['best_breakthrough'] = [season, end]
         rows.append([season, pre, end, min(ranked) if ranked else None, max(ranked) if ranked else None,
-                     len(ranked), len(series)])
+                     len(ranked), len(seen)])
     m['avg_rank_ranked'] = round(fsum(ranks) / len(ranks), 2) if ranks else None
     m['pct_weeks_ranked'] = round(m['weeks_ranked'] / m['weeks'], 4) if m['weeks'] else None
     m['volatility'] = round(fsum(moves) / len(moves), 2) if moves else None
@@ -198,7 +229,7 @@ def build(archive, teams, *, completed_through, current_season, letter_grade, gr
                         pre, end = endpoints(weeks, team)
                         diffs.append(expectation_residual(curve, pre, end))
                         ranked_starts += pre is not None
-                        points += [UNRANKED - r if r is not None else 0 for r in season_series(weeks, team)]
+                        points += [UNRANKED - r if r is not None else 0 for r in observed(season_series(weeks, team))]
                 expectation[team] = fsum(diffs) / len(diffs)
                 samples[team] = ranked_starts
                 standing[team] = fsum(points) / len(points)

@@ -129,12 +129,83 @@ def build(sdv_dir, cpa):
             latest = read(ROOT / 'data/poll-2026-snapshot.json')
             for label, key in (('AP', 'ap_top25'), ('Coaches', 'coaches_top25')):
                 append_latest(season[label], latest, key, resolve)
+        played = games_by_team(year)
+        for label in ('AP', 'Coaches'):
+            mark_administrative(season[label], year, played)
+            summary['administrative_removals'] += sum(len(w.get('administrative_removal', [])) for w in season[label])
         seasons[str(year)] = season
     return {'schema_version': 1, 'first_season': FIRST, 'current_season': CURRENT,
             'policy': 'Weekly placements verified by two publishers; disputed team-weeks excluded (unknown, never unranked); '
                       'missing weeks skipped; preseason and final from the reviewed two-source archives.',
             'sources': sources + [{'url': 'https://www.collegepollarchive.com/football/ap/seasons.cfm', 'extract': str(CPA_PATH.relative_to(ROOT))}],
             'summary': dict(summary), 'seasons': seasons}
+
+
+MASS_REMOVAL = 5        # ranked teams leaving one poll release without having played: an eligibility change, not poll judgement
+
+
+def poll_date(label, year):
+    """Release date from the archive label; preseason and final bound the season."""
+    from datetime import date, datetime
+    if label == 'Preseason':
+        return date(year, 8, 1)
+    if label == 'Final':
+        return date(year + 1, 2, 1)
+    try:
+        return datetime.strptime(f'{label} {year}', '%B %d %Y').date()
+    except ValueError:
+        return None
+
+
+def games_by_team(year):
+    """Kickoff dates per canonical team for a season (retained ESPN archive; 2026 from the CFBD season file)."""
+    import gzip
+    from datetime import datetime
+    if year < CURRENT:
+        games = json.loads(gzip.decompress((ROOT / 'research/archive/verified/espn-games.json.gz').read_bytes()))[str(year)]
+        rows = [(g['home'], g['away'], g['kickoff']) for g in games]
+    else:
+        rows = [(g['home'], g['away'], g['start_date']) for g in read(ROOT / 'data/cfbd-2026-games.json')['games'] if g.get('start_date')]
+    out = defaultdict(list)
+    for home, away, kickoff in rows:
+        day = (datetime.fromisoformat(kickoff.replace('Z', '+00:00'))).date()
+        for team in (home, away):
+            out[normalized(canonical(team))].append(day)
+    return out
+
+
+def mark_administrative(weeks, year, played):
+    """Flag administrative poll removals (e.g. 2020, when postponed conferences' teams were removed).
+
+    A removal is administrative when at least MASS_REMOVAL ranked teams leave the poll in one release without having
+    played since the previous release. Those teams are poll-ineligible (not unranked) until they play again; a
+    return to the poll before that is a reinstatement, not an entry.
+    """
+    prev = None
+    spell = {}                                          # team -> date of removal
+    for week in weeks:
+        if week['ranks'] is None:
+            continue
+        day = poll_date(week['label'], year)
+        week['ineligible'], week['administrative_removal'], week['reinstated'] = [], [], []
+        if prev is not None and day is not None and prev[1] is not None:
+            start, ranks = prev[1], prev[0]['ranks']
+            no_game = lambda t: not any(start < d <= day for d in played.get(normalized(t), []))
+            gone = [t for t in ranks if t not in week['ranks'] and t not in week['excluded'] and no_game(t)]
+            if len(gone) >= MASS_REMOVAL:
+                for t in gone:
+                    spell[t] = start
+                week['administrative_removal'] = sorted(gone)
+        for team, since in list(spell.items()):
+            if day is not None and any(since < d <= day for d in played.get(normalized(team), [])):
+                del spell[team]                         # played again: eligible from here on
+            elif team in week['ranks']:
+                week['reinstated'].append(team)
+                del spell[team]
+            else:
+                week['ineligible'].append(team)
+        week['ineligible'].sort()
+        prev = (week, day)
 
 
 def append_latest(weeks, snapshot, key, resolve=lambda n: canonical(n)):
