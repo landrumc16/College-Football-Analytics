@@ -1,0 +1,985 @@
+{
+  "schema_version": 1,
+  "kind": "retained_report_observation",
+  "report_generated_at": "2026-11-29T04:34:21.252034+00:00",
+  "retained_at": "2026-11-29T04:34:24.908686+00:00",
+  "source_commit": "927fde1480a8864845f74c473a19eb6bb0cee951",
+  "source_sha256": "4efa622b05c7827c17b7bcec663bacaf1caa3f069ab86ab9c954da141ea8ba6d",
+  "source_receipt": "2026-11-29T04:34:19.655666+00:00",
+  "model_metadata": {
+    "model_id": "workbook_2026_baseline",
+    "model_status": "incumbent_not_v3_promoted",
+    "prediction_scale": 18.0,
+    "home_field_advantage": 3.0,
+    "historical_study": "retrospective_research_only"
+  },
+  "season": 2026,
+  "teams": [
+    {
+      "team": "Georgia",
+      "rank": 1,
+      "rating": 31.540829278018958,
+      "wins": 11,
+      "losses": 1
+    },
+    {
+      "team": "Notre Dame",
+      "rank": 2,
+      "rating": 28.874128152608108,
+      "wins": 11,
+      "losses": 1
+    },
+    {
+      "team": "Utah",
+      "rank": 3,
+      "rating": 20.945660550581888,
+      "wins": 12,
+      "losses": 0
+    },
+    {
+      "team": "Miami (FL)",
+      "rank": 4,
+      "rating": 23.295311855486396,
+      "wins": 11,
+      "losses": 1
+    },
+    {
+      "team": "Texas",
+      "rank": 5,
+      "rating": 26.28102204060117,
+      "wins": 10,
+      "losses": 2
+    },
+    {
+      "team": "Wake Forest",
+      "rank": 6,
+      "rating": 19.312373699958517,
+      "wins": 11,
+      "losses": 1
+    },
+    {
+      "team": "Texas Tech",
+      "rank": 7,
+      "rating": 18.618249780152507,
+      "wins": 11,
+      "losses": 1
+    },
+    {
+      "team": "Tennessee",
+      "rank": 8,
+      "rating": 22.076618727374708,
+      "wins": 10,
+      "losses": 2
+    },
+    {
+      "team": "Indiana",
+      "rank": 9,
+      "rating": 20.21387542443146,
+      "wins": 10,
+      "losses": 2
+    },
+    {
+      "team": "Alabama",
+      "rank": 10,
+      "rating": 24.681713630223044,
+      "wins": 9,
+      "losses": 3
+    },
+    {
+      "team": "BYU",
+      "rank": 11,
+      "rating": 17.624654491070775,
+      "wins": 10,
+      "losses": 2
+    },
+    {
+      "team": "Iowa",
+      "rank": 12,
+      "rating": 17.55429354700308,
+      "wins": 10,
+      "losses": 2
+    },
+    {
+      "team": "Ohio State",
+      "rank": 13,
+      "rating": 25.018033317809746,
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "Liberty",
+      "rank": 14,
+      "rating": 5.19691817805836,
+      "wins": 11,
+      "losses": 1
+    },
+    {
+      "team": "USC",
+      "rank": 15,
+      "rating": 17.669228917995422,
+      "wins": 9,
+      "losses": 3
+    },
+    {
+      "team": "Boise State",
+      "rank": 16,
+      "rating": 8.370495168508274,
+      "wins": 10,
+      "losses": 2
+    },
+    {
+      "team": "UCLA",
+      "rank": 17,
+      "rating": 11.69548468170241,
+      "wins": 10,
+      "losses": 2
+    },
+    {
+      "team": "Oregon",
+      "rank": 18,
+      "rating": 20.268789259299382,
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "Ole Miss",
+      "rank": 19,
+      "rating": 19.087464973894573,
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "Arizona",
+      "rank": 20,
+      "rating": 14.719126879330574,
+      "wins": 8,
+      "losses": 3
+    },
+    {
+      "team": "Oklahoma",
+      "rank": 21,
+      "rating": 16.900803018315784,
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "LSU",
+      "rank": 22,
+      "rating": 21.072277722246444,
+      "wins": 7,
+      "losses": 5
+    },
+    {
+      "team": "New Mexico",
+      "rank": 23,
+      "rating": 7.127446666185847,
+      "wins": 10,
+      "losses": 2
+    },
+    {
+      "team": "Florida",
+      "rank": 24,
+      "rating": 15.766957169661604,
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "Houston",
+      "rank": 25,
+      "rating": 12.525091655389389,
+      "wins": 8,
+      "losses": 3
+    },
+    {
+      "team": "Louisville",
+      "rank": 26,
+      "rating": 15.137302283700274,
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "Auburn",
+      "rank": 27,
+      "rating": 13.63142220098375,
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "Wisconsin",
+      "rank": 28,
+      "rating": 12.124750318518387,
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "UTSA",
+      "rank": 29,
+      "rating": 2.5542031424019314,
+      "wins": 10,
+      "losses": 2
+    },
+    {
+      "team": "James Madison",
+      "rank": 30,
+      "rating": 6.690126442057208,
+      "wins": 9,
+      "losses": 3
+    },
+    {
+      "team": "Washington",
+      "rank": 31,
+      "rating": 11.159507978723196,
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "Missouri",
+      "rank": 32,
+      "rating": 15.345249080528948,
+      "wins": 7,
+      "losses": 5
+    },
+    {
+      "team": "Toledo",
+      "rank": 33,
+      "rating": -2.044061284815885,
+      "wins": 10,
+      "losses": 2
+    },
+    {
+      "team": "Kentucky",
+      "rank": 34,
+      "rating": 10.041310159767713,
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "North Dakota State",
+      "rank": 35,
+      "rating": 0.2768956778697934,
+      "wins": 10,
+      "losses": 2
+    },
+    {
+      "team": "Oklahoma State",
+      "rank": 36,
+      "rating": 9.039734834359908,
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "Nebraska",
+      "rank": 37,
+      "rating": 13.110071191960312,
+      "wins": 7,
+      "losses": 5
+    },
+    {
+      "team": "Louisiana Tech",
+      "rank": 38,
+      "rating": 3.60851213465475,
+      "wins": 9,
+      "losses": 3
+    },
+    {
+      "team": "Clemson",
+      "rank": 39,
+      "rating": 7.489884032542407,
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "Northwestern",
+      "rank": 40,
+      "rating": 11.944317450367741,
+      "wins": 7,
+      "losses": 5
+    },
+    {
+      "team": "Duke",
+      "rank": 41,
+      "rating": 10.782245950065427,
+      "wins": 7,
+      "losses": 5
+    },
+    {
+      "team": "Penn State",
+      "rank": 42,
+      "rating": 10.673166607234103,
+      "wins": 7,
+      "losses": 5
+    },
+    {
+      "team": "Baylor",
+      "rank": 43,
+      "rating": 13.083265478346169,
+      "wins": 6,
+      "losses": 5
+    },
+    {
+      "team": "Texas State",
+      "rank": 44,
+      "rating": 5.8578884716866,
+      "wins": 7,
+      "losses": 4
+    },
+    {
+      "team": "Louisiana",
+      "rank": 45,
+      "rating": -0.14347800004796707,
+      "wins": 9,
+      "losses": 3
+    },
+    {
+      "team": "North Texas",
+      "rank": 46,
+      "rating": 4.256072431280272,
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "SMU",
+      "rank": 47,
+      "rating": 8.570470517134659,
+      "wins": 7,
+      "losses": 5
+    },
+    {
+      "team": "Georgia Southern",
+      "rank": 48,
+      "rating": 3.7372621299136406,
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "Jacksonville State",
+      "rank": 49,
+      "rating": -1.899702209280243,
+      "wins": 9,
+      "losses": 3
+    },
+    {
+      "team": "South Carolina",
+      "rank": 50,
+      "rating": 12.315658490791938,
+      "wins": 6,
+      "losses": 6
+    },
+    {
+      "team": "Virginia",
+      "rank": 51,
+      "rating": 7.614803434795575,
+      "wins": 7,
+      "losses": 5
+    },
+    {
+      "team": "Memphis",
+      "rank": 52,
+      "rating": 2.3258071933599407,
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "Air Force",
+      "rank": 53,
+      "rating": -2.907674804094555,
+      "wins": 9,
+      "losses": 3
+    },
+    {
+      "team": "Florida Atlantic",
+      "rank": 54,
+      "rating": -0.06915026758169418,
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "North Carolina",
+      "rank": 55,
+      "rating": 8.3059575250211,
+      "wins": 6,
+      "losses": 6
+    },
+    {
+      "team": "Illinois",
+      "rank": 56,
+      "rating": 7.369328916627099,
+      "wins": 6,
+      "losses": 6
+    },
+    {
+      "team": "Michigan",
+      "rank": 57,
+      "rating": 7.259839528297927,
+      "wins": 6,
+      "losses": 6
+    },
+    {
+      "team": "Arizona State",
+      "rank": 58,
+      "rating": 6.354017761755834,
+      "wins": 6,
+      "losses": 5
+    },
+    {
+      "team": "Tulsa",
+      "rank": 59,
+      "rating": 1.9680468929532697,
+      "wins": 7,
+      "losses": 5
+    },
+    {
+      "team": "Western Michigan",
+      "rank": 60,
+      "rating": -2.7213296861659693,
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "UConn",
+      "rank": 61,
+      "rating": 1.3434112972739487,
+      "wins": 7,
+      "losses": 5
+    },
+    {
+      "team": "Iowa State",
+      "rank": 62,
+      "rating": 5.7293722842586705,
+      "wins": 6,
+      "losses": 6
+    },
+    {
+      "team": "Texas A&M",
+      "rank": 63,
+      "rating": 14.74884020239785,
+      "wins": 4,
+      "losses": 8
+    },
+    {
+      "team": "UNLV",
+      "rank": 64,
+      "rating": -2.4842427824769944,
+      "wins": 7,
+      "losses": 4
+    },
+    {
+      "team": "UCF",
+      "rank": 65,
+      "rating": 5.422436230931167,
+      "wins": 6,
+      "losses": 6
+    },
+    {
+      "team": "Pittsburgh",
+      "rank": 66,
+      "rating": 5.134803986633007,
+      "wins": 6,
+      "losses": 6
+    },
+    {
+      "team": "South Florida",
+      "rank": 67,
+      "rating": 0.24336822831011126,
+      "wins": 7,
+      "losses": 5
+    },
+    {
+      "team": "Fresno State",
+      "rank": 68,
+      "rating": 1.8719288756986014,
+      "wins": 6,
+      "losses": 5
+    },
+    {
+      "team": "Oregon State",
+      "rank": 69,
+      "rating": 2.3875949159842946,
+      "wins": 6,
+      "losses": 5
+    },
+    {
+      "team": "TCU",
+      "rank": 70,
+      "rating": 8.62266172405156,
+      "wins": 5,
+      "losses": 7
+    },
+    {
+      "team": "Buffalo",
+      "rank": 71,
+      "rating": -10.950970571494148,
+      "wins": 9,
+      "losses": 3
+    },
+    {
+      "team": "Minnesota",
+      "rank": 72,
+      "rating": 3.652863546629329,
+      "wins": 6,
+      "losses": 6
+    },
+    {
+      "team": "Cincinnati",
+      "rank": 73,
+      "rating": 3.4930519984232564,
+      "wins": 6,
+      "losses": 6
+    },
+    {
+      "team": "Miami (OH)",
+      "rank": 74,
+      "rating": -6.871282044649261,
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "Florida State",
+      "rank": 75,
+      "rating": 6.338965376839637,
+      "wins": 5,
+      "losses": 7
+    },
+    {
+      "team": "Mississippi State",
+      "rank": 76,
+      "rating": 6.3110521422086965,
+      "wins": 5,
+      "losses": 7
+    },
+    {
+      "team": "Virginia Tech",
+      "rank": 77,
+      "rating": 1.677492737276383,
+      "wins": 6,
+      "losses": 6
+    },
+    {
+      "team": "Stanford",
+      "rank": 78,
+      "rating": -2.979502112215434,
+      "wins": 7,
+      "losses": 5
+    },
+    {
+      "team": "Ohio",
+      "rank": 79,
+      "rating": -7.610791821084823,
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "Army",
+      "rank": 80,
+      "rating": -1.878331917360092,
+      "wins": 6,
+      "losses": 5
+    },
+    {
+      "team": "East Carolina",
+      "rank": 81,
+      "rating": -4.139555846318504,
+      "wins": 7,
+      "losses": 5
+    },
+    {
+      "team": "Kansas",
+      "rank": 82,
+      "rating": 8.80660723302522,
+      "wins": 4,
+      "losses": 8
+    },
+    {
+      "team": "South Alabama",
+      "rank": 83,
+      "rating": -5.160563843814056,
+      "wins": 7,
+      "losses": 5
+    },
+    {
+      "team": "West Virginia",
+      "rank": 84,
+      "rating": 3.5262402102809998,
+      "wins": 5,
+      "losses": 7
+    },
+    {
+      "team": "San Diego State",
+      "rank": 85,
+      "rating": -2.5010375414313986,
+      "wins": 6,
+      "losses": 6
+    },
+    {
+      "team": "NC State",
+      "rank": 86,
+      "rating": 2.6295543387308022,
+      "wins": 5,
+      "losses": 7
+    },
+    {
+      "team": "Colorado",
+      "rank": 87,
+      "rating": 2.4002740781255265,
+      "wins": 5,
+      "losses": 7
+    },
+    {
+      "team": "Appalachian State",
+      "rank": 88,
+      "rating": -6.91483367754986,
+      "wins": 7,
+      "losses": 5
+    },
+    {
+      "team": "Syracuse",
+      "rank": 89,
+      "rating": 1.7718836282367727,
+      "wins": 5,
+      "losses": 7
+    },
+    {
+      "team": "Vanderbilt",
+      "rank": 90,
+      "rating": 5.417704848415451,
+      "wins": 4,
+      "losses": 8
+    },
+    {
+      "team": "Wyoming",
+      "rank": 91,
+      "rating": -8.490637642256646,
+      "wins": 7,
+      "losses": 5
+    },
+    {
+      "team": "Arkansas",
+      "rank": 92,
+      "rating": 4.948137862594414,
+      "wins": 4,
+      "losses": 8
+    },
+    {
+      "team": "Middle Tennessee",
+      "rank": 93,
+      "rating": -9.615086768717198,
+      "wins": 7,
+      "losses": 5
+    },
+    {
+      "team": "Tulane",
+      "rank": 94,
+      "rating": -5.306194963071865,
+      "wins": 6,
+      "losses": 6
+    },
+    {
+      "team": "Marshall",
+      "rank": 95,
+      "rating": -9.88498618682816,
+      "wins": 7,
+      "losses": 5
+    },
+    {
+      "team": "Kansas State",
+      "rank": 96,
+      "rating": 3.4413314813342417,
+      "wins": 4,
+      "losses": 8
+    },
+    {
+      "team": "Kennesaw State",
+      "rank": 97,
+      "rating": -5.624500520040095,
+      "wins": 6,
+      "losses": 6
+    },
+    {
+      "team": "UAB",
+      "rank": 98,
+      "rating": -5.636384257146638,
+      "wins": 6,
+      "losses": 6
+    },
+    {
+      "team": "Delaware",
+      "rank": 99,
+      "rating": -5.909076126577752,
+      "wins": 6,
+      "losses": 6
+    },
+    {
+      "team": "Maryland",
+      "rank": 100,
+      "rating": 2.2728437142103086,
+      "wins": 4,
+      "losses": 8
+    },
+    {
+      "team": "Boston College",
+      "rank": 101,
+      "rating": -3.0570450968353358,
+      "wins": 5,
+      "losses": 7
+    },
+    {
+      "team": "Michigan State",
+      "rank": 102,
+      "rating": 0.8291234511195315,
+      "wins": 4,
+      "losses": 8
+    },
+    {
+      "team": "Navy",
+      "rank": 103,
+      "rating": -5.980171965541828,
+      "wins": 5,
+      "losses": 6
+    },
+    {
+      "team": "Georgia State",
+      "rank": 104,
+      "rating": -4.816820304223099,
+      "wins": 5,
+      "losses": 7
+    },
+    {
+      "team": "Central Michigan",
+      "rank": 105,
+      "rating": -10.522163321815283,
+      "wins": 6,
+      "losses": 6
+    },
+    {
+      "team": "Nevada",
+      "rank": 106,
+      "rating": -7.989672536438628,
+      "wins": 5,
+      "losses": 6
+    },
+    {
+      "team": "Utah State",
+      "rank": 107,
+      "rating": -3.8581597038911903,
+      "wins": 4,
+      "losses": 7
+    },
+    {
+      "team": "Purdue",
+      "rank": 108,
+      "rating": 1.006994572726773,
+      "wins": 3,
+      "losses": 9
+    },
+    {
+      "team": "Florida International",
+      "rank": 109,
+      "rating": -8.053631567882997,
+      "wins": 5,
+      "losses": 7
+    },
+    {
+      "team": "Arkansas State",
+      "rank": 110,
+      "rating": -8.170732548706019,
+      "wins": 5,
+      "losses": 7
+    },
+    {
+      "team": "California",
+      "rank": 111,
+      "rating": -4.31184031996159,
+      "wins": 4,
+      "losses": 8
+    },
+    {
+      "team": "San Jos\u00e9 State",
+      "rank": 112,
+      "rating": -9.949932653124801,
+      "wins": 5,
+      "losses": 8
+    },
+    {
+      "team": "Georgia Tech",
+      "rank": 113,
+      "rating": -1.2477583462300497,
+      "wins": 3,
+      "losses": 9
+    },
+    {
+      "team": "Rutgers",
+      "rank": 114,
+      "rating": -1.6264115387132967,
+      "wins": 3,
+      "losses": 9
+    },
+    {
+      "team": "Washington State",
+      "rank": 115,
+      "rating": -2.576130788948821,
+      "wins": 3,
+      "losses": 9
+    },
+    {
+      "team": "Massachusetts",
+      "rank": 116,
+      "rating": -16.64355855762877,
+      "wins": 6,
+      "losses": 6
+    },
+    {
+      "team": "Hawai'i",
+      "rank": 117,
+      "rating": -7.478776209900172,
+      "wins": 3,
+      "losses": 8
+    },
+    {
+      "team": "Western Kentucky",
+      "rank": 118,
+      "rating": -8.672385261973634,
+      "wins": 4,
+      "losses": 8
+    },
+    {
+      "team": "Eastern Michigan",
+      "rank": 119,
+      "rating": -14.4089496600985,
+      "wins": 5,
+      "losses": 7
+    },
+    {
+      "team": "Southern Miss",
+      "rank": 120,
+      "rating": -9.902681320284834,
+      "wins": 4,
+      "losses": 8
+    },
+    {
+      "team": "Coastal Carolina",
+      "rank": 121,
+      "rating": -10.449047245912155,
+      "wins": 4,
+      "losses": 8
+    },
+    {
+      "team": "Troy",
+      "rank": 122,
+      "rating": -10.707787031611886,
+      "wins": 4,
+      "losses": 8
+    },
+    {
+      "team": "Missouri State",
+      "rank": 123,
+      "rating": -11.36338014440338,
+      "wins": 4,
+      "losses": 8
+    },
+    {
+      "team": "Temple",
+      "rank": 124,
+      "rating": -7.927444114475898,
+      "wins": 3,
+      "losses": 9
+    },
+    {
+      "team": "Old Dominion",
+      "rank": 125,
+      "rating": -10.712198233660576,
+      "wins": 3,
+      "losses": 9
+    },
+    {
+      "team": "Colorado State",
+      "rank": 126,
+      "rating": -11.987673225632909,
+      "wins": 3,
+      "losses": 9
+    },
+    {
+      "team": "New Mexico State",
+      "rank": 127,
+      "rating": -13.022744556408762,
+      "wins": 3,
+      "losses": 9
+    },
+    {
+      "team": "Rice",
+      "rank": 128,
+      "rating": -10.520516934213905,
+      "wins": 2,
+      "losses": 10
+    },
+    {
+      "team": "Bowling Green",
+      "rank": 129,
+      "rating": -17.475139576648765,
+      "wins": 3,
+      "losses": 9
+    },
+    {
+      "team": "Ball State",
+      "rank": 130,
+      "rating": -18.186943339224726,
+      "wins": 3,
+      "losses": 9
+    },
+    {
+      "team": "Kent State",
+      "rank": 131,
+      "rating": -18.661851378609814,
+      "wins": 3,
+      "losses": 9
+    },
+    {
+      "team": "ULM",
+      "rank": 132,
+      "rating": -17.713932703298358,
+      "wins": 2,
+      "losses": 10
+    },
+    {
+      "team": "Akron",
+      "rank": 133,
+      "rating": -17.81068547362677,
+      "wins": 2,
+      "losses": 10
+    },
+    {
+      "team": "Sam Houston State",
+      "rank": 134,
+      "rating": -15.797197555931248,
+      "wins": 1,
+      "losses": 11
+    },
+    {
+      "team": "Sacramento State",
+      "rank": 135,
+      "rating": -21.253910461395204,
+      "wins": 2,
+      "losses": 9
+    },
+    {
+      "team": "Charlotte",
+      "rank": 136,
+      "rating": -16.697774159958353,
+      "wins": 1,
+      "losses": 11
+    },
+    {
+      "team": "Northern Illinois",
+      "rank": 137,
+      "rating": -18.657045232110416,
+      "wins": 1,
+      "losses": 11
+    },
+    {
+      "team": "UTEP",
+      "rank": 138,
+      "rating": -20.17782962058365,
+      "wins": 1,
+      "losses": 11
+    }
+  ]
+}

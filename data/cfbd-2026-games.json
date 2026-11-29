@@ -1,11 +1,11 @@
 {
   "season": 2026,
-  "retrieved_at": "2026-11-29T00:15:20.244778+00:00",
+  "retrieved_at": "2026-11-29T04:34:19.655666+00:00",
   "source": "collegefootballdata.com/games",
   "summary": {
     "scheduled": 3769,
-    "completed": 3727,
-    "pending": 42
+    "completed": 3739,
+    "pending": 30
   },
   "games": [
     {
@@ -43898,9 +43898,9 @@
       "week": 13,
       "home": "Alabama",
       "away": "Auburn",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 23,
+      "away_score": 30,
       "neutral_site": false,
       "start_date": "2026-11-29T00:30:00.000Z"
     },
@@ -43970,9 +43970,9 @@
       "week": 13,
       "home": "Missouri",
       "away": "Oklahoma",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 31,
+      "away_score": 34,
       "neutral_site": false,
       "start_date": "2026-11-28T21:15:00.000Z"
     },
@@ -43994,9 +43994,9 @@
       "week": 13,
       "home": "Vanderbilt",
       "away": "Tennessee",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 12,
+      "away_score": 26,
       "neutral_site": false,
       "start_date": "2026-11-29T00:00:00.000Z"
     },
@@ -44054,9 +44054,9 @@
       "week": 13,
       "home": "Oklahoma State",
       "away": "Kansas",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 49,
+      "away_score": 47,
       "neutral_site": false,
       "start_date": "2026-11-28T23:15:00.000Z"
     },
@@ -44150,9 +44150,9 @@
       "week": 13,
       "home": "California",
       "away": "Pittsburgh",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 41,
+      "away_score": 17,
       "neutral_site": false,
       "start_date": "2026-11-29T00:30:00.000Z"
     },
@@ -44210,9 +44210,9 @@
       "week": 13,
       "home": "Indiana",
       "away": "Purdue",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 41,
+      "away_score": 14,
       "neutral_site": false,
       "start_date": "2026-11-29T00:00:00.000Z"
     },
@@ -44246,9 +44246,9 @@
       "week": 13,
       "home": "Oregon",
       "away": "Washington",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 27,
+      "away_score": 33,
       "neutral_site": false,
       "start_date": "2026-11-29T00:30:00.000Z"
     },
@@ -44258,9 +44258,9 @@
       "week": 13,
       "home": "Rutgers",
       "away": "Michigan State",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 21,
+      "away_score": 25,
       "neutral_site": false,
       "start_date": "2026-11-28T21:15:00.000Z"
     },
@@ -44294,9 +44294,9 @@
       "week": 13,
       "home": "Colorado State",
       "away": "Boise State",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 28,
+      "away_score": 49,
       "neutral_site": false,
       "start_date": "2026-11-28T23:00:00.000Z"
     },
@@ -44330,9 +44330,9 @@
       "week": 13,
       "home": "Washington State",
       "away": "San Diego State",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 20,
+      "away_score": 14,
       "neutral_site": false,
       "start_date": "2026-11-28T23:30:00.000Z"
     },
@@ -44426,9 +44426,9 @@
       "week": 13,
       "home": "North Texas",
       "away": "UAB",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 23,
+      "away_score": 8,
       "neutral_site": false,
       "start_date": "2026-11-28T21:00:00.000Z"
     },
@@ -44786,9 +44786,9 @@
       "week": 13,
       "home": "Austin Peay",
       "away": "Illinois State",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 37,
+      "away_score": 30,
       "neutral_site": false,
       "start_date": "2026-11-28T21:00:00.000Z"
     },
@@ -45237,5 +45237,5 @@
       "start_date": "2026-12-12T20:00:00.000Z"
     }
   ],
-  "data_changed_at": "2026-11-29T00:15:20.244778+00:00"
+  "data_changed_at": "2026-11-29T04:34:19.655666+00:00"
 }
