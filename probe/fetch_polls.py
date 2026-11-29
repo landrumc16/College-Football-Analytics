@@ -1,78 +1,37 @@
-"""One-off, read-only acceptance probe for issue #74 (official sources only; robots.txt honoured; 1 s pause).
-
-A. Re-audit calendar coverage with the updated aliases.
-B. Record every verified school calendar (gzip+base64 in the log) for an offline production-equivalent replay.
-C. Unsupported schools: look for calendar links on their own football schedule pages.
-D. Conference composite calendars (Sidearm platform) for football.
-E. Official box-score game durations for a sample of Nov 28 games (final-whistle estimate = kickoff + duration).
-"""
-import base64, gzip, json, re, sys, time, urllib.robotparser
-from datetime import timedelta
+"""One-off, read-only (issue #74): record the conference football calendars and audit every completed 2026 FBS game
+against school calendars plus conference calendars (what the watcher would use). robots.txt honoured; 1 s pause."""
+import base64, gzip, json, sys
+from collections import Counter
 sys.path.insert(0, 'src'); sys.path.insert(0, '.')
-from urllib.request import Request, urlopen
 from cfb_analytics import official_feeds as of
-from cfb_analytics import ai_research as ar
-UA = of.USER_AGENT
-robots = {}
-def allowed(url):
-    site = '/'.join(url.split('/')[:3])
-    if site not in robots:
-        rp = urllib.robotparser.RobotFileParser(site + '/robots.txt')
-        try: rp.read()
-        except Exception: rp = None
-        robots[site] = rp
-    return robots[site] is None or robots[site].can_fetch(UA, url)
-requests = 0
-def get(url, limit=3_000_000):
-    global requests
-    if not allowed(url):
-        return None, 'robots-disallowed'
-    try:
-        requests += 1
-        with urlopen(Request(url, headers={'User-Agent': UA}), timeout=25) as r:
-            body = r.read(limit).decode('utf-8', 'replace')
-        time.sleep(1)
-        return body, 'ok'
-    except Exception as e:
-        time.sleep(1)
-        return None, str(e)[:80]
-
-feeds = of.load_feeds()
-games = [g for g in json.load(open('data/cfbd-2026-games.json'))['games'] if g.get('completed')]
-# C
-from scripts.discover_official_feeds import CANDIDATES
-for team in sorted(t for t in CANDIDATES if not (feeds.get(t) or {}).get('ics')):
-    site = 'https://' + CANDIDATES[team]
-    page, status = get(site + '/sports/football/schedule')
-    links = sorted(set(re.findall(r'(?:href|data-url)="([^"]*(?:\.ics|webcal:|ical|calendar)[^"]*)"', page or '', re.I)))[:8]
-    print('SCHOOL', json.dumps({'team': team, 'status': status, 'bytes': len(page or ''), 'links': links}))
-# D
-CONF = ['big12sports.com', 'theacc.com', 'secsports.com', 'bigten.org', 'theamerican.org', 'conferenceusa.com',
-        'sunbeltsports.org', 'themw.com', 'getsomemaction.com', 'pac-12.com']
-for conf in CONF:
-    hits = []
-    for sport in range(1, 16):
-        body, status = get(f'https://{conf}/calendar.ashx/calendar.ics?sport_id={sport}', 2_000_000)
-        if body and 'BEGIN:VEVENT' in body and re.search(r'football', body, re.I):
-            ev = of.parse_ics(body)
-            sample = [e.get('SUMMARY', '')[:90] + ' || ' + e.get('DESCRIPTION', '')[:120] for e in ev if '202611' in e.get('DTSTART', '')][:3]
-            hits.append({'sport_id': sport, 'events': len(ev), 'sample': sample})
-            break
-        if status == 'robots-disallowed':
-            hits.append({'robots': 'disallowed'}); break
-    print('CONF', json.dumps({'conference': conf, 'football_calendar': hits}))
-# E
-SAMPLE = [('Iowa State', 'Kansas State'), ('Colorado', 'UCF'), ('Wake Forest', 'Duke'), ('Maryland', 'Penn State'),
-          ('Bowling Green', 'Massachusetts'), ('South Florida', 'Tulane'), ('Rice', 'Army'), ('Middle Tennessee', 'New Mexico State')]
-for home, away in SAMPLE:
-    site = feeds[home]['site'].rstrip('/')
-    page, status = get(site + '/sports/football/schedule/2026')
-    links = re.findall(r'href="(/sports/football/stats/2026/[^"]+/boxscore/\d+)"', page or '')
-    pick = [l for l in links if away.split()[0].lower() in l.lower() or away.replace(' ', '-').lower() in l.lower()]
-    duration = None
-    if pick:
-        box, st = get(site + pick[-1])
-        m = re.search(r'(?:Duration|Time of Game|Game Duration)[^0-9]{0,40}(\d{1,2}:\d{2})', box or '', re.I)
-        duration = m.group(1) if m else None
-    print('BOX', json.dumps({'game': f'{away} at {home}', 'boxscore': pick[-1] if pick else None, 'duration': duration, 'status': status}))
-print('REQUESTS', requests, 'robots_sites', sum(1 for v in robots.values()))
+report = json.load(open('data/season-2026-report.json'))
+members = {c: [t['team'] for t in rows] for c, rows in report['conference_standings'].items()}
+fbs = {t['team'] for t in report['rankings']}
+games = [g for g in json.load(open('data/cfbd-2026-games.json'))['games'] if g.get('completed') and ({g['home'], g['away']} & fbs)]
+r = of.OfficialFeedResearcher(members=members, pause=1.0)
+cache = {}
+fetch = r.fetch
+def cached(url):
+    if url not in cache:
+        cache[url] = fetch(url)
+    return cache[url]
+r.fetch = cached
+tally, missing, wrong = Counter(), [], []
+for g in games:
+    rep = r([g], None)[str(g['game_id'])]
+    sources = {c['publisher'] for c in rep['claims']}
+    conf = sum(1 for s in sources if any(s == v['site'] for v in r.conferences.values()))
+    tally[f"{min(len(sources), 3)}+" if len(sources) >= 3 else str(len(sources))] += 1
+    tally['with_conference'] += conf > 0
+    for c in rep['claims']:
+        if (c['home_score'], c['away_score']) != (g['home_score'], g['away_score']):
+            wrong.append([g['away'], g['home'], c['publisher'], c['home_score'], c['away_score'], g['home_score'], g['away_score']])
+    if not sources:
+        missing.append(f"{g['away']} at {g['home']} wk{g['week']}")
+print('COVERAGE', json.dumps({'games': len(games), 'by_sources': dict(tally), 'requests': r.requests, 'calendars': len(cache)}))
+print('WRONG', json.dumps(wrong))
+print('MISSING', json.dumps(missing))
+conf = {name: cache.get(info['site'].rstrip('/') + info['ics']) for name, info in r.conferences.items()}
+blob = base64.b64encode(gzip.compress(json.dumps(conf, sort_keys=True).encode(), mtime=0)).decode()
+for i in range(0, len(blob), 4000):
+    print('CONFICS', blob[i:i + 4000])

@@ -13,7 +13,7 @@ jobs:
       - name: Use the adapter code and current main data
         run: |
           git fetch -q origin ai-research-adapter main
-          git checkout origin/ai-research-adapter -- src operations scripts/discover_official_feeds.py scripts/__init__.py scripts/reconcile_v5_historical_sources.py 2>/dev/null || git checkout origin/ai-research-adapter -- src operations scripts
+          git checkout origin/ai-research-adapter -- src operations scripts
           git checkout origin/main -- data/cfbd-2026-games.json data/season-2026-report.json
       - uses: actions/setup-python@v5
         with:
