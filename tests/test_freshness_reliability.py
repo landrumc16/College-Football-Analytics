@@ -347,11 +347,15 @@ def test_scheduled_poll_runs_skip_cfbd_unless_a_poll_can_change():
     games = {"games": [game(1, datetime(2026, 11, 21, 17, 0, tzinfo=timezone.utc), True, 1, 0, week=12)]}
     current = {"poll_weeks": {"ap_top25": 13, "coaches_top25": 13}}
     behind = {"poll_weeks": {"ap_top25": 12, "coaches_top25": 13}}
+    saturday_night = datetime(2026, 11, 22, 3, 0, tzinfo=timezone.utc)
     tuesday_evening = datetime(2026, 11, 25, 1, 0, tzinfo=timezone.utc)
     sunday = datetime(2026, 11, 22, 19, 0, tzinfo=timezone.utc)
-    assert not poll_refresh.poll_check_needed(tuesday_evening, behind, games)      # not a poll day: no CFBD call
+    assert not poll_refresh.poll_check_needed(saturday_night, behind, games)      # the week-13 poll cannot exist yet
     assert not poll_refresh.poll_check_needed(sunday, current, games)
     assert poll_refresh.poll_check_needed(sunday, behind, games)
+    # A released poll missed on Sunday (quota, outage) stays due on any later day until it is acquired (Nov 29).
+    assert poll_refresh.poll_check_needed(tuesday_evening, behind, games)
+    assert not poll_refresh.poll_check_needed(tuesday_evening, current, games)
 
 
 class MonitorProviders:

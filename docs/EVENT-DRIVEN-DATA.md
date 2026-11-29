@@ -3,6 +3,17 @@
 **Principle:** the calendar tells us when to look, the event tells us when to act, and the authoritative source tells
 us when to verify. No prediction formula, weight or methodology changes.
 
+## November 29 reliability corrections
+
+- **Poll recovery on any day.** An AP or Coaches poll is due from the Sunday after its week's last kickoff (11:00 Central). Until it is acquired, every scheduled poll run tries again on any day: every 2 hours, and every 15 minutes from 00:07 to 02:52 UTC on the 1st, when the CFBD quota resets.
+  - A due poll that can't be acquired is recorded once per week as `pending_polls` in `data/poll-2026-snapshot.json`, with the week, the time it was first seen and the reason. The published rows stay the last verified ones.
+  - The record clears once that week is published.
+  - Runs with nothing due make no request.
+- **AP Top 25 without CFBD.** NCAA.com and College Poll Archive must agree on all 25 positions (`poll_sources.py`). The Coaches Poll has no second permitted same-day publisher, so it recovers through CFBD.
+- **Watcher chain.** A chained watcher re-checks its queued successor every 30 minutes and re-queues it if it has disappeared, under the existing crash-loop rate limit. A cancelled queued run therefore can't end monitoring.
+- **No provisional label over a confirmed final.** A secondary result for a game the retained CFBD schedule already shows as final is published as verified, marked `confirmed_by: retained CFBD schedule`. A different score is rejected. Older reports are refused, and a newer secondary report never displaces a verified final.
+- **ESPN** stays inactive: `ESPN_FINAL_SIGNALS_AUTHORIZED` is unset, and a test checks that no workflow sets it. The adapter is kept for use once written authorization exists. Official calendars and CFBD run independently of it.
+
 ## November 26 Game-Final Correction (PR #73; Pending Owner Merge Approval)
 
 Production score recovery used the existing current-main workflow and is complete. The

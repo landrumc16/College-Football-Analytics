@@ -1,0 +1,21 @@
+{
+  "release": "Final reliability corrections: poll recovery, watcher chain self-healing, provisional guard",
+  "head_ref": "fix/poll-recovery-chain-safety",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/poll_refresh.py": {
+      "sha256": "c5786b0d2cf0a0f73e2b65995af2a95697031da10459f583c5eabacde491c688",
+      "reason": "Polls due on any day after their Sunday release; unacquired polls kept as pending events and recovered automatically; free-verified AP week retained; site team names"
+    },
+    "src/cfb_analytics/event_watcher.py": {
+      "sha256": "76627908faea11a2d42ad25dd195115a1558f3f83a34c277b6bd03f6d040889c",
+      "reason": "A chained watcher re-queues a missing successor every 30 minutes (rate-limited), so a cancelled queued run cannot end the chain"
+    },
+    "src/cfb_analytics/rapid_results.py": {
+      "sha256": "ba1e583ea055611db904969320937c76870294898a16792d6c2885dfec921dd9",
+      "reason": "A matching secondary result for a game the retained CFBD schedule already shows as final is recorded as confirmed, never provisional"
+    }
+  }
+}
