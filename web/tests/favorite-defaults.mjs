@@ -57,8 +57,11 @@ try{
   if(await historical.count()){await historical.locator(':scope > summary').click();assert.equal(await historical.getByLabel('Choose Historical Program',{exact:true}).inputValue(),'Texas Tech')}
   await section(p,'Research','Market Intelligence');assert.match(await p.locator('.market-selected-game').innerText(),/Texas Tech/)
   assert.equal(await p.getByRole('radio',{name:'Texas Tech',exact:true}).isChecked(),true)
-  await p.getByLabel('Find a Game by Team Name',{exact:true}).fill('Georgia');await p.locator('.market-game-results button').first().click()
-  const chosen=await p.locator('.market-selected-game').innerText();assert.match(chosen,/Georgia/)
+  // A school (not Texas Tech) with an upcoming FBS-vs-FBS forecast; a fixed school (Georgia) has none once its season ends.
+  const fbs=new Set(report.rankings.map(t=>t.team)),pending=new Set(report.schedule.filter(g=>!g.completed).map(g=>g.game_id))
+  const other=report.predictions.filter(g=>pending.has(g.game_id)&&fbs.has(g.home)&&fbs.has(g.away)).flatMap(g=>[g.home,g.away]).filter(t=>t!=='Texas Tech').sort()[0]
+  await p.getByLabel('Find a Game by Team Name',{exact:true}).fill(other);await p.locator('.market-game-results button').first().click()
+  const chosen=await p.locator('.market-selected-game').innerText();assert.ok(chosen.includes(other),chosen)
   await section(p,'Home');await section(p,'Research','Market Intelligence');assert.equal(await p.locator('.market-selected-game').innerText(),chosen)
   await section(p,'Playoffs');await p.getByRole('button',{name:'Explore Scenarios',exact:true}).click()
   const match=field(p,'Scenario matchup');await match.waitFor();await p.waitForFunction(()=>document.querySelector('[aria-label="Scenario matchup"]')?.value)
