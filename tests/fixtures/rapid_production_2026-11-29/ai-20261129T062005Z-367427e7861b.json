@@ -1,0 +1,54 @@
+{
+  "batch_id": "ai-20261129T062005Z-367427e7861b",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Baylor",
+        "away_score": 27,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "uhcougars.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://uhcougars.com",
+            "url": "https://uhcougars.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "baylorbears.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://baylorbears.com",
+            "url": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          },
+          {
+            "family": "big12sports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://big12sports.com",
+            "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401856874,
+        "home": "Houston",
+        "home_score": 30,
+        "independent_families": [
+          "baylorbears.com",
+          "big12sports.com",
+          "uhcougars.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-11-29T06:20:05.743538+00:00",
+        "overtime": false,
+        "published_at": "2026-11-29T06:20:05.743538+00:00",
+        "source": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      }
+    }
+  ]
+}

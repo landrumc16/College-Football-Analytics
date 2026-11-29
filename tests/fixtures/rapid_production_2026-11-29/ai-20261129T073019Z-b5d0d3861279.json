@@ -1,0 +1,36 @@
+{
+  "batch_id": "ai-20261129T073019Z-b5d0d3861279",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Sacramento State",
+        "away_score": 13,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "hawaiiathletics.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://hawaiiathletics.com",
+            "url": "https://hawaiiathletics.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401864547,
+        "home": "Hawai'i",
+        "home_score": 16,
+        "independent_families": [
+          "hawaiiathletics.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-11-29T07:30:19.439839+00:00",
+        "overtime": false,
+        "published_at": "2026-11-29T07:30:19.439839+00:00",
+        "source": "https://hawaiiathletics.com/calendar.ashx/calendar.ics?sport_id=3",
+        "status": "final"
+      }
+    }
+  ]
+}

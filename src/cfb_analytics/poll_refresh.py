@@ -70,16 +70,62 @@ def retained_verified_cfp(existing):
     return {k: existing[k] for k in ("cfp_top25", "cfp_published_at", "cfp_source", "cfp_week") if k in existing}
 
 
+def expected_poll_week(now, games):
+    """The poll week that follows the latest week already kicked off (CFBD numbering)."""
+    weeks = [g["week"] for g in games.get("games", []) if isinstance(g.get("week"), int) and g.get("start_date")
+             and datetime.fromisoformat(str(g["start_date"]).replace("Z", "+00:00")) <= now]
+    return max(weeks) + 1 if weeks else None
+
+
 def poll_check_needed(now, snapshot, games):
     """Whether a scheduled run needs CFBD at all: AP/Coaches polls are released on Sunday (late ones on Monday), and
     only a poll week behind the week just played can change. CFP-evening runs only need cfp_publish."""
     if now.astimezone(ZoneInfo("America/Chicago")).weekday() not in (6, 0):
         return False
-    weeks = [g["week"] for g in games.get("games", []) if isinstance(g.get("week"), int) and g.get("start_date")
-             and datetime.fromisoformat(str(g["start_date"]).replace("Z", "+00:00")) <= now]
-    expected = max(weeks) + 1 if weeks else None
+    expected = expected_poll_week(now, games)
     published = (snapshot or {}).get("poll_weeks", {})
     return expected is None or any((published.get(k) or 0) < expected for k in ("ap_top25", "coaches_top25"))
+
+
+def publish_free_ap(snapshot_path, games_path, acquire=None, evidence_dir=Path("docs/evidence/polls")):
+    """Publish a newer AP Top 25 verified by two free, permitted publishers (no CFBD call). Returns True if written.
+
+    The Coaches Poll keeps its verified week until CFBD supplies a newer one; each poll carries its own week and
+    publication date (poll_weeks, ap_published_at), which the site's freshness panel already shows separately.
+    """
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from scripts.reconcile_v5_historical_sources import canonical
+    from . import poll_sources
+    existing = json.loads(snapshot_path.read_text()) if snapshot_path.exists() else {}
+    games = json.loads(games_path.read_text()).get("games", []) if games_path.exists() else []
+    known = {g[side] for g in games for side in ("home", "away")}
+    report = Path("data/season-2026-report.json")
+    if report.exists():   # the report's own team names are the site's convention
+        known |= {t["team"] for t in json.loads(report.read_text()).get("rankings", [])}
+    try:
+        found = (acquire or poll_sources.acquire_ap)(games, poll_sources.resolver(canonical, known))
+    except Exception as error:
+        print(f"Free AP sources not verified: {str(error)[:200]}")
+        return False
+    current = (existing.get("poll_weeks") or {}).get("ap_top25")
+    if isinstance(current, int) and found["week"] <= current:
+        print(f"Free AP sources show week {found['week']}; published AP week is {current}")
+        return False
+    output = dict(existing, season=2026)
+    output["ap_top25"] = found["rows"]
+    output["poll_weeks"] = dict(existing.get("poll_weeks") or {}, ap_top25=found["week"])
+    output["ap_published_at"] = found["released"]
+    output["ap_source"] = "NCAA.com and College Poll Archive (two publishers agree on all 25 positions)"
+    output["week"] = found["week"]
+    coaches_week = output["poll_weeks"].get("coaches_top25")
+    output["source"] = (f"AP Top 25 week {found['week']}: NCAA.com and College Poll Archive, two-publisher verified"
+                        + (f"; Coaches Poll week {coaches_week}: CFBD rankings endpoint" if coaches_week else ""))
+    evidence_dir.mkdir(parents=True, exist_ok=True)
+    (evidence_dir / f"ap-2026-week{found['week']:02d}.json").write_text(json.dumps(found["evidence"], indent=2) + "\n")
+    snapshot_path.write_text(json.dumps(output, indent=2) + "\n")
+    print(f"AP Top 25 week {found['week']} published from free sources (released {found['released']})")
+    return True
 
 
 def main():
@@ -91,11 +137,23 @@ def main():
             and not poll_check_needed(datetime.now(timezone.utc), json.loads(snapshot_path.read_text()), json.loads(games_path.read_text()))):
         print("AP and Coaches polls already current for the week played (or not a poll day); no CFBD call")
         return
+    current = json.loads(snapshot_path.read_text()) if snapshot_path.exists() else {}
+    expected = expected_poll_week(datetime.now(timezone.utc), json.loads(games_path.read_text())) if games_path.exists() else None
+    ap_week = (current.get("poll_weeks") or {}).get("ap_top25")
+    # Three small permitted requests, made only while the published AP poll is behind the week just played.
+    published_free = (expected is None or not isinstance(ap_week, int) or ap_week < expected) and publish_free_ap(snapshot_path, games_path)
     api_key = os.environ["CFBD_API_KEY"]
     req = Request("https://api.collegefootballdata.com/rankings?year=2026&seasonType=regular",
                   headers={"Authorization": f"Bearer {api_key}", "Accept": "application/json"})
-    with urlopen(req, timeout=45) as response:
-        weeks = json.load(response)
+    try:
+        with urlopen(req, timeout=45) as response:
+            weeks = json.load(response)
+    except Exception as error:
+        if not published_free:
+            raise
+        # The free AP publication is already written; keep it (the commit step publishes it) and retry CFBD later.
+        print(f"CFBD rankings unavailable ({str(error)[:120]}); AP published from free sources, Coaches unchanged")
+        return
     if not isinstance(weeks, list):
         raise ValueError("Unexpected rankings response")
     found = choose_polls(weeks)

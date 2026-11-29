@@ -61,6 +61,7 @@ jobs:
           fi
           git add data/poll-2026-snapshot.json
           git add docs/evidence/cfp-publication-*.json 2>/dev/null || true
+          git add docs/evidence/polls 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "Refresh verified official poll snapshot"
             git pull --rebase origin main

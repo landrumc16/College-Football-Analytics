@@ -1,0 +1,85 @@
+{
+  "batch_id": "ai-20261129T063221Z-5e46dd43d4b6",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Nevada",
+        "away_score": 14,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "unlvrebels.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://unlvrebels.com",
+            "url": "https://unlvrebels.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          },
+          {
+            "family": "nevadawolfpack.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://nevadawolfpack.com",
+            "url": "https://nevadawolfpack.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          }
+        ],
+        "game_id": 401864548,
+        "home": "UNLV",
+        "home_score": 34,
+        "independent_families": [
+          "nevadawolfpack.com",
+          "unlvrebels.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-11-29T06:32:21.545878+00:00",
+        "overtime": false,
+        "published_at": "2026-11-29T06:32:21.545878+00:00",
+        "source": "https://nevadawolfpack.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      }
+    },
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Oregon State",
+        "away_score": 38,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "osubeavers.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://osubeavers.com",
+            "url": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "pac-12.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://pac-12.com",
+            "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401860927,
+        "home": "Fresno State",
+        "home_score": 10,
+        "independent_families": [
+          "osubeavers.com",
+          "pac-12.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-11-29T06:32:21.545878+00:00",
+        "overtime": false,
+        "published_at": "2026-11-29T06:32:21.545878+00:00",
+        "source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      }
+    }
+  ]
+}
