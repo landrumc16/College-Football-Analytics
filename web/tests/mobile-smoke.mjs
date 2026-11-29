@@ -237,9 +237,13 @@ try {
       }
       if (section === 'predictions') {
         await page.getByRole('heading', { name: 'Game Predictions' }).waitFor();
-        await page.getByLabel('Search teams').fill('Georg');
-        await page.getByRole('listbox', { name: 'Suggested schools' }).getByRole('option', { name: 'Georgia', exact: true }).click();
-        if (!(await page.locator('.prediction-card').count()) || (await page.locator('.prediction-matchup').allTextContents()).some(name => !name.includes('Georgia'))) throw new Error('Prediction autocomplete failed');
+        // Use a school that still has a scheduled game: suggestions list only schools with pending predictions, and
+        // late in the season a fixed school (e.g. Georgia after its finale, Nov 28) has none until a title game is set.
+        const pendingIds = new Set(report.schedule.filter(g => !g.completed).map(g => g.game_id));
+        const school = [...new Set(report.predictions.filter(p => pendingIds.has(p.game_id)).flatMap(p => [p.home, p.away]))].sort()[0];
+        await page.getByLabel('Search teams').fill(school.slice(0, 5));
+        await page.getByRole('listbox', { name: 'Suggested schools' }).getByRole('option', { name: school, exact: true }).click();
+        if (!(await page.locator('.prediction-card').count()) || (await page.locator('.prediction-matchup').allTextContents()).some(name => !name.includes(school))) throw new Error('Prediction autocomplete failed');
         await page.getByLabel('Search teams').fill('');
         // Compare is offered only when both schools are rated FBS programs; use the first such card.
         const fbsNames = new Set(report.rankings.map(t => t.team));
@@ -477,8 +481,13 @@ try {
     // behavior for missing finals and forecasts whose opponent identity conflicts.
     if (width === 390) {
       const fixture = structuredClone(report);
-      const completed = fixture.schedule.find(game => game.completed && [game.home, game.away].includes(firstTeam));
-      const pending = fixture.schedule.find(game => !game.completed && [game.home, game.away].includes(firstTeam));
+      // Needs a school with both a completed game and an upcoming forecast; late in the season the top-ranked school
+      // may have finished its schedule (Nov 28), so use the highest-ranked school that still has a game.
+      const hasBoth = team => fixture.schedule.some(g => g.completed && [g.home, g.away].includes(team)) &&
+        fixture.schedule.some(g => !g.completed && [g.home, g.away].includes(team) && fixture.predictions.some(p => p.game_id === g.game_id));
+      const guardTeam = hasBoth(firstTeam) ? firstTeam : fixture.rankings.map(t => t.team).find(hasBoth);
+      const completed = fixture.schedule.find(game => game.completed && [game.home, game.away].includes(guardTeam));
+      const pending = fixture.schedule.find(game => !game.completed && [game.home, game.away].includes(guardTeam));
       if (!completed || !pending) throw new Error('Need real completed/upcoming games for schedule guard regression');
       completed.home_score = null;
       const forecast = fixture.predictions.find(prediction => prediction.game_id === pending.game_id);
@@ -489,11 +498,11 @@ try {
       try {
         await guardPage.goto(baseUrl, { waitUntil: 'networkidle' });
         await navigate(guardPage, 'profile');
-        await chooseSchool(guardPage, 'Choose School', firstTeam);
+        await chooseSchool(guardPage, 'Choose School', guardTeam);
         await profileTab(guardPage, 'Schedule & Predictions');
         const scheduleRows = guardPage.locator('.matchup-panel tbody tr');
-        const completedOpponent = completed.home === firstTeam ? completed.away : completed.home;
-        const pendingOpponent = pending.home === firstTeam ? pending.away : pending.home;
+        const completedOpponent = completed.home === guardTeam ? completed.away : completed.home;
+        const pendingOpponent = pending.home === guardTeam ? pending.away : pending.home;
         await scheduleRows.filter({ has: guardPage.getByRole('cell', { name: completedOpponent, exact: true }) }).getByText('Final score unavailable', { exact: true }).waitFor();
         await scheduleRows.filter({ has: guardPage.getByRole('cell', { name: pendingOpponent, exact: true }) }).getByText('Prediction unavailable', { exact: true }).waitFor();
       } finally { await guardPage.close(); }
