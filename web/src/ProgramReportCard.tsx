@@ -4,6 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 import { Takeaway } from './StatExplain'
 import { reportCardTakeaway } from './statTakeaways'
 import SchoolSearch from './SchoolSearch'
+import { DepthPanel, depthCells, useDepth } from './RankingDepth'
 
 type Category = { score: number | null; grade: string | null }
 type Hype = { seasons: number; preseason_top25: number; retained_top25: number; dropped_out: number; entered_top25: number; ranked_to_ranked_movement: number }
@@ -104,6 +105,8 @@ export function ReportCardExplorer({ report: source, onTeam, conferenceTeams, vi
   const [poll, setPoll] = useState('AP')
   const [selected,setSelected]=useFavoriteSelection({scope:'historical-report-card',eligible:report.programs.map(p=>p.team)})
   const [all, setAll] = useState(false)
+  const depth = useDepth()
+  const dv = depth?.views[mode]?.programs
   const category = view === 'hype' ? 'hype' : 'trajectory'
   const rows = report.programs.filter(p => p.team.toLowerCase().includes(query.toLowerCase()) && (conference === 'all' || conferenceTeams[conference]?.includes(p.team))).sort((a, b) => (b.categories[category].score ?? -1) - (a.categories[category].score ?? -1) || a.team.localeCompare(b.team))
   return <section aria-label="Verified national historical intelligence">
@@ -114,11 +117,12 @@ export function ReportCardExplorer({ report: source, onTeam, conferenceTeams, vi
     {view === 'hype' && <label>Poll <select aria-label="Historical expectations poll" value={poll} onChange={e => setPoll(e.target.value)}><option>AP</option><option>Coaches</option></select></label>}
     <SchoolSearch label="Choose Historical Program" value={selected} onChange={setSelected} schools={report.programs.map(p => p.team)} />
     {selected && <Card team={selected} report={source} nested />}
+    {selected && depth && view === 'hype' && <DepthPanel team={selected} depth={depth} mode={mode} poll={poll} />}
     {view === 'hype' ? <div className="table-guide"><p><strong>How to read:</strong> counts are seasons, 2016–{last}, in the {poll} Poll. <strong>Preseason Top 25</strong>: started ranked. <strong>Retained</strong>: started and finished ranked. <strong>Dropped Out</strong>: started ranked, finished unranked. <strong>New Entrants</strong>: started unranked, finished ranked. A higher <strong>Hype Grade</strong> means finishing above preseason expectations more often than other FBS programs; it does not measure popularity or strength.</p>
       <details><summary>How the Hype Grade Is Calculated</summary><p>Each season and poll scores preseason rank minus final rank (unranked counts as 26). The average across all seasons and both polls becomes a midrank percentile among FBS programs with full coverage, then a letter grade. Teams that start near No. 1 have little room to beat expectations, so elite programs can grade low.</p></details></div>
       : <div className="table-guide"><p><strong>How to read:</strong> FBS win percentages over the last 3, 5 and 10 seasons through {last} (2020 excluded). <strong>Direction</strong>: whether win rates are rising or falling. A higher <strong>Trajectory Grade</strong> means improving faster than other FBS programs.</p>
       <details><summary>How the Trajectory Grade Is Calculated</summary><p>The mean annual win-rate change across the 3, 5 and 10-season windows (within ±1 point per year is stable), as a midrank percentile among FBS programs with full coverage.</p></details></div>}
-    <div className="table-wrap"><table><thead><tr><th>Program</th><th>{titleCase(view === 'hype' ? 'Hype grade' : 'Trajectory grade')}</th>{view === 'hype' ? <><th>Preseason Top 25</th><th>Retained</th><th>Dropped Out</th><th>New Entrants</th></> : <><th>3-Year Win %</th><th>5-Year Win %</th><th>10-Year Win %</th><th>Direction</th></>}</tr></thead><tbody>{(all ? rows : rows.slice(0, 25)).map(p => <tr key={p.team}><td><button type="button" onClick={() => onTeam(p.team)}>{p.team}</button></td><td>{display(p.categories[category])}</td>{view === 'hype' ? <><td>{p.hype?.[poll]?.preseason_top25 ?? 'N/A'}</td><td>{p.hype?.[poll]?.retained_top25 ?? 'N/A'}</td><td>{p.hype?.[poll]?.dropped_out ?? 'N/A'}</td><td>{p.hype?.[poll]?.entered_top25 ?? 'N/A'}</td></> : <><td>{percentage(p.trajectory?.windows['3'])}</td><td>{percentage(p.trajectory?.windows['5'])}</td><td>{percentage(p.trajectory?.windows['10'])}</td><td>{p.trajectory?.direction ?? 'N/A'}</td></>}</tr>)}</tbody></table></div>
+    <div className="table-wrap"><table><thead><tr><th>Program</th><th>{titleCase(view === 'hype' ? 'Hype grade' : 'Trajectory grade')}</th>{view === 'hype' ? <><th>Preseason Top 25</th><th>Retained</th><th>Dropped Out</th><th>New Entrants</th>{dv && <><th>Expectation</th><th>Poll Standing</th><th>Weeks Ranked</th></>}</> : <><th>3-Year Win %</th><th>5-Year Win %</th><th>10-Year Win %</th><th>Direction</th></>}</tr></thead><tbody>{(all ? rows : rows.slice(0, 25)).map(p => <tr key={p.team}><td><button type="button" onClick={() => onTeam(p.team)}>{p.team}</button></td><td>{display(p.categories[category])}</td>{view === 'hype' ? <><td>{p.hype?.[poll]?.preseason_top25 ?? 'N/A'}</td><td>{p.hype?.[poll]?.retained_top25 ?? 'N/A'}</td><td>{p.hype?.[poll]?.dropped_out ?? 'N/A'}</td><td>{p.hype?.[poll]?.entered_top25 ?? 'N/A'}</td>{dv && depthCells(dv[p.team], poll)}</> : <><td>{percentage(p.trajectory?.windows['3'])}</td><td>{percentage(p.trajectory?.windows['5'])}</td><td>{percentage(p.trajectory?.windows['10'])}</td><td>{p.trajectory?.direction ?? 'N/A'}</td></>}</tr>)}</tbody></table></div>
     {rows.length > 25 && <button type="button" onClick={() => setAll(!all)}>{titleCase(all ? 'Show first 25 programs' : `Show all ${rows.length} programs`)}</button>}
     {!rows.length && <p role="status">No programs match this search.</p>}
   </section>
