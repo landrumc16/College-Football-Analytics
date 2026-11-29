@@ -1,22 +1,24 @@
 {
-  "schema_version": 1,
-  "revision": 1,
+  "batch_digests": {
+    "ai-20261129T060959Z-93eec732b262": "279282fc0891ddca98a929bb14beed8e4b82220883018638f9a0a55b3d5567c8",
+    "ai-20261129T062005Z-367427e7861b": "8c53775f9767fae24c23738361bac240354e3de7196c34a793a85cd9863ba800"
+  },
   "events": [
     {
+      "away": "Arizona State",
+      "away_score": 21,
+      "basic_stats": {},
       "game_id": 401856873,
       "home": "Arizona",
-      "away": "Arizona State",
       "home_score": 42,
-      "away_score": 21,
-      "source": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3",
-      "observed_at": "2026-11-29T06:09:59.553862+00:00",
-      "status": "provisional",
-      "basic_stats": {},
-      "statistics_verified": false,
-      "statistics_source": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3",
-      "verified_at": null,
-      "statistics_pending": true,
       "model_ingestion_allowed": false,
+      "observed_at": "2026-11-29T06:09:59.553862+00:00",
+      "source": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_pending": true,
+      "statistics_source": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
       "display": {
         "label": "Provisional Final",
         "note": "Statistics pending.",
@@ -24,15 +26,38 @@
           "Arizona State: 6\u20136 (provisional) \u00b7 Arizona: 9\u20133 (provisional)"
         ]
       }
+    },
+    {
+      "game_id": 401856874,
+      "home": "Houston",
+      "away": "Baylor",
+      "home_score": 30,
+      "away_score": 27,
+      "source": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
+      "observed_at": "2026-11-29T06:20:05.743538+00:00",
+      "status": "provisional",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
+      "verified_at": null,
+      "statistics_pending": true,
+      "model_ingestion_allowed": false,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Baylor: 6\u20136 (provisional) \u00b7 Houston: 9\u20133 (provisional)"
+        ]
+      }
     }
   ],
-  "generated_at": "2026-11-29T06:09:59.553862+00:00",
-  "batch_digests": {
-    "ai-20261129T060959Z-93eec732b262": "279282fc0891ddca98a929bb14beed8e4b82220883018638f9a0a55b3d5567c8"
-  },
+  "generated_at": "2026-11-29T06:20:05.743538+00:00",
   "processed_batch_ids": [
-    "ai-20261129T060959Z-93eec732b262"
+    "ai-20261129T060959Z-93eec732b262",
+    "ai-20261129T062005Z-367427e7861b"
   ],
+  "revision": 2,
+  "schema_version": 1,
   "records": {
     "Alabama": {
       "wins": 9,
@@ -62,7 +87,7 @@
     "Baylor": {
       "wins": 6,
       "losses": 6,
-      "provisional_games": 0
+      "provisional_games": 1
     },
     "Florida": {
       "wins": 8,
@@ -317,7 +342,7 @@
     "Houston": {
       "wins": 9,
       "losses": 3,
-      "provisional_games": 0
+      "provisional_games": 1
     },
     "Oregon State": {
       "wins": 7,
