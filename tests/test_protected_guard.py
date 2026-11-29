@@ -95,7 +95,7 @@ def test_reviewed_release_manifests_and_selection_are_per_branch():
     # Temporary v7-development event-driven release manifest (release preparation); remove after that merge.
     # The freshness-reliability manifest is the reviewed exception for that pull request (see the test below).
     manifests = guard.load_manifests(MANIFEST_DIR)
-    assert [m["head_ref"] for m in manifests] == ["fix/essential-quota-floor", "freshness-alert-flapping", "freshness-reliability", "fix/game-day-final-detection", "fix/shared-acquisition-control", "v7-development", "v9-development"]
+    assert [m["head_ref"] for m in manifests] == ["fix/essential-quota-floor", "freshness-alert-flapping", "freshness-reliability", "fix/game-day-final-detection", "fix/sticky-tables-hype", "fix/shared-acquisition-control", "v7-development", "v9-development"]
     release = next(m for m in manifests if m["head_ref"] == "v7-development")
     assert release["added_file_patterns"] == {} and release["modified_additive_only"] == {} and release["modified_exact"] == {}
     assert guard.select_manifest(manifests, "v7-development", True) is release
@@ -263,3 +263,19 @@ def test_essential_quota_floor_manifest_pins_only_the_quota_correction(monkeypat
     assert len(guard.evaluate(others, m, m['head_ref'], True, none_removed)[1]) == 3
     monkeypatch.setattr(guard, 'file_sha256', lambda p: '0' * 64)                # any later edit fails
     assert len(guard.evaluate(rows, m, m['head_ref'], True, none_removed)[1]) == 2
+
+
+def test_hype_current_season_manifest_adds_only_the_preseason_archive_and_additive_cards():
+    m = _manifest("fix/sticky-tables-hype")
+    assert set(m["added_files"]) == {"research/archive/polls/poll-2026-preseason.json"}
+    assert set(m["modified_additive_only"]) == {"web/public/v5-program-report-cards.json"}
+    assert not m["added_file_patterns"] and not m["modified_exact"]
+    rows = [("A", "research/archive/polls/poll-2026-preseason.json"), ("M", "web/public/v5-program-report-cards.json")]
+    assert not guard.evaluate(rows, m, m["head_ref"], True, none_removed)[1]
+    for branch, same_repo in (("main", True), (m["head_ref"], False)):
+        assert len(guard.evaluate(rows, m, branch, same_repo, none_removed)[1]) == 2
+    # Completed-season records may not be rewritten: any removed line in the published cards is rejected.
+    assert len(guard.evaluate([("M", "web/public/v5-program-report-cards.json")], m, m["head_ref"], True, lambda p: 1)[1]) == 1
+    others = [("M", "research/archive/verified/accepted-poll-history.json.gz"), ("M", "research/archive/polls/poll-snapshots-2025.json"),
+              ("M", "data/poll-2026-snapshot.json"), ("M", "src/cfb_analytics/v5_program_hype.py")]
+    assert len(guard.evaluate(others, m, m["head_ref"], True, none_removed)[1]) == 4

@@ -71,10 +71,15 @@ async function profileTab(page, label) {
 
 async function assertReportCard(page, team) {
   const published = await page.evaluate(async () => (await fetch('./v5-program-report-cards.json')).json());
-  const record = published.programs.find(p => p.team === team);
-  if (!record) throw new Error('Missing eligible report card: ' + team);
+  const program = published.programs.find(p => p.team === team);
+  if (!program) throw new Error('Missing eligible report card: ' + team);
   const card = page.getByRole('region', { name: `CFA Program Report Card for ${team}`, exact: true }).first();
   await card.getByRole('heading', { name: `${team} · CFA Program Report Card` }).waitFor();
+  // Default view includes the current season (provisional until final polls); completed seasons stay selectable.
+  const select = card.getByLabel('Report Card seasons');
+  const views = published.current_season && program.current ? [['current', { ...program, ...program.current }], ['completed', program]] : [['completed', program]];
+  for (const [mode, record] of views) {
+  if (mode === 'completed' && published.current_season) { if (!await select.count()) break; await select.selectOption('completed'); }
   for (const key of ['hype', 'trajectory', 'strength']) {
     const c = record.categories[key];
     const label = key === 'hype' ? 'Hype Index' : key === 'trajectory' ? 'Program Trajectory' : 'Program Strength';
@@ -82,6 +87,8 @@ async function assertReportCard(page, team) {
     await tile.getByText(c.score === null ? 'N/A' : `${c.grade} (${c.score.toFixed(1)})`, { exact: true }).waitFor();
   }
   if (record.overall_score !== null) await card.getByText(`${record.overall_grade} (${record.overall_score.toFixed(1)}/100)`, { exact: true }).waitFor();
+  }
+  if (published.current_season && await select.count()) await select.selectOption('current');
 }
 
 try {
@@ -282,8 +289,9 @@ try {
         const historical = page.getByRole('region', { name: 'Verified national historical intelligence' });
         const expectedNames = await page.evaluate(async ({ query, category }) => {
           const published = await (await fetch('./v5-program-report-cards.json')).json();
+          const view = p => (published.current_season && p.current) || p;   // default view includes the current season
           return published.programs.filter(p => p.team.toLowerCase().includes(query.toLowerCase()))
-            .sort((a, b) => (b.categories[category].score ?? -1) - (a.categories[category].score ?? -1) || a.team.localeCompare(b.team)).slice(0, 25).map(p => p.team);
+            .sort((a, b) => (view(b).categories[category].score ?? -1) - (view(a).categories[category].score ?? -1) || a.team.localeCompare(b.team)).slice(0, 25).map(p => p.team);
         }, { query: firstTeam, category: section === 'hype' ? 'hype' : 'trajectory' });
         await page.waitForFunction(count => document.querySelector('[aria-label="Verified national historical intelligence"] tbody')?.children.length === count, expectedNames.length);
         const actualNames = await historical.locator('tbody tr td:first-child button').allTextContents();

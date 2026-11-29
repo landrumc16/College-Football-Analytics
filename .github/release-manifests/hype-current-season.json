@@ -1,0 +1,12 @@
+{
+  "release": "Hype Index current-season integration with sticky table headers (PR #84) - awaiting owner approval",
+  "head_ref": "fix/sticky-tables-hype",
+  "added_files": {
+    "research/archive/polls/poll-2026-preseason.json": "Two-source verified 2026 preseason AP and Coaches polls (College Poll Archive and FBSchedules agree on every position)"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {
+    "web/public/v5-program-report-cards.json": "Adds the default current-season view (2016-2026, 2026 provisional) beside unchanged completed-season grades"
+  },
+  "modified_exact": {}
+}

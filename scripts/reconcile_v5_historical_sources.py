@@ -184,18 +184,9 @@ def reconcile():
     for card in cards['programs']:
         team = card['team']
         card['trajectory'] = trajectory.get(team)
-        card['hype'] = {}
-        for poll in ['AP', 'Coaches']:
-            rows = [r for r in poll_history if r['team'] == team and r['poll'] == poll]
-            if len(rows) == 10:
-                card['hype'][poll] = {
-                    'seasons': 10, 'preseason_top25': sum(r['preseason_rank'] is not None for r in rows),
-                    'retained_top25': sum(r['preseason_rank'] is not None and r['final_rank'] is not None for r in rows),
-                    'dropped_out': sum(r['preseason_rank'] is not None and r['final_rank'] is None for r in rows),
-                    'entered_top25': sum(r['preseason_rank'] is None and r['final_rank'] is not None for r in rows),
-                    'ranked_to_ranked_movement': sum(r['preseason_rank']-r['final_rank'] for r in rows if r['preseason_rank'] is not None and r['final_rank'] is not None),
-                }
+        card['hype'] = hype_counts(poll_history, team, 10)
     cards['sources'] = [SOURCE, cards['eligible_fbs_source']]
+    add_current_season(cards, poll_history, records, report, eligible, full_history)
     summary = {'schema_version': 1, 'policy': 'two independent sources; exception review only',
         'poll_snapshots_compared': 40, 'ranked_placements_compared': 1000,
         'accepted_team_seasons': sum(len(s['teams']) for s in accepted_seasons),
@@ -203,6 +194,123 @@ def reconcile():
         'game_coverage': game_counts, 'coverage': cards['coverage'],
         'excluded_from_trajectory': [2020], 'identity_mapping_version': 1}
     return records, poll_history, cards, summary
+
+
+def hype_counts(poll_history, team, seasons):
+    """Season counts per poll; published only when every season is covered (the same rule as the grade)."""
+    counts = {}
+    for poll in ['AP', 'Coaches']:
+        rows = [r for r in poll_history if r['team'] == team and r['poll'] == poll]
+        if len(rows) == seasons:
+            counts[poll] = {
+                'seasons': seasons, 'preseason_top25': sum(r['preseason_rank'] is not None for r in rows),
+                'retained_top25': sum(r['preseason_rank'] is not None and r['final_rank'] is not None for r in rows),
+                'dropped_out': sum(r['preseason_rank'] is not None and r['final_rank'] is None for r in rows),
+                'entered_top25': sum(r['preseason_rank'] is None and r['final_rank'] is not None for r in rows),
+                'ranked_to_ranked_movement': sum(r['preseason_rank']-r['final_rank'] for r in rows if r['preseason_rank'] is not None and r['final_rank'] is not None),
+            }
+    return counts
+
+
+CURRENT_SEASON = 2026
+PRESEASON_2026 = ROOT / 'research/archive/polls/poll-2026-preseason.json'
+FINAL_2026 = ROOT / 'research/archive/polls/poll-snapshots-2026.json'
+LATEST_POLLS = ROOT / 'data/poll-2026-snapshot.json'
+LATEST_POLLS_SOURCE = 'https://api.collegefootballdata.com/rankings?year=2026&seasonType=regular'
+REPORT_SOURCE = 'https://github.com/landrumc16/College-Football-Analytics/blob/main/data/season-2026-report.json'
+
+
+def _top25(rows, eligible, label):
+    ranks = {canonical(r['team']): r['rank'] for r in rows}
+    if not valid_top25(list(ranks.values()), list(ranks)):
+        raise ValueError(f'{label}: invalid top 25')
+    unknown = set(ranks) - set(eligible)
+    if unknown:
+        raise ValueError(f'{label}: teams outside the FBS roster {sorted(unknown)}')
+    return ranks
+
+
+def current_season_polls(eligible):
+    """2026 preseason (two-source archive) and season-ending ranks.
+
+    Until official final polls are archived, the latest official regular-season AP and Coaches polls stand in as
+    provisional season-ending ranks; they are labelled provisional and never written into the historical archive.
+    """
+    archive = read(PRESEASON_2026)
+    if archive['season'] != CURRENT_SEASON or archive['status'] != 'two_source_verified':
+        raise ValueError('2026 preseason polls require a two-source verified archive')
+    preseason = {label: _top25(archive['polls'][label]['rows'], eligible, f'2026 {label} preseason') for label in ('AP', 'Coaches')}
+    if FINAL_2026.exists():
+        final = read(FINAL_2026)['snapshots']
+        ending = {'AP': final['ap_final'], 'Coaches': final['coaches_final']}
+        status, latest = 'final', {label: {'week': 'final'} for label in ending}
+        ending_source, digest_path = read(FINAL_2026)['source_url'], FINAL_2026
+    else:
+        snapshot = read(LATEST_POLLS)
+        if snapshot['season'] != CURRENT_SEASON:
+            raise ValueError('Latest poll snapshot is not the 2026 season')
+        ending = {'AP': snapshot['ap_top25'], 'Coaches': snapshot['coaches_top25']}
+        status = 'provisional'
+        latest = {label: {'week': snapshot['poll_weeks'][key], 'retrieved_at': snapshot['retrieved_at']}
+                  for label, key in (('AP', 'ap_top25'), ('Coaches', 'coaches_top25'))}
+        ending_source, digest_path = LATEST_POLLS_SOURCE, LATEST_POLLS
+    ending = {label: _top25(rows, eligible, f'2026 {label} {status}') for label, rows in ending.items()}
+    digest = hashlib.sha256(PRESEASON_2026.read_bytes() + digest_path.read_bytes()).hexdigest()
+    meta = {'season': CURRENT_SEASON, 'status': status, 'hype_period': [2016, CURRENT_SEASON],
+            'preseason': {label: {'released': archive['polls'][label]['released'],
+                                  'sources': [s['url'] for s in archive['polls'][label]['sources']]} for label in ('AP', 'Coaches')},
+            'season_ending': latest, 'season_ending_source': ending_source}
+    return preseason, ending, meta, digest
+
+
+def current_season_records(report, eligible):
+    """Provisional 2026 FBS-versus-FBS records from the published season results (completed games only)."""
+    eligible = set(eligible)
+    totals = {}
+    for g in report['schedule']:
+        if not g.get('completed') or g['home'] not in eligible or g['away'] not in eligible:
+            continue
+        if g['home_score'] == g['away_score']:
+            raise ValueError('Unexpected tied modern game')
+        home_won = g['home_score'] > g['away_score']
+        for team, won in ((g['home'], home_won), (g['away'], not home_won)):
+            totals.setdefault(team, [0, 0])[0 if won else 1] += 1
+    return {'season': CURRENT_SEASON, 'teams': [{'team': t, 'fbs_wins': w, 'fbs_losses': l} for t, (w, l) in sorted(totals.items())]}
+
+
+def add_current_season(cards, poll_history, records, report, eligible, full_history):
+    """Add the default 'including 2026' view beside the unchanged completed-season grades.
+
+    Same methods, same peer universe and the same grading as the completed view; only the season range differs.
+    """
+    from cfb_analytics.v5_program_hype import hype_measurements
+    from cfb_analytics.v5_program_report_card import build_report_cards
+    from cfb_analytics.v5_program_trajectory import trajectory_measurements
+    preseason, ending, meta, digest = current_season_polls(eligible)
+    source = '; '.join(meta['preseason']['AP']['sources'] + meta['preseason']['Coaches']['sources'] + [meta['season_ending_source']])
+    rows = [{'team': team, 'season': CURRENT_SEASON, 'poll': label, 'preseason_rank': preseason[label].get(team),
+             'final_rank': ending[label].get(team), 'source': source, 'source_sha256': digest}
+            for team in sorted(set(full_history) & set(eligible)) for label in ('AP', 'Coaches')]
+    history = poll_history + rows
+    hype = hype_measurements(history, seasons=range(2016, CURRENT_SEASON + 1), reviewed=True)
+    with_current = {'seasons': records['seasons'] + [current_season_records(report, eligible)]}
+    trajectory = trajectory_measurements(with_current, latest_completed_season=CURRENT_SEASON,
+                                         source=SOURCE + '; ' + REPORT_SOURCE, source_reviewed=True)
+    strength = {r['team']: {'value': r['rating'], 'source': REPORT_SOURCE, 'verified': True} for r in report['rankings']}
+    measurements = {team: {k: v[team] for k, v in (('hype', hype), ('trajectory', trajectory), ('strength', strength)) if team in v}
+                    for team in eligible}
+    graded = build_report_cards(measurements, eligible_fbs=eligible, as_of=cards['as_of'], minimum_coverage=cards['minimum_coverage'])
+    by_team = {p['team']: p for p in graded['programs']}
+    for card in cards['programs']:
+        team = card['team']
+        current = by_team[team]
+        card['current'] = {'categories': current['categories'], 'overall_score': current['overall_score'],
+                           'overall_grade': current['overall_grade'], 'trajectory': trajectory.get(team),
+                           'hype': hype_counts(history, team, CURRENT_SEASON - 2015)}
+    meta['trajectory_latest_season'] = CURRENT_SEASON
+    meta['records_as_of'] = report['retrieved_at']
+    meta['coverage'] = graded['coverage']
+    cards['current_season'] = meta
 
 
 def main():
