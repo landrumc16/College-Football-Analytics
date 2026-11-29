@@ -293,7 +293,7 @@ try {
           return published.programs.filter(p => p.team.toLowerCase().includes(query.toLowerCase()))
             .sort((a, b) => (view(b).categories[category].score ?? -1) - (view(a).categories[category].score ?? -1) || a.team.localeCompare(b.team)).slice(0, 25).map(p => p.team);
         }, { query: firstTeam, category: section === 'hype' ? 'hype' : 'trajectory' });
-        await page.waitForFunction(count => document.querySelector('[aria-label="Verified national historical intelligence"] tbody')?.children.length === count, expectedNames.length);
+        await page.waitForFunction(count => document.querySelector('[aria-label="Verified national historical intelligence"] > .table-wrap tbody')?.children.length === count, expectedNames.length);
         const actualNames = await historical.locator('tbody tr td:first-child button').allTextContents();
         if (JSON.stringify(actualNames) !== JSON.stringify(expectedNames)) throw new Error('Verified historical search differs from source-backed results');
       }

@@ -1,0 +1,15 @@
+{
+  "release": "Hype Index ranking depth and consistency, stacked on PR #84 - awaiting owner review",
+  "head_ref": "feature/hype-ranking-depth",
+  "added_files": {
+    "research/archive/polls/weekly-polls.json": "Verified weekly AP and Coaches poll archive 2016-2026 (two publishers; disputed team-weeks excluded, missing weeks skipped)",
+    "research/archive/polls/cpa-weekly-ap.json": "College Poll Archive weekly AP pages extracted by a read-only probe (independent check)",
+    "src/cfb_analytics/ranking_depth.py": "Ranking depth, consistency and proposed Expectation / Poll Standing measures",
+    "web/public/hype-ranking-depth.json": "Published ranking depth results (both season views)"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {
+    "web/public/v5-program-report-cards.json": "Adds reporting-period labels to the current-season view (data, not page code)"
+  },
+  "modified_exact": {}
+}
