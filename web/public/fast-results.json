@@ -1,0 +1,1351 @@
+{
+  "batch_digests": {
+    "ai-20261129T060959Z-93eec732b262": "279282fc0891ddca98a929bb14beed8e4b82220883018638f9a0a55b3d5567c8",
+    "ai-20261129T062005Z-367427e7861b": "8c53775f9767fae24c23738361bac240354e3de7196c34a793a85cd9863ba800",
+    "ai-20261129T063221Z-5e46dd43d4b6": "9333244d88f9ea2903d2e8bb207c57c538d182f4042e19bb4518bba201911e6f",
+    "ai-20261129T064137Z-414f7026ec1c": "afc479f9b81511639665a8884ea31accbb47087d16300292f05d3434559faa44",
+    "ai-20261129T073019Z-b5d0d3861279": "bc9a2f4b981ae58e5c61903249096621cc21cc5dbfa2d23ca6ac3b990eb259b9"
+  },
+  "events": [
+    {
+      "away": "Arizona State",
+      "away_score": 21,
+      "basic_stats": {},
+      "game_id": 401856873,
+      "home": "Arizona",
+      "home_score": 42,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-11-29T06:09:59.553862+00:00",
+      "source": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_pending": true,
+      "statistics_source": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Arizona State: 6\u20136 (provisional) \u00b7 Arizona: 9\u20133 (provisional)"
+        ]
+      }
+    },
+    {
+      "away": "Baylor",
+      "away_score": 27,
+      "basic_stats": {},
+      "game_id": 401856874,
+      "home": "Houston",
+      "home_score": 30,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-11-29T06:20:05.743538+00:00",
+      "source": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Baylor: 6\u20136 (provisional) \u00b7 Houston: 9\u20133 (provisional)"
+        ]
+      }
+    },
+    {
+      "away": "Nevada",
+      "away_score": 14,
+      "basic_stats": {},
+      "game_id": 401864548,
+      "home": "UNLV",
+      "home_score": 34,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-11-29T06:32:21.545878+00:00",
+      "source": "https://nevadawolfpack.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://nevadawolfpack.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Nevada: 5\u20137 (provisional) \u00b7 UNLV: 8\u20134 (provisional)"
+        ]
+      }
+    },
+    {
+      "away": "Oregon State",
+      "away_score": 38,
+      "basic_stats": {},
+      "game_id": 401860927,
+      "home": "Fresno State",
+      "home_score": 10,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-11-29T06:32:21.545878+00:00",
+      "source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Oregon State: 7\u20135 (provisional) \u00b7 Fresno State: 6\u20136 (provisional)"
+        ]
+      }
+    },
+    {
+      "away": "Texas State",
+      "away_score": 31,
+      "basic_stats": {},
+      "game_id": 401860928,
+      "home": "Utah State",
+      "home_score": 37,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-11-29T06:41:37.507508+00:00",
+      "source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Texas State: 7\u20135 (provisional) \u00b7 Utah State: 5\u20137 (provisional)"
+        ]
+      }
+    },
+    {
+      "game_id": 401864547,
+      "home": "Hawai'i",
+      "away": "Sacramento State",
+      "home_score": 16,
+      "away_score": 13,
+      "source": "https://hawaiiathletics.com/calendar.ashx/calendar.ics?sport_id=3",
+      "observed_at": "2026-11-29T07:30:19.439839+00:00",
+      "status": "provisional",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://hawaiiathletics.com/calendar.ashx/calendar.ics?sport_id=3",
+      "verified_at": null,
+      "statistics_pending": true,
+      "model_ingestion_allowed": false,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Sacramento State: 2\u201310 (provisional) \u00b7 Hawai'i: 4\u20138 (provisional)"
+        ]
+      }
+    }
+  ],
+  "generated_at": "2026-11-29T07:30:19.439839+00:00",
+  "processed_batch_ids": [
+    "ai-20261129T060959Z-93eec732b262",
+    "ai-20261129T062005Z-367427e7861b",
+    "ai-20261129T063221Z-5e46dd43d4b6",
+    "ai-20261129T064137Z-414f7026ec1c",
+    "ai-20261129T073019Z-b5d0d3861279"
+  ],
+  "revision": 6,
+  "schema_version": 1,
+  "records": {
+    "Alabama": {
+      "wins": 9,
+      "losses": 3,
+      "provisional_games": 0
+    },
+    "East Carolina": {
+      "wins": 7,
+      "losses": 5,
+      "provisional_games": 0
+    },
+    "Arkansas": {
+      "wins": 4,
+      "losses": 8,
+      "provisional_games": 0
+    },
+    "North Alabama": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Auburn": {
+      "wins": 8,
+      "losses": 4,
+      "provisional_games": 0
+    },
+    "Baylor": {
+      "wins": 6,
+      "losses": 6,
+      "provisional_games": 1
+    },
+    "Florida": {
+      "wins": 8,
+      "losses": 4,
+      "provisional_games": 0
+    },
+    "Florida Atlantic": {
+      "wins": 8,
+      "losses": 4,
+      "provisional_games": 0
+    },
+    "Georgia": {
+      "wins": 11,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Tennessee State": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Kentucky": {
+      "wins": 8,
+      "losses": 4,
+      "provisional_games": 0
+    },
+    "Youngstown State": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "LSU": {
+      "wins": 7,
+      "losses": 5,
+      "provisional_games": 0
+    },
+    "Clemson": {
+      "wins": 8,
+      "losses": 4,
+      "provisional_games": 0
+    },
+    "Ole Miss": {
+      "wins": 8,
+      "losses": 4,
+      "provisional_games": 0
+    },
+    "Louisville": {
+      "wins": 8,
+      "losses": 4,
+      "provisional_games": 0
+    },
+    "Mississippi State": {
+      "wins": 5,
+      "losses": 7,
+      "provisional_games": 0
+    },
+    "ULM": {
+      "wins": 2,
+      "losses": 10,
+      "provisional_games": 0
+    },
+    "Missouri": {
+      "wins": 7,
+      "losses": 5,
+      "provisional_games": 0
+    },
+    "Arkansas-Pine Bluff": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Oklahoma": {
+      "wins": 8,
+      "losses": 4,
+      "provisional_games": 0
+    },
+    "UTEP": {
+      "wins": 1,
+      "losses": 11,
+      "provisional_games": 0
+    },
+    "South Carolina": {
+      "wins": 6,
+      "losses": 6,
+      "provisional_games": 0
+    },
+    "Kent State": {
+      "wins": 3,
+      "losses": 9,
+      "provisional_games": 0
+    },
+    "Tennessee": {
+      "wins": 10,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Furman": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Texas": {
+      "wins": 10,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Texas State": {
+      "wins": 7,
+      "losses": 5,
+      "provisional_games": 1
+    },
+    "Texas A&M": {
+      "wins": 4,
+      "losses": 8,
+      "provisional_games": 0
+    },
+    "Missouri State": {
+      "wins": 4,
+      "losses": 8,
+      "provisional_games": 0
+    },
+    "Vanderbilt": {
+      "wins": 4,
+      "losses": 8,
+      "provisional_games": 0
+    },
+    "Austin Peay": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "TCU": {
+      "wins": 5,
+      "losses": 7,
+      "provisional_games": 0
+    },
+    "North Carolina": {
+      "wins": 6,
+      "losses": 6,
+      "provisional_games": 0
+    },
+    "UCF": {
+      "wins": 6,
+      "losses": 6,
+      "provisional_games": 0
+    },
+    "Bethune-Cookman": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Utah": {
+      "wins": 12,
+      "losses": 0,
+      "provisional_games": 0
+    },
+    "Idaho": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Kansas": {
+      "wins": 4,
+      "losses": 8,
+      "provisional_games": 0
+    },
+    "Long Island University": {
+      "wins": 0,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Texas Tech": {
+      "wins": 11,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Abilene Christian": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Kansas State": {
+      "wins": 4,
+      "losses": 8,
+      "provisional_games": 0
+    },
+    "Nicholls": {
+      "wins": 0,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Tulsa": {
+      "wins": 7,
+      "losses": 5,
+      "provisional_games": 0
+    },
+    "Oklahoma State": {
+      "wins": 8,
+      "losses": 4,
+      "provisional_games": 0
+    },
+    "Arizona": {
+      "wins": 9,
+      "losses": 3,
+      "provisional_games": 1
+    },
+    "Northern Arizona": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Arizona State": {
+      "wins": 6,
+      "losses": 6,
+      "provisional_games": 1
+    },
+    "Morgan State": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "BYU": {
+      "wins": 10,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Utah Tech": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Georgia Tech": {
+      "wins": 3,
+      "losses": 9,
+      "provisional_games": 0
+    },
+    "Colorado": {
+      "wins": 5,
+      "losses": 7,
+      "provisional_games": 0
+    },
+    "Cincinnati": {
+      "wins": 6,
+      "losses": 6,
+      "provisional_games": 0
+    },
+    "Boston College": {
+      "wins": 5,
+      "losses": 7,
+      "provisional_games": 0
+    },
+    "Houston": {
+      "wins": 9,
+      "losses": 3,
+      "provisional_games": 1
+    },
+    "Oregon State": {
+      "wins": 7,
+      "losses": 5,
+      "provisional_games": 1
+    },
+    "Iowa State": {
+      "wins": 6,
+      "losses": 6,
+      "provisional_games": 0
+    },
+    "Southeast Missouri State": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "West Virginia": {
+      "wins": 5,
+      "losses": 7,
+      "provisional_games": 0
+    },
+    "Coastal Carolina": {
+      "wins": 4,
+      "losses": 8,
+      "provisional_games": 0
+    },
+    "Stanford": {
+      "wins": 7,
+      "losses": 5,
+      "provisional_games": 0
+    },
+    "Hawai'i": {
+      "wins": 4,
+      "losses": 8,
+      "provisional_games": 1
+    },
+    "Virginia": {
+      "wins": 7,
+      "losses": 5,
+      "provisional_games": 0
+    },
+    "NC State": {
+      "wins": 5,
+      "losses": 7,
+      "provisional_games": 0
+    },
+    "Wake Forest": {
+      "wins": 11,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Akron": {
+      "wins": 2,
+      "losses": 10,
+      "provisional_games": 0
+    },
+    "Miami (FL)": {
+      "wins": 11,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Pittsburgh": {
+      "wins": 6,
+      "losses": 6,
+      "provisional_games": 0
+    },
+    "Miami (OH)": {
+      "wins": 8,
+      "losses": 4,
+      "provisional_games": 0
+    },
+    "Syracuse": {
+      "wins": 5,
+      "losses": 7,
+      "provisional_games": 0
+    },
+    "New Hampshire": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Duke": {
+      "wins": 7,
+      "losses": 5,
+      "provisional_games": 0
+    },
+    "Tulane": {
+      "wins": 6,
+      "losses": 6,
+      "provisional_games": 0
+    },
+    "California": {
+      "wins": 4,
+      "losses": 8,
+      "provisional_games": 0
+    },
+    "UCLA": {
+      "wins": 10,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Virginia Tech": {
+      "wins": 6,
+      "losses": 6,
+      "provisional_games": 0
+    },
+    "VMI": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Florida State": {
+      "wins": 5,
+      "losses": 7,
+      "provisional_games": 0
+    },
+    "SMU": {
+      "wins": 7,
+      "losses": 5,
+      "provisional_games": 0
+    },
+    "Minnesota": {
+      "wins": 6,
+      "losses": 6,
+      "provisional_games": 0
+    },
+    "Eastern Illinois": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Rutgers": {
+      "wins": 3,
+      "losses": 9,
+      "provisional_games": 0
+    },
+    "Massachusetts": {
+      "wins": 6,
+      "losses": 6,
+      "provisional_games": 0
+    },
+    "Illinois": {
+      "wins": 6,
+      "losses": 6,
+      "provisional_games": 0
+    },
+    "UAB": {
+      "wins": 6,
+      "losses": 6,
+      "provisional_games": 0
+    },
+    "Indiana": {
+      "wins": 10,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "North Texas": {
+      "wins": 8,
+      "losses": 4,
+      "provisional_games": 0
+    },
+    "Iowa": {
+      "wins": 10,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Northern Illinois": {
+      "wins": 1,
+      "losses": 11,
+      "provisional_games": 0
+    },
+    "Maryland": {
+      "wins": 4,
+      "losses": 8,
+      "provisional_games": 0
+    },
+    "Hampton": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Michigan": {
+      "wins": 6,
+      "losses": 6,
+      "provisional_games": 0
+    },
+    "Western Michigan": {
+      "wins": 8,
+      "losses": 4,
+      "provisional_games": 0
+    },
+    "Michigan State": {
+      "wins": 4,
+      "losses": 8,
+      "provisional_games": 0
+    },
+    "Toledo": {
+      "wins": 10,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Nebraska": {
+      "wins": 7,
+      "losses": 5,
+      "provisional_games": 0
+    },
+    "Ohio": {
+      "wins": 8,
+      "losses": 4,
+      "provisional_games": 0
+    },
+    "Northwestern": {
+      "wins": 7,
+      "losses": 5,
+      "provisional_games": 0
+    },
+    "South Dakota State": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Ohio State": {
+      "wins": 8,
+      "losses": 4,
+      "provisional_games": 0
+    },
+    "Ball State": {
+      "wins": 3,
+      "losses": 9,
+      "provisional_games": 0
+    },
+    "Oregon": {
+      "wins": 8,
+      "losses": 4,
+      "provisional_games": 0
+    },
+    "Boise State": {
+      "wins": 10,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Penn State": {
+      "wins": 7,
+      "losses": 5,
+      "provisional_games": 0
+    },
+    "Marshall": {
+      "wins": 7,
+      "losses": 5,
+      "provisional_games": 0
+    },
+    "Purdue": {
+      "wins": 3,
+      "losses": 9,
+      "provisional_games": 0
+    },
+    "Indiana State": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "USC": {
+      "wins": 9,
+      "losses": 3,
+      "provisional_games": 0
+    },
+    "Fresno State": {
+      "wins": 6,
+      "losses": 6,
+      "provisional_games": 1
+    },
+    "Washington": {
+      "wins": 8,
+      "losses": 4,
+      "provisional_games": 0
+    },
+    "Washington State": {
+      "wins": 3,
+      "losses": 9,
+      "provisional_games": 0
+    },
+    "Notre Dame": {
+      "wins": 11,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Wisconsin": {
+      "wins": 8,
+      "losses": 4,
+      "provisional_games": 0
+    },
+    "Colorado State": {
+      "wins": 3,
+      "losses": 9,
+      "provisional_games": 0
+    },
+    "Wyoming": {
+      "wins": 7,
+      "losses": 5,
+      "provisional_games": 0
+    },
+    "San Diego State": {
+      "wins": 6,
+      "losses": 6,
+      "provisional_games": 0
+    },
+    "Portland State": {
+      "wins": 0,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Utah State": {
+      "wins": 5,
+      "losses": 7,
+      "provisional_games": 1
+    },
+    "Idaho State": {
+      "wins": 1,
+      "losses": 0,
+      "provisional_games": 0
+    },
+    "UConn": {
+      "wins": 7,
+      "losses": 5,
+      "provisional_games": 0
+    },
+    "Lafayette": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "UNLV": {
+      "wins": 8,
+      "losses": 4,
+      "provisional_games": 1
+    },
+    "Memphis": {
+      "wins": 8,
+      "losses": 4,
+      "provisional_games": 0
+    },
+    "Charlotte": {
+      "wins": 1,
+      "losses": 11,
+      "provisional_games": 0
+    },
+    "The Citadel": {
+      "wins": 1,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Arkansas State": {
+      "wins": 5,
+      "losses": 7,
+      "provisional_games": 0
+    },
+    "Navy": {
+      "wins": 5,
+      "losses": 6,
+      "provisional_games": 0
+    },
+    "Towson": {
+      "wins": 0,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Rice": {
+      "wins": 2,
+      "losses": 10,
+      "provisional_games": 0
+    },
+    "Houston Christian": {
+      "wins": 0,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Temple": {
+      "wins": 3,
+      "losses": 9,
+      "provisional_games": 0
+    },
+    "Rhode Island": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "South Florida": {
+      "wins": 7,
+      "losses": 5,
+      "provisional_games": 0
+    },
+    "Florida International": {
+      "wins": 5,
+      "losses": 7,
+      "provisional_games": 0
+    },
+    "UTSA": {
+      "wins": 10,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "UT Rio Grande Valley": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Army": {
+      "wins": 6,
+      "losses": 5,
+      "provisional_games": 0
+    },
+    "Bryant": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Delaware": {
+      "wins": 6,
+      "losses": 6,
+      "provisional_games": 0
+    },
+    "Merrimack": {
+      "wins": 0,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Kennesaw State": {
+      "wins": 6,
+      "losses": 6,
+      "provisional_games": 0
+    },
+    "West Georgia": {
+      "wins": 0,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Nevada": {
+      "wins": 5,
+      "losses": 7,
+      "provisional_games": 1
+    },
+    "Western Kentucky": {
+      "wins": 4,
+      "losses": 8,
+      "provisional_games": 0
+    },
+    "San Jos\u00e9 State": {
+      "wins": 5,
+      "losses": 8,
+      "provisional_games": 0
+    },
+    "Eastern Michigan": {
+      "wins": 5,
+      "losses": 7,
+      "provisional_games": 0
+    },
+    "Air Force": {
+      "wins": 9,
+      "losses": 3,
+      "provisional_games": 0
+    },
+    "Duquesne": {
+      "wins": 0,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "New Mexico": {
+      "wins": 10,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Central Michigan": {
+      "wins": 6,
+      "losses": 6,
+      "provisional_games": 0
+    },
+    "North Dakota State": {
+      "wins": 10,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Fordham": {
+      "wins": 0,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "New Mexico State": {
+      "wins": 3,
+      "losses": 9,
+      "provisional_games": 0
+    },
+    "Jacksonville State": {
+      "wins": 9,
+      "losses": 3,
+      "provisional_games": 0
+    },
+    "Sacramento State": {
+      "wins": 2,
+      "losses": 10,
+      "provisional_games": 1
+    },
+    "Buffalo": {
+      "wins": 9,
+      "losses": 3,
+      "provisional_games": 0
+    },
+    "UAlbany": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Bowling Green": {
+      "wins": 3,
+      "losses": 9,
+      "provisional_games": 0
+    },
+    "Tarleton State": {
+      "wins": 1,
+      "losses": 0,
+      "provisional_games": 0
+    },
+    "Mississippi Valley State": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Georgia State": {
+      "wins": 5,
+      "losses": 7,
+      "provisional_games": 0
+    },
+    "North Carolina A&T": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Appalachian State": {
+      "wins": 7,
+      "losses": 5,
+      "provisional_games": 0
+    },
+    "Maine": {
+      "wins": 0,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Middle Tennessee": {
+      "wins": 7,
+      "losses": 5,
+      "provisional_games": 0
+    },
+    "Murray State": {
+      "wins": 0,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Old Dominion": {
+      "wins": 3,
+      "losses": 9,
+      "provisional_games": 0
+    },
+    "Norfolk State": {
+      "wins": 0,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Eastern Kentucky": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Georgia Southern": {
+      "wins": 8,
+      "losses": 4,
+      "provisional_games": 0
+    },
+    "Charleston Southern": {
+      "wins": 0,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "South Alabama": {
+      "wins": 7,
+      "losses": 5,
+      "provisional_games": 0
+    },
+    "SE Louisiana": {
+      "wins": 1,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Southern Miss": {
+      "wins": 4,
+      "losses": 8,
+      "provisional_games": 0
+    },
+    "Alcorn State": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Louisiana Tech": {
+      "wins": 9,
+      "losses": 3,
+      "provisional_games": 0
+    },
+    "Northwestern State": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Louisiana": {
+      "wins": 9,
+      "losses": 3,
+      "provisional_games": 0
+    },
+    "Lamar": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "James Madison": {
+      "wins": 9,
+      "losses": 3,
+      "provisional_games": 0
+    },
+    "Liberty": {
+      "wins": 11,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Troy": {
+      "wins": 4,
+      "losses": 8,
+      "provisional_games": 0
+    },
+    "Sam Houston State": {
+      "wins": 1,
+      "losses": 11,
+      "provisional_games": 0
+    },
+    "Mercyhurst": {
+      "wins": 0,
+      "losses": 3,
+      "provisional_games": 0
+    },
+    "Campbell": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Prairie View A&M": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Weber State": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Western Carolina": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Southern": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Grambling": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "UT Martin": {
+      "wins": 0,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Florida A&M": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Villanova": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "East Tennessee State": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Richmond": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "UC Davis": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Howard": {
+      "wins": 0,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Western Illinois": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Southern Utah": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Montana State": {
+      "wins": 1,
+      "losses": 0,
+      "provisional_games": 0
+    },
+    "Illinois State": {
+      "wins": 1,
+      "losses": 0,
+      "provisional_games": 0
+    },
+    "Cal Poly": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Texas Southern": {
+      "wins": 0,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Northern Colorado": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Robert Morris": {
+      "wins": 0,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Stony Brook": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Colgate": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Wofford": {
+      "wins": 0,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Holy Cross": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Central Connecticut": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Sacred Heart": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Monmouth": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Wagner": {
+      "wins": 0,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Gardner-Webb": {
+      "wins": 0,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Alabama State": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Lindenwood": {
+      "wins": 0,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Mercer": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Southern Illinois": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "North Dakota": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Eastern Washington": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Northern Iowa": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "South Dakota": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Montana": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "East Texas A&M": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Delaware State": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Stonehill": {
+      "wins": 0,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Bucknell": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Central Arkansas": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "William & Mary": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Incarnate Word": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "North Carolina Central": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "McNeese": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Samford": {
+      "wins": 0,
+      "losses": 2,
+      "provisional_games": 0
+    },
+    "Elon": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Chattanooga": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    },
+    "Tennessee Tech": {
+      "wins": 0,
+      "losses": 1,
+      "provisional_games": 0
+    }
+  }
+}
