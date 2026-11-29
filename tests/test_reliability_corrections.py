@@ -93,3 +93,22 @@ def test_provisional_or_stale_input_never_overrides_a_confirmed_final(tmp_path):
         transition(state, earlier, rows, sources)                              # an older report is refused
     later = dict(obs, observed_at='2026-11-29T09:00:00+00:00', published_at='2026-11-29T09:00:00+00:00')
     assert transition(state, later, rows, sources)['events'][0]['status'] == 'confirmed'   # newer secondary: still verified
+
+
+def test_deployments_finish_instead_of_cancelling_each_other():
+    """Nov 29 production: rapid publications every ~7 minutes cancelled each ~8-minute deployment in turn."""
+    text = (ROOT / '.github/workflows/dashboard.yml').read_text()
+    block = text.split('\nconcurrency:\n', 1)[1].split('\n\n', 1)[0]
+    assert 'group: github-pages' in block and 'cancel-in-progress: false' in block
+
+
+def test_rapid_only_deploys_skip_the_duplicate_suite_but_nothing_else():
+    text = (ROOT / '.github/workflows/dashboard.yml').read_text()
+    step = text.split('- name: Build frozen-data demo if live report absent', 1)[1].split('\n      - name:', 1)[0]
+    rule = step.split('elif', 1)[1].split('else', 1)[0]
+    assert 'workflow_dispatch' in rule and 'github-actions[bot]' in rule and 'Refresh CFBD season snapshot' in rule
+    # Only a commit limited to the rapid results files qualifies; any other path runs the full suite.
+    assert "grep -qvE '^(operations/rapid-state\\.json|web/public/fast-results\\.json|research/archive/rapid-confirmed/)'" in rule
+    assert '[ -n "$changed" ]' in rule                                         # an unreadable or empty diff runs the suite
+    assert 'PYTHONPATH=. python -m pytest -q' in step.split('else', 2)[-1]
+    assert '- name: Browser smoke at mobile widths' in text
