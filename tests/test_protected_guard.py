@@ -95,7 +95,7 @@ def test_reviewed_release_manifests_and_selection_are_per_branch():
     # Temporary v7-development event-driven release manifest (release preparation); remove after that merge.
     # The freshness-reliability manifest is the reviewed exception for that pull request (see the test below).
     manifests = guard.load_manifests(MANIFEST_DIR)
-    assert [m["head_ref"] for m in manifests] == ["ai-research-adapter", "fix/essential-quota-floor", "freshness-alert-flapping", "freshness-reliability", "fix/game-day-final-detection", "fix/sticky-tables-hype", "feature/hype-ranking-depth", "fix/multisource-lifecycle", "fix/shared-acquisition-control", "fix/timely-acquisition", "v7-development", "v9-development"]
+    assert [m["head_ref"] for m in manifests] == ["ai-research-adapter", "fix/essential-quota-floor", "fix/floor-publication-waves", "freshness-alert-flapping", "freshness-reliability", "fix/game-day-final-detection", "fix/sticky-tables-hype", "feature/hype-ranking-depth", "fix/multisource-lifecycle", "fix/shared-acquisition-control", "fix/timely-acquisition", "v7-development", "v9-development"]
     release = next(m for m in manifests if m["head_ref"] == "v7-development")
     assert release["added_file_patterns"] == {} and release["modified_additive_only"] == {} and release["modified_exact"] == {}
     assert guard.select_manifest(manifests, "v7-development", True) is release
@@ -300,6 +300,18 @@ def test_ai_research_manifest_pins_only_the_adapter_integration(monkeypatch):
     assert len(guard.evaluate(rows, m, m['head_ref'], False, none_removed)[1]) == len(rows)
     monkeypatch.setattr(guard, 'file_sha256', lambda p: '0' * 64)
     assert len(guard.evaluate([('M', p) for p in m['modified_exact']], m, m['head_ref'], True, none_removed)[1]) == len(m['modified_exact'])
+
+def test_floor_publication_manifest_pins_only_the_watcher_and_poll_workflow(monkeypatch):
+    m = _manifest('fix/floor-publication-waves')
+    # Released (PR #81); later reviewed changes to these files are pinned by their own manifests.
+    monkeypatch.setattr(guard, 'file_sha256', lambda p: m['modified_exact'][p]['sha256'])
+    assert set(m['added_files']) == {'src/cfb_analytics/floor_publication.py'}
+    assert set(m['modified_exact']) == {'src/cfb_analytics/event_watcher.py', '.github/workflows/refresh-polls.yml'}
+    rows = [('A', p) for p in m['added_files']] + [('M', p) for p in m['modified_exact']]
+    assert not guard.evaluate(rows, m, m['head_ref'], True, none_removed)[1]
+    assert len(guard.evaluate(rows, m, 'main', True, none_removed)[1]) == len(rows)
+    monkeypatch.setattr(guard, 'file_sha256', lambda p: '0' * 64)
+    assert len(guard.evaluate([('M', p) for p in m['modified_exact']], m, m['head_ref'], True, none_removed)[1]) == 2
 
 def test_hype_current_season_manifest_adds_only_the_preseason_archive_and_additive_cards():
     m = _manifest("fix/sticky-tables-hype")
