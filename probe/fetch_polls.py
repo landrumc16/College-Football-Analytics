@@ -25,17 +25,15 @@ def text(body):
     body = re.sub(r'(?i)<(br|tr|p|li|h\d|td|th|div)[^>]*>', '\n', body)
     t = html.unescape(re.sub(r'<[^>]+>', ' ', body))
     return [l.strip() for l in re.sub(r'[ \t]+', ' ', t).splitlines() if l.strip()]
-robots('https://site.api.espn.com/apis/site/v2/sports/football/college-football/rankings')
-robots('https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard')
-for url in ('https://apnews.com/hub/ap-top-25-college-football-poll',
-            'https://sports.usatoday.com/ncaa/rankings/ncaaf/coaches-poll',
-            'https://www.collegepollarchive.com/football/coaches/seasons.cfm?seasonid=2026'):
+for url in ('https://www.ncaa.com/rankings/football/fbs/associated-press',
+            'https://www.ncaa.com/rankings/football/fbs/usa-today-coaches',
+            'https://sportsdata.usatoday.com/ncaa/football/polls/coaches-poll',
+            'https://sports.usatoday.com/ncaa/football/polls/coaches-poll'):
     if not robots(url): continue
     status, body = get(url)
     ls = text(body)
-    idx = [i for i, l in enumerate(ls) if re.fullmatch(r'(1|2|3|25)', l)][:8]
+    start = next((i for i, l in enumerate(ls) if l in ('RANK', 'Rank')), None)
     print('PAGE', json.dumps({'url': url, 'status': status, 'bytes': len(body), 'sha256': hashlib.sha256(body.encode()).hexdigest(),
-          'jsonld': len(re.findall(r'application/ld\+json', body)), 'next_data': '__NEXT_DATA__' in body,
-          'title': next((l for l in ls if 'Poll' in l or 'Top 25' in l), ''), 'sample': [ls[i:i + 6] for i in idx[:4]]}, separators=(',', ':')))
-    for m in re.finditer(r'(?i)(week \d+|nov(ember)?\.? \d+, 2026)', body[:200000]):
-        print('DATE_HINT', url, m.group(0)); break
+          'title': next((l for l in ls if 'Poll' in l or 'Top 25' in l), ''),
+          'dates': re.findall(r'(?i)(?:through|week|released|updated)[^\n<]{0,40}2026', body)[:3],
+          'head': ls[start:start + 60] if start is not None else ls[:40]}, separators=(',', ':')))
