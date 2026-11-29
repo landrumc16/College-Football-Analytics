@@ -68,6 +68,8 @@ POLL_CHECKS = 6          # priority CFBD checks for one AP/Coaches release when 
 POLL_RELEASE_COST = POLL_CHECKS + 2 * POLL_REFRESH_COST
 VERIFY_POLL = 15         # seconds between live-site reads while a publication is awaited (free)
 MONITOR_INTERVAL = 600   # seconds between freshness monitor passes (GitHub API and live site only)
+RECHAIN_INTERVAL = timedelta(minutes=30)  # a chained run re-checks that its queued successor still exists
+POLL_RECOVERY_INTERVAL = timedelta(minutes=30)  # a released poll still missing on the site re-dispatches the poll refresh
 MAX_STARTS_PER_HOUR = 4  # watcher starts per hour beyond which the chain stops itself and alerts (crash loop)
 WAITING_RUN = {"queued", "pending", "waiting", "requested"}
 ACTIVE_RUN = WAITING_RUN | {"in_progress"}
@@ -412,6 +414,9 @@ class Watcher:
                                       enabled=os.environ.get("RAPID_RESULTS_ENABLED") == "true")
         self.research = None             # optional AI research adapter (issue #74); attached by main() when enabled
         self.floor = None                # time-based essential publication at the quota floor (floor_publication)
+        self.rechain = None              # re-queues a missing successor (a cancelled queued run must not end the chain)
+        self._next_rechain = None
+        self._next_poll_recovery = None
 
     @property
     def spent(self):
@@ -800,8 +805,49 @@ class Watcher:
                 self.log(f"freshness monitor failed: {str(error)[:200]}")
         return plan, finals, polls + cfp
 
+    def check_chain(self):
+        """A queued successor can disappear (cancelled during a release, dropped by GitHub). Re-check periodically and
+        re-queue it, so the chain survives until this run ends; chain_successor keeps its rate limit."""
+        now = self.clock()
+        if self.rechain is None or (self._next_rechain is not None and now < self._next_rechain):
+            return None
+        self._next_rechain = now + RECHAIN_INTERVAL
+        try:
+            action, detail = self.rechain()
+        except Exception as error:
+            action, detail = "failed", str(error)[:160]
+        if action == "queued":
+            self.log("watcher chain: successor was missing and has been re-queued")
+        elif action in ("rate-limited", "failed"):
+            self._alert(f"watcher chain {action}: {detail}")
+        return action
+
+    def recover_polls(self):
+        """GitHub's scheduler drops most scheduled poll runs (none ran Nov 25-29). While the site's AP or Coaches poll is
+        behind the newest released week, dispatch the poll refresh every 30 minutes; it publishes only verified polls
+        (two free publishers for the AP, CFBD within quota) and records anything still missing as pending. No CFBD call
+        is made here."""
+        now = self.clock()
+        if self.dry_run or (self._next_poll_recovery is not None and now < self._next_poll_recovery):
+            return None
+        self._next_poll_recovery = now + POLL_RECOVERY_INTERVAL
+        try:
+            from . import poll_refresh
+            if not poll_refresh.poll_check_needed(now, self.p.live_polls(), {"games": self.snapshot.get("games", [])}):
+                return "current"
+            if any(r.get("status") in ACTIVE_RUN for r in self.p.workflow_runs("refresh-polls.yml", 5)):
+                return "running"
+            self.p.dispatch("refresh-polls.yml")
+            self.log("poll recovery: a released poll is missing on the site; poll refresh dispatched")
+            return "dispatched"
+        except Exception as error:
+            self.log(f"poll recovery check failed: {str(error)[:160]}")
+            return "failed"
+
     def run(self, deadline):
         while True:
+            self.check_chain()
+            self.recover_polls()
             plan, _, _ = self.step()
             now = self.clock()
             waits = []
@@ -947,6 +993,10 @@ def main(argv=None):
         if action in ("rate-limited", "failed"):
             watcher._alert(f"watcher chain {chain}")
         watcher.stay_alive = action in ("queued", "already queued")
+        if watcher.stay_alive:
+            run_id = os.environ.get("GITHUB_RUN_ID", 0)
+            watcher.rechain = lambda: chain_successor(providers, watcher.clock(), run_id)
+            watcher._next_rechain = now + RECHAIN_INTERVAL
     print("chain:", chain)
     # Pace CFBD calls to the live monthly quota; an unreadable quota falls back to a conservative session.
     info = None

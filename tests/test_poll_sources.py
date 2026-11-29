@@ -100,14 +100,38 @@ def test_unverifiable_free_sources_change_nothing(tmp_path):
     assert path.read_text() == before and not (tmp_path / 'ev').exists()
 
 
-def test_cfbd_failure_after_a_free_ap_publication_still_lets_the_workflow_commit(monkeypatch):
+def test_cfbd_failure_records_a_pending_event_and_lets_the_workflow_commit(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / 'data').mkdir()
+    (tmp_path / 'data/cfbd-2026-games.json').write_text((ROOT / 'data/cfbd-2026-games.json').read_text())
+    snap = tmp_path / 'data/poll-2026-snapshot.json'
+    snap.write_text(json.dumps({'season': 2026, 'poll_weeks': {'ap_top25': 14, 'coaches_top25': 13},
+                                'ap_top25': [{'team': 'A', 'rank': 1}], 'coaches_top25': [{'team': 'C', 'rank': 1}]}))
     monkeypatch.delenv('GITHUB_EVENT_NAME', raising=False)
     monkeypatch.setenv('CFBD_API_KEY', 'dummy')
-    monkeypatch.setattr(poll_refresh, 'publish_free_ap', lambda *a, **k: True)
-    monkeypatch.setattr(poll_refresh, 'expected_poll_week', lambda now, games: 99)   # the AP poll is behind
+    monkeypatch.setattr(poll_refresh, 'publish_free_ap', lambda *a, **k: False)
+    monkeypatch.setattr(poll_refresh, 'expected_poll_week', lambda now, games: 14)
     def quota(*a, **k): raise RuntimeError('core acquisition withheld: remaining=0')
     monkeypatch.setattr(poll_refresh, 'urlopen', quota)
-    poll_refresh.main()                                       # returns normally: the AP snapshot stays written
-    monkeypatch.setattr(poll_refresh, 'publish_free_ap', lambda *a, **k: False)
-    with pytest.raises(RuntimeError):                         # without a free publication the failure still surfaces
-        poll_refresh.main()
+    poll_refresh.main()                                       # no exception: the workflow commits the pending record
+    out = json.loads(snap.read_text())
+    assert out['coaches_top25'] == [{'team': 'C', 'rank': 1}] and out['poll_weeks']['coaches_top25'] == 13   # nothing invented
+    assert out['pending_polls']['coaches_top25']['week'] == 14 and 'ap_top25' not in out['pending_polls']
+    before = snap.read_text()
+    poll_refresh.main()                                       # retries do not rewrite the record (no commit churn)
+    assert snap.read_text() == before
+
+
+def test_pending_event_clears_once_the_poll_week_is_published():
+    snap = {'poll_weeks': {'ap_top25': 14, 'coaches_top25': 14}, 'pending_polls': {'coaches_top25': {'week': 14}}}
+    assert 'pending_polls' not in poll_refresh.clear_pending(snap)
+    snap = {'poll_weeks': {'ap_top25': 14, 'coaches_top25': 13}, 'pending_polls': {'coaches_top25': {'week': 14}}}
+    assert poll_refresh.clear_pending(snap)['pending_polls'] == {'coaches_top25': {'week': 14}}
+
+
+def test_poll_due_only_after_the_sunday_release():
+    from datetime import datetime, timezone
+    games = {'games': [{'week': 13, 'start_date': '2026-11-28T03:00:00Z'}, {'week': 13, 'start_date': '2026-11-26T17:00:00Z'}]}
+    assert poll_refresh.expected_poll_week(datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc), games) is None   # before 11:00 CT
+    assert poll_refresh.expected_poll_week(datetime(2026, 11, 29, 18, 0, tzinfo=timezone.utc), games) == 14
+    assert poll_refresh.expected_poll_week(datetime(2026, 12, 1, 0, 30, tzinfo=timezone.utc), games) == 14     # quota reset

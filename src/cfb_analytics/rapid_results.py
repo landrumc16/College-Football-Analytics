@@ -67,11 +67,16 @@ def transition(state, observation, schedule, authorized_sources, *, authoritativ
         event = copy.deepcopy(prior)
         event['status'] = status
     else:
-        status = ('corrected' if changed else 'confirmed') if authoritative else checked['status']
+        # The retained schedule is published CFBD data. A secondary result for a game it already shows as final (equal
+        # scores; a different score was rejected above) must not present an already-confirmed result as provisional.
+        retained = bool(expected.get('completed')) and not authoritative
+        status = ('corrected' if changed else 'confirmed') if authoritative or retained else checked['status']
         event = {k: row[k] for k in ('game_id', 'home', 'away', 'home_score', 'away_score', 'source', 'observed_at')}
         retained_stats = stats or (prior.get('basic_stats', {}) if prior and authoritative else {})
         event.update(status=status, basic_stats=retained_stats, statistics_verified=bool(stats) and authoritative, statistics_source=row['source'] if stats else prior.get('statistics_source', prior.get('source')) if prior else row['source'], verified_at=row['observed_at'] if authoritative else None,
-                     statistics_pending=not all(set(retained_stats.get(side, {})) >= {'total_yards', 'passing_yards', 'rushing_yards', 'turnovers', 'first_downs'} for side in ('home', 'away')), model_ingestion_allowed=authoritative)
+                     statistics_pending=not all(set(retained_stats.get(side, {})) >= {'total_yards', 'passing_yards', 'rushing_yards', 'turnovers', 'first_downs'} for side in ('home', 'away')), model_ingestion_allowed=authoritative or retained)
+        if retained:
+            event['confirmed_by'] = 'retained CFBD schedule'
     out['events'] = [e for e in out['events'] if str(e['game_id']) != str(row['game_id'])] + [event]
     out['revision'] += 1
     out['history'].append({'id': identity, 'revision': out['revision'], 'observation': row, 'authoritative': authoritative, 'result': event})

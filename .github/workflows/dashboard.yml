@@ -32,9 +32,12 @@ permissions:
   actions: read        # monitor-status.json: event watcher run state
   issues: read         # monitor-status.json: the freshness monitor's open alert issue
 
+# Never cancel a running deployment: on game days results arrive faster than a deployment finishes (~8 minutes), and
+# cancelling let each new deployment cancel the previous one so nothing reached the site until a lull (Nov 29: 22
+# minutes from commit to live). GitHub keeps one running and only the newest pending run, so the latest data still ships.
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   pwa-preview:
@@ -227,6 +230,13 @@ jobs:
              && [ "$WR_CONCLUSION" = "success" ] && [ "$parent" = "$WR_SHA" ] \
              && [ "$(git log -1 --format=%an)" = "github-actions[bot]" ] && [ "$(git log -1 --format=%s)" = "Refresh CFBD season snapshot" ]; then
             echo "Suite already passed on this exact commit in the data refresh ($WR_SHA -> $(git rev-parse --short HEAD)); not repeated"
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$(git log -1 --format=%an)" = "github-actions[bot]" ] \
+             && [ "$(git log -1 --format=%s)" = "Refresh CFBD season snapshot" ] \
+             && changed="$(git diff --name-only HEAD^ HEAD 2>/dev/null)" && [ -n "$changed" ] \
+             && ! printf '%s\n' "$changed" | grep -qvE '^(operations/rapid-state\.json|web/public/fast-results\.json|research/archive/rapid-confirmed/)'; then
+            # A rapid publication commit changes only the rapid results files, which its own job already validated (code
+            # is unchanged from the parent). Skipping the duplicate suite keeps provisional finals within the 5-minute target.
+            echo "Rapid publication commit (results files only, validated by the rapid_publication job); suite not repeated"
           else
             PYTHONPATH=. python -m pytest -q
           fi
