@@ -28,7 +28,8 @@ def test_shipped_registry_keeps_every_adapter_disabled(result):
 def test_free_calendars_research_due_games_with_bounded_requests(result):
     r = result['research']
     assert r['due_games'] >= 30 and r['published_rows'] >= 30 and r['publisher_rejected'] == 0
-    assert r['requests_per_due_game'] <= 2                   # at most each school's own calendar once per round
+    assert r['calendar_requests'] <= 2 * r['due_games'] + 9   # each school and conference calendar once per round
+    assert sum(r['official_sources_per_game'].values()) == r['published_rows']
     assert set(r['tiers']) <= {'official', 'two_source'}
 
 

@@ -43,10 +43,12 @@ def test_both_schools_official_feeds_confirm_independently_and_one_publishes_on_
     d = ar.verify(GAME, report, set(), official=official)
     assert (d['decision'], d['tier'], d['home_score'], d['away_score']) == ('publish', 'two_source', 10, 17)
     pages['https://ballstatesports.com/calendar.ashx/calendar.ics?sport_id=4'] = ics('vs Central Michigan\\nTV')
+    researcher = of.OfficialFeedResearcher(feeds, fetch=pages.__getitem__)    # a new research round re-reads calendars
     d = ar.verify(GAME, researcher([GAME], NOW)[str(GAME['game_id'])], set(), official=official)
     assert (d['decision'], d['tier']) == ('publish', 'official')
     pages['https://ballstatesports.com/calendar.ashx/calendar.ics?sport_id=4'] = ics('vs Central Michigan\\nL 10-24',
                                                                                     summary='[L] Ball State Football vs Central Michigan')
+    researcher = of.OfficialFeedResearcher(feeds, fetch=pages.__getitem__)
     assert ar.verify(GAME, researcher([GAME], NOW)[str(GAME['game_id'])], set(), official=official)['decision'] == 'conflict'
 
 
@@ -105,3 +107,37 @@ def test_utep_calendar_confirms_the_niu_final_with_the_alias():
     names = ['Northern Illinois'] + load_feeds()['Northern Illinois']['aliases']
     assert result_from_ics(ics, game, 'UTEP', names) == {'status': 'final', 'home_score': 31, 'away_score': 24,
                                                          'overtime': False, 'game_date': '2026-11-28'}
+
+
+def _conference_ics(*events):
+    body = ''.join('BEGIN:VEVENT\nDTSTART:%s\nSUMMARY:%s\nDESCRIPTION:%s\\nTV: ESPN\\n\nEND:VEVENT\n' % e for e in events)
+    return 'BEGIN:VCALENDAR\n' + body + 'END:VCALENDAR'
+
+
+def test_conference_calendar_rows_are_oriented_from_either_members_view():
+    from cfb_analytics.official_feeds import conference_result
+    game = {'game_id': 1, 'home': 'TCU', 'away': 'Arizona', 'start_date': '2026-11-28T20:30:00.000Z'}
+    ics = _conference_ics(('20261128T203000Z', '[W] Football Arizona vs  TCU', '[W] Football Arizona vs  TCU\\nW 29-28'),
+                          ('20261128T203000Z', '[L] Football TCU at  Arizona', '[L] Football TCU at  Arizona\\nL 28-29'))
+    found = conference_result(ics, game, ['TCU'], ['Arizona'])
+    assert (found['home_score'], found['away_score'], found['status']) == (28, 29, 'final')
+    other = {'game_id': 2, 'home': 'Utah', 'away': 'BYU', 'start_date': '2026-11-28T20:30:00.000Z'}
+    assert conference_result(ics, other, ['Utah'], ['BYU']) is None
+
+
+def test_conference_calendar_is_an_independent_official_family_and_fetched_once():
+    from cfb_analytics import ai_research as ar
+    from cfb_analytics.official_feeds import OfficialFeedResearcher
+    games = [{'game_id': 1, 'home': 'TCU', 'away': 'Arizona', 'start_date': '2026-11-28T20:30:00.000Z'},
+             {'game_id': 2, 'home': 'Baylor', 'away': 'Iowa State', 'start_date': '2026-11-28T20:30:00.000Z'}]
+    ics = _conference_ics(('20261128T203000Z', '[W] Football Arizona vs  TCU', '[W] Football Arizona vs  TCU\\nW 29-28'),
+                          ('20261128T203000Z', '[W] Football Baylor vs  Iowa State', '[W] Football Baylor vs  Iowa State\\nW 42-31'))
+    calls = []
+    conferences = {'Big 12': {'site': 'https://big12sports.com', 'ics': '/calendar.ashx/calendar.ics?sport_id=4'}}
+    r = OfficialFeedResearcher({}, conferences=conferences, members={'Big 12': ['TCU', 'Arizona', 'Baylor', 'Iowa State']},
+                               fetch=lambda url: calls.append(url) or ics, pause=0)
+    reports = r(games, None)
+    assert len(calls) == 1                                       # one request per calendar per research call
+    claim = reports['2']['claims'][0]
+    assert (claim['home_score'], claim['away_score']) == (42, 31)
+    assert 'big12sports.com' in ar.load_official()               # official tier: a conference office

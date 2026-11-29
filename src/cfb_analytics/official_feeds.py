@@ -136,6 +136,7 @@ class OfficialFeedResearcher:
         self.members = {c: set(t) for c, t in (members or {}).items()}
         self.fetch = fetch or self._fetch
         self.pause, self.requests, self._robots = pause, 0, {}
+        self._round, self._cache = None, {}
 
     def _allowed(self, url):
         site = '/'.join(url.split('/')[:3])
@@ -159,7 +160,10 @@ class OfficialFeedResearcher:
         return body
 
     def __call__(self, games, now):
-        reports, cache = {}, {}
+        reports = {}
+        if now is None or now != self._round:          # one request per calendar per research round (all batches)
+            self._round, self._cache = now, {}
+        cache = self._cache
 
         def calendar(url):                              # one request per calendar per research call
             if url not in cache:

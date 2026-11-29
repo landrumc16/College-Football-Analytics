@@ -68,14 +68,20 @@ def alter_result(ics, kickoff, delta):
     raise ValueError('event not found')
 
 
-def research(schedule, calendars, feeds, state=None):
+def research(schedule, calendars, feeds, state=None, *, conferences=None, members=None):
     fetched = []
-    by_url = {feeds[t]['site'].rstrip('/') + feeds[t]['ics']: t for t in feeds if feeds[t].get('ics')}
+    by_url = {feeds[t]['site'].rstrip('/') + feeds[t]['ics']: ('team', t) for t in feeds if feeds[t].get('ics')}
+    conferences = conferences or {}
+    by_url.update({info['site'].rstrip('/') + info['ics']: ('conference', c) for c, info in of.load_conferences().items()})
 
     def fetch(url):                                    # recorded official calendars; any other request is refused
         fetched.append(url)
-        return calendars[by_url[url]]
-    researcher = of.OfficialFeedResearcher(feeds, fetch=fetch, pause=0)
+        kind, name = by_url[url]
+        found = (calendars if kind == 'team' else conferences).get(name)
+        if found is None:
+            raise RuntimeError('calendar not recorded: ' + name)
+        return found
+    researcher = of.OfficialFeedResearcher(feeds, fetch=fetch, pause=0, members=members)
     rows, ledger, _ = ar.research_round(schedule, state or {'events': []}, researcher, NOW, adapter='official_feeds',
                                         max_games=200)
     return rows, ledger, fetched
@@ -87,6 +93,8 @@ def replay(workdir: Path):
     pre_games = load('cfbd-games-2026-11-28T1859.json.gz')
     cfbd_after = load('cfbd-games-2026-11-29T0015.json.gz')
     calendars = load('official-ics-2026-11-29.json.gz')
+    conferences = load('official-conference-ics-2026-11-29.json.gz')
+    members = pre['conference_members']
     feeds = of.load_feeds()
     schedule = ar.research_schedule(pre['schedule'], pre_games['games'])
     registry = json.loads((ROOT / 'operations/rapid-sources.json').read_text())
@@ -101,13 +109,14 @@ def replay(workdir: Path):
                     '--output', files['fast-results.json'], '--archive', archive]
 
     # 1-2. Research and intake.
-    rows, ledger, fetched = research(schedule, calendars, feeds)
+    rows, ledger, fetched = research(schedule, calendars, feeds, conferences=conferences, members=members)
     rows, dropped = ar.prevalidate(rows, schedule, None, registry)
     batch = ar.write_batch(inbox, index, rows, NOW)
     due = [d for d in ledger]
     report['research'] = {'due_games': len(due), 'published_rows': len(rows), 'publisher_rejected': len(dropped),
                           'decisions': dict(sorted({d['decision']: sum(x['decision'] == d['decision'] for x in ledger) for d in ledger}.items())),
                           'tiers': dict(sorted({r.get('confirmation_tier', 'n/a'): sum(x.get('confirmation_tier', 'n/a') == r.get('confirmation_tier', 'n/a') for x in rows) for r in rows}.items())),
+                          'official_sources_per_game': dict(sorted({n: sum(len(r.get('independent_families') or []) == n for r in rows) for n in {len(r.get('independent_families') or []) for r in rows}}.items())),
                           'calendar_requests': len(fetched), 'requests_per_due_game': round(len(fetched) / max(len(due), 1), 2),
                           'batch_id': batch}
 
@@ -129,7 +138,8 @@ def replay(workdir: Path):
     report['provisional'] = {'events': len(public['events']), 'statuses': sorted({e['status'] for e in public['events']}),
                              'model_ingestion_allowed': sum(e['model_ingestion_allowed'] for e in public['events']),
                              'agree_with_cfbd': agree, 'disagree_with_cfbd': disagree, 'cfbd_not_final_yet': pending,
-                             'fbs_records_updated_provisionally': moved}
+                             'fbs_records_updated_provisionally': moved,
+                             'statistics_pending': sum(e['statistics_pending'] for e in public['events'])}
 
     # 4. CFBD reconciliation (the refresh workflow's --reconcile-only step) and permanent archive.
     confirmed_path = workdir / 'confirmed-games.json'
@@ -144,7 +154,7 @@ def replay(workdir: Path):
     # 5. Resilience. Duplicate batch replay and re-research change nothing.
     before = (files['state.json'].read_text(), digest(archive))
     cli('--inbox', inbox / f'{batch}.json', '--expected-batch', batch, *publish_args)
-    rows2, _, _ = research(schedule, calendars, feeds)
+    rows2, _, _ = research(schedule, calendars, feeds, conferences=conferences, members=members)
     batch2 = ar.write_batch(inbox, index, ar.prevalidate(rows2, schedule, None, registry)[0], NOW)
     cli('--inbox', inbox / f'{batch2}.json', '--expected-batch', batch2, *publish_args)
     cli('--inbox', workdir / 'none.json', '--reconcile-only', '--cfbd-snapshot', files['cfbd-after.json'], *publish_args)
@@ -157,11 +167,11 @@ def replay(workdir: Path):
     report['recovery'] = {'public_file_restored_identically': files['fast-results.json'].read_text() == expected_public}
 
     # Conflict: one school's calendar disagrees with its opponent's - the game is withheld, nothing is published.
-    two = next(r for r in rows if len(r.get('independent_families') or []) >= 2)
+    two = next(r for r in rows if len(r.get('independent_families') or []) >= 2 and r['home'] in calendars and r['away'] in calendars)
     game = next(g for g in schedule if str(g['game_id']) == str(two['game_id']))
     tampered = copy.deepcopy(calendars)
     tampered[game['home']] = alter_result(tampered[game['home']], game['start_date'], 3)
-    rows3, ledger3, _ = research([game], tampered, feeds)
+    rows3, ledger3, _ = research([game], tampered, feeds, conferences=conferences, members=members)
     decision = next(d for d in ledger3 if str(d['game_id']) == str(game['game_id']))
     report['conflict'] = {'game': f"{game['away']} at {game['home']}", 'decision': decision['decision'], 'published': len(rows3)}
 
