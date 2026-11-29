@@ -21,8 +21,9 @@ def result(tmp_path_factory):
         urllib.request.urlopen = blocked
 
 
-def test_shipped_registry_keeps_every_adapter_disabled(result):
-    assert result['shipped_registry'] == {'enabled': False, 'adapters': {'official_feeds': False, 'ai_research': False}}
+def test_shipped_registry_enables_only_the_free_official_sources(result):
+    # Owner-authorized activation (issue #74): free official calendars on, paid AI research off.
+    assert result['shipped_registry'] == {'enabled': True, 'adapters': {'official_feeds': True, 'ai_research': False}}
 
 
 def test_free_calendars_research_due_games_with_bounded_requests(result):

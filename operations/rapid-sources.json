@@ -1,10 +1,11 @@
 {
-  "enabled": false,
+  "enabled": true,
   "sources": {
     "https://api.collegefootballdata.com/games": "cfbd"
   },
   "adapters": {
-    "official_feeds": false,
+    "official_feeds": true,
     "ai_research": false
-  }
+  },
+  "activation": "Owner-authorized 2026-11-29 (issue #74): rapid results with free official university and conference calendars. Paid AI research stays disabled."
 }

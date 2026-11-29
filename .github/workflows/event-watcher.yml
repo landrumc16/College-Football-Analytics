@@ -45,9 +45,10 @@ jobs:
         run: python -m pip install anthropic
       - name: Watch (or one real-provider dry run when requested)
         env:
-          RAPID_RESULTS_ENABLED: ${{ vars.RAPID_RESULTS_ENABLED || 'false' }}
-          # Free official-feed results (issue #74): no key, no cost; off until the owner sets the variable.
-          OFFICIAL_RESULTS_ENABLED: ${{ vars.OFFICIAL_RESULTS_ENABLED || 'false' }}
+          # Owner-authorized activation (issue #74, 2026-11-29): rapid results from free official university and
+          # conference calendars. Setting either repository variable to 'false' switches it off again.
+          RAPID_RESULTS_ENABLED: ${{ vars.RAPID_RESULTS_ENABLED || 'true' }}
+          OFFICIAL_RESULTS_ENABLED: ${{ vars.OFFICIAL_RESULTS_ENABLED || 'true' }}
           # Optional paid AI research fallback (issue #74): off unless the owner sets the variable and adds an API key.
           AI_RESEARCH_ENABLED: ${{ vars.AI_RESEARCH_ENABLED || 'false' }}
           AI_RESEARCH_MODEL: ${{ vars.AI_RESEARCH_MODEL || '' }}

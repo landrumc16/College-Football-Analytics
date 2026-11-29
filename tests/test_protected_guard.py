@@ -295,6 +295,8 @@ def test_essential_quota_floor_manifest_pins_only_the_quota_correction(monkeypat
 
 def test_ai_research_manifest_pins_only_the_adapter_integration(monkeypatch):
     m = _manifest('ai-research-adapter')
+    # Released (PR #83); the owner-authorized activation then edited the watcher workflow's defaults.
+    monkeypatch.setattr(guard, 'file_sha256', lambda p: m['modified_exact'][p]['sha256'])
     rows = [('A', p) for p in m['added_files']] + [('M', p) for p in m['modified_exact']]
     assert 'src/cfb_analytics/ai_research.py' in m['added_files']
     assert not guard.evaluate(rows, m, m['head_ref'], True, none_removed)[1]
