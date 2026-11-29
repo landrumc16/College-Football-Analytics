@@ -12,8 +12,9 @@ def text(body):
     t = html.unescape(re.sub(r'<[^>]+>', ' ', body))
     return [l.strip() for l in re.sub(r'[ \t]+', ' ', t).splitlines() if l.strip()]
 ap = get('https://www.ncaa.com/rankings/football/fbs/associated-press')
-links = sorted(set(re.findall(r'href="(/rankings/football/fbs/[^"#?]+)"', ap)))
-print('LINKS', json.dumps(links))
+links = sorted(set(re.findall(r'href="([^"]*rankings[^"]*)"', ap)))
+print('LINKS', json.dumps(links[:60]))
+links = [re.sub(r'^https://www\.ncaa\.com', '', l) for l in links if 'football' in l]
 for path in links:
     if 'coach' not in path: continue
     body = get('https://www.ncaa.com' + path); ls = text(body)
