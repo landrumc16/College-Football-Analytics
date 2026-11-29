@@ -1,0 +1,309 @@
+=====FILE: engine.py=====
+import numpy as np, pandas as pd, math
+df=pd.read_pickle('hist.pkl')
+df['margin']=df.homePts-df.awayPts
+df['win']=(df.margin>0).astype(int)
+# FBS membership per season: appears >=8 times
+def fbs_set(d):
+    c=pd.concat([d.home,d.away]).value_counts(); return set(c[c>=8].index)
+FBS={s:fbs_set(d) for s,d in df.groupby('season')}
+df['both']=[(h in FBS[s]) and (a in FBS[s]) for s,h,a in zip(df.season,df.home,df.away)]
+conf={}
+for s,d in df.groupby('season'):
+    m={}
+    for t,c in list(zip(d.home,d.homeConf))+list(zip(d.away,d.awayConf)): m[t]=c
+    conf[s]=m
+def name(s,t): return t if t in FBS[s] else 'FCS'
+
+def run_season(s,prev,alpha=.6,kappa=0.0,lam=6.0,hfa=3.0,cap=28,decay=1.0,ymode='margin',effk=None,effw=0.0,tf=None):
+    """returns dict week-> (ratings dict) used to predict that week; and final ratings."""
+    d=df[df.season==s].sort_values('week')
+    teams=sorted(set(name(s,t) for t in pd.concat([d.home,d.away])))
+    idx={t:i for i,t in enumerate(teams)}; n=len(teams)
+    prior0=np.array([alpha*prev.get(t,0.0) for t in teams])
+    cf=np.array([conf[s].get(t,'FCS') if t!='FCS' else 'FCS' for t in teams])
+    H=np.array([idx[name(s,t)] for t in d.home]);A=np.array([idx[name(s,t)] for t in d.away])
+    NN=(1-d.neutral.values).astype(float); W=d.week.values
+    m=d.margin.values.astype(float)
+    if effk is not None and effw>0:
+        em=effk(d)  # efficiency-implied margin
+        y_raw=(1-effw)*m+effw*em
+    else: y_raw=m
+    y=y_raw-hfa*NN
+    if tf=='cap': y=np.clip(y,-cap,cap)
+    elif tf=='soft': y=cap*np.tanh(y/cap)
+    else: y=np.clip(y,-cap,cap)
+    out={}
+    maxw=int(W.max())
+    for w in range(1,maxw+2):
+        mask=W<w
+        r=np.zeros(n)
+        if mask.sum()==0:
+            out[w]=prior0.copy(); continue
+        wt=decay**(w-1-W[mask])
+        X=np.zeros((mask.sum(),n)); ii=np.arange(mask.sum())
+        X[ii,H[mask]]+=1; X[ii,A[mask]]-=1
+        def solve(prior):
+            M=X.T@(X*wt[:,None])+lam*np.eye(n)
+            b=X.T@(wt*y[mask])+lam*prior
+            return np.linalg.solve(M,b)
+        r=solve(prior0)
+        if kappa>0:
+            cm={c:r[cf==c].mean() for c in set(cf)}
+            prior=prior0+kappa*np.array([cm[c] for c in cf])-kappa*np.array([prior0[cf==c].mean() for c in cf])
+            r=solve(prior)
+        r=r-r[cf!='FCS'].mean()  # center on FBS
+        out[w]=r
+    return teams,idx,out,H,A,d
+
+def walk(params,seasons=range(2015,2026),scale=19.5):
+    """returns frame of predictions: row per game with model margin."""
+    prev={}
+    rows=[]
+    for s in seasons:
+        teams,idx,out,H,A,d=run_season(s,prev,**params)
+        pm=np.zeros(len(d))
+        for k,(h,a,w) in enumerate(zip(H,A,d.week.values)):
+            r=out[int(w)]; pm[k]=r[h]-r[a]
+        dd=d.copy(); dd['pm']=pm
+        dd['nn']=(1-dd.neutral)
+        rows.append(dd)
+        fin=out[max(out)]
+        prev={t:fin[i] for i,t in enumerate(teams)}
+    return pd.concat(rows)
+
+def metrics(p,y):
+    p=np.clip(p,1e-3,1-1e-3)
+    return dict(ll=-np.mean(y*np.log(p)+(1-y)*np.log(1-p)),brier=np.mean((p-y)**2),acc=np.mean((p>.5)==(y==1)))
+
+=====FILE: tune.py=====
+import sys,time;sys.path.insert(0,'.')
+from engine import *
+TRAIN=[2016,2017,2018,2019,2021]; TEST=[2022,2023,2024,2025]
+def score(params,seasons,scale=None,hfa_pred=None):
+    seas=[2015]+[s for s in seasons] if False else list(range(2015,2026))
+    r=walk(params,seasons=range(2015,2026))
+    r=r[r.both&r.season.isin(seasons)]
+    y=r.win.values
+    hp=params.get('hfa',3.0) if hfa_pred is None else hfa_pred
+    best=None
+    for sc in ([scale] if scale else (12,14,16,18,20)):
+        m=metrics(1/(1+10**(-(r.pm+hp*r.nn)/sc)),y)
+        if best is None or m['ll']<best[0]['ll']: best=(m,sc)
+    return best
+if __name__=='__main__':
+    t=time.time()
+    base=dict(alpha=.6,kappa=0,lam=6,hfa=3.0,cap=28,decay=1.0)
+    print('base',score(base,TRAIN),time.time()-t)
+    cur=dict(base); 
+    grid=dict(alpha=[.3,.5,.7,.9],kappa=[0,.3,.6,1.0],lam=[2,4,8,12,20],hfa=[2.0,3.0,4.0],cap=[21,28,35,45],decay=[1.0,.95,.9,.85])
+    for rnd in range(2):
+        for k,vals in grid.items():
+            res=[]
+            for v in vals:
+                p=dict(cur);p[k]=v;res.append((score(p,TRAIN)[0]['ll'],v))
+            res.sort(); cur[k]=res[0][1]; print(rnd,k,[(round(a,4),b) for a,b in res[:3]],flush=True)
+    print('tuned',cur)
+    print('TRAIN',score(cur,TRAIN)); 
+    sc=score(cur,TRAIN)[1]
+    print('TEST (scale from train)',score(cur,TEST,scale=sc),'baseline test',score(base,TEST,scale=19.5 if False else None))
+    import json;json.dump(cur,open('tuned.json','w'))
+
+=====FILE: eff.py=====
+import sys,json;sys.path.insert(0,'.')
+from engine import *
+import tune
+tuned=json.load(open('tuned.json'))
+TRAIN,TEST=tune.TRAIN,tune.TEST
+# fit efficiency->margin on TRAIN seasons, FBS vs FBS
+d=df[df.season.isin(TRAIN)&df.both&df.hOffPPA.notna()]
+def feats(d):
+    return np.column_stack([d.hOffPPA-d.aOffPPA, d.hOffSR-d.aOffSR, d.hOffExp-d.aOffExp, d.hDefPPA-d.aDefPPA, d.hDefSR-d.aDefSR, d.hDefExp-d.aDefExp])
+F=feats(d); tgt=(d.margin-3.0*(1-d.neutral)).values
+# only 'offense diff' columns carry unique info (defense mirrors opponent offense) -> use first 3
+F3=F[:,:3]
+coef,*_=np.linalg.lstsq(np.column_stack([F3,np.ones(len(F3))]),tgt,rcond=None)
+pred=np.column_stack([F3,np.ones(len(F3))])@coef
+print('coef',coef.round(2),'R2 of margin explained by efficiency (same game):',1-np.var(tgt-pred)/np.var(tgt))
+def effk(dd):
+    f=feats(dd.fillna(0))[:,:3]
+    return f@coef[:3]+coef[3]+3.0*(1-dd.neutral.values)
+for effw in (0,.25,.5,.75,1.0):
+    p=dict(tuned);p['effk']=effk;p['effw']=effw
+    tr=tune.score(p,TRAIN); te=tune.score(p,TEST,scale=tr[1])
+    print('effw',effw,'train ll %.4f acc %.3f | test ll %.4f acc %.3f brier %.4f scale %s'%(tr[0]['ll'],tr[0]['acc'],te[0]['ll'],te[0]['acc'],te[0]['brier'],tr[1]),flush=True)
+
+=====FILE: mk.py=====
+import sys,json;sys.path.insert(0,'.')
+from engine import *
+import tune
+from sklearn.linear_model import LogisticRegression
+tuned=json.load(open('tuned.json'))
+r=walk(tuned); r=r[r.both&r.spread.notna()].copy()
+r['pmh']=r.pm+3.0*r.nn; r['mk']=-r.spread
+TRAIN=r[r.season.isin(tune.TRAIN)]; TEST=r[r.season.isin(tune.TEST)]
+def fitev(cols,C=1e4):
+    m=LogisticRegression(C=C,max_iter=1000).fit(TRAIN[cols]/10,TRAIN.win)
+    p=m.predict_proba(TEST[cols]/10)[:,1]; return metrics(p,TEST.win.values),m
+print('n test',len(TEST))
+print('model only ',fitev(['pmh'])[0])
+mk,_=fitev(['mk']); print('market only',mk)
+both,m=fitev(['pmh','mk']); print('model+market',both,m.coef_.round(3))
+# add week-dependence: model weight shrinks with week? interaction
+for w0,w1 in ((1,3),(4,8),(9,16)):
+    ts=TEST[(TEST.week>=w0)&(TEST.week<=w1)]; tr=TRAIN
+    for cols in (['mk'],['pmh','mk']):
+        m=LogisticRegression(C=1e4,max_iter=1000).fit(tr[cols]/10,tr.win)
+        print('weeks',w0,w1,cols,{k:round(v,4) for k,v in metrics(m.predict_proba(ts[cols]/10)[:,1],ts.win.values).items()},len(ts))
+
+=====FILE: edge.py=====
+import sys,json;sys.path.insert(0,'.')
+from engine import *
+import tune
+from sklearn.linear_model import LogisticRegression
+tuned=json.load(open('tuned.json'))
+r=walk(tuned); r=r[r.spread.notna()].sort_values(['season','week']).copy()
+r['pmh']=r.pm+3.0*r.nn; r['mk']=-r.spread
+# efficiency-implied margin (fit simple, train seasons) for luck feature
+tr0=r[r.season.isin(tune.TRAIN)&r.both&r.hOffPPA.notna()]
+F=lambda d: np.column_stack([d.hOffPPA-d.aOffPPA,d.hOffSR-d.aOffSR,np.ones(len(d))])
+c,*_=np.linalg.lstsq(F(tr0),tr0.margin.values,rcond=None)
+r['em']=F(r.fillna(0))@c
+r['ats']=r.margin-r.mk      # >0: home beat the market
+r['luck']=r.margin-r.em     # >0: home outscored its efficiency
+# running per-team (team-perspective) averages of prior games this season, with shrink n/(n+k)
+from collections import defaultdict
+for feat in ('ats','luck'):
+    out=np.zeros(len(r))
+    for s,g in r.groupby('season'):
+        sums=defaultdict(float);cnt=defaultdict(int)
+        idxs=g.index
+        for w,gw in g.groupby('week'):
+            for i,row in gw.iterrows():
+                pos=r.index.get_loc(i)
+                hv=sums[row.home]/(cnt[row.home]+3); av=sums[row.away]/(cnt[row.away]+3)
+                out[pos]=hv-av
+            for i,row in gw.iterrows():
+                v=row[feat]; sums[row.home]+=v; cnt[row.home]+=1; sums[row.away]-=v; cnt[row.away]+=1
+    r[feat+'_f']=out
+e=r[r.both]
+TR=e[e.season.isin(tune.TRAIN)];TE=e[e.season.isin(tune.TEST)]
+def ev(cols):
+    m=LogisticRegression(C=1e4,max_iter=2000).fit(TR[cols]/10,TR.win)
+    return {k:round(v,4) for k,v in metrics(m.predict_proba(TE[cols]/10)[:,1],TE.win.values).items()},m.coef_.round(3)
+print('market           ',ev(['mk']))
+print('+ATS momentum    ',ev(['mk','ats_f']))
+print('+efficiency luck ',ev(['mk','luck_f']))
+print('+both            ',ev(['mk','ats_f','luck_f']))
+print('+model margin    ',ev(['mk','pmh','ats_f','luck_f']))
+# league-wide: how much does ATS momentum predict next-game ATS residual?
+x=TE.ats_f;y=TE.ats
+print('corr(ats momentum, next ATS resid) test:',np.corrcoef(x,y)[0,1].round(4),' luck:',np.corrcoef(TE.luck_f,TE.ats)[0,1].round(4))
+x=TR.ats_f;y=TR.ats
+print('train corr',np.corrcoef(x,y)[0,1].round(4),np.corrcoef(TR.luck_f,TR.ats)[0,1].round(4))
+
+=====FILE: tuned.json=====
+{"alpha": 0.7, "kappa": 1.0, "lam": 4, "hfa": 3.0, "cap": 45, "decay": 1.0}
+=====FILE: prior.py=====
+import sys,json;sys.path.insert(0,'.')
+from engine import *
+rost=pd.read_pickle('roster.pkl')
+tuned=json.load(open('tuned.json'))
+# 1) prior-free season performance ratings (target + previous-season feature)
+perf={}
+for s in range(2015,2026):
+    teams,idx,out,H,A,d=run_season(s,{},alpha=0,kappa=0,lam=0.5,hfa=3.0,cap=45,decay=1.0)
+    fin=out[max(out)]; perf[s]={t:fin[i] for i,t in enumerate(teams) if t!='FCS'}
+    perf[s]['__FCS']=fin[idx['FCS']] if 'FCS' in idx else -26
+def feats(Y):
+    fb=sorted(FBS[Y]) if Y in FBS else None
+    r=rost[rost.season==Y].set_index('team')
+    rp=rost[rost.season==Y-1].set_index('team') if Y-1>=2015 else None
+    rows=[]
+    for t in fb:
+        x=dict(team=t,season=Y)
+        pv=perf.get(Y-1,{}).get(t,np.nan); x['prev']=pv
+        pv2=perf.get(Y-2,{}).get(t,np.nan); x['prev2']=pv2
+        g=lambda c: r[c].get(t,np.nan) if t in r.index else np.nan
+        x['talent']=g('talent'); x['recruit']=g('recruitPoints'); x['retPPA']=g('retPPA'); x['retUsage']=g('retUsage')
+        x['retPass']=g('retPass')
+        pin=g('portalInStars'); pout=g('portalOutStars'); x['portal']=(pin-pout) if Y>=2021 and not np.isnan(pin) else np.nan
+        c=g('coach'); cp=rp['coach'].get(t,np.nan) if rp is not None and t in rp.index else np.nan
+        x['coachChg']=float(isinstance(c,str) and isinstance(cp,str) and c!=cp) if isinstance(c,str) and isinstance(cp,str) else np.nan
+        x['target']=perf.get(Y,{}).get(t,np.nan)
+        rows.append(x)
+    return pd.DataFrame(rows)
+F=pd.concat([feats(Y) for Y in range(2016,2026)],ignore_index=True)
+# z-score talent/recruit/portal within season
+for c in ['talent','recruit','portal','retPPA','retUsage','retPass']:
+    F[c+'_z']=F.groupby('season')[c].transform(lambda s:(s-s.mean())/s.std())
+F.to_pickle('F.pkl')
+print(F.groupby('season')[['prev','talent','recruit','retPPA','retUsage','portal','coachChg']].apply(lambda d:d.notna().mean()).round(2))
+# 2) walk-forward regression predicting target
+from sklearn.linear_model import Ridge
+def design(df,cols):
+    X=df[cols].copy()
+    for c in cols: X[c]=X[c].fillna(0.0)
+    return X.values
+sets={'prev only':['prev'],
+      '+talent':['prev','talent_z'],
+      '+talent+recruit':['prev','talent_z','recruit_z'],
+      '+retPPA':['prev','talent_z','retPPA_z'],
+      '+ret both':['prev','talent_z','retPPA_z','retUsage_z'],
+      '+portal':['prev','talent_z','retPPA_z','portal_z'],
+      '+coach':['prev','talent_z','retPPA_z','portal_z','coachChg'],
+      'no prev':['talent_z','recruit_z','retPPA_z']}
+res={}
+for name,cols in sets.items():
+    errs=[];base=[]
+    for Y in (2019,2021,2022,2023,2024,2025):
+        tr=F[(F.season<Y)&(F.season!=2020)].dropna(subset=['target'])
+        te=F[F.season==Y].dropna(subset=['target'])
+        tr=tr.copy();te=te.copy()
+        # missing prev -> fill with -12 (typical new team)
+        tr['prev']=tr['prev'].fillna(-12);te['prev']=te['prev'].fillna(-12)
+        m=Ridge(alpha=3.0).fit(design(tr,cols),tr.target)
+        p=m.predict(design(te,cols)); errs.append(np.sqrt(np.mean((te.target-p)**2)))
+        base.append(np.sqrt(np.mean((te.target-0.7*te.prev)**2)))
+    print(f'{name:18s} rmse by yr',np.round(errs,2),'mean %.2f'%np.mean(errs),'| baseline 0.7*prev %.2f'%np.mean(base))
+
+=====FILE: prior2.py=====
+import sys,json;sys.path.insert(0,'.')
+from engine import *
+from sklearn.linear_model import Ridge
+F=pd.read_pickle('F.pkl'); tuned=json.load(open('tuned.json'))
+TEST=[2019,2021,2022,2023,2024,2025]
+sets={'talent+ret+coach':['prev','talent_z','retPPA_z','coachChg'],
+      'talent+recruit+ret+coach':['prev','talent_z','recruit_z','retPPA_z','coachChg'],
+      'talent+ret':['prev','talent_z','retPPA_z']}
+def design(df,cols): 
+    return df[cols].fillna(0.0).values
+# baseline predictions (tuned engine, prior = 0.7*prev tuned-final)
+base=walk(tuned); base=base[base.both&base.spread.notna()]
+def predictions(cols,lam,kappa,ridgeA=3.0,pw=1.0):
+    frames=[]
+    for Y in TEST:
+        tr=F[(F.season<Y)&(F.season!=2020)].dropna(subset=['target']).copy(); te=F[F.season==Y].copy()
+        tr['prev']=tr['prev'].fillna(-12); te['prev']=te['prev'].fillna(-12)
+        m=Ridge(alpha=ridgeA).fit(design(tr,cols),tr.target)
+        pred=dict(zip(te.team,m.predict(design(te,cols))*pw))
+        pred['FCS']=-0.7*28
+        p=dict(tuned);p.update(alpha=1.0,lam=lam,kappa=kappa)
+        teams,idx,out,H,A,d=run_season(Y,pred,**p)
+        pm=np.array([out[int(w)][h]-out[int(w)][a] for h,a,w in zip(H,A,d.week.values)])
+        dd=d.copy();dd['pm']=pm;dd['nn']=1-dd.neutral;frames.append(dd)
+    r=pd.concat(frames); return r[r.both&r.spread.notna()]
+def score(r,scale=18,weeks=None):
+    if weeks: r=r[(r.week>=weeks[0])&(r.week<=weeks[1])]
+    return metrics(1/(1+10**(-(r.pm+3.0*r.nn)/scale)),r.win.values),len(r)
+b=base[base.season.isin(TEST)]
+def fmt(m): return 'll %.4f acc %.3f'%(m['ll'],m['acc'])
+print('market        ', *[fmt(metrics(1/(1+10**(b[(b.week>=a)&(b.week<=z)].spread/19.5)),b[(b.week>=a)&(b.week<=z)].win.values)) for a,z in ((1,3),(4,8),(1,16))],sep=' | ')
+print('baseline prior', *[fmt(score(b,weeks=w)[0]) for w in ((1,3),(4,8),(1,16))],sep=' | ')
+for name,cols in sets.items():
+    for lam,kap in ((4,1.0),(6,1.0),(8,1.0),(6,0.5)):
+        r=predictions(cols,lam,kap)
+        print(f'{name:24s} lam{lam} k{kap}',*[fmt(score(r,weeks=w)[0]) for w in ((1,3),(4,8),(1,16))],sep=' | ',flush=True)
+
+=====FILE: priorfit.json=====
+{"coef": [0.45693055343809613, 4.092570433379044, 1.5987108760291844, -2.9411499472383165], "intercept": 0.9847203924224215, "mean_talent": 672.0002173913043, "sd_talent": 135.87033321832072, "mean_ret": 0.4182647058823529, "sd_ret": 0.2792797146972804}
