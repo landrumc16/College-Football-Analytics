@@ -7,6 +7,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
 import { startAsDeclinedVisitor } from './consent-prompt.mjs';
 import { chooseSection, chooseSchool, openDestination } from './section-navigation.mjs';
+import { escapeRegExp as esc } from './schedule-data.mjs';
 
 const PORT = 4211, base = `http://127.0.0.1:${PORT}/`;
 const evidence = process.env.EVIDENCE || 'docs/evidence/stat-explanations';
@@ -79,7 +80,7 @@ try {
     await chooseSection(page, 'Rankings sections', 'Model Rankings');
     const top = [...report.rankings].sort((a, b) => a.rank - b.rank)[0];
     // V9 places the National Intelligence block (its own takeaway and explanation) above Model Rankings.
-    assert.match(await standard(page, page.locator('main'), 'model rankings', 'section.notice'), new RegExp(`^${top.team} leads our rankings`));
+    assert.match(await standard(page, page.locator('main'), 'model rankings', 'section.notice'), new RegExp(`^${esc(top.team)} leads our rankings`));
     assert.equal(await page.locator('main details.stat-explain:not(section.notice *)').count(), 1, 'one explanation for the rankings group');
     // Polls.
     await chooseSection(page, 'Rankings sections', 'Poll Rankings');

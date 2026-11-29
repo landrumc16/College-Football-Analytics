@@ -7,6 +7,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
 import { startAsDeclinedVisitor } from './consent-prompt.mjs';
 import { openDestination, PRIMARY } from './section-navigation.mjs';
+import { escapeRegExp as esc } from './schedule-data.mjs';
 
 const PORT = 4183;
 const base = `http://127.0.0.1:${PORT}/`;
@@ -64,7 +65,7 @@ try {
     await calc.getByRole('radio').first().waitFor();
     const first = await currentGame(page);
     assert.ok(first, 'selected game must be a published prediction');
-    assert.match(await page.locator('.market-selected-game').textContent(), new RegExp(`${first.away}.*${first.home}.*Week ${first.week}`));
+    assert.match(await page.locator('.market-selected-game').textContent(), new RegExp(`${esc(first.away)}.*${esc(first.home)}.*Week ${first.week}`));
     await calc.getByText('Published forecast', { exact: true }).waitFor();
     assert.match(await calc.locator('.market-source').textContent(), new RegExp(`Week ${first.week} pregame forecast`));
     assert.ok(await calc.getByRole('radio', { name: first.home, exact: true }).isChecked(), 'home team analysed by default');
@@ -97,7 +98,7 @@ try {
     const results = page.getByRole('group', { name: 'Matching games' });
     const second = gamesList.find(g => g.home !== first.home && g.away !== first.home && g.home !== first.away && g.away !== first.away);
     await search.fill(second.away.slice(0, Math.max(4, Math.ceil(second.away.length / 2))).toLowerCase());
-    await results.getByRole('button', { name: new RegExp(`${second.away}.*${second.home}`) }).first().waitFor();
+    await results.getByRole('button', { name: new RegExp(`${esc(second.away)}.*${esc(second.home)}`) }).first().waitFor();
     assert.match(await page.locator('#market-team-search-status').textContent(), /matching game/);
     await search.fill('zzzz no such school');
     await results.getByText('No matching games. Try another team name.').waitFor();
@@ -116,7 +117,7 @@ try {
     assert.equal(await calc.getByLabel(`${picked.home} point spread`).inputValue(), '', 'calculator resets for the new game');
     assert.match(await calc.locator('.market-source').textContent(), new RegExp(`Week ${picked.week} pregame forecast`));
     await search.fill(first.home.toLowerCase());
-    await results.getByRole('button', { name: new RegExp(`${first.away}.*${first.home}`) }).first().click();
+    await results.getByRole('button', { name: new RegExp(`${esc(first.away)}.*${esc(first.home)}`) }).first().click();
     assert.equal((await currentGame(page)).game_id, first.game_id, 'clicking a result selects that game');
     await search.fill('x'); await search.press('Escape'); assert.equal(await search.inputValue(), '');
 
