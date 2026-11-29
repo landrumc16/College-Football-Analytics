@@ -36,3 +36,18 @@ def test_guard_detects_the_original_failure():
 def test_shared_helper_is_used_by_the_deploy_and_favorites_tests():
     for name in ('mobile-smoke.mjs', 'favorite-defaults.mjs'):
         assert "from './schedule-data.mjs'" in (TESTS / name).read_text(), name
+
+
+DATA_NAME_LOCATOR = re.compile(r"getByRole\(\s*'(?:radio|option)'\s*,\s*\{\s*name:\s*(?![\s'\"`])[^}]*\}")
+
+
+def test_school_names_from_data_are_matched_exactly():
+    """A school name taken from the data must match exactly: 'Arizona' also matches 'Arizona State' (Nov 29)."""
+    offenders = []
+    for path in sorted(TESTS.glob('*.mjs')):
+        for number, line in enumerate(path.read_text().splitlines(), 1):
+            for match in DATA_NAME_LOCATOR.finditer(line):
+                if 'exact' not in match.group(0):
+                    offenders.append(f'{path.name}:{number}')
+    assert not offenders, 'Add exact: true to data-derived school locators: ' + ', '.join(offenders)
+    assert DATA_NAME_LOCATOR.search("calc.getByRole('radio', { name: first.home })")

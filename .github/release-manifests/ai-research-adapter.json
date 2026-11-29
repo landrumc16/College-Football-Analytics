@@ -1,0 +1,40 @@
+{
+  "release": "AI-assisted rapid results research adapter (issue #74) - pending owner approval",
+  "head_ref": "ai-research-adapter",
+  "added_files": {
+    "src/cfb_analytics/ai_research.py": "Research adapter: cited claims, vetted independent confirmation, inbox batches; no model changes",
+    "operations/ai-research-publishers.json": "Reviewed publisher registry for independent confirmation",
+    "src/cfb_analytics/official_feeds.py": "Free deterministic official ICS results acquisition; no key, no model",
+    "research/ai-results-poc/sample-games.json": "Issue #74 proof-of-concept evidence (nine-game live timing test, searches and timing), retained for the record",
+    "research/ai-results-poc/searches-2026-11-28.json": "Issue #74 proof-of-concept evidence (nine-game live timing test, searches and timing), retained for the record",
+    "research/ai-results-poc/timing.txt": "Issue #74 proof-of-concept evidence (nine-game live timing test, searches and timing), retained for the record"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/event_watcher.py": {
+      "sha256": "715432dae328d6308867664fc7ae0589a02fce84b0ae0dac8701461c08ac09a6",
+      "reason": "AI-assisted rapid results research adapter (issue #74), disabled by default; pending owner approval"
+    },
+    "src/cfb_analytics/rapid_monitor.py": {
+      "sha256": "facbd1badf72bab3c977e0ca295353798cdd24bcd55d16b6c710834a995237b5",
+      "reason": "AI-assisted rapid results research adapter (issue #74), disabled by default; pending owner approval"
+    },
+    "src/cfb_analytics/rapid_results_cli.py": {
+      "sha256": "9ac788b1da0921a8385d2ab05b6064458fadd84cdf5488909e5ee20c7fee66a2",
+      "reason": "AI-assisted rapid results research adapter (issue #74), disabled by default; pending owner approval"
+    },
+    ".github/workflows/event-watcher.yml": {
+      "sha256": "6846b77e977d7a2ecd96387fd2106bbb2175c66792a1001fb6ede0a364d2e7d9",
+      "reason": "AI-assisted rapid results research adapter (issue #74), disabled by default; pending owner approval"
+    },
+    "pyproject.toml": {
+      "sha256": "21ddeb9fb55376c103fdc1b73c231ee28102b7b3e62dfebef309f272e8909bd9",
+      "reason": "AI-assisted rapid results research adapter (issue #74), disabled by default; pending owner approval"
+    },
+    "operations/rapid-sources.json": {
+      "sha256": "84d09182de501b014da4c720b6226dfd95527773822771ac8668c72ca6d5211f",
+      "reason": "AI-assisted rapid results research adapter (issue #74), disabled by default; pending owner approval"
+    }
+  }
+}

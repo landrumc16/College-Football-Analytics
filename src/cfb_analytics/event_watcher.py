@@ -410,6 +410,7 @@ class Watcher:
         from .rapid_monitor import RapidInboxMonitor
         self.rapid = RapidInboxMonitor(providers, clock, dry_run=dry_run,
                                       enabled=os.environ.get("RAPID_RESULTS_ENABLED") == "true")
+        self.research = None             # optional AI research adapter (issue #74); attached by main() when enabled
         self.floor = None                # time-based essential publication at the quota floor (floor_publication)
 
     @property
@@ -724,6 +725,10 @@ class Watcher:
         return None
 
     def step(self):
+        if self.research is not None:
+            self.research.step()
+            for alert in self.research.alerts:
+                self._alert(alert)
         self.rapid.step()
         for alert in self.rapid.alerts:
             self._alert(alert)
@@ -817,6 +822,8 @@ class Watcher:
             cfp_wake = self.next_cfp_wake(now)
             if cfp_wake is not None and now + timedelta(seconds=cfp_wake) < deadline:
                 waits.append(cfp_wake)
+            if self.research is not None and self.research.enabled:
+                waits.append(60)   # research runs every 5 minutes in event windows; a queued batch is dispatched promptly
             if self.rapid.enabled:
                 waits.append(120)  # authorized inbox batches share this watcher, including CFBD quota pauses
             if self.floor is not None and self.floor.pending():
@@ -841,6 +848,7 @@ class Watcher:
                 "cfbd_calls_including_dispatched_refreshes": self.spent, "cfbd_budget": self.cfbd_budget,
                 "priority_spent": self.release_spent, "priority_budget": self.release_budget,
                 "events": [e.record() for e in self.events], "rapid_results": self.rapid.record(),
+                "ai_research": self.research.record() if self.research is not None else None,
                 "floor_publication": self.floor.record() if self.floor is not None else None, "alerts": self.alerts, "stale_signals": self.stale_signals[-50:],
                 "source_health": {k: {"failures": v.failures, "last_error": v.last_error} for k, v in self.health.items()},
                 "latency": {"published": len(latencies), "within_5_minutes_total": within,
@@ -894,6 +902,29 @@ def main(argv=None):
         postseason = dict(postseason, games=[g for g in postseason['games'] if {g['home'], g['away']} & monitored_names])
     watcher = Watcher(snapshot, polls, providers, dry_run=args.dry_run, postseason=postseason, known_teams=known)
     watcher.monitored_teams = monitored_names
+    if os.environ.get("OFFICIAL_RESULTS_ENABLED") == "true" and os.environ.get("RAPID_RESULTS_ENABLED") == "true":
+        # Free, deterministic official-feed results (no API key, no language model); the paid AI adapter stays optional.
+        from . import ai_research, official_feeds
+        report_schedule = json.loads(Path("data/season-2026-report.json").read_text())["schedule"]
+        watcher.research = ai_research.ResearchStep(
+            providers, watcher.clock, ai_research.research_schedule(report_schedule, snapshot["games"]),
+            official_feeds.OfficialFeedResearcher(members={
+                c: [t['team'] for t in rows] for c, rows in json.loads(Path("data/season-2026-report.json").read_text())
+                .get("conference_standings", {}).items()}), enabled=True, dry_run=args.dry_run, adapter="official_feeds",
+            max_requests=int(os.environ.get("OFFICIAL_RESULTS_MAX_REQUESTS", 400)),
+            on_batch=lambda: setattr(watcher.rapid, "next_check", None))
+    elif os.environ.get("AI_RESEARCH_ENABLED") == "true" and os.environ.get("RAPID_RESULTS_ENABLED") == "true":
+        from . import ai_research
+        try:
+            researcher = ai_research.AnthropicResearcher(os.environ.get("AI_RESEARCH_MODEL") or "claude-haiku-5-5")
+        except Exception as error:   # missing SDK or key: the watcher continues without research
+            researcher = None
+            watcher._alert(f"AI research unavailable: {str(error)[:120]}")
+        report_schedule = json.loads(Path("data/season-2026-report.json").read_text())["schedule"]
+        watcher.research = ai_research.ResearchStep(
+            providers, watcher.clock, ai_research.research_schedule(report_schedule, snapshot["games"]), researcher,
+            enabled=True, dry_run=args.dry_run, max_requests=int(os.environ.get("AI_RESEARCH_MAX_REQUESTS", 120)),
+            on_batch=lambda: setattr(watcher.rapid, "next_check", None))
     now = utcnow()
     # The published snapshot can be newer than the checkout (a refresh committed after this run started).
     try:

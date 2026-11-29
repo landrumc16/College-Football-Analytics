@@ -11,6 +11,7 @@ description = "Reproducible college football model migration"
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 research = ["pyarrow>=18"]
+ai-research = ["anthropic"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
