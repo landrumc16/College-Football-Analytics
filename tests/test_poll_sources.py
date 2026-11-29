@@ -226,3 +226,9 @@ def test_cfbd_reconciles_a_pending_or_disputed_free_release(tmp_path, monkeypatc
     assert out['poll_weeks'] == {'ap_top25': 14, 'coaches_top25': 14} and 'CFBD rankings endpoint (reconciled' in out['source']
     out = run(dict(disputed, ap_verification='authoritative_secondary_pending'), ap13)   # CFBD agrees: rows kept
     assert out['ap_verification'] == 'cfbd_reconciled' and out['ap_top25'] == ap13 and out['ap_published_at'] == '2026-11-29'
+
+
+def test_site_team_names_win_over_cfbd_spellings():
+    """Nov 29 production: the AP poll published 'Miami' (CFBD) instead of the site's 'Miami (FL)'."""
+    resolve = ps.resolver(canonical, {'Miami', 'Georgia'}, preferred={'Miami (FL)'})
+    assert resolve('Miami (FL)') == 'Miami (FL)' and resolve('Miami') == 'Miami (FL)' and resolve('Georgia') == 'Georgia'

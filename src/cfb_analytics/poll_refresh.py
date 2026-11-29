@@ -188,12 +188,12 @@ def publish_free_ap(snapshot_path, games_path, acquire=None, evidence_dir=Path("
     games = json.loads(games_path.read_text()).get("games", []) if games_path.exists() else []
     known = {g[side] for g in games for side in ("home", "away")}
     report = Path("data/season-2026-report.json")
-    if report.exists():   # the report's own team names are the site's convention
-        known |= {t["team"] for t in json.loads(report.read_text()).get("rankings", [])}
+    # The report's own team names are the site's convention and win over CFBD spellings of the same school.
+    preferred = {t["team"] for t in json.loads(report.read_text()).get("rankings", [])} if report.exists() else set()
     current = (existing.get("poll_weeks") or {}).get("ap_top25")
     status = existing.get("ap_verification", "two_publisher_verified" if existing.get("ap_source") else None)
     try:
-        found = (acquire or poll_sources.acquire_ap)(games, poll_sources.resolver(canonical, known))
+        found = (acquire or poll_sources.acquire_ap)(games, poll_sources.resolver(canonical, known, preferred))
     except poll_sources.Disputed as error:
         print(f"::warning::AP publishers disagree on the same release: {str(error)[:200]}")
         if isinstance(current, int) and status == "authoritative_secondary_pending":

@@ -69,9 +69,11 @@ def parse_cpa(page):
 ALIASES = {'Southern Cal': 'USC'}   # College Poll Archive spelling not covered by the shared canonical names
 
 
-def resolver(canonical, known):
-    """Map a publisher's team name to the report's own team name; unknown names fail closed."""
+def resolver(canonical, known, preferred=()):
+    """Map a publisher's team name to the report's own team name; unknown names fail closed. `preferred` names (the
+    report's own, e.g. "Miami (FL)") win over other spellings of the same school (CFBD's "Miami")."""
     by_canonical = {canonical(n): n for n in known}
+    by_canonical.update({canonical(n): n for n in preferred})
     def resolve(name):
         team = by_canonical.get(canonical(ALIASES.get(name, name)))
         if team is None:
