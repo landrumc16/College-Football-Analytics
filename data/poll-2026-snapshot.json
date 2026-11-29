@@ -1,9 +1,9 @@
 {
   "season": 2026,
-  "source": "CFBD rankings endpoint (2026 regular season)",
+  "source": "AP Top 25 week 14: NCAA.com and College Poll Archive, two-publisher verified; Coaches Poll week 13: CFBD rankings endpoint",
   "poll_weeks": {
     "coaches_top25": 13,
-    "ap_top25": 13
+    "ap_top25": 14
   },
   "coaches_top25": [
     {
@@ -129,87 +129,87 @@
       "rank": 5
     },
     {
-      "team": "Alabama",
+      "team": "Tennessee",
       "rank": 6
     },
     {
-      "team": "Tennessee",
+      "team": "Wake Forest",
       "rank": 7
     },
     {
-      "team": "Wake Forest",
+      "team": "Texas Tech",
       "rank": 8
     },
     {
-      "team": "Texas Tech",
+      "team": "BYU",
       "rank": 9
     },
     {
-      "team": "UCLA",
+      "team": "Indiana",
       "rank": 10
     },
     {
-      "team": "BYU",
+      "team": "Iowa",
       "rank": 11
     },
     {
-      "team": "Indiana",
+      "team": "USC",
       "rank": 12
     },
     {
-      "team": "Iowa",
+      "team": "Alabama",
       "rank": 13
     },
     {
-      "team": "Oregon",
+      "team": "Arizona",
       "rank": 14
     },
     {
-      "team": "USC",
+      "team": "UCLA",
       "rank": 15
     },
     {
-      "team": "Arizona",
+      "team": "Houston",
       "rank": 16
     },
     {
-      "team": "Houston",
+      "team": "Oklahoma",
       "rank": 17
     },
     {
-      "team": "Louisville",
+      "team": "Florida",
       "rank": 18
     },
     {
-      "team": "Oklahoma",
+      "team": "Washington",
       "rank": 19
     },
     {
-      "team": "Florida",
+      "team": "Ohio State",
       "rank": 20
     },
     {
-      "team": "Liberty",
+      "team": "Oregon",
       "rank": 21
     },
     {
-      "team": "Boise State",
+      "team": "Liberty",
       "rank": 22
     },
     {
-      "team": "Ole Miss",
+      "team": "Boise State",
       "rank": 23
     },
     {
-      "team": "Missouri",
+      "team": "Ole Miss",
       "rank": 24
     },
     {
-      "team": "Ohio State",
+      "team": "Auburn",
       "rank": 25
     }
   ],
-  "week": 13,
+  "week": 14,
   "retrieved_at": "2026-11-22T21:33:05+00:00",
   "cfp_top25": [
     {
@@ -317,15 +317,12 @@
   "cfp_source": "https://collegefootballplayoff.com/news/2026/11/24/rankings",
   "cfp_week": 13,
   "pending_polls": {
-    "ap_top25": {
-      "week": 14,
-      "since": "2026-11-29T21:29:37+00:00",
-      "reason": "CFBD rankings unavailable: essential acquisition withheld: remaining=0, protected=8, attempts=0/8"
-    },
     "coaches_top25": {
       "week": 14,
       "since": "2026-11-29T21:29:37+00:00",
       "reason": "CFBD rankings unavailable: essential acquisition withheld: remaining=0, protected=8, attempts=0/8"
     }
-  }
+  },
+  "ap_published_at": "2026-11-29",
+  "ap_source": "NCAA.com and College Poll Archive (two publishers agree on all 25 positions)"
 }
