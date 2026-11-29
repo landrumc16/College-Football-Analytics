@@ -10,6 +10,11 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - name: Use the adapter code and current main data
+        run: |
+          git fetch -q origin ai-research-adapter main
+          git checkout origin/ai-research-adapter -- src operations
+          git checkout origin/main -- data/cfbd-2026-games.json data/season-2026-report.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
