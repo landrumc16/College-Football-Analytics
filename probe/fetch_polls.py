@@ -1,37 +1,24 @@
-"""One-off, read-only (issue #74): record the conference football calendars and audit every completed 2026 FBS game
-against school calendars plus conference calendars (what the watcher would use). robots.txt honoured; 1 s pause."""
-import base64, gzip, json, sys
-from collections import Counter
+"""One-off, read-only (issue #74 activation): robots.txt permission and crawl-delay for every calendar URL used."""
+import json, sys, urllib.robotparser
 sys.path.insert(0, 'src'); sys.path.insert(0, '.')
 from cfb_analytics import official_feeds as of
-report = json.load(open('data/season-2026-report.json'))
-members = {c: [t['team'] for t in rows] for c, rows in report['conference_standings'].items()}
-fbs = {t['team'] for t in report['rankings']}
-games = [g for g in json.load(open('data/cfbd-2026-games.json'))['games'] if g.get('completed') and ({g['home'], g['away']} & fbs)]
-r = of.OfficialFeedResearcher(members=members, pause=1.0)
-cache = {}
-fetch = r.fetch
-def cached(url):
-    if url not in cache:
-        cache[url] = fetch(url)
-    return cache[url]
-r.fetch = cached
-tally, missing, wrong = Counter(), [], []
-for g in games:
-    rep = r([g], None)[str(g['game_id'])]
-    sources = {c['publisher'] for c in rep['claims']}
-    conf = sum(1 for s in sources if any(s == v['site'] for v in r.conferences.values()))
-    tally[f"{min(len(sources), 3)}+" if len(sources) >= 3 else str(len(sources))] += 1
-    tally['with_conference'] += conf > 0
-    for c in rep['claims']:
-        if (c['home_score'], c['away_score']) != (g['home_score'], g['away_score']):
-            wrong.append([g['away'], g['home'], c['publisher'], c['home_score'], c['away_score'], g['home_score'], g['away_score']])
-    if not sources:
-        missing.append(f"{g['away']} at {g['home']} wk{g['week']}")
-print('COVERAGE', json.dumps({'games': len(games), 'by_sources': dict(tally), 'requests': r.requests, 'calendars': len(cache)}))
-print('WRONG', json.dumps(wrong))
-print('MISSING', json.dumps(missing))
-conf = {name: cache.get(info['site'].rstrip('/') + info['ics']) for name, info in r.conferences.items()}
-blob = base64.b64encode(gzip.compress(json.dumps(conf, sort_keys=True).encode(), mtime=0)).decode()
-for i in range(0, len(blob), 4000):
-    print('CONFICS', blob[i:i + 4000])
+urls = {t: f['site'].rstrip('/') + f['ics'] for t, f in of.load_feeds().items() if f.get('ics')}
+urls.update({'conference:' + c: f['site'].rstrip('/') + f['ics'] for c, f in of.load_conferences().items()})
+rows, sites = [], {}
+for name, url in sorted(urls.items()):
+    site = '/'.join(url.split('/')[:3])
+    if site not in sites:
+        rp = urllib.robotparser.RobotFileParser(site + '/robots.txt')
+        try:
+            rp.read(); status = 'read'
+        except Exception as e:
+            rp, status = None, 'unavailable: ' + str(e)[:60]
+        sites[site] = (rp, status)
+    rp, status = sites[site]
+    allowed = True if rp is None else rp.can_fetch(of.USER_AGENT, url)
+    delay = rp.crawl_delay(of.USER_AGENT) if rp else None
+    rows.append({'source': name, 'allowed': allowed, 'crawl_delay': delay, 'robots': status})
+print('ROBOTS', json.dumps({'calendars': len(rows), 'allowed': sum(r['allowed'] for r in rows),
+                            'disallowed': [r['source'] for r in rows if not r['allowed']],
+                            'crawl_delays': sorted({r['crawl_delay'] for r in rows if r['crawl_delay']}),
+                            'robots_unavailable': [r['source'] for r in rows if r['robots'] != 'read']}))
