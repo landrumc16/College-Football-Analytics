@@ -172,3 +172,17 @@ def test_archive_interrupted_export_is_retryable_without_partial_final(tmp_path,
     export_confirmed(state, tmp_path)
     assert len(list(tmp_path.iterdir())) == 1
     assert json.loads(next(tmp_path.iterdir()).read_text())['authoritative']
+
+
+
+def test_public_snapshot_publishes_presentation_strings_for_the_page():
+    from cfb_analytics.rapid_results import display
+    records = {'Texas Tech': {'wins': 11, 'losses': 1, 'provisional_games': 1}, 'TCU': {'wins': 7, 'losses': 5, 'provisional_games': 0}}
+    event = {'home': 'Texas Tech', 'away': 'TCU', 'status': 'provisional', 'statistics_pending': True, 'model_ingestion_allowed': False,
+             'basic_stats': {'home': {'total_yards': 400}}, 'statistics_verified': False}
+    d = display(event, records)
+    assert d == {'label': 'Provisional Final', 'note': 'Statistics pending. Provisional statistics.',
+                 'lines': ['Texas Tech · total yards: 400', 'TCU: 7–5 · Texas Tech: 11–1 (provisional)']}
+    assert display(dict(event, status='corrected', model_ingestion_allowed=True), records)['label'] == 'Corrected — CFBD Verified'
+    assert display(dict(event, status='disputed'), records)['label'] == 'Disputed — Pending'
+    assert display(dict(event, status='disputed', model_ingestion_allowed=True), records)['label'] == 'Verified Final — Update Disputed'

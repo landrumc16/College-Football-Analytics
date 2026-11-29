@@ -4,7 +4,8 @@
   "added_files": {
     "src/cfb_analytics/rapid_monitor.py": "Provider-neutral rapid lifecycle with default-disabled acquisition",
     "src/cfb_analytics/rapid_results.py": "Provider-neutral rapid lifecycle with default-disabled acquisition",
-    "src/cfb_analytics/rapid_results_cli.py": "Provider-neutral rapid lifecycle with default-disabled acquisition"
+    "src/cfb_analytics/rapid_results_cli.py": "Provider-neutral rapid lifecycle with default-disabled acquisition",
+    "web/public/explanations.json": "Explanation copy published as data (shared Explain component) so the rapid results panel fits the JS budget"
   },
   "added_file_patterns": {},
   "modified_additive_only": {},
