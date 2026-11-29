@@ -1,0 +1,250 @@
+{
+  "note": "SportsDataverse 2026 poll data begins at regular-season week 2 (Texas Tech No. 13 in the AP), which differs from the preseason poll and is not used.",
+  "phase": "preseason",
+  "policy": "Two independent publishers must agree on every ranked position; retrieved by one-off read-only GitHub Actions probes (branch probe/poll-2026-sources).",
+  "polls": {
+    "AP": {
+      "released": "2026-08-17",
+      "released_basis": "publication time of the FBSchedules preseason AP article",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "Ohio State"
+        },
+        {
+          "rank": 2,
+          "team": "Oregon"
+        },
+        {
+          "rank": 3,
+          "team": "Georgia"
+        },
+        {
+          "rank": 4,
+          "team": "Notre Dame"
+        },
+        {
+          "rank": 5,
+          "team": "Texas"
+        },
+        {
+          "rank": 6,
+          "team": "Indiana"
+        },
+        {
+          "rank": 7,
+          "team": "Miami (FL)"
+        },
+        {
+          "rank": 8,
+          "team": "Texas A&M"
+        },
+        {
+          "rank": 9,
+          "team": "Ole Miss"
+        },
+        {
+          "rank": 10,
+          "team": "Oklahoma"
+        },
+        {
+          "rank": 11,
+          "team": "LSU"
+        },
+        {
+          "rank": 12,
+          "team": "Texas Tech"
+        },
+        {
+          "rank": 13,
+          "team": "Alabama"
+        },
+        {
+          "rank": 14,
+          "team": "BYU"
+        },
+        {
+          "rank": 14,
+          "team": "USC"
+        },
+        {
+          "rank": 16,
+          "team": "Michigan"
+        },
+        {
+          "rank": 17,
+          "team": "Washington"
+        },
+        {
+          "rank": 18,
+          "team": "Penn State"
+        },
+        {
+          "rank": 19,
+          "team": "SMU"
+        },
+        {
+          "rank": 20,
+          "team": "Tennessee"
+        },
+        {
+          "rank": 21,
+          "team": "Utah"
+        },
+        {
+          "rank": 22,
+          "team": "Iowa"
+        },
+        {
+          "rank": 23,
+          "team": "Houston"
+        },
+        {
+          "rank": 24,
+          "team": "Louisville"
+        },
+        {
+          "rank": 25,
+          "team": "Missouri"
+        }
+      ],
+      "sources": [
+        {
+          "evidence_run": "https://github.com/landrumc16/College-Football-Analytics/actions/runs/46197098287",
+          "page_sha256": "fce93c3628a0fd2301f517fe7058402fc3124ffdaea30161e076e8b0b5ed12f9",
+          "retrieved_at": "2026-11-28T22:31:41Z",
+          "url": "https://www.collegepollarchive.com/football/ap/seasons.cfm?appollid=1268"
+        },
+        {
+          "evidence_run": "https://github.com/landrumc16/College-Football-Analytics/actions/runs/46197411417",
+          "page_sha256": "42bcfd0ad2aaace5cbd449c50a8a4e39fa46afcdd8bc7b9a3715a35c87091525",
+          "retrieved_at": "2026-11-28T22:35:21Z",
+          "url": "https://fbschedules.com/ap-top-25-poll-released-ahead-of-2026-college-football-season/"
+        }
+      ]
+    },
+    "Coaches": {
+      "released": "2026-08-04",
+      "released_basis": "publication time of the FBSchedules preseason Coaches article",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "Ohio State"
+        },
+        {
+          "rank": 2,
+          "team": "Oregon"
+        },
+        {
+          "rank": 3,
+          "team": "Georgia"
+        },
+        {
+          "rank": 4,
+          "team": "Texas"
+        },
+        {
+          "rank": 5,
+          "team": "Notre Dame"
+        },
+        {
+          "rank": 6,
+          "team": "Indiana"
+        },
+        {
+          "rank": 7,
+          "team": "Miami (FL)"
+        },
+        {
+          "rank": 8,
+          "team": "Texas A&M"
+        },
+        {
+          "rank": 9,
+          "team": "Oklahoma"
+        },
+        {
+          "rank": 10,
+          "team": "Ole Miss"
+        },
+        {
+          "rank": 11,
+          "team": "Alabama"
+        },
+        {
+          "rank": 12,
+          "team": "Texas Tech"
+        },
+        {
+          "rank": 13,
+          "team": "LSU"
+        },
+        {
+          "rank": 14,
+          "team": "USC"
+        },
+        {
+          "rank": 15,
+          "team": "BYU"
+        },
+        {
+          "rank": 16,
+          "team": "Michigan"
+        },
+        {
+          "rank": 17,
+          "team": "Penn State"
+        },
+        {
+          "rank": 18,
+          "team": "Tennessee"
+        },
+        {
+          "rank": 19,
+          "team": "Washington"
+        },
+        {
+          "rank": 20,
+          "team": "SMU"
+        },
+        {
+          "rank": 21,
+          "team": "Utah"
+        },
+        {
+          "rank": 22,
+          "team": "Iowa"
+        },
+        {
+          "rank": 23,
+          "team": "Clemson"
+        },
+        {
+          "rank": 24,
+          "team": "Houston"
+        },
+        {
+          "rank": 25,
+          "team": "Missouri"
+        }
+      ],
+      "sources": [
+        {
+          "evidence_run": "https://github.com/landrumc16/College-Football-Analytics/actions/runs/46197411417",
+          "page_sha256": "943175fd2e2870059829eebd50c5d87e6fe4e4e00beeac376fdc8b84a8aa8368",
+          "retrieved_at": "2026-11-28T22:35:21Z",
+          "url": "https://fbschedules.com/college-football-rankings-2026-preseason-coaches-poll-released/"
+        },
+        {
+          "evidence_run": "https://github.com/landrumc16/College-Football-Analytics/actions/runs/46197098287",
+          "field": "Coaches Poll (CP) column of the preseason AP page, including others receiving votes",
+          "page_sha256": "fce93c3628a0fd2301f517fe7058402fc3124ffdaea30161e076e8b0b5ed12f9",
+          "retrieved_at": "2026-11-28T22:31:41Z",
+          "url": "https://www.collegepollarchive.com/football/ap/seasons.cfm?appollid=1268"
+        }
+      ]
+    }
+  },
+  "season": 2026,
+  "status": "two_source_verified"
+}

@@ -6,6 +6,7 @@ import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 import { createServer } from 'node:http';
 import { connect } from 'node:net';
+import { pendingSchools } from './schedule-data.mjs';
 
 // The same journeys validate the local build and the actual published app.
 const liveUrl = process.env.DASHBOARD_URL;
@@ -71,10 +72,15 @@ async function profileTab(page, label) {
 
 async function assertReportCard(page, team) {
   const published = await page.evaluate(async () => (await fetch('./v5-program-report-cards.json')).json());
-  const record = published.programs.find(p => p.team === team);
-  if (!record) throw new Error('Missing eligible report card: ' + team);
+  const program = published.programs.find(p => p.team === team);
+  if (!program) throw new Error('Missing eligible report card: ' + team);
   const card = page.getByRole('region', { name: `CFA Program Report Card for ${team}`, exact: true }).first();
   await card.getByRole('heading', { name: `${team} · CFA Program Report Card` }).waitFor();
+  // Default view includes the current season (provisional until final polls); completed seasons stay selectable.
+  const select = card.getByLabel('Report Card seasons');
+  const views = published.current_season && program.current ? [['current', { ...program, ...program.current }], ['completed', program]] : [['completed', program]];
+  for (const [mode, record] of views) {
+  if (mode === 'completed' && published.current_season) { if (!await select.count()) break; await select.selectOption('completed'); }
   for (const key of ['hype', 'trajectory', 'strength']) {
     const c = record.categories[key];
     const label = key === 'hype' ? 'Hype Index' : key === 'trajectory' ? 'Program Trajectory' : 'Program Strength';
@@ -82,6 +88,8 @@ async function assertReportCard(page, team) {
     await tile.getByText(c.score === null ? 'N/A' : `${c.grade} (${c.score.toFixed(1)})`, { exact: true }).waitFor();
   }
   if (record.overall_score !== null) await card.getByText(`${record.overall_grade} (${record.overall_score.toFixed(1)}/100)`, { exact: true }).waitFor();
+  }
+  if (published.current_season && await select.count()) await select.selectOption('current');
 }
 
 try {
@@ -237,9 +245,12 @@ try {
       }
       if (section === 'predictions') {
         await page.getByRole('heading', { name: 'Game Predictions' }).waitFor();
-        await page.getByLabel('Search teams').fill('Georg');
-        await page.getByRole('listbox', { name: 'Suggested schools' }).getByRole('option', { name: 'Georgia', exact: true }).click();
-        if (!(await page.locator('.prediction-card').count()) || (await page.locator('.prediction-matchup').allTextContents()).some(name => !name.includes('Georgia'))) throw new Error('Prediction autocomplete failed');
+        // Use a school that still has a scheduled game: suggestions list only schools with pending predictions, and
+        // late in the season a fixed school (e.g. Georgia after its finale, Nov 28) has none until a title game is set.
+        const school = pendingSchools(report)[0];
+        await page.getByLabel('Search teams').fill(school.slice(0, 5));
+        await page.getByRole('listbox', { name: 'Suggested schools' }).getByRole('option', { name: school, exact: true }).click();
+        if (!(await page.locator('.prediction-card').count()) || (await page.locator('.prediction-matchup').allTextContents()).some(name => !name.includes(school))) throw new Error('Prediction autocomplete failed');
         await page.getByLabel('Search teams').fill('');
         // Compare is offered only when both schools are rated FBS programs; use the first such card.
         const fbsNames = new Set(report.rankings.map(t => t.team));
@@ -278,8 +289,9 @@ try {
         const historical = page.getByRole('region', { name: 'Verified national historical intelligence' });
         const expectedNames = await page.evaluate(async ({ query, category }) => {
           const published = await (await fetch('./v5-program-report-cards.json')).json();
+          const view = p => (published.current_season && p.current) || p;   // default view includes the current season
           return published.programs.filter(p => p.team.toLowerCase().includes(query.toLowerCase()))
-            .sort((a, b) => (b.categories[category].score ?? -1) - (a.categories[category].score ?? -1) || a.team.localeCompare(b.team)).slice(0, 25).map(p => p.team);
+            .sort((a, b) => (view(b).categories[category].score ?? -1) - (view(a).categories[category].score ?? -1) || a.team.localeCompare(b.team)).slice(0, 25).map(p => p.team);
         }, { query: firstTeam, category: section === 'hype' ? 'hype' : 'trajectory' });
         await page.waitForFunction(count => document.querySelector('[aria-label="Verified national historical intelligence"] tbody')?.children.length === count, expectedNames.length);
         const actualNames = await historical.locator('tbody tr td:first-child button').allTextContents();
@@ -477,8 +489,13 @@ try {
     // behavior for missing finals and forecasts whose opponent identity conflicts.
     if (width === 390) {
       const fixture = structuredClone(report);
-      const completed = fixture.schedule.find(game => game.completed && [game.home, game.away].includes(firstTeam));
-      const pending = fixture.schedule.find(game => !game.completed && [game.home, game.away].includes(firstTeam));
+      // Needs a school with both a completed game and an upcoming forecast; late in the season the top-ranked school
+      // may have finished its schedule (Nov 28), so use the highest-ranked school that still has a game.
+      const hasBoth = team => fixture.schedule.some(g => g.completed && [g.home, g.away].includes(team)) &&
+        fixture.schedule.some(g => !g.completed && [g.home, g.away].includes(team) && fixture.predictions.some(p => p.game_id === g.game_id));
+      const guardTeam = hasBoth(firstTeam) ? firstTeam : fixture.rankings.map(t => t.team).find(hasBoth);
+      const completed = fixture.schedule.find(game => game.completed && [game.home, game.away].includes(guardTeam));
+      const pending = fixture.schedule.find(game => !game.completed && [game.home, game.away].includes(guardTeam));
       if (!completed || !pending) throw new Error('Need real completed/upcoming games for schedule guard regression');
       completed.home_score = null;
       const forecast = fixture.predictions.find(prediction => prediction.game_id === pending.game_id);
@@ -489,11 +506,11 @@ try {
       try {
         await guardPage.goto(baseUrl, { waitUntil: 'networkidle' });
         await navigate(guardPage, 'profile');
-        await chooseSchool(guardPage, 'Choose School', firstTeam);
+        await chooseSchool(guardPage, 'Choose School', guardTeam);
         await profileTab(guardPage, 'Schedule & Predictions');
         const scheduleRows = guardPage.locator('.matchup-panel tbody tr');
-        const completedOpponent = completed.home === firstTeam ? completed.away : completed.home;
-        const pendingOpponent = pending.home === firstTeam ? pending.away : pending.home;
+        const completedOpponent = completed.home === guardTeam ? completed.away : completed.home;
+        const pendingOpponent = pending.home === guardTeam ? pending.away : pending.home;
         await scheduleRows.filter({ has: guardPage.getByRole('cell', { name: completedOpponent, exact: true }) }).getByText('Final score unavailable', { exact: true }).waitFor();
         await scheduleRows.filter({ has: guardPage.getByRole('cell', { name: pendingOpponent, exact: true }) }).getByText('Prediction unavailable', { exact: true }).waitFor();
       } finally { await guardPage.close(); }
