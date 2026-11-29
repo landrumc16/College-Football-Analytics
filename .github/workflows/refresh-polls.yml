@@ -51,6 +51,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: PYTHONPATH=src python -m cfb_analytics.cfp_publish
       - name: Commit only changed verified poll data
+        id: polls
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -62,6 +63,24 @@ jobs:
           git add docs/evidence/cfp-publication-*.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "Refresh verified official poll snapshot"
+            git pull --rebase origin main
+            git push origin HEAD:main
+            echo 'published=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Recalculate current-season Report Cards from the newly published polls (offline, no CFBD calls)
+        # The Hype Index and Report Cards include the current season by default, using the latest official AP and
+        # Coaches polls as provisional season-ending ranks. Runs only after the poll snapshot is already published,
+        # validates before committing, and can never block poll publication; the next data refresh rebuilds it too.
+        if: steps.polls.outputs.published == 'true'
+        continue-on-error: true
+        run: |
+          python -m pip install -q -e '.[dev]'
+          PYTHONPATH=src python -m scripts.reconcile_v5_historical_sources
+          python -m pytest -q tests/test_v5_verified_publication.py tests/test_hype_current_season.py
+          git checkout -- research web/public/v5-historical-results.json
+          git add web/public/v5-program-report-cards.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Recalculate current-season Report Cards from the official polls"
             git pull --rebase origin main
             git push origin HEAD:main
           fi

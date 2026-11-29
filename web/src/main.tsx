@@ -39,6 +39,7 @@ const isKnownView = (id: string) => destinations.some(d => d.views.some(v => v.i
 import type { ProfileSection } from './TeamProfile'
 import EditorialHome, { EditorialMasthead, EditorialNavigation } from './EditorialHome'
 import './editorial-polish.css'
+import './sticky-tables.css'
 
 type RecruitingResearch = { historical_asof_verified: false; joined_team_seasons: number; scorecard: { evaluated_team_seasons: number; heldout_seasons: number; win_mae: number }; program_recruiting_residuals: { programs: { team: string; heldout_seasons: number; average_wins_above_recruiting_baseline: number }[] } }
 type Team = { ranking_explanation?: { wins_contribution: number; rating_contribution: number; tie_break_contribution: number; score: number; scope: string }; rank: number; team: string; rating: number; wins: number; losses: number; projected_wins: number; projected_conference_wins: number; rank_score: number }

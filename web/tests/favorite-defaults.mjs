@@ -4,6 +4,7 @@ import {spawn} from 'node:child_process'
 import {chromium} from 'playwright'
 import {openDestination,chooseSection,chooseSchool} from './section-navigation.mjs'
 import {startAsDeclinedVisitor} from './consent-prompt.mjs'
+import { hasPendingGame, pendingSchools } from './schedule-data.mjs'
 const port=4396,base=`http://127.0.0.1:${port}/`,out='web/favorite-defaults-evidence'
 const report=JSON.parse(await readFile('web/dist/season-report.json','utf8'))
 const server=spawn('npm',['run','preview','--','--host','127.0.0.1','--port',String(port),'--strictPort'],{cwd:'web',stdio:'ignore',detached:true})
@@ -55,14 +56,21 @@ try{
   await section(p,'Teams','Program Trajectory');await value(p,'Choose Historical Program','Texas Tech')
   const historical=p.locator('details').filter({has:p.locator('summary',{hasText:'Verified Historical Program Development'})}).first()
   if(await historical.count()){await historical.locator(':scope > summary').click();assert.equal(await historical.getByLabel('Choose Historical Program',{exact:true}).inputValue(),'Texas Tech')}
-  await section(p,'Research','Market Intelligence');assert.match(await p.locator('.market-selected-game').innerText(),/Texas Tech/)
-  assert.equal(await p.getByRole('radio',{name:'Texas Tech',exact:true}).isChecked(),true)
-  await p.getByLabel('Find a Game by Team Name',{exact:true}).fill('Georgia');await p.locator('.market-game-results button').first().click()
-  const chosen=await p.locator('.market-selected-game').innerText();assert.match(chosen,/Georgia/)
+  // The favorite's game is preselected only while Texas Tech has an upcoming FBS-vs-FBS forecast (none between its
+  // title game and bowl selection); otherwise the page must still open on a real game.
+  await section(p,'Research','Market Intelligence')
+  if(hasPendingGame(report,'Texas Tech',{fbsOnly:true})){assert.match(await p.locator('.market-selected-game').innerText(),/Texas Tech/)
+  assert.equal(await p.getByRole('radio',{name:'Texas Tech',exact:true}).isChecked(),true)}else assert.ok((await p.locator('.market-selected-game').innerText()).trim())
+  // A school (not Texas Tech) with an upcoming FBS-vs-FBS forecast; a fixed school (Georgia) has none once its season ends.
+  const other=pendingSchools(report,{fbsOnly:true,exclude:['Texas Tech']})[0]
+  await p.getByLabel('Find a Game by Team Name',{exact:true}).fill(other);await p.locator('.market-game-results button').first().click()
+  const chosen=await p.locator('.market-selected-game').innerText();assert.ok(chosen.includes(other),chosen)
   await section(p,'Home');await section(p,'Research','Market Intelligence');assert.equal(await p.locator('.market-selected-game').innerText(),chosen)
   await section(p,'Playoffs');await p.getByRole('button',{name:'Explore Scenarios',exact:true}).click()
-  const match=field(p,'Scenario matchup');await match.waitFor();await p.waitForFunction(()=>document.querySelector('[aria-label="Scenario matchup"]')?.value)
-  assert.match(await match.locator('option:checked').innerText(),/Texas Tech/);await value(p,'Scenario winner','') // selecting a game never forces its outcome
+  const match=field(p,'Scenario matchup');await match.waitFor()
+  if(hasPendingGame(report,'Texas Tech')){await p.waitForFunction(()=>document.querySelector('[aria-label="Scenario matchup"]')?.value)
+  assert.match(await match.locator('option:checked').innerText(),/Texas Tech/)}
+  await value(p,'Scenario winner','') // selecting a game never forces its outcome
   for(const destination of ['Home','Rankings','Teams','Playoffs','Research']){await section(p,destination);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1)}
   await section(p,'Home');await p.locator('.editorial-favorite-editor > summary').click();await p.getByRole('button',{name:'Remove Texas Tech from favorites',exact:true}).click()
   await section(p,'Teams','Team Profiles');await value(p,'Choose School','Baylor')

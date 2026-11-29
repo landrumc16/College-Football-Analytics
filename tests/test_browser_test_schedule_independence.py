@@ -1,0 +1,38 @@
+"""Browser tests must not hardcode schools where the app only offers schools with an upcoming game.
+
+Prediction suggestions and the market game finder list only schools with a pending forecast, so a fixed school
+(Georgia on Nov 28, 2026) disappears once its schedule ends and blocks production deploys. Such tests take their
+schools from the report under test via web/tests/schedule-data.mjs.
+"""
+import re
+from pathlib import Path
+
+TESTS = Path(__file__).resolve().parents[1] / 'web/tests'
+SCHEDULE_DEPENDENT = [
+    # an option clicked in the prediction suggestions listbox
+    re.compile(r"name:\s*'Suggested schools'[^\n]*?getByRole\(\s*'option'\s*,\s*\{\s*name:\s*'[^']+'"),
+    # a school typed into the market game finder
+    re.compile(r"getByLabel\(\s*'Find a Game by Team Name'[^)]*\)\.fill\(\s*'[^']+'\s*\)"),
+]
+
+
+def test_no_literal_schools_in_schedule_dependent_selectors():
+    offenders = []
+    for path in sorted(TESTS.glob('*.mjs')):
+        for number, line in enumerate(path.read_text().splitlines(), 1):
+            if any(p.search(line) for p in SCHEDULE_DEPENDENT):
+                offenders.append(f'{path.name}:{number}')
+    assert not offenders, 'Choose schools with pendingSchools() from schedule-data.mjs: ' + ', '.join(offenders)
+
+
+def test_guard_detects_the_original_failure():
+    original = ("await page.getByRole('listbox', { name: 'Suggested schools' }).getByRole('option', "
+                "{ name: 'Georgia', exact: true }).click();")
+    market = "await p.getByLabel('Find a Game by Team Name',{exact:true}).fill('Georgia')"
+    assert SCHEDULE_DEPENDENT[0].search(original) and SCHEDULE_DEPENDENT[1].search(market)
+    assert not SCHEDULE_DEPENDENT[0].search(original.replace("'Georgia'", 'school'))
+
+
+def test_shared_helper_is_used_by_the_deploy_and_favorites_tests():
+    for name in ('mobile-smoke.mjs', 'favorite-defaults.mjs'):
+        assert "from './schedule-data.mjs'" in (TESTS / name).read_text(), name

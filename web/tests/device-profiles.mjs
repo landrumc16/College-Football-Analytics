@@ -24,7 +24,10 @@ const pendingIds = new Set(fixtureReport.schedule.filter(g => !g.completed).map(
 const fieldChance = new Map((fixtureReport.cfp?.teams || []).map(t => [t.team, t.cfp_field]));
 const pendingPredictions = fixtureReport.predictions.filter(p => pendingIds.has(p.game_id));
 const bubbleDistance = g => Math.min(...[g.home, g.away].map(t => Math.abs((fieldChance.get(t) ?? 0) - 0.5)));
-const scenarioGame = pendingPredictions.find(g => [g.home, g.away].includes('Texas Tech'))
+// Prefer Texas Tech's game only while its playoff place is still open; once a team's place is settled (Nov 28 data:
+// both championship teams at 100%) overriding its game cannot change the table, so use the most bubble-sensitive game.
+const techOpen = (fieldChance.get('Texas Tech') ?? 0) > 0.02 && (fieldChance.get('Texas Tech') ?? 0) < 0.98;
+const scenarioGame = (techOpen && pendingPredictions.find(g => [g.home, g.away].includes('Texas Tech')))
   || [...pendingPredictions].sort((a, b) => bubbleDistance(a) - bubbleDistance(b))[0];
 const results = {}, defects = [];
 const overflow = p => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
