@@ -10,3 +10,5 @@ export function pendingSchools(report, { fbsOnly = false, exclude = [] } = {}) {
   return [...new Set(pendingGames(report, { fbsOnly }).flatMap(p => [p.home, p.away]))].filter(t => !exclude.includes(t)).sort()
 }
 export const hasPendingGame = (report, team, options) => pendingSchools(report, options).includes(team)
+// School names from data can contain regex syntax, e.g. "Miami (FL)"; escape them before building a RegExp.
+export const escapeRegExp = text => String(text).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
