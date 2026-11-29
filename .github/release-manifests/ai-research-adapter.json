@@ -4,7 +4,10 @@
   "added_files": {
     "src/cfb_analytics/ai_research.py": "Research adapter: cited claims, vetted independent confirmation, inbox batches; no model changes",
     "operations/ai-research-publishers.json": "Reviewed publisher registry for independent confirmation",
-    "src/cfb_analytics/official_feeds.py": "Free deterministic official ICS results acquisition; no key, no model"
+    "src/cfb_analytics/official_feeds.py": "Free deterministic official ICS results acquisition; no key, no model",
+    "research/ai-results-poc/sample-games.json": "Issue #74 proof-of-concept evidence (nine-game live timing test, searches and timing), retained for the record",
+    "research/ai-results-poc/searches-2026-11-28.json": "Issue #74 proof-of-concept evidence (nine-game live timing test, searches and timing), retained for the record",
+    "research/ai-results-poc/timing.txt": "Issue #74 proof-of-concept evidence (nine-game live timing test, searches and timing), retained for the record"
   },
   "added_file_patterns": {},
   "modified_additive_only": {},
