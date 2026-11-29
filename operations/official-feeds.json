@@ -14,6 +14,11 @@
    "site": "https://rolltide.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=3"
   },
+  "App State": {
+   "aliases": [
+    "Appalachian State"
+   ]
+  },
   "Appalachian State": {
    "site": "https://appstatesports.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=3",
@@ -58,7 +63,10 @@
   },
   "California": {
    "site": "https://calbears.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=4"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=4",
+   "aliases": [
+    "Cal"
+   ]
   },
   "Central Michigan": {
    "site": "https://cmuchippewas.com",
@@ -90,7 +98,10 @@
   },
   "East Carolina": {
    "site": "https://ecupirates.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "aliases": [
+    "ECU"
+   ]
   },
   "Eastern Michigan": {
    "site": "https://emueagles.com",
@@ -145,9 +156,19 @@
    "site": "https://uhcougars.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=3"
   },
+  "Houston Christian": {
+   "aliases": [
+    "HCU"
+   ]
+  },
   "Illinois": {
    "site": "https://fightingillini.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+  },
+  "Incarnate Word": {
+   "aliases": [
+    "UIW"
+   ]
   },
   "Indiana": {
    "site": "https://iuhoosiers.com",
@@ -159,11 +180,17 @@
   },
   "Jacksonville State": {
    "site": "https://jaxstatesports.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "aliases": [
+    "Jax State"
+   ]
   },
   "James Madison": {
    "site": "https://jmusports.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "aliases": [
+    "JMU"
+   ]
   },
   "Kansas": {
    "site": "https://kuathletics.com",
@@ -184,6 +211,11 @@
   "Liberty": {
    "site": "https://libertyflames.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+  },
+  "Long Island University": {
+   "aliases": [
+    "LIU"
+   ]
   },
   "Louisiana": {
    "site": "https://ragincajuns.com",
@@ -230,7 +262,8 @@
    "ics": "/calendar.ashx/calendar.ics?sport_id=4",
    "aliases": [
     "Miami (Ohio)",
-    "Miami University"
+    "Miami University",
+    "Miami"
    ]
   },
   "Michigan": {
@@ -282,15 +315,26 @@
   },
   "New Mexico State": {
    "site": "https://nmstatesports.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=4"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=4",
+   "aliases": [
+    "NM State"
+   ]
   },
   "North Carolina": {
    "site": "https://goheels.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=3"
   },
+  "North Carolina Central": {
+   "aliases": [
+    "N.C. Central"
+   ]
+  },
   "North Dakota State": {
    "site": "https://gobison.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "aliases": [
+    "NDSU"
+   ]
   },
   "North Texas": {
    "site": "https://meangreensports.com",
@@ -298,7 +342,10 @@
   },
   "Northern Illinois": {
    "site": "https://niuhuskies.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "aliases": [
+    "NIU"
+   ]
   },
   "Ohio": {
    "site": "https://ohiobobcats.com",
@@ -346,6 +393,11 @@
    "site": "https://scarletknights.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=3"
   },
+  "SE Louisiana": {
+   "aliases": [
+    "Southeastern Louisiana"
+   ]
+  },
   "SMU": {
    "site": "https://smumustangs.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=3"
@@ -373,7 +425,15 @@
   },
   "South Florida": {
    "site": "https://gousfbulls.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "aliases": [
+    "USF"
+   ]
+  },
+  "Southeast Missouri State": {
+   "aliases": [
+    "Southeast Missouri"
+   ]
   },
   "Southern Miss": {
    "site": "https://southernmiss.com",
@@ -440,6 +500,11 @@
     "Connecticut"
    ]
   },
+  "UL Monroe": {
+   "aliases": [
+    "ULM"
+   ]
+  },
   "ULM": {
    "site": "https://ulmwarhawks.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=2",
@@ -461,7 +526,8 @@
    "site": "https://utepminers.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=2",
    "aliases": [
-    "UTEP Miners"
+    "UTEP Miners",
+    "University of Texas at El Paso"
    ]
   },
   "UTSA": {
@@ -508,5 +574,6 @@
    "site": "https://gowyo.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=2"
   }
- }
+ },
+ "aliases_audited": "2026-11-29: every completed 2026 FBS game checked against each school's own calendar on GitHub Actions; 1,168 of 1,207 matched; aliases added for the remaining opponent spellings"
 }

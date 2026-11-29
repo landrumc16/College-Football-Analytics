@@ -59,6 +59,11 @@ def _ics_time(value):
         return None
 
 
+def names_opponent(text, names):
+    """Whole-word, case-insensitive match, so short aliases ("Cal", "ECU") never match inside other words."""
+    return any(re.search(r'(?<![A-Za-z0-9])' + re.escape(n) + r'(?![A-Za-z0-9])', text, re.I) for n in names if n)
+
+
 def result_from_ics(ics, game, team, opponent_names, *, tolerance=timedelta(hours=36)):
     """The school's own result line for this game, oriented to the scheduled home/away teams, or None."""
     kickoff = ar._parse(game.get('start_date') or '')
@@ -67,7 +72,7 @@ def result_from_ics(ics, game, team, opponent_names, *, tolerance=timedelta(hour
     for event in parse_ics(ics):
         start = _ics_time(event.get('DTSTART', ''))
         text = (event.get('SUMMARY', '') + ' ' + event.get('DESCRIPTION', '')).replace('\\,', ',')
-        if not start or abs(start - kickoff) > tolerance or not any(n.lower() in text.lower() for n in opponent_names):
+        if not start or abs(start - kickoff) > tolerance or not names_opponent(text, opponent_names):
             continue
         match = RESULT_LINE.search(event.get('DESCRIPTION', '').replace('\\,', ','))
         if not match:

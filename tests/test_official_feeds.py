@@ -77,3 +77,31 @@ def test_registry_ships_with_both_research_adapters_disabled():
     from pathlib import Path
     registry = json.loads(Path('operations/rapid-sources.json').read_text())
     assert registry['enabled'] is False and registry['adapters'] == {'official_feeds': False, 'ai_research': False}
+
+
+def test_opponent_names_match_whole_words_only():
+    from cfb_analytics.official_feeds import names_opponent
+    assert names_opponent('[W] SMU Football vs Cal', ['California', 'Cal'])
+    assert not names_opponent('Radio: Local 1340 AM - Calendar', ['Cal'])
+    assert names_opponent('[L] University of Texas at El Paso Football at NIU', ['Northern Illinois', 'NIU'])
+    assert not names_opponent('UNIUS vs Somebody', ['NIU'])
+
+
+def test_audited_aliases_cover_opponent_spellings_used_by_school_calendars():
+    """2026-11-29 audit: schools abbreviate opponents (Jax State, ULM, NIU, JMU, Cal...). Each must resolve."""
+    from cfb_analytics.official_feeds import load_feeds
+    feeds = load_feeds()
+    for team, alias in [('Jacksonville State', 'Jax State'), ('UL Monroe', 'ULM'), ('Northern Illinois', 'NIU'),
+                        ('James Madison', 'JMU'), ('California', 'Cal'), ('South Florida', 'USF'), ('East Carolina', 'ECU'),
+                        ('App State', 'Appalachian State'), ('North Dakota State', 'NDSU'), ('Miami (OH)', 'Miami')]:
+        assert alias in feeds[team]['aliases'], team
+
+
+def test_utep_calendar_confirms_the_niu_final_with_the_alias():
+    from cfb_analytics.official_feeds import load_feeds, result_from_ics
+    ics = ("BEGIN:VCALENDAR\nBEGIN:VEVENT\nDTSTART:20261128T203000Z\nSUMMARY:[L] University of Texas at El Paso Football at NIU\n"
+           "DESCRIPTION:[L] University of Texas at El Paso Football at NIU\\nL 24-31\\nRadio: 600 AM ESPN\\n\nEND:VEVENT\nEND:VCALENDAR")
+    game = {'game_id': 1, 'home': 'Northern Illinois', 'away': 'UTEP', 'start_date': '2026-11-28T20:30:00.000Z'}
+    names = ['Northern Illinois'] + load_feeds()['Northern Illinois']['aliases']
+    assert result_from_ics(ics, game, 'UTEP', names) == {'status': 'final', 'home_score': 31, 'away_score': 24,
+                                                         'overtime': False, 'game_date': '2026-11-28'}
