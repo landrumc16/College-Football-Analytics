@@ -22,7 +22,7 @@ Mobile-first college football rankings, game predictions, conference outlooks, p
 - Only the 2026 season is supported with the frozen 138-school baseline priors. Other seasons are intentionally rejected.
 - CFP outcomes are a model approximation, not official committee selections. Conference-specific title-game tiebreakers and complete committee selection logic are not modeled.
 - Historical accuracy is prospective: never backfill a pregame prediction from information observed after a game.
-- The original [Google Sheet](https://docs.google.com/spreadsheets/d/1kpCF_5_BNQx43IywvwpUra5-o6kcdMZBHwed1pDVJ54/edit) remains the parity reference. The November 1 CI run found zero discrepancies above 0.001 in the metrics covered by the numerical audit; this does not imply every spreadsheet formula was independently audited. Do not modify or retire the sheet as part of this release.
+- GitHub is the only active CFBD acquisition system. The original [Google Sheet](https://docs.google.com/spreadsheets/d/1kpCF_5_BNQx43IywvwpUra5-o6kcdMZBHwed1pDVJ54/edit) and its Apps Script are retired to an inactive historical backup (never delete them); a values-and-formulas snapshot is archived in `research/archive/legacy-spreadsheet/`. The parity audit reads only the frozen week-7 fixtures in `tests/fixtures`. See `docs/LEGACY-SPREADSHEET-RETIREMENT.md`.
 - A committed code change does not imply a successful deployment; check GitHub Actions.
 - Never commit API keys; the refresh workflow uses the `CFBD_API_KEY` Actions secret.
 
