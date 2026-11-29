@@ -19,3 +19,5 @@ jobs:
         with:
           python-version: '3.11'
       - run: python probe/fetch_polls.py
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
