@@ -1,0 +1,13 @@
+{
+  "release": "Issue #74 activation fix: publish enabled official-feed batches",
+  "head_ref": "fix/rapid-official-feed-dispatch",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/rapid_monitor.py": {
+      "sha256": "a8675bc2354616826cc610c61f69b4a079fb4fd880f9df923452a2bc254d3a49",
+      "reason": "Accept owner-enabled official_feeds batches for publication (Nov 29 production: batches acquired but never dispatched)"
+    }
+  }
+}
