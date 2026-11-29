@@ -74,11 +74,15 @@ def test_official_feed_rows_publish_only_when_their_own_adapter_is_enabled():
     assert list(ar.authorized_sources(only_official, rows).values()) == ['official_feeds']
 
 
-def test_registry_ships_with_both_research_adapters_disabled():
+def test_registry_enables_free_official_sources_and_keeps_paid_ai_research_disabled():
+    # Owner-authorized activation (issue #74, 2026-11-29). The paid AI adapter must stay off.
     import json
     from pathlib import Path
     registry = json.loads(Path('operations/rapid-sources.json').read_text())
-    assert registry['enabled'] is False and registry['adapters'] == {'official_feeds': False, 'ai_research': False}
+    assert registry['enabled'] is True and registry['adapters'] == {'official_feeds': True, 'ai_research': False}
+    workflow = Path('.github/workflows/event-watcher.yml').read_text()
+    assert "OFFICIAL_RESULTS_ENABLED: ${{ vars.OFFICIAL_RESULTS_ENABLED || 'true' }}" in workflow
+    assert "AI_RESEARCH_ENABLED: ${{ vars.AI_RESEARCH_ENABLED || 'false' }}" in workflow
 
 
 def test_opponent_names_match_whole_words_only():
