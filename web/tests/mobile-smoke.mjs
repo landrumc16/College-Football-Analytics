@@ -6,6 +6,7 @@ import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 import { createServer } from 'node:http';
 import { connect } from 'node:net';
+import { pendingSchools } from './schedule-data.mjs';
 
 // The same journeys validate the local build and the actual published app.
 const liveUrl = process.env.DASHBOARD_URL;
@@ -246,8 +247,7 @@ try {
         await page.getByRole('heading', { name: 'Game Predictions' }).waitFor();
         // Use a school that still has a scheduled game: suggestions list only schools with pending predictions, and
         // late in the season a fixed school (e.g. Georgia after its finale, Nov 28) has none until a title game is set.
-        const pendingIds = new Set(report.schedule.filter(g => !g.completed).map(g => g.game_id));
-        const school = [...new Set(report.predictions.filter(p => pendingIds.has(p.game_id)).flatMap(p => [p.home, p.away]))].sort()[0];
+        const school = pendingSchools(report)[0];
         await page.getByLabel('Search teams').fill(school.slice(0, 5));
         await page.getByRole('listbox', { name: 'Suggested schools' }).getByRole('option', { name: school, exact: true }).click();
         if (!(await page.locator('.prediction-card').count()) || (await page.locator('.prediction-matchup').allTextContents()).some(name => !name.includes(school))) throw new Error('Prediction autocomplete failed');
