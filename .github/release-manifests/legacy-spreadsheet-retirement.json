@@ -1,0 +1,13 @@
+{
+  "release": "Retire the legacy Google Sheets system to an inactive, archived backup",
+  "head_ref": "chore/retire-legacy-spreadsheet",
+  "added_files": {
+    "research/archive/legacy-spreadsheet/README.md": "Provenance and contents of the archived legacy spreadsheet",
+    "research/archive/legacy-spreadsheet/workbook-snapshot-2026-11-29.json.gz": "Values and formulas of all 26 legacy spreadsheet tabs",
+    "research/archive/legacy-spreadsheet/apps-script-cfb_auto_update-2026-09-09.gs": "Archived legacy Apps Script source",
+    "research/archive/legacy-spreadsheet/research-code-bundle-2026-10-13.txt": "Archived legacy tuning and research code"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {}
+}
