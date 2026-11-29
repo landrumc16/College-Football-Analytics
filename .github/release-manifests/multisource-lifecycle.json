@@ -11,7 +11,7 @@
   "modified_additive_only": {},
   "modified_exact": {
     "src/cfb_analytics/event_watcher.py": {
-      "sha256": "24dfb6adf51230419242d8140cfb954e657e8e780815cbc06fdb55e35bbdd516",
+      "sha256": "a2926c926eae695d4e38aeb308c650082cb849bcac2079367a4b5c9d22ea1a3b",
       "reason": "Connect existing watcher and safe publication; preserve models and quota"
     },
     "src/cfb_analytics/v8_sources.py": {

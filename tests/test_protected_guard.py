@@ -290,6 +290,8 @@ def test_essential_quota_floor_manifest_pins_only_the_quota_correction(monkeypat
 
 def test_floor_publication_manifest_pins_only_the_watcher_and_poll_workflow(monkeypatch):
     m = _manifest('fix/floor-publication-waves')
+    # Released (PR #81); later reviewed changes to these files are pinned by their own manifests.
+    monkeypatch.setattr(guard, 'file_sha256', lambda p: m['modified_exact'][p]['sha256'])
     assert set(m['added_files']) == {'src/cfb_analytics/floor_publication.py'}
     assert set(m['modified_exact']) == {'src/cfb_analytics/event_watcher.py', '.github/workflows/refresh-polls.yml'}
     rows = [('A', p) for p in m['added_files']] + [('M', p) for p in m['modified_exact']]
