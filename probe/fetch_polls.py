@@ -11,13 +11,11 @@ def text(body):
     body = re.sub(r'(?i)<(br|tr|p|li|h\d|td|th|div)[^>]*>', '\n', body)
     t = html.unescape(re.sub(r'<[^>]+>', ' ', body))
     return [l.strip() for l in re.sub(r'[ \t]+', ' ', t).splitlines() if l.strip()]
-ap = get('https://www.ncaa.com/rankings/football/fbs/associated-press')
-links = sorted(set(re.findall(r'href="([^"]*rankings[^"]*)"', ap)))
-print('LINKS', json.dumps(links[:60]))
-links = [re.sub(r'^https://www\.ncaa\.com', '', l) for l in links if 'football' in l]
-for path in links:
-    if 'coach' not in path: continue
-    body = get('https://www.ncaa.com' + path); ls = text(body)
-    i = next((k for k, l in enumerate(ls) if l == 'RANK'), None)
-    print('COACHES', json.dumps({'path': path, 'sha256': hashlib.sha256(body.encode()).hexdigest(),
-        'through': re.findall(r'(?i)through games[^<\n]{0,30}', body)[:2], 'rows': ls[i:i + 135] if i is not None else ls[100:160]}, separators=(',', ':')))
+for slug in ('afca-coaches', 'coaches-poll', 'afca-coaches-poll', 'usa-today-coaches-poll', 'coaches'):
+    try:
+        body = get('https://www.ncaa.com/rankings/football/fbs/' + slug)
+    except Exception as e:
+        print('SLUG', slug, getattr(e, 'code', e)); continue
+    ls = text(body); i = next((k for k, l in enumerate(ls) if l == 'RANK'), None)
+    print('SLUG', slug, json.dumps({'title': next((l for l in ls if 'oll' in l), ''), 'through': re.findall(r'(?i)through games[^<\n]{0,30}', body)[:1],
+          'rows': ls[i:i + 40] if i is not None else None}))
