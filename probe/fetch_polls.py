@@ -1,60 +1,41 @@
-"""Read-only: current AP and Coaches polls from free sources already used by this project (no CFBD call).
+"""Read-only: robots.txt and page structure of the official AP and Coaches poll publishers (no CFBD, no ESPN).
 
-ESPN's public site API (already used by the event watcher) and College Poll Archive (the weekly poll archive's
-second source). Checks robots.txt first, identifies itself, pauses between requests, writes nothing.
+Fetches a page only when its robots.txt allows this identified user agent; prints robots text for review.
 """
 import hashlib, html, json, re, time, urllib.robotparser
+from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 UA = 'cfb-analytics-research/1.0 (+https://github.com/landrumc16/College-Football-Analytics)'
 def get(url):
-    for attempt in range(3):
-        try:
-            with urlopen(Request(url, headers={'User-Agent': UA}), timeout=30) as r:
-                body = r.read().decode('utf-8', 'replace')
-            time.sleep(2); return body
-        except Exception as e:
-            print('RETRY', url, e); time.sleep(5)
-    return ''
-def allowed(url):
-    from urllib.parse import urlsplit
-    p = urlsplit(url); rp = urllib.robotparser.RobotFileParser(f'{p.scheme}://{p.netloc}/robots.txt')
-    try: rp.read()
-    except Exception as e: return f'robots unreadable: {e}'
-    return rp.can_fetch(UA, url)
-ESPN = 'https://site.api.espn.com/apis/site/v2/sports/football/college-football/rankings'
-print('ROBOTS', json.dumps({'espn': allowed(ESPN), 'cpa': allowed('https://www.collegepollarchive.com/football/ap/seasons.cfm?seasonid=2026')}))
-body = get(ESPN)
-d = json.loads(body) if body else {}
-for r in d.get('rankings', []):
-    rows = [[x.get('current'), (x.get('team') or {}).get('location'), (x.get('team') or {}).get('nickname'), x.get('points'),
-             x.get('firstPlaceVotes'), x.get('recordSummary')] for x in r.get('ranks', [])]
-    print('ESPN', json.dumps({'name': r.get('name'), 'short': r.get('shortName'), 'type': r.get('type'),
-          'occurrence': (r.get('occurrence') or {}).get('displayValue'), 'date': r.get('date'), 'lastUpdated': r.get('lastUpdated'),
-          'headline': r.get('headline'), 'rows': rows, 'sha256': hashlib.sha256(body.encode()).hexdigest()}, separators=(',', ':')))
-def lines(body):
-    body = re.sub(r'(?is)<(script|style).*?</\1>', ' ', body)
-    body = re.sub(r'(?i)<(br|tr|p|li|h\d|td|th)[^>]*>', '\n', body)
+    try:
+        with urlopen(Request(url, headers={'User-Agent': UA}), timeout=30) as r:
+            body = r.read().decode('utf-8', 'replace'); time.sleep(2); return r.status, body
+    except Exception as e:
+        time.sleep(2); return getattr(e, 'code', str(e)), ''
+def robots(url):
+    p = urlsplit(url); base = f'{p.scheme}://{p.netloc}/robots.txt'
+    status, text = get(base)
+    rp = urllib.robotparser.RobotFileParser(); rp.parse(text.splitlines())
+    ok = rp.can_fetch(UA, url) if status == 200 else (status == 404)
+    print('ROBOTS', json.dumps({'url': url, 'status': status, 'allowed': ok,
+          'rules': [l for l in text.splitlines() if re.match(r'(?i)\s*(user-agent|disallow|allow|crawl-delay)', l)][:40]}))
+    return ok
+def text(body):
+    body = re.sub(r'(?is)<(script|style|noscript).*?</\1>', ' ', body)
+    body = re.sub(r'(?i)<(br|tr|p|li|h\d|td|th|div)[^>]*>', '\n', body)
     t = html.unescape(re.sub(r'<[^>]+>', ' ', body))
     return [l.strip() for l in re.sub(r'[ \t]+', ' ', t).splitlines() if l.strip()]
-def parse(body):
-    ls = lines(body)
-    if 'Team (FPV)' not in ls: return None, []
-    i = ls.index('Team (FPV)'); title = next((l for l in reversed(ls[:i]) if 'Poll' in l), '')
-    j = i
-    while ls[j] != 'Last Week' and j < i + 12: j += 1
-    hdr = ls[i - 1:j]; has_cfp = 'CFP' in hdr; k = j + 1; rows = []
-    while k + 8 < len(ls) and (re.fullmatch(r'\d+', ls[k]) or ls[k] == 'RV') and ls[k + 1] == '<':
-        rank, team, cp = ls[k], re.sub(r'\s*\(\d+\)$', '', ls[k + 3]), ls[k + 7]
-        rows.append([rank, team, cp.lstrip('*')])
-        k += 8 + (1 if has_cfp else 0) + 1
-    return title, rows
-CPA = 'https://www.collegepollarchive.com/football/ap/seasons.cfm'
-season = get(f'{CPA}?seasonid=2026')
-opts = re.findall(r'<option[^>]*value="(\d+)"[^>]*>\s*([^<]*)', season)
-polls = [(v, l.strip()) for v, l in opts if not re.fullmatch(r'\d{4}', l.strip())]
-print('CPA_SEASON', json.dumps(polls[-4:]))
-for value, label in polls[-2:]:
-    page = get(f'{CPA}?appollid={value}')
-    title, rows = parse(page)
-    print('CPA', json.dumps({'id': value, 'label': label, 'title': title, 'rows': rows,
-                             'sha256': hashlib.sha256(page.encode()).hexdigest()}, separators=(',', ':')))
+robots('https://site.api.espn.com/apis/site/v2/sports/football/college-football/rankings')
+robots('https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard')
+for url in ('https://apnews.com/hub/ap-top-25-college-football-poll',
+            'https://sports.usatoday.com/ncaa/rankings/ncaaf/coaches-poll',
+            'https://www.collegepollarchive.com/football/coaches/seasons.cfm?seasonid=2026'):
+    if not robots(url): continue
+    status, body = get(url)
+    ls = text(body)
+    idx = [i for i, l in enumerate(ls) if re.fullmatch(r'(1|2|3|25)', l)][:8]
+    print('PAGE', json.dumps({'url': url, 'status': status, 'bytes': len(body), 'sha256': hashlib.sha256(body.encode()).hexdigest(),
+          'jsonld': len(re.findall(r'application/ld\+json', body)), 'next_data': '__NEXT_DATA__' in body,
+          'title': next((l for l in ls if 'Poll' in l or 'Top 25' in l), ''), 'sample': [ls[i:i + 6] for i in idx[:4]]}, separators=(',', ':')))
+    for m in re.finditer(r'(?i)(week \d+|nov(ember)?\.? \d+, 2026)', body[:200000]):
+        print('DATE_HINT', url, m.group(0)); break
