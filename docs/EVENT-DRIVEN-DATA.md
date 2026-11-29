@@ -9,6 +9,7 @@ us when to verify. No prediction formula, weight or methodology changes.
   - A due poll that can't be acquired is recorded once per week as `pending_polls` in `data/poll-2026-snapshot.json`, with the week, the time it was first seen and the reason. The published rows stay the last verified ones.
   - The record clears once that week is published.
   - Runs with nothing due make no request.
+- **Recovery does not rely on GitHub's scheduler.** It dropped every scheduled poll run from November 25 to 29, so while the site's AP or Coaches poll is behind the newest released week, the always-running watcher dispatches the poll refresh every 30 minutes. It never stacks runs and makes no CFBD call itself.
 - **AP Top 25 without CFBD.** NCAA.com and College Poll Archive must agree on all 25 positions (`poll_sources.py`). The Coaches Poll has no second permitted same-day publisher, so it recovers through CFBD.
 - **Watcher chain.** A chained watcher re-checks its queued successor every 30 minutes and re-queues it if it has disappeared, under the existing crash-loop rate limit. A cancelled queued run therefore can't end monitoring.
 - **No provisional label over a confirmed final.** A secondary result for a game the retained CFBD schedule already shows as final is published as verified, marked `confirmed_by: retained CFBD schedule`. A different score is rejected. Older reports are refused, and a newer secondary report never displaces a verified final.

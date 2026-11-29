@@ -112,3 +112,25 @@ def test_rapid_only_deploys_skip_the_duplicate_suite_but_nothing_else():
     assert '[ -n "$changed" ]' in rule                                         # an unreadable or empty diff runs the suite
     assert 'PYTHONPATH=. python -m pytest -q' in step.split('else', 2)[-1]
     assert '- name: Browser smoke at mobile widths' in text
+
+
+def test_watcher_redispatches_a_missing_released_poll_without_relying_on_github_cron():
+    """No scheduled poll run started Nov 25-29 (GitHub drops scheduled runs): the always-running watcher recovers."""
+    from cfb_analytics.event_watcher import Watcher, POLL_RECOVERY_INTERVAL
+    now = [datetime(2026, 11, 29, 19, 40, tzinfo=timezone.utc)]
+    class P:
+        def __init__(self): self.live, self.runs, self.sent = {'poll_weeks': {'ap_top25': 13, 'coaches_top25': 13}}, [], []
+        def live_polls(self): return self.live
+        def workflow_runs(self, wf, n): return self.runs
+        def dispatch(self, wf, inputs=None): self.sent.append(wf)
+    w = Watcher.__new__(Watcher)
+    w.p, w.clock, w.dry_run, w.log, w._next_poll_recovery = P(), (lambda: now[0]), False, (lambda *_: None), None
+    w.snapshot = {'games': [{'week': 13, 'start_date': '2026-11-28T03:00:00Z'}]}
+    assert w.recover_polls() == 'dispatched' and w.p.sent == ['refresh-polls.yml']
+    assert w.recover_polls() is None                                          # paced: once per 30 minutes
+    now[0] += POLL_RECOVERY_INTERVAL
+    w.p.runs = [{'status': 'in_progress'}]
+    assert w.recover_polls() == 'running' and len(w.p.sent) == 1               # never stacks poll runs
+    now[0] += POLL_RECOVERY_INTERVAL
+    w.p.runs, w.p.live = [], {'poll_weeks': {'ap_top25': 14, 'coaches_top25': 14}}
+    assert w.recover_polls() == 'current' and len(w.p.sent) == 1               # nothing missing: nothing dispatched
