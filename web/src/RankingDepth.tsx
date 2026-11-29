@@ -1,4 +1,5 @@
 import { usePublished } from './usePublished'
+import { rich } from './richText'
 
 // Ranking depth is rendered from prepared text in hype-ranking-depth.json (built by scripts/build_ranking_depth.py),
 // so the page code stays small: one panel, one table-cell helper and one guide for every program, poll and view.
@@ -7,7 +8,6 @@ type Copy = { tiles: string[]; columns: string[]; table: string[]; details: stri
 export type Depth = { method: string; copy: Copy; views: Record<string, { programs: Record<string, { show: Record<string, Show> }> }> }
 
 export const useDepth = () => usePublished<Depth>('hype-ranking-depth.json', d => !!d?.copy)[0]
-const rich = (text: string, vars: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? '')).split('**').map((t, i) => i % 2 ? <strong key={i}>{t}</strong> : t)
 export const Guide = ({ g, vars }: { g: string[]; vars: Record<string, string | number> }) => <div className="table-guide"><p>{rich(g[0], vars)}</p><details><summary>{g[1]}</summary><p>{rich(g[2], vars)}</p></details></div>
 export const depthCells = (depth: Depth, mode: string, team: string, poll: string) => (depth.views[mode]?.programs[team]?.show[poll]?.cells ?? ['N/A', 'N/A', 'N/A']).map((c, i) => <td key={i}>{c}</td>)
 

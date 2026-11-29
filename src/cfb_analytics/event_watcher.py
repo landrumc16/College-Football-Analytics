@@ -175,6 +175,34 @@ class Providers:
         """The official release page, or None while it does not exist yet (404). No CFBD call."""
         return cfp_publish.fetch_page(url)
 
+    def rapid_inbox(self, published=()):
+        base = f"https://raw.githubusercontent.com/{self.repo}/main/operations/"
+        registry = _get_json(base + "rapid-sources.json")
+        if registry.get("enabled") is not True:
+            return registry, {}
+        pointer = _get_json(base + "rapid-inbox.json")
+        from .rapid_monitor import valid_batch_id
+        batch_ids = pointer.get("batch_ids", [pointer.get("batch_id")])
+        if not isinstance(batch_ids, list) or any(not valid_batch_id(value) for value in batch_ids):
+            raise ValueError("Rapid inbox batch ID is invalid")
+        batch_id = next((value for value in batch_ids if value not in published), None)
+        if batch_id is None:
+            return registry, {}
+        inbox = _get_json(base + f"rapid-inbox/{batch_id}.json")
+        if inbox.get("batch_id") != batch_id:
+            raise ValueError("Immutable inbox batch ID mismatch")
+        return registry, inbox
+
+    def live_fast_results(self):
+        try:
+            return _get_json(self.site + f"fast-results.json?t={int(time.time())}")
+        except Exception as error:
+            # Before the first rapid publication a 404 is expected; other failures
+            # must not be mistaken for an empty, successfully observed artifact.
+            if getattr(error, "code", None) == 404:
+                return {}
+            raise
+
     def live_report(self):
         return _get_json(self.site + f"season-report.json?t={int(time.time())}")
 
@@ -379,6 +407,9 @@ class Watcher:
         self._final_signal_attempts = {}
         self.cfp = {}                 # release day -> {rows, event, last_absent, attempts, next_page, next_confirm}
         self.dispatch_cost = 0
+        from .rapid_monitor import RapidInboxMonitor
+        self.rapid = RapidInboxMonitor(providers, clock, dry_run=dry_run,
+                                      enabled=os.environ.get("RAPID_RESULTS_ENABLED") == "true")
         self.floor = None                # time-based essential publication at the quota floor (floor_publication)
 
     @property
@@ -693,6 +724,9 @@ class Watcher:
         return None
 
     def step(self):
+        self.rapid.step()
+        for alert in self.rapid.alerts:
+            self._alert(alert)
         if self.floor is not None:
             self.floor.step()
             for alert in self.floor.alerts:
@@ -783,6 +817,8 @@ class Watcher:
             cfp_wake = self.next_cfp_wake(now)
             if cfp_wake is not None and now + timedelta(seconds=cfp_wake) < deadline:
                 waits.append(cfp_wake)
+            if self.rapid.enabled:
+                waits.append(120)  # authorized inbox batches share this watcher, including CFBD quota pauses
             if self.floor is not None and self.floor.pending():
                 waits.append(self.floor.next_wait(now))  # planned floor publication (never shorter than VERIFY_POLL)
             if self.stay_alive:
@@ -804,7 +840,7 @@ class Watcher:
         return {"generated_at": self.clock().isoformat(), "dry_run": self.dry_run, "cfbd_calls": self.p.cfbd_calls,
                 "cfbd_calls_including_dispatched_refreshes": self.spent, "cfbd_budget": self.cfbd_budget,
                 "priority_spent": self.release_spent, "priority_budget": self.release_budget,
-                "events": [e.record() for e in self.events],
+                "events": [e.record() for e in self.events], "rapid_results": self.rapid.record(),
                 "floor_publication": self.floor.record() if self.floor is not None else None, "alerts": self.alerts, "stale_signals": self.stale_signals[-50:],
                 "source_health": {k: {"failures": v.failures, "last_error": v.last_error} for k, v in self.health.items()},
                 "latency": {"published": len(latencies), "within_5_minutes_total": within,
