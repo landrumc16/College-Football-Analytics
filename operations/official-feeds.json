@@ -149,7 +149,8 @@
    "site": "https://hawaiiathletics.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=3",
    "aliases": [
-    "Hawaii"
+    "Hawaii",
+    "Hawai\u2018i"
    ]
   },
   "Houston": {
@@ -559,7 +560,8 @@
    "site": "https://wkusports.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=3",
    "aliases": [
-    "WKU"
+    "WKU",
+    "Western Kentucky University"
    ]
   },
   "Western Michigan": {
@@ -575,5 +577,44 @@
    "ics": "/calendar.ashx/calendar.ics?sport_id=2"
   }
  },
- "aliases_audited": "2026-11-29: every completed 2026 FBS game checked against each school's own calendar on GitHub Actions; 1,168 of 1,207 matched; aliases added for the remaining opponent spellings"
+ "aliases_audited": "2026-11-29: every completed 2026 FBS game checked against each school's own calendar on GitHub Actions; 1,168 of 1,207 matched; aliases added for the remaining opponent spellings",
+ "conferences": {
+  "ACC": {
+   "site": "https://theacc.com",
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+  },
+  "American": {
+   "site": "https://theamerican.org",
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+  },
+  "Big 12": {
+   "site": "https://big12sports.com",
+   "ics": "/calendar.ashx/calendar.ics?sport_id=4"
+  },
+  "Big Ten": {
+   "site": "https://bigten.org",
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+  },
+  "Conference USA": {
+   "site": "https://conferenceusa.com",
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+  },
+  "MAC": {
+   "site": "https://getsomemaction.com",
+   "ics": "/calendar.ashx/calendar.ics?sport_id=4"
+  },
+  "Mountain West": {
+   "site": "https://themw.com",
+   "ics": "/calendar.ashx/calendar.ics?sport_id=4"
+  },
+  "Pac-12": {
+   "site": "https://pac-12.com",
+   "ics": "/calendar.ashx/calendar.ics?sport_id=4"
+  },
+  "Sun Belt": {
+   "site": "https://sunbeltsports.org",
+   "ics": "/calendar.ashx/calendar.ics?sport_id=4"
+  }
+ },
+ "conferences_verified": "2026-11-29 on GitHub Actions: robots.txt allowed; football events with result lines present. SEC publishes no comparable calendar."
 }

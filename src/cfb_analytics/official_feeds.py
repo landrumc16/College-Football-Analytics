@@ -34,6 +34,14 @@ def load_feeds(path=FEEDS_PATH):
         return {}
 
 
+def load_conferences(path=FEEDS_PATH):
+    """Conference composite football calendars (official conference offices; members' games from both sides)."""
+    try:
+        return json.loads(Path(path).read_text()).get('conferences', {})
+    except (OSError, ValueError):
+        return {}
+
+
 def _unfold(ics):
     """RFC 5545 line unfolding."""
     return re.sub(r'\r?\n[ \t]', '', ics)
@@ -85,11 +93,47 @@ def result_from_ics(ics, game, team, opponent_names, *, tolerance=timedelta(hour
     return None
 
 
+SUMMARY_GAME = re.compile(r'^(?:\[[WLT]\]\s*)?Football\s+(.+?)\s+(?:vs\.?|at)\s+(.+?)\s*$', re.I)
+
+
+def conference_result(ics, game, home_names, away_names, *, tolerance=timedelta(hours=36)):
+    """A conference calendar lists each member's view ("[W] Football Arizona vs TCU" / "W 29-28"); orient it to the
+    scheduled home/away teams. Returns the same shape as result_from_ics, or None."""
+    kickoff = ar._parse(game.get('start_date') or '')
+    if kickoff is None:
+        return None
+    for event in parse_ics(ics):
+        start = _ics_time(event.get('DTSTART', ''))
+        match = SUMMARY_GAME.match(event.get('SUMMARY', '').replace('\\,', ',').strip())
+        if not start or abs(start - kickoff) > tolerance or not match:
+            continue
+        own, other = match.group(1), match.group(2)
+        if names_opponent(own, home_names) and names_opponent(other, away_names):
+            team = game['home']
+        elif names_opponent(own, away_names) and names_opponent(other, home_names):
+            team = game['away']
+        else:
+            continue
+        line = RESULT_LINE.search(event.get('DESCRIPTION', '').replace('\\,', ','))
+        if not line:
+            return {'status': 'no_result_yet'}
+        outcome, a, b, overtime = line.group(1).upper(), int(line.group(2)), int(line.group(3)), bool(line.group(4))
+        mine, theirs = (max(a, b), min(a, b)) if outcome == 'W' else (min(a, b), max(a, b)) if outcome == 'L' else (a, b)
+        home = team == game['home']
+        return {'status': 'final', 'home_score': mine if home else theirs, 'away_score': theirs if home else mine,
+                'overtime': overtime, 'game_date': (kickoff - timedelta(hours=6)).date().isoformat()}
+    return None
+
+
 class OfficialFeedResearcher:
     """Drop-in ``researcher`` for ai_research.research_round / ResearchStep: free, deterministic, no LLM."""
 
-    def __init__(self, feeds=None, *, fetch=None, pause=0.5):
+    def __init__(self, feeds=None, *, fetch=None, pause=0.5, conferences=None, members=None):
+        """``members`` maps conference -> member teams (from the season report); conference calendars are consulted
+        for games involving a member, fetched at most once per research call."""
         self.feeds = load_feeds() if feeds is None else feeds
+        self.conferences = load_conferences() if conferences is None else conferences
+        self.members = {c: set(t) for c, t in (members or {}).items()}
         self.fetch = fetch or self._fetch
         self.pause, self.requests, self._robots = pause, 0, {}
 
@@ -115,7 +159,15 @@ class OfficialFeedResearcher:
         return body
 
     def __call__(self, games, now):
-        reports = {}
+        reports, cache = {}, {}
+
+        def calendar(url):                              # one request per calendar per research call
+            if url not in cache:
+                try:
+                    cache[url] = self.fetch(url)
+                except Exception:
+                    cache[url] = None
+            return cache[url]
         for game in games:
             claims = []
             for team, opponent in ((game['home'], game['away']), (game['away'], game['home'])):
@@ -124,12 +176,29 @@ class OfficialFeedResearcher:
                     continue
                 names = [opponent] + self.feeds.get(opponent, {}).get('aliases', [])
                 url = feed['site'].rstrip('/') + feed['ics']
+                ics = calendar(url)
+                if ics is None:
+                    continue
                 try:
-                    found = result_from_ics(self.fetch(url), game, team, names)
+                    found = result_from_ics(ics, game, team, names)
                 except Exception:
                     continue
                 if found and found['status'] == 'final':
                     claims.append({'url': url, 'publisher': feed['site'], 'home_score': found['home_score'],
+                                   'away_score': found['away_score'], 'published_at': None, 'attribution': None,
+                                   'overtime': found['overtime'], 'final_stated': True, 'game_date': found['game_date']})
+            names = {side: [game[side]] + self.feeds.get(game[side], {}).get('aliases', []) for side in ('home', 'away')}
+            for conference, info in sorted(self.conferences.items()):
+                if not ({game['home'], game['away']} & self.members.get(conference, set())) or not info.get('ics'):
+                    continue
+                url = info['site'].rstrip('/') + info['ics']
+                ics = calendar(url)
+                try:
+                    found = conference_result(ics, game, names['home'], names['away']) if ics else None
+                except Exception:
+                    found = None
+                if found and found['status'] == 'final':
+                    claims.append({'url': url, 'publisher': info['site'], 'home_score': found['home_score'],
                                    'away_score': found['away_score'], 'published_at': None, 'attribution': None,
                                    'overtime': found['overtime'], 'final_stated': True, 'game_date': found['game_date']})
             reports[str(game['game_id'])] = {'status': 'final' if claims else 'unknown', 'claims': claims}

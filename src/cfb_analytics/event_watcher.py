@@ -900,7 +900,9 @@ def main(argv=None):
         report_schedule = json.loads(Path("data/season-2026-report.json").read_text())["schedule"]
         watcher.research = ai_research.ResearchStep(
             providers, watcher.clock, ai_research.research_schedule(report_schedule, snapshot["games"]),
-            official_feeds.OfficialFeedResearcher(), enabled=True, dry_run=args.dry_run, adapter="official_feeds",
+            official_feeds.OfficialFeedResearcher(members={
+                c: [t['team'] for t in rows] for c, rows in json.loads(Path("data/season-2026-report.json").read_text())
+                .get("conference_standings", {}).items()}), enabled=True, dry_run=args.dry_run, adapter="official_feeds",
             max_requests=int(os.environ.get("OFFICIAL_RESULTS_MAX_REQUESTS", 400)),
             on_batch=lambda: setattr(watcher.rapid, "next_check", None))
     elif os.environ.get("AI_RESEARCH_ENABLED") == "true" and os.environ.get("RAPID_RESULTS_ENABLED") == "true":

@@ -60,10 +60,11 @@ def load_official(path=PUBLISHERS_PATH, feeds_path=None):
         data = {}
     feeds_path = feeds_path or Path(path).with_name('official-feeds.json')
     try:
-        feeds = json.loads(Path(feeds_path).read_text()).get('teams', {})
+        registry = json.loads(Path(feeds_path).read_text())
     except (OSError, ValueError):
-        feeds = {}
-    sites = {_registrable(_host(v['site'])) for v in feeds.values() if isinstance(v, dict) and v.get('site')}
+        registry = {}
+    entries = list(registry.get('teams', {}).values()) + list(registry.get('conferences', {}).values())
+    sites = {_registrable(_host(v['site'])) for v in entries if isinstance(v, dict) and v.get('site')}
     return {d.lower() for d in data.get('vetted', {}).get('conference_and_official', [])} | sites | {'ncaa'}
 
 
