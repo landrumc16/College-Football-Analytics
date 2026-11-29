@@ -1,0 +1,15 @@
+{
+  "release": "AP Top 25 from two free, permitted publishers when CFBD is unavailable (no CFBD call)",
+  "head_ref": "feature/free-poll-sources",
+  "added_files": {
+    "src/cfb_analytics/poll_sources.py": "Two-publisher verified AP poll acquisition from NCAA.com and College Poll Archive"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/poll_refresh.py": {
+      "sha256": "5dcc0075f48cd79eab1047fc29907a4bd93cb4f6d3e5d444b0b4b1f989081b85",
+      "reason": "Publish a newer two-publisher verified AP poll before the CFBD request; keep it when CFBD is unavailable"
+    }
+  }
+}

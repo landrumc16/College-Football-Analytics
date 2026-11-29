@@ -209,7 +209,7 @@ def mark_administrative(weeks, year, played):
 
 
 def append_latest(weeks, snapshot, key, resolve=lambda n: canonical(n)):
-    """Add the latest official poll (CFBD snapshot) as the newest week if it is not already the newest week."""
+    """Add the latest official poll (CFBD, or two free publishers for the AP) as the newest week if it is not already the newest week."""
     ranks = {resolve(r['team']): r['rank'] for r in snapshot[key]}
     week_no = snapshot['poll_weeks'][key]
     newest = next((w for w in reversed(weeks) if w['ranks']), None)
@@ -217,7 +217,8 @@ def append_latest(weeks, snapshot, key, resolve=lambda n: canonical(n)):
         newest.setdefault('cfbd_week', week_no)
         return False
     weeks.append({'index': len(weeks), 'label': f'Week {week_no}', 'cfbd_week': week_no, 'status': 'official_latest',
-                  'ranks': ranks, 'excluded': [], 'source': 'https://api.collegefootballdata.com/rankings?year=2026&seasonType=regular'})
+                  'ranks': ranks, 'excluded': [],
+                  'source': snapshot.get(key.split('_')[0] + '_source') or 'https://api.collegefootballdata.com/rankings?year=2026&seasonType=regular'})
     return True
 
 
