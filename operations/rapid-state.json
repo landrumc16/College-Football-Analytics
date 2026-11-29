@@ -2,7 +2,8 @@
   "batch_digests": {
     "ai-20261129T060959Z-93eec732b262": "279282fc0891ddca98a929bb14beed8e4b82220883018638f9a0a55b3d5567c8",
     "ai-20261129T062005Z-367427e7861b": "8c53775f9767fae24c23738361bac240354e3de7196c34a793a85cd9863ba800",
-    "ai-20261129T063221Z-5e46dd43d4b6": "9333244d88f9ea2903d2e8bb207c57c538d182f4042e19bb4518bba201911e6f"
+    "ai-20261129T063221Z-5e46dd43d4b6": "9333244d88f9ea2903d2e8bb207c57c538d182f4042e19bb4518bba201911e6f",
+    "ai-20261129T064137Z-414f7026ec1c": "afc479f9b81511639665a8884ea31accbb47087d16300292f05d3434559faa44"
   },
   "events": [
     {
@@ -68,9 +69,25 @@
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
+    },
+    {
+      "away": "Texas State",
+      "away_score": 31,
+      "basic_stats": {},
+      "game_id": 401860928,
+      "home": "Utah State",
+      "home_score": 37,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-11-29T06:41:37.507508+00:00",
+      "source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2026-11-29T06:32:21.545878+00:00",
+  "generated_at": "2026-11-29T06:41:37.507508+00:00",
   "history": [
     {
       "authoritative": false,
@@ -316,13 +333,64 @@
         "verified_at": null
       },
       "revision": 4
+    },
+    {
+      "authoritative": false,
+      "id": "6d6a5beae253c65d40aec9b03aa3fb83a29237ade51767ec8155a8cf574672a4",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Texas State",
+        "away_score": 31,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "pac-12.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://pac-12.com",
+            "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401860928,
+        "home": "Utah State",
+        "home_score": 37,
+        "independent_families": [
+          "pac-12.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-11-29T06:41:37.507508+00:00",
+        "overtime": false,
+        "published_at": "2026-11-29T06:41:37.507508+00:00",
+        "source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      },
+      "result": {
+        "away": "Texas State",
+        "away_score": 31,
+        "basic_stats": {},
+        "game_id": 401860928,
+        "home": "Utah State",
+        "home_score": 37,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-11-29T06:41:37.507508+00:00",
+        "source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_pending": true,
+        "statistics_source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 5
     }
   ],
   "processed_batch_ids": [
     "ai-20261129T060959Z-93eec732b262",
     "ai-20261129T062005Z-367427e7861b",
-    "ai-20261129T063221Z-5e46dd43d4b6"
+    "ai-20261129T063221Z-5e46dd43d4b6",
+    "ai-20261129T064137Z-414f7026ec1c"
   ],
-  "revision": 4,
+  "revision": 5,
   "schema_version": 1
 }

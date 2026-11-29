@@ -2,7 +2,8 @@
   "batch_digests": {
     "ai-20261129T060959Z-93eec732b262": "279282fc0891ddca98a929bb14beed8e4b82220883018638f9a0a55b3d5567c8",
     "ai-20261129T062005Z-367427e7861b": "8c53775f9767fae24c23738361bac240354e3de7196c34a793a85cd9863ba800",
-    "ai-20261129T063221Z-5e46dd43d4b6": "9333244d88f9ea2903d2e8bb207c57c538d182f4042e19bb4518bba201911e6f"
+    "ai-20261129T063221Z-5e46dd43d4b6": "9333244d88f9ea2903d2e8bb207c57c538d182f4042e19bb4518bba201911e6f",
+    "ai-20261129T064137Z-414f7026ec1c": "afc479f9b81511639665a8884ea31accbb47087d16300292f05d3434559faa44"
   },
   "events": [
     {
@@ -52,20 +53,20 @@
       }
     },
     {
+      "away": "Nevada",
+      "away_score": 14,
+      "basic_stats": {},
       "game_id": 401864548,
       "home": "UNLV",
-      "away": "Nevada",
       "home_score": 34,
-      "away_score": 14,
-      "source": "https://nevadawolfpack.com/calendar.ashx/calendar.ics?sport_id=2",
-      "observed_at": "2026-11-29T06:32:21.545878+00:00",
-      "status": "provisional",
-      "basic_stats": {},
-      "statistics_verified": false,
-      "statistics_source": "https://nevadawolfpack.com/calendar.ashx/calendar.ics?sport_id=2",
-      "verified_at": null,
-      "statistics_pending": true,
       "model_ingestion_allowed": false,
+      "observed_at": "2026-11-29T06:32:21.545878+00:00",
+      "source": "https://nevadawolfpack.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://nevadawolfpack.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
       "display": {
         "label": "Provisional Final",
         "note": "Statistics pending.",
@@ -75,20 +76,20 @@
       }
     },
     {
+      "away": "Oregon State",
+      "away_score": 38,
+      "basic_stats": {},
       "game_id": 401860927,
       "home": "Fresno State",
-      "away": "Oregon State",
       "home_score": 10,
-      "away_score": 38,
-      "source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
-      "observed_at": "2026-11-29T06:32:21.545878+00:00",
-      "status": "provisional",
-      "basic_stats": {},
-      "statistics_verified": false,
-      "statistics_source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
-      "verified_at": null,
-      "statistics_pending": true,
       "model_ingestion_allowed": false,
+      "observed_at": "2026-11-29T06:32:21.545878+00:00",
+      "source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
       "display": {
         "label": "Provisional Final",
         "note": "Statistics pending.",
@@ -96,15 +97,39 @@
           "Oregon State: 7\u20135 (provisional) \u00b7 Fresno State: 6\u20136 (provisional)"
         ]
       }
+    },
+    {
+      "game_id": 401860928,
+      "home": "Utah State",
+      "away": "Texas State",
+      "home_score": 37,
+      "away_score": 31,
+      "source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+      "observed_at": "2026-11-29T06:41:37.507508+00:00",
+      "status": "provisional",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+      "verified_at": null,
+      "statistics_pending": true,
+      "model_ingestion_allowed": false,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Texas State: 7\u20135 (provisional) \u00b7 Utah State: 5\u20137 (provisional)"
+        ]
+      }
     }
   ],
-  "generated_at": "2026-11-29T06:32:21.545878+00:00",
+  "generated_at": "2026-11-29T06:41:37.507508+00:00",
   "processed_batch_ids": [
     "ai-20261129T060959Z-93eec732b262",
     "ai-20261129T062005Z-367427e7861b",
-    "ai-20261129T063221Z-5e46dd43d4b6"
+    "ai-20261129T063221Z-5e46dd43d4b6",
+    "ai-20261129T064137Z-414f7026ec1c"
   ],
-  "revision": 4,
+  "revision": 5,
   "schema_version": 1,
   "records": {
     "Alabama": {
@@ -245,7 +270,7 @@
     "Texas State": {
       "wins": 7,
       "losses": 5,
-      "provisional_games": 0
+      "provisional_games": 1
     },
     "Texas A&M": {
       "wins": 4,
@@ -705,7 +730,7 @@
     "Utah State": {
       "wins": 5,
       "losses": 7,
-      "provisional_games": 0
+      "provisional_games": 1
     },
     "Idaho State": {
       "wins": 1,
