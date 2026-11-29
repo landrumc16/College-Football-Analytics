@@ -16,7 +16,7 @@ def current_week(snapshot):
 
 @pytest.mark.parametrize("include_cfp", [True, False])
 def test_live_poll_refresh_retains_last_independently_dated_cfp(tmp_path, monkeypatch, include_cfp):
-    existing = json.loads((ROOT / 'data/poll-2026-snapshot.json').read_text())
+    existing = json.loads((ROOT / 'tests/fixtures/poll-2026-snapshot-week13.json').read_text())
     directory = tmp_path / 'data'
     directory.mkdir()
     target = directory / 'poll-2026-snapshot.json'
@@ -39,7 +39,7 @@ def test_live_poll_refresh_retains_last_independently_dated_cfp(tmp_path, monkey
 
 
 def test_undated_or_invalid_cfp_is_never_rehabilitated():
-    existing = json.loads((ROOT / 'data/poll-2026-snapshot.json').read_text())
+    existing = json.loads((ROOT / 'tests/fixtures/poll-2026-snapshot-week13.json').read_text())
     for mutate in [lambda d: d.pop('cfp_published_at'),
                    lambda d: d.update(cfp_published_at='2026-12-31'),
                    lambda d: d['cfp_top25'].__setitem__(1, d['cfp_top25'][0]),
@@ -56,7 +56,7 @@ def test_delayed_monday_ap_release_window():
 
 
 def test_lagging_provider_cannot_roll_back_the_verified_week(tmp_path, monkeypatch):
-    existing = json.loads((ROOT / 'data/poll-2026-snapshot.json').read_text())
+    existing = json.loads((ROOT / 'tests/fixtures/poll-2026-snapshot-week13.json').read_text())
     week = current_week(existing)
     assert week >= 12 and existing['poll_weeks']['coaches_top25'] == week
     directory = tmp_path / 'data'
@@ -94,12 +94,12 @@ def _feed(existing, week, labels=(('AP', 'ap_top25'), ('Coaches Poll', 'coaches_
 
 
 def test_same_week_feed_keeps_verified_publication_dates(tmp_path, monkeypatch):
-    existing = json.loads((ROOT / 'data/poll-2026-snapshot.json').read_text())
+    existing = json.loads((ROOT / 'tests/fixtures/poll-2026-snapshot-week13.json').read_text())
     assert _run_with_provider(tmp_path, monkeypatch, existing, _feed(existing, current_week(existing))) == existing
 
 
 def test_delayed_ap_waits_then_publishes_both_with_retrieval_time(tmp_path, monkeypatch):
-    existing = json.loads((ROOT / 'data/poll-2026-snapshot.json').read_text())
+    existing = json.loads((ROOT / 'tests/fixtures/poll-2026-snapshot-week13.json').read_text())
     week = current_week(existing)
     # Sunday: Coaches next week out, AP still on the current week -> wait, keep the verified snapshot.
     sunday = _feed(existing, week, (('AP', 'ap_top25'),)) + _feed(existing, week + 1, (('Coaches Poll', 'coaches_top25'),))

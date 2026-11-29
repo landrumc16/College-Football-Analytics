@@ -162,7 +162,12 @@ def test_dropout_entry_and_streak_measures():
 def test_breakthroughs_and_current_season_are_reported():
     tech = FULL['views']['current']['programs']['Texas Tech']
     now = tech['season_now']['AP']
-    assert now['seasons'] == 1 and now['weeks'] == 13 and now['weeks_ranked'] == 13
+    # Derived from the archive itself: each new official poll adds a week (Nov 29: a fixed 13 blocked the week-14
+    # Report Card recalculation in production).
+    season = ARCHIVE['seasons']['2026']['AP']
+    published = [w for w in season if w['ranks']]
+    assert now['seasons'] == 1 and now['weeks'] == len(published) >= 13
+    assert now['weeks_ranked'] == sum('Texas Tech' in w['ranks'] for w in published)
     assert 'so far' in PUBLISHED['views']['current']['programs']['Texas Tech']['show']['AP']['now']
     assert 'season_now' not in FULL['views']['completed']['programs']['Texas Tech']
     indiana = FULL['views']['completed']['programs']['Indiana']['AP']
@@ -172,6 +177,9 @@ def test_breakthroughs_and_current_season_are_reported():
 def test_latest_official_poll_is_appended_once():
     season = copy.deepcopy(ARCHIVE['seasons']['2026']['AP'])
     snapshot = read(weekly.ROOT / 'data/poll-2026-snapshot.json')
+    # The published snapshot may be one poll ahead of the archive until the recalculation commits (Nov 29: the AP
+    # week-14 snapshot landed first). Either way, appending is idempotent: never a duplicate week.
+    weekly.append_latest(season, snapshot, 'ap_top25')
     assert weekly.append_latest(season, snapshot, 'ap_top25') is False          # already the newest week
     newer = copy.deepcopy(snapshot)
     newer['poll_weeks']['ap_top25'] += 1
