@@ -67,7 +67,7 @@ try {
     assert.match(await page.locator('.market-selected-game').textContent(), new RegExp(`${first.away}.*${first.home}.*Week ${first.week}`));
     await calc.getByText('Published forecast', { exact: true }).waitFor();
     assert.match(await calc.locator('.market-source').textContent(), new RegExp(`Week ${first.week} pregame forecast`));
-    assert.ok(await calc.getByRole('radio', { name: first.home }).isChecked(), 'home team analysed by default');
+    assert.ok(await calc.getByRole('radio', { name: first.home, exact: true }).isChecked(), 'home team analysed by default');
     assert.equal(requests.filter(r => r.url.includes('v7-market-metrics.json')).length, 0, 'history must load only when opened');
 
     // Type a number and read the result immediately: no submit step. The ± button supplies the minus sign.
