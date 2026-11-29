@@ -1,0 +1,90 @@
+{
+  "batch_digests": {
+    "ai-20261129T060959Z-93eec732b262": "279282fc0891ddca98a929bb14beed8e4b82220883018638f9a0a55b3d5567c8"
+  },
+  "events": [
+    {
+      "away": "Arizona State",
+      "away_score": 21,
+      "basic_stats": {},
+      "game_id": 401856873,
+      "home": "Arizona",
+      "home_score": 42,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-11-29T06:09:59.553862+00:00",
+      "source": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_pending": true,
+      "statistics_source": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
+    }
+  ],
+  "generated_at": "2026-11-29T06:09:59.553862+00:00",
+  "history": [
+    {
+      "authoritative": false,
+      "id": "920e6a54cf8a89a828c35c4f991dc10b5495f03225a1ba5e44dc22aeb17c2b64",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Arizona State",
+        "away_score": 21,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "arizonawildcats.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://arizonawildcats.com",
+            "url": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "big12sports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://big12sports.com",
+            "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401856873,
+        "home": "Arizona",
+        "home_score": 42,
+        "independent_families": [
+          "arizonawildcats.com",
+          "big12sports.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-11-29T06:09:59.553862+00:00",
+        "overtime": false,
+        "published_at": "2026-11-29T06:09:59.553862+00:00",
+        "source": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3",
+        "status": "final"
+      },
+      "result": {
+        "away": "Arizona State",
+        "away_score": 21,
+        "basic_stats": {},
+        "game_id": 401856873,
+        "home": "Arizona",
+        "home_score": 42,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-11-29T06:09:59.553862+00:00",
+        "source": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_pending": true,
+        "statistics_source": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 1
+    }
+  ],
+  "processed_batch_ids": [
+    "ai-20261129T060959Z-93eec732b262"
+  ],
+  "revision": 1,
+  "schema_version": 1
+}
