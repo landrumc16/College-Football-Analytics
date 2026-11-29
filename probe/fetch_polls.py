@@ -8,7 +8,7 @@ E. Official box-score game durations for a sample of Nov 28 games (final-whistle
 """
 import base64, gzip, json, re, sys, time, urllib.robotparser
 from datetime import timedelta
-sys.path.insert(0, 'src')
+sys.path.insert(0, 'src'); sys.path.insert(0, '.')
 from urllib.request import Request, urlopen
 from cfb_analytics import official_feeds as of
 from cfb_analytics import ai_research as ar
@@ -39,29 +39,6 @@ def get(url, limit=3_000_000):
 
 feeds = of.load_feeds()
 games = [g for g in json.load(open('data/cfbd-2026-games.json'))['games'] if g.get('completed')]
-# A + B
-record, stats = {}, {'teams': 0, 'checked': 0, 'matched': 0, 'unmatched': []}
-for team, feed in sorted(feeds.items()):
-    if not feed.get('ics'): continue
-    url = feed['site'].rstrip('/') + feed['ics']
-    ics, status = get(url)
-    if ics is None:
-        print('FETCH', team, status); continue
-    record[team] = ics
-    stats['teams'] += 1
-    for g in games:
-        if team not in (g['home'], g['away']): continue
-        opp = g['away'] if team == g['home'] else g['home']
-        stats['checked'] += 1
-        if of.result_from_ics(ics, g, team, [opp] + feeds.get(opp, {}).get('aliases', [])) is not None:
-            stats['matched'] += 1
-        else:
-            stats['unmatched'].append(f"{team} vs {opp} wk{g['week']}")
-print('AUDIT', json.dumps(stats))
-blob = base64.b64encode(gzip.compress(json.dumps(record, sort_keys=True).encode(), mtime=0)).decode()
-for i in range(0, len(blob), 4000):
-    print('ICS', blob[i:i + 4000])
-print('ICS_END', len(blob))
 # C
 from scripts.discover_official_feeds import CANDIDATES
 for team in sorted(t for t in CANDIDATES if not (feeds.get(t) or {}).get('ics')):
