@@ -18,13 +18,13 @@ There is no production dependency on the sheet.
 See `research/archive/legacy-spreadsheet/README.md`. In short:
 
 - **Archived in the repository:**
-  - a values-and-formulas snapshot of all 26 tabs;
+  - a values-and-formulas snapshot of all 26 tabs, with CFBD betting lines and values derived from them redacted (431 cells), because CFBD allows lines only inside team and game pages;
   - the archived Apps Script source;
   - the research and tuning code bundle.
 - **Already in GitHub:**
   - the tuned constants and the preseason-prior formula (`workbook_2026_baseline`, `cfb_analytics.model`);
   - the observational analysis of PredictionHistory (`docs/V2-OBSERVED-PARITY-RESULTS.md`).
-- **Kept in Drive only:** raw CFBD historical game files with betting lines. Under the source rules they are not copied into this public repository.
+- **Kept in Drive only:** the complete, unredacted frozen `.xlsx` export (`CFB_Research`) and the raw CFBD historical game files with betting lines (`CFB_History`). Under the source rules they are not copied into this public repository.
 
 The sheet's calculations are superseded by GitHub equivalents: ratings, rankings, predictions, season simulation, CFP projection, conference standings, remaining SOS, accuracy and AP poll comparison. None of its features is needed for production.
 
