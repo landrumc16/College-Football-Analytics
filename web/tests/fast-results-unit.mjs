@@ -6,7 +6,7 @@ const m = {exports:{}}
 vm.runInNewContext(ts.transpileModule(await readFile('web/src/fastResults.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports:m.exports,Date,Number,Object,String,Set,Map,URL})
 const parse=m.exports.parseFastResults
 const teams=[{game_id:1,home:'Texas Tech',away:'TCU'}], now=Date.parse('2026-11-28T00:00:00Z')
-const event={game_id:1,home:'Texas Tech',away:'TCU',home_score:48,away_score:27,status:'provisional',observed_at:'2026-11-27T20:00:00Z',verified_at:null,statistics_pending:true,source:'https://authorized.example/game/1',model_ingestion_allowed:false}
+const event={game_id:1,home:'Texas Tech',away:'TCU',home_score:48,away_score:27,status:'provisional',observed_at:'2026-11-27T20:00:00Z',verified_at:null,statistics_pending:true,source:'https://authorized.example/game/1',model_ingestion_allowed:false,display:{label:'Provisional Final',note:'Statistics pending.',lines:['Texas Tech: 11–1 (provisional)']}}
 const fixture=()=>({schema_version:1,revision:1,generated_at:'2026-11-27T20:01:00Z',events:[{...event}],records:{'Texas Tech':{wins:11,losses:1,provisional_games:1}}})
 assert.equal(parse(null,teams,now),null)
 assert.ok(parse(fixture(),teams,now))
@@ -17,6 +17,7 @@ d.events[0].verified_at='2026-11-27T21:00:00Z';d.events[0].model_ingestion_allow
 d.events[0].status='disputed';assert.ok(parse(d,teams,now));d.events[0].verified_at=null;assert.equal(parse(d,teams,now),null)
 d=fixture();d.records['Texas Tech'].wins=-1;assert.equal(parse(d,teams,now),null)
 d=fixture();d.generated_at='2026-11-27';assert.equal(parse(d,teams,now),null)
+for(const bad of [undefined,{label:1,note:'',lines:[]},{label:'x',note:'',lines:[2]}]){d=fixture();d.events[0].display=bad;assert.equal(parse(d,teams,now),null)}  // prepared strings required
 console.log('Fast results: valid provisional/confirmed, missing feed, identities, score, URL, timestamps, duplicates, model gating and records passed')
 
 // Exercise the real retained national schedule, including FCS opponents and records,
