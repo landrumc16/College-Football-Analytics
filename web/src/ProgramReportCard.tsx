@@ -1,17 +1,18 @@
 import { useFavoriteSelection } from './FavoriteDefaults'
 import { titleCase } from './titleCase'
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useState, useSyncExternalStore } from 'react'
+import { usePublished } from './usePublished'
 import { Takeaway } from './StatExplain'
 import { reportCardTakeaway } from './statTakeaways'
 import SchoolSearch from './SchoolSearch'
-import { DepthPanel, depthCells, useDepth } from './RankingDepth'
+import { DepthPanel, Guide, depthCells, useDepth } from './RankingDepth'
 
 type Category = { score: number | null; grade: string | null }
 type Hype = { seasons: number; preseason_top25: number; retained_top25: number; dropped_out: number; entered_top25: number; ranked_to_ranked_movement: number }
 type Trajectory = { windows: Record<string, number>; annual_slopes: Record<string, number>; direction: string; value: number }
 type View = { categories: Record<'hype' | 'trajectory' | 'strength', Category>; overall_score: number | null; overall_grade: string | null; hype?: Record<string, Hype>; trajectory?: Trajectory | null }
 type Program = View & { team: string; current?: View }
-type Current = { season: number; status: string; hype_period: number[]; season_ending: Record<string, { week: number | string }>; coverage: Report['coverage'] }
+type Current = { season: number; labels: Record<string, string>; coverage: Report['coverage'] }
 export type Report = { current_season?: Current; schema_version: number; as_of: string; peer_universe: string; eligible_fbs_count: number; source_review: { polls: boolean; historical_results: boolean; incumbent_strength: boolean }; sources: string[]; coverage: Record<string, { verified: number; eligible: number; national_grades_available: boolean }>; programs: Program[] }
 
 export function validReportCards(report: Report): boolean {
@@ -45,11 +46,7 @@ export function seasonView(report: Report, mode: string): Report {
   const c = report.current_season
   return mode === 'current' && c ? { ...report, coverage: c.coverage, programs: report.programs.map(p => p.current ? { ...p, ...p.current } : p) } : report
 }
-export function periodLabel(report: Report, mode: string) {
-  const c = report.current_season
-  if (mode !== 'current' || !c) return 'Completed seasons 2016–2025.'
-  return `Seasons 2016–${c.season}${c.status === 'final' ? '.' : `; ${c.season} is provisional, using the latest AP and Coaches polls (week ${c.season_ending.AP?.week}) until final polls are released.`}`
-}
+export const periodLabel = (report: Report, mode: string) => report.current_season?.labels[mode === 'current' ? 'current' : 'completed'] ?? 'Completed seasons 2016–2025.'
 function SeasonSelect({ report }: { report: Report }) {
   const [mode, setMode] = useSeasonMode()
   if (!report.current_season) return null
@@ -58,18 +55,7 @@ function SeasonSelect({ report }: { report: Report }) {
 const display = (category?: Category) => category?.grade != null && category.score != null
   ? `${category.grade} (${category.score.toFixed(1)})` : 'N/A'
 const percentage = (v?: number) => v == null ? 'N/A' : `${(100 * v).toFixed(1)}%`
-export function useReportCards() {
-  const [report, setReport] = useState<Report | null>(null)
-  useEffect(() => {
-    let active = true
-    fetch(import.meta.env.BASE_URL + 'v5-program-report-cards.json', { cache: 'no-store' })
-      .then(r => { if (!r.ok || !r.headers.get('content-type')?.includes('json')) throw new Error('Not published'); return r.json() })
-      .then((data: Report) => { if (active && validReportCards(data)) setReport(data) })
-      .catch(() => { if (active) setReport(null) })
-    return () => { active = false }
-  }, [])
-  return report
-}
+export const useReportCards = () => usePublished<Report>('v5-program-report-cards.json', validReportCards)[0]
 function Card({ team, report: source, nested }: { team: string; report: Report | null; nested?: boolean }) {
   const [mode] = useSeasonMode()
   const report = source && seasonView(source, mode)
@@ -106,7 +92,6 @@ export function ReportCardExplorer({ report: source, onTeam, conferenceTeams, vi
   const [selected,setSelected]=useFavoriteSelection({scope:'historical-report-card',eligible:report.programs.map(p=>p.team)})
   const [all, setAll] = useState(false)
   const depth = useDepth()
-  const dv = depth?.views[mode]?.programs
   const category = view === 'hype' ? 'hype' : 'trajectory'
   const rows = report.programs.filter(p => p.team.toLowerCase().includes(query.toLowerCase()) && (conference === 'all' || conferenceTeams[conference]?.includes(p.team))).sort((a, b) => (b.categories[category].score ?? -1) - (a.categories[category].score ?? -1) || a.team.localeCompare(b.team))
   return <section aria-label="Verified national historical intelligence">
@@ -118,11 +103,8 @@ export function ReportCardExplorer({ report: source, onTeam, conferenceTeams, vi
     <SchoolSearch label="Choose Historical Program" value={selected} onChange={setSelected} schools={report.programs.map(p => p.team)} />
     {selected && <Card team={selected} report={source} nested />}
     {selected && depth && view === 'hype' && <DepthPanel team={selected} depth={depth} mode={mode} poll={poll} />}
-    {view === 'hype' ? <div className="table-guide"><p><strong>How to read:</strong> counts are seasons, 2016–{last}, in the {poll} Poll. <strong>Preseason Top 25</strong>: started ranked. <strong>Retained</strong>: started and finished ranked. <strong>Dropped Out</strong>: started ranked, finished unranked. <strong>New Entrants</strong>: started unranked, finished ranked. A higher <strong>Hype Grade</strong> means finishing above preseason expectations more often than other FBS programs; it does not measure popularity or strength.</p>
-      <details><summary>How the Hype Grade Is Calculated</summary><p>Each season and poll scores preseason rank minus final rank (unranked counts as 26). The average across all seasons and both polls becomes a midrank percentile among FBS programs with full coverage, then a letter grade. Teams that start near No. 1 have little room to beat expectations, so elite programs can grade low.</p></details></div>
-      : <div className="table-guide"><p><strong>How to read:</strong> FBS win percentages over the last 3, 5 and 10 seasons through {last} (2020 excluded). <strong>Direction</strong>: whether win rates are rising or falling. A higher <strong>Trajectory Grade</strong> means improving faster than other FBS programs.</p>
-      <details><summary>How the Trajectory Grade Is Calculated</summary><p>The mean annual win-rate change across the 3, 5 and 10-season windows (within ±1 point per year is stable), as a midrank percentile among FBS programs with full coverage.</p></details></div>}
-    <div className="table-wrap"><table><thead><tr><th>Program</th><th>{titleCase(view === 'hype' ? 'Hype grade' : 'Trajectory grade')}</th>{view === 'hype' ? <><th>Preseason Top 25</th><th>Retained</th><th>Dropped Out</th><th>New Entrants</th>{dv && <><th>Expectation</th><th>Poll Standing</th><th>Weeks Ranked</th></>}</> : <><th>3-Year Win %</th><th>5-Year Win %</th><th>10-Year Win %</th><th>Direction</th></>}</tr></thead><tbody>{(all ? rows : rows.slice(0, 25)).map(p => <tr key={p.team}><td><button type="button" onClick={() => onTeam(p.team)}>{p.team}</button></td><td>{display(p.categories[category])}</td>{view === 'hype' ? <><td>{p.hype?.[poll]?.preseason_top25 ?? 'N/A'}</td><td>{p.hype?.[poll]?.retained_top25 ?? 'N/A'}</td><td>{p.hype?.[poll]?.dropped_out ?? 'N/A'}</td><td>{p.hype?.[poll]?.entered_top25 ?? 'N/A'}</td>{dv && depthCells(dv[p.team], poll)}</> : <><td>{percentage(p.trajectory?.windows['3'])}</td><td>{percentage(p.trajectory?.windows['5'])}</td><td>{percentage(p.trajectory?.windows['10'])}</td><td>{p.trajectory?.direction ?? 'N/A'}</td></>}</tr>)}</tbody></table></div>
+    {depth?.copy.guides[view] && <Guide g={depth.copy.guides[view]} vars={{ last, poll }} />}
+    <div className="table-wrap"><table><thead><tr><th>Program</th><th>{titleCase(view === 'hype' ? 'Hype grade' : 'Trajectory grade')}</th>{view === 'hype' ? <><th>Preseason Top 25</th><th>Retained</th><th>Dropped Out</th><th>New Entrants</th>{depth?.copy.table.map(h => <th key={h}>{h}</th>)}</> : <><th>3-Year Win %</th><th>5-Year Win %</th><th>10-Year Win %</th><th>Direction</th></>}</tr></thead><tbody>{(all ? rows : rows.slice(0, 25)).map(p => <tr key={p.team}><td><button type="button" onClick={() => onTeam(p.team)}>{p.team}</button></td><td>{display(p.categories[category])}</td>{view === 'hype' ? <><td>{p.hype?.[poll]?.preseason_top25 ?? 'N/A'}</td><td>{p.hype?.[poll]?.retained_top25 ?? 'N/A'}</td><td>{p.hype?.[poll]?.dropped_out ?? 'N/A'}</td><td>{p.hype?.[poll]?.entered_top25 ?? 'N/A'}</td>{depth && depthCells(depth, mode, p.team, poll)}</> : <><td>{percentage(p.trajectory?.windows['3'])}</td><td>{percentage(p.trajectory?.windows['5'])}</td><td>{percentage(p.trajectory?.windows['10'])}</td><td>{p.trajectory?.direction ?? 'N/A'}</td></>}</tr>)}</tbody></table></div>
     {rows.length > 25 && <button type="button" onClick={() => setAll(!all)}>{titleCase(all ? 'Show first 25 programs' : `Show all ${rows.length} programs`)}</button>}
     {!rows.length && <p role="status">No programs match this search.</p>}
   </section>

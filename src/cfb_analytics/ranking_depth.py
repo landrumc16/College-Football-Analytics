@@ -12,12 +12,12 @@ Descriptive measures (per program, per poll, over the selected seasons):
 Unknown is never unranked: weeks a source does not cover and team-weeks the sources dispute are skipped.
 
 Proposed grades (peer midrank percentiles, the same grading as the Report Cards; no hand-set weights):
-  Expectation   over seasons that began with a preseason ranking: mean of (average season-end rank of programs in
-                the same preseason band - actual end rank). The average comes from all graded programs' completed
-                seasons, so a preseason No. 1 is measured against what preseason No. 1-5 teams usually achieve, not
-                against No. 1 itself. This removes the ceiling that makes the existing Hype Grade penalize
-                consistently elite programs. Programs with fewer than three preseason-ranked season-polls are N/A
-                (no meaningful expectations); breakthroughs from unranked remain visible as Top 25 entries.
+  Expectation   mean over every season and poll of places finished better than expected. A preseason-ranked
+                season is measured against the average finish of all graded programs that started in the same band
+                (from completed seasons), so a preseason No. 1 is compared with what top-5 starts usually achieve, not
+                with No. 1 itself - no ceiling penalty for elite programs. A preseason-unranked season is expected to
+                stay unranked: staying scores 0 and finishing ranked earns 26 minus the final rank, so programs that
+                start unranked and substantially exceed expectations are recognized.
   Poll Standing mean weekly poll points (26 - rank when ranked, 0 when unranked) over every observed week: how high
                 and how often a program was ranked. Depth (Top 5/10 weeks) and presence are summarized once here,
                 not added again as separate scores.
@@ -30,7 +30,6 @@ from math import fsum
 
 BANDS = ((1, 5, '1-5'), (6, 10, '6-10'), (11, 15, '11-15'), (16, 20, '16-20'), (21, 25, '21-25'))
 UNRANKED = 26
-MIN_EXPECTATIONS = 3          # preseason-ranked season-polls needed for an Expectation grade (else N/A)
 
 
 def band(rank):
@@ -62,8 +61,11 @@ def endpoints(weeks, team):
 def program_poll_metrics(archive, team, poll, seasons):
     m = {'seasons': 0, 'weeks': 0, 'weeks_ranked': 0, 'top5': 0, 'top10': 0, 'entries': 0, 'exits': 0,
          'best': None, 'worst': None, 'largest_fall': None, 'largest_rise': None, 'movement': 0,
-         'elite_seasons': 0, 'elite_met': 0}
-    ranks, moves, rows = [], [], []
+         'elite_seasons': 0, 'elite_met': 0, 'dropouts_top5': 0, 'dropouts_top10': 0, 'dropout_max': None,
+         'entry_max': None, 'largest_weekly_rise': None, 'largest_weekly_drop': None, 'places_gained': 0,
+         'places_lost': 0, 'streak': None, 'breakthroughs': 0, 'best_breakthrough': None}
+    ranks, moves, rows, drops, entries = [], [], [], [], []
+    run = None                                           # current consecutive ranked run [length, first, last season]
     for season in seasons:
         weeks = archive['seasons'][str(season)][poll]
         series = season_series(weeks, team)
@@ -77,11 +79,38 @@ def program_poll_metrics(archive, team, poll, seasons):
         m['top5'] += sum(r <= 5 for r in ranked)
         m['top10'] += sum(r <= 10 for r in ranked)
         ranks += ranked
-        for a, b in zip(series, series[1:]):
-            m['entries'] += a is None and b is not None
-            m['exits'] += a is not None and b is None
-            if a is not None and b is not None:
+        for a, b in zip(series, series[1:]):                # consecutive observed weeks within the season
+            if a is not None and b is None:                 # weekly Top 25 dropout; severity with unranked = 26
+                severity = UNRANKED - a
+                drops.append(severity)
+                m['exits'] += 1
+                m['dropouts_top5'] += a <= 5
+                m['dropouts_top10'] += a <= 10
+                if m['dropout_max'] is None or severity > m['dropout_max'][0]:
+                    m['dropout_max'] = [severity, season, a]
+            elif a is None and b is not None:               # entry; magnitude with unranked = 26
+                gain = UNRANKED - b
+                entries.append(gain)
+                m['entries'] += 1
+                if m['entry_max'] is None or gain > m['entry_max'][0]:
+                    m['entry_max'] = [gain, season, b]
+            elif a is not None:
                 moves.append(abs(b - a))
+                m['places_gained'] += max(a - b, 0)
+                m['places_lost'] += max(b - a, 0)
+            if a is not None or b is not None:
+                change = (a or UNRANKED) - (b or UNRANKED)
+                if change > 0 and (m['largest_weekly_rise'] is None or change > m['largest_weekly_rise'][0]):
+                    m['largest_weekly_rise'] = [change, season, a, b]
+                if change < 0 and (m['largest_weekly_drop'] is None or -change > m['largest_weekly_drop'][0]):
+                    m['largest_weekly_drop'] = [-change, season, a, b]
+        for r in series:                                    # longest run of consecutive observed ranked weeks
+            if r is None:
+                run = None
+                continue
+            run = [run[0] + 1, run[1], season] if run else [1, season, season]
+            if m['streak'] is None or run[0] > m['streak'][0]:
+                m['streak'] = list(run)
         if ranked:
             if m['best'] is None or min(ranked) < m['best'][0]:
                 m['best'] = [min(ranked), season]
@@ -96,11 +125,17 @@ def program_poll_metrics(archive, team, poll, seasons):
         if pre is not None and pre <= 10:
             m['elite_seasons'] += 1
             m['elite_met'] += tier(end) <= tier(pre)
+        if pre is None and end is not None:                 # began unranked, finished ranked
+            m['breakthroughs'] += 1
+            if m['best_breakthrough'] is None or end < m['best_breakthrough'][1]:
+                m['best_breakthrough'] = [season, end]
         rows.append([season, pre, end, min(ranked) if ranked else None, max(ranked) if ranked else None,
                      len(ranked), len(series)])
     m['avg_rank_ranked'] = round(fsum(ranks) / len(ranks), 2) if ranks else None
     m['pct_weeks_ranked'] = round(m['weeks_ranked'] / m['weeks'], 4) if m['weeks'] else None
     m['volatility'] = round(fsum(moves) / len(moves), 2) if moves else None
+    m['dropout_avg'] = round(fsum(drops) / len(drops), 2) if drops else None
+    m['entry_avg'] = round(fsum(entries) / len(entries), 2) if entries else None
     m['top25'] = m['weeks_ranked']
     return m, rows
 
@@ -120,6 +155,16 @@ def expectation_curve(archive, teams, seasons):
                     continue
                 totals.setdefault(band(pre), []).append(end or UNRANKED)
     return {b: round(fsum(v) / len(v), 4) for b, v in totals.items()}
+
+
+def expectation_residual(curve, pre, end):
+    """Places better (+) or worse (-) than expected at season end.
+
+    Preseason-ranked: against the average finish of programs that started in the same band. Preseason-unranked: the
+    expectation is to stay unranked, so staying unranked scores 0 and finishing ranked earns 26 minus the final rank.
+    """
+    expected = curve[band(pre)] if pre is not None else UNRANKED
+    return expected - (end or UNRANKED)
 
 
 def percentiles(values):
@@ -143,19 +188,19 @@ def build(archive, teams, *, completed_through, current_season, letter_grade, gr
                 entry[poll] = metrics
                 if view == 'current':
                     entry.setdefault('rows', {})[poll] = rows
+                    entry.setdefault('season_now', {})[poll] = program_poll_metrics(archive, team, poll, [last])[0]
             programs[team] = entry
             if team in graded and all(entry[p]['seasons'] == len(seasons) for p in ('AP', 'Coaches')):
-                diffs, points = [], []
+                diffs, points, ranked_starts = [], [], 0
                 for season in seasons:
                     for poll in ('AP', 'Coaches'):
                         weeks = archive['seasons'][str(season)][poll]
                         pre, end = endpoints(weeks, team)
-                        if pre is not None:
-                            diffs.append(curve[band(pre)] - (end or UNRANKED))
+                        diffs.append(expectation_residual(curve, pre, end))
+                        ranked_starts += pre is not None
                         points += [UNRANKED - r if r is not None else 0 for r in season_series(weeks, team)]
-                if len(diffs) >= MIN_EXPECTATIONS:
-                    expectation[team] = fsum(diffs) / len(diffs)
-                    samples[team] = len(diffs)
+                expectation[team] = fsum(diffs) / len(diffs)
+                samples[team] = ranked_starts
                 standing[team] = fsum(points) / len(points)
         for name, values in (('expectation', expectation), ('standing', standing)):
             scores = percentiles(values)

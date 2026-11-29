@@ -14,6 +14,8 @@ from scripts.reconcile_v5_historical_sources import canonical, read
 ARCHIVE = read(weekly.OUT)
 CPA = read(weekly.CPA_PATH)
 PUBLISHED = read(depth_cli.PUBLISHED)
+CARDS = read(weekly.ROOT / 'web/public/v5-program-report-cards.json')
+FULL = depth_cli.compute(read(weekly.OUT), CARDS)            # raw measures, rebuilt offline
 
 
 def test_every_season_and_poll_is_covered_and_verified():
@@ -88,7 +90,7 @@ def test_depth_counts_extremes_churn_and_elite_tiers():
 def test_movement_reproduces_the_existing_hype_values():
     polls = read(weekly.ROOT / 'research/archive/verified/accepted-poll-history.json.gz')
     hype = hype_measurements(polls, reviewed=True)
-    programs = PUBLISHED['views']['completed']['programs']
+    programs = FULL['views']['completed']['programs']
     for team, h in hype.items():
         if team not in programs:
             continue
@@ -100,9 +102,9 @@ def test_expectation_does_not_penalize_elite_programs():
     archive = {'first_season': 2016, 'seasons': {}}
     for y in range(2016, 2019):
         weeks = [{'ranks': {'Elite': 1, 'Other': 2, 'Riser': 20, 'Faller': 6, 'Steady': 7}, 'excluded': []},
-                 {'ranks': {'Elite': 3, 'Other': 15, 'Riser': 9, 'Steady': 8}, 'excluded': []}]
+                 {'ranks': {'Elite': 3, 'Other': 15, 'Riser': 9, 'Steady': 8, 'Climber': 9}, 'excluded': []}]
         archive['seasons'][str(y)] = {'AP': weeks, 'Coaches': copy.deepcopy(weeks)}
-    teams = ['Elite', 'Other', 'Riser', 'Faller', 'Steady', 'Never']
+    teams = ['Elite', 'Other', 'Riser', 'Faller', 'Steady', 'Climber', 'Never']
     result = rd.build(archive, teams, completed_through=2018, current_season=2018,
                       letter_grade=letter_grade, graded=set(teams))
     g = {t: p.get('grades', {}) for t, p in result['views']['completed']['programs'].items()}
@@ -110,25 +112,59 @@ def test_expectation_does_not_penalize_elite_programs():
     assert g['Elite']['expectation']['value'] > 0 > g['Other']['expectation']['value']
     assert g['Faller']['expectation']['value'] < 0 < g['Steady']['expectation']['value']
     assert g['Elite']['expectation']['grade'] != 'F'
-    assert 'expectation' not in g['Never']                         # no preseason rankings: N/A, not a low grade
-    assert g['Never']['standing']['value'] == 0
+    # Began unranked and finished No. 9: credited 26 - 9 = 17 places a season; staying unranked is neutral (0).
+    assert g['Climber']['expectation']['value'] == pytest.approx(17) and g['Climber']['expectation']['grade'] == 'A+'
+    assert g['Never']['expectation']['value'] == 0 and g['Never']['standing']['value'] == 0
 
 
 def test_published_file_replays_and_covers_focus_programs():
-    archive = read(weekly.OUT)
-    cards = read(weekly.ROOT / 'web/public/v5-program-report-cards.json')
-    graded = {p['team'] for p in cards['programs'] if p['categories']['hype']['score'] is not None}
-    rebuilt = rd.build(archive, [p['team'] for p in cards['programs']], completed_through=2025, current_season=2026,
-                       letter_grade=letter_grade, graded=graded)
-    assert json.loads(json.dumps(rebuilt['views'])) == PUBLISHED['views']
+    assert json.loads(json.dumps(depth_cli.published(FULL))) == PUBLISHED
     for view in ('completed', 'current'):
         for team in depth_cli.FOCUS:
-            entry = PUBLISHED['views'][view]['programs'][team]
-            assert 'standing' in entry['grades'] and entry['AP']['seasons'] == PUBLISHED['views'][view]['period'][1] - 2015
-    tech = {r[0]: r for r in PUBLISHED['views']['current']['programs']['Texas Tech']['rows']['AP']}
+            entry = FULL['views'][view]['programs'][team]
+            assert {'standing', 'expectation'} <= set(entry['grades'])
+            assert entry['AP']['seasons'] == FULL['views'][view]['period'][1] - 2015
+            assert set(PUBLISHED['views'][view]['programs'][team]['show']) == {'AP', 'Coaches'}
+    tech = {r[0]: r for r in FULL['views']['current']['programs']['Texas Tech']['rows']['AP']}
     assert tech[2025][1:3] == [23, 7] and tech[2026][1] == 12
     ev = PUBLISHED['evaluation']['completed']
     assert ev['hype_vs_standing_preseason_ranked_programs'] < 0 < ev['expectation_vs_standing']
+    assert ev['expectation_programs'] == ev['programs'] == 127            # every graded program, no N/A
+
+
+def test_every_program_is_graded_consistently_in_both_views():
+    for view in ('completed', 'current'):
+        programs = FULL['views'][view]['programs']
+        graded = [t for t, e in programs.items() if 'grades' in e]
+        assert len(graded) == 127
+        for name in ('expectation', 'standing'):
+            scores = sorted(programs[t]['grades'][name]['score'] for t in graded)
+            assert scores[0] >= 0 and scores[-1] <= 100
+
+
+def test_dropout_entry_and_streak_measures():
+    # Week ranks: 4, 9, NR, 18, 3, missing, disputed, 7, NR
+    weeks = [{'ranks': {'A': 4}, 'excluded': []}, {'ranks': {'A': 9}, 'excluded': []}, {'ranks': {}, 'excluded': []},
+             {'ranks': {'A': 18}, 'excluded': []}, {'ranks': {'A': 3}, 'excluded': []}, {'ranks': None, 'excluded': []},
+             {'ranks': {'B': 1}, 'excluded': ['A']}, {'ranks': {'A': 7}, 'excluded': []}, {'ranks': {}, 'excluded': []}]
+    m, _ = rd.program_poll_metrics(_season(weeks), 'A', 'AP', [2016])
+    assert m['exits'] == 2 and m['dropout_avg'] == pytest.approx(((26 - 9) + (26 - 7)) / 2)
+    assert m['dropout_max'] == [19, 2016, 7] and m['dropouts_top10'] == 2 and m['dropouts_top5'] == 0
+    assert m['entries'] == 1 and m['entry_avg'] == 8 and m['entry_max'] == [8, 2016, 18]
+    assert m['largest_weekly_rise'] == [15, 2016, 18, 3] and m['largest_weekly_drop'] == [19, 2016, 7, None]
+    # Missing and disputed weeks neither break nor extend a ranked streak: 18, 3, 7 is three observed weeks.
+    assert m['streak'] == [3, 2016, 2016]
+    assert m['weeks'] == 7 and m['weeks_ranked'] == 5
+
+
+def test_breakthroughs_and_current_season_are_reported():
+    tech = FULL['views']['current']['programs']['Texas Tech']
+    now = tech['season_now']['AP']
+    assert now['seasons'] == 1 and now['weeks'] == 13 and now['weeks_ranked'] == 13
+    assert 'so far' in PUBLISHED['views']['current']['programs']['Texas Tech']['show']['AP']['now']
+    assert 'season_now' not in FULL['views']['completed']['programs']['Texas Tech']
+    indiana = FULL['views']['completed']['programs']['Indiana']['AP']
+    assert indiana['breakthroughs'] >= 1 and indiana['best_breakthrough'][0] == 2024
 
 
 def test_latest_official_poll_is_appended_once():
