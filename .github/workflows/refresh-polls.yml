@@ -76,9 +76,11 @@ jobs:
         run: |
           python -m pip install -q -e '.[dev]'
           PYTHONPATH=src python -m scripts.reconcile_v5_historical_sources
-          python -m pytest -q tests/test_v5_verified_publication.py tests/test_hype_current_season.py
+          PYTHONPATH=src python -m scripts.build_ranking_depth --append-latest
+          python -m pytest -q tests/test_v5_verified_publication.py tests/test_hype_current_season.py tests/test_ranking_depth.py
+          git add research/archive/polls/weekly-polls.json
           git checkout -- research web/public/v5-historical-results.json
-          git add web/public/v5-program-report-cards.json
+          git add web/public/v5-program-report-cards.json web/public/hype-ranking-depth.json
           if ! git diff --cached --quiet; then
             git commit -m "Recalculate current-season Report Cards from the official polls"
             git pull --rebase origin main

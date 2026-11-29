@@ -95,7 +95,7 @@ def test_reviewed_release_manifests_and_selection_are_per_branch():
     # Temporary v7-development event-driven release manifest (release preparation); remove after that merge.
     # The freshness-reliability manifest is the reviewed exception for that pull request (see the test below).
     manifests = guard.load_manifests(MANIFEST_DIR)
-    assert [m["head_ref"] for m in manifests] == ["fix/essential-quota-floor", "fix/floor-publication-waves", "freshness-alert-flapping", "freshness-reliability", "fix/game-day-final-detection", "fix/sticky-tables-hype", "fix/shared-acquisition-control", "v7-development", "v9-development"]
+    assert [m["head_ref"] for m in manifests] == ["fix/essential-quota-floor", "fix/floor-publication-waves", "freshness-alert-flapping", "freshness-reliability", "fix/game-day-final-detection", "fix/sticky-tables-hype", "feature/hype-ranking-depth", "fix/shared-acquisition-control", "v7-development", "v9-development"]
     release = next(m for m in manifests if m["head_ref"] == "v7-development")
     assert release["added_file_patterns"] == {} and release["modified_additive_only"] == {} and release["modified_exact"] == {}
     assert guard.select_manifest(manifests, "v7-development", True) is release
@@ -288,4 +288,17 @@ def test_hype_current_season_manifest_adds_only_the_preseason_archive_and_additi
     assert len(guard.evaluate([("M", "web/public/v5-program-report-cards.json")], m, m["head_ref"], True, lambda p: 1)[1]) == 1
     others = [("M", "research/archive/verified/accepted-poll-history.json.gz"), ("M", "research/archive/polls/poll-snapshots-2025.json"),
               ("M", "data/poll-2026-snapshot.json"), ("M", "src/cfb_analytics/v5_program_hype.py")]
+    assert len(guard.evaluate(others, m, m["head_ref"], True, none_removed)[1]) == 4
+
+
+def test_ranking_depth_manifest_adds_only_reviewed_research_files():
+    m = _manifest("feature/hype-ranking-depth")
+    assert not m["modified_exact"] and not m["added_file_patterns"]
+    assert set(m["modified_additive_only"]) == {"web/public/v5-program-report-cards.json"}
+    rows = [("A", p) for p in m["added_files"]] + [("M", "web/public/v5-program-report-cards.json")]
+    assert not guard.evaluate(rows, m, m["head_ref"], True, none_removed)[1]
+    for branch, same_repo in (("main", True), (m["head_ref"], False)):
+        assert len(guard.evaluate(rows, m, branch, same_repo, none_removed)[1]) == len(rows)
+    others = [("M", "research/archive/verified/independent-polls.json"), ("M", "src/cfb_analytics/v5_program_hype.py"),
+              ("M", "data/poll-2026-snapshot.json"), ("D", "research/archive/polls/poll-snapshots-2025.json")]
     assert len(guard.evaluate(others, m, m["head_ref"], True, none_removed)[1]) == 4

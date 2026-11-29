@@ -260,6 +260,11 @@ def current_season_polls(eligible):
             'preseason': {label: {'released': archive['polls'][label]['released'],
                                   'sources': [s['url'] for s in archive['polls'][label]['sources']]} for label in ('AP', 'Coaches')},
             'season_ending': latest, 'season_ending_source': ending_source}
+    # Reporting-period labels shown above the tables (data, not page code).
+    meta['labels'] = {'completed': f'Completed seasons 2016–{CURRENT_SEASON - 1}.',
+                      'current': f'Seasons 2016–{CURRENT_SEASON}.' if status == 'final' else
+                      f"Seasons 2016–{CURRENT_SEASON}; {CURRENT_SEASON} is provisional, using the latest AP and Coaches polls "
+                      f"(week {latest['AP']['week']}) until final polls are released."}
     return preseason, ending, meta, digest
 
 
