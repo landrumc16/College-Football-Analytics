@@ -51,3 +51,18 @@ def test_school_names_from_data_are_matched_exactly():
                     offenders.append(f'{path.name}:{number}')
     assert not offenders, 'Add exact: true to data-derived school locators: ' + ', '.join(offenders)
     assert DATA_NAME_LOCATOR.search("calc.getByRole('radio', { name: first.home })")
+
+
+UNESCAPED_DATA_REGEX = re.compile(r"new RegExp\(`[^`]*\$\{(?!esc\(|escapeRegExp\()[a-z]\w*\.(?:home|away|team|school)\}")
+
+
+def test_school_names_from_data_are_escaped_in_regexes():
+    """'Miami (FL)' in a RegExp matches no text: the parentheses are a group (Nov 29)."""
+    offenders = []
+    for path in sorted(TESTS.glob('*.mjs')):
+        for number, line in enumerate(path.read_text().splitlines(), 1):
+            if UNESCAPED_DATA_REGEX.search(line):
+                offenders.append(f'{path.name}:{number}')
+    assert not offenders, 'Escape data-derived school names with escapeRegExp() from schedule-data.mjs: ' + ', '.join(offenders)
+    assert UNESCAPED_DATA_REGEX.search("new RegExp(`${first.away}.*${first.home}`)")
+    assert not UNESCAPED_DATA_REGEX.search("new RegExp(`${esc(first.away)}.*Week ${first.week}`)")
