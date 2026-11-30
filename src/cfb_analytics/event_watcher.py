@@ -854,7 +854,10 @@ class Watcher:
             weeks = live.get("poll_weeks") or {}
             ap_behind = expected is not None and (weeks.get("ap_top25") or 0) < expected
             coaches_behind = expected is not None and (weeks.get("coaches_top25") or 0) < expected
-            confirming = live.get("ap_verification") in poll_refresh.AP_PENDING
+            # A pending secondary confirmation, or current-season analytics marked "update pending" after a failed
+            # recalculation (derived_freshness), is background work retried every 30 minutes.
+            confirming = (live.get("ap_verification") in poll_refresh.AP_PENDING
+                          or (live.get("derived_analytics") or {}).get("status") == "update_pending")
             if not (ap_behind or coaches_behind or confirming):
                 # Idle, but never past the moment the next poll release comes due (then the 2-minute window starts).
                 upcoming = [poll_refresh.poll_due_at(k) for k in self._week_last_kickoffs(games["games"])

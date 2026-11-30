@@ -32,6 +32,11 @@ permissions:
   actions: read        # monitor-status.json: event watcher run state
   issues: read         # monitor-status.json: the freshness monitor's open alert issue
 
+env:
+  # Test-time safeguard (tests/conftest.py): publishing workflows report slow tests but are never blocked by them;
+  # pull-request checks enforce the limits.
+  CFB_TIME_BUDGET: warn
+
 # Never cancel a running deployment: on game days results arrive faster than a deployment finishes (~8 minutes), and
 # cancelling let each new deployment cancel the previous one so nothing reached the site until a lull (Nov 29: 22
 # minutes from commit to live). GitHub keeps one running and only the newest pending run, so the latest data still ships.

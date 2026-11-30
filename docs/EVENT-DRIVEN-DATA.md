@@ -14,7 +14,12 @@ us when to verify. No prediction formula, weight or methodology changes.
   - **Background:** after publication, confirmation by College Poll Archive and Coaches Poll recovery through CFBD run every 30 minutes.
   - **Completed:** with nothing due or awaiting confirmation, monitoring stops. Only the site's own snapshot is read, hourly.
   - **CFP releases** keep the official-page check every 30 seconds in their window.
-  - **Publication:** the verified poll, the weekly poll archive, the Report Cards / Hype Index and ranking depth go out in one commit and one deployment. The derived files are included only after their tests pass. If the recalculation fails, the poll publishes alone with a warning.
+  - **Publication:** the verified poll, the weekly poll archive, the Report Cards / Hype Index and ranking depth go out in one commit and one deployment. The derived files are included only after their tests pass.
+  - **If the recalculation fails:** the verified poll still publishes. `derived_freshness.py` marks the older analytics `update_pending`, both in the served snapshot and on the page.
+    - The Report Card period label says "Update pending" and names the poll weeks used and the newer ones published. Ranking-depth lines say they use older polls.
+    - The watcher re-dispatches the poll refresh every 30 minutes, and each run retries until the analytics catch up and the marker clears.
+    - The freshness monitor raises a warning after 90 minutes.
+    - The deployment's offline replay accepts lagging current-season analytics only with matching page and snapshot markers. Completed-season history must still replay exactly.
   - **Request spacing:** robots.txt crawl delays (College Poll Archive: 10 seconds) apply between requests to the same site. A run doesn't sleep after its last request or between different sites.
   - **Measured stages (Nov 29–30 production runs):**
 
@@ -26,6 +31,11 @@ us when to verify. No prediction formula, weight or methodology changes.
     | Live verification after the site is updated | About 2½ more minutes; doesn't delay what users see |
 
     A deployment already in progress (a game-day result) delays a poll deployment until it finishes, by up to about 5½ minutes; the two never cancel each other.
+- **Execution-time safeguards.**
+  - Pull-request checks fail any test over 60 seconds, or a full suite over 5 minutes. The suite normally takes under a minute; the Nov 30 regression took about 20.
+  - Publishing workflows only warn (`CFB_TIME_BUDGET=warn`), so slowness never blocks a publication.
+  - The freshness monitor warns when a site deployment takes over 12 minutes; one normally takes about 6.
+  - `tests/conftest.py` blocks live requests to poll publishers in every test.
 - **Recovery does not rely on GitHub's scheduler.** It dropped every scheduled poll run from November 25 to 29, so while the site's AP or Coaches poll is behind the newest released week, the always-running watcher dispatches the poll refresh every 30 minutes. It never stacks runs and makes no CFBD call itself.
 - **AP Top 25, authoritative first.** NCAA.com's AP page is the authoritative publisher. A complete, internally consistent new release is published at once, shown as "College Poll Archive confirmation pending". It counts as consistent when ranks run 1–25, the teams are known and distinct, and point totals never rise with rank.
   - When College Poll Archive posts the same release, the poll becomes two-publisher verified, or is corrected to the rows both list.
