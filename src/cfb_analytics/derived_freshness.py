@@ -77,6 +77,12 @@ def mark(snapshot, cards, depth, now):
     return 'pending'
 
 
+def unmark_depth(depth):
+    """The ranking-depth file as built, without the update-pending marker (used by its offline replay test)."""
+    text = json.dumps({k: v for k, v in depth.items() if k != 'update_pending'})
+    return json.loads(text.replace(SO_FAR_PENDING, SO_FAR))
+
+
 def _read(path):
     return json.loads(path.read_text())
 

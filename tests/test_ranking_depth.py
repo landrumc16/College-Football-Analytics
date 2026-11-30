@@ -118,7 +118,15 @@ def test_expectation_does_not_penalize_elite_programs():
 
 
 def test_published_file_replays_and_covers_focus_programs():
-    assert json.loads(json.dumps(depth_cli.published(FULL))) == PUBLISHED
+    published = PUBLISHED
+    if published.get('update_pending'):
+        # Older analytics beside a newer verified poll (derived_freshness): only with the matching snapshot marker,
+        # and the file must otherwise be exactly the one built from the retained archive.
+        from cfb_analytics import derived_freshness
+        from scripts.reconcile_v5_historical_sources import LATEST_POLLS
+        assert read(LATEST_POLLS).get('derived_analytics') == published['update_pending']
+        published = derived_freshness.unmark_depth(published)
+    assert json.loads(json.dumps(depth_cli.published(FULL))) == published
     for view in ('completed', 'current'):
         for team in depth_cli.FOCUS:
             entry = FULL['views'][view]['programs'][team]

@@ -19,21 +19,36 @@ NOW = datetime(2026, 12, 6, 19, 30, tzinfo=timezone.utc)
 
 
 def published():
+    """The published files, with any production update-pending marker removed from the snapshot copy, so every
+    scenario below builds its own state (these tests must pass whether production is current or marked)."""
     read = lambda p: json.loads((ROOT / p).read_text())
-    return read(df.SNAPSHOT), read(df.CARDS), read(df.DEPTH)
+    snapshot = read(df.SNAPSHOT)
+    snapshot.pop('derived_analytics', None)
+    return snapshot, read(df.CARDS), read(df.DEPTH)
+
+
+def caught_up(snapshot, cards):
+    """The snapshot at exactly the analytics' poll weeks."""
+    weeks = df.analytics_weeks(cards)
+    return dict(snapshot, poll_weeks={key: weeks[label] for label, key in df.POLLS})
 
 
 def newer_poll(snapshot, cards):
     """The published snapshot one AP release ahead of the analytics (same rows; only the week matters here)."""
-    newer = copy.deepcopy(snapshot)
+    newer = copy.deepcopy(caught_up(snapshot, cards))
     newer['poll_weeks']['ap_top25'] = df.analytics_weeks(cards)['AP'] + 1
     return newer
 
 
-def test_published_analytics_are_current_and_unmarked():
-    snapshot, cards, _ = published()
-    assert df.lagging(snapshot, cards) == {} and not df.needs_recalculation(snapshot, cards)
-    assert 'derived_analytics' not in snapshot and 'update_pending' not in cards['current_season']
+def test_published_analytics_are_current_or_consistently_marked():
+    read = lambda p: json.loads((ROOT / p).read_text())
+    snapshot, cards, depth = read(df.SNAPSHOT), read(df.CARDS), read(df.DEPTH)
+    if 'derived_analytics' not in snapshot:
+        assert df.lagging(snapshot, cards) == {} and not df.needs_recalculation(snapshot, cards)
+        assert 'update_pending' not in cards['current_season'] and 'update_pending' not in depth
+    else:                                                               # a failed recalculation awaiting its retry
+        assert snapshot['derived_analytics'] == cards['current_season']['update_pending'] == depth['update_pending']
+        assert snapshot['derived_analytics']['polls'] == df.lagging(snapshot, cards) != {}
 
 
 def test_failed_recalculation_marks_older_analytics_update_pending_and_never_current():
@@ -59,6 +74,7 @@ def test_failed_recalculation_marks_older_analytics_update_pending_and_never_cur
 
 def test_successful_retry_clears_the_marker():
     snapshot, cards, depth = published()
+    snapshot = caught_up(snapshot, cards)
     snapshot['derived_analytics'] = {'status': 'update_pending', 'since': '2026-12-06T19:00:00+00:00', 'polls': {}}
     assert df.needs_recalculation(snapshot, cards)                      # the marker alone triggers a retry
     assert df.mark(snapshot, cards, depth, NOW) == 'current' and 'derived_analytics' not in snapshot
