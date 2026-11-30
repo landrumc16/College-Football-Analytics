@@ -1,0 +1,21 @@
+{
+  "release": "Week-14 poll recalculation and date-independent poll tests",
+  "head_ref": "fix/poll-week-test-and-authoritative-polls",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "research/archive/polls/weekly-polls.json": {
+      "sha256": "9a70cc6a8df97665a365298cfc002fee055e2c8fa656b49728aab8e11150423d",
+      "reason": "Week-14 AP poll (two-publisher verified) appended by the existing recalculation, blocked in production by a fixed-week test"
+    },
+    "web/public/hype-ranking-depth.json": {
+      "sha256": "acd66ba28bfcf5f3019fe63e03ac6f1706390ff8114891def90cf56179992bba",
+      "reason": "Ranking depth recalculated with the week-14 AP poll"
+    },
+    "web/public/v5-program-report-cards.json": {
+      "sha256": "c7ad3ffbd87ce0952d84f291a616adab359c72fa6893162f4ad2e6f4eb05ea4c",
+      "reason": "Current-season Report Cards recalculated with the week-14 AP poll"
+    }
+  }
+}

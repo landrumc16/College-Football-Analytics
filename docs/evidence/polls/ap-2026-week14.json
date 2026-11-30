@@ -1,0 +1,148 @@
+{
+  "poll": "AP Top 25",
+  "season": 2026,
+  "week": 14,
+  "released": "2026-11-29",
+  "games_through": "2026-11-28",
+  "retrieved_at": "2026-11-29T22:20:09+00:00",
+  "policy": "Two independent publishers agree on every ranked position, team and point total.",
+  "sources": [
+    {
+      "publisher": "NCAA.com",
+      "url": "https://www.ncaa.com/rankings/football/fbs/associated-press",
+      "sha256": "0d64a35c2fcf01e8af446216fa20ee8a554ac150537029f10d905051535524f8"
+    },
+    {
+      "publisher": "College Poll Archive",
+      "url": "https://www.collegepollarchive.com/football/ap/seasons.cfm?appollid=1281",
+      "sha256": "14aac1f11401e7dbe77c24be754da316a53986240b7521c241b7e2d20d227b60"
+    }
+  ],
+  "rows": [
+    {
+      "team": "Georgia",
+      "rank": 1,
+      "points": 1738
+    },
+    {
+      "team": "Utah",
+      "rank": 2,
+      "points": 1686
+    },
+    {
+      "team": "Notre Dame",
+      "rank": 3,
+      "points": 1612
+    },
+    {
+      "team": "Miami",
+      "rank": 4,
+      "points": 1527
+    },
+    {
+      "team": "Texas",
+      "rank": 5,
+      "points": 1462
+    },
+    {
+      "team": "Tennessee",
+      "rank": 6,
+      "points": 1367
+    },
+    {
+      "team": "Wake Forest",
+      "rank": 7,
+      "points": 1348
+    },
+    {
+      "team": "Texas Tech",
+      "rank": 8,
+      "points": 1278
+    },
+    {
+      "team": "BYU",
+      "rank": 9,
+      "points": 1172
+    },
+    {
+      "team": "Indiana",
+      "rank": 10,
+      "points": 1124
+    },
+    {
+      "team": "Iowa",
+      "rank": 11,
+      "points": 1069
+    },
+    {
+      "team": "USC",
+      "rank": 12,
+      "points": 942
+    },
+    {
+      "team": "Alabama",
+      "rank": 13,
+      "points": 899
+    },
+    {
+      "team": "Arizona",
+      "rank": 14,
+      "points": 788
+    },
+    {
+      "team": "UCLA",
+      "rank": 15,
+      "points": 771
+    },
+    {
+      "team": "Houston",
+      "rank": 16,
+      "points": 649
+    },
+    {
+      "team": "Oklahoma",
+      "rank": 17,
+      "points": 554
+    },
+    {
+      "team": "Florida",
+      "rank": 18,
+      "points": 450
+    },
+    {
+      "team": "Washington",
+      "rank": 19,
+      "points": 313
+    },
+    {
+      "team": "Ohio State",
+      "rank": 20,
+      "points": 303
+    },
+    {
+      "team": "Oregon",
+      "rank": 21,
+      "points": 299
+    },
+    {
+      "team": "Liberty",
+      "rank": 22,
+      "points": 281
+    },
+    {
+      "team": "Boise State",
+      "rank": 23,
+      "points": 276
+    },
+    {
+      "team": "Ole Miss",
+      "rank": 24,
+      "points": 252
+    },
+    {
+      "team": "Auburn",
+      "rank": 25,
+      "points": 247
+    }
+  ]
+}
