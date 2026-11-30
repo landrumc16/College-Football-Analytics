@@ -1,0 +1,25 @@
+{
+  "release": "Coaches Poll week 14 restored from a permitted independent publisher (no CFBD call)",
+  "head_ref": "data/restore-coaches-week14",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "data/poll-2026-snapshot.json": {
+      "sha256": "f15c6a601bb4e057becf0496a582caef78b2cb349a1113deebed327ef2acd2f7",
+      "reason": "Coaches Poll week 14 from CBS Sports' republication: complete, consistent, all 25 records match published results; CFBD reconciliation pending"
+    },
+    "research/archive/polls/weekly-polls.json": {
+      "sha256": "0a244a49f8d37dc2cc23396fede5eb88e7fdc1ba1fe95c944c15e279490d894d",
+      "reason": "Coaches week 14 appended by the existing recalculation, with its source"
+    },
+    "web/public/hype-ranking-depth.json": {
+      "sha256": "e0777d32eb7822c9c240f465675e7a97310102ca22ffd0eed5de20e9f799d5a3",
+      "reason": "Ranking depth recalculated with the week-14 Coaches Poll"
+    },
+    "web/public/v5-program-report-cards.json": {
+      "sha256": "b97d950e392d022eb809c32dc31d849a660a962976ec0d8649ee3f3a9413f79d",
+      "reason": "Current-season Report Cards recalculated with the week-14 Coaches Poll"
+    }
+  }
+}
