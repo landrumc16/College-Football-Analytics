@@ -1,0 +1,13 @@
+{
+  "release": "Poll publication latency: one atomic poll commit, per-site request spacing",
+  "head_ref": "feature/poll-publication-latency",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/poll_sources.py": {
+      "sha256": "572c12845ab8b1ecc849234d3f516513b8ea8e3cb2a9a85faa0d532315fc4b54",
+      "reason": "Crawl delays enforced between requests to the same site instead of sleeping after every request; same robots.txt checks and delays"
+    }
+  }
+}
