@@ -7,14 +7,9 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Release-candidate code and current main data (read-only)
-        run: |
-          git fetch -q origin feature/universal-ranking-acquisition main
-          git checkout origin/feature/universal-ranking-acquisition -- src scripts
-          git checkout origin/main -- data web/public/fast-results.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'

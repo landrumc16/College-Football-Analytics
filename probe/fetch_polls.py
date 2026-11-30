@@ -1,31 +1,35 @@
-"""One-off, read-only live dry run (Nov 30, 2026): the universal ranking acquisition release candidate against the live
-permitted sources, with no CFBD key and no writes. Prints what would be published."""
-import json, os, sys
-from datetime import datetime, timezone
-sys.path.insert(0, 'src'); sys.path.insert(0, '.')
-assert not os.environ.get('CFBD_API_KEY')
-from scripts.reconcile_v5_historical_sources import canonical
-from cfb_analytics import poll_sources as ps, cfp_publish, cfp_selections, poll_refresh
-games = json.load(open('data/cfbd-2026-games.json'))['games']
-results = json.load(open('web/public/fast-results.json'))['events']
-known = {t['team'] for t in json.load(open('data/season-2026-report.json'))['rankings']}
-resolve = ps.resolver(canonical, {g[s] for g in games for s in ('home', 'away')}, known)
-now = datetime.now(timezone.utc)
-fetcher = ps.Fetcher()
-expected = poll_refresh.expected_poll_week(now, {'games': games})
-for system in ('ap', 'coaches'):
-    try:
-        f = ps.acquire(system, games, resolve, fetch=fetcher.get, now=now, expected=expected, results=results)
-        print('LIVE', system, json.dumps({'week': f['week'], 'verification': f['verification'], 'publisher': f['publisher'],
-              'confirmed_by': f['confirmed_by'], 'top8': [r['team'] for r in f['rows'][:8]],
-              'sources': [(s['publisher'], s['week']) for s in f['evidence']['sources']], 'unavailable': f['evidence']['unavailable']}))
-    except Exception as e:
-        print('LIVE', system, 'FAILED', type(e).__name__, str(e)[:300])
-snap = {'cfp_published_at': '2026-11-17', 'cfp_week': 12, 'cfp_source': 'https://collegefootballplayoff.com/news/2026/11/17/rankings'}
-updated, evidence, message = cfp_publish.run(now, snap, known, fetch=fetcher.get, games=games, results=results, resolve=resolve)
-print('LIVE cfp', message)
-if updated:
-    print('LIVE cfp-top8', [r['team'] for r in updated['cfp_top25'][:8]], updated['cfp_verification'],
-          [(s['publisher'], s['week']) for s in evidence['acquisition']['sources']])
-print('LIVE selections', cfp_selections.run(now, {'cfp_published_at': '2026-11-24', 'cfp_top25': []}, resolve, fetcher.get)[1])
-print('LIVE requests', fetcher.requests, 'CFBD calls 0 (no key present)')
+"""One-off, read-only (Nov 30, 2026): terms-of-use review for the permitted ranking sources. Fetches each publisher's
+terms page (robots.txt checked) and prints the clauses about automated access, scraping and reuse."""
+import html, json, re, time, urllib.robotparser
+from urllib.request import Request, urlopen
+UA = 'cfb-analytics-polls/1.0 (+https://github.com/landrumc16/College-Football-Analytics)'
+PAGES = {
+    'cbs_terms': 'https://www.paramount.com/terms-of-use',
+    'cbs_terms_alt': 'https://www.cbssports.com/terms-of-use/',
+    'ncaa_terms': 'https://www.ncaa.com/tos',
+    'ncaa_terms_alt': 'https://www.ncaa.com/terms-of-service',
+    'cpa_about': 'https://www.collegepollarchive.com/about.cfm',
+    'cpa_terms': 'https://www.collegepollarchive.com/terms.cfm',
+    'cfp_terms': 'https://collegefootballplayoff.com/terms-of-service',
+    'cfp_terms_alt': 'https://collegefootballplayoff.com/sports/2015/2/10/terms.aspx',
+}
+KEYS = r'(robot|spider|scrap|crawl|automat|data min|harvest|extract|bot\b|commercial|non-?commercial|reproduc|redistribut|personal use)'
+def text(p):
+    p = re.sub(r'(?is)<(script|style)[^>]*>.*?</\1>', ' ', p)
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', p))).strip()
+for name, url in PAGES.items():
+    site = '/'.join(url.split('/')[:3]); rp = urllib.robotparser.RobotFileParser(site + '/robots.txt')
+    try: rp.read(); allowed = rp.can_fetch(UA, url)
+    except Exception as e: allowed = f'robots unreadable: {e}'
+    row = {'page': name, 'url': url, 'robots_allowed': allowed}
+    if allowed is True:
+        try:
+            with urlopen(Request(url, headers={'User-Agent': UA}), timeout=30) as r:
+                t = text(r.read(3_000_000).decode('utf-8', 'replace')); row['status'] = r.status; row['chars'] = len(t)
+                row['title'] = t[:100]
+                sents = re.split(r'(?<=[.;])\s+', t)
+                row['clauses'] = [s[:400] for s in sents if re.search(KEYS, s, re.I)][:14]
+        except Exception as e:
+            row['status'] = 'error: ' + str(e)[:100]
+        time.sleep(5)
+    print('TERMS', json.dumps(row))
