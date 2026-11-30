@@ -574,7 +574,7 @@ class Watcher:
         return day
 
     def check_cfp_official(self):
-        """Read the dated official CFP page (no CFBD call); confirm a complete parse with one CFBD call."""
+        """Read the dated official CFP page every 30 seconds while a release is due (no CFBD call)."""
         now = self.clock()
         day = self.cfp_due(now)
         if day is None:
@@ -610,30 +610,10 @@ class Watcher:
                 st["event"].priority = True
                 out.append(st["event"])
         e = st["event"]
-        if e is None or e.confirmed_at or st["attempts"] >= CFP_CONFIRM_MAX or (st["next_confirm"] and now < st["next_confirm"]):
-            return out
-        if not self.priority_room(1 + POLL_REFRESH_COST) and self.discretionary_spent + 1 + POLL_REFRESH_COST >= self.cfbd_budget:
-            self._alert(f"official CFP {day.isoformat()} release found but no CFBD calls are left to confirm it; "
-                        "the scheduled poll workflow will publish it when it runs")
-            return out
-        st["attempts"] += 1
-        try:
-            weeks = self.p.rankings(self.season)
-            self.release_spent += 1
-            week = cfp_publish.verify(st["rows"], cfp_publish.cfbd_committee(weeks), self.polls.get("cfp_week"))
-        except cfp_publish.NotPublishable as reason:          # CFBD has not caught up yet: back off and retry
-            st["next_confirm"] = now + timedelta(minutes=2 ** st["attempts"])
-            self.log(f"CFP confirmation {st['attempts']}/{CFP_CONFIRM_MAX}: {reason}")
-            if st["attempts"] >= CFP_CONFIRM_MAX:
-                self._alert(f"official CFP {day.isoformat()} release is out but CFBD has not confirmed it after "
-                            f"{CFP_CONFIRM_MAX} checks ({reason}); not published")
-            return out
-        except Exception as error:
-            self.health["rankings"].fail(now, error, 60)
-            st["next_confirm"] = now + timedelta(minutes=1)
-            return out
-        e.confirmed_at = self.clock()
-        e.detail["week"] = week
+        if e is not None and e.confirmed_at is None:
+            # A complete, dated official release is confirmed by its own validation; the poll workflow publishes it at
+            # once (poll_sources.acquire('cfp'): official first, NCAA.com confirmation, CFBD only as an optional check).
+            e.confirmed_at = now
         return out
 
     # ---- action and verification ----------------------------------------------------------------------------
@@ -696,7 +676,7 @@ class Watcher:
             elif e.kind == "cfp":
                 ok = (polls or {}).get("cfp_published_at") == e.detail["release"]
                 if ok:
-                    self.polls.update(cfp_published_at=e.detail["release"], cfp_week=e.detail.get("week"))
+                    self.polls.update(cfp_published_at=e.detail["release"], cfp_week=e.detail.get("week") or (polls or {}).get("cfp_week"))
             else:
                 ok = ((polls or {}).get("poll_weeks", {}).get(e.detail["poll"]) or 0) >= e.detail["week"]
             if ok:
@@ -856,8 +836,9 @@ class Watcher:
             coaches_behind = expected is not None and (weeks.get("coaches_top25") or 0) < expected
             # A pending secondary confirmation, or current-season analytics marked "update pending" after a failed
             # recalculation (derived_freshness), is background work retried every 30 minutes.
-            confirming = (live.get("ap_verification") in poll_refresh.AP_PENDING
-                          or (live.get("derived_analytics") or {}).get("status") == "update_pending")
+            confirming = (any(live.get(f"{system}_verification") in poll_refresh.PENDING for system in ("ap", "coaches", "cfp"))
+                          or (live.get("derived_analytics") or {}).get("status") == "update_pending"
+                          or live.get("cfp_selections_status") == "pending")
             if not (ap_behind or coaches_behind or confirming):
                 # Idle, but never past the moment the next poll release comes due (then the 2-minute window starts).
                 upcoming = [poll_refresh.poll_due_at(k) for k in self._week_last_kickoffs(games["games"])

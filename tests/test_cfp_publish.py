@@ -1,4 +1,4 @@
-"""Automatic CFP publication: only dated, complete, independently confirmed official releases are published."""
+"""Automatic CFP publication without CFBD: the dated official release first, confirmed by NCAA.com (independent)."""
 import json
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -24,12 +24,6 @@ KNOWN = set(OFFICIAL) | {"LSU", "Missouri"}
 NOV17 = date(2026, 11, 17)
 
 
-def cfbd(week, teams):
-    return [{"season": 2026, "week": week, "polls": [{"poll": "Playoff Committee Rankings",
-                                                      "ranks": [{"rank": i + 1, "school": t} for i, t in enumerate(teams)]}]}]
-
-
-CFBD_NAMES = ["Miami" if t == "Miami (FL)" else t for t in OFFICIAL]
 SNAP = {"season": 2026, "poll_weeks": {"ap_top25": 12, "coaches_top25": 12}, "cfp_published_at": "2026-11-10", "cfp_week": 11,
         "cfp_source": "https://collegefootballplayoff.com/news/2026/11/10/rankings", "cfp_top25": []}
 AFTER = datetime(2026, 11, 18, 3, 0, tzinfo=timezone.utc)      # Nov 17, 21:00 Central
@@ -61,29 +55,76 @@ def test_due_release_follows_the_official_schedule():
     assert cp.due_release(datetime(2026, 12, 6, 17, 0, tzinfo=timezone.utc), date(2026, 12, 1)) == date(2026, 12, 6)
 
 
-def test_publishes_only_when_cfbd_independently_confirms_the_same_week_order():
-    updated, evidence, message = cp.run(AFTER, SNAP, KNOWN, fetch_page=lambda url: HTML, fetch_rankings=lambda: cfbd(12, CFBD_NAMES))
-    assert message == "published the 2026-11-17 release (week 12)"
+GAMES = json.loads(Path("data/cfbd-2026-games.json").read_text())["games"]
+NCAA_NAMES = {"Miami (FL)": "Miami", "USC": "Southern Cal"}
+
+
+def ncaa_page(rows, through="NOV. 15, 2026"):
+    """NCAA.com's CFP page layout (as captured on Nov 30) for the given [{rank, team, record}] rows."""
+    body = "".join(f"<tr><td>{r['rank']}</td><td>{NCAA_NAMES.get(r['team'], r['team'])}</td><td>{r['record']}</td><td>1</td></tr>"
+                   for r in rows)
+    return (f"<p>Through Games {through}</p><table><thead><tr><th>RANK</th><th>SCHOOL</th><th>RECORD</th>"
+            f"<th>PREVIOUS</th></tr></thead><tbody>{body}</tbody></table>")
+
+
+ROWS = cp.parse_official(HTML, NOV17, KNOWN)
+OFFICIAL_URL = cp.official_url(NOV17)
+
+
+def pages(official=HTML, ncaa=None):
+    from cfb_analytics import poll_sources as ps
+    def fetch(url):
+        page = {OFFICIAL_URL: official, ps.NCAA_CFP: ncaa}.get(url)
+        if page is None:
+            raise OSError(f"HTTP Error 404: {url}")
+        return page
+    return fetch
+
+
+def run(fetch, snap=SNAP, now=AFTER):
+    return cp.run(now, snap, KNOWN, fetch=fetch, games=GAMES)
+
+
+def test_official_release_publishes_at_once_without_cfbd():
+    updated, evidence, message = run(pages())                            # NCAA.com not updated yet; no CFBD call at all
+    assert message == "published the 2026-11-17 release (week 12, authoritative_secondary_pending)"
     assert updated["cfp_published_at"] == "2026-11-17" and updated["cfp_week"] == 12
-    assert updated["cfp_source"] == "https://collegefootballplayoff.com/news/2026/11/17/rankings"
+    assert updated["cfp_source"] == OFFICIAL_URL and updated["cfp_verification"] == "authoritative_secondary_pending"
     assert updated["cfp_top25"][6] == {"team": "Miami (FL)", "rank": 7} and updated["poll_weeks"] == SNAP["poll_weeks"]
     assert evidence["kind"] == "official_current_cfp_publication" and len(evidence["rankings"]) == 25
+    assert evidence["rankings"][0] == {"team": "Georgia", "rank": 1, "record": "9-1"}
     assert evidence["source_title"] == "CFP Selection Committee Completes Its Third Rankings of 2026"
 
 
-def test_never_publishes_unconfirmed_stale_or_missing_releases():
-    swapped = CFBD_NAMES[:]; swapped[0], swapped[1] = swapped[1], swapped[0]
-    for rankings, why in ((lambda: cfbd(12, swapped), "disagree"), (lambda: cfbd(11, CFBD_NAMES), "not newer"),
-                          (lambda: [], "no complete")):
-        updated, _, message = cp.run(AFTER, SNAP, KNOWN, fetch_page=lambda url: HTML, fetch_rankings=rankings)
-        assert updated is None and message.startswith("NOT PUBLISHED") and why in message, message
-    updated, _, message = cp.run(AFTER, SNAP, KNOWN, fetch_page=lambda url: None, fetch_rankings=lambda: cfbd(12, CFBD_NAMES))
-    assert updated is None and "not published yet" in message
+def test_independent_confirmation_now_or_later_and_disputes_publish_nothing():
+    updated, _, message = run(pages(ncaa=ncaa_page(ROWS)))
+    assert updated["cfp_verification"] == "two_publisher_verified" and "two_publisher_verified" in message
+    # Delayed confirmation: published from the official page first, upgraded when NCAA.com posts the same release.
+    pending, _, _ = run(pages())
+    later = datetime(2026, 11, 18, 5, 0, tzinfo=timezone.utc)
+    assert run(pages(), snap=pending, now=later)[0] is None                # still unconfirmed: nothing changes
+    confirmed, _, message = run(pages(ncaa=ncaa_page(ROWS)), snap=pending, now=later)
+    assert message.startswith("confirmed the 2026-11-17 release") and confirmed["cfp_verification"] == "two_publisher_verified"
+    assert confirmed["cfp_top25"] == pending["cfp_top25"]
+    # Conflicting information: the independent publisher lists the same release differently.
+    swapped = [dict(r, team={"Georgia": "Utah", "Utah": "Georgia"}.get(r["team"], r["team"])) for r in ROWS]
+    updated, _, message = run(pages(ncaa=ncaa_page(swapped)))
+    assert updated is None and message.startswith("NOT PUBLISHED") and "disagree" in message
+
+
+def test_official_page_unavailable_recovers_from_ncaa_or_publishes_nothing():
+    updated, _, message = run(pages(official=None, ncaa=ncaa_page(ROWS)))    # official page down: alternative recovery
+    assert updated["cfp_verification"] == "alternate_source_pending" and updated["cfp_publisher"] == "NCAA.com"
+    stale = ncaa_page(ROWS, through="NOV. 8, 2026")                            # NCAA.com still shows the previous release
+    updated, _, message = run(pages(official=None, ncaa=stale))
+    assert updated is None and "not a current release" in message           # an outdated source never publishes
+    updated, _, message = run(pages(official=None))
+    assert updated is None and "not available from a permitted source" in message
 
 
 def test_published_snapshot_is_retained_by_poll_refresh():
     from cfb_analytics.poll_refresh import retained_verified_cfp
-    updated, _, _ = cp.run(AFTER, SNAP, KNOWN, fetch_page=lambda url: HTML, fetch_rankings=lambda: cfbd(12, CFBD_NAMES))
+    updated, _, _ = run(pages(ncaa=ncaa_page(ROWS)))
     kept = retained_verified_cfp(updated)
     assert kept["cfp_published_at"] == "2026-11-17" and len(kept["cfp_top25"]) == 25
 

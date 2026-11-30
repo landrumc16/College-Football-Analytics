@@ -58,6 +58,12 @@ jobs:
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
         run: PYTHONPATH=src python -m cfb_analytics.cfp_publish
+      - name: Publish official CFP selections on Selection Sunday (field, seeds, first round; no CFBD call)
+        # A no-op before selection day. The official bracket and NCAA.com must list a complete field consistent with the
+        # official final rankings; the field then replaces the projected bracket and the projection is archived.
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: PYTHONPATH=src python -m cfb_analytics.cfp_selections
       - name: Publish verified poll data with its recalculated intelligence in one commit
         # One atomic commit: the poll snapshot (and any CFP/poll evidence) plus the current-season intelligence derived
         # from it offline (weekly poll archive, Report Cards / Hype Index, ranking depth; no CFBD calls), so the site
@@ -76,6 +82,10 @@ jobs:
           git add data/poll-2026-snapshot.json
           git add docs/evidence/cfp-publication-*.json 2>/dev/null || true
           git add docs/evidence/polls 2>/dev/null || true
+          for official in data/cfp-selections-2026.json docs/evidence/cfp-selections-2026.json \
+                          web/public/postseason-2026.json research/archive/cfp-projections; do
+            if [ -e "$official" ]; then git add "$official"; fi
+          done
           if git diff --cached --quiet && PYTHONPATH=src python -m cfb_analytics.derived_freshness check; then
             echo 'Poll data unchanged and current-season intelligence current.'
             exit 0

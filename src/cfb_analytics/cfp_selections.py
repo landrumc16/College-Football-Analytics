@@ -1,0 +1,217 @@
+"""Official CFP selections (Selection Sunday): the 12-team field, seeding and first-round matchups, without CFBD.
+
+  python -m cfb_analytics.cfp_selections     # run by refresh-polls.yml after cfp_publish; a no-op before selection day
+
+Reuses the ranking acquisition machinery (poll_sources: robots-checked Fetcher, site-name resolver, win-loss identity
+check, Disputed): the committee's official bracket page is the authoritative source and NCAA.com's bracket the
+independent confirmation. A field is published only when it is complete and consistent with the official final CFP
+rankings of the same day:
+
+- seeds 1-12, twelve distinct known FBS programs;
+- seeding follows the final committee rankings (the 2026-27 format seeds the field in ranking order; the official
+  Nov. 24 page's top four seeds are its top four ranked teams, including an independent), with at most five selected
+  teams outside the Top 25 (automatic qualifiers);
+- printed win-loss records match the published results.
+
+Two publishers listing different fields publish nothing. First-round matchups follow the official format (No. 5 hosts
+No. 12, 6-11, 7-10, 8-9; seeds 1-4 receive byes). Once published, the field replaces the model's projected bracket in
+the report (`apply`), the last projection is archived permanently for accountability, and the first-round games join the
+postseason page (`postseason.merge_official`). Projections are never labelled official, and official selections are
+never inferred from projections.
+"""
+import hashlib
+import json
+import re
+from datetime import date, datetime, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+SEASON = 2026
+SELECTION_DAY = date(2026, 12, 6)
+ANNOUNCED_HOUR_CT = 11                    # selection show: noon Eastern
+SELECTIONS = Path(f"data/cfp-selections-{SEASON}.json")
+EVIDENCE = Path(f"docs/evidence/cfp-selections-{SEASON}.json")
+PROJECTION_ARCHIVE = Path(f"research/archive/cfp-projections/{SEASON}-final-projected-bracket.json")
+OFFICIAL_BRACKET = "https://collegefootballplayoff.com/bracket"
+NCAA_BRACKET = f"https://www.ncaa.com/brackets/football/fbs/{SEASON}"
+FIRST_ROUND = ((5, 12), (6, 11), (7, 10), (8, 9))
+SOURCES = (("College Football Playoff", "authoritative", OFFICIAL_BRACKET), ("NCAA.com", "secondary", NCAA_BRACKET))
+SEED_PATTERNS = (
+    re.compile(r"#\s?(\d{1,2})\s+Seed\s+([A-Z][\w.&'()\- ]+?)\s+\(?(\d{1,2}-\d{1,2})\)?(?=\s|$)"),
+    re.compile(r"(?:No\.\s?|\(|\b)(\d{1,2})\)?\s+(?:seed\s+)?([A-Z][\w.&'()\- ]+?)\s+\((\d{1,2}-\d{1,2})\)"),
+)
+
+
+class NotSelected(ValueError):
+    """No complete, consistent official field is available yet."""
+
+
+def due(now):
+    local = now.astimezone(ZoneInfo("America/Chicago"))
+    return (local.date(), local.hour) >= (SELECTION_DAY, ANNOUNCED_HOUR_CT)
+
+
+def parse_seeds(page, resolve):
+    """{seed: (team, record)} for seeds 1-12 from a bracket page's text; names resolve to the site's names or are
+    skipped (fail closed: an incomplete parse is never published)."""
+    from .cfp_publish import page_text
+    text = page_text(page)
+    seeds = {}
+    for pattern in SEED_PATTERNS:
+        for m in pattern.finditer(text):
+            seed = int(m.group(1))
+            if not 1 <= seed <= 12 or seed in seeds:
+                continue
+            name = re.sub(r"\s+", " ", m.group(2)).strip()
+            for candidate in (name, *(" ".join(name.split()[:n]) for n in range(len(name.split()) - 1, 0, -1))):
+                try:
+                    seeds[seed] = (resolve(candidate), m.group(3))
+                    break
+                except ValueError:
+                    continue
+        if len(seeds) == 12:
+            break
+    return seeds
+
+
+def validate(seeds, final_rows, results, resolve, publisher):
+    """Seeds -> [{seed, team, cfp_rank, bye}] when complete and consistent with the final rankings; else NotSelected."""
+    from . import poll_sources
+    if sorted(seeds) != list(range(1, 13)):
+        raise NotSelected(f"{publisher} lists {len(seeds)} of 12 seeds")
+    teams = [seeds[s][0] for s in range(1, 13)]
+    if len(set(teams)) != 12:
+        raise NotSelected(f"{publisher} lists a team twice")
+    rank = {r["team"]: r["rank"] for r in final_rows}
+    ranks = [rank.get(t, 99) for t in teams]
+    if ranks != sorted(ranks):
+        raise NotSelected(f"{publisher} seeding does not follow the final committee rankings: {list(zip(teams, ranks))}")
+    if sum(r == 99 for r in ranks) > 5:
+        raise NotSelected(f"{publisher} lists more than five teams outside the final Top 25")
+    if results is not None:
+        records = {seeds[s][0]: seeds[s][1] for s in seeds}
+        poll_sources.check_records({"records": records}, resolve, results, publisher)
+    return [{"seed": s, "team": seeds[s][0], "cfp_rank": rank.get(seeds[s][0]), "bye": s <= 4} for s in range(1, 13)]
+
+
+def acquire(final_rows, resolve, fetch, results=None):
+    """{'seeds', 'first_round', 'verification', 'sources', 'unavailable'}; raises NotSelected or poll_sources.Disputed."""
+    from . import poll_sources
+    found, unavailable = [], []
+    for publisher, role, url in SOURCES:
+        try:
+            page = fetch(url)
+            seeds = validate(parse_seeds(page, resolve), final_rows, results, resolve, publisher)
+            found.append((publisher, role, url, seeds, hashlib.sha256(page.encode()).hexdigest()))
+        except Exception as error:
+            unavailable.append({"publisher": publisher, "role": role, "problem": str(error)[:200]})
+    if not found:
+        raise NotSelected("No complete official field yet: " + "; ".join(f"{u['publisher']}: {u['problem']}" for u in unavailable))
+    primary = found[0]
+    for other in found[1:]:
+        if [s["team"] for s in other[3]] != [s["team"] for s in primary[3]]:
+            raise poll_sources.Disputed(f"{primary[0]} and {other[0]} list different fields")
+    verification = ("two_publisher_verified" if len(found) > 1 else
+                    "authoritative_secondary_pending" if primary[1] == "authoritative" else "alternate_source_pending")
+    seeds = primary[3]
+    by_seed = {s["seed"]: s["team"] for s in seeds}
+    return {"seeds": seeds, "verification": verification,
+            "first_round": [{"home_seed": h, "away_seed": a, "home": by_seed[h], "away": by_seed[a]} for h, a in FIRST_ROUND],
+            "sources": [{"publisher": p, "role": r, "url": u, "sha256": h} for p, r, u, _, h in found],
+            "unavailable": unavailable}
+
+
+def official(path=SELECTIONS):
+    data = json.loads(path.read_text()) if path.exists() else {}
+    return data if data.get("status") == "official" and len(data.get("seeds", [])) == 12 else None
+
+
+def apply(report, path=SELECTIONS):
+    """The report with official selections in place of the projected bracket (kept as archived_projected_bracket)."""
+    selections = official(path)
+    if not selections:
+        return report
+    report = dict(report)
+    report["official_cfp_selections"] = selections
+    if report.get("projected_bracket") is not None:
+        report["archived_projected_bracket"] = report.pop("projected_bracket")
+    return report
+
+
+def archive_projection(report_path, now, path=PROJECTION_ARCHIVE):
+    """Permanently keep the last model projection made before the official field (written once, never replaced)."""
+    if path.exists() or not report_path.exists():
+        return False
+    report = json.loads(report_path.read_text())
+    if not report.get("projected_bracket"):
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"season": SEASON, "archived_at": now.isoformat(timespec="seconds"),
+                                "report_retrieved_at": report.get("retrieved_at"),
+                                "label": "Model projection made before the official CFP selections (not official)",
+                                "projected_bracket": report["projected_bracket"],
+                                "cfp_odds": [{k: t.get(k) for k in ("team", "cfp_field", "first_round_bye", "most_likely_seed")}
+                                             for t in (report.get("cfp") or {}).get("teams", [])]}, indent=1) + "\n")
+    return True
+
+
+def run(now, snapshot, resolve, fetch, results=None, path=SELECTIONS):
+    """(selections or None, message). Requires the official final rankings of selection day to be published."""
+    from . import poll_sources
+    if not due(now):
+        return None, "selection day has not arrived"
+    existing = official(path)
+    if existing and existing.get("verification") == "two_publisher_verified":
+        return None, "official selections already published and verified"
+    if snapshot.get("cfp_published_at") != SELECTION_DAY.isoformat():
+        return None, "waiting for the official final CFP rankings of selection day"
+    try:
+        found = acquire(snapshot.get("cfp_top25") or [], resolve, fetch, results)
+    except poll_sources.Disputed as reason:
+        return None, f"NOT PUBLISHED: {reason}"
+    except NotSelected as reason:
+        return None, f"official selections not available yet ({str(reason)[:240]})"
+    if existing and [s["team"] for s in existing["seeds"]] == [s["team"] for s in found["seeds"]] \
+            and found["verification"] != "two_publisher_verified":
+        return None, "official selections already published; independent confirmation pending"
+    selections = {"season": SEASON, "status": "official", "announced": SELECTION_DAY.isoformat(),
+                  "verification": found["verification"], "retrieved_at": now.isoformat(timespec="seconds"),
+                  "format": "12-team: seeds 1-4 receive first-round byes; No. 5-8 host No. 12-9 on campus",
+                  "seeds": found["seeds"], "first_round": found["first_round"], "sources": found["sources"],
+                  "unavailable": found["unavailable"]}
+    return selections, f"official selections published ({found['verification']})"
+
+
+def main():
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from scripts.reconcile_v5_historical_sources import canonical
+    from . import poll_sources, postseason
+    now = datetime.now(timezone.utc)
+    snapshot_path = Path(f"data/poll-{SEASON}-snapshot.json")
+    snapshot = json.loads(snapshot_path.read_text()) if snapshot_path.exists() else {}
+    report_path = Path(f"data/season-{SEASON}-report.json")
+    known = {t["team"] for t in json.loads(report_path.read_text())["rankings"]} if report_path.exists() else set()
+    results_path = Path("web/public/fast-results.json")
+    games_path = Path(f"data/cfbd-{SEASON}-games.json")
+    games = json.loads(games_path.read_text()).get("games", []) if games_path.exists() else []
+    events = json.loads(results_path.read_text()).get("events", []) if results_path.exists() else []
+    results = poll_sources.records_as_of(games, SELECTION_DAY, events) if games else None
+    resolve = poll_sources.resolver(canonical, known, known)
+    selections, message = run(now, snapshot, resolve, poll_sources.Fetcher().get, results)
+    print(message)
+    if message.startswith("NOT PUBLISHED"):
+        print(f"::warning::CFP selections {message}")
+    status = "official" if (selections or official()) else ("pending" if due(now) else None)
+    if status and snapshot.get("cfp_selections_status") != status:
+        snapshot["cfp_selections_status"] = status          # the watcher retries every 30 minutes while pending
+        snapshot_path.write_text(json.dumps(snapshot, indent=2) + "\n")
+    if selections:
+        archive_projection(report_path, now)
+        SELECTIONS.write_text(json.dumps(selections, indent=2) + "\n")
+        EVIDENCE.write_text(json.dumps(selections, indent=1) + "\n")
+        postseason.write_public_with_official(selections)
+
+
+if __name__ == "__main__":
+    main()

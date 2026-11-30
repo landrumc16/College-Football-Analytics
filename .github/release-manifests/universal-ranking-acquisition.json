@@ -1,0 +1,35 @@
+{
+  "release": "Universal independent ranking acquisition (AP, Coaches, CFP and selections; CFBD optional)",
+  "head_ref": "feature/universal-ranking-acquisition",
+  "added_files": {
+    "src/cfb_analytics/cfp_selections.py": "Official CFP field, seeding and first round on Selection Sunday, without CFBD"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/poll_sources.py": {
+      "sha256": "3a289fef1911e94e3c359282bf6028c204c880bee235c383367874de7b99773b",
+      "reason": "One registry and engine for AP, Coaches and CFP: authoritative first, permitted alternatives, records identity check"
+    },
+    "src/cfb_analytics/poll_refresh.py": {
+      "sha256": "a06c6dfb5923f24f80c7411e945c3ed9bec072fbdf4865f443831e68ad4d771b",
+      "reason": "Independent publication and CFBD reconciliation for both polls (Coaches included)"
+    },
+    "src/cfb_analytics/cfp_publish.py": {
+      "sha256": "bbf7492d81d5ab621de6d548d379546762f6dd5eb364918c87127e8c9892e172",
+      "reason": "CFP published from the official release with NCAA.com confirmation; CFBD no longer required"
+    },
+    "src/cfb_analytics/event_watcher.py": {
+      "sha256": "c52fed45cddf7f4413b6511a3dda8192f2d12420045f2e240e918e157f16738b",
+      "reason": "Validated official CFP page dispatches publication without CFBD; pending confirmations and selections retried"
+    },
+    "src/cfb_analytics/postseason.py": {
+      "sha256": "8d648b738b970540dd047fab0c778410f5463078b25652ba5c34e567631f847a",
+      "reason": "Official CFP first-round matchups join the postseason page"
+    },
+    "src/cfb_analytics/report.py": {
+      "sha256": "138ff09e8da1d09ec7a08e3662e11e97dfc19ea890e6aa4866e588b3db55b3a2",
+      "reason": "Official CFP selections replace the projected bracket once announced (projection archived)"
+    }
+  }
+}

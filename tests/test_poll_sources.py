@@ -67,7 +67,7 @@ def test_acquire_reads_three_pages_and_records_evidence():
     assert calls == list(pages) and found['week'] == 13 and found['released'] == '2026-11-22'
     assert found['verification'] == 'two_publisher_verified'
     assert [s['publisher'] for s in found['evidence']['sources']] == ['NCAA.com', 'College Poll Archive']
-    assert found['evidence']['rows'][0] == {'team': 'Georgia', 'rank': 1, 'points': 1711}
+    assert found['evidence']['rows'][0] == {'team': 'Georgia', 'rank': 1, 'points': 1711, 'record': '10-1'}
 
 
 def snapshot(tmp_path):

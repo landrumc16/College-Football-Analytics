@@ -120,6 +120,10 @@ def main():
                 if os.path.exists(name):
                     os.unlink(name)
         atomic_json(history_path, history)
+        # Official CFP selections replace the model's projected bracket once announced; the projection is kept
+        # alongside (archived_projected_bracket) for accountability. No change before Selection Sunday.
+        from . import cfp_selections
+        result = cfp_selections.apply(result)
         atomic_json(output, result)
     finally:
         roster_path.unlink(missing_ok=True)

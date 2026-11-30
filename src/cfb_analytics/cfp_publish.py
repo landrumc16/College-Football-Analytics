@@ -1,25 +1,23 @@
-"""Publish official CFP rankings automatically, only when they are authoritative, dated and independently confirmed.
+"""Publish CFP committee rankings independently: authoritative first, then independent confirmation (CFBD optional).
 
   python -m cfb_analytics.cfp_publish     # run by refresh-polls.yml after poll_refresh
 
-A release is published only if every check passes:
-1. The official page for a scheduled release date (collegefootballplayoff.com/news/YYYY/MM/DD/rankings) exists and
-   states that date.
-2. It parses to exactly ranks 1-25 with 25 distinct teams that are all known FBS programs.
-3. CFBD's "Playoff Committee Rankings" for its newest week list the same 25 teams in the same order (an independent
-   source confirming the parse).
-4. It is newer than the release already published.
+For the newest due release (Tuesday 17:00 Central; Selection Sunday 10:00), poll_sources.acquire('cfp') reads:
+1. the committee's dated official release (collegefootballplayoff.com/news/YYYY/MM/DD/rankings), which must state that
+   date and parse to ranks 1-25 of known FBS programs whose win-loss records match the published results; then
+2. NCAA.com's CFP rankings, an independent publisher, for confirmation of the same release.
 
-Otherwise nothing changes and a warning names the failed check. Undated or unconfirmed rankings are never published,
-which keeps poll_refresh's rule (CFBD rows alone are never dated as official). Each publication writes an evidence
-file in the same format as the reviewed November 10 release.
+The official release is published at once ("independent confirmation pending" until NCAA.com lists it identically,
+then two-publisher verified). If the official page is unavailable, NCAA.com's matching release is published pending
+confirmation. Two publishers listing the same release differently publish nothing. CFBD, when it has calls, is only a
+reconciliation check: it is never required. Each publication writes an evidence file.
 """
 import hashlib
 import html as htmllib
 import json
 import os
 import re
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request
@@ -157,30 +155,70 @@ def fetch_rankings(key):
         return json.load(r)
 
 
-def run(now, snapshot, known_teams, fetch_page=fetch_page, fetch_rankings=lambda: fetch_rankings(os.environ.get("CFBD_API_KEY", ""))):
-    """(updated snapshot, evidence, message); snapshot is None when nothing is published."""
+def run(now, snapshot, known_teams, fetch=None, games=None, results=None, resolve=None):
+    """(updated snapshot, evidence, message); snapshot is None when nothing is published. No CFBD call."""
+    from . import poll_sources
     published = date.fromisoformat(snapshot["cfp_published_at"]) if snapshot.get("cfp_published_at") else None
-    day = due_release(now, published)
+    pending = snapshot.get("cfp_verification") in ("authoritative_secondary_pending", "alternate_source_pending")
+    day = due_release(now, published) or (published if pending else None)
     if day is None:
         return None, None, "no newer CFP release is due"
-    url = official_url(day)
-    html = fetch_page(url)
-    if html is None:
-        return None, None, f"official {day.isoformat()} release not published yet ({url})"
+    games = games or []
+    if resolve is None:                      # the site's own team names; unknown names fail closed
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from scripts.reconcile_v5_historical_sources import canonical as names
+        resolve = poll_sources.resolver(names, set(known_teams), set(known_teams))
+    expected = poll_sources.poll_week(games, day - timedelta(days=1))
+    pages, read = {}, fetch or poll_sources.Fetcher().get
+    def fetch_and_keep(url):
+        pages[url] = read(url)
+        return pages[url]
     try:
-        rows = parse_official(html, day, known_teams)
-        week = verify(rows, cfbd_committee(fetch_rankings()), snapshot.get("cfp_week"))
-    except NotPublishable as reason:
+        found = poll_sources.acquire("cfp", games, resolve, fetch=fetch_and_keep,
+                                     now=now, expected=expected, results=results,
+                                     ctx={"cfp_day": day, "known_teams": known_teams})
+    except poll_sources.Disputed as reason:
         return None, None, f"NOT PUBLISHED: {reason}"
-    title = next(iter(re.findall(r"CFP Selection Committee [^|<]*?Rankings of \d{4}", page_text(html))), "CFP Selection Committee Rankings")
-    updated, evidence = publish(snapshot, rows, week, day, url, title)
-    return updated, evidence, f"published the {day.isoformat()} release (week {week})"
+    except ValueError as reason:
+        return None, None, f"the {day.isoformat()} release is not available from a permitted source yet ({str(reason)[:240]})"
+    if expected is not None and found["week"] != expected:
+        return None, None, f"newest permitted release is week {found['week']}, not the {day.isoformat()} release (week {expected})"
+    if day == published and not (found["verification"] == "two_publisher_verified"):
+        return None, None, f"the {day.isoformat()} release still awaits independent confirmation"
+    official = next((s for s in found["evidence"]["sources"] if s["publisher"] == "College Football Playoff"), None)
+    url = official["url"] if official else found["evidence"]["sources"][0]["url"]
+    records = {r["rank"]: r for r in found["evidence"]["rows"]}
+    rows = [{"rank": r["rank"], "team": r["team"], "record": records.get(r["rank"], {}).get("record")} for r in found["rows"]]
+    title = next(iter(re.findall(r"CFP Selection Committee [^|<]*?Rankings of \d{4}", page_text(pages.get(url) or ""))),
+                 "CFP Selection Committee Rankings")
+    updated, evidence = publish(snapshot, rows, found["week"], day, url, title)
+    updated.update(cfp_verification=found["verification"], cfp_publisher=found["publisher"])
+    evidence["verification"] = {
+        "two_publisher_verified": "Automatically published: the committee's dated release and NCAA.com list the same 25 "
+                                  "positions; complete, known FBS programs, records matching the published results.",
+        "authoritative_secondary_pending": "Automatically published from the committee's dated official release (complete, "
+                                           "known FBS programs, records matching the published results); NCAA.com "
+                                           "confirmation pending.",
+        "alternate_source_pending": "Published from NCAA.com while the official page was unavailable (complete, known FBS "
+                                    "programs, records matching the published results); official confirmation pending."}[found["verification"]]
+    evidence["acquisition"] = found["evidence"]
+    verb = "confirmed" if day == published else "published"
+    return updated, evidence, f"{verb} the {day.isoformat()} release (week {found['week']}, {found['verification']})"
 
 
 def main():
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from scripts.reconcile_v5_historical_sources import canonical as names
+    from . import poll_sources
     snapshot = json.loads(SNAPSHOT.read_text())
     known = {t["team"] for t in json.loads(REPORT.read_text())["rankings"]}
-    updated, evidence, message = run(datetime.now(timezone.utc), snapshot, known)
+    games_path, results_path = Path(f"data/cfbd-{SEASON}-games.json"), Path("web/public/fast-results.json")
+    games = json.loads(games_path.read_text()).get("games", []) if games_path.exists() else []
+    results = json.loads(results_path.read_text()).get("events", []) if results_path.exists() else []
+    resolve = poll_sources.resolver(names, {g[s] for g in games for s in ("home", "away")}, known)
+    updated, evidence, message = run(datetime.now(timezone.utc), snapshot, known, games=games, results=results, resolve=resolve)
     print(message)
     if message.startswith("NOT PUBLISHED"):
         print(f"::warning::CFP {message}")

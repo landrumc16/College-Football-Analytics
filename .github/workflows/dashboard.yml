@@ -451,9 +451,14 @@ jobs:
           assert report["cfp"]["simulations"] == 10000
           assert report["cfp"]["scenario"] == "current_model_probabilities"
           assert len(report["cfp"]["teams"]) == report["summary"]["teams"]
-          assert len(report["projected_bracket"]["seeds"]) == 12
-          assert len(report["projected_bracket"]["first_round"]) == 4
-          assert sum(seed["bye"] for seed in report["projected_bracket"]["seeds"]) == 4
+          # Before Selection Sunday the model's projected bracket; afterwards the official field, with the last
+          # projection kept for accountability (cfp_selections.apply). The two are never mixed.
+          bracket = report.get("official_cfp_selections") or report["projected_bracket"]
+          assert len(bracket["seeds"]) == 12
+          assert len(bracket["first_round"]) == 4
+          assert sum(seed["bye"] for seed in bracket["seeds"]) == 4
+          if report.get("official_cfp_selections"):
+            assert "projected_bracket" not in report and len(report["archived_projected_bracket"]["seeds"]) == 12
           assert report["conference_standings"]
           assert report["conference_strength"]
           assert all("most_likely_seed" in team for team in report["cfp"]["teams"])
