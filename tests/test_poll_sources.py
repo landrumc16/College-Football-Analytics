@@ -232,3 +232,8 @@ def test_site_team_names_win_over_cfbd_spellings():
     """Nov 29 production: the AP poll published 'Miami' (CFBD) instead of the site's 'Miami (FL)'."""
     resolve = ps.resolver(canonical, {'Miami', 'Georgia'}, preferred={'Miami (FL)'})
     assert resolve('Miami (FL)') == 'Miami (FL)' and resolve('Miami') == 'Miami (FL)' and resolve('Georgia') == 'Georgia'
+def test_published_poll_snapshot_uses_the_sites_team_names():
+    """Nov 29: 'Miami' (CFBD) in the poll snapshot did not match the site's 'Miami (FL)' on program pages."""
+    snap = json.loads((ROOT / 'data/poll-2026-snapshot.json').read_text())
+    for key in ('ap_top25', 'coaches_top25', 'cfp_top25'):
+        assert {r['team'] for r in snap.get(key, [])} <= KNOWN, key

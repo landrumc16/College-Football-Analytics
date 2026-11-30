@@ -1,0 +1,13 @@
+{
+  "release": "Poll snapshot uses the site team name Miami (FL)",
+  "head_ref": "fix/poll-site-team-names",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "data/poll-2026-snapshot.json": {
+      "sha256": "086aa01e2364f2e3c1f9f65c39ad1d01f54bf9342488e2e2d31a6d63e9fb74b1",
+      "reason": "AP and Coaches rows renamed from CFBD's 'Miami' to the site's 'Miami (FL)'; ranks unchanged"
+    }
+  }
+}
