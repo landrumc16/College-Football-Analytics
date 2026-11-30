@@ -55,7 +55,12 @@ jobs:
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
         run: PYTHONPATH=src python -m cfb_analytics.cfp_publish
-      - name: Commit only changed verified poll data
+      - name: Publish verified poll data with its recalculated intelligence in one commit
+        # One atomic commit: the poll snapshot (and any CFP/poll evidence) plus the current-season intelligence derived
+        # from it offline (weekly poll archive, Report Cards / Hype Index, ranking depth; no CFBD calls), so the site
+        # never shows a new poll beside stale rankings and one deployment carries both. The derived files are added only
+        # after their own tests pass; if recalculation fails the poll still publishes alone (it never blocks the poll)
+        # and the next data refresh rebuilds the rest.
         id: polls
         run: |
           git config user.name 'github-actions[bot]'
@@ -67,39 +72,29 @@ jobs:
           git add data/poll-2026-snapshot.json
           git add docs/evidence/cfp-publication-*.json 2>/dev/null || true
           git add docs/evidence/polls 2>/dev/null || true
-          if ! git diff --cached --quiet; then
-            git commit -m "Refresh verified official poll snapshot"
-            # A push can lose a race to a concurrent data commit: rebase and retry (3 attempts).
-            for attempt in 1 2 3; do
-              git pull --rebase origin main && git push origin HEAD:main && break
-              [ "$attempt" = 3 ] && exit 1
-              sleep $((attempt * 5))
-            done
-            echo 'published=true' >> "$GITHUB_OUTPUT"
+          if git diff --cached --quiet; then
+            echo 'Poll data unchanged.'
+            exit 0
           fi
-      - name: Recalculate current-season Report Cards from the newly published polls (offline, no CFBD calls)
-        # The Hype Index and Report Cards include the current season by default, using the latest official AP and
-        # Coaches polls as provisional season-ending ranks. Runs only after the poll snapshot is already published,
-        # validates before committing, and can never block poll publication; the next data refresh rebuilds it too.
-        if: steps.polls.outputs.published == 'true'
-        continue-on-error: true
-        run: |
-          python -m pip install -q -e '.[dev]'
-          PYTHONPATH=src python -m scripts.reconcile_v5_historical_sources
-          PYTHONPATH=src python -m scripts.build_ranking_depth --append-latest
-          python -m pytest -q tests/test_v5_verified_publication.py tests/test_hype_current_season.py tests/test_ranking_depth.py
-          git add research/archive/polls/weekly-polls.json
-          git checkout -- research web/public/v5-historical-results.json
-          git add web/public/v5-program-report-cards.json web/public/hype-ranking-depth.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Recalculate current-season Report Cards from the official polls"
-            # A push can lose a race to a concurrent data commit: rebase and retry (3 attempts).
-            for attempt in 1 2 3; do
-              git pull --rebase origin main && git push origin HEAD:main && break
-              [ "$attempt" = 3 ] && exit 1
-              sleep $((attempt * 5))
-            done
+          message="Refresh verified official poll snapshot"
+          if python -m pip install -q -e '.[dev]' \
+             && PYTHONPATH=src python -m scripts.reconcile_v5_historical_sources \
+             && PYTHONPATH=src python -m scripts.build_ranking_depth --append-latest \
+             && python -m pytest -q tests/test_v5_verified_publication.py tests/test_hype_current_season.py tests/test_ranking_depth.py; then
+            git add research/archive/polls/weekly-polls.json web/public/v5-program-report-cards.json web/public/hype-ranking-depth.json
+            message="$message and current-season intelligence"
+          else
+            echo "::warning::Current-season intelligence not recalculated; publishing the verified poll alone"
           fi
+          git checkout -- research web/public       # discard any unstaged side effects of the recalculation
+          git commit -m "$message"
+          # A push can lose a race to a concurrent data commit: rebase and retry (3 attempts).
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            [ "$attempt" = 3 ] && exit 1
+            sleep $((attempt * 5))
+          done
+          echo 'published=true' >> "$GITHUB_OUTPUT"
       - name: Deploy the site when automation started this run
         # Same gap as refresh-data.yml (PR #89): GitHub raises no workflow_run event for GITHUB_TOKEN-started runs.
         if: steps.polls.outputs.published == 'true' && github.ref == 'refs/heads/main' && github.triggering_actor == 'github-actions[bot]'

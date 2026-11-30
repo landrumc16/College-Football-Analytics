@@ -6,7 +6,7 @@
   confirms it. When it posts the same release the status becomes two-publisher verified, or, if the two disagree,
   the poll is marked disputed (never silently kept) until CFBD, the authoritative reconciliation source, decides.
 Both sites' robots.txt allow this identified user agent; College Poll Archive asks for a 10-second crawl delay, which
-is honoured. Each run makes three small requests. The Coaches Poll has no second permitted same-day publisher (AFCA's
+is honoured between requests to that site. Each run makes three small requests. The Coaches Poll has no second permitted same-day publisher (AFCA's
 robots.txt disallows automated access and NCAA.com no longer carries it), so it stays on the existing CFBD path.
 """
 import hashlib
@@ -123,8 +123,12 @@ def poll_week(games, through):
 
 
 class Fetcher:
-    def __init__(self, pause=3):
-        self.pause, self.robots, self.requests = pause, {}, 0
+    """robots.txt-checked GET. Requests to the same site are spaced by its crawl delay (at least `pause` seconds);
+    the wait happens before the next request to that site, so a run never sleeps after its last request or between
+    two different sites."""
+    def __init__(self, pause=3, clock=time.monotonic, sleep=time.sleep):
+        self.pause, self.robots, self.requests, self.last = pause, {}, 0, {}
+        self.clock, self.sleep = clock, sleep
 
     def get(self, url):
         site = '/'.join(url.split('/')[:3])
@@ -136,11 +140,16 @@ class Fetcher:
         if not parser.can_fetch(USER_AGENT, url):
             raise PermissionError('robots.txt disallows ' + url)
         delay = max(self.pause, parser.crawl_delay(USER_AGENT) or 0)
+        if site in self.last:
+            wait = self.last[site] + delay - self.clock()
+            if wait > 0:
+                self.sleep(wait)
         self.requests += 1
-        with urlopen(Request(url, headers={'User-Agent': USER_AGENT}), timeout=30) as response:
-            body = response.read(3_000_000).decode('utf-8', 'replace')
-        time.sleep(delay)
-        return body
+        try:
+            with urlopen(Request(url, headers={'User-Agent': USER_AGENT}), timeout=30) as response:
+                return response.read(3_000_000).decode('utf-8', 'replace')
+        finally:
+            self.last[site] = self.clock()     # spacing counts from the end of each request, failed ones included
 
 
 class Disputed(ValueError):
