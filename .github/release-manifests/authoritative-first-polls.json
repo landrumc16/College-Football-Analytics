@@ -1,0 +1,17 @@
+{
+  "release": "Authoritative-first official poll publication with independent reconciliation",
+  "head_ref": "feature/authoritative-first-polls",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/poll_sources.py": {
+      "sha256": "c52a27e05f06d800fb4b5ff829890cddced8443e86c6e7df7da3db877777ce03",
+      "reason": "Authoritative-first AP acquisition: a complete, consistent NCAA.com release is published at once and confirmed, corrected or disputed when College Poll Archive posts the same release"
+    },
+    "src/cfb_analytics/poll_refresh.py": {
+      "sha256": "0511c73e5da4cc7834740cdd61bcc65c17d74d0812e05a2eb48a33f86104fbce",
+      "reason": "Status-aware AP publication (pending, two-publisher verified, disputed, CFBD reconciled) with transparent source text; pending releases keep being checked"
+    }
+  }
+}

@@ -69,8 +69,12 @@ jobs:
           git add docs/evidence/polls 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "Refresh verified official poll snapshot"
-            git pull --rebase origin main
-            git push origin HEAD:main
+            # A push can lose a race to a concurrent data commit: rebase and retry (3 attempts).
+            for attempt in 1 2 3; do
+              git pull --rebase origin main && git push origin HEAD:main && break
+              [ "$attempt" = 3 ] && exit 1
+              sleep $((attempt * 5))
+            done
             echo 'published=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Recalculate current-season Report Cards from the newly published polls (offline, no CFBD calls)
@@ -89,8 +93,12 @@ jobs:
           git add web/public/v5-program-report-cards.json web/public/hype-ranking-depth.json
           if ! git diff --cached --quiet; then
             git commit -m "Recalculate current-season Report Cards from the official polls"
-            git pull --rebase origin main
-            git push origin HEAD:main
+            # A push can lose a race to a concurrent data commit: rebase and retry (3 attempts).
+            for attempt in 1 2 3; do
+              git pull --rebase origin main && git push origin HEAD:main && break
+              [ "$attempt" = 3 ] && exit 1
+              sleep $((attempt * 5))
+            done
           fi
       - name: Deploy the site when automation started this run
         # Same gap as refresh-data.yml (PR #89): GitHub raises no workflow_run event for GITHUB_TOKEN-started runs.

@@ -10,7 +10,10 @@ us when to verify. No prediction formula, weight or methodology changes.
   - The record clears once that week is published.
   - Runs with nothing due make no request.
 - **Recovery does not rely on GitHub's scheduler.** It dropped every scheduled poll run from November 25 to 29, so while the site's AP or Coaches poll is behind the newest released week, the always-running watcher dispatches the poll refresh every 30 minutes. It never stacks runs and makes no CFBD call itself.
-- **AP Top 25 without CFBD.** NCAA.com and College Poll Archive must agree on all 25 positions (`poll_sources.py`). The Coaches Poll has no second permitted same-day publisher, so it recovers through CFBD.
+- **AP Top 25, authoritative first.** NCAA.com's AP page is the authoritative publisher. A complete, internally consistent new release is published at once, shown as "College Poll Archive confirmation pending". It counts as consistent when ranks run 1–25, the teams are known and distinct, and point totals never rise with rank.
+  - When College Poll Archive posts the same release, the poll becomes two-publisher verified, or is corrected to the rows both list.
+  - If the two disagree, the poll is marked disputed until CFBD, the reconciliation source, decides.
+  - Pending and disputed releases keep being checked (`poll_sources.py`, `poll_refresh.py`). The Coaches Poll has no second permitted same-day publisher, so it recovers through CFBD.
 - **Watcher chain.** A chained watcher re-checks its queued successor every 30 minutes and re-queues it if it has disappeared, under the existing crash-loop rate limit. A cancelled queued run therefore can't end monitoring.
 - **No provisional label over a confirmed final.** A secondary result for a game the retained CFBD schedule already shows as final is published as verified, marked `confirmed_by: retained CFBD schedule`. A different score is rejected. Older reports are refused, and a newer secondary report never displaces a verified final.
 - **ESPN** stays inactive: `ESPN_FINAL_SIGNALS_AUTHORIZED` is unset, and a test checks that no workflow sets it. The adapter is kept for use once written authorization exists. Official calendars and CFBD run independently of it.

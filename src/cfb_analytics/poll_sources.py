@@ -1,8 +1,10 @@
-"""Free, permitted AP Top 25 acquisition with two-publisher verification (no CFBD call, no API key).
+"""Free, permitted AP Top 25 acquisition: authoritative first, then independent reconciliation (no CFBD call).
 
-Two independent publishers must agree on every ranked position before the AP poll is published:
-- NCAA.com's AP Top 25 page (the NCAA's own republication, with a "Through Games" date), and
-- College Poll Archive's weekly AP page (the weekly poll archive's established second source, release-dated).
+- NCAA.com's AP Top 25 page (the NCAA's own republication, with a "Through Games" date) is the authoritative source.
+  A complete, internally consistent new release is published at once, marked "secondary confirmation pending".
+- College Poll Archive's weekly AP page (the weekly poll archive's established second source, release-dated) then
+  confirms it. When it posts the same release the status becomes two-publisher verified, or, if the two disagree,
+  the poll is marked disputed (never silently kept) until CFBD, the authoritative reconciliation source, decides.
 Both sites' robots.txt allow this identified user agent; College Poll Archive asks for a 10-second crawl delay, which
 is honoured. Each run makes three small requests. The Coaches Poll has no second permitted same-day publisher (AFCA's
 robots.txt disallows automated access and NCAA.com no longer carries it), so it stays on the existing CFBD path.
@@ -67,15 +69,34 @@ def parse_cpa(page):
 ALIASES = {'Southern Cal': 'USC'}   # College Poll Archive spelling not covered by the shared canonical names
 
 
-def resolver(canonical, known):
-    """Map a publisher's team name to the report's own team name; unknown names fail closed."""
+def resolver(canonical, known, preferred=()):
+    """Map a publisher's team name to the report's own team name; unknown names fail closed. `preferred` names (the
+    report's own, e.g. "Miami (FL)") win over other spellings of the same school (CFBD's "Miami")."""
     by_canonical = {canonical(n): n for n in known}
+    by_canonical.update({canonical(n): n for n in preferred})
     def resolve(name):
         team = by_canonical.get(canonical(ALIASES.get(name, name)))
         if team is None:
             raise ValueError(f'Unrecognised team name: {name}')
         return team
     return resolve
+
+
+def validate_authoritative(ncaa, canonical):
+    """A single authoritative release must be complete and internally consistent before it is published alone:
+    ranks 1..25 in order (ties allowed), every team known, distinct teams, and point totals that never rise with rank."""
+    rows = ncaa['rows']
+    ranks = [r for r, _, _ in rows]
+    if len(rows) != 25 or ranks != sorted(ranks) or ranks[0] != 1 or max(ranks) > 25:
+        raise ValueError('NCAA.com does not list a complete Top 25')
+    teams = [canonical(t) for _, t, _ in rows]            # raises on an unknown team
+    if len(set(teams)) != 25:
+        raise ValueError('NCAA.com lists a team twice')
+    points = [p for _, _, p in rows]
+    if any(b > a for a, b in zip(points, points[1:])) or any(
+            (r1 == r2) != (p1 == p2) for (r1, _, p1), (r2, _, p2) in zip(rows, rows[1:])):
+        raise ValueError('NCAA.com point totals are inconsistent with the ranks')
+    return [{'team': t, 'rank': r} for (r, _, _), t in zip(rows, teams)]
 
 
 def verify(ncaa, cpa, canonical):
@@ -122,27 +143,50 @@ class Fetcher:
         return body
 
 
-def acquire_ap(games, canonical, fetch=None):
-    """Return a two-publisher-verified AP poll {'week', 'rows', 'released', 'evidence'}; raises when unverifiable."""
+class Disputed(ValueError):
+    """The secondary publisher lists the same release differently; nothing is published or upgraded."""
+
+
+def acquire_ap(games, canonical, fetch=None, now=None):
+    """The newest AP poll {'week', 'rows', 'released', 'verification', 'evidence'}.
+
+    verification is 'two_publisher_verified' when College Poll Archive lists the same release identically, or
+    'authoritative_secondary_pending' when it has not posted that release yet. Raises Disputed when it lists the same
+    release differently, and ValueError when the authoritative page is incomplete or inconsistent."""
     fetch = fetch or Fetcher().get
+    now = now or datetime.now(timezone.utc)
     ncaa_page = fetch(NCAA_AP)
     ncaa = parse_ncaa(ncaa_page)
+    rows = validate_authoritative(ncaa, canonical)
+    week = poll_week(games, ncaa['through'])
+    if week is None:
+        raise ValueError('No played week precedes the poll')
+    if not 0 <= (now.date() - ncaa['through']).days <= 8:
+        raise ValueError(f'NCAA.com page covers games through {ncaa["through"]}, not a current release')
     season_page = fetch(CPA_AP + '?seasonid=2026')
     latest = parse_cpa(season_page)
     # The season page shows the latest poll; fetch it by its own ID so the evidence names an immutable page.
     poll_id = latest['polls'][-1][0] if latest['polls'] else None
     cpa_page = fetch(f'{CPA_AP}?appollid={poll_id}') if poll_id else season_page
     cpa = parse_cpa(cpa_page)
-    rows = verify(ncaa, cpa, canonical)
-    week = poll_week(games, ncaa['through'])
-    if week is None:
-        raise ValueError('No played week precedes the poll')
-    now = datetime.now(timezone.utc).isoformat(timespec='seconds')
-    evidence = {'poll': 'AP Top 25', 'season': 2026, 'week': week, 'released': cpa['released'].isoformat(),
-                'games_through': ncaa['through'].isoformat(), 'retrieved_at': now,
-                'policy': 'Two independent publishers agree on every ranked position, team and point total.',
-                'sources': [{'publisher': 'NCAA.com', 'url': NCAA_AP, 'sha256': hashlib.sha256(ncaa_page.encode()).hexdigest()},
-                            {'publisher': 'College Poll Archive', 'url': f'{CPA_AP}?appollid={poll_id}',
-                             'sha256': hashlib.sha256(cpa_page.encode()).hexdigest()}],
-                'rows': [dict(r, points=p) for r, (_, _, p) in zip(rows, sorted(ncaa['rows'], key=lambda x: (x[0], x[1])))]}
-    return {'week': week, 'rows': rows, 'released': cpa['released'].isoformat(), 'evidence': evidence}
+    same_release = 1 <= (cpa['released'] - ncaa['through']).days <= 3
+    sources = [{'publisher': 'NCAA.com', 'role': 'authoritative', 'url': NCAA_AP,
+                'sha256': hashlib.sha256(ncaa_page.encode()).hexdigest()},
+               {'publisher': 'College Poll Archive', 'role': 'secondary', 'url': f'{CPA_AP}?appollid={poll_id}',
+                'sha256': hashlib.sha256(cpa_page.encode()).hexdigest(), 'latest_release': cpa['released'].isoformat()}]
+    if same_release:
+        try:
+            verify(ncaa, cpa, canonical)
+        except ValueError as error:
+            raise Disputed(str(error)) from error
+        verification, released = 'two_publisher_verified', cpa['released'].isoformat()
+    else:
+        verification = 'authoritative_secondary_pending'
+        released = None                    # the page gives no release date; the retrieval time is recorded instead
+    evidence = {'poll': 'AP Top 25', 'season': 2026, 'week': week, 'verification': verification,
+                'released': released, 'games_through': ncaa['through'].isoformat(),
+                'retrieved_at': now.isoformat(timespec='seconds'),
+                'policy': 'Published from the authoritative publisher once complete and consistent; confirmed when an '
+                          'independent publisher lists the same release identically; disputes go to CFBD.',
+                'sources': sources, 'rows': [dict(r, points=p) for r, (_, _, p) in zip(rows, ncaa['rows'])]}
+    return {'week': week, 'rows': rows, 'released': released, 'verification': verification, 'evidence': evidence}

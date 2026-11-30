@@ -14,6 +14,10 @@ on:
   schedule:
     - cron: '7 * * 8-12 *'
     - cron: '7 * * 1 *'
+    # GitHub started only about one scheduled run every 8-9 hours (Nov 27-29). A second, off-peak start time raises
+    # the chance that a stopped chain restarts in quiet hours. Kept to one so that cron + chain + keeper starts stay
+    # within MAX_STARTS_PER_HOUR (4), which would otherwise stop the chain as a suspected crash loop.
+    - cron: '37 * * 1,8-12 *'
 
 permissions:
   contents: write
