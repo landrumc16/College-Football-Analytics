@@ -1,0 +1,150 @@
+{
+  "poll": "Coaches Poll",
+  "season": 2026,
+  "week": 14,
+  "verification": "alternate_source_pending",
+  "released": "2026-11-29",
+  "games_through": "2026-11-28",
+  "retrieved_at": "2026-11-30T04:25:52+00:00",
+  "policy": "The official publishers are unavailable to automation (USA TODAY paywalled; AFCA robots.txt disallows). CBS Sports republishes the full poll with points and records; it is published once complete, consistent and matching the published results, then reconciled with CFBD.",
+  "sources": [
+    {
+      "publisher": "CBS Sports",
+      "role": "alternative",
+      "url": "https://www.cbssports.com/college-football/rankings/coaches/",
+      "sha256": "9dafd244805f2408efdbc528f3bf4ab0f9d2666e7c1eaaf79b051922beccf42d",
+      "week": 14,
+      "latest_release": "2026-11-29",
+      "sha256_of": "retained extract of the page: its \"Updated\" line and rankings table (read-only probe run 46352906328)"
+    }
+  ],
+  "unavailable": [],
+  "rows": [
+    {
+      "team": "Georgia",
+      "rank": 1,
+      "points": 1788
+    },
+    {
+      "team": "Utah",
+      "rank": 2,
+      "points": 1729
+    },
+    {
+      "team": "Notre Dame",
+      "rank": 3,
+      "points": 1650
+    },
+    {
+      "team": "Miami (FL)",
+      "rank": 4,
+      "points": 1559
+    },
+    {
+      "team": "Texas",
+      "rank": 5,
+      "points": 1472
+    },
+    {
+      "team": "Tennessee",
+      "rank": 6,
+      "points": 1378
+    },
+    {
+      "team": "Wake Forest",
+      "rank": 7,
+      "points": 1375
+    },
+    {
+      "team": "Texas Tech",
+      "rank": 8,
+      "points": 1299
+    },
+    {
+      "team": "Indiana",
+      "rank": 9,
+      "points": 1206
+    },
+    {
+      "team": "BYU",
+      "rank": 10,
+      "points": 1194
+    },
+    {
+      "team": "Iowa",
+      "rank": 11,
+      "points": 1113
+    },
+    {
+      "team": "USC",
+      "rank": 12,
+      "points": 928
+    },
+    {
+      "team": "Alabama",
+      "rank": 13,
+      "points": 914
+    },
+    {
+      "team": "UCLA",
+      "rank": 14,
+      "points": 774
+    },
+    {
+      "team": "Arizona",
+      "rank": 15,
+      "points": 747
+    },
+    {
+      "team": "Houston",
+      "rank": 16,
+      "points": 641
+    },
+    {
+      "team": "Ole Miss",
+      "rank": 17,
+      "points": 514
+    },
+    {
+      "team": "Oklahoma",
+      "rank": 18,
+      "points": 431
+    },
+    {
+      "team": "Florida",
+      "rank": 19,
+      "points": 408
+    },
+    {
+      "team": "Ohio State",
+      "rank": 20,
+      "points": 353
+    },
+    {
+      "team": "Oregon",
+      "rank": 21,
+      "points": 310
+    },
+    {
+      "team": "Washington",
+      "rank": 22,
+      "points": 309
+    },
+    {
+      "team": "Boise State",
+      "rank": 23,
+      "points": 307
+    },
+    {
+      "team": "Kentucky",
+      "rank": 24,
+      "points": 271
+    },
+    {
+      "team": "Auburn",
+      "rank": 25,
+      "points": 185
+    }
+  ],
+  "identity_check": "All 25 win-loss records match the published results as of Nov. 28, 2026."
+}
