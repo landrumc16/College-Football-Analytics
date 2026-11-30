@@ -29,6 +29,23 @@ Use these rules for all implementation and review work in this repository.
 - Make routine engineering decisions without interrupting for minor approvals.
 - Document only decisions, setup, and operational details needed to maintain or use the system.
 
+## Permanent table design standard (owner-approved, 2026-11-30)
+
+Every data table in Home, Rankings, Teams, Playoffs and Research follows the shared standard in
+`web/src/sticky-tables.css` (do not create per-table implementations):
+
+1. A table with more than 12 rows shows at most 12 rows in a frame and scrolls internally; it is never taller than
+   the viewport. On a phone on its side, any table taller than the screen (7+ rows) is framed to the screen.
+2. Column headings stay visible from the first team to the last.
+3. The team column stays pinned during horizontal scrolling; the upper-left heading cell is pinned both ways.
+4. A subtle gold shadow at the bottom edge shows that more rows are available.
+5. Shorter tables keep their natural height.
+6. Lengthy explanations live in expandable sections; essential information stays visible.
+
+`web/tests/table-usability.mjs` enforces this at phone portrait, phone landscape, tablet and desktop in CI. Keep the
+navy-and-gold design, typography, sorting, filtering and all functionality; the approved stylesheets `style.css` and
+`editorial-polish.css` stay byte-identical (guarded).
+
 ## V9 Global Personalization Maintenance — Released and Closed (2026-11-26)
 
 Owner-approved PR #72 head `364d948d4914f4a6b50a8d87f094f790af0c65b5` merged as `a3d5d79221f4c544d0a4fc5dd9c93215bfb75e55`. Production run 45932815678 and actual live five-width personalization, PWA, analytics and existing-user update acceptance passed. See `docs/V9-FAVORITE-DEFAULTS.md`. Preserve shared favorite-selection precedence, explicit choices, unchanged favorite storage, verified school aliases, national populations and permanent test coverage. The improvement is closed; no additional feature/version work is authorized. Existing operational and physical-device limitations remain documented.

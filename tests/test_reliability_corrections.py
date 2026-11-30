@@ -66,6 +66,9 @@ def test_backlog_batch_for_an_already_confirmed_game_publishes_as_verified(tmp_p
     events = json.loads((tmp_path / 'fast-results.json').read_text())['events']
     assert len(events) == 6 and {e['status'] for e in events} == {'confirmed'}
     assert all(e['confirmed_by'] == 'retained CFBD schedule' and e['display']['label'] == 'Verified Final' for e in events)
+    # The site accepts a confirmed result only with a verification time (fastResults.ts); without one the whole Game
+    # Results panel disappeared (found Nov 30 by web/tests/fast-results-unit.mjs).
+    assert all(e['verified_at'] == e['observed_at'] for e in events)
     records = json.loads((tmp_path / 'fast-results.json').read_text())['records']
     assert all(r['provisional_games'] == 0 for r in records.values())
 

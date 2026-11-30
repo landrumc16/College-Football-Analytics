@@ -103,6 +103,7 @@ jobs:
           node web/tests/mobile-smoke.mjs
           node web/tests/editorial-home.mjs
           node web/tests/v6-browser.mjs
+          node web/tests/table-usability.mjs
       - name: Compare gzip JavaScript against the current production source
         # Owner-authorized Option C: current production main b204bd6 (2026-11-26).
         # Build both revisions with the same environment and dependencies.
