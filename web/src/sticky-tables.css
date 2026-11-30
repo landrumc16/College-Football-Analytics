@@ -45,7 +45,9 @@
   .table-wrap > table > tbody td,.table-wrap > table > tbody th,.table-wrap > table > thead th{padding:10px 12px}
 }
 @media(max-height:500px) and (orientation:landscape){
-  .table-wrap:has(> table > tbody > tr:nth-child(13)){max-height:min(calc(var(--table-head) + 12 * var(--table-row) + 2px), calc(100dvh - 72px - env(safe-area-inset-bottom)))}
+  /* A phone on its side shows about six rows: a table taller than the screen (7+ rows) is framed to the screen so its
+     headings stay visible; shorter tables keep their natural height. */
+  .table-wrap:has(> table > tbody > tr:nth-child(7)){max-height:min(calc(var(--table-head) + 12 * var(--table-row) + 2px), calc(100dvh - 72px - env(safe-area-inset-bottom)))}
 }
 .table-guide{margin:4px 0 12px;color:#a7b5c9;line-height:1.5}
 .table-guide>p{margin:0 0 8px}

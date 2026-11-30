@@ -49,7 +49,8 @@ async function checkTables(page) {
         return b.top >= f.top - 1 && b.bottom <= f.bottom + 1 && (wrap.scrollTop === 0 || b.top <= f.top + wrap.clientTop + 2) };
       wrap.scrollTop = 0; wrap.scrollLeft = 0; await new Promise(r => requestAnimationFrame(r));
       const scrollable = wrap.scrollHeight > wrap.clientHeight + 2;
-      const r = { heading: head.textContent.trim().slice(0, 30), rows: rows.length, frameHeight: Math.round(wrap.clientHeight),
+      const screenFrame = innerHeight - (innerHeight <= 500 && innerWidth > innerHeight ? 72 : innerWidth < 768 ? 104 : 48);
+      const r = { heading: head.textContent.trim().slice(0, 30), rows: rows.length, frameHeight: Math.round(wrap.clientHeight), screenFrame,
         visibleRowsAtTop: visible(), scrollable, headerAtFirst: headPinned(),
         indicator: getComputedStyle(wrap).backgroundImage.includes('gradient') };
       wrap.scrollTop = wrap.scrollHeight; await new Promise(r => requestAnimationFrame(r));
@@ -93,7 +94,8 @@ try {
         if (!t.lastRowVisible) failures.push(`${where}: last row not reachable below the headings`);
         if (t.teamColumnPinned === false || t.cornerPinned === false) failures.push(`${where}: team column or corner not pinned`);
         if (t.visibleRowsAtTop > MAX_ROWS) failures.push(`${where}: ${t.visibleRowsAtTop} rows visible (limit ${MAX_ROWS})`);
-        if (t.rows <= MAX_ROWS - 2 && t.scrollable) failures.push(`${where}: a ${t.rows}-row table lost its natural height`);
+        // A short table keeps its natural height unless it is taller than the screen frame (a phone on its side).
+        if (t.rows <= MAX_ROWS - 2 && t.scrollable && t.frameHeight < t.screenFrame - 4) failures.push(`${where}: a ${t.rows}-row table lost its natural height`);
         if (t.scrollable && !t.indicator) failures.push(`${where}: no indicator for more rows`);
       }
     }

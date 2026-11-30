@@ -103,3 +103,21 @@ historical/comparison and offline captures were visually inspected.
 The incumbent engine, calculations, methodology and verified archive remain
 unchanged. No subsequent version or unrelated feature work is started or
 authorized by this closeout. Existing scheduled data updates continue normally.
+
+## Permanent table design standard (owner-approved, 2026-11-30)
+
+Every data table in Home, Rankings, Teams, Playoffs and Research follows the shared standard in
+`web/src/sticky-tables.css` (do not create per-table implementations):
+
+1. A table with more than 12 rows shows at most 12 rows in a frame and scrolls internally; it is never taller than
+   the viewport. On a phone on its side, any table taller than the screen (7+ rows) is framed to the screen.
+2. Column headings stay visible from the first team to the last.
+3. The team column stays pinned during horizontal scrolling; the upper-left heading cell is pinned both ways.
+4. A subtle gold shadow at the bottom edge shows that more rows are available.
+5. Shorter tables keep their natural height.
+6. Lengthy explanations live in expandable sections; essential information stays visible.
+
+`web/tests/table-usability.mjs` enforces this at phone portrait, phone landscape, tablet and desktop in CI. Keep the
+navy-and-gold design, typography, sorting, filtering and all functionality; the approved stylesheets `style.css` and
+`editorial-polish.css` stay byte-identical (guarded).
+

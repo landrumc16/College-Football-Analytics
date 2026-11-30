@@ -8,6 +8,10 @@
     "web/public/hype-ranking-depth.json": {
       "sha256": "65c15be2f9a420d7c34157ef613a0f660c8337b9080747eae0072efe4aa54868",
       "reason": "Hype guide copy only: essential reading visible, column definitions moved into its expandable section (no data change)"
+    },
+    "src/cfb_analytics/rapid_results.py": {
+      "sha256": "ae79883822716f621cf09d93876932dfc986f790ae0418a4aec83856eb23c8e6",
+      "reason": "Defect fix: a result confirmed by the retained CFBD schedule records its verification time; without it the site rejected the whole Game Results feed"
     }
   }
 }
