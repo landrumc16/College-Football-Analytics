@@ -6,7 +6,7 @@
   "modified_additive_only": {},
   "modified_exact": {
     "src/cfb_analytics/event_watcher.py": {
-      "sha256": "b0f194803bfa05da7a723e1cdfe01f909b9444a1e5ff04e4af1640b9b25096cb",
+      "sha256": "4ea0261df6d023063bc110e9f89d22f5502a01f0d951628da37a6e4625fa1dca",
       "reason": "Release window: authoritative AP page every 2 minutes and immediate dispatch; background confirmation and Coaches recovery every 30 minutes; completed releases stop monitoring"
     }
   }

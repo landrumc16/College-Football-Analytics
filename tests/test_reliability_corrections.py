@@ -166,3 +166,29 @@ def test_background_confirmation_and_coaches_recovery_run_every_30_minutes_then_
     w.p.live = {'poll_weeks': {'ap_top25': 13, 'coaches_top25': 13}, 'ap_verification': 'two_publisher_verified'}
     assert w.recover_polls() == 'current' and len(w.p.sent) == 2                # completed: monitoring stops
     assert w._next_poll_recovery - now[0] == POLL_IDLE_INTERVAL
+
+def test_idle_monitoring_wakes_at_the_next_release_boundary():
+    """Review finding: an hourly idle timer set at 16:59 UTC must not skip a release coming due at 17:00 UTC."""
+    from cfb_analytics.event_watcher import POLL_IDLE_INTERVAL
+    from cfb_analytics import poll_refresh
+    now = [datetime(2026, 11, 22, 16, 59, tzinfo=timezone.utc)]
+    w = _poll_watcher(now, {'poll_weeks': {'ap_top25': 12, 'coaches_top25': 12}})
+    w.snapshot = {'games': [g for g in w.snapshot['games'] if g['week'] <= 12]}
+    due = max(poll_refresh.poll_due_at(datetime.fromisoformat(g['start_date'].replace('Z', '+00:00')))
+              for g in w.snapshot['games'] if g['week'] == 12)
+    assert due > now[0] and w.recover_polls() == 'current'
+    assert w._next_poll_recovery == min(now[0] + POLL_IDLE_INTERVAL, due)
+    assert w._next_poll_recovery - now[0] < POLL_IDLE_INTERVAL
+
+
+def test_overdue_ap_poll_falls_back_to_paced_recovery_when_the_authoritative_page_fails():
+    """Review finding: with Coaches current and NCAA.com unreadable, the overdue AP poll must still be recovered."""
+    from cfb_analytics.event_watcher import POLL_RECOVERY_INTERVAL
+    now = [datetime(2026, 11, 22, 20, 0, tzinfo=timezone.utc)]
+    w = _poll_watcher(now, {'poll_weeks': {'ap_top25': 12, 'coaches_top25': 13}})
+    def broken(url): raise OSError('NCAA.com unavailable')
+    w._poll_fetcher.get = broken
+    w.snapshot = {'games': [g for g in w.snapshot['games'] if g['week'] <= 12]}
+    assert w.recover_polls() == 'dispatched'                                    # paced fallback, not silence
+    now[0] += POLL_RECOVERY_INTERVAL / 3
+    assert w.recover_polls() == 'watching' and len(w.p.sent) == 1               # still paced at 30 minutes

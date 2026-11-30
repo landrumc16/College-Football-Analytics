@@ -849,7 +849,10 @@ class Watcher:
             coaches_behind = expected is not None and (weeks.get("coaches_top25") or 0) < expected
             confirming = live.get("ap_verification") in poll_refresh.AP_PENDING
             if not (ap_behind or coaches_behind or confirming):
-                self._next_poll_recovery = now + POLL_IDLE_INTERVAL
+                # Idle, but never past the moment the next poll release comes due (then the 2-minute window starts).
+                upcoming = [poll_refresh.poll_due_at(k) for k in self._week_last_kickoffs(games["games"])
+                            if poll_refresh.poll_due_at(k) > now]
+                self._next_poll_recovery = min([now + POLL_IDLE_INTERVAL, *upcoming])
                 return "current"
             self._next_poll_recovery = now + (POLL_RELEASE_INTERVAL if ap_behind else POLL_RECOVERY_INTERVAL)
             detected = False
@@ -862,8 +865,10 @@ class Watcher:
                     detected = week is not None and week > (weeks.get("ap_top25") or 0) and len(page["rows"]) == 25
                 except Exception as error:
                     self.log(f"poll monitor: authoritative AP page unavailable: {str(error)[:120]}")
+            # Paced fallback: also covers an overdue AP poll when the authoritative page cannot be read (the poll refresh
+            # then tries the secondary publisher and CFBD).
             background = (self._last_poll_dispatch is None
-                          or now - self._last_poll_dispatch >= POLL_RECOVERY_INTERVAL) and (coaches_behind or confirming)
+                          or now - self._last_poll_dispatch >= POLL_RECOVERY_INTERVAL) and (coaches_behind or confirming or ap_behind)
             if not (detected or background):
                 return "watching"
             if any(r.get("status") in ACTIVE_RUN for r in self.p.workflow_runs("refresh-polls.yml", 5)):
@@ -877,6 +882,16 @@ class Watcher:
             self._next_poll_recovery = now + POLL_RELEASE_INTERVAL
             self.log(f"poll monitor check failed: {str(error)[:160]}")
             return "failed"
+
+    @staticmethod
+    def _week_last_kickoffs(games):
+        """Latest kickoff of each regular-season week (the poll covering that week comes due after it)."""
+        last = {}
+        for g in games:
+            if isinstance(g.get("week"), int) and g.get("start_date"):
+                kickoff = datetime.fromisoformat(str(g["start_date"]).replace("Z", "+00:00"))
+                last[g["week"]] = max(last.get(g["week"], kickoff), kickoff)
+        return list(last.values())
 
     def run(self, deadline):
         while True:
