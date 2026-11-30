@@ -1,0 +1,35 @@
+{
+  "release": "Publication independence: CFBD staleness marked not blocking, official CFP field rules",
+  "head_ref": "feature/publication-independence",
+  "added_files": {
+    "src/cfb_analytics/cfp_selections.py": "Official CFP field with the 2026-27 selection rules"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/poll_sources.py": {
+      "sha256": "165db9fc88f0309dc3cacc1ba1a87b0a168e394586cfc44e8b4664c65a8cf05d",
+      "reason": "Unchanged from the universal acquisition release (CBS adapters inactive without permission)"
+    },
+    "src/cfb_analytics/poll_refresh.py": {
+      "sha256": "a06c6dfb5923f24f80c7411e945c3ed9bec072fbdf4865f443831e68ad4d771b",
+      "reason": "Unchanged from the universal acquisition release"
+    },
+    "src/cfb_analytics/cfp_publish.py": {
+      "sha256": "bbf7492d81d5ab621de6d548d379546762f6dd5eb364918c87127e8c9892e172",
+      "reason": "Unchanged from the universal acquisition release"
+    },
+    "src/cfb_analytics/event_watcher.py": {
+      "sha256": "c52fed45cddf7f4413b6511a3dda8192f2d12420045f2e240e918e157f16738b",
+      "reason": "Unchanged from the universal acquisition release"
+    },
+    "src/cfb_analytics/postseason.py": {
+      "sha256": "8d648b738b970540dd047fab0c778410f5463078b25652ba5c34e567631f847a",
+      "reason": "Unchanged from the universal acquisition release"
+    },
+    "src/cfb_analytics/report.py": {
+      "sha256": "138ff09e8da1d09ec7a08e3662e11e97dfc19ea890e6aa4866e588b3db55b3a2",
+      "reason": "Unchanged from the universal acquisition release"
+    }
+  }
+}

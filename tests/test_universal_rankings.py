@@ -251,3 +251,35 @@ def test_official_first_round_joins_the_postseason_page_with_model_picks():
     assert doc['games'][0]['home'] == 'Texas' and 'prediction' in doc['games'][0]
     listed = {'season': 2026, 'retrieved_at': 'x', 'games': [dict(doc['games'][0], game_id=401999999)]}
     assert len(postseason.merge_official(listed, selections, report)['games']) == 4   # CFBD's own game is not duplicated
+
+
+# ---- official 2026-27 field rules ---------------------------------------------------------------------------------------
+CHAMPIONS = {'SEC': 'Georgia', 'Big 12': 'Utah', 'ACC': 'Miami (FL)', 'Big Ten': 'Indiana', 'Mountain West': 'Boise State',
+             'MAC': 'Toledo'}
+
+
+def test_field_must_match_the_official_rules_once_every_champion_is_known():
+    fetch = pages({cs.OFFICIAL_BRACKET: official_bracket()})
+    selections, _ = cs.run(SUNDAY, snapshot(), RESOLVE, fetch, champions=CHAMPIONS)
+    bids = {s['team']: s['bid'] for s in selections['seeds']}
+    # Four power champions, the highest-ranked group champion (Boise State over unranked Toledo) and Notre Dame (ranked
+    # No. 3, in the Top 12) are automatic; the best remaining ranked teams are at-large.
+    assert {t for t, b in bids.items() if b == 'automatic'} == {'Georgia', 'Utah', 'Miami (FL)', 'Indiana', 'Boise State', 'Notre Dame'}
+    assert selections['rules'] == 'validated against the official field rules'
+    # USC (No. 12) in place of Iowa (No. 11): seeding order still looks valid, but the rules choose Iowa.
+    wrong = FIELD[:10] + ['USC', 'Boise State']
+    selections, message = cs.run(SUNDAY, snapshot(), RESOLVE, pages({cs.OFFICIAL_BRACKET: official_bracket(wrong)}), champions=CHAMPIONS)
+    assert selections is None and 'differs from the official selection rules' in message
+    # A champion not yet in the published results: structural checks only, never a guessed field.
+    partial = {k: v for k, v in CHAMPIONS.items() if k != 'Big Ten'}
+    selections, _ = cs.run(SUNDAY, snapshot(), RESOLVE, fetch, champions=partial)
+    assert selections['rules'].startswith('structural checks only') and 'bid' not in selections['seeds'][0]
+
+
+def test_conference_champions_come_from_published_championship_weekend_results():
+    conf = {'Georgia': 'SEC', 'Texas': 'SEC', 'Utah': 'Big 12', 'Texas Tech': 'Big 12', 'Notre Dame': 'Independent', 'Navy': 'American'}
+    games = [{'home': 'Georgia', 'away': 'Texas', 'home_score': 24, 'away_score': 27, 'start_date': '2026-12-05T21:00:00Z'},
+             {'home': 'Utah', 'away': 'Texas Tech', 'home_score': 31, 'away_score': 17, 'start_date': '2026-12-05T01:00:00Z'},  # Fri night
+             {'home': 'Georgia', 'away': 'Texas', 'home_score': 10, 'away_score': 3, 'start_date': '2026-10-17T19:00:00Z'},    # regular season
+             {'home': 'Notre Dame', 'away': 'Navy', 'home_score': 40, 'away_score': 7, 'start_date': '2026-12-05T17:00:00Z'}]   # not a title game
+    assert cs.conference_champions(games, conf) == {'SEC': 'Texas', 'Big 12': 'Utah'}
