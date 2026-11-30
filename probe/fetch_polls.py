@@ -71,3 +71,55 @@ for name, url in CANDIDATES.items():
     if name == 'cpa_home':
         row['links'] = sorted(set(re.findall(r'href="(/football/[^"]+)"', body)))[:80]
     print('PROBE', json.dumps(row))
+
+# ---- second pass: run the existing parsers and print compact, reusable extracts (artifacts are not downloadable) ----
+import base64, gzip, sys
+sys.path.insert(0, 'src')
+def read(name):
+    try:
+        return open(f'probe-out/{name}.html').read()
+    except OSError:
+        return ''
+def region(page, start_pat, end_pat='</table>', limit=400_000):
+    m = re.search(start_pat, page)
+    if not m:
+        return ''
+    end = page.find(end_pat, m.end())
+    return page[m.start(): (end + len(end_pat)) if end > 0 else m.start() + limit]
+def dump(label, frag):
+    blob = base64.b64encode(gzip.compress(frag.encode())).decode()
+    print(f'FIXTURE {label} {len(frag)} ' + blob)
+try:
+    from cfb_analytics import poll_sources as ps
+    for name in ('coaches_ncaa', 'cfp_ncaa'):
+        page = read(name)
+        try:
+            parsed = ps.parse_ncaa(page)
+            print('PARSE', name, json.dumps({'through': str(parsed['through']), 'rows': parsed['rows']}))
+        except Exception as e:
+            print('PARSE', name, 'failed:', e)
+            print('TEXT', name, text_of(page)[:3000])
+        dump(name, region(page, r'(?i)Through Games') or region(page, r'(?i)<table'))
+except Exception as e:
+    print('PARSE import failed', e)
+for name in ('coaches_cbs', 'ap_cbs'):
+    page = read(name)
+    rows = []
+    for tr in re.findall(r'(?is)<tr[^>]*>(.*?)</tr>', page):
+        cells = [text_of(c) for c in re.findall(r'(?is)<t[dh][^>]*>(.*?)</t[dh]>', tr)]
+        if cells:
+            rows.append(cells)
+    print('CBS', name, json.dumps(rows[:30]))
+    h = re.search(r'(?is)(Updated|As of|Week \d+)[^<]{0,80}', text_of(page))
+    print('CBS-DATE', name, h.group(0) if h else None)
+    dump(name, region(page, r'(?i)<table'))
+try:
+    from cfb_analytics import cfp_publish
+    from datetime import date
+    rows = cfp_publish.parse_official(read('cfp_official_nov24'), date(2026, 11, 24), set())
+except Exception as e:
+    rows = f'failed: {e}'
+print('CFP-OFFICIAL', json.dumps(rows)[:3000])
+home = read('cfp_official_home')
+print('CFP-HOME-LINKS', json.dumps(sorted(set(l for l in re.findall(r'href="([^"]+)"', home) if any(k in l.lower() for k in ('rank', 'select', 'bracket', 'schedule', 'news/2026'))))[:80]))
+print('CPA-LINKS', json.dumps(sorted(set(re.findall(r'href="(/football/[^"]+)"', read('cpa_home'))))))
