@@ -42,6 +42,47 @@ SEED_PATTERNS = (
 )
 
 
+# Official 2026-27 field rules (collegefootballplayoff.com, "About the 12-Team CFP Format", read Nov 30, 2026): the ACC,
+# Big Ten, Big 12 and SEC champions; the highest-ranked champion of the American, Conference USA, MAC, Mountain West,
+# Pac-12 and Sun Belt; Notre Dame if ranked in the Top 12; seven at-large "best remaining teams"; all twelve seeded
+# strictly by the committee's final rankings, the top four receiving byes.
+POWER_CONFERENCES = ("ACC", "Big Ten", "Big 12", "SEC")
+GROUP_CONFERENCES = ("American", "Conference USA", "MAC", "Mountain West", "Pac-12", "Sun Belt")
+CHAMPIONSHIP_WEEKEND = (date(2026, 12, 4), date(2026, 12, 6))
+
+
+def conference_champions(games, conference_of):
+    """{conference: champion} from completed championship-weekend games between two members of the same conference
+    (published results only; a conference without a published title game is simply absent)."""
+    champions = {}
+    for g in games:
+        kick = g.get("start_date")
+        if not kick or g.get("home_score") is None or g.get("away_score") is None or g["home_score"] == g["away_score"]:
+            continue
+        day = datetime.fromisoformat(str(kick).replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York")).date()
+        conference = conference_of.get(g["home"])
+        if not (CHAMPIONSHIP_WEEKEND[0] <= day <= CHAMPIONSHIP_WEEKEND[1]) or conference in (None, "Independent") \
+                or conference_of.get(g["away"]) != conference:
+            continue
+        champions[conference] = g["home"] if g["home_score"] > g["away_score"] else g["away"]
+    return champions
+
+
+def rules_field(final_rows, champions):
+    """(field in seed order, automatic qualifiers) under the official rules, or None while a champion is unknown."""
+    if any(c not in champions for c in POWER_CONFERENCES) or not any(c in champions for c in GROUP_CONFERENCES):
+        return None
+    rank = {r["team"]: r["rank"] for r in final_rows}
+    by_rank = lambda team: (rank.get(team, 99), team)
+    automatic = [champions[c] for c in POWER_CONFERENCES]
+    automatic.append(min((champions[c] for c in GROUP_CONFERENCES if c in champions), key=by_rank))
+    if rank.get("Notre Dame", 99) <= 12:
+        automatic.append("Notre Dame")
+    at_large = [r["team"] for r in sorted(final_rows, key=lambda r: r["rank"]) if r["team"] not in automatic]
+    field = sorted(dict.fromkeys(automatic + at_large[:12 - len(set(automatic))]), key=by_rank)
+    return field, set(automatic)
+
+
 class NotSelected(ValueError):
     """No complete, consistent official field is available yet."""
 
@@ -74,8 +115,9 @@ def parse_seeds(page, resolve):
     return seeds
 
 
-def validate(seeds, final_rows, results, resolve, publisher):
-    """Seeds -> [{seed, team, cfp_rank, bye}] when complete and consistent with the final rankings; else NotSelected."""
+def validate(seeds, final_rows, results, resolve, publisher, champions=None):
+    """Seeds -> [{seed, team, cfp_rank, bye[, bid]}] when complete, consistent with the final rankings and, once every
+    required champion is known from published results, exactly the field the official rules produce; else NotSelected."""
     from . import poll_sources
     if sorted(seeds) != list(range(1, 13)):
         raise NotSelected(f"{publisher} lists {len(seeds)} of 12 seeds")
@@ -91,17 +133,24 @@ def validate(seeds, final_rows, results, resolve, publisher):
     if results is not None:
         records = {seeds[s][0]: seeds[s][1] for s in seeds}
         poll_sources.check_records({"records": records}, resolve, results, publisher)
-    return [{"seed": s, "team": seeds[s][0], "cfp_rank": rank.get(seeds[s][0]), "bye": s <= 4} for s in range(1, 13)]
+    rules = rules_field(final_rows, champions or {})
+    if rules and teams != rules[0]:
+        raise NotSelected(f"{publisher} field differs from the official selection rules: {teams} vs {rules[0]}")
+    out = [{"seed": s, "team": seeds[s][0], "cfp_rank": rank.get(seeds[s][0]), "bye": s <= 4} for s in range(1, 13)]
+    if rules:
+        for entry in out:
+            entry["bid"] = "automatic" if entry["team"] in rules[1] else "at_large"
+    return out
 
 
-def acquire(final_rows, resolve, fetch, results=None):
+def acquire(final_rows, resolve, fetch, results=None, champions=None):
     """{'seeds', 'first_round', 'verification', 'sources', 'unavailable'}; raises NotSelected or poll_sources.Disputed."""
     from . import poll_sources
     found, unavailable = [], []
     for publisher, role, url in SOURCES:
         try:
             page = fetch(url)
-            seeds = validate(parse_seeds(page, resolve), final_rows, results, resolve, publisher)
+            seeds = validate(parse_seeds(page, resolve), final_rows, results, resolve, publisher, champions)
             found.append((publisher, role, url, seeds, hashlib.sha256(page.encode()).hexdigest()))
         except Exception as error:
             unavailable.append({"publisher": publisher, "role": role, "problem": str(error)[:200]})
@@ -155,7 +204,7 @@ def archive_projection(report_path, now, path=PROJECTION_ARCHIVE):
     return True
 
 
-def run(now, snapshot, resolve, fetch, results=None, path=SELECTIONS):
+def run(now, snapshot, resolve, fetch, results=None, path=SELECTIONS, champions=None):
     """(selections or None, message). Requires the official final rankings of selection day to be published."""
     from . import poll_sources
     if not due(now):
@@ -166,7 +215,7 @@ def run(now, snapshot, resolve, fetch, results=None, path=SELECTIONS):
     if snapshot.get("cfp_published_at") != SELECTION_DAY.isoformat():
         return None, "waiting for the official final CFP rankings of selection day"
     try:
-        found = acquire(snapshot.get("cfp_top25") or [], resolve, fetch, results)
+        found = acquire(snapshot.get("cfp_top25") or [], resolve, fetch, results, champions)
     except poll_sources.Disputed as reason:
         return None, f"NOT PUBLISHED: {reason}"
     except NotSelected as reason:
@@ -177,6 +226,8 @@ def run(now, snapshot, resolve, fetch, results=None, path=SELECTIONS):
     selections = {"season": SEASON, "status": "official", "announced": SELECTION_DAY.isoformat(),
                   "verification": found["verification"], "retrieved_at": now.isoformat(timespec="seconds"),
                   "format": "12-team: seeds 1-4 receive first-round byes; No. 5-8 host No. 12-9 on campus",
+                  "rules": "validated against the official field rules" if champions and rules_field(snapshot.get("cfp_top25") or [], champions)
+                           else "structural checks only (a conference champion is not yet in the published results)",
                   "seeds": found["seeds"], "first_round": found["first_round"], "sources": found["sources"],
                   "unavailable": found["unavailable"]}
     return selections, f"official selections published ({found['verification']})"
@@ -198,7 +249,14 @@ def main():
     events = json.loads(results_path.read_text()).get("events", []) if results_path.exists() else []
     results = poll_sources.records_as_of(games, SELECTION_DAY, events) if games else None
     resolve = poll_sources.resolver(canonical, known, known)
-    selections, message = run(now, snapshot, resolve, poll_sources.Fetcher().get, results)
+    standings = json.loads(report_path.read_text()).get("conference_standings", {}) if report_path.exists() else {}
+    conference_of = {row["team"]: conference for conference, rows in standings.items() for row in rows}
+    published = {g["game_id"]: g for g in games if g.get("completed")}
+    published.update({e["game_id"]: e for e in events if e.get("game_id") not in published and e.get("home_score") is not None})
+    starts = {g["game_id"]: g.get("start_date") for g in games}
+    champions = conference_champions([dict(g, start_date=g.get("start_date") or starts.get(g["game_id"])) for g in published.values()],
+                                     conference_of)
+    selections, message = run(now, snapshot, resolve, poll_sources.Fetcher().get, results, champions=champions)
     print(message)
     if message.startswith("NOT PUBLISHED"):
         print(f"::warning::CFP selections {message}")

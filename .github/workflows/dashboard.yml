@@ -373,7 +373,30 @@ jobs:
           PY
       - name: Rebuild and verify V3.1 report from the checked-in live snapshot
         run: |
-          if [ -f data/cfbd-2026-games.json ]; then
+          # Independently validated rankings, results and postseason selections must stay publishable when CFBD is
+          # unavailable. When the CFBD game snapshot is older than the report's 72-hour rule, the committed report is
+          # published unchanged (never rebuilt from stale data, never presented as current): it is explicitly marked
+          # cfbd_snapshot_stale, the site labels scores and records "update delayed", and official CFP selections are
+          # still applied. Comprehensive statistics and historical records keep their strict rebuild checks.
+          if [ -f data/cfbd-2026-games.json ] && ! python - <<'PY'
+          import json, sys
+          from datetime import datetime, timezone
+          retrieved = json.load(open('data/cfbd-2026-games.json')).get('retrieved_at') or ''
+          age = datetime.now(timezone.utc) - datetime.fromisoformat(retrieved.replace('Z', '+00:00'))
+          sys.exit(0 if age.total_seconds() <= 72 * 3600 else 1)
+          PY
+          then
+            echo "::warning::CFBD game snapshot older than 72 hours; publishing the committed season report marked stale"
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          from cfb_analytics import cfp_selections
+          path = Path('data/season-2026-report.json')
+          report = cfp_selections.apply(json.loads(path.read_text()))
+          report.setdefault('data_freshness', {})['cfbd_snapshot_stale'] = True
+          path.write_text(json.dumps(report, indent=2) + "\n")
+          PY
+          elif [ -f data/cfbd-2026-games.json ]; then
             python -m cfb_analytics.report --season 2026
             python - <<'PY'
           import json
@@ -445,7 +468,9 @@ jobs:
             updated = datetime.fromisoformat(retrieved_at.replace("Z", "+00:00"))
             assert updated.tzinfo is not None, "Live report timestamp must include timezone"
             age = datetime.now(timezone.utc) - updated.astimezone(timezone.utc)
-            assert -timedelta(hours=1) <= age <= timedelta(hours=72), (
+            # Older than 72 hours only when explicitly marked stale above (CFBD unavailable); never future-dated.
+            stale_ok = report.get("data_freshness", {}).get("cfbd_snapshot_stale") is True
+            assert -timedelta(hours=1) <= age and (age <= timedelta(hours=72) or stale_ok), (
               f"Live report is stale or future-dated: {retrieved_at}"
             )
           assert report["cfp"]["simulations"] == 10000
@@ -634,7 +659,8 @@ jobs:
             updated = datetime.fromisoformat(report["retrieved_at"].replace("Z", "+00:00"))
             assert updated.tzinfo is not None, "Published live report timestamp lacks timezone"
             age = datetime.now(timezone.utc) - updated.astimezone(timezone.utc)
-            assert -timedelta(hours=1) <= age <= timedelta(hours=72), (
+            stale_ok = report.get("data_freshness", {}).get("cfbd_snapshot_stale") is True
+            assert -timedelta(hours=1) <= age and (age <= timedelta(hours=72) or stale_ok), (
               "Deployed live report is stale or future-dated"
             )
           source = report.get("source") or ""

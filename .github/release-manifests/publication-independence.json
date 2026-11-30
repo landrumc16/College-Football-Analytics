@@ -1,0 +1,13 @@
+{
+  "release": "Publication independence: CFBD staleness marked not blocking, official CFP field rules",
+  "head_ref": "feature/publication-independence",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/cfp_selections.py": {
+      "sha256": "5fcccb417bb7a5e584e4fb05128c094e692662f068ebad0978ae06ed083e5fcc",
+      "reason": "Official 2026-27 field rules: power champions, highest-ranked group champion, Notre Dame if Top 12, seven at-large, strict ranking seeds"
+    }
+  }
+}
