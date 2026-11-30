@@ -7,19 +7,15 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Use current main code
+      - name: Release-candidate code and current main data (read-only)
         run: |
-          git fetch -q origin main
-          git checkout origin/main -- src scripts data/season-2026-report.json data/cfbd-2026-games.json
+          git fetch -q origin feature/universal-ranking-acquisition main
+          git checkout origin/feature/universal-ranking-acquisition -- src scripts
+          git checkout origin/main -- data web/public/fast-results.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: python probe/fetch_polls.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ranking-source-pages
-          path: probe-out/
-          retention-days: 3
