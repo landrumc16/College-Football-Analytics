@@ -135,3 +135,10 @@ def test_poll_due_only_after_the_sunday_release():
     assert poll_refresh.expected_poll_week(datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc), games) is None   # before 11:00 CT
     assert poll_refresh.expected_poll_week(datetime(2026, 11, 29, 18, 0, tzinfo=timezone.utc), games) == 14
     assert poll_refresh.expected_poll_week(datetime(2026, 12, 1, 0, 30, tzinfo=timezone.utc), games) == 14     # quota reset
+
+
+def test_published_poll_snapshot_uses_the_sites_team_names():
+    """Nov 29: 'Miami' (CFBD) in the poll snapshot did not match the site's 'Miami (FL)' on program pages."""
+    snap = json.loads((ROOT / 'data/poll-2026-snapshot.json').read_text())
+    for key in ('ap_top25', 'coaches_top25', 'cfp_top25'):
+        assert {r['team'] for r in snap.get(key, [])} <= KNOWN, key
