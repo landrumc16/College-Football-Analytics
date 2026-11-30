@@ -192,3 +192,13 @@ def test_overdue_ap_poll_falls_back_to_paced_recovery_when_the_authoritative_pag
     assert w.recover_polls() == 'dispatched'                                    # paced fallback, not silence
     now[0] += POLL_RECOVERY_INTERVAL / 3
     assert w.recover_polls() == 'watching' and len(w.p.sent) == 1               # still paced at 30 minutes
+
+
+def test_watcher_reads_the_authoritative_page_only_through_its_providers():
+    """Nov 30: simulated providers reached NCAA.com through a fetcher the watcher built itself (357 live test requests)."""
+    from cfb_analytics.event_watcher import Providers
+    now = [datetime(2026, 11, 29, 19, 30, tzinfo=timezone.utc)]
+    w = _poll_watcher(now, {'poll_weeks': {'ap_top25': 12, 'coaches_top25': 12}})
+    w._poll_fetcher = None                                   # providers without a page reader: paced fallback, no fetch
+    assert w.recover_polls() == 'dispatched' and w._poll_fetcher is None
+    assert callable(getattr(Providers, 'ap_page'))           # the real providers read NCAA.com
