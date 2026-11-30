@@ -6,17 +6,14 @@ from urllib.request import Request, urlopen
 
 UA = 'cfb-analytics-polls/1.0 (+https://github.com/landrumc16/College-Football-Analytics)'
 CANDIDATES = {
-    'usat_story_polls': 'https://www.usatoday.com/sports/ncaaf/polls/',
-    'usat_coaches': 'https://www.usatoday.com/sports/ncaaf/polls/coaches-poll/',
-    'usat_sportsdata_root': 'https://sportsdata.usatoday.com/ncaa/football/polls',
-    'usat_sportsdata_alt': 'https://sportsdata.usatoday.com/football/ncaaf/polls/coaches-poll',
-    'yahoo_polls': 'https://sports.yahoo.com/college-football/polls/',
-    'fox_coaches': 'https://www.foxsports.com/college-football/rankings?poll=coaches',
-    'nbc_rankings': 'https://www.nbcsports.com/college-football/rankings',
-    'si_rankings': 'https://www.si.com/college/college-football/rankings',
-    'cbs_cfp_alt': 'https://www.cbssports.com/college-football/rankings/college-football-playoff/',
     'cfp_rankings_new': 'https://collegefootballplayoff.com/rankings',
     'cfp_wkxwk': 'https://collegefootballplayoff.com/sports/2026/8/9/wk-x-wk-rankings.aspx',
+    'cfp_history': 'https://collegefootballplayoff.com/sports/2026/8/9/rankings-history.aspx',
+    'ncaa_cfp_page': 'https://www.ncaa.com/rankings/football/fbs/college-football-playoff',
+    'cfp_news_2025_selection': 'https://collegefootballplayoff.com/news/2025/12/7/rankings',
+    'cfp_schedule': 'https://collegefootballplayoff.com/schedule',
+    'cfp_bracket': 'https://collegefootballplayoff.com/bracket',
+    'cbs_coaches_again': 'https://www.cbssports.com/college-football/rankings/coaches/',
 }
 os.makedirs('probe-out', exist_ok=True)
 robots, last = {}, {}
@@ -64,18 +61,19 @@ for name, url in CANDIDATES.items():
         row['links'] = sorted(set(re.findall(r'href="(/football/[^"]+)"', body)))[:80]
     print('PROBE', json.dumps(row))
 
-# ---- second pass: compact extracts ----
+# ---- second pass: text around rankings and every bracket/schedule/selection link ----
+import base64, gzip
 for name in CANDIDATES:
     try:
         page = open(f'probe-out/{name}.html').read()
     except OSError:
         continue
-    rows = []
-    for tr in re.findall(r'(?is)<tr[^>]*>(.*?)</tr>', page):
-        cells = [text_of(c) for c in re.findall(r'(?is)<t[dh][^>]*>(.*?)</t[dh]>', tr)]
-        if cells:
-            rows.append(cells)
     t = text_of(page)
-    i = t.find('Coaches')
-    print('EXTRACT', name, json.dumps({'tables_rows': rows[:28], 'coaches_ctx': t[max(0, i-100): i+600] if i >= 0 else None,
-                                       'through': (re.search(r'(?i)(Through Games|Updated|Released|Week \d+)[^|]{0,60}', t) or [None])[0]}))
+    i = t.find('Georgia')
+    links = sorted(set(l for l in re.findall(r'href="([^"]+)"', page)
+                       if any(k in l.lower() for k in ('bracket', 'schedule', 'select', 'rank', 'news/2025/12', 'news/2026/12', 'first-round', 'bowl'))))
+    print('TEXT', name, json.dumps({'georgia_ctx': t[max(0, i - 600): i + 2500] if i >= 0 else t[:1500], 'links': links[:60]}))
+    if name in ('cbs_coaches_again',):
+        m = re.search(r'(?is)Updated[^<]{0,40}', page)
+        frag = (page[m.start() - 200: m.end() + 200] if m else '') + '\n' + (re.search(r'(?is)<table.*?</table>', page) or [''])[0]
+        print('FIXTURE', name, len(frag), base64.b64encode(gzip.compress(frag.encode())).decode())
