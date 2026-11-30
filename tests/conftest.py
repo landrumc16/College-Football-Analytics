@@ -8,12 +8,16 @@ import urllib.robotparser
 
 import pytest
 
-from cfb_analytics import poll_sources
+try:
+    from cfb_analytics import poll_sources
+except ImportError:          # standalone research jobs run a few tests without the package installed
+    poll_sources = None
 
 
 @pytest.fixture(autouse=True)
 def _no_live_poll_requests(monkeypatch):
     def blocked(*args, **kwargs):
         raise OSError('tests must not make live poll-publisher requests')
-    monkeypatch.setattr(poll_sources, 'urlopen', blocked)
+    if poll_sources is not None:
+        monkeypatch.setattr(poll_sources, 'urlopen', blocked)
     monkeypatch.setattr(urllib.robotparser.RobotFileParser, 'read', blocked)
