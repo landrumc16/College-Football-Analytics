@@ -283,3 +283,23 @@ def test_conference_champions_come_from_published_championship_weekend_results()
              {'home': 'Georgia', 'away': 'Texas', 'home_score': 10, 'away_score': 3, 'start_date': '2026-10-17T19:00:00Z'},    # regular season
              {'home': 'Notre Dame', 'away': 'Navy', 'home_score': 40, 'away_score': 7, 'start_date': '2026-12-05T17:00:00Z'}]   # not a title game
     assert cs.conference_champions(games, conf) == {'SEC': 'Texas', 'Big 12': 'Utah'}
+
+
+@pytest.mark.parametrize('notre_dame_rank, group_champion', [(3, 'Boise State'), (12, 'Boise State'), (13, 'Boise State'), (3, 'Iowa')])
+def test_official_rules_never_double_count_or_exceed_twelve(notre_dame_rank, group_champion):
+    """Notre Dame's Top-12 provision, automatic qualifiers and at-large places always total twelve distinct teams,
+    seeded strictly by final ranking (unranked automatic qualifiers last)."""
+    order = [t['team'] for t in FINAL if t['team'] != 'Notre Dame']
+    order.insert(notre_dame_rank - 1, 'Notre Dame')
+    final = [{'rank': i + 1, 'team': t} for i, t in enumerate(order)]
+    rank = {r['team']: r['rank'] for r in final}
+    champions = dict(CHAMPIONS, **{'Mountain West': group_champion})
+    field, automatic = cs.rules_field(final, champions)
+    assert len(field) == 12 == len(set(field))
+    assert ('Notre Dame' in automatic) == (notre_dame_rank <= 12)
+    assert automatic <= set(field) and len(automatic) == 5 + (notre_dame_rank <= 12)
+    at_large = [t for t in field if t not in automatic]
+    assert len(at_large) == 12 - len(automatic)
+    best_remaining = [r['team'] for r in final if r['team'] not in automatic][:len(at_large)]
+    assert sorted(at_large) == sorted(best_remaining)
+    assert [rank.get(t, 99) for t in field] == sorted(rank.get(t, 99) for t in field)
