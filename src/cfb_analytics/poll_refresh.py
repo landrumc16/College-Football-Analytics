@@ -101,6 +101,8 @@ def poll_check_needed(now, snapshot, games):
     exhausted, a source down, a temporary failure) stays due until it is acquired. CFP runs only need cfp_publish."""
     expected = expected_poll_week(now, games)
     published = (snapshot or {}).get("poll_weeks", {})
+    if (snapshot or {}).get("ap_verification") in AP_PENDING:
+        return True               # a published AP release still awaits independent confirmation or CFBD reconciliation
     return expected is not None and any((published.get(k) or 0) < expected for k in ("ap_top25", "coaches_top25"))
 
 
@@ -152,45 +154,73 @@ def site_names(rows):
     return [dict(r, team=name(r["team"])) for r in rows]
 
 
-def publish_free_ap(snapshot_path, games_path, acquire=None, evidence_dir=Path("docs/evidence/polls")):
-    """Publish a newer AP Top 25 verified by two free, permitted publishers (no CFBD call). Returns True if written.
+AP_SOURCE = {
+    "two_publisher_verified": "NCAA.com and College Poll Archive (two publishers agree on all 25 positions)",
+    "authoritative_secondary_pending": "NCAA.com (authoritative; College Poll Archive confirmation pending)",
+    "disputed": "NCAA.com (College Poll Archive lists this release differently; CFBD reconciliation pending)",
+    "cfbd_reconciled": "CFBD rankings endpoint (reconciled the free publishers)",
+}
+AP_PENDING = ("authoritative_secondary_pending", "disputed")
 
-    The Coaches Poll keeps its verified week until CFBD supplies a newer one; each poll carries its own week and
-    publication date (poll_weeks, ap_published_at), which the site's freshness panel already shows separately.
+
+def describe(output):
+    ap_week, coaches_week = (output.get("poll_weeks") or {}).get("ap_top25"), (output.get("poll_weeks") or {}).get("coaches_top25")
+    status = output.get("ap_verification", "two_publisher_verified")
+    output["ap_source"] = AP_SOURCE[status]
+    output["source"] = (f"AP Top 25 week {ap_week}: {AP_SOURCE[status]}"
+                        + (f"; Coaches Poll week {coaches_week}: CFBD rankings endpoint" if coaches_week else ""))
+    return output
+
+
+def publish_free_ap(snapshot_path, games_path, acquire=None, evidence_dir=Path("docs/evidence/polls"), now=None):
+    """Authoritative-first AP Top 25 (no CFBD call). Returns True when the snapshot changed.
+
+    A newer complete, consistent NCAA.com release is published at once ("secondary confirmation pending"); the same
+    week is upgraded to two-publisher verified, corrected to the agreed rows, or marked disputed as soon as College
+    Poll Archive posts that release. The Coaches Poll keeps its own verified week (poll_weeks, ap_published_at).
     """
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     from scripts.reconcile_v5_historical_sources import canonical
     from . import poll_sources
+    now = now or datetime.now(timezone.utc)
     existing = json.loads(snapshot_path.read_text()) if snapshot_path.exists() else {}
     games = json.loads(games_path.read_text()).get("games", []) if games_path.exists() else []
     known = {g[side] for g in games for side in ("home", "away")}
     report = Path("data/season-2026-report.json")
-    if report.exists():   # the report's own team names are the site's convention
-        known |= {t["team"] for t in json.loads(report.read_text()).get("rankings", [])}
+    # The report's own team names are the site's convention and win over CFBD spellings of the same school.
+    preferred = {t["team"] for t in json.loads(report.read_text()).get("rankings", [])} if report.exists() else set()
+    current = (existing.get("poll_weeks") or {}).get("ap_top25")
+    status = existing.get("ap_verification", "two_publisher_verified" if existing.get("ap_source") else None)
     try:
-        found = (acquire or poll_sources.acquire_ap)(games, poll_sources.resolver(canonical, known))
+        found = (acquire or poll_sources.acquire_ap)(games, poll_sources.resolver(canonical, known, preferred))
+    except poll_sources.Disputed as error:
+        print(f"::warning::AP publishers disagree on the same release: {str(error)[:200]}")
+        if isinstance(current, int) and status == "authoritative_secondary_pending":
+            snapshot_path.write_text(json.dumps(describe(dict(existing, ap_verification="disputed")), indent=2) + "\n")
+            return True
+        return False
     except Exception as error:
         print(f"Free AP sources not verified: {str(error)[:200]}")
         return False
-    current = (existing.get("poll_weeks") or {}).get("ap_top25")
-    if isinstance(current, int) and found["week"] <= current:
-        print(f"Free AP sources show week {found['week']}; published AP week is {current}")
+    newer = not isinstance(current, int) or found["week"] > current
+    upgrade = found["week"] == current and status in AP_PENDING and found["verification"] == "two_publisher_verified"
+    if not (newer or upgrade):
+        print(f"Free AP sources show week {found['week']} ({found['verification']}); published AP week is {current} ({status})")
         return False
-    output = dict(existing, season=2026)
-    output["ap_top25"] = found["rows"]
-    output["poll_weeks"] = dict(existing.get("poll_weeks") or {}, ap_top25=found["week"])
-    output["ap_published_at"] = found["released"]
-    output["ap_source"] = "NCAA.com and College Poll Archive (two publishers agree on all 25 positions)"
-    output["week"] = found["week"]
-    output = clear_pending(output)
-    coaches_week = output["poll_weeks"].get("coaches_top25")
-    output["source"] = (f"AP Top 25 week {found['week']}: NCAA.com and College Poll Archive, two-publisher verified"
-                        + (f"; Coaches Poll week {coaches_week}: CFBD rankings endpoint" if coaches_week else ""))
+    if upgrade and found["rows"] != existing.get("ap_top25"):
+        print(f"::warning::AP week {current} corrected to the rows both publishers agree on")
+    output = dict(existing, season=2026, ap_top25=found["rows"], ap_verification=found["verification"],
+                  poll_weeks=dict(existing.get("poll_weeks") or {}, ap_top25=found["week"]), week=found["week"])
+    output["ap_published_at"] = found["released"] or (existing.get("ap_published_at") if upgrade else None) or now.date().isoformat()
+    if newer:
+        output["ap_retrieved_at"] = now.isoformat(timespec="seconds")
+    output = describe(clear_pending(output))
     evidence_dir.mkdir(parents=True, exist_ok=True)
-    (evidence_dir / f"ap-2026-week{found['week']:02d}.json").write_text(json.dumps(found["evidence"], indent=2) + "\n")
+    name = f"ap-2026-week{found['week']:02d}" + ("" if found["verification"] == "two_publisher_verified" else "-authoritative")
+    (evidence_dir / f"{name}.json").write_text(json.dumps(found["evidence"], indent=2) + "\n")
     snapshot_path.write_text(json.dumps(output, indent=2) + "\n")
-    print(f"AP Top 25 week {found['week']} published from free sources (released {found['released']})")
+    print(f"AP Top 25 week {found['week']} {'published' if newer else 'confirmed'} ({found['verification']})")
     return True
 
 
@@ -205,7 +235,8 @@ def main():
         return
     ap_week = (current.get("poll_weeks") or {}).get("ap_top25")
     # Three small permitted requests, made only while the published AP poll is behind the newest released week.
-    published_free = expected is not None and (not isinstance(ap_week, int) or ap_week < expected) and publish_free_ap(snapshot_path, games_path)
+    ap_open = current.get("ap_verification") in AP_PENDING
+    published_free = (ap_open or (expected is not None and (not isinstance(ap_week, int) or ap_week < expected))) and publish_free_ap(snapshot_path, games_path)
     api_key = os.environ["CFBD_API_KEY"]
     req = Request("https://api.collegefootballdata.com/rankings?year=2026&seasonType=regular",
                   headers={"Authorization": f"Bearer {api_key}", "Accept": "application/json"})
@@ -266,13 +297,19 @@ def main():
     # CFBD's undated new CFP rows cannot replace an independently dated
     # publication. Keep its original date/week/source visibly intact.
     output.update(retained_verified_cfp(existing))
-    # The same AP week already verified by two free publishers keeps its dated, sourced rows.
-    if existing.get("ap_source") and (existing.get("poll_weeks") or {}).get("ap_top25") == ap_week:
-        output.update({k: existing[k] for k in ("ap_top25", "ap_published_at", "ap_source") if k in existing})
-        output["source"] = (f"AP Top 25 week {ap_week}: NCAA.com and College Poll Archive, two-publisher verified; "
-                            f"Coaches Poll week {coaches_week}: CFBD rankings endpoint")
-    output = clear_pending(dict(output, pending_polls=existing.get("pending_polls") or {}))
     output.update({k: site_names(output[k]) for k in ("ap_top25", "coaches_top25") if k in output})
+    # The same AP week published from the free publishers: CFBD is the authoritative reconciliation source.
+    if existing.get("ap_source") and (existing.get("poll_weeks") or {}).get("ap_top25") == ap_week:
+        status = existing.get("ap_verification", "two_publisher_verified")
+        agrees = sorted((r["rank"], r["team"]) for r in output["ap_top25"]) == sorted((r["rank"], r["team"]) for r in existing["ap_top25"])
+        if status == "two_publisher_verified" or agrees:
+            output.update({k: existing[k] for k in ("ap_top25", "ap_published_at", "ap_retrieved_at") if k in existing})
+            output["ap_verification"] = status if status == "two_publisher_verified" else "cfbd_reconciled"
+        else:
+            print(f"::warning::AP week {ap_week} corrected to CFBD (free publication was {status})")
+            output["ap_verification"] = "cfbd_reconciled"
+        output = describe(output)
+    output = clear_pending(dict(output, pending_polls=existing.get("pending_polls") or {}))
     if output != existing:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(output, indent=2) + "\n")
