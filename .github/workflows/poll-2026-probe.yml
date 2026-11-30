@@ -1,4 +1,4 @@
-name: 2026 poll source probe (one-off, Hype Index current season)
+name: 2026 poll source probe (one-off, read-only)
 on:
   push:
     branches: [probe/poll-2026-sources]
@@ -7,16 +7,15 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Use the adapter code and current main data
-        run: |
-          git fetch -q origin main
-          git fetch -q origin feature/free-poll-sources
-          git checkout origin/feature/free-poll-sources -- src operations scripts
-          git checkout origin/main -- data/cfbd-2026-games.json data/season-2026-report.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: python probe/fetch_polls.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ranking-source-pages
+          path: probe-out/
+          retention-days: 3
