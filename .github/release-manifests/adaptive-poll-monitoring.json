@@ -1,0 +1,13 @@
+{
+  "release": "Adaptive AP/Coaches poll monitoring in the watcher",
+  "head_ref": "feature/adaptive-poll-monitoring",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/event_watcher.py": {
+      "sha256": "b0f194803bfa05da7a723e1cdfe01f909b9444a1e5ff04e4af1640b9b25096cb",
+      "reason": "Release window: authoritative AP page every 2 minutes and immediate dispatch; background confirmation and Coaches recovery every 30 minutes; completed releases stop monitoring"
+    }
+  }
+}
