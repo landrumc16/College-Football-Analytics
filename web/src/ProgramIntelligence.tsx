@@ -125,6 +125,7 @@ export default function ProgramIntelligence({ onTeam, onCompare, view = 'ranking
         <p><strong>Strength:</strong> current published model ranking and rating, not a historical program ranking or a guarantee of future wins.</p>
         <p><strong>Recent form:</strong> wins and losses across the last five completed games with scores. Season trend compares wins in the most recent four scored games against the preceding four; a two-win difference indicates improving or declining form. It requires eight games and is not a change in team strength or a multi-season trajectory.</p>
         <p><strong>Expectations:</strong> verified current AP/Coaches Poll rank can be compared with the model. Disagreement is not proof that either ranking is wrong.</p>
+        <p><small>Recent form is computed from completed games; forecast differences use the existing tracked prediction archive, not retrospective guesses. CFP percentages are published model projections, not guarantees. No synthetic stock scores, contender labels, or historical trends are inferred.</small></p>
       </details>
       <div className="program-filters">
         <label>Find a Program <input aria-label="Find a program" list="program-intelligence-teams" placeholder="Search programs…" value={query} onChange={e => setQuery(e.target.value)} /><datalist id="program-intelligence-teams">{currentRankings.map(team => <option key={team.team} value={team.team} />)}</datalist></label>
@@ -154,7 +155,6 @@ export default function ProgramIntelligence({ onTeam, onCompare, view = 'ranking
       {!current.length && <p role="status">No published current-season rankings match this search.</p>}
       <p><small>Top 25 wins count victories against opponents in the current model Top 25, not their ranking at kickoff. AP and Coaches Poll columns are current polls, not preseason expectations.</small></p>
       <p role="status"><small>{data || verifiedCards ? 'Reviewed historical program research is available for eligible schools.' : 'Multi-season direction is shown only when independently reviewed historical research is published.'}</small></p>
-      <p><small>Recent form is computed from completed games; forecast differences use the existing tracked prediction archive, not retrospective guesses. CFP percentages are published model projections, not guarantees. No synthetic stock scores, contender labels, or historical trends are inferred.</small></p>
     </section>
   }
   return <section className="notice">

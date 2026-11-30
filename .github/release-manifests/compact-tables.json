@@ -1,0 +1,17 @@
+{
+  "release": "Application-wide compact table standard (12-row frames, sticky headings, pinned team column)",
+  "head_ref": "feature/compact-tables",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "web/public/hype-ranking-depth.json": {
+      "sha256": "2e84ebc798edac0339ab14f32637c6b08646f46798bdfc8f19012d13eed071c7",
+      "reason": "Hype guide copy only: essential reading visible, column definitions moved into its expandable section (no data change)"
+    },
+    "src/cfb_analytics/rapid_results.py": {
+      "sha256": "ae79883822716f621cf09d93876932dfc986f790ae0418a4aec83856eb23c8e6",
+      "reason": "Defect fix: a result confirmed by the retained CFBD schedule records its verification time; without it the site rejected the whole Game Results feed"
+    }
+  }
+}
