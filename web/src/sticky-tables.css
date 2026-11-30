@@ -1,13 +1,32 @@
-/* Shared sticky table headers for every .table-wrap data table (rankings, Hype Index, Report Cards, statistics,
-   historical, prediction and market tables). A long table scrolls inside a viewport-height frame so its column
-   headings stay visible, and the first (team) column stays pinned when the table scrolls horizontally.
+/* Application-wide compact table standard (owner-approved, Nov 30, 2026) for every .table-wrap data table: rankings,
+   polls, Hype Index, Report Cards, program directory, playoff, statistics, historical, prediction and market tables.
+   - Compact rows; a long table shows at most 12 rows and scrolls inside its frame (never taller than the viewport);
+     a shorter table keeps its natural height.
+   - Column headings stay visible from the first team to the last; the first (team) column stays pinned when the
+     table scrolls sideways; the top-left heading cell stays pinned both ways.
+   - A subtle gold shadow at the bottom edge shows that more rows are available; it disappears at the last row.
    Only wrappers that directly contain a table get the frame; card lists that reuse .table-wrap are unchanged. */
 .table-wrap:has(> table){
-  max-height:calc(100vh - 48px);
-  max-height:calc(100dvh - 48px);
+  --table-row:41px;               /* 20px line + 2 x 10px padding + 1px rule */
+  --table-head:46px;
   overflow:auto;
   overscroll-behavior:contain;
+  background:
+    linear-gradient(#101e31 30%, rgba(16,30,49,0)) top / 100% 24px no-repeat local,
+    linear-gradient(rgba(16,30,49,0), #101e31 70%) bottom / 100% 24px no-repeat local,
+    radial-gradient(farthest-side at 50% 100%, rgba(198,166,106,.42), rgba(198,166,106,0)) bottom / 100% 12px no-repeat scroll,
+    #101e31;
 }
+/* Row height of the table's own content: action buttons (58px) or buttons with an Explain section (69px). */
+.table-wrap:has(> table > tbody button){--table-row:58px}
+.table-wrap:has(> table > tbody details){--table-row:69px}
+.table-wrap:has(> table > caption){--table-head:100px}
+/* Only a table with more than 12 rows is framed; shorter tables keep their natural height. */
+.table-wrap:has(> table > tbody > tr:nth-child(13)){
+  max-height:min(calc(var(--table-head) + 12 * var(--table-row) + 2px), calc(100vh - 48px));
+  max-height:min(calc(var(--table-head) + 12 * var(--table-row) + 2px), calc(100dvh - 48px));
+}
+.table-wrap > table > tbody td,.table-wrap > table > tbody th,.table-wrap > table > thead th{padding:10px 14px;line-height:20px}
 .table-wrap > table > thead th{
   position:sticky;
   top:0;
@@ -19,13 +38,14 @@
 .table-wrap > table > caption{position:sticky;left:0}
 @media(max-width:767px){
   /* Mobile portrait/landscape and the installed app: stop above the fixed bottom navigation. */
-  .table-wrap:has(> table){
-    max-height:calc(100vh - 104px - env(safe-area-inset-bottom));
-    max-height:calc(100dvh - 104px - env(safe-area-inset-bottom));
+  .table-wrap:has(> table > tbody > tr:nth-child(13)){
+    max-height:min(calc(var(--table-head) + 12 * var(--table-row) + 2px), calc(100vh - 104px - env(safe-area-inset-bottom)));
+    max-height:min(calc(var(--table-head) + 12 * var(--table-row) + 2px), calc(100dvh - 104px - env(safe-area-inset-bottom)));
   }
+  .table-wrap > table > tbody td,.table-wrap > table > tbody th,.table-wrap > table > thead th{padding:10px 12px}
 }
 @media(max-height:500px) and (orientation:landscape){
-  .table-wrap:has(> table){max-height:calc(100dvh - 72px - env(safe-area-inset-bottom));min-height:220px}
+  .table-wrap:has(> table > tbody > tr:nth-child(13)){max-height:min(calc(var(--table-head) + 12 * var(--table-row) + 2px), calc(100dvh - 72px - env(safe-area-inset-bottom)))}
 }
 .table-guide{margin:4px 0 12px;color:#a7b5c9;line-height:1.5}
 .table-guide>p{margin:0 0 8px}

@@ -1,0 +1,13 @@
+{
+  "release": "Application-wide compact table standard (12-row frames, sticky headings, pinned team column)",
+  "head_ref": "feature/compact-tables",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "web/public/hype-ranking-depth.json": {
+      "sha256": "65c15be2f9a420d7c34157ef613a0f660c8337b9080747eae0072efe4aa54868",
+      "reason": "Hype guide copy only: essential reading visible, column definitions moved into its expandable section (no data change)"
+    }
+  }
+}
