@@ -28,6 +28,23 @@ NCAA_AP13 = (FIX / 'ncaa-ap-2026-week13.html').read_text()
 CPA_AP13 = (FIX / 'cpa-ap-2026-11-22.html').read_text()
 
 
+@pytest.fixture
+def cbs_authorized(monkeypatch):
+    """CBS Sports adapters only run with written permission recorded (CBS_POLLS_AUTHORIZED); these tests exercise them."""
+    monkeypatch.setenv(ps.CBS_AUTHORIZATION, 'true')
+
+
+def test_cbs_is_never_read_without_recorded_permission(monkeypatch):
+    """Its terms of use limit use to personal, noncommercial purposes; robots.txt alone is not permission."""
+    monkeypatch.delenv(ps.CBS_AUTHORIZATION, raising=False)
+    read = []
+    with pytest.raises(ValueError, match='not authorized'):
+        ps.acquire('coaches', GAMES, RESOLVE, fetch=lambda url: read.append(url) or CBS_COACHES, now=NOW, results=RESULTS)
+    assert read == []
+    for wf in (ROOT / '.github/workflows').glob('*.yml'):
+        assert ps.CBS_AUTHORIZATION not in wf.read_text(), wf.name            # never enabled by a workflow
+
+
 def pages(mapping):
     def fetch(url):
         if mapping.get(url) is None:
@@ -44,6 +61,7 @@ def test_every_ranking_system_has_an_authoritative_source_and_permitted_alternat
     assert 'paywalled' in ps.POLICY['coaches'] and 'robots.txt disallows' in ps.POLICY['coaches']
 
 
+@pytest.mark.usefixtures('cbs_authorized')
 def test_coaches_poll_from_a_permitted_republication_with_the_records_identity_check():
     found = ps.acquire('coaches', GAMES, RESOLVE, fetch=pages({ps.CBS_COACHES: CBS_COACHES}), now=NOW, results=RESULTS)
     assert found['week'] == 14 and found['verification'] == 'alternate_source_pending' and found['released'] == '2026-11-29'
@@ -62,6 +80,7 @@ def test_cbs_republication_matches_the_two_publisher_verified_ap_poll_exactly():
     assert sorted((r, RESOLVE(t), p) for r, t, p in cbs['rows']) == sorted((r['rank'], RESOLVE(r['team']), r['points']) for r in verified['rows'])
 
 
+@pytest.mark.usefixtures('cbs_authorized')
 def test_outdated_authoritative_source_never_blocks_a_newer_permitted_release():
     # NCAA.com still shows week 13 and College Poll Archive is down; CBS Sports already has week 14.
     now = datetime(2026, 11, 29, 23, 0, tzinfo=timezone.utc)
@@ -91,6 +110,7 @@ def test_conflicting_publishers_publish_nothing():
 
 
 def test_zero_cfbd_calls_end_to_end_coaches_poll_published_and_archived(tmp_path, monkeypatch):
+    monkeypatch.setenv(ps.CBS_AUTHORIZATION, 'true')
     """The real Nov 29-30 state: CFBD exhausted (every call refused); the poll workflow still publishes week 14."""
     base = json.loads((ROOT / 'tests/fixtures/poll-2026-snapshot-week13.json').read_text())
     snap = dict(base, poll_weeks={'ap_top25': 14, 'coaches_top25': 13}, ap_source='verified', ap_verification='two_publisher_verified')
@@ -125,6 +145,7 @@ def test_zero_cfbd_calls_end_to_end_coaches_poll_published_and_archived(tmp_path
     assert len(cfbd_calls) == 1                                                  # the one refused attempt; nothing needed it
 
 
+@pytest.mark.usefixtures('cbs_authorized')
 def test_cfbd_later_reconciles_the_independently_published_coaches_poll(tmp_path, monkeypatch):
     import io
     found = ps.acquire('coaches', GAMES, RESOLVE, fetch=pages({ps.CBS_COACHES: CBS_COACHES}), now=NOW, results=RESULTS)

@@ -8,8 +8,8 @@
   "modified_additive_only": {},
   "modified_exact": {
     "src/cfb_analytics/poll_sources.py": {
-      "sha256": "3a289fef1911e94e3c359282bf6028c204c880bee235c383367874de7b99773b",
-      "reason": "One registry and engine for AP, Coaches and CFP: authoritative first, permitted alternatives, records identity check"
+      "sha256": "165db9fc88f0309dc3cacc1ba1a87b0a168e394586cfc44e8b4664c65a8cf05d",
+      "reason": "One registry and engine for AP, Coaches and CFP: authoritative first, permitted alternatives, records identity check; CBS Sports adapters inactive without recorded written permission (terms of use)"
     },
     "src/cfb_analytics/poll_refresh.py": {
       "sha256": "a06c6dfb5923f24f80c7411e945c3ed9bec072fbdf4865f443831e68ad4d771b",

@@ -279,16 +279,27 @@ def _cfp_official(fetch, ctx):
 
 
 class Source:
-    def __init__(self, name, publisher, role, load):
+    def __init__(self, name, publisher, role, load, authorization=None):
         self.name, self.publisher, self.role, self.load = name, publisher, role, load
+        self.authorization = authorization        # env var that must be "true" (written permission on file)
+
+    def authorized(self):
+        import os
+        return self.authorization is None or os.environ.get(self.authorization) == 'true'
+
+
+# CBS Sports' terms of use limit its pages to "noncommercial ... personal use" and prohibit republishing without written
+# consent (reviewed Nov 30, 2026), although robots.txt allows the crawl. Its adapters stay inactive unless the owner
+# records written permission by setting CBS_POLLS_AUTHORIZED=true (no workflow sets it; a test checks).
+CBS_AUTHORIZATION = 'CBS_POLLS_AUTHORIZED'
 
 
 # Preferred authoritative publisher first, then permitted alternatives, per ranking system.
 SOURCES = {
     'ap': [Source('ncaa_ap', 'NCAA.com', 'authoritative', _single(NCAA_AP, parse_ncaa)),
            Source('cpa_ap', 'College Poll Archive', 'secondary', _cpa),
-           Source('cbs_ap', 'CBS Sports', 'alternative', _single(CBS_AP, parse_cbs))],
-    'coaches': [Source('cbs_coaches', 'CBS Sports', 'alternative', _single(CBS_COACHES, parse_cbs))],
+           Source('cbs_ap', 'CBS Sports', 'alternative', _single(CBS_AP, parse_cbs), CBS_AUTHORIZATION)],
+    'coaches': [Source('cbs_coaches', 'CBS Sports', 'alternative', _single(CBS_COACHES, parse_cbs), CBS_AUTHORIZATION)],
     'cfp': [Source('cfp_official', 'College Football Playoff', 'authoritative', _cfp_official),
             Source('ncaa_cfp', 'NCAA.com', 'secondary', _single(NCAA_CFP, parse_ncaa))],
 }
@@ -350,6 +361,10 @@ def acquire(system, games, canonical, fetch=None, now=None, expected=None, resul
     for src in SOURCES[system]:
         if _settled(found, expected):
             break
+        if not src.authorized():
+            unavailable.append({'publisher': src.publisher, 'role': src.role,
+                                'problem': f'not authorized (terms of use; {src.authorization} not set)'})
+            continue
         try:
             url, page, parsed = src.load(fetch, ctx or {})
             found.append(_release(src, url, page, parsed, games, canonical, now, results))
