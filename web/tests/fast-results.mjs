@@ -4,11 +4,14 @@ import {spawn} from 'node:child_process'
 import {readFile} from 'node:fs/promises'
 import {setTimeout as delay} from 'node:timers/promises'
 import {chromium} from 'playwright'
+import {startAsDeclinedVisitor} from './consent-prompt.mjs'
 const server=spawn('npm',['run','preview','--','--host','127.0.0.1','--port','4198','--strictPort'],{cwd:'web',stdio:'ignore',detached:true})
 let browser
 try {
  for(let i=0;i<40;i++){try{if((await fetch('http://127.0.0.1:4198/')).ok)break}catch{}await delay(250)}
- browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? {executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH} : {})})
+ // Builds with the analytics key show the first-visit consent prompt; this test is about results, so it starts as a
+ // visitor who already declined (the shared helper the other browser tests use).
+ browser=startAsDeclinedVisitor(await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? {executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH} : {})}))
  for(const width of [390,1536]) {
   const context=await browser.newContext({viewport:{width,height:900}})
   await context.route('**/*',r=>['127.0.0.1','localhost'].includes(new URL(r.request().url()).hostname)?r.continue():r.abort())

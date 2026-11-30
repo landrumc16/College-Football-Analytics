@@ -35,17 +35,18 @@ COPY = {'tiles': ['Average rank when ranked', 'Best / worst ranking', 'Longest r
         'details': 'Season-by-Season Rankings and Movement', 'method_title': 'How Ranking Depth Is Measured',
         # Table guides for the Report Card explorer ({last}, {poll} filled on the page; **bold**).
         'guides': {
-            'hype': ['**How to read:** counts are seasons, 2016–{last}, in the {poll} Poll. **Preseason Top 25**: started '
-                     'ranked. **Retained**: started and finished ranked. **Dropped Out**: started ranked, finished unranked. '
-                     '**New Entrants**: started unranked, finished ranked. A higher **Hype Grade** means finishing above '
-                     'preseason expectations more often than other FBS programs; it does not measure popularity or strength. '
-                     '**Expectation** (proposed) compares finishes with what similar preseason starts usually achieve; '
-                     '**Poll Standing** (proposed) reflects how high and how often a program was ranked each week.',
-                     'How the Hype Grade Is Calculated',
-                     'Each season and poll scores preseason rank minus final rank (unranked counts as 26). The average across '
-                     'all seasons and both polls becomes a midrank percentile among FBS programs with full coverage, then a '
-                     'letter grade. Teams that start near No. 1 have little room to beat expectations, so elite programs can '
-                     'grade low; the proposed Expectation grade removes that ceiling.'],
+            'hype': ['**How to read:** counts are seasons, 2016–{last}, in the {poll} Poll. A higher **Hype Grade** means '
+                     'finishing above preseason expectations more often than other FBS programs; it does not measure '
+                     'popularity or strength.',
+                     'Column Definitions and How the Grade Is Calculated',
+                     '**Preseason Top 25**: started ranked. **Retained**: started and finished ranked. **Dropped Out**: '
+                     'started ranked, finished unranked. **New Entrants**: started unranked, finished ranked. **Expectation** '
+                     '(proposed) compares finishes with what similar preseason starts usually achieve; **Poll Standing** '
+                     '(proposed) reflects how high and how often a program was ranked each week. Each season and poll scores '
+                     'preseason rank minus final rank (unranked counts as 26). The average across all seasons and both polls '
+                     'becomes a midrank percentile among FBS programs with full coverage, then a letter grade. Teams that start '
+                     'near No. 1 have little room to beat expectations, so elite programs can grade low; the proposed '
+                     'Expectation grade removes that ceiling.'],
             'trajectory': ['**How to read:** FBS win percentages over the last 3, 5 and 10 seasons through {last} (2020 '
                            'excluded). **Direction**: whether win rates are rising or falling. A higher **Trajectory Grade** '
                            'means improving faster than other FBS programs.',

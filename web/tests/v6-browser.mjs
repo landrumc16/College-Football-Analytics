@@ -68,7 +68,10 @@ try {
   let benchmark=null
   if(width===390){
    const cdp=await context.newCDPSession(page);await cdp.send('Emulation.setCPUThrottlingRate',{rate:4})
-   benchmark=await page.evaluate(async({js,fixture})=>{const{simulate}=await import('data:text/javascript,'+encodeURIComponent(js));return simulate(fixture.input,{},fixture.now)},{js,fixture})
+   // Median of three runs against the same predeclared budget: one sample on a shared CI runner varied from 1.7 s to
+   // 3.5 s for identical code on Nov 30, 2026.
+   const runs=[];for(let i=0;i<3;i++)runs.push(await page.evaluate(async({js,fixture})=>{const{simulate}=await import('data:text/javascript,'+encodeURIComponent(js));return simulate(fixture.input,{},fixture.now)},{js,fixture}))
+   benchmark=runs.sort((a,b)=>a.milliseconds-b.milliseconds)[1]
    await cdp.send('Emulation.setCPUThrottlingRate',{rate:1})
    assert.ok(benchmark.milliseconds<=3000,`Predeclared 4x CPU budget exceeded: ${benchmark.milliseconds} ms`)
    assert.deepEqual(benchmark.teams,fixture.cases[0].teams)
