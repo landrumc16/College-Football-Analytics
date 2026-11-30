@@ -2,10 +2,8 @@
 
 Acceptance scenarios, each driving the real code paths with a simulated clock, CFBD, GitHub and live site:
 - GitHub scheduling interruption: the watcher chain alone covers 48 hours of games and a CFP release with no cron.
-- Zero discretionary CFBD quota: the official CFP page is still read (free) and the release confirmed and published
-  from the priority allowance within five minutes.
-- Delayed secondary-source confirmation: CFBD lags the official page; confirmation retries with back-off, then publishes
-  (or alerts without publishing if CFBD never agrees).
+- Zero CFBD quota: the official CFP page is still read (free) and the release published within five minutes; CFBD
+  lagging or never listing the release delays nothing (universal independent acquisition, Nov 30).
 - Duplicate watcher execution: a second concurrent watcher exits; at most one successor is ever queued.
 - Failed deployment: re-dispatch then alert (watcher); a failed Pages deployment raises an alert unless superseded.
 - Complete watcher-chain interruption: the keeper restarts it from any workflow; the monitor reports it.
@@ -17,7 +15,7 @@ from test_event_driven import FakeProviders, T0, TEAMS, game, setup
 from cfb_analytics import event_calendar as cal
 from cfb_analytics import freshness_monitor as fm
 from cfb_analytics import poll_refresh
-from cfb_analytics.event_watcher import (CFP_CONFIRM_MAX, CFP_RELEASE_COST, MAX_STARTS_PER_HOUR, RELEASE_FLOOR, REFRESH_COST, Watcher,
+from cfb_analytics.event_watcher import (CFP_RELEASE_COST, MAX_STARTS_PER_HOUR, RELEASE_FLOOR, REFRESH_COST, Watcher,
                                          chain_successor, quota_plan)
 from cfb_analytics.watch_keeper import ensure_watcher
 
@@ -32,48 +30,38 @@ def cfp_events(w):
 
 # ---- independent CFP detection, priority budget, latency ------------------------------------------------------------
 def test_zero_discretionary_quota_still_publishes_the_official_cfp_release_within_five_minutes():
-    # Discretionary budget 0 (the real 24 November state); priority allowance covers confirmation and publication.
+    # Discretionary budget 0 (the real 24 November state): the release needs no CFBD call at all.
     clock, p, w = setup([game(1, T0, True, 1, 0, week=12)], start=TUESDAY, budget=0, release_budget=CFP_RELEASE_COST,
                         deploy_minutes=3.5)
     p.official_at = RELEASED
-    p.cfp_at = (RELEASED, 13)                    # CFBD publishes the committee poll at the same time
+    p.cfp_at = (RELEASED, 13)
     w.run(TUESDAY + timedelta(hours=2))
     [e] = cfp_events(w)
     r = e.record()
     assert e.status == "published" and e.source == "official-page"
     assert r["detection_seconds_at_most"] <= 30                  # official page read every 30 s, no CFBD call
-    assert r["verification_seconds"] == 0                        # CFBD agreed on the first check
+    assert r["verification_seconds"] == 0                        # validated on detection
     assert r["total_seconds_at_most"] <= 300                     # page out -> live site, with a 3.5-minute deployment
-    assert p.cfbd_calls == 1 and w.release_spent <= w.release_budget and w.discretionary_spent == 0
+    assert p.cfbd_calls == 0 and w.discretionary_spent == 0
     assert p.page_calls > 10                                     # reading the page cost no CFBD calls
 
 
-def test_delayed_cfbd_confirmation_retries_with_backoff_then_publishes():
-    clock, p, w = setup([game(1, T0, True, 1, 0, week=12)], start=TUESDAY, budget=0, release_budget=CFP_RELEASE_COST)
-    p.official_at = RELEASED
-    p.cfp_at = (RELEASED + timedelta(minutes=5), 13)             # CFBD lags the official page by five minutes
-    w.run(TUESDAY + timedelta(hours=2))
-    [e] = cfp_events(w)
-    assert e.status == "published"
-    assert 5 * 60 <= e.record()["verification_seconds"] <= 8 * 60
-    assert p.cfbd_calls <= CFP_CONFIRM_MAX and not w.alerts
+def test_cfbd_lagging_or_never_listing_the_release_delays_nothing():
+    for cfbd_at in ((RELEASED + timedelta(minutes=5), 13), None):  # CFBD five minutes late, or never
+        clock, p, w = setup([game(1, T0, True, 1, 0, week=12)], start=TUESDAY, budget=0, release_budget=0, deploy_minutes=3.5)
+        p.official_at, p.cfp_at = RELEASED, cfbd_at
+        w.run(TUESDAY + timedelta(hours=2))
+        [e] = cfp_events(w)
+        assert e.status == "published" and e.record()["verification_seconds"] == 0
+        assert e.record()["total_seconds_at_most"] <= 300 and p.cfbd_calls == 0 and not w.alerts
+        assert p.site_polls["cfp_published_at"] == "2026-11-24"
 
 
-def test_cfbd_never_confirming_is_never_published_and_alerts_within_the_call_cap():
-    clock, p, w = setup([game(1, T0, True, 1, 0, week=12)], start=TUESDAY, budget=0, release_budget=CFP_RELEASE_COST)
-    p.official_at = RELEASED                                     # CFBD never lists the new committee poll
-    w.run(TUESDAY + timedelta(hours=3))
-    [e] = cfp_events(w)
-    assert e.status == "detected" and e.confirmed_at is None and not p.dispatches
-    assert p.cfbd_calls == CFP_CONFIRM_MAX and any("not confirmed" in a for a in w.alerts)
-    assert "cfp_published_at" not in p.site_polls
-
-
-def test_no_quota_left_alerts_instead_of_confirming():
+def test_an_official_page_that_fails_validation_is_never_published():
     clock, p, w = setup([game(1, T0, True, 1, 0, week=12)], start=TUESDAY, budget=0, release_budget=0)
-    p.official_at, p.cfp_at = RELEASED, (RELEASED, 13)
-    w.run(TUESDAY + timedelta(minutes=30))
-    assert p.cfbd_calls == 0 and not p.dispatches and any("no CFBD calls are left" in a for a in w.alerts)
+    p.official_at, p.cfp_confirmable = RELEASED, False             # the poll workflow's acquisition rejects it
+    w.run(TUESDAY + timedelta(hours=2))
+    assert [e.status for e in cfp_events(w)] == ["alerted"] and w.alerts and "cfp_published_at" not in p.site_polls
 
 
 def test_quota_plan_gives_releases_a_priority_allowance_when_discretionary_is_zero():

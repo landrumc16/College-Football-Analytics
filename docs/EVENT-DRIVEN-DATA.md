@@ -36,6 +36,20 @@ us when to verify. No prediction formula, weight or methodology changes.
   - Publishing workflows only warn (`CFB_TIME_BUDGET=warn`), so slowness never blocks a publication.
   - The freshness monitor warns when a site deployment takes over 12 minutes; one normally takes about 6.
   - `tests/conftest.py` blocks live requests to poll publishers in every test.
+- **Universal independent ranking acquisition (AP, Coaches, CFP; Nov 30, 2026).** One registry (`poll_sources.SOURCES`) and one engine (`poll_sources.acquire`) serve all three systems; CFBD is an optional reconciliation source, never required to publish.
+
+  | System | Authoritative | Permitted alternatives | Not used |
+  |---|---|---|---|
+  | AP Top 25 | NCAA.com | College Poll Archive, CBS Sports | Wikipedia (robots.txt disallows) |
+  | Coaches Poll | (USA TODAY paywalled; AFCA robots.txt disallows) | CBS Sports republication | ESPN, NCAA.com (no data) |
+  | CFP Rankings | Committee's dated official release | NCAA.com | — |
+  | CFP selections (Selection Sunday) | Official bracket page | NCAA.com bracket | — |
+
+  - **Validation for every release:** complete ranks 1–25, known and distinct teams, point totals consistent with ranks, games through within 8 days, and every printed win-loss record matching the site's published results as of the release (identity and date check).
+  - **Publication:** the newest valid release is published at once from the most authoritative publisher that has it; an outdated authoritative page never blocks a newer release. A second publisher listing it identically makes it two-publisher verified; listing it differently publishes nothing (disputed). Pending releases are retried every 30 minutes; CFBD later reconciles pending or disputed releases, even when its weeks equal the published ones.
+  - **CFP:** the watcher reads the official page every 30 seconds in the release window and dispatches publication as soon as it validates (no CFBD call). If the official page is down, NCAA.com's matching release is published pending confirmation.
+  - **Selection Sunday:** after the official final rankings, the official field (12 seeds, byes, first-round matchups by the official format) is published only if it is complete and seeded in final-ranking order (at most five automatic qualifiers outside the Top 25). It replaces the model's projected bracket in the report; the last projection is archived permanently (`research/archive/cfp-projections/`) and the official first-round games join the postseason page with model picks.
+  - **Limitations:** the official bracket page layout cannot be seen before Selection Sunday (the parser fails closed if it differs); quarterfinal bowl assignments and the wider bowl schedule still come from CFBD; deployments still require a CFBD game snapshot under 72 hours old (deployment validation gates).
 - **Recovery does not rely on GitHub's scheduler.** It dropped every scheduled poll run from November 25 to 29, so while the site's AP or Coaches poll is behind the newest released week, the always-running watcher dispatches the poll refresh every 30 minutes. It never stacks runs and makes no CFBD call itself.
 - **AP Top 25, authoritative first.** NCAA.com's AP page is the authoritative publisher. A complete, internally consistent new release is published at once, shown as "College Poll Archive confirmation pending". It counts as consistent when ranks run 1–25, the teams are known and distinct, and point totals never rise with rank.
   - When College Poll Archive posts the same release, the poll becomes two-publisher verified, or is corrected to the rows both list.

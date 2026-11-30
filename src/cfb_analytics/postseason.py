@@ -69,6 +69,38 @@ def public(snap, report):
             "model_id": meta.get("model_id"), "games": out}
 
 
+def merge_official(doc, selections, report):
+    """Add the official CFP first-round matchups (cfp_selections) to the public postseason file, with the same model
+    picks, unless CFBD already lists that game. Official selections need no CFBD call."""
+    if not selections:
+        return doc
+    ratings = {r["team"]: r["rating"] for r in report.get("rankings", [])}
+    meta = report.get("model_metadata", {})
+    edge, scale = meta.get("home_field_advantage", 3.0), meta.get("prediction_scale", 18.0)
+    games = list(doc.get("games", []))
+    listed = {frozenset((g["home"], g["away"])) for g in games}
+    for m in selections["first_round"]:
+        if frozenset((m["home"], m["away"])) in listed:
+            continue
+        row = {"game_id": f"cfp-{SEASON}-first-round-{m['home_seed']}-{m['away_seed']}", "week": None, "home": m["home"],
+               "away": m["away"], "neutral_site": False, "start_date": None, "completed": False, "home_score": None,
+               "away_score": None, "label": f"CFP First Round (official) · No. {m['away_seed']} at No. {m['home_seed']}"}
+        if m["home"] in ratings and m["away"] in ratings:
+            margin = model_home_margin(ratings[m["home"]], ratings[m["away"]], neutral=False, home_field_advantage=edge)
+            prob = win_probability_from_rating_gap(margin, scale)
+            row["prediction"] = {"home_margin": round(margin, 2), "home_win_probability": round(prob, 4),
+                                 "predicted_winner": m["home"] if margin >= 0 else m["away"]}
+        games.append(row)
+    return dict(doc, games=games)
+
+
+def write_public_with_official(selections, now=None):
+    report = json.loads(REPORT.read_text()) if REPORT.exists() else {}
+    doc = json.loads(PUBLIC.read_text()) if PUBLIC.exists() else {
+        "season": SEASON, "retrieved_at": (now or datetime.now(timezone.utc)).isoformat(), "games": []}
+    PUBLIC.write_text(json.dumps(merge_official(doc, selections, report), separators=(",", ":")) + "\n")
+
+
 def main():
     now = datetime.now(timezone.utc)
     existing = json.loads(DATA.read_text()) if DATA.exists() else {}
@@ -85,7 +117,9 @@ def main():
         print("::warning::CFBD returned no postseason games after games were known; keeping last good data")
         return
     DATA.write_text(json.dumps(snap, indent=1) + "\n")
-    PUBLIC.write_text(json.dumps(public(snap, json.loads(REPORT.read_text())), separators=(",", ":")) + "\n")
+    from .cfp_selections import official
+    report = json.loads(REPORT.read_text())
+    PUBLIC.write_text(json.dumps(merge_official(public(snap, report), official(), report), separators=(",", ":")) + "\n")
     print(f"postseason: {len(snap['games'])} games, {sum(g['completed'] for g in snap['games'])} final")
 
 

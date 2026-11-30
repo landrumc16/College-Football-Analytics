@@ -45,7 +45,7 @@ class FakeProviders:
         self.clock, self.deploy = clock, timedelta(minutes=deploy_minutes)
         self.base = {g["game_id"]: dict(g) for g in snapshot["games"]}
         self.post_base = {g["game_id"]: dict(g) for g in (postseason or {}).get("games", [])}
-        self.cfp_confirmable = True        # does the poll workflow's official-page check pass?
+        self.cfp_confirmable = True        # does the poll workflow's independent acquisition validate it?
         self.site_post = {"games": [dict(g) for g in self.post_base.values()]}
         self.finals, self.corrections, self.reschedules = {}, {}, {}
         self.polls_at = {}                 # poll -> (time published in CFBD, week)
@@ -131,8 +131,9 @@ class FakeProviders:
                 for key, (at, week) in self.polls_at.items():
                     if at <= when:
                         self.site_polls["poll_weeks"][key] = week
-                if self.cfp_at and self.cfp_at[0] <= when and self.cfp_confirmable:
-                    self.site_polls.update(cfp_week=self.cfp_at[1], cfp_published_at="2026-11-24")
+                # poll_sources.acquire('cfp') publishes the validated official release; CFBD is not consulted.
+                if self.official_at and self.official_at <= when and self.cfp_confirmable:
+                    self.site_polls.update(cfp_week=(self.cfp_at or (None, 13))[1], cfp_published_at="2026-11-24")
 
     def live_report(self):
         self._apply_deploys()
@@ -290,7 +291,7 @@ def test_poll_published_late_and_cfp_release_published_only_when_confirmed():
     polls = {e.detail["poll"]: e.status for e in w.events if e.kind == "poll"}
     assert polls == {"coaches_top25": "published", "ap_top25": "published"}
     assert all(wf == "refresh-polls.yml" for _, wf in p.dispatches)
-    # CFP release: the dated official page is read directly (no CFBD call), CFBD confirms every position, the poll
+    # CFP release: the dated official page is read directly (no CFBD call), its validation confirms it, the poll
     # workflow publishes, the site shows it.
     tuesday = datetime(2026, 11, 24, 23, 30, tzinfo=timezone.utc)          # 17:30 Central CFP window
     clock, p, w = setup([game(1, T0, True, 1, 0, week=12)], start=tuesday, release_budget=10)
