@@ -219,6 +219,13 @@ class Providers:
     def live_polls(self):
         return _get_json(self.site + f"poll-snapshot.json?t={int(time.time())}")
 
+    def ap_page(self):
+        """The authoritative NCAA.com AP Top 25 page (robots.txt-checked, crawl delays honoured; no CFBD call)."""
+        from . import poll_sources
+        if not hasattr(self, "_ap_fetcher"):
+            self._ap_fetcher = poll_sources.Fetcher()
+        return self._ap_fetcher.get(poll_sources.NCAA_AP)
+
 
 def normalise(raw, season=2026):
     """CFBD /games rows -> {game_id: {completed, home_score, away_score, start_date}} via the pipeline's own ingestion."""
@@ -857,10 +864,14 @@ class Watcher:
             self._next_poll_recovery = now + (POLL_RELEASE_INTERVAL if ap_behind else POLL_RECOVERY_INTERVAL)
             detected = False
             if ap_behind:
-                if self._poll_fetcher is None:
-                    self._poll_fetcher = poll_sources.Fetcher()
+                # The page comes from the providers (real ones read NCAA.com), never from a fetcher built here, so
+                # simulated providers never reach the network. Providers without a page reader use the paced fallback.
+                read = (lambda: self._poll_fetcher.get(poll_sources.NCAA_AP)) if self._poll_fetcher is not None \
+                    else getattr(self.p, "ap_page", None)
                 try:
-                    page = poll_sources.parse_ncaa(self._poll_fetcher.get(poll_sources.NCAA_AP))
+                    if read is None:
+                        raise LookupError("no authoritative page reader")
+                    page = poll_sources.parse_ncaa(read())
                     week = poll_sources.poll_week(games["games"], page["through"])
                     detected = week is not None and week > (weeks.get("ap_top25") or 0) and len(page["rows"]) == 25
                 except Exception as error:

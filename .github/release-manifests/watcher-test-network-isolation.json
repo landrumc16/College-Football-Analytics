@@ -1,0 +1,13 @@
+{
+  "release": "Watcher reads the authoritative AP page only through its providers (test network isolation)",
+  "head_ref": "fix/watcher-test-network-isolation",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/event_watcher.py": {
+      "sha256": "afa910f166eb21f36e836fa93b99c628cb9d7f5201923ab3692a72be6b4800bf",
+      "reason": "The NCAA.com AP page is read through Providers.ap_page (same fetcher, robots checks and 2-minute cadence); simulated providers no longer reach the network"
+    }
+  }
+}
