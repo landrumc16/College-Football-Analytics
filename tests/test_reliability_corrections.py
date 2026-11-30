@@ -114,23 +114,81 @@ def test_rapid_only_deploys_skip_the_duplicate_suite_but_nothing_else():
     assert '- name: Browser smoke at mobile widths' in text
 
 
-def test_watcher_redispatches_a_missing_released_poll_without_relying_on_github_cron():
-    """No scheduled poll run started Nov 25-29 (GitHub drops scheduled runs): the always-running watcher recovers."""
-    from cfb_analytics.event_watcher import Watcher, POLL_RECOVERY_INTERVAL
-    now = [datetime(2026, 11, 29, 19, 40, tzinfo=timezone.utc)]
+def _poll_watcher(now, live, ncaa_page=None):
+    from cfb_analytics.event_watcher import Watcher
     class P:
-        def __init__(self): self.live, self.runs, self.sent = {'poll_weeks': {'ap_top25': 13, 'coaches_top25': 13}}, [], []
+        def __init__(self): self.live, self.runs, self.sent = live, [], []
         def live_polls(self): return self.live
         def workflow_runs(self, wf, n): return self.runs
         def dispatch(self, wf, inputs=None): self.sent.append(wf)
+    class Fetch:
+        def __init__(self): self.calls = 0
+        def get(self, url): self.calls += 1; return ncaa_page
     w = Watcher.__new__(Watcher)
-    w.p, w.clock, w.dry_run, w.log, w._next_poll_recovery = P(), (lambda: now[0]), False, (lambda *_: None), None
-    w.snapshot = {'games': [{'week': 13, 'start_date': '2026-11-28T03:00:00Z'}]}
+    w.p, w.clock, w.dry_run, w.log = P(), (lambda: now[0]), False, (lambda *_: None)
+    w._next_poll_recovery = w._last_poll_dispatch = None
+    w._poll_fetcher = Fetch()
+    w.snapshot = {'games': json.loads((ROOT / 'data/cfbd-2026-games.json').read_text())['games']}
+    return w
+
+
+def test_release_window_detects_the_authoritative_release_within_two_minutes():
+    """Nov 29: polls waited on 30-minute retries and a slower secondary publisher. During the release window the
+    watcher reads the authoritative AP page every 2 minutes (no CFBD, no workflow run) and dispatches at once."""
+    from cfb_analytics.event_watcher import POLL_RELEASE_INTERVAL
+    ncaa = (ROOT / 'tests/fixtures/polls_free_sources/ncaa-ap-2026-week13.html').read_text()
+    now = [datetime(2026, 11, 22, 17, 5, tzinfo=timezone.utc)]               # after the week-13 release came due
+    w = _poll_watcher(now, {'poll_weeks': {'ap_top25': 12, 'coaches_top25': 12}}, ncaa_page=ncaa)
     assert w.recover_polls() == 'dispatched' and w.p.sent == ['refresh-polls.yml']
-    assert w.recover_polls() is None                                          # paced: once per 30 minutes
+    assert w._next_poll_recovery - now[0] == POLL_RELEASE_INTERVAL
+    # The AP poll is now published.
+    w.p.live = {'poll_weeks': {'ap_top25': 13, 'coaches_top25': 12}}
+    w.snapshot = {'games': [g for g in w.snapshot['games'] if g['week'] <= 13]}
+    now[0] += POLL_RELEASE_INTERVAL
+    # AP current, Coaches still behind: background recovery only every 30 minutes, the AP page is not read.
+    calls = w._poll_fetcher.calls
+    assert w.recover_polls() == 'watching' and len(w.p.sent) == 1 and w._poll_fetcher.calls == calls
+
+
+def test_background_confirmation_and_coaches_recovery_run_every_30_minutes_then_stop():
+    from cfb_analytics.event_watcher import POLL_RECOVERY_INTERVAL, POLL_IDLE_INTERVAL
+    now = [datetime(2026, 11, 22, 20, 0, tzinfo=timezone.utc)]
+    w = _poll_watcher(now, {'poll_weeks': {'ap_top25': 13, 'coaches_top25': 12}})
+    w.snapshot = {'games': [g for g in w.snapshot['games'] if g['week'] <= 12]}
+    assert w.recover_polls() == 'dispatched' and w._poll_fetcher.calls == 0     # Coaches only CFBD can supply
     now[0] += POLL_RECOVERY_INTERVAL
     w.p.runs = [{'status': 'in_progress'}]
     assert w.recover_polls() == 'running' and len(w.p.sent) == 1               # never stacks poll runs
     now[0] += POLL_RECOVERY_INTERVAL
-    w.p.runs, w.p.live = [], {'poll_weeks': {'ap_top25': 14, 'coaches_top25': 14}}
-    assert w.recover_polls() == 'current' and len(w.p.sent) == 1               # nothing missing: nothing dispatched
+    w.p.runs, w.p.live = [], {'poll_weeks': {'ap_top25': 13, 'coaches_top25': 13}, 'ap_verification': 'authoritative_secondary_pending'}
+    assert w.recover_polls() == 'dispatched'                                    # background confirmation
+    now[0] += POLL_RECOVERY_INTERVAL
+    w.p.live = {'poll_weeks': {'ap_top25': 13, 'coaches_top25': 13}, 'ap_verification': 'two_publisher_verified'}
+    assert w.recover_polls() == 'current' and len(w.p.sent) == 2                # completed: monitoring stops
+    assert w._next_poll_recovery - now[0] == POLL_IDLE_INTERVAL
+
+def test_idle_monitoring_wakes_at_the_next_release_boundary():
+    """Review finding: an hourly idle timer set at 16:59 UTC must not skip a release coming due at 17:00 UTC."""
+    from cfb_analytics.event_watcher import POLL_IDLE_INTERVAL
+    from cfb_analytics import poll_refresh
+    now = [datetime(2026, 11, 22, 16, 59, tzinfo=timezone.utc)]
+    w = _poll_watcher(now, {'poll_weeks': {'ap_top25': 12, 'coaches_top25': 12}})
+    w.snapshot = {'games': [g for g in w.snapshot['games'] if g['week'] <= 12]}
+    due = max(poll_refresh.poll_due_at(datetime.fromisoformat(g['start_date'].replace('Z', '+00:00')))
+              for g in w.snapshot['games'] if g['week'] == 12)
+    assert due > now[0] and w.recover_polls() == 'current'
+    assert w._next_poll_recovery == min(now[0] + POLL_IDLE_INTERVAL, due)
+    assert w._next_poll_recovery - now[0] < POLL_IDLE_INTERVAL
+
+
+def test_overdue_ap_poll_falls_back_to_paced_recovery_when_the_authoritative_page_fails():
+    """Review finding: with Coaches current and NCAA.com unreadable, the overdue AP poll must still be recovered."""
+    from cfb_analytics.event_watcher import POLL_RECOVERY_INTERVAL
+    now = [datetime(2026, 11, 22, 20, 0, tzinfo=timezone.utc)]
+    w = _poll_watcher(now, {'poll_weeks': {'ap_top25': 12, 'coaches_top25': 13}})
+    def broken(url): raise OSError('NCAA.com unavailable')
+    w._poll_fetcher.get = broken
+    w.snapshot = {'games': [g for g in w.snapshot['games'] if g['week'] <= 12]}
+    assert w.recover_polls() == 'dispatched'                                    # paced fallback, not silence
+    now[0] += POLL_RECOVERY_INTERVAL / 3
+    assert w.recover_polls() == 'watching' and len(w.p.sent) == 1               # still paced at 30 minutes

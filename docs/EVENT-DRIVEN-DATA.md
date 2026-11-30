@@ -9,6 +9,12 @@ us when to verify. No prediction formula, weight or methodology changes.
   - A due poll that can't be acquired is recorded once per week as `pending_polls` in `data/poll-2026-snapshot.json`, with the week, the time it was first seen and the reason. The published rows stay the last verified ones.
   - The record clears once that week is published.
   - Runs with nothing due make no request.
+- **Adaptive poll monitoring (watcher).**
+  - **Release window:** from the Sunday release until the site's AP poll is current, the watcher reads the authoritative NCAA.com AP page every 2 minutes. That is one robots-checked request, with no CFBD call and no workflow run. It dispatches the poll refresh as soon as a newer complete release appears.
+  - **Background:** after publication, confirmation by College Poll Archive and Coaches Poll recovery through CFBD run every 30 minutes.
+  - **Completed:** with nothing due or awaiting confirmation, monitoring stops. Only the site's own snapshot is read, hourly.
+  - **CFP releases** keep the official-page check every 30 seconds in their window.
+  - **Measured limit:** the site deploy (about 5¾ minutes) dominates the time from release to live.
 - **Recovery does not rely on GitHub's scheduler.** It dropped every scheduled poll run from November 25 to 29, so while the site's AP or Coaches poll is behind the newest released week, the always-running watcher dispatches the poll refresh every 30 minutes. It never stacks runs and makes no CFBD call itself.
 - **AP Top 25, authoritative first.** NCAA.com's AP page is the authoritative publisher. A complete, internally consistent new release is published at once, shown as "College Poll Archive confirmation pending". It counts as consistent when ranks run 1–25, the teams are known and distinct, and point totals never rise with rank.
   - When College Poll Archive posts the same release, the poll becomes two-publisher verified, or is corrected to the rows both list.

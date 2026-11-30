@@ -69,7 +69,9 @@ POLL_RELEASE_COST = POLL_CHECKS + 2 * POLL_REFRESH_COST
 VERIFY_POLL = 15         # seconds between live-site reads while a publication is awaited (free)
 MONITOR_INTERVAL = 600   # seconds between freshness monitor passes (GitHub API and live site only)
 RECHAIN_INTERVAL = timedelta(minutes=30)  # a chained run re-checks that its queued successor still exists
-POLL_RECOVERY_INTERVAL = timedelta(minutes=30)  # a released poll still missing on the site re-dispatches the poll refresh
+POLL_RECOVERY_INTERVAL = timedelta(minutes=30)  # background: confirmation of a published AP release, CFBD-only Coaches recovery
+POLL_RELEASE_INTERVAL = timedelta(minutes=2)    # release window: read the authoritative AP page (one free, robots-checked request)
+POLL_IDLE_INTERVAL = timedelta(minutes=60)      # nothing due: only the site's own snapshot is read
 MAX_STARTS_PER_HOUR = 4  # watcher starts per hour beyond which the chain stops itself and alerts (crash loop)
 WAITING_RUN = {"queued", "pending", "waiting", "requested"}
 ACTIVE_RUN = WAITING_RUN | {"in_progress"}
@@ -417,6 +419,8 @@ class Watcher:
         self.rechain = None              # re-queues a missing successor (a cancelled queued run must not end the chain)
         self._next_rechain = None
         self._next_poll_recovery = None
+        self._last_poll_dispatch = None
+        self._poll_fetcher = None
 
     @property
     def spent(self):
@@ -823,26 +827,71 @@ class Watcher:
         return action
 
     def recover_polls(self):
-        """GitHub's scheduler drops most scheduled poll runs (none ran Nov 25-29). While the site's AP or Coaches poll is
-        behind the newest released week, dispatch the poll refresh every 30 minutes; it publishes only verified polls
-        (two free publishers for the AP, CFBD within quota) and records anything still missing as pending. No CFBD call
-        is made here."""
+        """Adaptive AP/Coaches poll monitoring (CFP releases are read by check_cfp_official every 30 s in their window).
+
+        - Release window: while the site's AP poll is behind the newest released week (due from the Sunday release),
+          read the authoritative NCAA.com AP page every 2 minutes (one robots-checked request, no CFBD call, no workflow
+          run) and dispatch the poll refresh the moment a newer complete release appears; it publishes immediately.
+        - Background: a published AP release awaiting independent confirmation, and a Coaches Poll that only CFBD can
+          supply, are re-dispatched every 30 minutes (the poll refresh spends CFBD only within the shared quota floor).
+        - Completed: nothing due and nothing to confirm -> no dispatch; only an hourly look at the site's own snapshot.
+        GitHub drops most scheduled runs, so none of this relies on cron."""
         now = self.clock()
         if self.dry_run or (self._next_poll_recovery is not None and now < self._next_poll_recovery):
             return None
-        self._next_poll_recovery = now + POLL_RECOVERY_INTERVAL
         try:
-            from . import poll_refresh
-            if not poll_refresh.poll_check_needed(now, self.p.live_polls(), {"games": self.snapshot.get("games", [])}):
+            from . import poll_refresh, poll_sources
+            live = self.p.live_polls()
+            games = {"games": self.snapshot.get("games", [])}
+            expected = poll_refresh.expected_poll_week(now, games)
+            weeks = live.get("poll_weeks") or {}
+            ap_behind = expected is not None and (weeks.get("ap_top25") or 0) < expected
+            coaches_behind = expected is not None and (weeks.get("coaches_top25") or 0) < expected
+            confirming = live.get("ap_verification") in poll_refresh.AP_PENDING
+            if not (ap_behind or coaches_behind or confirming):
+                # Idle, but never past the moment the next poll release comes due (then the 2-minute window starts).
+                upcoming = [poll_refresh.poll_due_at(k) for k in self._week_last_kickoffs(games["games"])
+                            if poll_refresh.poll_due_at(k) > now]
+                self._next_poll_recovery = min([now + POLL_IDLE_INTERVAL, *upcoming])
                 return "current"
+            self._next_poll_recovery = now + (POLL_RELEASE_INTERVAL if ap_behind else POLL_RECOVERY_INTERVAL)
+            detected = False
+            if ap_behind:
+                if self._poll_fetcher is None:
+                    self._poll_fetcher = poll_sources.Fetcher()
+                try:
+                    page = poll_sources.parse_ncaa(self._poll_fetcher.get(poll_sources.NCAA_AP))
+                    week = poll_sources.poll_week(games["games"], page["through"])
+                    detected = week is not None and week > (weeks.get("ap_top25") or 0) and len(page["rows"]) == 25
+                except Exception as error:
+                    self.log(f"poll monitor: authoritative AP page unavailable: {str(error)[:120]}")
+            # Paced fallback: also covers an overdue AP poll when the authoritative page cannot be read (the poll refresh
+            # then tries the secondary publisher and CFBD).
+            background = (self._last_poll_dispatch is None
+                          or now - self._last_poll_dispatch >= POLL_RECOVERY_INTERVAL) and (coaches_behind or confirming or ap_behind)
+            if not (detected or background):
+                return "watching"
             if any(r.get("status") in ACTIVE_RUN for r in self.p.workflow_runs("refresh-polls.yml", 5)):
                 return "running"
             self.p.dispatch("refresh-polls.yml")
-            self.log("poll recovery: a released poll is missing on the site; poll refresh dispatched")
+            self._last_poll_dispatch = now
+            self.log("poll monitor: " + ("new authoritative AP release detected" if detected else
+                                         "background confirmation / recovery") + "; poll refresh dispatched")
             return "dispatched"
         except Exception as error:
-            self.log(f"poll recovery check failed: {str(error)[:160]}")
+            self._next_poll_recovery = now + POLL_RELEASE_INTERVAL
+            self.log(f"poll monitor check failed: {str(error)[:160]}")
             return "failed"
+
+    @staticmethod
+    def _week_last_kickoffs(games):
+        """Latest kickoff of each regular-season week (the poll covering that week comes due after it)."""
+        last = {}
+        for g in games:
+            if isinstance(g.get("week"), int) and g.get("start_date"):
+                kickoff = datetime.fromisoformat(str(g["start_date"]).replace("Z", "+00:00"))
+                last[g["week"]] = max(last.get(g["week"], kickoff), kickoff)
+        return list(last.values())
 
     def run(self, deadline):
         while True:
