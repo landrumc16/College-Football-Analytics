@@ -45,6 +45,9 @@ concurrency:
 env:
   CFBD_SHARED_QUOTA: github
   CFBD_ACQUISITION_LIMIT: '8'
+  # Test-time safeguard (tests/conftest.py): publishing workflows report slow tests but are never blocked by them;
+  # pull-request checks enforce the limits.
+  CFB_TIME_BUDGET: warn
 
 jobs:
   game_day_gate:

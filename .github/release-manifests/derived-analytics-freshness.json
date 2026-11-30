@@ -1,0 +1,19 @@
+{
+  "release": "Derived-analytics freshness (update pending, retried, never shown as current) and execution-time safeguards",
+  "head_ref": "fix/derived-analytics-freshness",
+  "added_files": {
+    "src/cfb_analytics/derived_freshness.py": "Marks current-season analytics that lag the published polls as update pending; clears the mark once recalculated"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/event_watcher.py": {
+      "sha256": "96e427250518562bb907660139959e4201e6169b2e190ab49423b436a2095210",
+      "reason": "Analytics marked update pending are background work: the poll refresh is re-dispatched every 30 minutes until they catch up"
+    },
+    "src/cfb_analytics/freshness_monitor.py": {
+      "sha256": "08f9aea1b62994da21355a774785c347a5afac058ba495f0a00a7a28286f0d52",
+      "reason": "Warning alerts for a slow site deployment (over 12 minutes) and for analytics left update pending over 90 minutes"
+    }
+  }
+}

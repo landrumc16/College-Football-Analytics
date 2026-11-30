@@ -14,10 +14,21 @@ def test_real_historical_publication_replays_offline(monkeypatch):
     assert records == historical.read(historical.ARCHIVE / 'accepted-team-seasons.json')
     assert polls == historical.read(historical.ARCHIVE / 'accepted-poll-history.json.gz')
     published = historical.read(historical.ROOT / 'web/public/v5-program-report-cards.json')
-    assert {k: v for k, v in cards.items() if k != 'programs'} == {k: v for k, v in published.items() if k != 'programs'}
-    assert len(cards['programs']) == len(published['programs'])
-    for replayed, committed in zip(cards['programs'], published['programs']):
-        assert replayed == committed, replayed['team']
+    pending = published.get('current_season', {}).get('update_pending')
+    if pending:
+        # A verified newer poll published while its recalculation failed (derived_freshness): only the current-season
+        # view may lag, only when explicitly marked on the page and in the served snapshot; history replays exactly.
+        assert historical.read(historical.LATEST_POLLS).get('derived_analytics') == pending
+        assert 'Update pending' in published['current_season']['labels']['current']
+        strip = lambda c: [{k: v for k, v in p.items() if k != 'current'} for p in c['programs']]
+        assert {k: v for k, v in cards.items() if k not in ('programs', 'current_season')} == \
+            {k: v for k, v in published.items() if k not in ('programs', 'current_season')}
+        assert strip(cards) == strip(published)
+    else:
+        assert {k: v for k, v in cards.items() if k != 'programs'} == {k: v for k, v in published.items() if k != 'programs'}
+        assert len(cards['programs']) == len(published['programs'])
+        for replayed, committed in zip(cards['programs'], published['programs']):
+            assert replayed == committed, replayed['team']
     assert comparison == historical.read(historical.ARCHIVE / 'comparison.json')
     assert comparison['accepted_team_seasons'] == 1308
     assert comparison['poll_snapshots_compared'] == 40

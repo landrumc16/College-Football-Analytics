@@ -34,6 +34,8 @@ SCHEDULE_GRACE = timedelta(minutes=60)    # GitHub normally starts scheduled run
 HANDOFF_GRACE = timedelta(minutes=10)     # a chained successor starts within seconds; allow for queueing
 CFP_GRACE = timedelta(minutes=10)         # official page out this long without publication -> alert
 GAME_GRACE = timedelta(minutes=30)        # after a game's latest finish time
+DEPLOY_SLOW = timedelta(minutes=12)       # a successful deployment run normally takes ~6 minutes
+ANALYTICS_GRACE = timedelta(minutes=90)   # three 30-minute retries of a failed current-season recalculation
 RELEASE_FLOOR = 8                         # matches event_watcher.RELEASE_FLOOR (kept here to avoid an import cycle)
 
 
@@ -181,6 +183,23 @@ def assess(now, *, runs, crons, snapshot, live_report=None, live_polls=None, off
         if latest.get("conclusion") == "failure":
             alerts.append(_alert("deploy-failed", "Publishing", "critical",
                                  f"The latest site deployment failed ({latest.get('html_url', 'run ' + str(latest.get('id')))})"))
+    # Slow deployment: a successful run normally finishes in about 6 minutes (site updated after about 3). A much longer
+    # run means a regression such as the Nov 30 test slowdown (about 25 minutes) that delays every publication.
+    succeeded = [r for r in deploys if r.get("conclusion") == "success"]
+    if succeeded:
+        last = max(succeeded, key=lambda r: _t(r.get("created_at")) or now)
+        began, ended = _t(last.get("run_started_at") or last.get("created_at")), _t(last.get("updated_at"))
+        if began and ended and ended - began > DEPLOY_SLOW:
+            alerts.append(_alert("deploy-slow", "Publishing", "warning",
+                                 f"The latest site deployment took {int((ended - began).total_seconds() // 60)} minutes "
+                                 f"(normally about 6): every publication is delayed ({last.get('html_url', 'run ' + str(last.get('id')))})"))
+    # Current-season analytics left behind the published polls (a failed recalculation that retries have not fixed).
+    pending = polls.get("derived_analytics") or {}
+    since = _t(pending.get("since")) if pending.get("status") == "update_pending" else None
+    if since and now - since > ANALYTICS_GRACE:
+        alerts.append(_alert("analytics-pending", "Rankings intelligence", "warning",
+                             f"Report Cards / Hype Index still use older polls than the published ones ({pending.get('polls')}); "
+                             "marked update pending on the site since " + since.isoformat(timespec='minutes')))
     for text in watcher_alerts:
         severity = "critical" if text.startswith(("ESPN reports a final", "Publication quota")) else "warning"
         alerts.append(_alert(f"watcher:{text[:60]}", "Live monitoring", severity, text))
