@@ -3,6 +3,44 @@
 **Principle:** the calendar tells us when to look, the event tells us when to act, and the authoritative source tells
 us when to verify. No prediction formula, weight or methodology changes.
 
+## Independent data acquisition: operating model (owner direction, Dec 1, 2026)
+
+The application researches publicly available facts, verifies them, records them in its own data files, publishes
+them promptly and reconciles with CFBD afterwards. CFBD remains the comprehensive statistics source, not a
+prerequisite for publishing independently verified facts. Publisher licensing requests are paused.
+
+| Step | Existing component (no parallel implementation) |
+|---|---|
+| 1. Detect when information is expected | `event_calendar`, `event_watcher` (game windows, Sunday poll releases, CFP release days, 30-second official CFP page reads), `watch_keeper` restarts |
+| 2. Research public facts | `official_feeds` (106 school and 9 conference calendars), `poll_sources` registry (AP, Coaches, CFP), `cfp_selections` (official bracket) |
+| 3. Validate | Complete and consistent releases, known teams, records matching published results, two independent publishers or the authoritative publisher, disputes publish nothing (`rapid_results`, `poll_sources`, `cfp_selections`) |
+| 4. Record in our own data | `web/public/fast-results.json`, `data/poll-2026-snapshot.json`, `data/cfp-selections-2026.json`, with evidence under `docs/evidence` and `research/archive/rapid-confirmed` |
+| 5. Publish promptly | One atomic commit and one deployment (commit to site about 3 minutes) |
+| 6. Update affected analytics | Report Cards / Hype Index, ranking depth and weekly archive in the same commit; update-pending marker if recalculation fails |
+| 7. Reconcile with CFBD | `refresh-data` and the poll workflow's CFBD path confirm or correct provisional results and pending polls |
+| 8. Archive permanently | Weekly poll archive, rapid-confirmed archive, CFP publication and selection evidence, archived projections |
+
+| Data | Sources (automated) | Verification | Publishes without CFBD | Limitation |
+|---|---|---|---|---|
+| Final scores, team records, conference championship results | School and conference calendars (official) | Official publisher; CFBD reconciles | Yes (provisional, then verified) | Teams without an official calendar wait for CFBD |
+| AP Top 25 | NCAA.com, College Poll Archive | Authoritative first, second publisher confirms; records check | Yes | None measured |
+| Coaches Poll | None permitted (USA TODAY paywalled, AFCA robots.txt disallows, CBS terms limit use to personal purposes) | CFBD | **No** | Publishes when CFBD has the release (the watcher retries every 30 minutes) |
+| CFP rankings | Committee's official release, NCAA.com | Official release; NCAA.com confirms | Yes | None measured |
+| Playoff field, automatic qualifiers, seeds, first round | Official bracket page, NCAA.com bracket | Official 2026-27 rules once all champions are known | Yes | Bracket page layout unseen before Selection Sunday (fails closed, retries) |
+| Bowl assignments, postseason schedule | CFBD postseason games | CFBD | No | Not acquired independently |
+
+**AI research.** An interactive AI conversation (such as this one, or ChatGPT) can research and cite public facts,
+but it does not run unattended in production, and a subscription does not include free API access. The automated AI
+research adapter (`ai_research.py`) uses a paid API key and stays disabled. Production automation therefore uses the
+deterministic adapters above, GitHub Actions (free for this public repository) and CFBD's free allowance: no recurring
+cost.
+
+**Access rules.** Only facts are recorded: scores, records, ranks, points, release dates and official selections,
+each with its source link and verification evidence. Articles, commentary, photographs, logos, graphics and page
+layouts are never copied. Paywalls, robots.txt and explicit terms that limit automated or personal use are respected:
+those adapters stay off (USA TODAY, AFCA, CBS Sports, ESPN, Wikipedia). Publicly reported facts are not assumed to
+need individual publisher permission.
+
 ## November 29 reliability corrections
 
 - **Poll recovery on any day.** An AP or Coaches poll is due from the Sunday after its week's last kickoff (11:00 Central). Until it is acquired, every scheduled poll run tries again on any day: every 2 hours, and every 15 minutes from 00:07 to 02:52 UTC on the 1st, when the CFBD quota resets.
@@ -57,7 +95,7 @@ us when to verify. No prediction formula, weight or methodology changes.
     |---|---|---|---|---|
     | CFBD | API with key | Permitted (written display permission, Nov 16; betting lines only on team and game pages) | Snapshots in the repository | Authoritative reconciliation |
     | CFP official site | robots.txt allows (30 s crawl delay) | Official committee rankings and selections, attributed and linked; terms text could not be extracted | Factual rows, URL, page SHA-256, retrieval time (`docs/evidence`) | Active |
-    | NCAA.com | robots.txt allows | Terms restrict reproducing NCAA content except as they or copyright law permit; factual rankings only, attributed | Factual rows, URL, SHA-256, retrieval time | Active under the owner's approval (#91/#95/#102) |
+    | NCAA.com | robots.txt allows | Terms restrict reproducing NCAA content except as they or copyright law permit; factual rankings only, attributed | Factual rows, URL, SHA-256, retrieval time | Active: public factual rankings, attributed; no paywall, robots.txt allows, terms' reproduction limits concern NCAA content, which is never copied |
     | College Poll Archive | robots.txt allows (10 s crawl delay) | No terms page published; factual rankings only, attributed | Same | Active |
     | CBS Sports | robots.txt allows | Terms limit use to noncommercial personal purposes and prohibit republishing without written consent | Factual test extract only (rank, team, record, points) | **Inactive** unless `CBS_POLLS_AUTHORIZED=true` records written permission |
     | USA TODAY (official Coaches publisher) | Paywalled | — | — | Not used (paywall never bypassed) |
@@ -65,7 +103,7 @@ us when to verify. No prediction formula, weight or methodology changes.
     | ESPN | Requests refused | — | — | Not used (`ESPN_FINAL_SIGNALS_AUTHORIZED` unset) |
     | Wikipedia | robots.txt disallows this agent | — | — | Not used |
 
-    Where permission is uncertain, the adapter stays restricted until resolved, and authorized alternatives are preserved. The independent Coaches Poll objective remains open: written permission from CBS Sports or USA TODAY, or another permitted publisher, would restore it; until then CFBD reconciles the Coaches Poll.
+    Publisher licensing requests are paused (owner direction, Dec 1). Adapters stay off only where a paywall, robots.txt or explicit terms restrict automated or personal use; publicly reported facts from permitted sources are recorded with attribution and evidence. The Coaches Poll has no permitted automated source, so it publishes through CFBD.
   - **Limitations:** the official bracket page layout cannot be seen before Selection Sunday (the parser fails closed if it differs); quarterfinal bowl assignments and the wider bowl schedule still come from CFBD.
 - **Recovery does not rely on GitHub's scheduler.** It dropped every scheduled poll run from November 25 to 29, so while the site's AP or Coaches poll is behind the newest released week, the always-running watcher dispatches the poll refresh every 30 minutes. It never stacks runs and makes no CFBD call itself.
 - **AP Top 25, authoritative first.** NCAA.com's AP page is the authoritative publisher. A complete, internally consistent new release is published at once, shown as "College Poll Archive confirmation pending". It counts as consistent when ranks run 1–25, the teams are known and distinct, and point totals never rise with rank.
