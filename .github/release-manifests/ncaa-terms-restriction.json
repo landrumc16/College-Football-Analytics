@@ -1,0 +1,17 @@
+{
+  "release": "NCAA.com adapters inactive without recorded publisher authorization (terms of use)",
+  "head_ref": "fix/ncaa-terms-restriction",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/poll_sources.py": {
+      "sha256": "8888de09948efcb3c8107ef269464ed4139c443b2626ee46de5e5385c98db56c",
+      "reason": "NCAA.com AP and CFP adapters require NCAA_RANKINGS_AUTHORIZED (terms of use)"
+    },
+    "src/cfb_analytics/event_watcher.py": {
+      "sha256": "7e945f58b1470066d0241c8c7ef96f486cf25895ed7bbff5e704cc7dabde078c",
+      "reason": "Release-window NCAA.com read requires NCAA_RANKINGS_AUTHORIZED; the paced fallback covers polls"
+    }
+  }
+}

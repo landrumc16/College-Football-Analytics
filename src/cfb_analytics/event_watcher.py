@@ -222,6 +222,8 @@ class Providers:
     def ap_page(self):
         """The authoritative NCAA.com AP Top 25 page (robots.txt-checked, crawl delays honoured; no CFBD call)."""
         from . import poll_sources
+        if os.environ.get(poll_sources.NCAA_AUTHORIZATION) != "true":   # terms of use: written permission required
+            raise PermissionError("NCAA.com not authorized (terms of use)")
         if not hasattr(self, "_ap_fetcher"):
             self._ap_fetcher = poll_sources.Fetcher()
         return self._ap_fetcher.get(poll_sources.NCAA_AP)

@@ -57,7 +57,7 @@ us when to verify. No prediction formula, weight or methodology changes.
     |---|---|---|---|---|
     | CFBD | API with key | Permitted (written display permission, Nov 16; betting lines only on team and game pages) | Snapshots in the repository | Authoritative reconciliation |
     | CFP official site | robots.txt allows (30 s crawl delay) | Official committee rankings and selections, attributed and linked; terms text could not be extracted | Factual rows, URL, page SHA-256, retrieval time (`docs/evidence`) | Active |
-    | NCAA.com | robots.txt allows | Terms restrict reproducing NCAA content except as they or copyright law permit; factual rankings only, attributed | Factual rows, URL, SHA-256, retrieval time | Active under the owner's approval (#91/#95/#102) |
+    | NCAA.com | robots.txt allows | Terms restrict reproducing NCAA content except as they or copyright law permit; factual rankings only, attributed | Factual rows, URL, SHA-256, retrieval time | **Inactive** unless `NCAA_RANKINGS_AUTHORIZED=true` records written permission (owner approval is not publisher authorization) |
     | College Poll Archive | robots.txt allows (10 s crawl delay) | No terms page published; factual rankings only, attributed | Same | Active |
     | CBS Sports | robots.txt allows | Terms limit use to noncommercial personal purposes and prohibit republishing without written consent | Factual test extract only (rank, team, record, points) | **Inactive** unless `CBS_POLLS_AUTHORIZED=true` records written permission |
     | USA TODAY (official Coaches publisher) | Paywalled | — | — | Not used (paywall never bypassed) |

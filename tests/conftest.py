@@ -56,3 +56,10 @@ def pytest_sessionfinish(session, exitstatus):
         print(f'\n::{"error" if _ENFORCE else "warning"}::{message}')
         if _ENFORCE and session.exitstatus == 0:
             session.exitstatus = 1
+
+
+@pytest.fixture(autouse=True)
+def _ncaa_authorized_by_default(monkeypatch):
+    """Tests model the NCAA.com adapters as authorized unless they opt out; production keeps them off without written
+    permission (NCAA_RANKINGS_AUTHORIZED; set by no workflow, checked by tests/test_universal_rankings.py)."""
+    monkeypatch.setenv('NCAA_RANKINGS_AUTHORIZED', 'true')

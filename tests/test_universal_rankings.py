@@ -303,3 +303,22 @@ def test_official_rules_never_double_count_or_exceed_twelve(notre_dame_rank, gro
     best_remaining = [r['team'] for r in final if r['team'] not in automatic][:len(at_large)]
     assert sorted(at_large) == sorted(best_remaining)
     assert [rank.get(t, 99) for t in field] == sorted(rank.get(t, 99) for t in field)
+
+
+def test_ncaa_is_never_read_without_recorded_permission(monkeypatch):
+    """Its terms restrict reproducing or publishing its content; owner approval is not publisher authorization."""
+    monkeypatch.delenv(ps.NCAA_AUTHORIZATION, raising=False)
+    read = []
+    now = datetime(2026, 11, 22, 20, tzinfo=timezone.utc)
+    cpa = {ps.CPA_AP + '?seasonid=2026': CPA_AP13, ps.CPA_AP + '?appollid=1280': CPA_AP13}
+    def fetch(url):
+        read.append(url)
+        return pages(cpa)(url)
+    found = ps.acquire('ap', GAMES, RESOLVE, fetch=fetch, now=now)
+    assert ps.NCAA_AP not in read and found['publisher'] == 'College Poll Archive'
+    assert any('not authorized' in u['problem'] for u in found['evidence']['unavailable'])
+    from cfb_analytics.event_watcher import Providers
+    with pytest.raises(PermissionError):
+        Providers('x', 'y').ap_page()
+    for wf in (ROOT / '.github/workflows').glob('*.yml'):
+        assert ps.NCAA_AUTHORIZATION not in wf.read_text(), wf.name

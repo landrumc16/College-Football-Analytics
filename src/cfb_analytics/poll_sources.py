@@ -292,16 +292,20 @@ class Source:
 # consent (reviewed Nov 30, 2026), although robots.txt allows the crawl. Its adapters stay inactive unless the owner
 # records written permission by setting CBS_POLLS_AUTHORIZED=true (no workflow sets it; a test checks).
 CBS_AUTHORIZATION = 'CBS_POLLS_AUTHORIZED'
+# NCAA.com's terms prohibit reproducing or publishing its content except as they or copyright law permit (reviewed
+# Nov 30, 2026). Owner approval does not substitute for publisher authorization, so its adapters (AP, CFP confirmation
+# and the watcher's release-window read) stay inactive unless NCAA_RANKINGS_AUTHORIZED=true records written permission.
+NCAA_AUTHORIZATION = 'NCAA_RANKINGS_AUTHORIZED'
 
 
 # Preferred authoritative publisher first, then permitted alternatives, per ranking system.
 SOURCES = {
-    'ap': [Source('ncaa_ap', 'NCAA.com', 'authoritative', _single(NCAA_AP, parse_ncaa)),
+    'ap': [Source('ncaa_ap', 'NCAA.com', 'authoritative', _single(NCAA_AP, parse_ncaa), NCAA_AUTHORIZATION),
            Source('cpa_ap', 'College Poll Archive', 'secondary', _cpa),
            Source('cbs_ap', 'CBS Sports', 'alternative', _single(CBS_AP, parse_cbs), CBS_AUTHORIZATION)],
     'coaches': [Source('cbs_coaches', 'CBS Sports', 'alternative', _single(CBS_COACHES, parse_cbs), CBS_AUTHORIZATION)],
     'cfp': [Source('cfp_official', 'College Football Playoff', 'authoritative', _cfp_official),
-            Source('ncaa_cfp', 'NCAA.com', 'secondary', _single(NCAA_CFP, parse_ncaa))],
+            Source('ncaa_cfp', 'NCAA.com', 'secondary', _single(NCAA_CFP, parse_ncaa), NCAA_AUTHORIZATION)],
 }
 POLICY = {
     'ap': 'Published from the most authoritative publisher with the newest complete, consistent release; confirmed when '
