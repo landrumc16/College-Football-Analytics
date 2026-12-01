@@ -4,15 +4,18 @@
  "teams": {
   "Air Force": {
    "site": "https://goairforcefalcons.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=4"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=4",
+   "rss": "/rss?path=football"
   },
   "Akron": {
    "site": "https://gozips.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss?path=football"
   },
   "Alabama": {
    "site": "https://rolltide.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss?path=football"
   },
   "App State": {
    "aliases": [
@@ -24,138 +27,167 @@
    "ics": "/calendar.ashx/calendar.ics?sport_id=3",
    "aliases": [
     "App State"
-   ]
+   ],
+   "rss": "/rss.aspx?path=football"
   },
   "Arizona": {
    "site": "https://arizonawildcats.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss?path=football"
   },
   "Army": {
    "site": "https://goarmywestpoint.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=2",
    "aliases": [
     "Army West Point"
-   ]
+   ],
+   "rss": "/rss?path=football"
   },
   "Ball State": {
    "site": "https://ballstatesports.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss?path=football"
   },
   "Baylor": {
    "site": "https://baylorbears.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=4"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=4",
+   "rss": "/rss?path=football"
   },
   "Boise State": {
    "site": "https://broncosports.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss?path=football"
   },
   "Boston College": {
    "site": "https://bceagles.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=4"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=4",
+   "rss": "/rss?path=football"
   },
   "Bowling Green": {
    "site": "https://bgsufalcons.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss?path=football"
   },
   "Buffalo": {
    "site": "https://ubbulls.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss?path=football"
   },
   "California": {
    "site": "https://calbears.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=4",
    "aliases": [
     "Cal"
-   ]
+   ],
+   "rss": "/rss?path=football"
   },
   "Central Michigan": {
    "site": "https://cmuchippewas.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss?path=football"
   },
   "Charlotte": {
    "site": "https://charlotte49ers.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss?path=football"
   },
   "Coastal Carolina": {
    "site": "https://goccusports.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss?path=football"
   },
   "Colorado": {
    "site": "https://cubuffs.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss?path=football"
   },
   "Colorado State": {
    "site": "https://csurams.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=1"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=1",
+   "rss": "/rss?path=football"
   },
   "Delaware": {
    "site": "https://bluehens.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss?path=football"
   },
   "Duke": {
    "site": "https://goduke.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=5"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=5",
+   "rss": "/rss?path=football"
   },
   "East Carolina": {
    "site": "https://ecupirates.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=2",
    "aliases": [
     "ECU"
-   ]
+   ],
+   "rss": "/rss?path=football"
   },
   "Eastern Michigan": {
    "site": "https://emueagles.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=7"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=7",
+   "rss": "/rss?path=football"
   },
   "Florida": {
    "site": "https://floridagators.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=24"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=24",
+   "rss": "/rss?path=football"
   },
   "Florida Atlantic": {
    "site": "https://fausports.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=5",
    "aliases": [
     "FAU"
-   ]
+   ],
+   "rss": "/rss?path=football"
   },
   "Florida International": {
    "site": "https://fiusports.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=4",
    "aliases": [
     "FIU"
-   ]
+   ],
+   "rss": "/rss.aspx?path=football"
   },
   "Florida State": {
    "site": "https://seminoles.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss?path=football"
   },
   "Fresno State": {
    "site": "https://gobulldogs.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss?path=football"
   },
   "Georgia": {
    "site": "https://georgiadogs.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=4"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=4",
+   "rss": "/rss?path=football"
   },
   "Georgia Southern": {
    "site": "https://gseagles.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss?path=football"
   },
   "Georgia State": {
    "site": "https://georgiastatesports.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss.aspx?path=football"
   },
   "Hawai'i": {
    "site": "https://hawaiiathletics.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=3",
    "aliases": [
     "Hawaii",
-    "Hawai\u2018i"
-   ]
+    "Hawai‘i"
+   ],
+   "rss": "/rss.aspx?path=football"
   },
   "Houston": {
    "site": "https://uhcougars.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss?path=football"
   },
   "Houston Christian": {
    "aliases": [
@@ -164,7 +196,8 @@
   },
   "Illinois": {
    "site": "https://fightingillini.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss?path=football"
   },
   "Incarnate Word": {
    "aliases": [
@@ -173,45 +206,54 @@
   },
   "Indiana": {
    "site": "https://iuhoosiers.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss?path=football"
   },
   "Iowa State": {
    "site": "https://cyclones.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=1"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=1",
+   "rss": "/rss?path=football"
   },
   "Jacksonville State": {
    "site": "https://jaxstatesports.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=3",
    "aliases": [
     "Jax State"
-   ]
+   ],
+   "rss": "/rss?path=football"
   },
   "James Madison": {
    "site": "https://jmusports.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=3",
    "aliases": [
     "JMU"
-   ]
+   ],
+   "rss": "/rss?path=football"
   },
   "Kansas": {
    "site": "https://kuathletics.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss?path=football"
   },
   "Kansas State": {
    "site": "https://kstatesports.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss?path=football"
   },
   "Kennesaw State": {
    "site": "https://ksuowls.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=20"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=20",
+   "rss": "/rss.aspx?path=football"
   },
   "Kent State": {
    "site": "https://kentstatesports.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=4"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=4",
+   "rss": "/rss?path=football"
   },
   "Liberty": {
    "site": "https://libertyflames.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss?path=football"
   },
   "Long Island University": {
    "aliases": [
@@ -224,34 +266,41 @@
    "aliases": [
     "Louisiana-Lafayette",
     "Louisiana Ragin' Cajuns"
-   ]
+   ],
+   "rss": "/rss?path=football"
   },
   "Louisiana Tech": {
    "site": "https://latechsports.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss?path=football"
   },
   "Louisville": {
    "site": "https://gocards.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss?path=football"
   },
   "Marshall": {
    "site": "https://herdzone.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=4"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=4",
+   "rss": "/rss?path=football"
   },
   "Maryland": {
    "site": "https://umterps.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss?path=football"
   },
   "Massachusetts": {
    "site": "https://umassathletics.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=4",
    "aliases": [
     "UMass"
-   ]
+   ],
+   "rss": "/rss?path=football"
   },
   "Memphis": {
    "site": "https://gotigersgo.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss?path=football"
   },
   "Miami (FL)": {
    "aliases": [
@@ -265,15 +314,18 @@
     "Miami (Ohio)",
     "Miami University",
     "Miami"
-   ]
+   ],
+   "rss": "/rss?path=football"
   },
   "Michigan": {
    "site": "https://mgoblue.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=4"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=4",
+   "rss": "/rss?path=football"
   },
   "Michigan State": {
    "site": "https://msuspartans.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=4"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=4",
+   "rss": "/rss?path=football"
   },
   "Middle Tennessee": {
    "site": "https://goblueraiders.com",
@@ -281,19 +333,23 @@
    "aliases": [
     "MTSU",
     "Middle Tennessee State"
-   ]
+   ],
+   "rss": "/rss?path=football"
   },
   "Minnesota": {
    "site": "https://gophersports.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss?path=football"
   },
   "Mississippi State": {
    "site": "https://hailstate.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss?path=football"
   },
   "Missouri State": {
    "site": "https://missouristatebears.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=4"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=4",
+   "rss": "/rss?path=football"
   },
   "NC State": {
    "site": "https://gopack.com",
@@ -301,29 +357,34 @@
    "aliases": [
     "N.C. State",
     "North Carolina State"
-   ]
+   ],
+   "rss": "/rss?path=football"
   },
   "Navy": {
    "site": "https://navysports.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=2",
    "aliases": [
     "Naval Academy"
-   ]
+   ],
+   "rss": "/rss.aspx?path=football"
   },
   "Nevada": {
    "site": "https://nevadawolfpack.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss.aspx?path=football"
   },
   "New Mexico State": {
    "site": "https://nmstatesports.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=4",
    "aliases": [
     "NM State"
-   ]
+   ],
+   "rss": "/rss.aspx?path=football"
   },
   "North Carolina": {
    "site": "https://goheels.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss?path=football"
   },
   "North Carolina Central": {
    "aliases": [
@@ -335,64 +396,77 @@
    "ics": "/calendar.ashx/calendar.ics?sport_id=2",
    "aliases": [
     "NDSU"
-   ]
+   ],
+   "rss": "/rss?path=football"
   },
   "North Texas": {
    "site": "https://meangreensports.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss?path=football"
   },
   "Northern Illinois": {
    "site": "https://niuhuskies.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=2",
    "aliases": [
     "NIU"
-   ]
+   ],
+   "rss": "/rss.aspx?path=football"
   },
   "Ohio": {
    "site": "https://ohiobobcats.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss?path=football"
   },
   "Ohio State": {
    "site": "https://ohiostatebuckeyes.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss?path=football"
   },
   "Oklahoma": {
    "site": "https://soonersports.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss?path=football"
   },
   "Oklahoma State": {
    "site": "https://okstate.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss?path=football"
   },
   "Ole Miss": {
    "site": "https://olemisssports.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=3",
    "aliases": [
     "Mississippi"
-   ]
+   ],
+   "rss": "/rss?path=football"
   },
   "Oregon": {
    "site": "https://goducks.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss?path=football"
   },
   "Oregon State": {
    "site": "https://osubeavers.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss?path=football"
   },
   "Pittsburgh": {
    "site": "https://pittsburghpanthers.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=3",
    "aliases": [
     "Pitt"
-   ]
+   ],
+   "rss": "/rss?path=football"
   },
   "Rice": {
    "site": "https://riceowls.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss?path=football"
   },
   "Rutgers": {
    "site": "https://scarletknights.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss?path=football"
   },
   "SE Louisiana": {
    "aliases": [
@@ -401,20 +475,23 @@
   },
   "SMU": {
    "site": "https://smumustangs.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss?path=football"
   },
   "Sacramento State": {
    "site": "https://hornetsports.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss.aspx?path=football"
   },
   "Sam Houston State": {
    "site": "https://gobearkats.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=2",
    "aliases": [
     "Sam Houston"
-   ]
+   ],
+   "rss": "/rss?path=football"
   },
-  "San Jos\u00e9 State": {
+  "San José State": {
    "aliases": [
     "San Jose State",
     "SJSU"
@@ -422,14 +499,16 @@
   },
   "South Alabama": {
    "site": "https://usajaguars.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss.aspx?path=football"
   },
   "South Florida": {
    "site": "https://gousfbulls.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=2",
    "aliases": [
     "USF"
-   ]
+   ],
+   "rss": "/rss?path=football"
   },
   "Southeast Missouri State": {
    "aliases": [
@@ -441,65 +520,79 @@
    "ics": "/calendar.ashx/calendar.ics?sport_id=3",
    "aliases": [
     "Southern Mississippi"
-   ]
+   ],
+   "rss": "/rss?path=football"
   },
   "Syracuse": {
    "site": "https://cuse.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=8"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=8",
+   "rss": "/rss?path=football"
   },
   "TCU": {
    "site": "https://gofrogs.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss?path=football"
   },
   "Temple": {
    "site": "https://owlsports.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss?path=football"
   },
   "Tennessee": {
    "site": "https://utsports.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss?path=football"
   },
   "Texas": {
    "site": "https://texaslonghorns.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss?path=football"
   },
   "Texas State": {
    "site": "https://txst.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss.aspx?path=football"
   },
   "Texas Tech": {
    "site": "https://texastech.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss?path=football"
   },
   "Toledo": {
    "site": "https://utrockets.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss?path=football"
   },
   "Troy": {
    "site": "https://troytrojans.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=4"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=4",
+   "rss": "/rss?path=football"
   },
   "Tulane": {
    "site": "https://tulanegreenwave.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss?path=football"
   },
   "Tulsa": {
    "site": "https://tulsahurricane.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=1"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=1",
+   "rss": "/rss?path=football"
   },
   "UAB": {
    "site": "https://uabsports.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=2",
    "aliases": [
     "UAB Blazers"
-   ]
+   ],
+   "rss": "/rss?path=football"
   },
   "UConn": {
    "site": "https://uconnhuskies.com",
    "ics": "/calendar.ashx/calendar.ics?sport_id=2",
    "aliases": [
     "Connecticut"
-   ]
+   ],
+   "rss": "/rss?path=football"
   },
   "UL Monroe": {
    "aliases": [
@@ -513,15 +606,18 @@
     "UL Monroe",
     "Louisiana-Monroe",
     "Monroe"
-   ]
+   ],
+   "rss": "/rss.aspx?path=football"
   },
   "UNLV": {
    "site": "https://unlvrebels.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=4"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=4",
+   "rss": "/rss?path=football"
   },
   "USC": {
    "site": "https://usctrojans.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss?path=football"
   },
   "UTEP": {
    "site": "https://utepminers.com",
@@ -529,7 +625,8 @@
    "aliases": [
     "UTEP Miners",
     "University of Texas at El Paso"
-   ]
+   ],
+   "rss": "/rss.aspx?path=football"
   },
   "UTSA": {
    "aliases": [
@@ -538,23 +635,28 @@
   },
   "Utah": {
    "site": "https://utahutes.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss?path=football"
   },
   "Utah State": {
    "site": "https://utahstateaggies.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss.aspx?path=football"
   },
   "Wake Forest": {
    "site": "https://godeacs.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=4"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=4",
+   "rss": "/rss?path=football"
   },
   "Washington": {
    "site": "https://gohuskies.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss?path=football"
   },
   "West Virginia": {
    "site": "https://wvusports.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss?path=football"
   },
   "Western Kentucky": {
    "site": "https://wkusports.com",
@@ -562,59 +664,73 @@
    "aliases": [
     "WKU",
     "Western Kentucky University"
-   ]
+   ],
+   "rss": "/rss?path=football"
   },
   "Western Michigan": {
    "site": "https://wmubroncos.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss.aspx?path=football"
   },
   "Wisconsin": {
    "site": "https://uwbadgers.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=1"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=1",
+   "rss": "/rss?path=football"
   },
   "Wyoming": {
    "site": "https://gowyo.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss?path=football"
   }
  },
  "aliases_audited": "2026-11-29: every completed 2026 FBS game checked against each school's own calendar on GitHub Actions; 1,168 of 1,207 matched; aliases added for the remaining opponent spellings",
  "conferences": {
   "ACC": {
    "site": "https://theacc.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss.aspx?path=football"
   },
   "American": {
    "site": "https://theamerican.org",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss.aspx?path=football"
   },
   "Big 12": {
    "site": "https://big12sports.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=4"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=4",
+   "rss": "/rss.aspx?path=football"
   },
   "Big Ten": {
    "site": "https://bigten.org",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=3"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=3",
+   "rss": "/rss.aspx?path=football"
   },
   "Conference USA": {
    "site": "https://conferenceusa.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=2"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=2",
+   "rss": "/rss.aspx?path=football"
   },
   "MAC": {
    "site": "https://getsomemaction.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=4"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=4",
+   "rss": "/rss.aspx?path=football"
   },
   "Mountain West": {
    "site": "https://themw.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=4"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=4",
+   "rss": "/rss.aspx?path=football"
   },
   "Pac-12": {
    "site": "https://pac-12.com",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=4"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=4",
+   "rss": "/rss.aspx?path=football"
   },
   "Sun Belt": {
    "site": "https://sunbeltsports.org",
-   "ics": "/calendar.ashx/calendar.ics?sport_id=4"
+   "ics": "/calendar.ashx/calendar.ics?sport_id=4",
+   "rss": "/rss.aspx?path=football"
   }
  },
- "conferences_verified": "2026-11-29 on GitHub Actions: robots.txt allowed; football events with result lines present. SEC publishes no comparable calendar."
+ "conferences_verified": "2026-11-29 on GitHub Actions: robots.txt allowed; football events with result lines present. SEC publishes no comparable calendar.",
+ "rss_verified": "2026-12-01: every official school and conference football RSS feed read on GitHub Actions (robots.txt-checked); rss is the URL form that returned football items"
 }

@@ -1,0 +1,16 @@
+{
+  "release": "Research bot: official news-feed announcement discovery and data-only fast publication",
+  "head_ref": "feature/research-bot",
+  "added_files": {
+    "src/cfb_analytics/announcements.py": "Reads the official school and conference football RSS feeds; recognised announcements wake the existing acquisition and never publish by themselves",
+    "src/cfb_analytics/fast_publish.py": "Data-only publication lane: validated data files over the exact artifact of the validated deployment they descend from, newer-information guard, live confirmation and receipt"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/event_watcher.py": {
+      "sha256": "c3dd345182499361b681350e1144dc7f2c5da22828bdc934164f8e906b55fa0d",
+      "reason": "Announcement discovery in the watcher loop: event-window cadence, deduplicated actions on existing acquisition paths, ledger record; no change to validation or publication"
+    }
+  }
+}
