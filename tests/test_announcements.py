@@ -31,6 +31,12 @@ def test_headlines_are_recognised_by_kind():
         'Georgia Accepts Invitation to the Sugar Bowl': 'bowl',
         'Boise State Will Face Utah in the LA Bowl': 'bowl',
         'Six Falcons earn all-Mountain West honors in football': None,
+        # Seen live on Dec 1: eligibility, not an assignment, and recaps posted minutes after the final.
+        'Bowl-Bound Tar Heels Save The Best For Last': None,
+        "BOWL BOUND: GRIMES' CAREER DAY, OWLS FINAL DRIVE DISPATCH WKU, 35-31": None,
+        'No. 6/6/5 Alabama Falls to Auburn, 30-23': 'result',
+        'Mean Green Clinch Spot in LHH Healthcare American Championship': 'championship',
+        'UW Beats No. 12/14 Oregon 33-27 In 2OT': 'result',
         'Davis Named ACC Defensive Lineman of the Week': None,
     }
     for title, kind in cases.items():

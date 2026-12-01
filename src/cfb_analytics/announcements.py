@@ -28,8 +28,9 @@ def _both(subject, action):
 KINDS = (
     ('playoff', _both(r'college football playoff|\bCFP\b',
                       r'\b(selected|selection|seed|seeded|berth|field|bracket|first[- ]round|quarterfinal|semifinal|bid|host)')),
-    ('bowl', _both(r'\bbowl\b', r'\b(accept|invit|select|to face|will (play|face|meet)|headed|heads to|bound|matchup|'
-                                  r'versus|against|announce)')),
+    # "Bowl-bound" / "bowl eligible" describe eligibility after a regular-season win, not an assignment.
+    ('bowl', re.compile(r'^(?!.*\bbowl[- ](bound|eligib))(?=.*\bbowl\b)(?=.*\b(accept|invit|select|to face|'
+                        r'will (play|face|meet)|headed to|heads to|matchup|versus|against|announce))', re.I)),
     ('ranking', re.compile(r'\b(AP Top 25|AP poll|Coaches Poll|CFP rankings|CFP Top 25|College Football Playoff '
                            r'rankings|national (rankings|polls?)|ranked No\.?)', re.I)),
     ('championship', _both(r'\bchampionship|\btitle\b', r'\b(win|wins|won|claim|claims|clinch|clinches|captur|berth|'
