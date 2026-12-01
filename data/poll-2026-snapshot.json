@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "source": "AP Top 25 week 14: NCAA.com and College Poll Archive (two publishers agree on all 25 positions); Coaches Poll week 14: CBS Sports (republication of the official poll, checked against published results; independent confirmation pending)",
+  "source": "AP Top 25 week 14: NCAA.com and College Poll Archive (two publishers agree on all 25 positions); Coaches Poll week 14: CFBD rankings endpoint (reconciled the free publishers)",
   "poll_weeks": {
     "coaches_top25": 14,
     "ap_top25": 14
@@ -318,9 +318,9 @@
   "cfp_week": 13,
   "ap_published_at": "2026-11-29",
   "ap_source": "NCAA.com and College Poll Archive (two publishers agree on all 25 positions)",
-  "coaches_verification": "alternate_source_pending",
+  "coaches_verification": "cfbd_reconciled",
   "coaches_publisher": "CBS Sports",
-  "coaches_source": "CBS Sports (republication of the official poll, checked against published results; independent confirmation pending)",
+  "coaches_source": "CFBD rankings endpoint (reconciled the free publishers)",
   "coaches_published_at": "2026-11-29",
   "coaches_retrieved_at": "2026-11-30T04:25:52+00:00"
 }
