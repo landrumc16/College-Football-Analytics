@@ -8,117 +8,94 @@
   },
   "events": [
     {
-      "away": "Arizona State",
-      "away_score": 21,
-      "basic_stats": {},
       "game_id": 401856873,
       "home": "Arizona",
+      "away": "Arizona State",
       "home_score": 42,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-11-29T06:09:59.553862+00:00",
-      "source": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3",
-      "statistics_pending": true,
-      "statistics_source": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3",
+      "away_score": 21,
+      "source": "https://api.collegefootballdata.com/games",
+      "observed_at": "2026-12-01T00:08:27.916886+00:00",
+      "status": "confirmed",
+      "basic_stats": {},
       "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null,
+      "statistics_source": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3",
+      "verified_at": "2026-12-01T00:08:27.916886+00:00",
+      "statistics_pending": true,
+      "model_ingestion_allowed": true,
       "display": {
-        "label": "Provisional Final",
+        "label": "Verified Final",
         "note": "Statistics pending.",
         "lines": [
-          "Arizona State: 6\u20136 (provisional) \u00b7 Arizona: 9\u20133 (provisional)"
+          "Arizona State: 6\u20136 \u00b7 Arizona: 9\u20133"
         ]
       }
     },
     {
-      "away": "Baylor",
-      "away_score": 27,
-      "basic_stats": {},
       "game_id": 401856874,
       "home": "Houston",
+      "away": "Baylor",
       "home_score": 30,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-11-29T06:20:05.743538+00:00",
-      "source": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
-      "statistics_pending": true,
+      "away_score": 27,
+      "source": "https://api.collegefootballdata.com/games",
+      "observed_at": "2026-12-01T00:08:27.916886+00:00",
+      "status": "confirmed",
+      "basic_stats": {},
+      "statistics_verified": false,
       "statistics_source": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
-      "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null,
-      "display": {
-        "label": "Provisional Final",
-        "note": "Statistics pending.",
-        "lines": [
-          "Baylor: 6\u20136 (provisional) \u00b7 Houston: 9\u20133 (provisional)"
-        ]
-      }
-    },
-    {
-      "away": "Nevada",
-      "away_score": 14,
-      "basic_stats": {},
-      "game_id": 401864548,
-      "home": "UNLV",
-      "home_score": 34,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-11-29T06:32:21.545878+00:00",
-      "source": "https://nevadawolfpack.com/calendar.ashx/calendar.ics?sport_id=2",
+      "verified_at": "2026-12-01T00:08:27.916886+00:00",
       "statistics_pending": true,
-      "statistics_source": "https://nevadawolfpack.com/calendar.ashx/calendar.ics?sport_id=2",
-      "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null,
+      "model_ingestion_allowed": true,
       "display": {
-        "label": "Provisional Final",
+        "label": "Verified Final",
         "note": "Statistics pending.",
         "lines": [
-          "Nevada: 5\u20137 (provisional) \u00b7 UNLV: 8\u20134 (provisional)"
+          "Baylor: 6\u20136 \u00b7 Houston: 9\u20133"
         ]
       }
     },
     {
-      "away": "Oregon State",
-      "away_score": 38,
-      "basic_stats": {},
       "game_id": 401860927,
       "home": "Fresno State",
+      "away": "Oregon State",
       "home_score": 10,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-11-29T06:32:21.545878+00:00",
-      "source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
-      "statistics_pending": true,
-      "statistics_source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+      "away_score": 38,
+      "source": "https://api.collegefootballdata.com/games",
+      "observed_at": "2026-12-01T00:08:27.916886+00:00",
+      "status": "confirmed",
+      "basic_stats": {},
       "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null,
+      "statistics_source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+      "verified_at": "2026-12-01T00:08:27.916886+00:00",
+      "statistics_pending": true,
+      "model_ingestion_allowed": true,
       "display": {
-        "label": "Provisional Final",
+        "label": "Verified Final",
         "note": "Statistics pending.",
         "lines": [
-          "Oregon State: 7\u20135 (provisional) \u00b7 Fresno State: 6\u20136 (provisional)"
+          "Oregon State: 7\u20135 \u00b7 Fresno State: 6\u20136"
         ]
       }
     },
     {
-      "away": "Texas State",
-      "away_score": 31,
-      "basic_stats": {},
       "game_id": 401860928,
       "home": "Utah State",
+      "away": "Texas State",
       "home_score": 37,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-11-29T06:41:37.507508+00:00",
-      "source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
-      "statistics_pending": true,
-      "statistics_source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+      "away_score": 31,
+      "source": "https://api.collegefootballdata.com/games",
+      "observed_at": "2026-12-01T00:08:27.916886+00:00",
+      "status": "confirmed",
+      "basic_stats": {},
       "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null,
+      "statistics_source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+      "verified_at": "2026-12-01T00:08:27.916886+00:00",
+      "statistics_pending": true,
+      "model_ingestion_allowed": true,
       "display": {
-        "label": "Provisional Final",
+        "label": "Verified Final",
         "note": "Statistics pending.",
         "lines": [
-          "Texas State: 7\u20135 (provisional) \u00b7 Utah State: 5\u20137 (provisional)"
+          "Texas State: 7\u20135 \u00b7 Utah State: 5\u20137"
         ]
       }
     },
@@ -128,25 +105,48 @@
       "away": "Sacramento State",
       "home_score": 16,
       "away_score": 13,
-      "source": "https://hawaiiathletics.com/calendar.ashx/calendar.ics?sport_id=3",
-      "observed_at": "2026-11-29T07:30:19.439839+00:00",
-      "status": "provisional",
+      "source": "https://api.collegefootballdata.com/games",
+      "observed_at": "2026-12-01T00:08:27.916886+00:00",
+      "status": "confirmed",
       "basic_stats": {},
       "statistics_verified": false,
       "statistics_source": "https://hawaiiathletics.com/calendar.ashx/calendar.ics?sport_id=3",
-      "verified_at": null,
+      "verified_at": "2026-12-01T00:08:27.916886+00:00",
       "statistics_pending": true,
-      "model_ingestion_allowed": false,
+      "model_ingestion_allowed": true,
       "display": {
-        "label": "Provisional Final",
+        "label": "Verified Final",
         "note": "Statistics pending.",
         "lines": [
-          "Sacramento State: 2\u201310 (provisional) \u00b7 Hawai'i: 4\u20138 (provisional)"
+          "Sacramento State: 2\u201310 \u00b7 Hawai'i: 4\u20138"
+        ]
+      }
+    },
+    {
+      "game_id": 401864548,
+      "home": "UNLV",
+      "away": "Nevada",
+      "home_score": 34,
+      "away_score": 14,
+      "source": "https://api.collegefootballdata.com/games",
+      "observed_at": "2026-12-01T00:08:27.916886+00:00",
+      "status": "confirmed",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://nevadawolfpack.com/calendar.ashx/calendar.ics?sport_id=2",
+      "verified_at": "2026-12-01T00:08:27.916886+00:00",
+      "statistics_pending": true,
+      "model_ingestion_allowed": true,
+      "display": {
+        "label": "Verified Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Nevada: 5\u20137 \u00b7 UNLV: 8\u20134"
         ]
       }
     }
   ],
-  "generated_at": "2026-11-29T07:30:19.439839+00:00",
+  "generated_at": "2026-12-01T00:08:27.916886+00:00",
   "processed_batch_ids": [
     "ai-20261129T060959Z-93eec732b262",
     "ai-20261129T062005Z-367427e7861b",
@@ -154,7 +154,7 @@
     "ai-20261129T064137Z-414f7026ec1c",
     "ai-20261129T073019Z-b5d0d3861279"
   ],
-  "revision": 6,
+  "revision": 12,
   "schema_version": 1,
   "records": {
     "Alabama": {
@@ -185,7 +185,7 @@
     "Baylor": {
       "wins": 6,
       "losses": 6,
-      "provisional_games": 1
+      "provisional_games": 0
     },
     "Florida": {
       "wins": 8,
@@ -295,7 +295,7 @@
     "Texas State": {
       "wins": 7,
       "losses": 5,
-      "provisional_games": 1
+      "provisional_games": 0
     },
     "Texas A&M": {
       "wins": 4,
@@ -390,7 +390,7 @@
     "Arizona": {
       "wins": 9,
       "losses": 3,
-      "provisional_games": 1
+      "provisional_games": 0
     },
     "Northern Arizona": {
       "wins": 0,
@@ -400,7 +400,7 @@
     "Arizona State": {
       "wins": 6,
       "losses": 6,
-      "provisional_games": 1
+      "provisional_games": 0
     },
     "Morgan State": {
       "wins": 0,
@@ -440,12 +440,12 @@
     "Houston": {
       "wins": 9,
       "losses": 3,
-      "provisional_games": 1
+      "provisional_games": 0
     },
     "Oregon State": {
       "wins": 7,
       "losses": 5,
-      "provisional_games": 1
+      "provisional_games": 0
     },
     "Iowa State": {
       "wins": 6,
@@ -475,7 +475,7 @@
     "Hawai'i": {
       "wins": 4,
       "losses": 8,
-      "provisional_games": 1
+      "provisional_games": 0
     },
     "Virginia": {
       "wins": 7,
@@ -710,7 +710,7 @@
     "Fresno State": {
       "wins": 6,
       "losses": 6,
-      "provisional_games": 1
+      "provisional_games": 0
     },
     "Washington": {
       "wins": 8,
@@ -755,7 +755,7 @@
     "Utah State": {
       "wins": 5,
       "losses": 7,
-      "provisional_games": 1
+      "provisional_games": 0
     },
     "Idaho State": {
       "wins": 1,
@@ -775,7 +775,7 @@
     "UNLV": {
       "wins": 8,
       "losses": 4,
-      "provisional_games": 1
+      "provisional_games": 0
     },
     "Memphis": {
       "wins": 8,
@@ -880,7 +880,7 @@
     "Nevada": {
       "wins": 5,
       "losses": 7,
-      "provisional_games": 1
+      "provisional_games": 0
     },
     "Western Kentucky": {
       "wins": 4,
@@ -940,7 +940,7 @@
     "Sacramento State": {
       "wins": 2,
       "losses": 10,
-      "provisional_games": 1
+      "provisional_games": 0
     },
     "Buffalo": {
       "wins": 9,
