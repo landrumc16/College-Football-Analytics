@@ -141,3 +141,45 @@ def test_discovery_failures_never_stop_the_watcher():
         def step(self, active): raise RuntimeError('feed parser exploded')
     w.announcements, w.event_window = Broken(), (lambda now: True)
     assert w.discover_announcements() == []
+
+
+def test_a_full_scan_never_delays_time_critical_checks():
+    """Threaded (production): step() only queues and collects; a slow 115-feed scan runs on its own thread."""
+    import threading
+    release = threading.Event()
+    def slow(url):
+        release.wait(5)
+        return rss(('Red Raiders Win Big 12 Championship, 31-24 over Utah', NOW - timedelta(minutes=1)), site=url[8:12])
+    m = an.AnnouncementMonitor(slow, lambda: NOW, an.team_resolver(TEAMS, FEEDS),
+                               [(f'C{i}', f'https://c{i:03d}.example/rss') for i in range(9)],
+                               [(f'S{i}', f'https://s{i:03d}.example/rss') for i in range(106)], log=lambda *_: None, threaded=True)
+    import time as clock
+    started = clock.monotonic()
+    assert m.step(active=True) == [] and clock.monotonic() - started < 0.5        # returned at once, nothing read yet
+    assert m.backlog() > 0 and m.next_wait(NOW, True) == 15.0
+    release.set()
+    for _ in range(100):
+        if m.backlog() == 0 and m._worker is None:
+            break
+        clock.sleep(0.02)
+    found = m.step(active=True)
+    assert m.requests == 115 and len(found) == 115 and m.backlog() == 0
+
+
+def test_inline_reads_respect_the_budget_and_conference_feeds_come_first():
+    ticks = iter(range(1000))
+    reads = []
+    m = an.AnnouncementMonitor(lambda url: reads.append(url) or rss(), lambda: NOW, an.team_resolver(TEAMS, FEEDS),
+                               [('Big 12', 'https://big12.example/rss')], [(f'S{i}', f'https://s{i}.example/rss') for i in range(10)],
+                               log=lambda *_: None, timer=lambda: next(ticks))
+    m.step(active=True, budget=4)                                                   # three reads, then return
+    assert reads == ['https://big12.example/rss', 'https://s0.example/rss', 'https://s1.example/rss']
+    m.next_conference = NOW                                                         # conference due again: jumps the queue
+    m.step(active=True, budget=3)
+    assert reads[3:] == ['https://big12.example/rss', 'https://s2.example/rss'] and m.backlog() == 7
+
+
+def test_watcher_runs_discovery_after_the_time_critical_checks():
+    import inspect
+    loop = inspect.getsource(Watcher.run)
+    assert loop.index('self.step()') < loop.index('self.discover_announcements()')

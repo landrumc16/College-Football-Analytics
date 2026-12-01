@@ -24,18 +24,37 @@ def test_only_upstream_validated_data_takes_the_fast_lane():
         assert fp.classify(full) == 'full', full
 
 
+BOT_POLL = [{'author': 'github-actions[bot]', 'message': 'Refresh verified official poll snapshot and current-season intelligence'}]
+
+
 def test_route_requires_a_recorded_ancestor_deployment():
+    data = lambda a, b: ['web/public/fast-results.json']
     assert fp.route(None, 'b' * 40)['lane'] == 'full'
     assert fp.route(LIVE, 'a' * 40)['lane'] == 'full'                                        # same commit: rebuild
     assert fp.route(LIVE, 'b' * 40, ancestor_fn=lambda a, b: False)['lane'] == 'full'
-    fast = fp.route(LIVE, 'b' * 40, changed_fn=lambda a, b: ['web/public/fast-results.json'], ancestor_fn=lambda a, b: True)
+    fast = fp.route(LIVE, 'b' * 40, changed_fn=data, ancestor_fn=lambda a, b: True, commits_fn=lambda a, b: BOT_POLL)
     assert fast['lane'] == 'fast' and fast['base_run_id'] == '42' and fast['base_artifact'] == 'github-pages'
     code = fp.route(LIVE, 'b' * 40, changed_fn=lambda a, b: ['web/public/fast-results.json', 'src/x.py'],
-                    ancestor_fn=lambda a, b: True)
+                    ancestor_fn=lambda a, b: True, commits_fn=lambda a, b: BOT_POLL)
     assert code['lane'] == 'full' and 'src/x.py' in code['reason']
     broken = fp.route(LIVE, 'b' * 40, changed_fn=lambda a, b: (_ for _ in ()).throw(OSError('api down')),
-                      ancestor_fn=lambda a, b: True)
+                      ancestor_fn=lambda a, b: True, commits_fn=lambda a, b: BOT_POLL)
     assert broken['lane'] == 'full'                                                          # any doubt: full build
+
+
+def test_fast_lane_requires_data_validated_by_its_publishing_workflow_not_just_valid_json():
+    """A data file edited by hand (or merged in a pull request) is valid JSON but was never validated by the workflow
+    that publishes it, so it always takes the full build."""
+    data, anc = (lambda a, b: ['web/public/fast-results.json']), (lambda a, b: True)
+    for commits in ([{'author': 'landrumc16', 'message': 'Refresh verified official poll snapshot'}],          # a person
+                    [{'author': 'github-actions[bot]', 'message': 'Update fast results by hand'}],          # unknown job
+                    BOT_POLL + [{'author': 'landrumc16', 'message': 'Merge pull request #200'}],           # mixed range
+                    []):
+        decision = fp.route(LIVE, 'b' * 40, changed_fn=data, ancestor_fn=anc, commits_fn=lambda a, b, c=commits: c)
+        assert decision['lane'] == 'full', commits
+    for message in ('Refresh verified official poll snapshot', 'Retry current-season intelligence for the published polls',
+                    'Refresh CFBD season snapshot', 'Queue AI research rapid batch ai-20261205T010000Z-abc'):
+        assert fp.provenance([{'author': 'github-actions[bot]', 'message': message}]) is None, message
 
 
 def _site(tmp_path):

@@ -914,7 +914,8 @@ class Watcher:
             return []
         now = self.clock()
         try:
-            found = self.announcements.step(self.event_window(now))
+            # Feeds yield to time-critical acquisition: a short read budget per loop, shorter while a CFP release is due.
+            found = self.announcements.step(self.event_window(now), budget=1.0 if self.cfp_due(now) else 3.0)
         except Exception as error:                   # discovery must never stop the watcher
             self.log(f"announcement discovery failed: {str(error)[:160]}")
             return []
@@ -962,8 +963,8 @@ class Watcher:
         while True:
             self.check_chain()
             self.recover_polls()
-            self.discover_announcements()
             plan, _, _ = self.step()
+            self.discover_announcements()                # after the game, poll and CFP checks, never before them
             now = self.clock()
             waits = []
             if plan.intensity != "idle" and (plan.monitors_games or plan.polls_due):
@@ -989,8 +990,8 @@ class Watcher:
                 waits.append(120)  # authorized inbox batches share this watcher, including CFBD quota pauses
             if self.floor is not None and self.floor.pending():
                 waits.append(self.floor.next_wait(now))  # planned floor publication (never shorter than VERIFY_POLL)
-            if self.announcements is not None and self.event_window(now):
-                waits.append(self.announcements.next_wait(now, True))   # official feeds every 2 min in event windows
+            if self.announcements is not None and (self.announcements.backlog() or self.event_window(now)):
+                waits.append(self.announcements.next_wait(now, True))   # feeds every 2 min in windows; finish a backlog
             if self.stay_alive:
                 waits.append(MONITOR_INTERVAL)           # a chained run stays alive until its deadline
             waits = [w for w in waits if w is not None]
@@ -1072,7 +1073,8 @@ def main(argv=None):
         feeds, conferences = official_feeds.load_feeds(), official_feeds.load_conferences()
         conference_urls, school_urls = announcements.feed_urls(feeds, conferences)
         watcher.announcements = announcements.AnnouncementMonitor(
-            providers.rss, watcher.clock, announcements.team_resolver(sorted(known), feeds), conference_urls, school_urls)
+            providers.rss, watcher.clock, announcements.team_resolver(sorted(known), feeds), conference_urls, school_urls,
+            threaded=True)                       # reads on a background thread: never delays CFP, results or polls
     if os.environ.get("OFFICIAL_RESULTS_ENABLED") == "true" and os.environ.get("RAPID_RESULTS_ENABLED") == "true":
         # Free, deterministic official-feed results (no API key, no language model); the paid AI adapter stays optional.
         from . import ai_research, official_feeds

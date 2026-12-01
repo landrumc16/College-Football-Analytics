@@ -14,6 +14,8 @@ from __future__ import annotations
 
 import html
 import re
+import threading
+import time
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
@@ -80,41 +82,88 @@ def feed_urls(feeds, conferences):
 class AnnouncementMonitor:
     """Reads the feeds on its own timer: conference feeds every `active` interval during event windows (every
     `idle` interval otherwise), school feeds every `school` interval. Returns only new, recognised announcements
-    published within `max_age` (older items are history, already reflected by the regular acquisition)."""
+    published within `max_age` (older items are history, already reflected by the regular acquisition).
+
+    With `threaded=True` (the watcher) every network read happens on one background thread: `step` only queues the
+    feeds that came due and collects finished reads, so a full 115-feed scan (about 86 s) or a slow site never delays
+    the watcher's 30-second CFP page reads, game-result checks or poll monitoring. Without it (tests, dry runs) feeds
+    are read inline for at most `budget` seconds per step and the rest is resumed on the next step."""
 
     def __init__(self, read, clock, resolve, conference_urls, school_urls=(), *, active=timedelta(minutes=2),
-                 idle=timedelta(minutes=30), school=timedelta(minutes=15), max_age=timedelta(hours=12), log=print):
+                 idle=timedelta(minutes=30), school=timedelta(minutes=15), max_age=timedelta(hours=12), log=print,
+                 timer=time.monotonic, threaded=False):
         self.read, self.clock, self.resolve, self.log = read, clock, resolve, log
         self.conference_urls, self.school_urls = list(conference_urls), list(school_urls)
         self.schools = {name for name, _ in self.school_urls}
         self.active, self.idle, self.school, self.max_age = active, idle, school, max_age
         self.seen, self.found, self.failures, self.requests = set(), [], {}, 0
         self.next_conference = self.next_school = None
+        self.queue, self.timer, self.threaded = [], timer, threaded     # feeds due but not read yet
+        self._done, self._lock, self._worker = [], threading.Lock(), None
 
-    def _due(self, now, active):
-        due = []
+    def _enqueue(self, now, active):
+        """Add the feeds that came due. Conference feeds go to the front of the queue, schools to the back, and a
+        feed already waiting is never queued twice."""
         if self.next_conference is None or now >= self.next_conference:
             self.next_conference = now + (self.active if active else self.idle)
-            due += self.conference_urls
+            self.queue = [f for f in self.conference_urls if f not in self.queue] + self.queue
         if self.school_urls and (self.next_school is None or now >= self.next_school):
             self.next_school = now + (self.school if active else self.idle)
-            due += self.school_urls
-        return due
+            self.queue += [f for f in self.school_urls if f not in self.queue]
+
+    def backlog(self):
+        with self._lock:
+            return len(self.queue) + len(self._done) + (1 if self._worker is not None else 0)
 
     def next_wait(self, now, active):
+        if self.backlog():
+            return 15.0                                       # collect the remaining feeds on the next loop
         times = [t for t in (self.next_conference, self.next_school if self.school_urls else None) if t]
         return max(30.0, min((t - now).total_seconds() for t in times)) if times else (self.active if active else self.idle).total_seconds()
 
-    def step(self, active):
-        now, new = self.clock(), []
-        for publisher, url in self._due(now, active):
-            try:
+    def _fetch(self, publisher, url):
+        try:
+            return publisher, url, parse_rss(self.read(url)), None
+        except Exception as error:                            # one unreadable feed never blocks the others
+            return publisher, url, None, error
+
+    def _work(self):
+        while True:
+            with self._lock:
+                if not self.queue:
+                    self._worker = None
+                    return
+                publisher, url = self.queue.pop(0)
                 self.requests += 1
-                items = parse_rss(self.read(url))
-                self.failures.pop(url, None)
-            except Exception as error:                        # one unreadable feed never blocks the others
+            result = self._fetch(publisher, url)
+            with self._lock:
+                self._done.append(result)
+
+    def step(self, active, budget=3.0):
+        """Queue the feeds that came due and handle every finished read; never waits for the network when threaded."""
+        now = self.clock()
+        with self._lock:
+            self._enqueue(now, active)
+            if self.threaded:
+                if self.queue and self._worker is None:
+                    self._worker = threading.Thread(target=self._work, name='announcement-feeds', daemon=True)
+                    self._worker.start()
+                done, self._done = self._done, []
+        if not self.threaded:
+            done, started = [], self.timer()
+            while self.queue and self.timer() - started < budget:
+                publisher, url = self.queue.pop(0)
+                self.requests += 1
+                done.append(self._fetch(publisher, url))
+        return self._handle(done, now)
+
+    def _handle(self, done, now):
+        new = []
+        for publisher, url, items, error in done:
+            if error is not None:
                 self.failures[url] = f'{type(error).__name__}: {str(error)[:80]}'
                 continue
+            self.failures.pop(url, None)
             for item in items:
                 key = item['guid']
                 if key in self.seen:
@@ -138,7 +187,8 @@ class AnnouncementMonitor:
 
     def record(self):
         return {'requests': self.requests, 'feeds': len(self.conference_urls) + len(self.school_urls),
-                'unreadable': dict(sorted(self.failures.items())[:20]), 'announcements': self.found[-100:]}
+                'backlog': self.backlog(), 'unreadable': dict(sorted(self.failures.items())[:20]),
+                'announcements': self.found[-100:]}
 
 
 def team_resolver(teams, feeds):

@@ -76,7 +76,7 @@ The event watcher is the research bot. It decides **when** to be active, **what*
 **Announcement discovery (`announcements`).** Every FBS school with an official site (106) and all 9 conference
 offices publish a football RSS feed; the verified URL form is `rss` in `operations/official-feeds.json` (checked on
 GitHub Actions, Dec 1: 115 of 115 feeds returned football items). Conference feeds are read every 2 minutes in event
-windows and school feeds every 15 minutes (robots.txt-checked, identified, one request per feed). Headlines are
+windows and school feeds every 15 minutes (robots.txt-checked, identified, one request per feed). All feed reads run on one background thread and discovery runs after the game, poll and CFP checks in each loop, so a full scan (about 86 s for 115 feeds) or a slow site never delays the 30-second CFP page reads, results or poll monitoring. Headlines are
 recognised as a ranking, result, championship, playoff selection or bowl announcement, and the FBS teams named are
 resolved with the audited aliases. An announcement never publishes anything: it wakes the existing path for that fact
 at once (authoritative poll page; official-calendar results research; CFP selections and calendar-verified bowl games),
@@ -84,8 +84,10 @@ which validates and publishes as before. Each item is processed once (seen GUIDs
 history), and facts already on the live site (a final in `fast-results.json`, a pairing in `postseason-2026.json`)
 are not processed again. Every announcement and the action taken are in the watcher's event ledger.
 
-**Fast publication (`fast_publish`, `dashboard.yml` job `fast`).** When every file changed since the commit the live
-site was built from is a data file its own workflow already validated (provisional results, poll and CFP snapshot,
+**Fast publication (`fast_publish`, `dashboard.yml` job `fast`).** When every commit since the one the live site was
+built from was made by a publishing workflow after its own validation passed (the poll workflow, the rapid results
+publication or data refresh, the research inbox; checked by author and commit message, so a person's commit or a merge
+is never fast) and every changed file is a data file that workflow validated (provisional results, poll and CFP snapshot,
 postseason games, the derived poll analytics committed with them, and their unserved records and evidence), the
 workflow takes the exact artifact of that validated deployment, replaces only those files after checking that each
 parses and has its required fields, and deploys it. Code, the season report, CFP selections (which change the report)

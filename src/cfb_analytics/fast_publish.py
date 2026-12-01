@@ -18,6 +18,7 @@ one: a re-run of an old run, or any out-of-order start, is skipped when the live
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 import os
@@ -64,6 +65,7 @@ def classify(changed):
 REPO = os.environ.get('GITHUB_REPOSITORY', 'landrumc16/College-Football-Analytics')
 
 
+@functools.lru_cache(maxsize=16)
 def compare(base, head):
     """GitHub's compare API (no full clone needed): (status, changed paths). status is 'ahead' when `head` descends
     from `base`, 'behind' when `base` descends from `head`, 'identical' or 'diverged'."""
@@ -75,11 +77,38 @@ def compare(base, head):
     files = [f['filename'] for f in doc.get('files', [])] + [f['previous_filename'] for f in doc.get('files', []) if f.get('previous_filename')]
     if doc.get('status') == 'ahead' and doc.get('total_commits', 0) and len(doc.get('files', [])) >= 300:
         raise ValueError('too many changed files to classify')       # truncated list: never guess, take the full build
-    return doc.get('status'), files
+    commits = [{'author': ((c.get('author') or {}).get('login') or (c.get('commit') or {}).get('author', {}).get('name') or ''),
+                'message': ((c.get('commit') or {}).get('message') or '').split('\n', 1)[0]} for c in doc.get('commits', [])]
+    if doc.get('status') == 'ahead' and len(commits) != doc.get('total_commits', len(commits)):
+        raise ValueError('commit list truncated')                     # every commit must be checked, or full build
+    return doc.get('status'), files, commits
 
 
 def changed_between(base, head):
     return compare(base, head)[1]
+
+
+# Commits made by the publishing workflows only after their own validation passed: the poll workflow (verified poll
+# and CFP snapshot; derived analytics added only after their tests pass), the rapid results publication and the data
+# refresh (validated results), and the research inbox. Anything else (any person's commit, a merge) is never fast.
+VALIDATED_COMMITS = re.compile(r'^(Refresh verified official poll snapshot( and current-season intelligence)?'
+                               r'|Retry current-season intelligence for the published polls'
+                               r'|Refresh CFBD season snapshot|(Queue|Add) AI research rapid batch \S+)$')
+BOT = 'github-actions[bot]'
+
+
+def provenance(commits):
+    """None when every commit came from a validating publishing workflow, otherwise the reason it did not."""
+    if not commits:
+        return 'no commits to check'
+    for c in commits:
+        if c['author'] != BOT or not VALIDATED_COMMITS.match(c['message']):
+            return f"commit not from a validating publisher: {c['author'] or 'unknown'}: {c['message'][:60]}"
+    return None
+
+
+def commits_between(base, head):
+    return compare(base, head)[2]
 
 
 def is_ancestor(older, newer):
@@ -102,8 +131,9 @@ def live_version(live_url, fetch=None, attempts=3):
     return None
 
 
-def route(live, head, changed_fn=changed_between, ancestor_fn=is_ancestor):
-    """Decide the lane: fast only from a known validated deployment that `head` descends from."""
+def route(live, head, changed_fn=changed_between, ancestor_fn=is_ancestor, commits_fn=commits_between):
+    """Decide the lane: fast only from a known validated deployment that `head` descends from, when every commit
+    since then came from a validating publishing workflow and changed only validated data files."""
     if not live or not live.get('commit') or not live.get('run_id') or not live.get('artifact'):
         return {'lane': 'full', 'reason': 'live site has no deployment record yet'}
     base = live['commit']
@@ -113,8 +143,11 @@ def route(live, head, changed_fn=changed_between, ancestor_fn=is_ancestor):
         if not ancestor_fn(base, head):
             return {'lane': 'full', 'reason': f'live commit {base[:8]} is not an ancestor of {head[:8]}'}
         changed = changed_fn(base, head)
+        unvalidated = provenance(commits_fn(base, head))
     except Exception as error:
         return {'lane': 'full', 'reason': f'history unavailable: {error}'}
+    if unvalidated:
+        return {'lane': 'full', 'reason': unvalidated, 'changed': changed}
     lane = classify(changed)
     other = [p for p in changed if p not in SERVED and not UNSERVED.match(p)]
     return {'lane': lane, 'base_commit': base, 'base_run_id': str(live['run_id']), 'base_artifact': live['artifact'],
