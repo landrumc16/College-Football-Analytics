@@ -24,10 +24,10 @@ prerequisite for publishing independently verified facts. Publisher licensing re
 |---|---|---|---|---|
 | Final scores, team records, conference championship results | School and conference calendars (official) | Official publisher; CFBD reconciles | Yes (provisional, then verified) | Teams without an official calendar wait for CFBD |
 | AP Top 25 | NCAA.com, College Poll Archive | Authoritative first, second publisher confirms; records check | Yes | None measured |
-| Coaches Poll | None permitted (USA TODAY paywalled, AFCA robots.txt disallows, CBS terms limit use to personal purposes) | CFBD | **No** | Publishes when CFBD has the release (the watcher retries every 30 minutes) |
+| Coaches Poll | None permitted (see the Dec 1 investigation below) | CFBD | **No** | Publishes when CFBD has the release (the watcher retries every 30 minutes) |
 | CFP rankings | Committee's official release, NCAA.com | Official release; NCAA.com confirms | Yes | None measured |
 | Playoff field, automatic qualifiers, seeds, first round | Official bracket page, NCAA.com bracket | Official 2026-27 rules once all champions are known | Yes | Bracket page layout unseen before Selection Sunday (fails closed, retries) |
-| Bowl assignments, postseason schedule | CFBD postseason games | CFBD | No | Not acquired independently |
+| Bowl assignments, postseason schedule | School and conference calendars (official; `postseason_feeds`), then CFBD | Two independent official publishers list the same pairing within 36 hours; one listing stays pending | Yes (verified games are added until CFBD lists them) | Schools without an official calendar rely on their opponent plus conference calendar, or CFBD |
 
 **AI research.** An interactive AI conversation (such as this one, or ChatGPT) can research and cite public facts,
 but it does not run unattended in production, and a subscription does not include free API access. The automated AI
@@ -40,6 +40,27 @@ each with its source link and verification evidence. Articles, commentary, photo
 layouts are never copied. Paywalls, robots.txt and explicit terms that limit automated or personal use are respected:
 those adapters stay off (USA TODAY, AFCA, CBS Sports, ESPN, Wikipedia). Publicly reported facts are not assumed to
 need individual publisher permission.
+
+**Remaining gaps: Dec 1 investigation (one pass, existing infrastructure).**
+- *Bowl and postseason assignments: solved.* Official school calendars add a postseason game when it is announced. On
+  Dec 1 the live calendars already listed all 11 FBS games after Dec 4 on CFBD's schedule (10 conference championship
+  games and Army-Navy), each with opponent, kickoff and venue (115 requests, none unreadable). 9 of 11 had two or three
+  independent official publishers; Indiana-UCLA and North Texas-UTSA were listed by one calendar each and stay pending
+  (not published). Every pairing, date and home/neutral designation matched CFBD. `postseason_feeds` reads those
+  calendars from Dec 6 to Jan 31 in the poll workflow, and `postseason.merge_announced` adds verified games the site
+  does not list yet. The CFP's own bracket remains authoritative for the playoff (`cfp_selections`).
+- *Coaches Poll: not available at zero cost under the access rules.* Checked on GitHub Actions on Dec 1: USA TODAY
+  (official publisher) returns 402 Payment Required; AFCA's robots.txt disallows automated access; NCAA.com has no
+  Coaches page (404); College Poll Archive lists no Coaches Poll; CBS Sports' terms limit use to personal purposes.
+  The remaining public copies are news articles republishing USA TODAY's poll, and university posts are occasional,
+  not a weekly complete release. Neither is an authorized complete source, so CFBD stays the Coaches fallback.
+
+**NCAA.com determination (PR #105 closed, Dec 1).** No paywall or login; robots.txt allows the pages read; the terms
+restrict copying, publishing or exploiting NCAA Content and downloaded material, and no clause on automated access to
+public pages was found. Only facts are recorded (rank, school, record, points, release date), attributed and linked,
+with page SHA-256 evidence; no articles, video, images, layout or marks. The adapter stays active and is switched off
+if a paywall, robots.txt change, automated-access term or objection appears. Owner approval alone does not establish
+source permission; this is the record of the access and terms review.
 
 ## November 29 reliability corrections
 
@@ -104,7 +125,7 @@ need individual publisher permission.
     | Wikipedia | robots.txt disallows this agent | — | — | Not used |
 
     Publisher licensing requests are paused (owner direction, Dec 1). Adapters stay off only where a paywall, robots.txt or explicit terms restrict automated or personal use; publicly reported facts from permitted sources are recorded with attribution and evidence. The Coaches Poll has no permitted automated source, so it publishes through CFBD.
-  - **Limitations:** the official bracket page layout cannot be seen before Selection Sunday (the parser fails closed if it differs); quarterfinal bowl assignments and the wider bowl schedule still come from CFBD.
+  - **Limitations:** the official bracket page layout cannot be seen before Selection Sunday (the parser fails closed if it differs); bowl assignments come from official school and conference calendars (two publishers) and CFBD.
 - **Recovery does not rely on GitHub's scheduler.** It dropped every scheduled poll run from November 25 to 29, so while the site's AP or Coaches poll is behind the newest released week, the always-running watcher dispatches the poll refresh every 30 minutes. It never stacks runs and makes no CFBD call itself.
 - **AP Top 25, authoritative first.** NCAA.com's AP page is the authoritative publisher. A complete, internally consistent new release is published at once, shown as "College Poll Archive confirmation pending". It counts as consistent when ranks run 1–25, the teams are known and distinct, and point totals never rise with rank.
   - When College Poll Archive posts the same release, the poll becomes two-publisher verified, or is corrected to the rows both list.

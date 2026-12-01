@@ -1,0 +1,15 @@
+{
+  "release": "Bowl and postseason assignments from official school and conference calendars (CFBD optional)",
+  "head_ref": "feature/postseason-calendar-assignments",
+  "added_files": {
+    "src/cfb_analytics/postseason_feeds.py": "Reads the existing official school and conference ICS calendars; a postseason game listed by two independent official publishers is recorded with its calendar URLs"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/postseason.py": {
+      "sha256": "fba0e8c0d3711dee9472da3780aad32e1424473b99dc65b852935828b569323c",
+      "reason": "merge_announced adds calendar-verified postseason games the site does not list yet, with the same model picks; CFBD's row replaces it once listed"
+    }
+  }
+}

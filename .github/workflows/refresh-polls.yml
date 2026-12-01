@@ -64,6 +64,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: PYTHONPATH=src python -m cfb_analytics.cfp_selections
+      - name: Publish bowl assignments listed by two official calendars (no CFBD call)
+        # December 6 to January 31 only (otherwise no requests). Each school and conference calendar is read once; a game
+        # listed by two independent official publishers is added to the postseason page until CFBD lists it.
+        run: PYTHONPATH=src python -m cfb_analytics.postseason_feeds
       - name: Publish verified poll data with its recalculated intelligence in one commit
         # One atomic commit: the poll snapshot (and any CFP/poll evidence) plus the current-season intelligence derived
         # from it offline (weekly poll archive, Report Cards / Hype Index, ranking depth; no CFBD calls), so the site
@@ -82,7 +86,7 @@ jobs:
           git add data/poll-2026-snapshot.json
           git add docs/evidence/cfp-publication-*.json 2>/dev/null || true
           git add docs/evidence/polls 2>/dev/null || true
-          for official in data/cfp-selections-2026.json docs/evidence/cfp-selections-2026.json \
+          for official in data/cfp-selections-2026.json docs/evidence/cfp-selections-2026.json data/postseason-announced-2026.json \
                           web/public/postseason-2026.json research/archive/cfp-projections; do
             if [ -e "$official" ]; then git add "$official"; fi
           done

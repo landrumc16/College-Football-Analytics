@@ -94,11 +94,58 @@ def merge_official(doc, selections, report):
     return dict(doc, games=games)
 
 
+ANNOUNCED = Path(f"data/postseason-announced-{SEASON}.json")
+REGULAR = Path(f"data/cfbd-{SEASON}-games.json")
+
+
+def _load(path):
+    try:
+        return json.loads(path.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def merge_announced(doc, announced, report, scheduled=()):
+    """Add postseason games verified by two official calendars (postseason_feeds) that the site does not list yet,
+    with the same model picks. A pairing already listed (CFBD, the official CFP first round) or already on the
+    regular-season schedule (`scheduled`, e.g. Army-Navy) is left alone, so CFBD's row replaces ours once it lists it."""
+    rows = [g for g in (announced or {}).get("games", []) if g.get("status") == "verified"]
+    if not rows:
+        return doc
+    ratings = {r["team"]: r["rating"] for r in report.get("rankings", [])}
+    meta = report.get("model_metadata", {})
+    edge, scale = meta.get("home_field_advantage", 3.0), meta.get("prediction_scale", 18.0)
+    games = list(doc.get("games", []))
+    listed = {frozenset((g["home"], g["away"])) for g in games} | {frozenset(p) for p in scheduled}
+    for g in rows:
+        if frozenset((g["home"], g["away"])) in listed:
+            continue
+        label = " · ".join(x for x in (g.get("label"), g.get("venue")) if x)
+        row = {"game_id": f"calendar-{SEASON}-{g['away']}-{g['home']}-{g['start_date'][:10]}".replace(" ", "-"),
+               "week": None, "home": g["home"], "away": g["away"], "neutral_site": g["neutral_site"],
+               "start_date": g["start_date"], "completed": False, "home_score": None, "away_score": None,
+               "label": (label + " (official school calendars)").strip()}
+        if g["home"] in ratings and g["away"] in ratings:
+            margin = model_home_margin(ratings[g["home"]], ratings[g["away"]], neutral=g["neutral_site"],
+                                       home_field_advantage=edge)
+            prob = win_probability_from_rating_gap(margin, scale)
+            row["prediction"] = {"home_margin": round(margin, 2), "home_win_probability": round(prob, 4),
+                                 "predicted_winner": g["home"] if margin >= 0 else g["away"]}
+        games.append(row)
+    games.sort(key=lambda g: (g.get("start_date") or "9999", str(g["game_id"])))
+    return dict(doc, games=games)
+
+
+def _scheduled():
+    return [(g["home"], g["away"]) for g in _load(REGULAR).get("games", [])]
+
+
 def write_public_with_official(selections, now=None):
-    report = json.loads(REPORT.read_text()) if REPORT.exists() else {}
-    doc = json.loads(PUBLIC.read_text()) if PUBLIC.exists() else {
-        "season": SEASON, "retrieved_at": (now or datetime.now(timezone.utc)).isoformat(), "games": []}
-    PUBLIC.write_text(json.dumps(merge_official(doc, selections, report), separators=(",", ":")) + "\n")
+    report = _load(REPORT)
+    doc = _load(PUBLIC) or {"season": SEASON, "retrieved_at": (now or datetime.now(timezone.utc)).isoformat(), "games": []}
+    doc = dict(doc, games=[g for g in doc.get("games", []) if not str(g.get("game_id")).startswith("calendar-")])
+    doc = merge_official(doc, selections, report)
+    PUBLIC.write_text(json.dumps(merge_announced(doc, _load(ANNOUNCED), report, _scheduled()), separators=(",", ":")) + "\n")
 
 
 def main():
@@ -119,7 +166,8 @@ def main():
     DATA.write_text(json.dumps(snap, indent=1) + "\n")
     from .cfp_selections import official
     report = json.loads(REPORT.read_text())
-    PUBLIC.write_text(json.dumps(merge_official(public(snap, report), official(), report), separators=(",", ":")) + "\n")
+    doc = merge_official(public(snap, report), official(), report)
+    PUBLIC.write_text(json.dumps(merge_announced(doc, _load(ANNOUNCED), report, _scheduled()), separators=(",", ":")) + "\n")
     print(f"postseason: {len(snap['games'])} games, {sum(g['completed'] for g in snap['games'])} final")
 
 
