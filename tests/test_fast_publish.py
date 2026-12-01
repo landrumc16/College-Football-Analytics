@@ -1,6 +1,7 @@
 """Data-only fast publication (fast_publish): lane choice, file checks, newer-information guard, live confirmation."""
 import hashlib
 import json
+import re
 
 import pytest
 
@@ -95,30 +96,31 @@ def test_version_record_names_the_artifact_the_next_fast_lane_reuses():
     assert v['commit'] == 'c' * 40 and v['run_id'] == '99' and v['artifact'] == 'github-pages-fast' and v['lane'] == 'fast'
 
 
+def _job(text, name):
+    """The text of one top-level job in a workflow (jobs are two-space indented keys)."""
+    body = text.split(f'\n  {name}:\n', 1)[1]
+    return re.split(r'\n  [a-z0-9-]+:\n', body, maxsplit=1)[0]
+
+
 def test_dashboard_wires_the_fast_lane_with_full_build_fallback_and_guards():
-    import yaml
     from pathlib import Path
-    flow = yaml.safe_load((Path(__file__).resolve().parents[1] / '.github/workflows/dashboard.yml').read_text())
-    jobs = flow['jobs']
-    assert flow['concurrency'] == {'group': 'github-pages', 'cancel-in-progress': False}        # one deployment at a time
-    fast = jobs['fast']
-    steps = {s.get('name') or s.get('uses') or s.get('id'): s for s in fast['steps']}
-    assert fast['environment']['name'] == 'github-pages'
-    assert 'fast_publish route' in next(s['run'] for s in fast['steps'] if s.get('id') == 'route')
-    assert any('fast_publish guard' in s.get('run', '') for s in fast['steps'])
-    deploy = next(s for s in fast['steps'] if s.get('id') == 'deployment')
-    assert deploy['if'] == "steps.guard.outputs.deploy == 'true'"
-    assert any('fast_publish confirm' in s.get('run', '') for s in fast['steps'])                 # measured, not estimated
+    text = (Path(__file__).resolve().parents[1] / '.github/workflows/dashboard.yml').read_text()
+    concurrency = text.split('\nconcurrency:\n', 1)[1].split('\n\n', 1)[0]
+    assert 'group: github-pages' in concurrency and 'cancel-in-progress: false' in concurrency    # one deployment at a time
+    fast = _job(text, 'fast')
+    assert 'name: github-pages' in fast and 'fast_publish route' in fast and 'fast_publish guard' in fast
+    deploy = fast.split('- id: deployment', 1)[1].split('- name:', 1)[0]
+    assert "if: steps.guard.outputs.deploy == 'true'" in deploy and 'actions/deploy-pages@v4' in deploy
+    assert 'fast_publish confirm' in fast                                                     # measured, not estimated
     # Full build (all tests and browser smoke) for anything else, and as the fallback when the fast lane fails.
-    build = jobs['build']
-    assert build['needs'] == 'fast' and "needs.fast.outputs.lane != 'fast' || needs.fast.result == 'failure'" in build['if']
-    assert any('pytest -q' in s.get('run', '') for s in build['steps'])
-    assert any(s.get('name') == 'Browser smoke at mobile widths' for s in build['steps'])
-    full_deploy = jobs['deploy']['steps']
-    guard = next(i for i, s in enumerate(full_deploy) if s.get('id') == 'guard')
-    pages = next(i for i, s in enumerate(full_deploy) if s.get('id') == 'deployment')
-    assert guard < pages and full_deploy[pages]['if'] == "steps.guard.outputs.deploy == 'true'"
+    build = _job(text, 'build')
+    assert 'needs: fast' in build and "needs.fast.outputs.lane != 'fast' || needs.fast.result == 'failure'" in build
+    assert 'python -m pytest -q' in build and '- name: Browser smoke at mobile widths' in build
+    full = _job(text, 'deploy')
+    assert full.index('fast_publish guard') < full.index('actions/deploy-pages@v4')
+    pages = full.split('- id: deployment', 1)[1].split('- name:', 1)[0]
+    assert "if: steps.guard.outputs.deploy == 'true'" in pages
     # Post-deployment verification is kept for both lanes.
-    assert any(s.get('name') == 'Verify live desktop, mobile and PWA journeys' for s in jobs['fast-verify']['steps'])
-    assert any(s.get('name') == 'Verify live desktop, mobile and PWA journeys' for s in full_deploy)
-    assert set(jobs['freshness-keeper']['needs']) == {'deploy', 'fast'}
+    assert '- name: Verify live desktop, mobile and PWA journeys' in _job(text, 'fast-verify')
+    assert '- name: Verify live desktop, mobile and PWA journeys' in full
+    assert 'needs: [deploy, fast]' in _job(text, 'freshness-keeper')
