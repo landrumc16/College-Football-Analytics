@@ -138,6 +138,17 @@ def test_live_audit_detects_stale_wrong_or_lagging_deployments(repo):
     site = {'deploy-version.json': version, **served}
     fetch = lambda url: site[url.rsplit('/', 1)[1]]
     assert _ids(ia.live_checks(head, NOW, root=repo, site='https://s/', fetch=fetch)) == set()
+    # A full build recalculates the report and restamps only its build time: not a mismatch (production, Dec 2).
+    report = json.loads(served['season-report.json'])
+    site['season-report.json'] = json.dumps({**report, 'generated_at': '2026-12-02T21:18:54+00:00'}).encode()
+    assert _ids(ia.live_checks(head, NOW, root=repo, site='https://s/', fetch=fetch)) == set()
+    changed = json.loads(served['season-report.json'])
+    changed['rankings'] = changed['rankings'][1:]
+    site['season-report.json'] = json.dumps({**changed, 'generated_at': 'x'}).encode()
+    assert _ids(ia.live_checks(head, NOW, root=repo, site='https://s/', fetch=fetch)) == {'live_data_matches_repository'}
+    site['season-report.json'] = served['season-report.json']
+    site['fast-results.json'] = json.dumps({**json.loads(served['fast-results.json']), 'generated_at': 'x'}).encode()
+    assert _ids(ia.live_checks(head, NOW, root=repo, site='https://s/', fetch=fetch)) == {'live_data_matches_repository'}
     site['fast-results.json'] = b'{"tampered": true}'
     assert _ids(ia.live_checks(head, NOW, root=repo, site='https://s/', fetch=fetch)) == {'live_data_matches_repository'}
     old = json.dumps({'commit': 'a' * 40, 'run_id': '1', 'artifact': 'g', 'lane': 'full', 'deployed_at': 'x'}).encode()

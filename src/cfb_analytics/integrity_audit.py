@@ -31,6 +31,26 @@ ROOT = Path(__file__).resolve().parents[2]
 SITE = 'https://landrumc16.github.io/College-Football-Analytics/'
 LAG_GRACE = timedelta(minutes=30)
 # Repository source -> served path of the data files that every deployment carries verbatim.
+# Fields the full build legitimately restamps when it recalculates a file from the same inputs. The live copy may differ
+# from the repository only in these; every other byte of content must match.
+BUILD_STAMPS = {'season-report.json': ('generated_at',)}
+
+
+def _same_content(served, live_bytes, repo_bytes):
+    if live_bytes == repo_bytes:
+        return True
+    stamps = BUILD_STAMPS.get(served)
+    if not stamps:
+        return False
+    try:
+        live, repo = json.loads(live_bytes), json.loads(repo_bytes)
+    except ValueError:
+        return False
+    if not isinstance(live, dict) or not isinstance(repo, dict):
+        return False
+    return {k: v for k, v in live.items() if k not in stamps} == {k: v for k, v in repo.items() if k not in stamps}
+
+
 LIVE_DATA = {'web/public/fast-results.json': 'fast-results.json', 'data/poll-2026-snapshot.json': 'poll-snapshot.json',
              'web/public/postseason-2026.json': 'postseason-2026.json', 'data/season-2026-report.json': 'season-report.json'}
 
@@ -145,7 +165,7 @@ def live_checks(head, head_time, *, root=ROOT, site=SITE, fetch=_get, compare=No
         mismatched = []
         for source, served in LIVE_DATA.items():
             try:
-                if hashlib.sha256(fetch(site + served)).hexdigest() != hashlib.sha256((root / source).read_bytes()).hexdigest():
+                if not _same_content(served, fetch(site + served), (root / source).read_bytes()):
                     mismatched.append(served)
             except Exception as error:
                 mismatched.append(f'{served} ({type(error).__name__})')
