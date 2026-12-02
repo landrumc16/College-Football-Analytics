@@ -41,7 +41,25 @@ def ensure_watcher(runs, now, needed, dispatch, *, max_per_hour=MAX_STARTS_PER_H
 # Scheduled refreshes whose missed run is re-started here. GitHub drops scheduled starts for hours (Dec 1: the daily
 # 11:23 data refresh and the 10:41 statistics refresh never started), and the CFBD snapshot must never age past the
 # 72-hour rule because of that. Each missed run is started once; the workflows keep their own quota and concurrency.
-RECOVERABLE = ("refresh-data.yml", "v8-stats-refresh.yml")
+def _recoverable():
+    """Workflows whose missed scheduled runs the keeper starts, from the specialist registry (V10-1.1)."""
+    try:
+        from .intelligence import load_registry
+        return tuple(sorted({s["workflow"] for s in load_registry()["specialists"]
+                             if s.get("workflow") and "recover_missed" in (s.get("recovery") or {}).get("mechanism", "")}))
+    except Exception:
+        return ("refresh-data.yml", "v8-stats-refresh.yml")
+
+
+RECOVERABLE = _recoverable()
+INTEGRITY_SEVERITY = {"live_is_current": "warning"}     # a lagging deployment is a warning; wrong data is critical
+
+
+def integrity_alerts(result):
+    """Freshness alerts from a failed integrity audit (V10-2.1)."""
+    return [{"key": f"integrity:{c['id']}", "area": "Data integrity", "severity": INTEGRITY_SEVERITY.get(c["id"], "critical"),
+             "text": f"Integrity check {c['id']} failed: {c['detail'] or 'see the keeper log'}"}
+            for c in result.get("checks", []) if not c["ok"]]
 
 
 def recover_missed(runs, now, crons, dispatch, *, grace=freshness_monitor.SCHEDULE_GRACE):
@@ -87,7 +105,23 @@ def main():
         recovered = [f"could not check missed refreshes: {str(error)[:200]}"]
     for line in recovered:
         print(f"keeper: {line}")
-    alerts = freshness_monitor.run_pass(providers, now=now, snapshot=snapshot, watcher_running=action.startswith(("watcher running", "restarted", "handoff")))
+    from .intelligence import record
+    for line in recovered:
+        record("operations.keeper", "recovery", {"action": line})
+    try:
+        import subprocess
+        from . import integrity_audit
+        head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+        stamp = subprocess.run(["git", "log", "-1", "--format=%cI"], capture_output=True, text=True, check=True).stdout.strip()
+        audit = integrity_audit.audit(live=True, head=head, head_time=datetime.fromisoformat(stamp))
+        problems = integrity_alerts(audit)
+        record("operations.integrity_audit", "passed" if audit["ok"] else "failed", {"failed": [a["key"] for a in problems]})
+        print(f"keeper: integrity audit {'passed' if audit['ok'] else 'failed: ' + ', '.join(a['key'] for a in problems)}")
+    except Exception as error:
+        problems = None                          # unknown: keep whatever integrity alerts are already open
+        print(f"keeper: integrity audit unavailable: {str(error)[:160]}")
+    alerts = freshness_monitor.run_pass(providers, now=now, snapshot=snapshot, watcher_running=action.startswith(("watcher running", "restarted", "handoff")),
+                                        integrity_alerts=problems)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
             f.write(f"## Freshness keeper\n\n{action}\n\n" + "".join(f"- {line}\n" for line in recovered) + "".join(f"- **{a['severity']}** {a['area']}: {a['text']}\n" for a in alerts))

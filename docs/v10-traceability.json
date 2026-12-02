@@ -1,0 +1,725 @@
+{
+ "purpose": "Machine-readable Version 10 traceability (V10-1.4). Levels: planned, implemented, tested, deployed, operationally_verified (docs/V10-ROADMAP.md section 6). tests/test_v10_traceability.py enforces that every roadmap requirement is here and that each claimed level has existing implementation and evidence.",
+ "levels": [
+  "planned",
+  "in_progress",
+  "implemented",
+  "tested",
+  "deployed",
+  "operationally_verified"
+ ],
+ "requirements": [
+  {
+   "id": "V10-1.1",
+   "requirement": "Specialist registry",
+   "milestone": "M1",
+   "pass": "A",
+   "level": "tested",
+   "implementation": [
+    "operations/specialists.json",
+    "src/cfb_analytics/intelligence.py"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_a.py::test_registry_is_valid_and_every_scheduled_workflow_has_a_specialist_with_recovery",
+    "tests/test_v10_pass_a.py::test_registry_rejects_unknown_priority_and_unregistered_schedules"
+   ],
+   "note": "`event_watcher` \u2192 registry"
+  },
+  {
+   "id": "V10-1.2",
+   "requirement": "Data-contract catalogue",
+   "milestone": "M1",
+   "pass": "A",
+   "level": "tested",
+   "implementation": [
+    "operations/data-contracts.json",
+    "src/cfb_analytics/contracts.py"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_a.py::test_every_served_file_has_a_contract_and_satisfies_it",
+    "tests/test_v10_pass_a.py::test_contracts_refuse_truncated_wrong_or_uncontracted_files",
+    "tests/test_v10_pass_a.py::test_fast_lane_files_are_checked_with_the_same_contracts"
+   ],
+   "note": "per-artifact checks \u2192 catalogue"
+  },
+  {
+   "id": "V10-1.3",
+   "requirement": "Intelligence ledger",
+   "milestone": "M1",
+   "pass": "A",
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/intelligence.py"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_a.py::test_ledger_appends_and_summarizes_without_ever_raising"
+   ],
+   "note": "event ledger \u2192 unified ledger"
+  },
+  {
+   "id": "V10-1.4",
+   "requirement": "Traceability enforcement",
+   "milestone": "M1",
+   "pass": "A",
+   "level": "tested",
+   "implementation": [
+    "docs/v10-traceability.json",
+    "tests/test_v10_traceability.py"
+   ],
+   "evidence": [
+    "tests/test_v10_traceability.py::test_every_roadmap_requirement_is_traced",
+    "tests/test_v10_traceability.py::test_claimed_levels_have_existing_implementation_and_evidence"
+   ],
+   "note": "this table \u2192 machine-readable"
+  },
+  {
+   "id": "V10-1.5",
+   "requirement": "Resource scheduler",
+   "milestone": "M1",
+   "pass": "A",
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/intelligence.py"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_a.py::test_scheduler_never_lets_background_work_delay_monitoring_or_spend_protected_capacity",
+    "tests/test_v10_pass_a.py::test_event_days_counted_from_the_schedule_and_release_calendar"
+   ],
+   "note": "`quota_client`, watcher quota plan"
+  },
+  {
+   "id": "V10-2.1",
+   "requirement": "Integrity audits",
+   "milestone": "M2",
+   "pass": "A",
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/integrity_audit.py",
+    "src/cfb_analytics/watch_keeper.py"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_a.py::test_integrity_audit_passes_on_the_published_data",
+    "tests/test_v10_pass_a.py::test_integrity_audit_catches_seeded_corruptions",
+    "tests/test_v10_pass_a.py::test_live_audit_detects_stale_wrong_or_lagging_deployments",
+    "tests/test_v10_pass_a.py::test_integrity_failures_become_freshness_alerts_with_severity"
+   ],
+   "note": "`freshness_monitor`"
+  },
+  {
+   "id": "V10-2.2",
+   "requirement": "Recovery for all scheduled workflows",
+   "milestone": "M2",
+   "pass": "A",
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/watch_keeper.py",
+    "operations/specialists.json"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_a.py::test_keeper_recovers_exactly_the_workflows_the_registry_declares",
+    "tests/test_watch_keeper_recovery.py::test_the_missed_daily_refreshes_of_december_1_are_started_once"
+   ],
+   "note": "`watch_keeper.recover_missed`, chain"
+  },
+  {
+   "id": "V10-2.3",
+   "requirement": "Health view",
+   "milestone": "M2",
+   "pass": "A",
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/freshness_monitor.py",
+    "web/src/ApplicationHealth.tsx"
+   ],
+   "evidence": [
+    "web/tests/mobile-smoke.mjs::Application Health"
+   ],
+   "note": "monitor-status \u2192 Data Sources"
+  },
+  {
+   "id": "V10-2.4",
+   "requirement": "Dependency/security checks",
+   "milestone": "M2",
+   "pass": "A",
+   "level": "tested",
+   "implementation": [
+    ".github/workflows/tests.yml",
+    "tests/test_v10_security.py"
+   ],
+   "evidence": [
+    "tests/test_v10_security.py::test_every_workflow_declares_least_privilege_permissions",
+    "tests/test_v10_security.py::test_only_first_party_actions_pinned_to_a_released_major_version",
+    "tests/test_v10_security.py::test_no_credentials_in_tracked_files",
+    "tests/test_v10_security.py::test_security_job_audits_dependencies"
+   ],
+   "note": "protected guard"
+  },
+  {
+   "id": "V10-2.5",
+   "requirement": "Latency ledger with full denominator",
+   "milestone": "M2",
+   "pass": "A",
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/latency_ledger.py",
+    "operations/latency-ledger.json",
+    ".github/workflows/latency-ledger.yml"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_a.py::test_latency_denominator_counts_every_due_item_including_misses_and_unmeasured",
+    "tests/test_v10_pass_a.py::test_objective_is_verified_only_with_representative_evidence",
+    "tests/test_v10_pass_a.py::test_merge_keeps_the_earliest_publication_and_starts_the_measurement_window",
+    "tests/test_v10_pass_a.py::test_denominator_includes_selections_final_polls_and_lists_untimed_games",
+    "tests/test_v10_pass_a.py::test_official_calendar_batches_confirmed_in_a_later_run_are_joined",
+    "tests/test_v10_pass_a.py::test_latency_recording_never_extends_a_watcher_run"
+   ],
+   "note": "watcher latency, fast-lane receipts"
+  },
+  {
+   "id": "V10-2.6",
+   "requirement": "Safe rollback",
+   "milestone": "M2",
+   "pass": "A",
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/fast_publish.py",
+    ".github/workflows/dashboard.yml"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_a.py::test_rollback_restores_the_application_but_rolls_every_verified_data_file_forward",
+    "tests/test_v10_pass_a.py::test_rollback_refuses_a_bad_data_file_and_writes_nothing",
+    "tests/test_v10_pass_a.py::test_rollback_can_never_replace_newer_live_information",
+    "tests/test_fast_publish.py::test_dashboard_wires_the_fast_lane_with_full_build_fallback_and_guards"
+   ],
+   "note": "`fast_publish` guard"
+  },
+  {
+   "id": "V10-3.1",
+   "requirement": "Continuous forecast evaluation",
+   "milestone": "M3",
+   "pass": "B",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "`v5_forecast_evaluation`"
+  },
+  {
+   "id": "V10-3.2",
+   "requirement": "Calibration and drift alerts",
+   "milestone": "M3",
+   "pass": "B",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "calibration bins"
+  },
+  {
+   "id": "V10-3.3",
+   "requirement": "Fair challenger tournament",
+   "milestone": "M3",
+   "pass": "B",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "`dual_evaluation`, `v8_challenger`, `v7_market_metrics`"
+  },
+  {
+   "id": "V10-3.4",
+   "requirement": "Recommendation reports",
+   "milestone": "M3",
+   "pass": "B",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "`v34_promotion`"
+  },
+  {
+   "id": "V10-3.5",
+   "requirement": "Segment accountability view",
+   "milestone": "M3",
+   "pass": "B",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "`PredictionAccountability.tsx`"
+  },
+  {
+   "id": "V10-4.1",
+   "requirement": "Team intelligence contract",
+   "milestone": "M4",
+   "pass": "B",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "`ratings`, `v8_stats`"
+  },
+  {
+   "id": "V10-4.2",
+   "requirement": "Matchup intelligence",
+   "milestone": "M4",
+   "pass": "B",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "`explain_publish`"
+  },
+  {
+   "id": "V10-4.3",
+   "requirement": "Form and trend detection",
+   "milestone": "M4",
+   "pass": "B",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "V8 trend/volatility"
+  },
+  {
+   "id": "V10-4.4",
+   "requirement": "Team Profile panels",
+   "milestone": "M4",
+   "pass": "B",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "`TeamProfile.tsx`"
+  },
+  {
+   "id": "V10-4.5",
+   "requirement": "Emerging contenders",
+   "milestone": "M4/M6",
+   "pass": "C",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "Stock Watch, `cfp`"
+  },
+  {
+   "id": "V10-4.6",
+   "requirement": "Vulnerable contenders",
+   "milestone": "M4/M6",
+   "pass": "C",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "Contenders & Pretenders"
+  },
+  {
+   "id": "V10-4.7",
+   "requirement": "Misleading records",
+   "milestone": "M4/M6",
+   "pass": "C",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "ratings, close-game data"
+  },
+  {
+   "id": "V10-4.8",
+   "requirement": "Upset watch",
+   "milestone": "M4/M6",
+   "pass": "C",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "incumbent probabilities"
+  },
+  {
+   "id": "V10-4.9",
+   "requirement": "Championship-caliber profiles",
+   "milestone": "M4/M6",
+   "pass": "C",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "V8 adjusted stats"
+  },
+  {
+   "id": "V10-4.10",
+   "requirement": "Improvement and decline",
+   "milestone": "M4/M6",
+   "pass": "C",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "trajectory, Stock Watch"
+  },
+  {
+   "id": "V10-5.1",
+   "requirement": "Study registry and pre-registration",
+   "milestone": "M5",
+   "pass": "C",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "V8 protocol pattern"
+  },
+  {
+   "id": "V10-5.2",
+   "requirement": "Reproducibility runner",
+   "milestone": "M5",
+   "pass": "C",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "research scripts"
+  },
+  {
+   "id": "V10-5.3",
+   "requirement": "Statistical safeguards",
+   "milestone": "M5",
+   "pass": "C",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "as-of contracts"
+  },
+  {
+   "id": "V10-5.4",
+   "requirement": "\u226512 foundational studies (R1\u2013R14)",
+   "milestone": "M5",
+   "pass": "C",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "`backtest`, `v4_*`, `v34_*`, `v7_validation`"
+  },
+  {
+   "id": "V10-5.5",
+   "requirement": "Continuing research agenda",
+   "milestone": "M5",
+   "pass": "C",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "coordinator scheduler"
+  },
+  {
+   "id": "V10-5.6",
+   "requirement": "Findings publication (nulls included)",
+   "milestone": "M5",
+   "pass": "C",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "`HistoricalResults.tsx`"
+  },
+  {
+   "id": "V10-6.1",
+   "requirement": "Verified poll history",
+   "milestone": "M6",
+   "pass": "DP",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "accepted history, CPA archive"
+  },
+  {
+   "id": "V10-6.2",
+   "requirement": "CFP ranking archive",
+   "milestone": "M6",
+   "pass": "DP",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "`cfp_publish` evidence"
+  },
+  {
+   "id": "V10-6.3",
+   "requirement": "Ranking intelligence",
+   "milestone": "M6",
+   "pass": "C",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "`ranking_depth`, Stock Watch"
+  },
+  {
+   "id": "V10-6.4",
+   "requirement": "Trajectory intelligence",
+   "milestone": "M6",
+   "pass": "C",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "`v5_program_trajectory`"
+  },
+  {
+   "id": "V10-6.5",
+   "requirement": "Rankings/Teams upgrades",
+   "milestone": "M6",
+   "pass": "C",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "`PollRankings.tsx`, `RankingDepth.tsx`"
+  },
+  {
+   "id": "V10-6.6",
+   "requirement": "Historical adjusted statistics",
+   "milestone": "M6",
+   "pass": "DP",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "`v8_sources`, quota pacing"
+  },
+  {
+   "id": "V10-7.1",
+   "requirement": "Verified QB changes",
+   "milestone": "M7",
+   "pass": "C",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "`announcements`, CFBD player stats"
+  },
+  {
+   "id": "V10-7.2",
+   "requirement": "Official player availability",
+   "milestone": "M7",
+   "pass": "C",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "`announcements`"
+  },
+  {
+   "id": "V10-7.3",
+   "requirement": "Returning production",
+   "milestone": "M7",
+   "pass": "C",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "`talent`"
+  },
+  {
+   "id": "V10-7.4",
+   "requirement": "Transfer changes",
+   "milestone": "M7",
+   "pass": "C",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "`v34_talent_matchups`"
+  },
+  {
+   "id": "V10-7.5",
+   "requirement": "Coaching changes",
+   "milestone": "M7",
+   "pass": "C",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "`coaching`, `announcements`"
+  },
+  {
+   "id": "V10-7.6",
+   "requirement": "Coverage and limitations",
+   "milestone": "M7",
+   "pass": "C",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "\u2014"
+  },
+  {
+   "id": "V10-8.1",
+   "requirement": "Playoff and title paths",
+   "milestone": "M8",
+   "pass": "D",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "`cfp`, `v6_scenarios`"
+  },
+  {
+   "id": "V10-8.2",
+   "requirement": "Resum\u00e9 comparisons",
+   "milestone": "M8",
+   "pass": "D",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "M6 resum\u00e9 metrics"
+  },
+  {
+   "id": "V10-8.3",
+   "requirement": "Bracket intelligence",
+   "milestone": "M8",
+   "pass": "D",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "`cfp_selections`, `postseason`"
+  },
+  {
+   "id": "V10-8.4",
+   "requirement": "Playoff accountability",
+   "milestone": "M8",
+   "pass": "D",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "`cfp` outputs"
+  },
+  {
+   "id": "V10-9.1",
+   "requirement": "Favorite-team briefing",
+   "milestone": "M9",
+   "pass": "D",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "`EditorialHome.tsx`"
+  },
+  {
+   "id": "V10-9.2",
+   "requirement": "Since-last-visit changes",
+   "milestone": "M9",
+   "pass": "D",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "local storage"
+  },
+  {
+   "id": "V10-9.3",
+   "requirement": "Multi-team follow",
+   "milestone": "M9",
+   "pass": "D",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "`FavoriteDefaults.tsx`"
+  },
+  {
+   "id": "V10-9.4",
+   "requirement": "Accessibility/privacy review",
+   "milestone": "M9",
+   "pass": "D",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "axe"
+  },
+  {
+   "id": "V10-9.5",
+   "requirement": "Structured Football Analyst",
+   "milestone": "M9",
+   "pass": "D",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "`SchoolSearch.tsx`, published JSON"
+  },
+  {
+   "id": "V10-10.1",
+   "requirement": "Consolidated acceptance suite",
+   "milestone": "M10",
+   "pass": "E",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "existing suites"
+  },
+  {
+   "id": "V10-10.2",
+   "requirement": "Human usability testing",
+   "milestone": "M10",
+   "pass": "E",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "beta group (#27)"
+  },
+  {
+   "id": "V10-10.3",
+   "requirement": "Release notes and evidence",
+   "milestone": "M10",
+   "pass": "E",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "V9 pattern"
+  },
+  {
+   "id": "V10-10.4",
+   "requirement": "Zero-cost verification",
+   "milestone": "M10",
+   "pass": "E",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "guardrails"
+  },
+  {
+   "id": "V10-10.5",
+   "requirement": "Capability status report",
+   "milestone": "M10",
+   "pass": "E",
+   "level": "planned",
+   "implementation": [],
+   "evidence": [],
+   "note": "section 6 levels"
+  },
+  {
+   "id": "V10-G.1",
+   "requirement": "Five-minute objective (full denominator)",
+   "milestone": "All",
+   "pass": "\u2014",
+   "level": "operationally_verified",
+   "implementation": [],
+   "evidence": [
+    "Latency ledger \u226595%"
+   ],
+   "note": "watcher, fast lane"
+  },
+  {
+   "id": "V10-G.2",
+   "requirement": "No methodology change without approval",
+   "milestone": "All",
+   "pass": "\u2014",
+   "level": "operationally_verified",
+   "implementation": [],
+   "evidence": [
+    "Decision records"
+   ],
+   "note": "promotion gate, guard"
+  },
+  {
+   "id": "V10-G.3",
+   "requirement": "Authentic records preserved",
+   "milestone": "All",
+   "pass": "\u2014",
+   "level": "operationally_verified",
+   "implementation": [],
+   "evidence": [
+    "Archive integrity tests"
+   ],
+   "note": "immutable archives"
+  },
+  {
+   "id": "V10-G.4",
+   "requirement": "Design and navigation preserved",
+   "milestone": "All",
+   "pass": "\u2014",
+   "level": "operationally_verified",
+   "implementation": [],
+   "evidence": [
+    "Byte-identical guard, browser suites"
+   ],
+   "note": "style guards, table standard"
+  },
+  {
+   "id": "V10-G.5",
+   "requirement": "V9 acceptance and issue #74 completed first",
+   "milestone": "All",
+   "pass": "0",
+   "level": "in_progress",
+   "implementation": [],
+   "evidence": [],
+   "note": "production monitoring"
+  }
+ ]
+}

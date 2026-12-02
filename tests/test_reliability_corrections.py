@@ -101,8 +101,10 @@ def test_provisional_or_stale_input_never_overrides_a_confirmed_final(tmp_path):
 def test_deployments_finish_instead_of_cancelling_each_other():
     """Nov 29 production: rapid publications every ~7 minutes cancelled each ~8-minute deployment in turn."""
     text = (ROOT / '.github/workflows/dashboard.yml').read_text()
-    block = text.split('\nconcurrency:\n', 1)[1].split('\n\n', 1)[0]
-    assert 'group: github-pages' in block and 'cancel-in-progress: false' in block
+    # V10 safeguard 5: the queue covers the two deploying jobs (fast, deploy); a deployment is still never cancelled.
+    for job in ('  fast:\n', '  deploy:\n'):
+        block = text.split(job, 1)[1].split('    runs-on:', 1)[0]
+        assert 'group: github-pages' in block and 'cancel-in-progress: false' in block, job
 
 
 def test_rapid_only_deploys_skip_the_duplicate_suite_but_nothing_else():

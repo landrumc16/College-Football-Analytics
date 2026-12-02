@@ -82,3 +82,11 @@ jobs:
           path: event-ledger.json
           if-no-files-found: ignore
           retention-days: 30
+      - name: Keep the intelligence ledger
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: intelligence-ledger-watcher
+          path: intelligence-ledger.jsonl
+          if-no-files-found: ignore
+          retention-days: 90

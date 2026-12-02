@@ -2,7 +2,37 @@ name: Python model tests
 on:
   push:
   pull_request:
+permissions:
+  contents: read   # least privilege (V10-2.4): this workflow only reads the repository
+
 jobs:
+  security:
+    # V10-2.4: dependency and supply-chain checks at no cost. Known high-severity advisories in the production web
+    # dependencies, or a broken Python dependency set, fail the check; the static policy tests run in pytest.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Audit production web dependencies
+        working-directory: web
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm audit --omit=dev --audit-level=high
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Python dependency consistency and known vulnerabilities
+        # pip check: compatible versions; pip-audit: published advisories (PyPI/OSV) for the installed dependencies.
+        # pip-audit runs only in this CI job and is not a dependency of the application.
+        run: |
+          python -m pip install -e '.[dev]'
+          python -m pip check
+          python -m pip install pip-audit
+          # Fails on any known vulnerability in the installed dependencies; only the local editable package itself
+          # (this repository, not a published distribution) is skipped.
+          pip-audit --skip-editable
   pytest:
     runs-on: ubuntu-latest
     steps:

@@ -1,6 +1,6 @@
 # Version 10 master roadmap
 
-**Status:** revised roadmap proposed for final owner approval (initiated December 2, 2026; revision 2 incorporates the
+**Status:** approved by the owner (December 2, 2026); Pass A in development on `v10-development`. Earlier status: revised roadmap proposed for final owner approval (initiated December 2, 2026; revision 2 incorporates the
 owner's final-refinement direction of the same day). No broad implementation until this roadmap is approved; no merge
 without explicit owner approval at a tested SHA.
 
@@ -54,7 +54,8 @@ decision loop stays **when → what → publish → verify → stop**.
 | Analyst and briefings | Deterministic answers and favorite-team briefings | `FavoriteDefaults`, `EditorialHome`, explanations | Structured Football Analyst; briefings |
 
 The coordinator owns one **resource scheduler**: every specialist declares its CFBD calls, requests per source and CI
-minutes. Production acquisition always takes precedence over research and backfill.
+minutes. Production acquisition always takes precedence: research and background processing never run during an event
+window, never delay essential monitoring, and never consume protected acquisition capacity (`intelligence.allow`).
 
 ## 3. Milestones
 
@@ -237,7 +238,7 @@ and a definition of complete. Requirement IDs (`V10-x.y`) feed the traceability 
 
 | ID | Requirement | Permitted sources | Coverage and limits |
 |---|---|---|---|
-| `V10-7.1` | **Verified quarterback changes** (starter changes and season-ending changes) | Official school/conference announcements (announcement discovery); CFBD per-game player statistics after games (starter identified by attempts) | Pregame changes only when officially announced. Post-game identification is retrospective and labelled. |
+| `V10-7.1` | **Verified quarterback changes** (starter changes and season-ending changes) | Official school/conference announcements (announcement discovery); official post-game reports naming the starter | Recorded only when an official source names the starter. **Passing attempts or other statistics alone never establish a starting quarterback.** |
 | `V10-7.2` | **Significant officially reported player availability** | Official availability reports where a conference or school publishes them; official announcements | Only where an official report exists; no rumor, social media or unofficial injury sources; coverage by conference documented |
 | `V10-7.3` | **Returning production** | CFBD returning-production data (derived) | Seasons and teams CFBD covers; derived only |
 | `V10-7.4` | **Transfer changes** | CFBD transfer data (derived); official announcements | Public commitment facts only; no personal data beyond public roster facts |
@@ -262,7 +263,7 @@ and a definition of complete. Requirement IDs (`V10-x.y`) feed the traceability 
 - **Existing:** 10,000-season CFP Monte Carlo; conference races; contenders; playoff what-if; official selections (12-team rules); first round; calendar-verified bowls; CFP rankings acquisition.
 - **Partial:** no dynamic paths, resumé comparisons, bracket intelligence or playoff accountability.
 - **Missing:**
-  - `V10-8.1` dynamic paths to the playoff and conference titles, verified by simulation;
+  - `V10-8.1` dynamic paths to the playoff and conference titles. **Mathematical elimination and guaranteed qualification require deterministic verification** (exhaustive enumeration or proof over the remaining outcomes under the official rules); simulation supplies probabilities only, never clinch or elimination claims;
   - `V10-8.2` resumé comparisons for bubble teams (transparent formulas; M6 resumé metrics);
   - `V10-8.3` bracket intelligence after selections (M4 matchup intelligence and incumbent probabilities) within the 5-minute objective;
   - `V10-8.4` playoff accountability: probabilities vs actual selections and results.
@@ -271,7 +272,7 @@ and a definition of complete. Requirement IDs (`V10-x.y`) feed the traceability 
 - **Cost:** $0.
 - **Risk:** path-search complexity. Bounded search, each path verified by simulation.
 - **Complete when:**
-  - paths match simulation for every contender in replay of the archived 2026 season;
+  - clinch and elimination claims are proven deterministically, and probabilities match simulation, for every contender in replay of the archived 2026 season;
   - bracket intelligence publishes within 5 minutes in a replayed Selection Sunday;
   - operational verification follows on the next live Selection Sunday (section 6).
 
@@ -374,6 +375,7 @@ Every requirement is reported at exactly one level, never higher than its eviden
 - **Missed and late publications count as failures**, including items that never published and the Coaches Poll when only CFBD supplies it.
 - No exclusions except documented source outages, which are reported separately and never removed silently.
 - The latency ledger (V10-2.5) computes this automatically.
+- **The 95% objective remains unverified until the window holds representative production evidence** (at least 100 completed FBS games and 6 ranking releases), however good the percentage looks.
 
 **Safe rollback.** Rollback restores application code only; verified data always rolls forward. A rollback can never
 deploy a commit older than the live verified data (newer-information guard). Rehearsed in CI.
@@ -400,17 +402,17 @@ evidence.
 
 | ID | Requirement | M | Pass | Level now | Implementation (reuse → new) | Acceptance evidence |
 |---|---|---|---|---|---|---|
-| V10-1.1 | Specialist registry | M1 | A | Planned | `event_watcher` → registry | Specialists run from registry |
-| V10-1.2 | Data-contract catalogue | M1 | A | Planned | per-artifact checks → catalogue | CI contract test over every published JSON |
-| V10-1.3 | Intelligence ledger | M1 | A | Planned | event ledger → unified ledger | Append-only schema tests |
-| V10-1.4 | Traceability enforcement | M1 | A | Planned | this table → machine-readable | Fails on unmapped requirement |
-| V10-1.5 | Resource scheduler | M1 | A | Partial | `quota_client`, watcher quota plan | Research never displaces production (test) |
-| V10-2.1 | Integrity audits | M2 | A | Planned | `freshness_monitor` | Seeded-corruption test |
-| V10-2.2 | Recovery for all scheduled workflows | M2 | A | Partial | `watch_keeper.recover_missed`, chain | Fault-injection suite |
-| V10-2.3 | Health view | M2 | A | Planned | monitor-status → Data Sources | Browser test |
-| V10-2.4 | Dependency/security checks | M2 | A | Planned | protected guard | CI audit job |
-| V10-2.5 | Latency ledger with full denominator | M2 | A | Partial | watcher latency, fast-lane receipts | Ledger includes misses; window report |
-| V10-2.6 | Safe rollback | M2 | A | Planned | `fast_publish` guard | Rollback rehearsal keeps newer data |
+| V10-1.1 | Specialist registry | M1 | A | Tested (Pass A) | `event_watcher` → registry | Registry validated in CI; scheduler and keeper recovery driven by it |
+| V10-1.2 | Data-contract catalogue | M1 | A | Tested (Pass A) | per-artifact checks → catalogue | CI contract test over every published JSON |
+| V10-1.3 | Intelligence ledger | M1 | A | Tested (Pass A) | event ledger → unified ledger | Append-only schema tests |
+| V10-1.4 | Traceability enforcement | M1 | A | Tested (Pass A) | this table → machine-readable | Fails on unmapped requirement |
+| V10-1.5 | Resource scheduler | M1 | A | Tested (Pass A) | `quota_client`, watcher quota plan | Research never displaces production (test) |
+| V10-2.1 | Integrity audits | M2 | A | Tested (Pass A) | `freshness_monitor` | Seeded-corruption test |
+| V10-2.2 | Recovery for all scheduled workflows | M2 | A | Tested (Pass A) | `watch_keeper.recover_missed`, chain | Fault-injection suite |
+| V10-2.3 | Health view | M2 | A | Tested (Pass A) | monitor-status → Data Sources | Browser test |
+| V10-2.4 | Dependency/security checks | M2 | A | Tested (Pass A) | protected guard | CI audit job |
+| V10-2.5 | Latency ledger with full denominator | M2 | A | Tested (Pass A) | watcher latency, fast-lane receipts | Ledger includes misses; window report |
+| V10-2.6 | Safe rollback | M2 | A | Tested (Pass A) | `fast_publish` guard | Rollback rehearsal keeps newer data |
 | V10-3.1 | Continuous forecast evaluation | M3 | B | Partial | `v5_forecast_evaluation` | 100% of finished authentic forecasts scored |
 | V10-3.2 | Calibration and drift alerts | M3 | B | Planned | calibration bins | Drift alert test |
 | V10-3.3 | Fair challenger tournament | M3 | B | Partial | `dual_evaluation`, `v8_challenger`, `v7_market_metrics` | Equivalent-information test; intervals |
@@ -444,7 +446,7 @@ evidence.
 | V10-7.4 | Transfer changes | M7 | C | Partial | `v34_talent_matchups` | Coverage test |
 | V10-7.5 | Coaching changes | M7 | C | Partial | `coaching`, `announcements` | Per-program source test |
 | V10-7.6 | Coverage and limitations | M7 | C | Planned | — | Published coverage tables |
-| V10-8.1 | Playoff and title paths | M8 | D | Planned | `cfp`, `v6_scenarios` | Simulation cross-check (2026 replay) |
+| V10-8.1 | Playoff and title paths | M8 | D | Planned | `cfp`, `v6_scenarios` | Deterministic clinch/elimination proofs + simulation cross-check (2026 replay) |
 | V10-8.2 | Resumé comparisons | M8 | D | Planned | M6 resumé metrics | Formula tests |
 | V10-8.3 | Bracket intelligence | M8 | D | Partial | `cfp_selections`, `postseason` | ≤5 min in replay; live next Selection Sunday |
 | V10-8.4 | Playoff accountability | M8 | D | Planned | `cfp` outputs | Post-season scoring |

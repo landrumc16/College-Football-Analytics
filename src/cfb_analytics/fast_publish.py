@@ -42,15 +42,10 @@ SERVED = {
 # Records and evidence committed alongside them that the site does not serve.
 UNSERVED = re.compile(r'^(operations/rapid-state\.json|operations/rapid-inbox(\.json|/.*)|research/archive/(rapid-confirmed|polls|cfp-projections)/.*'
                       r'|docs/evidence/(polls/.*|cfp-publication-[0-9-]+\.json|announcements/.*)'
-                      r'|data/postseason-announced-2026\.json|operations/announcements-seen\.json)$')
-# Minimum shape of each served file, so a truncated or wrong file never goes live.
-REQUIRED = {
-    'fast-results.json': ('schema_version', 'records', 'events', 'generated_at'),
-    'postseason-2026.json': ('season', 'games'),
-    'v5-program-report-cards.json': ('as_of', 'current_season'),
-    'hype-ranking-depth.json': ('current_season', 'latest_week'),
-    'poll-snapshot.json': ('season', 'week', 'ap_top25', 'coaches_top25'),
-}
+                      r'|data/postseason-announced-2026\.json|operations/announcements-seen\.json|operations/latency-ledger\.json)$')
+# Rollback (V10-2.6) restores an earlier validated application artifact and rolls every verified data file forward
+# from the current commit, so a rollback never replaces newer verified information. The season report is data too.
+ROLLBACK_DATA = {**SERVED, 'data/season-2026-report.json': 'season-report.json'}
 
 
 def classify(changed):
@@ -93,7 +88,8 @@ def changed_between(base, head):
 # refresh (validated results), and the research inbox. Anything else (any person's commit, a merge) is never fast.
 VALIDATED_COMMITS = re.compile(r'^(Refresh verified official poll snapshot( and current-season intelligence)?'
                                r'|Retry current-season intelligence for the published polls'
-                               r'|Refresh CFBD season snapshot|(Queue|Add) AI research rapid batch \S+)$')
+                               r'|Refresh CFBD season snapshot|(Queue|Add) AI research rapid batch \S+'
+                               r'|Record publication latency)$')
 BOT = 'github-actions[bot]'
 
 
@@ -158,22 +154,25 @@ def route(live, head, changed_fn=changed_between, ancestor_fn=is_ancestor, commi
             'changed': changed, 'reason': 'validated data files only' if lane == 'fast' else f'non-data changes: {other[:5]}'}
 
 
-def overlay(site, repo='.', changed=None):
-    """Replace the served data files in the extracted artifact with the committed ones and check every one."""
-    site, repo = Path(site), Path(repo)
+def overlay(site, repo='.', changed=None, mapping=None):
+    """Replace the served data files in the extracted artifact with the committed ones; each must satisfy its data
+    contract (operations/data-contracts.json) before anything is written."""
+    from . import contracts
+    site, repo, mapping = Path(site), Path(repo), SERVED if mapping is None else mapping
     if not (site / 'index.html').is_file():
         raise ValueError('base artifact has no index.html')
-    copied = []
-    for source, target in SERVED.items():
+    catalogue = contracts.load()
+    staged = []
+    for source, target in mapping.items():
         if changed is not None and source not in changed:
             continue
         data = (repo / source).read_bytes()
-        doc = json.loads(data)                                   # never deploy a file that does not parse
-        if not isinstance(doc, (dict, list)) or not doc:
-            raise ValueError(f'{source} is empty')
-        missing = [k for k in REQUIRED[target] if not isinstance(doc, dict) or k not in doc]
-        if missing:
-            raise ValueError(f'{source} lacks {missing}')
+        problems = contracts.validate_bytes(data, contracts.for_site(target, catalogue))   # never deploy a bad file
+        if problems:
+            raise ValueError(f'{source}: ' + '; '.join(problems))
+        staged.append((target, data))
+    copied = []
+    for target, data in staged:                                  # all checked first: nothing is half-replaced
         (site / target).write_bytes(data)
         copied.append({'path': target, 'sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data)})
     return copied
@@ -219,6 +218,11 @@ def confirm(live_url, files, commit_time, *, fetch=None, attempts=20, pause=3, c
             'live_at': live_at.isoformat(), 'commit_to_live_seconds': round((live_at - committed).total_seconds(), 1)}
 
 
+def _record(decision, detail):
+    from .intelligence import record
+    record('operations.publication', decision, detail)
+
+
 def _output(**values):
     path = os.environ.get('GITHUB_OUTPUT')
     lines = [f'{k}={v}' for k, v in values.items()]
@@ -230,7 +234,7 @@ def _output(**values):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('command', choices=['route', 'overlay', 'guard', 'confirm', 'version'])
+    parser.add_argument('command', choices=['route', 'overlay', 'guard', 'confirm', 'version', 'rollback'])
     parser.add_argument('--live-url', default='https://landrumc16.github.io/College-Football-Analytics/')
     parser.add_argument('--head', default=os.environ.get('GITHUB_SHA', ''))
     parser.add_argument('--base')
@@ -244,6 +248,7 @@ def main(argv=None):
     if args.command == 'route':
         decision = route(live_version(args.live_url), args.head)
         print(f"Publication lane: {decision['lane']} ({decision['reason']})")
+        _record('route', {'lane': decision['lane'], 'reason': decision['reason'], 'head': args.head})
         _output(lane=decision['lane'], base_commit=decision.get('base_commit', ''),
                 base_run_id=decision.get('base_run_id', ''), base_artifact=decision.get('base_artifact', ''))
         return 0
@@ -254,6 +259,17 @@ def main(argv=None):
         Path('fast-files.json').write_text(json.dumps(files))
         _output(replaced=len(files))
         print(f'Fast lane: {len(files)} validated data files replaced: ' + ', '.join(f['path'] for f in files))
+        return 0
+    if args.command == 'rollback':
+        # The site directory holds the earlier validated application artifact; every verified data file is rolled
+        # forward from the current commit (`--head`), so newer information always survives a rollback.
+        files = overlay(args.site, '.', None, ROLLBACK_DATA)
+        (Path(args.site) / VERSION_FILE).write_text(json.dumps(dict(
+            version(args.head, args.run_id, args.artifact, 'rollback', files), application_run=args.base)) + '\n')
+        Path('fast-files.json').write_text(json.dumps(files))
+        _output(replaced=len(files))
+        _record('rollback_prepared', {'application_run': args.base, 'data_commit': args.head, 'files': len(files)})
+        print(f'Rollback: application from run {args.base}; {len(files)} verified data files rolled forward to {args.head[:8]}')
         return 0
     if args.command == 'version':
         Path(args.site, VERSION_FILE).write_text(json.dumps(version(args.head, args.run_id, args.artifact, args.lane)) + '\n')
@@ -267,15 +283,20 @@ def main(argv=None):
     files = json.loads(Path('fast-files.json').read_text()) if Path('fast-files.json').exists() else []
     if Path(args.site, VERSION_FILE).is_file():
         files.append({'path': VERSION_FILE, 'sha256': hashlib.sha256(Path(args.site, VERSION_FILE).read_bytes()).hexdigest()})
+    status_only = not any(f['path'] != VERSION_FILE for f in files)
     receipt = confirm(args.live_url, files, args.commit_time)
-    receipt.update(lane=args.lane, commit=args.head, run_id=args.run_id)
+    receipt.update(lane=args.lane, commit=args.head, run_id=args.run_id, status_only=status_only)
+    if status_only:
+        # A status refresh publishes no new data: its commit may be hours old, so this is not a publication latency.
+        receipt['commit_to_live_seconds'] = None
     Path(args.receipt).write_text(json.dumps(receipt, indent=1) + '\n')
+    _record('published' if receipt['confirmed'] else 'unconfirmed', receipt)
     print(json.dumps(receipt))
     summary = os.environ.get('GITHUB_STEP_SUMMARY')
     if summary:
         with open(summary, 'a') as handle:
-            handle.write(f"### Publication ({args.lane})\n\nCommit to live: **{receipt['commit_to_live_seconds']} s**; "
-                         f"confirmed: {receipt['confirmed']}\n")
+            handle.write(f"### Publication ({args.lane})\n\n" + ('Status refresh (no new data); ' if status_only else
+                         f"Commit to live: **{receipt['commit_to_live_seconds']} s**; ") + f"confirmed: {receipt['confirmed']}\n")
     return 0 if receipt['confirmed'] else 1
 
 

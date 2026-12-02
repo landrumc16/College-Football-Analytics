@@ -1,0 +1,271 @@
+{
+ "purpose": "Specialist registry (Version 10, V10-1.1): every responsibility the intelligence coordinator (the event watcher) and the existing workflows carry out, with its schedule, outputs, resource budget, priority and recovery. Priorities: production (essential acquisition and publication; never deferred), enrichment (verification and statistics; deferred only below the protected CFBD capacity), background (research, backfill, audits; outside event windows and within their own monthly budget). intelligence.py validates this file and schedules from it.",
+ "cfbd_monthly_allowance": 1000,
+ "specialists": [
+  {
+   "id": "operations.watcher",
+   "module": "cfb_analytics.event_watcher",
+   "workflow": "event-watcher.yml",
+   "priority": "production",
+   "when": "chained runs; checks follow the event calendar (games, polls, CFP releases), idle outside windows",
+   "outputs": [
+    "workflow dispatches",
+    "event-ledger.json"
+   ],
+   "budget": {
+    "cfbd_calls_per_day": 25,
+    "requests_per_run": 2000
+   },
+   "recovery": {
+    "mechanism": "watcher chain + watch_keeper.ensure_watcher",
+    "reference": "src/cfb_analytics/watch_keeper.py"
+   }
+  },
+  {
+   "id": "operations.keeper",
+   "module": "cfb_analytics.watch_keeper",
+   "workflow": null,
+   "priority": "production",
+   "when": "after every deployment, poll refresh, data refresh and watcher run",
+   "outputs": [
+    "recovery dispatches",
+    "freshness alerts",
+    "integrity audit"
+   ],
+   "budget": {
+    "cfbd_calls_per_day": 0,
+    "requests_per_run": 60
+   },
+   "recovery": {
+    "mechanism": "runs inside every workflow that ends a publication",
+    "reference": ".github/workflows/dashboard.yml"
+   }
+  },
+  {
+   "id": "operations.publication",
+   "module": "cfb_analytics.fast_publish",
+   "workflow": "dashboard.yml",
+   "priority": "production",
+   "when": "every data commit (fast lane), code commit (full build), status refresh or approved rollback",
+   "outputs": [
+    "live site",
+    "deploy-version.json",
+    "fast-publication-receipt"
+   ],
+   "budget": {
+    "cfbd_calls_per_day": 0,
+    "ci_minutes_per_run": 8
+   },
+   "recovery": {
+    "mechanism": "fast lane falls back to the full build in the same run; newer-information guard",
+    "reference": "src/cfb_analytics/fast_publish.py"
+   }
+  },
+  {
+   "id": "operations.integrity_audit",
+   "module": "cfb_analytics.integrity_audit",
+   "workflow": null,
+   "priority": "background",
+   "when": "after every deployment (keeper) and in CI",
+   "outputs": [
+    "integrity report",
+    "freshness alerts"
+   ],
+   "budget": {
+    "cfbd_calls_per_day": 0,
+    "requests_per_run": 12
+   },
+   "recovery": {
+    "mechanism": "re-runs with the next keeper pass",
+    "reference": "src/cfb_analytics/watch_keeper.py"
+   }
+  },
+  {
+   "id": "operations.latency_ledger",
+   "module": "cfb_analytics.latency_ledger",
+   "workflow": "latency-ledger.yml",
+   "priority": "background",
+   "when": "after every watcher run (separate workflow: never extends a watcher run or holds the deployment queue)",
+   "outputs": [
+    "operations/latency-ledger.json",
+    "health latency summary"
+   ],
+   "budget": {
+    "cfbd_calls_per_day": 0,
+    "requests_per_run": 0
+   },
+   "recovery": {
+    "mechanism": "merges the next run's ledger; items never measured stay in the denominator as missed",
+    "reference": ".github/workflows/latency-ledger.yml"
+   }
+  },
+  {
+   "id": "acquisition.results",
+   "module": "cfb_analytics.official_feeds",
+   "workflow": "event-watcher.yml",
+   "priority": "production",
+   "when": "game windows (official school and conference calendars)",
+   "outputs": [
+    "rapid inbox batches",
+    "fast-results.json"
+   ],
+   "budget": {
+    "cfbd_calls_per_day": 0,
+    "requests_per_run": 400
+   },
+   "recovery": {
+    "mechanism": "research step retries every round; CFBD reconciliation",
+    "reference": "src/cfb_analytics/ai_research.py"
+   }
+  },
+  {
+   "id": "acquisition.rankings",
+   "module": "cfb_analytics.poll_sources",
+   "workflow": "refresh-polls.yml",
+   "priority": "production",
+   "when": "poll and CFP release windows; watcher dispatches on detection",
+   "outputs": [
+    "data/poll-2026-snapshot.json",
+    "docs/evidence/polls",
+    "docs/evidence/cfp-publication-*.json"
+   ],
+   "budget": {
+    "cfbd_calls_per_day": 4,
+    "requests_per_run": 30
+   },
+   "recovery": {
+    "mechanism": "watcher poll recovery (event_watcher.recover_polls) every 30 minutes while behind",
+    "reference": "src/cfb_analytics/event_watcher.py"
+   }
+  },
+  {
+   "id": "acquisition.selections",
+   "module": "cfb_analytics.cfp_selections",
+   "workflow": "refresh-polls.yml",
+   "priority": "production",
+   "when": "Selection Sunday",
+   "outputs": [
+    "data/cfp-selections-2026.json"
+   ],
+   "budget": {
+    "cfbd_calls_per_day": 0,
+    "requests_per_run": 10
+   },
+   "recovery": {
+    "mechanism": "watcher poll recovery re-dispatches while selections are pending",
+    "reference": "src/cfb_analytics/event_watcher.py"
+   }
+  },
+  {
+   "id": "acquisition.bowls",
+   "module": "cfb_analytics.postseason_feeds",
+   "workflow": "refresh-polls.yml",
+   "priority": "production",
+   "when": "December 6 to January 31",
+   "outputs": [
+    "data/postseason-announced-2026.json",
+    "web/public/postseason-2026.json"
+   ],
+   "budget": {
+    "cfbd_calls_per_day": 0,
+    "requests_per_run": 120
+   },
+   "recovery": {
+    "mechanism": "every poll refresh re-reads the calendars",
+    "reference": "src/cfb_analytics/postseason_feeds.py"
+   }
+  },
+  {
+   "id": "acquisition.announcements",
+   "module": "cfb_analytics.announcements",
+   "workflow": "event-watcher.yml",
+   "priority": "production",
+   "when": "conference feeds every 2 minutes in event windows, schools every 15, all every 30 on standby (background thread)",
+   "outputs": [
+    "announcement ledger",
+    "wake-ups of existing acquisition"
+   ],
+   "budget": {
+    "cfbd_calls_per_day": 0,
+    "requests_per_run": 3500
+   },
+   "recovery": {
+    "mechanism": "unreadable feeds isolated and retried next cycle",
+    "reference": "src/cfb_analytics/announcements.py"
+   }
+  },
+  {
+   "id": "reconciliation.cfbd",
+   "module": "cfb_analytics.refresh",
+   "workflow": "refresh-data.yml",
+   "priority": "production",
+   "when": "daily baseline, watcher-detected finals, CFBD quota reset",
+   "outputs": [
+    "data/cfbd-2026-games.json",
+    "data/season-2026-report.json"
+   ],
+   "budget": {
+    "cfbd_calls_per_day": 6,
+    "ci_minutes_per_run": 6
+   },
+   "recovery": {
+    "mechanism": "watch_keeper.recover_missed (missed scheduled run started once)",
+    "reference": "src/cfb_analytics/watch_keeper.py"
+   }
+  },
+  {
+   "id": "enrichment.statistics",
+   "module": "cfb_analytics.v8_sources",
+   "workflow": "v8-stats-refresh.yml",
+   "priority": "enrichment",
+   "when": "after game weekends (Sunday to Tuesday)",
+   "outputs": [
+    "web/public/v8-team-stats.json"
+   ],
+   "budget": {
+    "cfbd_calls_per_day": 7,
+    "ci_minutes_per_run": 3
+   },
+   "recovery": {
+    "mechanism": "watch_keeper.recover_missed (missed scheduled run started once)",
+    "reference": "src/cfb_analytics/watch_keeper.py"
+   }
+  },
+  {
+   "id": "accountability.evaluation",
+   "module": "cfb_analytics.report",
+   "workflow": "refresh-data.yml",
+   "priority": "enrichment",
+   "when": "every data refresh (archived pregame forecasts scored against finals)",
+   "outputs": [
+    "season report prediction_accuracy"
+   ],
+   "budget": {
+    "cfbd_calls_per_day": 0
+   },
+   "recovery": {
+    "mechanism": "re-scored at the next refresh",
+    "reference": "src/cfb_analytics/pipeline.py"
+   }
+  },
+  {
+   "id": "data_preparation.backfill",
+   "module": "scripts.v10_data_inventory",
+   "workflow": null,
+   "priority": "background",
+   "when": "outside event windows, after Selection Sunday, within the background CFBD budget and source crawl delays",
+   "outputs": [
+    "docs/V10-DATA-PREPARATION.md",
+    "research/v10/data-inventory.json"
+   ],
+   "budget": {
+    "cfbd_calls_per_month": 150,
+    "requests_per_run": 200
+   },
+   "recovery": {
+    "mechanism": "resumable; never runs when the scheduler refuses",
+    "reference": "src/cfb_analytics/intelligence.py"
+   }
+  }
+ ]
+}

@@ -16,6 +16,9 @@ on:
       - '.github/workflows/dynamic-team-strength-research.yml'
   workflow_dispatch:
 
+permissions:
+  contents: read   # least privilege (V10-2.4): this workflow only reads the repository
+
 jobs:
   research-tests:
     runs-on: ubuntu-latest

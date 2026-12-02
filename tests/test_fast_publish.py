@@ -125,16 +125,19 @@ def _job(text, name):
 def test_dashboard_wires_the_fast_lane_with_full_build_fallback_and_guards():
     from pathlib import Path
     text = (Path(__file__).resolve().parents[1] / '.github/workflows/dashboard.yml').read_text()
-    concurrency = text.split('\nconcurrency:\n', 1)[1].split('\n\n', 1)[0]
-    assert 'group: github-pages' in concurrency and 'cancel-in-progress: false' in concurrency    # one deployment at a time
     fast = _job(text, 'fast')
+    for job in (fast, _job(text, 'deploy')):                                              # one deployment at a time
+        assert 'group: github-pages' in job and 'cancel-in-progress: false' in job
+    for job in ('fast-verify', 'freshness-keeper', 'build'):                              # never hold the queue
+        assert 'group: github-pages' not in _job(text, job), job
     assert 'name: github-pages' in fast and 'fast_publish route' in fast and 'fast_publish guard' in fast
     deploy = fast.split('- id: deployment', 1)[1].split('- name:', 1)[0]
     assert "if: steps.guard.outputs.deploy == 'true'" in deploy and 'actions/deploy-pages@v4' in deploy
     assert 'fast_publish confirm' in fast                                                     # measured, not estimated
     # Full build (all tests and browser smoke) for anything else, and as the fallback when the fast lane fails.
     build = _job(text, 'build')
-    assert 'needs: fast' in build and "needs.fast.outputs.lane != 'fast' || needs.fast.result == 'failure'" in build
+    assert 'needs: fast' in build and "(needs.fast.outputs.lane == 'fast' && needs.fast.result == 'failure')" in build
+    assert "needs.fast.outputs.lane != 'rollback'" in build             # a failed rollback never rebuilds current code
     assert 'python -m pytest -q' in build and '- name: Browser smoke at mobile widths' in build
     full = _job(text, 'deploy')
     assert full.index('fast_publish guard') < full.index('actions/deploy-pages@v4')
@@ -147,4 +150,18 @@ def test_dashboard_wires_the_fast_lane_with_full_build_fallback_and_guards():
     # Same-commit automated runs refresh only the footer (no 5-minute rebuild holding the queue); manual runs rebuild.
     assert 'freshness_monitor --site-status site/monitor-status.json' in fast
     assert "needs.fast.outputs.replaced != '0'" in _job(text, 'fast-verify')
+    assert 'fast_publish rollback' in fast and 'rollback_application_run' in text
     assert '"$(git log -1 --format=%an)" != "github-actions[bot]"' in fast and 'lane=full' in fast
+
+
+def test_status_refresh_receipts_never_report_a_publication_latency(tmp_path, monkeypatch):
+    """Dec 2 08:14 production: a status-only refresh of a 3-hour-old commit reported 12,180 s commit-to-live."""
+    import json
+    monkeypatch.chdir(tmp_path)
+    site = tmp_path / 'site'; site.mkdir()
+    (site / fp.VERSION_FILE).write_text('{}')
+    (tmp_path / 'fast-files.json').write_text('[]')
+    monkeypatch.setattr(fp, 'confirm', lambda url, files, t: {'confirmed': True, 'unconfirmed': [], 'commit_to_live_seconds': 12180.3})
+    assert fp.main(['confirm', '--site', 'site', '--commit-time', '2026-12-02T04:51:43+00:00', '--head', 'a' * 40]) == 0
+    receipt = json.loads((tmp_path / 'fast-publication-receipt.json').read_text())
+    assert receipt['status_only'] is True and receipt['commit_to_live_seconds'] is None

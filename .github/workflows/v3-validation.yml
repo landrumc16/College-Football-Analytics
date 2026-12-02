@@ -17,6 +17,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read   # least privilege (V10-2.4): this workflow only reads the repository
+
 jobs:
   regression:
     runs-on: ubuntu-latest

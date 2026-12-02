@@ -262,10 +262,12 @@ def sync_issue(github, alerts, now, log=print, keep=()):
 
 
 # ---- one pass ----------------------------------------------------------------------------------------------------------
-def run_pass(providers, *, now=None, snapshot, quota=None, watcher_alerts=None, watcher_running=True, log=print, report=True, crons=None):
+def run_pass(providers, *, now=None, snapshot, quota=None, watcher_alerts=None, watcher_running=True, log=print, report=True, crons=None,
+             integrity_alerts=None):
     """Collect state (GitHub API, live site, official CFP page; no CFBD calls), assess and sync the issue.
 
     quota=None or watcher_alerts=None means this caller cannot evaluate those alerts (a keeper): existing ones are kept.
+    integrity_alerts (V10-2.1) come from the keeper's integrity audit; callers that do not audit keep the existing ones.
     The site is redeployed only when the critical alerts change, because only those (and the watcher state) appear
     in its Data status."""
     now = now or datetime.now(timezone.utc)
@@ -306,10 +308,12 @@ def run_pass(providers, *, now=None, snapshot, quota=None, watcher_alerts=None, 
             log(f"freshness: official CFP page unavailable: {str(error)[:120]}")
     alerts = assess(now, runs=runs, crons=workflow_crons() if crons is None else crons, snapshot=snapshot, live_report=live_report, live_polls=live_polls,
                     official_cfp_exists=official, quota=quota, watcher_running=watcher_running, watcher_alerts=watcher_alerts or (), observed_finals=observed_finals)
+    alerts = alerts + list(integrity_alerts or ())
     for a in alerts:
         log(f"freshness {a['severity']}: {a['area']}: {a['text']}")
     if report:
-        keep = (("quota-",) if quota is None else ()) + (("watcher:",) if watcher_alerts is None else ())
+        keep = (("quota-",) if quota is None else ()) + (("watcher:",) if watcher_alerts is None else ()) \
+            + (("integrity:",) if integrity_alerts is None else ())
         try:
             critical = lambda items: sorted(a["key"] for a in items if a["severity"] == "critical")
             before = critical(issue_alerts(open_issue(providers.github)))
@@ -341,7 +345,29 @@ def site_status(providers, now, snapshot):
         status["alerts"] = json.loads(m.group(1))["alerts"] if m else []
     except Exception as error:
         status["alerts_error"] = str(error)[:120]
+    status["health"] = health()
     return status
+
+
+def health(now=None):
+    """Application health for the Research → Data Sources view (V10-2.3): the repository integrity audit and the
+    publication-latency objective with its full denominator. Offline and quick; never blocks a deployment."""
+    out = {}
+    try:
+        from . import integrity_audit
+        result = integrity_audit.audit()
+        out["integrity"] = {"ok": result["ok"], "checks": [{k: c[k] for k in ("id", "ok", "detail")} for c in result["checks"]]}
+    except Exception as error:
+        out["integrity"] = {"ok": None, "error": str(error)[:120]}
+    try:
+        from . import latency_ledger
+        report = latency_ledger.window_report(14, now)
+        out["latency"] = {k: report[k] for k in ("window_days", "window_start", "denominator", "counts", "by_kind",
+                                                 "within_share", "representative", "objective_status", "target_seconds")}
+        out["latency"]["outages"] = len(report.get("outages", []))
+    except Exception as error:
+        out["latency"] = {"error": str(error)[:120]}
+    return out
 
 
 def main(argv=None):

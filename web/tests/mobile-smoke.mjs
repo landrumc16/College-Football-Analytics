@@ -537,6 +537,30 @@ try {
         await official.getByRole('row').filter({ hasText: topTeam }).locator('td').nth(2).getByText('#1').waitFor();
       } finally { await pollPage.close(); }
     }
+    // V10-2.3: Application Health in Research → Data Sources, from monitor-status.json. Missed and unmeasured
+    // publications and failing integrity checks must be visible; the objective stays unverified without evidence.
+    if (width === 390) {
+      const healthPage = await browser.newPage({ viewport: { width, height: 844 } });
+      const counts = (w, l, u, m) => ({ within: w, late: l, unbounded: u, missed: m });
+      await healthPage.route('**/monitor-status.json', route => route.fulfill({ status: 200, contentType: 'application/json',
+        body: JSON.stringify({ generated_at: '2026-12-06T06:00:00+00:00', watcher: { state: 'active' }, alerts: [],
+          health: { integrity: { ok: false, checks: [{ id: 'contracts', ok: true, detail: '' },
+                                                     { id: 'records_vs_results', ok: false, detail: 'Browser fixture: one record differs' }] },
+            latency: { window_days: 14, denominator: 5, counts: counts(2, 1, 1, 1), by_kind: { game: counts(2, 1, 1, 0), ranking: counts(0, 0, 0, 1) },
+              within_share: 0.4, representative: false, objective_status: 'unverified: insufficient evidence', target_seconds: 300, outages: 1 } } }) }));
+      try {
+        await healthPage.goto(baseUrl, { waitUntil: 'networkidle' });
+        await navigate(healthPage, 'sources');
+        await healthPage.getByText('Application Health', { exact: true }).click();
+        const health = healthPage.getByRole('region', { name: 'Application health' });
+        await health.getByText('Data Integrity · 1 of 2 Checks Failing', { exact: true }).waitFor();
+        await health.getByText('Browser fixture: one record differs', { exact: false }).waitFor();
+        await health.getByText('Not Yet Verified (insufficient evidence)', { exact: false }).waitFor();
+        const ranking = health.getByRole('row').filter({ hasText: 'Ranking Releases' });
+        await ranking.locator('td').nth(5).getByText('1', { exact: true }).waitFor();            // the missed release is counted
+        await health.getByText('Source outages recorded: 1', { exact: false }).waitFor();
+      } finally { await healthPage.close(); }
+    }
     await navigate(page, 'research');
     const archive = page.getByRole('region', { name: 'Independent pregame forecast verification' });
     await archive.getByRole('heading', { name: 'Verified Pregame Picks' }).waitFor();

@@ -1,0 +1,297 @@
+{
+ "purpose": "Unified data contracts (Version 10, V10-1.2): every JSON file the site serves, its repository source and producer, and the fields it must carry. contracts.py checks them in CI and before every fast or rollback deployment; integrity_audit checks the live site against them.",
+ "contracts": [
+  {
+   "site": "fast-results.json",
+   "source": "web/public/fast-results.json",
+   "producer": "rapid_results / refresh-data rapid publication",
+   "required": [
+    "schema_version",
+    "records",
+    "events",
+    "generated_at"
+   ]
+  },
+  {
+   "site": "poll-snapshot.json",
+   "source": "data/poll-2026-snapshot.json",
+   "producer": "poll workflow (poll_refresh, cfp_publish)",
+   "required": [
+    "season",
+    "week",
+    "ap_top25",
+    "coaches_top25",
+    "poll_weeks",
+    "retrieved_at"
+   ]
+  },
+  {
+   "site": "postseason-2026.json",
+   "source": "web/public/postseason-2026.json",
+   "producer": "postseason, cfp_selections, postseason_feeds",
+   "required": [
+    "season",
+    "games"
+   ]
+  },
+  {
+   "site": "season-report.json",
+   "source": "data/season-2026-report.json",
+   "producer": "report (refresh-data)",
+   "required": [
+    "season",
+    "rankings",
+    "predictions",
+    "schedule",
+    "model_metadata",
+    "retrieved_at",
+    "data_freshness",
+    "cfp"
+   ]
+  },
+  {
+   "site": "v5-program-report-cards.json",
+   "source": "web/public/v5-program-report-cards.json",
+   "producer": "poll workflow derived analytics",
+   "required": [
+    "as_of",
+    "current_season",
+    "programs"
+   ]
+  },
+  {
+   "site": "hype-ranking-depth.json",
+   "source": "web/public/hype-ranking-depth.json",
+   "producer": "poll workflow derived analytics",
+   "required": [
+    "current_season",
+    "latest_week",
+    "schema_version"
+   ]
+  },
+  {
+   "site": "dual-projections.json",
+   "source": "web/public/dual-projections.json",
+   "producer": "dual_publish",
+   "required": [
+    "schema_version",
+    "season",
+    "models",
+    "games"
+   ]
+  },
+  {
+   "site": "explanations.json",
+   "source": "web/public/explanations.json",
+   "producer": "static methodology copy",
+   "required": [
+    "rankings",
+    "schedule"
+   ]
+  },
+  {
+   "site": "prediction-explanations.json",
+   "source": "web/public/prediction-explanations.json",
+   "producer": "explain_publish",
+   "required": [
+    "games",
+    "generated_at"
+   ]
+  },
+  {
+   "site": "v34-recruiting-research.json",
+   "source": "web/public/v34-recruiting-research.json",
+   "producer": "V3.4 research",
+   "required": [
+    "scope",
+    "scorecard"
+   ]
+  },
+  {
+   "site": "v5-forecast-evaluation.json",
+   "source": "web/public/v5-forecast-evaluation.json",
+   "producer": "v5_forecast_evaluation",
+   "required": [
+    "models",
+    "evaluation_scope",
+    "eligible_completed_games"
+   ]
+  },
+  {
+   "site": "v5-historical-games-research.json",
+   "source": "web/public/v5-historical-games-research.json",
+   "producer": "V5 research",
+   "required": [
+    "schema_version",
+    "programs",
+    "seasons"
+   ]
+  },
+  {
+   "site": "v5-historical-results-preview.json",
+   "source": "web/public/v5-historical-results-preview.json",
+   "producer": "V5 research",
+   "required": [
+    "schema_version",
+    "programs"
+   ]
+  },
+  {
+   "site": "v5-historical-results.json",
+   "source": "web/public/v5-historical-results.json",
+   "producer": "V5 research (verified)",
+   "required": [
+    "schema_version",
+    "programs",
+    "status"
+   ]
+  },
+  {
+   "site": "v6-prediction-research.json",
+   "source": "web/public/v6-prediction-research.json",
+   "producer": "V6 research",
+   "required": [
+    "authentic_incumbent",
+    "folds"
+   ]
+  },
+  {
+   "site": "v6-program-context.json",
+   "source": "web/public/v6-program-context.json",
+   "producer": "V6 foundation",
+   "required": [
+    "schema_version",
+    "programs",
+    "sources"
+   ]
+  },
+  {
+   "site": "v6-scenario-input.json",
+   "source": "web/public/v6-scenario-input.json",
+   "producer": "V6 scenarios",
+   "required": [
+    "schema_version",
+    "season",
+    "games",
+    "draws"
+   ]
+  },
+  {
+   "site": "v7-market-metrics.json",
+   "source": "web/public/v7-market-metrics.json",
+   "producer": "v7_market_metrics",
+   "required": [
+    "schema_version",
+    "teams",
+    "methodology",
+    "attribution"
+   ]
+  },
+  {
+   "site": "v7-team-market-history.json",
+   "source": "web/public/v7-team-market-history.json",
+   "producer": "v7_market_archive",
+   "required": [
+    "schema_version",
+    "teams",
+    "seasons",
+    "attribution"
+   ]
+  },
+  {
+   "site": "v8-team-stats.json",
+   "source": "web/public/v8-team-stats.json",
+   "producer": "v8_publish",
+   "required": [
+    "schema_version",
+    "season",
+    "teams",
+    "definitions"
+   ]
+  },
+  {
+   "site": "v7-team-lines/*.json",
+   "source": "web/public/v7-team-lines/*.json",
+   "producer": "v7_market_archive (per team)",
+   "required": [
+    "schema_version",
+    "team",
+    "games",
+    "attribution"
+   ]
+  },
+  {
+   "site": "v7-model-market/*.json",
+   "source": "web/public/v7-model-market/*.json",
+   "producer": "v7_market_metrics (per team)",
+   "required": [
+    "schema_version",
+    "team",
+    "games",
+    "attribution"
+   ]
+  },
+  {
+   "site": "monitor-status.json",
+   "source": null,
+   "producer": "freshness_monitor --site-status (build and fast lane)",
+   "required": [
+    "generated_at",
+    "watcher",
+    "alerts"
+   ]
+  },
+  {
+   "site": "deploy-version.json",
+   "source": null,
+   "producer": "fast_publish version/overlay (every deployment)",
+   "required": [
+    "commit",
+    "run_id",
+    "artifact",
+    "lane",
+    "deployed_at"
+   ]
+  },
+  {
+   "site": "historical-backtest.json",
+   "source": null,
+   "producer": "dashboard build (backtest)",
+   "required": [
+    "games",
+    "weekly_coverage",
+    "model"
+   ]
+  },
+  {
+   "site": "v2-research-summary.json",
+   "source": null,
+   "producer": "dashboard build (V2 summary)",
+   "required": [
+    "type",
+    "overall",
+    "by_season"
+   ]
+  },
+  {
+   "site": "team-intelligence.json",
+   "source": null,
+   "producer": "dashboard build (V9 evidence)",
+   "required": [
+    "schema_version",
+    "season",
+    "teams"
+   ]
+  },
+  {
+   "site": "v9-accountability.json",
+   "source": null,
+   "producer": "dashboard build (V9 evidence)",
+   "required": [
+    "schema_version",
+    "models",
+    "scored_rows"
+   ]
+  }
+ ]
+}

@@ -10,8 +10,15 @@ type Polls = { poll_weeks?: Record<string, number>; ap_published_at?: string; co
   cfp_published_at?: string; cfp_week?: number } | null
 export type MonitorAlert = { key?: string; area: string; severity: 'critical' | 'warning'; text: string }
 // monitor-status.json, written at each deployment and whenever the monitor's alerts change.
+export type HealthCounts = { within: number; late: number; unbounded: number; unmeasured?: number; missed: number }
+export type AppHealth = {
+  integrity?: { ok: boolean | null; checks?: { id: string; ok: boolean; detail: string }[]; error?: string }
+  latency?: { window_days?: number; window_start?: string; denominator?: number; counts?: HealthCounts
+    by_kind?: { game: HealthCounts; ranking: HealthCounts }; within_share?: number | null; representative?: boolean
+    objective_status?: string; target_seconds?: number; outages?: number; error?: string }
+}
 export type MonitorStatus = { generated_at?: string; watcher?: { state?: 'active' | 'stopped' | 'idle' | 'unknown'; last_run_at?: string | null }
-  alerts: MonitorAlert[] }
+  alerts: MonitorAlert[]; health?: AppHealth }
 
 // Official 2026 CFP release dates (matches poll_refresh.CFP_DATES). Weekly releases air at 18:00 Central (00:00 UTC
 // the next day); selection day (Sunday 6 December) at 11:00 Central (17:00 UTC).
