@@ -1,0 +1,52 @@
+name: Record publication latency
+
+# V10-2.5: folds each finished watcher run's measured detections and publications into operations/latency-ledger.json.
+# A separate workflow (own concurrency group) so recording never extends a watcher run or delays the next watcher's
+# start, and never holds the deployment queue. Items the watcher never measured stay in the denominator.
+on:
+  workflow_run:
+    workflows: ['Event-driven game-day watcher']
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write    # commits operations/latency-ledger.json
+  actions: read      # reads the finished watcher run's event-ledger artifact
+
+concurrency:
+  group: latency-ledger
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retrieve the watcher's event ledger
+        id: ledger
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: event-ledger
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          path: /tmp/watcher
+      - name: Merge and commit
+        if: steps.ledger.outcome == 'success'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            PYTHONPATH=src python -m cfb_analytics.latency_ledger merge /tmp/watcher/event-ledger.json \
+              --run-id "${{ github.event.workflow_run.id }}"
+            git add operations/latency-ledger.json
+            git diff --cached --quiet && { echo 'Latency ledger unchanged.'; exit 0; }
+            git commit -q -m "Record publication latency" && git push -q origin HEAD:main && exit 0
+            sleep $((attempt * 5))
+          done
+          echo '::warning::latency ledger not recorded after 3 attempts (the next watcher run merges its own report)'

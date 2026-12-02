@@ -23,10 +23,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Python dependency consistency
+      - name: Python dependency consistency and known vulnerabilities
+        # pip check: compatible versions; pip-audit: published advisories (PyPI/OSV) for the installed dependencies.
+        # pip-audit runs only in this CI job and is not a dependency of the application.
         run: |
           python -m pip install -e '.[dev]'
           python -m pip check
+          python -m pip install pip-audit
+          pip-audit --skip-editable --strict
   pytest:
     runs-on: ubuntu-latest
     steps:

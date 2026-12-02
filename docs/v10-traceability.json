@@ -82,7 +82,8 @@
     "src/cfb_analytics/intelligence.py"
    ],
    "evidence": [
-    "tests/test_v10_pass_a.py::test_scheduler_never_lets_background_work_delay_monitoring_or_spend_protected_capacity"
+    "tests/test_v10_pass_a.py::test_scheduler_never_lets_background_work_delay_monitoring_or_spend_protected_capacity",
+    "tests/test_v10_pass_a.py::test_event_days_counted_from_the_schedule_and_release_calendar"
    ],
    "note": "`quota_client`, watcher quota plan"
   },
@@ -162,12 +163,15 @@
    "implementation": [
     "src/cfb_analytics/latency_ledger.py",
     "operations/latency-ledger.json",
-    ".github/workflows/event-watcher.yml"
+    ".github/workflows/latency-ledger.yml"
    ],
    "evidence": [
     "tests/test_v10_pass_a.py::test_latency_denominator_counts_every_due_item_including_misses_and_unmeasured",
     "tests/test_v10_pass_a.py::test_objective_is_verified_only_with_representative_evidence",
-    "tests/test_v10_pass_a.py::test_merge_keeps_the_earliest_publication_and_starts_the_measurement_window"
+    "tests/test_v10_pass_a.py::test_merge_keeps_the_earliest_publication_and_starts_the_measurement_window",
+    "tests/test_v10_pass_a.py::test_denominator_includes_selections_final_polls_and_lists_untimed_games",
+    "tests/test_v10_pass_a.py::test_official_calendar_batches_confirmed_in_a_later_run_are_joined",
+    "tests/test_v10_pass_a.py::test_latency_recording_never_extends_a_watcher_run"
    ],
    "note": "watcher latency, fast-lane receipts"
   },

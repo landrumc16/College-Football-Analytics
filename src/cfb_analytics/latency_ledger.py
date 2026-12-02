@@ -6,8 +6,10 @@
 Objective: at least 95% of completed FBS game results and new ranking releases are live within five minutes of
 authoritative availability. This module makes that measurable without flattering it:
 
-- **Denominator:** every completed FBS-vs-FBS game and every ranking release (AP and Coaches weekly polls, CFP
-  releases) due in the window, taken from the schedule and release calendar, not from what happened to be published.
+- **Denominator:** every completed game involving an FBS team (FBS-vs-FCS included; regular season and postseason)
+  and every ranking release due in the window (AP and Coaches weekly and final polls, every CFP rankings release, the
+  official CFP selections), taken from the schedule and release calendar, not from what happened to be published.
+  Games without a kickoff time are listed as excluded with the reason, never dropped silently.
 - **Numerator:** items whose *bounded* total time (from the last source check that did not show them to the live site)
   is at most 300 seconds.
 - Items published without an availability bound are reported as **unbounded** (not counted as within 5 minutes);
@@ -123,32 +125,51 @@ def merge(ledger, report, run_id=None):
     return ledger
 
 
-def denominator(games, fbs, now, start, end, cfp_dates=None, poll_due=None):
-    """Every item that should have been published in [start, end): completed FBS-vs-FBS games and ranking releases."""
+def denominator(games, fbs, now, start, end, cfp_dates=None, poll_due=None, selections_at=None, postseason=()):
+    """Every item that should have been published in [start, end), from the schedule and release calendar:
+
+    - every completed game involving an FBS team (FBS-vs-FCS included), regular season and postseason;
+    - AP and Coaches weekly polls, and their final polls once every postseason game has kicked off;
+    - every CFP rankings release and the official CFP selections.
+
+    Games without a kickoff time cannot be timed; they are returned under the reserved key '_excluded' with a reason,
+    never dropped silently."""
     from .poll_refresh import CFP_DATES, poll_due_at
     from .event_watcher import cfp_announcement
     poll_due = poll_due or poll_due_at
     cfp_dates = CFP_DATES if cfp_dates is None else cfp_dates
-    due = {}
-    last_kickoff = {}
-    for g in games:
+    due, excluded, last_kickoff = {}, [], {}
+    for g in list(games) + [dict(p, season_type='postseason') for p in postseason]:
+        if not (g.get('home') in fbs or g.get('away') in fbs):
+            continue
         kickoff = _t(g.get('start_date'))
         if kickoff is None:
+            excluded.append({'key': f"game:{g.get('game_id')}", 'reason': 'no scheduled kickoff time'})
             continue
-        if isinstance(g.get('week'), int):
+        if g.get('season_type', 'regular') == 'regular' and isinstance(g.get('week'), int):
             last_kickoff[g['week']] = max(last_kickoff.get(g['week'], kickoff), kickoff)
-        if g.get('home') in fbs and g.get('away') in fbs and start <= kickoff + GAME_SETTLE < end and kickoff + GAME_SETTLE <= now:
+        if start <= kickoff + GAME_SETTLE < end and kickoff + GAME_SETTLE <= now:
             due[f"game:{int(g['game_id'])}"] = {'kind': 'game', 'due_at': kickoff + GAME_SETTLE}
     for week, kickoff in last_kickoff.items():
         at = poll_due(kickoff)
         if start <= at < end and at <= now:
             for poll in ('ap_top25', 'coaches_top25'):
                 due[f'poll:{poll}:{week + 1}'] = {'kind': 'ranking', 'due_at': at}
-    for year in {start.year, end.year}:
+    post_kickoffs = [k for k in (_t(p.get('start_date')) for p in postseason) if k]
+    if post_kickoffs and len(post_kickoffs) == len(postseason):
+        at = poll_due(max(post_kickoffs))
+        if start <= at < end and at <= now:
+            for poll in ('ap_top25', 'coaches_top25'):
+                due[f'poll:{poll}:final'] = {'kind': 'ranking', 'due_at': at}
+    for year in sorted({start.year, end.year}):
         for month, day in cfp_dates:
             at = cfp_announcement(date(year, month, day))
             if start <= at < end and at <= now:
                 due[f'cfp:{date(year, month, day).isoformat()}'] = {'kind': 'ranking', 'due_at': at}
+    if selections_at and start <= selections_at < end and selections_at <= now:
+        due['selections:official'] = {'kind': 'ranking', 'due_at': selections_at}
+    if excluded:
+        due['_excluded'] = excluded
     return due
 
 
@@ -170,6 +191,8 @@ def report(ledger, due, now=None, published=frozenset()):
     counts = {'within': 0, 'late': 0, 'unbounded': 0, 'unmeasured': 0, 'missed': 0}
     by_kind = {'game': dict(counts), 'ranking': dict(counts)}
     rows = []
+    excluded = due.get('_excluded', [])
+    due = {k: v for k, v in due.items() if k != '_excluded'}
     for key, info in sorted(due.items()):
         item = ledger.get('items', {}).get(key) or {}
         status, seconds = classify(item, key in published)
@@ -187,7 +210,7 @@ def report(ledger, due, now=None, published=frozenset()):
             'representative': representative,
             'objective_status': ('unverified: insufficient evidence' if not representative
                                  else 'met' if share is not None and share >= OBJECTIVE else 'not met'),
-            'outages': ledger.get('outages', [])[-20:], 'items': rows}
+            'outages': ledger.get('outages', [])[-20:], 'excluded': excluded, 'items': rows}
 
 
 def load(path=LEDGER):
@@ -200,11 +223,18 @@ def load(path=LEDGER):
 def window_report(days=14, now=None, root=ROOT):
     now = now or datetime.now(timezone.utc)
     games = json.loads((root / 'data' / 'cfbd-2026-games.json').read_text())['games']
+    try:
+        postseason = json.loads((root / 'data' / 'cfbd-2026-postseason.json').read_text()).get('games', [])
+    except (OSError, ValueError):
+        postseason = []
+    from .cfp_selections import SELECTION_DAY, ANNOUNCED_HOUR_CT
+    from .event_calendar import CENTRAL
+    selections_at = datetime(SELECTION_DAY.year, SELECTION_DAY.month, SELECTION_DAY.day, ANNOUNCED_HOUR_CT, tzinfo=CENTRAL).astimezone(timezone.utc)
     fbs = {r['team'] for r in json.loads((root / 'data' / 'season-2026-report.json').read_text())['rankings']}
     ledger = load(root / 'operations' / 'latency-ledger.json')
     started = _t(ledger.get('started_at'))
     start = max(now - timedelta(days=days), started) if started else now      # nothing measured yet: empty window
-    due = denominator(games, fbs, now, start, now)
+    due = denominator(games, fbs, now, start, now, selections_at=selections_at, postseason=postseason)
     result = report(ledger, due, now, published_keys(root))
     result['window_days'], result['window_start'] = days, _iso(start)
     return result
@@ -229,6 +259,13 @@ def published_keys(root=ROOT):
         polls = json.loads((root / 'data' / 'poll-2026-snapshot.json').read_text())
         for poll, week in (polls.get('poll_weeks') or {}).items():
             keys |= {f'poll:{poll}:{w}' for w in range(1, int(week) + 1)}
+    except (OSError, ValueError):
+        pass
+    if (root / 'data' / 'cfp-selections-2026.json').exists():
+        keys.add('selections:official')
+    try:
+        post = json.loads((root / 'data' / 'cfbd-2026-postseason.json').read_text())
+        keys |= {f"game:{int(g['game_id'])}" for g in post.get('games', []) if g.get('completed') and g.get('home_score') is not None}
     except (OSError, ValueError):
         pass
     for path in glob.glob(str(root / 'docs' / 'evidence' / 'cfp-publication-*.json')):

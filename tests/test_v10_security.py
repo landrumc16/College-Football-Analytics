@@ -20,7 +20,8 @@ def test_every_workflow_declares_least_privilege_permissions():
 # Workflows that write through a script or the git refs API rather than an inline git push (reviewed).
 WRITES_THROUGH_SCRIPTS = {'refresh-data.yml': 'scripts/publish_refresh_snapshot.sh pushes the validated snapshot',
                           'shared-quota-acceptance.yml': 'quota_client compare-and-swap ledger ref',
-                          'v5-acceptance.yml': 'legacy V5 refresh verification job'}
+                          'v5-acceptance.yml': 'legacy V5 refresh verification job',
+                          'event-watcher.yml': 'the results research step writes rapid inbox batches through the contents API'}
 
 
 def test_contents_write_only_where_a_workflow_commits_or_publishes():
@@ -66,3 +67,4 @@ def test_secrets_only_reach_workflows_through_the_secrets_context():
 def test_security_job_audits_dependencies():
     text = (ROOT / '.github' / 'workflows' / 'tests.yml').read_text()
     assert 'npm audit --omit=dev --audit-level=high' in text and 'pip check' in text
+    assert 'pip-audit --skip-editable --strict' in text                     # vulnerabilities, not only compatibility

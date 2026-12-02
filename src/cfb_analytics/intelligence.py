@@ -73,14 +73,38 @@ def validate_registry(registry=None, root=ROOT):
     return problems
 
 
-def protected_capacity(days_to_reset):
-    """CFBD calls held back for production until the monthly reset: the daily baseline plus the release floor."""
-    return RESERVE_PER_DAY * max(0, days_to_reset) + RELEASE_FLOOR
+EVENT_DAY_CALLS = 25    # matches the watcher's per-day budget on game, poll and release days (operations.watcher)
+BACKGROUND_SHARE = 0.5  # background work may use at most half of the headroom left after protected capacity
 
 
-def allow(specialist, *, cfbd_calls=0, remaining=None, days_to_reset=0, event_window=False, spent_this_month=0):
+def protected_capacity(days_to_reset, event_days=0):
+    """CFBD calls held back for production until the monthly reset: the daily baseline, the release floor, and the
+    watcher's budget for every remaining event day (games, poll releases, CFP releases) before the reset."""
+    return RESERVE_PER_DAY * max(0, days_to_reset) + RELEASE_FLOOR + EVENT_DAY_CALLS * max(0, event_days)
+
+
+def upcoming_event_days(games, now, until, release_dates=()):
+    """Distinct dates in [now, until) with a scheduled game or a ranking release (production needs capacity then)."""
+    days = set()
+    for g in games:
+        try:
+            kickoff = datetime.fromisoformat(str(g.get('start_date')).replace('Z', '+00:00'))
+        except ValueError:
+            continue
+        if now <= kickoff < until and not g.get('completed'):
+            days.add(kickoff.date())
+    days |= {d for d in release_dates if now.date() <= d < until.date()}
+    return len(days)
+
+
+def allow(specialist, *, cfbd_calls=0, remaining=None, days_to_reset=0, event_window=False, spent_this_month=0,
+          event_days=0):
     """(allowed, reason) for spending `cfbd_calls` now. `remaining` None means the quota is unknown (only production
-    and zero-call work may proceed). `spent_this_month` is this specialist's own CFBD use since the reset."""
+    and zero-call work may proceed). `spent_this_month` is this specialist's own CFBD use since the reset;
+    `event_days` the remaining game and release days before the reset (their capacity is protected too).
+
+    A background monthly budget is a ceiling, never a target: background work also stays within half of the headroom
+    left after protected capacity, so the allowance shrinks automatically as production needs grow."""
     priority = specialist['priority']
     if priority == 'production':
         return True, 'production work is never deferred (its own workflow guards apply)'
@@ -90,12 +114,16 @@ def allow(specialist, *, cfbd_calls=0, remaining=None, days_to_reset=0, event_wi
         return True, 'no CFBD calls requested'
     if remaining is None:
         return False, 'CFBD quota unknown: discretionary calls refused'
-    floor = protected_capacity(days_to_reset)
+    floor = protected_capacity(days_to_reset, event_days)
     if remaining - cfbd_calls < floor:
         return False, f'would cut into protected capacity ({remaining} remaining, {floor} protected)'
-    monthly = (specialist.get('budget') or {}).get('cfbd_calls_per_month')
-    if priority == 'background' and monthly is not None and spent_this_month + cfbd_calls > monthly:
-        return False, f'monthly background budget exhausted ({spent_this_month}/{monthly})'
+    if priority == 'background':
+        monthly = (specialist.get('budget') or {}).get('cfbd_calls_per_month')
+        if monthly is not None and spent_this_month + cfbd_calls > monthly:
+            return False, f'monthly background ceiling reached ({spent_this_month}/{monthly})'
+        share = int((remaining - floor) * BACKGROUND_SHARE)
+        if cfbd_calls > share:
+            return False, f'background limited to half of the unprotected headroom ({share} calls now)'
     return True, f'within budget ({remaining} remaining, {floor} protected)'
 
 
@@ -136,6 +164,7 @@ def main(argv=None):
     ap.add_argument('--days-to-reset', type=int, default=0)
     ap.add_argument('--window', action='store_true')
     ap.add_argument('--spent', type=int, default=0)
+    ap.add_argument('--event-days', type=int, default=0)
     args = ap.parse_args(argv)
     if args.command == 'check':
         problems = validate_registry()
@@ -143,7 +172,7 @@ def main(argv=None):
         return 1 if problems else 0
     spec = specialists()[args.specialist]
     ok, reason = allow(spec, cfbd_calls=args.cfbd, remaining=args.remaining, days_to_reset=args.days_to_reset,
-                       event_window=args.window, spent_this_month=args.spent)
+                       event_window=args.window, spent_this_month=args.spent, event_days=args.event_days)
     record(spec['id'], 'allowed' if ok else 'deferred', {'cfbd_calls': args.cfbd, 'reason': reason})
     print(('ALLOW ' if ok else 'DEFER ') + reason)
     return 0 if ok else 3

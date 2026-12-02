@@ -48,10 +48,9 @@ env:
 
 # Never cancel a running deployment: on game days results arrive faster than a deployment finishes (~8 minutes), and
 # cancelling let each new deployment cancel the previous one so nothing reached the site until a lull (Nov 29: 22
-# minutes from commit to live). GitHub keeps one running and only the newest pending run, so the latest data still ships.
-concurrency:
-  group: github-pages
-  cancel-in-progress: false
+# minutes from commit to live). GitHub keeps one running and only the newest pending job, so the latest data still
+# ships. V10 (safeguard 5): the queue covers only the two jobs that deploy (fast, deploy), not the whole run, so
+# post-deployment verification, the integrity audit and the keeper never delay the next publication.
 
 jobs:
   pwa-preview:
@@ -226,6 +225,9 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     outputs:
@@ -752,6 +754,9 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     needs: build
     if: always() && needs.build.result == 'success'

@@ -125,9 +125,11 @@ def _job(text, name):
 def test_dashboard_wires_the_fast_lane_with_full_build_fallback_and_guards():
     from pathlib import Path
     text = (Path(__file__).resolve().parents[1] / '.github/workflows/dashboard.yml').read_text()
-    concurrency = text.split('\nconcurrency:\n', 1)[1].split('\n\n', 1)[0]
-    assert 'group: github-pages' in concurrency and 'cancel-in-progress: false' in concurrency    # one deployment at a time
     fast = _job(text, 'fast')
+    for job in (fast, _job(text, 'deploy')):                                              # one deployment at a time
+        assert 'group: github-pages' in job and 'cancel-in-progress: false' in job
+    for job in ('fast-verify', 'freshness-keeper', 'build'):                              # never hold the queue
+        assert 'group: github-pages' not in _job(text, job), job
     assert 'name: github-pages' in fast and 'fast_publish route' in fast and 'fast_publish guard' in fast
     deploy = fast.split('- id: deployment', 1)[1].split('- name:', 1)[0]
     assert "if: steps.guard.outputs.deploy == 'true'" in deploy and 'actions/deploy-pages@v4' in deploy

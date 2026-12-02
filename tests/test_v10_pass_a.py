@@ -63,11 +63,24 @@ def test_scheduler_never_lets_background_work_delay_monitoring_or_spend_protecte
     floor = intel.protected_capacity(20)                                                                  # 6/day + 8
     assert floor == 128
     assert not intel.allow(background, cfbd_calls=10, remaining=floor + 5, days_to_reset=20)[0]           # protected
+    assert not intel.allow(background, cfbd_calls=10, remaining=floor + 15, days_to_reset=20)[0]          # half of headroom
     assert intel.allow(background, cfbd_calls=10, remaining=floor + 50, days_to_reset=20)[0]
+    # Event days ahead are protected too: four game/release days reserve 4 x 25 more calls.
+    assert intel.protected_capacity(20, 4) == floor + 100
+    assert not intel.allow(background, cfbd_calls=10, remaining=floor + 50, days_to_reset=20, event_days=4)[0]
     assert not intel.allow(background, cfbd_calls=10, remaining=900, days_to_reset=20, spent_this_month=145)[0]  # monthly
     assert not intel.allow(enrichment, cfbd_calls=7, remaining=floor + 3, days_to_reset=20)[0]
     assert intel.allow(enrichment, cfbd_calls=7, remaining=floor + 3, days_to_reset=20, event_window=True)[0] is False
+
     assert not intel.allow(background, cfbd_calls=1, remaining=None)[0]                                   # quota unknown
+
+
+def test_event_days_counted_from_the_schedule_and_release_calendar():
+    from datetime import date
+    games = [{'start_date': '2026-12-05T01:00:00Z'}, {'start_date': '2026-12-05T21:00:00Z'},
+             {'start_date': '2026-12-12T20:00:00Z'}, {'start_date': '2026-11-28T20:00:00Z', 'completed': True}]
+    now = datetime(2026, 12, 2, 12, tzinfo=timezone.utc)
+    assert intel.upcoming_event_days(games, now, datetime(2027, 1, 1, tzinfo=timezone.utc), {date(2026, 12, 6)}) == 3
 
 
 # ---- V10-1.3 decision ledger -----------------------------------------------------------------------------------
@@ -180,15 +193,29 @@ def test_latency_denominator_counts_every_due_item_including_misses_and_unmeasur
     ledger = ll.merge({}, watcher_report(), run_id='42')
     due = ll.denominator(GAMES, FBS, NOW, datetime(2026, 12, 4, tzinfo=timezone.utc), NOW,
                          cfp_dates=set(), poll_due=lambda k: NOW + timedelta(days=1))
-    assert sorted(due) == ['game:1', 'game:2', 'game:3', 'game:4']          # FBS-vs-FBS only; game 5 has an FCS team
+    assert sorted(due) == ['game:1', 'game:2', 'game:3', 'game:4', 'game:5']   # FBS-vs-FCS game 5 is in the count
     r = ll.report(ledger, due, NOW)
-    assert r['counts'] == {'within': 2, 'late': 1, 'unbounded': 1, 'unmeasured': 0, 'missed': 0}   # game 4 via official calendar
-    assert r['within_share'] == 0.5 and r['objective_status'] == 'unverified: insufficient evidence'
+    assert r['counts'] == {'within': 2, 'late': 1, 'unbounded': 1, 'unmeasured': 0, 'missed': 1}   # game 5 never measured
+    assert r['within_share'] == 0.4 and r['objective_status'] == 'unverified: insufficient evidence'
     assert r['outages'] and r['outages'][0]['source'] == 'official'          # outages visible, never excluded
     due['game:99'] = {'kind': 'game', 'due_at': NOW}
-    assert ll.report(ledger, due, NOW)['counts']['missed'] == 1              # never published -> missed, in the count
-    again = ll.report(ledger, due, NOW, published={'game:99'})               # published but never timed -> unmeasured
-    assert again['counts']['unmeasured'] == 1 and again['counts']['missed'] == 0 and again['within_share'] == 0.4
+    assert ll.report(ledger, due, NOW)['counts']['missed'] == 2              # never published -> missed, in the count
+    again = ll.report(ledger, due, NOW, published={'game:99', 'game:5'})     # published but never timed -> unmeasured
+    assert again['counts']['unmeasured'] == 2 and again['counts']['missed'] == 0 and again['within_share'] == round(2 / 6, 4)
+
+
+def test_denominator_includes_selections_final_polls_and_lists_untimed_games():
+    post = [{'game_id': 90, 'home': 'A', 'away': 'C', 'start_date': '2027-01-19T00:30:00Z'}]
+    later = datetime(2027, 1, 25, tzinfo=timezone.utc)
+    sel = datetime(2026, 12, 6, 17, 0, tzinfo=timezone.utc)
+    games = GAMES + [{'game_id': 6, 'home': 'A', 'away': 'B', 'week': 14, 'start_date': None}]
+    due = ll.denominator(games, FBS, later, datetime(2026, 12, 1, tzinfo=timezone.utc), later, cfp_dates=set(),
+                         selections_at=sel, postseason=post)
+    assert 'selections:official' in due and 'game:90' in due
+    assert {'poll:ap_top25:final', 'poll:coaches_top25:final'} <= set(due)
+    assert due['_excluded'] == [{'key': 'game:6', 'reason': 'no scheduled kickoff time'}]
+    r = ll.report({'items': {}}, due, later)
+    assert r['excluded'] and r['counts']['missed'] == r['denominator']           # nothing measured: all missed, none hidden
 
 
 def test_official_calendar_batches_confirmed_in_a_later_run_are_joined():
@@ -260,3 +287,12 @@ def test_rollback_can_never_replace_newer_live_information():
     live = {'commit': 'n' * 40, 'run_id': '9', 'artifact': 'github-pages'}
     assert not fp.guard(live, 'o' * 40, ancestor_fn=lambda older, newer: older == 'o' * 40)   # older data commit
     assert fp.guard(live, 'n' * 40)                                                           # same data, older app
+
+
+def test_latency_recording_never_extends_a_watcher_run():
+    """Safeguard 5: recording runs in its own workflow after the watcher finishes, not inside the watcher job."""
+    watcher = (ROOT / '.github/workflows/event-watcher.yml').read_text()
+    ledger = (ROOT / '.github/workflows/latency-ledger.yml').read_text()
+    assert 'latency_ledger merge' not in watcher
+    assert "workflows: ['Event-driven game-day watcher']" in ledger and 'group: latency-ledger' in ledger
+    assert 'latency_ledger merge' in ledger and 'run-id: ${{ github.event.workflow_run.id }}' in ledger
