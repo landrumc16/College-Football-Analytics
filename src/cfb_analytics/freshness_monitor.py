@@ -107,7 +107,9 @@ def assess(now, *, runs, crons, snapshot, live_report=None, live_polls=None, off
         due = last_fire(exprs, now - SCHEDULE_GRACE)
         if due is None:
             continue
-        started = [r for r in runs.get(workflow, []) if r.get("event") == "schedule" and (_t(r.get("created_at")) or now) >= due - timedelta(minutes=2)]
+        # Any run started since the due time covers it (a recovery dispatch, or a watcher successor that replaced the
+        # queued scheduled run in its concurrency group), matching watch_keeper.recover_missed.
+        started = [r for r in runs.get(workflow, []) if (_t(r.get("created_at")) or now) >= due - timedelta(minutes=2)]
         if not started:
             alerts.append(_alert(f"missed-schedule:{workflow}", "Scheduling", "warning",
                                  f"{WORKFLOWS[workflow]}: the scheduled run due at {due:%b %d %H:%M} UTC has not started "

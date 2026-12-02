@@ -125,11 +125,50 @@ def test_comparison_uses_identical_games_only():
     assert all(m['games'] == 8 for m in comparison['models'].values())
 
 
+def test_decision_cohort_requires_the_same_data_snapshot_for_all_three_models():
+    rows = [{'game_id': g, 'model': m, 'source_retrieved_at': t} for g, stamps in
+            {'1': ('a', 'a', 'a'), '2': ('a', 'b', 'a'), '3': ('a', 'a', None)}.items() for m, t in zip(ma.MODELS, stamps)]
+    assert {r['game_id'] for r in ma.matched(rows)} == {'1'}
+
+
+def _real_inputs():
+    snapshot = json.loads((ROOT / 'data/cfbd-2026-games.json').read_text())
+    history = json.loads((ROOT / 'data/pregame-2026-history.json').read_text())
+    return snapshot, history, {t['name'] for t in load_baseline()[0]}
+
+
+def test_every_forecast_and_every_eligible_game_is_accounted_for():
+    snapshot, history, fbs = _real_inputs()
+    rows, eligible = ma.ledger_rows(history, snapshot, fbs)
+    r = ma.reconcile(history, snapshot, fbs, {x['game_id'] for x in rows})
+    assert sum(r['forecasts_by_outcome'].values()) == r['retained_official_forecasts'] == len(history)
+    assert r['forecasts_by_outcome']['evaluated'] == len(rows) == r['evaluated']
+    assert r['evaluated'] + sum(r['eligible_without_evaluation'].values()) == r['eligible_completed_games'] == eligible
+    assert sum(w['eligible'] for w in r['by_week']) == eligible
+
+
+def test_a_newly_completed_game_is_evaluated_automatically():
+    """No manual step: when a forecast game completes, the next build scores it (and only with its pregame forecast)."""
+    snapshot, history, fbs = _real_inputs()
+    before, eligible = ma.ledger_rows(history, snapshot, fbs)
+    from cfb_analytics.forecast_ledger import ALIASES
+    pending = next(g for g in snapshot['games'] if not g.get('completed') and str(g['game_id']) in history
+                   and all(ALIASES.get(t, t) in fbs for t in (g['home'], g['away'])))
+    finished = {**snapshot, 'games': [dict(g, completed=True, home_score=31, away_score=24) if g is pending else g
+                                      for g in snapshot['games']]}
+    after, eligible_after = ma.ledger_rows(history, finished, fbs)
+    assert (len(after), eligible_after) == (len(before) + 1, eligible + 1)
+    assert any(r['game_id'] == str(pending['game_id']) and r['won'] for r in after)
+
+
 def test_published_accountability_satisfies_its_contract_and_labels_the_retrospective(tmp_path):
     out = tmp_path / 'acc.json'
     assert ma.main(['--output', str(out)]) == 0
     doc = json.loads(out.read_text())
     assert contracts.validate(doc, contracts.for_site('v10-model-accountability.json')) == []
+    rec = doc['coverage_reconciliation']
+    assert rec['evaluated'] == doc['incumbent_baseline']['games']
+    assert doc['model_comparison']['common_games'] <= doc['model_comparison']['as_retained']['common_games']
     assert doc['model_comparison']['status'] == ('preliminary' if doc['model_comparison']['common_games'] < 300 else 'sufficient')
     assert doc['recommendation']['decision'] in {'no_change', 'investigate', 'owner_review'}
     if doc['retrospective']:
@@ -152,7 +191,10 @@ def _stats_by_roster_name():
 
 @pytest.fixture(scope='module')
 def outlook():
-    return to.build(_report(), _stats(), generated_at='2026-12-02T00:00:00+00:00')
+    roster, _ = load_baseline()
+    pregame = to.pregame_probabilities(json.loads((ROOT / 'data/cfbd-2026-games.json').read_text()), roster,
+                                       json.loads((ROOT / 'data/pregame-2026-history.json').read_text()))
+    return to.build(_report(), _stats(), generated_at='2026-12-02T00:00:00+00:00', pregame=pregame)
 
 
 def test_every_supported_program_has_an_answer_to_each_fan_question(outlook):
@@ -190,6 +232,82 @@ def test_misleading_record_thresholds():
     assert to.record_check('A', unlucky, {'A': 10.0, **{f'T{i}': 0.0 for i in range(6)}})['verdict'] == 'record undersells this team'
 
 
+def test_pregame_expectations_never_use_later_results():
+    """Archived Official forecasts are used when recorded before kickoff; otherwise the Official method is replayed
+    with only earlier weeks. Changing a later result must not change an earlier game's expectation."""
+    roster = [{'name': n, 'conference': 'X', 'prior': p} for n, p in (('A', 5.0), ('B', 0.0), ('C', 0.0))]
+    games = [{'game_id': 1, 'home': 'A', 'away': 'B', 'completed': True, 'home_score': 10, 'away_score': 30, 'week': 1,
+              'start_date': '2026-09-05T18:00:00Z'},
+             {'game_id': 2, 'home': 'B', 'away': 'C', 'completed': True, 'home_score': 20, 'away_score': 10, 'week': 2,
+              'start_date': '2026-09-12T18:00:00Z'},
+             {'game_id': 3, 'home': 'C', 'away': 'A', 'completed': True, 'home_score': 7, 'away_score': 28, 'week': 3,
+              'start_date': '2026-09-19T18:00:00Z'}]
+    archived = {'3': {'home': 'C', 'away': 'A', 'home_win_probability': .2, 'forecast_recorded_at': '2026-09-19T17:00:00+00:00'}}
+    p = to.pregame_probabilities({'games': games}, roster, archived)
+    assert p['3'] == (.2, 'archived') and p['1'][1] == p['2'][1] == 'point_in_time'
+    assert p['1'][0] > .5                                    # week 1 knows only priors: A favored at home
+    later = [dict(g, home_score=40) if g['game_id'] == 2 else g for g in games]
+    assert to.pregame_probabilities({'games': later}, roster, archived)['1'] == p['1']
+    late = {'3': {**archived['3'], 'forecast_recorded_at': '2026-09-19T18:00:00+00:00'}}
+    assert to.pregame_probabilities({'games': games}, roster, late)['3'][1] == 'point_in_time'
+
+
+def test_pregame_performance_is_separate_from_the_misleading_record_verdict():
+    schedule = [{'game_id': i, 'home': 'A', 'away': f'T{i}', 'completed': True, 'home_score': 35, 'away_score': 10} for i in range(6)]
+    r = to.record_check('A', schedule, {}, pregame={str(i): (.3, 'archived') for i in range(6)})
+    assert r['pregame_expected_wins'] == 1.8 and r['performance'] == 'exceeded pregame expectations'
+    assert r['verdict'] == 'record matches performance'      # dominant scores: the 6-0 record is not misleading
+    assert r['pregame_basis'] == {'archived': 6, 'point_in_time': 0, 'unavailable': 0}
+
+
+def test_momentum_requires_practical_as_well_as_statistical_significance():
+    spread = {'offense_epa': 0.1}
+    small = {'trend': {'offense_epa': {'label': 'improving', 'change': 0.03, 'se': 0.01, 'season': 0, 'recent': 0.03, 'games': 4}}}
+    big = {'trend': {'offense_epa': {'label': 'improving', 'change': 0.08, 'se': 0.02, 'season': 0, 'recent': 0.08, 'games': 4}}}
+    noisy = {'trend': {'offense_epa': {'label': 'steady', 'change': 0.2, 'se': 0.2, 'season': 0, 'recent': 0.2, 'games': 4}}}
+    assert to.direction(small, spread)['overall'] == 'steady' and to.direction(small, spread)['small_detectable'] == ['offense_epa']
+    assert to.direction(big, spread)['overall'] == 'improving'
+    assert to.direction(noisy, spread)['assessment']['offense_epa'] == 'large but uncertain'
+    assert to.direction(noisy, spread)['overall'] == 'steady'
+
+
+def test_matchup_edges_carry_sample_sizes_and_are_clear_only_beyond_uncertainty(outlook):
+    edges = [e for t in outlook['teams'] for g in t['upcoming'] for e in g['advantages'] + g['concerns']]
+    assert edges
+    for e in edges:
+        assert e['team_n'] and e['opponent_n']
+        lo, hi = e['team_rank_range']
+        assert lo <= e['team_rank'] <= hi
+        if e['clear']:
+            assert (e['team_rank_range'][1] < e['opponent_rank_range'][0]) if e['edge'] > 0 else (e['opponent_rank_range'][1] < e['team_rank_range'][0])
+    for t in outlook['teams']:
+        for g in t['upcoming']:
+            assert g['opponent_rating_rank'] is None or g['opponent_record'] is not None
+
+
+def test_all_138_programs_have_valid_records_or_documented_unavailable_fields(outlook):
+    assert len(outlook['teams']) == 138 == len(load_baseline()[0])
+    for t in outlook['teams']:
+        r = t['record']
+        assert r['wins'] + r['losses'] > 0 and r['points_expected_wins'] is not None
+        for field, value in (('offense_epa', t['quality']['offense_epa']), ('defense_epa', t['quality']['defense_epa']),
+                             ('schedule_rank', t['quality']['schedule_rank'])):
+            assert value is not None or field in t['unavailable'], (t['team'], field)
+
+
+def test_statistics_that_disagree_with_results_are_flagged_not_silently_used():
+    report, stats = _report(), _stats()
+    first = report['rankings'][0]['team']
+    from cfb_analytics.forecast_ledger import ALIASES
+    provider = next(k for k in stats['teams'] if ALIASES.get(k, k) == first)
+    stale = {**stats, 'teams': {**stats['teams'], provider: {**stats['teams'][provider], 'games': stats['teams'][provider]['games'] - 1}}}
+    doc = to.build(report, stale, generated_at='x')
+    assert doc['consistency']['statistics_match_results'] is False
+    assert [m['team'] for m in doc['consistency']['mismatched_teams']] == [first]
+    assert 'statistics_current' in next(t for t in doc['teams'] if t['team'] == first)['unavailable']
+    assert to.build(report, stats, generated_at='x')['consistency']['statistics_match_results'] is True
+
+
 def test_strengths_and_weaknesses_respect_rank_orientation(outlook):
     stats = _stats_by_roster_name()
     for t in outlook['teams']:
@@ -209,7 +327,7 @@ def test_direction_comes_only_from_significant_v8_trends(outlook):
         if t['direction']['overall'] == 'improving':
             assert 'improving' in labels.values() and 'declining' not in labels.values()
         if t['direction']['overall'] == 'steady':
-            assert set(labels.values()) <= {'steady'}
+            assert set(labels.values()) <= {'steady'} or t['direction']['small_detectable']
 
 
 def test_matchups_use_official_forecasts_from_each_teams_side(outlook):

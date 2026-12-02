@@ -36,3 +36,16 @@ def test_real_publication_preserves_models_and_retains_snapshot(tmp_path):
     first = snapshots[0].read_bytes()
     subprocess.run(['node', 'scripts/v9_intelligence.mjs', str(tmp_path)], check=True)
     assert snapshots[0].read_bytes() == first
+
+
+def test_all_supported_programs_join_their_statistics_through_the_verified_aliases(tmp_path):
+    """Miami (FL), Appalachian State, Sam Houston State and ULM use provider names in the statistics (V10 Pass B fix)."""
+    import re
+    from cfb_analytics.forecast_ledger import ALIASES
+    js = Path('scripts/v9_intelligence.mjs').read_text()
+    mapped = dict(re.findall(r"'?([A-Za-z ()]+?)'?: '([^']+)'", re.search(r'export const ALIASES = \{([^}]*)\}', js).group(1)))
+    assert {k.strip(): v for k, v in mapped.items()} == ALIASES
+    subprocess.run(['node', 'scripts/v9_intelligence.mjs', str(tmp_path)], check=True)
+    payload = json.loads((tmp_path / 'team-intelligence.json').read_text())
+    missing = [t['team'] for t in payload['teams'] if t['units']['offense']['value'] is None]
+    assert missing == [], missing

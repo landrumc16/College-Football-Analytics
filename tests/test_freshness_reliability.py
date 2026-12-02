@@ -288,6 +288,19 @@ def test_monitor_reports_the_24_november_failure_modes():
     assert fm.assess(now, **ok_state) == []
 
 
+def test_a_recovered_or_superseded_scheduled_run_is_not_reported_as_missed():
+    """2 December: refresh-data's 11:23 run was recovered by dispatch at 17:55 and the watcher's 20:37 run was replaced
+    by its own successor; both still showed as missed because only `schedule` events counted."""
+    now = datetime(2026, 12, 2, 21, 49, tzinfo=timezone.utc)
+    crons = {"refresh-data.yml": ["23 11 * * *"], "refresh-polls.yml": ["41 20 * * *"]}
+    runs = {"refresh-data.yml": [{"event": "workflow_dispatch", "status": "completed", "created_at": "2026-12-02T17:55:06Z"},
+                                 {"event": "schedule", "status": "completed", "created_at": "2026-12-02T09:06:47Z"}],
+            "refresh-polls.yml": [{"event": "schedule", "status": "completed", "created_at": "2026-12-02T19:58:01Z"}]}
+    keys = {a["key"] for a in fm.assess(now, **_state(now, crons=crons, runs=runs))}
+    assert "missed-schedule:refresh-data.yml" not in keys
+    assert "missed-schedule:refresh-polls.yml" in keys          # genuinely nothing has run since 20:41
+
+
 def test_monitor_failed_deploy_quota_and_overdue_poll():
     now = datetime(2026, 11, 23, 22, 0, tzinfo=timezone.utc)          # Monday afternoon: poll overdue if behind
     state = _state(now)
