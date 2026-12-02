@@ -292,6 +292,31 @@
     "models",
     "scored_rows"
    ]
+  },
+  {
+   "site": "v10-model-accountability.json",
+   "source": null,
+   "producer": "model_accountability (dashboard build)",
+   "required": [
+    "schema_version",
+    "incumbent_baseline",
+    "model_comparison",
+    "drift",
+    "recommendation",
+    "limitations"
+   ]
+  },
+  {
+   "site": "v10-team-outlook.json",
+   "source": null,
+   "producer": "team_outlook (dashboard build)",
+   "required": [
+    "schema_version",
+    "season",
+    "rules",
+    "teams",
+    "limitations"
+   ]
   }
  ]
 }

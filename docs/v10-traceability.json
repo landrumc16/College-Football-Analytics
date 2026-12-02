@@ -23,7 +23,7 @@
     "tests/test_v10_pass_a.py::test_registry_is_valid_and_every_scheduled_workflow_has_a_specialist_with_recovery",
     "tests/test_v10_pass_a.py::test_registry_rejects_unknown_priority_and_unregistered_schedules"
    ],
-   "note": "`event_watcher` \u2192 registry"
+   "note": "`event_watcher` → registry"
   },
   {
    "id": "V10-1.2",
@@ -40,7 +40,7 @@
     "tests/test_v10_pass_a.py::test_contracts_refuse_truncated_wrong_or_uncontracted_files",
     "tests/test_v10_pass_a.py::test_fast_lane_files_are_checked_with_the_same_contracts"
    ],
-   "note": "per-artifact checks \u2192 catalogue"
+   "note": "per-artifact checks → catalogue"
   },
   {
    "id": "V10-1.3",
@@ -54,7 +54,7 @@
    "evidence": [
     "tests/test_v10_pass_a.py::test_ledger_appends_and_summarizes_without_ever_raising"
    ],
-   "note": "event ledger \u2192 unified ledger"
+   "note": "event ledger → unified ledger"
   },
   {
    "id": "V10-1.4",
@@ -70,7 +70,7 @@
     "tests/test_v10_traceability.py::test_every_roadmap_requirement_is_traced",
     "tests/test_v10_traceability.py::test_claimed_levels_have_existing_implementation_and_evidence"
    ],
-   "note": "this table \u2192 machine-readable"
+   "note": "this table → machine-readable"
   },
   {
    "id": "V10-1.5",
@@ -134,7 +134,7 @@
    "evidence": [
     "web/tests/mobile-smoke.mjs::Application Health"
    ],
-   "note": "monitor-status \u2192 Data Sources"
+   "note": "monitor-status → Data Sources"
   },
   {
    "id": "V10-2.4",
@@ -198,90 +198,145 @@
    "requirement": "Continuous forecast evaluation",
    "milestone": "M3",
    "pass": "B",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "`v5_forecast_evaluation`"
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/model_accountability.py",
+    ".github/workflows/dashboard.yml"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_b.py::test_baseline_reproduces_the_season_report_exactly",
+    "tests/test_v10_pass_b.py::test_ledger_never_scores_forecasts_recorded_at_or_after_kickoff",
+    "tests/test_v10_pass_b.py::test_metrics_match_hand_calculation",
+    "tests/test_v10_pass_b.py::test_published_accountability_satisfies_its_contract_and_labels_the_retrospective"
+   ],
+   "note": "Every authentic Official forecast is rescored at every build (same population as the season report)"
   },
   {
    "id": "V10-3.2",
    "requirement": "Calibration and drift alerts",
    "milestone": "M3",
    "pass": "B",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "calibration bins"
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/model_accountability.py"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_b.py::test_calibration_slope_recovers_known_relationship",
+    "tests/test_v10_pass_b.py::test_cusum_false_alarm_rate_is_below_five_percent_per_season"
+   ],
+   "note": "Calibration slope/intercept, ECE, weekly Brier vs calibrated expectation, CUSUM drift (k 0.5, h 8: about 2% false alarms per season by simulation)"
   },
   {
    "id": "V10-3.3",
    "requirement": "Fair challenger tournament",
    "milestone": "M3",
    "pass": "B",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "`dual_evaluation`, `v8_challenger`, `v7_market_metrics`"
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/model_accountability.py"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_b.py::test_comparison_uses_identical_games_only",
+    "tests/test_v10_pass_b.py::test_bootstrap_is_paired_reproducible_and_reports_needed_games"
+   ],
+   "note": "Official, Standard, Momentum on identical retained games; paired bootstrap; preliminary below 300 common games"
   },
   {
    "id": "V10-3.4",
    "requirement": "Recommendation reports",
    "milestone": "M3",
    "pass": "B",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "`v34_promotion`"
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/model_accountability.py"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_b.py::test_recommendation_is_no_change_below_the_preregistered_sample",
+    "tests/test_v10_pass_b.py::test_recommendation_escalates_only_to_owner_review_never_to_a_change"
+   ],
+   "note": "Pre-registered rules; decisions no_change, investigate or owner_review; never a production change"
   },
   {
    "id": "V10-3.5",
    "requirement": "Segment accountability view",
    "milestone": "M3",
    "pass": "B",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "`PredictionAccountability.tsx`"
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/model_accountability.py",
+    "web/src/ModelEvaluation.tsx",
+    "web/src/PredictionAccountability.tsx"
+   ],
+   "evidence": [
+    "web/tests/device-profiles.mjs::J.modelEvaluation",
+    "web/tests/table-usability.mjs::MAX_ROWS"
+   ],
+   "note": "Segments (matchup, predicted margin, site, month) inside Prediction Accuracy"
   },
   {
    "id": "V10-4.1",
    "requirement": "Team intelligence contract",
    "milestone": "M4",
    "pass": "B",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "`ratings`, `v8_stats`"
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/team_outlook.py",
+    "operations/data-contracts.json"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_b.py::test_every_supported_program_has_an_answer_to_each_fan_question",
+    "tests/test_v10_pass_b.py::test_record_check_uses_the_models_own_probability_function",
+    "tests/test_v10_pass_b.py::test_misleading_record_thresholds",
+    "tests/test_v10_pass_b.py::test_strengths_and_weaknesses_respect_rank_orientation",
+    "tests/test_v10_pass_b.py::test_outlook_never_changes_a_forecast"
+   ],
+   "note": "All 138 programs: quality, direction, record check, strengths, weaknesses, outlook"
   },
   {
    "id": "V10-4.2",
    "requirement": "Matchup intelligence",
    "milestone": "M4",
    "pass": "B",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "`explain_publish`"
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/team_outlook.py",
+    "web/src/TeamOutlook.tsx"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_b.py::test_matchups_use_official_forecasts_from_each_teams_side"
+   ],
+   "note": "Unit-vs-unit national rank edges for every scheduled game, with the official forecast"
   },
   {
    "id": "V10-4.3",
    "requirement": "Form and trend detection",
    "milestone": "M4",
    "pass": "B",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "V8 trend/volatility"
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/team_outlook.py"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_b.py::test_direction_comes_only_from_significant_v8_trends"
+   ],
+   "note": "Last-four vs earlier opponent-adjusted trends, labelled only beyond 1.645 SE (V8)"
   },
   {
    "id": "V10-4.4",
    "requirement": "Team Profile panels",
    "milestone": "M4",
    "pass": "B",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "`TeamProfile.tsx`"
+   "level": "tested",
+   "implementation": [
+    "web/src/TeamOutlook.tsx",
+    "web/src/Intelligence.tsx",
+    "web/src/intelligence.css"
+   ],
+   "evidence": [
+    "web/tests/device-profiles.mjs::J.teamOutlookCollapsed",
+    "web/tests/table-usability.mjs::MAX_ROWS"
+   ],
+   "note": "Collapsed by default inside Understand This Team; no new destination"
   },
   {
    "id": "V10-4.5",
@@ -375,7 +430,7 @@
   },
   {
    "id": "V10-5.4",
-   "requirement": "\u226512 foundational studies (R1\u2013R14)",
+   "requirement": "≥12 foundational studies (R1–R14)",
    "milestone": "M5",
    "pass": "C",
    "level": "planned",
@@ -521,7 +576,7 @@
    "level": "planned",
    "implementation": [],
    "evidence": [],
-   "note": "\u2014"
+   "note": "—"
   },
   {
    "id": "V10-8.1",
@@ -535,13 +590,13 @@
   },
   {
    "id": "V10-8.2",
-   "requirement": "Resum\u00e9 comparisons",
+   "requirement": "Resumé comparisons",
    "milestone": "M8",
    "pass": "D",
    "level": "planned",
    "implementation": [],
    "evidence": [],
-   "note": "M6 resum\u00e9 metrics"
+   "note": "M6 resumé metrics"
   },
   {
    "id": "V10-8.3",
@@ -667,11 +722,11 @@
    "id": "V10-G.1",
    "requirement": "Five-minute objective (full denominator)",
    "milestone": "All",
-   "pass": "\u2014",
+   "pass": "—",
    "level": "operationally_verified",
    "implementation": [],
    "evidence": [
-    "Latency ledger \u226595%"
+    "Latency ledger ≥95%"
    ],
    "note": "watcher, fast lane"
   },
@@ -679,7 +734,7 @@
    "id": "V10-G.2",
    "requirement": "No methodology change without approval",
    "milestone": "All",
-   "pass": "\u2014",
+   "pass": "—",
    "level": "operationally_verified",
    "implementation": [],
    "evidence": [
@@ -691,7 +746,7 @@
    "id": "V10-G.3",
    "requirement": "Authentic records preserved",
    "milestone": "All",
-   "pass": "\u2014",
+   "pass": "—",
    "level": "operationally_verified",
    "implementation": [],
    "evidence": [
@@ -703,7 +758,7 @@
    "id": "V10-G.4",
    "requirement": "Design and navigation preserved",
    "milestone": "All",
-   "pass": "\u2014",
+   "pass": "—",
    "level": "operationally_verified",
    "implementation": [],
    "evidence": [

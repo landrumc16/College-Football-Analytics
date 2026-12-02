@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { StatExplain, Takeaway } from './StatExplain'
 import { HistoricalModelValidation } from './ModelProjections'
 import { titleCase } from './titleCase'
+import ModelEvaluation from './ModelEvaluation'
 type Score = {games:number;accuracy:number;brier:number;logloss:number;calibration:{bin:number;games:number;mean_predicted:number|null;observed_home_win_rate:number|null}[]}
 type Packet = {schema_version:number;status:string;outcome_as_of:string;retained_forecasts:number;eligible_completed_games:number;common_games:number;models:Record<string,Score|null>;common_models:Record<string,Score|null>;model_versions:Record<string,string[]>;limitations:string[];exclusions:Record<string,number>;source_receipts:Record<string,{path:string;sha256:string}>}
 const metric=(value:number|undefined,digits=4)=>value!=null&&Number.isFinite(value)?value.toFixed(digits):'Unavailable'
@@ -17,6 +18,7 @@ export default function PredictionAccountability(){
     <details className="stat-explain"><summary>Probability Calibration</summary><label>Model <select value={model} onChange={e=>setModel(e.target.value)}>{Object.keys(data.models).map(key=><option key={key} value={key}>{titleCase(key)}</option>)}</select></label><Takeaway>{score?`${score.games} settled forecasts are grouped by predicted home-win chance. Small bins are noisy; calibration is descriptive.`:'No settled retained forecasts are available for this model. Calibration is unavailable.'}</Takeaway>{score&&<div className="table-wrap" tabIndex={0} role="region" aria-label="Probability Calibration Table"><table><thead><tr><th>Home-Win Chance</th><th>Games</th><th>Average Prediction</th><th>Observed Home Wins</th></tr></thead><tbody>{score.calibration.map(bin=><tr key={bin.bin}><th>{bin.bin*10}–{(bin.bin+1)*10}%</th><td>{bin.games}</td><td>{bin.mean_predicted==null?'Unavailable':`${metric(bin.mean_predicted*100,1)}%`}</td><td>{bin.observed_home_win_rate==null?'Unavailable':`${metric(bin.observed_home_win_rate*100,1)}%`}</td></tr>)}</tbody></table></div>}</details>
     <StatExplain label="Archive Provenance and Exclusions">{Object.entries(data.exclusions).map(([key,count])=><p key={key}>{key.replaceAll('_',' ')}: {count}.</p>)}{Object.entries(data.model_versions).map(([key,versions])=><p key={key}>{titleCase(key)} versions: {versions.join(', ')||'no settled cohort'}.</p>)}{Object.values(data.source_receipts).map(source=><p key={source.path}>{source.path} · SHA-256 {source.sha256}</p>)}<a className="accountability-receipts" href={`${import.meta.env.BASE_URL}v9-accountability.json`}>Supporting Rows and Source Receipts</a></StatExplain>
     </>}
+    <ModelEvaluation />
     <HistoricalModelValidation />
   </section>
 }
