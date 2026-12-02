@@ -74,6 +74,24 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: PYTHONPATH=src python -m cfb_analytics.watch_keeper
+      - name: Record publication latency (V10-2.5)
+        # Folds this run's measured detections and publications into operations/latency-ledger.json. Items the
+        # watcher never measured stay in the objective's denominator as missed. Never blocks the chain.
+        if: always() && github.ref == 'refs/heads/main' && inputs.dry_run != true
+        continue-on-error: true
+        run: |
+          [ -s event-ledger.json ] || { echo 'No watcher report to record.'; exit 0; }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            PYTHONPATH=src python -m cfb_analytics.latency_ledger merge event-ledger.json --run-id "${{ github.run_id }}"
+            git add operations/latency-ledger.json
+            git diff --cached --quiet && { echo 'Latency ledger unchanged.'; exit 0; }
+            git commit -q -m "Record publication latency" && git push -q origin HEAD:main && exit 0
+            sleep $((attempt * 5))
+          done
+          echo '::warning::latency ledger not recorded after 3 attempts (the next run merges its own report)'
       - name: Keep the event ledger
         if: always()
         uses: actions/upload-artifact@v4
@@ -82,3 +100,11 @@ jobs:
           path: event-ledger.json
           if-no-files-found: ignore
           retention-days: 30
+      - name: Keep the intelligence ledger
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: intelligence-ledger-watcher
+          path: intelligence-ledger.jsonl
+          if-no-files-found: ignore
+          retention-days: 90

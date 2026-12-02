@@ -1,0 +1,245 @@
+{
+ "schema_version": 1,
+ "generated_by": "scripts/v10_data_inventory.py",
+ "datasets": [
+  {
+   "dataset": "Authentic first-observed pregame forecasts",
+   "path": "data/pregame-2026-history.json",
+   "seasons": [
+    2026
+   ],
+   "size": {
+    "games": 966,
+    "scored_fbs_games": 259,
+    "eligible_completed_games": 764
+   },
+   "status": "authentic (immutable)",
+   "source": "own model, first observation",
+   "restrictions": "never mixed with retrospective replays"
+  },
+  {
+   "dataset": "FBS team-season records",
+   "path": "research/archive/results/team-season-records-2016-2025.json",
+   "seasons": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "size": {
+    "team_seasons": 1310,
+    "games": 8635
+   },
+   "status": "retrospective_descriptive_results_only",
+   "source": "retained schedule archive",
+   "restrictions": "derived results"
+  },
+  {
+   "dataset": "AP and Coaches preseason/final ranks (accepted)",
+   "path": "research/archive/verified/accepted-poll-history.json.gz",
+   "seasons": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "size": {
+    "rows": 2540,
+    "ranked_rows": 710
+   },
+   "status": "accepted (verified archive)",
+   "source": "sportsdataverse poll analytics (hashed)",
+   "restrictions": "preseason and final only; weekly history is research-only"
+  },
+  {
+   "dataset": "AP and Coaches poll snapshots (preseason and final, by season)",
+   "path": "research/archive/polls/",
+   "seasons": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "excluded_seasons": [
+    2025
+   ],
+   "size": {
+    "seasons": 9
+   },
+   "status": "research_only_not_independently_verified",
+   "source": "sportsdataverse releases (hashed)",
+   "restrictions": "2025 source week-2 rankings were incorrectly labeled preseason; authentic August polls require separate ingestion"
+  },
+  {
+   "dataset": "2026 weekly AP/Coaches archive",
+   "path": "research/archive/polls/weekly-polls.json",
+   "seasons": [
+    2026
+   ],
+   "size": {
+    "bytes": 318249
+   },
+   "status": "verified publications (poll workflow)",
+   "source": "NCAA.com, College Poll Archive, CFBD",
+   "restrictions": "facts only, attributed"
+  },
+  {
+   "dataset": "CFP committee rankings",
+   "path": "docs/evidence/cfp-publication-*.json",
+   "seasons": [
+    2026
+   ],
+   "size": {
+    "releases": 3
+   },
+   "status": "official releases with evidence",
+   "source": "collegefootballplayoff.com (30 s crawl delay), NCAA.com confirmation",
+   "restrictions": "historical releases (2014-2025) not archived yet"
+  },
+  {
+   "dataset": "Per team-game offense/defense counts (V8)",
+   "path": "research/v8/team-games/",
+   "seasons": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "size": {
+    "team_games": 19048,
+    "by_season": {
+     "2016": 1746,
+     "2017": 1748,
+     "2018": 1768,
+     "2019": 1776,
+     "2020": 1136,
+     "2021": 1774,
+     "2022": 1792,
+     "2023": 1820,
+     "2024": 1838,
+     "2025": 1868,
+     "2026": 1782
+    }
+   },
+   "status": "derived from CFBD (receipted)",
+   "source": "CFBD games, drives, plays (research/v8/sources-receipt.json)",
+   "restrictions": "CFBD raw data never redistributed; derived aggregates only"
+  },
+  {
+   "dataset": "Closing spreads and totals (V7)",
+   "path": "web/public/v7-team-market-history.json",
+   "seasons": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "size": {
+    "games": 9537
+   },
+   "status": "derived market archive",
+   "source": "CFBD lines",
+   "restrictions": "derived only; betting lines shown only on team and game pages"
+  },
+  {
+   "dataset": "Recruiting classes vs results (V3.4)",
+   "path": "web/public/v34-recruiting-research.json",
+   "seasons": [],
+   "size": {
+    "joined_team_seasons": 1309
+   },
+   "status": "research-only",
+   "source": "CFBD recruiting teams",
+   "restrictions": "derived only"
+  }
+ ],
+ "gaps": [
+  {
+   "requirement": "V10-6.1",
+   "gap": "Weekly AP/Coaches history 2016-2025 is research-only; 2025 preseason excluded",
+   "plan": "Verify weekly AP ranks against College Poll Archive (permitted, robots-checked, 10 s crawl delay); ingest authentic 2025 preseason polls",
+   "cost": {
+    "cfbd_calls": 0,
+    "requests": "about 15 per season week",
+    "duration": "about 2-3 days of paced reads"
+   }
+  },
+  {
+   "requirement": "V10-6.2",
+   "gap": "CFP rankings 2014-2025 not archived",
+   "plan": "Official CFP release pages where permitted (30 s crawl delay); CFBD rankings as reconciliation within the background budget",
+   "cost": {
+    "cfbd_calls": "about 12 (one per season)",
+    "requests": "about 80 official pages"
+   }
+  },
+  {
+   "requirement": "V10-6.6",
+   "gap": "Opponent-adjusted season aggregates for studies are not materialized",
+   "plan": "Compute from the existing V8 team-game counts 2016-2026 (offline; no new acquisition)",
+   "cost": {
+    "cfbd_calls": 0,
+    "requests": 0
+   }
+  },
+  {
+   "requirement": "V10-7.5",
+   "gap": "No verified head-coach history dataset",
+   "plan": "CFBD coaches endpoint (one call per season) within the background budget; official announcements going forward",
+   "cost": {
+    "cfbd_calls": "about 11",
+    "requests": 0
+   }
+  },
+  {
+   "requirement": "V10-7.3/7.4",
+   "gap": "Returning production and transfers are research inputs only",
+   "plan": "CFBD returning production and portal data per season within the background budget; coverage tables",
+   "cost": {
+    "cfbd_calls": "about 22",
+    "requests": 0
+   }
+  },
+  {
+   "requirement": "V10-7.1/7.2",
+   "gap": "Starting quarterbacks and official availability are not recorded",
+   "plan": "Official announcements only (announcement discovery); post-game starters only where an official source names them. Passing attempts alone never establish a starter.",
+   "cost": {
+    "cfbd_calls": 0,
+    "requests": "within announcement discovery"
+   }
+  }
+ ],
+ "background_cfbd_budget_per_month": 150
+}

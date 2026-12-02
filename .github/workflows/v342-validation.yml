@@ -5,6 +5,9 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: read   # least privilege (V10-2.4): this workflow only reads the repository
+
 jobs:
   dashboard:
     runs-on: ubuntu-latest

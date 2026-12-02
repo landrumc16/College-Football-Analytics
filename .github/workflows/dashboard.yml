@@ -2,6 +2,15 @@ name: Build and publish analytics dashboard
 
 on:
   workflow_dispatch:
+    inputs:
+      rollback_application_run:
+        description: Safe rollback (V10-2.6). Run id of an earlier successful deployment whose application to restore; every verified data file is rolled forward from the current commit. Leave empty for a normal deployment.
+        type: string
+        default: ''
+      rollback_artifact:
+        description: Pages artifact name in that run (github-pages for a full build, github-pages-fast for a fast publication)
+        type: string
+        default: github-pages
   workflow_run:
     # Every workflow that commits published data must also publish it: bot pushes made with GITHUB_TOKEN do not
     # trigger this workflow, so poll and statistics commits previously waited for the next game refresh.
@@ -232,12 +241,18 @@ jobs:
           head="$(git rev-parse HEAD)"
           echo "head=$head" >> "$GITHUB_OUTPUT"
           echo "commit_time=$(git log -1 --format=%cI)" >> "$GITHUB_OUTPUT"
+          if [ -n "${{ inputs.rollback_application_run }}" ]; then
+            # Owner-requested safe rollback: earlier application, current verified data (never older information).
+            { echo "lane=rollback"; echo "base_run_id=${{ inputs.rollback_application_run }}"
+              echo "base_artifact=${{ inputs.rollback_artifact }}"; echo "base_commit=$head"; } >> "$GITHUB_OUTPUT"
+            echo "Rollback: application from run ${{ inputs.rollback_application_run }}, data from $head"; exit 0
+          fi
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$(git log -1 --format=%an)" != "github-actions[bot]" ]; then
             echo "lane=full" >> "$GITHUB_OUTPUT"; echo "Manual run: full build"; exit 0
           fi
           PYTHONPATH=src python3 -m cfb_analytics.fast_publish route --head "$head" || echo "lane=full" >> "$GITHUB_OUTPUT"
-      - name: Retrieve the validated deployment this commit descends from
-        if: steps.route.outputs.lane == 'fast'
+      - name: Retrieve the validated deployment this commit descends from (or the application to restore)
+        if: steps.route.outputs.lane == 'fast' || steps.route.outputs.lane == 'rollback'
         uses: actions/download-artifact@v4
         with:
           name: ${{ steps.route.outputs.base_artifact }}
@@ -246,19 +261,24 @@ jobs:
           path: /tmp/base
       - id: overlay
         name: Replace only the validated data files and check them
-        if: steps.route.outputs.lane == 'fast'
+        if: steps.route.outputs.lane == 'fast' || steps.route.outputs.lane == 'rollback'
         run: |
           mkdir site && tar -xf /tmp/base/artifact.tar -C site
-          PYTHONPATH=src python3 -m cfb_analytics.fast_publish overlay --site site \
-            --base "${{ steps.route.outputs.base_commit }}" --head "${{ steps.route.outputs.head }}" --artifact github-pages-fast
+          if [ "${{ steps.route.outputs.lane }}" = "rollback" ]; then
+            PYTHONPATH=src python3 -m cfb_analytics.fast_publish rollback --site site \
+              --base "${{ steps.route.outputs.base_run_id }}" --head "${{ steps.route.outputs.head }}" --artifact github-pages-fast
+          else
+            PYTHONPATH=src python3 -m cfb_analytics.fast_publish overlay --site site \
+              --base "${{ steps.route.outputs.base_commit }}" --head "${{ steps.route.outputs.head }}" --artifact github-pages-fast
+          fi
       - name: Refresh the Data status footer
         # Same as the full build: watcher state and open freshness alerts, served next to the app. Never blocks.
-        if: steps.route.outputs.lane == 'fast'
+        if: steps.route.outputs.lane == 'fast' || steps.route.outputs.lane == 'rollback'
         continue-on-error: true
         run: PYTHONPATH=src python3 -m cfb_analytics.freshness_monitor --site-status site/monitor-status.json
       - id: guard
         name: Never replace newer information
-        if: steps.route.outputs.lane == 'fast'
+        if: steps.route.outputs.lane == 'fast' || steps.route.outputs.lane == 'rollback'
         run: PYTHONPATH=src python3 -m cfb_analytics.fast_publish guard --head "${{ steps.route.outputs.head }}"
       - if: steps.guard.outputs.deploy == 'true'
         uses: actions/upload-pages-artifact@v3
@@ -274,13 +294,21 @@ jobs:
       - name: Confirm the live files and measure commit-to-live time
         if: steps.guard.outputs.deploy == 'true'
         run: |
-          PYTHONPATH=src python3 -m cfb_analytics.fast_publish confirm --site site --lane fast \
+          PYTHONPATH=src python3 -m cfb_analytics.fast_publish confirm --site site --lane "${{ steps.route.outputs.lane }}" \
             --head "${{ steps.route.outputs.head }}" --commit-time "${{ steps.route.outputs.commit_time }}"
-      - if: always() && steps.route.outputs.lane == 'fast'
+      - if: always() && (steps.route.outputs.lane == 'fast' || steps.route.outputs.lane == 'rollback')
         uses: actions/upload-artifact@v4
         with:
           name: fast-publication-receipt
           path: fast-publication-receipt.json
+          if-no-files-found: ignore
+          retention-days: 90
+      - name: Keep the intelligence ledger
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: intelligence-ledger-publication
+          path: intelligence-ledger.jsonl
           if-no-files-found: ignore
           retention-days: 90
 
@@ -288,7 +316,7 @@ jobs:
     # The same live desktop, mobile and PWA verification as a full deployment, after the fast lane is live.
     needs: fast
     # Only when data files were replaced; a status-only refresh changes no page content.
-    if: needs.fast.result == 'success' && needs.fast.outputs.lane == 'fast' && needs.fast.outputs.replaced != '0'
+    if: needs.fast.result == 'success' && (needs.fast.outputs.lane == 'fast' || needs.fast.outputs.lane == 'rollback') && needs.fast.outputs.replaced != '0'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -327,7 +355,7 @@ jobs:
     if: >-
       always() && github.ref == 'refs/heads/main'
       && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
-      && (needs.fast.outputs.lane != 'fast' || needs.fast.result == 'failure')
+      && ((needs.fast.outputs.lane != 'fast' && needs.fast.outputs.lane != 'rollback') || (needs.fast.outputs.lane == 'fast' && needs.fast.result == 'failure'))
     runs-on: ubuntu-24.04
     outputs:
       head: ${{ steps.version.outputs.head }}
@@ -920,3 +948,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: PYTHONPATH=src python -m cfb_analytics.watch_keeper
+      - name: Keep the intelligence ledger
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: intelligence-ledger-keeper
+          path: intelligence-ledger.jsonl
+          if-no-files-found: ignore
+          retention-days: 90

@@ -134,7 +134,8 @@ def test_dashboard_wires_the_fast_lane_with_full_build_fallback_and_guards():
     assert 'fast_publish confirm' in fast                                                     # measured, not estimated
     # Full build (all tests and browser smoke) for anything else, and as the fallback when the fast lane fails.
     build = _job(text, 'build')
-    assert 'needs: fast' in build and "needs.fast.outputs.lane != 'fast' || needs.fast.result == 'failure'" in build
+    assert 'needs: fast' in build and "(needs.fast.outputs.lane == 'fast' && needs.fast.result == 'failure')" in build
+    assert "needs.fast.outputs.lane != 'rollback'" in build             # a failed rollback never rebuilds current code
     assert 'python -m pytest -q' in build and '- name: Browser smoke at mobile widths' in build
     full = _job(text, 'deploy')
     assert full.index('fast_publish guard') < full.index('actions/deploy-pages@v4')
@@ -147,4 +148,5 @@ def test_dashboard_wires_the_fast_lane_with_full_build_fallback_and_guards():
     # Same-commit automated runs refresh only the footer (no 5-minute rebuild holding the queue); manual runs rebuild.
     assert 'freshness_monitor --site-status site/monitor-status.json' in fast
     assert "needs.fast.outputs.replaced != '0'" in _job(text, 'fast-verify')
+    assert 'fast_publish rollback' in fast and 'rollback_application_run' in text
     assert '"$(git log -1 --format=%an)" != "github-actions[bot]"' in fast and 'lane=full' in fast
