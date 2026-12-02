@@ -1,0 +1,17 @@
+{
+ "release": "Version 10 Pass A production hotfix: live-audit build stamp and keeper status-refresh loop",
+ "head_ref": "hotfix/v10-live-audit-build-stamp",
+ "added_files": {},
+ "added_file_patterns": {},
+ "modified_additive_only": {},
+ "modified_exact": {
+  "src/cfb_analytics/integrity_audit.py": {
+   "sha256": "bc2b36e8455571f420f560b8b4ad28cc49287ebce94598097e40ff5c0cd044bc",
+   "reason": "Live audit ignores only declared build stamps (season-report.json generated_at); every other difference is still a mismatch (Dec 2 false alert)"
+  },
+  "src/cfb_analytics/freshness_monitor.py": {
+   "sha256": "e486f8467004bd24e749c5de90f7f76494653838357aea060556983ac2b28919",
+   "reason": "Keeper status refreshes dispatch the dashboard with status_refresh=true (status-only lane), never a full rebuild (Dec 2 redeploy loop)"
+  }
+ }
+}
