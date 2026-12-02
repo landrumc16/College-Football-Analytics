@@ -66,7 +66,8 @@ def check_repository(root=ROOT, contracts=None):
     for c in contracts:
         if not c.get('source'):
             continue
-        paths = sorted(root.glob(c['source'])) if '*' in c['source'] else [root / c['source']]
+        paths = sorted(root / p for p in _served_files(root) if fnmatch.fnmatch(p, c['source'])) if '*' in c['source'] \
+            else [root / c['source']]
         if not paths or not all(p.exists() for p in paths):
             errors[c['source']] = ['source file missing']
             continue
@@ -76,11 +77,23 @@ def check_repository(root=ROOT, contracts=None):
             problems = validate_bytes(p.read_bytes(), c)
             if problems:
                 errors[rel] = problems
-    for p in sorted((root / 'web' / 'public').rglob('*.json')):
-        rel = str(p.relative_to(root))
+    for rel in _served_files(root):
         if rel not in covered:
             errors[rel] = ['served JSON file without a data contract']
     return errors
+
+
+def _served_files(root):
+    """Tracked JSON files under web/public (local build leftovers that are not committed are never served)."""
+    import subprocess
+    try:
+        out = subprocess.run(['git', 'ls-files', 'web/public'], cwd=root, capture_output=True, text=True, check=True).stdout
+        tracked = [p for p in out.split() if p.endswith('.json')]
+        if tracked:
+            return sorted(tracked)
+    except (OSError, subprocess.CalledProcessError):
+        pass
+    return sorted(str(p.relative_to(root)) for p in (Path(root) / 'web' / 'public').rglob('*.json'))
 
 
 def main(argv=None):

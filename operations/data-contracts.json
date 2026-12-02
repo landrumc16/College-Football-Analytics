@@ -232,23 +232,6 @@
    ]
   },
   {
-   "site": "poll-snapshot.json (public copy)",
-   "source": "web/public/poll-snapshot.json",
-   "producer": "legacy public copy; the build serves data/poll-2026-snapshot.json",
-   "required": [
-    "season"
-   ]
-  },
-  {
-   "site": "season-report.json (public copy)",
-   "source": "web/public/season-report.json",
-   "producer": "demo/fallback copy; the build serves data/season-2026-report.json",
-   "required": [
-    "season",
-    "rankings"
-   ]
-  },
-  {
    "site": "monitor-status.json",
    "source": null,
    "producer": "freshness_monitor --site-status (build and fast lane)",
