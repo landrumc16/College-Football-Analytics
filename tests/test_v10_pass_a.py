@@ -208,14 +208,18 @@ def test_denominator_includes_selections_final_polls_and_lists_untimed_games():
     post = [{'game_id': 90, 'home': 'A', 'away': 'C', 'start_date': '2027-01-19T00:30:00Z'}]
     later = datetime(2027, 1, 25, tzinfo=timezone.utc)
     sel = datetime(2026, 12, 6, 17, 0, tzinfo=timezone.utc)
-    games = GAMES + [{'game_id': 6, 'home': 'A', 'away': 'B', 'week': 14, 'start_date': None}]
+    games = GAMES + [{'game_id': 6, 'home': 'A', 'away': 'B', 'week': 14, 'start_date': None, 'completed': True}]
     due = ll.denominator(games, FBS, later, datetime(2026, 12, 1, tzinfo=timezone.utc), later, cfp_dates=set(),
                          selections_at=sel, postseason=post)
     assert 'selections:official' in due and 'game:90' in due
     assert {'poll:ap_top25:final', 'poll:coaches_top25:final'} <= set(due)
-    assert due['_excluded'] == [{'key': 'game:6', 'reason': 'no scheduled kickoff time'}]
+    assert due['_excluded'] == [{'key': 'game:6', 'reason': 'no scheduled kickoff time', 'counted': True}]
+    assert 'game:6' in due                                                       # counted, cannot shrink the denominator
     r = ll.report({'items': {}}, due, later)
     assert r['excluded'] and r['counts']['missed'] == r['denominator']           # nothing measured: all missed, none hidden
+    # Even a perfectly timed record cannot make an untimed game count as within five minutes.
+    perfect = {'game:6': {'available_after': '2026-12-05T00:00:00+00:00', 'published_at': '2026-12-05T00:01:00+00:00'}}
+    assert ll.report({'items': perfect}, due, later, published={'game:6'})['counts']['within'] == 0
 
 
 def test_official_calendar_batches_confirmed_in_a_later_run_are_joined():

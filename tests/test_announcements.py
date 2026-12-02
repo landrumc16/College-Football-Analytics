@@ -37,6 +37,9 @@ def test_headlines_are_recognised_by_kind():
         'No. 6/6/5 Alabama Falls to Auburn, 30-23': 'result',
         'Mean Green Clinch Spot in LHH Healthcare American Championship': 'championship',
         'UW Beats No. 12/14 Oregon 33-27 In 2OT': 'result',
+        # Signing day, Dec 2 2026: a recruit bio is not a result ("EDGE" is a position, not "edges").
+        'Stevan Thornton, EDGE, 6-3, 210, Cairo, Ga./Cairo': None,
+        'Jaguars Edge Mountaineers In Regular-Season Finale': 'result',
         'Davis Named ACC Defensive Lineman of the Week': None,
     }
     for title, kind in cases.items():
