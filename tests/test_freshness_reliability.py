@@ -351,6 +351,7 @@ class MonitorProviders:
 
     def __init__(self, now, watcher_runs, live_polls, official=True):
         self.now, self.dispatched, self.issues, self.comments = now, [], {}, []
+        self.dispatch_inputs = []
         self.runs = {"event-watcher.yml": watcher_runs}
         self.polls, self.official = live_polls, official
 
@@ -368,6 +369,7 @@ class MonitorProviders:
 
     def dispatch(self, workflow, inputs=None):
         self.dispatched.append(workflow)
+        self.dispatch_inputs.append(inputs)
 
     def github(self, path, method="GET", body=None):
         if path.startswith("issues?"):
@@ -392,6 +394,7 @@ def test_monitor_pass_alerts_redeploys_the_status_and_the_site_status_reflects_i
     alerts = fm.run_pass(p, now=now, snapshot=snapshot, watcher_running=False, log=lambda *_: None, crons={})
     assert {"watcher-stopped", "cfp-unpublished:2026-11-24"} <= {a["key"] for a in alerts}
     assert p.dispatched == ["dashboard.yml"]                     # alerts changed -> republish monitor-status.json
+    assert p.dispatch_inputs == [{"status_refresh": "true"}]     # a status refresh, never a full rebuild (Dec 2 loop)
     status = fm.site_status(p, now, snapshot)
     assert status["watcher"]["state"] == "stopped" and {a["key"] for a in status["alerts"]} >= {"watcher-stopped"}
     # A second identical pass changes nothing and does not redeploy.
