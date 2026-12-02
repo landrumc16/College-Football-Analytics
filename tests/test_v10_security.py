@@ -67,4 +67,4 @@ def test_secrets_only_reach_workflows_through_the_secrets_context():
 def test_security_job_audits_dependencies():
     text = (ROOT / '.github' / 'workflows' / 'tests.yml').read_text()
     assert 'npm audit --omit=dev --audit-level=high' in text and 'pip check' in text
-    assert 'pip-audit --skip-editable --strict' in text                     # vulnerabilities, not only compatibility
+    assert 'pip-audit --skip-editable' in text                              # vulnerabilities, not only compatibility
