@@ -283,16 +283,20 @@ def main(argv=None):
     files = json.loads(Path('fast-files.json').read_text()) if Path('fast-files.json').exists() else []
     if Path(args.site, VERSION_FILE).is_file():
         files.append({'path': VERSION_FILE, 'sha256': hashlib.sha256(Path(args.site, VERSION_FILE).read_bytes()).hexdigest()})
+    status_only = not any(f['path'] != VERSION_FILE for f in files)
     receipt = confirm(args.live_url, files, args.commit_time)
-    receipt.update(lane=args.lane, commit=args.head, run_id=args.run_id)
+    receipt.update(lane=args.lane, commit=args.head, run_id=args.run_id, status_only=status_only)
+    if status_only:
+        # A status refresh publishes no new data: its commit may be hours old, so this is not a publication latency.
+        receipt['commit_to_live_seconds'] = None
     Path(args.receipt).write_text(json.dumps(receipt, indent=1) + '\n')
     _record('published' if receipt['confirmed'] else 'unconfirmed', receipt)
     print(json.dumps(receipt))
     summary = os.environ.get('GITHUB_STEP_SUMMARY')
     if summary:
         with open(summary, 'a') as handle:
-            handle.write(f"### Publication ({args.lane})\n\nCommit to live: **{receipt['commit_to_live_seconds']} s**; "
-                         f"confirmed: {receipt['confirmed']}\n")
+            handle.write(f"### Publication ({args.lane})\n\n" + ('Status refresh (no new data); ' if status_only else
+                         f"Commit to live: **{receipt['commit_to_live_seconds']} s**; ") + f"confirmed: {receipt['confirmed']}\n")
     return 0 if receipt['confirmed'] else 1
 
 

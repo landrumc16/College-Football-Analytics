@@ -150,3 +150,16 @@ def test_dashboard_wires_the_fast_lane_with_full_build_fallback_and_guards():
     assert "needs.fast.outputs.replaced != '0'" in _job(text, 'fast-verify')
     assert 'fast_publish rollback' in fast and 'rollback_application_run' in text
     assert '"$(git log -1 --format=%an)" != "github-actions[bot]"' in fast and 'lane=full' in fast
+
+
+def test_status_refresh_receipts_never_report_a_publication_latency(tmp_path, monkeypatch):
+    """Dec 2 08:14 production: a status-only refresh of a 3-hour-old commit reported 12,180 s commit-to-live."""
+    import json
+    monkeypatch.chdir(tmp_path)
+    site = tmp_path / 'site'; site.mkdir()
+    (site / fp.VERSION_FILE).write_text('{}')
+    (tmp_path / 'fast-files.json').write_text('[]')
+    monkeypatch.setattr(fp, 'confirm', lambda url, files, t: {'confirmed': True, 'unconfirmed': [], 'commit_to_live_seconds': 12180.3})
+    assert fp.main(['confirm', '--site', 'site', '--commit-time', '2026-12-02T04:51:43+00:00', '--head', 'a' * 40]) == 0
+    receipt = json.loads((tmp_path / 'fast-publication-receipt.json').read_text())
+    assert receipt['status_only'] is True and receipt['commit_to_live_seconds'] is None

@@ -12,8 +12,8 @@
   "modified_additive_only": {},
   "modified_exact": {
     "src/cfb_analytics/fast_publish.py": {
-      "sha256": "a3e4755023cb23501790bb42d21e3ed59636e10641eb88cf9a373747c4a22fa8",
-      "reason": "Overlay checks the unified data contracts; safe rollback lane (application restored, verified data rolled forward); latency-ledger commits are validated data; decisions recorded in the ledger"
+      "sha256": "636df9677180ccf74079933e6286a5877a4b70a6e364f0cf0a8bdcd719bb4957",
+      "reason": "Overlay checks the unified data contracts; safe rollback lane (application restored, verified data rolled forward); latency-ledger commits are validated data; decisions recorded in the ledger; status-only receipts never report a publication latency"
     },
     "src/cfb_analytics/freshness_monitor.py": {
       "sha256": "6f2946e8e165c073f2bbc54e6ffa86322f53f522f52a8acb100268afbb2b48ff",
