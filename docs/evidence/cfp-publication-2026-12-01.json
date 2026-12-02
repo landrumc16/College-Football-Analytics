@@ -5,8 +5,8 @@
  "published_at": "2026-12-01",
  "source_url": "https://collegefootballplayoff.com/news/2026/12/01/rankings",
  "source_title": "CFP Selection Committee Reveals Penultimate Rankings of 2026",
- "verification": "Automatically published from the committee's dated official release (complete, known FBS programs, records matching the published results); NCAA.com confirmation pending.",
- "verified_at": "2026-12-02T00:13:08+00:00",
+ "verification": "Automatically published: the committee's dated release and NCAA.com list the same 25 positions; complete, known FBS programs, records matching the published results.",
+ "verified_at": "2026-12-02T00:24:50+00:00",
  "canonical_rank_team_sha256": "5ddf71559895484230a2b061873b15b8f6116e409c1ca86b0f289453ebf92191",
  "rankings": [
   {
@@ -144,28 +144,30 @@
   "poll": "CFP Rankings",
   "season": 2026,
   "week": 14,
-  "verification": "authoritative_secondary_pending",
+  "verification": "two_publisher_verified",
   "released": "2026-12-01",
   "games_through": "2026-11-30",
-  "retrieved_at": "2026-12-02T00:13:05+00:00",
+  "retrieved_at": "2026-12-02T00:24:48+00:00",
   "policy": "Published from the committee's dated official release; confirmed when NCAA.com lists the same release identically; if the official page is unavailable, from NCAA.com pending confirmation.",
   "sources": [
    {
     "publisher": "College Football Playoff",
     "role": "authoritative",
     "url": "https://collegefootballplayoff.com/news/2026/12/01/rankings",
-    "sha256": "e0b25297ea2f944feef1049fa3c94738d783825f60975aaa7cd9cabc76a7c401",
+    "sha256": "78e066f86628125a4a4a18a9f33198232af3b23156361f99f824721d5a2dd358",
     "week": 14,
     "latest_release": "2026-12-01"
-   }
-  ],
-  "unavailable": [
+   },
    {
     "publisher": "NCAA.com",
     "role": "secondary",
-    "problem": "NCAA.com page covers games through 2026-11-21, not a current release"
+    "url": "https://www.ncaa.com/rankings/football/fbs/college-football-playoff",
+    "sha256": "01f1839af0788edd2305dff473a2062a32da61b0d8470b0dbb4e760501cd6ef6",
+    "week": 14,
+    "games_through": "2026-11-28"
    }
   ],
+  "unavailable": [],
   "rows": [
    {
     "team": "Georgia",
