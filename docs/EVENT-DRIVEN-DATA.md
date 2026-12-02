@@ -62,6 +62,46 @@ with page SHA-256 evidence; no articles, video, images, layout or marks. The ada
 if a paywall, robots.txt change, automated-access term or objection appears. Owner approval alone does not establish
 source permission; this is the record of the access and terms review.
 
+## Research bot: modes, announcement discovery and fast publication (Dec 1, 2026)
+
+The event watcher is the research bot. It decides **when** to be active, **what** to research, **when** to publish,
+**when** to verify and **when** to stop, reusing the existing acquisition, validation, reconciliation and archives.
+
+| Mode | When | What runs |
+|---|---|---|
+| Rapid acquisition | Game windows, poll releases, CFP release days, Selection Sunday + 3 days | Official calendars (`official_feeds`), rankings engine (`poll_sources`), official CFP page every 30 s, CFP selections, calendar-verified bowl games (`postseason_feeds`), **official news feeds every 2 minutes** (`announcements`) |
+| Verification and enrichment | After publication; CFBD quota reset; daily baseline | CFBD reconciliation, statistics refresh, analytics recalculation or "update pending", permanent archives |
+| Standby | Nothing due | Feeds read every 30 minutes while a run is alive; idle runs exit; the queued successor and keeper wake it for the next window |
+
+**Announcement discovery (`announcements`).** Every FBS school with an official site (106) and all 9 conference
+offices publish a football RSS feed; the verified URL form is `rss` in `operations/official-feeds.json` (checked on
+GitHub Actions, Dec 1: 115 of 115 feeds returned football items). Conference feeds are read every 2 minutes in event
+windows and school feeds every 15 minutes (robots.txt-checked, identified, one request per feed). All feed reads run on one background thread and discovery runs after the game, poll and CFP checks in each loop, so a full scan (about 86 s for 115 feeds) or a slow site never delays the 30-second CFP page reads, results or poll monitoring. Headlines are
+recognised as a ranking, result, championship, playoff selection or bowl announcement, and the FBS teams named are
+resolved with the audited aliases. An announcement never publishes anything: it wakes the existing path for that fact
+at once (authoritative poll page; official-calendar results research; CFP selections and calendar-verified bowl games),
+which validates and publishes as before. Each item is processed once (seen GUIDs; items older than 12 hours are
+history), and facts already on the live site (a final in `fast-results.json`, a pairing in `postseason-2026.json`)
+are not processed again. Every announcement and the action taken are in the watcher's event ledger.
+
+**Fast publication (`fast_publish`, `dashboard.yml` job `fast`).** When every commit since the one the live site was
+built from was made by a publishing workflow after its own validation passed (the poll workflow, the rapid results
+publication or data refresh, the research inbox; checked by author and commit message, so a person's commit or a merge
+is never fast) and every changed file is a data file that workflow validated (provisional results, poll and CFP snapshot,
+postseason games, the derived poll analytics committed with them, and their unserved records and evidence), the
+workflow takes the exact artifact of that validated deployment, replaces only those files after checking that each
+parses and has its required fields, and deploys it. Code, the season report, CFP selections (which change the report)
+and anything else take the full build with the complete test suite and browser smoke; a failed fast publication
+falls back to the full build in the same run. Every deployment writes `deploy-version.json` (commit, run, artifact,
+lane); a deployment whose commit is older than the live one is skipped, so a re-run or out-of-order start never
+replaces newer information. The fast lane reads every replaced file back from the live site, records commit-to-live
+seconds in a receipt artifact, and the same live desktop, mobile and PWA journey verification runs afterwards.
+
+**AI research.** Deterministic validation controls publication; AI could only discover and extract. The existing
+adapter interface (`ai_research.ResearchStep`, researcher `(games, now) -> cited claims`) accepts another backend
+without changes to validation. See `docs/RESEARCH-BOT.md` for the Gemini free-tier assessment; no AI backend is
+enabled and no account or key is required.
+
 ## November 29 reliability corrections
 
 - **Poll recovery on any day.** An AP or Coaches poll is due from the Sunday after its week's last kickoff (11:00 Central). Until it is acquired, every scheduled poll run tries again on any day: every 2 hours, and every 15 minutes from 00:07 to 02:52 UTC on the 1st, when the CFBD quota resets.

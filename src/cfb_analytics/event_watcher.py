@@ -30,6 +30,7 @@ raises an alert.
 """
 import argparse
 import json
+import re
 import math
 import os
 import time
@@ -218,6 +219,13 @@ class Providers:
 
     def live_polls(self):
         return _get_json(self.site + f"poll-snapshot.json?t={int(time.time())}")
+
+    def rss(self, url):
+        """One official news feed (announcement discovery): robots.txt-checked and identified, spaced per site."""
+        if getattr(self, "_rss_fetcher", None) is None:
+            from .poll_sources import Fetcher
+            self._rss_fetcher = Fetcher(pause=1)
+        return self._rss_fetcher.get(url)
 
     def ap_page(self):
         """The authoritative NCAA.com AP Top 25 page (robots.txt-checked, crawl delays honoured; no CFBD call)."""
@@ -428,6 +436,8 @@ class Watcher:
         self._next_poll_recovery = None
         self._last_poll_dispatch = None
         self._poll_fetcher = None
+        self.announcements = None        # official news-feed discovery (announcements.AnnouncementMonitor); main() attaches
+        self._last_postseason_dispatch = None
 
     @property
     def spent(self):
@@ -888,11 +898,73 @@ class Watcher:
                 last[g["week"]] = max(last.get(g["week"], kickoff), kickoff)
         return list(last.values())
 
+    # ---- announcement discovery ------------------------------------------------------------------------------
+    def event_window(self, now):
+        """Rapid-acquisition window: games to watch, a poll or CFP release due, or the days from Selection Sunday
+        while bowl and playoff announcements arrive. Outside it, feeds are read at the standby interval."""
+        plan = cal.plan(self.snapshot, self.polls, now, active_interval=self.active_interval, watch_interval=self.watch_interval)
+        days = cal.cfp_release_days(now.year)
+        selection = max(days) if days else None
+        announcing = selection is not None and selection <= now.astimezone(cal.CENTRAL).date() <= selection + timedelta(days=3)
+        return bool(plan.monitors_games or plan.polls_due or self.cfp_due(now) or announcing)
+
+    def discover_announcements(self):
+        """New official announcements wake the existing acquisition for that kind of fact; they never publish."""
+        if self.announcements is None or self.dry_run:
+            return []
+        now = self.clock()
+        try:
+            # Feeds yield to time-critical acquisition: a short read budget per loop, shorter while a CFP release is due.
+            found = self.announcements.step(self.event_window(now), budget=1.0 if self.cfp_due(now) else 3.0)
+        except Exception as error:                   # discovery must never stop the watcher
+            self.log(f"announcement discovery failed: {str(error)[:160]}")
+            return []
+        for a in found:
+            try:
+                a["action"] = self._act_on_announcement(a, now)
+            except Exception as error:
+                a["action"] = f"failed: {str(error)[:120]}"
+        return found
+
+    def _act_on_announcement(self, a, now):
+        kind, teams, title = a["kind"], a["teams"], a["title"]
+        if kind == "ranking":
+            if re.search(r"\bCFP\b|College Football Playoff", title, re.I) and self.cfp_due(now):
+                return "cfp_release_already_watched"
+            self._next_poll_recovery = None          # recover_polls reads the authoritative page now, dispatches if newer
+            return "poll_check"
+        if kind in ("playoff", "bowl"):
+            if len(teams) >= 2 and any({g.get("home"), g.get("away")} == set(teams[:2])
+                                       for g in self.p.live_postseason().get("games", [])):
+                return "already_published"
+            if self._last_postseason_dispatch and now - self._last_postseason_dispatch < timedelta(minutes=10):
+                return "postseason_refresh_recent"
+            if any(r.get("status") in ACTIVE_RUN for r in self.p.workflow_runs("refresh-polls.yml", 5)):
+                return "postseason_refresh_running"
+            self.p.dispatch("refresh-polls.yml")     # CFP selections + calendar-verified bowl games (two publishers)
+            self._last_postseason_dispatch = now
+            return "postseason_refresh"
+        if re.search(r"\bberth\b|\bwill (play|face|meet)\b|\bto (face|battle|meet)\b|\bpreview\b", title, re.I):
+            return "recorded"                        # an upcoming game, not a result
+        if len(teams) >= 2:
+            pair = set(teams[:2])
+            finals = [e for e in self.p.live_fast_results().get("events", []) if isinstance(e, dict)]
+            if any({e.get("home"), e.get("away")} == pair for e in finals) or any(
+                    {g.get("home"), g.get("away")} == pair and g.get("completed")
+                    and abs((cal.parse_time(g.get("start_date")) or now) - now) < timedelta(days=3)
+                    for g in self.games.values()):
+                return "already_published"
+        if self.research is not None and self.research.enabled:
+            self.research.next_run = None            # official-calendar research round now (two publishers / official)
+            return "results_research"
+        return "recorded"
+
     def run(self, deadline):
         while True:
             self.check_chain()
             self.recover_polls()
             plan, _, _ = self.step()
+            self.discover_announcements()                # after the game, poll and CFP checks, never before them
             now = self.clock()
             waits = []
             if plan.intensity != "idle" and (plan.monitors_games or plan.polls_due):
@@ -918,6 +990,8 @@ class Watcher:
                 waits.append(120)  # authorized inbox batches share this watcher, including CFBD quota pauses
             if self.floor is not None and self.floor.pending():
                 waits.append(self.floor.next_wait(now))  # planned floor publication (never shorter than VERIFY_POLL)
+            if self.announcements is not None and (self.announcements.backlog() or self.event_window(now)):
+                waits.append(self.announcements.next_wait(now, True))   # feeds every 2 min in windows; finish a backlog
             if self.stay_alive:
                 waits.append(MONITOR_INTERVAL)           # a chained run stays alive until its deadline
             waits = [w for w in waits if w is not None]
@@ -939,7 +1013,8 @@ class Watcher:
                 "priority_spent": self.release_spent, "priority_budget": self.release_budget,
                 "events": [e.record() for e in self.events], "rapid_results": self.rapid.record(),
                 "ai_research": self.research.record() if self.research is not None else None,
-                "floor_publication": self.floor.record() if self.floor is not None else None, "alerts": self.alerts, "stale_signals": self.stale_signals[-50:],
+                "floor_publication": self.floor.record() if self.floor is not None else None,
+                "announcements": self.announcements.record() if self.announcements is not None else None, "alerts": self.alerts, "stale_signals": self.stale_signals[-50:],
                 "source_health": {k: {"failures": v.failures, "last_error": v.last_error} for k, v in self.health.items()},
                 "latency": {"published": len(latencies), "within_5_minutes_total": within,
                             "median_detection_to_publication_seconds": sorted(latencies)[len(latencies) // 2] if latencies else None,
@@ -992,6 +1067,14 @@ def main(argv=None):
         postseason = dict(postseason, games=[g for g in postseason['games'] if {g['home'], g['away']} & monitored_names])
     watcher = Watcher(snapshot, polls, providers, dry_run=args.dry_run, postseason=postseason, known_teams=known)
     watcher.monitored_teams = monitored_names
+    if os.environ.get("ANNOUNCEMENTS_ENABLED", "true") != "false":
+        # Official conference and school news feeds (free, no key): announcements wake the existing acquisition.
+        from . import announcements, official_feeds
+        feeds, conferences = official_feeds.load_feeds(), official_feeds.load_conferences()
+        conference_urls, school_urls = announcements.feed_urls(feeds, conferences)
+        watcher.announcements = announcements.AnnouncementMonitor(
+            providers.rss, watcher.clock, announcements.team_resolver(sorted(known), feeds), conference_urls, school_urls,
+            threaded=True)                       # reads on a background thread: never delays CFP, results or polls
     if os.environ.get("OFFICIAL_RESULTS_ENABLED") == "true" and os.environ.get("RAPID_RESULTS_ENABLED") == "true":
         # Free, deterministic official-feed results (no API key, no language model); the paid AI adapter stays optional.
         from . import ai_research, official_feeds

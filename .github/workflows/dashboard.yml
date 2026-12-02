@@ -207,13 +207,123 @@ jobs:
           assert json.loads(Path('web/dist/v2-research-summary.json').read_text()) == data
           print('V2 research dashboard build and summary smoke verified')
           PY
+  fast:
+    # Publication lane, decided before any build. Data-only commits that their own workflow already validated (rapid
+    # results, polls, CFP rankings, postseason games and the derived poll analytics committed with them) are published
+    # here in under a minute: the artifact of the validated deployment they descend from, with only those files
+    # replaced and checked (fast_publish). Anything else, or any doubt, takes the full build below; a failed fast
+    # publication also falls back to it in this run.
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    outputs:
+      lane: ${{ steps.route.outputs.lane }}
+      head: ${{ steps.route.outputs.head }}
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: route
+        run: |
+          head="$(git rev-parse HEAD)"
+          echo "head=$head" >> "$GITHUB_OUTPUT"
+          echo "commit_time=$(git log -1 --format=%cI)" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$(git log -1 --format=%an)" != "github-actions[bot]" ]; then
+            echo "lane=full" >> "$GITHUB_OUTPUT"; echo "Manual run: full build"; exit 0
+          fi
+          PYTHONPATH=src python3 -m cfb_analytics.fast_publish route --head "$head" || echo "lane=full" >> "$GITHUB_OUTPUT"
+      - name: Retrieve the validated deployment this commit descends from
+        if: steps.route.outputs.lane == 'fast'
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.route.outputs.base_artifact }}
+          run-id: ${{ steps.route.outputs.base_run_id }}
+          github-token: ${{ github.token }}
+          path: /tmp/base
+      - name: Replace only the validated data files and check them
+        if: steps.route.outputs.lane == 'fast'
+        run: |
+          mkdir site && tar -xf /tmp/base/artifact.tar -C site
+          PYTHONPATH=src python3 -m cfb_analytics.fast_publish overlay --site site \
+            --base "${{ steps.route.outputs.base_commit }}" --head "${{ steps.route.outputs.head }}" --artifact github-pages-fast
+      - id: guard
+        name: Never replace newer information
+        if: steps.route.outputs.lane == 'fast'
+        run: PYTHONPATH=src python3 -m cfb_analytics.fast_publish guard --head "${{ steps.route.outputs.head }}"
+      - if: steps.guard.outputs.deploy == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+          name: github-pages-fast
+          retention-days: 7
+      - id: deployment
+        if: steps.guard.outputs.deploy == 'true'
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-fast
+      - name: Confirm the live files and measure commit-to-live time
+        if: steps.guard.outputs.deploy == 'true'
+        run: |
+          PYTHONPATH=src python3 -m cfb_analytics.fast_publish confirm --site site --lane fast \
+            --head "${{ steps.route.outputs.head }}" --commit-time "${{ steps.route.outputs.commit_time }}"
+      - if: always() && steps.route.outputs.lane == 'fast'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fast-publication-receipt
+          path: fast-publication-receipt.json
+          if-no-files-found: ignore
+          retention-days: 90
+
+  fast-verify:
+    # The same live desktop, mobile and PWA verification as a full deployment, after the fast lane is live.
+    needs: fast
+    if: needs.fast.result == 'success' && needs.fast.outputs.lane == 'fast'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.fast.outputs.head }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install production browser verification dependencies
+        working-directory: web
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Verify live desktop, mobile and PWA journeys
+        env:
+          DASHBOARD_URL: https://landrumc16.github.io/College-Football-Analytics/
+        run: |
+          mkdir -p web/mobile-evidence
+          git rev-parse HEAD > web/mobile-evidence/production-sha.txt
+          node web/tests/mobile-smoke.mjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fast-live-production-browser-evidence
+          path: web/mobile-evidence/
+          if-no-files-found: warn
+          retention-days: 30
+
   build:
     env:
       # Intended public project token only; Secret storage masks it in Actions logs.
       VITE_POSTHOG_PUBLIC_KEY: ${{ secrets.POSTHOG_PUBLIC_KEY }}
       VITE_POSTHOG_HOST: ${{ secrets.POSTHOG_PUBLIC_KEY != '' && 'https://us.i.posthog.com' || '' }}
-    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    # Full build: code, the season report and anything not validated upstream, or a fast publication that failed.
+    needs: fast
+    if: >-
+      always() && github.ref == 'refs/heads/main'
+      && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+      && (needs.fast.outputs.lane != 'fast' || needs.fast.result == 'failure')
     runs-on: ubuntu-24.04
+    outputs:
+      head: ${{ steps.version.outputs.head }}
+      commit_time: ${{ steps.version.outputs.commit_time }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -587,12 +697,20 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: PYTHONPATH=src python -m cfb_analytics.freshness_monitor --site-status web/dist/monitor-status.json
+      - id: version
+        name: Record this deployment (fast-lane base and newer-information guard)
+        run: |
+          echo "head=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "commit_time=$(git log -1 --format=%cI)" >> "$GITHUB_OUTPUT"
+          PYTHONPATH=src python -m cfb_analytics.fast_publish version --site web/dist --head "$(git rev-parse HEAD)" \
+            --lane full --artifact github-pages
       - uses: actions/configure-pages@v5
         with:
           enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist
+          retention-days: 7
 
   deploy:
     environment:
@@ -600,7 +718,17 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-24.04
     needs: build
+    if: always() && needs.build.result == 'success'
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.build.outputs.head }}
+          sparse-checkout: src/cfb_analytics
+      - id: guard
+        name: Never replace newer information
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: PYTHONPATH=src python3 -m cfb_analytics.fast_publish guard --head "${{ needs.build.outputs.head }}"
       - name: Retrieve validated report
         uses: actions/download-artifact@v4
         with:
@@ -612,8 +740,16 @@ jobs:
           name: validated-v2-research-summary
           path: /tmp/cfb-v2-validated
       - id: deployment
+        if: steps.guard.outputs.deploy == 'true'
         uses: actions/deploy-pages@v4
+      - name: Measure commit-to-live time
+        if: steps.guard.outputs.deploy == 'true'
+        continue-on-error: true
+        run: |
+          PYTHONPATH=src python3 -m cfb_analytics.fast_publish confirm --site /tmp/no-site --lane full \
+            --head "${{ needs.build.outputs.head }}" --commit-time "${{ needs.build.outputs.commit_time }}"
       - name: Smoke-test published dashboard
+        if: steps.guard.outputs.deploy == 'true'
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
@@ -711,16 +847,20 @@ jobs:
 
 
       - name: Check out deployed revision for live browser verification
+        if: steps.guard.outputs.deploy == 'true'
         uses: actions/checkout@v4
       - uses: actions/setup-node@v4
+        if: steps.guard.outputs.deploy == 'true'
         with:
           node-version: '20'
       - name: Install production browser verification dependencies
+        if: steps.guard.outputs.deploy == 'true'
         working-directory: web
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium
       - name: Verify live desktop, mobile and PWA journeys
+        if: steps.guard.outputs.deploy == 'true'
         env:
           DASHBOARD_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
@@ -728,12 +868,13 @@ jobs:
           git rev-parse HEAD > web/mobile-evidence/production-sha.txt
           node web/tests/mobile-smoke.mjs
       - name: Verify consented production analytics with excluded test traffic
+        if: steps.guard.outputs.deploy == 'true'
         env:
           DASHBOARD_URL: ${{ steps.deployment.outputs.page_url }}
           VITE_POSTHOG_PUBLIC_KEY: ${{ secrets.POSTHOG_PUBLIC_KEY }}
         run: node web/tests/posthog-live-verification.mjs
       - name: Preserve controlled production analytics receipt
-        if: always()
+        if: always() && steps.guard.outputs.deploy == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: production-posthog-controlled-delivery
@@ -753,7 +894,7 @@ jobs:
     # After every deployment attempt: restart a stopped watcher chain and run one freshness monitor pass (it also
     # reports a failed deployment). Separate job so the Pages deployment keeps its narrow permissions.
     if: always() && github.ref == 'refs/heads/main'
-    needs: deploy
+    needs: [deploy, fast]
     runs-on: ubuntu-24.04
     permissions:
       contents: read
