@@ -95,7 +95,9 @@ and anything else take the full build with the complete test suite and browser s
 falls back to the full build in the same run. Every deployment writes `deploy-version.json` (commit, run, artifact,
 lane); a deployment whose commit is older than the live one is skipped, so a re-run or out-of-order start never
 replaces newer information. The fast lane reads every replaced file back from the live site, records commit-to-live
-seconds in a receipt artifact, and the same live desktop, mobile and PWA journey verification runs afterwards.
+seconds in a receipt artifact, and the same live desktop, mobile and PWA journey verification runs afterwards. An automated re-run on the commit already live (the poll workflow's second dispatch, a poll check that found nothing new) only refreshes the Data status footer through this lane; manual runs still rebuild.
+
+**Missed scheduled refreshes.** GitHub sometimes never starts a scheduled run (Dec 1: the 11:23 daily data refresh and the 10:41 statistics refresh). The keeper, which runs after every deployment, poll refresh and watcher run, starts a `refresh-data` or `v8-stats-refresh` run once when its scheduled run is more than 60 minutes overdue and nothing has run since, so the CFBD snapshot never ages past the 72-hour rule because of a dropped schedule.
 
 **AI research.** Deterministic validation controls publication; AI could only discover and extract. The existing
 adapter interface (`ai_research.ResearchStep`, researcher `(games, now) -> cited claims`) accepts another backend

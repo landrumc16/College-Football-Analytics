@@ -138,7 +138,11 @@ def route(live, head, changed_fn=changed_between, ancestor_fn=is_ancestor, commi
         return {'lane': 'full', 'reason': 'live site has no deployment record yet'}
     base = live['commit']
     if base == head:
-        return {'lane': 'full', 'reason': 'live site already shows this commit; rebuilding (manual or code-triggered run)'}
+        # An automated re-run on the deployed commit (the poll workflow's second dispatch, a poll check that found
+        # nothing new): nothing to rebuild. Only the Data status footer is refreshed through this lane, instead of a
+        # full rebuild that would hold the deployment queue for about 5 minutes. Manual runs still rebuild.
+        return {'lane': 'fast', 'base_commit': base, 'base_run_id': str(live['run_id']), 'base_artifact': live['artifact'],
+                'changed': [], 'reason': 'same commit as the live site: status refresh only'}
     try:
         if not ancestor_fn(base, head):
             return {'lane': 'full', 'reason': f'live commit {base[:8]} is not an ancestor of {head[:8]}'}
@@ -244,10 +248,11 @@ def main(argv=None):
                 base_run_id=decision.get('base_run_id', ''), base_artifact=decision.get('base_artifact', ''))
         return 0
     if args.command == 'overlay':
-        changed = changed_between(args.base, args.head)
+        changed = [] if args.base == args.head else changed_between(args.base, args.head)
         files = overlay(args.site, '.', changed)
         (Path(args.site) / VERSION_FILE).write_text(json.dumps(version(args.head, args.run_id, args.artifact, 'fast', files)) + '\n')
         Path('fast-files.json').write_text(json.dumps(files))
+        _output(replaced=len(files))
         print(f'Fast lane: {len(files)} validated data files replaced: ' + ', '.join(f['path'] for f in files))
         return 0
     if args.command == 'version':
