@@ -182,11 +182,27 @@ def test_latency_denominator_counts_every_due_item_including_misses_and_unmeasur
                          cfp_dates=set(), poll_due=lambda k: NOW + timedelta(days=1))
     assert sorted(due) == ['game:1', 'game:2', 'game:3', 'game:4']          # FBS-vs-FBS only; game 5 has an FCS team
     r = ll.report(ledger, due, NOW)
-    assert r['counts'] == {'within': 2, 'late': 1, 'unbounded': 1, 'missed': 0}   # game 4: 4.5 min via official calendar
+    assert r['counts'] == {'within': 2, 'late': 1, 'unbounded': 1, 'unmeasured': 0, 'missed': 0}   # game 4 via official calendar
     assert r['within_share'] == 0.5 and r['objective_status'] == 'unverified: insufficient evidence'
     assert r['outages'] and r['outages'][0]['source'] == 'official'          # outages visible, never excluded
     due['game:99'] = {'kind': 'game', 'due_at': NOW}
     assert ll.report(ledger, due, NOW)['counts']['missed'] == 1              # never published -> missed, in the count
+    again = ll.report(ledger, due, NOW, published={'game:99'})               # published but never timed -> unmeasured
+    assert again['counts']['unmeasured'] == 1 and again['counts']['missed'] == 0 and again['within_share'] == 0.4
+
+
+def test_official_calendar_batches_confirmed_in_a_later_run_are_joined():
+    # Nov 29 production shape: queued in one watcher run, confirmed live 11 hours later by another run.
+    queued = {'ai_research': {'batches': [{'batch_id': 'b9', 'queued_at': '2026-11-29T06:09:59+00:00', 'games': 1}],
+                              'decisions': [{'game_id': 7, 'decision': 'insufficient', 'researched_at': '2026-11-29T06:05:00+00:00'},
+                                            {'game_id': 7, 'decision': 'publish', 'researched_at': '2026-11-29T06:09:59+00:00'}]},
+              'rapid_results': {'events': []}, 'generated_at': '2026-11-29T08:00:00+00:00'}
+    later = {'rapid_results': {'events': [{'batch_id': 'b9', 'published_at': '2026-11-29T17:00:20+00:00'}]},
+             'generated_at': '2026-11-29T18:00:00+00:00'}
+    ledger = ll.merge(ll.merge({}, queued, '1'), later, '2')
+    item = ledger['items']['game:7']
+    assert item['published_at'] == '2026-11-29T17:00:20+00:00'
+    assert ll.classify(item)[0] == 'late'                                     # honest: the Nov 29 delay counts as late
 
 
 def test_objective_is_verified_only_with_representative_evidence():

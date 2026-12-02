@@ -27,8 +27,8 @@ export default function ApplicationHealth({ status }: { status?: MonitorStatus }
           Status: {lat.objective_status === 'met' ? 'Met' : lat.objective_status === 'not met' ? 'Not Met' : 'Not Yet Verified (insufficient evidence)'}.</p>
         <div className="table-wrap"><table><thead><tr><th>Items</th><th>Due</th><th>Within 5 Min</th><th>Late</th><th>Unmeasured</th><th>Missed</th></tr></thead>
           <tbody>{(['game', 'ranking'] as const).map(kind => { const c = lat.by_kind?.[kind]; return c && <tr key={kind}>
-            <td>{kind === 'game' ? 'Game Results' : 'Ranking Releases'}</td><td>{c.within + c.late + c.unbounded + c.missed}</td>
-            <td>{c.within}</td><td>{c.late}</td><td>{c.unbounded}</td><td>{c.missed}</td></tr> })}</tbody></table></div>
+            <td>{kind === 'game' ? 'Game Results' : 'Ranking Releases'}</td><td>{c.within + c.late + c.unbounded + (c.unmeasured ?? 0) + c.missed}</td>
+            <td>{c.within}</td><td>{c.late}</td><td>{c.unbounded + (c.unmeasured ?? 0)}</td><td>{c.missed}</td></tr> })}</tbody></table></div>
         <small>Within 5 minutes: {pct(lat.within_share)} of {lat.denominator ?? 0} due items. Missed and unmeasured items stay in the count.
           {lat.outages ? ` Source outages recorded: ${lat.outages}.` : ''}</small>
       </>}

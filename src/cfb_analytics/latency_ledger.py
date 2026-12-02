@@ -71,7 +71,6 @@ def observations(watcher_report, run_id=None):
                     'detected_at': e.get('detected_at'), 'published_at': e.get('published_at'), 'run_id': run_id,
                     'path': 'watcher'})
     research = watcher_report.get('ai_research') or {}
-    rapid = {b.get('batch_id'): b for b in (watcher_report.get('rapid_results') or {}).get('events', [])}
     batches = {b.get('queued_at'): b.get('batch_id') for b in research.get('batches', [])}
     by_game = {}
     for d in research.get('decisions', []):
@@ -84,21 +83,28 @@ def observations(watcher_report, run_id=None):
             continue
         before = [d['researched_at'] for d in rows if d['researched_at'] < first['researched_at']
                   and d.get('decision') not in ('publish', 'research_error')]
-        batch = rapid.get(batches.get(first['researched_at']))
+        # The batch is often confirmed live by a later watcher run: merge() joins it through `batch_id`.
         out.append({'key': f'game:{game_id}', 'source': 'official_feeds', 'available_after': max(before) if before else None,
-                    'detected_at': first['researched_at'], 'published_at': (batch or {}).get('published_at'),
-                    'run_id': run_id, 'path': 'official_calendar'})
+                    'detected_at': first['researched_at'], 'published_at': None,
+                    'batch_id': batches.get(first['researched_at']), 'run_id': run_id, 'path': 'official_calendar'})
     return out
 
 
 def merge(ledger, report, run_id=None):
     """Fold one watcher report into the ledger: per item keep the earliest publication and the tightest bound."""
     items = ledger.setdefault('items', {})
+    published_batches = ledger.setdefault('batches_published', {})
+    for b in (report.get('rapid_results') or {}).get('events', []):
+        if b.get('batch_id') and b.get('published_at'):
+            published_batches.setdefault(b['batch_id'], b['published_at'])
     for obs in observations(report, run_id):
         cur = items.get(obs['key'])
         if cur is None or (_t(obs['published_at']) and (not _t(cur.get('published_at'))
                                                        or _t(obs['published_at']) < _t(cur['published_at']))):
             items[obs['key']] = obs
+    for item in items.values():                                  # a batch confirmed live in this or a later run
+        if not item.get('published_at') and item.get('batch_id') in published_batches:
+            item['published_at'] = published_batches[item['batch_id']]
     outages = ledger.setdefault('outages', [])
     for name, health in (report.get('source_health') or {}).items():
         if health.get('failures'):
@@ -146,24 +152,27 @@ def denominator(games, fbs, now, start, end, cfp_dates=None, poll_due=None):
     return due
 
 
-def classify(item):
+def classify(item, published_now=False):
+    """within | late | unbounded (published, availability not bounded) | unmeasured (published, publication time not
+    recorded) | missed (not published). Only `within` counts toward the objective; every status stays in the count."""
     published, bound = _t(item.get('published_at')), _t(item.get('available_after'))
     if published is None:
-        return 'missed', None
+        return ('unmeasured' if published_now else 'missed'), None
     if bound is None:
         return 'unbounded', (published - _t(item['detected_at'])).total_seconds() if _t(item.get('detected_at')) else None
     total = (published - bound).total_seconds()
     return ('within' if total <= TARGET_SECONDS else 'late'), total
 
 
-def report(ledger, due, now=None):
+def report(ledger, due, now=None, published=frozenset()):
+    """`published` holds the keys the site publishes now (so an unrecorded publication is `unmeasured`, not missed)."""
     now = now or datetime.now(timezone.utc)
-    counts = {'within': 0, 'late': 0, 'unbounded': 0, 'missed': 0}
+    counts = {'within': 0, 'late': 0, 'unbounded': 0, 'unmeasured': 0, 'missed': 0}
     by_kind = {'game': dict(counts), 'ranking': dict(counts)}
     rows = []
     for key, info in sorted(due.items()):
         item = ledger.get('items', {}).get(key) or {}
-        status, seconds = classify(item)
+        status, seconds = classify(item, key in published)
         counts[status] += 1
         by_kind[info['kind']][status] += 1
         rows.append({'key': key, 'kind': info['kind'], 'status': status, 'seconds': seconds and round(seconds),
@@ -196,9 +205,35 @@ def window_report(days=14, now=None, root=ROOT):
     started = _t(ledger.get('started_at'))
     start = max(now - timedelta(days=days), started) if started else now      # nothing measured yet: empty window
     due = denominator(games, fbs, now, start, now)
-    result = report(ledger, due, now)
+    result = report(ledger, due, now, published_keys(root))
     result['window_days'], result['window_start'] = days, _iso(start)
     return result
+
+
+def published_keys(root=ROOT):
+    """Items the repository publishes now: final scores in the season report or the rapid results, every poll week
+    up to the published one, and every CFP release with publication evidence."""
+    import glob
+    keys = set()
+    try:
+        report_doc = json.loads((root / 'data' / 'season-2026-report.json').read_text())
+        keys |= {f"game:{int(g['game_id'])}" for g in report_doc.get('schedule', []) if g.get('completed') and g.get('home_score') is not None}
+    except (OSError, ValueError):
+        pass
+    try:
+        fast = json.loads((root / 'web' / 'public' / 'fast-results.json').read_text())
+        keys |= {f"game:{int(e['game_id'])}" for e in fast.get('events', []) if isinstance(e, dict) and e.get('game_id')}
+    except (OSError, ValueError):
+        pass
+    try:
+        polls = json.loads((root / 'data' / 'poll-2026-snapshot.json').read_text())
+        for poll, week in (polls.get('poll_weeks') or {}).items():
+            keys |= {f'poll:{poll}:{w}' for w in range(1, int(week) + 1)}
+    except (OSError, ValueError):
+        pass
+    for path in glob.glob(str(root / 'docs' / 'evidence' / 'cfp-publication-*.json')):
+        keys.add('cfp:' + Path(path).stem.replace('cfp-publication-', ''))
+    return keys
 
 
 def main(argv=None):

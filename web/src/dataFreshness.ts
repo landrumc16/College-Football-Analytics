@@ -10,7 +10,7 @@ type Polls = { poll_weeks?: Record<string, number>; ap_published_at?: string; co
   cfp_published_at?: string; cfp_week?: number } | null
 export type MonitorAlert = { key?: string; area: string; severity: 'critical' | 'warning'; text: string }
 // monitor-status.json, written at each deployment and whenever the monitor's alerts change.
-export type HealthCounts = { within: number; late: number; unbounded: number; missed: number }
+export type HealthCounts = { within: number; late: number; unbounded: number; unmeasured?: number; missed: number }
 export type AppHealth = {
   integrity?: { ok: boolean | null; checks?: { id: string; ok: boolean; detail: string }[]; error?: string }
   latency?: { window_days?: number; window_start?: string; denominator?: number; counts?: HealthCounts
