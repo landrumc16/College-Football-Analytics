@@ -222,6 +222,7 @@ jobs:
     outputs:
       lane: ${{ steps.route.outputs.lane }}
       head: ${{ steps.route.outputs.head }}
+      replaced: ${{ steps.overlay.outputs.replaced }}
     env:
       GITHUB_TOKEN: ${{ github.token }}
     steps:
@@ -243,12 +244,18 @@ jobs:
           run-id: ${{ steps.route.outputs.base_run_id }}
           github-token: ${{ github.token }}
           path: /tmp/base
-      - name: Replace only the validated data files and check them
+      - id: overlay
+        name: Replace only the validated data files and check them
         if: steps.route.outputs.lane == 'fast'
         run: |
           mkdir site && tar -xf /tmp/base/artifact.tar -C site
           PYTHONPATH=src python3 -m cfb_analytics.fast_publish overlay --site site \
             --base "${{ steps.route.outputs.base_commit }}" --head "${{ steps.route.outputs.head }}" --artifact github-pages-fast
+      - name: Refresh the Data status footer
+        # Same as the full build: watcher state and open freshness alerts, served next to the app. Never blocks.
+        if: steps.route.outputs.lane == 'fast'
+        continue-on-error: true
+        run: PYTHONPATH=src python3 -m cfb_analytics.freshness_monitor --site-status site/monitor-status.json
       - id: guard
         name: Never replace newer information
         if: steps.route.outputs.lane == 'fast'
@@ -280,7 +287,8 @@ jobs:
   fast-verify:
     # The same live desktop, mobile and PWA verification as a full deployment, after the fast lane is live.
     needs: fast
-    if: needs.fast.result == 'success' && needs.fast.outputs.lane == 'fast'
+    # Only when data files were replaced; a status-only refresh changes no page content.
+    if: needs.fast.result == 'success' && needs.fast.outputs.lane == 'fast' && needs.fast.outputs.replaced != '0'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4

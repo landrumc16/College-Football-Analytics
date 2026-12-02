@@ -30,7 +30,8 @@ BOT_POLL = [{'author': 'github-actions[bot]', 'message': 'Refresh verified offic
 def test_route_requires_a_recorded_ancestor_deployment():
     data = lambda a, b: ['web/public/fast-results.json']
     assert fp.route(None, 'b' * 40)['lane'] == 'full'
-    assert fp.route(LIVE, 'a' * 40)['lane'] == 'full'                                        # same commit: rebuild
+    same = fp.route(LIVE, 'a' * 40)                                                          # automated re-run, same commit
+    assert same['lane'] == 'fast' and same['changed'] == [] and 'status refresh' in same['reason']
     assert fp.route(LIVE, 'b' * 40, ancestor_fn=lambda a, b: False)['lane'] == 'full'
     fast = fp.route(LIVE, 'b' * 40, changed_fn=data, ancestor_fn=lambda a, b: True, commits_fn=lambda a, b: BOT_POLL)
     assert fast['lane'] == 'fast' and fast['base_run_id'] == '42' and fast['base_artifact'] == 'github-pages'
@@ -143,3 +144,7 @@ def test_dashboard_wires_the_fast_lane_with_full_build_fallback_and_guards():
     assert '- name: Verify live desktop, mobile and PWA journeys' in _job(text, 'fast-verify')
     assert '- name: Verify live desktop, mobile and PWA journeys' in full
     assert 'needs: [deploy, fast]' in _job(text, 'freshness-keeper')
+    # Same-commit automated runs refresh only the footer (no 5-minute rebuild holding the queue); manual runs rebuild.
+    assert 'freshness_monitor --site-status site/monitor-status.json' in fast
+    assert "needs.fast.outputs.replaced != '0'" in _job(text, 'fast-verify')
+    assert '"$(git log -1 --format=%an)" != "github-actions[bot]"' in fast and 'lane=full' in fast

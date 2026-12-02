@@ -1,0 +1,17 @@
+{
+  "release": "Re-start missed daily refreshes; same-commit automated deployments refresh only the status footer",
+  "head_ref": "fix/missed-schedule-recovery",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/watch_keeper.py": {
+      "sha256": "646a13e3c812b1e47e97e5d15b8deaf31bbbf1f4a024c8dae97e7d109c63d151",
+      "reason": "recover_missed: a refresh-data or v8-stats-refresh scheduled run more than 60 minutes overdue with no run since is started once (Dec 1: the 11:23 data refresh never started)"
+    },
+    "src/cfb_analytics/fast_publish.py": {
+      "sha256": "926048f0e84a24d6033f5981839133975c0006d313eb0eb80fb4b334edcf6647",
+      "reason": "An automated re-run on the deployed commit refreshes only monitor-status.json through the fast lane instead of a full rebuild that holds the deployment queue for about 5 minutes (duplicate dispatches seen Dec 2 00:13)"
+    }
+  }
+}
