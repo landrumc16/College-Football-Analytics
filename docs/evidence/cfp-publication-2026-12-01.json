@@ -1,0 +1,322 @@
+{
+ "kind": "official_current_cfp_publication",
+ "season": 2026,
+ "week": 14,
+ "published_at": "2026-12-01",
+ "source_url": "https://collegefootballplayoff.com/news/2026/12/01/rankings",
+ "source_title": "CFP Selection Committee Reveals Penultimate Rankings of 2026",
+ "verification": "Automatically published from the committee's dated official release (complete, known FBS programs, records matching the published results); NCAA.com confirmation pending.",
+ "verified_at": "2026-12-02T00:13:08+00:00",
+ "canonical_rank_team_sha256": "5ddf71559895484230a2b061873b15b8f6116e409c1ca86b0f289453ebf92191",
+ "rankings": [
+  {
+   "team": "Georgia",
+   "rank": 1,
+   "record": "11-1"
+  },
+  {
+   "team": "Utah",
+   "rank": 2,
+   "record": "12-0"
+  },
+  {
+   "team": "Texas",
+   "rank": 3,
+   "record": "10-2"
+  },
+  {
+   "team": "Notre Dame",
+   "rank": 4,
+   "record": "11-1"
+  },
+  {
+   "team": "Tennessee",
+   "rank": 5,
+   "record": "10-2"
+  },
+  {
+   "team": "Miami (FL)",
+   "rank": 6,
+   "record": "11-1"
+  },
+  {
+   "team": "Wake Forest",
+   "rank": 7,
+   "record": "11-1"
+  },
+  {
+   "team": "BYU",
+   "rank": 8,
+   "record": "10-2"
+  },
+  {
+   "team": "Texas Tech",
+   "rank": 9,
+   "record": "11-1"
+  },
+  {
+   "team": "Iowa",
+   "rank": 10,
+   "record": "10-2"
+  },
+  {
+   "team": "Indiana",
+   "rank": 11,
+   "record": "10-2"
+  },
+  {
+   "team": "USC",
+   "rank": 12,
+   "record": "9-3"
+  },
+  {
+   "team": "Alabama",
+   "rank": 13,
+   "record": "9-3"
+  },
+  {
+   "team": "UCLA",
+   "rank": 14,
+   "record": "10-2"
+  },
+  {
+   "team": "Oklahoma",
+   "rank": 15,
+   "record": "8-4"
+  },
+  {
+   "team": "Arizona",
+   "rank": 16,
+   "record": "9-3"
+  },
+  {
+   "team": "Oregon",
+   "rank": 17,
+   "record": "8-4"
+  },
+  {
+   "team": "Houston",
+   "rank": 18,
+   "record": "9-3"
+  },
+  {
+   "team": "Florida",
+   "rank": 19,
+   "record": "8-4"
+  },
+  {
+   "team": "Ohio State",
+   "rank": 20,
+   "record": "8-4"
+  },
+  {
+   "team": "Ole Miss",
+   "rank": 21,
+   "record": "8-4"
+  },
+  {
+   "team": "Washington",
+   "rank": 22,
+   "record": "8-4"
+  },
+  {
+   "team": "Auburn",
+   "rank": 23,
+   "record": "8-4"
+  },
+  {
+   "team": "Kentucky",
+   "rank": 24,
+   "record": "8-4"
+  },
+  {
+   "team": "Wisconsin",
+   "rank": 25,
+   "record": "8-4"
+  }
+ ],
+ "unchanged": [
+  "AP poll",
+  "Coaches poll",
+  "model rankings"
+ ],
+ "acquisition": {
+  "poll": "CFP Rankings",
+  "season": 2026,
+  "week": 14,
+  "verification": "authoritative_secondary_pending",
+  "released": "2026-12-01",
+  "games_through": "2026-11-30",
+  "retrieved_at": "2026-12-02T00:13:05+00:00",
+  "policy": "Published from the committee's dated official release; confirmed when NCAA.com lists the same release identically; if the official page is unavailable, from NCAA.com pending confirmation.",
+  "sources": [
+   {
+    "publisher": "College Football Playoff",
+    "role": "authoritative",
+    "url": "https://collegefootballplayoff.com/news/2026/12/01/rankings",
+    "sha256": "e0b25297ea2f944feef1049fa3c94738d783825f60975aaa7cd9cabc76a7c401",
+    "week": 14,
+    "latest_release": "2026-12-01"
+   }
+  ],
+  "unavailable": [
+   {
+    "publisher": "NCAA.com",
+    "role": "secondary",
+    "problem": "NCAA.com page covers games through 2026-11-21, not a current release"
+   }
+  ],
+  "rows": [
+   {
+    "team": "Georgia",
+    "rank": 1,
+    "points": null,
+    "record": "11-1"
+   },
+   {
+    "team": "Utah",
+    "rank": 2,
+    "points": null,
+    "record": "12-0"
+   },
+   {
+    "team": "Texas",
+    "rank": 3,
+    "points": null,
+    "record": "10-2"
+   },
+   {
+    "team": "Notre Dame",
+    "rank": 4,
+    "points": null,
+    "record": "11-1"
+   },
+   {
+    "team": "Tennessee",
+    "rank": 5,
+    "points": null,
+    "record": "10-2"
+   },
+   {
+    "team": "Miami (FL)",
+    "rank": 6,
+    "points": null,
+    "record": "11-1"
+   },
+   {
+    "team": "Wake Forest",
+    "rank": 7,
+    "points": null,
+    "record": "11-1"
+   },
+   {
+    "team": "BYU",
+    "rank": 8,
+    "points": null,
+    "record": "10-2"
+   },
+   {
+    "team": "Texas Tech",
+    "rank": 9,
+    "points": null,
+    "record": "11-1"
+   },
+   {
+    "team": "Iowa",
+    "rank": 10,
+    "points": null,
+    "record": "10-2"
+   },
+   {
+    "team": "Indiana",
+    "rank": 11,
+    "points": null,
+    "record": "10-2"
+   },
+   {
+    "team": "USC",
+    "rank": 12,
+    "points": null,
+    "record": "9-3"
+   },
+   {
+    "team": "Alabama",
+    "rank": 13,
+    "points": null,
+    "record": "9-3"
+   },
+   {
+    "team": "UCLA",
+    "rank": 14,
+    "points": null,
+    "record": "10-2"
+   },
+   {
+    "team": "Oklahoma",
+    "rank": 15,
+    "points": null,
+    "record": "8-4"
+   },
+   {
+    "team": "Arizona",
+    "rank": 16,
+    "points": null,
+    "record": "9-3"
+   },
+   {
+    "team": "Oregon",
+    "rank": 17,
+    "points": null,
+    "record": "8-4"
+   },
+   {
+    "team": "Houston",
+    "rank": 18,
+    "points": null,
+    "record": "9-3"
+   },
+   {
+    "team": "Florida",
+    "rank": 19,
+    "points": null,
+    "record": "8-4"
+   },
+   {
+    "team": "Ohio State",
+    "rank": 20,
+    "points": null,
+    "record": "8-4"
+   },
+   {
+    "team": "Ole Miss",
+    "rank": 21,
+    "points": null,
+    "record": "8-4"
+   },
+   {
+    "team": "Washington",
+    "rank": 22,
+    "points": null,
+    "record": "8-4"
+   },
+   {
+    "team": "Auburn",
+    "rank": 23,
+    "points": null,
+    "record": "8-4"
+   },
+   {
+    "team": "Kentucky",
+    "rank": 24,
+    "points": null,
+    "record": "8-4"
+   },
+   {
+    "team": "Wisconsin",
+    "rank": 25,
+    "points": null,
+    "record": "8-4"
+   }
+  ]
+ }
+}
