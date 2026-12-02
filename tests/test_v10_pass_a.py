@@ -138,6 +138,17 @@ def test_live_audit_detects_stale_wrong_or_lagging_deployments(repo):
     site = {'deploy-version.json': version, **served}
     fetch = lambda url: site[url.rsplit('/', 1)[1]]
     assert _ids(ia.live_checks(head, NOW, root=repo, site='https://s/', fetch=fetch)) == set()
+    # A full build recalculates the report and restamps only its build time: not a mismatch (production, Dec 2).
+    report = json.loads(served['season-report.json'])
+    site['season-report.json'] = json.dumps({**report, 'generated_at': '2026-12-02T21:18:54+00:00'}).encode()
+    assert _ids(ia.live_checks(head, NOW, root=repo, site='https://s/', fetch=fetch)) == set()
+    changed = json.loads(served['season-report.json'])
+    changed['rankings'] = changed['rankings'][1:]
+    site['season-report.json'] = json.dumps({**changed, 'generated_at': 'x'}).encode()
+    assert _ids(ia.live_checks(head, NOW, root=repo, site='https://s/', fetch=fetch)) == {'live_data_matches_repository'}
+    site['season-report.json'] = served['season-report.json']
+    site['fast-results.json'] = json.dumps({**json.loads(served['fast-results.json']), 'generated_at': 'x'}).encode()
+    assert _ids(ia.live_checks(head, NOW, root=repo, site='https://s/', fetch=fetch)) == {'live_data_matches_repository'}
     site['fast-results.json'] = b'{"tampered": true}'
     assert _ids(ia.live_checks(head, NOW, root=repo, site='https://s/', fetch=fetch)) == {'live_data_matches_repository'}
     old = json.dumps({'commit': 'a' * 40, 'run_id': '1', 'artifact': 'g', 'lane': 'full', 'deployed_at': 'x'}).encode()
@@ -300,3 +311,17 @@ def test_latency_recording_never_extends_a_watcher_run():
     assert 'latency_ledger merge' not in watcher
     assert "workflows: ['Event-driven game-day watcher']" in ledger and 'group: latency-ledger' in ledger
     assert 'latency_ledger merge' in ledger and 'run-id: ${{ github.event.workflow_run.id }}' in ledger
+
+
+def test_status_refresh_dispatch_never_forces_a_full_rebuild_and_smoke_test_tolerates_propagation():
+    """Dec 2 production loop: the keeper's status refresh on a human-authored commit took the manual full-build lane,
+    which restamped the report; the smoke test then compared against a CDN-cached copy and failed at once, and the
+    failed-deployment alert requested yet another redeploy."""
+    workflow = (ROOT / '.github/workflows/dashboard.yml').read_text()
+    assert 'status_refresh:' in workflow.split('workflow_run:')[0]
+    route = workflow.split('Manual run: full build')[0].splitlines()[-2]  # the condition line above the echo
+    assert '"${{ inputs.status_refresh }}" != "true"' in route
+    smoke = workflow.split('Smoke-test published dashboard')[1].split('- name:')[0]
+    assert 'season-report.json?deployment=${GITHUB_RUN_ID}-${attempt}' in smoke
+    assert 'sys.exit(75)' in smoke and '[ "$rc" = 75 ] && [ "$attempt" -lt 5 ]' in smoke
+    assert smoke.count('sys.exit(75)') == 2                       # only the two propagation comparisons are retried

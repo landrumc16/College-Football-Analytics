@@ -11,6 +11,10 @@ on:
         description: Pages artifact name in that run (github-pages for a full build, github-pages-fast for a fast publication)
         type: string
         default: github-pages
+      status_refresh:
+        description: Set by the freshness keeper to republish the Data status only. It takes the same automatic route as a bot run (status-only on the live commit) instead of the full rebuild a manual run gets.
+        type: string
+        default: ''
   workflow_run:
     # Every workflow that commits published data must also publish it: bot pushes made with GITHUB_TOKEN do not
     # trigger this workflow, so poll and statistics commits previously waited for the next game refresh.
@@ -249,7 +253,7 @@ jobs:
               echo "base_artifact=${{ inputs.rollback_artifact }}"; echo "base_commit=$head"; } >> "$GITHUB_OUTPUT"
             echo "Rollback: application from run ${{ inputs.rollback_application_run }}, data from $head"; exit 0
           fi
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$(git log -1 --format=%an)" != "github-actions[bot]" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.status_refresh }}" != "true" ] && [ "$(git log -1 --format=%an)" != "github-actions[bot]" ]; then
             echo "lane=full" >> "$GITHUB_OUTPUT"; echo "Manual run: full build"; exit 0
           fi
           PYTHONPATH=src python3 -m cfb_analytics.fast_publish route --head "$head" || echo "lane=full" >> "$GITHUB_OUTPUT"
@@ -818,10 +822,12 @@ jobs:
           base="${PAGE_URL%/}/"
           for attempt in 1 2 3 4 5; do
             if curl --fail --location --silent --show-error "$base" -o /tmp/cfb-index.html && \
-               curl --fail --location --silent --show-error "${base}season-report.json" -o /tmp/cfb-report.json && \
+               curl --fail --location --silent --show-error "${base}season-report.json?deployment=${GITHUB_RUN_ID}-${attempt}" -o /tmp/cfb-report.json && \
                curl --fail --location --silent --show-error "${base}historical-backtest.json" -o /tmp/cfb-backtest.json && \
-               curl --fail --location --silent --show-error "${base}v2-research-summary.json" -o /tmp/cfb-v2.json; then
-              python - <<'PY'
+               curl --fail --location --silent --show-error "${base}v2-research-summary.json?deployment=${GITHUB_RUN_ID}-${attempt}" -o /tmp/cfb-v2.json; then
+              # The query bypasses the CDN's cached copy of the previous deployment. A content mismatch can still be
+              # propagation (exit 75): retried; every other failed assertion fails the deployment at once.
+              python - <<'PY' || { rc=$?; if [ "$rc" = 75 ] && [ "$attempt" -lt 5 ]; then echo "Deployed files not yet propagated (attempt $attempt); retrying"; sleep 15; continue; fi; exit "$rc"; }
           import json
           from pathlib import Path
           html = Path("/tmp/cfb-index.html").read_text()
@@ -848,9 +854,10 @@ jobs:
           import hashlib
           built = Path("/tmp/cfb-validated/season-report.json").read_bytes()
           deployed = Path("/tmp/cfb-report.json").read_bytes()
-          assert hashlib.sha256(built).digest() == hashlib.sha256(deployed).digest(), (
-            "Deployed report differs from the validated build artifact"
-          )
+          import sys
+          if hashlib.sha256(built).digest() != hashlib.sha256(deployed).digest():
+            print("Deployed report differs from the validated build artifact", file=sys.stderr)
+            sys.exit(75)
           from datetime import datetime, timezone, timedelta
           if "DEMO" not in (report.get("source") or ""):
             updated = datetime.fromisoformat(report["retrieved_at"].replace("Z", "+00:00"))
@@ -871,9 +878,9 @@ jobs:
           assert sum(x["games"] for x in v2["by_season"].values()) == 3174
           v2_built = Path("/tmp/cfb-v2-validated/v2-research-summary.json").read_bytes()
           v2_deployed = Path("/tmp/cfb-v2.json").read_bytes()
-          assert hashlib.sha256(v2_built).digest() == hashlib.sha256(v2_deployed).digest(), (
-            "Published V2 research differs from validated artifact"
-          )
+          if hashlib.sha256(v2_built).digest() != hashlib.sha256(v2_deployed).digest():
+            print("Published V2 research differs from validated artifact", file=sys.stderr)
+            sys.exit(75)
           backtest = json.loads(Path("/tmp/cfb-backtest.json").read_text())
           assert backtest["games"] > 0, "Published backtest has no evaluated games"
           assert sum(row["games"] for row in backtest["weekly_coverage"]) == backtest["games"]

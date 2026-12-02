@@ -318,7 +318,9 @@ def run_pass(providers, *, now=None, snapshot, quota=None, watcher_alerts=None, 
             critical = lambda items: sorted(a["key"] for a in items if a["severity"] == "critical")
             before = critical(issue_alerts(open_issue(providers.github)))
             if sync_issue(providers.github, alerts, now, log, keep) != "unchanged" and critical(alerts) != before:
-                providers.dispatch("dashboard.yml")       # republish monitor-status.json so the site reflects it
+                # Republish monitor-status.json so the site reflects it: a status refresh (status-only lane on the live
+                # commit), never a full rebuild, which would restamp the report and re-trigger this check.
+                providers.dispatch("dashboard.yml", {"status_refresh": "true"})
                 log("freshness: critical alerts changed; site redeployment requested")
         except Exception as error:
             log(f"freshness: could not update the alert issue: {str(error)[:200]}")
