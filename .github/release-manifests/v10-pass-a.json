@@ -1,0 +1,27 @@
+{
+  "release": "Version 10 Pass A: intelligence foundation (M1) and self-maintaining operations (M2)",
+  "head_ref": "v10-development",
+  "added_files": {
+    "src/cfb_analytics/contracts.py": "Unified data contracts for every served JSON file (V10-1.2)",
+    "src/cfb_analytics/intelligence.py": "Specialist registry validation, shared resource scheduler and decision ledger (V10-1.1, 1.3, 1.5)",
+    "src/cfb_analytics/integrity_audit.py": "Repository and live data integrity audits (V10-2.1)",
+    "src/cfb_analytics/latency_ledger.py": "Publication-latency ledger with the full denominator (V10-2.5)",
+    "research/v10/data-inventory.json": "Offline historical data inventory and coverage (data preparation workstream)"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/fast_publish.py": {
+      "sha256": "a3e4755023cb23501790bb42d21e3ed59636e10641eb88cf9a373747c4a22fa8",
+      "reason": "Overlay checks the unified data contracts; safe rollback lane (application restored, verified data rolled forward); latency-ledger commits are validated data; decisions recorded in the ledger"
+    },
+    "src/cfb_analytics/freshness_monitor.py": {
+      "sha256": "6f2946e8e165c073f2bbc54e6ffa86322f53f522f52a8acb100268afbb2b48ff",
+      "reason": "Integrity alerts from the keeper's audit; Application Health (integrity and latency objective) in monitor-status.json"
+    },
+    "src/cfb_analytics/watch_keeper.py": {
+      "sha256": "6568dd0bf4bcc42bc36a2e6c27d150f94bdac7122b389b4eecac6b349b65411e",
+      "reason": "Recoverable workflows from the specialist registry; live integrity audit after every deployment raised as alerts; recovery recorded in the ledger"
+    }
+  }
+}
