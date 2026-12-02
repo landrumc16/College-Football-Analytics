@@ -60,15 +60,24 @@ def _clip(p):
 
 
 # ---- metrics -----------------------------------------------------------------------------------------------------
-def logistic_fit(rows, iterations=50):
-    """Calibration intercept and slope: logit P(home won) = a + b * logit(p). Newton-Raphson, plain Python."""
+def _sigmoid(z):
+    if z >= 0:
+        return 1 / (1 + math.exp(-z))
+    e = math.exp(z)
+    return e / (1 + e)
+
+
+def logistic_fit(rows, iterations=50, max_step=2.0):
+    """Calibration intercept and slope: logit P(home won) = a + b * logit(p). Damped Newton-Raphson, plain Python.
+    Returns (None, None) when the fit does not converge to finite values (calibration is then reported unavailable;
+    the rest of the evaluation is still published)."""
     xs = [math.log(_clip(r['p']) / (1 - _clip(r['p']))) for r in rows]
     ys = [1.0 if r['won'] else 0.0 for r in rows]
     a, b = 0.0, 1.0
     for _ in range(iterations):
         g0 = g1 = h00 = h01 = h11 = 0.0
         for x, y in zip(xs, ys):
-            q = 1 / (1 + math.exp(-(a + b * x)))
+            q = _sigmoid(a + b * x)
             w = q * (1 - q)
             g0 += y - q
             g1 += (y - q) * x
@@ -79,10 +88,13 @@ def logistic_fit(rows, iterations=50):
         if abs(det) < 1e-12:
             break
         da, db = (h11 * g0 - h01 * g1) / det, (h00 * g1 - h01 * g0) / det
-        a, b = a + da, b + db
+        scale = max(1.0, max(abs(da), abs(db)) / max_step)
+        a, b = a + da / scale, b + db / scale
+        if not (math.isfinite(a) and math.isfinite(b)):
+            return None, None
         if abs(da) + abs(db) < 1e-9:
-            break
-    return round(a, 4), round(b, 4)
+            return round(a, 4), round(b, 4)
+    return None, None
 
 
 def metrics(rows, bins=10):
@@ -354,6 +366,23 @@ def compare(retained):
     return out, common, by
 
 
+def segment_harm(by, common, model, conferences, minimum=40):
+    """Pre-registered segment guard: on each identical segment cohort of at least `minimum` games, the paired
+    challenger-minus-Official Brier difference; a segment is harmed when its 95% interval lies entirely above zero."""
+    cohorts = defaultdict(list)
+    for g in common:
+        for name, value in segment_of(by[g]['official'], conferences).items():
+            cohorts[(name, value)].append((by[g]['official'], by[g][model]))
+    harmed = []
+    for (name, value), pairs in sorted(cohorts.items()):
+        if len(pairs) < minimum:
+            continue
+        d = bootstrap_difference(pairs, brier_one)
+        if d and d['ci95'][0] > 0:
+            harmed.append({'segment': name, 'value': value, 'games': len(pairs), 'brier': d})
+    return harmed
+
+
 def recommend(baseline, comparison, drift, by, common, conferences):
     reasons, decision = [], 'no_change'
     n = comparison['common_games']
@@ -374,11 +403,12 @@ def recommend(baseline, comparison, drift, by, common, conferences):
     elif candidates:
         guarded = []
         for m in candidates:
-            worse = False
-            for seg in segments([by[g][m] for g in common], conferences, 40):
-                if seg.get('brier_vs_overall') is not None and seg['brier_vs_overall'] > 0.05:
-                    worse = True
-            if not worse:
+            harmed = segment_harm(by, common, m, conferences)
+            if harmed:
+                reasons.append(f"{m.title()} is significantly worse than Official in: "
+                               + '; '.join(f"{h['segment']} {h['value']} ({h['games']} games, Brier "
+                                           f"{h['brier']['mean_difference']:+.4f})" for h in harmed))
+            else:
                 guarded.append(m)
         if guarded:
             decision = 'owner_review'

@@ -117,6 +117,37 @@ def test_recommendation_escalates_only_to_owner_review_never_to_a_change():
     assert set(ma.recommend.__code__.co_consts) & {'adopt', 'promote', 'switch'} == set()
 
 
+def test_segment_guard_compares_each_segment_with_official_on_the_same_games():
+    """A challenger better overall but significantly worse than Official in a guarded segment (40+ games) is not put
+    forward; a challenger better everywhere is, even if some segments are harder than average."""
+    def rows(harm_power):
+        out = []
+        for i in range(400):
+            won, power = i % 3 != 0, i < 100
+            gain = -.15 if (power and harm_power) else .1
+            for model, p in (('official', .6), ('standard', .6 + (gain if won else -gain)), ('momentum', .6)):
+                out.append({'game_id': str(i), 'model': model, 'p': p, 'won': won, 'kickoff': '2026-11-01T00:00:00Z',
+                            'week': 10, 'home': 'P1' if power else 'G1', 'away': 'P2' if power else 'G2', 'margin': 2})
+        return out
+    conferences = {'P1': 'SEC', 'P2': 'SEC', 'G1': 'MAC', 'G2': 'MAC'}
+    for harm, expected in ((True, 'no_change'), (False, 'owner_review')):
+        comparison, common, by = ma.compare(rows(harm))
+        assert comparison['differences_vs_official']['standard']['brier']['mean_difference'] < 0
+        rec = ma.recommend({'games': 400, 'calibration_slope': 1.0}, comparison, {'drift_detected': False}, by, common, conferences)
+        assert rec['decision'] == expected, rec['reasons']
+    harmed = ma.segment_harm(by, common, 'standard', conferences)
+    assert harmed == []
+
+
+def test_calibration_fit_never_aborts_the_build():
+    flat = [{'p': p, 'won': w, 'margin': 0, 'actual': 1} for p in (.9, .1) for w in [True] * 5 + [False] * 5]
+    a, b = ma.logistic_fit(flat)
+    assert b is None or abs(b) < 0.05                       # true slope is zero
+    separated = [{'p': .6, 'won': True}] * 10 + [{'p': .4, 'won': False}] * 10
+    assert ma.logistic_fit(separated) == (None, None)        # perfect separation: no finite fit, reported unavailable
+    assert ma.metrics(separated + [{'p': .5, 'won': True}])['brier'] is not None
+
+
 def test_comparison_uses_identical_games_only():
     retained = _comparison(10, 0)
     retained = [r for r in retained if not (r['model'] == 'momentum' and r['game_id'] in {'0', '1'})]
