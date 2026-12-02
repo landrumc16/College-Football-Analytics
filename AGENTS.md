@@ -29,6 +29,15 @@ Use these rules for all implementation and review work in this repository.
 - Make routine engineering decisions without interrupting for minor approvals.
 - Document only decisions, setup, and operational details needed to maintain or use the system.
 
+## Version 10 — initiated, roadmap under review (2026-12-02)
+
+The owner initiated Version 10 (intelligent, self-maintaining, self-evaluating, continuously researching platform).
+The master roadmap and traceability matrix are `docs/V10-ROADMAP.md`. Until the owner approves that roadmap, only
+inventory, architecture and roadmap work is authorized; no broad feature implementation and no merge without explicit
+owner approval at a tested SHA. Version 9 operational acceptance (issue #74), championship weekend, Selection Sunday
+and production reliability take priority. Guardrails in the roadmap apply to all V10 work. Earlier sections that say
+not to begin Version 10 are superseded by this owner instruction only to this extent.
+
 ## Permanent table design standard (owner-approved, 2026-11-30)
 
 Every data table in Home, Rankings, Teams, Playoffs and Research follows the shared standard in
