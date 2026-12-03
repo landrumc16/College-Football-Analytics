@@ -1,0 +1,49 @@
+{
+ "id": "R1",
+ "title": "Momentum and Future Performance",
+ "kind": "confirmatory",
+ "registration_sha256": "c6a9e7c2aec1c7de3d3f7d525392f3434aeb9ce4df5cd849e460c4b0a6811789",
+ "data_receipts": {
+  "research/v8/challenger-features.json.gz": "58ec8344e3ab499df1f30b503122cb0272bd9d4ce93dca6dcb36a4ab25ca5d94"
+ },
+ "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",
+ "results": {
+  "train_games": 2781,
+  "coefficients": {
+   "gap": 1.0168,
+   "trend:epa_last4": 12.8629
+  },
+  "holdout": {
+   "mean": 0.46769,
+   "ci95": [
+    -0.15602,
+    1.07908
+   ],
+   "n": 2307,
+   "excludes_zero": false,
+   "rmse_base": 15.78844,
+   "rmse_extended": 15.80324
+  },
+  "p_value": 0.13771,
+  "replication_2026": {
+   "mean": -0.7878,
+   "ci95": [
+    -4.3519,
+    3.03382
+   ],
+   "n": 410,
+   "excludes_zero": false
+  }
+ },
+ "rmse_gain_points": -0.0148,
+ "conclusion": "not supported",
+ "finding": "Adding recent form to season strength changed holdout error by -0.015 points RMSE (paired squared-error difference +0.47, 95% interval -0.16 to +1.08).",
+ "alternatives": [
+  "Recent form may already be absorbed by the week-by-week rating update.",
+  "Four-game windows are noisy; a real but small effect may be undetectable at this sample size."
+ ],
+ "next_research": [
+  "Test form measured on success rate and points per drive instead of EPA.",
+  "Test whether form matters more late in the season (weeks 9+)."
+ ]
+}

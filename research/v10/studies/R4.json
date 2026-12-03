@@ -1,0 +1,40 @@
+{
+ "id": "R4",
+ "title": "Championship-Caliber Profiles",
+ "kind": "confirmatory",
+ "registration_sha256": "1df2d4353816a18b2a67854c8b78e02c62bf752ca59bbece4f7c597d142b2bbf",
+ "data_receipts": {
+  "research/archive/polls/cpa-weekly-ap.json": "a249f5170a47e19b8ba1b3c81c06c622dee15dda1133002baa97dbf7b4398ae5",
+  "research/v8/team-games/2016.json.gz": "f2dd3c891d3ef378b8bcdd2de66323c01a7bdf60e59f792fef63cc8ce672fa84",
+  "research/v8/team-games/2017.json.gz": "fd01bb200bf8a345c99cd3f247b01d321320afed190fb3ccbf012d9085334cab",
+  "research/v8/team-games/2018.json.gz": "a995ce2630d1170c69835fb872be483308bc8cbc0dea9731994b8f4d5ae4e424",
+  "research/v8/team-games/2019.json.gz": "9b9a06ce8eb677abbe7e890caa44621e3942c32c129efd1e01ce8d625aebe093",
+  "research/v8/team-games/2021.json.gz": "dfff79b19ef73d6838b75c459f97894b1184b0617b9f58af38c969958a7ed27e",
+  "research/v8/team-games/2022.json.gz": "574d471c1c1b435f63da3c2f95dbcda3be7af3e597ff5cce35680d2b2558b593",
+  "research/v8/team-games/2023.json.gz": "cf3cb3f7b0970027e50b748b18b38b53db081f761f950a9b473123486294a15e",
+  "research/v8/team-games/2024.json.gz": "38ae77023a06522a1b8e137fbfc094724393743c65b126abd9ccc531d5751771",
+  "research/v8/team-games/2025.json.gz": "9f3ad8b8469012a1109632dc3fad2cb7ce5b60c897d16bb28432d29008ce57da"
+ },
+ "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",
+ "profile_rule": "offense and defense both top 15 in opponent-adjusted EPA before week 9",
+ "team_seasons": 1182,
+ "final_top4_team_seasons": 33,
+ "share_of_finalists_with_profile": 0.45455,
+ "share_ci95": [
+  0.27273,
+  0.63636
+ ],
+ "profile_teams_per_season": 4.11111,
+ "precision": 0.40541,
+ "holdout_precision": 0.35714,
+ "base_rate": 0.02792,
+ "conclusion": "not supported",
+ "finding": "45% of final top-4 teams (95% interval 27% to 64%) had both units in the top 15 by week 8; about 4.1 teams per season fit the profile and 41% of them finished top 4.",
+ "alternatives": [
+  "Final AP top 4 is a proxy for the playoff field and champion, not identical to it.",
+  "Strong programs both build balanced rosters and earn favorable poll treatment."
+ ],
+ "next_research": [
+  "Repeat with the CFP field once the ranking archive (V10-6.2) is complete."
+ ]
+}

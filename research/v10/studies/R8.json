@@ -1,0 +1,41 @@
+{
+ "id": "R8",
+ "title": "Regression and Decline",
+ "kind": "confirmatory",
+ "registration_sha256": "8ee2e3fd6840bcefd843abbc21b20bb76e0a083d90ce96ba3d2641a90a1815ff",
+ "data_receipts": {
+  "research/archive/results/team-season-records-2016-2025.json": "a48189a9e635ab74bc13bbc07629c9e9fb8b189747ed762ca8f3c947a86bb385"
+ },
+ "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",
+ "pairs": 915,
+ "persistence_slope": 0.48624,
+ "ci95": [
+  0.42461,
+  0.546
+ ],
+ "extreme_seasons": {
+  "threshold": 0.85,
+  "teams": 46,
+  "mean_change": -0.15431,
+  "ci95": [
+   -0.20889,
+   -0.09625
+  ]
+ },
+ "extreme_with_record_above_points": {
+  "teams": 27,
+  "mean_change": -0.21904
+ },
+ "extreme_with_record_matching_points": {
+  "teams": 19,
+  "mean_change": -0.06232
+ },
+ "conclusion": "supported",
+ "finding": "Next-season win rate keeps 49% of a team's distance from average (95% interval 42% to 55%). Teams winning 85%+ fell by 0.154 win rate on average; those whose record outran their points fell further.",
+ "alternatives": [
+  "Strong programs recruit and retain talent, which sustains part of their level (the slope is not zero)."
+ ],
+ "next_research": [
+  "Model the decline with returning production once acquired (M7)."
+ ]
+}

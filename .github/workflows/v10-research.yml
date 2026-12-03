@@ -1,0 +1,56 @@
+name: V10 research laboratory
+# Background research (V10 M5/M7). Weekly, outside game days: proves every registered study still reproduces from
+# retained data, refreshes the continuing agenda and runs automatable exploratory items (training seasons only; never
+# during an event window), and, after Selection Sunday, acquires historical personnel data only within the background
+# share of the CFBD quota. Commits research outputs only. Schedules run from the default branch, so this stays dormant
+# until Pass C is merged with owner approval. A failed run is retried by the next schedule; agenda items retry 3 times.
+on:
+  schedule:
+    - cron: '23 10 * * 3'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: v10-research
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      INTELLIGENCE_LEDGER: ${{ github.workspace }}/intelligence-ledger.jsonl
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e '.[dev]'
+      - name: Reproduce every registered study
+        run: python -m cfb_analytics.lab.runner check
+      - name: Refresh the agenda and run exploratory items within budget
+        run: python -m cfb_analytics.lab.runner agenda --execute
+      - name: Acquire historical personnel data (after Selection Sunday, background budget only)
+        continue-on-error: true
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+        run: |
+          python -m cfb_analytics.personnel acquire
+          python -m cfb_analytics.personnel publish
+      - name: Commit research outputs only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add operations/research-registry.json research/v10 web/public/v10-research.json web/public/v10-personnel.json
+          if git diff --cached --quiet; then echo 'No research changes'; exit 0; fi
+          git commit -m 'Research laboratory: agenda and personnel coverage update'
+          for attempt in 1 2 3 4; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep $((attempt * 15))
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: research-ledger
+          path: intelligence-ledger.jsonl
+          if-no-files-found: ignore

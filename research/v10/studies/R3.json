@@ -1,0 +1,114 @@
+{
+ "id": "R3",
+ "title": "Upset Characteristics",
+ "kind": "confirmatory",
+ "registration_sha256": "5686ccc737ead6bd15a903f77a3627d40fc1a7c12df89097451feb4af9852d17",
+ "data_receipts": {
+  "research/v8/challenger-features.json.gz": "58ec8344e3ab499df1f30b503122cb0272bd9d4ce93dca6dcb36a4ab25ca5d94"
+ },
+ "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",
+ "tiers": [
+  {
+   "favorite_probability": "50%-60%",
+   "games": 1160,
+   "upset_rate": 0.47069,
+   "expected_rate": 0.44968,
+   "observed_minus_expected": 0.02101,
+   "ci95": [
+    0.0,
+    0.03624
+   ]
+  },
+  {
+   "favorite_probability": "60%-70%",
+   "games": 1181,
+   "upset_rate": 0.38611,
+   "expected_rate": 0.35015,
+   "observed_minus_expected": 0.03596,
+   "ci95": [
+    0.00467,
+    0.06554
+   ]
+  },
+  {
+   "favorite_probability": "70%-80%",
+   "games": 1132,
+   "upset_rate": 0.29329,
+   "expected_rate": 0.24955,
+   "observed_minus_expected": 0.04374,
+   "ci95": [
+    0.01705,
+    0.07036
+   ]
+  },
+  {
+   "favorite_probability": "80%-90%",
+   "games": 1044,
+   "upset_rate": 0.18295,
+   "expected_rate": 0.14889,
+   "observed_minus_expected": 0.03406,
+   "ci95": [
+    0.0092,
+    0.05828
+   ]
+  },
+  {
+   "favorite_probability": "90%-100%",
+   "games": 888,
+   "upset_rate": 0.07095,
+   "expected_rate": 0.05665,
+   "observed_minus_expected": 0.0143,
+   "ci95": [
+    -0.00049,
+    0.03002
+   ]
+  }
+ ],
+ "traits": [
+  {
+   "trait": "underdog more volatile",
+   "games_with_trait": 1972,
+   "games_without": 1919,
+   "difference_in_excess_upset_rate": -0.00028,
+   "ci95": [
+    -0.02354,
+    0.01762
+   ],
+   "p_adjusted": 0.97899,
+   "marks_upsets": false
+  },
+  {
+   "trait": "underdog more explosive",
+   "games_with_trait": 1505,
+   "games_without": 3583,
+   "difference_in_excess_upset_rate": 0.07918,
+   "ci95": [
+    0.06135,
+    0.10392
+   ],
+   "p_adjusted": 0.0,
+   "marks_upsets": true
+  },
+  {
+   "trait": "underdog forces more turnovers",
+   "games_with_trait": 3185,
+   "games_without": 1903,
+   "difference_in_excess_upset_rate": 0.01769,
+   "ci95": [
+    -0.00023,
+    0.03491
+   ],
+   "p_adjusted": 0.07265,
+   "marks_upsets": false
+  }
+ ],
+ "conclusion": "supported",
+ "finding": "Upsets were more or less frequent than stated in: 50%-60% favorites (47.1% observed vs 45.0% stated), 60%-70% favorites (38.6% observed vs 35.0% stated), 70%-80% favorites (29.3% observed vs 25.0% stated), 80%-90% favorites (18.3% observed vs 14.9% stated). Traits marking excess upsets: underdog more explosive.",
+ "alternatives": [
+  "Ratings already reflect much of a team’s volatility through its results.",
+  "Upsets are rare within high tiers, limiting power."
+ ],
+ "next_research": [
+  "Examine upsets by kickoff context (rivalry, travel) once a verified context source exists."
+ ]
+}

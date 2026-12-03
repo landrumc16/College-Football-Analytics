@@ -1,0 +1,620 @@
+{
+ "schema": "v10-research-registry/1",
+ "protocol": {
+  "train_seasons": [
+   2016,
+   2017,
+   2018,
+   2019,
+   2021
+  ],
+  "atypical_seasons": [
+   2020
+  ],
+  "holdout_seasons": [
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "fresh_replication": "completed 2026 games, reported separately",
+  "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",
+  "uncertainty": "season-clustered bootstrap, 2000 resamples, seed 20261203",
+  "multiplicity": "Benjamini-Hochberg q=0.05 within each study family",
+  "kinds": {
+   "confirmatory": "pre-registered hypothesis and rule, tested once per registration on the holdout",
+   "exploratory": "agenda candidates; findings generate hypotheses and may not be cited as validated",
+   "descriptive": "summaries of what happened; no predictive claim"
+  }
+ },
+ "holdout_ledger": [
+  {
+   "holdout": "2022-2025",
+   "use": "V8 challenger evaluation",
+   "when": "2026-10"
+  },
+  {
+   "holdout": "2022-2025",
+   "use": "V9 dual-model evaluation",
+   "when": "2026-11"
+  },
+  {
+   "holdout": "2022-2025",
+   "use": "V10 Pass C foundational studies R1-R11",
+   "when": "2026-12-03"
+  }
+ ],
+ "studies": [
+  {
+   "id": "R1",
+   "title": "Momentum and Future Performance",
+   "question": "Does recent opponent-adjusted form predict margins beyond season strength?",
+   "hypothesis": "Adding last-four-game EPA trend to the rating gap lowers holdout margin error.",
+   "decision_rule": "Supported if the holdout paired squared-error difference is negative with a 95% interval excluding zero and RMSE improves by at least the practical threshold.",
+   "practical": {
+    "rmse_points": 0.05
+   },
+   "data": [
+    "research/v8/challenger-features.json.gz"
+   ],
+   "family": "R1",
+   "kind": "confirmatory",
+   "registered": "2026-12-03",
+   "status": "registered",
+   "baseline": "Rating gap alone (incumbent replay).",
+   "limitations": [
+    "Retrospective rating replay, not archived forecasts.",
+    "Reused 2022-2025 holdout."
+   ]
+  },
+  {
+   "id": "R2",
+   "title": "Opponent-Adjusted Offense and Defense",
+   "question": "Which adjusted measures add value beyond the rating gap?",
+   "hypothesis": "At least one opponent-adjusted measure lowers holdout margin error beyond the rating gap.",
+   "decision_rule": "Per measure: supported if BH-adjusted p < q, error falls, and RMSE improves by at least the practical threshold.",
+   "practical": {
+    "rmse_points": 0.05
+   },
+   "data": [
+    "research/v8/challenger-features.json.gz"
+   ],
+   "family": "adjusted-measures",
+   "kind": "confirmatory",
+   "registered": "2026-12-03",
+   "status": "registered",
+   "fdr_q": 0.05,
+   "baseline": "Rating gap alone.",
+   "limitations": [
+    "Measures are tested one at a time; combinations are the V8 challenger’s domain.",
+    "Reused 2022-2025 holdout."
+   ]
+  },
+  {
+   "id": "R3",
+   "title": "Upset Characteristics",
+   "question": "Are upsets as frequent as stated, and do underdog traits mark more upsets?",
+   "hypothesis": "Underdog volatility, explosiveness or turnover creation raises the upset rate beyond the stated probability.",
+   "decision_rule": "Per trait: supported if BH-adjusted p < q and the excess upset-rate difference is at least the practical threshold.",
+   "practical": {
+    "rate": 0.03
+   },
+   "data": [
+    "research/v8/challenger-features.json.gz"
+   ],
+   "family": "upset-traits",
+   "kind": "confirmatory",
+   "registered": "2026-12-03",
+   "status": "registered",
+   "fdr_q": 0.05,
+   "baseline": "The stated (replayed) win probability.",
+   "limitations": [
+    "Replay probabilities, not archived forecasts.",
+    "Few games in the 90%+ tier."
+   ]
+  },
+  {
+   "id": "R4",
+   "title": "Championship-Caliber Profiles",
+   "question": "Do final top-4 teams share a balanced mid-season profile?",
+   "hypothesis": "Most final AP top-4 teams have offense and defense both ranked inside the top 15 of opponent-adjusted EPA before week 9.",
+   "decision_rule": "Supported if the share is at least 0.60 and the lower 95% bound is at least 0.45.",
+   "practical": {
+    "share": 0.6,
+    "share_lower": 0.45
+   },
+   "data": [
+    "research/v8/team-games",
+    "research/archive/polls/cpa-weekly-ap.json"
+   ],
+   "family": "R4",
+   "kind": "confirmatory",
+   "registered": "2026-12-03",
+   "status": "registered",
+   "profile_rank": 15,
+   "baseline": "Base rate of finishing in the final AP top 4.",
+   "limitations": [
+    "Final AP top 4 approximates the playoff field.",
+    "About 36 finalist team-seasons; wide intervals."
+   ]
+  },
+  {
+   "id": "R5",
+   "title": "Turnover and Close-Game Sustainability",
+   "question": "Do turnover margin and one-score win rate persist within a season?",
+   "hypothesis": "Both regress strongly: first-half to second-half correlation is weak.",
+   "decision_rule": "Supported if the upper 95% bound of both correlations is below the practical threshold.",
+   "practical": {
+    "persistent_correlation": 0.3
+   },
+   "data": [
+    "research/v8/team-games"
+   ],
+   "family": "R5",
+   "kind": "confirmatory",
+   "registered": "2026-12-03",
+   "status": "registered",
+   "baseline": "Point margin persistence over the same split.",
+   "limitations": [
+    "Box-score turnovers only (no fumble-luck split).",
+    "Conference play dominates second halves."
+   ]
+  },
+  {
+   "id": "R6",
+   "title": "Matchup Compatibility",
+   "question": "Do unit-versus-unit mismatches explain margins beyond ratings?",
+   "hypothesis": "At least one mismatch interaction lowers holdout error beyond the gap and overall efficiency.",
+   "decision_rule": "Per interaction: supported if BH-adjusted p < q, error falls and RMSE improves by the practical threshold.",
+   "practical": {
+    "rmse_points": 0.05
+   },
+   "data": [
+    "research/v8/challenger-features.json.gz"
+   ],
+   "family": "matchup-interactions",
+   "kind": "confirmatory",
+   "registered": "2026-12-03",
+   "status": "registered",
+   "fdr_q": 0.05,
+   "baseline": "Rating gap plus overall efficiency gap.",
+   "limitations": [
+    "Mismatch measures multiply two noisy estimates.",
+    "Reused 2022-2025 holdout."
+   ]
+  },
+  {
+   "id": "R7",
+   "title": "Emerging Programs",
+   "question": "Does a margin-ahead-of-record season precede a rise next season?",
+   "hypothesis": "The Pythagorean gap adds next-season win-rate information beyond regression to the mean.",
+   "decision_rule": "Supported if the holdout paired error difference is negative with interval excluding zero and the gap coefficient is positive.",
+   "practical": {
+    "underperformance": 0.1
+   },
+   "data": [
+    "research/archive/results/team-season-records-2016-2025.json"
+   ],
+   "family": "R7",
+   "kind": "confirmatory",
+   "registered": "2026-12-03",
+   "status": "registered",
+   "baseline": "Regression to the mean (previous win rate only).",
+   "limitations": [
+    "No roster, coaching or schedule data yet (M7)."
+   ]
+  },
+  {
+   "id": "R8",
+   "title": "Regression and Decline",
+   "question": "How strongly do win rates regress, and do extreme seasons decline?",
+   "hypothesis": "Next-season win rate retains less than 60% of a team’s distance from average.",
+   "decision_rule": "Supported if the upper 95% bound of the persistence slope is below the practical maximum.",
+   "practical": {
+    "max_persistence_slope": 0.6,
+    "extreme_win_pct": 0.85
+   },
+   "data": [
+    "research/archive/results/team-season-records-2016-2025.json"
+   ],
+   "family": "R8",
+   "kind": "confirmatory",
+   "registered": "2026-12-03",
+   "status": "registered",
+   "baseline": "Full persistence (slope 1) and full regression (slope 0).",
+   "limitations": [
+    "No returning-production data yet (M7)."
+   ]
+  },
+  {
+   "id": "R9",
+   "title": "Calibration",
+   "question": "Is the incumbent method over- or under-confident?",
+   "hypothesis": "The calibration slope departs from 1 beyond the 0.8-1.2 review band.",
+   "decision_rule": "Supported (recalibration indicated) only if the slope is outside the band and its interval excludes 1.",
+   "practical": {
+    "band": [
+     0.8,
+     1.2
+    ]
+   },
+   "data": [
+    "research/v8/challenger-features.json.gz",
+    "docs/evidence/v9/pregame"
+   ],
+   "family": "R9",
+   "kind": "confirmatory",
+   "registered": "2026-12-03",
+   "status": "registered",
+   "baseline": "Perfect calibration (slope 1).",
+   "limitations": [
+    "Replay omits talent and coaching inputs of the 2026 engine.",
+    "Authentic 2026 sample is 259 games."
+   ]
+  },
+  {
+   "id": "R10",
+   "title": "Home-Field Advantage",
+   "question": "Does the single 3-point home constant fit?",
+   "hypothesis": "The true home edge differs from 3 points by more than the practical tolerance.",
+   "decision_rule": "Supported if the 95% interval lies entirely outside 3 ± tolerance.",
+   "practical": {
+    "points": 0.75
+   },
+   "data": [
+    "research/v8/challenger-features.json.gz",
+    "research/v8/team-games"
+   ],
+   "family": "R10",
+   "kind": "confirmatory",
+   "registered": "2026-12-03",
+   "status": "registered",
+   "baseline": "The model’s 3.0-point constant.",
+   "limitations": [
+    "Venue neutrality from the statistics provider; no travel distance."
+   ]
+  },
+  {
+   "id": "R11",
+   "title": "Preseason Expectation vs Outcome",
+   "question": "Does the preseason AP poll add information beyond last season’s finish?",
+   "hypothesis": "Preseason rank lowers holdout win-rate error beyond the previous final rank.",
+   "decision_rule": "Supported if the holdout paired error difference is negative with a 95% interval excluding zero.",
+   "practical": {},
+   "data": [
+    "research/archive/polls/cpa-weekly-ap.json",
+    "research/archive/results/team-season-records-2016-2025.json"
+   ],
+   "family": "R11",
+   "kind": "confirmatory",
+   "registered": "2026-12-03",
+   "status": "registered",
+   "baseline": "Previous final AP rank.",
+   "limitations": [
+    "Only preseason-ranked teams; unranked coded as 30.",
+    "Weekly AP archive is research-only."
+   ]
+  },
+  {
+   "id": "R12",
+   "title": "Poll Movement",
+   "question": "How does AP rank move after wins and losses by tier and opponent?",
+   "hypothesis": "Descriptive: losses to unranked opponents cost more places than losses to ranked opponents within each tier.",
+   "decision_rule": "Descriptive study; reported with season-clustered intervals, no confirmatory claim.",
+   "practical": {},
+   "data": [
+    "research/archive/polls/cpa-weekly-ap.json",
+    "research/v8/team-games"
+   ],
+   "family": "R12",
+   "kind": "descriptive",
+   "registered": "2026-12-03",
+   "status": "registered",
+   "baseline": "None (descriptive).",
+   "limitations": [
+    "Week alignment approximates release timing.",
+    "Weekly AP archive is research-only."
+   ]
+  },
+  {
+   "id": "R13",
+   "title": "Model vs Closing Line",
+   "question": "Where does the closing market add information the model lacks?",
+   "hypothesis": "Descriptive re-report of the retained V7 market validation.",
+   "decision_rule": "Descriptive study; no new test of the reused archive.",
+   "practical": {},
+   "data": [
+    "research/v7/historical-validation.json"
+   ],
+   "family": "R13",
+   "kind": "descriptive",
+   "registered": "2026-12-03",
+   "status": "registered",
+   "baseline": "Closing-spread market probability.",
+   "limitations": [
+    "Authentic forecasts exist only for 2026 weeks 10-13."
+   ]
+  },
+  {
+   "id": "R14",
+   "title": "Personnel Effects",
+   "question": "First-season coach and verified QB-change effects.",
+   "hypothesis": "First-season head coaches change win rate relative to continuing coaches beyond regression to the mean.",
+   "decision_rule": "Supported if the season-clustered 95% interval of the new-minus-continuing residual excludes zero and its size is at least 0.03 win rate. Quarterback changes are out of scope until an official starter source is retained.",
+   "practical": {
+    "win_rate": 0.03
+   },
+   "data": [
+    "research/v6/foundation.json.gz",
+    "research/archive/results/team-season-records-2016-2025.json"
+   ],
+   "family": "R14",
+   "kind": "confirmatory",
+   "registered": "2026-12-03",
+   "status": "registered",
+   "baseline": "Expected win rate from regression to the mean.",
+   "limitations": [
+    "Dominant-season coach attribution; no hire dates, interim splits or coordinators.",
+    "No returning production or transfers yet (planned after Selection Sunday).",
+    "No verified starting-quarterback source; QB effects remain unknown."
+   ]
+  }
+ ],
+ "agenda": [
+  {
+   "id": "A-6dcceb2abd",
+   "origin": "finding",
+   "question": "Test form measured on success rate and points per drive instead of EPA.",
+   "executor": null,
+   "source": "R1",
+   "kind": "exploratory",
+   "status": "needs design",
+   "attempts": 0
+  },
+  {
+   "id": "A-c14de2bd73",
+   "origin": "finding",
+   "question": "Test whether form matters more late in the season (weeks 9+).",
+   "executor": "late_season_form",
+   "source": "R1",
+   "kind": "exploratory",
+   "status": "explored",
+   "attempts": 1,
+   "result": {
+    "games": 1778,
+    "paired_squared_error_difference": -1.72275,
+    "ci95": [
+     -5.15463,
+     3.25831
+    ],
+    "reading": "no detectable improvement in cross-validation (error fell); kept as a null exploratory result"
+   }
+  },
+  {
+   "id": "A-129f532b85",
+   "origin": "finding",
+   "question": "Add travel distance once verified venue coordinates are retained.",
+   "executor": null,
+   "source": "R10",
+   "kind": "exploratory",
+   "status": "needs design",
+   "attempts": 0
+  },
+  {
+   "id": "A-32c22dbb2c",
+   "origin": "finding",
+   "question": "Compare with Hype Index expectations (V4) on the same team-seasons.",
+   "executor": null,
+   "source": "R11",
+   "kind": "exploratory",
+   "status": "needs design",
+   "attempts": 0
+  },
+  {
+   "id": "A-86841383b4",
+   "origin": "finding",
+   "question": "Model committee (CFP) movement once the official release archive is complete (V10-6.2).",
+   "executor": null,
+   "source": "R12",
+   "kind": "exploratory",
+   "status": "needs design",
+   "attempts": 0
+  },
+  {
+   "id": "A-92edf12498",
+   "origin": "finding",
+   "question": "Re-run on the full 2026 season once closing lines through the bowls are archived.",
+   "executor": null,
+   "source": "R13",
+   "kind": "exploratory",
+   "status": "needs design",
+   "attempts": 0
+  },
+  {
+   "id": "A-31c6420a91",
+   "origin": "finding",
+   "question": "Add returning production and transfers once acquired after Selection Sunday.",
+   "executor": null,
+   "source": "R14",
+   "kind": "exploratory",
+   "status": "needs design",
+   "attempts": 0
+  },
+  {
+   "id": "A-550ecf86f3",
+   "origin": "finding",
+   "question": "Study verified starting-quarterback changes once an official source is retained.",
+   "executor": null,
+   "source": "R14",
+   "kind": "exploratory",
+   "status": "needs design",
+   "attempts": 0
+  },
+  {
+   "id": "A-4de1746e70",
+   "origin": "finding",
+   "question": "Measure the combined block (all measures together) with a ridge penalty.",
+   "executor": "combined_block",
+   "source": "R2",
+   "kind": "exploratory",
+   "status": "explored",
+   "attempts": 1,
+   "result": {
+    "games": 2781,
+    "paired_squared_error_difference": -6.45328,
+    "ci95": [
+     -9.5225,
+     -3.39289
+    ],
+    "reading": "promising: candidate for registration and fresh-season confirmation"
+   }
+  },
+  {
+   "id": "A-f1c2267da9",
+   "origin": "finding",
+   "question": "Examine upsets by kickoff context (rivalry, travel) once a verified context source exists.",
+   "executor": null,
+   "source": "R3",
+   "kind": "exploratory",
+   "status": "needs design",
+   "attempts": 0
+  },
+  {
+   "id": "A-517bfcade2",
+   "origin": "finding",
+   "question": "Repeat with the CFP field once the ranking archive (V10-6.2) is complete.",
+   "executor": null,
+   "source": "R4",
+   "kind": "exploratory",
+   "status": "needs design",
+   "attempts": 0
+  },
+  {
+   "id": "A-21038e63c3",
+   "origin": "finding",
+   "question": "Separate fumble recoveries from interceptions once play-level turnover types are retained.",
+   "executor": null,
+   "source": "R5",
+   "kind": "exploratory",
+   "status": "needs design",
+   "attempts": 0
+  },
+  {
+   "id": "A-50e8b42d3c",
+   "origin": "finding",
+   "question": "Test mismatches only between extreme units (top and bottom 15%), where effects should be largest.",
+   "executor": "extreme_mismatch",
+   "source": "R6",
+   "kind": "exploratory",
+   "status": "explored",
+   "attempts": 1,
+   "result": {
+    "games": 2727,
+    "paired_squared_error_difference": 0.43421,
+    "ci95": [
+     0.03426,
+     0.91281
+    ],
+    "reading": "no detectable improvement in cross-validation (error rose); kept as a null exploratory result"
+   }
+  },
+  {
+   "id": "A-ced8b6b04e",
+   "origin": "finding",
+   "question": "Add returning production and coaching continuity once personnel data are acquired (M7).",
+   "executor": null,
+   "source": "R7",
+   "kind": "exploratory",
+   "status": "needs design",
+   "attempts": 0
+  },
+  {
+   "id": "A-2fa8113ee1",
+   "origin": "finding",
+   "question": "Model the decline with returning production once acquired (M7).",
+   "executor": null,
+   "source": "R8",
+   "kind": "exploratory",
+   "status": "needs design",
+   "attempts": 0
+  },
+  {
+   "id": "A-a1e23aee30",
+   "origin": "finding",
+   "question": "Track calibration by week in 2027 with authentic forecasts from the first week.",
+   "executor": null,
+   "source": "R9",
+   "kind": "exploratory",
+   "status": "needs design",
+   "attempts": 0
+  },
+  {
+   "id": "A-bb082ad7c1",
+   "origin": "unexplained relationship",
+   "question": "rush_pass:rush_sr improved the reused holdout but did not replicate on 2026 games: monitor on the remaining 2026 and 2027 games before any claim.",
+   "executor": null,
+   "source": "R2",
+   "kind": "exploratory",
+   "status": "needs design",
+   "attempts": 0
+  },
+  {
+   "id": "A-bd5bcde849",
+   "origin": "unexplained relationship",
+   "question": "rush_pass:pass_sr improved the reused holdout but did not replicate on 2026 games: monitor on the remaining 2026 and 2027 games before any claim.",
+   "executor": null,
+   "source": "R2",
+   "kind": "exploratory",
+   "status": "needs design",
+   "attempts": 0
+  },
+  {
+   "id": "A-42ac326fb1",
+   "origin": "model weakness",
+   "question": "Retrospective calibration slope sits below 1 (mild overconfidence) though inside the review band: track whether authentic 2026-2027 forecasts show the same pattern.",
+   "executor": null,
+   "source": "R9",
+   "kind": "exploratory",
+   "status": "needs design",
+   "attempts": 0
+  },
+  {
+   "id": "A-ce8348556e",
+   "origin": "finding",
+   "question": "Volatility (game-to-game EPA spread) beyond the rating gap",
+   "executor": "form_on_volatility",
+   "source": "lab",
+   "kind": "exploratory",
+   "status": "explored",
+   "attempts": 1,
+   "result": {
+    "games": 2781,
+    "paired_squared_error_difference": 0.44681,
+    "ci95": [
+     0.20065,
+     0.80893
+    ],
+    "reading": "no detectable improvement in cross-validation (error rose); kept as a null exploratory result"
+   }
+  },
+  {
+   "id": "A-4326308761",
+   "origin": "finding",
+   "question": "Opponent-adjusted EPA in weeks 1-5 beyond the rating gap",
+   "executor": "early_season_measures",
+   "source": "lab",
+   "kind": "exploratory",
+   "status": "explored",
+   "attempts": 1,
+   "result": {
+    "games": 198,
+    "paired_squared_error_difference": 2.74484,
+    "ci95": [
+     -1.94341,
+     10.83276
+    ],
+    "reading": "no detectable improvement in cross-validation (error rose); kept as a null exploratory result"
+   }
+  }
+ ]
+}

@@ -422,30 +422,30 @@ evidence.
 | V10-4.2 | Matchup intelligence | M4 | B | Partial | `explain_publish` | Every scheduled FBS game |
 | V10-4.3 | Form and trend detection | M4 | B | Partial | V8 trend/volatility | Threshold tests (R1) |
 | V10-4.4 | Team Profile panels | M4 | B | Planned | `TeamProfile.tsx` | Browser + usability |
-| V10-4.5 | Emerging contenders | M4/M6 | C | Partial | Stock Watch, `cfp` | Method + R2/R7 evidence + interval |
-| V10-4.6 | Vulnerable contenders | M4/M6 | C | Partial | Contenders & Pretenders | R5 backtest |
-| V10-4.7 | Misleading records | M4/M6 | C | Planned | ratings, close-game data | R5 expected-vs-actual interval |
-| V10-4.8 | Upset watch | M4/M6 | C | Planned | incumbent probabilities | R3/R6 calibrated tiers |
-| V10-4.9 | Championship-caliber profiles | M4/M6 | C | Planned | V8 adjusted stats | R4 historical share |
-| V10-4.10 | Improvement and decline | M4/M6 | C | Partial | trajectory, Stock Watch | R7/R8 noise threshold |
-| V10-5.1 | Study registry and pre-registration | M5 | C | Planned | V8 protocol pattern | Registry schema test |
-| V10-5.2 | Reproducibility runner | M5 | C | Planned | research scripts | CI reproduction |
-| V10-5.3 | Statistical safeguards | M5 | C | Partial | as-of contracts | Leakage + correction tests |
-| V10-5.4 | ≥12 foundational studies (R1–R14) | M5 | C | Planned | `backtest`, `v4_*`, `v34_*`, `v7_validation` | 12+ reproduced studies with findings |
-| V10-5.5 | Continuing research agenda | M5 | C | Planned | coordinator scheduler | Auto-scheduled follow-up within budget; backlog |
-| V10-5.6 | Findings publication (nulls included) | M5 | C | Planned | `HistoricalResults.tsx` | Browser test |
+| V10-4.5 | Emerging contenders | M4/M6 | C | Implemented (Pass C) | Stock Watch, `cfp` | `national_intelligence.emerging_programs`; R7 supported (holdout interval excludes zero) |
+| V10-4.6 | Vulnerable contenders | M4/M6 | C | Implemented (Pass C) | Contenders & Pretenders | `vulnerable_contenders`; R5 and R8 supported |
+| V10-4.7 | Misleading records | M4/M6 | C | Implemented (Pass C) | ratings, close-game data | Team outlook verdict surfaced nationally; R5/R7 evidence |
+| V10-4.8 | Upset watch | M4/M6 | C | Implemented (Pass C) | incumbent probabilities | `upset_watch`; R3 explosive-underdog trait supported (FDR-controlled); probabilities unchanged |
+| V10-4.9 | Championship-caliber profiles | M4/M6 | C | Implemented, descriptive (Pass C) | V8 adjusted stats | `championship_profile`; R4 not supported (45% share, 95% 27–64%), so labelled descriptive |
+| V10-4.10 | Improvement and decline | M4/M6 | C | Partial | trajectory, Stock Watch | Pass B direction + R7/R8 regression evidence; multi-season decline view not extended |
+| V10-5.1 | Study registry and pre-registration | M5 | C | Implemented (Pass C) | V8 protocol pattern | `operations/research-registry.json`; `test_registry_preregisters_every_study_and_records_holdout_reuse` |
+| V10-5.2 | Reproducibility runner | M5 | C | Implemented (Pass C) | research scripts | `lab.runner check` (pytest + weekly workflow) reproduces all 14 results byte-identically |
+| V10-5.3 | Statistical safeguards | M5 | C | Implemented (Pass C) | as-of contracts | Season-clustered bootstrap, BH families, reused-holdout ledger, agenda train-only CV test |
+| V10-5.4 | ≥12 foundational studies (R1–R14) | M5 | C | Implemented (Pass C) | `backtest`, `v4_*`, `v34_*`, `v7_validation` | 14 studies run (6 supported, 6 null, 2 descriptive) in `research/v10/studies` |
+| V10-5.5 | Continuing research agenda | M5 | C | Implemented (Pass C) | coordinator scheduler | `lab.agenda` generates/executes within budget; `v10-research.yml` weekly; retry + ledger tests |
+| V10-5.6 | Findings publication (nulls included) | M5 | C | Implemented (Pass C) | `HistoricalResults.tsx` | Research → Historical Research → Research Laboratory; Playwright phone/desktop check, no console errors |
 | V10-6.1 | Verified poll history | M6 | DP | Partial | accepted history, CPA archive | Integrity + provenance per season |
 | V10-6.2 | CFP ranking archive | M6 | DP | Partial | `cfp_publish` evidence | Coverage report with limits |
-| V10-6.3 | Ranking intelligence | M6 | C | Partial | `ranking_depth`, Stock Watch | Weekly publication test (R12) |
+| V10-6.3 | Ranking intelligence | M6 | C | Implemented (Pass C) | `ranking_depth`, Stock Watch | R12 poll movement + 2026 ranking movement view |
 | V10-6.4 | Trajectory intelligence | M6 | C | Existing → extend | `v5_program_trajectory` | Contract + browser |
-| V10-6.5 | Rankings/Teams upgrades | M6 | C | Planned | `PollRankings.tsx`, `RankingDepth.tsx` | Browser + usability |
-| V10-6.6 | Historical adjusted statistics | M6 | DP | Planned | `v8_sources`, quota pacing | Coverage + budget report |
-| V10-7.1 | Verified QB changes | M7 | C | Planned | `announcements`, CFBD player stats | Source + timestamp per fact |
-| V10-7.2 | Official player availability | M7 | C | Planned | `announcements` | Official-only coverage table |
-| V10-7.3 | Returning production | M7 | C | Partial | `talent` | Coverage test |
-| V10-7.4 | Transfer changes | M7 | C | Partial | `v34_talent_matchups` | Coverage test |
-| V10-7.5 | Coaching changes | M7 | C | Partial | `coaching`, `announcements` | Per-program source test |
-| V10-7.6 | Coverage and limitations | M7 | C | Planned | — | Published coverage tables |
+| V10-6.5 | Rankings/Teams upgrades | M6 | C | Partial | `PollRankings.tsx`, `RankingDepth.tsx` | National intelligence in Contenders & Pretenders; Rankings views unchanged |
+| V10-6.6 | Historical adjusted statistics | M6 | DP | Partial | `v8_sources`, quota pacing | Season adjusted EPA ranks 2016–2025 from retained team-games (comparisons, R4); no new acquisition |
+| V10-7.1 | Verified QB changes | M7 | C | Unknown by rule | `announcements`, CFBD player stats | No verified starter source retained; shown as unknown; passing attempts never used |
+| V10-7.2 | Official player availability | M7 | C | Unknown by rule | `announcements` | No official availability source retained; shown as unknown |
+| V10-7.3 | Returning production | M7 | C | Scheduled | `talent` | CFBD /player/returning acquisition built, gated to ≥2026-12-07 and background budget |
+| V10-7.4 | Transfer changes | M7 | C | Scheduled | `v34_talent_matchups` | CFBD /player/portal acquisition built, same gates |
+| V10-7.5 | Coaching changes | M7 | C | Implemented (Pass C) | `coaching`, `announcements` | Head-coach continuity 2016–2026 (V6 foundation); R14 study; team profile context |
+| V10-7.6 | Coverage and limitations | M7 | C | Implemented (Pass C) | — | `v10-personnel.json` coverage table in Research Laboratory |
 | V10-8.1 | Playoff and title paths | M8 | D | Planned | `cfp`, `v6_scenarios` | Deterministic clinch/elimination proofs + simulation cross-check (2026 replay) |
 | V10-8.2 | Resumé comparisons | M8 | D | Planned | M6 resumé metrics | Formula tests |
 | V10-8.3 | Bracket intelligence | M8 | D | Partial | `cfp_selections`, `postseason` | ≤5 min in replay; live next Selection Sunday |

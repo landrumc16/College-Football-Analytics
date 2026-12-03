@@ -1,0 +1,34 @@
+{
+ "item": {
+  "id": "A-4de1746e70",
+  "origin": "finding",
+  "question": "Measure the combined block (all measures together) with a ridge penalty.",
+  "executor": "combined_block",
+  "source": "R2",
+  "kind": "exploratory",
+  "status": "explored",
+  "attempts": 1,
+  "result": {
+   "games": 2781,
+   "paired_squared_error_difference": -6.45328,
+   "ci95": [
+    -9.5225,
+    -3.39289
+   ],
+   "reading": "promising: candidate for registration and fresh-season confirmation"
+  }
+ },
+ "result": {
+  "mean": -6.45328,
+  "ci95": [
+   -9.5225,
+   -3.39289
+  ],
+  "n": 2781,
+  "excludes_zero": true,
+  "games": 2781
+ },
+ "data_receipts": {
+  "research/v8/challenger-features.json.gz": "58ec8344e3ab499df1f30b503122cb0272bd9d4ce93dca6dcb36a4ab25ca5d94"
+ }
+}

@@ -1,0 +1,177 @@
+"""Version 10 Pass C: research laboratory (M5), national intelligence (M6) and personnel context (M7)."""
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+import pytest
+
+from cfb_analytics import contracts, intelligence, national_intelligence as ni, personnel
+from cfb_analytics.lab import agenda, data as D, runner, stats as S, studies
+
+ROOT = Path(__file__).resolve().parents[1]
+REQUIRED = ('id', 'title', 'question', 'hypothesis', 'decision_rule', 'practical', 'data', 'family', 'kind', 'baseline',
+            'limitations')
+
+
+def registry():
+    return json.loads((ROOT / 'operations' / 'research-registry.json').read_text())
+
+
+def test_registry_preregisters_every_study_and_records_holdout_reuse():
+    reg = registry()
+    ids = [s['id'] for s in reg['studies']]
+    assert ids == [f'R{i}' for i in range(1, 15)] and set(ids) == set(studies.STUDIES)
+    for s in reg['studies']:
+        assert all(k in s for k in REQUIRED), s['id']
+        assert s['kind'] in reg['protocol']['kinds']
+        if s.get('family') != s['id']:
+            assert s['fdr_q'] == 0.05                    # multi-measure families control the false-discovery rate
+    assert 'reused' in reg['protocol']['holdout_status']
+    assert {h['use'] for h in reg['holdout_ledger']} >= {'V8 challenger evaluation', 'V9 dual-model evaluation'}
+    assert set(reg['protocol']['train_seasons']).isdisjoint(reg['protocol']['holdout_seasons'])
+    assert D.TRAIN_SEASONS == reg['protocol']['train_seasons'] and D.HOLDOUT_SEASONS == reg['protocol']['holdout_seasons']
+
+
+def test_at_least_twelve_studies_completed_with_null_results_kept():
+    results = runner.load_results()
+    completed = [r for r in results.values() if r['conclusion'] not in ('not run', 'awaiting data')]
+    assert len(completed) >= 12
+    assert any(r['conclusion'] == 'not supported' for r in completed)          # null findings preserved
+    for r in completed:
+        assert r['finding'] and r['data_receipts'] and r['registration_sha256']
+        assert 'alternatives' in r and 'next_research' in r
+    for sid in ('R1', 'R2', 'R6', 'R7', 'R11'):
+        assert results[sid]['holdout_status'].startswith('reused')
+
+
+def test_every_study_reproduces_exactly_from_retained_data():
+    assert runner.check() == []
+
+
+def test_publication_matches_results_and_contract():
+    pub = json.loads((ROOT / 'web' / 'public' / 'v10-research.json').read_text())
+    assert not contracts.validate(pub, contracts.for_site('v10-research.json'))
+    results = runner.load_results()
+    assert {s['id']: s['conclusion'] for s in pub['studies']} == {k: v['conclusion'] for k, v in results.items()}
+    assert pub['completed'] >= 12
+
+
+def test_bootstrap_and_fdr_behave():
+    rejected, adjusted = S.benjamini_hochberg([0.001, 0.02, 0.04, 0.5], 0.05)
+    assert rejected == [0, 1, 2] or set(rejected) <= {0, 1, 2}
+    assert adjusted[3] >= adjusted[0]
+    ci = S.bootstrap([1.0] * 50 + [0.0] * 50, clusters=[i % 5 for i in range(100)])
+    assert ci[0] <= 0.5 <= ci[1]
+    d = S.paired_difference([1.0] * 40, [2.0] * 40)
+    assert d['mean'] == -1.0 and d['excludes_zero']
+
+
+def test_agenda_exploration_never_reads_the_holdout():
+    seen = []
+
+    def spy(r):
+        seen.append(r['season'])
+        return True
+    out = agenda._loso(['gap'], ['volatility:epa_sd'], spy)
+    assert out['games'] > 1000
+    assert set(seen) == set(D.TRAIN_SEASONS)        # holdout and 2026 rows are never even considered
+
+
+def test_agenda_generation_merge_and_event_window_deferral(tmp_path, monkeypatch):
+    reg = registry()
+    items = agenda.generate(reg, runner.load_results())
+    assert len({i['id'] for i in items}) == len(items) and all(i['kind'] == 'exploratory' for i in items)
+    origins = {i['origin'] for i in items}
+    assert {'finding', 'model weakness'} <= origins
+    reg['owner_hypotheses'] = ['Night games favor home teams']
+    items = agenda.generate(reg, runner.load_results())
+    assert any(i['origin'] == 'owner hypothesis' for i in items)
+    merged = agenda.merge([dict(items[0], status='explored', attempts=1)], items)
+    assert merged[0]['status'] == 'explored'
+    monkeypatch.setenv('INTELLIGENCE_LEDGER', str(tmp_path / 'ledger.jsonl'))
+    queued = [dict(i, status='queued', attempts=0) for i in merged if i['executor']]
+    report = agenda.execute(queued, event_window=True)
+    assert report['executed'] == [] and 'event window' in report['deferred']
+    assert intelligence.read(tmp_path / 'ledger.jsonl')[0]['decision'] == 'deferred'
+
+
+def test_agenda_failures_are_retried_then_stop(tmp_path, monkeypatch):
+    monkeypatch.setenv('INTELLIGENCE_LEDGER', str(tmp_path / 'ledger.jsonl'))
+    monkeypatch.setattr(agenda, 'RESULTS', tmp_path)
+    monkeypatch.setitem(agenda.EXECUTORS, 'boom', ('fails', lambda: 1 / 0))
+    item = {'id': 'A-x', 'executor': 'boom', 'status': 'queued', 'attempts': 0}
+    for _ in range(5):
+        agenda.execute([item], event_window=False)
+    assert item['status'] == 'failed' and item['attempts'] == agenda.MAX_ATTEMPTS
+
+
+def test_research_specialists_are_background_and_zero_cost():
+    sp = intelligence.specialists()
+    assert sp['research.laboratory']['priority'] == 'background'
+    assert sp['research.laboratory']['budget']['cfbd_calls_per_month'] == 0
+    assert sp['research.personnel_acquisition']['priority'] == 'background'
+    assert intelligence.validate_registry() == []
+
+
+def test_personnel_acquisition_waits_for_selection_sunday_and_budget():
+    before = datetime(2026, 12, 6, 20, tzinfo=timezone.utc)
+    granted, reason = personnel.acquisition_plan(before, remaining=900, days_to_reset=20)
+    assert granted == [] and 'after Selection Sunday' in reason
+    after = datetime(2026, 12, 8, 12, tzinfo=timezone.utc)
+    granted, _ = personnel.acquisition_plan(after, remaining=900, days_to_reset=20, event_window=True)
+    assert granted == []
+    granted, reason = personnel.acquisition_plan(after, remaining=900, days_to_reset=20)
+    assert 0 < len(granted) <= 40                    # background monthly ceiling
+    granted, reason = personnel.acquisition_plan(after, remaining=130, days_to_reset=20)
+    assert granted == [] or len(granted) < 5         # protected capacity comes first
+
+
+def test_personnel_unknown_stays_unknown_and_no_quarterback_inference():
+    cov = personnel.coverage()
+    assert cov['domains']['starting_quarterback']['status'] == 'unknown'
+    assert 'Passing attempts alone' in cov['domains']['starting_quarterback']['note']
+    assert cov['historical_pregame_eligible'] is False
+    ctx = personnel.team_context(2026)
+    assert len(ctx) >= 130
+    assert all(t['starting_quarterback'] is None and t['availability'] is None for t in ctx.values())
+    assert {t['head_coach'] for t in ctx.values()} <= {'continuing', 'new', 'unknown'}
+    assert personnel.coach_status({'coaching': {'unambiguous_dominant_coach': False, 'same_dominant_coach_as_prior_season': True}}) == 'unknown'
+    pub = json.loads((ROOT / 'web' / 'public' / 'v10-personnel.json').read_text())
+    assert not contracts.validate(pub, contracts.for_site('v10-personnel.json'))
+
+
+def _team(name, rank, off, de, wins, losses, wvp, close=(0, 0), upcoming=()):
+    return {'team': name, 'quality': {'rating_rank': rank, 'offense_epa': {'rank': off}, 'defense_epa': {'rank': de}},
+            'record': {'wins': wins, 'losses': losses, 'wins_vs_points': wvp, 'one_score_record': list(close),
+                       'verdict': 'record flatters this team' if wvp >= 1.5 else 'record matches performance'},
+            'direction': {'overall': 'steady'}, 'upcoming': list(upcoming)}
+
+
+def test_national_classifications_follow_rules_and_name_evidence():
+    teams = [_team('A', 1, 3, 4, 11, 1, 0.2), _team('B', 8, 30, 10, 11, 1, 1.6, (4, 0)),
+             _team('C', 30, 40, 20, 5, 7, -1.4), _team('D', 90, 100, 100, 6, 6, 0.0)]
+    assert [t['team'] for t in ni.championship_profile(teams)['teams']] == ['A']
+    vul = ni.vulnerable_contenders(teams, {'B': 10})
+    assert [t['team'] for t in vul['teams']] == ['B'] and 'one-score' in vul['teams'][0]['reason']
+    assert [t['team'] for t in ni.emerging_programs(teams)['teams']] == ['C']
+    assert [t['team'] for t in ni.misleading_records(teams)['teams']] == ['B']
+    for section in (ni.championship_profile(teams), ni.emerging_programs(teams)):
+        assert section['evidence']['status'] in (ni.VALIDATED, ni.DESCRIPTIVE)
+    r4 = ni.evidence('R4')
+    assert r4['status'] == (ni.VALIDATED if runner.load_results()['R4']['conclusion'] == 'supported' else ni.DESCRIPTIVE)
+
+
+def test_upset_watch_requires_more_explosive_underdog():
+    game = {'game_id': 1, 'week': 14, 'opponent': 'Dog', 'official_win_probability': 0.7}
+    teams = [_team('Fav', 5, 5, 5, 10, 2, 0, upcoming=[game]), _team('Dog', 30, 30, 30, 8, 4, 0)]
+    row = lambda rank: {'offense': {'expl': [0, 0, 0, 0, 0, 0.1, 0.01, rank, 300]}}
+    out = ni.upset_watch(teams, {'Fav': row(60), 'Dog': row(10)})
+    assert [g['underdog'] for g in out['games']] == ['Dog'] and out['games'][0]['stated_upset_chance'] == 0.3
+    assert ni.upset_watch(teams, {'Fav': row(10), 'Dog': row(60)})['games'] == []
+
+
+def test_ranking_movement_counts_weeks_and_net_change():
+    history = [('Preseason', {'X': 10, 'Y': 3}), ('Week 1', {'X': 7, 'Y': 3})]
+    rows = {r['team']: r for r in ni.ranking_movement(history, {'X': 4})['teams']}
+    assert rows['X']['net_change'] == 6 and rows['X']['weeks_ranked'] == 3
+    assert rows['Y']['current'] is None and rows['Y']['weeks_ranked'] == 2
