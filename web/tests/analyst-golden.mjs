@@ -102,6 +102,9 @@ const GOLDEN = [
   ["What's new with Texas Tech?", null, 'changes', ['Texas Tech'], ['Won 30–20 vs. Oregon']],
   ['Is Miami (FL) trending up?', null, 'momentum', ['Miami (FL)'], ['Not published for Miami (FL)', 'Nothing is estimated']],
   ['How good is Texas A&M?', null, 'strength', ['Texas A&M'], ['Not published for Texas A&M']],
+  // A shorter name inside a longer one: the second mention is still found, in either order.
+  ['How does Texas Tech match up with Texas?', 'Georgia', 'matchup', ['Texas Tech', 'Texas'], ['gives Texas Tech 34% (margin -5.3)']],
+  ['How does Texas match up with Texas Tech?', 'Georgia', 'matchup', ['Texas', 'Texas Tech'], ['gives Texas 66% (margin +5.3)']],
 ]
 const DECLINED = [
   ['Should I bet on Texas Tech against the spread?', 'Betting advice is not provided'],

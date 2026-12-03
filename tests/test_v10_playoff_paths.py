@@ -149,3 +149,45 @@ def test_published_file_meets_its_contract_and_is_built_with_the_other_v10_evide
     for workflow in ('dashboard.yml', 'v5-acceptance.yml'):
         text = (ROOT / '.github/workflows' / workflow).read_text()
         assert 'python -m cfb_analytics.playoff_paths' in text and 'v10-playoff-paths.json' in text
+
+
+def _fast_site(tmp_path, report, stale_ranks):
+    """A deployed artifact whose paths were built from an earlier committee ranking."""
+    site = tmp_path / 'site'
+    site.mkdir()
+    (site / 'season-report.json').write_text(json.dumps(report))
+    earlier = deepcopy(POLLS)
+    earlier['cfp_top25'] = [dict(r, rank=stale_ranks.get(r['team'], r['rank'])) for r in earlier.get('cfp_top25', [])]
+    (site / 'v10-playoff-paths.json').write_text(json.dumps(playoff_paths.build(report, earlier)))
+    return site
+
+
+def test_fast_lane_ranking_publication_rebuilds_the_paths_from_the_new_snapshot(tmp_path, report):
+    from cfb_analytics import fast_publish
+    top = POLLS['cfp_top25'][:2]
+    site = _fast_site(tmp_path, report, {top[0]['team']: top[1]['rank'], top[1]['team']: top[0]['rank']})
+    record = fast_publish.refresh_paths(site, ROOT, ['data/poll-2026-snapshot.json'])
+    doc = json.loads((site / 'v10-playoff-paths.json').read_text())
+    assert record['path'] == 'v10-playoff-paths.json' and record['bytes'] == len((site / 'v10-playoff-paths.json').read_bytes())
+    ranks = {t['team']: t['committee_rank'] for t in doc['teams']}
+    assert all(ranks.get(r['team'], r['rank']) == r['rank'] for r in top)            # the published ranking, not the old one
+    assert doc['sources']['committee_rankings']['cfp_published_at'] == POLLS.get('cfp_published_at')
+    assert not contracts.validate(doc, contracts.for_site('v10-playoff-paths.json'))
+
+
+def test_fast_lane_leaves_the_paths_alone_without_a_ranking_change(tmp_path, report):
+    from cfb_analytics import fast_publish
+    site = _fast_site(tmp_path, report, {})
+    before = (site / 'v10-playoff-paths.json').read_bytes()
+    assert fast_publish.refresh_paths(site, ROOT, ['web/public/fast-results.json']) is None
+    assert (site / 'v10-playoff-paths.json').read_bytes() == before
+    (site / 'v10-playoff-paths.json').unlink()                                       # an artifact without paths
+    assert fast_publish.refresh_paths(site, ROOT, ['data/poll-2026-snapshot.json']) is None
+
+
+def test_fast_lane_paths_rebuild_failure_raises_so_the_full_build_runs(tmp_path, report):
+    from cfb_analytics import fast_publish
+    site = _fast_site(tmp_path, report, {})
+    (site / 'season-report.json').write_text('{"truncated": ')
+    with pytest.raises(ValueError):
+        fast_publish.refresh_paths(site, ROOT, ['data/poll-2026-snapshot.json'])

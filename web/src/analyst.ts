@@ -39,10 +39,13 @@ export function findSchools(text: string, schools: string[]): string[] {
   const q = ` ${normalize(text)} `
   const hits: { school: string; at: number; len: number }[] = []
   const taken: [number, number][] = []
+  // The first occurrence that no longer name has claimed: in "Texas Tech ... Texas", "Texas" is the second mention.
   const claim = (school: string, phrase: string) => {
-    const at = q.indexOf(` ${phrase} `)
-    if (at < 0 || taken.some(([s, e]) => at < e && at + phrase.length + 1 > s)) return
-    taken.push([at, at + phrase.length + 1]); hits.push({ school, at, len: phrase.length })
+    for (let at = q.indexOf(` ${phrase} `); at >= 0; at = q.indexOf(` ${phrase} `, at + 1)) {
+      if (taken.some(([s, e]) => at < e && at + phrase.length + 1 > s)) continue
+      taken.push([at, at + phrase.length + 1]); hits.push({ school, at, len: phrase.length })
+      return
+    }
   }
   for (const school of [...schools].sort((a, b) => normalize(b).length - normalize(a).length)) claim(school, normalize(school))
   for (const [alias, names] of Object.entries(SCHOOL_ALIASES)) {

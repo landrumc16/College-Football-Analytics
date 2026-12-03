@@ -37,6 +37,10 @@
     "src/cfb_analytics/integrity_audit.py": {
       "sha256": "eb55347cf18fc31c394d6ee432e8437f8771f0bf239dbb2c2b942e9ce2860e3f",
       "reason": "Integrity audit root-cause fix: the live season report is accepted only when it equals, apart from generated_at, an exact reproduction of the deployment rebuild from the committed snapshot at the head commit; any other difference still alerts"
+    },
+    "src/cfb_analytics/fast_publish.py": {
+      "sha256": "1cc8130dce07a59800900beb0e6358f870dcd62067b5ae0af2b93bdaf9cc173b",
+      "reason": "A fast-lane or rollback publication that changes the committee ranking also rebuilds v10-playoff-paths.json from the deployed report and the new snapshot (contract-validated, confirmed live); any failure falls back to the full build"
     }
   }
 }
