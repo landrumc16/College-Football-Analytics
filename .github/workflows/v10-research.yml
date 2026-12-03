@@ -29,13 +29,37 @@ jobs:
         run: python -m cfb_analytics.lab.runner check
       - name: Refresh the agenda and run exploratory items within budget
         run: python -m cfb_analytics.lab.runner agenda --execute
+      - name: Restore private snapshot store for raw personnel responses (must be private)
+        id: store
+        continue-on-error: true
+        env:
+          TOKEN: ${{ secrets.CFBD_SNAPSHOT_TOKEN }}
+          SNAPSHOT_REPO: ${{ vars.CFBD_SNAPSHOT_REPO || 'landrumc16/cfb-analytics-private-data' }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo 'No private store configured: personnel acquisition skipped'; exit 0; fi
+          visibility=$(curl -sS -H "Authorization: Bearer $TOKEN" -H 'Accept: application/vnd.github+json' \
+            "https://api.github.com/repos/$SNAPSHOT_REPO" | python -c "import json,sys; print(json.load(sys.stdin).get('visibility'))")
+          if [ "$visibility" != "private" ] && [ "$visibility" != "internal" ]; then echo "snapshot store not private ($visibility)"; exit 1; fi
+          git clone -q "https://x-access-token:${TOKEN}@github.com/${SNAPSHOT_REPO}.git" "$RUNNER_TEMP/private-store" 2>&1 | sed "s/${TOKEN}/***/g"
+          echo "PERSONNEL_STORE=$RUNNER_TEMP/private-store/v10-personnel" >> "$GITHUB_ENV"
       - name: Acquire historical personnel data (after Selection Sunday, background budget only)
         continue-on-error: true
         env:
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+          TOKEN: ${{ secrets.CFBD_SNAPSHOT_TOKEN }}
         run: |
           python -m cfb_analytics.personnel acquire
           python -m cfb_analytics.personnel publish
+          if [ -n "$PERSONNEL_STORE" ] && [ -d "$PERSONNEL_STORE" ]; then
+            cd "$RUNNER_TEMP/private-store"
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add v10-personnel
+            if ! git diff --cached --quiet; then
+              git commit -q -m "V10 personnel raw responses (run ${GITHUB_RUN_ID})"
+              git push -q origin HEAD:main 2>&1 | sed "s/${TOKEN}/***/g"
+            fi
+          fi
       - name: Commit research outputs only
         run: |
           git config user.name 'github-actions[bot]'

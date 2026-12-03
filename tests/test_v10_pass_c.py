@@ -124,6 +124,30 @@ def test_personnel_acquisition_waits_for_selection_sunday_and_budget():
     assert 0 < len(granted) <= 40                    # background monthly ceiling
     granted, reason = personnel.acquisition_plan(after, remaining=130, days_to_reset=20)
     assert granted == [] or len(granted) < 5         # protected capacity comes first
+    # Remaining game and ranking-release days are protected too (25 calls each): 200 left, 20 days, 3 event days.
+    granted, reason = personnel.acquisition_plan(after, remaining=200, days_to_reset=20, event_days=3)
+    assert granted == [] and 'protected' in reason
+
+
+def test_raw_personnel_responses_never_enter_the_repository(tmp_path, monkeypatch):
+    monkeypatch.setattr(personnel, 'DERIVED', tmp_path / 'derived')
+    rows = [{'season': 2025, 'firstName': 'A', 'lastName': 'B', 'origin': 'X', 'destination': 'Y'}]
+    with pytest.raises(ValueError):
+        personnel.acquire([('portal', 2025)], lambda path: rows, ROOT / 'research' / 'tmp-store')
+    assert personnel.acquire([('portal', 2025)], lambda path: rows, tmp_path / 'store') == ['portal-2025']
+    derived = json.loads((tmp_path / 'derived' / 'derived-portal-2025.json').read_text())
+    assert derived['teams'] == {'X': {'transfers_in': 0, 'transfers_out': 1}, 'Y': {'transfers_in': 1, 'transfers_out': 0}}
+    assert 'firstName' not in json.dumps(derived) and (tmp_path / 'store' / 'portal-2025.json.gz').exists()
+
+
+def test_event_days_come_from_the_production_calendar(tmp_path):
+    games = {'games': [{'start_date': '2026-12-12T20:00:00Z', 'completed': False},
+                       {'start_date': '2026-12-19T20:00:00Z', 'completed': False}]}
+    path = tmp_path / 'games.json'
+    path.write_text(json.dumps(games))
+    now = datetime(2026, 12, 8, 12, tzinfo=timezone.utc)
+    assert personnel.remaining_event_days(now, datetime(2026, 12, 31, tzinfo=timezone.utc), path) >= 2
+    assert personnel.remaining_event_days(now, now, tmp_path / 'missing.json') is None
 
 
 def test_personnel_unknown_stays_unknown_and_no_quarterback_inference():
@@ -175,3 +199,19 @@ def test_ranking_movement_counts_weeks_and_net_change():
     rows = {r['team']: r for r in ni.ranking_movement(history, {'X': 4})['teams']}
     assert rows['X']['net_change'] == 6 and rows['X']['weeks_ranked'] == 3
     assert rows['Y']['current'] is None and rows['Y']['weeks_ranked'] == 2
+    same = {r['team']: r for r in ni.ranking_movement(history, {'X': 7, 'Y': 3})['teams']}
+    assert same['X']['releases'] == 2                # the current poll equal to the last release is not counted twice
+
+
+def test_r3_confirmatory_verdict_uses_the_holdout_only():
+    r = runner.load_results()['R3']
+    assert all(t['seasons'] == D.HOLDOUT_SEASONS for t in r['traits'])
+    assert r['traits_pooled_2016_2025_descriptive'][0]['seasons'] == sorted(D.TRAIN_SEASONS + D.HOLDOUT_SEASONS)
+
+
+def test_r9_reads_a_frozen_authentic_summary_not_live_data():
+    frozen = json.loads((ROOT / 'research' / 'v10' / 'frozen' / 'r9-authentic.json').read_text())
+    r = runner.load_results()['R9']
+    assert r['authentic_2026']['games'] == frozen['games'] and set(frozen['input_sha256']) >= {'data/cfbd-2026-games.json'}
+    assert 'research/v10/frozen/r9-authentic.json' in r['data_receipts']
+    assert not any(k.startswith('data/') for k in r['data_receipts'])

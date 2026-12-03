@@ -2,8 +2,9 @@
  "id": "R9",
  "title": "Calibration",
  "kind": "confirmatory",
- "registration_sha256": "0637c03e4a7be9e74818788d588f91e413869f49bd3017a105a667667639e2fd",
+ "registration_sha256": "327f07e698608f4d41cdbb40ba1b1d893792b4681ed3c38e22dafb4da8ba481d",
  "data_receipts": {
+  "research/v10/frozen/r9-authentic.json": "1b05e3bd3db255c816b1088ff4118a48203cb0737554725d0616e7c8cace798e",
   "research/v8/challenger-features.json.gz": "58ec8344e3ab499df1f30b503122cb0272bd9d4ce93dca6dcb36a4ab25ca5d94"
  },
  "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",

@@ -126,6 +126,40 @@ def r2_adjusted_measures(reg):
 TIERS = [(0.5, 0.6), (0.6, 0.7), (0.7, 0.8), (0.8, 0.9), (0.9, 1.01)]
 
 
+def _trait_test(group, feat):
+    """Difference in observed-minus-stated upset rate between games where the underdog has the trait and the rest, with
+    a season-clustered interval."""
+    import random
+    by_season = defaultdict(lambda: ([], []))
+    for r in group:
+        if r['x'][feat] == 0:
+            continue
+        p_home = _fav_probability(r)
+        home_dog = p_home < 0.5
+        dog_edge = r['x'][feat] if home_dog else -r['x'][feat]       # feature is home-minus-away
+        if feat == 'situational:to':
+            dog_edge = -dog_edge                                       # lower turnover differential is better
+        upset = 1.0 if (r['margin'] > 0) == home_dog else 0.0
+        by_season[r['season']][0 if dog_edge > 0 else 1].append(upset - min(p_home, 1 - p_home))
+    a = [d for s in by_season.values() for d in s[0]]
+    b = [d for s in by_season.values() for d in s[1]]
+    seasons = sorted(by_season)
+    rng = random.Random(S.SEED)
+    draws = []
+    for _ in range(S.RESAMPLES):
+        xa, xb = [], []
+        for _ in seasons:
+            pa, pb = by_season[seasons[rng.randrange(len(seasons))]]
+            xa += pa
+            xb += pb
+        if xa and xb:
+            draws.append(S.mean(xa) - S.mean(xb))
+    draws.sort()
+    return {'seasons': seasons, 'games_with_trait': len(a), 'games_without': len(b),
+            'difference_in_excess_upset_rate': S.mean(a) - S.mean(b) if a and b else None,
+            'ci95': [draws[int(.025 * len(draws))], draws[int(.975 * len(draws)) - 1]]}
+
+
 def r3_upsets(reg):
     """Are upsets as frequent as the probabilities imply, and do underdog volatility, explosiveness or turnover
     creation mark more likely upsets within a tier?"""
@@ -141,57 +175,28 @@ def r3_upsets(reg):
                       'observed_minus_expected': S.mean(gap), 'ci95': S.bootstrap(gap, clusters=[r['season'] for r in group])})
     traits = {'volatility:epa_sd': 'underdog more volatile', 'explosive:expl': 'underdog more explosive',
               'situational:to': 'underdog forces more turnovers'}
-    tests, pvals = [], []
-    for feat, label in traits.items():
-        group = [r for r in _rows(D.HOLDOUT_SEASONS + D.TRAIN_SEASONS, ['gap', feat]) if r['x'][feat] != 0]
-        diffs, clusters = [], []
-        for r in group:
-            p_home = _fav_probability(r)
-            home_dog = p_home < 0.5
-            dog_edge = r['x'][feat] if home_dog else -r['x'][feat]       # feature is home-minus-away
-            if feat == 'situational:to':
-                dog_edge = -dog_edge                                       # lower turnover differential is better
-            upset = 1.0 if (r['margin'] > 0) == home_dog else 0.0
-            expected = min(p_home, 1 - p_home)
-            diffs.append((dog_edge > 0, upset - expected))
-            clusters.append(r['season'])
-        a = [d for flag, d in diffs if flag]
-        b = [d for flag, d in diffs if not flag]
-        delta = S.mean(a) - S.mean(b) if a and b else None
-        # Season-clustered interval for the difference in observed-minus-expected upset rates.
-        by_season = defaultdict(lambda: ([], []))
-        for (flag, d), s in zip(diffs, clusters):
-            by_season[s][0 if flag else 1].append(d)
-        seasons = sorted(by_season)
-        import random
-        rng = random.Random(S.SEED)
-        draws = []
-        for _ in range(S.RESAMPLES):
-            xa, xb = [], []
-            for _ in seasons:
-                pa, pb = by_season[seasons[rng.randrange(len(seasons))]]
-                xa += pa
-                xb += pb
-            if xa and xb:
-                draws.append(S.mean(xa) - S.mean(xb))
-        draws.sort()
-        ci = [draws[int(.025 * len(draws))], draws[int(.975 * len(draws)) - 1]]
-        p = S.p_from_ci(delta, ci)
-        pvals.append(p)
-        tests.append({'trait': label, 'games_with_trait': len(a), 'games_without': len(b),
-                      'difference_in_excess_upset_rate': delta, 'ci95': ci})
-    rejected, adjusted = S.benjamini_hochberg(pvals, reg['fdr_q'])
-    for i, t in enumerate(tests):
-        t['p_adjusted'] = adjusted[i]
-        t['marks_upsets'] = i in rejected and abs(t['difference_in_excess_upset_rate']) >= reg['practical']['rate']
+    def trait_tests(seasons):
+        tests, pvals = [], []
+        for feat, label in traits.items():
+            t = _trait_test(_rows(seasons, ['gap', feat]), feat)
+            pvals.append(S.p_from_ci(t['difference_in_excess_upset_rate'], t['ci95']))
+            tests.append({'trait': label, **t})
+        rejected, adjusted = S.benjamini_hochberg(pvals, reg['fdr_q'])
+        for i, t in enumerate(tests):
+            t['p_adjusted'] = adjusted[i]
+            t['marks_upsets'] = i in rejected and abs(t['difference_in_excess_upset_rate']) >= reg['practical']['rate']
+        return tests
+    # Confirmatory verdict: reused holdout only. Pooled 2016-2025 is reported separately as descriptive context.
+    tests = trait_tests(D.HOLDOUT_SEASONS)
+    pooled = trait_tests(D.TRAIN_SEASONS + D.HOLDOUT_SEASONS)
     calibrated = all(t['ci95'] and t['ci95'][0] <= 0 <= t['ci95'][1] for t in tiers if t['games'] >= 100)
     marked = [t['trait'] for t in tests if t['marks_upsets']]
-    return {'tiers': tiers, 'traits': tests,
+    return {'tiers': tiers, 'traits': tests, 'traits_pooled_2016_2025_descriptive': pooled,
             'conclusion': 'supported' if marked else 'not supported',
             'finding': (('Upset frequency matched the stated probabilities in every tier with 100+ games. ' if calibrated else
                          'Upsets were more or less frequent than stated in: ' + ', '.join(
                              f"{t['favorite_probability']} favorites ({t['upset_rate']:.1%} observed vs {t['expected_rate']:.1%} stated)"
-                             for t in tiers if t['games'] >= 100 and t['ci95'] and not t['ci95'][0] <= 0 <= t['ci95'][1]) + '. ') + (f"Traits marking excess upsets: {', '.join(marked)}." if marked else
+                             for t in tiers if t['games'] >= 100 and t['ci95'] and not t['ci95'][0] <= 0 <= t['ci95'][1]) + '. ') + (f"Traits marking excess upsets on the reused 2022-2025 holdout: {', '.join(marked)} (pooled 2016-2025 shown as descriptive)." if marked else
                         'No underdog trait tested marks practically more upsets after false-discovery control.')),
             'alternatives': ['Ratings already reflect much of a team’s volatility through its results.',
                              'Upsets are rare within high tiers, limiting power.'],
@@ -433,6 +438,23 @@ def r8_regression(reg):
             'next_research': ['Model the decline with returning production once acquired (M7).']}
 
 
+R9_FROZEN = D.ROOT / 'research' / 'v10' / 'frozen' / 'r9-authentic.json'
+
+
+def freeze_r9():
+    """Write the authentic-forecast summary R9 uses, with the hashes of the inputs it was computed from."""
+    import hashlib
+    import json
+    from .. import model_accountability as ma
+    b = ma.build(D.ROOT)['incumbent_baseline']
+    inputs = ['data/season-2026-report.json', 'data/cfbd-2026-games.json', 'data/pregame-2026-history.json']
+    doc = {'frozen_for': 'R9', 'games': b['games'], 'calibration_slope': b['calibration_slope'], 'brier': b['brier'],
+           'input_sha256': {p: hashlib.sha256((D.ROOT / p).read_bytes()).hexdigest() for p in inputs}}
+    R9_FROZEN.parent.mkdir(parents=True, exist_ok=True)
+    R9_FROZEN.write_text(json.dumps(doc, indent=1) + '\n')
+    return doc
+
+
 # ---- R9 calibration ------------------------------------------------------------------------------------------------
 def r9_calibration(reg):
     """Is the incumbent method over- or under-confident? Authentic 2026 forecasts plus the labelled retrospective
@@ -457,7 +479,10 @@ def r9_calibration(reg):
             draws.append(slope)
     draws.sort()
     ci = [draws[int(.025 * len(draws))], draws[int(.975 * len(draws)) - 1]]
-    authentic = ma.build(D.ROOT)['incumbent_baseline']
+    import json
+    # Frozen at registration (freeze_r9): live monitoring of new forecasts stays in v10-model-accountability.json, so
+    # ordinary results never change this registered result. Re-freezing is an explicit re-registration.
+    authentic = json.loads(D._read(R9_FROZEN))
     lo, hi = reg['practical']['band']
     supported = not (lo <= b <= hi) and not (ci[0] <= 1 <= ci[1])
     return {'retrospective_replay': {'label': 'retrospective replay, not archived forecasts', 'games': len(replay),

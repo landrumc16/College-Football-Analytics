@@ -1,7 +1,9 @@
 """Personnel and coaching intelligence (Version 10, M7). Descriptive context only; nothing here enters predictions.
 
   python -m cfb_analytics.personnel publish          # web/public/v10-personnel.json (coverage + 2026 team context)
-  python -m cfb_analytics.personnel acquire --remaining R --days-to-reset D   # after Selection Sunday, within budget
+  PERSONNEL_STORE=<private store> python -m cfb_analytics.personnel acquire   # after Selection Sunday, within budget
+
+Raw responses go only to the private snapshot store; the repository receives derived aggregates.
 
 Retained now (V6 foundation, CollegeFootballData coach-seasons and SportsDataverse rosters): head-coach continuity by
 season (dominant season attribution, not hire dates) and observed roster retention (membership, not playing production).
@@ -25,7 +27,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 FOUNDATION = ROOT / 'research' / 'v6' / 'foundation.json.gz'
-ACQUIRED = ROOT / 'research' / 'v10' / 'personnel'
+DERIVED = ROOT / 'research' / 'v10' / 'personnel'       # derived aggregates only (committed)
+STORE_ENV = 'PERSONNEL_STORE'                          # raw responses: private snapshot store, never this repository
 PUBLIC = ROOT / 'web' / 'public' / 'v10-personnel.json'
 ACQUISITION_OPENS = date(2026, 12, 7)              # the day after Selection Sunday (2026-12-06)
 SPECIALIST_ID = 'research.personnel_acquisition'                # operations/specialists.json (priority, budget)
@@ -45,7 +48,7 @@ def _foundation():
 
 
 def _acquired(kind):
-    return sorted(ACQUIRED.glob(f'{kind}-*.json.gz'))
+    return sorted(DERIVED.glob(f'derived-{kind}-*.json'))
 
 
 def coach_status(row):
@@ -197,35 +200,71 @@ def publish():
     return payload
 
 
-def acquisition_plan(now, *, remaining, days_to_reset, event_window=False, spent_this_month=0):
+def acquisition_plan(now, *, remaining, days_to_reset, event_window=False, spent_this_month=0, event_days=0):
     """Which calls may run now: none before ACQUISITION_OPENS, none in an event window, and only within the background
-    share of the unprotected CFBD headroom (intelligence.allow)."""
+    share of the headroom left after protected capacity, which includes every remaining game and ranking-release day
+    before the reset (`event_days`, intelligence.allow)."""
     from . import intelligence
     if now.date() < ACQUISITION_OPENS:
         return [], f'historical acquisition opens {ACQUISITION_OPENS.isoformat()} (after Selection Sunday)'
     todo = [(k, s) for k, seasons in ACQUISITION_SEASONS.items() for s in seasons
-            if not (ACQUIRED / f'{k}-{s}.json.gz').exists()]
+            if not (DERIVED / f'derived-{k}-{s}.json').exists()]
     granted = []
     for item in todo:
         ok, reason = intelligence.allow(intelligence.specialists()[SPECIALIST_ID], cfbd_calls=len(granted) + 1, remaining=remaining,
                                         days_to_reset=days_to_reset, event_window=event_window,
-                                        spent_this_month=spent_this_month)
+                                        spent_this_month=spent_this_month, event_days=event_days)
         if not ok:
             return granted, reason
         granted.append(item)
     return granted, 'within budget'
 
 
-def acquire(items, fetch):
-    """Fetch and store each granted (kind, season). `fetch(path)` returns parsed JSON (the caller supplies the
-    authenticated CFBD client); identities are kept as published by the source."""
-    ACQUIRED.mkdir(parents=True, exist_ok=True)
+def remaining_event_days(now, reset, games_path=ROOT / 'data' / 'cfbd-2026-games.json'):
+    """Game and ranking-release days between now and the quota reset (their production capacity is protected)."""
+    from . import event_calendar as cal, intelligence
+    try:
+        games = json.loads(Path(games_path).read_text())['games']
+    except (OSError, ValueError, KeyError):
+        return None
+    return intelligence.upcoming_event_days(games, now, reset, cal.cfp_release_days(now.year))
+
+
+def derive(kind, season, rows):
+    """Aggregates published in the repository; no personal records."""
+    out = {}
+    if kind == 'coaches':
+        for coach in rows or []:
+            for s in coach.get('seasons') or []:
+                if s.get('year') == season and s.get('school'):
+                    out.setdefault(s['school'], {'head_coaches': 0})['head_coaches'] += 1
+    elif kind == 'returning':
+        for r in rows or []:
+            if r.get('team'):
+                out[r['team']] = {k: r.get(k) for k in ('percentPPA', 'percentPassingPPA', 'percentRushingPPA', 'usage')}
+    elif kind == 'portal':
+        for r in rows or []:
+            for side, key in (('origin', 'transfers_out'), ('destination', 'transfers_in')):
+                if r.get(side):
+                    out.setdefault(r[side], {'transfers_in': 0, 'transfers_out': 0})[key] += 1
+    return {'kind': kind, 'season': season, 'source': 'CollegeFootballData ' + ENDPOINTS[kind].split('?')[0],
+            'scope': 'derived aggregates; raw responses kept in the private snapshot store', 'teams': out}
+
+
+def acquire(items, fetch, store):
+    """Fetch each granted (kind, season): the raw response goes to the private store, the derived aggregate to the
+    repository. Refuses a store inside this repository so raw records cannot be committed."""
+    store = Path(store).resolve()
+    if store == ROOT or ROOT in store.parents:
+        raise ValueError('raw personnel responses must be stored outside the repository (private snapshot store)')
+    store.mkdir(parents=True, exist_ok=True)
+    DERIVED.mkdir(parents=True, exist_ok=True)
     stored = []
     for kind, season in items:
         rows = fetch(ENDPOINTS[kind].format(season=season))
-        payload = {'kind': kind, 'season': season, 'source': 'CollegeFootballData ' + ENDPOINTS[kind].split('?')[0],
-                   'retrieved_at': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'rows': rows}
-        (ACQUIRED / f'{kind}-{season}.json.gz').write_bytes(gzip.compress(json.dumps(payload).encode(), mtime=0))
+        raw = {'kind': kind, 'season': season, 'retrieved_at': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'rows': rows}
+        (store / f'{kind}-{season}.json.gz').write_bytes(gzip.compress(json.dumps(raw).encode(), mtime=0))
+        (DERIVED / f'derived-{kind}-{season}.json').write_text(json.dumps(derive(kind, season, rows), indent=1, sort_keys=True) + '\n')
         stored.append(f'{kind}-{season}')
     return stored
 
@@ -251,10 +290,12 @@ def main(argv=None):
         print(json.dumps({'granted': [], 'reason': f'historical acquisition opens {ACQUISITION_OPENS.isoformat()}'}))
         return 0
     key = os.environ.get('CFBD_API_KEY')
-    if not key:
-        print('CFBD_API_KEY not set; nothing acquired')
+    store = os.environ.get(STORE_ENV)
+    if not key or not store:
+        print('CFBD_API_KEY or PERSONNEL_STORE not set; nothing acquired')
         return 0
     remaining, days = args.remaining, args.days_to_reset
+    reset = None
     if remaining is None:                            # /info reports the shared monthly quota
         try:
             req = urllib.request.Request('https://api.collegefootballdata.com/info', headers={'Authorization': f'Bearer {key}'})
@@ -266,7 +307,13 @@ def main(argv=None):
         except Exception as error:
             print(f'quota unknown ({str(error)[:80]}); nothing acquired')
             return 0
-    granted, reason = acquisition_plan(now, remaining=remaining, days_to_reset=days, event_window=args.window)
+    from datetime import timedelta
+    event_days = remaining_event_days(now, reset or now + timedelta(days=max(1, days)))
+    if event_days is None:
+        print('production calendar unavailable; nothing acquired')
+        return 0
+    granted, reason = acquisition_plan(now, remaining=remaining, days_to_reset=days, event_window=args.window,
+                                       event_days=event_days)
     print(json.dumps({'granted': granted, 'reason': reason}))
     if not granted:
         return 0
@@ -275,7 +322,7 @@ def main(argv=None):
         req = urllib.request.Request('https://api.collegefootballdata.com' + path, headers={'Authorization': f'Bearer {key}'})
         with urllib.request.urlopen(req, timeout=60) as resp:
             return json.loads(resp.read())
-    print(json.dumps({'stored': acquire(granted, fetch)}))
+    print(json.dumps({'stored': acquire(granted, fetch, store)}))
     return 0
 
 

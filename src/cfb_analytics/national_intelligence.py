@@ -169,7 +169,9 @@ def historical_comparisons(teams, top=25, k=3):
 def ranking_movement(poll_history, poll_now):
     """AP movement this season: weeks ranked, best and worst rank, net change since the preseason poll, volatility."""
     from .lab import stats as S
-    releases = [ranks for _, ranks in poll_history] + ([poll_now] if poll_now else [])
+    releases = [ranks for _, ranks in poll_history]
+    if poll_now and (not releases or releases[-1] != poll_now):     # never count the same release twice
+        releases.append(poll_now)
     if not releases:
         return {'teams': []}
     teams = sorted({t for r in releases for t in r})
@@ -241,13 +243,13 @@ def main(argv=None):
     ap.add_argument('--outlook', type=Path, required=True)
     ap.add_argument('--report', type=Path, default=ROOT / 'data' / 'season-2026-report.json')
     ap.add_argument('--stats', type=Path, default=ROOT / 'web' / 'public' / 'v8-team-stats.json')
-    ap.add_argument('--polls', type=Path, default=ROOT / 'web' / 'public' / 'poll-snapshot.json')
+    ap.add_argument('--polls', type=Path, default=ROOT / 'data' / 'poll-2026-snapshot.json')
     ap.add_argument('--output', type=Path, required=True)
     args = ap.parse_args(argv)
     from .lab import data as D
     report = json.loads(args.report.read_text())
     doc = build(json.loads(args.outlook.read_text()), report, json.loads(args.stats.read_text()),
-                json.loads(args.polls.read_text()) if args.polls.exists() else {}, D.weekly_ap(report.get('season', 2026)))
+                json.loads(args.polls.read_text()), D.weekly_ap(report.get('season', 2026)))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(doc, separators=(',', ':'), allow_nan=False) + '\n')
     c = doc['classifications']
