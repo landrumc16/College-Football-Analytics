@@ -58,7 +58,9 @@ try {
     // The official Current Strength tile is unchanged and equals Season Strength.
     const official = await page.locator('#profile-panel > .team-profile-grid .team-profile-tile').filter({ hasText: 'Current Strength' }).locator('strong').textContent();
     assert.equal(official, report.rankings.find(t => t.team === TEAM).rating.toFixed(1));
-    assert.equal(await page.locator('#profile-panel > .team-profile-grid .team-profile-tile').count(), 6, 'released overview grid unchanged');
+    const overviewLabels = await page.locator('#profile-panel > .team-profile-grid .team-profile-tile small').allTextContents();
+    assert.deepEqual(overviewLabels, ['Record','Current Model Rank','CFP Committee Rank','Model CFP Chance',
+      'Current Strength','Projected Wins','AP Poll','Coaches Poll'], 'all existing overview metrics and the two new CFP fields remain visible');
     // Recent form consolidated: no separate card in the default flow; everything reachable inside the collapsed details.
     assert.equal(await page.locator('#profile-panel .recent-form').count(), 0, 'no separate Recent form card');
     const more = page.locator('#profile-panel details.profile-more', { has: page.locator(':scope > summary', { hasText: 'Form, Conference and Postseason Details' }) });
