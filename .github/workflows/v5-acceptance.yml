@@ -51,6 +51,20 @@ jobs:
           cp data/poll-2026-snapshot.json web/public/poll-snapshot.json
           # Explanations must describe the staged report, as in production (dashboard.yml regenerates them at deploy).
           python -m cfb_analytics.explain_publish
+          # Production-generated V10 evidence, built exactly as dashboard.yml publishes it, so browser journeys see the
+          # same panels and layout as the deployed site (a PR once passed here while production mobile smoke failed).
+          mkdir -p /tmp/v10-evidence
+          python -m cfb_analytics.model_accountability --output /tmp/v10-evidence/v10-model-accountability.json
+          python -m cfb_analytics.team_outlook --output /tmp/v10-evidence/v10-team-outlook.json
+          python -m cfb_analytics.national_intelligence --outlook /tmp/v10-evidence/v10-team-outlook.json --output /tmp/v10-evidence/v10-national.json
+          python - <<'PY_CHECK'
+          import json
+          from cfb_analytics import contracts
+          for name in ('v10-model-accountability.json', 'v10-team-outlook.json', 'v10-national.json'):
+              errors = contracts.validate(json.load(open(f'/tmp/v10-evidence/{name}')), contracts.for_site(name))
+              assert not errors, (name, errors)
+          PY_CHECK
+          cp /tmp/v10-evidence/v10-model-accountability.json /tmp/v10-evidence/v10-team-outlook.json /tmp/v10-evidence/v10-national.json web/public/
       - name: Record exact candidate revision
         run: |
           mkdir -p web/mobile-evidence web/editorial-evidence
