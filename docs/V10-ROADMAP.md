@@ -422,18 +422,19 @@ evidence.
 | V10-4.2 | Matchup intelligence | M4 | B | Partial | `explain_publish` | Every scheduled FBS game |
 | V10-4.3 | Form and trend detection | M4 | B | Partial | V8 trend/volatility | Threshold tests (R1) |
 | V10-4.4 | Team Profile panels | M4 | B | Planned | `TeamProfile.tsx` | Browser + usability |
-| V10-4.5 | Emerging contenders | M4/M6 | C | Implemented (Pass C) | Stock Watch, `cfp` | `national_intelligence.emerging_programs`; R7 supported (holdout interval excludes zero) |
-| V10-4.6 | Vulnerable contenders | M4/M6 | C | Implemented (Pass C) | Contenders & Pretenders | `vulnerable_contenders`; R5 and R8 supported |
+| V10-4.5 | Emerging contenders | M4/M6 | C | Implemented (Pass C) | Stock Watch, `cfp` | `national_intelligence.emerging_programs`; R7 supported historical finding (reused holdout); cutoff is an untested threshold |
+| V10-4.6 | Vulnerable contenders | M4/M6 | C | Implemented (Pass C) | Contenders & Pretenders | `vulnerable_contenders`; R5 and R8 supported historical findings (reused holdout); cutoffs untested |
 | V10-4.7 | Misleading records | M4/M6 | C | Implemented (Pass C) | ratings, close-game data | Team outlook verdict surfaced nationally; R5/R7 evidence |
-| V10-4.8 | Upset watch | M4/M6 | C | Implemented (Pass C) | incumbent probabilities | `upset_watch`; R3 explosive-underdog trait supported (FDR-controlled); probabilities unchanged |
+| V10-4.8 | Upset watch | M4/M6 | C | Implemented (Pass C) | incumbent probabilities | `upset_watch`; R3 explosive-underdog trait a supported historical finding (reused holdout, FDR-controlled); 75% cutoff untested; probabilities unchanged |
 | V10-4.9 | Championship-caliber profiles | M4/M6 | C | Implemented, descriptive (Pass C) | V8 adjusted stats | `championship_profile`; R4 not supported (45% share, 95% 27–64%), so labelled descriptive |
 | V10-4.10 | Improvement and decline | M4/M6 | C | Partial | trajectory, Stock Watch | Pass B direction + R7/R8 regression evidence; multi-season decline view not extended |
 | V10-5.1 | Study registry and pre-registration | M5 | C | Implemented (Pass C) | V8 protocol pattern | `operations/research-registry.json`; `test_registry_preregisters_every_study_and_records_holdout_reuse` |
-| V10-5.2 | Reproducibility runner | M5 | C | Implemented (Pass C) | research scripts | `lab.runner check` (pytest + weekly workflow) reproduces all 14 results byte-identically |
+| V10-5.2 | Reproducibility runner | M5 | C | Implemented (Pass C) | research scripts | `lab.runner check` (pytest + weekly workflow) reproduces all 15 results byte-identically |
 | V10-5.3 | Statistical safeguards | M5 | C | Implemented (Pass C) | as-of contracts | Season-clustered bootstrap, BH families, reused-holdout ledger, agenda train-only CV test |
-| V10-5.4 | ≥12 foundational studies (R1–R14) | M5 | C | Implemented (Pass C) | `backtest`, `v4_*`, `v34_*`, `v7_validation` | 14 studies run (6 supported, 6 null, 2 descriptive) in `research/v10/studies` |
+| V10-5.4 | ≥12 foundational studies (R1–R14) | M5 | C | Implemented (Pass C) | `backtest`, `v4_*`, `v34_*`, `v7_validation` | 14 studies run (6 supported on the reused holdout, 6 null, 2 descriptive) in `research/v10/studies`; none independently confirmed |
 | V10-5.5 | Continuing research agenda | M5 | C | Implemented (Pass C) | coordinator scheduler | `lab.agenda` generates/executes within budget; `v10-research.yml` weekly; retry + ledger tests |
 | V10-5.6 | Findings publication (nulls included) | M5 | C | Implemented (Pass C) | `HistoricalResults.tsx` | Research → Historical Research → Research Laboratory; Playwright phone/desktop check, no console errors |
+| V10-5.7 | Prospective confirmation: combined adjusted measures (R15) | M5 | C | Registered and frozen (Pass C) | agenda A-4de1746e70 | Design, ridge (800, chosen by leave-one-season-out from a fixed grid), coefficients and gap-only baseline frozen before 2027 data; one evaluation on 2027 games after 2028-01-25; ≥300 games, interval below 0 and ≥0.10-point RMSE gain; no promotion without owner approval |
 | V10-6.1 | Verified poll history | M6 | DP | Partial | accepted history, CPA archive | Integrity + provenance per season |
 | V10-6.2 | CFP ranking archive | M6 | DP | Partial | `cfp_publish` evidence | Coverage report with limits |
 | V10-6.3 | Ranking intelligence | M6 | C | Implemented (Pass C) | `ranking_depth`, Stock Watch | R12 poll movement + 2026 ranking movement view |

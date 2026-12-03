@@ -71,6 +71,7 @@
     "research/v8/challenger-features.json.gz"
    ],
    "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",
+   "evidence_level": "null result",
    "table": null
   },
   {
@@ -98,6 +99,7 @@
     "research/v8/challenger-features.json.gz"
    ],
    "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",
+   "evidence_level": "supported historical finding (reused 2022-2025 holdout; not independently confirmed)",
    "table": {
     "columns": [
      "Measure",
@@ -194,6 +196,7 @@
     "research/v8/challenger-features.json.gz"
    ],
    "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",
+   "evidence_level": "supported historical finding (reused 2022-2025 holdout; not independently confirmed)",
    "table": {
     "columns": [
      "Favorite Probability",
@@ -261,6 +264,7 @@
     "research/archive/polls/cpa-weekly-ap.json"
    ],
    "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",
+   "evidence_level": "null result",
    "table": null
   },
   {
@@ -288,6 +292,7 @@
     "research/v8/team-games"
    ],
    "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",
+   "evidence_level": "supported historical finding (reused 2022-2025 holdout; not independently confirmed)",
    "table": {
     "columns": [
      "Measure",
@@ -341,6 +346,7 @@
     "research/v8/challenger-features.json.gz"
    ],
    "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",
+   "evidence_level": "null result",
    "table": {
     "columns": [
      "Mismatch",
@@ -394,6 +400,7 @@
     "research/archive/results/team-season-records-2016-2025.json"
    ],
    "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",
+   "evidence_level": "supported historical finding (reused 2022-2025 holdout; not independently confirmed)",
    "table": null
   },
   {
@@ -419,6 +426,7 @@
     "research/archive/results/team-season-records-2016-2025.json"
    ],
    "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",
+   "evidence_level": "supported historical finding (reused 2022-2025 holdout; not independently confirmed)",
    "table": null
   },
   {
@@ -446,6 +454,7 @@
     "research/v10/frozen/r9-authentic.json (authentic 2026 summary frozen at registration)"
    ],
    "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",
+   "evidence_level": "null result",
    "table": null
   },
   {
@@ -472,6 +481,7 @@
     "research/v8/team-games"
    ],
    "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",
+   "evidence_level": "null result",
    "table": {
     "columns": [
      "Season",
@@ -558,6 +568,7 @@
     "research/archive/results/team-season-records-2016-2025.json"
    ],
    "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",
+   "evidence_level": "null result",
    "table": null
   },
   {
@@ -585,6 +596,7 @@
     "research/v8/team-games"
    ],
    "holdout_status": null,
+   "evidence_level": "descriptive observation",
    "table": {
     "columns": [
      "Rank Tier",
@@ -704,6 +716,7 @@
     "research/v7/historical-validation.json"
    ],
    "holdout_status": null,
+   "evidence_level": "descriptive observation",
    "table": null
   },
   {
@@ -734,13 +747,40 @@
     "research/archive/results/team-season-records-2016-2025.json"
    ],
    "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",
+   "evidence_level": "supported historical finding (reused 2022-2025 holdout; not independently confirmed)",
+   "table": null
+  },
+  {
+   "id": "R15",
+   "title": "Combined Opponent-Adjusted Measures (Prospective)",
+   "question": "Does the frozen combined block of opponent-adjusted measures predict 2027 margins better than the rating gap alone?",
+   "hypothesis": "A ridge model on the rating gap plus the ten opponent-adjusted measures, frozen before 2027, has lower squared margin error on 2027 games than the frozen gap-only baseline, by a practically meaningful amount.",
+   "kind": "confirmatory",
+   "decision_rule": "One evaluation on all complete 2027 games, on or after 2028-01-25. Confirmed only if at least 300 games, the paired squared-error difference (frozen combined minus frozen baseline) has a 95% interval entirely below 0 (bootstrap clustered by week, seed 20261203, 2000 resamples) and the RMSE gain is at least 0.10 points. Otherwise not supported; fewer than 300 games is inconclusive. No interim tests; any design change needs a new registration.",
+   "baseline": "Gap-only least-squares fit on the same seasons, frozen.",
+   "conclusion": "awaiting data",
+   "finding": "Registered and frozen on 2026-12-03. Evaluated once on 2027 games after 2028-01-25; no interim results are computed.",
+   "alternatives": [],
+   "limitations": [
+    "2020 (atypical) and the partial, already-examined 2026 season are excluded from fitting.",
+    "2027 rows require the V8 as-of feature builder to run unchanged on 2027 games.",
+    "A confirmed result changes nothing by itself: promotion needs separate explicit owner approval."
+   ],
+   "next_research": [],
+   "data": [
+    "research/v8/challenger-features.json.gz (2027 rows from the same as-of V8 feature builder, cfb_analytics.v8_challenger)",
+    "research/v10/frozen/r15-combined-measures.json (design and coefficients frozen at registration)"
+   ],
+   "holdout_status": "prospective: 2027 games did not exist when the design and coefficients were frozen",
+   "evidence_level": "not yet tested",
    "table": null
   }
  ],
  "counts": {
   "not supported": 6,
   "supported": 6,
-  "descriptive": 2
+  "descriptive": 2,
+  "awaiting data": 1
  },
  "completed": 14,
  "agenda": {
@@ -821,7 +861,7 @@
     "id": "A-4de1746e70",
     "origin": "finding",
     "question": "Measure the combined block (all measures together) with a ridge penalty.",
-    "status": "explored",
+    "status": "registered as R15",
     "result": {
      "games": 2781,
      "paired_squared_error_difference": -6.45328,
@@ -955,8 +995,9 @@
    }
   ],
   "by_status": {
-   "explored": 5,
-   "needs design": 16
+   "explored": 4,
+   "needs design": 16,
+   "registered as R15": 1
   },
   "holdout_uses": 3,
   "policy": "Agenda items are exploratory (training-season cross-validation only). Registration and a fresh season are required before any finding is treated as validated."

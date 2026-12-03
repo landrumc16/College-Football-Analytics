@@ -19,7 +19,7 @@ function load() {
   return pending
 }
 const capital = (s: string) => s.replace(/\b\w/g, c => c.toUpperCase())
-const verdict: Record<string, string> = { supported: 'Supported', 'not supported': 'Not Supported (Null)', inconclusive: 'Inconclusive', descriptive: 'Descriptive', 'awaiting data': 'Awaiting Data', 'not run': 'Not Run' }
+const verdict: Record<string, string> = { supported: 'Supported (Reused Holdout)', confirmed: 'Independently Confirmed', 'not supported': 'Not Supported (Null)', inconclusive: 'Inconclusive', descriptive: 'Descriptive', 'awaiting data': 'Awaiting Data', 'not run': 'Not Run' }
 
 function StudyTable({ table, label }: { table: Table; label: string }) {
   if (!table) return null
@@ -35,7 +35,7 @@ export default function ResearchLab() {
   const [p, personnel] = data
   return <section className="notice research-lab" aria-label="Research Laboratory">
     <h2>Research Laboratory · {p.completed} Completed Studies</h2>
-    <Takeaway>Each study states its hypothesis and decision rule before it runs. Null results are kept. {Object.entries(p.counts).map(([k, v]) => `${v} ${verdict[k] ?? capital(k)}`).join(' · ')}.</Takeaway>
+    <Takeaway>Each study states its hypothesis and decision rule before it runs. Null results are kept. “Supported” means the study met its rule on 2022–2025 games that earlier versions had already examined (a reused holdout): a supported historical finding, not an independently confirmed predictive rule. None is independently confirmed yet; confirmation needs a frozen study and a fresh season. {Object.entries(p.counts).map(([k, v]) => `${v} ${verdict[k] ?? capital(k)}`).join(' · ')}.</Takeaway>
     <div className="table-wrap" tabIndex={0} role="region" aria-label="Registered studies"><table><thead><tr><th>Study</th><th>Title</th><th>Result</th><th>Type</th></tr></thead><tbody>{p.studies.map(s => <tr key={s.id}><th scope="row">{s.id}</th><td>{s.title}</td><td>{verdict[s.conclusion] ?? capital(s.conclusion)}</td><td>{capital(s.kind)}</td></tr>)}</tbody></table></div>
     {p.studies.map(s => <details className="profile-more" key={s.id}><summary>{s.id} · {s.title} · {verdict[s.conclusion] ?? capital(s.conclusion)}</summary>
       <p><strong>Finding:</strong> {s.finding || 'Not run yet.'}</p>

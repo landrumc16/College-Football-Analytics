@@ -5,7 +5,7 @@
   "src/cfb_analytics/lab/__init__.py": "Research laboratory package (V10 M5)",
   "src/cfb_analytics/lab/stats.py": "Plain-Python statistics: OLS, season-clustered bootstrap, paired differences, Benjamini-Hochberg (V10-5.3)",
   "src/cfb_analytics/lab/data.py": "Retained-data loaders with content-hash receipts; chronological split constants (V10-5.2)",
-  "src/cfb_analytics/lab/studies.py": "Registered foundational studies R1-R14 (V10-5.4)",
+  "src/cfb_analytics/lab/studies.py": "Registered studies R1-R14 and frozen prospective R15 (V10-5.4, 5.7)",
   "src/cfb_analytics/lab/runner.py": "Reproducibility runner, CI check and app publication (V10-5.2, 5.6)",
   "src/cfb_analytics/lab/agenda.py": "Continuing agenda: candidate generation, exploratory execution within budget (V10-5.5)",
   "src/cfb_analytics/national_intelligence.py": "Evidence-backed national classifications and history/ranking intelligence (V10-4.5 to 4.10, 6.3)",
@@ -31,7 +31,9 @@
   "research/v10/agenda/A-50e8b42d3c.json": "Exploratory agenda result (training seasons only)",
   "research/v10/agenda/A-c14de2bd73.json": "Exploratory agenda result (training seasons only)",
   "research/v10/agenda/A-ce8348556e.json": "Exploratory agenda result (training seasons only)",
-  "research/v10/frozen/r9-authentic.json": "Authentic 2026 forecast summary frozen at R9 registration, with input hashes"
+  "research/v10/frozen/r9-authentic.json": "Authentic 2026 forecast summary frozen at R9 registration, with input hashes",
+  "research/v10/studies/R15.json": "Registered prospective study R15 (awaiting 2027 data)",
+  "research/v10/frozen/r15-combined-measures.json": "R15 design, ridge penalty and coefficients frozen before any 2027 data"
  },
  "added_file_patterns": {},
  "modified_additive_only": {},

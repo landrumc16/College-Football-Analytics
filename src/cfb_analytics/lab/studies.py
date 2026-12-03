@@ -655,6 +655,94 @@ def r14_personnel(reg):
     return personnel.coach_change_study(reg)
 
 
+# ---- R15 combined opponent-adjusted measures: frozen confirmatory registration, prospective 2027 ------------------
+R15_FROZEN = D.ROOT / 'research' / 'v10' / 'frozen' / 'r15-combined-measures.json'
+
+
+def _r15_hash(reg):
+    import hashlib
+    import json
+    return hashlib.sha256(json.dumps(reg, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def _r15_design(reg, rows, frozen):
+    st = frozen['standardization']
+    return [[r['x']['gap']] + [(r['x'][f] - st[f]['mean']) / st[f]['sd'] for f in reg['features']] for r in rows]
+
+
+def freeze_r15(reg):
+    """Freeze R15 before any confirmation data exist: standardization, the ridge penalty chosen by the registered
+    leave-one-season-out procedure, and the final extended and baseline coefficients. Written once; the study refuses
+    to evaluate if the registration changes afterwards."""
+    import hashlib
+    import json
+    feats = ['gap'] + reg['features']
+    fit = _rows(reg['fit_seasons'], feats)
+    st = {f: {'mean': S.mean([r['x'][f] for r in fit]), 'sd': S.sd([r['x'][f] for r in fit])} for f in reg['features']}
+    frozen = {'standardization': st}
+    X, y = _r15_design(reg, fit, frozen), [r['margin'] for r in fit]
+    cv = []
+    for lam in reg['tuning']['grid']:
+        errors = []
+        for season in reg['fit_seasons']:
+            idx = [i for i, r in enumerate(fit) if r['season'] != season]
+            b = S.ols([X[i] for i in idx], [y[i] for i in idx], lam)
+            errors += [(y[i] - S.predict(b, X[i])) ** 2 for i, r in enumerate(fit) if r['season'] == season]
+        cv.append({'ridge': lam, 'cv_mse': S.mean(errors)})
+    best = min(cv, key=lambda c: (round(c['cv_mse'], 6), -c['ridge']))['ridge']
+    confirmation = [r for r in D.features() if r['season'] in reg['confirmation_seasons']]
+    doc = {'frozen_for': 'R15', 'registration_sha256': _r15_hash(reg), 'frozen_on': reg['registered'],
+           'fit_games': len(fit), 'fit_games_by_season': {str(s): sum(1 for r in fit if r['season'] == s) for s in reg['fit_seasons']},
+           'confirmation_games_present_at_freeze': len(confirmation),
+           'standardization': st, 'tuning': {'grid_results': cv, 'chosen_ridge': best},
+           'extended_coefficients': dict(zip(['intercept'] + feats, S.ols(X, y, best))),
+           'baseline_coefficients': dict(zip(['intercept', 'gap'], S.ols([[r['x']['gap']] for r in fit], y))),
+           'input_sha256': {str(D.FEATURES.relative_to(D.ROOT)): hashlib.sha256(D.FEATURES.read_bytes()).hexdigest()}}
+    R15_FROZEN.parent.mkdir(parents=True, exist_ok=True)
+    R15_FROZEN.write_text(json.dumps(doc, indent=1) + '\n')
+    return doc
+
+
+def r15_combined_measures(reg, today=None):
+    """Prospective confirmation of the combined adjusted-measures block (exploratory agenda item A-4de1746e70) on 2027
+    games only, with everything frozen at registration. One evaluation, after the 2027 season ends; no interim test."""
+    import json
+    from datetime import date
+    frozen = json.loads(D._read(R15_FROZEN))
+    if frozen['registration_sha256'] != _r15_hash(reg):
+        raise ValueError('R15 registration changed after freezing; a changed design needs a new registration')
+    feats = ['gap'] + reg['features']
+    rows = _rows(reg['confirmation_seasons'], feats)
+    base = {'frozen_ridge': frozen['tuning']['chosen_ridge'], 'frozen_fit_games': frozen['fit_games'],
+            'confirmation_games_available': len(rows),
+            'holdout_status': 'prospective: 2027 games did not exist when the design and coefficients were frozen'}
+    if (today or date.today()).isoformat() < reg['evaluate_on_or_after']:
+        return {**base, 'conclusion': 'awaiting data',
+                'finding': f"Registered and frozen on {reg['registered']}. Evaluated once on 2027 games after "
+                           f"{reg['evaluate_on_or_after']}; no interim results are computed.",
+                'alternatives': [], 'next_research': []}
+    if len(rows) < reg['practical']['min_games']:
+        return {**base, 'conclusion': 'inconclusive',
+                'finding': f"Only {len(rows)} complete 2027 games (registered minimum {reg['practical']['min_games']}).",
+                'alternatives': [], 'next_research': []}
+    coef_e = [frozen['extended_coefficients'][k] for k in ['intercept'] + feats]
+    coef_b = [frozen['baseline_coefficients'][k] for k in ('intercept', 'gap')]
+    X = _r15_design(reg, rows, frozen)
+    e1 = [(r['margin'] - S.predict(coef_e, x)) ** 2 for r, x in zip(rows, X)]
+    e0 = [(r['margin'] - S.predict(coef_b, [r['x']['gap']])) ** 2 for r in rows]
+    d = S.paired_difference(e1, e0, clusters=[r['week'] for r in rows])
+    gain = math.sqrt(S.mean(e0)) - math.sqrt(S.mean(e1))
+    confirmed = d['ci95'][1] < 0 and gain >= reg['practical']['rmse_points']
+    return {**base, 'paired_squared_error_difference': d, 'rmse_gain_points': gain,
+            'conclusion': 'confirmed' if confirmed else 'not supported',
+            'finding': (f"On {len(rows)} 2027 games the frozen combined model changed squared error by {d['mean']:+.2f} "
+                        f"(95% interval {d['ci95'][0]:+.2f} to {d['ci95'][1]:+.2f}); RMSE gain {gain:+.3f} points. "
+                        + ('Independently confirmed under the registered rule.' if confirmed else
+                           'Not confirmed under the registered rule.') + ' No model is changed without owner approval.'),
+            'alternatives': [], 'next_research': []}
+
+
 STUDIES = {'R1': r1_momentum, 'R2': r2_adjusted_measures, 'R3': r3_upsets, 'R4': r4_championship_profiles,
            'R5': r5_sustainability, 'R6': r6_matchups, 'R7': r7_emerging, 'R8': r8_regression, 'R9': r9_calibration,
-           'R10': r10_home_field, 'R11': r11_preseason, 'R12': r12_poll_movement, 'R13': r13_market, 'R14': r14_personnel}
+           'R10': r10_home_field, 'R11': r11_preseason, 'R12': r12_poll_movement, 'R13': r13_market, 'R14': r14_personnel,
+           'R15': r15_combined_measures}

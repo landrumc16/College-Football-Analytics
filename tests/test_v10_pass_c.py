@@ -20,7 +20,7 @@ def registry():
 def test_registry_preregisters_every_study_and_records_holdout_reuse():
     reg = registry()
     ids = [s['id'] for s in reg['studies']]
-    assert ids == [f'R{i}' for i in range(1, 15)] and set(ids) == set(studies.STUDIES)
+    assert ids == [f'R{i}' for i in range(1, 16)] and set(ids) == set(studies.STUDIES)
     for s in reg['studies']:
         assert all(k in s for k in REQUIRED), s['id']
         assert s['kind'] in reg['protocol']['kinds']
@@ -180,9 +180,9 @@ def test_national_classifications_follow_rules_and_name_evidence():
     assert [t['team'] for t in ni.emerging_programs(teams)['teams']] == ['C']
     assert [t['team'] for t in ni.misleading_records(teams)['teams']] == ['B']
     for section in (ni.championship_profile(teams), ni.emerging_programs(teams)):
-        assert section['evidence']['status'] in (ni.VALIDATED, ni.DESCRIPTIVE)
+        assert section['evidence']['status'] in (ni.SUPPORTED, ni.DESCRIPTIVE)
     r4 = ni.evidence('R4')
-    assert r4['status'] == (ni.VALIDATED if runner.load_results()['R4']['conclusion'] == 'supported' else ni.DESCRIPTIVE)
+    assert r4['status'] == (ni.SUPPORTED if runner.load_results()['R4']['conclusion'] == 'supported' else ni.DESCRIPTIVE)
 
 
 def test_upset_watch_requires_more_explosive_underdog():
@@ -215,3 +215,76 @@ def test_r9_reads_a_frozen_authentic_summary_not_live_data():
     assert r['authentic_2026']['games'] == frozen['games'] and set(frozen['input_sha256']) >= {'data/cfbd-2026-games.json'}
     assert 'research/v10/frozen/r9-authentic.json' in r['data_receipts']
     assert not any(k.startswith('data/') for k in r['data_receipts'])
+
+
+def test_reused_holdout_support_is_never_called_validated_or_confirmed():
+    """Owner safeguard (2026-12-03): reused-holdout findings, independently confirmed findings, descriptive observations
+    and prospective predictions stay distinct; classification cutoffs are untested thresholds."""
+    assert ni.SUPPORTED == 'supported historical finding (reused holdout)' and 'validated' not in ni.SUPPORTED
+    results = runner.load_results()
+    pub = json.loads((ROOT / 'web' / 'public' / 'v10-research.json').read_text())
+    for s in pub['studies']:
+        assert s['evidence_level'] == runner.EVIDENCE_LEVELS[s['conclusion']]
+        if s['conclusion'] == 'supported':
+            assert 'reused' in s['evidence_level'] and 'not independently confirmed' in s['evidence_level']
+            assert results[s['id']]['holdout_status'].startswith('reused')
+    # Only a frozen, prospectively evaluated study (R15) can ever be called confirmed.
+    assert not any(r['conclusion'] == 'confirmed' for k, r in results.items() if k != 'R15')
+    teams = [_team('A', 1, 3, 4, 11, 1, 0.2), _team('B', 8, 30, 10, 11, 1, 1.6, (4, 0))]
+    doc = ni.build({'teams': teams}, {'retrieved_at': None}, {'teams': {}}, {'ap_top25': []}, [])
+    assert all(c['threshold_status'] == ni.UNTESTED for c in doc['classifications'].values())
+    assert 'untested threshold' in doc['policy'] and 'Only the Official model publishes predictions' in doc['policy']
+    assert set(doc['evidence_levels']) == {'descriptive', ni.SUPPORTED, ni.CONFIRMED, 'prospective prediction'}
+    ui = (ROOT / 'web' / 'src' / 'NationalIntelligence.tsx').read_text() + (ROOT / 'web' / 'src' / 'ResearchLab.tsx').read_text()
+    assert 'Validated Pattern' not in ui and 'Untested Threshold' in ui and 'Reused Holdout' in ui
+
+
+def _r15():
+    return next(s for s in registry()['studies'] if s['id'] == 'R15')
+
+
+def test_r15_is_frozen_before_any_confirmation_data_and_cannot_drift():
+    reg = _r15()
+    assert reg['kind'] == 'confirmatory' and reg['confirmation_seasons'] == [2027]
+    assert reg['features'] == agenda.R2_SET and reg['practical'] == {'rmse_points': 0.10, 'min_games': 300}
+    assert not set(reg['fit_seasons']) & {2020, 2026, 2027}
+    frozen = json.loads(studies.R15_FROZEN.read_text())
+    assert frozen['registration_sha256'] == runner._hash(reg) and frozen['confirmation_games_present_at_freeze'] == 0
+    grid = reg['tuning']['grid']
+    assert min(grid) < frozen['tuning']['chosen_ridge'] < max(grid)                  # interior choice, not a grid edge
+    assert [c['ridge'] for c in frozen['tuning']['grid_results']] == grid
+    # Re-deriving the frozen design from the retained data reproduces it exactly (no hidden tuning).
+    import copy, tempfile
+    original = studies.R15_FROZEN
+    try:
+        studies.R15_FROZEN = Path(tempfile.mkdtemp()) / 'r15.json'
+        again = studies.freeze_r15(reg)
+    finally:
+        studies.R15_FROZEN = original
+    assert again['extended_coefficients'] == frozen['extended_coefficients']
+    assert again['tuning'] == frozen['tuning'] and again['baseline_coefficients'] == frozen['baseline_coefficients']
+    changed = copy.deepcopy(reg)
+    changed['practical']['rmse_points'] = 0.05
+    with pytest.raises(ValueError, match='registration changed'):
+        studies.r15_combined_measures(changed)
+
+
+def test_r15_reports_nothing_before_its_evaluation_date_and_applies_the_rule_after(monkeypatch):
+    from datetime import date
+    reg = _r15()
+    early = studies.r15_combined_measures(reg, today=date(2027, 12, 31))
+    assert early['conclusion'] == 'awaiting data' and 'paired_squared_error_difference' not in early
+    assert runner.load_results()['R15']['conclusion'] == 'awaiting data'
+    frozen = json.loads(studies.R15_FROZEN.read_text())
+    coef = frozen['extended_coefficients']
+    rows = [r for r in D.features() if r['season'] == 2025 and all(r['x'].get(f) is not None for f in ['gap'] + reg['features'])]
+    # Synthetic 2027 season: margins exactly as the frozen combined model predicts -> combined error 0, gain > threshold.
+    fake = []
+    for r in rows[:320]:
+        x = [r['x']['gap']] + [(r['x'][f] - frozen['standardization'][f]['mean']) / frozen['standardization'][f]['sd'] for f in reg['features']]
+        fake.append({**r, 'season': 2027, 'margin': S.predict([coef[k] for k in ['intercept', 'gap'] + reg['features']], x)})
+    monkeypatch.setattr(D, 'features', lambda: fake)
+    late = studies.r15_combined_measures(reg, today=date(2028, 2, 1))
+    assert late['conclusion'] == 'confirmed' and late['paired_squared_error_difference']['ci95'][1] < 0
+    monkeypatch.setattr(D, 'features', lambda: fake[:299])
+    assert studies.r15_combined_measures(reg, today=date(2028, 2, 1))['conclusion'] == 'inconclusive'

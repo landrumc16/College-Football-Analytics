@@ -28,6 +28,13 @@ def registry():
     return json.loads(REGISTRY.read_text())
 
 
+# What each conclusion may be called (owner safeguard, 2026-12-03): reused-holdout support is never independent confirmation.
+EVIDENCE_LEVELS = {'supported': 'supported historical finding (reused 2022-2025 holdout; not independently confirmed)',
+                   'confirmed': 'independently confirmed (frozen design, fresh season)',
+                   'not supported': 'null result', 'inconclusive': 'inconclusive', 'descriptive': 'descriptive observation',
+                   'awaiting data': 'not yet tested', 'not run': 'not yet tested'}
+
+
 def _hash(obj):
     return hashlib.sha256(json.dumps(obj, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
@@ -81,7 +88,8 @@ def publish(reg=None):
                      'conclusion': r['conclusion'] if r else 'not run', 'finding': r['finding'] if r else '',
                      'alternatives': r.get('alternatives', []) if r else [], 'limitations': s['limitations'],
                      'next_research': r.get('next_research', []) if r else [], 'data': s['data'],
-                     'holdout_status': r.get('holdout_status') if r else None, 'table': summary_table(s['id'], r) if r else None})
+                     'holdout_status': r.get('holdout_status') if r else None,
+                     'evidence_level': EVIDENCE_LEVELS.get(r['conclusion'] if r else 'not run'), 'table': summary_table(s['id'], r) if r else None})
     counts = {}
     for row in rows:
         counts[row['conclusion']] = counts.get(row['conclusion'], 0) + 1

@@ -358,6 +358,75 @@
     "No returning production or transfers yet (planned after Selection Sunday).",
     "No verified starting-quarterback source; QB effects remain unknown."
    ]
+  },
+  {
+   "id": "R15",
+   "title": "Combined Opponent-Adjusted Measures (Prospective)",
+   "question": "Does the frozen combined block of opponent-adjusted measures predict 2027 margins better than the rating gap alone?",
+   "hypothesis": "A ridge model on the rating gap plus the ten opponent-adjusted measures, frozen before 2027, has lower squared margin error on 2027 games than the frozen gap-only baseline, by a practically meaningful amount.",
+   "decision_rule": "One evaluation on all complete 2027 games, on or after 2028-01-25. Confirmed only if at least 300 games, the paired squared-error difference (frozen combined minus frozen baseline) has a 95% interval entirely below 0 (bootstrap clustered by week, seed 20261203, 2000 resamples) and the RMSE gain is at least 0.10 points. Otherwise not supported; fewer than 300 games is inconclusive. No interim tests; any design change needs a new registration.",
+   "practical": {
+    "rmse_points": 0.1,
+    "min_games": 300
+   },
+   "features": [
+    "efficiency:epa",
+    "efficiency:sr",
+    "scoring:ppd",
+    "explosive:expl",
+    "rush_pass:rush_sr",
+    "rush_pass:pass_sr",
+    "situational:third",
+    "situational:rz_td",
+    "situational:to",
+    "situational:sack"
+   ],
+   "fit_seasons": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "confirmation_seasons": [
+    2027
+   ],
+   "evaluate_on_or_after": "2028-01-25",
+   "tuning": {
+    "method": "Measures standardized with fit-season means and SDs. Ridge penalty chosen from the fixed grid by leave-one-season-out cross-validation over the fit seasons (lowest mean squared error; ties to the larger penalty), then refitted on all fit seasons. Penalty and coefficients are frozen.",
+    "grid": [
+     0,
+     10,
+     25,
+     50,
+     100,
+     200,
+     400,
+     800,
+     1600,
+     3200,
+     6400
+    ]
+   },
+   "origin": "Exploratory agenda item A-4de1746e70 (training seasons, leave-one-season-out): -6.45 squared-error difference (95% interval -9.52 to -3.39). The exploratory result motivates this study and is not evidence for it.",
+   "data": [
+    "research/v8/challenger-features.json.gz (2027 rows from the same as-of V8 feature builder, cfb_analytics.v8_challenger)",
+    "research/v10/frozen/r15-combined-measures.json (design and coefficients frozen at registration)"
+   ],
+   "family": "R15",
+   "kind": "confirmatory",
+   "registered": "2026-12-03",
+   "status": "registered, awaiting 2027 data",
+   "baseline": "Gap-only least-squares fit on the same seasons, frozen.",
+   "limitations": [
+    "2020 (atypical) and the partial, already-examined 2026 season are excluded from fitting.",
+    "2027 rows require the V8 as-of feature builder to run unchanged on 2027 games.",
+    "A confirmed result changes nothing by itself: promotion needs separate explicit owner approval."
+   ]
   }
  ],
  "agenda": [
@@ -457,7 +526,7 @@
    "executor": "combined_block",
    "source": "R2",
    "kind": "exploratory",
-   "status": "explored",
+   "status": "registered as R15",
    "attempts": 1,
    "result": {
     "games": 2781,

@@ -3,9 +3,11 @@
   python -m cfb_analytics.national_intelligence --outlook /tmp/v10-evidence/v10-team-outlook.json --output out.json
 
 Built from the team outlook (V10 M4), the season report, the retained statistics and the laboratory's registered study
-results. Every classification names its rule and the study that supports it, and says whether the support is a
-validated predictive pattern (the study's registered rule was met) or descriptive context. Nothing here changes a
-prediction, rating or ranking.
+results. Every classification names its rule and the study behind it, and says whether that support is a supported
+historical finding (the study met its registered rule on the reused 2022-2025 holdout; not yet independently confirmed)
+or descriptive context. The classification cutoffs themselves were never tested as predictive rules: every rule is
+labelled an untested threshold. Prospective predictions come only from the Official model's published probabilities.
+Nothing here changes a prediction, rating or ranking.
 """
 from __future__ import annotations
 
@@ -16,7 +18,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 STUDIES = ROOT / 'research' / 'v10' / 'studies'
-VALIDATED, DESCRIPTIVE = 'validated pattern', 'descriptive'
+SUPPORTED, DESCRIPTIVE = 'supported historical finding (reused holdout)', 'descriptive'
+CONFIRMED = 'independently confirmed'            # reserved: needs a pre-registered fresh-season confirmation (none yet)
+UNTESTED = 'untested threshold'                  # every classification cutoff below: chosen, never validated as a rule
 # Statistics-provider conference names -> season report names.
 CONFERENCES = {'American Athletic': 'American', 'FBS Independents': 'Independent', 'Mid-American': 'MAC'}
 
@@ -32,7 +36,7 @@ def evidence(sid):
     s = _study(sid)
     if not s:
         return {'study': sid, 'status': 'study unavailable', 'finding': None}
-    return {'study': sid, 'title': s['title'], 'status': VALIDATED if s['conclusion'] == 'supported' else DESCRIPTIVE,
+    return {'study': sid, 'title': s['title'], 'status': SUPPORTED if s['conclusion'] == 'supported' else DESCRIPTIVE,
             'conclusion': s['conclusion'], 'finding': s['finding']}
 
 
@@ -232,8 +236,17 @@ def build(outlook, report, stats_doc, poll_snapshot, poll_history, *, season=202
            'history': {'comparisons': historical_comparisons(teams),
                        'ranking_movement': ranking_movement(poll_history, poll),
                        'conference_strength': conference_strength(report, season)},
-           'policy': 'Validated pattern: the supporting study met its pre-registered rule on the reused 2022-2025 holdout. '
-                     'Descriptive: context without a validated predictive claim. No classification changes a prediction.'}
+           'evidence_levels': {'descriptive': 'an observation about past or current results; no predictive claim',
+                               'supported historical finding (reused holdout)': 'the supporting study met its pre-registered '
+                               'rule on 2022-2025 games, a holdout already used by earlier versions; not independently confirmed',
+                               'independently confirmed': 'none yet: requires a frozen study confirmed on a fresh season',
+                               'prospective prediction': 'only the Official model probabilities shown elsewhere in the app'},
+           'policy': 'Descriptive observations, supported historical findings and prospective predictions are different things. '
+                     'A supported historical finding met its pre-registered rule on the reused 2022-2025 holdout and has not '
+                     'been independently confirmed. Every classification cutoff is an untested threshold, not a validated '
+                     'predictive rule. Only the Official model publishes predictions; no classification changes one.'}
+    for section in doc['classifications'].values():
+        section['threshold_status'] = UNTESTED
     doc['data_receipts'] = D.receipts()
     return doc
 
