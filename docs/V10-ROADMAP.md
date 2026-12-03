@@ -425,7 +425,7 @@ evidence.
 | V10-4.5 | Emerging contenders | M4/M6 | C | Implemented (Pass C) | Stock Watch, `cfp` | `national_intelligence.emerging_programs`; R7 supported historical finding (reused holdout); cutoff is an untested threshold |
 | V10-4.6 | Vulnerable contenders | M4/M6 | C | Implemented (Pass C) | Contenders & Pretenders | `vulnerable_contenders`; R5 and R8 supported historical findings (reused holdout); cutoffs untested |
 | V10-4.7 | Misleading records | M4/M6 | C | Implemented (Pass C) | ratings, close-game data | Team outlook verdict surfaced nationally; R5/R7 evidence |
-| V10-4.8 | Upset watch | M4/M6 | C | Implemented (Pass C) | incumbent probabilities | `upset_watch`; R3 explosive-underdog trait a supported historical finding (reused holdout, FDR-controlled); 75% cutoff untested; probabilities unchanged |
+| V10-4.8 | Upset watch | M4/M6 | C | Implemented (Pass C) | incumbent probabilities | `upset_watch`; R3 explosive-underdog trait a supported historical finding (reused holdout, FDR-controlled); 80% favorite cutoff untested; probabilities unchanged |
 | V10-4.9 | Championship-caliber profiles | M4/M6 | C | Implemented, descriptive (Pass C) | V8 adjusted stats | `championship_profile`; R4 not supported (45% share, 95% 27–64%), so labelled descriptive |
 | V10-4.10 | Improvement and decline | M4/M6 | C | Partial | trajectory, Stock Watch | Pass B direction + R7/R8 regression evidence; multi-season decline view not extended |
 | V10-5.1 | Study registry and pre-registration | M5 | C | Implemented (Pass C) | V8 protocol pattern | `operations/research-registry.json`; `test_registry_preregisters_every_study_and_records_holdout_reuse` |
