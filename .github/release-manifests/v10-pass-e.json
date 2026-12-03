@@ -6,8 +6,8 @@
   "modified_additive_only": {},
   "modified_exact": {
     "web/src/secondary-navigation.css": {
-      "sha256": "ef9edfee5cbac7057df1d211172008d390a92cbe11a0cd80b22a71c0e55d9521",
-      "reason": "Explicit one-column-per-tab intrinsic sizing for the desktop cross-browser layout; no navigation routes, forecasts, data, or other protected files change."
+      "sha256": "d70f0e705e5f054c985285ec0b85b62909414ac3afcec7105d9475b4d11414ea",
+      "reason": "Size desktop tabs by contents with room for wider system fonts. No navigation routes, forecasts, or data change."
     }
   }
 }
