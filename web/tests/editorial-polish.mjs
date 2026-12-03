@@ -46,9 +46,10 @@ try {
   await capture('home',{full:true})
   if(width<768)assert.ok(proof.layout.home.height<=1688,'Home must remain within two phone screens')
   await nav.getByRole('button',{name:'Rankings',exact:true}).click()
-  const rankingTable=page.locator('#dashboard-panel').getByRole('table').filter({has:page.getByRole('columnheader',{name:/^Team \/ Rank$/i})})
-  await rankingTable.waitFor()
-  proof.rankings=await rankingTable.locator('tbody tr').evaluateAll(rows=>rows.slice(0,5).map(r=>[...r.querySelectorAll('td')].slice(0,5).map(c=>c.textContent.trim())))
+  // The released V6 source has a single rankings table and predates the dedicated CSS class.
+  const rankingRows=page.locator(phase==='before'?'#dashboard-panel tbody tr':'#dashboard-panel .rankings-table tbody tr')
+  await rankingRows.first().waitFor({state:'attached'})
+  proof.rankings=await rankingRows.evaluateAll(rows=>rows.slice(0,5).map(r=>[...r.querySelectorAll('td')].slice(0,5).map(c=>c.textContent.trim())))
   assert.equal(proof.rankings.length,5,'Compare five rows from the official model rankings in each build')
   await capture('rankings')
   await nav.getByRole('button',{name:'Teams',exact:true}).click()
