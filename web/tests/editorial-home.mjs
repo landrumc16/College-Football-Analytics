@@ -2,9 +2,15 @@ import { chooseSection, assertSection, assertNavigationFits, openDestination, PR
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
-import { chromium } from 'playwright';
+import { chromium, firefox, webkit } from 'playwright';
 import { startAsDeclinedVisitor } from './consent-prompt.mjs';
 import { setTimeout as delay } from 'node:timers/promises';
+
+const engine = process.env.CFA_BROWSER || 'chromium';
+const browserType = { chromium, firefox, webkit }[engine];
+assert.ok(browserType, `Unsupported browser: ${engine}`);
+const widths = engine === 'chromium' ? [375,390,430,768,1536] : [390,1536];
+const evidence = engine === 'chromium' ? 'web/editorial-evidence' : `web/editorial-evidence/${engine}`;
 
 const server = spawn('npm', ['run', 'preview', '--', '--host', '127.0.0.1', '--port', '4179', '--strictPort'], { cwd: 'web', stdio: 'ignore', detached: true });
 const url = 'http://127.0.0.1:4179/';
@@ -12,10 +18,10 @@ let browser;
 let activePage;
 try {
   for (let i = 0; i < 40; i++) { try { if ((await fetch(url)).ok) break; } catch {} await delay(500); }
-  browser = startAsDeclinedVisitor(await chromium.launch({ headless: true }));
-  await mkdir('web/editorial-evidence', { recursive: true });
+  browser = startAsDeclinedVisitor(await browserType.launch({ headless: true }));
+  await mkdir(evidence, { recursive: true });
   const results = [];
-  for (const width of [375,390,430,768,1536]) {
+  for (const width of widths) {
     const context = await browser.newContext({ viewport: { width, height: width === 1536 ? 900 : 844 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     activePage = page;
@@ -53,20 +59,26 @@ try {
     const tech = data.cards.programs.find(row => row.team === 'Texas Tech');
     const spotlight = await page.locator('.editorial-spotlight').innerText();
     for (const window of ['3','10']) assert.ok(spotlight.includes((100*tech.trajectory.windows[window]).toFixed(1)+'%'));
+    // Only production-equivalent acceptance requires the briefing. Legacy demo
+    // and before/after workflows intentionally stage a smaller set of data.
+    if (process.env.CFA_REQUIRE_TEAM_BRIEF === '1') {
+      await page.getByRole('group', { name: 'Texas Tech briefing', exact: true }).waitFor();
+      assert.equal(await page.locator('.home-briefing details').evaluate(element => element.open), false);
+    }
     const dimensions = await page.evaluate(() => ({ width: innerWidth, height: innerHeight, scrollWidth: document.documentElement.scrollWidth, scrollHeight: document.documentElement.scrollHeight, homeHeight: document.querySelector('.editorial-home').getBoundingClientRect().height }));
     assert.ok(dimensions.scrollWidth <= width+1, JSON.stringify(dimensions));
     if (width < 768) {
       const position = await nav.evaluate(element => ({ position: getComputedStyle(element).position, bottom: element.getBoundingClientRect().bottom }));
       assert.equal(position.position, 'fixed'); assert.ok(Math.abs(position.bottom-dimensions.height)<=1);
-      assert.ok(dimensions.scrollHeight <= 2*844, 'Homepage exceeds two phone screens: '+JSON.stringify(dimensions));
+      assert.ok(dimensions.scrollHeight <= 2*dimensions.height, 'Homepage exceeds two phone screens: '+JSON.stringify(dimensions));
     }
     await page.evaluate(() => window.scrollTo(0,0));
     await page.mouse.move(0,0);
-    await page.screenshot({ path: `web/editorial-evidence/home-${width}.png`, fullPage: false });
-    await page.screenshot({ path: `web/editorial-evidence/home-${width}-full.png`, fullPage: true });
+    await page.screenshot({ path: `${evidence}/home-${width}.png`, fullPage: false });
+    await page.screenshot({ path: `${evidence}/home-${width}-full.png`, fullPage: true });
     if (width < 768) {
       await page.evaluate(() => window.scrollTo(0,document.documentElement.scrollHeight));
-      await page.screenshot({ path: `web/editorial-evidence/home-bottom-${width}.png` });
+      await page.screenshot({ path: `${evidence}/home-bottom-${width}.png` });
       await page.evaluate(() => window.scrollTo(0,0));
     }
     // Keyboard operation of primary destinations and scrollable secondary tabs.
@@ -77,18 +89,25 @@ try {
     for (const label of ['Overview','Schedule & Predictions','Historical Intelligence','Program Report Card']) {
       await chooseSection(page, 'Team Profile Sections', label);
       await assertNavigationFits(page, 'Team Profile Sections', width);
-      await page.screenshot({ path: `web/editorial-evidence/profile-${label.split(' ')[0].toLowerCase()}-${width}.png`, fullPage: true });
+      await page.screenshot({ path: `${evidence}/profile-${label.split(' ')[0].toLowerCase()}-${width}.png`, fullPage: true });
     }
     for (const destination of ['Rankings','Teams','Playoffs','Research']) {
       await openDestination(page, destination);
       const group = `${destination} sections`;
       const dropdown = await assertNavigationFits(page, group, width);
-      if (width === 1536) assert.equal(dropdown, false, 'Desktop tabs should fit');
+      if (width === 1536 && dropdown) {
+        const layout = await page.locator('.secondary-navigation .section-tabs').filter({ has: page.locator('[role=tab]') }).first().evaluate(row => {
+          const parent = row.parentElement, css = getComputedStyle(parent);
+          return { group: row.getAttribute('aria-label'), needed: row.scrollWidth, available: parent.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight),
+            tabs: Array.from(row.children, e => ({ label: e.textContent, width: e.getBoundingClientRect().width, font: getComputedStyle(e).font })) };
+        });
+        assert.fail(`Desktop tabs should fit: ${JSON.stringify(layout)}`);
+      }
       const lastLabel = dropdown ? await page.getByRole('combobox', { name: group, exact: true }).locator('option').last().textContent()
         : await page.getByRole('tablist', { name: group, exact: true }).getByRole('tab').last().textContent();
       await chooseSection(page, group, lastLabel);
       await page.evaluate(() => window.scrollTo(0,0));
-      await page.screenshot({ path: `web/editorial-evidence/secondary-${destination.toLowerCase()}-${width}.png` });
+      await page.screenshot({ path: `${evidence}/secondary-${destination.toLowerCase()}-${width}.png` });
     }
     await nav.getByRole('button', { name: 'Home', exact: true }).click();
     // Links open the existing, actual detailed application views.
@@ -137,12 +156,12 @@ try {
     await about.getByText('Favorites are stored only in this browser', { exact: false }).waitFor();
     assert.deepEqual(errors, []);
     results.push({ width, dimensions, featured: matchupText, spotlight, favoriteTeams: ['Texas Tech','Texas A&M','Georgia'], detailedLinks: 'passed', browserErrors: errors });
-    console.log(`Editorial homepage acceptance passed at ${width}px: ${dimensions.scrollHeight}px document`);
+    console.log(`Editorial homepage acceptance passed in ${engine} at ${width}px: ${dimensions.scrollHeight}px document`);
     await context.close();
   }
-  await writeFile('web/editorial-evidence/preview-checks.json', JSON.stringify(results,null,2));
+  await writeFile(`${evidence}/preview-checks.json`, JSON.stringify(results,null,2));
 } catch (error) {
-  if (activePage && !activePage.isClosed()) await activePage.screenshot({ path: 'web/editorial-evidence/preview-failure.png', fullPage: true });
+  if (activePage && !activePage.isClosed()) await activePage.screenshot({ path: `${evidence}/preview-failure.png`, fullPage: true });
   throw error;
 } finally {
   await browser?.close();

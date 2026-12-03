@@ -1,7 +1,10 @@
 /* One visible secondary control; keep the hidden row measurable for fit checks. */
 .secondary-navigation{position:relative;min-width:0;overflow:hidden;padding:5px;margin:7px -5px 13px}
-.secondary-navigation .section-tabs{margin:0;width:max-content;max-width:none;flex-wrap:nowrap;overflow:visible}
-.secondary-navigation .section-tabs button{flex:0 0 auto;white-space:nowrap}
+/* Measure the sum of each tab’s own intrinsic width across browser engines. */
+.secondary-navigation .section-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:max-content;margin:0;width:max-content;max-width:none;overflow:visible}
+.secondary-navigation .section-tabs button{white-space:nowrap}
+/* Keep seven desktop tabs on one row with wider system fonts. */
+@media(min-width:768px){.secondary-navigation .section-tabs button{padding-inline:12px}}
 .secondary-navigation .section-tabs[data-measuring]{position:absolute;top:5px;left:5px;visibility:hidden;pointer-events:none}
 .secondary-picker{display:block;min-width:0}
 .secondary-picker[hidden]{display:none}

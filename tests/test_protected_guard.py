@@ -95,7 +95,7 @@ def test_reviewed_release_manifests_and_selection_are_per_branch():
     # Temporary v7-development event-driven release manifest (release preparation); remove after that merge.
     # The freshness-reliability manifest is the reviewed exception for that pull request (see the test below).
     manifests = guard.load_manifests(MANIFEST_DIR)
-    assert [m["head_ref"] for m in manifests] == ["feature/adaptive-poll-monitoring", "ai-research-adapter", "feature/authoritative-first-polls", "cfp-group-bid-disclosure", "data/restore-coaches-week14", "feature/compact-tables", "fix-conference-title-games", "fix/derived-analytics-freshness", "fix/essential-quota-floor", "fix/floor-publication-waves", "feature/free-poll-sources", "freshness-alert-flapping", "freshness-reliability", "fix/game-day-final-detection", "fix/sticky-tables-hype", "feature/hype-ranking-depth", "chore/retire-legacy-spreadsheet", "fix/missed-schedule-recovery", "fix/multisource-lifecycle", "feature/poll-publication-latency", "fix/poll-recovery-chain-safety", "fix/poll-site-team-names", "fix/poll-week-test-and-authoritative-polls", "feature/postseason-calendar-assignments", "feature/publication-independence", "fix/rapid-official-feed-dispatch", "feature/research-bot", "fix/shared-acquisition-control", "fix/timely-acquisition", "feature/universal-ranking-acquisition", "hotfix/v10-live-audit-build-stamp", "v10-development", "v10-pass-b-sync", "v10-pass-b", "v10-pass-c", "v10-pass-d", "v7-development", "v9-development", "fix/watcher-test-network-isolation"]
+    assert [m["head_ref"] for m in manifests] == ["feature/adaptive-poll-monitoring", "ai-research-adapter", "feature/authoritative-first-polls", "cfp-group-bid-disclosure", "data/restore-coaches-week14", "feature/compact-tables", "fix-conference-title-games", "fix/derived-analytics-freshness", "fix/essential-quota-floor", "fix/floor-publication-waves", "feature/free-poll-sources", "freshness-alert-flapping", "freshness-reliability", "fix/game-day-final-detection", "fix/sticky-tables-hype", "feature/hype-ranking-depth", "chore/retire-legacy-spreadsheet", "fix/missed-schedule-recovery", "fix/multisource-lifecycle", "feature/poll-publication-latency", "fix/poll-recovery-chain-safety", "fix/poll-site-team-names", "fix/poll-week-test-and-authoritative-polls", "feature/postseason-calendar-assignments", "feature/publication-independence", "fix/rapid-official-feed-dispatch", "feature/research-bot", "fix/shared-acquisition-control", "fix/timely-acquisition", "feature/universal-ranking-acquisition", "hotfix/v10-live-audit-build-stamp", "v10-development", "v10-pass-b-sync", "v10-pass-b", "v10-pass-c", "v10-pass-d", "v10-pass-e-final-review", "v7-development", "v9-development", "fix/watcher-test-network-isolation"]
     release = next(m for m in manifests if m["head_ref"] == "v7-development")
     assert release["added_file_patterns"] == {} and release["modified_additive_only"] == {} and release["modified_exact"] == {}
     assert guard.select_manifest(manifests, "v7-development", True) is release
@@ -111,6 +111,24 @@ def test_reviewed_release_manifests_and_selection_are_per_branch():
                                   ("D", "web/public/dual-projections.json"), ("M", "src/cfb_analytics/event_watcher.py")],
                                  release, "v7-development", True, none_removed)
     assert len(rejected) == 4
+
+
+
+def test_v10_review_manifest_pins_only_the_desktop_tab_stylesheet(monkeypatch):
+    branch = "v10-pass-e-final-review"
+    manifest = _manifest(branch)
+    path = "web/src/secondary-navigation.css"
+    assert manifest["added_files"] == manifest["added_file_patterns"] == manifest["modified_additive_only"] == {}
+    assert set(manifest["modified_exact"]) == {path}
+    assert guard.file_sha256(path) == manifest["modified_exact"][path]["sha256"]
+    layout = ("M", path)
+    protected = [("M", "src/cfb_analytics/model.py"), ("M", "web/src/Navigation.tsx"), ("M", "data/season-2026-report.json")]
+    approved, rejected = guard.evaluate([layout, *protected], manifest, branch, True, none_removed)
+    assert len(approved) == 1 and len(rejected) == len(protected)
+    for ref, same_repo in [("main", True), (branch, False)]:
+        assert len(guard.evaluate([layout], manifest, ref, same_repo, none_removed)[1]) == 1
+    monkeypatch.setattr(guard, "file_sha256", lambda _: "0" * 64)
+    assert len(guard.evaluate([layout], manifest, branch, True, none_removed)[1]) == 1
 
 
 def test_event_driven_manifest_lists_exactly_the_new_protected_files():

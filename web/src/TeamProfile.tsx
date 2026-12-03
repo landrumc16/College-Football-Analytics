@@ -9,6 +9,7 @@ import ProgramReportCard, { useReportCards } from './ProgramReportCard'
 import HistoricalResults from './HistoricalResults'
 import { useEffect, useState, type ReactNode } from 'react'
 import { SectionTabs } from './Navigation'
+import './team-profile-review.css'
 
 export type ProfileSection = 'overview' | 'schedule' | 'history' | 'card'
 const profileSections = [{ id: 'overview', label: 'Overview' }, { id: 'schedule', label: 'Schedule & Predictions' }, { id: 'history', label: 'Historical Intelligence' }, { id: 'card', label: 'Program Report Card' }] as const
@@ -19,7 +20,7 @@ type WindowScore = { rank: number | null; strength: number | null; seasons_avail
 type History = { team: string; program_rankings: Record<string, WindowScore> | null; trajectory: { long_term: { classification: string }; medium_term?: { classification: string }; recent: { classification: string } } | null; hype: Record<string, { historical_tendency: string; dropped_out: number; entered_top25: number }> }
 type HistoryPayload = { schema_version: number; status: string; programs: History[] }
 type Team = { team: string; rank: number; rating: number; wins: number; losses: number; projected_wins: number }
-type Poll = { ap_top25: { team: string; rank: number }[]; coaches_top25: { team: string; rank: number }[] }
+type Poll = { ap_top25: { team: string; rank: number }[]; coaches_top25: { team: string; rank: number }[]; cfp_top25?: { team: string; rank: number }[] }
 type Cfp = { team: string; cfp_field: number; national_title: number }
 type ScheduleGame = { game_id: number; week: number; home: string; away: string; completed: boolean; home_score: number | null; away_score: number | null }
 type Prediction = { game_id: number; home: string; away: string; predicted_winner: string; home_win_probability: number; confidence: string; home_margin?: number }
@@ -53,13 +54,14 @@ const predictedForecast = (predictions: Prediction[], game: ScheduleGame, team: 
   return p.home === team ? p.home_win_probability : 1 - p.home_win_probability
 }
 
-export default function TeamProfile({ team, rankings, poll, cfp, schedule, predictions, recruiting, performance, conferences, modelMetadata, section, onSection, scheduleContent, onChoose, onCompare, onStats, lineupAdvisories, advisoryAsOf, onAsk, analyst }: {
+export default function TeamProfile({ team, rankings, poll, cfp, schedule, predictions, recruiting, performance, conferences, modelMetadata, section, onSection, scheduleContent, onChoose, onCompare, onStats, onPlayoffPath, lineupAdvisories, advisoryAsOf, onAsk, analyst, favorite, onSaveFavorite }: {
   team: string; rankings: Team[]; poll: Poll | null; cfp: Cfp[];
   schedule: ScheduleGame[]; predictions: Prediction[]; recruiting: Recruiting[];
   performance: Record<string, Performance>; conferences: Record<string, ConferenceTeam[]>; modelMetadata?: ModelMetadata;
   section: ProfileSection; onSection: (section: ProfileSection) => void; scheduleContent: ReactNode;
   lineupAdvisories?: Record<string, unknown>; advisoryAsOf?: string; onAsk?: (question: string) => void; analyst?: ReactNode;
-  onChoose: (team: string) => void; onCompare: (team: string) => void; onStats?: (team: string) => void;
+  onChoose: (team: string) => void; onCompare: (team: string) => void; onStats?: (team: string) => void; onPlayoffPath: (team: string) => void;
+  favorite: boolean; onSaveFavorite?: (team: string) => void;
 }) {
   const reportCards = useReportCards()
   const verified = reportCards?.programs.find(p => p.team === team)
@@ -97,22 +99,40 @@ export default function TeamProfile({ team, rankings, poll, cfp, schedule, predi
   const rankedOpponents = opponentStrength.filter(g => g.rank != null).sort((a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity))
   const ap = poll?.ap_top25.find(r => r.team === team)?.rank
   const coaches = poll?.coaches_top25.find(r => r.team === team)?.rank
+  const committee = poll?.cfp_top25?.find(r => r.team === team)?.rank
+  const nextGame = [...upcoming].sort((a, b) => a.week - b.week || a.game_id - b.game_id)[0]
+  const nextOpponent = nextGame && (nextGame.home === team ? nextGame.away : nextGame.home)
   const tile = (name: string, value: string) => <div className="team-profile-tile" key={name}><small>{name}</small><strong>{value}</strong></div>
   return <section className="notice team-profile">
-    <h2>Team Profile</h2><div className="profile-tools"><SchoolSearch label="Choose School" value={team} onChange={onChoose} onAsk={onAsk} schools={rankings.map(r => r.team).sort((a, b) => a.localeCompare(b))} /><button type="button" onClick={() => onCompare(team)} disabled={!team}>Compare This School</button>{onStats && <button type="button" onClick={() => onStats(team)} disabled={!team}>Offense &amp; Defense</button>}</div>
+    <h2>Team Profile</h2>
+    <div className="profile-tools">
+      <SchoolSearch label="Choose School" value={team} onChange={onChoose} onAsk={onAsk} schools={rankings.map(r => r.team).sort((a, b) => a.localeCompare(b))} />
+      <div className="team-profile-actions" role="group" aria-label="Team Profile Shortcuts">
+        <button type="button" onClick={() => onCompare(team)} disabled={!team}>Compare This School</button>
+        {onStats && <button type="button" onClick={() => onStats(team)} disabled={!team}>Offense &amp; Defense</button>}
+        <button type="button" onClick={() => onSection('schedule')} aria-controls="profile-panel" disabled={!team}>Schedule &amp; Predictions</button>
+        <button type="button" onClick={() => onPlayoffPath(team)} disabled={!team}>Playoff Path</button>
+        <button type="button" onClick={() => onSection('history')} aria-controls="profile-panel" disabled={!team}>Team History</button>
+        <button type="button" onClick={() => onSection('card')} aria-controls="profile-panel" disabled={!team}>Program Report Card</button>
+        {onSaveFavorite && team && <button type="button" className="team-profile-save" onClick={() => onSaveFavorite(team)}>Save as Favorite</button>}
+      </div>
+    </div>
     {analyst}
-    {team && <><h3>{team}</h3>
+    {team && <><div className="team-profile-identity"><h3>{team}</h3>{favorite && <span>Primary Favorite</span>}</div>
+    <p className="team-profile-section-label">Profile Sections</p>
     <SectionTabs label="Team Profile Sections" items={profileSections} value={section} onChange={value => onSection(value as ProfileSection)} panelId="profile-panel" onDropdownChange={setSectionDropdown} />
     <div id="profile-panel" role={sectionDropdown ? "region" : "tabpanel"} aria-labelledby={sectionDropdown ? "profile-panel-selection" : `profile-panel-${section}`}>
     {section === 'card' && <ProgramReportCard team={team} />}
     {section === 'overview' && <>{current && <Takeaway>{profileTakeaway(team, current.rank, ap, coaches, !!poll)}</Takeaway>}<div className="team-profile-grid">
-      {tile('Current Model Rank', current ? '#' + current.rank : 'Unavailable')}
-      {tile('Current Strength', current ? current.rating.toFixed(1) : 'Unavailable')}
       {tile('Record', current ? current.wins + '–' + current.losses : 'Unavailable')}
+      {tile('Current Model Rank', current ? '#' + current.rank : 'Unavailable')}
+      {tile('CFP Committee Rank', !poll?.cfp_top25?.length ? 'Poll unavailable' : committee ? '#' + committee : 'Unranked')}
+      {tile('Model CFP Chance', playoff ? (100 * playoff.cfp_field).toFixed(1) + '%' : 'Unavailable')}
+      {tile('Current Strength', current ? current.rating.toFixed(1) : 'Unavailable')}
       {tile('Projected Wins', current ? current.projected_wins.toFixed(1) : 'Unavailable')}
       {tile('AP Poll', !poll ? 'Poll unavailable' : ap ? '#' + ap : 'Unranked')}
       {tile('Coaches Poll', !poll ? 'Poll unavailable' : coaches ? '#' + coaches : 'Unranked')}
-    </div>{current && <StatExplain><p><strong>Model rank</strong> places {team} among all {rankings.length} FBS teams using an equal mix of projected wins and team strength. <strong>Current strength</strong> is the model rating in points: the gap between two teams' ratings is roughly the expected margin on a neutral field.</p><p><strong>Projected wins</strong> are wins so far plus the model's win chances in the remaining games added together, an average rather than a guaranteed record.</p><p>The <strong>AP</strong> and <strong>Coaches</strong> polls are votes by journalists and coaches, shown for comparison. They are not inputs to the model, so the two can disagree.</p></StatExplain>}{current && <><IntelligenceProfile team={team} /><details className="profile-more"><summary>Existing Strength Rankings & Blended Score</summary><StrengthBreakdown team={team} rankings={rankings} schedule={schedule} /></details></>}<details className="profile-more"><summary>Form, Conference and Postseason Details</summary><div className="team-profile-grid">
+    </div><p className="team-profile-next"><strong>Next Game:</strong> {nextOpponent ?? 'None listed in the current schedule'}</p>{current && <StatExplain><p><strong>Model rank</strong> places {team} among all {rankings.length} FBS teams using an equal mix of projected wins and team strength. <strong>Current strength</strong> is the model rating in points: the gap between two teams' ratings is roughly the expected margin on a neutral field.</p><p><strong>Projected wins</strong> are wins so far plus the model's win chances in the remaining games added together, an average rather than a guaranteed record.</p><p>The <strong>AP</strong> and <strong>Coaches</strong> polls are votes by journalists and coaches, shown for comparison. They are not inputs to the model, so the two can disagree.</p></StatExplain>}{current && <><IntelligenceProfile team={team} /><details className="profile-more"><summary>Existing Strength Rankings & Blended Score</summary><StrengthBreakdown team={team} rankings={rankings} schedule={schedule} /></details></>}<details className="profile-more"><summary>Form, Conference and Postseason Details</summary><div className="team-profile-grid">
       {tile('Wins vs Current Model Top 25', schedule.some(g => g.completed && (g.home === team || g.away === team) && g.home_score != null && g.away_score != null) ? String(winsAgainstCurrentTop25) : 'No scored games')}
       {tile('Last Five Completed Games', lastFive.count ? `${lastFive.wins}–${lastFive.losses} (${lastFive.count} games)` : 'No scored games')}
       {tile('Conference', conference?.[0] || 'Unavailable')}

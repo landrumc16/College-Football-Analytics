@@ -46,13 +46,33 @@ try {
   await capture('home',{full:true})
   if(width<768)assert.ok(proof.layout.home.height<=1688,'Home must remain within two phone screens')
   await nav.getByRole('button',{name:'Rankings',exact:true}).click()
-  proof.rankings=await page.locator('#dashboard-panel tbody tr').evaluateAll(rows=>rows.slice(0,5).map(r=>[...r.querySelectorAll('td')].slice(0,5).map(c=>c.textContent.trim())))
+  // The released V6 source has a single rankings table and predates the dedicated CSS class.
+  const rankingRows=page.locator(phase==='before'?'#dashboard-panel tbody tr':'#dashboard-panel .rankings-table tbody tr')
+  await rankingRows.first().waitFor({state:'attached'})
+  proof.rankings=await rankingRows.evaluateAll(rows=>rows.slice(0,5).map(r=>[...r.querySelectorAll('td')].slice(0,5).map(c=>c.textContent.trim())))
+  assert.equal(proof.rankings.length,5,'Compare five rows from the official model rankings in each build')
   await capture('rankings')
   await nav.getByRole('button',{name:'Teams',exact:true}).click()
   await chooseSection(page,'Teams sections','Team Profiles')
   await chooseSchool(page, L('Choose School','Choose school'), 'Texas Tech')
-  proof.profile=await page.locator('#profile-panel > .team-profile-grid .team-profile-tile strong').allTextContents()
-  assert.equal(proof.profile.length,6)
+  const profile=await page.locator('#profile-panel > .team-profile-grid .team-profile-tile').evaluateAll(tiles=>Object.fromEntries(
+   tiles.map(tile=>[tile.querySelector('small').textContent.trim().toLowerCase(),tile.querySelector('strong').textContent.trim()])))
+  const legacyLabels=['current model rank','current strength','record','projected wins','ap poll','coaches poll']
+  const playoffLabels=['cfp committee rank','model cfp chance']
+  assert.deepEqual(Object.keys(profile).sort(),[...legacyLabels,...(phase==='after'?playoffLabels:[])].sort())
+  // The profile was reordered; compare all six legacy values by metric name.
+  proof.profile=Object.fromEntries(legacyLabels.map(label=>[label,profile[label]]))
+  if(phase==='after'){
+   const {chance,rank,hasCommitteePoll}=await page.evaluate(async()=>{
+    const load=async name=>{try{const r=await fetch('./'+name);return r.ok?await r.json():null}catch{return null}}
+    const [report,poll]=await Promise.all([load('season-report.json'),load('poll-snapshot.json')])
+    const rows=poll?.cfp_top25??[]
+    return {chance:report?.cfp?.teams?.find(r=>r.team==='Texas Tech')?.cfp_field,
+     rank:rows.find(r=>r.team==='Texas Tech')?.rank,hasCommitteePoll:rows.length>0}
+   })
+   assert.equal(profile['cfp committee rank'],hasCommitteePoll?(rank?'#'+rank:'Unranked'):'Poll unavailable')
+   assert.equal(profile['model cfp chance'],typeof chance==='number'?(100*chance).toFixed(1)+'%':'Unavailable')
+  }
   await capture('profile')
   await chooseSection(page,L('Team Profile Sections','Team Profile sections'),'Historical Intelligence')
   await assertNavigationFits(page,L('Team Profile Sections','Team Profile sections'),width)

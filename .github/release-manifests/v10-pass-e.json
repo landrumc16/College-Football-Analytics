@@ -1,0 +1,13 @@
+{
+  "release": "Version 10 review: desktop section navigation sizing, pending owner approval",
+  "head_ref": "v10-pass-e-final-review",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "web/src/secondary-navigation.css": {
+      "sha256": "d70f0e705e5f054c985285ec0b85b62909414ac3afcec7105d9475b4d11414ea",
+      "reason": "Size desktop tabs by contents with room for wider system fonts. No navigation routes, forecasts, or data change."
+    }
+  }
+}
