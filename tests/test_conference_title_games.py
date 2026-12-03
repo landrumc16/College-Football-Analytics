@@ -308,3 +308,31 @@ def test_frozen_demo_and_non_live_sources_keep_the_incumbent_rules():
     snap = {**SNAPSHOT, 'source': 'FROZEN 2026 WEEK 7 DEMO - NOT LIVE'}
     report = build_season_report(snap, roster())
     assert 'title_game_verification' not in report['cfp'] and 'automatic_bid' not in report['cfp']['teams'][0]
+
+
+def full_sim(data, **kw):
+    args = dict(simulations=2000, seed=2026, scale=data['scale'], home_edge=data['home_edge'], fcs_rating=data['fcs_rating'],
+                title_games=data['title_games'], selection_rules=data.get('selection_rules'))
+    args.update(kw)
+    return simulate_cfp(data['teams'], data['games'], **args)
+
+
+def test_group_bid_reading_is_disclosed_and_its_sensitivity_published_without_changing_the_simulation(packet):
+    out = full_sim(packet, random_source=ScenarioRandom(2026))
+    sens = out['selection_rule_sensitivity']
+    assert sens['assumption'] == 'highest_ranked_group_team' and sens['alternative'] == 'highest_ranked_group_champion'
+    assert sens['source']['season'] == '2026-27' and sens['source']['url'].startswith('https://www.ncaa.com/')
+    assert 'could not be verified' in out['methodology'] and 'percentage points' in out['methodology']
+    by = {t['team']: t for t in out['teams']}
+    for row in sens['teams']:                                       # published odds are the primary reading's
+        assert row['cfp_field'] == by[row['team']]['cfp_field']
+    assert sens['max_cfp_field_difference'] == pytest.approx(max((abs(r['cfp_field'] - r['cfp_field_alternative_reading'])
+                                                    for r in sens['teams']), default=0.0), abs=1e-9)
+    # The readings differ exactly when the top group team loses its title game: with Liberty beaten, the champion
+    # reading gives the bid to a group champion instead, and the published (team-reading) odds are unaffected.
+    upset = full_sim(packet, random_source=ScenarioRandom(2026),
+                     winner_overrides={game_id(packet, 'Liberty', 'Jacksonville State'): 'Jacksonville State'})
+    rows = {r['team']: r for r in upset['selection_rule_sensitivity']['teams']}
+    liberty = {t['team']: t for t in upset['teams']}['Liberty']
+    assert liberty['automatic_bid'] > 0 and rows['Liberty']['cfp_field_alternative_reading'] < liberty['cfp_field']
+    assert sum(r['cfp_field_alternative_reading'] - r['cfp_field'] for r in rows.values()) == pytest.approx(0, abs=1e-3)

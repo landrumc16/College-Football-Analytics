@@ -1,0 +1,17 @@
+{
+  "release": "CFP group-bid interpretation disclosed with published sensitivity (owner item 3, Dec 3, 2026); no published probability changes",
+  "head_ref": "cfp-group-bid-disclosure",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/cfp.py": {
+      "sha256": "1bcca1eec39980e9e9308aea15d6cbb39fb26677b8cc5cf074f5b4cf7c24a962",
+      "reason": "Group-bid source recorded; the alternative 'champion' reading is evaluated on the same simulated seasons (no random draws) and published as selection_rule_sensitivity; methodology discloses the assumption"
+    },
+    "src/cfb_analytics/cfp_selections.py": {
+      "sha256": "cee25eda2602ec370179095df658fcab848d9443fcfc1d21e0f1ff7691970b2b",
+      "reason": "Comment records the Dec 3 source reading"
+    }
+  }
+}
