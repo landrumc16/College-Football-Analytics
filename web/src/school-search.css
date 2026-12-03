@@ -10,3 +10,4 @@
 .team-profile .profile-tools .school-search>label{font-size:14px;color:#e3ecf6}
 @media(max-width:600px){.team-profile .profile-tools{flex-direction:column;align-items:stretch}.team-profile .profile-tools .school-search{flex:none;max-width:none}.team-profile .profile-tools>button{align-self:flex-start}}
 .matchup-inputs .school-search>label{color:#b9c9dc;font-size:13px}
+.school-search-list li.school-search-ask{border-top:1px solid #5b7a95;color:#dfc79f;font-weight:700}

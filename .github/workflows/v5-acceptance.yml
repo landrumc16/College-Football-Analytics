@@ -99,6 +99,8 @@ jobs:
         run: node web/tests/stat-takeaways-unit.mjs
       - name: Briefing and Structured Football Analyst unit tests
         run: node web/tests/briefing-unit.mjs
+      - name: Structured Football Analyst golden questions and published-data coverage
+        run: node web/tests/analyst-golden.mjs
       - name: Install browser acceptance dependencies
         working-directory: web
         run: |
@@ -131,7 +133,13 @@ jobs:
       - name: Verify numbers, takeaways and collapsed explanations across Teams, Rankings, Polls and Playoffs (five widths)
         run: node web/tests/stat-explanations.mjs
       - name: Verify team briefings, Structured Football Analyst and playoff paths (five widths)
-        run: node web/tests/team-briefing.mjs
+        run: |
+          # Production publishes team-intelligence.json, which places the briefing on Home; stage it only for this step.
+          mkdir -p /tmp/v9-intelligence
+          node scripts/v9_intelligence.mjs /tmp/v9-intelligence
+          cp /tmp/v9-intelligence/team-intelligence.json web/dist/
+          node web/tests/team-briefing.mjs
+          rm web/dist/team-intelligence.json
       - name: Check PWA assets and poll snapshot
         run: |
           python - <<'PY'

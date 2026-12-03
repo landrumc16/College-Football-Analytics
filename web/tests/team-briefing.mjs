@@ -1,6 +1,6 @@
 // V10 Pass D (M8 + M9): Home briefings for saved teams, since-last-visit changes, the Structured Football Analyst and the
 // Championship & Playoff Paths panel, at five widths. Uses the staged build data (web/dist); no production source.
-// Usage: node web/tests/team-briefing.mjs   (after a web build with the generated V10 evidence staged)
+// Usage: node web/tests/team-briefing.mjs   (after a web build with the generated V10 evidence and team-intelligence.json staged)
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
@@ -33,48 +33,65 @@ try {
     page.on('pageerror', e => errors.push(e.message));
     page.on('console', m => { if (m.type() === 'error' && !/404|Failed to load resource/.test(m.text())) errors.push(m.text()) });
     await page.goto(base, { waitUntil: 'networkidle' });
-    // In the app menu (the approved Home keeps its two-screen height); the briefing summary counts the changes.
-    await page.locator('.editorial-menu > summary').click();
-    const summary = page.locator('details.team-briefing > summary');
-    assert.match(await summary.getAttribute('aria-label'), /Team briefings and analyst: \d+ changes? since your last visit/);
-    assert.match(await summary.textContent(), /^My Teams Briefing · \d+ New$/);
-    await summary.click();
-    const card = page.getByRole('article', { name: `${first} briefing` });
+    // Home > My Teams: one collapsed line for the first saved team; the summary counts changes since the last visit.
+    const summary = page.locator('.home-briefing details.team-briefing > summary');
+    await summary.waitFor();
+    assert.match(await summary.getAttribute('aria-label'), new RegExp(`^${first}: .*My Teams Briefing: \\d+ changes? since your last visit$`));
+    assert.match(await summary.textContent(), new RegExp(`^${first} · .*Briefing · \\d+ New$`));
+    const height = await page.locator('.home-briefing').evaluate(e => e.getBoundingClientRect().height);
+    assert.ok(height <= 96, `${width}px collapsed Home briefing is ${height}px tall`);
+    assert.equal(await page.getByText('Understand This Team').count(), 0, 'no duplicate profile button while collapsed');
+    await summary.focus(); await page.keyboard.press('Enter');          // keyboard opens it
+    const card = page.getByRole('article', { name: `${first} briefing details` });
     await card.waitFor();
     const text = await card.textContent();
     assert.match(text, new RegExp(`Since Your Last Visit:.*Model rank #${row.rank + 3} → #${row.rank}`), text);
-    assert.match(text, /Playoff chance/);
-    assert.match(await page.getByRole('article', { name: `${second} briefing` }).textContent(), /First visit saved in this browser/);
+    assert.match(await page.getByRole('article', { name: `${second} briefing details` }).textContent(), /Playoff chance.*First visit saved in this browser/s);
     // Optional multi-team following: brief only the first team, remembered in this browser.
     await page.getByLabel('Teams to brief').selectOption('first');
-    assert.equal(await page.getByRole('article', { name: `${second} briefing` }).count(), 0);
+    assert.equal(await page.getByRole('article', { name: `${second} briefing details` }).count(), 0);
     await page.getByLabel('Teams to brief').selectOption('all');
-    // Structured Football Analyst: every question names evidence, uncertainty and freshness, and links to an existing section.
-    await page.getByText('Ask the Football Analyst').click();
-    await page.getByLabel('Analyst team').selectOption(first);
-    for (const q of ['playoff', 'next', 'record', 'strength', 'changes', 'reliability']) {
-      await page.getByLabel('Analyst question').selectOption(q);
-      const answer = await page.locator('.analyst-answer').textContent();
+    // Structured Football Analyst: typed questions; each answer names evidence, uncertainty and freshness and links onward.
+    const analyst = page.getByRole('region', { name: 'Football Analyst' });
+    const input = analyst.getByLabel('Ask the Football Analyst');
+    for (const q of [`Will ${first} make the playoff?`, `Who does ${first} play next?`, `Is ${first}'s record misleading?`, `How good is ${first} really?`,
+      'What changed since my last visit?', 'How accurate are your predictions?', `How does ${first} match up with ${second}?`]) {
+      await input.fill(q); await input.press('Enter');
+      const answer = await analyst.locator('.analyst-answer').textContent();
       assert.match(answer, /Answer:.*Uncertainty:.*Freshness:/s, q);
     }
-    await page.getByLabel('Analyst question').selectOption('playoff');
-    await page.locator('.analyst-answer button').click();
-    assert.equal(await page.locator('.editorial-menu').evaluate(e => e.open), false, 'the menu closes when a link is followed');
+    await input.fill('Who should I bet on this week?'); await input.press('Enter');
+    assert.match(await analyst.locator('.analyst-answer').textContent(), /Not Supported: Betting advice is not provided/);
+    await input.fill(`Will ${first} make the playoff?`); await input.press('Enter');
+    await analyst.locator('.analyst-answer button').click();
     const panel = page.getByRole('region', { name: 'Championship and Playoff Paths' });
     await panel.waitFor();
     assert.equal(await panel.getByLabel('Playoff path team').inputValue(), first);
     assert.match(await panel.textContent(), /not the committee's ranking|committee/);
+    assert.match(await panel.textContent(), /Rules Check \(All [\d,]+ Outcomes\)|no deterministic claims/);
     for (const view of ['bubble', 'bracket', 'accountability', 'path']) {
       await panel.getByLabel('Playoff path view').selectOption(view);
       await delay(100);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       assert.ok(overflow <= 1, `${width}px ${view}: page overflows by ${overflow}px`);
     }
+    // The existing site search also takes questions (Teams > Team Profile).
+    await page.getByRole('button', { name: 'Teams', exact: true }).first().click();
+    const search = page.getByRole('combobox', { name: 'Choose School' });
+    await search.fill(`How does ${first} match up with ${second}?`);
+    const askOption = page.getByRole('option', { name: /Ask the Football Analyst/ });
+    await askOption.waitFor();
+    await search.press('ArrowUp'); await search.press('Enter');          // keyboard: the Ask option is last
+    const profileAnalyst = page.locator('.profile-analyst');
+    await profileAnalyst.waitFor();
+    assert.match(await profileAnalyst.textContent(), /Answer:.*Uncertainty:.*Freshness:/s);
+    await profileAnalyst.getByRole('button', { name: 'Close the Analyst' }).click();
+    assert.equal(await page.locator('.profile-analyst').count(), 0);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 1);
     // A reload in the same session keeps this visit's comparison point.
     await page.goto(base, { waitUntil: 'networkidle' });
-    await page.locator('.editorial-menu > summary').click();
-    await page.locator('details.team-briefing > summary').click();
-    assert.match(await page.getByRole('article', { name: `${first} briefing` }).textContent(), /Model rank/);
+    await page.locator('.home-briefing details.team-briefing > summary').click();
+    assert.match(await page.getByRole('article', { name: `${first} briefing details` }).textContent(), /Model rank/);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 1);
     assert.deepEqual(errors, [], `${width}px console errors`);
     await context.close();

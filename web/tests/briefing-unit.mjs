@@ -1,10 +1,11 @@
 // V10 M9: briefings, since-last-visit changes and the Structured Football Analyst answer only from published evidence.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import vm from 'node:vm'
-import ts from 'typescript'
+import {buildSync} from 'esbuild'
+// Bundled (briefing.ts imports the shared hypothetical-matchup helper); same approach as analyst-golden.mjs.
+const bundle=buildSync({entryPoints:['web/src/briefing.ts'],bundle:true,format:'cjs',platform:'node',write:false,logLevel:'silent',resolveExtensions:['.ts','.js']})
 const mod={exports:{}}
-vm.runInNewContext(ts.transpileModule(readFileSync('web/src/briefing.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports:mod.exports,Math,Date,JSON,Object,Array,Number,String})
+new Function('module','exports',bundle.outputFiles[0].text)(mod,mod.exports)
 const {snapshot,changesSince,briefing,answer,QUESTIONS}=mod.exports
 const J=x=>JSON.parse(JSON.stringify(x))   // values from the VM realm
 
@@ -41,11 +42,14 @@ assert.match(b.path,/a win means 100% to make the field, a loss 100%/)
 
 // Every question: evidence, uncertainty, freshness and a link to an existing section
 for (const q of QUESTIONS) {
-  const a=answer(q.id,'Texas Tech',{...s,outlook:{teams:[{team:'Texas Tech',answers:{record:'11–1 against 9.1 wins expected.',how_good:'14th of 138.'}}]},
-    accountability:{outcomes_as_of:'2026-12-03T13:00:00Z',incumbent_baseline:{games:259,winner_accuracy:0.6795,brier:0.20175}}},earlier)
+  const a=answer(q.id,'Texas Tech',{...s,outlook:{teams:[{team:'Texas Tech',answers:{record:'11–1 against 9.1 wins expected.',how_good:'14th of 138.',
+      direction:'Trending up over the last four games.',strengths:'Offense 9th.',weaknesses:'Defense 40th.'}}]},
+    accountability:{outcomes_as_of:'2026-12-03T13:00:00Z',incumbent_baseline:{games:259,winner_accuracy:0.6795,brier:0.20175}}},earlier,'Utah')
   assert.ok(a.answer && a.uncertainty && a.freshness && a.link.tab, q.id)
-  assert.ok(['profile','cfp','predictions','validation'].includes(a.link.tab))
-  assert.ok(a.evidence.length>0, `${q.id} names its evidence`)
+  assert.ok(['profile','cfp','predictions','validation','compare','history'].includes(a.link.tab))
+  // Answered questions name their evidence; a source that is not published is reported as unavailable, never estimated.
+  if (['history','personnel'].includes(q.id)) assert.equal(a.available,false,`${q.id} without its published file is unavailable`)
+  else assert.ok(a.available && a.evidence.length>0, `${q.id} names its evidence`)
 }
 const playoff=answer('playoff','Texas Tech',s)
 assert.match(playoff.answer,/Beat Utah: 100%; lose: 100%/)
