@@ -209,6 +209,12 @@ def test_r3_confirmatory_verdict_uses_the_holdout_only():
     assert r['traits_pooled_2016_2025_descriptive'][0]['seasons'] == sorted(D.TRAIN_SEASONS + D.HOLDOUT_SEASONS)
 
 
+def test_r13_reads_a_frozen_market_summary_not_the_refreshed_source():
+    frozen = json.loads(studies.R13_FROZEN.read_text())
+    assert frozen['frozen_for'] == 'R13' and len(frozen['source_sha256']) == 64
+    assert list(runner.load_results()['R13']['data_receipts']) == ['research/v10/frozen/r13-market.json']
+
+
 def test_r9_reads_a_frozen_authentic_summary_not_live_data():
     frozen = json.loads((ROOT / 'research' / 'v10' / 'frozen' / 'r9-authentic.json').read_text())
     r = runner.load_results()['R9']
@@ -261,8 +267,11 @@ def test_r15_is_frozen_before_any_confirmation_data_and_cannot_drift():
         again = studies.freeze_r15(reg)
     finally:
         studies.R15_FROZEN = original
-    assert again['extended_coefficients'] == frozen['extended_coefficients']
-    assert again['tuning'] == frozen['tuning'] and again['baseline_coefficients'] == frozen['baseline_coefficients']
+    # Same procedure, same data: identical up to floating-point summation differences between platforms.
+    assert again['extended_coefficients'] == pytest.approx(frozen['extended_coefficients'], rel=1e-9)
+    assert again['baseline_coefficients'] == pytest.approx(frozen['baseline_coefficients'], rel=1e-9)
+    assert again['tuning']['chosen_ridge'] == frozen['tuning']['chosen_ridge']
+    assert [c['cv_mse'] for c in again['tuning']['grid_results']] == pytest.approx([c['cv_mse'] for c in frozen['tuning']['grid_results']], rel=1e-9)
     changed = copy.deepcopy(reg)
     changed['practical']['rmse_points'] = 0.05
     with pytest.raises(ValueError, match='registration changed'):

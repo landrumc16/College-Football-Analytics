@@ -619,7 +619,7 @@ def r13_market(reg):
     """Where does the closing market add information the model lacks? Re-reports the retained V7 validation of
     authentic 2026 forecasts against closing spreads (no new test of that archive)."""
     import json
-    v = json.loads(D._read(D.ROOT / 'research' / 'v7' / 'historical-validation.json'))
+    v = json.loads(D._read(R13_FROZEN))
     a = v['model_vs_market']['all_authentic']
     diff = a['paired_differences_model_minus_market']
     dis = a['disagreement_information']['signed_residual_toward_model']
@@ -638,6 +638,26 @@ def r13_market(reg):
                         f"covered {cover['rate']:.1%} of {cover['n']} spreads, consistent with an efficient market."),
             'alternatives': ['Closing lines incorporate injury, weather and personnel news the model does not use, and are set later.'],
             'next_research': ['Re-run on the full 2026 season once closing lines through the bowls are archived.']}
+
+
+R13_FROZEN = D.ROOT / 'research' / 'v10' / 'frozen' / 'r13-market.json'
+
+
+def freeze_r13():
+    """Freeze the V7 validation sections R13 reports. The source file is rewritten by every data refresh, so R13 reads
+    this snapshot (with the source hash) to stay reproducible; re-freezing is a deliberate, reviewed step."""
+    import hashlib
+    import json
+    src = D.ROOT / 'research' / 'v7' / 'historical-validation.json'
+    raw = src.read_bytes()
+    v = json.loads(raw)
+    doc = {'frozen_for': 'R13', 'source': str(src.relative_to(D.ROOT)), 'source_sha256': hashlib.sha256(raw).hexdigest(),
+           'model_vs_market': {'all_authentic': v['model_vs_market']['all_authentic']},
+           'national_market_checks': {'favorite_cover': v['national_market_checks']['favorite_cover']},
+           'limitations': v['limitations']}
+    R13_FROZEN.parent.mkdir(parents=True, exist_ok=True)
+    R13_FROZEN.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + '\n')
+    return doc
 
 
 # ---- R14 personnel effects -----------------------------------------------------------------------------------------
