@@ -447,15 +447,15 @@ evidence.
 | V10-7.4 | Transfer changes | M7 | C | Scheduled | `v34_talent_matchups` | CFBD /player/portal acquisition built, same gates |
 | V10-7.5 | Coaching changes | M7 | C | Implemented (Pass C) | `coaching`, `announcements` | Head-coach continuity 2016–2026 (V6 foundation); R14 study; team profile context |
 | V10-7.6 | Coverage and limitations | M7 | C | Implemented (Pass C) | — | `v10-personnel.json` coverage table in Research Laboratory |
-| V10-8.1 | Playoff and title paths | M8 | D | Planned | `cfp`, `v6_scenarios` | Deterministic clinch/elimination proofs + simulation cross-check (2026 replay) |
-| V10-8.2 | Resumé comparisons | M8 | D | Planned | M6 resumé metrics | Formula tests |
-| V10-8.3 | Bracket intelligence | M8 | D | Partial | `cfp_selections`, `postseason` | ≤5 min in replay; live next Selection Sunday |
-| V10-8.4 | Playoff accountability | M8 | D | Planned | `cfp` outputs | Post-season scoring |
-| V10-9.1 | Favorite-team briefing | M9 | D | Planned | `EditorialHome.tsx` | Every FBS team; browser |
-| V10-9.2 | Since-last-visit changes | M9 | D | Planned | local storage | Privacy + unit tests |
-| V10-9.3 | Multi-team follow | M9 | D | Planned | `FavoriteDefaults.tsx` | V9 favorite contracts unchanged |
-| V10-9.4 | Accessibility/privacy review | M9 | D | Planned | axe | Review receipt |
-| V10-9.5 | Structured Football Analyst | M9 | D | Planned | `SchoolSearch.tsx`, published JSON | Golden-question set; refusal tests; usability |
+| V10-8.1 | Playoff and title paths | M8 | D | Implemented (Pass D RC) | `cfp`, `qualification`, `playoff_paths` | Every remaining verified title-game outcome enumerated (1,024 over 10 games); committee discretion named; simulation cross-check with no contradictions; point-in-time 2026 replay (`docs/evidence/v10/playoff-replay-2026.json`) |
+| V10-8.2 | Resumé comparisons | M8 | D | Implemented (Pass D RC) | M6 resumé metrics | Bubble résumés; formula tests; replayed at each 2026 CFP release |
+| V10-8.3 | Bracket intelligence | M8 | D | Implemented; live pending | `cfp_selections`, `postseason` | Field computation ≈5 ms in replay (`bracket-latency-replay.json`); live 5-minute measurement on Selection Sunday, Dec 6 |
+| V10-8.4 | Playoff accountability | M8 | D | Implemented; live pending | `cfp` outputs | Pre-selection forecasts retained; scoring runs after official selections |
+| V10-9.1 | Favorite-team briefing | M9 | D | Implemented (Pass D RC) | existing Home brief (`IntelligenceBrief`); `EditorialHome.tsx` unchanged | One collapsed line on Home; 138 teams briefed; five widths; Home 128px shorter with production data |
+| V10-9.2 | Since-last-visit changes | M9 | D | Implemented (Pass D RC) | local storage | Browser-only snapshots; unit + browser tests |
+| V10-9.3 | Multi-team follow | M9 | D | Implemented (Pass D RC) | `FavoriteDefaults.tsx` | All saved teams or first only; favorite storage unchanged |
+| V10-9.4 | Accessibility/privacy review | M9 | D | Implemented (Pass D RC) | axe-core 4.10.3 | `accessibility-pass-d.mjs` in CI: scoped and whole-page WCAG 2.1 AA zero violations, keyboard, focus, 44px targets, 200% text; `docs/evidence/v10/accessibility-pass-d.json` |
+| V10-9.5 | Structured Football Analyst | M9 | D | Implemented (Pass D RC); usability pending | `SchoolSearch.tsx`, published JSON | Free text from Home and the site search; 12 categories; 45/45 golden and refusal questions; 1,518 answers over published data; human usability sessions pending |
 | V10-10.1 | Consolidated acceptance suite | M10 | E | Planned | existing suites | CI receipt |
 | V10-10.2 | Human usability testing | M10 | E | Planned | beta group (#27) | Session records with devices |
 | V10-10.3 | Release notes and evidence | M10 | E | Planned | V9 pattern | `docs/V10-RELEASE-ACCEPTANCE.md` |

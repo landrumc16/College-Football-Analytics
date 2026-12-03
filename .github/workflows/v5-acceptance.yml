@@ -104,7 +104,7 @@ jobs:
       - name: Install browser acceptance dependencies
         working-directory: web
         run: |
-          npm install --no-save --package-lock=false playwright@1.56.1
+          npm install --no-save --package-lock=false playwright@1.56.1 axe-core@4.10.3
           npx playwright install --with-deps chromium
       - name: Verify consolidated Poll Rankings (ties, NR, sorting, keyboard, five widths)
         run: node web/tests/poll-rankings.mjs
@@ -132,13 +132,14 @@ jobs:
         run: node web/tests/postseason.mjs
       - name: Verify numbers, takeaways and collapsed explanations across Teams, Rankings, Polls and Playoffs (five widths)
         run: node web/tests/stat-explanations.mjs
-      - name: Verify team briefings, Structured Football Analyst and playoff paths (five widths)
+      - name: Verify team briefings, Structured Football Analyst, playoff paths and Pass D accessibility (five widths)
         run: |
           # Production publishes team-intelligence.json, which places the briefing on Home; stage it only for this step.
           mkdir -p /tmp/v9-intelligence
           node scripts/v9_intelligence.mjs /tmp/v9-intelligence
           cp /tmp/v9-intelligence/team-intelligence.json web/dist/
           node web/tests/team-briefing.mjs
+          node web/tests/accessibility-pass-d.mjs
           rm web/dist/team-intelligence.json
       - name: Check PWA assets and poll snapshot
         run: |
@@ -168,6 +169,7 @@ jobs:
             web/dist/
             web/mobile-evidence/
             web/editorial-evidence/
+            web/accessibility-evidence/
             web/v6-evidence/
           retention-days: 14
           if-no-files-found: warn

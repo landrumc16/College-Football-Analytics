@@ -26,3 +26,8 @@
 .football-analyst .analyst-forms li button { text-align: left; width: 100%; }
 .profile-analyst { margin: 0.75rem 0; display: grid; gap: 0.5rem; }
 .profile-analyst .analyst-close { justify-self: start; min-height: 44px; }
+/* Pass D accessibility review: every control in the briefing, Analyst and Playoff Paths panel meets the 44px target. */
+.team-briefing select, .football-analyst select, .playoff-paths select { min-height: 44px; }
+/* Enlarged text: the panel's labelled selects wrap within the screen instead of widening the page. */
+.playoff-paths label, .team-briefing .briefing-scope { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; max-width: 100%; }
+.team-briefing select, .playoff-paths select { max-width: 100%; }

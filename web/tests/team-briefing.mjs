@@ -79,7 +79,7 @@ try {
     await page.getByRole('button', { name: 'Teams', exact: true }).first().click();
     const search = page.getByRole('combobox', { name: 'Choose School' });
     await search.fill(`How does ${first} match up with ${second}?`);
-    const askOption = page.getByRole('option', { name: /Ask the Football Analyst/ });
+    const askOption = page.locator('[role=option].school-search-ask');
     await askOption.waitFor();
     await search.press('ArrowUp'); await search.press('Enter');          // keyboard: the Ask option is last
     const profileAnalyst = page.locator('.profile-analyst');
