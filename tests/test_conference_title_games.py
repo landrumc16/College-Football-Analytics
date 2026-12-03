@@ -64,6 +64,16 @@ def test_registry_names_every_fbs_conference_once_with_official_sources():
     names = [g['conference'] for g in REGISTRY['games']]
     assert sorted(names) == sorted(conferences) and len(names) == len(set(names)) == 10
     assert all(g['source'].startswith('https://') and g['evidence'] for g in REGISTRY['games'])
+    # A game whose official page was located by search only must have a second, directly read source.
+    for g in REGISTRY['games']:
+        if 'located by search' in g['evidence']:
+            c = g['corroboration']
+            assert c['source'].startswith('https://') and c['read_at'] and set(c['confirms']) >= {
+                'participants', 'home_or_neutral_site', 'kickoff_time'}, g['conference']
+    for g in REGISTRY['games']:                                     # the corroborating text names both participants
+        quote = g['corroboration']['quote']
+        assert all(team.replace(' (FL)', '') in quote for team in (g['home'], g['away'])), g['conference']
+        assert (' vs. ' in quote) == g['neutral_site'], g['conference']           # "at" = host, "vs." = neutral
     assert set(RULES['power_conferences']) | set(RULES['group_conferences']) == conferences
     assert set(RULES['power_conferences']) == set(cfp_selections.POWER_CONFERENCES)
     assert set(RULES['group_conferences']) == set(cfp_selections.GROUP_CONFERENCES)
@@ -244,10 +254,17 @@ def test_only_cfp_bracket_and_standings_odds_change(new_report, monkeypatch):
     monkeypatch.setattr(pipeline, 'load_title_registry', lambda season: None)
     before = pipeline.build_season_report(SNAPSHOT, roster())
     assert 'title_game_verification' not in before['cfp']
-    assert sorted(k for k in before if before[k] != new_report[k]) == ['cfp', 'conference_standings', 'projected_bracket']
-    for key in ('rankings', 'predictions', 'schedule', 'model_metadata', 'conference_strength'):
+    assert sorted(k for k in before if before[k] != new_report[k]) == ['cfp', 'conference_standings', 'projected_bracket', 'rankings']
+    for key in ('predictions', 'schedule', 'model_metadata', 'conference_strength'):
         assert new_report[key] == before[key], key
-    strip = lambda r: {c: [{k: v for k, v in t.items() if k not in ('conference_title_odds', 'cfp_odds')} for t in rows]
+    # Amendment A2: only title-game participants' projected regular-season conference wins differ in the rankings.
+    drop = lambda rows: [{k: v for k, v in t.items() if k != 'projected_conference_wins'} for t in rows]
+    assert drop(new_report['rankings']) == drop(before['rankings'])
+    changed = {t['team'] for t, u in zip(new_report['rankings'], before['rankings'])
+               if t['projected_conference_wins'] != u['projected_conference_wins']}
+    participants = {t for g in REGISTRY['games'] for t in (g['home'], g['away'])}
+    assert changed and changed <= participants
+    strip = lambda r: {c: [{k: v for k, v in t.items() if k not in ('conference_title_odds', 'cfp_odds', 'projected_conference_wins')} for t in rows]
                        for c, rows in r['conference_standings'].items()}
     assert strip(new_report) == strip(before)
     assert before['cfp'] == scenario_free_cfp(before)
@@ -308,3 +325,27 @@ def test_frozen_demo_and_non_live_sources_keep_the_incumbent_rules():
     snap = {**SNAPSHOT, 'source': 'FROZEN 2026 WEEK 7 DEMO - NOT LIVE'}
     report = build_season_report(snap, roster())
     assert 'title_game_verification' not in report['cfp'] and 'automatic_bid' not in report['cfp']['teams'][0]
+
+
+def test_projected_conference_wins_exclude_championship_games(new_report):
+    """Amendment A2: with every regular-season game played, a title-game team's projected conference wins equal its
+    actual conference wins; the championship game still counts toward projected total wins."""
+    standings = {t['team']: t for rows in new_report['conference_standings'].values() for t in rows}
+    rankings = {t['team']: t for t in new_report['rankings']}
+    for g in REGISTRY['games']:
+        for team in (g['home'], g['away']):
+            assert rankings[team]['projected_conference_wins'] == standings[team]['conference_wins'], team
+            assert rankings[team]['projected_wins'] > rankings[team]['wins']          # the title game is still a game
+
+
+def test_first_round_is_played_at_the_higher_seed_only_under_the_2026_rules():
+    """Amendment A2: with no games left, home_edge only reaches the CFP bracket. Under the 2026 rules seeds 5-8 host
+    the first round (the edge lifts their odds); without the rules every round stays neutral (incumbent)."""
+    teams = {f'P{i:02d}': {'conference': 'SEC', 'rating': 30.0 - i, 'wins': 10, 'conference_wins': 0} for i in range(14)}
+    teams['G'] = {'conference': 'MAC', 'rating': 5.0, 'wins': 10, 'conference_wins': 0}
+    run = lambda edge, rules: {t['team']: t for t in simulate_cfp(teams, [], simulations=4000, home_edge=edge,
+                                                                  selection_rules=rules)['teams']}
+    with_edge, neutral = run(3.0, RULES), run(0.0, RULES)
+    hosts = [n for n, t in with_edge.items() if t['cfp_field'] == 1 and t['first_round_bye'] == 0][:4]
+    assert sum(with_edge[n]['quarterfinal'] for n in hosts) > sum(neutral[n]['quarterfinal'] for n in hosts)
+    assert run(3.0, None) == run(0.0, None)                         # incumbent rules: neutral first round

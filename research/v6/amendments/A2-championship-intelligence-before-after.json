@@ -1,0 +1,331 @@
+{
+ "amendment": "A2-2026-12-03-championship-intelligence-corrections",
+ "input": {
+  "snapshot": "data/cfbd-2026-games.json",
+  "snapshot_sha256": "5abe463559ccfbf0e3d251ce9a09b91ea86cdf7208f8cd0d35706c6a013c75e5",
+  "simulations": 10000,
+  "seed": 2026
+ },
+ "unchanged_outputs": {
+  "rankings_except_projected_conference_wins": true,
+  "predictions": true,
+  "schedule": true,
+  "model_metadata": true,
+  "conference_strength": true,
+  "cfp_field_and_bids": true,
+  "projected_bracket": true
+ },
+ "changed_outputs": [
+  "cfp",
+  "conference_standings",
+  "rankings"
+ ],
+ "projected_conference_wins": [
+  {
+   "team": "Boise State",
+   "projected_conference_wins_before": 7.854990060492378,
+   "projected_conference_wins_after": 7.0
+  },
+  {
+   "team": "Buffalo",
+   "projected_conference_wins_before": 7.318576713124582,
+   "projected_conference_wins_after": 7.0
+  },
+  {
+   "team": "Georgia",
+   "projected_conference_wins_before": 8.74311762570132,
+   "projected_conference_wins_after": 8.0
+  },
+  {
+   "team": "Georgia Southern",
+   "projected_conference_wins_before": 7.599066597586186,
+   "projected_conference_wins_after": 7.0
+  },
+  {
+   "team": "Indiana",
+   "projected_conference_wins_before": 7.814451481735437,
+   "projected_conference_wins_after": 7.0
+  },
+  {
+   "team": "Jacksonville State",
+   "projected_conference_wins_before": 7.215424862541289,
+   "projected_conference_wins_after": 7.0
+  },
+  {
+   "team": "Liberty",
+   "projected_conference_wins_before": 8.784575137458711,
+   "projected_conference_wins_after": 8.0
+  },
+  {
+   "team": "Louisiana Tech",
+   "projected_conference_wins_before": 7.400933402413814,
+   "projected_conference_wins_after": 7.0
+  },
+  {
+   "team": "Miami (FL)",
+   "projected_conference_wins_before": 9.709532153111539,
+   "projected_conference_wins_after": 9.0
+  },
+  {
+   "team": "New Mexico",
+   "projected_conference_wins_before": 7.778343197406145,
+   "projected_conference_wins_after": 7.0
+  },
+  {
+   "team": "North Dakota State",
+   "projected_conference_wins_before": 7.221656802593855,
+   "projected_conference_wins_after": 7.0
+  },
+  {
+   "team": "North Texas",
+   "projected_conference_wins_before": 6.459511556635769,
+   "projected_conference_wins_after": 6.0
+  },
+  {
+   "team": "San Diego State",
+   "projected_conference_wins_before": 5.145009939507622,
+   "projected_conference_wins_after": 5.0
+  },
+  {
+   "team": "Texas",
+   "projected_conference_wins_before": 7.25688237429868,
+   "projected_conference_wins_after": 7.0
+  },
+  {
+   "team": "Texas Tech",
+   "projected_conference_wins_before": 8.336258177899147,
+   "projected_conference_wins_after": 8.0
+  },
+  {
+   "team": "Toledo",
+   "projected_conference_wins_before": 7.681423286875418,
+   "projected_conference_wins_after": 7.0
+  },
+  {
+   "team": "UCLA",
+   "projected_conference_wins_before": 7.185548518264563,
+   "projected_conference_wins_after": 7.0
+  },
+  {
+   "team": "UTSA",
+   "projected_conference_wins_before": 7.540488443364231,
+   "projected_conference_wins_after": 7.0
+  },
+  {
+   "team": "Utah",
+   "projected_conference_wins_before": 9.663741822100853,
+   "projected_conference_wins_after": 9.0
+  },
+  {
+   "team": "Wake Forest",
+   "projected_conference_wins_before": 8.290467846888461,
+   "projected_conference_wins_after": 8.0
+  }
+ ],
+ "cfp_rounds_changed_by_at_least_half_a_point": [
+  {
+   "team": "Alabama",
+   "cfp_field_before": 1.0,
+   "first_round_bye_before": 0.0,
+   "quarterfinal_before": 0.6103,
+   "semifinal_before": 0.27,
+   "final_before": 0.1275,
+   "national_title_before": 0.0475,
+   "conference_title_before": 0.0,
+   "cfp_field_after": 1.0,
+   "first_round_bye_after": 0.0,
+   "quarterfinal_after": 0.5152,
+   "semifinal_after": 0.2273,
+   "final_after": 0.109,
+   "national_title_after": 0.0407,
+   "conference_title_after": 0.0
+  },
+  {
+   "team": "Texas",
+   "cfp_field_before": 1.0,
+   "first_round_bye_before": 0.2159,
+   "quarterfinal_before": 0.8596,
+   "semifinal_before": 0.5001,
+   "final_before": 0.228,
+   "national_title_before": 0.1116,
+   "conference_title_before": 0.3283,
+   "cfp_field_after": 1.0,
+   "first_round_bye_after": 0.2159,
+   "quarterfinal_after": 0.8975,
+   "semifinal_after": 0.5193,
+   "final_after": 0.2396,
+   "national_title_after": 0.1175,
+   "conference_title_after": 0.3283
+  },
+  {
+   "team": "Georgia",
+   "cfp_field_before": 1.0,
+   "first_round_bye_before": 1.0,
+   "quarterfinal_before": 1.0,
+   "semifinal_before": 0.7808,
+   "final_before": 0.5845,
+   "national_title_before": 0.39,
+   "conference_title_before": 0.6717,
+   "cfp_field_after": 1.0,
+   "first_round_bye_after": 1.0,
+   "quarterfinal_after": 1.0,
+   "semifinal_after": 0.7864,
+   "final_after": 0.5888,
+   "national_title_after": 0.3926,
+   "conference_title_after": 0.6717
+  },
+  {
+   "team": "Tennessee",
+   "cfp_field_before": 1.0,
+   "first_round_bye_before": 0.0,
+   "quarterfinal_before": 0.5461,
+   "semifinal_before": 0.1286,
+   "final_before": 0.0592,
+   "national_title_before": 0.0226,
+   "conference_title_before": 0.0,
+   "cfp_field_after": 1.0,
+   "first_round_bye_after": 0.0,
+   "quarterfinal_after": 0.4992,
+   "semifinal_after": 0.1181,
+   "final_after": 0.053,
+   "national_title_after": 0.0205,
+   "conference_title_after": 0.0
+  },
+  {
+   "team": "Texas Tech",
+   "cfp_field_before": 1.0,
+   "first_round_bye_before": 0.0,
+   "quarterfinal_before": 0.5183,
+   "semifinal_before": 0.1669,
+   "final_before": 0.045,
+   "national_title_before": 0.0114,
+   "conference_title_before": 0.4281,
+   "cfp_field_after": 1.0,
+   "first_round_bye_after": 0.0,
+   "quarterfinal_after": 0.6021,
+   "semifinal_after": 0.1897,
+   "final_after": 0.0506,
+   "national_title_after": 0.0133,
+   "conference_title_after": 0.4281
+  },
+  {
+   "team": "BYU",
+   "cfp_field_before": 0.747,
+   "first_round_bye_before": 0.0,
+   "quarterfinal_before": 0.2681,
+   "semifinal_before": 0.0689,
+   "final_before": 0.022,
+   "national_title_before": 0.0051,
+   "conference_title_before": 0.0,
+   "cfp_field_after": 0.747,
+   "first_round_bye_after": 0.0,
+   "quarterfinal_after": 0.2065,
+   "semifinal_after": 0.0532,
+   "final_after": 0.0172,
+   "national_title_after": 0.0035,
+   "conference_title_after": 0.0
+  },
+  {
+   "team": "Wake Forest",
+   "cfp_field_before": 1.0,
+   "first_round_bye_before": 0.2536,
+   "quarterfinal_before": 0.6364,
+   "semifinal_before": 0.2184,
+   "final_before": 0.0594,
+   "national_title_before": 0.016,
+   "conference_title_before": 0.3799,
+   "cfp_field_after": 1.0,
+   "first_round_bye_after": 0.2536,
+   "quarterfinal_after": 0.6959,
+   "semifinal_after": 0.2335,
+   "final_after": 0.0634,
+   "national_title_after": 0.0174,
+   "conference_title_after": 0.3799
+  },
+  {
+   "team": "Miami (FL)",
+   "cfp_field_before": 1.0,
+   "first_round_bye_before": 0.6201,
+   "quarterfinal_before": 0.9417,
+   "semifinal_before": 0.4811,
+   "final_before": 0.1707,
+   "national_title_before": 0.0698,
+   "conference_title_before": 0.6201,
+   "cfp_field_after": 1.0,
+   "first_round_bye_after": 0.6201,
+   "quarterfinal_after": 0.9571,
+   "semifinal_after": 0.4817,
+   "final_after": 0.1723,
+   "national_title_after": 0.0705,
+   "conference_title_after": 0.6201
+  },
+  {
+   "team": "Indiana",
+   "cfp_field_before": 1.0,
+   "first_round_bye_before": 0.0,
+   "quarterfinal_before": 0.4724,
+   "semifinal_before": 0.1452,
+   "final_before": 0.0542,
+   "national_title_before": 0.016,
+   "conference_title_before": 0.747,
+   "cfp_field_after": 1.0,
+   "first_round_bye_after": 0.0,
+   "quarterfinal_after": 0.52,
+   "semifinal_after": 0.1555,
+   "final_after": 0.058,
+   "national_title_after": 0.0163,
+   "conference_title_after": 0.747
+  },
+  {
+   "team": "UCLA",
+   "cfp_field_before": 0.253,
+   "first_round_bye_before": 0.0,
+   "quarterfinal_before": 0.0556,
+   "semifinal_before": 0.0084,
+   "final_before": 0.0012,
+   "national_title_before": 0.0002,
+   "conference_title_before": 0.253,
+   "cfp_field_after": 0.253,
+   "first_round_bye_after": 0.0,
+   "quarterfinal_after": 0.041,
+   "semifinal_after": 0.0059,
+   "final_after": 0.001,
+   "national_title_after": 0.0001,
+   "conference_title_after": 0.253
+  },
+  {
+   "team": "Boise State",
+   "cfp_field_before": 0.185,
+   "first_round_bye_before": 0.0,
+   "quarterfinal_before": 0.0251,
+   "semifinal_before": 0.0041,
+   "final_before": 0.0003,
+   "national_title_before": 0.0,
+   "conference_title_before": 0.8597,
+   "cfp_field_after": 0.185,
+   "first_round_bye_after": 0.0,
+   "quarterfinal_after": 0.019,
+   "semifinal_after": 0.0032,
+   "final_after": 0.0003,
+   "national_title_after": 0.0,
+   "conference_title_after": 0.8597
+  },
+  {
+   "team": "Liberty",
+   "cfp_field_before": 0.7937,
+   "first_round_bye_before": 0.0,
+   "quarterfinal_before": 0.0764,
+   "semifinal_before": 0.0074,
+   "final_before": 0.0006,
+   "national_title_before": 0.0,
+   "conference_title_before": 0.7876,
+   "cfp_field_after": 0.7937,
+   "first_round_bye_after": 0.0,
+   "quarterfinal_after": 0.054,
+   "semifinal_after": 0.0055,
+   "final_after": 0.0005,
+   "national_title_after": 0.0,
+   "conference_title_after": 0.7876
+  }
+ ]
+}

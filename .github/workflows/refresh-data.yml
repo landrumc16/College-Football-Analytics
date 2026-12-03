@@ -233,6 +233,10 @@ jobs:
           CFBD_ACQUISITION_ROLE: publication
           GITHUB_TOKEN: ${{ github.token }}
         run: python -m cfb_analytics.postseason
+      - name: Pair the committed scenario packet with the refreshed report
+        # The browser what-if packet is derived from the season report. Production regenerates it at deploy; keeping the
+        # committed copy paired with each refreshed report keeps build_v6_product --check meaningful for pull requests.
+        run: python -m scripts.build_v6_product
       - name: Validate exactly the data about to be published
         # Runs on the refreshed snapshot, report and derived files, so a bad refresh is never committed. The
         # dashboard build skips its duplicate run for this exact validated commit (see dashboard.yml).
@@ -242,6 +246,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/cfbd-*-games.json data/season-*-report.json data/pregame-*-history.json
+          git add web/public/v6-scenario-input.json
           git add docs/evidence/v9/pregame docs/evidence/v9/strength-history web/public/dual-projections.json
           git add docs/evidence/v10/synchronized 2>/dev/null || true
           git add data/cfbd-*-postseason.json web/public/postseason-*.json 2>/dev/null || true

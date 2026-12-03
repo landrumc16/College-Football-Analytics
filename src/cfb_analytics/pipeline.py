@@ -72,7 +72,8 @@ def build_season_report(snapshot: dict, roster: list[dict], settings=ModelSettin
     projections = project_season(
         {t.name: (t.conference, ratings[t.name].adaptive_rating,
                   ratings[t.name].wins, conference_wins[t.name]) for t in teams},
-        [ScheduledGame(g.home, g.away, g.completed) for g in games],
+        # A verified championship game is not a regular-season conference game (amendment A2).
+        [ScheduledGame(g.home, g.away, g.completed, False if g.game_id in title_ids else None) for g in games],
         home_field_advantage=settings.home_field_advantage,
         win_probability_scale=settings.win_probability_scale,
         fcs_rating=settings.fcs_opponent_rating,

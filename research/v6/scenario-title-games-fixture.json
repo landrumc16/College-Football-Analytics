@@ -4,7 +4,7 @@
  "input": {
   "schema_version": 1,
   "season": 2026,
-  "retrieved_at": "2026-12-03T04:45:15.406242+00:00",
+  "retrieved_at": "2026-12-03T13:33:50.540359+00:00",
   "teams": {
    "Georgia": {
     "conference": "SEC",
@@ -1066,7 +1066,7 @@
      "team": "Alabama",
      "conference_title": 0.0,
      "cfp_field": 1.0,
-     "national_title": 0.062
+     "national_title": 0.054
     },
     {
      "team": "Appalachian State",
@@ -1114,7 +1114,7 @@
      "team": "BYU",
      "conference_title": 0.0,
      "cfp_field": 0.756,
-     "national_title": 0.0055
+     "national_title": 0.0045
     },
     {
      "team": "Ball State",
@@ -1300,7 +1300,7 @@
      "team": "Indiana",
      "conference_title": 0.756,
      "cfp_field": 1.0,
-     "national_title": 0.017
+     "national_title": 0.0175
     },
     {
      "team": "Iowa",
@@ -1534,7 +1534,7 @@
      "team": "Notre Dame",
      "conference_title": 0.0,
      "cfp_field": 1.0,
-     "national_title": 0.2405
+     "national_title": 0.2395
     },
     {
      "team": "Ohio",
@@ -1696,13 +1696,13 @@
      "team": "Tennessee",
      "conference_title": 0.0,
      "cfp_field": 1.0,
-     "national_title": 0.0295
+     "national_title": 0.027
     },
     {
      "team": "Texas",
      "conference_title": 0.352,
      "cfp_field": 1.0,
-     "national_title": 0.1075
+     "national_title": 0.114
     },
     {
      "team": "Texas A&M",
@@ -1720,7 +1720,7 @@
      "team": "Texas Tech",
      "conference_title": 0.4365,
      "cfp_field": 1.0,
-     "national_title": 0.0135
+     "national_title": 0.016
     },
     {
      "team": "Toledo",
@@ -1804,7 +1804,7 @@
      "team": "Utah",
      "conference_title": 0.5635,
      "cfp_field": 1.0,
-     "national_title": 0.0445
+     "national_title": 0.045
     },
     {
      "team": "Utah State",
@@ -1834,7 +1834,7 @@
      "team": "Wake Forest",
      "conference_title": 0.368,
      "cfp_field": 1.0,
-     "national_title": 0.017
+     "national_title": 0.0195
     },
     {
      "team": "Washington",
@@ -1902,7 +1902,7 @@
      "team": "Alabama",
      "conference_title": 0.0,
      "cfp_field": 1.0,
-     "national_title": 0.056
+     "national_title": 0.044
     },
     {
      "team": "Appalachian State",
@@ -2094,7 +2094,7 @@
      "team": "Georgia",
      "conference_title": 0.648,
      "cfp_field": 1.0,
-     "national_title": 0.3705
+     "national_title": 0.3715
     },
     {
      "team": "Georgia Southern",
@@ -2136,7 +2136,7 @@
      "team": "Indiana",
      "conference_title": 0.0,
      "cfp_field": 1.0,
-     "national_title": 0.023
+     "national_title": 0.0215
     },
     {
      "team": "Iowa",
@@ -2250,7 +2250,7 @@
      "team": "Miami (FL)",
      "conference_title": 0.632,
      "cfp_field": 1.0,
-     "national_title": 0.0695
+     "national_title": 0.069
     },
     {
      "team": "Miami (OH)",
@@ -2370,7 +2370,7 @@
      "team": "Notre Dame",
      "conference_title": 0.0,
      "cfp_field": 1.0,
-     "national_title": 0.256
+     "national_title": 0.255
     },
     {
      "team": "Ohio",
@@ -2532,13 +2532,13 @@
      "team": "Tennessee",
      "conference_title": 0.0,
      "cfp_field": 1.0,
-     "national_title": 0.02
+     "national_title": 0.026
     },
     {
      "team": "Texas",
      "conference_title": 0.352,
      "cfp_field": 1.0,
-     "national_title": 0.114
+     "national_title": 0.1205
     },
     {
      "team": "Texas A&M",
@@ -2598,7 +2598,7 @@
      "team": "UCLA",
      "conference_title": 1.0,
      "cfp_field": 1.0,
-     "national_title": 0.001
+     "national_title": 0.0005
     },
     {
      "team": "UConn",
@@ -2640,7 +2640,7 @@
      "team": "Utah",
      "conference_title": 0.5635,
      "cfp_field": 1.0,
-     "national_title": 0.0495
+     "national_title": 0.05
     },
     {
      "team": "Utah State",
@@ -2670,7 +2670,7 @@
      "team": "Wake Forest",
      "conference_title": 0.368,
      "cfp_field": 1.0,
-     "national_title": 0.023
+     "national_title": 0.0245
     },
     {
      "team": "Washington",
@@ -2739,7 +2739,7 @@
      "team": "Alabama",
      "conference_title": 0.0,
      "cfp_field": 1.0,
-     "national_title": 0.062
+     "national_title": 0.0545
     },
     {
      "team": "Appalachian State",
@@ -2787,7 +2787,7 @@
      "team": "BYU",
      "conference_title": 0.0,
      "cfp_field": 0.756,
-     "national_title": 0.0055
+     "national_title": 0.0045
     },
     {
      "team": "Ball State",
@@ -2973,7 +2973,7 @@
      "team": "Indiana",
      "conference_title": 0.756,
      "cfp_field": 1.0,
-     "national_title": 0.017
+     "national_title": 0.0175
     },
     {
      "team": "Iowa",
@@ -3087,7 +3087,7 @@
      "team": "Miami (FL)",
      "conference_title": 0.632,
      "cfp_field": 1.0,
-     "national_title": 0.0725
+     "national_title": 0.073
     },
     {
      "team": "Miami (OH)",
@@ -3207,7 +3207,7 @@
      "team": "Notre Dame",
      "conference_title": 0.0,
      "cfp_field": 1.0,
-     "national_title": 0.2405
+     "national_title": 0.2395
     },
     {
      "team": "Ohio",
@@ -3369,13 +3369,13 @@
      "team": "Tennessee",
      "conference_title": 0.0,
      "cfp_field": 1.0,
-     "national_title": 0.0295
+     "national_title": 0.027
     },
     {
      "team": "Texas",
      "conference_title": 0.352,
      "cfp_field": 1.0,
-     "national_title": 0.108
+     "national_title": 0.113
     },
     {
      "team": "Texas A&M",
@@ -3393,7 +3393,7 @@
      "team": "Texas Tech",
      "conference_title": 0.4365,
      "cfp_field": 1.0,
-     "national_title": 0.0135
+     "national_title": 0.016
     },
     {
      "team": "Toledo",
@@ -3477,7 +3477,7 @@
      "team": "Utah",
      "conference_title": 0.5635,
      "cfp_field": 1.0,
-     "national_title": 0.044
+     "national_title": 0.045
     },
     {
      "team": "Utah State",
@@ -3507,7 +3507,7 @@
      "team": "Wake Forest",
      "conference_title": 0.368,
      "cfp_field": 1.0,
-     "national_title": 0.017
+     "national_title": 0.0195
     },
     {
      "team": "Washington",
@@ -3558,7 +3558,7 @@
   "input": {
    "schema_version": 1,
    "season": 2026,
-   "retrieved_at": "2026-12-03T04:45:15.406242+00:00",
+   "retrieved_at": "2026-12-03T13:33:50.540359+00:00",
    "teams": {
     "Georgia": {
      "conference": "SEC",
@@ -4605,7 +4605,7 @@
     "team": "Alabama",
     "conference_title": 0.0,
     "cfp_field": 1.0,
-    "national_title": 0.055
+    "national_title": 0.044
    },
    {
     "team": "Appalachian State",
@@ -4797,7 +4797,7 @@
     "team": "Georgia",
     "conference_title": 0.651,
     "cfp_field": 1.0,
-    "national_title": 0.381
+    "national_title": 0.3885
    },
    {
     "team": "Georgia Southern",
@@ -4839,7 +4839,7 @@
     "team": "Indiana",
     "conference_title": 0.0,
     "cfp_field": 1.0,
-    "national_title": 0.014
+    "national_title": 0.0125
    },
    {
     "team": "Iowa",
@@ -5073,7 +5073,7 @@
     "team": "Notre Dame",
     "conference_title": 0.0,
     "cfp_field": 1.0,
-    "national_title": 0.266
+    "national_title": 0.2625
    },
    {
     "team": "Ohio",
@@ -5235,13 +5235,13 @@
     "team": "Tennessee",
     "conference_title": 0.0,
     "cfp_field": 1.0,
-    "national_title": 0.0165
+    "national_title": 0.019
    },
    {
     "team": "Texas",
     "conference_title": 0.349,
     "cfp_field": 1.0,
-    "national_title": 0.1105
+    "national_title": 0.116
    },
    {
     "team": "Texas A&M",
@@ -5259,7 +5259,7 @@
     "team": "Texas Tech",
     "conference_title": 0.4295,
     "cfp_field": 1.0,
-    "national_title": 0.0145
+    "national_title": 0.0155
    },
    {
     "team": "Toledo",
@@ -5343,7 +5343,7 @@
     "team": "Utah",
     "conference_title": 0.5705,
     "cfp_field": 1.0,
-    "national_title": 0.0505
+    "national_title": 0.05
    },
    {
     "team": "Utah State",

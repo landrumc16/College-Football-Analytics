@@ -1,72 +1,125 @@
 {
- "schema_version": 1,
- "purpose": "Owner-authorized amendments to the frozen V6 incumbent. research/v6/incumbent-baseline.json stays byte-identical (its hash is recorded here); an amendment names each file it changes with the baseline hash it replaces and the exact amended hash. Only files listed in amendable_files may ever be amended here; the rating and prediction engine (model.py, predictions.py) is never amendable through this record.",
- "baseline": {
-  "path": "research/v6/incumbent-baseline.json",
-  "sha256": "9c17973492284ba6ef1aa3199f3c71daf5c5713510bac2874c6b572e1f712ed0"
- },
- "amendable_files": [
-  "src/cfb_analytics/pipeline.py"
- ],
- "amendments": [
-  {
-   "id": "A1-2026-12-03-conference-championships",
-   "authorization": {
-    "by": "repository owner",
-    "instruction": "VERSION 10 — URGENT PRODUCTION RESTORATION AND CHAMPIONSHIP SIMULATION CORRECTION (2026-12-03), section 2: 'The reported conference championship simulation defect is accepted as a legitimate implementation defect requiring correction ... Create a formally documented owner-authorized amendment to the frozen V6 incumbent.'",
-    "scope": "Conference championship simulation and CFP selection rules only. Does not permit unrelated changes to the Official prediction methodology.",
-    "merge": "Requires the owner's explicit approval of the final tested commit of PR #119 before merge."
-   },
-   "files": {
-    "src/cfb_analytics/pipeline.py": {
-     "baseline_sha256": "3c1f0fa576420212b06319c80b3a8e2f4dd3e8f02b529b1517ca82b1ce8c027e",
-     "amended_sha256": "f70a8f6fc3d9572640f4798a5669494c97216d73e8ccd1816bb7a13d6c372fee"
+  "schema_version": 1,
+  "purpose": "Owner-authorized amendments to the frozen V6 incumbent. research/v6/incumbent-baseline.json stays byte-identical (its hash is recorded here); an amendment names each file it changes with the baseline hash it replaces and the exact amended hash. Only files listed in amendable_files may ever be amended here; the rating and prediction engine (model.py, predictions.py) is never amendable through this record.",
+  "baseline": {
+    "path": "research/v6/incumbent-baseline.json",
+    "sha256": "9c17973492284ba6ef1aa3199f3c71daf5c5713510bac2874c6b572e1f712ed0"
+  },
+  "amendable_files": [
+    "src/cfb_analytics/pipeline.py"
+  ],
+  "amendments": [
+    {
+      "id": "A1-2026-12-03-conference-championships",
+      "authorization": {
+        "by": "repository owner",
+        "instruction": "VERSION 10 — URGENT PRODUCTION RESTORATION AND CHAMPIONSHIP SIMULATION CORRECTION (2026-12-03), section 2: 'The reported conference championship simulation defect is accepted as a legitimate implementation defect requiring correction ... Create a formally documented owner-authorized amendment to the frozen V6 incumbent.'",
+        "scope": "Conference championship simulation and CFP selection rules only. Does not permit unrelated changes to the Official prediction methodology.",
+        "merge": "Requires the owner's explicit approval of the final tested commit of PR #119 before merge."
+      },
+      "files": {
+        "src/cfb_analytics/pipeline.py": {
+          "baseline_sha256": "3c1f0fa576420212b06319c80b3a8e2f4dd3e8f02b529b1517ca82b1ce8c027e",
+          "amended_sha256": "f70a8f6fc3d9572640f4798a5669494c97216d73e8ccd1816bb7a13d6c372fee"
+        }
+      },
+      "original_behavior": "The CFP Monte Carlo played the scheduled week-14 conference championship games as ordinary games, then staged its own neutral-site title game between each conference's top two conference-win finishers, so teams outside the real title game won titles and CFP places (Iowa 31.6% Big Ten title and CFP; Texas State 33.8% Pac-12 title). Automatic bids followed the 2024-25 rule (five highest-ranked conference champions).",
+      "corrected_behavior": "Conference championship games named in operations/conference-championships.json (official conference sources) are matched to exactly one scheduled game, simulated once (or fixed when final), and only their two participants can win the title; they never count as regular-season conference wins. Unmatched or unregistered games are reported in cfp.title_game_verification, never inferred. Automatic bids follow the official 2026 rules: ACC, Big Ten, Big 12 and SEC champions; the highest-ranked American, Conference USA, MAC, Mountain West, Pac-12 or Sun Belt team; Notre Dame if ranked in the top 12; the rest at-large; straight seeding, top four byes. Applies to the live CFBD schedule only; frozen demos keep the incumbent rules.",
+      "official_rules": {
+        "championship_games": "operations/conference-championships.json (each entry cites its conference's official page)",
+        "selection": "https://www.ncaa.com/news/football/article/2026-08-11/how-college-football-playoff-works-schedule-selections-rankings-byes-and-more",
+        "source_conflict": "An earlier reading of collegefootballplayoff.com (Nov 30) describes the group bid as the highest-ranked champion; NCAA.com and the CFP selection-guide excerpt say the highest-ranked team. The simulation uses 'team'; official selection validation (cfp_selections.validate) accepts either documented reading and records which matched."
+      },
+      "affected_files": [
+        "src/cfb_analytics/cfp.py",
+        "src/cfb_analytics/pipeline.py",
+        "src/cfb_analytics/v6_scenarios.py",
+        "src/cfb_analytics/dual_publish.py",
+        "src/cfb_analytics/cfp_selections.py",
+        "web/src/scenarios.ts"
+      ],
+      "affected_calculations": [
+        "cfp (conference_title, cfp_field, first_round_bye, later rounds, national_title; new automatic_bid, at_large_bid, title_game_verification)",
+        "projected_bracket",
+        "conference_standings odds columns",
+        "browser what-if (v6 scenario packet)",
+        "Standard/Momentum CFP odds (dual_publish)"
+      ],
+      "unchanged": [
+        "ratings",
+        "game predictions",
+        "rankings (including projected_wins and projected_conference_wins)",
+        "schedule",
+        "model_metadata",
+        "conference_strength",
+        "conference standings records",
+        "archived pregame forecasts"
+      ],
+      "known_limitations": [
+        "projected_conference_wins (rankings) still counts a scheduled championship game as a conference game, as the incumbent did; left unchanged to keep rankings identical.",
+        "'Ranked' in the simulation is the model's projected-win/rating score, not the committee's ranking.",
+        "CFP first-round games are simulated at neutral-site ratings (incumbent behaviour)."
+      ],
+      "before_after": "research/v6/amendments/A1-conference-championships-before-after.json",
+      "regression_tests": [
+        "tests/test_conference_title_games.py",
+        "tests/test_universal_rankings.py",
+        "web/tests/v6-scenarios.mjs",
+        "tests/test_v6_prediction.py::test_production_prediction_engine_matches_the_frozen_incumbent"
+      ]
+    },
+    {
+      "id": "A2-2026-12-03-championship-intelligence-corrections",
+      "authorization": {
+        "by": "repository owner",
+        "instruction": "VERSION 10 — CHAMPIONSHIP CORRECTION APPROVAL AND FINAL DEVELOPMENT DIRECTION (2026-12-03), section 4: 'Correct projected regular-season conference wins so championship games are not incorrectly included. Apply verified first-round playoff home-field and neutral-site rules.' (within the existing M8 scope)",
+        "scope": "Projected regular-season conference wins and CFP first-round venue only. No other change to the Official prediction methodology.",
+        "merge": "Part of the consolidated Pass D release candidate; requires the owner's approval of its final tested commit."
+      },
+      "files": {
+        "src/cfb_analytics/pipeline.py": {
+          "baseline_sha256": "f70a8f6fc3d9572640f4798a5669494c97216d73e8ccd1816bb7a13d6c372fee",
+          "amended_sha256": "ca636e015fbe32b51ed6edf4685bd036617d8edf540d1dc1471a50c8808a25ca"
+        }
+      },
+      "original_behavior": "projected_conference_wins counted a verified conference championship game as a regular-season conference game (e.g. Georgia 8.74 instead of 8.00 with its SEC title game remaining). CFP first-round games were simulated at neutral sites.",
+      "corrected_behavior": "A verified championship game is never a regular-season conference game in the projection (it still counts toward total projected wins, as a real game). Under the official 2026 rules, first-round games are played at the higher seed's home field with the model's home-field edge; quarterfinals, semifinals and the final stay neutral. The incumbent default (no 2026 rules: demos and other sources) is unchanged.",
+      "official_rules": {
+        "first_round": "'Teams seeded 5-12 will play each other in the first round on the home field of the higher-ranked team' (NCAA.com, How the College Football Playoff works, 2026-27, updated Aug 27, 2026)",
+        "later_rounds": "Quarterfinals and semifinals at bowl sites; national championship in Las Vegas (same source)"
+      },
+      "affected_files": [
+        "src/cfb_analytics/pipeline.py",
+        "src/cfb_analytics/projections.py",
+        "src/cfb_analytics/cfp.py",
+        "web/src/scenarios.ts"
+      ],
+      "affected_calculations": [
+        "rankings.projected_conference_wins (title-game participants only)",
+        "conference_standings.projected_conference_wins",
+        "cfp quarterfinal, semifinal, final and national_title (first-round venue)",
+        "browser what-if (same rule)"
+      ],
+      "unchanged": [
+        "ratings",
+        "game predictions",
+        "rank order and every other ranking field",
+        "projected_wins",
+        "cfp_field, automatic_bid, at_large_bid, first_round_bye and conference_title",
+        "projected_bracket",
+        "schedule",
+        "archived pregame forecasts"
+      ],
+      "known_limitations": [
+        "Season projected wins still apply the home-field edge to neutral-site games, as the incumbent did (out of this authorization's scope).",
+        "'Ranked' in the simulation is the model's win/rating score, not the committee's ranking."
+      ],
+      "before_after": "research/v6/amendments/A2-championship-intelligence-before-after.json",
+      "regression_tests": [
+        "tests/test_conference_title_games.py",
+        "tests/test_v6_prediction.py::test_production_prediction_engine_matches_the_frozen_incumbent",
+        "web/tests/v6-scenarios.mjs"
+      ]
     }
-   },
-   "original_behavior": "The CFP Monte Carlo played the scheduled week-14 conference championship games as ordinary games, then staged its own neutral-site title game between each conference's top two conference-win finishers, so teams outside the real title game won titles and CFP places (Iowa 31.6% Big Ten title and CFP; Texas State 33.8% Pac-12 title). Automatic bids followed the 2024-25 rule (five highest-ranked conference champions).",
-   "corrected_behavior": "Conference championship games named in operations/conference-championships.json (official conference sources) are matched to exactly one scheduled game, simulated once (or fixed when final), and only their two participants can win the title; they never count as regular-season conference wins. Unmatched or unregistered games are reported in cfp.title_game_verification, never inferred. Automatic bids follow the official 2026 rules: ACC, Big Ten, Big 12 and SEC champions; the highest-ranked American, Conference USA, MAC, Mountain West, Pac-12 or Sun Belt team; Notre Dame if ranked in the top 12; the rest at-large; straight seeding, top four byes. Applies to the live CFBD schedule only; frozen demos keep the incumbent rules.",
-   "official_rules": {
-    "championship_games": "operations/conference-championships.json (each entry cites its conference's official page)",
-    "selection": "https://www.ncaa.com/news/football/article/2026-08-11/how-college-football-playoff-works-schedule-selections-rankings-byes-and-more",
-    "source_conflict": "An earlier reading of collegefootballplayoff.com (Nov 30) describes the group bid as the highest-ranked champion; NCAA.com and the CFP selection-guide excerpt say the highest-ranked team. The simulation uses 'team'; official selection validation (cfp_selections.validate) accepts either documented reading and records which matched."
-   },
-   "affected_files": [
-    "src/cfb_analytics/cfp.py",
-    "src/cfb_analytics/pipeline.py",
-    "src/cfb_analytics/v6_scenarios.py",
-    "src/cfb_analytics/dual_publish.py",
-    "src/cfb_analytics/cfp_selections.py",
-    "web/src/scenarios.ts"
-   ],
-   "affected_calculations": [
-    "cfp (conference_title, cfp_field, first_round_bye, later rounds, national_title; new automatic_bid, at_large_bid, title_game_verification)",
-    "projected_bracket",
-    "conference_standings odds columns",
-    "browser what-if (v6 scenario packet)",
-    "Standard/Momentum CFP odds (dual_publish)"
-   ],
-   "unchanged": [
-    "ratings",
-    "game predictions",
-    "rankings (including projected_wins and projected_conference_wins)",
-    "schedule",
-    "model_metadata",
-    "conference_strength",
-    "conference standings records",
-    "archived pregame forecasts"
-   ],
-   "known_limitations": [
-    "projected_conference_wins (rankings) still counts a scheduled championship game as a conference game, as the incumbent did; left unchanged to keep rankings identical.",
-    "'Ranked' in the simulation is the model's projected-win/rating score, not the committee's ranking.",
-    "CFP first-round games are simulated at neutral-site ratings (incumbent behaviour)."
-   ],
-   "before_after": "research/v6/amendments/A1-conference-championships-before-after.json",
-   "regression_tests": [
-    "tests/test_conference_title_games.py",
-    "tests/test_universal_rankings.py",
-    "web/tests/v6-scenarios.mjs",
-    "tests/test_v6_prediction.py::test_production_prediction_engine_matches_the_frozen_incumbent"
-   ]
-  }
- ]
+  ]
 }

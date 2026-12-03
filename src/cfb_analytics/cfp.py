@@ -260,11 +260,13 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
                 totals[n]["first_round_bye"] += 1
         if len(field) != 12:
             continue
-        def game(a, b):
-            p = win_probability_from_rating_gap(teams[a]["rating"]-teams[b]["rating"], scale)
+        def game(a, b, edge=0.0):
+            p = win_probability_from_rating_gap(teams[a]["rating"]-teams[b]["rating"]+edge, scale)
             return a if rng.random() < p else b
-        # Seeds 5-12, 6-11, 7-10, 8-9; winners play 4,3,2,1.
-        round_one = [game(field[a-1],field[b-1]) for a,b in ((5,12),(6,11),(7,10),(8,9))]
+        # Seeds 5-12, 6-11, 7-10, 8-9; winners play 4,3,2,1. Under the 2026 rules first-round games are played at the
+        # higher seed's home field (later rounds at neutral bowl sites); otherwise all rounds are neutral (incumbent).
+        first_round_edge = home_edge if selection_rules else 0.0
+        round_one = [game(field[a-1],field[b-1],first_round_edge) for a,b in ((5,12),(6,11),(7,10),(8,9))]
         for n in field[:4] + round_one:
             totals[n]["quarterfinal"] += 1
         quarter = [game(field[a-1],n) for a,n in zip((4,3,2,1),round_one)]
@@ -286,7 +288,7 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
     return {
         "simulations": simulations, "seed": seed,
         "scenario": "current_model_probabilities",
-        "methodology": ("Verified scheduled conference championship games decide those titles; otherwise neutral-site championship games between each conference's two leading conference-win teams, ties resolved by model rating. " if title_games else "Neutral-site championship games between each conference's two leading conference-win teams; ties resolved by model rating. ") + ("Official 2026 CFP rules: ACC, Big Ten, Big 12 and SEC champions, the highest-ranked team from the American, Conference USA, MAC, Mountain West, Pac-12 and Sun Belt (champion or not) and Notre Dame if ranked in the top 12 receive automatic bids; the rest are at-large; straight seeding with byes for the top four. Ranked means the model's projected-win/rating score, not the committee's ranking; committee decisions and conference tiebreakers not modeled." if selection_rules else "Five highest-ranked champions plus seven at-large. Conference-specific qualification and tiebreak rules and CFP committee decisions not modeled."),
+        "methodology": ("Verified scheduled conference championship games decide those titles; otherwise neutral-site championship games between each conference's two leading conference-win teams, ties resolved by model rating. " if title_games else "Neutral-site championship games between each conference's two leading conference-win teams; ties resolved by model rating. ") + ("Official 2026 CFP rules: ACC, Big Ten, Big 12 and SEC champions, the highest-ranked team from the American, Conference USA, MAC, Mountain West, Pac-12 and Sun Belt (champion or not) and Notre Dame if ranked in the top 12 receive automatic bids; the rest are at-large; straight seeding with byes for the top four; first-round games at the higher seed's home field, later rounds at neutral sites. Ranked means the model's projected-win/rating score, not the committee's ranking; committee decisions and conference tiebreakers not modeled." if selection_rules else "Five highest-ranked champions plus seven at-large. Conference-specific qualification and tiebreak rules and CFP committee decisions not modeled."),
         "conference_championships": [
             {"conference": conference,
              "most_common_matchup": list(max(matchups, key=matchups.get)) if matchups else [],
