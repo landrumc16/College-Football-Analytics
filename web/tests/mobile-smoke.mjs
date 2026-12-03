@@ -300,6 +300,9 @@ try {
       if (section === 'trajectory') await page.getByRole('heading', { name: 'Program Trajectory & Momentum', exact: true }).waitFor();
       if (['programs', 'stock', 'contenders'].includes(section)) {
         await page.getByRole('heading', { name: section === 'stock' ? 'Team Stock Watch' : section === 'contenders' ? 'Contenders & Pretenders' : 'Program Intelligence', exact: true }).waitFor();
+        // Contenders loads the National Intelligence panel (withheld when its evidence is unavailable) above the filters;
+        // let it settle so its arrival cannot disturb the scroll measurements below.
+        if (section === 'contenders') await page.waitForLoadState('networkidle');
         await page.locator('.program-intelligence-table th').filter({ hasText: 'Last 5' }).waitFor({ state: 'attached' });
         await page.locator('.program-intelligence-table th').filter({ hasText: 'Vs Forecast' }).waitFor({ state: 'attached' });
         await page.locator('.program-intelligence-table th').filter({ hasText: 'Top 25 wins' }).waitFor({ state: 'attached' });
@@ -329,6 +332,9 @@ try {
         await page.getByLabel('Sort program intelligence').selectOption('recent');
         await page.getByLabel('Sort program intelligence').selectOption('rank');
         await page.getByLabel('Filter programs by conference').selectOption('all');
+        // In Contenders the National Intelligence panel can place the search box below a phone's fold; bring it into view
+        // first so the measurement covers what selection does, not Playwright's own scroll to reach the input.
+        await page.getByLabel('Find a program').scrollIntoViewIfNeeded();
         const scrollBefore = await page.evaluate(() => window.scrollY);
         await page.getByLabel('Find a program').fill(firstTeam);
         await assertReportCard(page, firstTeam);
@@ -344,7 +350,7 @@ try {
           return x.left < y.right && y.left < x.right && x.top < y.bottom && y.top < x.bottom; })));
         if (overlaps) throw new Error('Program filter controls overlap');
         if (await page.locator('.program-intelligence-table tbody tr').count() < 2) throw new Error('Full rankings list must remain below the selected team');
-        const row = page.getByRole('row').filter({ hasText: firstTeam }).first();
+        const row = page.locator('.program-intelligence-table').getByRole('row').filter({ hasText: firstTeam }).first();   // not National Intelligence rows
         const overviewTrend = (await row.locator('td').nth(7).textContent() || '').trim();
         await row.getByRole('button', { name: `Compare ${firstTeam} with another school` }).click();
         await page.getByRole('heading', { name: 'Compare Teams', exact: true }).waitFor();
