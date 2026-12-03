@@ -292,6 +292,21 @@ jobs:
           path: site
           name: github-pages-fast
           retention-days: 7
+      - name: Wait until the uploaded artifact is listed
+        # deploy-pages looks the artifact up once, with no retry. On Dec 2 (run 46958069534) it listed the run's
+        # artifacts 0.24 s after the upload finalized and found none. Wait (at most 60 s) until the listing shows it.
+        if: steps.guard.outputs.deploy == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 30); do
+            count=$(curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages-fast" \
+              | python3 -c 'import json,sys; print(json.load(sys.stdin).get("total_count", 0))' || echo 0)
+            if [ "$count" -ge 1 ]; then echo "artifact listed after $attempt check(s)"; exit 0; fi
+            sleep 2
+          done
+          echo "::warning::github-pages-fast not listed after 60 s; deploying anyway"
       - id: deployment
         if: steps.guard.outputs.deploy == 'true'
         uses: actions/deploy-pages@v4
