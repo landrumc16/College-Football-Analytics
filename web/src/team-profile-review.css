@@ -1,9 +1,10 @@
-/* Keep school actions on one compact row and label the nested profile navigation. */
-.team-profile .profile-tools .team-profile-actions{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
-.team-profile .team-profile-actions button,.team-profile .team-profile-next button{font-size:.875rem;min-height:44px;padding:6px 2px;color:var(--editorial-gold,#e4c79e)}
+/* Group the shortcuts next to their school picker, above the nested profile navigation. */
+.team-profile .profile-tools .team-profile-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1 1 340px;max-width:540px;gap:6px;min-width:0}
+.team-profile .team-profile-actions button{font-size:.875rem;line-height:1.25;min-height:44px;padding:6px 8px;color:var(--editorial-gold,#e4c79e);border:1px solid #46556a;background:#142238;overflow-wrap:anywhere}
+.team-profile .team-profile-actions button:hover{background:#26374e}
+.team-profile .team-profile-actions .team-profile-save{grid-column:1/-1;justify-self:start;background:transparent;border-color:transparent}
 .team-profile-identity{display:flex;align-items:baseline;gap:.5rem .75rem;flex-wrap:wrap}
 .team-profile-identity span{font-size:.8125rem;color:var(--editorial-gold,#e4c79e)}
 .team-profile .team-profile-section-label{margin:0;font-size:.8125rem;font-weight:700}
-.team-profile-next{display:flex;align-items:baseline;justify-content:space-between;gap:0 12px;flex-wrap:wrap}
-.team-profile-next p{margin:0}
-@media(max-width:600px){.team-profile .profile-tools{gap:2px}.team-profile-identity h3{margin:.5rem 0}}
+.team-profile .team-profile-next{margin:0 0 12px}
+@media(max-width:600px){.team-profile .profile-tools{gap:8px}.team-profile .profile-tools .team-profile-actions{grid-template-columns:repeat(2,minmax(0,1fr));flex:none;max-width:none}.team-profile-identity h3{margin:.5rem 0}}

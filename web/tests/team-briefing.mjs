@@ -7,6 +7,7 @@ import { readFile } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
 import { startAsDeclinedVisitor } from './consent-prompt.mjs';
+import { chooseSchool } from './section-navigation.mjs';
 
 const PORT = 4394, base = `http://127.0.0.1:${PORT}/`;
 const server = spawn('npx', ['vite', 'preview', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'], { cwd: 'web', stdio: 'ignore', detached: true });
@@ -87,6 +88,17 @@ try {
     assert.match(await profileAnalyst.textContent(), /Answer:.*Uncertainty:.*Freshness:/s);
     await profileAnalyst.getByRole('button', { name: 'Close the Analyst' }).click();
     assert.equal(await page.locator('.profile-analyst').count(), 0);
+    // The profile shortcut opens the specific school, not the primary favorite or the previous path.
+    await chooseSchool(page, 'Choose School', second);
+    const directPath = page.getByRole('group', { name: 'Team Profile Shortcuts' }).getByRole('button', { name: 'Playoff Path', exact: true });
+    await directPath.focus();
+    await page.keyboard.press('Enter');
+    await panel.getByLabel('Playoff path team').waitFor();
+    assert.equal(await panel.getByLabel('Playoff path team').inputValue(), second);
+    assert.ok(await panel.evaluate(element => document.activeElement === element), 'keyboard focus moves to the path section');
+    await page.goBack();
+    await page.getByRole('heading', { name: 'Team Profile', exact: true }).waitFor();
+    assert.equal(await search.inputValue(), second);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 1);
     // A reload in the same session keeps this visit's comparison point.
     await page.goto(base, { waitUntil: 'networkidle' });

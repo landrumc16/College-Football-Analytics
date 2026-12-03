@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useFavoriteDefaults, useFavoriteSelection } from './FavoriteDefaults'
 import { eligibleSchool } from './favoriteDefaults'
 import { StatExplain } from './StatExplain'
@@ -45,7 +45,9 @@ function RulesCheck({ rules, q, published }: { rules: Rules; q: Qualification; p
   </>
 }
 
-export default function PlayoffPaths({ initialTeam = '' }: { initialTeam?: string }) {
+export default function PlayoffPaths({ initialTeam = '', focusOnOpen = false }: { initialTeam?: string; focusOnOpen?: boolean }) {
+  const panel = useRef<HTMLElement>(null)
+  useEffect(() => { if (focusOnOpen) panel.current?.focus() }, [focusOnOpen])
   const [data, failed] = usePublished<Packet>('v10-playoff-paths.json', valid)
   const { primary } = useFavoriteDefaults()
   const published = data?.teams.map(t => t.team) ?? []
@@ -53,10 +55,12 @@ export default function PlayoffPaths({ initialTeam = '' }: { initialTeam?: strin
   const names = [...new Set([...published, ...extra])].sort((a, b) => a.localeCompare(b))
   const [team, setTeam] = useFavoriteSelection({ scope: 'playoff-path', eligible: names, fallback: published[0] || '', initial: initialTeam })
   const [view, setView] = useState<typeof views[number]['id']>('path')
-  if (failed) return null
-  if (!data) return null
+  if (!data) return focusOnOpen ? <section ref={panel} tabIndex={-1} className="notice playoff-paths" aria-label="Championship and Playoff Paths">
+    <h3>Championship &amp; Playoff Paths</h3>
+    <p role="status">{failed ? 'The playoff paths report is currently unavailable.' : 'Loading the playoff paths report…'}</p>
+  </section> : null
   const t = data.teams.find(x => x.team === team)
-  return <section className="notice playoff-paths" aria-label="Championship and Playoff Paths">
+  return <section ref={panel} tabIndex={-1} className="notice playoff-paths" aria-label="Championship and Playoff Paths">
     <h3>Championship &amp; Playoff Paths</h3>
     <p>{data.status === 'official' ? 'Official selections are published; selection statuses below are official.' : 'Projection: the committee has not announced the field.'} Clinch and elimination statements come only from official facts and rules.</p>
     <label>View <select aria-label="Playoff path view" value={view} onChange={e => setView(e.target.value as typeof view)}>{views.map(v => <option key={v.id} value={v.id}>{v.label}</option>)}</select></label>

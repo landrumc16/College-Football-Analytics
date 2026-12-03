@@ -54,13 +54,13 @@ const predictedForecast = (predictions: Prediction[], game: ScheduleGame, team: 
   return p.home === team ? p.home_win_probability : 1 - p.home_win_probability
 }
 
-export default function TeamProfile({ team, rankings, poll, cfp, schedule, predictions, recruiting, performance, conferences, modelMetadata, section, onSection, scheduleContent, onChoose, onCompare, onStats, lineupAdvisories, advisoryAsOf, onAsk, analyst, favorite, onSaveFavorite }: {
+export default function TeamProfile({ team, rankings, poll, cfp, schedule, predictions, recruiting, performance, conferences, modelMetadata, section, onSection, scheduleContent, onChoose, onCompare, onStats, onPlayoffPath, lineupAdvisories, advisoryAsOf, onAsk, analyst, favorite, onSaveFavorite }: {
   team: string; rankings: Team[]; poll: Poll | null; cfp: Cfp[];
   schedule: ScheduleGame[]; predictions: Prediction[]; recruiting: Recruiting[];
   performance: Record<string, Performance>; conferences: Record<string, ConferenceTeam[]>; modelMetadata?: ModelMetadata;
   section: ProfileSection; onSection: (section: ProfileSection) => void; scheduleContent: ReactNode;
   lineupAdvisories?: Record<string, unknown>; advisoryAsOf?: string; onAsk?: (question: string) => void; analyst?: ReactNode;
-  onChoose: (team: string) => void; onCompare: (team: string) => void; onStats?: (team: string) => void;
+  onChoose: (team: string) => void; onCompare: (team: string) => void; onStats?: (team: string) => void; onPlayoffPath: (team: string) => void;
   favorite: boolean; onSaveFavorite?: (team: string) => void;
 }) {
   const reportCards = useReportCards()
@@ -104,7 +104,19 @@ export default function TeamProfile({ team, rankings, poll, cfp, schedule, predi
   const nextOpponent = nextGame && (nextGame.home === team ? nextGame.away : nextGame.home)
   const tile = (name: string, value: string) => <div className="team-profile-tile" key={name}><small>{name}</small><strong>{value}</strong></div>
   return <section className="notice team-profile">
-    <h2>Team Profile</h2><div className="profile-tools"><SchoolSearch label="Choose School" value={team} onChange={onChoose} onAsk={onAsk} schools={rankings.map(r => r.team).sort((a, b) => a.localeCompare(b))} /><div className="team-profile-actions"><button type="button" onClick={() => onCompare(team)} disabled={!team}>Compare This School</button>{onStats && <button type="button" onClick={() => onStats(team)} disabled={!team}>Offense &amp; Defense</button>}{onSaveFavorite && team && <button type="button" onClick={() => onSaveFavorite(team)}>Save as Favorite</button>}</div></div>
+    <h2>Team Profile</h2>
+    <div className="profile-tools">
+      <SchoolSearch label="Choose School" value={team} onChange={onChoose} onAsk={onAsk} schools={rankings.map(r => r.team).sort((a, b) => a.localeCompare(b))} />
+      <div className="team-profile-actions" role="group" aria-label="Team Profile Shortcuts">
+        <button type="button" onClick={() => onCompare(team)} disabled={!team}>Compare This School</button>
+        {onStats && <button type="button" onClick={() => onStats(team)} disabled={!team}>Offense &amp; Defense</button>}
+        <button type="button" onClick={() => onSection('schedule')} aria-controls="profile-panel" disabled={!team}>Schedule &amp; Predictions</button>
+        <button type="button" onClick={() => onPlayoffPath(team)} disabled={!team}>Playoff Path</button>
+        <button type="button" onClick={() => onSection('history')} aria-controls="profile-panel" disabled={!team}>Team History</button>
+        <button type="button" onClick={() => onSection('card')} aria-controls="profile-panel" disabled={!team}>Program Report Card</button>
+        {onSaveFavorite && team && <button type="button" className="team-profile-save" onClick={() => onSaveFavorite(team)}>Save as Favorite</button>}
+      </div>
+    </div>
     {analyst}
     {team && <><div className="team-profile-identity"><h3>{team}</h3>{favorite && <span>Primary Favorite</span>}</div>
     <p className="team-profile-section-label">Profile Sections</p>
@@ -120,7 +132,7 @@ export default function TeamProfile({ team, rankings, poll, cfp, schedule, predi
       {tile('Projected Wins', current ? current.projected_wins.toFixed(1) : 'Unavailable')}
       {tile('AP Poll', !poll ? 'Poll unavailable' : ap ? '#' + ap : 'Unranked')}
       {tile('Coaches Poll', !poll ? 'Poll unavailable' : coaches ? '#' + coaches : 'Unranked')}
-    </div><div className="team-profile-next"><p><strong>Next Game:</strong> {nextOpponent ?? 'None listed in the current schedule'}</p><button type="button" onClick={() => onSection('schedule')}>Schedule &amp; Predictions</button></div>{current && <StatExplain><p><strong>Model rank</strong> places {team} among all {rankings.length} FBS teams using an equal mix of projected wins and team strength. <strong>Current strength</strong> is the model rating in points: the gap between two teams' ratings is roughly the expected margin on a neutral field.</p><p><strong>Projected wins</strong> are wins so far plus the model's win chances in the remaining games added together, an average rather than a guaranteed record.</p><p>The <strong>AP</strong> and <strong>Coaches</strong> polls are votes by journalists and coaches, shown for comparison. They are not inputs to the model, so the two can disagree.</p></StatExplain>}{current && <><IntelligenceProfile team={team} /><details className="profile-more"><summary>Existing Strength Rankings & Blended Score</summary><StrengthBreakdown team={team} rankings={rankings} schedule={schedule} /></details></>}<details className="profile-more"><summary>Form, Conference and Postseason Details</summary><div className="team-profile-grid">
+    </div><p className="team-profile-next"><strong>Next Game:</strong> {nextOpponent ?? 'None listed in the current schedule'}</p>{current && <StatExplain><p><strong>Model rank</strong> places {team} among all {rankings.length} FBS teams using an equal mix of projected wins and team strength. <strong>Current strength</strong> is the model rating in points: the gap between two teams' ratings is roughly the expected margin on a neutral field.</p><p><strong>Projected wins</strong> are wins so far plus the model's win chances in the remaining games added together, an average rather than a guaranteed record.</p><p>The <strong>AP</strong> and <strong>Coaches</strong> polls are votes by journalists and coaches, shown for comparison. They are not inputs to the model, so the two can disagree.</p></StatExplain>}{current && <><IntelligenceProfile team={team} /><details className="profile-more"><summary>Existing Strength Rankings & Blended Score</summary><StrengthBreakdown team={team} rankings={rankings} schedule={schedule} /></details></>}<details className="profile-more"><summary>Form, Conference and Postseason Details</summary><div className="team-profile-grid">
       {tile('Wins vs Current Model Top 25', schedule.some(g => g.completed && (g.home === team || g.away === team) && g.home_score != null && g.away_score != null) ? String(winsAgainstCurrentTop25) : 'No scored games')}
       {tile('Last Five Completed Games', lastFive.count ? `${lastFive.wins}–${lastFive.losses} (${lastFive.count} games)` : 'No scored games')}
       {tile('Conference', conference?.[0] || 'Unavailable')}
