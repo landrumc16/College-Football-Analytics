@@ -114,12 +114,12 @@ export default function TeamProfile({ team, rankings, poll, cfp, schedule, predi
     {section === 'overview' && <>{current && <Takeaway>{profileTakeaway(team, current.rank, ap, coaches, !!poll)}</Takeaway>}<div className="team-profile-grid">
       {tile('Record', current ? current.wins + '–' + current.losses : 'Unavailable')}
       {tile('Current Model Rank', current ? '#' + current.rank : 'Unavailable')}
+      {tile('CFP Committee Rank', !poll?.cfp_top25?.length ? 'Poll unavailable' : committee ? '#' + committee : 'Unranked')}
+      {tile('Model CFP Chance', playoff ? (100 * playoff.cfp_field).toFixed(1) + '%' : 'Unavailable')}
       {tile('Current Strength', current ? current.rating.toFixed(1) : 'Unavailable')}
       {tile('Projected Wins', current ? current.projected_wins.toFixed(1) : 'Unavailable')}
       {tile('AP Poll', !poll ? 'Poll unavailable' : ap ? '#' + ap : 'Unranked')}
       {tile('Coaches Poll', !poll ? 'Poll unavailable' : coaches ? '#' + coaches : 'Unranked')}
-      {tile('CFP Committee Rank', !poll?.cfp_top25?.length ? 'Poll unavailable' : committee ? '#' + committee : 'Unranked')}
-      {tile('Model CFP Chance', playoff ? (100 * playoff.cfp_field).toFixed(1) + '%' : 'Unavailable')}
     </div><div className="team-profile-next"><p><strong>Next Game:</strong> {nextOpponent ?? 'None listed in the current schedule'}</p><button type="button" onClick={() => onSection('schedule')}>Schedule &amp; Predictions</button></div>{current && <StatExplain><p><strong>Model rank</strong> places {team} among all {rankings.length} FBS teams using an equal mix of projected wins and team strength. <strong>Current strength</strong> is the model rating in points: the gap between two teams' ratings is roughly the expected margin on a neutral field.</p><p><strong>Projected wins</strong> are wins so far plus the model's win chances in the remaining games added together, an average rather than a guaranteed record.</p><p>The <strong>AP</strong> and <strong>Coaches</strong> polls are votes by journalists and coaches, shown for comparison. They are not inputs to the model, so the two can disagree.</p></StatExplain>}{current && <><IntelligenceProfile team={team} /><details className="profile-more"><summary>Existing Strength Rankings & Blended Score</summary><StrengthBreakdown team={team} rankings={rankings} schedule={schedule} /></details></>}<details className="profile-more"><summary>Form, Conference and Postseason Details</summary><div className="team-profile-grid">
       {tile('Wins vs Current Model Top 25', schedule.some(g => g.completed && (g.home === team || g.away === team) && g.home_score != null && g.away_score != null) ? String(winsAgainstCurrentTop25) : 'No scored games')}
       {tile('Last Five Completed Games', lastFive.count ? `${lastFive.wins}–${lastFive.losses} (${lastFive.count} games)` : 'No scored games')}
