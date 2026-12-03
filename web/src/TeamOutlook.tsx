@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { StatExplain } from './StatExplain'
+import type { FastEvent } from './fastResults'
 
 // V10 team and matchup intelligence (v10-team-outlook.json): plain answers to six fan questions. Descriptive only.
 type Edge = { label: string; team_side: string; team_rank: number; opponent_rank: number; edge: number; clear?: boolean; team_n?: number; opponent_n?: number }
@@ -9,7 +10,8 @@ export type Outlook = {
   upcoming: Game[]; answers: Record<string, string>
 }
 type Payload = { schema_version: number; teams: Outlook[]; limitations: string[]; sources?: { report_retrieved_at?: string | null } }
-type Final = { game_id: number; home: string; away: string; home_score: number; away_score: number; status: string }
+type Final = Pick<FastEvent, 'game_id' | 'home' | 'away' | 'home_score' | 'away_score' | 'status'>
+const REFRESH_MS = 60_000                        // same cadence as Game Results (FastResults)
 // Rapid finals are published within minutes; this analysis is rebuilt with the next full publication. Any final the
 // analysis does not yet include is named, never silently mixed in (owner instruction 2026-12-03).
 function newerFinals(): Promise<Final[]> {
@@ -35,11 +37,20 @@ const edgeText = (e: Edge, opponent: string) => `${capital(e.team_side)} ${e.lab
 export default function TeamOutlook({ team }: { team: string }) {
   const [data, setData] = useState<Payload | null>(null)
   const [finals, setFinals] = useState<Final[]>([])
-  useEffect(() => { let active = true; load().then(p => { if (active) setData(p) }).catch(() => undefined); newerFinals().then(f => { if (active) setFinals(f) }); return () => { active = false } }, [])
+  useEffect(() => { let active = true; load().then(p => { if (active) setData(p) }).catch(() => undefined); return () => { active = false } }, [])
+  useEffect(() => {
+    // Keep checking while the profile stays open, so a final published after it opened is still named.
+    let active = true
+    const check = () => newerFinals().then(f => { if (active) setFinals(f) })
+    check()
+    const timer = window.setInterval(check, REFRESH_MS)
+    return () => { active = false; window.clearInterval(timer) }
+  }, [team])
   const t = data?.teams.find(row => row.team === team)
   if (!t) return null
-  const pendingIds = new Set(t.upcoming.map(g => g.game_id))
-  const notReflected = finals.filter(f => pendingIds.has(f.game_id))
+  // Rapid observations may carry string or numeric ids (rapid_results keeps the source's type): compare as strings.
+  const pendingIds = new Set(t.upcoming.map(g => String(g.game_id)))
+  const notReflected = finals.filter(f => pendingIds.has(String(f.game_id)))
   return <details className="profile-more team-outlook"><summary>What the Evidence Says · {capital(t.direction.overall)} · {capital(t.record.verdict)}</summary>
     <p className="team-outlook-freshness"><small>Results through {asOf(data?.sources?.report_retrieved_at)}.</small></p>
     {notReflected.length > 0 && <p role="status" className="team-outlook-stale">{notReflected.map(f => `${f.away} ${f.away_score}, ${f.home} ${f.home_score}${f.status === 'provisional' ? ' (provisional)' : ''}`).join('; ')}: {notReflected.length === 1 ? 'this final is' : 'these finals are'} published in Game Results but not yet included here. These answers update with the next full analysis.</p>}
