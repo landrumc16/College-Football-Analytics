@@ -120,6 +120,67 @@
         "tests/test_v6_prediction.py::test_production_prediction_engine_matches_the_frozen_incumbent",
         "web/tests/v6-scenarios.mjs"
       ]
+    },
+    {
+      "id": "A3-2026-12-03-neutral-site-projected-wins",
+      "authorization": {
+        "by": "repository owner",
+        "instruction": "VERSION 10 — PR #121 APPROVAL AND PASS D CONTINUATION (2026-12-03), section 2: 'I additionally authorize correcting the identified neutral-site venue defect in projected season wins. Document this as a narrowly scoped incumbent amendment.'",
+        "scope": "Venue of remaining games in projected season wins only. Ratings, game predictions and all other methodology unchanged.",
+        "merge": "Part of the consolidated Pass D release candidate; not merged independently; requires the owner's approval of its final tested commit."
+      },
+      "files": {
+        "src/cfb_analytics/pipeline.py": {
+          "baseline_sha256": "ca636e015fbe32b51ed6edf4685bd036617d8edf540d1dc1471a50c8808a25ca",
+          "amended_sha256": "12fd4c6c9f9012239de9504d0e87e97be22a4774837e8e31a4109d94a99ef397"
+        }
+      },
+      "original_behavior": "project_season applied the home-field edge to every remaining game, including neutral-site games (e.g. a 2026 conference championship in Atlanta or Army-Navy), so the listed home team's projected wins were inflated and its opponent's deflated.",
+      "corrected_behavior": "A remaining game marked neutral_site in the CFBD schedule carries no home-field edge in projected wins and projected conference wins; true home games keep the approved edge (3.0 rating points). This matches the game predictions, which already treated neutral sites correctly.",
+      "affected_files": [
+        "src/cfb_analytics/pipeline.py",
+        "src/cfb_analytics/projections.py"
+      ],
+      "affected_calculations": [
+        "rankings.projected_wins and projected_conference_wins (teams with remaining neutral-site games)",
+        "rank_score and rank order (through projected wins)",
+        "conference_standings.projected_conference_wins",
+        "team outlook projected wins (read from the report)"
+      ],
+      "unchanged": [
+        "ratings",
+        "game predictions",
+        "schedule",
+        "model_metadata",
+        "conference_strength",
+        "CFP simulation (it already used neutral sites)",
+        "archived pregame forecasts"
+      ],
+      "evidence_summary": {
+        "teams_with_remaining_neutral_games": [
+          "Army",
+          "Buffalo",
+          "Georgia",
+          "Indiana",
+          "Miami (FL)",
+          "Navy",
+          "Texas",
+          "Texas Tech",
+          "Toledo",
+          "UCLA",
+          "Utah",
+          "Wake Forest"
+        ],
+        "only_those_teams_change_projected_wins": true
+      },
+      "known_limitations": [
+        "The spreadsheet parity replay (parity.py) keeps the original workbook behaviour, which it reproduces by design."
+      ],
+      "before_after": "research/v6/amendments/A3-neutral-site-projected-wins-before-after.json",
+      "regression_tests": [
+        "tests/test_projections_neutral_site.py",
+        "tests/test_v6_prediction.py::test_production_prediction_engine_matches_the_frozen_incumbent"
+      ]
     }
   ]
 }
