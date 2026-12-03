@@ -1,0 +1,33 @@
+{
+ "id": "R11",
+ "title": "Preseason Expectation vs Outcome",
+ "kind": "confirmatory",
+ "registration_sha256": "688bbc3ffa12d70c1df32b2f94c7b359b1867c1fee7bf0155d679b89a545c29a",
+ "data_receipts": {
+  "research/archive/polls/cpa-weekly-ap.json": "a249f5170a47e19b8ba1b3c81c06c622dee15dda1133002baa97dbf7b4398ae5",
+  "research/archive/results/team-season-records-2016-2025.json": "a48189a9e635ab74bc13bbc07629c9e9fb8b189747ed762ca8f3c947a86bb385"
+ },
+ "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",
+ "preseason_ranked_team_seasons": 200,
+ "correlation_preseason_rank_win_pct": 0.43202,
+ "correlation_previous_final_rank_win_pct": 0.36903,
+ "holdout": {
+  "mean": -0.00329,
+  "ci95": [
+   -0.0111,
+   0.00413
+  ],
+  "n": 100,
+  "excludes_zero": false
+ },
+ "preseason_top10_finishing_top10": 0.525,
+ "conclusion": "not supported",
+ "finding": "Among preseason-ranked teams, preseason rank correlates 0.43 with final win rate (previous final rank: 0.37); 52% of preseason top-10 teams finished top 10. The preseason poll does not add detectable information beyond last season’s finish in the holdout.",
+ "alternatives": [
+  "Voters already use last season’s finish, so the two measures overlap heavily.",
+  "Unranked teams (rank 26+ coded as 30) compress the scale."
+ ],
+ "next_research": [
+  "Compare with Hype Index expectations (V4) on the same team-seasons."
+ ]
+}

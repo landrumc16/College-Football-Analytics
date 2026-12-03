@@ -1,0 +1,958 @@
+{
+ "schema": "v10-personnel/1",
+ "season": 2026,
+ "coverage": {
+  "head_coach_seasons": 1343,
+  "by_season": [
+   {
+    "season": 2016,
+    "programs": 129,
+    "head_coach_known": 122,
+    "new_head_coach": 25,
+    "roster_retention_known": 128
+   },
+   {
+    "season": 2017,
+    "programs": 131,
+    "head_coach_known": 121,
+    "new_head_coach": 20,
+    "roster_retention_known": 128
+   },
+   {
+    "season": 2018,
+    "programs": 130,
+    "head_coach_known": 123,
+    "new_head_coach": 18,
+    "roster_retention_known": 130
+   },
+   {
+    "season": 2019,
+    "programs": 130,
+    "head_coach_known": 126,
+    "new_head_coach": 25,
+    "roster_retention_known": 130
+   },
+   {
+    "season": 2020,
+    "programs": 130,
+    "head_coach_known": 125,
+    "new_head_coach": 22,
+    "roster_retention_known": 128
+   },
+   {
+    "season": 2021,
+    "programs": 130,
+    "head_coach_known": 119,
+    "new_head_coach": 17,
+    "roster_retention_known": 128
+   },
+   {
+    "season": 2022,
+    "programs": 131,
+    "head_coach_known": 114,
+    "new_head_coach": 22,
+    "roster_retention_known": 130
+   },
+   {
+    "season": 2023,
+    "programs": 133,
+    "head_coach_known": 121,
+    "new_head_coach": 18,
+    "roster_retention_known": 131
+   },
+   {
+    "season": 2024,
+    "programs": 134,
+    "head_coach_known": 128,
+    "new_head_coach": 30,
+    "roster_retention_known": 133
+   },
+   {
+    "season": 2025,
+    "programs": 136,
+    "head_coach_known": 119,
+    "new_head_coach": 26,
+    "roster_retention_known": 134
+   },
+   {
+    "season": 2026,
+    "programs": 138,
+    "head_coach_known": 125,
+    "new_head_coach": 22,
+    "roster_retention_known": 136
+   }
+  ],
+  "domains": {
+   "head_coach_continuity": {
+    "status": "retained",
+    "source": "CollegeFootballData coach-seasons (V6 foundation)",
+    "scope": "dominant season attribution; not hire dates, interim splits or coordinators"
+   },
+   "roster_retention": {
+    "status": "retained",
+    "source": "SportsDataverse rosters (V6 foundation)",
+    "scope": "observed roster membership; not snaps or returning production"
+   },
+   "returning_production": {
+    "status": "planned after Selection Sunday",
+    "source": "CollegeFootballData /player/returning"
+   },
+   "transfers": {
+    "status": "planned after Selection Sunday",
+    "source": "CollegeFootballData /player/portal (2021+)"
+   },
+   "coaching_changes_detail": {
+    "status": "planned after Selection Sunday",
+    "source": "CollegeFootballData /coaches"
+   },
+   "starting_quarterback": {
+    "status": "unknown",
+    "note": "No verified source retained. Passing attempts alone do not establish a starter; only official team announcements or official depth charts/game notes will be accepted."
+   },
+   "availability": {
+    "status": "unknown",
+    "note": "No official availability reports are retained; injuries and suspensions stay unknown."
+   }
+  },
+  "historical_pregame_eligible": false,
+  "limitations": [
+   "Season labels are not original publication times; historical pregame use is blocked",
+   "Historical roster biography experience excluded due to backfill risk",
+   "Roster overlap measures membership, not returning playing production",
+   "Dominant head-coach continuity is not a causal coaching score or exact effective-date history",
+   "247-derived recruiting and roster observations are publisher snapshots, not independently corroborated player facts",
+   "2020 remains retained for source coverage but excluded from V5 trajectory and primary V6 evaluation"
+  ]
+ },
+ "teams": {
+  "Air Force": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5695364238410596,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Akron": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5728155339805825,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Alabama": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5158730158730159,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Appalachian State": {
+   "head_coach": "continuing",
+   "roster_retention": 0.3185840707964602,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Arizona": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5636363636363636,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Arizona State": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5462962962962963,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Arkansas": {
+   "head_coach": "unknown",
+   "roster_retention": 0.34782608695652173,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Arkansas State": {
+   "head_coach": "continuing",
+   "roster_retention": 0.3983739837398374,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Army": {
+   "head_coach": "continuing",
+   "roster_retention": 0.6892655367231638,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Auburn": {
+   "head_coach": "unknown",
+   "roster_retention": 0.43859649122807015,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "BYU": {
+   "head_coach": "continuing",
+   "roster_retention": 0.6068376068376068,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Ball State": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5181818181818182,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Baylor": {
+   "head_coach": "continuing",
+   "roster_retention": 0.4915254237288136,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Boise State": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5963302752293578,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Boston College": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5555555555555556,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Bowling Green": {
+   "head_coach": "continuing",
+   "roster_retention": 0.4722222222222222,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Buffalo": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5478260869565217,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "California": {
+   "head_coach": "new",
+   "roster_retention": 0.5350877192982456,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Central Michigan": {
+   "head_coach": "continuing",
+   "roster_retention": 0.4716981132075472,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Charlotte": {
+   "head_coach": "continuing",
+   "roster_retention": 0.4537037037037037,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Cincinnati": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5363636363636364,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Clemson": {
+   "head_coach": "continuing",
+   "roster_retention": 0.626984126984127,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Coastal Carolina": {
+   "head_coach": "new",
+   "roster_retention": 0.3425925925925926,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Colorado": {
+   "head_coach": "continuing",
+   "roster_retention": 0.3333333333333333,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Colorado State": {
+   "head_coach": "unknown",
+   "roster_retention": 0.35185185185185186,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Delaware": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5315315315315315,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Duke": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5825242718446602,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "East Carolina": {
+   "head_coach": "continuing",
+   "roster_retention": 0.568,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Eastern Michigan": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5175438596491229,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Florida": {
+   "head_coach": "unknown",
+   "roster_retention": 0.49586776859504134,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Florida Atlantic": {
+   "head_coach": "continuing",
+   "roster_retention": 0.45045045045045046,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Florida International": {
+   "head_coach": "continuing",
+   "roster_retention": 0.47706422018348627,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Florida State": {
+   "head_coach": "continuing",
+   "roster_retention": 0.4351851851851852,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Fresno State": {
+   "head_coach": "continuing",
+   "roster_retention": 0.6460176991150443,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Georgia": {
+   "head_coach": "continuing",
+   "roster_retention": 0.6439393939393939,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Georgia Southern": {
+   "head_coach": "continuing",
+   "roster_retention": 0.6333333333333333,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Georgia State": {
+   "head_coach": "continuing",
+   "roster_retention": 0.4180327868852459,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Georgia Tech": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5660377358490566,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Hawai'i": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5727272727272728,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Houston": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5945945945945946,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Illinois": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Indiana": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5754716981132075,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Iowa": {
+   "head_coach": "continuing",
+   "roster_retention": 0.6422018348623854,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Iowa State": {
+   "head_coach": "new",
+   "roster_retention": 0.35537190082644626,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Jacksonville State": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5371900826446281,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "James Madison": {
+   "head_coach": "new",
+   "roster_retention": 0.415929203539823,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Kansas": {
+   "head_coach": "continuing",
+   "roster_retention": 0.4642857142857143,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Kansas State": {
+   "head_coach": "new",
+   "roster_retention": 0.4818181818181818,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Kennesaw State": {
+   "head_coach": "continuing",
+   "roster_retention": 0.43564356435643564,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Kent State": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5769230769230769,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Kentucky": {
+   "head_coach": "new",
+   "roster_retention": 0.4424778761061947,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "LSU": {
+   "head_coach": "unknown",
+   "roster_retention": 0.40540540540540543,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Liberty": {
+   "head_coach": "continuing",
+   "roster_retention": 0.44339622641509435,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Louisiana": {
+   "head_coach": "continuing",
+   "roster_retention": 0.6542056074766355,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Louisiana Tech": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5794392523364486,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Louisville": {
+   "head_coach": "continuing",
+   "roster_retention": 0.41284403669724773,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Marshall": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5471698113207547,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Maryland": {
+   "head_coach": "continuing",
+   "roster_retention": 0.638095238095238,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Massachusetts": {
+   "head_coach": "continuing",
+   "roster_retention": 0.45454545454545453,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Memphis": {
+   "head_coach": "new",
+   "roster_retention": 0.22131147540983606,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Miami (FL)": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5785123966942148,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Miami (OH)": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5892857142857143,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Michigan": {
+   "head_coach": "new",
+   "roster_retention": 0.5798319327731093,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Michigan State": {
+   "head_coach": "new",
+   "roster_retention": 0.4083333333333333,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Middle Tennessee": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5405405405405406,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Minnesota": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5727272727272728,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Mississippi State": {
+   "head_coach": "continuing",
+   "roster_retention": 0.4322033898305085,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Missouri": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5315315315315315,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Missouri State": {
+   "head_coach": "new",
+   "roster_retention": 0.5523809523809524,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "NC State": {
+   "head_coach": "continuing",
+   "roster_retention": 0.56,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Navy": {
+   "head_coach": "continuing",
+   "roster_retention": 0.6701030927835051,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Nebraska": {
+   "head_coach": "continuing",
+   "roster_retention": 0.6666666666666666,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Nevada": {
+   "head_coach": "continuing",
+   "roster_retention": 0.4716981132075472,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "New Mexico": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5412844036697247,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "New Mexico State": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5185185185185185,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "North Carolina": {
+   "head_coach": "continuing",
+   "roster_retention": 0.4722222222222222,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "North Dakota State": {
+   "head_coach": "unknown",
+   "roster_retention": null,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "North Texas": {
+   "head_coach": "new",
+   "roster_retention": 0.3008849557522124,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Northern Illinois": {
+   "head_coach": "new",
+   "roster_retention": 0.45535714285714285,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Northwestern": {
+   "head_coach": "continuing",
+   "roster_retention": 0.7027027027027027,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Notre Dame": {
+   "head_coach": "continuing",
+   "roster_retention": 0.6052631578947368,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Ohio": {
+   "head_coach": "new",
+   "roster_retention": 0.5714285714285714,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Ohio State": {
+   "head_coach": "continuing",
+   "roster_retention": 0.49166666666666664,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Oklahoma": {
+   "head_coach": "continuing",
+   "roster_retention": 0.6036036036036037,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Oklahoma State": {
+   "head_coach": "unknown",
+   "roster_retention": 0.20869565217391303,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Old Dominion": {
+   "head_coach": "continuing",
+   "roster_retention": 0.49557522123893805,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Ole Miss": {
+   "head_coach": "new",
+   "roster_retention": 0.5210084033613446,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Oregon": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5221238938053098,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Oregon State": {
+   "head_coach": "unknown",
+   "roster_retention": 0.5217391304347826,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Penn State": {
+   "head_coach": "unknown",
+   "roster_retention": 0.390625,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Pittsburgh": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5603448275862069,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Purdue": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5206611570247934,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Rice": {
+   "head_coach": "continuing",
+   "roster_retention": 0.4766355140186916,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Rutgers": {
+   "head_coach": "continuing",
+   "roster_retention": 0.6541353383458647,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "SMU": {
+   "head_coach": "continuing",
+   "roster_retention": 0.4915254237288136,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Sacramento State": {
+   "head_coach": "unknown",
+   "roster_retention": null,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Sam Houston State": {
+   "head_coach": "continuing",
+   "roster_retention": 0.42857142857142855,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "San Diego State": {
+   "head_coach": "continuing",
+   "roster_retention": 0.45714285714285713,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "San José State": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5294117647058824,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "South Alabama": {
+   "head_coach": "continuing",
+   "roster_retention": 0.4745762711864407,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "South Carolina": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5614035087719298,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "South Florida": {
+   "head_coach": "new",
+   "roster_retention": 0.44537815126050423,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Southern Miss": {
+   "head_coach": "new",
+   "roster_retention": 0.33035714285714285,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Stanford": {
+   "head_coach": "new",
+   "roster_retention": 0.7407407407407407,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Syracuse": {
+   "head_coach": "continuing",
+   "roster_retention": 0.512,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "TCU": {
+   "head_coach": "continuing",
+   "roster_retention": 0.6239316239316239,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Temple": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5042735042735043,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Tennessee": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5225225225225225,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Texas": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5585585585585585,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Texas A&M": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5413533834586466,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Texas State": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5625,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Texas Tech": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5625,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Toledo": {
+   "head_coach": "new",
+   "roster_retention": 0.40336134453781514,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Troy": {
+   "head_coach": "continuing",
+   "roster_retention": 0.48598130841121495,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Tulane": {
+   "head_coach": "new",
+   "roster_retention": 0.5862068965517241,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Tulsa": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "UAB": {
+   "head_coach": "unknown",
+   "roster_retention": 0.40186915887850466,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "UCF": {
+   "head_coach": "continuing",
+   "roster_retention": 0.4642857142857143,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "UCLA": {
+   "head_coach": "unknown",
+   "roster_retention": 0.5181818181818182,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "UConn": {
+   "head_coach": "new",
+   "roster_retention": 0.25210084033613445,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "ULM": {
+   "head_coach": "continuing",
+   "roster_retention": 0.47115384615384615,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "UNLV": {
+   "head_coach": "continuing",
+   "roster_retention": 0.47706422018348627,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "USC": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5344827586206896,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "UTEP": {
+   "head_coach": "continuing",
+   "roster_retention": 0.425,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "UTSA": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5206611570247934,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Utah": {
+   "head_coach": "new",
+   "roster_retention": 0.5258620689655172,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Utah State": {
+   "head_coach": "continuing",
+   "roster_retention": 0.41284403669724773,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Vanderbilt": {
+   "head_coach": "continuing",
+   "roster_retention": 0.603448275862069,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Virginia": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5793650793650794,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Virginia Tech": {
+   "head_coach": "unknown",
+   "roster_retention": 0.584070796460177,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Wake Forest": {
+   "head_coach": "continuing",
+   "roster_retention": 0.49586776859504134,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Washington": {
+   "head_coach": "continuing",
+   "roster_retention": 0.5714285714285714,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Washington State": {
+   "head_coach": "new",
+   "roster_retention": 0.453781512605042,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "West Virginia": {
+   "head_coach": "continuing",
+   "roster_retention": 0.272,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Western Kentucky": {
+   "head_coach": "continuing",
+   "roster_retention": 0.4230769230769231,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Western Michigan": {
+   "head_coach": "continuing",
+   "roster_retention": 0.49523809523809526,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Wisconsin": {
+   "head_coach": "continuing",
+   "roster_retention": 0.4827586206896552,
+   "starting_quarterback": null,
+   "availability": null
+  },
+  "Wyoming": {
+   "head_coach": "continuing",
+   "roster_retention": 0.6260869565217392,
+   "starting_quarterback": null,
+   "availability": null
+  }
+ },
+ "policy": "Descriptive context. Personnel never adjusts predictions without a study and owner approval. Unknown values are shown as unknown."
+}

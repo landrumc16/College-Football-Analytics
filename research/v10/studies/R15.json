@@ -1,0 +1,18 @@
+{
+ "id": "R15",
+ "title": "Combined Opponent-Adjusted Measures (Prospective)",
+ "kind": "confirmatory",
+ "registration_sha256": "26d6275a8aba201c33479814c8210a50a5758f60f97bbc4c5833cf48bca1a261",
+ "data_receipts": {
+  "research/v10/frozen/r15-combined-measures.json": "cc3745d024a83bc72ddab615931e4d586fbe3185b0a89e16c76cea8baa660217",
+  "research/v8/challenger-features.json.gz": "58ec8344e3ab499df1f30b503122cb0272bd9d4ce93dca6dcb36a4ab25ca5d94"
+ },
+ "holdout_status": "prospective: 2027 games did not exist when the design and coefficients were frozen",
+ "frozen_ridge": 800,
+ "frozen_fit_games": 5088,
+ "confirmation_games_available": 0,
+ "conclusion": "awaiting data",
+ "finding": "Registered and frozen on 2026-12-03. Evaluated once on 2027 games after 2028-01-25; no interim results are computed.",
+ "alternatives": [],
+ "next_research": []
+}

@@ -1,0 +1,130 @@
+{
+ "frozen_for": "R15",
+ "registration_sha256": "26d6275a8aba201c33479814c8210a50a5758f60f97bbc4c5833cf48bca1a261",
+ "frozen_on": "2026-12-03",
+ "fit_games": 5088,
+ "fit_games_by_season": {
+  "2016": 551,
+  "2017": 558,
+  "2018": 554,
+  "2019": 557,
+  "2021": 561,
+  "2022": 563,
+  "2023": 579,
+  "2024": 578,
+  "2025": 587
+ },
+ "confirmation_games_present_at_freeze": 0,
+ "standardization": {
+  "efficiency:epa": {
+   "mean": 0.0066982418822277325,
+   "sd": 0.15724653445936979
+  },
+  "efficiency:sr": {
+   "mean": 0.003090783313735726,
+   "sd": 0.06779834920820055
+  },
+  "scoring:ppd": {
+   "mean": 0.04596345241983956,
+   "sd": 0.849994768142788
+  },
+  "explosive:expl": {
+   "mean": 0.0010714223262719364,
+   "sd": 0.03502184021867919
+  },
+  "rush_pass:rush_sr": {
+   "mean": 0.0034996779668189266,
+   "sd": 0.07573027328935243
+  },
+  "rush_pass:pass_sr": {
+   "mean": 0.002589463402999508,
+   "sd": 0.07854152247184858
+  },
+  "situational:third": {
+   "mean": 0.0026617921022824855,
+   "sd": 0.08823653629274991
+  },
+  "situational:rz_td": {
+   "mean": 0.004920569556622608,
+   "sd": 0.1408137669027092
+  },
+  "situational:to": {
+   "mean": 0.0009397122967154304,
+   "sd": 0.057920808473995264
+  },
+  "situational:sack": {
+   "mean": 0.0005517165406551698,
+   "sd": 0.033856243182655434
+  }
+ },
+ "tuning": {
+  "grid_results": [
+   {
+    "ridge": 0,
+    "cv_mse": 259.19752787089305
+   },
+   {
+    "ridge": 10,
+    "cv_mse": 259.14871385391956
+   },
+   {
+    "ridge": 25,
+    "cv_mse": 259.1032013988277
+   },
+   {
+    "ridge": 50,
+    "cv_mse": 259.05103764903873
+   },
+   {
+    "ridge": 100,
+    "cv_mse": 258.9770550073545
+   },
+   {
+    "ridge": 200,
+    "cv_mse": 258.8779604371053
+   },
+   {
+    "ridge": 400,
+    "cv_mse": 258.76800957405743
+   },
+   {
+    "ridge": 800,
+    "cv_mse": 258.7006354834862
+   },
+   {
+    "ridge": 1600,
+    "cv_mse": 258.7978965795991
+   },
+   {
+    "ridge": 3200,
+    "cv_mse": 259.25757021303264
+   },
+   {
+    "ridge": 6400,
+    "cv_mse": 260.23671698258323
+   }
+  ],
+  "chosen_ridge": 800
+ },
+ "extended_coefficients": {
+  "intercept": 0.8090107008351364,
+  "gap": 0.6576811924530717,
+  "efficiency:epa": 0.5591380639578474,
+  "efficiency:sr": 1.0581187622232404,
+  "scoring:ppd": 0.7485921132053316,
+  "explosive:expl": 1.3037300789798814,
+  "rush_pass:rush_sr": 1.2299829230814616,
+  "rush_pass:pass_sr": 0.49302420721309476,
+  "situational:third": -0.1139309595830913,
+  "situational:rz_td": 0.18952175784128125,
+  "situational:to": -0.15221771949531607,
+  "situational:sack": 0.2957908655566377
+ },
+ "baseline_coefficients": {
+  "intercept": -0.28978961172398787,
+  "gap": 0.9876916874504061
+ },
+ "input_sha256": {
+  "research/v8/challenger-features.json.gz": "58ec8344e3ab499df1f30b503122cb0272bd9d4ce93dca6dcb36a4ab25ca5d94"
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "id": "R5",
+ "title": "Turnover and Close-Game Sustainability",
+ "kind": "confirmatory",
+ "registration_sha256": "0022b712cbca12dbfc5b417c6b8af8dd5363b26fd5f818c1ed33d297bcda87fd",
+ "data_receipts": {
+  "research/v8/team-games/2016.json.gz": "f2dd3c891d3ef378b8bcdd2de66323c01a7bdf60e59f792fef63cc8ce672fa84",
+  "research/v8/team-games/2017.json.gz": "fd01bb200bf8a345c99cd3f247b01d321320afed190fb3ccbf012d9085334cab",
+  "research/v8/team-games/2018.json.gz": "a995ce2630d1170c69835fb872be483308bc8cbc0dea9731994b8f4d5ae4e424",
+  "research/v8/team-games/2019.json.gz": "9b9a06ce8eb677abbe7e890caa44621e3942c32c129efd1e01ce8d625aebe093",
+  "research/v8/team-games/2021.json.gz": "dfff79b19ef73d6838b75c459f97894b1184b0617b9f58af38c969958a7ed27e",
+  "research/v8/team-games/2022.json.gz": "574d471c1c1b435f63da3c2f95dbcda3be7af3e597ff5cce35680d2b2558b593",
+  "research/v8/team-games/2023.json.gz": "cf3cb3f7b0970027e50b748b18b38b53db081f761f950a9b473123486294a15e",
+  "research/v8/team-games/2024.json.gz": "38ae77023a06522a1b8e137fbfc094724393743c65b126abd9ccc531d5751771",
+  "research/v8/team-games/2025.json.gz": "9f3ad8b8469012a1109632dc3fad2cb7ce5b60c897d16bb28432d29008ce57da"
+ },
+ "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",
+ "persistence": {
+  "turnover margin": {
+   "team_seasons": 1182,
+   "first_to_second_half_correlation": 0.16727,
+   "ci95": [
+    0.11807,
+    0.21018
+   ]
+  },
+  "one-score win rate": {
+   "team_seasons": 580,
+   "first_to_second_half_correlation": 0.07856,
+   "ci95": [
+    -0.01296,
+    0.15166
+   ]
+  },
+  "point margin (benchmark)": {
+   "team_seasons": 1182,
+   "first_to_second_half_correlation": 0.53978,
+   "ci95": [
+    0.501,
+    0.57641
+   ]
+  }
+ },
+ "split": "weeks 1-7 vs weeks 8+ of the regular season",
+ "conclusion": "supported",
+ "finding": "First-half turnover margin correlates 0.17 with second-half turnover margin and one-score win rate 0.08, against 0.54 for point margin: both largely regress, so records built on them are fragile.",
+ "alternatives": [
+  "Second-half schedules differ (conference play), which lowers every correlation.",
+  "Turnover forcing has a small real component (pressure, ball skills) inside the noise."
+ ],
+ "next_research": [
+  "Separate fumble recoveries from interceptions once play-level turnover types are retained."
+ ]
+}

@@ -1,0 +1,254 @@
+{
+ "id": "R2",
+ "title": "Opponent-Adjusted Offense and Defense",
+ "kind": "confirmatory",
+ "registration_sha256": "f29144910e4cfc68225c2c816211f5759a8e1d93b5c1528359c47d2a81f425c6",
+ "data_receipts": {
+  "research/v8/challenger-features.json.gz": "58ec8344e3ab499df1f30b503122cb0272bd9d4ce93dca6dcb36a4ab25ca5d94"
+ },
+ "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",
+ "measures": [
+  {
+   "measure": "efficiency:epa",
+   "rmse_gain_points": 0.0738,
+   "diff": -2.32435,
+   "ci95": [
+    -3.10575,
+    -1.54768
+   ],
+   "p_adjusted": 0.0,
+   "adds_value": true,
+   "coefficient": 26.1295,
+   "replication_2026": {
+    "mean": -10.53938,
+    "ci95": [
+     -18.541,
+     -2.98366
+    ],
+    "n": 410,
+    "excludes_zero": true
+   },
+   "replicated_2026": true
+  },
+  {
+   "measure": "efficiency:sr",
+   "rmse_gain_points": 0.1923,
+   "diff": -6.03396,
+   "ci95": [
+    -8.59179,
+    -3.4246
+   ],
+   "p_adjusted": 1e-05,
+   "adds_value": true,
+   "coefficient": 63.2446,
+   "replication_2026": {
+    "mean": -7.99212,
+    "ci95": [
+     -16.85646,
+     -0.07431
+    ],
+    "n": 410,
+    "excludes_zero": true
+   },
+   "replicated_2026": true
+  },
+  {
+   "measure": "scoring:ppd",
+   "rmse_gain_points": 0.0131,
+   "diff": -0.41317,
+   "ci95": [
+    -1.60717,
+    1.29611
+   ],
+   "p_adjusted": 0.57694,
+   "adds_value": false,
+   "coefficient": 5.9077,
+   "replication_2026": {
+    "mean": -8.10633,
+    "ci95": [
+     -17.93608,
+     1.5789
+    ],
+    "n": 410,
+    "excludes_zero": false
+   },
+   "replicated_2026": false
+  },
+  {
+   "measure": "explosive:expl",
+   "rmse_gain_points": 0.1082,
+   "diff": -3.40541,
+   "ci95": [
+    -4.46955,
+    -2.36409
+   ],
+   "p_adjusted": 0.0,
+   "adds_value": true,
+   "coefficient": 76.9211,
+   "replication_2026": {
+    "mean": -10.28066,
+    "ci95": [
+     -17.05992,
+     -3.34241
+    ],
+    "n": 410,
+    "excludes_zero": true
+   },
+   "replicated_2026": true
+  },
+  {
+   "measure": "rush_pass:rush_sr",
+   "rmse_gain_points": 0.1407,
+   "diff": -4.42337,
+   "ci95": [
+    -5.539,
+    -3.5429
+   ],
+   "p_adjusted": 0.0,
+   "adds_value": true,
+   "coefficient": 39.8552,
+   "replication_2026": {
+    "mean": -4.29403,
+    "ci95": [
+     -11.14818,
+     2.51754
+    ],
+    "n": 410,
+    "excludes_zero": false
+   },
+   "replicated_2026": false
+  },
+  {
+   "measure": "rush_pass:pass_sr",
+   "rmse_gain_points": 0.0661,
+   "diff": -2.08361,
+   "ci95": [
+    -3.62682,
+    -0.83236
+   ],
+   "p_adjusted": 0.00496,
+   "adds_value": true,
+   "coefficient": 21.3476,
+   "replication_2026": {
+    "mean": -3.03291,
+    "ci95": [
+     -6.84701,
+     0.64197
+    ],
+    "n": 410,
+    "excludes_zero": false
+   },
+   "replicated_2026": false
+  },
+  {
+   "measure": "situational:third",
+   "rmse_gain_points": 0.0289,
+   "diff": -0.91276,
+   "ci95": [
+    -1.99915,
+    0.19551
+   ],
+   "p_adjusted": 0.11448,
+   "adds_value": false,
+   "coefficient": 11.0584,
+   "replication_2026": {
+    "mean": -0.85403,
+    "ci95": [
+     -3.17723,
+     1.37545
+    ],
+    "n": 410,
+    "excludes_zero": false
+   },
+   "replicated_2026": false
+  },
+  {
+   "measure": "situational:rz_td",
+   "rmse_gain_points": 0.0139,
+   "diff": -0.43794,
+   "ci95": [
+    -0.76824,
+    -0.11473
+   ],
+   "p_adjusted": 0.01077,
+   "adds_value": false,
+   "coefficient": 7.3471,
+   "replication_2026": {
+    "mean": 0.95567,
+    "ci95": [
+     -2.06878,
+     3.80913
+    ],
+    "n": 410,
+    "excludes_zero": false
+   },
+   "replicated_2026": false
+  },
+  {
+   "measure": "situational:to",
+   "rmse_gain_points": -0.0306,
+   "diff": 0.96599,
+   "ci95": [
+    0.60199,
+    1.33797
+   ],
+   "p_adjusted": 0.0,
+   "adds_value": false,
+   "coefficient": 8.5788,
+   "replication_2026": {
+    "mean": -0.0575,
+    "ci95": [
+     -1.5249,
+     1.43196
+    ],
+    "n": 410,
+    "excludes_zero": false
+   },
+   "replicated_2026": false
+  },
+  {
+   "measure": "situational:sack",
+   "rmse_gain_points": 0.0195,
+   "diff": -0.61668,
+   "ci95": [
+    -0.80238,
+    -0.35573
+   ],
+   "p_adjusted": 0.0,
+   "adds_value": false,
+   "coefficient": 13.7616,
+   "replication_2026": {
+    "mean": -0.73389,
+    "ci95": [
+     -1.98931,
+     0.56142
+    ],
+    "n": 410,
+    "excludes_zero": false
+   },
+   "replicated_2026": false
+  }
+ ],
+ "holdout_games": 2307,
+ "early_season_holdout_games": 165,
+ "epa_overall": {
+  "mean": -2.32435,
+  "ci95": [
+   -3.10575,
+   -1.54768
+  ],
+  "n": 2307,
+  "excludes_zero": true,
+  "rmse_base": 15.78844,
+  "rmse_extended": 15.71465
+ },
+ "conclusion": "supported",
+ "finding": "Measures adding value beyond the rating gap after false-discovery control: efficiency:epa, efficiency:sr, explosive:expl, rush_pass:rush_sr, rush_pass:pass_sr. Replicated on completed 2026 games: efficiency:epa, efficiency:sr, explosive:expl.",
+ "alternatives": [
+  "The rating gap is itself built from margins, which embed offense and defense quality.",
+  "Measures may help in combination (the V8 challenger) while failing individually."
+ ],
+ "next_research": [
+  "Measure the combined block (all measures together) with a ridge penalty."
+ ]
+}

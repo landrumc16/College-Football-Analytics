@@ -1,0 +1,223 @@
+{
+ "frozen_for": "R13",
+ "source": "research/v7/historical-validation.json",
+ "source_sha256": "d6a31a2e9912b8efe3b062310fd8079d9a0198f65e341fe9bff0863dd4ed2b65",
+ "model_vs_market": {
+  "all_authentic": {
+   "average_minus_market_brier": {
+    "ci95": [
+     -0.0017,
+     0.0099
+    ],
+    "mean": 0.0042
+   },
+   "calibration": {
+    "market_spread_implied": [
+     {
+      "ci95": [
+       0.0,
+       0.184
+      ],
+      "games": 17,
+      "lower": 0,
+      "mean_predicted": 0.126,
+      "observed_home_win_rate": 0.0,
+      "upper": 0.2
+     },
+     {
+      "ci95": [
+       0.158,
+       0.372
+      ],
+      "games": 60,
+      "lower": 0.2,
+      "mean_predicted": 0.32,
+      "observed_home_win_rate": 0.25,
+      "upper": 0.4
+     },
+     {
+      "ci95": [
+       0.384,
+       0.632
+      ],
+      "games": 59,
+      "lower": 0.4,
+      "mean_predicted": 0.504,
+      "observed_home_win_rate": 0.508,
+      "upper": 0.6
+     },
+     {
+      "ci95": [
+       0.604,
+       0.813
+      ],
+      "games": 68,
+      "lower": 0.6,
+      "mean_predicted": 0.684,
+      "observed_home_win_rate": 0.721,
+      "upper": 0.8
+     },
+     {
+      "ci95": [
+       0.72,
+       0.907
+      ],
+      "games": 60,
+      "lower": 0.8,
+      "mean_predicted": 0.892,
+      "observed_home_win_rate": 0.833,
+      "upper": 1.0
+     }
+    ],
+    "model": [
+     {
+      "ci95": [
+       0.031,
+       0.328
+      ],
+      "games": 18,
+      "lower": 0,
+      "mean_predicted": 0.143,
+      "observed_home_win_rate": 0.111,
+      "upper": 0.2
+     },
+     {
+      "ci95": [
+       0.173,
+       0.425
+      ],
+      "games": 46,
+      "lower": 0.2,
+      "mean_predicted": 0.314,
+      "observed_home_win_rate": 0.283,
+      "upper": 0.4
+     },
+     {
+      "ci95": [
+       0.359,
+       0.587
+      ],
+      "games": 70,
+      "lower": 0.4,
+      "mean_predicted": 0.508,
+      "observed_home_win_rate": 0.471,
+      "upper": 0.6
+     },
+     {
+      "ci95": [
+       0.528,
+       0.757
+      ],
+      "games": 63,
+      "lower": 0.6,
+      "mean_predicted": 0.693,
+      "observed_home_win_rate": 0.651,
+      "upper": 0.8
+     },
+     {
+      "ci95": [
+       0.713,
+       0.894
+      ],
+      "games": 67,
+      "lower": 0.8,
+      "mean_predicted": 0.881,
+      "observed_home_win_rate": 0.821,
+      "upper": 1.0
+     }
+    ]
+   },
+   "conclusion": "The closing-spread market was more accurate than the model on these games (Brier interval excludes zero). No evidence that model-market disagreement carried information beyond the market (interval includes zero).",
+   "disagreement_information": {
+    "games_model_above_market": 148,
+    "games_model_below_market": 116,
+    "mean_outcome_minus_market_when_model_above": -0.007,
+    "mean_outcome_minus_market_when_model_below": -0.052,
+    "reading": "Positive would mean outcomes moved, on average, in the direction the model disagreed with the market.",
+    "signed_residual_toward_model": {
+     "ci95": [
+      -0.0338,
+      0.0706
+     ],
+     "mean": 0.0189
+    }
+   },
+   "favorite_disagreements": {
+    "ci95": [
+     0.257,
+     0.543
+    ],
+    "games": 41,
+    "model_favorite_win_rate": 0.39,
+    "model_favorite_won": 16
+   },
+   "games": 264,
+   "margin_mae_points": {
+    "market": 12.08,
+    "model": 12.83
+   },
+   "market_spread_implied": {
+    "brier": 0.1842,
+    "log_loss": 0.5486,
+    "winner_accuracy": 0.7197
+   },
+   "model": {
+    "brier": 0.1979,
+    "log_loss": 0.5764,
+    "winner_accuracy": 0.6856
+   },
+   "model_market_average": {
+    "brier": 0.1884,
+    "log_loss": 0.5557,
+    "winner_accuracy": 0.697
+   },
+   "neutral_50_50": {
+    "brier": 0.25,
+    "log_loss": 0.6931,
+    "winner_accuracy": 0.5
+   },
+   "paired_differences_model_minus_market": {
+    "brier": {
+     "ci95": [
+      0.002,
+      0.0254
+     ],
+     "mean": 0.0137
+    },
+    "log_loss": {
+     "ci95": [
+      -0.001,
+      0.0565
+     ],
+     "mean": 0.0278
+    },
+    "margin_absolute_error_points": {
+     "ci95": [
+      0.2629,
+      1.2625
+     ],
+     "mean": 0.75
+    }
+   },
+   "population": "all forecasts recorded before kickoff with a non-disputed closing spread"
+  }
+ },
+ "national_market_checks": {
+  "favorite_cover": {
+   "ci95": [
+    0.485,
+    0.505
+   ],
+   "n": 9238,
+   "pushes": 171,
+   "rate": 0.4947
+  }
+ },
+ "limitations": [
+  "Authentic pregame forecasts exist only for 2026 Weeks 10-13; 2016-2025 have no archived model forecasts, so no historical model-vs-market evaluation is possible.",
+  "125 games is a small sample; intervals are wide and week-to-week stability cannot be established.",
+  "The model's forecasts were recorded days before kickoff; the closing spread reflects later information.",
+  "The incumbent model produces no game totals, so totals are evaluated only descriptively (over rate), never model-vs-market.",
+  "No result here is evidence of a profitable betting strategy; bookmaker margins are not modelled."
+ ]
+}

@@ -356,9 +356,15 @@
    "requirement": "Emerging contenders",
    "milestone": "M4/M6",
    "pass": "C",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/national_intelligence.py",
+    "web/src/NationalIntelligence.tsx"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_c.py::test_national_classifications_follow_rules_and_name_evidence",
+    "tests/test_v10_pass_c.py::test_reused_holdout_support_is_never_called_validated_or_confirmed"
+   ],
    "note": "Stock Watch, `cfp`"
   },
   {
@@ -366,9 +372,15 @@
    "requirement": "Vulnerable contenders",
    "milestone": "M4/M6",
    "pass": "C",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/national_intelligence.py",
+    "web/src/NationalIntelligence.tsx"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_c.py::test_national_classifications_follow_rules_and_name_evidence",
+    "tests/test_v10_pass_c.py::test_reused_holdout_support_is_never_called_validated_or_confirmed"
+   ],
    "note": "Contenders & Pretenders"
   },
   {
@@ -376,9 +388,14 @@
    "requirement": "Misleading records",
    "milestone": "M4/M6",
    "pass": "C",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/national_intelligence.py",
+    "web/src/NationalIntelligence.tsx"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_c.py::test_national_classifications_follow_rules_and_name_evidence"
+   ],
    "note": "ratings, close-game data"
   },
   {
@@ -386,9 +403,15 @@
    "requirement": "Upset watch",
    "milestone": "M4/M6",
    "pass": "C",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/national_intelligence.py",
+    "web/src/NationalIntelligence.tsx"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_c.py::test_upset_watch_requires_more_explosive_underdog",
+    "tests/test_v10_pass_c.py::test_r3_confirmatory_verdict_uses_the_holdout_only"
+   ],
    "note": "incumbent probabilities"
   },
   {
@@ -396,9 +419,14 @@
    "requirement": "Championship-caliber profiles",
    "milestone": "M4/M6",
    "pass": "C",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/national_intelligence.py",
+    "web/src/NationalIntelligence.tsx"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_c.py::test_national_classifications_follow_rules_and_name_evidence"
+   ],
    "note": "V8 adjusted stats"
   },
   {
@@ -406,8 +434,10 @@
    "requirement": "Improvement and decline",
    "milestone": "M4/M6",
    "pass": "C",
-   "level": "planned",
-   "implementation": [],
+   "level": "in_progress",
+   "implementation": [
+    "src/cfb_analytics/national_intelligence.py"
+   ],
    "evidence": [],
    "note": "trajectory, Stock Watch"
   },
@@ -416,9 +446,15 @@
    "requirement": "Study registry and pre-registration",
    "milestone": "M5",
    "pass": "C",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/lab/studies.py",
+    "src/cfb_analytics/lab/runner.py",
+    "operations/research-registry.json"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_c.py::test_registry_preregisters_every_study_and_records_holdout_reuse"
+   ],
    "note": "V8 protocol pattern"
   },
   {
@@ -426,9 +462,15 @@
    "requirement": "Reproducibility runner",
    "milestone": "M5",
    "pass": "C",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/lab/studies.py",
+    "src/cfb_analytics/lab/runner.py",
+    "operations/research-registry.json"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_c.py::test_every_study_reproduces_exactly_from_retained_data"
+   ],
    "note": "research scripts"
   },
   {
@@ -436,9 +478,16 @@
    "requirement": "Statistical safeguards",
    "milestone": "M5",
    "pass": "C",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/lab/stats.py",
+    "src/cfb_analytics/lab/agenda.py"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_c.py::test_bootstrap_and_fdr_behave",
+    "tests/test_v10_pass_c.py::test_agenda_exploration_never_reads_the_holdout",
+    "tests/test_v10_pass_c.py::test_reused_holdout_support_is_never_called_validated_or_confirmed"
+   ],
    "note": "as-of contracts"
   },
   {
@@ -446,9 +495,16 @@
    "requirement": "≥12 foundational studies (R1–R14)",
    "milestone": "M5",
    "pass": "C",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/lab/studies.py",
+    "src/cfb_analytics/lab/runner.py",
+    "operations/research-registry.json",
+    "research/v10/studies/R1.json"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_c.py::test_at_least_twelve_studies_completed_with_null_results_kept"
+   ],
    "note": "`backtest`, `v4_*`, `v34_*`, `v7_validation`"
   },
   {
@@ -456,9 +512,16 @@
    "requirement": "Continuing research agenda",
    "milestone": "M5",
    "pass": "C",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/lab/agenda.py",
+    ".github/workflows/v10-research.yml"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_c.py::test_agenda_generation_merge_and_event_window_deferral",
+    "tests/test_v10_pass_c.py::test_agenda_failures_are_retried_then_stop",
+    "tests/test_v10_pass_c.py::test_research_specialists_are_background_and_zero_cost"
+   ],
    "note": "coordinator scheduler"
   },
   {
@@ -466,18 +529,42 @@
    "requirement": "Findings publication (nulls included)",
    "milestone": "M5",
    "pass": "C",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
+   "level": "tested",
+   "implementation": [
+    "web/src/ResearchLab.tsx",
+    "web/public/v10-research.json"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_c.py::test_publication_matches_results_and_contract"
+   ],
    "note": "`HistoricalResults.tsx`"
+  },
+  {
+   "id": "V10-5.7",
+   "requirement": "Prospective confirmation: combined adjusted measures (R15)",
+   "milestone": "M5",
+   "pass": "C",
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/lab/studies.py",
+    "research/v10/frozen/r15-combined-measures.json",
+    "operations/research-registry.json"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_c.py::test_r15_is_frozen_before_any_confirmation_data_and_cannot_drift",
+    "tests/test_v10_pass_c.py::test_r15_reports_nothing_before_its_evaluation_date_and_applies_the_rule_after"
+   ],
+   "note": "frozen 2026-12-03; evaluated once on 2027 games after 2028-01-25"
   },
   {
    "id": "V10-6.1",
    "requirement": "Verified poll history",
    "milestone": "M6",
    "pass": "DP",
-   "level": "planned",
-   "implementation": [],
+   "level": "in_progress",
+   "implementation": [
+    "src/cfb_analytics/lab/data.py"
+   ],
    "evidence": [],
    "note": "accepted history, CPA archive"
   },
@@ -486,7 +573,7 @@
    "requirement": "CFP ranking archive",
    "milestone": "M6",
    "pass": "DP",
-   "level": "planned",
+   "level": "in_progress",
    "implementation": [],
    "evidence": [],
    "note": "`cfp_publish` evidence"
@@ -496,9 +583,13 @@
    "requirement": "Ranking intelligence",
    "milestone": "M6",
    "pass": "C",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/national_intelligence.py"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_c.py::test_ranking_movement_counts_weeks_and_net_change"
+   ],
    "note": "`ranking_depth`, Stock Watch"
   },
   {
@@ -516,8 +607,10 @@
    "requirement": "Rankings/Teams upgrades",
    "milestone": "M6",
    "pass": "C",
-   "level": "planned",
-   "implementation": [],
+   "level": "in_progress",
+   "implementation": [
+    "web/src/NationalIntelligence.tsx"
+   ],
    "evidence": [],
    "note": "`PollRankings.tsx`, `RankingDepth.tsx`"
   },
@@ -526,8 +619,10 @@
    "requirement": "Historical adjusted statistics",
    "milestone": "M6",
    "pass": "DP",
-   "level": "planned",
-   "implementation": [],
+   "level": "in_progress",
+   "implementation": [
+    "src/cfb_analytics/national_intelligence.py"
+   ],
    "evidence": [],
    "note": "`v8_sources`, quota pacing"
   },
@@ -539,7 +634,7 @@
    "level": "planned",
    "implementation": [],
    "evidence": [],
-   "note": "`announcements`, CFBD player stats"
+   "note": "`announcements`, CFBD player stats; unknown by rule: no verified source retained"
   },
   {
    "id": "V10-7.2",
@@ -549,15 +644,17 @@
    "level": "planned",
    "implementation": [],
    "evidence": [],
-   "note": "`announcements`"
+   "note": "`announcements`; unknown by rule: no verified source retained"
   },
   {
    "id": "V10-7.3",
    "requirement": "Returning production",
    "milestone": "M7",
    "pass": "C",
-   "level": "planned",
-   "implementation": [],
+   "level": "in_progress",
+   "implementation": [
+    "src/cfb_analytics/personnel.py"
+   ],
    "evidence": [],
    "note": "`talent`"
   },
@@ -566,8 +663,10 @@
    "requirement": "Transfer changes",
    "milestone": "M7",
    "pass": "C",
-   "level": "planned",
-   "implementation": [],
+   "level": "in_progress",
+   "implementation": [
+    "src/cfb_analytics/personnel.py"
+   ],
    "evidence": [],
    "note": "`v34_talent_matchups`"
   },
@@ -576,9 +675,14 @@
    "requirement": "Coaching changes",
    "milestone": "M7",
    "pass": "C",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/personnel.py",
+    "web/src/PersonnelContext.tsx"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_c.py::test_personnel_unknown_stays_unknown_and_no_quarterback_inference"
+   ],
    "note": "`coaching`, `announcements`"
   },
   {
@@ -586,9 +690,15 @@
    "requirement": "Coverage and limitations",
    "milestone": "M7",
    "pass": "C",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/personnel.py",
+    "web/public/v10-personnel.json"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_c.py::test_personnel_unknown_stays_unknown_and_no_quarterback_inference",
+    "tests/test_v10_pass_c.py::test_raw_personnel_responses_never_enter_the_repository"
+   ],
    "note": "—"
   },
   {

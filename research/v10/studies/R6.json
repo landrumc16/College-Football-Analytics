@@ -1,0 +1,64 @@
+{
+ "id": "R6",
+ "title": "Matchup Compatibility",
+ "kind": "confirmatory",
+ "registration_sha256": "eca0fc76cd5d461851f7f55db59d50c6f6dc206e1e6075c3a611a42147b63de7",
+ "data_receipts": {
+  "research/v8/challenger-features.json.gz": "58ec8344e3ab499df1f30b503122cb0272bd9d4ce93dca6dcb36a4ab25ca5d94"
+ },
+ "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",
+ "interactions": [
+  {
+   "interaction": "pass_expl",
+   "rmse_gain_points": -0.0016,
+   "diff": 0.04918,
+   "ci95": [
+    0.00994,
+    0.07639
+   ],
+   "p_adjusted": 0.01487,
+   "explains_margin": false
+  },
+  {
+   "interaction": "pass_sr",
+   "rmse_gain_points": 0.0081,
+   "diff": -0.25329,
+   "ci95": [
+    -0.79383,
+    0.2991
+   ],
+   "p_adjusted": 0.48484,
+   "explains_margin": false
+  },
+  {
+   "interaction": "rush_sr",
+   "rmse_gain_points": -0.0004,
+   "diff": 0.01255,
+   "ci95": [
+    -0.02311,
+    0.04842
+   ],
+   "p_adjusted": 0.49164,
+   "explains_margin": false
+  },
+  {
+   "interaction": "sack",
+   "rmse_gain_points": -0.0011,
+   "diff": 0.03408,
+   "ci95": [
+    -0.01547,
+    0.09001
+   ],
+   "p_adjusted": 0.41062,
+   "explains_margin": false
+  }
+ ],
+ "conclusion": "not supported",
+ "finding": "No unit-versus-unit mismatch explains margins beyond the rating gap and overall efficiency after false-discovery control. Matchup edges are context, not an extra prediction.",
+ "alternatives": [
+  "Mismatch measures are noisy products of two noisy unit estimates."
+ ],
+ "next_research": [
+  "Test mismatches only between extreme units (top and bottom 15%), where effects should be largest."
+ ]
+}
