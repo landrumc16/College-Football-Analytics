@@ -12,7 +12,11 @@ export function sourceAge(timestamp, now, maxAgeHours = 24) {
   return { status: age < 0 ? 'future' : age > maxAgeHours ? 'stale' : 'current', age_hours: age }
 }
 
+// Statistics use provider names; the report uses roster names. Identical to forecast_ledger.ALIASES (test-enforced).
+export const ALIASES = { Miami: 'Miami (FL)', 'App State': 'Appalachian State', 'Sam Houston': 'Sam Houston State', 'UL Monroe': 'ULM' }
+
 export function buildIntelligence(report, stats, strengthScores, now = Date.now()) {
+  const statTeams = Object.fromEntries(Object.entries(stats?.teams ?? {}).map(([name, value]) => [ALIASES[name] ?? name, value]))
   if (!Array.isArray(report.rankings) || !report.rankings.length) throw Error('Missing rankings')
   const ratings = Object.fromEntries(report.rankings.map(row => [row.team, row.rating]))
   if (Object.keys(ratings).length !== report.rankings.length) throw Error('Duplicate teams')
@@ -32,7 +36,7 @@ export function buildIntelligence(report, stats, strengthScores, now = Date.now(
     if (!Number.isFinite(row.rating)) throw Error('Invalid season rating')
     const played = report.schedule.filter(g => g.completed && [g.home, g.away].includes(row.team))
     const level = strengthScores(row.team, row.rating, ratings, report.schedule)
-    const unit = stats?.teams?.[row.team]
+    const unit = statTeams[row.team]
     const metrics = {}
     for (const side of ['offense', 'defense']) {
       const epa = unit?.[side]?.epa

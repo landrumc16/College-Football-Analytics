@@ -249,6 +249,42 @@
    }
   },
   {
+   "id": "accountability.continuous",
+   "module": "cfb_analytics.model_accountability",
+   "workflow": "dashboard.yml",
+   "priority": "enrichment",
+   "when": "every full site build (all authentic forecasts rescored; drift and model comparison refreshed)",
+   "outputs": [
+    "v10-model-accountability.json"
+   ],
+   "budget": {
+    "cfbd_calls_per_day": 0,
+    "ci_minutes_per_run": 1
+   },
+   "recovery": {
+    "mechanism": "withheld on failure (core publication unaffected); rebuilt at the next full build",
+    "reference": ".github/workflows/dashboard.yml"
+   }
+  },
+  {
+   "id": "intelligence.team_outlook",
+   "module": "cfb_analytics.team_outlook",
+   "workflow": "dashboard.yml",
+   "priority": "enrichment",
+   "when": "every full site build (from the published report and V8 statistics)",
+   "outputs": [
+    "v10-team-outlook.json"
+   ],
+   "budget": {
+    "cfbd_calls_per_day": 0,
+    "ci_minutes_per_run": 1
+   },
+   "recovery": {
+    "mechanism": "withheld on failure (core publication unaffected); rebuilt at the next full build",
+    "reference": ".github/workflows/dashboard.yml"
+   }
+  },
+  {
    "id": "data_preparation.backfill",
    "module": "scripts.v10_data_inventory",
    "workflow": null,

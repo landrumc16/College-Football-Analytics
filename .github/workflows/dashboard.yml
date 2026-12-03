@@ -695,6 +695,26 @@ jobs:
             rm -f web/dist/team-intelligence.json web/dist/v9-accountability.json
             echo "::warning::V9 evidence unavailable; core report publication remains independent"
           fi
+      - name: Publish V10 prediction accountability and team outlook from the exact final report
+        run: |
+          # Evidence only: scores authentic forecasts and describes teams; no forecast or model changes. A failure
+          # withholds these two files and never blocks the core publication.
+          if cmp -s data/season-2026-report.json web/dist/season-report.json &&
+             python -m cfb_analytics.model_accountability --output /tmp/v10-evidence/v10-model-accountability.json &&
+             python -m cfb_analytics.team_outlook --output /tmp/v10-evidence/v10-team-outlook.json &&
+             python - <<'PY_CHECK'
+          import json
+          from cfb_analytics import contracts
+          for name in ('v10-model-accountability.json', 'v10-team-outlook.json'):
+              errors = contracts.validate(json.load(open(f'/tmp/v10-evidence/{name}')), contracts.for_site(name))
+              assert not errors, (name, errors)
+          PY_CHECK
+          then
+            cp /tmp/v10-evidence/v10-model-accountability.json /tmp/v10-evidence/v10-team-outlook.json web/dist/
+          else
+            rm -f web/dist/v10-model-accountability.json web/dist/v10-team-outlook.json
+            echo "::warning::V10 evidence unavailable; core report publication remains independent"
+          fi
       - name: Publish Why this prediction? explanations from the final deployed report
         run: |
           # Exact decompositions of the published forecasts (no new model). Publishing stops if the official engine does

@@ -14,12 +14,14 @@ import { chooseSection, openDestination } from './section-navigation.mjs';
 const out = process.argv[2];
 const PORT = 4391, base = `http://127.0.0.1:${PORT}/`;
 const DEST = ['Home', 'Rankings', 'Teams', 'Playoffs', 'Research'];
-const PROFILES = [['iPhone SE', webkit], ['iPhone 13', webkit], ['iPhone 14 Pro Max', webkit], ['iPad Mini', webkit], ['Pixel 7', chromium], ['Galaxy S9+', chromium]];
+const PROFILES = process.env.DEVICE_PROFILES === 'chromium' ? [['Pixel 7', chromium]] : [['iPhone SE', webkit], ['iPhone 13', webkit], ['iPhone 14 Pro Max', webkit], ['iPad Mini', webkit], ['Pixel 7', chromium], ['Galaxy S9+', chromium]];
 const server = spawn('npx', ['vite', 'preview', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'], { cwd: 'web', stdio: 'ignore', detached: true });
 // Freeze the clock to the actual staged data; choose only games it still lists as unplayed.
 const fixtureReport = JSON.parse(await readFile('web/dist/season-report.json', 'utf8'));
 const fixtureIntelligence = JSON.parse(await readFile('web/dist/team-intelligence.json', 'utf8'));
 const fixtureAccountability = JSON.parse(await readFile('web/dist/v9-accountability.json', 'utf8'));
+const fixtureEvaluation = JSON.parse(await readFile('web/dist/v10-model-accountability.json', 'utf8'));
+const fixtureOutlook = JSON.parse(await readFile('web/dist/v10-team-outlook.json', 'utf8'));
 const pendingIds = new Set(fixtureReport.schedule.filter(g => !g.completed).map(g => g.game_id));
 const fieldChance = new Map((fixtureReport.cfp?.teams || []).map(t => [t.team, t.cfp_field]));
 const pendingPredictions = fixtureReport.predictions.filter(p => pendingIds.has(p.game_id));
@@ -84,6 +86,13 @@ try {
       const points = await traj.locator('svg.intelligence-chart circle').count();
       J.trajectory = n === 1 ? /cannot establish a trend/i.test(text) : n > 1 && /retained model observations, not a reconstructed season/i.test(text) && points === n;
       R.trajectoryObservations = n; }
+    { // V10-4.4: compact evidence answers inside the existing profile (collapsed; no added scrolling until opened).
+      const outlook = fixtureOutlook.teams.find(t => t.team === 'Texas Tech');
+      const panel = page.locator('details.team-outlook').first();
+      J.teamOutlookCollapsed = !(await panel.evaluate(d => d.open));
+      await openDetails(panel.locator(':scope > summary'));
+      const text = await panel.innerText();
+      J.teamOutlook = text.includes(outlook.answers.how_good) && text.includes(outlook.answers.record) && await overflow(page) <= 1; }
     await chooseSection(page, 'Teams sections', 'Compare & What If');
     await pick(page, 'First School', 'Texas Tech'); await pick(page, 'Second School', 'Baylor');
     await page.getByLabel(/^game location$/i).selectOption('neutral'); await page.waitForTimeout(300);
@@ -99,6 +108,12 @@ try {
     const cal = page.locator('details.stat-explain', { hasText: 'Probability Calibration' }).first();
     await openDetails(cal.locator(':scope > summary'));
     await cal.getByLabel('Model').selectOption('official'); J.calibration = (await cal.innerText()).includes(`${fixtureAccountability.models.official.games} settled`);
+    { // V10-3.x: continuous evaluation inside the existing accountability section.
+      const ev = page.locator('details.model-evaluation').first();
+      await openDetails(ev.locator(':scope > summary'));
+      const text = await ev.innerText();
+      J.modelEvaluation = text.includes(`${fixtureEvaluation.incumbent_baseline.games} of ${fixtureEvaluation.incumbent_baseline.eligible_completed_games}`)
+        && text.includes(`${fixtureEvaluation.model_comparison.common_games} Games`) && await overflow(page) <= 1; }
     await chooseSection(page, 'Research sections', 'Market Intelligence'); await page.waitForTimeout(400);
     J.market = /Market/.test(await page.locator('main h2').first().innerText());
     // Playoffs what-if: override and exact reset.

@@ -1,0 +1,24 @@
+{
+ "release": "Version 10 Pass B: prediction intelligence and model accountability (M3), team and matchup intelligence (M4)",
+ "head_ref": "v10-pass-b",
+ "added_files": {
+  "src/cfb_analytics/model_accountability.py": "Continuous scoring of authentic forecasts, calibration and drift, identical-game model comparison, pre-registered recommendations (V10-3.1 to 3.5)",
+  "src/cfb_analytics/team_outlook.py": "Team and matchup intelligence answering the six fan questions for every supported program (V10-4.1 to 4.4)"
+ },
+ "added_file_patterns": {},
+ "modified_additive_only": {},
+ "modified_exact": {
+  "src/cfb_analytics/announcements.py": {
+   "sha256": "5cc501670f1aa567de5de3f9bcceea5c1875dbb19b11c074df3e96419b6dae9d",
+   "reason": "Recruit biographies (position, height-weight) are never treated as result or ranking announcements (Dec 2 production misclassification)"
+  },
+  "src/cfb_analytics/latency_ledger.py": {
+   "sha256": "6b32eaf363dff7aa1ca7e5a36e03a0e63de380245b336896eb6c7134d7e39f83",
+   "reason": "Completed games without kickoff times count in the denominator as unmeasured or missed and can never be counted within the objective (owner safeguard)"
+  },
+  "src/cfb_analytics/freshness_monitor.py": {
+   "sha256": "fc24f9b0dbe72511b6d0d6bb77f5ead1e09c5afaad359e959d55c584463e6d24",
+   "reason": "A scheduled run recovered by dispatch or replaced by its own successor is not reported as missed (matches the keeper recovery rule; Dec 2 stale warnings)"
+  }
+ }
+}

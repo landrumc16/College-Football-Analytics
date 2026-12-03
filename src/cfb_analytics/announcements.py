@@ -64,7 +64,14 @@ def parse_rss(xml):
     return items
 
 
+# Recruit and roster bios ("Stevan Thornton, EDGE, 6-3, 210, Cairo, Ga." on signing day, Dec 2 2026) are not
+# announcements: a height-weight pair or a position abbreviation in capitals is never read as a result.
+BIO = re.compile(r'\b\d-\d{1,2},\s*\d{3}\b|,\s*(QB|RB|WR|TE|OL|OT|OG|IOL|DL|DT|DE|EDGE|LB|CB|S|DB|ATH|K|P|LS)\s*,')
+
+
 def classify(title):
+    if BIO.search(title):
+        return None
     for kind, pattern in KINDS:
         if pattern.search(title):
             return kind

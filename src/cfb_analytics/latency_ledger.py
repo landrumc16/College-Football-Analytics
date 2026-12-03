@@ -132,8 +132,8 @@ def denominator(games, fbs, now, start, end, cfp_dates=None, poll_due=None, sele
     - AP and Coaches weekly polls, and their final polls once every postseason game has kicked off;
     - every CFP rankings release and the official CFP selections.
 
-    Games without a kickoff time cannot be timed; they are returned under the reserved key '_excluded' with a reason,
-    never dropped silently."""
+    Games without a kickoff time cannot be timed: completed ones are counted (never as within five minutes) and every
+    one is listed under the reserved key '_excluded' with a reason, so they can neither be dropped nor inflate the rate."""
     from .poll_refresh import CFP_DATES, poll_due_at
     from .event_watcher import cfp_announcement
     poll_due = poll_due or poll_due_at
@@ -144,7 +144,12 @@ def denominator(games, fbs, now, start, end, cfp_dates=None, poll_due=None, sele
             continue
         kickoff = _t(g.get('start_date'))
         if kickoff is None:
-            excluded.append({'key': f"game:{g.get('game_id')}", 'reason': 'no scheduled kickoff time'})
+            # Owner safeguard: an untimed game can never shrink the denominator. A completed one is counted (it can
+            # only be unmeasured or missed, never within five minutes) and stays listed for coverage reporting.
+            key = f"game:{g.get('game_id')}"
+            excluded.append({'key': key, 'reason': 'no scheduled kickoff time', 'counted': bool(g.get('completed'))})
+            if g.get('completed'):
+                due[key] = {'kind': 'game', 'due_at': None, 'untimed': True}
             continue
         if g.get('season_type', 'regular') == 'regular' and isinstance(g.get('week'), int):
             last_kickoff[g['week']] = max(last_kickoff.get(g['week'], kickoff), kickoff)
@@ -177,6 +182,8 @@ def classify(item, published_now=False):
     """within | late | unbounded (published, availability not bounded) | unmeasured (published, publication time not
     recorded) | missed (not published). Only `within` counts toward the objective; every status stays in the count."""
     published, bound = _t(item.get('published_at')), _t(item.get('available_after'))
+    if item.get('untimed'):
+        return ('unmeasured' if published_now or published else 'missed'), None
     if published is None:
         return ('unmeasured' if published_now else 'missed'), None
     if bound is None:
@@ -194,7 +201,7 @@ def report(ledger, due, now=None, published=frozenset()):
     excluded = due.get('_excluded', [])
     due = {k: v for k, v in due.items() if k != '_excluded'}
     for key, info in sorted(due.items()):
-        item = ledger.get('items', {}).get(key) or {}
+        item = dict(ledger.get('items', {}).get(key) or {}, **({'untimed': True} if info.get('untimed') else {}))
         status, seconds = classify(item, key in published)
         counts[status] += 1
         by_kind[info['kind']][status] += 1
