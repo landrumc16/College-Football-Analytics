@@ -240,7 +240,10 @@
    "evidence": [
     "tests/test_v10_pass_b.py::test_comparison_uses_identical_games_only",
     "tests/test_v10_pass_b.py::test_bootstrap_is_paired_reproducible_and_reports_needed_games",
-    "tests/test_v10_pass_b.py::test_decision_cohort_requires_the_same_data_snapshot_for_all_three_models"
+    "tests/test_v10_pass_b.py::test_decision_cohort_requires_the_same_data_snapshot_for_all_three_models",
+    "tests/test_forecast_sync.py::test_one_set_per_snapshot_is_appended_and_never_rewritten",
+    "tests/test_forecast_sync.py::test_nothing_is_retained_from_mixed_snapshots_or_after_kickoff",
+    "tests/test_forecast_sync.py::test_decision_cohort_uses_the_last_synchronized_set_before_kickoff"
    ],
    "note": "Official, Standard, Momentum on identical retained games; paired bootstrap; preliminary below 300 common games"
   },

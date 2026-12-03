@@ -446,3 +446,16 @@ def test_watcher_and_keeper_passes_do_not_flip_the_issue_or_redeploy_on_warnings
     # The watcher, which can evaluate quota, clears it once the budget recovers; the issue closes.
     fm.run_pass(p, now=now, snapshot=snapshot, quota={"remaining": 900, "spendable": 300, "days_to_reset": 6}, watcher_alerts=[], log=quiet, crons={})
     assert p.issues[1]["state"] == "closed" and p.dispatched == []
+
+
+def test_a_scheduled_run_dropped_behind_an_active_run_is_not_reported_as_missed():
+    """3 December: the watcher's 00:07 and 01:07 scheduled runs were dropped because a watcher was running and its
+    successor was queued (one concurrency group); monitoring was active throughout."""
+    now = datetime(2026, 12, 3, 2, 9, tzinfo=timezone.utc)
+    crons = {"event-watcher.yml": ["7 * * 8-12 *"]}
+    active = {"event-watcher.yml": [{"event": "workflow_dispatch", "status": "pending", "created_at": "2026-12-02T20:42:22Z"},
+                                    {"event": "schedule", "status": "in_progress", "created_at": "2026-12-02T15:32:52Z"}]}
+    keys = {a["key"] for a in fm.assess(now, **_state(now, crons=crons, runs=active))}
+    assert "missed-schedule:event-watcher.yml" not in keys
+    finished = {"event-watcher.yml": [{**r, "status": "completed"} for r in active["event-watcher.yml"]]}
+    assert "missed-schedule:event-watcher.yml" in {a["key"] for a in fm.assess(now, **_state(now, crons=crons, runs=finished))}
