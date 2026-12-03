@@ -159,7 +159,7 @@ def build(report, snapshot, evaluation, membership):
         sim_teams = {model_name(t): {**v, "rating": ratings[k][model_name(t)][0] - ratings[k][model_name(t)][1]} for t, v in base["teams"].items()}
         result = simulate_cfp(sim_teams, sim_games, simulations=10000, seed=2026, scale=scales[k] * math.log(10),
                               home_edge=2 * fit["home"], fcs_rating=ratings[k][dp.FCS][0] - ratings[k][dp.FCS][1],
-                              title_games=sim_titles)
+                              title_games=sim_titles, selection_rules=base.get("selection_rules"))
         for row in result["teams"]:
             name = row["team"]
             if name in teams:

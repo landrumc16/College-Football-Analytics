@@ -1,8 +1,9 @@
-/** Browser implementation of cfp.py's incumbent simulation rules, isolated from forecasts. */
+/** Browser implementation of cfp.py's simulation rules (title games, selection rules), isolated from forecasts. */
 export type ScenarioTeam = { conference: string; rating: number; wins: number; conference_wins: number }
 export type ScenarioGame = { game_id: number; week: number; home: string; away: string; completed: boolean; neutral_site: boolean; start_date: string | null }
 export type TitleGame = { game_id: number | string | null; home: string; away: string; winner: string | null }
-export type ScenarioInput = { schema_version: number; season: number; retrieved_at: string | null; report_sha256: string; teams: Record<string,ScenarioTeam>; games: ScenarioGame[]; title_games?: Record<string,TitleGame>; scale: number; home_edge: number; fcs_rating: number; draws: number; seed: number }
+export type SelectionRules = { power_conferences: string[]; group_conferences: string[]; ranked_independent: string; ranked_independent_top: number; field_size: number }
+export type ScenarioInput = { schema_version: number; season: number; retrieved_at: string | null; report_sha256: string; teams: Record<string,ScenarioTeam>; games: ScenarioGame[]; title_games?: Record<string,TitleGame>; selection_rules?: SelectionRules; scale: number; home_edge: number; fcs_rating: number; draws: number; seed: number }
 export type ScenarioResult = { teams: { team: string; conference_title: number; cfp_field: number; national_title: number }[]; milliseconds: number }
 const cmp=(a:string,b:string)=>a<b?-1:a>b?1:0
 const round=(n:number)=>Math.round(n*10000)/10000
@@ -56,8 +57,21 @@ export function simulate(data:ScenarioInput, overrides:Record<string,string>, no
     const mean=names.reduce((s,n)=>s+wins[n],0)/names.length,std=Math.sqrt(names.reduce((s,n)=>s+(wins[n]-mean)**2,0)/names.length)||1
     const scores=Object.fromEntries(names.map(n=>[n,.5*(wins[n]-mean)/std+.5*ratingZ[n]]))
     const order=(a:string,b:string)=>scores[b]-scores[a]||cmp(a,b)
-    const auto=champions.sort(order).slice(0,5),others=names.filter(n=>!auto.includes(n)).sort(order)
-    const field=[...auto,...others.slice(0,7)].sort(order)
+    // Automatic bids: official 2026 rules when the packet carries them (as cfp.py selection_rules), else the five
+    // highest-ranked champions.
+    const rules=data.selection_rules
+    let auto:string[],field:string[]
+    if(rules){
+      const ranked=[...names].sort(order)
+      auto=champions.filter(c=>rules.power_conferences.includes(teams[c].conference))
+      const group=ranked.find(n=>rules.group_conferences.includes(teams[n].conference))
+      if(group)auto.push(group)
+      if(ranked.slice(0,rules.ranked_independent_top).includes(rules.ranked_independent)&&!auto.includes(rules.ranked_independent))auto.push(rules.ranked_independent)
+      field=[...auto,...ranked.filter(n=>!auto.includes(n)).slice(0,rules.field_size-auto.length)].sort(order)
+    }else{
+      auto=champions.sort(order).slice(0,5)
+      field=[...auto,...names.filter(n=>!auto.includes(n)).sort(order).slice(0,7)].sort(order)
+    }
     for(const n of field)totals[n].cfp_field++
     if(field.length!==12)continue
     const game=(a:string,b:string)=>random()<p(teams[a].rating-teams[b].rating)?a:b

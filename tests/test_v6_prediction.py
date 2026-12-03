@@ -75,6 +75,21 @@ def test_production_prediction_engine_matches_the_frozen_incumbent():
     import hashlib,json
     from pathlib import Path
     root=Path(__file__).resolve().parents[1]
+    sha=lambda path: hashlib.sha256((root/path).read_bytes()).hexdigest()
     baseline=json.loads((root/'research/v6/incumbent-baseline.json').read_text())
+    # Owner-authorized amendments (research/v6/incumbent-amendments.json) may replace a baseline hash for a file the record
+    # allows, with the exact amended hash; the baseline itself stays byte-identical and the engine is never amendable.
+    record=json.loads((root/'research/v6/incumbent-amendments.json').read_text())
+    assert record['baseline']=={'path':'research/v6/incumbent-baseline.json','sha256':sha('research/v6/incumbent-baseline.json')}
+    assert record['amendable_files']==['src/cfb_analytics/pipeline.py']
+    expected=dict(baseline['files'])
+    for amendment in record['amendments']:
+        assert amendment['authorization']['by']=='repository owner' and amendment['authorization']['scope']
+        assert (root/amendment['before_after']).is_file() and amendment['regression_tests']
+        for path,change in amendment['files'].items():
+            assert path in record['amendable_files'] and change['baseline_sha256']==expected[path]   # chained, in order
+            expected[path]=change['amended_sha256']
     for path in ['src/cfb_analytics/model.py','src/cfb_analytics/pipeline.py','src/cfb_analytics/predictions.py']:
-        assert hashlib.sha256((root/path).read_bytes()).hexdigest()==baseline['files'][path]
+        assert sha(path)==expected[path], path
+    assert expected['src/cfb_analytics/model.py']==baseline['files']['src/cfb_analytics/model.py']
+    assert expected['src/cfb_analytics/predictions.py']==baseline['files']['src/cfb_analytics/predictions.py']

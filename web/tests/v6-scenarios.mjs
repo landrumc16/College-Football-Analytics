@@ -22,6 +22,9 @@ for(const c of titleFixture.cases){
  assert.deepEqual(result.teams.map(({team,conference_title,cfp_field,national_title})=>({team,conference_title,cfp_field,national_title})),c.teams,'Browser title-game rule must match Python exactly')
 }
 {const t=simulate(titleFixture.input,{},titleFixture.now).teams.find(t=>t.team==='Iowa');assert.equal(t.conference_title,0)}
+{const c=titleFixture.completed_title_game,r=simulate(c.input,{},titleFixture.now).teams.map(({team,conference_title,cfp_field,national_title})=>({team,conference_title,cfp_field,national_title}))
+ assert.deepEqual(r,c.teams,'Completed championship game: browser must match Python exactly')
+ assert.equal(r.find(t=>t.team==='UCLA').conference_title,1);assert.equal(r.find(t=>t.team==='Indiana').conference_title,0)}
 const report=JSON.parse(await readFile('data/season-2026-report.json','utf8'))
 // Retained parity fixtures stay immutable; compare live odds with the matching live packet.
 const currentInput=JSON.parse(await readFile('web/public/v6-scenario-input.json','utf8'))

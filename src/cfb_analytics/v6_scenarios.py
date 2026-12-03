@@ -1,5 +1,5 @@
 """Static-host scenario adapter over the incumbent CFP simulation contract."""
-from .cfp import SELECTION_DAYS, conference_title_games, simulate_cfp
+from .cfp import CFP_SELECTION_RULES, SELECTION_DAYS, load_title_registry, simulate_cfp, verified_title_games
 from .historical import utc_instant
 
 DRAWS=2000
@@ -29,16 +29,21 @@ def scenario_input(report,snapshot):
             raise ValueError('Schedule identity differs from source')
         games.append({**game,'start_date':original.get('start_date')})
     metadata=report['model_metadata']
-    # Scheduled (or final) conference championship games, only when the report's own simulation used them, so a
-    # packet always reproduces the report it is paired with (a report built before the rule keeps the old rule).
+    # Verified conference championship games and the official selection rules, only when the report's own simulation
+    # used them, so a packet always reproduces the report it is paired with (an earlier report keeps the old rules).
     conferences={t:v['conference'] for t,v in teams.items()}
-    uses_titles=str((report.get('cfp') or {}).get('methodology','')).startswith('Scheduled conference championship')
-    day=SELECTION_DAYS.get(report['season']) if uses_titles else None
-    title_games=conference_title_games([{**g,'start_date':(source.get(str(g['game_id'])) or {}).get('start_date')}
+    verified='title_game_verification' in (report.get('cfp') or {})
+    registry=load_title_registry(report['season']) if verified else None
+    title_games,_=verified_title_games([{**g,'start_date':(source.get(str(g['game_id'])) or {}).get('start_date')}
                                         for g in report['schedule'] if g['home'] in teams and g['away'] in teams],
-                                       conferences,day) if day else {}
+                                       conferences,registry,SELECTION_DAYS.get(report['season'])) if registry else ({},[])
+    rules=CFP_SELECTION_RULES.get(report['season']) if registry else None
+    for conf,tg in title_games.items():
+        if tg.get('unscheduled'):                       # verified game missing from the schedule snapshot
+            games.append({'game_id':tg['game_id'],'week':None,'home':tg['home'],'away':tg['away'],'completed':False,
+                          'neutral_site':tg['unscheduled']['neutral_site'],'start_date':tg['unscheduled']['start_date']})
     return {'schema_version':1,'season':report['season'],'retrieved_at':report.get('retrieved_at'),
-            'teams':teams,'games':games,'title_games':title_games,'scale':metadata['prediction_scale'],
+            'teams':teams,'games':games,'title_games':title_games,**({'selection_rules':rules} if rules else {}),'scale':metadata['prediction_scale'],
             'home_edge':metadata['home_field_advantage'],'fcs_rating':-26.0,'draws':DRAWS,'seed':SEED}
 
 
@@ -55,4 +60,4 @@ def simulate_scenario(data,overrides=None,*,now):
     return simulate_cfp(data['teams'],data['games'],simulations=data['draws'],seed=data['seed'],
                         scale=data['scale'],home_edge=data['home_edge'],fcs_rating=data['fcs_rating'],
                         winner_overrides=overrides,random_source=ScenarioRandom(data['seed']),
-                        title_games=data.get('title_games'))
+                        title_games=data.get('title_games'),selection_rules=data.get('selection_rules'))

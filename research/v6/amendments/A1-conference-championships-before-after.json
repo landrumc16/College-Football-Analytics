@@ -1,0 +1,553 @@
+{
+ "amendment": "A1-2026-12-03-conference-championships",
+ "input": {
+  "snapshot": "data/cfbd-2026-games.json",
+  "snapshot_sha256": "1048909a04867014c1c5ace4eff16216f4efb0b86e30119f15bb245e3243553a",
+  "roster": "tests/fixtures (frozen 2026 baseline roster)",
+  "simulations": 10000,
+  "seed": 2026
+ },
+ "before": "origin/main pipeline (incumbent rules)",
+ "titles_only": "verified championship games, 2024-25 bid rule",
+ "after": "verified championship games and official 2026 selection rules",
+ "unchanged_outputs": {
+  "rankings": true,
+  "predictions": true,
+  "schedule": true,
+  "model_metadata": true,
+  "conference_strength": true,
+  "conference_standings_except_odds": true
+ },
+ "changed_outputs": [
+  "cfp",
+  "conference_standings",
+  "projected_bracket"
+ ],
+ "teams_changed_by_at_least_half_a_point": [
+  {
+   "team": "Texas State",
+   "conference": "Pac-12",
+   "conference_title_before": 0.3381,
+   "cfp_field_before": 0.0,
+   "first_round_bye_before": 0.0,
+   "national_title_before": 0.0,
+   "conference_title_titles_only": 0.0,
+   "cfp_field_titles_only": 0.0,
+   "first_round_bye_titles_only": 0.0,
+   "national_title_titles_only": 0.0,
+   "conference_title_after": 0.0,
+   "cfp_field_after": 0.0,
+   "first_round_bye_after": 0.0,
+   "national_title_after": 0.0,
+   "automatic_bid_after": 0.0,
+   "at_large_bid_after": 0.0
+  },
+  {
+   "team": "Iowa",
+   "conference": "Big Ten",
+   "conference_title_before": 0.3155,
+   "cfp_field_before": 0.3155,
+   "first_round_bye_before": 0.0,
+   "national_title_before": 0.0022,
+   "conference_title_titles_only": 0.0,
+   "cfp_field_titles_only": 0.0,
+   "first_round_bye_titles_only": 0.0,
+   "national_title_titles_only": 0.0,
+   "conference_title_after": 0.0,
+   "cfp_field_after": 0.0,
+   "first_round_bye_after": 0.0,
+   "national_title_after": 0.0,
+   "automatic_bid_after": 0.0,
+   "at_large_bid_after": 0.0
+  },
+  {
+   "team": "Boise State",
+   "conference": "Pac-12",
+   "conference_title_before": 0.6331,
+   "cfp_field_before": 0.2419,
+   "first_round_bye_before": 0.0,
+   "national_title_before": 0.0,
+   "conference_title_titles_only": 0.8597,
+   "cfp_field_titles_only": 0.185,
+   "first_round_bye_titles_only": 0.0,
+   "national_title_titles_only": 0.0,
+   "conference_title_after": 0.8597,
+   "cfp_field_after": 0.185,
+   "first_round_bye_after": 0.0,
+   "national_title_after": 0.0,
+   "automatic_bid_after": 0.185,
+   "at_large_bid_after": 0.0
+  },
+  {
+   "team": "Liberty",
+   "conference": "Conference USA",
+   "conference_title_before": 0.7114,
+   "cfp_field_before": 0.5893,
+   "first_round_bye_before": 0.0,
+   "national_title_before": 0.0,
+   "conference_title_titles_only": 0.7876,
+   "cfp_field_titles_only": 0.7876,
+   "first_round_bye_titles_only": 0.0,
+   "national_title_titles_only": 0.0,
+   "conference_title_after": 0.7876,
+   "cfp_field_after": 0.7937,
+   "first_round_bye_after": 0.0,
+   "national_title_after": 0.0,
+   "automatic_bid_after": 0.7937,
+   "at_large_bid_after": 0.0
+  },
+  {
+   "team": "UCLA",
+   "conference": "Big Ten",
+   "conference_title_before": 0.0613,
+   "cfp_field_before": 0.0613,
+   "first_round_bye_before": 0.0,
+   "national_title_before": 0.0,
+   "conference_title_titles_only": 0.253,
+   "cfp_field_titles_only": 0.253,
+   "first_round_bye_titles_only": 0.0,
+   "national_title_titles_only": 0.0002,
+   "conference_title_after": 0.253,
+   "cfp_field_after": 0.253,
+   "first_round_bye_after": 0.0,
+   "national_title_after": 0.0002,
+   "automatic_bid_after": 0.253,
+   "at_large_bid_after": 0.0
+  },
+  {
+   "team": "BYU",
+   "conference": "Big 12",
+   "conference_title_before": 0.0,
+   "cfp_field_before": 0.6232,
+   "first_round_bye_before": 0.0,
+   "national_title_before": 0.0041,
+   "conference_title_titles_only": 0.0,
+   "cfp_field_titles_only": 0.747,
+   "first_round_bye_titles_only": 0.0,
+   "national_title_titles_only": 0.0051,
+   "conference_title_after": 0.0,
+   "cfp_field_after": 0.747,
+   "first_round_bye_after": 0.0,
+   "national_title_after": 0.0051,
+   "automatic_bid_after": 0.0,
+   "at_large_bid_after": 0.747
+  },
+  {
+   "team": "Indiana",
+   "conference": "Big Ten",
+   "conference_title_before": 0.6232,
+   "cfp_field_before": 1.0,
+   "first_round_bye_before": 0.0,
+   "national_title_before": 0.018,
+   "conference_title_titles_only": 0.747,
+   "cfp_field_titles_only": 1.0,
+   "first_round_bye_titles_only": 0.0,
+   "national_title_titles_only": 0.016,
+   "conference_title_after": 0.747,
+   "cfp_field_after": 1.0,
+   "first_round_bye_after": 0.0,
+   "national_title_after": 0.016,
+   "automatic_bid_after": 0.747,
+   "at_large_bid_after": 0.253
+  },
+  {
+   "team": "New Mexico",
+   "conference": "Mountain West",
+   "conference_title_before": 0.7106,
+   "cfp_field_before": 0.1368,
+   "first_round_bye_before": 0.0,
+   "national_title_before": 0.0,
+   "conference_title_titles_only": 0.7766,
+   "cfp_field_titles_only": 0.0213,
+   "first_round_bye_titles_only": 0.0,
+   "national_title_titles_only": 0.0,
+   "conference_title_after": 0.7766,
+   "cfp_field_after": 0.0213,
+   "first_round_bye_after": 0.0,
+   "national_title_after": 0.0,
+   "automatic_bid_after": 0.0213,
+   "at_large_bid_after": 0.0
+  },
+  {
+   "team": "San Diego State",
+   "conference": "Pac-12",
+   "conference_title_before": 0.0288,
+   "cfp_field_before": 0.0,
+   "first_round_bye_before": 0.0,
+   "national_title_before": 0.0,
+   "conference_title_titles_only": 0.1403,
+   "cfp_field_titles_only": 0.0,
+   "first_round_bye_titles_only": 0.0,
+   "national_title_titles_only": 0.0,
+   "conference_title_after": 0.1403,
+   "cfp_field_after": 0.0,
+   "first_round_bye_after": 0.0,
+   "national_title_after": 0.0,
+   "automatic_bid_after": 0.0,
+   "at_large_bid_after": 0.0
+  },
+  {
+   "team": "Louisiana Tech",
+   "conference": "Sun Belt",
+   "conference_title_before": 0.4969,
+   "cfp_field_before": 0.0042,
+   "first_round_bye_before": 0.0,
+   "national_title_before": 0.0,
+   "conference_title_titles_only": 0.4079,
+   "cfp_field_titles_only": 0.0,
+   "first_round_bye_titles_only": 0.0,
+   "national_title_titles_only": 0.0,
+   "conference_title_after": 0.4079,
+   "cfp_field_after": 0.0,
+   "first_round_bye_after": 0.0,
+   "national_title_after": 0.0,
+   "automatic_bid_after": 0.0,
+   "at_large_bid_after": 0.0
+  },
+  {
+   "team": "Georgia Southern",
+   "conference": "Sun Belt",
+   "conference_title_before": 0.5031,
+   "cfp_field_before": 0.0,
+   "first_round_bye_before": 0.0,
+   "national_title_before": 0.0,
+   "conference_title_titles_only": 0.5921,
+   "cfp_field_titles_only": 0.0,
+   "first_round_bye_titles_only": 0.0,
+   "national_title_titles_only": 0.0,
+   "conference_title_after": 0.5921,
+   "cfp_field_after": 0.0,
+   "first_round_bye_after": 0.0,
+   "national_title_after": 0.0,
+   "automatic_bid_after": 0.0,
+   "at_large_bid_after": 0.0
+  },
+  {
+   "team": "North Texas",
+   "conference": "American",
+   "conference_title_before": 0.5504,
+   "cfp_field_before": 0.0,
+   "first_round_bye_before": 0.0,
+   "national_title_before": 0.0,
+   "conference_title_titles_only": 0.4618,
+   "cfp_field_titles_only": 0.0,
+   "first_round_bye_titles_only": 0.0,
+   "national_title_titles_only": 0.0,
+   "conference_title_after": 0.4618,
+   "cfp_field_after": 0.0,
+   "first_round_bye_after": 0.0,
+   "national_title_after": 0.0,
+   "automatic_bid_after": 0.0,
+   "at_large_bid_after": 0.0
+  },
+  {
+   "team": "UTSA",
+   "conference": "American",
+   "conference_title_before": 0.4496,
+   "cfp_field_before": 0.0132,
+   "first_round_bye_before": 0.0,
+   "national_title_before": 0.0,
+   "conference_title_titles_only": 0.5382,
+   "cfp_field_titles_only": 0.0039,
+   "first_round_bye_titles_only": 0.0,
+   "national_title_titles_only": 0.0,
+   "conference_title_after": 0.5382,
+   "cfp_field_after": 0.0,
+   "first_round_bye_after": 0.0,
+   "national_title_after": 0.0,
+   "automatic_bid_after": 0.0,
+   "at_large_bid_after": 0.0
+  },
+  {
+   "team": "Jacksonville State",
+   "conference": "Conference USA",
+   "conference_title_before": 0.2886,
+   "cfp_field_before": 0.0,
+   "first_round_bye_before": 0.0,
+   "national_title_before": 0.0,
+   "conference_title_titles_only": 0.2124,
+   "cfp_field_titles_only": 0.0,
+   "first_round_bye_titles_only": 0.0,
+   "national_title_titles_only": 0.0,
+   "conference_title_after": 0.2124,
+   "cfp_field_after": 0.0,
+   "first_round_bye_after": 0.0,
+   "national_title_after": 0.0,
+   "automatic_bid_after": 0.0,
+   "at_large_bid_after": 0.0
+  },
+  {
+   "team": "North Dakota State",
+   "conference": "Mountain West",
+   "conference_title_before": 0.2894,
+   "cfp_field_before": 0.01,
+   "first_round_bye_before": 0.0,
+   "national_title_before": 0.0,
+   "conference_title_titles_only": 0.2234,
+   "cfp_field_titles_only": 0.0022,
+   "first_round_bye_titles_only": 0.0,
+   "national_title_titles_only": 0.0,
+   "conference_title_after": 0.2234,
+   "cfp_field_after": 0.0,
+   "first_round_bye_after": 0.0,
+   "national_title_after": 0.0,
+   "automatic_bid_after": 0.0,
+   "at_large_bid_after": 0.0
+  },
+  {
+   "team": "Texas",
+   "conference": "SEC",
+   "conference_title_before": 0.3322,
+   "cfp_field_before": 1.0,
+   "first_round_bye_before": 0.1077,
+   "national_title_before": 0.0981,
+   "conference_title_titles_only": 0.3283,
+   "cfp_field_titles_only": 1.0,
+   "first_round_bye_titles_only": 0.2159,
+   "national_title_titles_only": 0.1116,
+   "conference_title_after": 0.3283,
+   "cfp_field_after": 1.0,
+   "first_round_bye_after": 0.2159,
+   "national_title_after": 0.1116,
+   "automatic_bid_after": 0.3283,
+   "at_large_bid_after": 0.6717
+  },
+  {
+   "team": "Utah",
+   "conference": "Big 12",
+   "conference_title_before": 0.5747,
+   "cfp_field_before": 1.0,
+   "first_round_bye_before": 0.8232,
+   "national_title_before": 0.0444,
+   "conference_title_titles_only": 0.5719,
+   "cfp_field_titles_only": 1.0,
+   "first_round_bye_titles_only": 0.9104,
+   "national_title_titles_only": 0.0458,
+   "conference_title_after": 0.5719,
+   "cfp_field_after": 1.0,
+   "first_round_bye_after": 0.9104,
+   "national_title_after": 0.0458,
+   "automatic_bid_after": 0.5719,
+   "at_large_bid_after": 0.4281
+  },
+  {
+   "team": "Texas Tech",
+   "conference": "Big 12",
+   "conference_title_before": 0.4253,
+   "cfp_field_before": 1.0,
+   "first_round_bye_before": 0.158,
+   "national_title_before": 0.0106,
+   "conference_title_titles_only": 0.4281,
+   "cfp_field_titles_only": 1.0,
+   "first_round_bye_titles_only": 0.0,
+   "national_title_titles_only": 0.0114,
+   "conference_title_after": 0.4281,
+   "cfp_field_after": 1.0,
+   "first_round_bye_after": 0.0,
+   "national_title_after": 0.0114,
+   "automatic_bid_after": 0.4281,
+   "at_large_bid_after": 0.5719
+  },
+  {
+   "team": "Wake Forest",
+   "conference": "ACC",
+   "conference_title_before": 0.3814,
+   "cfp_field_before": 1.0,
+   "first_round_bye_before": 0.1279,
+   "national_title_before": 0.0151,
+   "conference_title_titles_only": 0.3799,
+   "cfp_field_titles_only": 1.0,
+   "first_round_bye_titles_only": 0.2536,
+   "national_title_titles_only": 0.016,
+   "conference_title_after": 0.3799,
+   "cfp_field_after": 1.0,
+   "first_round_bye_after": 0.2536,
+   "national_title_after": 0.016,
+   "automatic_bid_after": 0.3799,
+   "at_large_bid_after": 0.6201
+  },
+  {
+   "team": "Miami (FL)",
+   "conference": "ACC",
+   "conference_title_before": 0.6186,
+   "cfp_field_before": 1.0,
+   "first_round_bye_before": 0.818,
+   "national_title_before": 0.077,
+   "conference_title_titles_only": 0.6201,
+   "cfp_field_titles_only": 1.0,
+   "first_round_bye_titles_only": 0.6201,
+   "national_title_titles_only": 0.0698,
+   "conference_title_after": 0.6201,
+   "cfp_field_after": 1.0,
+   "first_round_bye_after": 0.6201,
+   "national_title_after": 0.0698,
+   "automatic_bid_after": 0.6201,
+   "at_large_bid_after": 0.3799
+  },
+  {
+   "team": "Alabama",
+   "conference": "SEC",
+   "conference_title_before": 0.0,
+   "cfp_field_before": 1.0,
+   "first_round_bye_before": 0.0,
+   "national_title_before": 0.0637,
+   "conference_title_titles_only": 0.0,
+   "cfp_field_titles_only": 1.0,
+   "first_round_bye_titles_only": 0.0,
+   "national_title_titles_only": 0.0475,
+   "conference_title_after": 0.0,
+   "cfp_field_after": 1.0,
+   "first_round_bye_after": 0.0,
+   "national_title_after": 0.0475,
+   "automatic_bid_after": 0.0,
+   "at_large_bid_after": 1.0
+  },
+  {
+   "team": "Notre Dame",
+   "conference": "Independent",
+   "conference_title_before": 0.0,
+   "cfp_field_before": 1.0,
+   "first_round_bye_before": 0.9652,
+   "national_title_before": 0.2534,
+   "conference_title_titles_only": 0.0,
+   "cfp_field_titles_only": 1.0,
+   "first_round_bye_titles_only": 1.0,
+   "national_title_titles_only": 0.264,
+   "conference_title_after": 0.0,
+   "cfp_field_after": 1.0,
+   "first_round_bye_after": 1.0,
+   "national_title_after": 0.264,
+   "automatic_bid_after": 1.0,
+   "at_large_bid_after": 0.0
+  }
+ ],
+ "projected_bracket_before": [
+  [
+   1,
+   "Georgia"
+  ],
+  [
+   2,
+   "Notre Dame"
+  ],
+  [
+   3,
+   "Utah"
+  ],
+  [
+   4,
+   "Miami (FL)"
+  ],
+  [
+   5,
+   "Texas"
+  ],
+  [
+   6,
+   "Wake Forest"
+  ],
+  [
+   7,
+   "Texas Tech"
+  ],
+  [
+   8,
+   "Indiana"
+  ],
+  [
+   9,
+   "Tennessee"
+  ],
+  [
+   10,
+   "Alabama"
+  ],
+  [
+   11,
+   "BYU"
+  ],
+  [
+   12,
+   "Liberty"
+  ]
+ ],
+ "projected_bracket_after": [
+  [
+   1,
+   "Georgia",
+   "automatic"
+  ],
+  [
+   2,
+   "Notre Dame",
+   "automatic"
+  ],
+  [
+   3,
+   "Utah",
+   "automatic"
+  ],
+  [
+   4,
+   "Miami (FL)",
+   "automatic"
+  ],
+  [
+   5,
+   "Texas",
+   "at_large"
+  ],
+  [
+   6,
+   "Wake Forest",
+   "at_large"
+  ],
+  [
+   7,
+   "Texas Tech",
+   "at_large"
+  ],
+  [
+   8,
+   "Indiana",
+   "automatic"
+  ],
+  [
+   9,
+   "Tennessee",
+   "at_large"
+  ],
+  [
+   10,
+   "Alabama",
+   "at_large"
+  ],
+  [
+   11,
+   "BYU",
+   "at_large"
+  ],
+  [
+   12,
+   "Liberty",
+   "automatic"
+  ]
+ ],
+ "title_game_verification": {
+  "source": "operations/conference-championships.json",
+  "verified": [
+   "ACC",
+   "American",
+   "Big 12",
+   "Big Ten",
+   "Conference USA",
+   "MAC",
+   "Mountain West",
+   "Pac-12",
+   "SEC",
+   "Sun Belt"
+  ],
+  "issues": [],
+  "note": "Each verified championship game is played once; only its two participants can win the title. A simulated probability of 0 is not mathematical elimination."
+ }
+}

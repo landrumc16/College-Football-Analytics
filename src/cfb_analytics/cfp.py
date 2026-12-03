@@ -1,27 +1,92 @@
 """Deterministic 10,000-season Monte Carlo CFP forecast.
 
-Model approximation: where a conference's championship game is scheduled (``title_games``, see
-``conference_title_games``) its winner is the champion; before the pairings are known, the top-two conference-win
-finishers play a neutral-site title game. Conference-specific tiebreakers and committee judgment are not modeled. The five highest-ranked champions receive automatic bids,
-then seven at-large teams. All twelve seeds follow simulated projected-win/rating
-scores. Four highest seeds receive byes. Playoff games use neutral-site ratings.
+Model approximation: where a conference's championship game is verified (``title_games``, see
+``verified_title_games`` and operations/conference-championships.json) its winner is the champion; otherwise the
+top-two conference-win finishers play a neutral-site title game. Conference-specific tiebreakers and committee
+judgment are not modeled. Automatic bids: by default (2024-25 rule) the five highest-ranked champions; with
+``selection_rules`` (2026: CFP_SELECTION_RULES) the ACC, Big Ten, Big 12 and SEC champions, the highest-ranked team
+from the other six conferences and Notre Dame if ranked in the top 12. Remaining places are at-large. "Ranked" means
+the simulated projected-win/rating score, not the committee's ranking. All twelve seeds follow that score (straight
+seeding); the four highest seeds receive byes. Playoff games use neutral-site ratings.
 """
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
+import json
 from math import isfinite, sqrt
+from pathlib import Path
 from random import Random
 from .model import win_probability_from_rating_gap
 
 
 CHAMPIONSHIP_WINDOW_DAYS = 3          # conference championship games: the Thursday-Saturday before selection day
 SELECTION_DAYS = {2026: date(2026, 12, 6)}   # CFP selection day (cfp_selections.SELECTION_DAY); other seasons: none
+REGISTRY = Path(__file__).resolve().parents[2] / 'operations' / 'conference-championships.json'
+# Official 2026-27 CFP selection rules (NCAA.com, "How the College Football Playoff works", 2026-08-11).
+CFP_SELECTION_RULES = {2026: {
+    'power_conferences': ['ACC', 'Big 12', 'Big Ten', 'SEC'],
+    'group_conferences': ['American', 'Conference USA', 'MAC', 'Mountain West', 'Pac-12', 'Sun Belt'],
+    'ranked_independent': 'Notre Dame', 'ranked_independent_top': 12, 'field_size': 12,
+}}
+
+
+def load_title_registry(season, path=REGISTRY):
+    """The verified championship games for a season, or None when none are recorded."""
+    try:
+        doc = json.loads(Path(path).read_text(encoding='utf-8'))
+    except FileNotFoundError:
+        return None
+    return doc if doc.get('season') == season else None
+
+
+def verified_title_games(games, conferences, registry, selection_day):
+    """Title games from the verified registry, each matched to exactly one scheduled game between its two named
+    conference members. Returns ({conference: {game_id, home, away, winner}}, issues). Nothing is inferred: an entry
+    that does not match is reported and its conference keeps the standings approximation; a same-conference game in
+    the championship window that the registry does not name is reported and treated as an ordinary game."""
+    issues, found = [], {}
+    for entry in (registry or {}).get('games', []):
+        conf, pair = entry['conference'], {entry['home'], entry['away']}
+        if any(conferences.get(t) != conf for t in pair):
+            issues.append(f"{conf}: {entry['away']} at {entry['home']} are not both {conf} members in the roster")
+            continue
+        matches = [g for g in games if {g['home'], g['away']} == pair
+                   and (g.get('start_date') or '')[:10] == entry.get('kickoff_utc', '')[:10]]
+        if not matches and any({g['home'], g['away']} == pair and not g.get('completed') for g in games):
+            issues.append(f"{conf}: the verified championship game is not in the schedule snapshot and the two teams "
+                          "still meet on another date; not simulated")
+            continue
+        if not matches:
+            # The participants are known: simulate the verified game itself rather than inferring another one.
+            issues.append(f"{conf}: {entry['away']} at {entry['home']} is not in the schedule snapshot; simulated from "
+                          "the verified registry")
+            found[conf] = {'game_id': f"verified:{conf}", 'home': entry['home'], 'away': entry['away'], 'winner': None,
+                           'unscheduled': {'neutral_site': bool(entry['neutral_site']), 'start_date': entry.get('kickoff_utc')}}
+            continue
+        if len(matches) > 1:
+            issues.append(f"{conf}: {len(matches)} scheduled games match the verified championship game; not used")
+            continue
+        g = matches[0]
+        if 'neutral_site' in g and bool(g['neutral_site']) != bool(entry['neutral_site']):
+            issues.append(f"{conf}: schedule neutral-site flag disagrees with the official site ({entry['site']})")
+        winner = None
+        if g.get('completed'):
+            if g.get('home_score') is None or g.get('away_score') is None or g['home_score'] == g['away_score']:
+                issues.append(f"{conf}: completed championship game has no decisive score")
+                continue
+            winner = g['home'] if g['home_score'] > g['away_score'] else g['away']
+        found[conf] = {'game_id': g.get('game_id'), 'home': g['home'], 'away': g['away'], 'winner': winner}
+    if selection_day:
+        for conf, candidate in conference_title_games(games, conferences, selection_day).items():
+            if conf not in found and conf not in {e['conference'] for e in (registry or {}).get('games', [])}:
+                issues.append(f"{conf}: same-conference game {candidate['away']} at {candidate['home']} in the "
+                              "championship window is not a verified championship game; treated as an ordinary game")
+    return found, issues
 
 
 def conference_title_games(games, conferences, selection_day):
-    """Scheduled conference championship games: the one game per conference between two members played in the
-    window ending on selection day (UTC kickoff date). Returns {conference: {game_id, home, away, winner}}; winner is
-    None until the game is final. A conference with no game, or more than one candidate, is left to the
-    approximation."""
+    """Cross-check only (never decisive): the one game per conference between two members played in the window
+    ending on selection day (UTC kickoff date). Returns {conference: {game_id, home, away, winner}}; a conference with
+    no game, or more than one candidate, is omitted. verified_title_games uses it to report unregistered candidates."""
     start, found = selection_day - timedelta(days=CHAMPIONSHIP_WINDOW_DAYS), defaultdict(list)
     for g in games:
         home, away, kickoff = g["home"], g["away"], g.get("start_date")
@@ -42,11 +107,13 @@ def conference_title_games(games, conferences, selection_day):
 
 def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
                  scale=18.0, home_edge=3.0, fcs_rating=-26.0,
-                 winner_overrides=None, random_source=None, title_games=None):
+                 winner_overrides=None, random_source=None, title_games=None,
+                 selection_rules=None):
     """teams: name -> {conference,rating,wins,conference_wins}.
     games: remaining {home,away,neutral_site} records.
     title_games: optional {conference: {home, away, winner}} from conference_title_games. A final title game fixes
     the champion; a scheduled one is played once as a remaining game and its winner is the champion.
+    selection_rules: optional CFP_SELECTION_RULES entry; None keeps the incumbent five-highest-champions rule.
     """
     if simulations <= 0:
         raise ValueError("simulations must be positive")
@@ -81,6 +148,8 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
         g = by_id.get(str(game_id))
         if not g or g.get('completed') or winner not in (g['home'], g['away']):
             raise ValueError('Invalid or completed-game scenario override')
+    if selection_rules:
+        power, group = set(selection_rules["power_conferences"]), set(selection_rules["group_conferences"])
     rng = random_source if random_source is not None else Random(seed)
     names = sorted(teams)
     if len(names) != len(set(names)):
@@ -168,12 +237,25 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
         mean = sum(wins.values()) / len(names)
         std = sqrt(sum((wins[n]-mean)**2 for n in names)/len(names)) or 1
         scores = {n: 0.5*(wins[n]-mean)/std + 0.5*rating_z[n] for n in names}
-        automatic = sorted(champions, key=lambda n: (-scores[n], n))[:5]
-        others = sorted((n for n in names if n not in automatic), key=lambda n: (-scores[n], n))
-        field = sorted(automatic + others[:7], key=lambda n: (-scores[n], n))
+        if selection_rules:
+            ranked = sorted(names, key=lambda n: (-scores[n], n))
+            automatic = [c for c in champions if teams[c]["conference"] in power]
+            group_teams = [n for n in ranked if teams[n]["conference"] in group]
+            if group_teams:
+                automatic.append(group_teams[0])          # highest-ranked, champion or not
+            independent = selection_rules.get("ranked_independent")
+            if independent in ranked[:selection_rules["ranked_independent_top"]] and independent not in automatic:
+                automatic.append(independent)
+            others = [n for n in ranked if n not in automatic]
+            field = sorted(automatic + others[:selection_rules["field_size"] - len(automatic)], key=lambda n: (-scores[n], n))
+        else:
+            automatic = sorted(champions, key=lambda n: (-scores[n], n))[:5]
+            others = sorted((n for n in names if n not in automatic), key=lambda n: (-scores[n], n))
+            field = sorted(automatic + others[:7], key=lambda n: (-scores[n], n))
         for i, n in enumerate(field):
             seed_counts[n][i + 1] += 1
             totals[n]["cfp_field"] += 1
+            totals[n]["automatic_bid" if n in automatic else "at_large_bid"] += 1
             if i < 4:
                 totals[n]["first_round_bye"] += 1
         if len(field) != 12:
@@ -204,7 +286,7 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
     return {
         "simulations": simulations, "seed": seed,
         "scenario": "current_model_probabilities",
-        "methodology": ("Scheduled conference championship games decide those titles; otherwise neutral-site championship games between each conference's two leading conference-win teams, ties resolved by model rating. " if title_games else "Neutral-site championship games between each conference's two leading conference-win teams; ties resolved by model rating. ") + "Five highest-ranked champions plus seven at-large. Conference-specific qualification and tiebreak rules and CFP committee decisions not modeled.",
+        "methodology": ("Verified scheduled conference championship games decide those titles; otherwise neutral-site championship games between each conference's two leading conference-win teams, ties resolved by model rating. " if title_games else "Neutral-site championship games between each conference's two leading conference-win teams; ties resolved by model rating. ") + ("Official 2026 CFP rules: ACC, Big Ten, Big 12 and SEC champions, the highest-ranked team from the American, Conference USA, MAC, Mountain West, Pac-12 and Sun Belt (champion or not) and Notre Dame if ranked in the top 12 receive automatic bids; the rest are at-large; straight seeding with byes for the top four. Ranked means the model's projected-win/rating score, not the committee's ranking; committee decisions and conference tiebreakers not modeled." if selection_rules else "Five highest-ranked champions plus seven at-large. Conference-specific qualification and tiebreak rules and CFP committee decisions not modeled."),
         "conference_championships": [
             {"conference": conference,
              "most_common_matchup": list(max(matchups, key=matchups.get)) if matchups else [],
@@ -220,7 +302,8 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
              "average_seed_when_selected": (round(sum(seed * count for seed, count in seed_counts[n].items()) / sum(seed_counts[n].values()), 2) if seed_counts[n] else None),
              "bowl_eligible": round(sum(count for wins, count in win_histograms[n].items() if wins >= 6) / simulations, 4),
              **{k: round(totals[n][k]/simulations, 4) for k in ("conference_title","cfp_field","first_round_bye","quarterfinal","semifinal","final")},
-             "national_title": round(title_counts[n]/simulations, 4)}
+             "national_title": round(title_counts[n]/simulations, 4),
+             **({k: round(totals[n][k]/simulations, 4) for k in ("automatic_bid", "at_large_bid")} if selection_rules else {})}
             for n in sorted(names, key=lambda n:(-title_counts[n],n))
         ],
     }
