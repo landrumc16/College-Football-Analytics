@@ -300,9 +300,9 @@ try {
       if (section === 'trajectory') await page.getByRole('heading', { name: 'Program Trajectory & Momentum', exact: true }).waitFor();
       if (['programs', 'stock', 'contenders'].includes(section)) {
         await page.getByRole('heading', { name: section === 'stock' ? 'Team Stock Watch' : section === 'contenders' ? 'Contenders & Pretenders' : 'Program Intelligence', exact: true }).waitFor();
-        // Contenders shows the asynchronously loaded National Intelligence panel above the filters; wait for it so the
-        // scroll measurements below are not disturbed by its arrival (browser scroll anchoring), a load race, not selection.
-        if (section === 'contenders') await page.getByRole('region', { name: 'National Intelligence', exact: true }).waitFor();
+        // Contenders loads the National Intelligence panel (withheld when its evidence is unavailable) above the filters;
+        // let it settle so its arrival cannot disturb the scroll measurements below.
+        if (section === 'contenders') await page.waitForLoadState('networkidle');
         await page.locator('.program-intelligence-table th').filter({ hasText: 'Last 5' }).waitFor({ state: 'attached' });
         await page.locator('.program-intelligence-table th').filter({ hasText: 'Vs Forecast' }).waitFor({ state: 'attached' });
         await page.locator('.program-intelligence-table th').filter({ hasText: 'Top 25 wins' }).waitFor({ state: 'attached' });
