@@ -312,6 +312,32 @@ def retained_rows(strict, games):
     return out
 
 
+def synchronized_rows(sync, games, fbs):
+    """Decision rows from the synchronized archive: for each completed FBS-vs-FBS game, the three forecasts of the last
+    set retained (and built) before kickoff. Sets are never selected by outcome."""
+    from .forecast_ledger import ALIASES
+    from .forecast_sync import last_before_kickoff
+    out = []
+    for gid, rows in sync.items():
+        g = games.get(gid)
+        if not g or not g.get('completed') or g.get('home_score') is None or g.get('away_score') is None \
+                or g['home_score'] == g['away_score']:
+            continue
+        home, away = ALIASES.get(g['home'], g['home']), ALIASES.get(g['away'], g['away'])
+        if home not in fbs or away not in fbs:
+            continue
+        chosen = last_before_kickoff(rows, g['start_date'])
+        if not chosen or (chosen['home'], chosen['away']) != (home, away):
+            continue
+        for m in MODELS:
+            f = chosen['models'][m]
+            out.append({'game_id': gid, 'model': m, 'p': float(f['home_win_probability']), 'won': g['home_score'] > g['away_score'],
+                        'margin': f.get('home_margin'), 'actual': g['home_score'] - g['away_score'], 'home': home, 'away': away,
+                        'neutral': g.get('neutral_site'), 'kickoff': g['start_date'], 'week': g.get('week'),
+                        'evidence': 'v10_synchronized', 'source_retrieved_at': chosen['source_retrieved_at']})
+    return out
+
+
 def information_gaps(by, common):
     """Hours between the newest and oldest data snapshot behind the three forecasts of each common game."""
     out = []
@@ -455,7 +481,13 @@ def build(root=ROOT):
     # Information-matched cohort: the same V9 validation applied to the retained archive alone (each model's forecast
     # as retained at one refresh), then only games whose three forecasts share one data snapshot.
     archive_only = retained_rows(strict_evaluate({}, retained_files, snapshot, fbs), games)
-    comparison, common, by = compare(matched(archive_only))
+    # Preferred: the synchronized archive (all three models retained together at every refresh, last set before
+    # kickoff). Games without a synchronized set fall back to first retentions that happen to share one snapshot.
+    from .forecast_sync import ARCHIVE, load as load_sync
+    synced = synchronized_rows(load_sync(root / ARCHIVE), games, fbs)
+    synced_games = {r['game_id'] for r in synced}
+    decision = synced + [r for r in matched(archive_only) if r['game_id'] not in synced_games]
+    comparison, common, by = compare(decision)
     drift = cusum(ledger, **RULES['drift_cusum'])
     recent = sorted({r['week'] for r in ledger if r['week'] is not None})[-4:]
     recent_rows = [r for r in ledger if r['week'] in recent]
@@ -477,6 +509,8 @@ def build(root=ROOT):
                                                      'earlier': {k: v for k, v in metrics(earlier_rows).items() if k != 'calibration'}}},
         'coverage_reconciliation': reconcile(history, snapshot, fbs, {r['game_id'] for r in ledger}),
         'model_comparison': {'tier': 'information-matched: three retained pregame forecasts built from the same data snapshot',
+                             'sources': {'synchronized_archive_games': len(synced_games),
+                                         'first_retention_matched_games': len(common) - len(synced_games & set(common))},
                              'status': 'preliminary' if comparison['common_games'] < RULES['minimum_common_games'] else 'sufficient',
                              **comparison,
                              'as_retained': {'note': 'Earliest authentic forecast of each model; the three were often built from '

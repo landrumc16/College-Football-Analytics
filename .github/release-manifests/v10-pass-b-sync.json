@@ -1,0 +1,19 @@
+{
+ "release": "Version 10 Pass B follow-up: synchronized three-model pregame retention and V10 freshness labelling",
+ "head_ref": "v10-pass-b-sync",
+ "added_files": {
+  "src/cfb_analytics/forecast_sync.py": "Append-only synchronized Official/Standard/Momentum pregame sets from one data snapshot at every refresh (owner instruction 2026-12-03)"
+ },
+ "added_file_patterns": {},
+ "modified_additive_only": {},
+ "modified_exact": {
+  "src/cfb_analytics/model_accountability.py": {
+   "sha256": "289e55c556a1cd846c6b416f4b20eb33741b27a36c9466423fa1a048f8f7b8fe",
+   "reason": "Decision cohort prefers the last synchronized set retained before each kickoff; first-retention matching remains the fallback"
+  },
+  "src/cfb_analytics/freshness_monitor.py": {
+   "sha256": "14616165ee7c78fe9cb489a061a9523afe71d4915cb139aac1a3cd906db4f5a6",
+   "reason": "A scheduled run dropped behind an active (queued or running) run of the same workflow is not reported as missed (Dec 3 watcher warnings)"
+  }
+ }
+}
