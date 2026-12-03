@@ -332,11 +332,15 @@ try {
         await page.getByLabel('Sort program intelligence').selectOption('recent');
         await page.getByLabel('Sort program intelligence').selectOption('rank');
         await page.getByLabel('Filter programs by conference').selectOption('all');
-        // In Contenders the National Intelligence panel can place the search box below a phone's fold; bring it into view
-        // first so the measurement covers what selection does, not Playwright's own scroll to reach the input.
-        await page.getByLabel('Find a program').scrollIntoViewIfNeeded();
-        const scrollBefore = await page.evaluate(() => window.scrollY);
-        await page.getByLabel('Find a program').fill(firstTeam);
+        // A user reaches and focuses the field before typing. Measure after the browser's native focus scroll,
+        // so a jump caused by rendering the program is still a failure but reaching the field is not.
+        const programSearch = page.getByLabel('Find a program');
+        await programSearch.scrollIntoViewIfNeeded();
+        await programSearch.focus();
+        const scrollBefore = await page.evaluate(() => new Promise(resolve => {
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve(window.scrollY)));
+        }));
+        await programSearch.fill(firstTeam);
         await assertReportCard(page, firstTeam);
         // Selected team appears directly below the controls and above the full rankings list, without a scroll jump.
         const order = await page.evaluate(() => {

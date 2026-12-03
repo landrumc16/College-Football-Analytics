@@ -51,6 +51,11 @@ jobs:
           cp data/poll-2026-snapshot.json web/public/poll-snapshot.json
           # Explanations must describe the staged report, as in production (dashboard.yml regenerates them at deploy).
           python -m cfb_analytics.explain_publish
+          # The Home briefing and Team Intelligence use V9 inputs as well as V10 packets.
+          # Stage the same producers used for the public build, using this same report.
+          node scripts/v9_intelligence.mjs "$RUNNER_TEMP/v9-evidence"
+          python -m scripts.v9_accountability --output "$RUNNER_TEMP/v9-evidence/v9-accountability.json"
+          cp "$RUNNER_TEMP/v9-evidence/team-intelligence.json" "$RUNNER_TEMP/v9-evidence/v9-accountability.json" web/public/
           # Production-generated V10 evidence, built exactly as dashboard.yml publishes it, so browser journeys see the
           # same panels and layout as the deployed site (a PR once passed here while production mobile smoke failed).
           mkdir -p /tmp/v10-evidence
@@ -105,13 +110,17 @@ jobs:
         working-directory: web
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1 axe-core@4.10.3
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium firefox webkit
       - name: Verify consolidated Poll Rankings (ties, NR, sorting, keyboard, five widths)
         run: node web/tests/poll-rankings.mjs
       - name: Run real Chromium mobile and desktop journeys
         run: node web/tests/mobile-smoke.mjs
       - name: Verify approved editorial homepage and capture all five viewports
         run: node web/tests/editorial-home.mjs
+      - name: Check the same Home journeys in Firefox and WebKit
+        run: |
+          CFA_BROWSER=firefox node web/tests/editorial-home.mjs
+          CFA_BROWSER=webkit node web/tests/editorial-home.mjs
       - name: Verify V6 research, program parity and bounded mobile scenarios
         run: node web/tests/v6-browser.mjs
       - name: Verify Market Analysis Calculator (five widths, perspective, invalid input, missing model, privacy)
@@ -134,13 +143,8 @@ jobs:
         run: node web/tests/stat-explanations.mjs
       - name: Verify team briefings, Structured Football Analyst, playoff paths and Pass D accessibility (five widths)
         run: |
-          # Production publishes team-intelligence.json, which places the briefing on Home; stage it only for this step.
-          mkdir -p /tmp/v9-intelligence
-          node scripts/v9_intelligence.mjs /tmp/v9-intelligence
-          cp /tmp/v9-intelligence/team-intelligence.json web/dist/
           node web/tests/team-briefing.mjs
           node web/tests/accessibility-pass-d.mjs
-          rm web/dist/team-intelligence.json
       - name: Check PWA assets and poll snapshot
         run: |
           python - <<'PY'

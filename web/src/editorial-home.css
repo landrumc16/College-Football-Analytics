@@ -105,3 +105,15 @@
  .editorial-app :is(button,input,select,summary,a){scroll-margin-block:12px calc(88px + env(safe-area-inset-bottom))}
  .editorial-favorite-editor>div{max-height:60vh;overflow:auto}
 }
+
+/* Compact the phone edition without dropping a section or shrinking text or controls. */
+@media(max-width:767px){
+ .editorial-app .editorial-home .editorial-lede{padding-bottom:8px;margin-bottom:10px}
+ .editorial-app .editorial-home .editorial-game{gap:6px;padding-block:9px}
+ .editorial-app .editorial-home .editorial-pick{padding-top:5px}
+ .editorial-app .editorial-home .editorial-news-grid{row-gap:12px;margin-top:16px}
+ .editorial-app .editorial-home .editorial-news-grid>section{padding-top:10px}
+ .editorial-home .editorial-section-heading{margin-bottom:6px}
+ .editorial-home .editorial-team-row{min-height:44px;padding-block:6px}
+ .editorial-home .editorial-caveat{padding-top:9px;margin-top:14px}
+}

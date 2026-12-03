@@ -706,100 +706,161 @@
    "requirement": "Playoff and title paths",
    "milestone": "M8",
    "pass": "D",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "`cfp`, `v6_scenarios`"
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/playoff_paths.py",
+    "web/src/PlayoffPaths.tsx"
+   ],
+   "evidence": [
+    "tests/test_v10_playoff_paths.py::test_own_game_conditionals_and_helpful_results_state_their_assumptions",
+    "web/tests/team-briefing.mjs"
+   ],
+   "note": "Only verified results can determine clinching or elimination; committee-dependent answers identify their assumptions. Live event verification pending."
   },
   {
    "id": "V10-8.2",
    "requirement": "Resumé comparisons",
    "milestone": "M8",
    "pass": "D",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "M6 resumé metrics"
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/playoff_paths.py",
+    "web/src/PlayoffPaths.tsx"
+   ],
+   "evidence": [
+    "tests/test_v10_playoff_paths.py::test_bubble_resumes_are_completed_game_facts",
+    "web/tests/team-briefing.mjs"
+   ],
+   "note": "Résumé facts come from completed games."
   },
   {
    "id": "V10-8.3",
    "requirement": "Bracket intelligence",
    "milestone": "M8",
    "pass": "D",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "`cfp_selections`, `postseason`"
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/playoff_paths.py",
+    "web/src/PlayoffPaths.tsx"
+   ],
+   "evidence": [
+    "tests/test_v10_playoff_paths.py::test_bracket_chances_use_the_incumbent_formula",
+    "web/tests/team-briefing.mjs"
+   ],
+   "note": "Existing forecast math; live official bracket not yet observed."
   },
   {
    "id": "V10-8.4",
    "requirement": "Playoff accountability",
    "milestone": "M8",
    "pass": "D",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "`cfp` outputs"
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/playoff_paths.py",
+    "web/src/PlayoffPaths.tsx"
+   ],
+   "evidence": [
+    "tests/test_v10_playoff_paths.py::test_official_selections_decide_selection_and_accountability_scores_the_archive",
+    "web/tests/team-briefing.mjs"
+   ],
+   "note": "Replay confirms official field and archived estimate remain separate. Live selection receipt pending."
   },
   {
    "id": "V10-9.1",
    "requirement": "Favorite-team briefing",
    "milestone": "M9",
    "pass": "D",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "`EditorialHome.tsx`"
+   "level": "tested",
+   "implementation": [
+    "web/src/TeamBriefing.tsx",
+    "web/src/briefing.ts"
+   ],
+   "evidence": [
+    "web/tests/team-briefing.mjs",
+    "web/tests/briefing-unit.mjs"
+   ],
+   "note": "Favorite briefing is visible with the same intelligence files as production."
   },
   {
    "id": "V10-9.2",
    "requirement": "Since-last-visit changes",
    "milestone": "M9",
    "pass": "D",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "local storage"
+   "level": "tested",
+   "implementation": [
+    "web/src/TeamBriefing.tsx",
+    "web/src/briefing.ts"
+   ],
+   "evidence": [
+    "web/tests/team-briefing.mjs",
+    "web/tests/briefing-unit.mjs"
+   ],
+   "note": "Last-visit changes stay in this browser."
   },
   {
    "id": "V10-9.3",
    "requirement": "Multi-team follow",
    "milestone": "M9",
    "pass": "D",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "`FavoriteDefaults.tsx`"
+   "level": "tested",
+   "implementation": [
+    "web/src/TeamBriefing.tsx",
+    "web/src/briefing.ts"
+   ],
+   "evidence": [
+    "web/tests/team-briefing.mjs",
+    "web/tests/briefing-unit.mjs"
+   ],
+   "note": "All saved teams or first team only; choice stays in this browser."
   },
   {
    "id": "V10-9.4",
    "requirement": "Accessibility/privacy review",
    "milestone": "M9",
    "pass": "D",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "axe"
+   "level": "tested",
+   "implementation": [
+    "web/src/TeamBriefing.tsx",
+    "web/src/PlayoffPaths.tsx"
+   ],
+   "evidence": [
+    "web/tests/accessibility-pass-d.mjs",
+    "web/tests/team-briefing.mjs"
+   ],
+   "note": "Automated accessibility and local-storage checks; no screen-reader or human-device claim."
   },
   {
    "id": "V10-9.5",
    "requirement": "Structured Football Analyst",
    "milestone": "M9",
    "pass": "D",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "`SchoolSearch.tsx`, published JSON"
+   "level": "tested",
+   "implementation": [
+    "web/src/TeamBriefing.tsx",
+    "web/src/SchoolSearch.tsx"
+   ],
+   "evidence": [
+    "web/tests/analyst-golden.mjs",
+    "web/tests/team-briefing.mjs"
+   ],
+   "note": "Exact published-data answers and refusals; human fan usability still pending."
   },
   {
    "id": "V10-10.1",
    "requirement": "Consolidated acceptance suite",
    "milestone": "M10",
    "pass": "E",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "existing suites"
+   "level": "in_progress",
+   "implementation": [
+    ".github/workflows/v5-acceptance.yml",
+    "web/tests/editorial-home.mjs"
+   ],
+   "evidence": [
+    "web/tests/accessibility-pass-d.mjs",
+    "web/tests/mobile-smoke.mjs",
+    "web/tests/analyst-golden.mjs"
+   ],
+   "note": "Candidate tests available; candidate CI, live verification and human checks tracked separately."
   },
   {
    "id": "V10-10.2",
@@ -816,78 +877,95 @@
    "requirement": "Release notes and evidence",
    "milestone": "M10",
    "pass": "E",
-   "level": "planned",
-   "implementation": [],
+   "level": "implemented",
+   "implementation": [
+    "docs/V10-PASS-E-REVIEW.md"
+   ],
    "evidence": [],
-   "note": "V9 pattern"
+   "note": "Review notes and remaining live requirements; final release receipt pending."
   },
   {
    "id": "V10-10.4",
    "requirement": "Zero-cost verification",
    "milestone": "M10",
    "pass": "E",
-   "level": "planned",
-   "implementation": [],
+   "level": "in_progress",
+   "implementation": [
+    ".github/workflows/v10-research.yml"
+   ],
    "evidence": [],
-   "note": "guardrails"
+   "note": "No new paid services in this candidate; account billing and first autonomous runs not verified here."
   },
   {
    "id": "V10-10.5",
    "requirement": "Capability status report",
    "milestone": "M10",
    "pass": "E",
-   "level": "planned",
-   "implementation": [],
+   "level": "implemented",
+   "implementation": [
+    "docs/V10-PASS-E-REVIEW.md",
+    "docs/v10-traceability.json"
+   ],
    "evidence": [],
-   "note": "section 6 levels"
+   "note": "This matrix records what each capability has demonstrated; partial coverage is not complete."
   },
   {
    "id": "V10-G.1",
    "requirement": "Five-minute objective (full denominator)",
    "milestone": "All",
    "pass": "—",
-   "level": "operationally_verified",
-   "implementation": [],
-   "evidence": [
-    "Latency ledger ≥95%"
+   "level": "in_progress",
+   "implementation": [
+    "src/cfb_analytics/fast_publish.py"
    ],
-   "note": "watcher, fast lane"
+   "evidence": [
+    "tests/test_v10_pass_a.py::test_objective_is_verified_only_with_representative_evidence"
+   ],
+   "note": "5-minute goal unverified: use actual release-to-live timing, at least 100 FBS finals and 6 ranking releases. Issue #74 stays open."
   },
   {
    "id": "V10-G.2",
    "requirement": "No methodology change without approval",
    "milestone": "All",
    "pass": "—",
-   "level": "operationally_verified",
-   "implementation": [],
-   "evidence": [
-    "Decision records"
+   "level": "tested",
+   "implementation": [
+    "research/v6/incumbent-amendments.json"
    ],
-   "note": "promotion gate, guard"
+   "evidence": [
+    "tests/test_v6_scenarios.py::test_incumbent_matches_fresh_production_report"
+   ],
+   "note": "No prediction or rating changes in Pass E; only approved amendments remain in the incumbent."
   },
   {
    "id": "V10-G.3",
    "requirement": "Authentic records preserved",
    "milestone": "All",
    "pass": "—",
-   "level": "operationally_verified",
-   "implementation": [],
-   "evidence": [
-    "Archive integrity tests"
+   "level": "tested",
+   "implementation": [
+    "src/cfb_analytics/pipeline.py"
    ],
-   "note": "immutable archives"
+   "evidence": [
+    "tests/test_v10_pass_a.py::test_rollback_restores_the_application_but_rolls_every_verified_data_file_forward"
+   ],
+   "note": "Archive-preserving rollback tested in isolation, not a live rollback."
   },
   {
    "id": "V10-G.4",
    "requirement": "Design and navigation preserved",
    "milestone": "All",
    "pass": "—",
-   "level": "operationally_verified",
-   "implementation": [],
-   "evidence": [
-    "Byte-identical guard, browser suites"
+   "level": "tested",
+   "implementation": [
+    "web/src/EditorialHome.tsx",
+    "web/src/sticky-tables.css"
    ],
-   "note": "style guards, table standard"
+   "evidence": [
+    "web/tests/editorial-home.mjs",
+    "web/tests/table-usability.mjs"
+   ],
+   "note": "Same destinations, design and table controls; mobile Home spacing tightened."
   },
   {
    "id": "V10-G.5",
