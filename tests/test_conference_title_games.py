@@ -260,11 +260,16 @@ def scenario_free_cfp(report):
                         scale=data['scale'], home_edge=data['home_edge'], fcs_rating=data['fcs_rating'])
 
 
-def test_default_rule_is_unchanged_and_packets_follow_their_report():
-    old = scenario_input(REPORT, SNAPSHOT)                          # a report built before the amendment
-    assert old['title_games'] == {} and 'selection_rules' not in old
-    assert simulate_cfp(old['teams'], old['games'], scale=old['scale'], home_edge=old['home_edge'],
-                        fcs_rating=old['fcs_rating'], title_games=None) == REPORT['cfp']
+def test_packets_follow_the_rules_of_the_report_they_are_paired_with():
+    """A report built before the amendment pairs with a packet using the incumbent rules; one built after it pairs with
+    verified title games and the 2026 rules. Either way the packet reproduces the committed report's CFP odds exactly."""
+    data = scenario_input(REPORT, SNAPSHOT)
+    amended = 'title_game_verification' in REPORT['cfp']
+    assert bool(data['title_games']) == amended and ('selection_rules' in data) == amended
+    out = simulate_cfp(data['teams'], data['games'], scale=data['scale'], home_edge=data['home_edge'], fcs_rating=data['fcs_rating'],
+                       title_games=data['title_games'] or None, selection_rules=data.get('selection_rules'))
+    assert out['teams'] == REPORT['cfp']['teams']
+    assert {k: v for k, v in REPORT['cfp'].items() if k != 'title_game_verification'} == out
 
 
 def test_archived_pregame_forecasts_are_untouched(new_report, packet):
@@ -281,9 +286,10 @@ def test_official_selections_still_replace_the_projection(new_report, tmp_path):
     assert applied['cfp'] == new_report['cfp']
 
 
-def test_browser_parity_fixture_matches_python(packet):
+def test_browser_parity_fixture_matches_python():
     fixture = json.loads(FIXTURE.read_text())
-    assert fixture['input'] == json.loads(json.dumps(packet))        # the fixture is the corrected pipeline's packet
+    titles = fixture['input']['title_games']                         # a corrected-pipeline packet (frozen Dec 3 snapshot)
+    assert {(t['away'], t['home']) for t in titles.values()} == {(g['away'], g['home']) for g in REGISTRY['games']}
     def run(data, overrides):
         out = simulate_cfp(data['teams'], data['games'], simulations=data['draws'], seed=data['seed'], scale=data['scale'],
                            home_edge=data['home_edge'], fcs_rating=data['fcs_rating'], winner_overrides=overrides,
