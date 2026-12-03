@@ -2,7 +2,7 @@
  "amendment": "A1-2026-12-03-conference-championships",
  "input": {
   "snapshot": "data/cfbd-2026-games.json",
-  "snapshot_sha256": "1048909a04867014c1c5ace4eff16216f4efb0b86e30119f15bb245e3243553a",
+  "snapshot_sha256": "5abe463559ccfbf0e3d251ce9a09b91ea86cdf7208f8cd0d35706c6a013c75e5",
   "roster": "tests/fixtures (frozen 2026 baseline roster)",
   "simulations": 10000,
   "seed": 2026
