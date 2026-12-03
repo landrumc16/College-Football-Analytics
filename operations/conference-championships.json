@@ -1,113 +1,234 @@
 {
- "schema": "conference-championships/1",
- "season": 2026,
- "selection_day": "2026-12-06",
- "purpose": "Authoritative 2026 FBS conference championship games. The CFP simulation uses only these games as title games; each must match exactly one scheduled game between the two named conference members. A missing or unmatched entry is reported, never replaced by an inferred game.",
- "games": [
-  {
-   "conference": "Big Ten",
-   "home": "Indiana",
-   "away": "UCLA",
-   "neutral_site": true,
-   "site": "Lucas Oil Stadium, Indianapolis",
-   "kickoff_utc": "2026-12-06T01:00:00Z",
-   "source": "https://bigten.org/news/2026/11/29/indiana-and-ucla-to-meet-in-16th-and-final-discover-big-ten-football-championship-game.aspx",
-   "evidence": "official conference page located by search 2026-12-03 (excerpt states participants and site); direct fetch refused by the site's bot protection"
+  "schema": "conference-championships/1",
+  "season": 2026,
+  "selection_day": "2026-12-06",
+  "purpose": "Authoritative 2026 FBS conference championship games. The CFP simulation uses only these games as title games; each must match exactly one scheduled game between the two named conference members. A missing or unmatched entry is reported, never replaced by an inferred game.",
+  "games": [
+    {
+      "conference": "Big Ten",
+      "home": "Indiana",
+      "away": "UCLA",
+      "neutral_site": true,
+      "site": "Lucas Oil Stadium, Indianapolis",
+      "kickoff_utc": "2026-12-06T01:00:00Z",
+      "source": "https://bigten.org/news/2026/11/29/indiana-and-ucla-to-meet-in-16th-and-final-discover-big-ten-football-championship-game.aspx",
+      "evidence": "official conference page located by search 2026-12-03 (excerpt states participants and site); direct fetch refused by the site's bot protection",
+      "corroboration": {
+        "source": "https://www.ncaa.com/news/football/article/2026-12-02/everything-know-about-group-six-conference-title-games-cfp-race",
+        "publisher": "NCAA.com",
+        "published": "2026-12-02",
+        "read_at": "2026-12-03",
+        "quote": "No. 11 Indiana vs. No. 14 UCLA — Indianapolis | 8 p.m. Saturday, Dec. 5",
+        "confirms": [
+          "participants",
+          "home_or_neutral_site",
+          "kickoff_time"
+        ]
+      }
+    },
+    {
+      "conference": "SEC",
+      "home": "Georgia",
+      "away": "Texas",
+      "neutral_site": true,
+      "site": "Mercedes-Benz Stadium, Atlanta",
+      "kickoff_utc": "2026-12-05T21:00:00Z",
+      "source": "https://www.secsports.com/championships/football-championship",
+      "evidence": "official conference page fetched directly 2026-12-03; participants, host and site text confirmed",
+      "corroboration": {
+        "source": "https://www.ncaa.com/news/football/article/2026-12-02/everything-know-about-group-six-conference-title-games-cfp-race",
+        "publisher": "NCAA.com",
+        "published": "2026-12-02",
+        "read_at": "2026-12-03",
+        "quote": "No. 1 Georgia vs. No. 3 Texas — Atlanta | 4 p.m. Saturday, Dec. 5",
+        "confirms": [
+          "participants",
+          "home_or_neutral_site",
+          "kickoff_time"
+        ]
+      }
+    },
+    {
+      "conference": "ACC",
+      "home": "Miami (FL)",
+      "away": "Wake Forest",
+      "neutral_site": true,
+      "site": "Bank of America Stadium, Charlotte",
+      "kickoff_utc": "2026-12-05T17:00:00Z",
+      "source": "https://theacc.com/news/2026/11/22/no-7-miami-no-11-wake-forest-clinch-berths-in-the-2026-acc-football-championship-game.aspx",
+      "evidence": "official conference page located by search 2026-12-03 (excerpt states participants and site); direct fetch refused by the site's bot protection",
+      "corroboration": {
+        "source": "https://www.ncaa.com/news/football/article/2026-12-02/everything-know-about-group-six-conference-title-games-cfp-race",
+        "publisher": "NCAA.com",
+        "published": "2026-12-02",
+        "read_at": "2026-12-03",
+        "quote": "No. 6 Miami vs. No. 7 Wake Forest — Charlotte, N.C. | 12 p.m. Saturday, Dec. 5",
+        "confirms": [
+          "participants",
+          "home_or_neutral_site",
+          "kickoff_time"
+        ]
+      }
+    },
+    {
+      "conference": "Big 12",
+      "home": "Utah",
+      "away": "Texas Tech",
+      "neutral_site": true,
+      "site": "AT&T Stadium, Arlington",
+      "kickoff_utc": "2026-12-05T01:00:00Z",
+      "source": "https://big12sports.com/news/2026/11/27/football-texas-tech-secures-berth-in-edward-jones-big-12-championship-will-face-utah.aspx",
+      "evidence": "official conference page located by search 2026-12-03 (excerpt states participants and site); direct fetch refused by the site's bot protection",
+      "corroboration": {
+        "source": "https://www.ncaa.com/news/football/article/2026-12-02/everything-know-about-group-six-conference-title-games-cfp-race",
+        "publisher": "NCAA.com",
+        "published": "2026-12-02",
+        "read_at": "2026-12-03",
+        "quote": "No. 2 Utah vs. No. 9 Texas Tech — Arlington, Texas | 8 p.m. Friday, Dec. 4",
+        "confirms": [
+          "participants",
+          "home_or_neutral_site",
+          "kickoff_time"
+        ]
+      }
+    },
+    {
+      "conference": "Pac-12",
+      "home": "Boise State",
+      "away": "San Diego State",
+      "neutral_site": false,
+      "site": "Albertsons Stadium, Boise (host)",
+      "kickoff_utc": "2026-12-05T01:00:00Z",
+      "source": "https://pac-12.com/news/2026/12/1/general-pacific-life-named-presenting-sponsor-of-the-pac-12-football-championship-game.aspx",
+      "evidence": "official conference page fetched directly 2026-12-03; participants, host and site text confirmed",
+      "corroboration": {
+        "source": "https://www.ncaa.com/news/football/article/2026-12-02/everything-know-about-group-six-conference-title-games-cfp-race",
+        "publisher": "NCAA.com",
+        "published": "2026-12-02",
+        "read_at": "2026-12-03",
+        "quote": "San Diego State (6-6) at Boise State (10-2) | 8 p.m. Friday, Dec. 4",
+        "confirms": [
+          "participants",
+          "home_or_neutral_site",
+          "kickoff_time"
+        ]
+      }
+    },
+    {
+      "conference": "Mountain West",
+      "home": "New Mexico",
+      "away": "North Dakota State",
+      "neutral_site": false,
+      "site": "University Stadium, Albuquerque (host)",
+      "kickoff_utc": "2026-12-05T02:00:00Z",
+      "source": "https://themw.com/news/2026/11/29/new-mexico-to-host-north-dakota-state-in-2026-mw-football-championship.aspx",
+      "evidence": "official conference page fetched directly 2026-12-03; participants, host and site text confirmed",
+      "corroboration": {
+        "source": "https://www.ncaa.com/news/football/article/2026-12-02/everything-know-about-group-six-conference-title-games-cfp-race",
+        "publisher": "NCAA.com",
+        "published": "2026-12-02",
+        "read_at": "2026-12-03",
+        "quote": "North Dakota State (10-2) at New Mexico (10-2) | 9 p.m. Friday, Dec. 4",
+        "confirms": [
+          "participants",
+          "home_or_neutral_site",
+          "kickoff_time"
+        ]
+      }
+    },
+    {
+      "conference": "Conference USA",
+      "home": "Liberty",
+      "away": "Jacksonville State",
+      "neutral_site": false,
+      "site": "Williams Stadium, Lynchburg (host)",
+      "kickoff_utc": "2026-12-04T23:00:00Z",
+      "source": "https://conferenceusa.com/news/2026/11/29/fb-liberty-to-host-jax-state-in-2026-cusa-football-championship-game.aspx",
+      "evidence": "official conference page fetched directly 2026-12-03; participants, host and site text confirmed",
+      "corroboration": {
+        "source": "https://www.ncaa.com/news/football/article/2026-12-02/everything-know-about-group-six-conference-title-games-cfp-race",
+        "publisher": "NCAA.com",
+        "published": "2026-12-02",
+        "read_at": "2026-12-03",
+        "quote": "Jacksonville State (9-3) at Liberty (11-1) | 6 p.m. ET Friday, Dec. 4",
+        "confirms": [
+          "participants",
+          "home_or_neutral_site",
+          "kickoff_time"
+        ]
+      }
+    },
+    {
+      "conference": "Sun Belt",
+      "home": "Georgia Southern",
+      "away": "Louisiana Tech",
+      "neutral_site": false,
+      "site": "Allen E. Paulson Stadium, Statesboro (host)",
+      "kickoff_utc": "2026-12-05T00:00:00Z",
+      "source": "https://sunbeltsports.org/news/2026/11/29/georgia-southern-punches-ticket-to-championship-game-clinches-hosting-rights-in-sun-belt-football-week-13-play.aspx",
+      "evidence": "official conference page fetched directly 2026-12-03; participants, host and site text confirmed",
+      "corroboration": {
+        "source": "https://www.ncaa.com/news/football/article/2026-12-02/everything-know-about-group-six-conference-title-games-cfp-race",
+        "publisher": "NCAA.com",
+        "published": "2026-12-02",
+        "read_at": "2026-12-03",
+        "quote": "Louisiana Tech (9-3) at Georgia Southern (8-4) | 7 p.m. Friday, Dec. 4",
+        "confirms": [
+          "participants",
+          "home_or_neutral_site",
+          "kickoff_time"
+        ]
+      }
+    },
+    {
+      "conference": "MAC",
+      "home": "Buffalo",
+      "away": "Toledo",
+      "neutral_site": true,
+      "site": "Ford Field, Detroit",
+      "kickoff_utc": "2026-12-05T17:00:00Z",
+      "source": "https://getsomemaction.com/feature/26-FB-Championship",
+      "evidence": "official conference page located by search 2026-12-03 (excerpt states participants and site); direct fetch refused by the site's bot protection",
+      "corroboration": {
+        "source": "https://www.ncaa.com/news/football/article/2026-12-02/everything-know-about-group-six-conference-title-games-cfp-race",
+        "publisher": "NCAA.com",
+        "published": "2026-12-02",
+        "read_at": "2026-12-03",
+        "quote": "Toledo (10-2) vs. Buffalo (9-3) — in Detroit | 12 p.m. Saturday, Dec. 5",
+        "confirms": [
+          "participants",
+          "home_or_neutral_site",
+          "kickoff_time"
+        ]
+      }
+    },
+    {
+      "conference": "American",
+      "home": "UTSA",
+      "away": "North Texas",
+      "neutral_site": false,
+      "site": "Alamodome, San Antonio (host)",
+      "kickoff_utc": "2026-12-06T01:00:00Z",
+      "source": "https://theamerican.org/news/2026/11/28/football-utsa-to-host-llh-healthcare-american-conference-championship.aspx",
+      "evidence": "official conference page located by search 2026-12-03 (excerpt states participants and site); direct fetch refused by the site's bot protection",
+      "corroboration": {
+        "source": "https://www.ncaa.com/news/football/article/2026-12-02/everything-know-about-group-six-conference-title-games-cfp-race",
+        "publisher": "NCAA.com",
+        "published": "2026-12-02",
+        "read_at": "2026-12-03",
+        "quote": "North Texas (8-4) at UTSA (10-2) | 8 p.m. Saturday, Dec. 5",
+        "confirms": [
+          "participants",
+          "home_or_neutral_site",
+          "kickoff_time"
+        ]
+      }
+    }
+  ],
+  "no_championship_game": {
+    "Independent": "Independents (Notre Dame, UConn) have no conference championship; at-large or the Notre Dame top-12 rule only"
   },
-  {
-   "conference": "SEC",
-   "home": "Georgia",
-   "away": "Texas",
-   "neutral_site": true,
-   "site": "Mercedes-Benz Stadium, Atlanta",
-   "kickoff_utc": "2026-12-05T21:00:00Z",
-   "source": "https://www.secsports.com/championships/football-championship",
-   "evidence": "official conference page fetched directly 2026-12-03; participants, host and site text confirmed"
-  },
-  {
-   "conference": "ACC",
-   "home": "Miami (FL)",
-   "away": "Wake Forest",
-   "neutral_site": true,
-   "site": "Bank of America Stadium, Charlotte",
-   "kickoff_utc": "2026-12-05T17:00:00Z",
-   "source": "https://theacc.com/news/2026/11/22/no-7-miami-no-11-wake-forest-clinch-berths-in-the-2026-acc-football-championship-game.aspx",
-   "evidence": "official conference page located by search 2026-12-03 (excerpt states participants and site); direct fetch refused by the site's bot protection"
-  },
-  {
-   "conference": "Big 12",
-   "home": "Utah",
-   "away": "Texas Tech",
-   "neutral_site": true,
-   "site": "AT&T Stadium, Arlington",
-   "kickoff_utc": "2026-12-05T01:00:00Z",
-   "source": "https://big12sports.com/news/2026/11/27/football-texas-tech-secures-berth-in-edward-jones-big-12-championship-will-face-utah.aspx",
-   "evidence": "official conference page located by search 2026-12-03 (excerpt states participants and site); direct fetch refused by the site's bot protection"
-  },
-  {
-   "conference": "Pac-12",
-   "home": "Boise State",
-   "away": "San Diego State",
-   "neutral_site": false,
-   "site": "Albertsons Stadium, Boise (host)",
-   "kickoff_utc": "2026-12-05T01:00:00Z",
-   "source": "https://pac-12.com/news/2026/12/1/general-pacific-life-named-presenting-sponsor-of-the-pac-12-football-championship-game.aspx",
-   "evidence": "official conference page fetched directly 2026-12-03; participants, host and site text confirmed"
-  },
-  {
-   "conference": "Mountain West",
-   "home": "New Mexico",
-   "away": "North Dakota State",
-   "neutral_site": false,
-   "site": "University Stadium, Albuquerque (host)",
-   "kickoff_utc": "2026-12-05T02:00:00Z",
-   "source": "https://themw.com/news/2026/11/29/new-mexico-to-host-north-dakota-state-in-2026-mw-football-championship.aspx",
-   "evidence": "official conference page fetched directly 2026-12-03; participants, host and site text confirmed"
-  },
-  {
-   "conference": "Conference USA",
-   "home": "Liberty",
-   "away": "Jacksonville State",
-   "neutral_site": false,
-   "site": "Williams Stadium, Lynchburg (host)",
-   "kickoff_utc": "2026-12-04T23:00:00Z",
-   "source": "https://conferenceusa.com/news/2026/11/29/fb-liberty-to-host-jax-state-in-2026-cusa-football-championship-game.aspx",
-   "evidence": "official conference page fetched directly 2026-12-03; participants, host and site text confirmed"
-  },
-  {
-   "conference": "Sun Belt",
-   "home": "Georgia Southern",
-   "away": "Louisiana Tech",
-   "neutral_site": false,
-   "site": "Allen E. Paulson Stadium, Statesboro (host)",
-   "kickoff_utc": "2026-12-05T00:00:00Z",
-   "source": "https://sunbeltsports.org/news/2026/11/29/georgia-southern-punches-ticket-to-championship-game-clinches-hosting-rights-in-sun-belt-football-week-13-play.aspx",
-   "evidence": "official conference page fetched directly 2026-12-03; participants, host and site text confirmed"
-  },
-  {
-   "conference": "MAC",
-   "home": "Buffalo",
-   "away": "Toledo",
-   "neutral_site": true,
-   "site": "Ford Field, Detroit",
-   "kickoff_utc": "2026-12-05T17:00:00Z",
-   "source": "https://getsomemaction.com/feature/26-FB-Championship",
-   "evidence": "official conference page located by search 2026-12-03 (excerpt states participants and site); direct fetch refused by the site's bot protection"
-  },
-  {
-   "conference": "American",
-   "home": "UTSA",
-   "away": "North Texas",
-   "neutral_site": false,
-   "site": "Alamodome, San Antonio (host)",
-   "kickoff_utc": "2026-12-06T01:00:00Z",
-   "source": "https://theamerican.org/news/2026/11/28/football-utsa-to-host-llh-healthcare-american-conference-championship.aspx",
-   "evidence": "official conference page located by search 2026-12-03 (excerpt states participants and site); direct fetch refused by the site's bot protection"
-  }
- ],
- "no_championship_game": {
-  "Independent": "Independents (Notre Dame, UConn) have no conference championship; at-large or the Notre Dame top-12 rule only"
- },
- "selection_rules_source": "https://www.ncaa.com/news/football/article/2026-08-11/how-college-football-playoff-works-schedule-selections-rankings-byes-and-more (fetched 2026-12-03)",
- "kickoff_source": "kickoff_utc, home/away and neutral_site agree with the CFBD schedule snapshot (verified by tests); dates and sites are stated on the official pages"
+  "selection_rules_source": "https://www.ncaa.com/news/football/article/2026-08-11/how-college-football-playoff-works-schedule-selections-rankings-byes-and-more (fetched 2026-12-03)",
+  "kickoff_source": "kickoff_utc, home/away and neutral_site agree with the CFBD schedule snapshot (verified by tests); dates and sites are stated on the official pages",
+  "corroboration_note": "Every entry is independently corroborated by NCAA.com (Dec 2, 2026): participants, site and kickoff (ET) agree with the registry for all ten games. Big Ten, ACC, Big 12, MAC and American official pages were located by search only; this corroboration is their second, directly read source."
 }

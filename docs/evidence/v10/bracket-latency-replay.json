@@ -1,0 +1,18 @@
+{
+ "kind": "replay",
+ "generated_at": "2026-12-03T20:21:34+00:00",
+ "source_commit": "bb718eb7313da5e9514f95f4195749521ba480ca",
+ "fixture": "model projected seeds standing in for the official field (replay only; never published)",
+ "steps": {
+  "apply_official_field_seconds": 0.0,
+  "paths_rules_bracket_accountability_seconds": 0.0045
+ },
+ "compute_seconds": 0.0045,
+ "publication_path": "Production: refresh-polls.yml publishes the official field (cfp_selections), commits it; dashboard.yml takes the full build (the field changes the report), rebuilds the report and these paths, and deploys. The end-to-end time is measured live on Selection Sunday.",
+ "checks": {
+  "official_status": true,
+  "bracket_official": true,
+  "accountability_scored": true,
+  "rules_check_uses_official_field": true
+ }
+}

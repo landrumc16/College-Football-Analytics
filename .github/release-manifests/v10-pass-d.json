@@ -1,0 +1,46 @@
+{
+  "release": "Version 10 Pass D: championship and playoff intelligence (M8), briefings and the Structured Football Analyst (M9), authorized amendments A2 and A3",
+  "head_ref": "v10-pass-d",
+  "added_files": {
+    "src/cfb_analytics/playoff_paths.py": "Championship and playoff paths (V10 M8): deterministic statuses from the verified registry, rules and official selections; conditionals and help/hurt results from the published simulation; bubble resumes; bracket and opponent intelligence; playoff accountability. No prediction, rating or probability change",
+    "research/v6/amendments/A2-championship-intelligence-before-after.json": "Amendment A2 before/after evidence (projected conference wins exclude title games; first round at the higher seed's field under the 2026 rules)",
+    "research/v6/amendments/A3-neutral-site-projected-wins-before-after.json": "Amendment A3 before/after evidence (no home-field edge for neutral-site games in projected season wins)",
+    "src/cfb_analytics/qualification.py": "Deterministic qualification (V10 M8): conference-title clinch/elimination and automatic bids enumerated over every remaining verified title-game outcome; field placement stated only under an explicit fixed committee order; committee discretion named; cross-checked against the published simulation (a simulated zero is never an elimination). No prediction, rating or probability change"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/cfp.py": {
+      "sha256": "7744d10b4cf8637f2ac15608e34b3b7b01644dc0232a13cbfe77a4013f142fac",
+      "reason": "A2 first-round home edge under the 2026 rules; RNG-neutral game-impact bookkeeping (conditional field and bye shares on the same simulated seasons; every published probability unchanged); verified title games exported"
+    },
+    "src/cfb_analytics/pipeline.py": {
+      "sha256": "12fd4c6c9f9012239de9504d0e87e97be22a4774837e8e31a4109d94a99ef397",
+      "reason": "Authorized amendments A2 (title games excluded from projected conference wins) and A3 (neutral-site flag passed to projected wins); pinned in incumbent-amendments.json"
+    },
+    "src/cfb_analytics/projections.py": {
+      "sha256": "0c0b2d68868fb4ddcc7ccc3c6e0174b6d921cdb873730ed3216b0a37857aaaa0",
+      "reason": "Authorized amendments A2 (ScheduledGame.conference) and A3 (no home edge at neutral sites)"
+    },
+    "research/v6/incumbent-amendments.json": {
+      "sha256": "d19dcee7227a6f87f28400a7c3df2baf6372b6cdb31856d6e9cd143fb1e41edc",
+      "reason": "Amendment records A2 and A3 chained after A1 (owner-authorized, Dec 3, 2026); baseline file unchanged"
+    },
+    "research/v6/scenario-title-games-fixture.json": {
+      "sha256": "cc51f84a576693ab62f7754d96d1ec61fd17157b986242647a9fc38b210c99fa",
+      "reason": "Browser/Python parity fixture regenerated with the A2 first-round venue"
+    },
+    "web/src/scenarios.ts": {
+      "sha256": "5e2cf4adf550c017f5fd92509e327a6cc6d65f61b03e8ad6412d92c64e5f8fca",
+      "reason": "Browser scenario engine: the A2 first-round home edge under the 2026 rules (exact Python parity)"
+    },
+    "src/cfb_analytics/integrity_audit.py": {
+      "sha256": "eb55347cf18fc31c394d6ee432e8437f8771f0bf239dbb2c2b942e9ce2860e3f",
+      "reason": "Integrity audit root-cause fix: the live season report is accepted only when it equals, apart from generated_at, an exact reproduction of the deployment rebuild from the committed snapshot at the head commit; any other difference still alerts"
+    },
+    "src/cfb_analytics/fast_publish.py": {
+      "sha256": "1cc8130dce07a59800900beb0e6358f870dcd62067b5ae0af2b93bdaf9cc173b",
+      "reason": "A fast-lane or rollback publication that changes the committee ranking also rebuilds v10-playoff-paths.json from the deployed report and the new snapshot (contract-validated, confirmed live); any failure falls back to the full build"
+    }
+  }
+}

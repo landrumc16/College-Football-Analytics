@@ -178,6 +178,35 @@ def overlay(site, repo='.', changed=None, mapping=None):
     return copied
 
 
+PATHS_FILE = 'v10-playoff-paths.json'
+
+
+def refresh_paths(site, repo='.', changed=None):
+    """A committee ranking published by the fast lane also changes the playoff paths derived from it (committee ranks,
+    bubble resumes, the fixed-committee-order check). Rebuild them from the deployed report and outlook with the new
+    snapshot, validated like any served file, so the site never pairs a new ranking with paths from the previous one.
+    Returns the replaced-file record, or None when nothing needs rebuilding. Any failure raises: the full build runs."""
+    if changed is not None and 'data/poll-2026-snapshot.json' not in changed:
+        return None
+    site, repo = Path(site), Path(repo)
+    if not (site / PATHS_FILE).is_file():
+        return None                                              # an artifact without paths: nothing stale to keep
+    from . import cfp_selections, contracts, playoff_paths
+    report = json.loads((site / 'season-report.json').read_text())
+    outlook_file = site / 'v10-team-outlook.json'
+    outlook = json.loads(outlook_file.read_text()) if outlook_file.is_file() else None
+    load = lambda path: json.loads(path.read_text()) if path.is_file() else None
+    doc = playoff_paths.build(report, load(repo / 'data' / 'poll-2026-snapshot.json'),
+                              cfp_selections.official(repo / cfp_selections.SELECTIONS),
+                              load(repo / cfp_selections.PROJECTION_ARCHIVE), outlook)
+    data = (json.dumps(doc, indent=1) + '\n').encode()
+    problems = contracts.validate_bytes(data, contracts.for_site(PATHS_FILE, contracts.load()))
+    if problems:
+        raise ValueError(f'{PATHS_FILE}: ' + '; '.join(problems))
+    (site / PATHS_FILE).write_bytes(data)
+    return {'path': PATHS_FILE, 'sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data)}
+
+
 def version(commit, run_id, artifact, lane, files=(), now=None):
     return {'commit': commit, 'run_id': str(run_id), 'artifact': artifact, 'lane': lane,
             'deployed_at': (now or datetime.now(timezone.utc)).isoformat(), 'files': list(files)}
@@ -255,6 +284,9 @@ def main(argv=None):
     if args.command == 'overlay':
         changed = [] if args.base == args.head else changed_between(args.base, args.head)
         files = overlay(args.site, '.', changed)
+        paths = refresh_paths(args.site, '.', changed)
+        if paths:
+            files.append(paths)
         (Path(args.site) / VERSION_FILE).write_text(json.dumps(version(args.head, args.run_id, args.artifact, 'fast', files)) + '\n')
         Path('fast-files.json').write_text(json.dumps(files))
         _output(replaced=len(files))
@@ -264,6 +296,9 @@ def main(argv=None):
         # The site directory holds the earlier validated application artifact; every verified data file is rolled
         # forward from the current commit (`--head`), so newer information always survives a rollback.
         files = overlay(args.site, '.', None, ROLLBACK_DATA)
+        paths = refresh_paths(args.site, '.')                    # derived from the rolled-forward report and ranking
+        if paths:
+            files.append(paths)
         (Path(args.site) / VERSION_FILE).write_text(json.dumps(dict(
             version(args.head, args.run_id, args.artifact, 'rollback', files), application_run=args.base)) + '\n')
         Path('fast-files.json').write_text(json.dumps(files))

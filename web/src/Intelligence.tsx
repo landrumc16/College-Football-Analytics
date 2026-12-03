@@ -7,6 +7,7 @@ import type { IntelligenceMetric, IntelligenceFinding } from './teamIntelligence
 import './intelligence.css'
 import TeamOutlook from './TeamOutlook'
 import PersonnelContext from './PersonnelContext'
+import { HomeBriefing } from './TeamBriefing'
 
 type Trend = { recent: number; season: number; change: number; label: string; games: number }
 export type TeamIntelligence = {
@@ -41,10 +42,11 @@ export function metricNumber(metric: IntelligenceMetric | undefined, digits = 1)
 function Evidence({metric}: {metric: IntelligenceMetric<unknown>}) {
   return <StatExplain label="Evidence, Freshness & Limitations"><p>{metric.units} · {metric.population} · sample {metric.sample ?? 'not supplied'}.</p><p>Source: {metric.source} · source receipt {metric.source_receipt ?? 'unavailable'} · {metric.freshness.status} at artifact build. This is source age, not a promised refresh interval.</p>{metric.limitations.map(l => <p key={l}>{l}</p>)}</StatExplain>
 }
+// Home > My Teams: the compact favorite-team briefing (V10 M9) with the season strength from this file when published.
 export function IntelligenceBrief({team, onOpen}: {team: string;onOpen: () => void}) {
   const {data} = useIntelligence(); const t = data?.teams.find(t => t.team === team)
-  if (!t) return null
-  return <div className="intelligence-brief"><p><strong>{team}</strong> · season strength {metricNumber(t.strength)} · last-three level {metricNumber(t.current_level)}.</p><p>A recent sample describes current performance; it does not change our official forecast.</p><button onClick={onOpen}>Understand This Team</button></div>
+  if (!t) return null  // unchanged presence rule: the brief appears where it always has, once intelligence is published
+  return <HomeBriefing team={team} strength={metricNumber(t.strength)} onUnderstand={onOpen} />
 }
 export function IntelligenceProfile({team}: {team: string}) {
   const {data,status} = useIntelligence(); const t = data?.teams.find(t=>t.team === team)

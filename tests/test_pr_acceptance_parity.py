@@ -7,7 +7,7 @@ before its mobile smoke runs.
 from pathlib import Path
 
 WORKFLOWS = Path(__file__).resolve().parents[1] / '.github' / 'workflows'
-GENERATED = ('v10-model-accountability.json', 'v10-team-outlook.json', 'v10-national.json', 'historical-backtest.json')
+GENERATED = ('v10-model-accountability.json', 'v10-team-outlook.json', 'v10-national.json', 'v10-playoff-paths.json', 'historical-backtest.json')
 
 
 def test_pr_frontend_job_stages_the_generated_files_production_publishes():
@@ -18,3 +18,11 @@ def test_pr_frontend_job_stages_the_generated_files_production_publishes():
     for name in GENERATED:
         assert name in production, name
         assert name in before_smoke, f'PR browser acceptance does not stage {name} before mobile smoke'
+
+
+def test_data_refresh_commits_the_scenario_packet_paired_with_its_report():
+    refresh = (WORKFLOWS / 'refresh-data.yml').read_text()
+    build = refresh.index('python -m scripts.build_v6_product')
+    assert build < refresh.index('Validate exactly the data about to be published')
+    commit = refresh[refresh.index('Commit changed snapshot'):]
+    assert 'git add web/public/v6-scenario-input.json' in commit.split('publish_refresh_snapshot.sh', 1)[0]

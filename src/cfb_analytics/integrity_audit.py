@@ -10,7 +10,10 @@ every rapid result refers to a known game with valid scores; postseason pairings
 Live checks (a few requests to our own site and GitHub, no CFBD): the live deployment record satisfies its contract;
 the live commit is the repository head or an ancestor of it, and a head commit more than 30 minutes old that is still
 not live is reported (a lagging deployment); when the live commit is the head, every served data file matches the
-repository byte for byte.
+repository byte for byte. The season report is the exception that the deployment itself recalculates: a full build
+rebuilds it from the committed snapshot with the deployed code (dashboard.yml), so after a code change the committed copy
+lags until the next refresh commits it. The live report must then equal that deterministic rebuild at the head commit;
+any other difference still fails.
 
 Failures are returned as checks with details; the keeper turns them into freshness alerts and the health view shows them.
 """
@@ -147,7 +150,46 @@ def _get(url, timeout=20):
         return response.read()
 
 
-def live_checks(head, head_time, *, root=ROOT, site=SITE, fetch=_get, compare=None, now=None):
+SNAPSHOT_MAX_AGE = timedelta(hours=72)        # dashboard.yml rebuilds only from a snapshot at most 72 hours old
+
+
+def rebuilt_report(root=ROOT, now=None):
+    """The season report a full deployment of `root` publishes (dashboard.yml, 'Rebuild and verify V3.1 report'),
+    or None when it cannot be reproduced here. A fresh snapshot is rebuilt with the repository's code into a scratch
+    copy (the repository is never written); a stale one publishes the committed report marked stale with the official
+    selections applied."""
+    import shutil
+    import subprocess
+    import tempfile
+    root = Path(root)
+    try:
+        snapshot = root / 'data/cfbd-2026-games.json'
+        committed = root / 'data/season-2026-report.json'
+        retrieved = datetime.fromisoformat(json.loads(snapshot.read_text())['retrieved_at'].replace('Z', '+00:00'))
+        if (now or datetime.now(timezone.utc)) - retrieved > SNAPSHOT_MAX_AGE:
+            from .cfp_selections import apply
+            report = apply(json.loads(committed.read_text()))
+            report.setdefault('data_freshness', {})['cfbd_snapshot_stale'] = True
+            return report
+        with tempfile.TemporaryDirectory() as scratch:
+            out = Path(scratch) / 'season-2026-report.json'
+            shutil.copyfile(committed, out)
+            history = root / 'data/pregame-2026-history.json'
+            if history.exists():
+                shutil.copyfile(history, out.with_name(history.name))
+            subprocess.run([sys.executable, '-m', 'cfb_analytics.report', '--season', '2026', '--snapshot', str(snapshot),
+                            '--output', str(out)], cwd=root, check=True, capture_output=True, timeout=600,
+                           env={**__import__('os').environ, 'PYTHONPATH': str(root / 'src')})
+            return json.loads(out.read_text())
+    except Exception:
+        return None
+
+
+def _without(value, stamps):
+    return {k: v for k, v in value.items() if k not in stamps} if isinstance(value, dict) else value
+
+
+def live_checks(head, head_time, *, root=ROOT, site=SITE, fetch=_get, compare=None, now=None, rebuild=None):
     """`compare(base, head)` returns (status, files, commits) like fast_publish.compare."""
     now = now or datetime.now(timezone.utc)
     root, out = Path(root), []
@@ -162,14 +204,23 @@ def live_checks(head, head_time, *, root=ROOT, site=SITE, fetch=_get, compare=No
     live = version.get('commit')
     if live == head:
         out.append(_check('live_is_current', True, f'live commit {head[:8]}'))
-        mismatched = []
+        mismatched, notes = [], []
         for source, served in LIVE_DATA.items():
             try:
-                if not _same_content(served, fetch(site + served), (root / source).read_bytes()):
-                    mismatched.append(served)
+                live_bytes = fetch(site + served)
+                if _same_content(served, live_bytes, (root / source).read_bytes()):
+                    continue
+                if served == 'season-report.json':
+                    expected = (rebuild or rebuilt_report)(root)
+                    stamps = BUILD_STAMPS[served]
+                    if expected is not None and _without(json.loads(live_bytes), stamps) == _without(expected, stamps):
+                        notes.append('season-report.json equals the deployment rebuild at the head commit; the committed '
+                                     'copy predates the deployed code and is replaced at the next refresh')
+                        continue
+                mismatched.append(served)
             except Exception as error:
                 mismatched.append(f'{served} ({type(error).__name__})')
-        out.append(_check('live_data_matches_repository', not mismatched, ', '.join(mismatched)))
+        out.append(_check('live_data_matches_repository', not mismatched, ', '.join(mismatched) or '; '.join(notes)))
         return out
     try:
         status = (compare or __import__('cfb_analytics.fast_publish', fromlist=['compare']).compare)(live, head)[0]

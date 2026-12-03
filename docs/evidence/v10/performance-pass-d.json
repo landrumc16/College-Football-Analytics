@@ -1,0 +1,34 @@
+{
+  "measured_at": "2026-12-03",
+  "method": "Local vite preview, Chromium, 375x844, 4x CPU throttling, three saved teams, production data staged identically for both builds (season report, polls, V10 files, team-intelligence.json); median of 5 runs after one warm-up. Loopback network: excludes real network latency.",
+  "baseline": "origin/main 9d43a2b0",
+  "candidate": "v10-pass-d",
+  "main": {
+    "label": "main",
+    "cpu_throttle": 4,
+    "runs": 5,
+    "median_my_teams_ms": 456,
+    "median_brief_ms": 1088,
+    "median_lcp_ms": 628,
+    "median_analyst_answer_ms": null,
+    "js_bytes": 445777,
+    "js_gzip_bytes": 135120
+  },
+  "candidate_result": {
+    "label": "rc",
+    "cpu_throttle": 4,
+    "runs": 5,
+    "median_my_teams_ms": 455,
+    "median_brief_ms": 1164,
+    "median_lcp_ms": 448,
+    "median_analyst_answer_ms": 60,
+    "js_bytes": 479884,
+    "js_gzip_bytes": 145764
+  },
+  "home_height_375_px": {
+    "main_production_data": 1893,
+    "candidate_production_data": 1765,
+    "ci_staging_limit": 1688,
+    "note": "With team-intelligence.json staged (as in production) main already exceeds two phone screens; the candidate reduces Home by 128px. CI's editorial-home staging omits that file, so the brief is absent there in both builds."
+  }
+}

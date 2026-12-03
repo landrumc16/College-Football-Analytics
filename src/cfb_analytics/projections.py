@@ -13,6 +13,11 @@ class ScheduledGame:
     home: str
     away: str
     completed: bool = False
+    # None infers conference status from membership; False marks a game between conference members that is not a
+    # regular-season conference game (a verified conference championship game).
+    conference: bool | None = None
+    # A neutral-site game gives neither team the home-field edge (amendment A3); False keeps the incumbent behaviour.
+    neutral: bool = False
 
 
 @dataclass(frozen=True)
@@ -41,8 +46,8 @@ def project_season(teams: dict[str, tuple[str, float, int, int]],
         home_rating = teams[game.home][1] if game.home in teams else fcs_rating
         away_rating = teams[game.away][1] if game.away in teams else fcs_rating
         p_home = win_probability_from_rating_gap(
-            home_rating - away_rating + home_field_advantage, win_probability_scale)
-        is_conference = (game.home in teams and game.away in teams
+            home_rating - away_rating + (0.0 if game.neutral else home_field_advantage), win_probability_scale)
+        is_conference = (game.conference is not False and game.home in teams and game.away in teams
                          and teams[game.home][0] == teams[game.away][0]
                          and teams[game.home][0] != "Independent")
         for name, p in ((game.home, p_home), (game.away, 1 - p_home)):

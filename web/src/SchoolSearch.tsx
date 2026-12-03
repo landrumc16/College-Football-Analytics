@@ -11,10 +11,13 @@ type Props = {
   placeholder?: string
   commitOnExactMatch?: boolean        // pickers that confirm with a separate button (Favorites) select on an exact typed name
   className?: string
+  onAsk?: (question: string) => void  // the site search also takes questions for the Structured Football Analyst
 }
 
+const ASK = '\u0000ask'
+
 /** Accessible combobox for choosing one school: type, see ranked suggestions, pick by touch, Enter or arrows. */
-export default function SchoolSearch({ label: suppliedLabel, schools, value, onChange, placeholder = 'Search for a school...', commitOnExactMatch = false, className }: Props) {
+export default function SchoolSearch({ label: suppliedLabel, schools, value, onChange, placeholder = 'Search for a school...', commitOnExactMatch = false, className, onAsk }: Props) {
   const label = titleCase(suppliedLabel)
   const id = useId()
   const input = useRef<HTMLInputElement>(null)
@@ -25,9 +28,15 @@ export default function SchoolSearch({ label: suppliedLabel, schools, value, onC
   const listId = `${id}-list`
   // Confirm-later pickers (Favorites): an exact typed name is the selection, so close the list and uncover the confirm button.
   const exactHit = commitOnExactMatch && editing ? exactSchool(query, schools) : null
+  // A question (several words or a question mark) can go to the Analyst; it is listed after any school matches.
+  const askable = !!onAsk && editing && (query.trim().split(/\s+/).length >= 3 || query.includes('?'))
+  const options = askable ? [...matches, ASK] : matches
   const open = editing && query.trim() !== '' && !exactHit
   // After a choice focus stays in the field with the name selected, so typing again starts a new search.
-  const choose = (school: string) => { onChange(school); setEditing(false); setQuery(''); setActive(0); reselect.current = true }
+  const choose = (school: string) => {
+    if (school === ASK) { onAsk?.(query.trim()); setEditing(false); setQuery(''); setActive(0); input.current?.blur(); return }
+    onChange(school); setEditing(false); setQuery(''); setActive(0); reselect.current = true
+  }
   const list = useRef<HTMLUListElement>(null)
   const reselect = useRef(false)
   useLayoutEffect(() => {
@@ -49,8 +58,8 @@ export default function SchoolSearch({ label: suppliedLabel, schools, value, onC
     <label htmlFor={`${id}-input`}>{titleCase(label)}</label>
     <div className="school-search-field">
       <input ref={input} id={`${id}-input`} type="text" role="combobox" autoComplete="off" spellCheck={false}
-        aria-autocomplete="list" aria-expanded={open && matches.length > 0} aria-controls={listId}
-        aria-activedescendant={open && matches.length ? `${id}-opt-${active}` : undefined}
+        aria-autocomplete="list" aria-expanded={open && options.length > 0} aria-controls={listId}
+        aria-activedescendant={open && options.length ? `${id}-opt-${active}` : undefined}
         aria-describedby={`${id}-status`} placeholder={value && !editing ? undefined : placeholder}
         value={editing ? query : value}
         onFocus={() => { setEditing(true); setQuery('') }}
@@ -61,20 +70,20 @@ export default function SchoolSearch({ label: suppliedLabel, schools, value, onC
           if (commitOnExactMatch) onChange(exactSchool(e.target.value, schools) ?? '')
         }}
         onKeyDown={e => {
-          if (e.key === 'ArrowDown' && matches.length) { e.preventDefault(); setActive(i => (i + 1) % matches.length) }
-          else if (e.key === 'ArrowUp' && matches.length) { e.preventDefault(); setActive(i => (i - 1 + matches.length) % matches.length) }
-          else if (e.key === 'Enter' && open && matches.length) { e.preventDefault(); choose(matches[Math.min(active, matches.length - 1)]) }
+          if (e.key === 'ArrowDown' && options.length) { e.preventDefault(); setActive(i => (i + 1) % options.length) }
+          else if (e.key === 'ArrowUp' && options.length) { e.preventDefault(); setActive(i => (i - 1 + options.length) % options.length) }
+          else if (e.key === 'Enter' && open && options.length) { e.preventDefault(); choose(options[Math.min(active, options.length - 1)]) }
           else if (e.key === 'Escape') { e.preventDefault(); stop(); input.current?.blur() }
         }} />
-      {open && matches.length > 0 && <ul ref={list} id={listId} role="listbox" aria-label="Suggested schools" className="school-search-list">
-        {matches.map((school, i) => <li key={school} id={`${id}-opt-${i}`} role="option" aria-selected={i === active}
-          className={i === active ? 'active' : undefined} onMouseDown={e => e.preventDefault()} onClick={() => choose(school)}>{school}</li>)}
+      {open && options.length > 0 && <ul ref={list} id={listId} role="listbox" aria-label="Suggested schools" className="school-search-list">
+        {options.map((school, i) => <li key={school} id={`${id}-opt-${i}`} role="option" aria-selected={i === active}
+          className={[i === active ? 'active' : '', school === ASK ? 'school-search-ask' : ''].join(' ').trim() || undefined} onMouseDown={e => e.preventDefault()} onClick={() => choose(school)}>{school === ASK ? <>Ask the Football Analyst: “{query.trim()}”</> : school}</li>)}
       </ul>}
     </div>
     {/* One line at a constant height: a status that grows or shrinks on blur would move the buttons below it mid-click. */}
     <p id={`${id}-status`} className="school-search-status" role="status">
       {exactHit ? <>Selected: <strong>{exactHit}</strong></> : editing ? ((value ? `Current: ${value} · ` : '') + (!query.trim() ? 'type a school name or abbreviation, like TTU' :
-        matches.length ? `${matches.length} found` : `no match for “${query.trim()}”`)).replace(/^./, c => c.toUpperCase())
+        matches.length ? `${matches.length} found` : askable ? 'no school match · press Enter to ask the Football Analyst' : `no match for “${query.trim()}”`)).replace(/^./, c => c.toUpperCase())
         : value ? <>Selected: <strong>{value}</strong></> : ''}
     </p>
   </div>

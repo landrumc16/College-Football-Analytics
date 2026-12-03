@@ -1,0 +1,33 @@
+/* V10 M9: the compact favorite-team briefing (Home > My Teams) and the Structured Football Analyst. */
+.intelligence-brief.home-briefing { padding: 0.4rem 0; }
+.team-briefing > summary { cursor: pointer; min-height: 44px; display: block; list-style: none; padding: 0.55rem 0; overflow-wrap: anywhere; }
+.team-briefing > summary::-webkit-details-marker { display: none; }
+.team-briefing > summary .briefing-open { font-weight: 700; color: #dfc79f; white-space: nowrap; }
+.team-briefing > summary .briefing-open::after { content: ' ▸'; }
+.team-briefing[open] > summary .briefing-open::after { content: ' ▾'; }
+.team-briefing .briefing-count { color: #c9a227; }
+.team-briefing .briefing-body { display: grid; gap: 0.6rem; margin-top: 0.4rem; }
+.team-briefing .briefing-card { border-top: 1px solid rgba(201, 162, 39, 0.25); padding-top: 0.5rem; }
+.team-briefing .briefing-card p { margin: 0.2rem 0; overflow-wrap: anywhere; }
+.team-briefing .briefing-links button { margin-right: 0.4rem; min-height: 44px; }
+.team-briefing .briefing-scope { display: inline-flex; gap: 0.4rem; align-items: center; }
+.team-briefing .briefing-note { font-size: 0.9rem; color: #cbd8e6; }
+.football-analyst { display: grid; gap: 0.5rem; border-top: 1px solid rgba(201, 162, 39, 0.25); padding-top: 0.5rem; }
+.football-analyst .analyst-form { display: grid; gap: 0.35rem; }
+.football-analyst .analyst-form label { font-weight: 700; color: #e3ecf6; }
+.football-analyst .analyst-row { display: flex; gap: 0.5rem; }
+.football-analyst .analyst-row input { flex: 1 1 auto; min-width: 0; min-height: 44px; font-size: 16px; padding: 8px 12px; border-radius: 10px; border: 2px solid #8aa4bd; background: #0c1726; color: #f5f0e6; }
+.football-analyst .analyst-row input:focus-visible { outline: 3px solid #8be5c8; outline-offset: 2px; }
+.football-analyst .analyst-row button, .football-analyst .analyst-answer button, .football-analyst .analyst-forms button { min-height: 44px; }
+.football-analyst .analyst-answer p { overflow-wrap: anywhere; margin: 0.25rem 0; }
+.football-analyst .analyst-context { color: #dfc79f; }
+.football-analyst .analyst-forms summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.football-analyst .analyst-forms ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
+.football-analyst .analyst-forms li button { text-align: left; width: 100%; }
+.profile-analyst { margin: 0.75rem 0; display: grid; gap: 0.5rem; }
+.profile-analyst .analyst-close { justify-self: start; min-height: 44px; }
+/* Pass D accessibility review: every control in the briefing, Analyst and Playoff Paths panel meets the 44px target. */
+.team-briefing select, .football-analyst select, .playoff-paths select { min-height: 44px; }
+/* Enlarged text: the panel's labelled selects wrap within the screen instead of widening the page. */
+.playoff-paths label, .team-briefing .briefing-scope { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; max-width: 100%; }
+.team-briefing select, .playoff-paths select { max-width: 100%; }

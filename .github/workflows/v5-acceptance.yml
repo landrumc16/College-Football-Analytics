@@ -57,14 +57,15 @@ jobs:
           python -m cfb_analytics.model_accountability --output /tmp/v10-evidence/v10-model-accountability.json
           python -m cfb_analytics.team_outlook --output /tmp/v10-evidence/v10-team-outlook.json
           python -m cfb_analytics.national_intelligence --outlook /tmp/v10-evidence/v10-team-outlook.json --output /tmp/v10-evidence/v10-national.json
+          python -m cfb_analytics.playoff_paths --outlook /tmp/v10-evidence/v10-team-outlook.json --output /tmp/v10-evidence/v10-playoff-paths.json
           python - <<'PY_CHECK'
           import json
           from cfb_analytics import contracts
-          for name in ('v10-model-accountability.json', 'v10-team-outlook.json', 'v10-national.json'):
+          for name in ('v10-model-accountability.json', 'v10-team-outlook.json', 'v10-national.json', 'v10-playoff-paths.json'):
               errors = contracts.validate(json.load(open(f'/tmp/v10-evidence/{name}')), contracts.for_site(name))
               assert not errors, (name, errors)
           PY_CHECK
-          cp /tmp/v10-evidence/v10-model-accountability.json /tmp/v10-evidence/v10-team-outlook.json /tmp/v10-evidence/v10-national.json web/public/
+          cp /tmp/v10-evidence/v10-model-accountability.json /tmp/v10-evidence/v10-team-outlook.json /tmp/v10-evidence/v10-national.json /tmp/v10-evidence/v10-playoff-paths.json web/public/
       - name: Record exact candidate revision
         run: |
           mkdir -p web/mobile-evidence web/editorial-evidence
@@ -96,10 +97,14 @@ jobs:
         run: node web/tests/data-freshness-unit.mjs
       - name: Verify statistics takeaways (wording thresholds and agreement with published numbers)
         run: node web/tests/stat-takeaways-unit.mjs
+      - name: Briefing and Structured Football Analyst unit tests
+        run: node web/tests/briefing-unit.mjs
+      - name: Structured Football Analyst golden questions and published-data coverage
+        run: node web/tests/analyst-golden.mjs
       - name: Install browser acceptance dependencies
         working-directory: web
         run: |
-          npm install --no-save --package-lock=false playwright@1.56.1
+          npm install --no-save --package-lock=false playwright@1.56.1 axe-core@4.10.3
           npx playwright install --with-deps chromium
       - name: Verify consolidated Poll Rankings (ties, NR, sorting, keyboard, five widths)
         run: node web/tests/poll-rankings.mjs
@@ -127,6 +132,15 @@ jobs:
         run: node web/tests/postseason.mjs
       - name: Verify numbers, takeaways and collapsed explanations across Teams, Rankings, Polls and Playoffs (five widths)
         run: node web/tests/stat-explanations.mjs
+      - name: Verify team briefings, Structured Football Analyst, playoff paths and Pass D accessibility (five widths)
+        run: |
+          # Production publishes team-intelligence.json, which places the briefing on Home; stage it only for this step.
+          mkdir -p /tmp/v9-intelligence
+          node scripts/v9_intelligence.mjs /tmp/v9-intelligence
+          cp /tmp/v9-intelligence/team-intelligence.json web/dist/
+          node web/tests/team-briefing.mjs
+          node web/tests/accessibility-pass-d.mjs
+          rm web/dist/team-intelligence.json
       - name: Check PWA assets and poll snapshot
         run: |
           python - <<'PY'
@@ -155,6 +169,7 @@ jobs:
             web/dist/
             web/mobile-evidence/
             web/editorial-evidence/
+            web/accessibility-evidence/
             web/v6-evidence/
           retention-days: 14
           if-no-files-found: warn

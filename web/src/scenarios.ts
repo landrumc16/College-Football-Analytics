@@ -75,8 +75,9 @@ export function simulate(data:ScenarioInput, overrides:Record<string,string>, no
     }
     for(const n of field)totals[n].cfp_field++
     if(field.length!==12)continue
-    const game=(a:string,b:string)=>random()<p(teams[a].rating-teams[b].rating)?a:b
-    const first=[[5,12],[6,11],[7,10],[8,9]].map(([a,b])=>game(field[a-1],field[b-1]))
+    const game=(a:string,b:string,edge=0)=>random()<p(teams[a].rating-teams[b].rating+edge)?a:b
+    // 2026 rules: first-round games at the higher seed's home field; later rounds neutral (as cfp.py).
+    const first=[[5,12],[6,11],[7,10],[8,9]].map(([a,b])=>game(field[a-1],field[b-1],data.selection_rules?data.home_edge:0))
     const quarter=[4,3,2,1].map((seed,i)=>game(field[seed-1],first[i]))
     const semis=[game(quarter[0],quarter[3]),game(quarter[1],quarter[2])]
     totals[game(semis[0],semis[1])].national_title++

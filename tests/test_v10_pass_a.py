@@ -161,6 +161,38 @@ def test_live_audit_detects_stale_wrong_or_lagging_deployments(repo):
     assert _ids(behind) == {'live_is_current'}
 
 
+def test_live_report_rebuilt_by_the_deployment_reconciles_only_with_the_exact_rebuild(repo):
+    # Production, Dec 3: merging report-changing code redeploys a report rebuilt from the committed snapshot, while the
+    # committed copy waits for the next refresh. The live report must equal that deterministic rebuild, nothing else.
+    head = 'b' * 40
+    committed = json.loads((repo / 'data/season-2026-report.json').read_text())
+    rebuilt = {**committed, 'generated_at': 'later', 'rankings': committed['rankings'][::-1]}
+    served = {f: (repo / s).read_bytes() for s, f in ia.LIVE_DATA.items() if (repo / s).exists()}
+    site = {'deploy-version.json': json.dumps({'commit': head, 'run_id': '1', 'artifact': 'github-pages', 'lane': 'full',
+                                               'deployed_at': 'x'}).encode(), **served,
+            'season-report.json': json.dumps({**rebuilt, 'generated_at': 'live'}).encode()}
+    fetch = lambda url: site[url.rsplit('/', 1)[1]]
+    checks = ia.live_checks(head, NOW, root=repo, site='https://s/', fetch=fetch, rebuild=lambda root: rebuilt)
+    assert _ids(checks) == set()
+    assert 'equals the deployment rebuild' in next(c for c in checks if c['id'] == 'live_data_matches_repository')['detail']
+    tampered = {**rebuilt, 'rankings': rebuilt['rankings'][1:]}
+    site['season-report.json'] = json.dumps(tampered).encode()
+    assert _ids(ia.live_checks(head, NOW, root=repo, site='https://s/', fetch=fetch, rebuild=lambda root: rebuilt)) == {'live_data_matches_repository'}
+    site['season-report.json'] = json.dumps(rebuilt).encode()            # a rebuild that cannot be reproduced still fails
+    assert _ids(ia.live_checks(head, NOW, root=repo, site='https://s/', fetch=fetch, rebuild=lambda root: None)) == {'live_data_matches_repository'}
+
+
+def test_rebuilt_report_reproduces_the_deployment_rules(tmp_path):
+    # Stale snapshot: the committed report is published marked stale (dashboard.yml); never rebuilt from stale data.
+    (tmp_path / 'data').mkdir()
+    (tmp_path / 'data/cfbd-2026-games.json').write_text(json.dumps({'retrieved_at': '2026-11-01T00:00:00Z', 'games': []}))
+    (tmp_path / 'data/season-2026-report.json').write_text(json.dumps({'season': 2026, 'rankings': []}))
+    stale = ia.rebuilt_report(tmp_path, now=datetime(2026, 12, 3, tzinfo=timezone.utc))
+    assert stale['data_freshness']['cfbd_snapshot_stale'] is True and stale['rankings'] == []
+    (tmp_path / 'data/cfbd-2026-games.json').write_text('not json')
+    assert ia.rebuilt_report(tmp_path) is None
+
+
 def test_integrity_failures_become_freshness_alerts_with_severity():
     alerts = watch_keeper.integrity_alerts({'checks': [{'id': 'records_vs_results', 'ok': False, 'detail': 'x'},
                                                        {'id': 'live_is_current', 'ok': False, 'detail': 'lag'},

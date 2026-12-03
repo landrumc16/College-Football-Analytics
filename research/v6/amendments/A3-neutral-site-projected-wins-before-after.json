@@ -1,0 +1,170 @@
+{
+ "amendment": "A3-2026-12-03-neutral-site-projected-wins",
+ "input": {
+  "snapshot": "data/cfbd-2026-games.json",
+  "snapshot_sha256": "5abe463559ccfbf0e3d251ce9a09b91ea86cdf7208f8cd0d35706c6a013c75e5"
+ },
+ "remaining_neutral_site_teams": [
+  "Army",
+  "Buffalo",
+  "Georgia",
+  "Indiana",
+  "Miami (FL)",
+  "Navy",
+  "Texas",
+  "Texas Tech",
+  "Toledo",
+  "UCLA",
+  "Utah",
+  "Wake Forest"
+ ],
+ "unchanged_outputs": {
+  "predictions": true,
+  "schedule": true,
+  "model_metadata": true,
+  "conference_strength": true,
+  "ratings": true
+ },
+ "changed_outputs": [
+  "conference_standings",
+  "rankings"
+ ],
+ "teams_changed": [
+  {
+   "team": "Georgia",
+   "rank_before": 1,
+   "rank_after": 1,
+   "projected_wins_before": 11.7431,
+   "projected_wins_after": 11.6634,
+   "projected_conference_wins_before": 8.0,
+   "projected_conference_wins_after": 8.0
+  },
+  {
+   "team": "Utah",
+   "rank_before": 3,
+   "rank_after": 3,
+   "projected_wins_before": 12.6637,
+   "projected_wins_after": 12.5735,
+   "projected_conference_wins_before": 9.0,
+   "projected_conference_wins_after": 9.0
+  },
+  {
+   "team": "Miami (FL)",
+   "rank_before": 4,
+   "rank_after": 4,
+   "projected_wins_before": 11.7095,
+   "projected_wins_after": 11.6247,
+   "projected_conference_wins_before": 9.0,
+   "projected_conference_wins_after": 9.0
+  },
+  {
+   "team": "Texas",
+   "rank_before": 5,
+   "rank_after": 5,
+   "projected_wins_before": 10.2569,
+   "projected_wins_after": 10.3366,
+   "projected_conference_wins_before": 7.0,
+   "projected_conference_wins_after": 7.0
+  },
+  {
+   "team": "Wake Forest",
+   "rank_before": 6,
+   "rank_after": 6,
+   "projected_wins_before": 11.2905,
+   "projected_wins_after": 11.3753,
+   "projected_conference_wins_before": 8.0,
+   "projected_conference_wins_after": 8.0
+  },
+  {
+   "team": "Texas Tech",
+   "rank_before": 7,
+   "rank_after": 7,
+   "projected_wins_before": 11.3363,
+   "projected_wins_after": 11.4265,
+   "projected_conference_wins_before": 8.0,
+   "projected_conference_wins_after": 8.0
+  },
+  {
+   "team": "Indiana",
+   "rank_before": 8,
+   "rank_after": 8,
+   "projected_wins_before": 10.8145,
+   "projected_wins_after": 10.7494,
+   "projected_conference_wins_before": 7.0,
+   "projected_conference_wins_after": 7.0
+  },
+  {
+   "team": "UCLA",
+   "rank_before": 16,
+   "rank_after": 16,
+   "projected_wins_before": 10.1855,
+   "projected_wins_after": 10.2506,
+   "projected_conference_wins_before": 7.0,
+   "projected_conference_wins_after": 7.0
+  },
+  {
+   "team": "Toledo",
+   "rank_before": 34,
+   "rank_after": 33,
+   "projected_wins_before": 10.6814,
+   "projected_wins_after": 10.7584,
+   "projected_conference_wins_before": 7.0,
+   "projected_conference_wins_after": 7.0
+  },
+  {
+   "team": "Kentucky",
+   "rank_before": 33,
+   "rank_after": 34,
+   "projected_wins_before": 8.0,
+   "projected_wins_after": 8.0,
+   "projected_conference_wins_before": 5.0,
+   "projected_conference_wins_after": 5.0
+  },
+  {
+   "team": "Minnesota",
+   "rank_before": 71,
+   "rank_after": 70,
+   "projected_wins_before": 6.0,
+   "projected_wins_after": 6.0,
+   "projected_conference_wins_before": 4.0,
+   "projected_conference_wins_after": 4.0
+  },
+  {
+   "team": "Cincinnati",
+   "rank_before": 72,
+   "rank_after": 71,
+   "projected_wins_before": 6.0,
+   "projected_wins_after": 6.0,
+   "projected_conference_wins_before": 3.0,
+   "projected_conference_wins_after": 3.0
+  },
+  {
+   "team": "Buffalo",
+   "rank_before": 70,
+   "rank_after": 72,
+   "projected_wins_before": 9.3186,
+   "projected_wins_after": 9.2416,
+   "projected_conference_wins_before": 7.0,
+   "projected_conference_wins_after": 7.0
+  },
+  {
+   "team": "Army",
+   "rank_before": 79,
+   "rank_after": 79,
+   "projected_wins_before": 6.7127,
+   "projected_wins_after": 6.6282,
+   "projected_conference_wins_before": 5.7127,
+   "projected_conference_wins_after": 5.6282
+  },
+  {
+   "team": "Navy",
+   "rank_before": 104,
+   "rank_after": 104,
+   "projected_wins_before": 5.2873,
+   "projected_wins_after": 5.3718,
+   "projected_conference_wins_before": 4.2873,
+   "projected_conference_wins_after": 4.3718
+  }
+ ],
+ "only_teams_with_remaining_neutral_games_change_projected_wins": true
+}

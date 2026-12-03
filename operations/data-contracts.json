@@ -331,6 +331,24 @@
    ]
   },
   {
+   "site": "v10-playoff-paths.json",
+   "source": null,
+   "producer": "playoff_paths (dashboard build)",
+   "required": [
+    "schema_version",
+    "season",
+    "status",
+    "sources",
+    "method",
+    "qualification",
+    "teams",
+    "bubble",
+    "bracket",
+    "accountability",
+    "limitations"
+   ]
+  },
+  {
    "site": "v10-research.json",
    "source": "web/public/v10-research.json",
    "producer": "lab.runner publish (research laboratory)",

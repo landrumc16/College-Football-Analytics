@@ -1,0 +1,125 @@
+{
+  "generated_at": "2026-12-03T20:37:30.400Z",
+  "standard": "axe-core WCAG 2.1 A/AA",
+  "components": [
+    ".home-briefing",
+    ".football-analyst",
+    ".playoff-paths",
+    ".school-search",
+    ".profile-analyst"
+  ],
+  "widths": [
+    {
+      "width": 375,
+      "scoped_violations": {
+        "home": [],
+        "paths_path": [],
+        "paths_bubble": [],
+        "paths_bracket": [],
+        "paths_accountability": [],
+        "teams_analyst": []
+      },
+      "page_violations": {
+        "home": [],
+        "teams": []
+      },
+      "small_targets": [],
+      "keyboard": {
+        "briefing_summary_reachable": true,
+        "briefing_focus_visible": true,
+        "analyst_input_reachable": true,
+        "analyst_focus_visible": true,
+        "answer_announced": true,
+        "search_ask_option": true
+      },
+      "text_200": {
+        "home_overflow_px": 0,
+        "paths_overflow_px": 0
+      }
+    },
+    {
+      "width": 390,
+      "scoped_violations": {
+        "home": [],
+        "paths_path": [],
+        "paths_bubble": [],
+        "paths_bracket": [],
+        "paths_accountability": [],
+        "teams_analyst": []
+      },
+      "page_violations": {
+        "home": [],
+        "teams": []
+      },
+      "small_targets": [],
+      "keyboard": {
+        "briefing_summary_reachable": true,
+        "briefing_focus_visible": true,
+        "analyst_input_reachable": true,
+        "analyst_focus_visible": true,
+        "answer_announced": true,
+        "search_ask_option": true
+      },
+      "text_200": {
+        "home_overflow_px": 0,
+        "paths_overflow_px": 0
+      }
+    },
+    {
+      "width": 768,
+      "scoped_violations": {
+        "home": [],
+        "paths_path": [],
+        "paths_bubble": [],
+        "paths_bracket": [],
+        "paths_accountability": [],
+        "teams_analyst": []
+      },
+      "page_violations": {
+        "home": [],
+        "teams": []
+      },
+      "small_targets": [],
+      "keyboard": {
+        "briefing_summary_reachable": true,
+        "briefing_focus_visible": true,
+        "analyst_input_reachable": true,
+        "analyst_focus_visible": true,
+        "answer_announced": true,
+        "search_ask_option": true
+      },
+      "text_200": {
+        "home_overflow_px": 0,
+        "paths_overflow_px": 0
+      }
+    },
+    {
+      "width": 1536,
+      "scoped_violations": {
+        "home": [],
+        "paths_path": [],
+        "paths_bubble": [],
+        "paths_bracket": [],
+        "paths_accountability": [],
+        "teams_analyst": []
+      },
+      "page_violations": {
+        "home": [],
+        "teams": []
+      },
+      "small_targets": [],
+      "keyboard": {
+        "briefing_summary_reachable": true,
+        "briefing_focus_visible": true,
+        "analyst_input_reachable": true,
+        "analyst_focus_visible": true,
+        "answer_announced": true,
+        "search_ask_option": true
+      },
+      "text_200": {
+        "home_overflow_px": 0,
+        "paths_overflow_px": 0
+      }
+    }
+  ]
+}
