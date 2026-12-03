@@ -49,6 +49,8 @@ SEED_PATTERNS = (
 # 12-Team CFP Format", Nov 30) says the highest-ranked *champion*; NCAA.com ("How the College Football Playoff works",
 # Aug 11, fetched Dec 3) and the CFP selection guide excerpt say the highest-ranked *team*, champion or not. Until the
 # official text is re-read, validation accepts a field produced by either reading (and records which), never another.
+# Dec 3: NCAA.com (2026-27, updated Aug 27) states "regardless of whether its a conference champion or not"; the CFP
+# protocol page is behind bot protection. The simulation's sensitivity to the reading is published (cfp.GROUP_BID_SOURCE).
 POWER_CONFERENCES = ("ACC", "Big Ten", "Big 12", "SEC")
 GROUP_CONFERENCES = ("American", "Conference USA", "MAC", "Mountain West", "Pac-12", "Sun Belt")
 CHAMPIONSHIP_WEEKEND = (date(2026, 12, 4), date(2026, 12, 6))
