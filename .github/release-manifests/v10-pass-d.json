@@ -4,7 +4,8 @@
   "added_files": {
     "src/cfb_analytics/playoff_paths.py": "Championship and playoff paths (V10 M8): deterministic statuses from the verified registry, rules and official selections; conditionals and help/hurt results from the published simulation; bubble resumes; bracket and opponent intelligence; playoff accountability. No prediction, rating or probability change",
     "research/v6/amendments/A2-championship-intelligence-before-after.json": "Amendment A2 before/after evidence (projected conference wins exclude title games; first round at the higher seed's field under the 2026 rules)",
-    "research/v6/amendments/A3-neutral-site-projected-wins-before-after.json": "Amendment A3 before/after evidence (no home-field edge for neutral-site games in projected season wins)"
+    "research/v6/amendments/A3-neutral-site-projected-wins-before-after.json": "Amendment A3 before/after evidence (no home-field edge for neutral-site games in projected season wins)",
+    "src/cfb_analytics/qualification.py": "Deterministic qualification (V10 M8): conference-title clinch/elimination and automatic bids enumerated over every remaining verified title-game outcome; field placement stated only under an explicit fixed committee order; committee discretion named; cross-checked against the published simulation (a simulated zero is never an elimination). No prediction, rating or probability change"
   },
   "added_file_patterns": {},
   "modified_additive_only": {},
@@ -32,6 +33,10 @@
     "web/src/scenarios.ts": {
       "sha256": "5e2cf4adf550c017f5fd92509e327a6cc6d65f61b03e8ad6412d92c64e5f8fca",
       "reason": "Browser scenario engine: the A2 first-round home edge under the 2026 rules (exact Python parity)"
+    },
+    "src/cfb_analytics/integrity_audit.py": {
+      "sha256": "eb55347cf18fc31c394d6ee432e8437f8771f0bf239dbb2c2b942e9ce2860e3f",
+      "reason": "Integrity audit root-cause fix: the live season report is accepted only when it equals, apart from generated_at, an exact reproduction of the deployment rebuild from the committed snapshot at the head commit; any other difference still alerts"
     }
   }
 }
