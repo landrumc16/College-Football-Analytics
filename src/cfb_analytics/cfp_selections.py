@@ -42,20 +42,27 @@ SEED_PATTERNS = (
 )
 
 
-# Official 2026-27 field rules (collegefootballplayoff.com, "About the 12-Team CFP Format", read Nov 30, 2026): the ACC,
-# Big Ten, Big 12 and SEC champions; the highest-ranked champion of the American, Conference USA, MAC, Mountain West,
-# Pac-12 and Sun Belt; Notre Dame if ranked in the Top 12; seven at-large "best remaining teams"; all twelve seeded
-# strictly by the committee's final rankings, the top four receiving byes.
+# Official 2026-27 field rules: the ACC, Big Ten, Big 12 and SEC champions; one bid for the American, Conference USA,
+# MAC, Mountain West, Pac-12 and Sun Belt; Notre Dame if ranked in the Top 12; the rest at-large "best remaining
+# teams"; all twelve seeded strictly by the committee's final rankings, the top four receiving byes.
+# Source conflict on the group bid (recorded Dec 3, 2026): an earlier reading of collegefootballplayoff.com ("About the
+# 12-Team CFP Format", Nov 30) says the highest-ranked *champion*; NCAA.com ("How the College Football Playoff works",
+# Aug 11, fetched Dec 3) and the CFP selection guide excerpt say the highest-ranked *team*, champion or not. Until the
+# official text is re-read, validation accepts a field produced by either reading (and records which), never another.
 POWER_CONFERENCES = ("ACC", "Big Ten", "Big 12", "SEC")
 GROUP_CONFERENCES = ("American", "Conference USA", "MAC", "Mountain West", "Pac-12", "Sun Belt")
 CHAMPIONSHIP_WEEKEND = (date(2026, 12, 4), date(2026, 12, 6))
 
 
-def conference_champions(games, conference_of):
+def conference_champions(games, conference_of, registry=None):
     """{conference: champion} from completed championship-weekend games between two members of the same conference
-    (published results only; a conference without a published title game is simply absent)."""
+    (published results only; a conference without a published title game is simply absent). With the verified
+    registry (operations/conference-championships.json) only its named championship games count."""
     champions = {}
+    verified = {frozenset((e["home"], e["away"])): e["conference"] for e in (registry or {}).get("games", [])}
     for g in games:
+        if verified and verified.get(frozenset((g["home"], g["away"]))) != conference_of.get(g["home"]):
+            continue
         kick = g.get("start_date")
         if not kick or g.get("home_score") is None or g.get("away_score") is None or g["home_score"] == g["away_score"]:
             continue
@@ -68,14 +75,23 @@ def conference_champions(games, conference_of):
     return champions
 
 
-def rules_field(final_rows, champions):
-    """(field in seed order, automatic qualifiers) under the official rules, or None while a champion is unknown."""
+def rules_field(final_rows, champions, conference_of=None, group_rule="champion"):
+    """(field in seed order, automatic qualifiers) under the official rules, or None while a champion is unknown.
+    group_rule "champion": the highest-ranked group champion; "team": the highest-ranked group team (needs
+    conference_of)."""
     if any(c not in champions for c in POWER_CONFERENCES) or not any(c in champions for c in GROUP_CONFERENCES):
         return None
     rank = {r["team"]: r["rank"] for r in final_rows}
     by_rank = lambda team: (rank.get(team, 99), team)
     automatic = [champions[c] for c in POWER_CONFERENCES]
-    automatic.append(min((champions[c] for c in GROUP_CONFERENCES if c in champions), key=by_rank))
+    if group_rule == "team":
+        if not conference_of:
+            return None
+        group = [r["team"] for r in final_rows if conference_of.get(r["team"]) in GROUP_CONFERENCES]
+        group += [champions[c] for c in GROUP_CONFERENCES if c in champions]
+    else:
+        group = [champions[c] for c in GROUP_CONFERENCES if c in champions]
+    automatic.append(min(group, key=by_rank))
     if rank.get("Notre Dame", 99) <= 12:
         automatic.append("Notre Dame")
     at_large = [r["team"] for r in sorted(final_rows, key=lambda r: r["rank"]) if r["team"] not in automatic]
@@ -115,7 +131,7 @@ def parse_seeds(page, resolve):
     return seeds
 
 
-def validate(seeds, final_rows, results, resolve, publisher, champions=None):
+def validate(seeds, final_rows, results, resolve, publisher, champions=None, conference_of=None):
     """Seeds -> [{seed, team, cfp_rank, bye[, bid]}] when complete, consistent with the final rankings and, once every
     required champion is known from published results, exactly the field the official rules produce; else NotSelected."""
     from . import poll_sources
@@ -133,24 +149,30 @@ def validate(seeds, final_rows, results, resolve, publisher, champions=None):
     if results is not None:
         records = {seeds[s][0]: seeds[s][1] for s in seeds}
         poll_sources.check_records({"records": records}, resolve, results, publisher)
-    rules = rules_field(final_rows, champions or {})
-    if rules and teams != rules[0]:
-        raise NotSelected(f"{publisher} field differs from the official selection rules: {teams} vs {rules[0]}")
+    readings = [(rule, rules_field(final_rows, champions or {}, conference_of, rule)) for rule in ("team", "champion")]
+    readings = [(rule, field) for rule, field in readings if field]
+    rules = next((field for _, field in readings if teams == field[0]), None)
+    if readings and rules is None:
+        raise NotSelected(f"{publisher} field differs from the official selection rules: {teams} vs "
+                          + " or ".join(f"{field[0]} ({rule} reading)" for rule, field in readings))
     out = [{"seed": s, "team": seeds[s][0], "cfp_rank": rank.get(seeds[s][0]), "bye": s <= 4} for s in range(1, 13)]
     if rules:
+        matched = [rule for rule, field in readings if teams == field[0]]
         for entry in out:
             entry["bid"] = "automatic" if entry["team"] in rules[1] else "at_large"
+            if entry["team"] in rules[1] and conference_of and conference_of.get(entry["team"]) in GROUP_CONFERENCES:
+                entry["group_bid_reading"] = " and ".join(f"highest-ranked {rule}" for rule in matched)
     return out
 
 
-def acquire(final_rows, resolve, fetch, results=None, champions=None):
+def acquire(final_rows, resolve, fetch, results=None, champions=None, conference_of=None):
     """{'seeds', 'first_round', 'verification', 'sources', 'unavailable'}; raises NotSelected or poll_sources.Disputed."""
     from . import poll_sources
     found, unavailable = [], []
     for publisher, role, url in SOURCES:
         try:
             page = fetch(url)
-            seeds = validate(parse_seeds(page, resolve), final_rows, results, resolve, publisher, champions)
+            seeds = validate(parse_seeds(page, resolve), final_rows, results, resolve, publisher, champions, conference_of)
             found.append((publisher, role, url, seeds, hashlib.sha256(page.encode()).hexdigest()))
         except Exception as error:
             unavailable.append({"publisher": publisher, "role": role, "problem": str(error)[:200]})
@@ -204,7 +226,7 @@ def archive_projection(report_path, now, path=PROJECTION_ARCHIVE):
     return True
 
 
-def run(now, snapshot, resolve, fetch, results=None, path=SELECTIONS, champions=None):
+def run(now, snapshot, resolve, fetch, results=None, path=SELECTIONS, champions=None, conference_of=None):
     """(selections or None, message). Requires the official final rankings of selection day to be published."""
     from . import poll_sources
     if not due(now):
@@ -215,7 +237,7 @@ def run(now, snapshot, resolve, fetch, results=None, path=SELECTIONS, champions=
     if snapshot.get("cfp_published_at") != SELECTION_DAY.isoformat():
         return None, "waiting for the official final CFP rankings of selection day"
     try:
-        found = acquire(snapshot.get("cfp_top25") or [], resolve, fetch, results, champions)
+        found = acquire(snapshot.get("cfp_top25") or [], resolve, fetch, results, champions, conference_of)
     except poll_sources.Disputed as reason:
         return None, f"NOT PUBLISHED: {reason}"
     except NotSelected as reason:
@@ -254,9 +276,13 @@ def main():
     published = {g["game_id"]: g for g in games if g.get("completed")}
     published.update({e["game_id"]: e for e in events if e.get("game_id") not in published and e.get("home_score") is not None})
     starts = {g["game_id"]: g.get("start_date") for g in games}
-    champions = conference_champions([dict(g, start_date=g.get("start_date") or starts.get(g["game_id"])) for g in published.values()],
-                                     conference_of)
-    selections, message = run(now, snapshot, resolve, poll_sources.Fetcher().get, results, champions=champions)
+    from .cfp import load_title_registry
+    # Canonical names (CFBD "Miami" is "Miami (FL)" in the report), so every champion is recognised.
+    champions = conference_champions([dict(g, home=canonical(g["home"]), away=canonical(g["away"]),
+                                           start_date=g.get("start_date") or starts.get(g["game_id"])) for g in published.values()],
+                                     conference_of, load_title_registry(SEASON))
+    selections, message = run(now, snapshot, resolve, poll_sources.Fetcher().get, results, champions=champions,
+                              conference_of=conference_of)
     print(message)
     if message.startswith("NOT PUBLISHED"):
         print(f"::warning::CFP selections {message}")

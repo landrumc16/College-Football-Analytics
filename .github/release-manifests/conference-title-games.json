@@ -1,0 +1,42 @@
+{
+  "release": "CFP simulation: verified conference championship games and official 2026 selection rules (owner-authorized amendment A1; merge only with owner approval of the final tested SHA)",
+  "head_ref": "fix-conference-title-games",
+  "added_files": {
+    "research/v6/scenario-title-games-fixture.json": "Python/browser parity fixture for championship games and 2026 selection rules",
+    "operations/conference-championships.json": "Verified 2026 FBS conference championship games with official sources",
+    "research/v6/incumbent-amendments.json": "Owner-authorized amendment record; the V6 baseline stays byte-identical",
+    "research/v6/amendments/A1-conference-championships-before-after.json": "Before/after evidence for amendment A1"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/cfp.py": {
+      "sha256": "62e6d9e7e45ff3e6b0c7fb1b20d88eab64de8b6bd21ffbdf0494b84751266dca",
+      "reason": "Amendment A1 (research/v6/incumbent-amendments.json): verified championship games and official 2026 CFP selection rules"
+    },
+    "src/cfb_analytics/pipeline.py": {
+      "sha256": "f70a8f6fc3d9572640f4798a5669494c97216d73e8ccd1816bb7a13d6c372fee",
+      "reason": "Amendment A1 (research/v6/incumbent-amendments.json): verified championship games and official 2026 CFP selection rules"
+    },
+    "src/cfb_analytics/v6_scenarios.py": {
+      "sha256": "29daa3be2a1f44a5020a91bc2a977d38bef10572c5923e1d0c92ecf036695c88",
+      "reason": "Amendment A1 (research/v6/incumbent-amendments.json): verified championship games and official 2026 CFP selection rules"
+    },
+    "src/cfb_analytics/dual_publish.py": {
+      "sha256": "f89cfba86f9f1a11c4b339c83383cf591a2f809f5817282d8dc2cec3a5bf1c82",
+      "reason": "Amendment A1 (research/v6/incumbent-amendments.json): verified championship games and official 2026 CFP selection rules"
+    },
+    "web/src/scenarios.ts": {
+      "sha256": "8f3ffa0c5c8286b852c5da03cda6ca056a16fac074fe270234291d9d51865c0e",
+      "reason": "Amendment A1 (research/v6/incumbent-amendments.json): verified championship games and official 2026 CFP selection rules"
+    },
+    "src/cfb_analytics/cfp_selections.py": {
+      "sha256": "694a01b037c0e542666fff743d498091e7ed269e80e295b1e4004e9c5b747f62",
+      "reason": "Amendment A1 (research/v6/incumbent-amendments.json): verified championship games and official 2026 CFP selection rules"
+    },
+    "web/public/v6-scenario-input.json": {
+      "sha256": "f433382933a2b457a06aaf6a2aa3cb8f4e9f58738d96256a93e7a17d8ba9ad19",
+      "reason": "Scenario packet regenerated from the committed report; it carries title games and 2026 rules once the report is rebuilt by the amended pipeline (production regenerates it at deploy; the committed copy keeps build_v6_product --check current)"
+    }
+  }
+}

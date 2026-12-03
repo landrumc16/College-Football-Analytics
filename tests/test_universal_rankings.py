@@ -303,3 +303,40 @@ def test_official_rules_never_double_count_or_exceed_twelve(notre_dame_rank, gro
     best_remaining = [r['team'] for r in final if r['team'] not in automatic][:len(at_large)]
     assert sorted(at_large) == sorted(best_remaining)
     assert [rank.get(t, 99) for t in field] == sorted(rank.get(t, 99) for t in field)
+
+
+def test_group_bid_accepts_either_documented_reading_and_records_it():
+    """Source conflict (Dec 3): the group bid is the highest-ranked group *champion* (CFP format page, Nov 30 reading)
+    or the highest-ranked group *team* (NCAA.com, CFP selection guide). Either documented field is accepted and
+    recorded; any other field is still rejected."""
+    final = [{"team": t, "rank": i + 1} for i, t in enumerate(
+        ["Georgia", "Utah", "Indiana", "Notre Dame", "Texas", "Miami (FL)", "Alabama", "Ole Miss", "Oregon", "Tennessee",
+         "BYU", "Boise State", "Liberty", "SMU"])]
+    conference_of = {"Georgia": "SEC", "Texas": "SEC", "Alabama": "SEC", "Ole Miss": "SEC", "Tennessee": "SEC",
+                     "Utah": "Big 12", "BYU": "Big 12", "Indiana": "Big Ten", "Oregon": "Big Ten", "Miami (FL)": "ACC",
+                     "SMU": "ACC", "Notre Dame": "Independent", "Boise State": "Pac-12", "Liberty": "Conference USA"}
+    # Boise State lost the Pac-12 title game (San Diego State) but is still the highest-ranked group team.
+    champions = {"SEC": "Georgia", "Big 12": "Utah", "Big Ten": "Indiana", "ACC": "Miami (FL)",
+                 "Pac-12": "San Diego State", "Conference USA": "Liberty"}
+    team_field, team_auto = cs.rules_field(final, champions, conference_of, "team")
+    champ_field, champ_auto = cs.rules_field(final, champions, conference_of, "champion")
+    assert "Boise State" in team_auto and "Liberty" in champ_auto and team_field != champ_field
+    for field in (team_field, champ_field):
+        seeds = {i + 1: (t, "11-2") for i, t in enumerate(field)}
+        out = cs.validate(seeds, final, None, RESOLVE, "test", champions, conference_of)
+        group = [e for e in out if e.get("group_bid_reading")]
+        assert len(group) == 1 and group[0]["bid"] == "automatic"
+    wrong = {i + 1: (t, "11-2") for i, t in enumerate(sorted(set(team_field) - {"Boise State"} | {"SMU"},
+                                                         key=lambda t: next(r["rank"] for r in final if r["team"] == t)))}
+    with pytest.raises(cs.NotSelected, match="differs from the official selection rules"):
+        cs.validate(wrong, final, None, RESOLVE, "test", champions, conference_of)
+
+
+def test_conference_champions_count_only_verified_championship_games():
+    from cfb_analytics.cfp import load_title_registry
+    registry = load_title_registry(2026)
+    conference_of = {"Indiana": "Big Ten", "UCLA": "Big Ten", "Ohio State": "Big Ten"}
+    games = [{"home": "Indiana", "away": "UCLA", "home_score": 20, "away_score": 24, "start_date": "2026-12-06T01:00:00Z"},
+             {"home": "Ohio State", "away": "UCLA", "home_score": 30, "away_score": 3, "start_date": "2026-12-05T17:00:00Z"}]
+    assert cs.conference_champions(games, conference_of, registry) == {"Big Ten": "UCLA"}
+    assert cs.conference_champions(games[1:], conference_of, registry) == {}   # an ordinary game is not a title game

@@ -7,7 +7,7 @@ as FCS opponents, not silently added to the ranked FBS universe.
 import json
 from pathlib import Path
 
-from .cfp import simulate_cfp
+from .cfp import CFP_SELECTION_RULES, SELECTION_DAYS, load_title_registry, simulate_cfp, verified_title_games
 from .ingestion import IngestedGame
 from .model import ModelSettings
 from .predictions import predict
@@ -49,9 +49,21 @@ def build_season_report(snapshot: dict, roster: list[dict], settings=ModelSettin
         for g in games if g.completed
     ]
     ratings = calculate_ratings(teams, completed, settings)
+    # Verified conference championship games (operations/conference-championships.json) decide those titles. They
+    # are identified first so a completed championship game never counts as a regular-season conference win.
+    # The registry describes the live CFBD schedule; frozen demos and other sources keep the incumbent rules.
+    live = snapshot.get("source") == "collegefootballdata.com/games"
+    registry, selection_day = (load_title_registry(season) if live else None), SELECTION_DAYS.get(season)
+    title_games, title_issues = verified_title_games(
+        [{"game_id": g.game_id, "home": g.home, "away": g.away, "start_date": g.start_date, "completed": g.completed,
+          "home_score": g.home_score, "away_score": g.away_score, "neutral_site": g.neutral_site}
+         for g in games if g.home in known and g.away in known],
+        conferences, registry, selection_day) if registry else ({}, [])
+    title_ids = {tg["game_id"] for tg in title_games.values()}
+    selection_rules = CFP_SELECTION_RULES.get(season) if registry else None
     conference_wins = {name: 0 for name in known}
     for g in games:
-        if not g.completed or g.home not in known or g.away not in known:
+        if not g.completed or g.home not in known or g.away not in known or g.game_id in title_ids:
             continue
         if (conferences[g.home] == conferences[g.away] and
                 conferences[g.home] != "Independent"):
@@ -108,11 +120,21 @@ def build_season_report(snapshot: dict, roster: list[dict], settings=ModelSettin
                   "wins": ratings[t.name].wins,
                   "conference_wins": conference_wins[t.name]} for t in teams},
         [{"home": g.home, "away": g.away, "neutral_site": g.neutral_site}
-         for g in games if not g.completed],
+         for g in games if not g.completed]
+        + [{"home": tg["home"], "away": tg["away"], "neutral_site": tg["unscheduled"]["neutral_site"]}
+           for tg in title_games.values() if tg.get("unscheduled")],
         scale=settings.win_probability_scale,
         home_edge=settings.home_field_advantage,
         fcs_rating=settings.fcs_opponent_rating,
+        title_games=title_games,
+        selection_rules=selection_rules,
     )
+    if registry:
+        cfp["title_game_verification"] = {
+            "source": "operations/conference-championships.json",
+            "verified": sorted(title_games), "issues": title_issues,
+            "note": "Each verified championship game is played once; only its two participants can win the title. "
+                    "A simulated probability of 0 is not mathematical elimination."}
     # Deterministic projected field, distinct from Monte Carlo field odds.
     by_conference = {}
     for t in teams:
@@ -125,7 +147,15 @@ def build_season_report(snapshot: dict, roster: list[dict], settings=ModelSettin
     for conference, members in sorted(by_conference.items()):
         finalists = sorted(members, key=lambda name: (
             -projections[name].projected_conference_wins, ranking_index[name], name))[:2]
-        if len(finalists) == 2:
+        scheduled = title_games.get(conference)
+        if scheduled:
+            # The actual championship game: its winner, or the higher-rated finalist while it is unplayed.
+            first, second = scheduled["home"], scheduled["away"]
+            champion = scheduled["winner"] or min((first, second), key=lambda name: (-ratings[name].adaptive_rating, name))
+            championship_matchups.append({"conference": conference, "first": first, "second": second,
+                                          "projected_champion": champion, "scheduled": True,
+                                          "final": scheduled["winner"] is not None})
+        elif len(finalists) == 2:
             first, second = finalists
             # Most likely winner of the neutral-site title game.
             champion = min(finalists, key=lambda name: (-ratings[name].adaptive_rating, name))
@@ -141,11 +171,25 @@ def build_season_report(snapshot: dict, roster: list[dict], settings=ModelSettin
         raise ValueError("Projected CFP field requires at least five eligible conference champions")
     if len(known) < 12:
         raise ValueError("Projected CFP field requires at least twelve eligible teams")
-    auto_bids = projected_champions[:5]
-    at_large = [name for name, _ in order if name not in auto_bids][:7]
+    if selection_rules:
+        # Official 2026 rules applied to the model ranking (not the committee's).
+        ranked = [name for name, _ in order]
+        auto_bids = [c for c in projected_champions if conferences[c] in selection_rules["power_conferences"]]
+        auto_bids += [n for n in ranked if conferences[n] in selection_rules["group_conferences"]][:1]
+        independent = selection_rules["ranked_independent"]
+        if independent in ranked[:selection_rules["ranked_independent_top"]] and independent not in auto_bids:
+            auto_bids.append(independent)
+        at_large = [name for name in ranked if name not in auto_bids][:selection_rules["field_size"] - len(auto_bids)]
+        rule_text = ("Official 2026 CFP rules applied to the model ranking: ACC, Big Ten, Big 12 and SEC champions, the "
+                     "highest-ranked American, Conference USA, MAC, Mountain West, Pac-12 or Sun Belt team and Notre Dame "
+                     "if in the top 12 receive automatic bids; the rest at-large; committee selections not modeled.")
+    else:
+        auto_bids = projected_champions[:5]
+        at_large = [name for name, _ in order if name not in auto_bids][:7]
+        rule_text = "Five highest-ranked champions and seven at-large; conference-specific rules and committee selections not modeled."
     field = sorted(auto_bids + at_large, key=lambda name: ranking_index[name])
     projected_bracket = {
-        "methodology": "Projected top-two conference finishers play a neutral-site title game, with the higher-rated finalist favored. Five highest-ranked champions and seven at-large; conference-specific rules and committee selections not modeled.",
+        "methodology": ("Verified scheduled conference championship games decide those titles (higher-rated team favored until final); otherwise projected top-two conference finishers play a neutral-site title game, with the higher-rated finalist favored. " if title_games else "Projected top-two conference finishers play a neutral-site title game, with the higher-rated finalist favored. ") + rule_text,
         "conference_championships": championship_matchups,
         "seeds": [
             {"seed": i + 1, "team": name, "conference": conferences[name],
@@ -159,7 +203,7 @@ def build_season_report(snapshot: dict, roster: list[dict], settings=ModelSettin
     }
     conference_records = {t.name: {"wins": 0, "losses": 0} for t in teams}
     for g in games:
-        if not g.completed or g.home not in known or g.away not in known:
+        if not g.completed or g.home not in known or g.away not in known or g.game_id in title_ids:
             continue
         if conferences[g.home] == conferences[g.away] and conferences[g.home] != "Independent":
             winner = g.home if g.home_score > g.away_score else g.away
