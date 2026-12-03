@@ -1,0 +1,33 @@
+{
+  "authoritative": true,
+  "id": "ccbb16d691c10173a8aa62d2707c993beceeed492a45b9c65b32ff96ab544000",
+  "observation": {
+    "away": "Sacramento State",
+    "away_score": 13,
+    "game_id": 401864547,
+    "home": "Hawai'i",
+    "home_score": 16,
+    "kind": "game_final",
+    "observed_at": "2026-12-03T13:33:50.540359+00:00",
+    "published_at": "2026-12-03T13:33:50.540359+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "status": "final"
+  },
+  "result": {
+    "away": "Sacramento State",
+    "away_score": 13,
+    "basic_stats": {},
+    "game_id": 401864547,
+    "home": "Hawai'i",
+    "home_score": 16,
+    "model_ingestion_allowed": true,
+    "observed_at": "2026-12-03T13:33:50.540359+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "statistics_pending": true,
+    "statistics_source": "https://hawaiiathletics.com/calendar.ashx/calendar.ics?sport_id=3",
+    "statistics_verified": false,
+    "status": "confirmed",
+    "verified_at": "2026-12-03T13:33:50.540359+00:00"
+  },
+  "revision": 47
+}
