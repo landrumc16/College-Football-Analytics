@@ -59,9 +59,12 @@ try {
     const tech = data.cards.programs.find(row => row.team === 'Texas Tech');
     const spotlight = await page.locator('.editorial-spotlight').innerText();
     for (const window of ['3','10']) assert.ok(spotlight.includes((100*tech.trajectory.windows[window]).toFixed(1)+'%'));
-    // Wait for production intelligence to finish loading before measuring layout.
-    await page.getByRole('group', { name: 'Texas Tech briefing', exact: true }).waitFor();
-    assert.equal(await page.locator('.home-briefing details').evaluate(element => element.open), false);
+    // Only production-equivalent acceptance requires the briefing. Legacy demo
+    // and before/after workflows intentionally stage a smaller set of data.
+    if (process.env.CFA_REQUIRE_TEAM_BRIEF === '1') {
+      await page.getByRole('group', { name: 'Texas Tech briefing', exact: true }).waitFor();
+      assert.equal(await page.locator('.home-briefing details').evaluate(element => element.open), false);
+    }
     const dimensions = await page.evaluate(() => ({ width: innerWidth, height: innerHeight, scrollWidth: document.documentElement.scrollWidth, scrollHeight: document.documentElement.scrollHeight, homeHeight: document.querySelector('.editorial-home').getBoundingClientRect().height }));
     assert.ok(dimensions.scrollWidth <= width+1, JSON.stringify(dimensions));
     if (width < 768) {

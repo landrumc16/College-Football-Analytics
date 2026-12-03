@@ -116,8 +116,12 @@ jobs:
       - name: Run real Chromium mobile and desktop journeys
         run: node web/tests/mobile-smoke.mjs
       - name: Verify approved editorial homepage and capture all five viewports
+        env:
+          CFA_REQUIRE_TEAM_BRIEF: '1'
         run: node web/tests/editorial-home.mjs
       - name: Check the same Home journeys in Firefox and WebKit
+        env:
+          CFA_REQUIRE_TEAM_BRIEF: '1'
         run: |
           CFA_BROWSER=firefox node web/tests/editorial-home.mjs
           CFA_BROWSER=webkit node web/tests/editorial-home.mjs

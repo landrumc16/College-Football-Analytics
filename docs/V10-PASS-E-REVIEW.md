@@ -14,7 +14,7 @@
 - Full Python suite against a regenerated season report: 1,255 passed and one skipped. This does not replace hosted checks.
 - Chromium Home and destination journeys passed at 375 / 390 / 430 / 768 / 1,536 px. Mobile Home heights with three favorites and the briefing loaded: 1,628 / 1,595 / 1,595 pixels. Browser emulation is not a physical phone.
 - The briefing, Playoff Paths and Analyst journeys passed all five widths. The Analyst answered 47 of 47 golden questions exactly. Scoped axe, keyboard, focus, 44-pixel controls and 200% text checks passed. The sticky-table suite found no issues across portrait, landscape, tablet and desktop.
-- The existing cross-browser run on the review branch and the hosted candidate checks are still required. The production smoke check still needs to be observed after the separately approved refresh repair.
+- Registered offline research studies reproduced identically. Python dependency consistency passed and the production web dependency audit reported zero known vulnerabilities. Hosted dependency, cross-browser and candidate checks are still required. The production smoke check still needs to be observed after the separately approved refresh repair.
 
 ## Verification still required
 
