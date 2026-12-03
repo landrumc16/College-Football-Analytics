@@ -110,6 +110,9 @@ def assess(now, *, runs, crons, snapshot, live_report=None, live_polls=None, off
         # Any run started since the due time covers it (a recovery dispatch, or a watcher successor that replaced the
         # queued scheduled run in its concurrency group), matching watch_keeper.recover_missed.
         started = [r for r in runs.get(workflow, []) if (_t(r.get("created_at")) or now) >= due - timedelta(minutes=2)]
+        # A run of the workflow that is active now (queued or running) also covers it: GitHub drops a scheduled run
+        # while one is pending in the same concurrency group. A stopped watcher has its own critical alert.
+        started += [r for r in runs.get(workflow, []) if r.get("status") in ("queued", "pending", "waiting", "requested", "in_progress")]
         if not started:
             alerts.append(_alert(f"missed-schedule:{workflow}", "Scheduling", "warning",
                                  f"{WORKFLOWS[workflow]}: the scheduled run due at {due:%b %d %H:%M} UTC has not started "

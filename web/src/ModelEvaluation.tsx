@@ -32,6 +32,7 @@ export default function ModelEvaluation() {
   const b = data.incumbent_baseline, c = data.model_comparison, drift = data.drift.incumbent
   return <details className="stat-explain model-evaluation"><summary>Continuous Evaluation · Baseline, Comparison and Drift</summary><div className="stat-explain-body">
     <Takeaway>{decisions[data.recommendation.decision] ?? data.recommendation.decision}</Takeaway>
+    <p><small>Outcomes through {data.outcomes_as_of ? new Date(data.outcomes_as_of).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }) : 'unknown'}. Provisional finals in Game Results are scored after official confirmation.</small></p>
     <div className="table-wrap" tabIndex={0} role="region" aria-label="Official Model Baseline"><table><caption>Official Model · Every Authentic Pregame Forecast</caption><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody>
       <tr><th scope="row">Games Scored</th><td>{b.games} of {b.eligible_completed_games}</td></tr>
       <tr><th scope="row">Correct Winners</th><td>{pct(b.winner_accuracy)}</td></tr>
