@@ -1,21 +1,52 @@
 """Deterministic 10,000-season Monte Carlo CFP forecast.
 
-Model approximation: top-two conference-win finishers play neutral-site title games.
-Conference-specific tiebreakers and committee judgment are not modeled. The five highest-ranked champions receive automatic bids,
+Model approximation: where a conference's championship game is scheduled (``title_games``, see
+``conference_title_games``) its winner is the champion; before the pairings are known, the top-two conference-win
+finishers play a neutral-site title game. Conference-specific tiebreakers and committee judgment are not modeled. The five highest-ranked champions receive automatic bids,
 then seven at-large teams. All twelve seeds follow simulated projected-win/rating
 scores. Four highest seeds receive byes. Playoff games use neutral-site ratings.
 """
 from collections import Counter, defaultdict
+from datetime import date, datetime, timedelta
 from math import isfinite, sqrt
 from random import Random
 from .model import win_probability_from_rating_gap
 
 
+CHAMPIONSHIP_WINDOW_DAYS = 3          # conference championship games: the Thursday-Saturday before selection day
+SELECTION_DAYS = {2026: date(2026, 12, 6)}   # CFP selection day (cfp_selections.SELECTION_DAY); other seasons: none
+
+
+def conference_title_games(games, conferences, selection_day):
+    """Scheduled conference championship games: the one game per conference between two members played in the
+    window ending on selection day (UTC kickoff date). Returns {conference: {game_id, home, away, winner}}; winner is
+    None until the game is final. A conference with no game, or more than one candidate, is left to the
+    approximation."""
+    start, found = selection_day - timedelta(days=CHAMPIONSHIP_WINDOW_DAYS), defaultdict(list)
+    for g in games:
+        home, away, kickoff = g["home"], g["away"], g.get("start_date")
+        conf = conferences.get(home)
+        if not kickoff or conf in (None, "Independent") or conferences.get(away) != conf:
+            continue
+        day = datetime.fromisoformat(str(kickoff).replace("Z", "+00:00")).date()
+        if not start <= day <= selection_day:
+            continue
+        winner = None
+        if g.get("completed"):
+            if g.get("home_score") is None or g.get("away_score") is None or g["home_score"] == g["away_score"]:
+                continue
+            winner = home if g["home_score"] > g["away_score"] else away
+        found[conf].append({"game_id": g.get("game_id"), "home": home, "away": away, "winner": winner})
+    return {conf: rows[0] for conf, rows in sorted(found.items()) if len(rows) == 1}
+
+
 def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
                  scale=18.0, home_edge=3.0, fcs_rating=-26.0,
-                 winner_overrides=None, random_source=None):
+                 winner_overrides=None, random_source=None, title_games=None):
     """teams: name -> {conference,rating,wins,conference_wins}.
     games: remaining {home,away,neutral_site} records.
+    title_games: optional {conference: {home, away, winner}} from conference_title_games. A final title game fixes
+    the champion; a scheduled one is played once as a remaining game and its winner is the champion.
     """
     if simulations <= 0:
         raise ValueError("simulations must be positive")
@@ -34,6 +65,13 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
                 raise ValueError(f"Invalid {key} for {name}")
         if team["conference"] != "Independent" and not team["conference"]:
             raise ValueError(f"Missing conference for {name}")
+    title_games = title_games or {}
+    for conf, tg in title_games.items():
+        if any(teams.get(t, {}).get("conference") != conf for t in (tg["home"], tg["away"])):
+            raise ValueError(f"Title game teams must be {conf} members")
+        if tg.get("winner") not in (None, tg["home"], tg["away"]):
+            raise ValueError(f"Invalid {conf} title game winner")
+    title_pairs = {tuple(sorted((tg["home"], tg["away"]))): conf for conf, tg in title_games.items() if tg.get("winner") is None}
     # Optional scenario adapters leave every incumbent/default random draw intact.
     winner_overrides = winner_overrides or {}
     by_id = {str(g['game_id']): g for g in games if 'game_id' in g}
@@ -75,7 +113,9 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
             gap += home_edge
         same_conf = home in teams and away in teams and teams[home]["conference"] == teams[away]["conference"] and teams[home]["conference"] != "Independent"
         prepared.append((home, away, win_probability_from_rating_gap(gap, scale), same_conf,
-                         winner_overrides.get(str(game.get('game_id')))))
+                         winner_overrides.get(str(game.get('game_id'))), title_pairs.pop(matchup, None)))
+    if title_pairs:
+        raise ValueError(f"Scheduled title games missing from the remaining schedule: {sorted(title_pairs.values())}")
     totals = defaultdict(Counter)
     conference_matchups = defaultdict(Counter)
     sum_wins = Counter()
@@ -85,15 +125,26 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
     for _ in range(simulations):
         wins = {n: teams[n]["wins"] for n in names}
         conf_wins = {n: teams[n]["conference_wins"] for n in names}
-        for home, away, p, same_conf, forced in prepared:
+        decided = {conf: tg["winner"] for conf, tg in title_games.items() if tg.get("winner")}
+        for home, away, p, same_conf, forced, title in prepared:
             drawn = home if rng.random() < p else away
             winner = forced or drawn
             if winner in wins:
                 wins[winner] += 1
-                if same_conf:
+                if same_conf and not title:
                     conf_wins[winner] += 1
+            if title:
+                decided[title] = winner
         champions = []
         for conference, members in conferences.items():
+            if conference in title_games:
+                # The scheduled (or final) championship game decides the title; its win is already counted.
+                tg = title_games[conference]
+                conference_matchups[conference][tuple(sorted((tg["home"], tg["away"])))] += 1
+                champion = decided[conference]
+                champions.append(champion)
+                totals[champion]["conference_title"] += 1
+                continue
             # Model the two highest conference-win finishers in a neutral-site
             # championship. Ties for finalists are resolved by model rating,
             # then team name. Conference-specific tiebreakers are not modeled.
@@ -153,7 +204,7 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
     return {
         "simulations": simulations, "seed": seed,
         "scenario": "current_model_probabilities",
-        "methodology": "Neutral-site championship games between each conference's two leading conference-win teams; ties resolved by model rating. Five highest-ranked champions plus seven at-large. Conference-specific qualification and tiebreak rules and CFP committee decisions not modeled.",
+        "methodology": ("Scheduled conference championship games decide those titles; otherwise neutral-site championship games between each conference's two leading conference-win teams, ties resolved by model rating. " if title_games else "Neutral-site championship games between each conference's two leading conference-win teams; ties resolved by model rating. ") + "Five highest-ranked champions plus seven at-large. Conference-specific qualification and tiebreak rules and CFP committee decisions not modeled.",
         "conference_championships": [
             {"conference": conference,
              "most_common_matchup": list(max(matchups, key=matchups.get)) if matchups else [],

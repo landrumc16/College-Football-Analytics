@@ -7,7 +7,7 @@ as FCS opponents, not silently added to the ranked FBS universe.
 import json
 from pathlib import Path
 
-from .cfp import simulate_cfp
+from .cfp import SELECTION_DAYS, conference_title_games, simulate_cfp
 from .ingestion import IngestedGame
 from .model import ModelSettings
 from .predictions import predict
@@ -102,6 +102,12 @@ def build_season_report(snapshot: dict, roster: list[dict], settings=ModelSettin
             "home_win_probability": result.model_home_probability,
             "confidence": result.confidence,
         })
+    # Scheduled conference championship games decide those titles (CFP selection-day seasons only).
+    selection_day = SELECTION_DAYS.get(season)
+    title_games = conference_title_games(
+        [{"game_id": g.game_id, "home": g.home, "away": g.away, "start_date": g.start_date, "completed": g.completed,
+          "home_score": g.home_score, "away_score": g.away_score} for g in games if g.home in known and g.away in known],
+        conferences, selection_day) if selection_day else {}
     cfp = simulate_cfp(
         {t.name: {"conference": t.conference,
                   "rating": ratings[t.name].adaptive_rating,
@@ -112,6 +118,7 @@ def build_season_report(snapshot: dict, roster: list[dict], settings=ModelSettin
         scale=settings.win_probability_scale,
         home_edge=settings.home_field_advantage,
         fcs_rating=settings.fcs_opponent_rating,
+        title_games=title_games,
     )
     # Deterministic projected field, distinct from Monte Carlo field odds.
     by_conference = {}
@@ -125,7 +132,15 @@ def build_season_report(snapshot: dict, roster: list[dict], settings=ModelSettin
     for conference, members in sorted(by_conference.items()):
         finalists = sorted(members, key=lambda name: (
             -projections[name].projected_conference_wins, ranking_index[name], name))[:2]
-        if len(finalists) == 2:
+        scheduled = title_games.get(conference)
+        if scheduled:
+            # The actual championship game: its winner, or the higher-rated finalist while it is unplayed.
+            first, second = scheduled["home"], scheduled["away"]
+            champion = scheduled["winner"] or min((first, second), key=lambda name: (-ratings[name].adaptive_rating, name))
+            championship_matchups.append({"conference": conference, "first": first, "second": second,
+                                          "projected_champion": champion, "scheduled": True,
+                                          "final": scheduled["winner"] is not None})
+        elif len(finalists) == 2:
             first, second = finalists
             # Most likely winner of the neutral-site title game.
             champion = min(finalists, key=lambda name: (-ratings[name].adaptive_rating, name))
@@ -145,7 +160,7 @@ def build_season_report(snapshot: dict, roster: list[dict], settings=ModelSettin
     at_large = [name for name, _ in order if name not in auto_bids][:7]
     field = sorted(auto_bids + at_large, key=lambda name: ranking_index[name])
     projected_bracket = {
-        "methodology": "Projected top-two conference finishers play a neutral-site title game, with the higher-rated finalist favored. Five highest-ranked champions and seven at-large; conference-specific rules and committee selections not modeled.",
+        "methodology": "Scheduled conference championship games decide those titles (higher-rated team favored until final); otherwise projected top-two conference finishers play a neutral-site title game, with the higher-rated finalist favored. Five highest-ranked champions and seven at-large; conference-specific rules and committee selections not modeled.",
         "conference_championships": championship_matchups,
         "seeds": [
             {"seed": i + 1, "team": name, "conference": conferences[name],

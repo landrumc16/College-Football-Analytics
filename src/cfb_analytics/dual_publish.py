@@ -152,10 +152,14 @@ def build(report, snapshot, evaluation, membership):
     published = {(x["home"], x["away"]) for x in games}
     if any((g["home"], g["away"]) not in published for g in sim_games if g["home"] in fbs or g["away"] in fbs):
         raise ValueError("CFP simulation schedule differs from the published game projections")
+    sim_titles = {c: {**g, "home": model_name(g["home"]), "away": model_name(g["away"]),
+                      "winner": model_name(g["winner"]) if g["winner"] else None}
+                  for c, g in base.get("title_games", {}).items()}
     for k in kinds:
         sim_teams = {model_name(t): {**v, "rating": ratings[k][model_name(t)][0] - ratings[k][model_name(t)][1]} for t, v in base["teams"].items()}
         result = simulate_cfp(sim_teams, sim_games, simulations=10000, seed=2026, scale=scales[k] * math.log(10),
-                              home_edge=2 * fit["home"], fcs_rating=ratings[k][dp.FCS][0] - ratings[k][dp.FCS][1])
+                              home_edge=2 * fit["home"], fcs_rating=ratings[k][dp.FCS][0] - ratings[k][dp.FCS][1],
+                              title_games=sim_titles)
         for row in result["teams"]:
             name = row["team"]
             if name in teams:

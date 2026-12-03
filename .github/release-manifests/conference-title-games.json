@@ -1,0 +1,31 @@
+{
+ "release": "CFP simulation: scheduled conference championship games decide conference titles (owner approval required)",
+ "head_ref": "fix-conference-title-games",
+ "added_files": {
+  "research/v6/scenario-title-games-fixture.json": "Python/browser parity fixture for the title-game rule"
+ },
+ "added_file_patterns": {},
+ "modified_additive_only": {},
+ "modified_exact": {
+  "src/cfb_analytics/cfp.py": {
+   "sha256": "70cef7fbb8607c03eb075ac461038a8140194a3d9d64b8c90e7359f8b136784b",
+   "reason": "Conference title rule (Dec 3 defect): scheduled conference championship games decide those titles; optional title_games, default path unchanged"
+  },
+  "src/cfb_analytics/pipeline.py": {
+   "sha256": "fddbf4547730d9f0167cbc38d074a78014c5beb71f43b44e54b8441e7868abac",
+   "reason": "Conference title rule (Dec 3 defect): scheduled conference championship games decide those titles in the Official report and its projected bracket"
+  },
+  "src/cfb_analytics/v6_scenarios.py": {
+   "sha256": "e6f0b8608b546811a8f51e27dbe1c858219ac784f70e0340fed1e00050b1063e",
+   "reason": "Scenario packet carries title games only when its paired report used them"
+  },
+  "src/cfb_analytics/dual_publish.py": {
+   "sha256": "9dfc8867e79d0afb73d032a14002a82c2c2643e596a71ef0781c3a27f6867879",
+   "reason": "Standard/Momentum CFP odds use the same title-game rule"
+  },
+  "web/src/scenarios.ts": {
+   "sha256": "7a92a6bf1f92946ff96d890e3d07903daad6122e4ab6d10e335543ec916712bd",
+   "reason": "Browser what-if applies the same rule (exact Python parity fixture)"
+  }
+ }
+}
