@@ -26,7 +26,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import cfp_selections
+from . import cfp_selections, qualification
 from .model import model_home_margin, win_probability_from_rating_gap
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -235,6 +235,8 @@ def build(report, snapshot=None, official=None, archive=None, outlook=None, now=
     committee = {r['team']: r['rank'] for r in (snapshot or {}).get('cfp_top25', [])}
     games = title_games(report)
     outlook = {t['team']: t for t in (outlook or {}).get('teams', [])}
+    order = [r['team'] for r in sorted((snapshot or {}).get('cfp_top25', []), key=lambda r: r['rank'])]
+    rules = qualification.verify(report, games, order or None, official)
     teams = []
     for row in cfp.get('teams', []):
         team, conference = row['team'], row['conference']
@@ -247,6 +249,7 @@ def build(report, snapshot=None, official=None, archive=None, outlook=None, now=
                       **{k: row.get(k) for k in ('conference_title', 'cfp_field', 'automatic_bid', 'at_large_bid', 'first_round_bye')},
                       'conference_path': conference_path(team, conference, row.get('conference_title'), games),
                       'cfp_path': cfp_path(team, conference, row, games, official, simulations, committee.get(team)),
+                      'rules_check': rules['teams'].get(team),
                       'own_games': own, 'other_results': others[:5], 'other_results_that_matter': len(others)})
     teams.sort(key=lambda t: (-(t['cfp_field'] or 0), t['committee_rank'] or 99, t['team']))
     low, high = BUBBLE['cfp_field']
@@ -265,9 +268,11 @@ def build(report, snapshot=None, official=None, archive=None, outlook=None, now=
                     'registry': str(REGISTRY.relative_to(ROOT)),
                     'official_selections': 'published' if official else 'not yet announced'},
         'method': {'assumptions': ASSUMPTIONS, 'impacts': (cfp.get('game_impacts') or {}).get('method'),
-                   'deterministic': ('Clinched or eliminated only by facts and rules: the verified championship games, final '
-                                     'results, the official 2026 automatic-bid rules and the official selections.'),
+                   'deterministic': ('Clinched or eliminated only by facts and rules, proven over every outcome of the remaining '
+                                     'games: the verified championship games, final results, the official 2026 automatic-bid '
+                                     'rules and the official selections. ' + qualification.COMMITTEE_LIMIT),
                    'zero': ZERO_NOTE.format(n=simulations)},
+        'qualification': rules['summary'],
         'teams': teams,
         'bubble': {'rule': (f'Model field chance between {low:.0%} and {high:.0%}, or committee rank {rlo}-{rhi}. Résumé facts '
                             'only; the committee\'s criteria are not modeled.'), 'teams': bubble},
