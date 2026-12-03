@@ -1,0 +1,13 @@
+{
+  "release": "Version 10 review: desktop section navigation sizing, pending owner approval",
+  "head_ref": "v10-pass-e-final-review",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "web/src/secondary-navigation.css": {
+      "sha256": "ef9edfee5cbac7057df1d211172008d390a92cbe11a0cd80b22a71c0e55d9521",
+      "reason": "Explicit one-column-per-tab intrinsic sizing for the desktop cross-browser layout; no navigation routes, forecasts, data, or other protected files change."
+    }
+  }
+}
