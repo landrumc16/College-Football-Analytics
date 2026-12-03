@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { useFavoriteSelection } from './FavoriteDefaults'
+import { useFavoriteDefaults, useFavoriteSelection } from './FavoriteDefaults'
+import { eligibleSchool } from './favoriteDefaults'
 import { StatExplain } from './StatExplain'
 import { usePublished } from './usePublished'
 
@@ -46,18 +47,24 @@ function RulesCheck({ rules, q, published }: { rules: Rules; q: Qualification; p
 
 export default function PlayoffPaths({ initialTeam = '' }: { initialTeam?: string }) {
   const [data, failed] = usePublished<Packet>('v10-playoff-paths.json', valid)
-  const names = data?.teams.map(t => t.team) ?? []
-  const [team, setTeam] = useFavoriteSelection({ scope: 'playoff-path', eligible: names, fallback: names[0] || '', initial: initialTeam })
+  const { primary } = useFavoriteDefaults()
+  const published = data?.teams.map(t => t.team) ?? []
+  const extra = [primary, initialTeam].filter((n): n is string => !!n && !eligibleSchool(n, published))
+  const names = [...new Set([...published, ...extra])].sort((a, b) => a.localeCompare(b))
+  const [team, setTeam] = useFavoriteSelection({ scope: 'playoff-path', eligible: names, fallback: published[0] || '', initial: initialTeam })
   const [view, setView] = useState<typeof views[number]['id']>('path')
   if (failed) return null
   if (!data) return null
-  const t = data.teams.find(x => x.team === team) ?? data.teams[0]
+  const t = data.teams.find(x => x.team === team)
   return <section className="notice playoff-paths" aria-label="Championship and Playoff Paths">
     <h3>Championship &amp; Playoff Paths</h3>
     <p>{data.status === 'official' ? 'Official selections are published; selection statuses below are official.' : 'Projection: the committee has not announced the field.'} Clinch and elimination statements come only from official facts and rules.</p>
     <label>View <select aria-label="Playoff path view" value={view} onChange={e => setView(e.target.value as typeof view)}>{views.map(v => <option key={v.id} value={v.id}>{v.label}</option>)}</select></label>
+    {view === 'path' && names.length > 0 && <>
+      <label>Team <select aria-label="Playoff path team" value={team} onChange={e => setTeam(e.target.value)}>{names.map(n => <option key={n}>{n}</option>)}</select></label>
+      {!t && team && <p role="status">No detailed playoff path is published for {team} in this report.</p>}
+    </>}
     {view === 'path' && t && <>
-      <label>Team <select aria-label="Playoff path team" value={t.team} onChange={e => setTeam(e.target.value)}>{names.map(n => <option key={n}>{n}</option>)}</select></label>
       <p><strong>Conference Title · {label(t.conference_path.status)}:</strong> {t.conference_path.statement}</p>
       <p><strong>CFP Field · {label(t.cfp_path.status)}:</strong> {t.cfp_path.statement}</p>
       {!!t.cfp_path.routes?.length && <StatExplain label="Routes Into the Field"><ul>{t.cfp_path.routes.map(r => <li key={r}>{r}</li>)}</ul></StatExplain>}

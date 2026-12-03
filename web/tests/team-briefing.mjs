@@ -97,6 +97,21 @@ try {
     await context.close();
     console.log(`${width}px: briefings, analyst and playoff paths passed`);
   }
+  // A favorite outside the published shortlist must not silently display someone else's path.
+  const outside = report.rankings.find(r => !paths.teams.some(t => t.team === r.team)
+    && !['Miami (FL)', 'Appalachian State', 'Sam Houston State', 'ULM'].includes(r.team)).team
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } })
+  await context.addInitScript(team => localStorage.setItem('cfba-favorites-v1', JSON.stringify([team])), outside)
+  const page = await context.newPage()
+  await page.goto(base + '#/cfp', { waitUntil: 'networkidle' })
+  const panel = page.getByRole('region', { name: 'Championship and Playoff Paths' })
+  await panel.getByText(`No detailed playoff path is published for ${outside} in this report.`, { exact: true }).waitFor()
+  const picker = panel.getByLabel('Playoff path team')
+  assert.equal(await picker.inputValue(), outside)
+  await picker.selectOption(first)
+  assert.equal(await picker.inputValue(), first)
+  assert.match(await panel.textContent(), /Model Chances:/)
+  await context.close()
   console.log('TEAM BRIEFING AND PLAYOFF PATHS: PASSED');
 } finally {
   await browser?.close();

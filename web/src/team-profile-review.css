@@ -1,0 +1,9 @@
+/* Keep school actions on one compact row and label the nested profile navigation. */
+.team-profile .profile-tools .team-profile-actions{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
+.team-profile .team-profile-actions button,.team-profile .team-profile-next button{font-size:.875rem;min-height:44px;padding:6px 2px;color:var(--editorial-gold,#e4c79e)}
+.team-profile-identity{display:flex;align-items:baseline;gap:.5rem .75rem;flex-wrap:wrap}
+.team-profile-identity span{font-size:.8125rem;color:var(--editorial-gold,#e4c79e)}
+.team-profile .team-profile-section-label{margin:0;font-size:.8125rem;font-weight:700}
+.team-profile-next{display:flex;align-items:baseline;justify-content:space-between;gap:0 12px;flex-wrap:wrap}
+.team-profile-next p{margin:0}
+@media(max-width:600px){.team-profile .profile-tools{gap:2px}.team-profile-identity h3{margin:.5rem 0}}

@@ -30,6 +30,14 @@ try{
  for(const [name,favorites,expected] of [['none',[],report.rankings[0].team],['one',['Texas Tech'],'Texas Tech'],['multiple',['Texas Tech','Baylor'],'Texas Tech'],['empty-first',[null,'Baylor'],'Baylor'],['alias-primary',['Miami (FL)'],'Miami (FL)'],['ineligible',['Not an FBS School','Baylor'],report.rankings[0].team]]){
   const ctx=await context(favorites);const p=await ctx.newPage();await p.clock.setFixedTime(report.retrieved_at);await p.goto(base+'#/profile',{waitUntil:'networkidle'});await value(p,'Choose School',expected)
   await section(p,'Teams','Compare & What If');await value(p,'First School',favorites.includes(expected)?expected:'');await value(p,'Second School','')
+  if(name==='none'){
+   await section(p,'Teams','Team Profiles')
+   await chooseSchool(p,'Choose School','Texas Tech')
+   await p.getByRole('button',{name:'Save as Favorite',exact:true}).click()
+   await p.reload({waitUntil:'networkidle'})
+   await value(p,'Choose School','Texas Tech')
+   await p.getByText('Primary Favorite',{exact:true}).waitFor()
+  }
   if(name==='alias-primary'){await section(p,'Teams','Offense & Defense');await value(p,'Choose Team','Miami')}
   results.push({case:name,passed:true});await ctx.close()
  }
@@ -37,6 +45,10 @@ try{
   const ctx=await context(['Texas Tech','Baylor'],width);const p=await ctx.newPage();await p.clock.setFixedTime(report.retrieved_at);const errors=[];p.on('pageerror',e=>errors.push(e.message))
   await p.goto(base,{waitUntil:'networkidle'})
   await section(p,'Teams','Team Profiles');await value(p,'Choose School','Texas Tech')
+  await p.getByText('CFP Committee Rank',{exact:true}).waitFor()
+  await p.getByText('Model CFP Chance',{exact:true}).waitFor()
+  await p.locator('.team-profile-next').getByRole('button',{name:'Schedule & Predictions',exact:true}).click()
+  await p.getByRole('heading',{name:'Full Season Schedule and Model Outlook'}).waitFor()
   await section(p,'Home');await p.getByRole('button',{name:'Open Baylor Team Profile',exact:true}).click();await value(p,'Choose School','Baylor')
   await chooseSchool(p,'Choose School','Baylor');await section(p,'Research','Methodology');await section(p,'Teams','Team Profiles');await value(p,'Choose School','Baylor')
   assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem('cfba-favorites-v1'))),['Texas Tech','Baylor',null])
