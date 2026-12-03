@@ -57,14 +57,15 @@ jobs:
           python -m cfb_analytics.model_accountability --output /tmp/v10-evidence/v10-model-accountability.json
           python -m cfb_analytics.team_outlook --output /tmp/v10-evidence/v10-team-outlook.json
           python -m cfb_analytics.national_intelligence --outlook /tmp/v10-evidence/v10-team-outlook.json --output /tmp/v10-evidence/v10-national.json
+          python -m cfb_analytics.playoff_paths --outlook /tmp/v10-evidence/v10-team-outlook.json --output /tmp/v10-evidence/v10-playoff-paths.json
           python - <<'PY_CHECK'
           import json
           from cfb_analytics import contracts
-          for name in ('v10-model-accountability.json', 'v10-team-outlook.json', 'v10-national.json'):
+          for name in ('v10-model-accountability.json', 'v10-team-outlook.json', 'v10-national.json', 'v10-playoff-paths.json'):
               errors = contracts.validate(json.load(open(f'/tmp/v10-evidence/{name}')), contracts.for_site(name))
               assert not errors, (name, errors)
           PY_CHECK
-          cp /tmp/v10-evidence/v10-model-accountability.json /tmp/v10-evidence/v10-team-outlook.json /tmp/v10-evidence/v10-national.json web/public/
+          cp /tmp/v10-evidence/v10-model-accountability.json /tmp/v10-evidence/v10-team-outlook.json /tmp/v10-evidence/v10-national.json /tmp/v10-evidence/v10-playoff-paths.json web/public/
       - name: Record exact candidate revision
         run: |
           mkdir -p web/mobile-evidence web/editorial-evidence

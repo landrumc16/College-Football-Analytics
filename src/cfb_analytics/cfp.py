@@ -38,6 +38,21 @@ CFP_SELECTION_RULES = {2026: {
 }}
 
 
+IMPACT_MIN_SEASONS = 200          # conditional shares need at least this many simulated seasons with that result
+IMPACT_MIN_CHANGE = 0.02           # effects smaller than two percentage points are not listed
+IMPACT_MIN_Z = 3.0                 # ... nor any not clearly larger than simulation noise (three standard errors)
+IMPACT_METHOD = ("Conditional shares from the same simulated seasons: among seasons in which this game went each way, the "
+                 "share in which a team made the field (or earned a bye). Every other game is still simulated by the model, "
+                 "and selection uses the model's ranking score, not the committee's ranking. Shares carry simulation noise "
+                 "(an effect is listed only when at least two percentage points and three standard errors).")
+
+
+def _clear_effect(p_home, p_away, n_home, n_away):
+    """A difference in conditional shares that is both material and clearly larger than simulation noise."""
+    error = sqrt(p_home * (1 - p_home) / n_home + p_away * (1 - p_away) / n_away)
+    return abs(p_home - p_away) >= IMPACT_MIN_CHANGE and abs(p_home - p_away) >= IMPACT_MIN_Z * error
+
+
 def load_title_registry(season, path=REGISTRY):
     """The verified championship games for a season, or None when none are recorded."""
     try:
@@ -203,13 +218,20 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
     # Group-bid sensitivity (2026): the field under the alternative "highest-ranked group champion" reading, chosen from
     # the same simulated season. It draws no random numbers, so the published simulation is unchanged.
     alternative_field = Counter()
+    # Game impacts (2026 rules): which remaining result each simulated season drew, joined with that season's field. Pure
+    # bookkeeping on the same draws (no random numbers), so every published probability is unchanged.
+    outcome_counts = Counter()
+    outcome_field = defaultdict(Counter)
+    outcome_bye = defaultdict(Counter)
     for _ in range(simulations):
+        results = []
         wins = {n: teams[n]["wins"] for n in names}
         conf_wins = {n: teams[n]["conference_wins"] for n in names}
         decided = {conf: tg["winner"] for conf, tg in title_games.items() if tg.get("winner")}
         for home, away, p, same_conf, forced, title in prepared:
             drawn = home if rng.random() < p else away
             winner = forced or drawn
+            results.append(winner)
             if winner in wins:
                 wins[winner] += 1
                 if same_conf and not title:
@@ -269,6 +291,11 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
             automatic = sorted(champions, key=lambda n: (-scores[n], n))[:5]
             others = sorted((n for n in names if n not in automatic), key=lambda n: (-scores[n], n))
             field = sorted(automatic + others[:7], key=lambda n: (-scores[n], n))
+        if selection_rules:
+            for index, winner in enumerate(results):
+                outcome_counts[index, winner] += 1
+                outcome_field[index, winner].update(field)
+                outcome_bye[index, winner].update(field[:4])
         for i, n in enumerate(field):
             seed_counts[n][i + 1] += 1
             totals[n]["cfp_field"] += 1
@@ -317,6 +344,28 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
             "note": ("The CFP's own selection protocol could not be read; an earlier unpreserved reading described this bid "
                      "as going to the highest-ranked champion. Both readings are evaluated on the same simulated seasons."),
         }
+    impacts = None
+    if selection_rules:
+        impacts = []
+        for index, (home, away, p, _, forced, title) in enumerate(prepared):
+            n_home, n_away = outcome_counts[index, home], outcome_counts[index, away]
+            entry = {"home": home, "away": away, "title_conference": title,
+                     "fixed_by_scenario": forced is not None,
+                     "home_win_share": round(n_home / simulations, 4), "away_win_share": round(n_away / simulations, 4),
+                     "effects": []}
+            if min(n_home, n_away) >= IMPACT_MIN_SEASONS:
+                for n in names:
+                    rows = {}
+                    for key, counts in (("cfp_field", outcome_field), ("first_round_bye", outcome_bye)):
+                        rows[key] = (round(counts[index, home][n] / n_home, 4), round(counts[index, away][n] / n_away, 4))
+                    # The two teams playing are always listed (their own conditional chances); others only when clear.
+                    if n in (home, away) or any(_clear_effect(a, b, n_home, n_away) for a, b in rows.values()):
+                        entry["effects"].append({"team": n, **{f"{k}_if_{side}_wins": v[i] for k, v in rows.items()
+                                                               for i, side in enumerate(("home", "away"))}})
+                entry["effects"].sort(key=lambda e: (-abs(e["cfp_field_if_home_wins"] - e["cfp_field_if_away_wins"]), e["team"]))
+            else:
+                entry["insufficient_seasons"] = True
+            impacts.append(entry)
     rule_text = ("Official 2026 CFP rules: ACC, Big Ten, Big 12 and SEC champions, the highest-ranked team from the American, Conference USA, MAC, Mountain West, Pac-12 and Sun Belt (champion or not) and Notre Dame if ranked in the top 12 receive automatic bids; the rest are at-large; straight seeding with byes for the top four; first-round games at the higher seed's home field, later rounds at neutral sites. "
                  f"Group-bid wording follows the NCAA.com 2026-27 format article; the CFP's own protocol text could not be verified. If the bid instead goes to the highest-ranked group champion, no team's playoff chance changes by more than {sensitivity['max_cfp_field_difference'] * 100:.1f} percentage points. "
                  "Ranked means the model's projected-win/rating score, not the committee's ranking; committee decisions and conference tiebreakers not modeled.") if selection_rules else None
@@ -344,4 +393,8 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
             for n in sorted(names, key=lambda n:(-title_counts[n],n))
         ],
         **({"selection_rule_sensitivity": sensitivity} if sensitivity else {}),
+        **({"title_games": {conf: {k: tg.get(k) for k in ("game_id", "home", "away", "winner")}
+                            for conf, tg in sorted(title_games.items())}} if title_games else {}),
+        **({"game_impacts": {"method": IMPACT_METHOD, "min_seasons_per_outcome": IMPACT_MIN_SEASONS,
+                             "min_change": IMPACT_MIN_CHANGE, "min_standard_errors": IMPACT_MIN_Z, "games": impacts}} if impacts is not None else {}),
     }

@@ -7,7 +7,7 @@ before its mobile smoke runs.
 from pathlib import Path
 
 WORKFLOWS = Path(__file__).resolve().parents[1] / '.github' / 'workflows'
-GENERATED = ('v10-model-accountability.json', 'v10-team-outlook.json', 'v10-national.json', 'historical-backtest.json')
+GENERATED = ('v10-model-accountability.json', 'v10-team-outlook.json', 'v10-national.json', 'v10-playoff-paths.json', 'historical-backtest.json')
 
 
 def test_pr_frontend_job_stages_the_generated_files_production_publishes():
