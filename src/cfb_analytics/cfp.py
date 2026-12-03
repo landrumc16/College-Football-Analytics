@@ -21,6 +21,15 @@ from .model import win_probability_from_rating_gap
 CHAMPIONSHIP_WINDOW_DAYS = 3          # conference championship games: the Thursday-Saturday before selection day
 SELECTION_DAYS = {2026: date(2026, 12, 6)}   # CFP selection day (cfp_selections.SELECTION_DAY); other seasons: none
 REGISTRY = Path(__file__).resolve().parents[2] / 'operations' / 'conference-championships.json'
+# Group automatic bid, 2026-27 season: "The highest-ranked team from the American, Conference USA, MAC, Mountain West,
+# Pac-12 or Sun Belt — regardless of whether its a conference champion or not — will also get an automatic bid"
+# (NCAA.com, "How the College Football Playoff works", updated Aug 27, 2026; read Dec 3, 2026). The CFP's own protocol
+# page is behind bot protection and could not be read; the alternative "champion" reading is evaluated alongside.
+GROUP_BID_SOURCE = {
+    'url': 'https://www.ncaa.com/news/football/article/2026-08-11/how-college-football-playoff-works-schedule-selections-rankings-byes-and-more',
+    'season': '2026-27', 'read_at': '2026-12-03',
+    'interpretation': 'highest-ranked team from the six group conferences, conference champion or not',
+}
 # Official 2026-27 CFP selection rules (NCAA.com, "How the College Football Playoff works", 2026-08-11).
 CFP_SELECTION_RULES = {2026: {
     'power_conferences': ['ACC', 'Big 12', 'Big Ten', 'SEC'],
@@ -191,6 +200,9 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
     win_histograms = defaultdict(Counter)
     title_counts = Counter()
     seed_counts = defaultdict(Counter)
+    # Group-bid sensitivity (2026): the field under the alternative "highest-ranked group champion" reading, chosen from
+    # the same simulated season. It draws no random numbers, so the published simulation is unchanged.
+    alternative_field = Counter()
     for _ in range(simulations):
         wins = {n: teams[n]["wins"] for n in names}
         conf_wins = {n: teams[n]["conference_wins"] for n in names}
@@ -248,6 +260,11 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
                 automatic.append(independent)
             others = [n for n in ranked if n not in automatic]
             field = sorted(automatic + others[:selection_rules["field_size"] - len(automatic)], key=lambda n: (-scores[n], n))
+            alternative = [c for c in champions if teams[c]["conference"] in power]
+            alternative += [n for n in ranked if teams[n]["conference"] in group and n in champions][:1]
+            if independent in ranked[:selection_rules["ranked_independent_top"]] and independent not in alternative:
+                alternative.append(independent)
+            alternative_field.update(alternative + [n for n in ranked if n not in alternative][:selection_rules["field_size"] - len(alternative)])
         else:
             automatic = sorted(champions, key=lambda n: (-scores[n], n))[:5]
             others = sorted((n for n in names if n not in automatic), key=lambda n: (-scores[n], n))
@@ -285,10 +302,28 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
                 return wins
         return max(histogram)
 
+    sensitivity = None
+    if selection_rules:
+        differing = sorted(({"team": n, "cfp_field": round(totals[n]["cfp_field"]/simulations, 4),
+                             "cfp_field_alternative_reading": round(alternative_field[n]/simulations, 4)} for n in names
+                            if totals[n]["cfp_field"] != alternative_field[n]),
+                           key=lambda r: (-abs(r["cfp_field"] - r["cfp_field_alternative_reading"]), r["team"]))
+        sensitivity = {
+            "assumption": "highest_ranked_group_team",
+            "source": GROUP_BID_SOURCE,
+            "alternative": "highest_ranked_group_champion",
+            "max_cfp_field_difference": round(max((abs(r["cfp_field"] - r["cfp_field_alternative_reading"]) for r in differing), default=0.0), 4),
+            "teams": differing,
+            "note": ("The CFP's own selection protocol could not be read; an earlier unpreserved reading described this bid "
+                     "as going to the highest-ranked champion. Both readings are evaluated on the same simulated seasons."),
+        }
+    rule_text = ("Official 2026 CFP rules: ACC, Big Ten, Big 12 and SEC champions, the highest-ranked team from the American, Conference USA, MAC, Mountain West, Pac-12 and Sun Belt (champion or not) and Notre Dame if ranked in the top 12 receive automatic bids; the rest are at-large; straight seeding with byes for the top four; first-round games at the higher seed's home field, later rounds at neutral sites. "
+                 f"Group-bid wording follows the NCAA.com 2026-27 format article; the CFP's own protocol text could not be verified. If the bid instead goes to the highest-ranked group champion, no team's playoff chance changes by more than {sensitivity['max_cfp_field_difference'] * 100:.1f} percentage points. "
+                 "Ranked means the model's projected-win/rating score, not the committee's ranking; committee decisions and conference tiebreakers not modeled.") if selection_rules else None
     return {
         "simulations": simulations, "seed": seed,
         "scenario": "current_model_probabilities",
-        "methodology": ("Verified scheduled conference championship games decide those titles; otherwise neutral-site championship games between each conference's two leading conference-win teams, ties resolved by model rating. " if title_games else "Neutral-site championship games between each conference's two leading conference-win teams; ties resolved by model rating. ") + ("Official 2026 CFP rules: ACC, Big Ten, Big 12 and SEC champions, the highest-ranked team from the American, Conference USA, MAC, Mountain West, Pac-12 and Sun Belt (champion or not) and Notre Dame if ranked in the top 12 receive automatic bids; the rest are at-large; straight seeding with byes for the top four; first-round games at the higher seed's home field, later rounds at neutral sites. Ranked means the model's projected-win/rating score, not the committee's ranking; committee decisions and conference tiebreakers not modeled." if selection_rules else "Five highest-ranked champions plus seven at-large. Conference-specific qualification and tiebreak rules and CFP committee decisions not modeled."),
+        "methodology": ("Verified scheduled conference championship games decide those titles; otherwise neutral-site championship games between each conference's two leading conference-win teams, ties resolved by model rating. " if title_games else "Neutral-site championship games between each conference's two leading conference-win teams; ties resolved by model rating. ") + (rule_text if selection_rules else "Five highest-ranked champions plus seven at-large. Conference-specific qualification and tiebreak rules and CFP committee decisions not modeled."),
         "conference_championships": [
             {"conference": conference,
              "most_common_matchup": list(max(matchups, key=matchups.get)) if matchups else [],
@@ -308,4 +343,5 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
              **({k: round(totals[n][k]/simulations, 4) for k in ("automatic_bid", "at_large_bid")} if selection_rules else {})}
             for n in sorted(names, key=lambda n:(-title_counts[n],n))
         ],
+        **({"selection_rule_sensitivity": sensitivity} if sensitivity else {}),
     }

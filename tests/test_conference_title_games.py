@@ -349,3 +349,31 @@ def test_first_round_is_played_at_the_higher_seed_only_under_the_2026_rules():
     hosts = [n for n, t in with_edge.items() if t['cfp_field'] == 1 and t['first_round_bye'] == 0][:4]
     assert sum(with_edge[n]['quarterfinal'] for n in hosts) > sum(neutral[n]['quarterfinal'] for n in hosts)
     assert run(3.0, None) == run(0.0, None)                         # incumbent rules: neutral first round
+
+
+def full_sim(data, **kw):
+    args = dict(simulations=2000, seed=2026, scale=data['scale'], home_edge=data['home_edge'], fcs_rating=data['fcs_rating'],
+                title_games=data['title_games'], selection_rules=data.get('selection_rules'))
+    args.update(kw)
+    return simulate_cfp(data['teams'], data['games'], **args)
+
+
+def test_group_bid_reading_is_disclosed_and_its_sensitivity_published_without_changing_the_simulation(packet):
+    out = full_sim(packet, random_source=ScenarioRandom(2026))
+    sens = out['selection_rule_sensitivity']
+    assert sens['assumption'] == 'highest_ranked_group_team' and sens['alternative'] == 'highest_ranked_group_champion'
+    assert sens['source']['season'] == '2026-27' and sens['source']['url'].startswith('https://www.ncaa.com/')
+    assert 'could not be verified' in out['methodology'] and 'percentage points' in out['methodology']
+    by = {t['team']: t for t in out['teams']}
+    for row in sens['teams']:                                       # published odds are the primary reading's
+        assert row['cfp_field'] == by[row['team']]['cfp_field']
+    assert sens['max_cfp_field_difference'] == pytest.approx(max((abs(r['cfp_field'] - r['cfp_field_alternative_reading'])
+                                                    for r in sens['teams']), default=0.0), abs=1e-9)
+    # The readings differ exactly when the top group team loses its title game: with Liberty beaten, the champion
+    # reading gives the bid to a group champion instead, and the published (team-reading) odds are unaffected.
+    upset = full_sim(packet, random_source=ScenarioRandom(2026),
+                     winner_overrides={game_id(packet, 'Liberty', 'Jacksonville State'): 'Jacksonville State'})
+    rows = {r['team']: r for r in upset['selection_rule_sensitivity']['teams']}
+    liberty = {t['team']: t for t in upset['teams']}['Liberty']
+    assert liberty['automatic_bid'] > 0 and rows['Liberty']['cfp_field_alternative_reading'] < liberty['cfp_field']
+    assert sum(r['cfp_field_alternative_reading'] - r['cfp_field'] for r in rows.values()) == pytest.approx(0, abs=1e-3)
