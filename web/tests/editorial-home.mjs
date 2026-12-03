@@ -95,7 +95,14 @@ try {
       await openDestination(page, destination);
       const group = `${destination} sections`;
       const dropdown = await assertNavigationFits(page, group, width);
-      if (width === 1536) assert.equal(dropdown, false, 'Desktop tabs should fit');
+      if (width === 1536 && dropdown) {
+        const layout = await page.locator('.secondary-navigation .section-tabs').filter({ has: page.locator('[role=tab]') }).first().evaluate(row => {
+          const parent = row.parentElement, css = getComputedStyle(parent);
+          return { group: row.getAttribute('aria-label'), needed: row.scrollWidth, available: parent.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight),
+            tabs: Array.from(row.children, e => ({ label: e.textContent, width: e.getBoundingClientRect().width, font: getComputedStyle(e).font })) };
+        });
+        assert.fail(`Desktop tabs should fit: ${JSON.stringify(layout)}`);
+      }
       const lastLabel = dropdown ? await page.getByRole('combobox', { name: group, exact: true }).locator('option').last().textContent()
         : await page.getByRole('tablist', { name: group, exact: true }).getByRole('tab').last().textContent();
       await chooseSection(page, group, lastLabel);
