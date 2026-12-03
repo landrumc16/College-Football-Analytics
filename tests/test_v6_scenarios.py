@@ -44,7 +44,35 @@ def test_default_incumbent_random_stream_unchanged():
     assert simulate_cfp(data['teams'],data['games'],**kw)==simulate_cfp(data['teams'],data['games'],winner_overrides={},**kw)
 
 
+def assert_production_simulation_parity(report, snapshot):
+    """Replay the report's own rule set with the incumbent RNG, not the browser LCG."""
+    data = scenario_input(report, snapshot)
+    expected = dict(report['cfp'])
+    # Registry provenance is attached by the pipeline, not by simulate_cfp.
+    verification = expected.pop('title_game_verification', None)
+    if verification is not None:
+        assert verification['verified'] == sorted(data['title_games'])
+    actual = simulate_cfp(
+        data['teams'], data['games'], simulations=expected['simulations'],
+        seed=expected['seed'], scale=data['scale'], home_edge=data['home_edge'],
+        fcs_rating=data['fcs_rating'], title_games=data['title_games'],
+        selection_rules=data.get('selection_rules'))
+    assert expected['simulations'] == 10000
+    assert expected['seed'] == 2026
+    # Exact equality includes every team probability, seed, championship,
+    # methodology, sensitivity and conditional impact field. No tolerances.
+    assert actual == expected
+
+
 def test_incumbent_default_matches_the_retained_10000_draw_production_report():
-    report=json.loads((ROOT/'data/season-2026-report.json').read_text())
-    data=inputs()
-    assert simulate_cfp(data['teams'],data['games'],scale=data['scale'],home_edge=data['home_edge'],fcs_rating=data['fcs_rating'])==report['cfp']
+    report = json.loads((ROOT/'data/season-2026-report.json').read_text())
+    snapshot = json.loads((ROOT/'data/cfbd-2026-games.json').read_text())
+    assert_production_simulation_parity(report, snapshot)
+
+
+def test_incumbent_matches_fresh_production_report():
+    from cfb_analytics.parity import load_baseline
+    from cfb_analytics.pipeline import build_season_report
+    snapshot = json.loads((ROOT/'data/cfbd-2026-games.json').read_text())
+    report = build_season_report(snapshot, load_baseline(ROOT/'tests'/'fixtures')[0])
+    assert_production_simulation_parity(report, snapshot)
