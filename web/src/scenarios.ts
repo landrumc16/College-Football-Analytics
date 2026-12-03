@@ -28,6 +28,7 @@ export function simulate(data:ScenarioInput, overrides:Record<string,string>, no
   // Scheduled (or final) conference championship games decide those titles, as in cfp.py.
   const titles=data.title_games||{}
   for(const [conf,t] of Object.entries(titles))if(teams[t.home]?.conference!==conf||teams[t.away]?.conference!==conf||![null,t.home,t.away].includes(t.winner))throw Error('Invalid title game')
+  const fixedTitles:Record<string,string>=Object.fromEntries(Object.entries(titles).filter(([,t])=>t.winner).map(([c,t])=>[c,t.winner as string])),hasTitles=Object.keys(titles).length>0
   const titlePairs=new Map(Object.entries(titles).filter(([,t])=>!t.winner).map(([conf,t])=>[[t.home,t.away].sort(cmp).join('|'),conf]))
   const seen=new Set<string>()
   const prepared=data.games.filter(g=>teams[g.home]||teams[g.away]).map(g=>{
@@ -41,7 +42,7 @@ export function simulate(data:ScenarioInput, overrides:Record<string,string>, no
   const totals=Object.fromEntries(names.map(n=>[n,{team:n,conference_title:0,cfp_field:0,national_title:0}]))
   for(let draw=0;draw<data.draws;draw++) {
     const wins=Object.fromEntries(names.map(n=>[n,teams[n].wins])),confWins=Object.fromEntries(names.map(n=>[n,teams[n].conference_wins]))
-    const decided:Record<string,string>=Object.fromEntries(Object.entries(titles).filter(([,t])=>t.winner).map(([c,t])=>[c,t.winner as string]))
+    const decided:Record<string,string>=hasTitles?{...fixedTitles}:fixedTitles
     for(const g of prepared) {
       const drawn=random()<g.probability?g.home:g.away,winner=overrides[String(g.game_id)]||drawn
       if(winner in wins){wins[winner]++;if(g.same&&!g.title)confWins[winner]++}
@@ -49,7 +50,7 @@ export function simulate(data:ScenarioInput, overrides:Record<string,string>, no
     }
     const champions:string[]=[]
     for(const [conf,members] of Object.entries(conferences)) {
-      if(conf in titles){const champion=decided[conf];champions.push(champion);totals[champion].conference_title++;continue}
+      if(hasTitles&&conf in titles){const champion=decided[conf];champions.push(champion);totals[champion].conference_title++;continue}
       const finalists=[...members].sort((a,b)=>confWins[b]-confWins[a]||teams[b].rating-teams[a].rating||cmp(a,b)).slice(0,2)
       const champion=finalists.length===1?finalists[0]:random()<p(teams[finalists[0]].rating-teams[finalists[1]].rating)?finalists[0]:finalists[1]
       champions.push(champion);totals[champion].conference_title++;if(finalists.length===2)wins[champion]++
