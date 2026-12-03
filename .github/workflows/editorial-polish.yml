@@ -54,8 +54,21 @@ jobs:
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium
       - name: Capture the released presentation with this same data
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
+          if [ -n "$BASE_SHA" ]; then
+            comparison_base="$(git merge-base "$BASE_SHA" HEAD)"
+            # V6 presentation predates the 2026 playoff rules in current packets.
+            # Verify the candidate's engine and worker are byte-identical to the
+            # production base, then use that production engine for the old UI.
+            git diff --exit-code "$comparison_base" HEAD -- web/src/scenarios.ts web/src/scenario.worker.ts
+            git rev-parse "$comparison_base" > web/polish-evidence/scenario-engine-source-sha.txt
+          fi
           git checkout 70191e42df15f932733843df801a54de04847319 -- web/src
+          if [ -n "$BASE_SHA" ]; then
+            git restore --source="$comparison_base" --staged --worktree web/src/scenarios.ts web/src/scenario.worker.ts
+          fi
           npm --prefix web run build
           EDITORIAL_PHASE=before node web/tests/editorial-polish.mjs
       - name: Capture the refined presentation and verify exact behavior parity
