@@ -1,0 +1,62 @@
+{
+ "id": "R14",
+ "title": "Personnel Effects",
+ "kind": "confirmatory",
+ "registration_sha256": "d371cf0807811f947ff3807471b2c3ecb8f3e4547563f24bf356a9d9f9affaeb",
+ "data_receipts": {
+  "research/archive/results/team-season-records-2016-2025.json": "a48189a9e635ab74bc13bbc07629c9e9fb8b189747ed762ca8f3c947a86bb385",
+  "research/v6/foundation.json.gz": "242145484807e3aedc4a80aa805cf2b6db5822cffbb701d43372613637bbb106"
+ },
+ "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",
+ "pairs": 829,
+ "unknown_coach_status_excluded": 86,
+ "new_coach_team_seasons": 153,
+ "coefficient_new_coach": -0.05634,
+ "new_minus_continuing_residual": -0.0589,
+ "ci95": [
+  -0.07914,
+  -0.03833
+ ],
+ "holdout": {
+  "mean": -0.00067,
+  "ci95": [
+   -0.00142,
+   -0.0001
+  ],
+  "n": 468,
+  "excludes_zero": true
+ },
+ "by_prior_win_rate": [
+  {
+   "group": "prior win rate under 34%",
+   "new_coach": 58,
+   "continuing": 144,
+   "new_mean_residual": 0.01481,
+   "continuing_mean_residual": 0.00039
+  },
+  {
+   "group": "34-66%",
+   "new_coach": 63,
+   "continuing": 322,
+   "new_mean_residual": -0.06727,
+   "continuing_mean_residual": 0.02924
+  },
+  {
+   "group": "67%+",
+   "new_coach": 32,
+   "continuing": 210,
+   "new_mean_residual": -0.10111,
+   "continuing_mean_residual": 0.00534
+  }
+ ],
+ "conclusion": "supported",
+ "finding": "After accounting for regression to the mean, first-season head coaches changed win rate by -0.059 relative to continuing coaches (95% interval -0.079 to -0.038; 153 new-coach team-seasons, 86 with unknown attribution excluded). A detectable difference. Quarterback changes are not studied: no verified starter source is retained.",
+ "alternatives": [
+  "New coaches are hired after bad seasons, so regression and the coaching change are entangled; the baseline removes regression on prior win rate only.",
+  "Mid-season and interim changes are attributed to the dominant coach, so a season in which a coach was replaced can itself be labelled a new-coach season (reverse causation)."
+ ],
+ "next_research": [
+  "Add returning production and transfers once acquired after Selection Sunday.",
+  "Study verified starting-quarterback changes once an official source is retained."
+ ]
+}

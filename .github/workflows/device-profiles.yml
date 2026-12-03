@@ -28,6 +28,8 @@ jobs:
           cd web && npx playwright install --with-deps webkit chromium
       - name: Build the offline review app from repository data (no API calls)
         run: node scripts/v9_preview.mjs
+      - name: Team Outlook freshness notice (rapid finals, mixed ids, team change, periodic refresh)
+        run: node web/tests/team-outlook-freshness.mjs
       - name: Device checklist on iPhone/iPad (WebKit) and Android (Chromium) profiles
         run: |
           mkdir -p web/device-evidence

@@ -1,0 +1,34 @@
+{
+ "item": {
+  "id": "A-ce8348556e",
+  "origin": "finding",
+  "question": "Volatility (game-to-game EPA spread) beyond the rating gap",
+  "executor": "form_on_volatility",
+  "source": "lab",
+  "kind": "exploratory",
+  "status": "explored",
+  "attempts": 1,
+  "result": {
+   "games": 2781,
+   "paired_squared_error_difference": 0.44681,
+   "ci95": [
+    0.20065,
+    0.80893
+   ],
+   "reading": "no detectable improvement in cross-validation (error rose); kept as a null exploratory result"
+  }
+ },
+ "result": {
+  "mean": 0.44681,
+  "ci95": [
+   0.20065,
+   0.80893
+  ],
+  "n": 2781,
+  "excludes_zero": true,
+  "games": 2781
+ },
+ "data_receipts": {
+  "research/v8/challenger-features.json.gz": "58ec8344e3ab499df1f30b503122cb0272bd9d4ce93dca6dcb36a4ab25ca5d94"
+ }
+}

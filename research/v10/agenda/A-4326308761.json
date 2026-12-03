@@ -1,0 +1,34 @@
+{
+ "item": {
+  "id": "A-4326308761",
+  "origin": "finding",
+  "question": "Opponent-adjusted EPA in weeks 1-5 beyond the rating gap",
+  "executor": "early_season_measures",
+  "source": "lab",
+  "kind": "exploratory",
+  "status": "explored",
+  "attempts": 1,
+  "result": {
+   "games": 198,
+   "paired_squared_error_difference": 2.74484,
+   "ci95": [
+    -1.94341,
+    10.83276
+   ],
+   "reading": "no detectable improvement in cross-validation (error rose); kept as a null exploratory result"
+  }
+ },
+ "result": {
+  "mean": 2.74484,
+  "ci95": [
+   -1.94341,
+   10.83276
+  ],
+  "n": 198,
+  "excludes_zero": false,
+  "games": 198
+ },
+ "data_receipts": {
+  "research/v8/challenger-features.json.gz": "58ec8344e3ab499df1f30b503122cb0272bd9d4ce93dca6dcb36a4ab25ca5d94"
+ }
+}

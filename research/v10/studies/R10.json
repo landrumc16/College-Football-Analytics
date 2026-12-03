@@ -1,0 +1,144 @@
+{
+ "id": "R10",
+ "title": "Home-Field Advantage",
+ "kind": "confirmatory",
+ "registration_sha256": "1561510f4c84a1c455576dbd8b7ac2e3ca0343a889f2bf0ca5af048c8b04df5d",
+ "data_receipts": {
+  "research/v8/challenger-features.json.gz": "58ec8344e3ab499df1f30b503122cb0272bd9d4ce93dca6dcb36a4ab25ca5d94",
+  "research/v8/team-games/2016.json.gz": "f2dd3c891d3ef378b8bcdd2de66323c01a7bdf60e59f792fef63cc8ce672fa84",
+  "research/v8/team-games/2017.json.gz": "fd01bb200bf8a345c99cd3f247b01d321320afed190fb3ccbf012d9085334cab",
+  "research/v8/team-games/2018.json.gz": "a995ce2630d1170c69835fb872be483308bc8cbc0dea9731994b8f4d5ae4e424",
+  "research/v8/team-games/2019.json.gz": "9b9a06ce8eb677abbe7e890caa44621e3942c32c129efd1e01ce8d625aebe093",
+  "research/v8/team-games/2020.json.gz": "663639b9d769260ed0543b55ac85627d147d049092c40e209ff5ea094675edf7",
+  "research/v8/team-games/2021.json.gz": "dfff79b19ef73d6838b75c459f97894b1184b0617b9f58af38c969958a7ed27e",
+  "research/v8/team-games/2022.json.gz": "574d471c1c1b435f63da3c2f95dbcda3be7af3e597ff5cce35680d2b2558b593",
+  "research/v8/team-games/2023.json.gz": "cf3cb3f7b0970027e50b748b18b38b53db081f761f950a9b473123486294a15e",
+  "research/v8/team-games/2024.json.gz": "38ae77023a06522a1b8e137fbfc094724393743c65b126abd9ccc531d5751771",
+  "research/v8/team-games/2025.json.gz": "9f3ad8b8469012a1109632dc3fad2cb7ce5b60c897d16bb28432d29008ce57da"
+ },
+ "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",
+ "games": 4889,
+ "home_edge_points": 2.56143,
+ "ci95": [
+  2.15725,
+  2.99415
+ ],
+ "by_season": [
+  {
+   "season": 2016,
+   "games": 497,
+   "home_edge_points": 2.21499,
+   "ci95": [
+    0.62168,
+    3.70968
+   ]
+  },
+  {
+   "season": 2017,
+   "games": 511,
+   "home_edge_points": 3.7112,
+   "ci95": [
+    2.27069,
+    5.26902
+   ]
+  },
+  {
+   "season": 2018,
+   "games": 502,
+   "home_edge_points": 2.15011,
+   "ci95": [
+    0.72018,
+    3.53705
+   ]
+  },
+  {
+   "season": 2019,
+   "games": 508,
+   "home_edge_points": 2.98964,
+   "ci95": [
+    1.62173,
+    4.37641
+   ]
+  },
+  {
+   "season": 2020,
+   "games": 283,
+   "home_edge_points": 1.9049,
+   "ci95": [
+    0.03371,
+    3.81047
+   ]
+  },
+  {
+   "season": 2021,
+   "games": 512,
+   "home_edge_points": 1.5471,
+   "ci95": [
+    0.18169,
+    2.95899
+   ]
+  },
+  {
+   "season": 2022,
+   "games": 508,
+   "home_edge_points": 1.89021,
+   "ci95": [
+    0.47057,
+    3.25233
+   ]
+  },
+  {
+   "season": 2023,
+   "games": 525,
+   "home_edge_points": 2.46662,
+   "ci95": [
+    1.10789,
+    3.91165
+   ]
+  },
+  {
+   "season": 2024,
+   "games": 513,
+   "home_edge_points": 3.35859,
+   "ci95": [
+    2.03014,
+    4.71304
+   ]
+  },
+  {
+   "season": 2025,
+   "games": 530,
+   "home_edge_points": 3.05306,
+   "ci95": [
+    1.7537,
+    4.37672
+   ]
+  }
+ ],
+ "by_tier": {
+  "power home": {
+   "games": 2528,
+   "home_edge_points": 2.82882,
+   "ci95": [
+    2.443,
+    3.23719
+   ]
+  },
+  "group home": {
+   "games": 2361,
+   "home_edge_points": 2.27514,
+   "ci95": [
+    1.58275,
+    2.95524
+   ]
+  }
+ },
+ "conclusion": "not supported",
+ "finding": "Estimated home edge 2.56 points (95% interval 2.16 to 2.99) against the model's 3.0; no practically meaningful departure (tolerance 0.75 points).",
+ "alternatives": [
+  "Ratings fitted with a 3-point constant partly absorb any mis-specification."
+ ],
+ "next_research": [
+  "Add travel distance once verified venue coordinates are retained."
+ ]
+}

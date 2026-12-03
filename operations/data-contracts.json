@@ -317,6 +317,42 @@
     "teams",
     "limitations"
    ]
+  },
+  {
+   "site": "v10-national.json",
+   "source": null,
+   "producer": "national_intelligence (dashboard build)",
+   "required": [
+    "schema_version",
+    "season",
+    "classifications",
+    "history",
+    "policy"
+   ]
+  },
+  {
+   "site": "v10-research.json",
+   "source": "web/public/v10-research.json",
+   "producer": "lab.runner publish (research laboratory)",
+   "required": [
+    "schema",
+    "protocol",
+    "holdout_ledger",
+    "studies",
+    "agenda"
+   ]
+  },
+  {
+   "site": "v10-personnel.json",
+   "source": "web/public/v10-personnel.json",
+   "producer": "personnel publish",
+   "required": [
+    "schema",
+    "season",
+    "coverage",
+    "teams",
+    "policy"
+   ]
   }
  ]
 }

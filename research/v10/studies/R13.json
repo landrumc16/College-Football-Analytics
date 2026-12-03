@@ -1,0 +1,59 @@
+{
+ "id": "R13",
+ "title": "Model vs Closing Line",
+ "kind": "descriptive",
+ "registration_sha256": "918e71ad5733921b154229a9e333adfead71160c9d3653b0deea708fc4fd8fad",
+ "data_receipts": {
+  "research/v10/frozen/r13-market.json": "c9ddbe4bcb0adae920d9047d10c3a7585d9a4812b144c3f282fc39678ceb9295"
+ },
+ "holdout_status": null,
+ "source": "research/v7/historical-validation.json (V7 M6, authentic 2026 forecasts vs closing spreads)",
+ "games": 264,
+ "brier": {
+  "model": 0.1979,
+  "market": 0.1842,
+  "average": 0.1884
+ },
+ "model_minus_market_brier": {
+  "ci95": [
+   0.002,
+   0.0254
+  ],
+  "mean": 0.0137
+ },
+ "margin_mae_points": {
+  "market": 12.08,
+  "model": 12.83
+ },
+ "disagreement_information": {
+  "ci95": [
+   -0.0338,
+   0.0706
+  ],
+  "mean": 0.0189
+ },
+ "national_favorite_cover_rate": {
+  "ci95": [
+   0.485,
+   0.505
+  ],
+  "n": 9238,
+  "pushes": 171,
+  "rate": 0.4947
+ },
+ "limitations_from_source": [
+  "Authentic pregame forecasts exist only for 2026 Weeks 10-13; 2016-2025 have no archived model forecasts, so no historical model-vs-market evaluation is possible.",
+  "125 games is a small sample; intervals are wide and week-to-week stability cannot be established.",
+  "The model's forecasts were recorded days before kickoff; the closing spread reflects later information.",
+  "The incumbent model produces no game totals, so totals are evaluated only descriptively (over rate), never model-vs-market.",
+  "No result here is evidence of a profitable betting strategy; bookmaker margins are not modelled."
+ ],
+ "conclusion": "descriptive",
+ "finding": "On 264 authentic forecasts the closing market was more accurate (Brier 0.184 vs model 0.198; paired difference +0.0137, 95% interval +0.0020 to +0.0254). Where the model disagreed, outcomes did not move toward it beyond chance (interval -0.034 to +0.071). Nationally, favorites covered 49.5% of 9238 spreads, consistent with an efficient market.",
+ "alternatives": [
+  "Closing lines incorporate injury, weather and personnel news the model does not use, and are set later."
+ ],
+ "next_research": [
+  "Re-run on the full 2026 season once closing lines through the bowls are archived."
+ ]
+}

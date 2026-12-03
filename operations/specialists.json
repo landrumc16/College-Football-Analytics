@@ -302,6 +302,45 @@
     "mechanism": "resumable; never runs when the scheduler refuses",
     "reference": "src/cfb_analytics/intelligence.py"
    }
+  },
+  {
+   "id": "research.laboratory",
+   "module": "cfb_analytics.lab.runner",
+   "workflow": "v10-research.yml",
+   "priority": "background",
+   "when": "weekly (Wednesday 10:23 UTC), outside event windows",
+   "outputs": [
+    "research/v10/studies",
+    "research/v10/agenda",
+    "operations/research-registry.json",
+    "web/public/v10-research.json"
+   ],
+   "budget": {
+    "cfbd_calls_per_month": 0,
+    "ci_minutes_per_run": 5
+   },
+   "recovery": {
+    "mechanism": "next weekly run; failed agenda items retried up to 3 times; studies reproduce from retained data",
+    "reference": "src/cfb_analytics/lab/agenda.py"
+   }
+  },
+  {
+   "id": "research.personnel_acquisition",
+   "module": "cfb_analytics.personnel",
+   "workflow": "v10-research.yml",
+   "priority": "background",
+   "when": "weekly with the laboratory, from 2026-12-07 (after Selection Sunday) until coverage is complete",
+   "outputs": [
+    "research/v10/personnel",
+    "web/public/v10-personnel.json"
+   ],
+   "budget": {
+    "cfbd_calls_per_month": 40
+   },
+   "recovery": {
+    "mechanism": "missing seasons are re-planned on the next run; quota or window refusals defer, never fail",
+    "reference": "src/cfb_analytics/personnel.py"
+   }
   }
  ]
 }

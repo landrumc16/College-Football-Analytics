@@ -6,6 +6,7 @@ import ProgramReportCard, { ReportCardExplorer, useReportCards } from './Program
 import HistoricalGameCoverage from './HistoricalGameCoverage'
 import HistoricalResults from './HistoricalResults'
 import { useEffect, useState } from 'react'
+import NationalIntelligence from './NationalIntelligence'
 import { isPublishedHistoricalIntelligence } from './historicalPublication'
 import { recentForm, trackedWinsAboveExpected, winsVsCurrentTop25, seasonFormTrend } from './programMetrics'
 
@@ -127,6 +128,7 @@ export default function ProgramIntelligence({ onTeam, onCompare, view = 'ranking
         <p><strong>Expectations:</strong> verified current AP/Coaches Poll rank can be compared with the model. Disagreement is not proof that either ranking is wrong.</p>
         <p><small>Recent form is computed from completed games; forecast differences use the existing tracked prediction archive, not retrospective guesses. CFP percentages are published model projections, not guarantees. No synthetic stock scores, contender labels, or historical trends are inferred.</small></p>
       </details>
+      {view === 'contenders' && <NationalIntelligence />}
       <div className="program-filters">
         <label>Find a Program <input aria-label="Find a program" list="program-intelligence-teams" placeholder="Search programs…" value={query} onChange={e => setQuery(e.target.value)} /><datalist id="program-intelligence-teams">{currentRankings.map(team => <option key={team.team} value={team.team} />)}</datalist></label>
         <label>Conference <select aria-label="Filter programs by conference" value={conference} onChange={e => setConference(e.target.value)}><option value="all">All Conferences</option>{Object.keys(conferenceTeams).sort().map(name => <option key={name} value={name}>{name}</option>)}</select></label>

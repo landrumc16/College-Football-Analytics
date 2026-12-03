@@ -1,0 +1,34 @@
+{
+ "item": {
+  "id": "A-c14de2bd73",
+  "origin": "finding",
+  "question": "Test whether form matters more late in the season (weeks 9+).",
+  "executor": "late_season_form",
+  "source": "R1",
+  "kind": "exploratory",
+  "status": "explored",
+  "attempts": 1,
+  "result": {
+   "games": 1778,
+   "paired_squared_error_difference": -1.72275,
+   "ci95": [
+    -5.15463,
+    3.25831
+   ],
+   "reading": "no detectable improvement in cross-validation (error fell); kept as a null exploratory result"
+  }
+ },
+ "result": {
+  "mean": -1.72275,
+  "ci95": [
+   -5.15463,
+   3.25831
+  ],
+  "n": 1778,
+  "excludes_zero": false,
+  "games": 1778
+ },
+ "data_receipts": {
+  "research/v8/challenger-features.json.gz": "58ec8344e3ab499df1f30b503122cb0272bd9d4ce93dca6dcb36a4ab25ca5d94"
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "R7",
+ "title": "Emerging Programs",
+ "kind": "confirmatory",
+ "registration_sha256": "b0398fe5cdcd917a82038d5d63fcc659115f4ade0a843862a5753190dc5df738",
+ "data_receipts": {
+  "research/archive/results/team-season-records-2016-2025.json": "a48189a9e635ab74bc13bbc07629c9e9fb8b189747ed762ca8f3c947a86bb385"
+ },
+ "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",
+ "train_pairs": 517,
+ "holdout_pairs": 398,
+ "coefficients": {
+  "win_pct": -0.42488,
+  "pythagorean_gap": 0.54847
+ },
+ "holdout": {
+  "mean": -0.00125,
+  "ci95": [
+   -0.00248,
+   -0.00011
+  ],
+  "n": 398,
+  "excludes_zero": true
+ },
+ "underperformers": {
+  "threshold": 0.1,
+  "teams": 57,
+  "mean_next_season_change": 0.09084
+ },
+ "conclusion": "supported",
+ "finding": "Each 0.10 by which scoring margin outran the record added +0.055 to next season's win-rate change; holdout squared-error difference -0.0012 (95% interval -0.0025 to -0.0001). Teams whose margin outran their record by 0.10+ changed by +0.091 win rate on average the next season.",
+ "alternatives": [
+  "Roster turnover, coaching changes and schedules move win rates independently of luck."
+ ],
+ "next_research": [
+  "Add returning production and coaching continuity once personnel data are acquired (M7)."
+ ]
+}

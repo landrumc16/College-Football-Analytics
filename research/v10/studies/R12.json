@@ -1,0 +1,163 @@
+{
+ "id": "R12",
+ "title": "Poll Movement",
+ "kind": "descriptive",
+ "registration_sha256": "ec0257409d3b43eed9515342e8c00e95fbbd513e86e3bb82ec97a4cad0e6fd5a",
+ "data_receipts": {
+  "research/archive/polls/cpa-weekly-ap.json": "a249f5170a47e19b8ba1b3c81c06c622dee15dda1133002baa97dbf7b4398ae5",
+  "research/v8/team-games/2016.json.gz": "f2dd3c891d3ef378b8bcdd2de66323c01a7bdf60e59f792fef63cc8ce672fa84",
+  "research/v8/team-games/2017.json.gz": "fd01bb200bf8a345c99cd3f247b01d321320afed190fb3ccbf012d9085334cab",
+  "research/v8/team-games/2018.json.gz": "a995ce2630d1170c69835fb872be483308bc8cbc0dea9731994b8f4d5ae4e424",
+  "research/v8/team-games/2019.json.gz": "9b9a06ce8eb677abbe7e890caa44621e3942c32c129efd1e01ce8d625aebe093",
+  "research/v8/team-games/2021.json.gz": "dfff79b19ef73d6838b75c459f97894b1184b0617b9f58af38c969958a7ed27e",
+  "research/v8/team-games/2022.json.gz": "574d471c1c1b435f63da3c2f95dbcda3be7af3e597ff5cce35680d2b2558b593",
+  "research/v8/team-games/2023.json.gz": "cf3cb3f7b0970027e50b748b18b38b53db081f761f950a9b473123486294a15e",
+  "research/v8/team-games/2024.json.gz": "38ae77023a06522a1b8e137fbfc094724393743c65b126abd9ccc531d5751771",
+  "research/v8/team-games/2025.json.gz": "9f3ad8b8469012a1109632dc3fad2cb7ce5b60c897d16bb28432d29008ce57da"
+ },
+ "holdout_status": null,
+ "table": [
+  {
+   "rank_tier": "16-25",
+   "result": "loss",
+   "opponent": "ranked opponent",
+   "cases": 176,
+   "mean_places_gained": -4.28409,
+   "ci95": [
+    -4.61765,
+    -4.03867
+   ]
+  },
+  {
+   "rank_tier": "16-25",
+   "result": "loss",
+   "opponent": "unranked opponent",
+   "cases": 204,
+   "mean_places_gained": -4.91176,
+   "ci95": [
+    -5.37156,
+    -4.39801
+   ]
+  },
+  {
+   "rank_tier": "16-25",
+   "result": "win",
+   "opponent": "ranked opponent",
+   "cases": 110,
+   "mean_places_gained": 5.67273,
+   "ci95": [
+    4.92,
+    6.30189
+   ]
+  },
+  {
+   "rank_tier": "16-25",
+   "result": "win",
+   "opponent": "unranked opponent",
+   "cases": 637,
+   "mean_places_gained": 2.0471,
+   "ci95": [
+    1.79845,
+    2.32619
+   ]
+  },
+  {
+   "rank_tier": "6-15",
+   "result": "loss",
+   "opponent": "ranked opponent",
+   "cases": 175,
+   "mean_places_gained": -5.40571,
+   "ci95": [
+    -5.86905,
+    -4.87709
+   ]
+  },
+  {
+   "rank_tier": "6-15",
+   "result": "loss",
+   "opponent": "unranked opponent",
+   "cases": 133,
+   "mean_places_gained": -9.48872,
+   "ci95": [
+    -9.98601,
+    -9.02804
+   ]
+  },
+  {
+   "rank_tier": "6-15",
+   "result": "win",
+   "opponent": "ranked opponent",
+   "cases": 177,
+   "mean_places_gained": 2.54237,
+   "ci95": [
+    2.41667,
+    2.69186
+   ]
+  },
+  {
+   "rank_tier": "6-15",
+   "result": "win",
+   "opponent": "unranked opponent",
+   "cases": 630,
+   "mean_places_gained": 0.8381,
+   "ci95": [
+    0.69683,
+    0.98428
+   ]
+  },
+  {
+   "rank_tier": "top 5",
+   "result": "loss",
+   "opponent": "ranked opponent",
+   "cases": 62,
+   "mean_places_gained": -4.72581,
+   "ci95": [
+    -5.35714,
+    -4.07937
+   ]
+  },
+  {
+   "rank_tier": "top 5",
+   "result": "loss",
+   "opponent": "unranked opponent",
+   "cases": 26,
+   "mean_places_gained": -6.34615,
+   "ci95": [
+    -7.0,
+    -5.7619
+   ]
+  },
+  {
+   "rank_tier": "top 5",
+   "result": "win",
+   "opponent": "ranked opponent",
+   "cases": 126,
+   "mean_places_gained": 0.46825,
+   "ci95": [
+    0.34286,
+    0.61667
+   ]
+  },
+  {
+   "rank_tier": "top 5",
+   "result": "win",
+   "opponent": "unranked opponent",
+   "cases": 363,
+   "mean_places_gained": 0.04132,
+   "ci95": [
+    -0.01075,
+    0.10615
+   ]
+  }
+ ],
+ "week_alignment": "games of week N fall between consecutive weekly releases (approximation; bye weeks and midweek games are attributed to the release that follows them)",
+ "data_status": "College Poll Archive weekly pages: research-only, not independently verified",
+ "conclusion": "descriptive",
+ "finding": "Losses to unranked opponents cost 4.9 places (16-25), 9.5 places (6-15), 6.3 places (top 5); losses to ranked opponents cost 4.3 (16-25), 5.4 (6-15), 4.7 (top 5).",
+ "alternatives": [
+  "Movement also depends on results elsewhere; this table does not condition on them."
+ ],
+ "next_research": [
+  "Model committee (CFP) movement once the official release archive is complete (V10-6.2)."
+ ]
+}

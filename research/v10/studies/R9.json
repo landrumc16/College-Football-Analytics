@@ -1,0 +1,34 @@
+{
+ "id": "R9",
+ "title": "Calibration",
+ "kind": "confirmatory",
+ "registration_sha256": "327f07e698608f4d41cdbb40ba1b1d893792b4681ed3c38e22dafb4da8ba481d",
+ "data_receipts": {
+  "research/v10/frozen/r9-authentic.json": "1b05e3bd3db255c816b1088ff4118a48203cb0737554725d0616e7c8cace798e",
+  "research/v8/challenger-features.json.gz": "58ec8344e3ab499df1f30b503122cb0272bd9d4ce93dca6dcb36a4ab25ca5d94"
+ },
+ "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",
+ "retrospective_replay": {
+  "label": "retrospective replay, not archived forecasts",
+  "games": 5405,
+  "calibration_slope": 0.854,
+  "ci95": [
+   0.8155,
+   0.9027
+  ],
+  "intercept": 0.016
+ },
+ "authentic_2026": {
+  "games": 259,
+  "calibration_slope": 0.919,
+  "brier": 0.20175
+ },
+ "conclusion": "not supported",
+ "finding": "Retrospective slope 0.85 (95% interval 0.82 to 0.90) over 5405 games; authentic 2026 slope 0.92 over 259 games. Both sit inside the 0.8-1.2 review band: no recalibration is indicated.",
+ "alternatives": [
+  "The replay omits talent and coaching inputs the 2026 engine uses, so it is not identical."
+ ],
+ "next_research": [
+  "Track calibration by week in 2027 with authentic forecasts from the first week."
+ ]
+}
