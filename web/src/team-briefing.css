@@ -1,17 +1,13 @@
 /* V10 M9: compact favorite-team briefings and the Structured Football Analyst (Home > My Teams). */
-.team-briefing > summary { cursor: pointer; font-size: 12px; font-weight: 600; color: #dfc79f; padding: 6px 0; white-space: nowrap; list-style: none; }
-.team-briefing > summary::-webkit-details-marker { display: none; }
-.team-briefing .briefing-count { color: #c9a227; }
+.team-briefing { margin: 6px 0; }
+.team-briefing > summary { cursor: pointer; font-weight: 700; color: #dfc79f; min-height: 44px; display: flex; align-items: center; }
+.team-briefing .briefing-count { color: #c9a227; margin-left: 0.25rem; }
 .team-briefing[open] { display: grid; gap: 0.6rem; }
-/* In the My Teams heading row: closed it sits beside Edit Teams; open, it wraps onto its own full-width row. */
-.editorial-section-heading:has(> .team-briefing[open]) { flex-wrap: wrap; }
-.editorial-section-heading > .team-briefing { margin-left: auto; margin-right: 0.75rem; }
-.editorial-section-heading > .team-briefing[open] { order: 3; flex-basis: 100%; margin: 0.5rem 0 0; font-weight: normal; }
 .team-briefing .briefing-card { border-top: 1px solid rgba(201, 162, 39, 0.25); padding-top: 0.5rem; }
 .team-briefing .briefing-card p { margin: 0.2rem 0; overflow-wrap: anywhere; }
 .team-briefing .briefing-links button { margin-right: 0.4rem; }
 .team-briefing .briefing-scope { display: inline-flex; gap: 0.4rem; align-items: center; }
 .team-briefing .football-analyst summary { cursor: pointer; font-weight: 700; }
-.team-briefing .analyst-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.team-briefing .analyst-controls { display: flex; flex-direction: column; gap: 0.5rem; }
 .team-briefing .analyst-controls label, .team-briefing .analyst-controls select { max-width: 100%; }
 .team-briefing .analyst-answer p { overflow-wrap: anywhere; }

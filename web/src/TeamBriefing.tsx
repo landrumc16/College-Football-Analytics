@@ -34,9 +34,9 @@ export default function TeamBriefing({ report, poll, saved, onOpen }: { report: 
   const sources: Sources = useMemo(() => ({ report, poll, paths }), [report, poll, paths])
   const baseline = useLastVisit(saved, sources)
   const changeCount = saved.reduce((n, team) => n + changesSince(baseline[team], snapshot(team, sources), report).length, 0)
-  // A toggle in the My Teams heading adds no height to the approved Home (two phone screens); opened, it takes its own row.
+  // Lives in the app menu: available from every destination and adds no height to the approved Home (two phone screens).
   return <details className="team-briefing" onToggle={e => setOpen((e.target as HTMLDetailsElement).open)}>
-    <summary aria-label={saved.length ? `Team briefings and analyst: ${changeCount ? `${changeCount} change${changeCount === 1 ? '' : 's'} since your last visit` : 'no changes since your last visit'}` : 'Ask the Football Analyst'}>{saved.length ? <>Briefing{changeCount ? <span className="briefing-count"> · {changeCount} New</span> : null}</> : 'Analyst'}</summary>
+    <summary aria-label={saved.length ? `Team briefings and analyst: ${changeCount ? `${changeCount} change${changeCount === 1 ? '' : 's'} since your last visit` : 'no changes since your last visit'}` : 'Ask the Football Analyst'}>{saved.length ? <>My Teams Briefing{changeCount ? <span className="briefing-count"> · {changeCount} New</span> : null}</> : 'Ask the Football Analyst'}</summary>
     {open && saved.length > 0 && <section aria-label="Team Briefings">
       {saved.length > 1 && <label className="briefing-scope">Brief <select aria-label="Teams to brief" value={scope} onChange={e => { const v = e.target.value as 'all' | 'first'; setScope(v); write('localStorage', SCOPE, v) }}><option value="all">All My Teams</option><option value="first">First Team Only</option></select></label>}
       {followed.map(team => {

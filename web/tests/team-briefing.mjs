@@ -33,10 +33,11 @@ try {
     page.on('pageerror', e => errors.push(e.message));
     page.on('console', m => { if (m.type() === 'error' && !/404|Failed to load resource/.test(m.text())) errors.push(m.text()) });
     await page.goto(base, { waitUntil: 'networkidle' });
-    // A collapsed toggle in the My Teams heading (the approved Home stays within two phone screens); it counts the changes.
+    // In the app menu (the approved Home keeps its two-screen height); the briefing summary counts the changes.
+    await page.locator('.editorial-menu > summary').click();
     const summary = page.locator('details.team-briefing > summary');
     assert.match(await summary.getAttribute('aria-label'), /Team briefings and analyst: \d+ changes? since your last visit/);
-    assert.match(await summary.textContent(), /^Briefing · \d+ New$/);
+    assert.match(await summary.textContent(), /^My Teams Briefing · \d+ New$/);
     await summary.click();
     const card = page.getByRole('article', { name: `${first} briefing` });
     await card.waitFor();
@@ -58,6 +59,7 @@ try {
     }
     await page.getByLabel('Analyst question').selectOption('playoff');
     await page.locator('.analyst-answer button').click();
+    assert.equal(await page.locator('.editorial-menu').evaluate(e => e.open), false, 'the menu closes when a link is followed');
     const panel = page.getByRole('region', { name: 'Championship and Playoff Paths' });
     await panel.waitFor();
     assert.equal(await panel.getByLabel('Playoff path team').inputValue(), first);
@@ -70,6 +72,7 @@ try {
     }
     // A reload in the same session keeps this visit's comparison point.
     await page.goto(base, { waitUntil: 'networkidle' });
+    await page.locator('.editorial-menu > summary').click();
     await page.locator('details.team-briefing > summary').click();
     assert.match(await page.getByRole('article', { name: `${first} briefing` }).textContent(), /Model rank/);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 1);
