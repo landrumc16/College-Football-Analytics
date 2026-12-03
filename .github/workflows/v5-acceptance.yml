@@ -97,6 +97,8 @@ jobs:
         run: node web/tests/data-freshness-unit.mjs
       - name: Verify statistics takeaways (wording thresholds and agreement with published numbers)
         run: node web/tests/stat-takeaways-unit.mjs
+      - name: Briefing and Structured Football Analyst unit tests
+        run: node web/tests/briefing-unit.mjs
       - name: Install browser acceptance dependencies
         working-directory: web
         run: |
@@ -128,6 +130,8 @@ jobs:
         run: node web/tests/postseason.mjs
       - name: Verify numbers, takeaways and collapsed explanations across Teams, Rankings, Polls and Playoffs (five widths)
         run: node web/tests/stat-explanations.mjs
+      - name: Verify team briefings, Structured Football Analyst and playoff paths (five widths)
+        run: node web/tests/team-briefing.mjs
       - name: Check PWA assets and poll snapshot
         run: |
           python - <<'PY'

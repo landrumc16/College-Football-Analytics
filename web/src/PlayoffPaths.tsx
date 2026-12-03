@@ -28,10 +28,10 @@ const game = (g: Game | null) => g ? `${g.opponent}${g.opponent_committee_rank ?
 const views = [{ id: 'path', label: 'Team Path' }, { id: 'bubble', label: 'Bubble Résumés' }, { id: 'bracket', label: 'Bracket & Opponents' }, { id: 'accountability', label: 'Playoff Accountability' }] as const
 const label = (s: string) => s.replace(/\b\w/g, c => c.toUpperCase())
 
-export default function PlayoffPaths() {
+export default function PlayoffPaths({ initialTeam = '' }: { initialTeam?: string }) {
   const [data, failed] = usePublished<Packet>('v10-playoff-paths.json', valid)
   const names = data?.teams.map(t => t.team) ?? []
-  const [team, setTeam] = useFavoriteSelection({ scope: 'playoff-path', eligible: names, fallback: names[0] || '' })
+  const [team, setTeam] = useFavoriteSelection({ scope: 'playoff-path', eligible: names, fallback: names[0] || '', initial: initialTeam })
   const [view, setView] = useState<typeof views[number]['id']>('path')
   if (failed) return null
   if (!data) return null

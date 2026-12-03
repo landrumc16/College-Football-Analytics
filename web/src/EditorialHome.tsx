@@ -42,10 +42,10 @@ export function EditorialNavigation({ destination, onChange }: { destination: st
   </nav>
 }
 
-export default function EditorialHome({ report, games, favorites, poll, favoriteControls, onGame, onTeam, onRankings, onPlayoffs, onSpotlight, onAllGames }: {
+export default function EditorialHome({ report, games, favorites, poll, favoriteControls, briefing, onGame, onTeam, onRankings, onPlayoffs, onSpotlight, onAllGames }: {
   report: HomeReport; games: Game[]; favorites: (string | null)[];
   poll: { season: number; ap_top25: { team: string; rank: number }[] } | null;
-  favoriteControls: ReactNode; onGame: (game: Game) => void; onTeam: (team: string) => void;
+  favoriteControls: ReactNode; briefing?: ReactNode; onGame: (game: Game) => void; onTeam: (team: string) => void;
   onRankings: () => void; onPlayoffs: () => void; onSpotlight: (team: string) => void; onAllGames: () => void;
 }) {
   const cards = useReportCards()
@@ -79,7 +79,7 @@ export default function EditorialHome({ report, games, favorites, poll, favorite
       {!featured.length && <p>No upcoming games in the published report.</p>}
     </section>
     <div className="editorial-news-grid">
-      <section className="editorial-my-teams" aria-labelledby="my-teams-heading"><div className="editorial-section-heading"><h2 id="my-teams-heading">My Teams</h2><details className="editorial-favorite-editor"><summary>Edit Teams</summary><div>{favoriteControls}</div></details></div>
+      <section className="editorial-my-teams" aria-labelledby="my-teams-heading"><div className="editorial-section-heading"><h2 id="my-teams-heading">My Teams</h2>{briefing}<details className="editorial-favorite-editor"><summary>Edit Teams</summary><div>{favoriteControls}</div></details></div>
         {saved[0] && <IntelligenceBrief team={saved[0]} onOpen={() => onTeam(saved[0])} />}<div>{saved.map(name => {
           const team = report.rankings.find(team => team.team === name)
           const game = games.filter(game => game.home === name || game.away === name).sort((a,b) => a.week-b.week)[0]
