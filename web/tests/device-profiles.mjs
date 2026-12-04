@@ -157,6 +157,9 @@ try {
     R.smallTargets = await page.evaluate(() => [...document.querySelectorAll('button, select, summary, input')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && (r.width < 24 || r.height < 24) }).length);
     // Offline app: worker, offline page, recovery.
     try {
+      // Bounded: after the network is cut a headless WebKit page can hang instead of crashing, and Playwright actions
+      // otherwise wait without limit. Applies only to these final offline steps.
+      page.setDefaultTimeout(20000);
       R.serviceWorker = await page.evaluate(async () => !!(await Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(() => r(null), 8000))])));
       await page.goto(base, { waitUntil: 'load' }).catch(e => { R.reloadError = e.message.slice(0, 120) }); await page.waitForTimeout(1000);
       R.controlled = await page.evaluate(() => !!navigator.serviceWorker.controller).catch(e => { R.controlError = e.message.slice(0, 120); return null });
