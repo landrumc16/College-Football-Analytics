@@ -134,7 +134,7 @@
     "requests_per_run": 30
    },
    "recovery": {
-    "mechanism": "watcher poll recovery (event_watcher.recover_polls) every 30 minutes while behind",
+    "mechanism": "watcher poll recovery (event_watcher.recover_polls) every 30 minutes while behind; a dropped scheduled start is restarted once by watch_keeper.recover_missed",
     "reference": "src/cfb_analytics/event_watcher.py"
    }
   },
