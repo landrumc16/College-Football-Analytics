@@ -14,14 +14,15 @@
    "requirement": "Specialist registry",
    "milestone": "M1",
    "pass": "A",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "operations/specialists.json",
     "src/cfb_analytics/intelligence.py"
    ],
    "evidence": [
     "tests/test_v10_pass_a.py::test_registry_is_valid_and_every_scheduled_workflow_has_a_specialist_with_recovery",
-    "tests/test_v10_pass_a.py::test_registry_rejects_unknown_priority_and_unregistered_schedules"
+    "tests/test_v10_pass_a.py::test_registry_rejects_unknown_priority_and_unregistered_schedules",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 111,"
    ],
    "note": "`event_watcher` → registry"
   },
@@ -30,7 +31,7 @@
    "requirement": "Data-contract catalogue",
    "milestone": "M1",
    "pass": "A",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "operations/data-contracts.json",
     "src/cfb_analytics/contracts.py"
@@ -38,7 +39,8 @@
    "evidence": [
     "tests/test_v10_pass_a.py::test_every_served_file_has_a_contract_and_satisfies_it",
     "tests/test_v10_pass_a.py::test_contracts_refuse_truncated_wrong_or_uncontracted_files",
-    "tests/test_v10_pass_a.py::test_fast_lane_files_are_checked_with_the_same_contracts"
+    "tests/test_v10_pass_a.py::test_fast_lane_files_are_checked_with_the_same_contracts",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 111,"
    ],
    "note": "per-artifact checks → catalogue"
   },
@@ -47,12 +49,13 @@
    "requirement": "Intelligence ledger",
    "milestone": "M1",
    "pass": "A",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/intelligence.py"
    ],
    "evidence": [
-    "tests/test_v10_pass_a.py::test_ledger_appends_and_summarizes_without_ever_raising"
+    "tests/test_v10_pass_a.py::test_ledger_appends_and_summarizes_without_ever_raising",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 111,"
    ],
    "note": "event ledger → unified ledger"
   },
@@ -61,14 +64,15 @@
    "requirement": "Traceability enforcement",
    "milestone": "M1",
    "pass": "A",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "docs/v10-traceability.json",
     "tests/test_v10_traceability.py"
    ],
    "evidence": [
     "tests/test_v10_traceability.py::test_every_roadmap_requirement_is_traced",
-    "tests/test_v10_traceability.py::test_claimed_levels_have_existing_implementation_and_evidence"
+    "tests/test_v10_traceability.py::test_claimed_levels_have_existing_implementation_and_evidence",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 111,"
    ],
    "note": "this table → machine-readable"
   },
@@ -77,13 +81,14 @@
    "requirement": "Resource scheduler",
    "milestone": "M1",
    "pass": "A",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/intelligence.py"
    ],
    "evidence": [
     "tests/test_v10_pass_a.py::test_scheduler_never_lets_background_work_delay_monitoring_or_spend_protected_capacity",
-    "tests/test_v10_pass_a.py::test_event_days_counted_from_the_schedule_and_release_calendar"
+    "tests/test_v10_pass_a.py::test_event_days_counted_from_the_schedule_and_release_calendar",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 111,"
    ],
    "note": "`quota_client`, watcher quota plan"
   },
@@ -92,7 +97,7 @@
    "requirement": "Integrity audits",
    "milestone": "M2",
    "pass": "A",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/integrity_audit.py",
     "src/cfb_analytics/watch_keeper.py"
@@ -101,7 +106,8 @@
     "tests/test_v10_pass_a.py::test_integrity_audit_passes_on_the_published_data",
     "tests/test_v10_pass_a.py::test_integrity_audit_catches_seeded_corruptions",
     "tests/test_v10_pass_a.py::test_live_audit_detects_stale_wrong_or_lagging_deployments",
-    "tests/test_v10_pass_a.py::test_integrity_failures_become_freshness_alerts_with_severity"
+    "tests/test_v10_pass_a.py::test_integrity_failures_become_freshness_alerts_with_severity",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 111,"
    ],
    "note": "`freshness_monitor`"
   },
@@ -110,29 +116,32 @@
    "requirement": "Recovery for all scheduled workflows",
    "milestone": "M2",
    "pass": "A",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/watch_keeper.py",
     "operations/specialists.json"
    ],
    "evidence": [
     "tests/test_v10_pass_a.py::test_keeper_recovers_exactly_the_workflows_the_registry_declares",
-    "tests/test_watch_keeper_recovery.py::test_the_missed_daily_refreshes_of_december_1_are_started_once"
+    "tests/test_watch_keeper_recovery.py::test_the_missed_daily_refreshes_of_december_1_are_started_once",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 111,",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 127,"
    ],
-   "note": "`watch_keeper.recover_missed`, chain"
+   "note": "`watch_keeper.recover_missed`, chain; genuine production recovery observed: keeper restarted a dropped refresh-polls slot (run 47238943231, Dec 4, PR #127)"
   },
   {
    "id": "V10-2.3",
    "requirement": "Health view",
    "milestone": "M2",
    "pass": "A",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/freshness_monitor.py",
     "web/src/ApplicationHealth.tsx"
    ],
    "evidence": [
-    "web/tests/mobile-smoke.mjs::Application Health"
+    "web/tests/mobile-smoke.mjs::Application Health",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 111,"
    ],
    "note": "monitor-status → Data Sources"
   },
@@ -141,7 +150,7 @@
    "requirement": "Dependency/security checks",
    "milestone": "M2",
    "pass": "A",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     ".github/workflows/tests.yml",
     "tests/test_v10_security.py"
@@ -150,7 +159,8 @@
     "tests/test_v10_security.py::test_every_workflow_declares_least_privilege_permissions",
     "tests/test_v10_security.py::test_only_first_party_actions_pinned_to_a_released_major_version",
     "tests/test_v10_security.py::test_no_credentials_in_tracked_files",
-    "tests/test_v10_security.py::test_security_job_audits_dependencies"
+    "tests/test_v10_security.py::test_security_job_audits_dependencies",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 111,"
    ],
    "note": "protected guard"
   },
@@ -159,7 +169,7 @@
    "requirement": "Latency ledger with full denominator",
    "milestone": "M2",
    "pass": "A",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/latency_ledger.py",
     "operations/latency-ledger.json",
@@ -171,7 +181,8 @@
     "tests/test_v10_pass_a.py::test_merge_keeps_the_earliest_publication_and_starts_the_measurement_window",
     "tests/test_v10_pass_a.py::test_denominator_includes_selections_final_polls_and_lists_untimed_games",
     "tests/test_v10_pass_a.py::test_official_calendar_batches_confirmed_in_a_later_run_are_joined",
-    "tests/test_v10_pass_a.py::test_latency_recording_never_extends_a_watcher_run"
+    "tests/test_v10_pass_a.py::test_latency_recording_never_extends_a_watcher_run",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 111,"
    ],
    "note": "watcher latency, fast-lane receipts"
   },
@@ -180,7 +191,7 @@
    "requirement": "Safe rollback",
    "milestone": "M2",
    "pass": "A",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/fast_publish.py",
     ".github/workflows/dashboard.yml"
@@ -189,7 +200,8 @@
     "tests/test_v10_pass_a.py::test_rollback_restores_the_application_but_rolls_every_verified_data_file_forward",
     "tests/test_v10_pass_a.py::test_rollback_refuses_a_bad_data_file_and_writes_nothing",
     "tests/test_v10_pass_a.py::test_rollback_can_never_replace_newer_live_information",
-    "tests/test_fast_publish.py::test_dashboard_wires_the_fast_lane_with_full_build_fallback_and_guards"
+    "tests/test_fast_publish.py::test_dashboard_wires_the_fast_lane_with_full_build_fallback_and_guards",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 111,"
    ],
    "note": "`fast_publish` guard"
   },
@@ -198,7 +210,7 @@
    "requirement": "Continuous forecast evaluation",
    "milestone": "M3",
    "pass": "B",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/model_accountability.py",
     ".github/workflows/dashboard.yml"
@@ -209,7 +221,8 @@
     "tests/test_v10_pass_b.py::test_metrics_match_hand_calculation",
     "tests/test_v10_pass_b.py::test_published_accountability_satisfies_its_contract_and_labels_the_retrospective",
     "tests/test_v10_pass_b.py::test_every_forecast_and_every_eligible_game_is_accounted_for",
-    "tests/test_v10_pass_b.py::test_a_newly_completed_game_is_evaluated_automatically"
+    "tests/test_v10_pass_b.py::test_a_newly_completed_game_is_evaluated_automatically",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 113,"
    ],
    "note": "Every authentic Official forecast is rescored at every build (same population as the season report)"
   },
@@ -218,13 +231,14 @@
    "requirement": "Calibration and drift alerts",
    "milestone": "M3",
    "pass": "B",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/model_accountability.py"
    ],
    "evidence": [
     "tests/test_v10_pass_b.py::test_calibration_slope_recovers_known_relationship",
-    "tests/test_v10_pass_b.py::test_cusum_false_alarm_rate_is_below_five_percent_per_season"
+    "tests/test_v10_pass_b.py::test_cusum_false_alarm_rate_is_below_five_percent_per_season",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 113,"
    ],
    "note": "Calibration slope/intercept, ECE, weekly Brier vs calibrated expectation, CUSUM drift (k 0.5, h 8: about 2% false alarms per season by simulation)"
   },
@@ -233,7 +247,7 @@
    "requirement": "Fair challenger tournament",
    "milestone": "M3",
    "pass": "B",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/model_accountability.py"
    ],
@@ -243,7 +257,8 @@
     "tests/test_v10_pass_b.py::test_decision_cohort_requires_the_same_data_snapshot_for_all_three_models",
     "tests/test_forecast_sync.py::test_one_set_per_snapshot_is_appended_and_never_rewritten",
     "tests/test_forecast_sync.py::test_nothing_is_retained_from_mixed_snapshots_or_after_kickoff",
-    "tests/test_forecast_sync.py::test_decision_cohort_uses_the_last_synchronized_set_before_kickoff"
+    "tests/test_forecast_sync.py::test_decision_cohort_uses_the_last_synchronized_set_before_kickoff",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 113,"
    ],
    "note": "Official, Standard, Momentum on identical retained games; paired bootstrap; preliminary below 300 common games"
   },
@@ -252,13 +267,14 @@
    "requirement": "Recommendation reports",
    "milestone": "M3",
    "pass": "B",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/model_accountability.py"
    ],
    "evidence": [
     "tests/test_v10_pass_b.py::test_recommendation_is_no_change_below_the_preregistered_sample",
-    "tests/test_v10_pass_b.py::test_recommendation_escalates_only_to_owner_review_never_to_a_change"
+    "tests/test_v10_pass_b.py::test_recommendation_escalates_only_to_owner_review_never_to_a_change",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 113,"
    ],
    "note": "Pre-registered rules; decisions no_change, investigate or owner_review; never a production change"
   },
@@ -267,7 +283,7 @@
    "requirement": "Segment accountability view",
    "milestone": "M3",
    "pass": "B",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/model_accountability.py",
     "web/src/ModelEvaluation.tsx",
@@ -275,7 +291,8 @@
    ],
    "evidence": [
     "web/tests/device-profiles.mjs::J.modelEvaluation",
-    "web/tests/table-usability.mjs::MAX_ROWS"
+    "web/tests/table-usability.mjs::MAX_ROWS",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 113,"
    ],
    "note": "Segments (matchup, predicted margin, site, month) inside Prediction Accuracy"
   },
@@ -284,7 +301,7 @@
    "requirement": "Team intelligence contract",
    "milestone": "M4",
    "pass": "B",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/team_outlook.py",
     "operations/data-contracts.json"
@@ -299,7 +316,8 @@
     "tests/test_v10_pass_b.py::test_pregame_performance_is_separate_from_the_misleading_record_verdict",
     "tests/test_v10_pass_b.py::test_all_138_programs_have_valid_records_or_documented_unavailable_fields",
     "tests/test_v10_pass_b.py::test_statistics_that_disagree_with_results_are_flagged_not_silently_used",
-    "tests/test_v9_intelligence.py::test_all_supported_programs_join_their_statistics_through_the_verified_aliases"
+    "tests/test_v9_intelligence.py::test_all_supported_programs_join_their_statistics_through_the_verified_aliases",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 113,"
    ],
    "note": "All 138 programs: quality, direction, record check, strengths, weaknesses, outlook"
   },
@@ -308,14 +326,15 @@
    "requirement": "Matchup intelligence",
    "milestone": "M4",
    "pass": "B",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/team_outlook.py",
     "web/src/TeamOutlook.tsx"
    ],
    "evidence": [
     "tests/test_v10_pass_b.py::test_matchups_use_official_forecasts_from_each_teams_side",
-    "tests/test_v10_pass_b.py::test_matchup_edges_carry_sample_sizes_and_are_clear_only_beyond_uncertainty"
+    "tests/test_v10_pass_b.py::test_matchup_edges_carry_sample_sizes_and_are_clear_only_beyond_uncertainty",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 113,"
    ],
    "note": "Unit-vs-unit national rank edges for every scheduled game, with the official forecast"
   },
@@ -324,13 +343,14 @@
    "requirement": "Form and trend detection",
    "milestone": "M4",
    "pass": "B",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/team_outlook.py"
    ],
    "evidence": [
     "tests/test_v10_pass_b.py::test_direction_comes_only_from_significant_v8_trends",
-    "tests/test_v10_pass_b.py::test_momentum_requires_practical_as_well_as_statistical_significance"
+    "tests/test_v10_pass_b.py::test_momentum_requires_practical_as_well_as_statistical_significance",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 113,"
    ],
    "note": "Last-four vs earlier opponent-adjusted trends, labelled only beyond 1.645 SE (V8)"
   },
@@ -339,7 +359,7 @@
    "requirement": "Team Profile panels",
    "milestone": "M4",
    "pass": "B",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "web/src/TeamOutlook.tsx",
     "web/src/Intelligence.tsx",
@@ -347,7 +367,8 @@
    ],
    "evidence": [
     "web/tests/device-profiles.mjs::J.teamOutlookCollapsed",
-    "web/tests/table-usability.mjs::MAX_ROWS"
+    "web/tests/table-usability.mjs::MAX_ROWS",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 113,"
    ],
    "note": "Collapsed by default inside Understand This Team; no new destination"
   },
@@ -356,14 +377,15 @@
    "requirement": "Emerging contenders",
    "milestone": "M4/M6",
    "pass": "C",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/national_intelligence.py",
     "web/src/NationalIntelligence.tsx"
    ],
    "evidence": [
     "tests/test_v10_pass_c.py::test_national_classifications_follow_rules_and_name_evidence",
-    "tests/test_v10_pass_c.py::test_reused_holdout_support_is_never_called_validated_or_confirmed"
+    "tests/test_v10_pass_c.py::test_reused_holdout_support_is_never_called_validated_or_confirmed",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
    "note": "Stock Watch, `cfp`"
   },
@@ -372,14 +394,15 @@
    "requirement": "Vulnerable contenders",
    "milestone": "M4/M6",
    "pass": "C",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/national_intelligence.py",
     "web/src/NationalIntelligence.tsx"
    ],
    "evidence": [
     "tests/test_v10_pass_c.py::test_national_classifications_follow_rules_and_name_evidence",
-    "tests/test_v10_pass_c.py::test_reused_holdout_support_is_never_called_validated_or_confirmed"
+    "tests/test_v10_pass_c.py::test_reused_holdout_support_is_never_called_validated_or_confirmed",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
    "note": "Contenders & Pretenders"
   },
@@ -388,13 +411,14 @@
    "requirement": "Misleading records",
    "milestone": "M4/M6",
    "pass": "C",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/national_intelligence.py",
     "web/src/NationalIntelligence.tsx"
    ],
    "evidence": [
-    "tests/test_v10_pass_c.py::test_national_classifications_follow_rules_and_name_evidence"
+    "tests/test_v10_pass_c.py::test_national_classifications_follow_rules_and_name_evidence",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
    "note": "ratings, close-game data"
   },
@@ -403,14 +427,15 @@
    "requirement": "Upset watch",
    "milestone": "M4/M6",
    "pass": "C",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/national_intelligence.py",
     "web/src/NationalIntelligence.tsx"
    ],
    "evidence": [
     "tests/test_v10_pass_c.py::test_upset_watch_requires_more_explosive_underdog",
-    "tests/test_v10_pass_c.py::test_r3_confirmatory_verdict_uses_the_holdout_only"
+    "tests/test_v10_pass_c.py::test_r3_confirmatory_verdict_uses_the_holdout_only",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
    "note": "incumbent probabilities"
   },
@@ -419,13 +444,14 @@
    "requirement": "Championship-caliber profiles",
    "milestone": "M4/M6",
    "pass": "C",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/national_intelligence.py",
     "web/src/NationalIntelligence.tsx"
    ],
    "evidence": [
-    "tests/test_v10_pass_c.py::test_national_classifications_follow_rules_and_name_evidence"
+    "tests/test_v10_pass_c.py::test_national_classifications_follow_rules_and_name_evidence",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
    "note": "V8 adjusted stats"
   },
@@ -434,26 +460,33 @@
    "requirement": "Improvement and decline",
    "milestone": "M4/M6",
    "pass": "C",
-   "level": "in_progress",
+   "level": "deployed",
    "implementation": [
-    "src/cfb_analytics/national_intelligence.py"
+    "src/cfb_analytics/national_intelligence.py",
+    "src/cfb_analytics/v5_program_trajectory.py",
+    "src/cfb_analytics/team_outlook.py"
    ],
-   "evidence": [],
-   "note": "trajectory, Stock Watch"
+   "evidence": [
+    "tests/test_v5_program_trajectory.py::test_complete_trajectory_without_historical_elo",
+    "tests/test_v10_pass_c.py::test_national_classifications_follow_rules_and_name_evidence",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
+   ],
+   "note": "Multi-season improvement and decline: existing Program Trajectory (V5); current-season direction (Pass B outlook) and Better Than Their Record (Pass C, R7/R8 evidence). No separate new decline view was built (no roadmap expansion)"
   },
   {
    "id": "V10-5.1",
    "requirement": "Study registry and pre-registration",
    "milestone": "M5",
    "pass": "C",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/lab/studies.py",
     "src/cfb_analytics/lab/runner.py",
     "operations/research-registry.json"
    ],
    "evidence": [
-    "tests/test_v10_pass_c.py::test_registry_preregisters_every_study_and_records_holdout_reuse"
+    "tests/test_v10_pass_c.py::test_registry_preregisters_every_study_and_records_holdout_reuse",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
    "note": "V8 protocol pattern"
   },
@@ -462,14 +495,15 @@
    "requirement": "Reproducibility runner",
    "milestone": "M5",
    "pass": "C",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/lab/studies.py",
     "src/cfb_analytics/lab/runner.py",
     "operations/research-registry.json"
    ],
    "evidence": [
-    "tests/test_v10_pass_c.py::test_every_study_reproduces_exactly_from_retained_data"
+    "tests/test_v10_pass_c.py::test_every_study_reproduces_exactly_from_retained_data",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
    "note": "research scripts"
   },
@@ -478,7 +512,7 @@
    "requirement": "Statistical safeguards",
    "milestone": "M5",
    "pass": "C",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/lab/stats.py",
     "src/cfb_analytics/lab/agenda.py"
@@ -486,7 +520,8 @@
    "evidence": [
     "tests/test_v10_pass_c.py::test_bootstrap_and_fdr_behave",
     "tests/test_v10_pass_c.py::test_agenda_exploration_never_reads_the_holdout",
-    "tests/test_v10_pass_c.py::test_reused_holdout_support_is_never_called_validated_or_confirmed"
+    "tests/test_v10_pass_c.py::test_reused_holdout_support_is_never_called_validated_or_confirmed",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
    "note": "as-of contracts"
   },
@@ -495,7 +530,7 @@
    "requirement": "≥12 foundational studies (R1–R14)",
    "milestone": "M5",
    "pass": "C",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/lab/studies.py",
     "src/cfb_analytics/lab/runner.py",
@@ -503,7 +538,8 @@
     "research/v10/studies/R1.json"
    ],
    "evidence": [
-    "tests/test_v10_pass_c.py::test_at_least_twelve_studies_completed_with_null_results_kept"
+    "tests/test_v10_pass_c.py::test_at_least_twelve_studies_completed_with_null_results_kept",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
    "note": "`backtest`, `v4_*`, `v34_*`, `v7_validation`"
   },
@@ -512,7 +548,7 @@
    "requirement": "Continuing research agenda",
    "milestone": "M5",
    "pass": "C",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/lab/agenda.py",
     ".github/workflows/v10-research.yml"
@@ -520,7 +556,8 @@
    "evidence": [
     "tests/test_v10_pass_c.py::test_agenda_generation_merge_and_event_window_deferral",
     "tests/test_v10_pass_c.py::test_agenda_failures_are_retried_then_stop",
-    "tests/test_v10_pass_c.py::test_research_specialists_are_background_and_zero_cost"
+    "tests/test_v10_pass_c.py::test_research_specialists_are_background_and_zero_cost",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
    "note": "coordinator scheduler"
   },
@@ -529,13 +566,14 @@
    "requirement": "Findings publication (nulls included)",
    "milestone": "M5",
    "pass": "C",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "web/src/ResearchLab.tsx",
     "web/public/v10-research.json"
    ],
    "evidence": [
-    "tests/test_v10_pass_c.py::test_publication_matches_results_and_contract"
+    "tests/test_v10_pass_c.py::test_publication_matches_results_and_contract",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
    "note": "`HistoricalResults.tsx`"
   },
@@ -544,7 +582,7 @@
    "requirement": "Prospective confirmation: combined adjusted measures (R15)",
    "milestone": "M5",
    "pass": "C",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/lab/studies.py",
     "research/v10/frozen/r15-combined-measures.json",
@@ -552,9 +590,10 @@
    ],
    "evidence": [
     "tests/test_v10_pass_c.py::test_r15_is_frozen_before_any_confirmation_data_and_cannot_drift",
-    "tests/test_v10_pass_c.py::test_r15_reports_nothing_before_its_evaluation_date_and_applies_the_rule_after"
+    "tests/test_v10_pass_c.py::test_r15_reports_nothing_before_its_evaluation_date_and_applies_the_rule_after",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
-   "note": "frozen 2026-12-03; evaluated once on 2027 games after 2028-01-25"
+   "note": "Registered and frozen (published in the Research Laboratory); the single prospective evaluation runs on 2027 games after 2028-01-25, so it cannot be operationally verified in Version 10"
   },
   {
    "id": "V10-6.1",
@@ -566,7 +605,7 @@
     "src/cfb_analytics/lab/data.py"
    ],
    "evidence": [],
-   "note": "accepted history, CPA archive"
+   "note": "Accepted weekly AP/Coaches history 2016-2025 is used by the laboratory (R12). The planned College Poll Archive verification and authentic 2025 preseason ingest are not built; backfill is not permitted before Selection Sunday. Coverage gap reported in the release acceptance"
   },
   {
    "id": "V10-6.2",
@@ -574,21 +613,24 @@
    "milestone": "M6",
    "pass": "DP",
    "level": "in_progress",
-   "implementation": [],
+   "implementation": [
+    "src/cfb_analytics/cfp_publish.py"
+   ],
    "evidence": [],
-   "note": "`cfp_publish` evidence"
+   "note": "Official CFP releases from 2026 are archived (docs/evidence/cfp-publication-*.json). The 2014-2025 CFP ranking backfill is not built; coverage gap reported in the release acceptance"
   },
   {
    "id": "V10-6.3",
    "requirement": "Ranking intelligence",
    "milestone": "M6",
    "pass": "C",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/national_intelligence.py"
    ],
    "evidence": [
-    "tests/test_v10_pass_c.py::test_ranking_movement_counts_weeks_and_net_change"
+    "tests/test_v10_pass_c.py::test_ranking_movement_counts_weeks_and_net_change",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
    "note": "`ranking_depth`, Stock Watch"
   },
@@ -597,91 +639,121 @@
    "requirement": "Trajectory intelligence",
    "milestone": "M6",
    "pass": "C",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "`v5_program_trajectory`"
+   "level": "deployed",
+   "implementation": [
+    "src/cfb_analytics/v5_program_trajectory.py"
+   ],
+   "evidence": [
+    "tests/test_v5_program_trajectory.py::test_2020_disruption_excluded",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
+   ],
+   "note": "Existing V5 Program Trajectory (deployed and preserved); V10 adds the retained-observation team trajectory in Team Profile (Pass B)"
   },
   {
    "id": "V10-6.5",
    "requirement": "Rankings/Teams upgrades",
    "milestone": "M6",
    "pass": "C",
-   "level": "in_progress",
+   "level": "deployed",
    "implementation": [
-    "web/src/NationalIntelligence.tsx"
+    "web/src/NationalIntelligence.tsx",
+    "web/src/Intelligence.tsx"
    ],
-   "evidence": [],
-   "note": "`PollRankings.tsx`, `RankingDepth.tsx`"
+   "evidence": [
+    "tests/test_v10_pass_c.py::test_ranking_movement_counts_weeks_and_net_change",
+    "web/tests/content-homes.mjs::Poll Movement",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
+   ],
+   "note": "Deployed in Pass C. Pass E (tested, not yet deployed) gives each view one home: Poll Movement in Rankings > Poll Rankings, cross-conference record joined into Conference Races; content-homes.mjs enforces it"
   },
   {
    "id": "V10-6.6",
    "requirement": "Historical adjusted statistics",
    "milestone": "M6",
    "pass": "DP",
-   "level": "in_progress",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/national_intelligence.py"
    ],
-   "evidence": [],
-   "note": "`v8_sources`, quota pacing"
+   "evidence": [
+    "tests/test_v10_pass_c.py::test_national_classifications_follow_rules_and_name_evidence",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
+   ],
+   "note": "Season adjusted EPA ranks 2016-2025 computed offline from retained V8 team-games (Historical Comparisons, R4). No new acquisition needed (0 CFBD)"
   },
   {
    "id": "V10-7.1",
    "requirement": "Verified QB changes",
    "milestone": "M7",
    "pass": "C",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "`announcements`, CFBD player stats; unknown by rule: no verified source retained"
+   "level": "deployed",
+   "implementation": [
+    "src/cfb_analytics/personnel.py"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_c.py::test_personnel_unknown_stays_unknown_and_no_quarterback_inference",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
+   ],
+   "note": "Unknown by rule: no verified official source is retained, so the published value is unknown (never inferred, passing attempts never used). The coverage table states the limitation"
   },
   {
    "id": "V10-7.2",
    "requirement": "Official player availability",
    "milestone": "M7",
    "pass": "C",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "`announcements`; unknown by rule: no verified source retained"
+   "level": "deployed",
+   "implementation": [
+    "src/cfb_analytics/personnel.py"
+   ],
+   "evidence": [
+    "tests/test_v10_pass_c.py::test_personnel_unknown_stays_unknown_and_no_quarterback_inference",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
+   ],
+   "note": "Unknown by rule: no verified official source is retained, so the published value is unknown (never inferred, passing attempts never used). The coverage table states the limitation"
   },
   {
    "id": "V10-7.3",
    "requirement": "Returning production",
    "milestone": "M7",
    "pass": "C",
-   "level": "in_progress",
+   "level": "tested",
    "implementation": [
     "src/cfb_analytics/personnel.py"
    ],
-   "evidence": [],
-   "note": "`talent`"
+   "evidence": [
+    "tests/test_v10_pass_c.py::test_personnel_acquisition_waits_for_selection_sunday_and_budget",
+    "tests/test_v10_pass_c.py::test_raw_personnel_responses_never_enter_the_repository"
+   ],
+   "note": "Acquisition built and deployed in v10-research.yml; gated to run from 2026-12-07 within the 40-call monthly background budget. Coverage is unknown until it executes"
   },
   {
    "id": "V10-7.4",
    "requirement": "Transfer changes",
    "milestone": "M7",
    "pass": "C",
-   "level": "in_progress",
+   "level": "tested",
    "implementation": [
     "src/cfb_analytics/personnel.py"
    ],
-   "evidence": [],
-   "note": "`v34_talent_matchups`"
+   "evidence": [
+    "tests/test_v10_pass_c.py::test_personnel_acquisition_waits_for_selection_sunday_and_budget",
+    "tests/test_v10_pass_c.py::test_raw_personnel_responses_never_enter_the_repository"
+   ],
+   "note": "Acquisition built and deployed in v10-research.yml; gated to run from 2026-12-07 within the 40-call monthly background budget. Coverage is unknown until it executes"
   },
   {
    "id": "V10-7.5",
    "requirement": "Coaching changes",
    "milestone": "M7",
    "pass": "C",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/personnel.py",
     "web/src/PersonnelContext.tsx"
    ],
    "evidence": [
-    "tests/test_v10_pass_c.py::test_personnel_unknown_stays_unknown_and_no_quarterback_inference"
+    "tests/test_v10_pass_c.py::test_personnel_unknown_stays_unknown_and_no_quarterback_inference",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
    "note": "`coaching`, `announcements`"
   },
@@ -690,14 +762,15 @@
    "requirement": "Coverage and limitations",
    "milestone": "M7",
    "pass": "C",
-   "level": "tested",
+   "level": "deployed",
    "implementation": [
     "src/cfb_analytics/personnel.py",
     "web/public/v10-personnel.json"
    ],
    "evidence": [
     "tests/test_v10_pass_c.py::test_personnel_unknown_stays_unknown_and_no_quarterback_inference",
-    "tests/test_v10_pass_c.py::test_raw_personnel_responses_never_enter_the_repository"
+    "tests/test_v10_pass_c.py::test_raw_personnel_responses_never_enter_the_repository",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
    "note": "—"
   },
@@ -706,9 +779,16 @@
    "requirement": "Playoff and title paths",
    "milestone": "M8",
    "pass": "D",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
+   "level": "deployed",
+   "implementation": [
+    "src/cfb_analytics/playoff_paths.py",
+    "src/cfb_analytics/qualification.py"
+   ],
+   "evidence": [
+    "tests/test_v10_qualification.py::test_every_remaining_outcome_is_enumerated_and_agrees_with_the_simulation",
+    "tests/test_v10_qualification.py::test_archived_season_replay_evidence_passed_without_look_ahead",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 122,"
+   ],
    "note": "`cfp`, `v6_scenarios`"
   },
   {
@@ -716,9 +796,14 @@
    "requirement": "Resumé comparisons",
    "milestone": "M8",
    "pass": "D",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
+   "level": "deployed",
+   "implementation": [
+    "src/cfb_analytics/playoff_paths.py"
+   ],
+   "evidence": [
+    "tests/test_v10_playoff_paths.py::test_bubble_resumes_are_completed_game_facts",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 122,"
+   ],
    "note": "M6 resumé metrics"
   },
   {
@@ -726,29 +811,48 @@
    "requirement": "Bracket intelligence",
    "milestone": "M8",
    "pass": "D",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "`cfp_selections`, `postseason`"
+   "level": "deployed",
+   "implementation": [
+    "src/cfb_analytics/playoff_paths.py",
+    "web/src/PlayoffPaths.tsx"
+   ],
+   "evidence": [
+    "tests/test_v10_playoff_paths.py::test_bracket_chances_use_the_incumbent_formula",
+    "web/tests/official-selections.mjs::Official 12-Team CFP Bracket",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 122,",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 129,"
+   ],
+   "note": "Deployed (Pass D; official display PR #129). Live 5-minute measurement awaits the real official field on Selection Sunday, Dec 6"
   },
   {
    "id": "V10-8.4",
    "requirement": "Playoff accountability",
    "milestone": "M8",
    "pass": "D",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "`cfp` outputs"
+   "level": "deployed",
+   "implementation": [
+    "src/cfb_analytics/playoff_paths.py"
+   ],
+   "evidence": [
+    "tests/test_v10_playoff_paths.py::test_official_selections_decide_selection_and_accountability_scores_the_archive",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 122,"
+   ],
+   "note": "Deployed. The immutable pre-selection archive is written when the official field is applied, then scored; awaits Selection Sunday, Dec 6"
   },
   {
    "id": "V10-9.1",
    "requirement": "Favorite-team briefing",
    "milestone": "M9",
    "pass": "D",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
+   "level": "deployed",
+   "implementation": [
+    "web/src/TeamBriefing.tsx",
+    "web/src/briefing.ts"
+   ],
+   "evidence": [
+    "web/tests/team-briefing.mjs::Teams to brief",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 122,"
+   ],
    "note": "`EditorialHome.tsx`"
   },
   {
@@ -756,9 +860,14 @@
    "requirement": "Since-last-visit changes",
    "milestone": "M9",
    "pass": "D",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
+   "level": "deployed",
+   "implementation": [
+    "web/src/briefing.ts"
+   ],
+   "evidence": [
+    "web/tests/briefing-unit.mjs::since-last-visit",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 122,"
+   ],
    "note": "local storage"
   },
   {
@@ -766,9 +875,15 @@
    "requirement": "Multi-team follow",
    "milestone": "M9",
    "pass": "D",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
+   "level": "deployed",
+   "implementation": [
+    "web/src/TeamBriefing.tsx",
+    "web/src/FavoriteDefaults.tsx"
+   ],
+   "evidence": [
+    "web/tests/team-briefing.mjs::Teams to brief",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 122,"
+   ],
    "note": "`FavoriteDefaults.tsx`"
   },
   {
@@ -776,30 +891,48 @@
    "requirement": "Accessibility/privacy review",
    "milestone": "M9",
    "pass": "D",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "axe"
+   "level": "deployed",
+   "implementation": [
+    "web/tests/accessibility-pass-d.mjs"
+   ],
+   "evidence": [
+    "docs/evidence/v10/accessibility-pass-d.json::WCAG 2.1 A/AA",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 122,"
+   ],
+   "note": "Automated WCAG 2.1 AA (axe), keyboard, focus, target-size and 200% text checks. A manual screen-reader review was not conducted"
   },
   {
    "id": "V10-9.5",
    "requirement": "Structured Football Analyst",
    "milestone": "M9",
    "pass": "D",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "`SchoolSearch.tsx`, published JSON"
+   "level": "deployed",
+   "implementation": [
+    "web/src/analyst.ts"
+   ],
+   "evidence": [
+    "web/tests/analyst-golden.mjs::golden question",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 122,"
+   ],
+   "note": "Deployed; 45/45 golden and refusal questions. Human usability sessions (V10-10.2) not conducted"
   },
   {
    "id": "V10-10.1",
    "requirement": "Consolidated acceptance suite",
    "milestone": "M10",
    "pass": "E",
-   "level": "planned",
-   "implementation": [],
-   "evidence": [],
-   "note": "existing suites"
+   "level": "tested",
+   "implementation": [
+    ".github/workflows/v5-acceptance.yml",
+    ".github/workflows/device-profiles.yml",
+    "tests/test_v10_traceability.py"
+   ],
+   "evidence": [
+    "web/tests/content-homes.mjs::one primary home per capability",
+    "web/tests/device-profiles.mjs::Desktop Firefox",
+    "tests/test_v10_security.py::test_security_job_audits_dependencies"
+   ],
+   "note": "Consolidated CI acceptance on the Pass E branch: Python, contracts, security, five-width browser journeys, content homes, eight Chromium/Firefox/WebKit device profiles with asserted offline lifecycle, PWA, accessibility, Analyst golden set"
   },
   {
    "id": "V10-10.2",
@@ -809,49 +942,61 @@
    "level": "planned",
    "implementation": [],
    "evidence": [],
-   "note": "beta group (#27)"
+   "note": "Not conducted: no human usability sessions with real fans on real devices have been recorded. Automated and emulated testing does not substitute"
   },
   {
    "id": "V10-10.3",
    "requirement": "Release notes and evidence",
    "milestone": "M10",
    "pass": "E",
-   "level": "planned",
-   "implementation": [],
+   "level": "implemented",
+   "implementation": [
+    "docs/V10-RELEASE-ACCEPTANCE.md",
+    "docs/evidence/v10/production-receipt-2026-12-04.json"
+   ],
    "evidence": [],
-   "note": "V9 pattern"
+   "note": "Release acceptance and production receipt"
   },
   {
    "id": "V10-10.4",
    "requirement": "Zero-cost verification",
    "milestone": "M10",
    "pass": "E",
-   "level": "planned",
-   "implementation": [],
+   "level": "implemented",
+   "implementation": [
+    "docs/V10-RELEASE-ACCEPTANCE.md"
+   ],
    "evidence": [],
-   "note": "guardrails"
+   "note": "Cost audit in the release acceptance: no paid services, public-repository Actions minutes, CFBD free tier within budget"
   },
   {
    "id": "V10-10.5",
    "requirement": "Capability status report",
    "milestone": "M10",
    "pass": "E",
-   "level": "planned",
-   "implementation": [],
+   "level": "implemented",
+   "implementation": [
+    "docs/v10-traceability.json",
+    "docs/V10-RELEASE-ACCEPTANCE.md"
+   ],
    "evidence": [],
-   "note": "section 6 levels"
+   "note": "This matrix at evidence-backed levels"
   },
   {
    "id": "V10-G.1",
    "requirement": "Five-minute objective (full denominator)",
    "milestone": "All",
    "pass": "—",
-   "level": "operationally_verified",
-   "implementation": [],
-   "evidence": [
-    "Latency ledger ≥95%"
+   "level": "deployed",
+   "implementation": [
+    "operations/latency-ledger.json",
+    "src/cfb_analytics/latency_ledger.py"
    ],
-   "note": "watcher, fast lane"
+   "evidence": [
+    "tests/test_v10_pass_a.py::test_latency_denominator_counts_every_due_item_including_misses_and_unmeasured",
+    "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 111,"
+   ],
+   "note": "Corrected from operationally verified: the full-denominator latency ledger started 2026-12-03 and holds no completed games yet. The 95% objective stays unverified until it holds at least 100 games and 6 ranking releases (section 7)"
   },
   {
    "id": "V10-G.2",
