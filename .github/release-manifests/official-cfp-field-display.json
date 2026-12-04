@@ -1,0 +1,13 @@
+{
+  "release": "Selection Sunday: the official CFP field on the CFP page and Home (owner Decision 3, 2026-12-04)",
+  "head_ref": "fix-official-cfp-field-display",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "web/src/EditorialHome.tsx": {
+      "sha256": "c6179cfeddf017a709a006352c80a03b47c675478f91a21dc5617da979f1f711",
+      "reason": "Owner-authorized (2026-12-04 Decision 3): Playoff Watch moves from projected seeds and the bubble to the official top seeds and saved teams' official positions once cfp_selections.apply has published the field; unchanged before selections; the caveat moves to the shared footer for the two-screen Home"
+    }
+  }
+}

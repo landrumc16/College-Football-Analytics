@@ -1,6 +1,6 @@
 /* V10 M9: the compact favorite-team briefing (Home > My Teams) and the Structured Football Analyst. */
-.intelligence-brief.home-briefing { padding: 0.4rem 0; }
-.team-briefing > summary { cursor: pointer; min-height: 44px; display: block; list-style: none; padding: 0.55rem 0; overflow-wrap: anywhere; }
+.intelligence-brief.home-briefing { padding: 0.15rem 0; }
+.team-briefing > summary { cursor: pointer; min-height: 44px; display: block; list-style: none; padding: 0.4rem 0; overflow-wrap: anywhere; }
 .team-briefing > summary::-webkit-details-marker { display: none; }
 .team-briefing > summary .briefing-open { font-weight: 700; color: #dfc79f; white-space: nowrap; }
 .team-briefing > summary .briefing-open::after { content: ' ▸'; }
