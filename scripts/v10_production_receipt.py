@@ -2,8 +2,8 @@
 
 For the deployed commit (deploy-version.json) it records, per Version 10 pass and correction, whether that merge commit
 is contained in the deployed commit, and validates every contract-catalogued served file (exact names) against its
-contract. Read-only; uses only the public site and the local git history. A failed contract or a missing pass exits
-non-zero.
+contract. Read-only; uses only the public site and the local git history. A file that cannot be fetched, a failed
+contract or a merge missing from the live commit exits non-zero.
 
 Usage: python scripts/v10_production_receipt.py --output docs/evidence/v10/production-receipt-<date>.json
 """
@@ -63,8 +63,9 @@ def main(argv=None):
             continue
         try:
             data = fetch(site)
-        except Exception as error:  # an unpublished optional file is recorded, not hidden
+        except Exception as error:  # every catalogued file is published by dashboard.yml: unavailable is a failure
             files.append({'path': site, 'served': False, 'error': str(error)[:120]})
+            failures.append(site)
             continue
         errors = contracts.validate(json.loads(data), contract)
         files.append({'path': site, 'served': True, 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest(), 'contract_errors': errors})
