@@ -1,5 +1,5 @@
 // Cross-browser device-profile acceptance (preserved from V9): the owner's device checklist automated on WebKit (Safari
-// engine: iPhone SE, 13, 14 Pro Max, iPad Mini) and Chromium (Pixel 7, Galaxy S9+) profiles. EMULATION: real browser
+// engine: iPhone SE, 13, 14 Pro Max, iPad Mini, desktop Safari), Chromium (Pixel 7, Galaxy S9+) and Firefox (desktop) profiles. EMULATION: real browser
 // engines with device viewports, touch and mobile user agents; not physical hardware. Offline-app steps are recorded
 // but not asserted on WebKit, whose headless Linux build crashes after a service worker registers (a test-engine
 // limitation; see docs/V9-DEVICE-TESTING.md). Exits non-zero on any journey defect, overflow or page error.
@@ -7,14 +7,14 @@
 import { writeFile, readFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
-import { chromium, webkit, devices } from 'playwright';
+import { chromium, webkit, firefox, devices } from 'playwright';
 import { startAsDeclinedVisitor } from './consent-prompt.mjs';
 import { chooseSection, openDestination } from './section-navigation.mjs';
 
 const out = process.argv[2];
 const PORT = 4391, base = `http://127.0.0.1:${PORT}/`;
 const DEST = ['Home', 'Rankings', 'Teams', 'Playoffs', 'Research'];
-const PROFILES = process.env.DEVICE_PROFILES === 'chromium' ? [['Pixel 7', chromium]] : [['iPhone SE', webkit], ['iPhone 13', webkit], ['iPhone 14 Pro Max', webkit], ['iPad Mini', webkit], ['Pixel 7', chromium], ['Galaxy S9+', chromium]];
+const PROFILES = process.env.DEVICE_PROFILES === 'chromium' ? [['Pixel 7', chromium]] : [['iPhone SE', webkit], ['iPhone 13', webkit], ['iPhone 14 Pro Max', webkit], ['iPad Mini', webkit], ['Pixel 7', chromium], ['Galaxy S9+', chromium], ['Desktop Firefox', firefox], ['Desktop Safari', webkit]];
 const server = spawn('npx', ['vite', 'preview', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'], { cwd: 'web', stdio: 'ignore', detached: true });
 // Freeze the clock to the actual staged data; choose only games it still lists as unplayed.
 const fixtureReport = JSON.parse(await readFile('web/dist/season-report.json', 'utf8'));
@@ -46,7 +46,8 @@ try {
   for (let i = 0; i < 60; i++) { try { if ((await fetch(base)).ok) break; } catch {} await delay(300); }
   for (const [name, engine] of PROFILES) {
     const browser = startAsDeclinedVisitor(await engine.launch());
-    const ctx = await browser.newContext({ ...devices[name] });
+    // Desktop profiles add touch so the same tap-driven journeys run (Firefox has no mobile emulation).
+    const ctx = await browser.newContext({ ...devices[name], ...(name.startsWith('Desktop') ? { hasTouch: true } : {}) });
     const page = await ctx.newPage(); await page.clock.setFixedTime(fixtureReport.retrieved_at); const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     const R = { engine: engine.name(), viewport: devices[name].viewport, destinations: {}, journeys: {} };
