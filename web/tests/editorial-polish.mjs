@@ -99,6 +99,7 @@ try {
   const future=scenarioInput.games.filter(g=>g.start_date&&Date.parse(g.start_date)>Date.now())
   const pick=future.find(g=>g.home==='Army')||future[0]
   assert.ok(pick,'Need a future scheduled game for scenario parity')
+  proof.pick=`${pick.away} beats ${pick.home} (game ${pick.game_id})`
   await page.getByRole('combobox',{name:'Scenario matchup',exact:true}).selectOption(String(pick.game_id))
   await page.getByRole('combobox',{name:'Scenario winner',exact:true}).selectOption(pick.away)
   // Applied pick, confirmed by the scenario's own status (any future game, whether or not it moves the visible rows).
@@ -108,6 +109,22 @@ try {
   await scenario.getByRole('button',{name:L('Reset to Baseline','Reset to baseline'),exact:true}).click()
   await page.waitForFunction(baseline=>{const s=document.querySelector('[aria-label="Playoff what-if scenarios"]');return s.querySelector('.table-wrap[aria-busy="false"]')&&s.querySelector('tbody').textContent===baseline},baseline)
   assert.equal(await scenario.locator('tbody').textContent(),baseline)
+  if(phase==='after'){
+   // Attribution of the owner-approved amendments (A1 #119 and #121: verified conference title games and the official
+   // 2026 selection rules; A2 #122: first-round home field). They act only through the packet's title_games and
+   // selection_rules. The same build, with only those two fields removed from the same packet, must reproduce the frozen
+   // V6 result exactly (compared below), so any remaining scenario difference comes solely from the approved amendments.
+   await context.route('**/v6-scenario-input.json',async route=>{const {title_games,selection_rules,...plain}=scenarioInput;await route.fulfill({contentType:'application/json',body:JSON.stringify(plain)})})
+   await page.reload({waitUntil:'networkidle'})
+   await nav.getByRole('button',{name:'Playoffs',exact:true}).click()
+   await scenario.getByRole('button',{name:L('Explore Scenarios','Explore scenarios'),exact:true}).click()
+   await page.waitForFunction(()=>{const s=document.querySelector('[aria-label="Scenario matchup"]');return s&&!s.disabled})
+   await page.getByRole('combobox',{name:'Scenario matchup',exact:true}).selectOption(String(pick.game_id))
+   await page.getByRole('combobox',{name:'Scenario winner',exact:true}).selectOption(pick.away)
+   await page.waitForFunction(()=>{const s=document.querySelector('[aria-label="Playoff what-if scenarios"]');return s.querySelector('.table-wrap[aria-busy="false"]')&&/1 pick applied|· 1 selected outcomes/.test(s.querySelector('[role="status"]')?.textContent||'')})
+   proof.scenarioWithoutAmendments=await scenario.locator('tbody').textContent()
+   await context.unroute('**/v6-scenario-input.json')
+  }
   assert.deepEqual(errors,[])
   proof.errors=errors
   records.push(proof)
@@ -117,12 +134,19 @@ try {
  if(phase==='after'){
   const before=JSON.parse(await readFile('web/polish-evidence/before/proof.json','utf8'))
   assert.deepEqual(hashes,before.hashes,'Before/after must use identical real data bytes')
+  const authorized=[],scenarioInput=JSON.parse(await readFile('web/public/v6-scenario-input.json','utf8'))
   for(let i=0;i<records.length;i++){
    // Navigation is asserted per phase above; every other visible metric and behaviour must stay identical.
-   const {layout:beforeLayout,navigation:beforeNavigation,...a}=before.records[i],{layout:afterLayout,navigation:afterNavigation,...b}=records[i]
+   const {layout:beforeLayout,navigation:beforeNavigation,scenario:beforeScenario,...a}=before.records[i],{layout:afterLayout,navigation:afterNavigation,scenario:afterScenario,scenarioWithoutAmendments,...b}=records[i]
    assert.deepEqual(b,a,'Visible metrics, model output, favorites and research must remain identical')
+   // Scenario: exact V6 parity without the amendment inputs; a difference with them only when the packet carries them.
+   assert.equal(scenarioWithoutAmendments,beforeScenario,'Without the approved amendment inputs the scenario must match the frozen V6 result exactly')
+   if(afterScenario!==beforeScenario){
+    assert.ok(scenarioInput.title_games&&scenarioInput.selection_rules,'A scenario difference is authorized only by the approved amendment inputs')
+    authorized.push({width:records[i].width,pick:records[i].pick,frozen_v6:beforeScenario,with_amendments:afterScenario})
+   }
   }
-  await writeFile('web/polish-evidence/behavior-parity.json',JSON.stringify({status:'passed',viewports:records.map(r=>r.width),sameData:true,unchanged:['navigation','favorites','rankings','profile metrics','program metrics','matchup probabilities','verified scoring','research tables','tracked ledger','scenario results and exact reset']},null,2)+'\n')
+  await writeFile('web/polish-evidence/behavior-parity.json',JSON.stringify({status:'passed',viewports:records.map(r=>r.width),sameData:true,unchanged:['navigation','favorites','rankings','profile metrics','program metrics','matchup probabilities','verified scoring','research tables','tracked ledger','scenario results without amendment inputs (exact)','scenario reset'],authorized_amendment_differences:authorized,reference:'docs/VISUAL-PARITY-AMENDMENTS.md'},null,2)+'\n')
  }
  console.log(`${phase}: seven pages captured at all five widths; data and functionality verified`)
 } catch(error){if(page)await page.screenshot({path:`${directory}/failure.png`,fullPage:true}).catch(()=>{});throw error}
