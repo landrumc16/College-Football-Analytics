@@ -1,0 +1,13 @@
+{
+  "release": "Version 10 Pass E: content consolidation, official CFP selections through the validated fast publication lane, final acceptance",
+  "head_ref": "v10-pass-e",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/fast_publish.py": {
+      "sha256": "f50b7cecf7c5e214bf1827276cdadb453da3d6fb59cf7716453be12d6a44178c",
+      "reason": "Official CFP selections may take the fast lane: the committed field is applied to the deployed report exactly as the full build applies it (cfp_selections.apply), the scenario packet and playoff paths are rebuilt from the new report bytes and validated against their contracts; any failure raises and the full build publishes. A rollback re-pairs the scenario packet. No prediction, rating, probability or methodology change"
+    }
+  }
+}
