@@ -1,8 +1,9 @@
 // Selection Sunday display: once official CFP selections are applied to the report (cfp_selections.apply: the field
 // replaces projected_bracket, which is kept as archived_projected_bracket), the CFP page and Home show the official
 // field, seeds and first-round matchups, label them official, point to the permanently archived projection for accountability, and
-// never present a projection as official (or the official field as projected). Uses the staged build (web/dist) and
-// restores it afterwards.
+// never present a projection as official (or the official field as projected). Home moves from projected seeds (before)
+// to the official top seeds and the saved teams' official positions (after), within two phone screens. Uses the staged
+// build (web/dist) and restores it afterwards.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -28,25 +29,42 @@ const official = { season: report.season, status: 'official', announced: '2026-1
   first_round: [[5, 12], [6, 11], [7, 10], [8, 9]].map(([h, a]) => ({ home_seed: h, away_seed: a, home: team(h), away: team(a) })) };
 const applied = { ...report, official_cfp_selections: official, archived_projected_bracket: report.projected_bracket };
 delete applied.projected_bracket;
+const favorites = [team(1), projected[11].team, outside.team];
 
 const server = spawn('npx', ['vite', 'preview', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'], { cwd: 'web', stdio: 'ignore', detached: true });
 let browser;
 try {
-  await writeFile(file, JSON.stringify(applied, null, 2) + '\n');
   for (let i = 0; i < 60; i++) { try { if ((await fetch(base)).ok) break; } catch {} await delay(300); }
   browser = startAsDeclinedVisitor(await chromium.launch());
   for (const width of [375, 1536]) {
     const context = await browser.newContext({ viewport: { width, height: width === 1536 ? 900 : 844 } });
     await context.route('**/*', r => ['127.0.0.1', 'localhost'].includes(new URL(r.request().url()).hostname) ? r.continue() : r.abort());
+    // Saved teams: a top seed (bye), the projected No. 12 that is not selected, and the team selected in its place.
+    await context.addInitScript(f => localStorage.setItem('cfba-favorites-v1', JSON.stringify(f)), favorites);
     const page = await context.newPage();
     const errors = []; page.on('pageerror', e => errors.push(e.message));
-    await page.goto(base, { waitUntil: 'networkidle' });
-    // Home (EditorialHome.tsx is V9-pinned and unchanged): official teams are never shown as projected seeds and no
-    // bubble is computed against a field that no longer exists; CFP Outlook opens the official field.
     const watch = page.locator('.editorial-playoffs');
+    const homeHeight = () => page.evaluate(() => document.documentElement.scrollHeight);
+    // Before selections: the projection, labelled as one, never as official.
+    await writeFile(file, JSON.stringify(report, null, 2) + '\n');
+    await page.goto(base, { waitUntil: 'networkidle' });
     await watch.waitFor();
-    assert.equal(await watch.locator('strong').first().innerText(), 'Projection unavailable');
-    assert.equal(await watch.getByText(/outside the projected field/).count(), 0);
+    assert.match(await watch.innerText(), /PROJECTED LEADING SEEDS/);
+    assert.equal(await watch.locator('strong').first().innerText(), projected.slice(0, 4).map(s => s.team).join(' · '));
+    assert.doesNotMatch(await watch.innerText(), /OFFICIAL|Official:/);
+    if (width < 768) assert.ok(await homeHeight() <= 1688, `pre-selection Home within two phone screens (${await homeHeight()}px)`);
+    // After selections: the official top seeds and each saved team's official position; no bubble or projection.
+    await writeFile(file, JSON.stringify(applied, null, 2) + '\n');
+    await page.reload({ waitUntil: 'networkidle' });
+    await watch.getByText('OFFICIAL CFP FIELD · TOP SEEDS').waitFor();
+    assert.equal(await watch.locator('strong').first().innerText(), seeds.slice(0, 4).map(s => s.team).join(' · '));
+    const homeText = await watch.innerText();
+    assert.ok(homeText.includes(`${team(1)} No. 1 seed (bye)`), homeText);
+    assert.ok(homeText.includes(`${projected[11].team} not selected`), homeText);
+    assert.ok(homeText.includes(`${outside.team} No. 12 seed`), homeText);
+    assert.doesNotMatch(homeText, /PROJECTED|outside the projected field|Projection unavailable/);
+    await watch.getByRole('button', { name: /Official Bracket/ }).waitFor();
+    if (width < 768) assert.ok(await homeHeight() <= 1688, `post-selection Home within two phone screens (${await homeHeight()}px)`);
     // Playoffs > CFP Projections: the official field, seeds and first round; the projection only as an archived record.
     await openDestination(page, 'Playoffs'); await chooseSection(page, 'Playoffs sections', 'CFP Projections');
     await page.getByRole('heading', { name: 'Official 12-Team CFP Field', exact: true }).waitFor();

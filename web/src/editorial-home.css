@@ -105,3 +105,9 @@
  .editorial-app :is(button,input,select,summary,a){scroll-margin-block:12px calc(88px + env(safe-area-inset-bottom))}
  .editorial-favorite-editor>div{max-height:60vh;overflow:auto}
 }
+/* Pass E: phones keep Home within two screens with production data. The Market Analysis entry becomes one row (its
+   description stays available to screen readers); nothing else on the card changes. */
+@media(max-width:600px){
+ .market-entry{padding:6px 12px;margin-bottom:12px}
+ .market-entry span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
