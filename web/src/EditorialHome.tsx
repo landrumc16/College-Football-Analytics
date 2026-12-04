@@ -10,7 +10,6 @@ type Game = { game_id: number; week: number; home: string; away: string; predict
 type HomeReport = {
   season: number; retrieved_at?: string | null; rankings: Team[];
   projected_bracket?: { seeds: { seed: number; team: string }[] };
-  official_cfp_selections?: { seeds: { seed: number; team: string }[] };   // replaces projected_bracket on Selection Sunday
   cfp?: { teams: { team: string; cfp_field: number }[] };
 }
 const percent = (value: number) => `${(100 * value).toFixed(1)}%`
@@ -59,9 +58,8 @@ export default function EditorialHome({ report, games, favorites, poll, favorite
   const disagreement = poll?.season === report.season ? poll.ap_top25.map(row => ({ ...row, model: rank(row.team) }))
     .filter((row): row is typeof row & { model: number } => row.model !== undefined)
     .sort((a,b) => Math.abs(b.rank-b.model)-Math.abs(a.rank-a.model))[0] : null
-  const official = report.official_cfp_selections
-  const seeds = [...(official?.seeds || report.projected_bracket?.seeds || [])].sort((a,b) => a.seed-b.seed)
-  const bubble = official ? undefined : report.cfp?.teams.filter(team => !seeds.some(seed => seed.team === team.team)).sort((a,b) => b.cfp_field-a.cfp_field)[0]
+  const seeds = [...(report.projected_bracket?.seeds || [])].sort((a,b) => a.seed-b.seed)
+  const bubble = report.cfp?.teams.filter(team => !seeds.some(seed => seed.team === team.team)).sort((a,b) => b.cfp_field-a.cfp_field)[0]
   // Choose an existing reviewed finding; do not create a score or a new classification.
   const spotlight = cards?.coverage.trajectory.national_grades_available ? cards.programs.filter(program => program.trajectory?.direction === 'rising' && program.categories.trajectory.score !== null)
     .sort((a,b) => Number(favorites.includes(b.team))-Number(favorites.includes(a.team)) || (b.trajectory?.value ?? 0)-(a.trajectory?.value ?? 0))[0] : null
@@ -98,7 +96,7 @@ export default function EditorialHome({ report, games, favorites, poll, favorite
         {disagreement && <p className="editorial-disagreement"><strong>Different reads.</strong> {disagreement.team}: AP #{disagreement.rank}, model #{disagreement.model}.</p>}
       </section>
       <section className="editorial-playoffs" aria-labelledby="playoffs-heading"><div className="editorial-section-heading"><h2 id="playoffs-heading">Playoff Watch</h2><button onClick={onPlayoffs}>CFP Outlook ↗</button></div>
-        <button className="editorial-story-link" onClick={onPlayoffs}><small>{official ? 'OFFICIAL TOP SEEDS' : 'PROJECTED LEADING SEEDS'}</small><strong>{seeds.slice(0,4).map(seed => seed.team).join(' · ') || 'Projection unavailable'}</strong>
+        <button className="editorial-story-link" onClick={onPlayoffs}><small>PROJECTED LEADING SEEDS</small><strong>{seeds.slice(0,4).map(seed => seed.team).join(' · ') || 'Projection unavailable'}</strong>
           {bubble && <span>{bubble.team} leads teams outside the projected field at {percent(bubble.cfp_field)} to qualify.</span>}</button>
       </section>
       <section className="editorial-spotlight" aria-labelledby="spotlight-heading"><div className="editorial-section-heading"><h2 id="spotlight-heading">Program Spotlight</h2><span className="editorial-verified">VERIFIED HISTORY</span></div>

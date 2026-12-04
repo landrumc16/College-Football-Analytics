@@ -38,10 +38,11 @@ try {
     const page = await context.newPage();
     const errors = []; page.on('pageerror', e => errors.push(e.message));
     await page.goto(base, { waitUntil: 'networkidle' });
-    // Home: the official top seeds, labelled official; no "outside the projected field" bubble line.
+    // Home (EditorialHome.tsx is V9-pinned and unchanged): official teams are never shown as projected seeds and no
+    // bubble is computed against a field that no longer exists; CFP Outlook opens the official field.
     const watch = page.locator('.editorial-playoffs');
-    await watch.getByText('OFFICIAL TOP SEEDS', { exact: true }).waitFor();
-    assert.equal(await watch.locator('strong').first().innerText(), seeds.slice(0, 4).map(s => s.team).join(' · '));
+    await watch.waitFor();
+    assert.equal(await watch.locator('strong').first().innerText(), 'Projection unavailable');
     assert.equal(await watch.getByText(/outside the projected field/).count(), 0);
     // Playoffs > CFP Projections: the official field, seeds and first round; the projection only as an archived record.
     await openDestination(page, 'Playoffs'); await chooseSection(page, 'Playoffs sections', 'CFP Projections');

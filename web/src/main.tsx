@@ -374,7 +374,7 @@ export function App() {
         sourceFor={g => g.game_id < 0 ? hypotheticalSource : publishedSource(g)}
         onCustom={() => { setHomeTeam(defaultSchool(primary,schoolNames)); setAwayTeam(''); setVenue('home'); setTab('compare') }} />}
       {tab === 'home' && <FastResults schedule={report.schedule ?? []} />}
-      {tab === 'home' && <EditorialHome report={report} games={futurePredictions} favorites={favorites} poll={pollSnapshot} favoriteControls={favoriteControls}
+      {tab === 'home' && <EditorialHome report={official ? { ...report, cfp: undefined } : report} games={futurePredictions} favorites={favorites} poll={pollSnapshot} favoriteControls={favoriteControls}
         onGame={game => { setPredictionSchool(game.home); setWeek(String(game.week)); setTab('predictions') }}
         onTeam={team => { setScheduleTeam(team); setTab('profile') }} onRankings={() => { setSearch(''); setTab('rankings') }}
         onPlayoffs={() => { setSearch(''); setTab('cfp') }} onAllGames={() => { setPredictionSchool(''); setWeek('all'); setTab('predictions') }}
