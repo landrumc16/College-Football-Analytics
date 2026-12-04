@@ -15,13 +15,13 @@
       "home": "Arizona",
       "home_score": 42,
       "model_ingestion_allowed": true,
-      "observed_at": "2026-12-03T23:33:49.214224+00:00",
+      "observed_at": "2026-12-04T13:31:41.577098+00:00",
       "source": "https://api.collegefootballdata.com/games",
       "statistics_pending": true,
       "statistics_source": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3",
       "statistics_verified": false,
       "status": "confirmed",
-      "verified_at": "2026-12-03T23:33:49.214224+00:00"
+      "verified_at": "2026-12-04T13:31:41.577098+00:00"
     },
     {
       "away": "Baylor",
@@ -31,13 +31,13 @@
       "home": "Houston",
       "home_score": 30,
       "model_ingestion_allowed": true,
-      "observed_at": "2026-12-03T23:33:49.214224+00:00",
+      "observed_at": "2026-12-04T13:31:41.577098+00:00",
       "source": "https://api.collegefootballdata.com/games",
       "statistics_pending": true,
       "statistics_source": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
       "statistics_verified": false,
       "status": "confirmed",
-      "verified_at": "2026-12-03T23:33:49.214224+00:00"
+      "verified_at": "2026-12-04T13:31:41.577098+00:00"
     },
     {
       "away": "Oregon State",
@@ -47,13 +47,13 @@
       "home": "Fresno State",
       "home_score": 10,
       "model_ingestion_allowed": true,
-      "observed_at": "2026-12-03T23:33:49.214224+00:00",
+      "observed_at": "2026-12-04T13:31:41.577098+00:00",
       "source": "https://api.collegefootballdata.com/games",
       "statistics_pending": true,
       "statistics_source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
       "statistics_verified": false,
       "status": "confirmed",
-      "verified_at": "2026-12-03T23:33:49.214224+00:00"
+      "verified_at": "2026-12-04T13:31:41.577098+00:00"
     },
     {
       "away": "Texas State",
@@ -63,13 +63,13 @@
       "home": "Utah State",
       "home_score": 37,
       "model_ingestion_allowed": true,
-      "observed_at": "2026-12-03T23:33:49.214224+00:00",
+      "observed_at": "2026-12-04T13:31:41.577098+00:00",
       "source": "https://api.collegefootballdata.com/games",
       "statistics_pending": true,
       "statistics_source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
       "statistics_verified": false,
       "status": "confirmed",
-      "verified_at": "2026-12-03T23:33:49.214224+00:00"
+      "verified_at": "2026-12-04T13:31:41.577098+00:00"
     },
     {
       "away": "Sacramento State",
@@ -79,13 +79,13 @@
       "home": "Hawai'i",
       "home_score": 16,
       "model_ingestion_allowed": true,
-      "observed_at": "2026-12-03T23:33:49.214224+00:00",
+      "observed_at": "2026-12-04T13:31:41.577098+00:00",
       "source": "https://api.collegefootballdata.com/games",
       "statistics_pending": true,
       "statistics_source": "https://hawaiiathletics.com/calendar.ashx/calendar.ics?sport_id=3",
       "statistics_verified": false,
       "status": "confirmed",
-      "verified_at": "2026-12-03T23:33:49.214224+00:00"
+      "verified_at": "2026-12-04T13:31:41.577098+00:00"
     },
     {
       "away": "Nevada",
@@ -95,16 +95,16 @@
       "home": "UNLV",
       "home_score": 34,
       "model_ingestion_allowed": true,
-      "observed_at": "2026-12-03T23:33:49.214224+00:00",
+      "observed_at": "2026-12-04T13:31:41.577098+00:00",
       "source": "https://api.collegefootballdata.com/games",
       "statistics_pending": true,
       "statistics_source": "https://nevadawolfpack.com/calendar.ashx/calendar.ics?sport_id=2",
       "statistics_verified": false,
       "status": "confirmed",
-      "verified_at": "2026-12-03T23:33:49.214224+00:00"
+      "verified_at": "2026-12-04T13:31:41.577098+00:00"
     }
   ],
-  "generated_at": "2026-12-03T23:33:49.214224+00:00",
+  "generated_at": "2026-12-04T13:31:41.577098+00:00",
   "history": [
     {
       "authoritative": false,
@@ -2034,6 +2034,204 @@
         "verified_at": "2026-12-03T23:33:49.214224+00:00"
       },
       "revision": 54
+    },
+    {
+      "authoritative": true,
+      "id": "0bfd89d8893afdccaa47e267b3e6b7e4acf179886932a222d15fa71b17e3f90e",
+      "observation": {
+        "away": "Arizona State",
+        "away_score": 21,
+        "game_id": 401856873,
+        "home": "Arizona",
+        "home_score": 42,
+        "kind": "game_final",
+        "observed_at": "2026-12-04T13:31:41.577098+00:00",
+        "published_at": "2026-12-04T13:31:41.577098+00:00",
+        "source": "https://api.collegefootballdata.com/games",
+        "status": "final"
+      },
+      "result": {
+        "away": "Arizona State",
+        "away_score": 21,
+        "basic_stats": {},
+        "game_id": 401856873,
+        "home": "Arizona",
+        "home_score": 42,
+        "model_ingestion_allowed": true,
+        "observed_at": "2026-12-04T13:31:41.577098+00:00",
+        "source": "https://api.collegefootballdata.com/games",
+        "statistics_pending": true,
+        "statistics_source": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_verified": false,
+        "status": "confirmed",
+        "verified_at": "2026-12-04T13:31:41.577098+00:00"
+      },
+      "revision": 55
+    },
+    {
+      "authoritative": true,
+      "id": "19102f769865eb44a613bddd1d562d2327b43ac68f7683e589ab3c08f99dd809",
+      "observation": {
+        "away": "Baylor",
+        "away_score": 27,
+        "game_id": 401856874,
+        "home": "Houston",
+        "home_score": 30,
+        "kind": "game_final",
+        "observed_at": "2026-12-04T13:31:41.577098+00:00",
+        "published_at": "2026-12-04T13:31:41.577098+00:00",
+        "source": "https://api.collegefootballdata.com/games",
+        "status": "final"
+      },
+      "result": {
+        "away": "Baylor",
+        "away_score": 27,
+        "basic_stats": {},
+        "game_id": 401856874,
+        "home": "Houston",
+        "home_score": 30,
+        "model_ingestion_allowed": true,
+        "observed_at": "2026-12-04T13:31:41.577098+00:00",
+        "source": "https://api.collegefootballdata.com/games",
+        "statistics_pending": true,
+        "statistics_source": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_verified": false,
+        "status": "confirmed",
+        "verified_at": "2026-12-04T13:31:41.577098+00:00"
+      },
+      "revision": 56
+    },
+    {
+      "authoritative": true,
+      "id": "cbdb1800e93cf349378ce33ebe3bf7c635e3cedaf1f6941e5b04b16e50562bdd",
+      "observation": {
+        "away": "Oregon State",
+        "away_score": 38,
+        "game_id": 401860927,
+        "home": "Fresno State",
+        "home_score": 10,
+        "kind": "game_final",
+        "observed_at": "2026-12-04T13:31:41.577098+00:00",
+        "published_at": "2026-12-04T13:31:41.577098+00:00",
+        "source": "https://api.collegefootballdata.com/games",
+        "status": "final"
+      },
+      "result": {
+        "away": "Oregon State",
+        "away_score": 38,
+        "basic_stats": {},
+        "game_id": 401860927,
+        "home": "Fresno State",
+        "home_score": 10,
+        "model_ingestion_allowed": true,
+        "observed_at": "2026-12-04T13:31:41.577098+00:00",
+        "source": "https://api.collegefootballdata.com/games",
+        "statistics_pending": true,
+        "statistics_source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_verified": false,
+        "status": "confirmed",
+        "verified_at": "2026-12-04T13:31:41.577098+00:00"
+      },
+      "revision": 57
+    },
+    {
+      "authoritative": true,
+      "id": "a7c10e003f9e68957ed67866d78d38be508e48e1d2d684ee47755617c3921b1c",
+      "observation": {
+        "away": "Texas State",
+        "away_score": 31,
+        "game_id": 401860928,
+        "home": "Utah State",
+        "home_score": 37,
+        "kind": "game_final",
+        "observed_at": "2026-12-04T13:31:41.577098+00:00",
+        "published_at": "2026-12-04T13:31:41.577098+00:00",
+        "source": "https://api.collegefootballdata.com/games",
+        "status": "final"
+      },
+      "result": {
+        "away": "Texas State",
+        "away_score": 31,
+        "basic_stats": {},
+        "game_id": 401860928,
+        "home": "Utah State",
+        "home_score": 37,
+        "model_ingestion_allowed": true,
+        "observed_at": "2026-12-04T13:31:41.577098+00:00",
+        "source": "https://api.collegefootballdata.com/games",
+        "statistics_pending": true,
+        "statistics_source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_verified": false,
+        "status": "confirmed",
+        "verified_at": "2026-12-04T13:31:41.577098+00:00"
+      },
+      "revision": 58
+    },
+    {
+      "authoritative": true,
+      "id": "78a94074681c36c92f59c68c6b6029eeb9208ea7e8423c2db11721e65f06d281",
+      "observation": {
+        "away": "Sacramento State",
+        "away_score": 13,
+        "game_id": 401864547,
+        "home": "Hawai'i",
+        "home_score": 16,
+        "kind": "game_final",
+        "observed_at": "2026-12-04T13:31:41.577098+00:00",
+        "published_at": "2026-12-04T13:31:41.577098+00:00",
+        "source": "https://api.collegefootballdata.com/games",
+        "status": "final"
+      },
+      "result": {
+        "away": "Sacramento State",
+        "away_score": 13,
+        "basic_stats": {},
+        "game_id": 401864547,
+        "home": "Hawai'i",
+        "home_score": 16,
+        "model_ingestion_allowed": true,
+        "observed_at": "2026-12-04T13:31:41.577098+00:00",
+        "source": "https://api.collegefootballdata.com/games",
+        "statistics_pending": true,
+        "statistics_source": "https://hawaiiathletics.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_verified": false,
+        "status": "confirmed",
+        "verified_at": "2026-12-04T13:31:41.577098+00:00"
+      },
+      "revision": 59
+    },
+    {
+      "authoritative": true,
+      "id": "2ff8ecb6f9416c4128a40dfe66b16150a6c9ef9e3d25d9c0887d0cb3dfd42072",
+      "observation": {
+        "away": "Nevada",
+        "away_score": 14,
+        "game_id": 401864548,
+        "home": "UNLV",
+        "home_score": 34,
+        "kind": "game_final",
+        "observed_at": "2026-12-04T13:31:41.577098+00:00",
+        "published_at": "2026-12-04T13:31:41.577098+00:00",
+        "source": "https://api.collegefootballdata.com/games",
+        "status": "final"
+      },
+      "result": {
+        "away": "Nevada",
+        "away_score": 14,
+        "basic_stats": {},
+        "game_id": 401864548,
+        "home": "UNLV",
+        "home_score": 34,
+        "model_ingestion_allowed": true,
+        "observed_at": "2026-12-04T13:31:41.577098+00:00",
+        "source": "https://api.collegefootballdata.com/games",
+        "statistics_pending": true,
+        "statistics_source": "https://nevadawolfpack.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_verified": false,
+        "status": "confirmed",
+        "verified_at": "2026-12-04T13:31:41.577098+00:00"
+      },
+      "revision": 60
     }
   ],
   "processed_batch_ids": [
@@ -2043,6 +2241,6 @@
     "ai-20261129T064137Z-414f7026ec1c",
     "ai-20261129T073019Z-b5d0d3861279"
   ],
-  "revision": 54,
+  "revision": 60,
   "schema_version": 1
 }
