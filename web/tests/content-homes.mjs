@@ -37,6 +37,9 @@ try {
     await openDestination(page, 'Playoffs');
     await chooseSection(page, 'Playoffs sections', 'Conference Races');
     const strength = page.locator('table', { has: page.getByRole('columnheader', { name: 'Best Team' }) });
+    await strength.waitFor();
+    // The cross-conference record arrives with v10-national.json, after the table first renders.
+    await strength.locator('tbody td', { hasText: /\d+% of \d+/ }).first().waitFor();
     assert.deepEqual(await strength.locator('thead th').allInnerTexts(), ['Conference', 'Teams', 'Average Rating', 'Best Team', 'Vs Other FBS', 'Avg. Margin']);
     assert.ok(await strength.locator('tbody tr').count() > 5);
     assert.ok((await strength.locator('tbody').innerText()).match(/\d+% of \d+/), 'cross-conference record shown');
