@@ -7,7 +7,6 @@
 // Usage: node web/tests/device-profiles.mjs <evidence-dir>   (after node scripts/v9_preview.mjs)
 import { writeFile, readFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
-import { createServer, connect } from 'node:net';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium, webkit, firefox, devices } from 'playwright';
 import { startAsDeclinedVisitor } from './consent-prompt.mjs';
@@ -17,18 +16,13 @@ const out = process.argv[2];
 const PORT = 4391, base = `http://127.0.0.1:${PORT}/`;
 const DEST = ['Home', 'Rankings', 'Teams', 'Playoffs', 'Research'];
 const PROFILES = process.env.DEVICE_PROFILES === 'chromium' ? [['Pixel 7', chromium]] : [['iPhone SE', webkit], ['iPhone 13', webkit], ['iPhone 14 Pro Max', webkit], ['iPad Mini', webkit], ['Pixel 7', chromium], ['Galaxy S9+', chromium], ['Desktop Firefox', firefox], ['Desktop Safari', webkit]];
-const server = spawn('npx', ['vite', 'preview', '--host', '127.0.0.1', '--port', String(PORT + 1), '--strictPort'], { cwd: 'web', stdio: 'ignore', detached: true });
-// A TCP gate in front of the preview server: closing it makes the origin genuinely unreachable, including to
-// service-worker fetches, which the emulated offline flag does not reach in every Chromium build (mobile-smoke.mjs).
-let denyNetwork = false; const connections = new Set();
-const gate = createServer(socket => {
-  if (denyNetwork) { socket.destroy(); return; }
-  const upstream = connect(PORT + 1, '127.0.0.1');
-  for (const c of [socket, upstream]) { connections.add(c); c.on('close', () => connections.delete(c)); c.on('error', () => { socket.destroy(); upstream.destroy(); }); }
-  socket.pipe(upstream); upstream.pipe(socket);
-});
-await new Promise(resolve => gate.listen(PORT, '127.0.0.1', resolve));
-const cutNetwork = deny => { denyNetwork = deny; if (deny) for (const c of connections) c.destroy(); };
+// Genuine network loss for the offline step: the preview server is stopped and then restarted (as mobile-smoke.mjs
+// does), because the emulated offline flag does not reach service-worker fetches in every Chromium build.
+const startServer = () => spawn('npx', ['vite', 'preview', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'], { cwd: 'web', stdio: 'ignore', detached: true });
+let server = startServer();
+const ready = async () => { for (let i = 0; i < 100; i++) { try { if ((await fetch(base, { signal: AbortSignal.timeout(2000) })).ok) return true; } catch {} await delay(300); } return false; };
+const stopServer = async () => { const stopped = new Promise(resolve => server.once('exit', resolve)); try { process.kill(-server.pid, 'SIGTERM'); } catch {} await Promise.race([stopped, delay(10000)]); };
+const cutNetwork = async deny => { if (deny) await stopServer(); else { server = startServer(); await ready(); } };
 // Freeze the clock to the actual staged data; choose only games it still lists as unplayed.
 const fixtureReport = JSON.parse(await readFile('web/dist/season-report.json', 'utf8'));
 const fixtureIntelligence = JSON.parse(await readFile('web/dist/team-intelligence.json', 'utf8'));
@@ -67,7 +61,7 @@ const watchdog = setTimeout(async () => {
 }, 30 * 60 * 1000);
 const openDetails = async (loc) => { if (!(await loc.evaluate(s => s.parentElement.open))) await loc.tap(); };
 try {
-  for (let i = 0; i < 60; i++) { try { if ((await fetch(base)).ok) break; } catch {} await delay(300); }
+  if (!(await ready())) throw new Error('preview server did not start');
   for (const [name, engine] of PROFILES) {
     mark(`${name}: launch`);
     const browser = startAsDeclinedVisitor(await engine.launch());
@@ -183,15 +177,15 @@ try {
       await page.goto(base, { waitUntil: 'load' }).catch(e => { R.reloadError = e.message.slice(0, 120) }); await page.waitForTimeout(1000);
       R.controlled = await page.evaluate(() => !!navigator.serviceWorker.controller).catch(e => { R.controlError = e.message.slice(0, 120); return null });
       mark(`${name}: offline navigation`);
-      await ctx.setOffline(true); cutNetwork(true);
+      await ctx.setOffline(true); await cutNetwork(true);
       await page.goto(base, { waitUntil: 'domcontentloaded' }).catch(e => { R.offlineNavError = e.message.slice(0, 120) }); await page.waitForTimeout(1500);
       R.offlineText = (await page.locator('body').innerText().catch(() => '')).replace(/\s+/g, ' ').slice(0, 160);
       R.offlinePage = /offline/i.test(R.offlineText);
       await page.screenshot({ path: `${out}/${name.replace(/\W+/g, '-').toLowerCase()}-offline.png` }).catch(() => {});
       mark(`${name}: online recovery`);
-      cutNetwork(false); await ctx.setOffline(false); await page.goto(base, { waitUntil: 'networkidle' });
+      await cutNetwork(false); await ctx.setOffline(false); await page.goto(base, { waitUntil: 'networkidle' });
       R.onlineRecovered = /College Football/.test(await page.locator('h1').first().innerText());
-    } catch (e) { R.pwaError = e.message.slice(0, 160); cutNetwork(false); }
+    } catch (e) { R.pwaError = e.message.slice(0, 160); if (server.exitCode !== null || server.killed) await cutNetwork(false); }
     // Offline page and recovery are asserted on every engine except headless WebKit (documented crash, see header).
     if (engine !== webkit && !(R.offlinePage && R.onlineRecovered)) defects.push(`${name}: offline page ${R.offlinePage}, recovery ${R.onlineRecovered}`);
     for (const [k, v] of Object.entries(J)) if (!v) defects.push(`${name}: journey ${k} failed`);
@@ -203,7 +197,6 @@ try {
 } finally {
   clearTimeout(watchdog);
   try { process.kill(-server.pid, 'SIGTERM'); } catch {}
-  gate.close();
   await writeFile(`${out}/device-profile-results.json`, JSON.stringify({ results, defects }, null, 1));
   if (defects.length) process.exitCode = 1;
   console.log(JSON.stringify({ defects, summary: Object.fromEntries(Object.entries(results).map(([k, v]) => [k, { engine: v.engine, journeys: v.journeys, sw: v.serviceWorker, controlled: v.controlled, offline: v.offlinePage, offlineText: v.offlineText, offlineNavError: v.offlineNavError, reloadError: v.reloadError, recovered: v.onlineRecovered, pwaError: v.pwaError, scenario: v.scenarioDebug }])) }, null, 1));
