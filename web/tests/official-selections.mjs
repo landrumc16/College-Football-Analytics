@@ -1,6 +1,6 @@
 // Selection Sunday display: once official CFP selections are applied to the report (cfp_selections.apply: the field
 // replaces projected_bracket, which is kept as archived_projected_bracket), the CFP page and Home show the official
-// field, seeds and first-round matchups, label them official, keep the archived projection for accountability, and
+// field, seeds and first-round matchups, label them official, point to the permanently archived projection for accountability, and
 // never present a projection as official (or the official field as projected). Uses the staged build (web/dist) and
 // restores it afterwards.
 import assert from 'node:assert/strict';
@@ -13,8 +13,11 @@ import { openDestination, chooseSection } from './section-navigation.mjs';
 
 const PORT = 4397, base = `http://127.0.0.1:${PORT}/`, file = 'web/dist/season-report.json';
 const original = await readFile(file, 'utf8');
-const report = JSON.parse(original);
-assert.ok(report.projected_bracket?.seeds?.length === 12, 'the staged report needs a projected bracket to replace');
+// Works before and after Selection Sunday: start from the pre-selection shape whichever the staged report holds.
+const staged = JSON.parse(original);
+const { official_cfp_selections: _o, archived_projected_bracket: archivedBracket, ...report } = staged;
+report.projected_bracket ||= archivedBracket;
+assert.ok(report.projected_bracket?.seeds?.length === 12, 'the staged report needs a projected (or archived projected) bracket');
 const projected = [...report.projected_bracket.seeds].sort((a, b) => a.seed - b.seed);
 // An official field that differs from the projection: the projected No. 12 is replaced by the best team outside it.
 const outside = [...(report.cfp?.teams || [])].filter(t => !projected.some(s => s.team === t.team)).sort((a, b) => b.cfp_field - a.cfp_field)[0];
@@ -56,10 +59,10 @@ try {
     const rows = await first.locator('tbody tr').allInnerTexts();
     assert.equal(rows.length, 4);
     official.first_round.forEach((m, i) => { assert.ok(rows[i].includes(m.home) && rows[i].includes(m.away), rows[i]); });
-    const archive = first.locator('details', { hasText: 'Our Final Projection (Before Selections)' });
-    await archive.locator('summary').click();
-    assert.match(await archive.innerText(), new RegExp(`${projected[11].team.replace(/[()]/g, '\\$&')} \\(not selected\\)`));
-    assert.match(await archive.innerText(), /a projection, not the official field/);
+    // The pre-selection projection is shown only from the permanent archive (Playoff Accountability), never from a
+    // report field that a later rebuild could rewrite.
+    assert.match(await first.innerText(), /archived permanently and scored against this field under Playoff Accountability/);
+    assert.equal(await page.getByText('Our Final Projection (Before Selections)').count(), 0);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 1, 'no horizontal overflow');
     assert.deepEqual(errors, []);
     await context.close();
