@@ -69,7 +69,7 @@ Emulated devices and automated accessibility checks are testing. They are never 
   - *Symptom:* Chromium profiles had recorded an empty offline page in CI.
   - *Cause:* the emulated offline flag does not reach service-worker fetches in that Chromium build. The worker fetched the document from the network while the page's asset requests were blocked. This is the same limitation `mobile-smoke.mjs` already handles.
   - *Classification:* a test-environment limitation, not an application defect. The worker serves `offline.html` when the network is truly unavailable (verified locally and in Firefox).
-  - *Fix:* the test now cuts the network for real with a TCP gate in front of the preview server. The offline page and recovery, previously only recorded, are now **asserted** on Chromium and Firefox.
+  - *Fix:* the test now causes genuine network loss by stopping the preview server, then restarts it for recovery (the method `mobile-smoke.mjs` uses). The offline page and recovery, previously only recorded, are now **asserted** on Chromium and Firefox. An earlier TCP-gate attempt hung in CI and was replaced.
   - *Negative check:* the new assertion fails when the worker's offline fallback is broken.
   - *Remaining limit:* headless WebKit still crashes after a service worker registers, so its offline steps stay recorded only. This is a documented test-engine limitation.
 
