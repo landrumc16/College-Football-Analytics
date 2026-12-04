@@ -341,6 +341,25 @@
     "mechanism": "missing seasons are re-planned on the next run; quota or window refusals defer, never fail",
     "reference": "src/cfb_analytics/personnel.py"
    }
+  },
+  {
+   "id": "research.ranking_history",
+   "module": "cfb_analytics.ranking_history",
+   "workflow": "v10-research.yml",
+   "priority": "background",
+   "when": "weekly with the laboratory, from 2026-12-07 (after Selection Sunday) until 2014-2025 rankings are acquired",
+   "outputs": [
+    "research/v10/rankings",
+    "research/archive/polls/cfp-rankings-history.json",
+    "research/archive/polls/weekly-poll-reconciliation.json"
+   ],
+   "budget": {
+    "cfbd_calls_per_month": 14
+   },
+   "recovery": {
+    "mechanism": "seasons not yet acquired are re-planned on the next run; quota or window refusals defer, never fail",
+    "reference": "src/cfb_analytics/ranking_history.py"
+   }
   }
  ]
 }

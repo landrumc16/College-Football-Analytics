@@ -27,9 +27,9 @@ Emulated devices and automated accessibility checks are testing. They are never 
 | --- | --- | --- |
 | Operationally verified | 3 | G.2 methodology gate, G.3 authentic records, G.4 design and navigation preserved |
 | Deployed | 51 | All of M1–M5 and M8–M9; M6 except 6.1/6.2; M7 except 7.3/7.4; G.1 |
-| Tested (deployed, awaiting execution) | 3 | 7.3 returning production and 7.4 transfers (acquisition gated to start Dec 7); 10.1 consolidated suite on the candidate |
+| Tested | 5 | 6.1 verified poll history and 6.2 CFP ranking archive (reconciliation acquisition runs after merge, in the weekly research workflow); 7.3 returning production and 7.4 transfers (acquisition gated to start Dec 7); 10.1 consolidated suite on the candidate |
 | Implemented | 3 | 10.3 this document, 10.4 cost audit, 10.5 status report |
-| In progress | 3 | 6.1 verified poll history and 6.2 CFP ranking archive (backfill not built); G.5 issue #74 operational acceptance |
+| In progress | 1 | G.5 issue #74 operational acceptance |
 | Planned | 1 | 10.2 human usability testing (not conducted) |
 
 ### Corrections made during this review
@@ -170,9 +170,9 @@ Version 10 adds no paid service, subscription or paid AI.
 ## 12. Limitations and coverage gaps
 
 - **V10-6.1 / 6.2:**
-  - The College Poll Archive verification of weekly poll history and the 2014–2025 CFP ranking backfill are not built.
-  - Official CFP releases from 2026 are archived.
-  - The laboratory uses accepted weekly AP/Coaches history 2016–2025.
+  - The weekly AP/Coaches archive 2016–2026 is two-publisher verified. Residual gaps: 14 disputed Coaches team-weeks and the December 20, 2020 week; their reconciliation listing is recorded separately and the verified archive is never altered.
+  - CFP committee rankings 2014–2025: 72 releases found in one public source; each is accepted only when CollegeFootballData lists the identical order. That acquisition (14 calls) runs in the existing weekly research workflow after Selection Sunday, once this candidate is merged.
+  - Official confirmation of historical CFP releases is not attempted: the committee site blocks automated clients outside the release-day path, and its historical release pages are not catalogued. Source independence between the two aggregators is not established.
 - **V10-7.1 / 7.2:** verified starting quarterbacks and official availability are **unknown by rule**. No verified official source is retained, and nothing is inferred.
 - **V10-7.3 / 7.4:** coverage is unknown until acquisition runs from Dec 7.
 - **V10-10.2:** human usability sessions with real fans on real devices have not been conducted.

@@ -435,8 +435,8 @@ evidence.
 | V10-5.5 | Continuing research agenda | M5 | C | Deployed | coordinator scheduler | `lab.agenda` generates/executes within budget; `v10-research.yml` weekly; retry + ledger tests |
 | V10-5.6 | Findings publication (nulls included) | M5 | C | Deployed | `HistoricalResults.tsx` | Research → Historical Research → Research Laboratory; Playwright phone/desktop check, no console errors |
 | V10-5.7 | Prospective confirmation: combined adjusted measures (R15) | M5 | C | Deployed | agenda A-4de1746e70 | Design, ridge (800, chosen by leave-one-season-out from a fixed grid), coefficients and gap-only baseline frozen before 2027 data; one evaluation on 2027 games after 2028-01-25; ≥300 games, interval below 0 and ≥0.10-point RMSE gain; no promotion without owner approval |
-| V10-6.1 | Verified poll history | M6 | DP | In progress | accepted history, CPA archive | Integrity + provenance per season |
-| V10-6.2 | CFP ranking archive | M6 | DP | In progress | `cfp_publish` evidence | Coverage report with limits |
+| V10-6.1 | Verified poll history | M6 | DP | Tested | `weekly-polls.json` (CPA + SDV), reconciliation listing | Integrity + provenance per season |
+| V10-6.2 | CFP ranking archive | M6 | DP | Tested | `cfp_publish` evidence, `ranking_history`, `cfp-rankings-history.json` | Coverage report with limits |
 | V10-6.3 | Ranking intelligence | M6 | C | Deployed | `ranking_depth`, Stock Watch | R12 poll movement + 2026 ranking movement view |
 | V10-6.4 | Trajectory intelligence | M6 | C | Deployed | `v5_program_trajectory` | Contract + browser |
 | V10-6.5 | Rankings/Teams upgrades | M6 | C | Deployed | `PollRankings.tsx`, `RankingDepth.tsx` | National intelligence in Contenders & Pretenders; Rankings views unchanged |

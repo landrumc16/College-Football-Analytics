@@ -1,0 +1,168 @@
+{
+ "schema_version": 1,
+ "requirement": "V10-6.1",
+ "policy": "Records what the reconciliation source (CollegeFootballData) lists for every residual gap in the verified weekly archive. weekly-polls.json is unchanged: a disputed team-week stays unknown there, and a CollegeFootballData value is shown here as that source's listing, not as a verified rank, because its independence from SportsDataverse is not established.",
+ "summary": {
+  "awaiting_reconciliation": 16
+ },
+ "items": [
+  {
+   "season": 2018,
+   "poll": "Coaches",
+   "label": "October 28",
+   "archive_status": "two_source",
+   "excluded": [
+    "Georgia"
+   ],
+   "status": "awaiting_reconciliation"
+  },
+  {
+   "season": 2020,
+   "poll": "AP",
+   "label": "December 20",
+   "archive_status": "single_source_cpa",
+   "excluded": [],
+   "status": "awaiting_reconciliation"
+  },
+  {
+   "season": 2020,
+   "poll": "Coaches",
+   "label": "December 20",
+   "archive_status": "missing",
+   "excluded": [],
+   "status": "awaiting_reconciliation"
+  },
+  {
+   "season": 2021,
+   "poll": "Coaches",
+   "label": "November 7",
+   "archive_status": "two_source",
+   "excluded": [
+    "Purdue"
+   ],
+   "status": "awaiting_reconciliation"
+  },
+  {
+   "season": 2021,
+   "poll": "Coaches",
+   "label": "November 14",
+   "archive_status": "two_source",
+   "excluded": [
+    "Mississippi State"
+   ],
+   "status": "awaiting_reconciliation"
+  },
+  {
+   "season": 2021,
+   "poll": "Coaches",
+   "label": "November 21",
+   "archive_status": "two_source",
+   "excluded": [
+    "Clemson"
+   ],
+   "status": "awaiting_reconciliation"
+  },
+  {
+   "season": 2022,
+   "poll": "Coaches",
+   "label": "October 30",
+   "archive_status": "two_source",
+   "excluded": [
+    "Kentucky",
+    "Texas"
+   ],
+   "status": "awaiting_reconciliation"
+  },
+  {
+   "season": 2022,
+   "poll": "Coaches",
+   "label": "November 13",
+   "archive_status": "two_source",
+   "excluded": [
+    "NC State"
+   ],
+   "status": "awaiting_reconciliation"
+  },
+  {
+   "season": 2023,
+   "poll": "Coaches",
+   "label": "October 29",
+   "archive_status": "two_source",
+   "excluded": [
+    "Oklahoma State"
+   ],
+   "status": "awaiting_reconciliation"
+  },
+  {
+   "season": 2023,
+   "poll": "Coaches",
+   "label": "November 5",
+   "archive_status": "two_source",
+   "excluded": [
+    "Fresno State",
+    "Kansas State"
+   ],
+   "status": "awaiting_reconciliation"
+  },
+  {
+   "season": 2023,
+   "poll": "Coaches",
+   "label": "November 12",
+   "archive_status": "two_source",
+   "excluded": [
+    "Iowa"
+   ],
+   "status": "awaiting_reconciliation"
+  },
+  {
+   "season": 2023,
+   "poll": "Coaches",
+   "label": "November 26",
+   "archive_status": "two_source",
+   "excluded": [
+    "Tennessee"
+   ],
+   "status": "awaiting_reconciliation"
+  },
+  {
+   "season": 2023,
+   "poll": "Coaches",
+   "label": "December 3",
+   "archive_status": "two_source",
+   "excluded": [
+    "Clemson"
+   ],
+   "status": "awaiting_reconciliation"
+  },
+  {
+   "season": 2024,
+   "poll": "Coaches",
+   "label": "November 3",
+   "archive_status": "two_source",
+   "excluded": [
+    "Missouri"
+   ],
+   "status": "awaiting_reconciliation"
+  },
+  {
+   "season": 2024,
+   "poll": "Coaches",
+   "label": "November 17",
+   "archive_status": "two_source",
+   "excluded": [
+    "Missouri"
+   ],
+   "status": "awaiting_reconciliation"
+  },
+  {
+   "season": 2024,
+   "poll": "Coaches",
+   "label": "November 24",
+   "archive_status": "two_source",
+   "excluded": [
+    "Kansas State"
+   ],
+   "status": "awaiting_reconciliation"
+  }
+ ]
+}

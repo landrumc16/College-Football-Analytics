@@ -1,13 +1,21 @@
 {
   "release": "Version 10 Pass E: content consolidation, official CFP selections through the validated fast publication lane, final acceptance",
   "head_ref": "v10-pass-e",
-  "added_files": {},
+  "added_files": {
+    "src/cfb_analytics/ranking_history.py": "V10-6.1/6.2 historical ranking acquisition: CollegeFootballData rankings 2014-2025 (14 calls), only after Selection Sunday and only within the background budget (intelligence.allow); factual rows and response hashes only. Research data; nothing enters predictions or the site",
+    "research/archive/polls/cfp-rankings-history.json": "V10-6.2 CFP committee ranking archive 2014-2025 built offline by scripts/build_ranking_history.py; a release is accepted only when two sources list the same order, otherwise recorded as single-source or disputed. No release is fabricated or repaired",
+    "research/archive/polls/weekly-poll-reconciliation.json": "V10-6.1 residual gaps of the verified weekly poll archive and what the reconciliation source lists for each; weekly-polls.json itself is unchanged"
+  },
   "added_file_patterns": {},
   "modified_additive_only": {},
   "modified_exact": {
     "src/cfb_analytics/fast_publish.py": {
       "sha256": "f50b7cecf7c5e214bf1827276cdadb453da3d6fb59cf7716453be12d6a44178c",
       "reason": "Official CFP selections may take the fast lane: the committed field is applied to the deployed report exactly as the full build applies it (cfp_selections.apply), the scenario packet and playoff paths are rebuilt from the new report bytes and validated against their contracts; any failure raises and the full build publishes. A rollback re-pairs the scenario packet. No prediction, rating, probability or methodology change"
+    },
+    "research/v10/data-inventory.json": {
+      "sha256": "5d8b696e0e61900870bd8cee702576e4460c5ceaba8394c9f78768dc1bacdeff",
+      "reason": "DP inventory regenerated offline (scripts/v10_data_inventory.py, no requests): it now states the verified weekly poll archive 2016-2026 and the 2014-2025 CFP archive with their real coverage, replacing stale V10-6.1/6.2 gap text"
     }
   }
 }

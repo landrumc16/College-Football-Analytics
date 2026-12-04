@@ -600,24 +600,38 @@
    "requirement": "Verified poll history",
    "milestone": "M6",
    "pass": "DP",
-   "level": "in_progress",
+   "level": "tested",
    "implementation": [
+    "scripts/build_weekly_poll_archive.py",
+    "research/archive/polls/weekly-polls.json",
+    "src/cfb_analytics/ranking_history.py",
+    "scripts/build_ranking_history.py",
     "src/cfb_analytics/lab/data.py"
    ],
-   "evidence": [],
-   "note": "Accepted weekly AP/Coaches history 2016-2025 is used by the laboratory (R12). The planned College Poll Archive verification and authentic 2025 preseason ingest are not built; backfill is not permitted before Selection Sunday. Coverage gap reported in the release acceptance"
+   "evidence": [
+    "tests/test_v10_ranking_history.py::test_reconciliation_never_modifies_the_verified_weekly_archive",
+    "tests/test_v10_ranking_history.py::test_acquisition_waits_for_selection_sunday_event_windows_and_the_background_budget"
+   ],
+   "note": "Weekly AP and Coaches placements 2016-2026 are two-publisher verified (College Poll Archive with SportsDataverse, built Dec 1; 310 two-source weeks, 42 preseason/final weeks from the reviewed archives); the 2025 preseason is ingested from the cross-checked archive. Residual gaps (research/archive/polls/weekly-poll-reconciliation.json): 14 disputed Coaches team-weeks 2018-2024 and the December 20, 2020 week (AP single-source, Coaches missing). The reconciliation listing is acquired by the weekly research workflow after Selection Sunday within the background budget, once this code is merged; the verified archive is never altered"
   },
   {
    "id": "V10-6.2",
    "requirement": "CFP ranking archive",
    "milestone": "M6",
    "pass": "DP",
-   "level": "in_progress",
+   "level": "tested",
    "implementation": [
+    "src/cfb_analytics/ranking_history.py",
+    "scripts/build_ranking_history.py",
+    "research/archive/polls/cfp-rankings-history.json",
     "src/cfb_analytics/cfp_publish.py"
    ],
-   "evidence": [],
-   "note": "Official CFP releases from 2026 are archived (docs/evidence/cfp-publication-*.json). The 2014-2025 CFP ranking backfill is not built; coverage gap reported in the release acceptance"
+   "evidence": [
+    "tests/test_v10_ranking_history.py::test_cfp_release_accepted_only_when_both_sources_list_the_same_order",
+    "tests/test_v10_ranking_history.py::test_committed_archive_accepts_nothing_without_two_sources_and_names_no_unresolved_team",
+    "tests/test_v10_ranking_history.py::test_registered_as_background_work_in_the_existing_weekly_workflow"
+   ],
+   "note": "Official CFP releases from 2026 are archived with evidence. 2014-2025: 72 committee releases found in the public SportsDataverse files (one duplicate postseason label in 2014; one team id unresolved), single-source until CollegeFootballData is acquired (14 calls, weekly research workflow, after Selection Sunday and merge). A release is accepted only when both list the same order. Official confirmation is not attempted: the committee site is behind bot protection for automated clients and its historical release pages are not catalogued; source independence is not established"
   },
   {
    "id": "V10-6.3",
