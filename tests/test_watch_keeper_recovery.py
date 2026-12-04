@@ -32,3 +32,19 @@ def test_nothing_is_started_when_the_schedule_ran_is_running_or_is_not_overdue()
     assert wk.recover_missed({'refresh-data.yml': [run('2026-12-01T00:08:06Z')], 'v8-stats-refresh.yml': [run('2026-12-01T10:44:00Z')]},
                              early, CRONS, lambda *a: sent.append(a)) == []
     assert sent == []
+
+
+def test_the_dropped_poll_refresh_slot_of_december_3_is_started_once_without_spending_the_protected_floor():
+    """#126: GitHub never started the 22:41 UTC refresh-polls slot; the keeper restarts it once, with default inputs."""
+    from cfb_analytics import freshness_monitor
+    assert 'refresh-polls.yml' in wk.RECOVERABLE
+    crons = {'refresh-polls.yml': freshness_monitor.workflow_crons()['refresh-polls.yml']}
+    now = datetime(2026, 12, 3, 23, 43, tzinfo=timezone.utc)
+    sent = []
+    runs = {'refresh-polls.yml': [run('2026-12-03T21:48:14Z'), run('2026-12-03T20:02:43Z', 'workflow_dispatch')]}
+    actions = wk.recover_missed(runs, now, crons, lambda wf, inputs: sent.append((wf, inputs)))
+    assert sent == [('refresh-polls.yml', None)] and 'due Dec 03 22:41' in actions[0]
+    runs['refresh-polls.yml'].insert(0, run('2026-12-03T23:43:30Z', 'workflow_dispatch'))
+    assert wk.recover_missed(runs, now, crons, lambda wf, inputs: sent.append((wf, inputs))) == [] and len(sent) == 1
+    busy = {'refresh-polls.yml': [run('2026-12-03T23:40:00Z', 'workflow_dispatch', 'queued')] + runs['refresh-polls.yml'][1:]}
+    assert wk.recover_missed(busy, now, crons, lambda *a: sent.append(a)) == [] and len(sent) == 1

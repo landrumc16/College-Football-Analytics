@@ -51,7 +51,7 @@ def test_registry_rejects_unknown_priority_and_unregistered_schedules(tmp_path):
 
 
 def test_keeper_recovers_exactly_the_workflows_the_registry_declares():
-    assert watch_keeper.RECOVERABLE == ('refresh-data.yml', 'v8-stats-refresh.yml')
+    assert watch_keeper.RECOVERABLE == ('refresh-data.yml', 'refresh-polls.yml', 'v8-stats-refresh.yml')
 
 
 # ---- V10-1.5 resource scheduler --------------------------------------------------------------------------------
