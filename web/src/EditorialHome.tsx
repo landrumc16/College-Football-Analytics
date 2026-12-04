@@ -103,6 +103,5 @@ export default function EditorialHome({ report, games, favorites, poll, favorite
         {spotlight?.trajectory ? <button className="editorial-story-link" onClick={() => onSpotlight(spotlight.team)}><strong>{spotlight.team} is trending up.</strong><span>FBS win rate: {percent(spotlight.trajectory.windows['3'])} over 3 years, compared with {percent(spotlight.trajectory.windows['10'])} over 10 years.</span><small>2016–2025 archive · 2020 excluded <span aria-hidden="true">↗</span></small></button> : <p className="editorial-empty">No reviewed rising-program finding is available.</p>}
       </section>
     </div>
-    <p className="editorial-caveat">Model estimates, not guarantees. Rankings are our model; historical trends are descriptive.</p>
   </div>
 }

@@ -7,6 +7,7 @@ import {startAsDeclinedVisitor} from './consent-prompt.mjs'
 import { hasPendingGame, pendingSchools } from './schedule-data.mjs'
 const port=4396,base=`http://127.0.0.1:${port}/`,out='web/favorite-defaults-evidence'
 const report=JSON.parse(await readFile('web/dist/season-report.json','utf8'))
+const paths=await readFile('web/dist/v10-playoff-paths.json','utf8').then(JSON.parse,()=>null)
 const server=spawn('npm',['run','preview','--','--host','127.0.0.1','--port',String(port),'--strictPort'],{cwd:'web',stdio:'ignore',detached:true})
 let browser
 const results=[]
@@ -66,6 +67,9 @@ try{
   await p.getByLabel('Find a Game by Team Name',{exact:true}).fill(other);await p.locator('.market-game-results button').first().click()
   const chosen=await p.locator('.market-selected-game').innerText();assert.ok(chosen.includes(other),chosen)
   await section(p,'Home');await section(p,'Research','Market Intelligence');assert.equal(await p.locator('.market-selected-game').innerText(),chosen)
+  // Championship & Playoff Paths starts at the favorite whenever the favorite has a published path.
+  if(paths){await section(p,'Playoffs','CFP Projections');const pathTeam=field(p,'Playoff path team');await pathTeam.waitFor()
+  if(paths.teams.some(t=>t.team==='Texas Tech'))assert.equal(await pathTeam.inputValue(),'Texas Tech')}
   await section(p,'Playoffs');await p.getByRole('button',{name:'Explore Scenarios',exact:true}).click()
   const match=field(p,'Scenario matchup');await match.waitFor()
   if(hasPendingGame(report,'Texas Tech')){await p.waitForFunction(()=>document.querySelector('[aria-label="Scenario matchup"]')?.value)

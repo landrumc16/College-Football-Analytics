@@ -77,6 +77,15 @@ jobs:
         run: npm run build
       - name: Verify production dashboard bundle identity
         run: python scripts/verify_dashboard_bundle.py
+      - name: Stage production-published V9 evidence for every browser journey
+        run: |
+          # dashboard.yml publishes team-intelligence.json and v9-accountability.json next to the app; they place the
+          # My Teams briefing on Home. Every browser journey below sees the same files and layout as production
+          # (Pass E: the Home two-screen check once passed here while production Home was taller).
+          mkdir -p /tmp/v9-evidence
+          node scripts/v9_intelligence.mjs /tmp/v9-evidence
+          python -m scripts.v9_accountability --output /tmp/v9-evidence/v9-accountability.json
+          cp /tmp/v9-evidence/team-intelligence.json /tmp/v9-evidence/v9-accountability.json web/dist/
       - name: Check historical publication safeguards
         run: |
           node web/tests/historical-publication.mjs
@@ -134,13 +143,8 @@ jobs:
         run: node web/tests/stat-explanations.mjs
       - name: Verify team briefings, Structured Football Analyst, playoff paths and Pass D accessibility (five widths)
         run: |
-          # Production publishes team-intelligence.json, which places the briefing on Home; stage it only for this step.
-          mkdir -p /tmp/v9-intelligence
-          node scripts/v9_intelligence.mjs /tmp/v9-intelligence
-          cp /tmp/v9-intelligence/team-intelligence.json web/dist/
           node web/tests/team-briefing.mjs
           node web/tests/accessibility-pass-d.mjs
-          rm web/dist/team-intelligence.json
       - name: Check PWA assets and poll snapshot
         run: |
           python - <<'PY'

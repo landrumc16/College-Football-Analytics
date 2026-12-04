@@ -47,12 +47,12 @@ export function HomeBriefing({ team, strength, onUnderstand }: { team: string; s
   const lead = briefing(team, sources)
   const changeCount = saved.reduce((n, t) => n + changesSince(baseline[t], current[t], value.report).length, 0)
   const followed = scope === 'first' ? saved.slice(0, 1) : saved
-  // One collapsed line on Home: the summary carries the lead team's headline; the existing team row below already opens
+  // One collapsed line on Home: the summary carries the lead team's headline (its strength opens with the briefing); the existing team row below already opens
   // its profile, so the brief adds no second profile button and no extra lines until it is opened.
   return <div className="intelligence-brief home-briefing" aria-label={`${team} briefing`} role="group">
     <details className="team-briefing" onToggle={e => setOpen((e.target as HTMLDetailsElement).open)}>
-      <summary aria-label={`${team}: ${lead.headline}${strength ? `, strength ${strength}` : ''}. My Teams Briefing: ${changeCount ? `${changeCount} change${changeCount === 1 ? '' : 's'} since your last visit` : 'no changes since your last visit'}`}>
-        <span><strong>{team}</strong> · {lead.headline}{strength ? ` · Strength ${strength}` : ''}</span>
+      <summary aria-label={`${team}: ${lead.headline}. My Teams Briefing: ${changeCount ? `${changeCount} change${changeCount === 1 ? '' : 's'} since your last visit` : 'no changes since your last visit'}`}>
+        <span><strong>{team}</strong> · {lead.headline}</span>
         {' · '}<span className="briefing-open">Briefing{changeCount ? <span className="briefing-count"> · {changeCount} New</span> : null}</span></summary>
       {open && <div className="briefing-body">
         {saved.length > 1 && <label className="briefing-scope">Brief <select aria-label="Teams to brief" value={scope} onChange={e => { const v = e.target.value as 'all' | 'first'; setScope(v); write('localStorage', SCOPE, v) }}><option value="all">All My Teams</option><option value="first">First Team Only</option></select></label>}
@@ -60,7 +60,7 @@ export function HomeBriefing({ team, strength, onUnderstand }: { team: string; s
           const b = briefing(t, sources)
           const changes = changesSince(baseline[t], current[t], value.report)
           return <article key={t} className="briefing-card" aria-label={`${t} briefing details`}>
-            {t !== team && <p><strong>{t}</strong> · {b.headline}</p>}
+            {t !== team ? <p><strong>{t}</strong> · {b.headline}</p> : strength && <p className="briefing-strength"><strong>Strength {strength}</strong></p>}
             {b.path && <p>{b.path}</p>}
             <p className="briefing-changes"><strong>Since Your Last Visit:</strong> {!baseline[t] ? 'First visit saved in this browser; changes appear next time.' : changes.length ? changes.map(c => c.text).join(' · ') : 'No changes.'}</p>
             <p className="briefing-links"><button type="button" onClick={() => t === team ? onUnderstand() : value.onOpen({ label: 'Profile', tab: 'profile' }, t)}>{t === team ? 'Understand This Team' : 'Team Profile'}</button> <button type="button" onClick={() => value.onOpen({ label: 'Paths', tab: 'cfp' }, t)}>Playoff Path</button></p>
