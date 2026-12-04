@@ -2,10 +2,12 @@
 // engine: iPhone SE, 13, 14 Pro Max, iPad Mini, desktop Safari), Chromium (Pixel 7, Galaxy S9+) and Firefox (desktop) profiles. EMULATION: real browser
 // engines with device viewports, touch and mobile user agents; not physical hardware. Offline-app steps are recorded
 // but not asserted on WebKit, whose headless Linux build crashes after a service worker registers (a test-engine
-// limitation; see docs/V9-DEVICE-TESTING.md). Exits non-zero on any journey defect, overflow or page error.
+// limitation; see docs/V9-DEVICE-TESTING.md); on Chromium and Firefox the offline page and recovery are asserted after a
+// genuine network loss. Exits non-zero on any journey defect, offline failure, overflow or page error.
 // Usage: node web/tests/device-profiles.mjs <evidence-dir>   (after node scripts/v9_preview.mjs)
 import { writeFile, readFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
+import { createServer, connect } from 'node:net';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium, webkit, firefox, devices } from 'playwright';
 import { startAsDeclinedVisitor } from './consent-prompt.mjs';
@@ -15,7 +17,18 @@ const out = process.argv[2];
 const PORT = 4391, base = `http://127.0.0.1:${PORT}/`;
 const DEST = ['Home', 'Rankings', 'Teams', 'Playoffs', 'Research'];
 const PROFILES = process.env.DEVICE_PROFILES === 'chromium' ? [['Pixel 7', chromium]] : [['iPhone SE', webkit], ['iPhone 13', webkit], ['iPhone 14 Pro Max', webkit], ['iPad Mini', webkit], ['Pixel 7', chromium], ['Galaxy S9+', chromium], ['Desktop Firefox', firefox], ['Desktop Safari', webkit]];
-const server = spawn('npx', ['vite', 'preview', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'], { cwd: 'web', stdio: 'ignore', detached: true });
+const server = spawn('npx', ['vite', 'preview', '--host', '127.0.0.1', '--port', String(PORT + 1), '--strictPort'], { cwd: 'web', stdio: 'ignore', detached: true });
+// A TCP gate in front of the preview server: closing it makes the origin genuinely unreachable, including to
+// service-worker fetches, which the emulated offline flag does not reach in every Chromium build (mobile-smoke.mjs).
+let denyNetwork = false; const connections = new Set();
+const gate = createServer(socket => {
+  if (denyNetwork) { socket.destroy(); return; }
+  const upstream = connect(PORT + 1, '127.0.0.1');
+  for (const c of [socket, upstream]) { connections.add(c); c.on('close', () => connections.delete(c)); c.on('error', () => { socket.destroy(); upstream.destroy(); }); }
+  socket.pipe(upstream); upstream.pipe(socket);
+});
+await new Promise(resolve => gate.listen(PORT, '127.0.0.1', resolve));
+const cutNetwork = deny => { denyNetwork = deny; if (deny) for (const c of connections) c.destroy(); };
 // Freeze the clock to the actual staged data; choose only games it still lists as unplayed.
 const fixtureReport = JSON.parse(await readFile('web/dist/season-report.json', 'utf8'));
 const fixtureIntelligence = JSON.parse(await readFile('web/dist/team-intelligence.json', 'utf8'));
@@ -147,14 +160,16 @@ try {
       R.serviceWorker = await page.evaluate(async () => !!(await Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(() => r(null), 8000))])));
       await page.goto(base, { waitUntil: 'load' }).catch(e => { R.reloadError = e.message.slice(0, 120) }); await page.waitForTimeout(1000);
       R.controlled = await page.evaluate(() => !!navigator.serviceWorker.controller).catch(e => { R.controlError = e.message.slice(0, 120); return null });
-      await ctx.setOffline(true);
+      await ctx.setOffline(true); cutNetwork(true);
       await page.goto(base, { waitUntil: 'domcontentloaded' }).catch(e => { R.offlineNavError = e.message.slice(0, 120) }); await page.waitForTimeout(1500);
       R.offlineText = (await page.locator('body').innerText().catch(() => '')).replace(/\s+/g, ' ').slice(0, 160);
       R.offlinePage = /offline/i.test(R.offlineText);
       await page.screenshot({ path: `${out}/${name.replace(/\W+/g, '-').toLowerCase()}-offline.png` }).catch(() => {});
-      await ctx.setOffline(false); await page.goto(base, { waitUntil: 'networkidle' });
+      cutNetwork(false); await ctx.setOffline(false); await page.goto(base, { waitUntil: 'networkidle' });
       R.onlineRecovered = /College Football/.test(await page.locator('h1').first().innerText());
-    } catch (e) { R.pwaError = e.message.slice(0, 160); }
+    } catch (e) { R.pwaError = e.message.slice(0, 160); cutNetwork(false); }
+    // Offline page and recovery are asserted on every engine except headless WebKit (documented crash, see header).
+    if (engine !== webkit && !(R.offlinePage && R.onlineRecovered)) defects.push(`${name}: offline page ${R.offlinePage}, recovery ${R.onlineRecovered}`);
     for (const [k, v] of Object.entries(J)) if (!v) defects.push(`${name}: journey ${k} failed`);
     R.errors = errors; if (errors.length) defects.push(`${name}: page errors ${errors.join(' | ').slice(0, 200)}`);
     results[name] = R;
@@ -162,6 +177,7 @@ try {
   }
 } finally {
   try { process.kill(-server.pid, 'SIGTERM'); } catch {}
+  gate.close();
   await writeFile(`${out}/device-profile-results.json`, JSON.stringify({ results, defects }, null, 1));
   if (defects.length) process.exitCode = 1;
   console.log(JSON.stringify({ defects, summary: Object.fromEntries(Object.entries(results).map(([k, v]) => [k, { engine: v.engine, journeys: v.journeys, sw: v.serviceWorker, controlled: v.controlled, offline: v.offlinePage, offlineText: v.offlineText, offlineNavError: v.offlineNavError, reloadError: v.reloadError, recovered: v.onlineRecovered, pwaError: v.pwaError, scenario: v.scenarioDebug }])) }, null, 1));
