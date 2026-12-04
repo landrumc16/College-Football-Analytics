@@ -32,6 +32,26 @@ Emulated devices and automated accessibility checks are testing. They are never 
 | In progress | 1 | G.5 issue #74 operational acceptance |
 | Planned | 1 | 10.2 human usability testing (not conducted) |
 
+### What is outstanding for each requirement
+
+Every requirement below operational verification carries one category in `docs/v10-traceability.json` (enforced by `tests/test_v10_traceability.py`):
+
+| Category | Count | Requirements |
+| --- | --- | --- |
+| Long-term operational acceptance | 43 | Deployed capabilities awaiting observation over a full acceptance window, including G.1 (≥100 games, 6 releases) and G.5 (#74) |
+| Completed engineering awaiting a real-world event | 10 | 2.5 latency ledger, 5.5 scheduled agenda, 5.7 (2027 games), 7.3/7.4 (first scheduled run Dec 9), 8.3/8.4 (Selection Sunday), 10.3–10.5 (final package) |
+| Implemented, awaiting deployment | 3 | 6.1, 6.2, 10.1 (PR #132) |
+| Testing limitation | 3 | 9.4 manual screen reader, 9.5 and 10.2 human usability |
+| Unavailable source information | 2 | 7.1 verified starting quarterbacks, 7.2 official availability |
+| Incomplete engineering | 0 | — |
+
+**Explicit owner acceptance requested** for the parts that cannot reasonably be completed:
+- **6.1:** 14 disputed Coaches team-weeks stay unknown; the reconciliation source's listing is shown but not treated as verified.
+- **6.2:** historical CFP releases are corroborated by two aggregators, not confirmed against the official site (bot protection; historical pages not catalogued).
+- **7.1 / 7.2:** no permitted verified source exists; the values stay unknown.
+- **9.4:** no manual screen-reader review or testing with disabled users.
+- **10.2:** no human usability sessions.
+
 ### Corrections made during this review
 
 - **G.1 (five-minute objective).** Changed from "operationally verified" to **deployed**.
@@ -114,9 +134,9 @@ Each capability has one primary home, with links from other destinations. `conte
 - **Credentials:** none in tracked files. The CI security job audits dependencies.
 - **Runtime dependencies:** `npm audit --omit=dev` reports **0 vulnerabilities**.
 - **Development-only advisories:** two remain (esbuild ≤ 0.24.2 through Vite ≤ 6.4.3, GHSA-67mh-4wv8-2f99).
-  - They affect only the local development server.
-  - The production site is static files, and neither tool runs there.
-  - The fix is a breaking major Vite upgrade, and `web/package.json` is protected. This is accepted and documented, not changed.
+  - They concern a running development server, which lets other web pages read its responses.
+  - **Exposure reviewed (Dec 4):** no workflow or test starts the development server. All 25 local preview servers in the browser tests bind to `127.0.0.1` on short-lived CI runners or a developer machine. Production is static files on GitHub Pages, where neither tool runs. `tests/test_v10_security.py::test_development_servers_are_never_publicly_exposed` now enforces this (it fails if a server binds elsewhere or `vite dev` is introduced).
+  - The fix is a breaking major Vite upgrade in the protected `web/package.json`. It is not made during championship weekend; it is documented and deferred.
 - **Privacy:**
   - Analytics is opt-in only, and Global Privacy Control and Do Not Track are honored.
   - No names, search text, favorite lists or full URLs are collected.
@@ -136,6 +156,20 @@ The candidate was compared with production `main` on identical live data. Measur
 | CFP bracket (median) | 315 ms | 285 ms |
 
 Every median lies within the other build's run-to-run range, so there is no measurable regression.
+
+**Scenario benchmark variability** (`docs/evidence/v10/benchmark-variability-2026-12-04.json`): 32 CI runs since Nov 28 of the unchanged 4× CPU scenario benchmark (median of five, 3,000 ms budget).
+
+| Runner CPU | Runs | Median | Range | Over budget |
+| --- | --- | --- | --- | --- |
+| AMD EPYC 9V45 | 4 | 1,922 ms | 1,735–2,045 | 0 |
+| Intel Xeon 6975P-C | 17 | 2,500 ms | 2,468–2,548 | 0 |
+| AMD EPYC 9V74 | 6 | 2,561 ms | 2,359–2,739 | 0 |
+| AMD EPYC 7763 | 3 | 2,995 ms | 2,959–3,128 | 1 |
+| Intel Xeon Platinum 8370C | 2 | 3,050 ms | 3,043–3,057 | 2 |
+
+- The variation comes from the runner hardware: throttling slows each host by a fixed factor, so the fixed budget depends on the machine. On one CPU model results are stable.
+- Every over-budget run was on the two oldest runner types. No code regression is indicated.
+- **Decision:** the 3,000 ms budget and the method stay unchanged. Runner CPU and samples are logged, so a failure on a fast runner would point to a real regression.
 
 ## 9. Recovery and rollback
 

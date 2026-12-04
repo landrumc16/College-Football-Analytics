@@ -24,7 +24,12 @@
     "tests/test_v10_pass_a.py::test_registry_rejects_unknown_priority_and_unregistered_schedules",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 111,"
    ],
-   "note": "`event_watcher` → registry"
+   "note": "`event_watcher` → registry",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-1.2",
@@ -42,7 +47,12 @@
     "tests/test_v10_pass_a.py::test_fast_lane_files_are_checked_with_the_same_contracts",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 111,"
    ],
-   "note": "per-artifact checks → catalogue"
+   "note": "per-artifact checks → catalogue",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-1.3",
@@ -57,7 +67,12 @@
     "tests/test_v10_pass_a.py::test_ledger_appends_and_summarizes_without_ever_raising",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 111,"
    ],
-   "note": "event ledger → unified ledger"
+   "note": "event ledger → unified ledger",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-1.4",
@@ -74,7 +89,12 @@
     "tests/test_v10_traceability.py::test_claimed_levels_have_existing_implementation_and_evidence",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 111,"
    ],
-   "note": "this table → machine-readable"
+   "note": "this table → machine-readable",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-1.5",
@@ -90,7 +110,12 @@
     "tests/test_v10_pass_a.py::test_event_days_counted_from_the_schedule_and_release_calendar",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 111,"
    ],
-   "note": "`quota_client`, watcher quota plan"
+   "note": "`quota_client`, watcher quota plan",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-2.1",
@@ -109,7 +134,12 @@
     "tests/test_v10_pass_a.py::test_integrity_failures_become_freshness_alerts_with_severity",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 111,"
    ],
-   "note": "`freshness_monitor`"
+   "note": "`freshness_monitor`",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-2.2",
@@ -127,7 +157,12 @@
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 111,",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 127,"
    ],
-   "note": "`watch_keeper.recover_missed`, chain; genuine production recovery observed: keeper restarted a dropped refresh-polls slot (run 47238943231, Dec 4, PR #127)"
+   "note": "`watch_keeper.recover_missed`, chain; genuine production recovery observed: keeper restarted a dropped refresh-polls slot (run 47238943231, Dec 4, PR #127)",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "One genuine production recovery observed (Dec 4, run 47238943231); recovery of every scheduled workflow class not yet observed in production",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-2.3",
@@ -143,7 +178,12 @@
     "web/tests/mobile-smoke.mjs::Application Health",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 111,"
    ],
-   "note": "monitor-status → Data Sources"
+   "note": "monitor-status → Data Sources",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-2.4",
@@ -162,7 +202,12 @@
     "tests/test_v10_security.py::test_security_job_audits_dependencies",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 111,"
    ],
-   "note": "protected guard"
+   "note": "protected guard",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-2.5",
@@ -184,7 +229,12 @@
     "tests/test_v10_pass_a.py::test_latency_recording_never_extends_a_watcher_run",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 111,"
    ],
-   "note": "watcher latency, fast-lane receipts"
+   "note": "watcher latency, fast-lane receipts",
+   "outstanding": {
+    "category": "awaiting_event",
+    "detail": "The full-denominator ledger started Dec 3 and holds no completed games; championship weekend is the first event it records",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-2.6",
@@ -203,7 +253,12 @@
     "tests/test_fast_publish.py::test_dashboard_wires_the_fast_lane_with_full_build_fallback_and_guards",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 111,"
    ],
-   "note": "`fast_publish` guard"
+   "note": "`fast_publish` guard",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Rehearsed in tests; no production rollback has been needed, so it is not observed in operation",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-3.1",
@@ -224,7 +279,12 @@
     "tests/test_v10_pass_b.py::test_a_newly_completed_game_is_evaluated_automatically",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 113,"
    ],
-   "note": "Every authentic Official forecast is rescored at every build (same population as the season report)"
+   "note": "Every authentic Official forecast is rescored at every build (same population as the season report)",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-3.2",
@@ -240,7 +300,12 @@
     "tests/test_v10_pass_b.py::test_cusum_false_alarm_rate_is_below_five_percent_per_season",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 113,"
    ],
-   "note": "Calibration slope/intercept, ECE, weekly Brier vs calibrated expectation, CUSUM drift (k 0.5, h 8: about 2% false alarms per season by simulation)"
+   "note": "Calibration slope/intercept, ECE, weekly Brier vs calibrated expectation, CUSUM drift (k 0.5, h 8: about 2% false alarms per season by simulation)",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-3.3",
@@ -260,7 +325,12 @@
     "tests/test_forecast_sync.py::test_decision_cohort_uses_the_last_synchronized_set_before_kickoff",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 113,"
    ],
-   "note": "Official, Standard, Momentum on identical retained games; paired bootstrap; preliminary below 300 common games"
+   "note": "Official, Standard, Momentum on identical retained games; paired bootstrap; preliminary below 300 common games",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-3.4",
@@ -276,7 +346,12 @@
     "tests/test_v10_pass_b.py::test_recommendation_escalates_only_to_owner_review_never_to_a_change",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 113,"
    ],
-   "note": "Pre-registered rules; decisions no_change, investigate or owner_review; never a production change"
+   "note": "Pre-registered rules; decisions no_change, investigate or owner_review; never a production change",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-3.5",
@@ -294,7 +369,12 @@
     "web/tests/table-usability.mjs::MAX_ROWS",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 113,"
    ],
-   "note": "Segments (matchup, predicted margin, site, month) inside Prediction Accuracy"
+   "note": "Segments (matchup, predicted margin, site, month) inside Prediction Accuracy",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-4.1",
@@ -319,7 +399,12 @@
     "tests/test_v9_intelligence.py::test_all_supported_programs_join_their_statistics_through_the_verified_aliases",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 113,"
    ],
-   "note": "All 138 programs: quality, direction, record check, strengths, weaknesses, outlook"
+   "note": "All 138 programs: quality, direction, record check, strengths, weaknesses, outlook",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-4.2",
@@ -336,7 +421,12 @@
     "tests/test_v10_pass_b.py::test_matchup_edges_carry_sample_sizes_and_are_clear_only_beyond_uncertainty",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 113,"
    ],
-   "note": "Unit-vs-unit national rank edges for every scheduled game, with the official forecast"
+   "note": "Unit-vs-unit national rank edges for every scheduled game, with the official forecast",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-4.3",
@@ -352,7 +442,12 @@
     "tests/test_v10_pass_b.py::test_momentum_requires_practical_as_well_as_statistical_significance",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 113,"
    ],
-   "note": "Last-four vs earlier opponent-adjusted trends, labelled only beyond 1.645 SE (V8)"
+   "note": "Last-four vs earlier opponent-adjusted trends, labelled only beyond 1.645 SE (V8)",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-4.4",
@@ -370,7 +465,12 @@
     "web/tests/table-usability.mjs::MAX_ROWS",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 113,"
    ],
-   "note": "Collapsed by default inside Understand This Team; no new destination"
+   "note": "Collapsed by default inside Understand This Team; no new destination",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-4.5",
@@ -387,7 +487,12 @@
     "tests/test_v10_pass_c.py::test_reused_holdout_support_is_never_called_validated_or_confirmed",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
-   "note": "Stock Watch, `cfp`"
+   "note": "Stock Watch, `cfp`",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-4.6",
@@ -404,7 +509,12 @@
     "tests/test_v10_pass_c.py::test_reused_holdout_support_is_never_called_validated_or_confirmed",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
-   "note": "Contenders & Pretenders"
+   "note": "Contenders & Pretenders",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-4.7",
@@ -420,7 +530,12 @@
     "tests/test_v10_pass_c.py::test_national_classifications_follow_rules_and_name_evidence",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
-   "note": "ratings, close-game data"
+   "note": "ratings, close-game data",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-4.8",
@@ -437,7 +552,12 @@
     "tests/test_v10_pass_c.py::test_r3_confirmatory_verdict_uses_the_holdout_only",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
-   "note": "incumbent probabilities"
+   "note": "incumbent probabilities",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-4.9",
@@ -453,7 +573,12 @@
     "tests/test_v10_pass_c.py::test_national_classifications_follow_rules_and_name_evidence",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
-   "note": "V8 adjusted stats"
+   "note": "V8 adjusted stats",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-4.10",
@@ -471,7 +596,12 @@
     "tests/test_v10_pass_c.py::test_national_classifications_follow_rules_and_name_evidence",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
-   "note": "Multi-season improvement and decline: existing Program Trajectory (V5); current-season direction (Pass B outlook) and Better Than Their Record (Pass C, R7/R8 evidence). No separate new decline view was built (no roadmap expansion)"
+   "note": "Multi-season improvement and decline: existing Program Trajectory (V5); current-season direction (Pass B outlook) and Better Than Their Record (Pass C, R7/R8 evidence). No separate new decline view was built (no roadmap expansion)",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-5.1",
@@ -488,7 +618,12 @@
     "tests/test_v10_pass_c.py::test_registry_preregisters_every_study_and_records_holdout_reuse",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
-   "note": "V8 protocol pattern"
+   "note": "V8 protocol pattern",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-5.2",
@@ -505,7 +640,12 @@
     "tests/test_v10_pass_c.py::test_every_study_reproduces_exactly_from_retained_data",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
-   "note": "research scripts"
+   "note": "research scripts",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-5.3",
@@ -523,7 +663,12 @@
     "tests/test_v10_pass_c.py::test_reused_holdout_support_is_never_called_validated_or_confirmed",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
-   "note": "as-of contracts"
+   "note": "as-of contracts",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-5.4",
@@ -541,7 +686,12 @@
     "tests/test_v10_pass_c.py::test_at_least_twelve_studies_completed_with_null_results_kept",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
-   "note": "`backtest`, `v4_*`, `v34_*`, `v7_validation`"
+   "note": "`backtest`, `v4_*`, `v34_*`, `v7_validation`",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-5.5",
@@ -559,7 +709,12 @@
     "tests/test_v10_pass_c.py::test_research_specialists_are_background_and_zero_cost",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
-   "note": "coordinator scheduler"
+   "note": "coordinator scheduler",
+   "outstanding": {
+    "category": "awaiting_event",
+    "detail": "The agenda has run in the weekly research workflow; its first scheduled run with historical acquisition is after Selection Sunday (Wednesday Dec 9)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-5.6",
@@ -575,7 +730,12 @@
     "tests/test_v10_pass_c.py::test_publication_matches_results_and_contract",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
-   "note": "`HistoricalResults.tsx`"
+   "note": "`HistoricalResults.tsx`",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-5.7",
@@ -593,7 +753,12 @@
     "tests/test_v10_pass_c.py::test_r15_reports_nothing_before_its_evaluation_date_and_applies_the_rule_after",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
-   "note": "Registered and frozen (published in the Research Laboratory); the single prospective evaluation runs on 2027 games after 2028-01-25, so it cannot be operationally verified in Version 10"
+   "note": "Registered and frozen (published in the Research Laboratory); the single prospective evaluation runs on 2027 games after 2028-01-25, so it cannot be operationally verified in Version 10",
+   "outstanding": {
+    "category": "awaiting_event",
+    "detail": "Frozen for its single prospective evaluation on 2027 games",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-6.1",
@@ -612,7 +777,12 @@
     "tests/test_v10_ranking_history.py::test_reconciliation_never_modifies_the_verified_weekly_archive",
     "tests/test_v10_ranking_history.py::test_acquisition_waits_for_selection_sunday_event_windows_and_the_background_budget"
    ],
-   "note": "Weekly AP and Coaches placements 2016-2026 are two-publisher verified (College Poll Archive with SportsDataverse, built Dec 1; 310 two-source weeks, 42 preseason/final weeks from the reviewed archives); the 2025 preseason is ingested from the cross-checked archive. Residual gaps (research/archive/polls/weekly-poll-reconciliation.json): 14 disputed Coaches team-weeks 2018-2024 and the December 20, 2020 week (AP single-source, Coaches missing). The reconciliation listing is acquired by the weekly research workflow after Selection Sunday within the background budget, once this code is merged; the verified archive is never altered"
+   "note": "Weekly AP and Coaches placements 2016-2026 are two-publisher verified (College Poll Archive with SportsDataverse, built Dec 1; 310 two-source weeks, 42 preseason/final weeks from the reviewed archives); the 2025 preseason is ingested from the cross-checked archive. Residual gaps (research/archive/polls/weekly-poll-reconciliation.json): 14 disputed Coaches team-weeks 2018-2024 and the December 20, 2020 week (AP single-source, Coaches missing). The reconciliation listing is acquired by the weekly research workflow after Selection Sunday within the background budget, once this code is merged; the verified archive is never altered",
+   "outstanding": {
+    "category": "awaiting_deployment",
+    "detail": "Weekly archive verified; the reconciliation listing for the residual gaps runs in the weekly research workflow once PR #132 is merged. Disputed team-weeks stay unknown",
+    "requires_owner_acceptance": true
+   }
   },
   {
    "id": "V10-6.2",
@@ -631,7 +801,12 @@
     "tests/test_v10_ranking_history.py::test_committed_archive_accepts_nothing_without_two_sources_and_names_no_unresolved_team",
     "tests/test_v10_ranking_history.py::test_registered_as_background_work_in_the_existing_weekly_workflow"
    ],
-   "note": "Official CFP releases from 2026 are archived with evidence. 2014-2025: 72 committee releases found in the public SportsDataverse files (one duplicate postseason label in 2014; one team id unresolved), single-source until CollegeFootballData is acquired (14 calls, weekly research workflow, after Selection Sunday and merge). A release is accepted only when both list the same order. Official confirmation is not attempted: the committee site is behind bot protection for automated clients and its historical release pages are not catalogued; source independence is not established"
+   "note": "Official CFP releases from 2026 are archived with evidence. 2014-2025: 72 committee releases found in the public SportsDataverse files (one duplicate postseason label in 2014; one team id unresolved), single-source until CollegeFootballData is acquired (14 calls, weekly research workflow, after Selection Sunday and merge). A release is accepted only when both list the same order. Official confirmation is not attempted: the committee site is behind bot protection for automated clients and its historical release pages are not catalogued; source independence is not established",
+   "outstanding": {
+    "category": "awaiting_deployment",
+    "detail": "Acquisition and archive builder tested; releases are accepted only after CollegeFootballData is acquired (after merge, scheduled run). Official confirmation of historical releases is unavailable (bot protection, uncatalogued pages)",
+    "requires_owner_acceptance": true
+   }
   },
   {
    "id": "V10-6.3",
@@ -646,7 +821,12 @@
     "tests/test_v10_pass_c.py::test_ranking_movement_counts_weeks_and_net_change",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
-   "note": "`ranking_depth`, Stock Watch"
+   "note": "`ranking_depth`, Stock Watch",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-6.4",
@@ -661,7 +841,12 @@
     "tests/test_v5_program_trajectory.py::test_2020_disruption_excluded",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
-   "note": "Existing V5 Program Trajectory (deployed and preserved); V10 adds the retained-observation team trajectory in Team Profile (Pass B)"
+   "note": "Existing V5 Program Trajectory (deployed and preserved); V10 adds the retained-observation team trajectory in Team Profile (Pass B)",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-6.5",
@@ -678,7 +863,12 @@
     "web/tests/content-homes.mjs::Poll Movement",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
-   "note": "Deployed in Pass C. Pass E (tested, not yet deployed) gives each view one home: Poll Movement in Rankings > Poll Rankings, cross-conference record joined into Conference Races; content-homes.mjs enforces it"
+   "note": "Deployed in Pass C. Pass E (tested, not yet deployed) gives each view one home: Poll Movement in Rankings > Poll Rankings, cross-conference record joined into Conference Races; content-homes.mjs enforces it",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-6.6",
@@ -693,7 +883,12 @@
     "tests/test_v10_pass_c.py::test_national_classifications_follow_rules_and_name_evidence",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
-   "note": "Season adjusted EPA ranks 2016-2025 computed offline from retained V8 team-games (Historical Comparisons, R4). No new acquisition needed (0 CFBD)"
+   "note": "Season adjusted EPA ranks 2016-2025 computed offline from retained V8 team-games (Historical Comparisons, R4). No new acquisition needed (0 CFBD)",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-7.1",
@@ -708,7 +903,12 @@
     "tests/test_v10_pass_c.py::test_personnel_unknown_stays_unknown_and_no_quarterback_inference",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
-   "note": "Unknown by rule: no verified official source is retained, so the published value is unknown (never inferred, passing attempts never used). The coverage table states the limitation"
+   "note": "Unknown by rule: no verified official source is retained, so the published value is unknown (never inferred, passing attempts never used). The coverage table states the limitation",
+   "outstanding": {
+    "category": "source_unavailable",
+    "detail": "No verified official starting-quarterback source is retained; shown as unknown, never inferred",
+    "requires_owner_acceptance": true
+   }
   },
   {
    "id": "V10-7.2",
@@ -723,7 +923,12 @@
     "tests/test_v10_pass_c.py::test_personnel_unknown_stays_unknown_and_no_quarterback_inference",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
-   "note": "Unknown by rule: no verified official source is retained, so the published value is unknown (never inferred, passing attempts never used). The coverage table states the limitation"
+   "note": "Unknown by rule: no verified official source is retained, so the published value is unknown (never inferred, passing attempts never used). The coverage table states the limitation",
+   "outstanding": {
+    "category": "source_unavailable",
+    "detail": "No official availability source is retained; shown as unknown",
+    "requires_owner_acceptance": true
+   }
   },
   {
    "id": "V10-7.3",
@@ -738,7 +943,12 @@
     "tests/test_v10_pass_c.py::test_personnel_acquisition_waits_for_selection_sunday_and_budget",
     "tests/test_v10_pass_c.py::test_raw_personnel_responses_never_enter_the_repository"
    ],
-   "note": "Acquisition built and deployed in v10-research.yml; gated to run from 2026-12-07 within the 40-call monthly background budget. Coverage is unknown until it executes"
+   "note": "Acquisition built and deployed in v10-research.yml; gated to run from 2026-12-07 within the 40-call monthly background budget. Coverage is unknown until it executes",
+   "outstanding": {
+    "category": "awaiting_event",
+    "detail": "Acquisition deployed on main; first scheduled run Wednesday Dec 9, only within the background budget",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-7.4",
@@ -753,7 +963,12 @@
     "tests/test_v10_pass_c.py::test_personnel_acquisition_waits_for_selection_sunday_and_budget",
     "tests/test_v10_pass_c.py::test_raw_personnel_responses_never_enter_the_repository"
    ],
-   "note": "Acquisition built and deployed in v10-research.yml; gated to run from 2026-12-07 within the 40-call monthly background budget. Coverage is unknown until it executes"
+   "note": "Acquisition built and deployed in v10-research.yml; gated to run from 2026-12-07 within the 40-call monthly background budget. Coverage is unknown until it executes",
+   "outstanding": {
+    "category": "awaiting_event",
+    "detail": "Acquisition deployed on main; first scheduled run Wednesday Dec 9, only within the background budget",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-7.5",
@@ -769,7 +984,12 @@
     "tests/test_v10_pass_c.py::test_personnel_unknown_stays_unknown_and_no_quarterback_inference",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
-   "note": "`coaching`, `announcements`"
+   "note": "`coaching`, `announcements`",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-7.6",
@@ -786,7 +1006,12 @@
     "tests/test_v10_pass_c.py::test_raw_personnel_responses_never_enter_the_repository",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 115,"
    ],
-   "note": "—"
+   "note": "—",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-8.1",
@@ -803,7 +1028,12 @@
     "tests/test_v10_qualification.py::test_archived_season_replay_evidence_passed_without_look_ahead",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 122,"
    ],
-   "note": "`cfp`, `v6_scenarios`"
+   "note": "`cfp`, `v6_scenarios`",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-8.2",
@@ -818,7 +1048,12 @@
     "tests/test_v10_playoff_paths.py::test_bubble_resumes_are_completed_game_facts",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 122,"
    ],
-   "note": "M6 resumé metrics"
+   "note": "M6 resumé metrics",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-8.3",
@@ -836,7 +1071,12 @@
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 122,",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 129,"
    ],
-   "note": "Deployed (Pass D; official display PR #129). Live 5-minute measurement awaits the real official field on Selection Sunday, Dec 6"
+   "note": "Deployed (Pass D; official display PR #129). Live 5-minute measurement awaits the real official field on Selection Sunday, Dec 6",
+   "outstanding": {
+    "category": "awaiting_event",
+    "detail": "Official bracket display deployed; the real official field arrives on Selection Sunday (Dec 6)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-8.4",
@@ -851,7 +1091,12 @@
     "tests/test_v10_playoff_paths.py::test_official_selections_decide_selection_and_accountability_scores_the_archive",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 122,"
    ],
-   "note": "Deployed. The immutable pre-selection archive is written when the official field is applied, then scored; awaits Selection Sunday, Dec 6"
+   "note": "Deployed. The immutable pre-selection archive is written when the official field is applied, then scored; awaits Selection Sunday, Dec 6",
+   "outstanding": {
+    "category": "awaiting_event",
+    "detail": "The immutable pre-selection archive is created and scored when the official field is applied on Selection Sunday",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-9.1",
@@ -867,7 +1112,12 @@
     "web/tests/team-briefing.mjs::Teams to brief",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 122,"
    ],
-   "note": "`EditorialHome.tsx`"
+   "note": "`EditorialHome.tsx`",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-9.2",
@@ -882,7 +1132,12 @@
     "web/tests/briefing-unit.mjs::since-last-visit",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 122,"
    ],
-   "note": "local storage"
+   "note": "local storage",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-9.3",
@@ -898,7 +1153,12 @@
     "web/tests/team-briefing.mjs::Teams to brief",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 122,"
    ],
-   "note": "`FavoriteDefaults.tsx`"
+   "note": "`FavoriteDefaults.tsx`",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Deployed and working; operational verification needs observation across a full acceptance window (rest of the season, bowls and the next poll and CFP cycle)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-9.4",
@@ -913,7 +1173,12 @@
     "docs/evidence/v10/accessibility-pass-d.json::WCAG 2.1 A/AA",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 122,"
    ],
-   "note": "Automated WCAG 2.1 AA (axe), keyboard, focus, target-size and 200% text checks. A manual screen-reader review was not conducted"
+   "note": "Automated WCAG 2.1 AA (axe), keyboard, focus, target-size and 200% text checks. A manual screen-reader review was not conducted",
+   "outstanding": {
+    "category": "testing_limitation",
+    "detail": "Automated WCAG 2.1 AA, keyboard and focus checks pass; a manual screen-reader review and testing with disabled users cannot be performed here",
+    "requires_owner_acceptance": true
+   }
   },
   {
    "id": "V10-9.5",
@@ -928,7 +1193,12 @@
     "web/tests/analyst-golden.mjs::golden question",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 122,"
    ],
-   "note": "Deployed; 45/45 golden and refusal questions. Human usability sessions (V10-10.2) not conducted"
+   "note": "Deployed; 45/45 golden and refusal questions. Human usability sessions (V10-10.2) not conducted",
+   "outstanding": {
+    "category": "testing_limitation",
+    "detail": "45/45 golden and refusal questions pass; no human usability sessions",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-10.1",
@@ -946,7 +1216,12 @@
     "web/tests/device-profiles.mjs::Desktop Firefox",
     "tests/test_v10_security.py::test_security_job_audits_dependencies"
    ],
-   "note": "Consolidated CI acceptance on the Pass E branch: Python, contracts, security, five-width browser journeys, content homes, eight Chromium/Firefox/WebKit device profiles with asserted offline lifecycle, PWA, accessibility, Analyst golden set"
+   "note": "Consolidated CI acceptance on the Pass E branch: Python, contracts, security, five-width browser journeys, content homes, eight Chromium/Firefox/WebKit device profiles with asserted offline lifecycle, PWA, accessibility, Analyst golden set",
+   "outstanding": {
+    "category": "awaiting_deployment",
+    "detail": "Consolidated suite passes on the release candidate (PR #132)",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-10.2",
@@ -956,7 +1231,12 @@
    "level": "planned",
    "implementation": [],
    "evidence": [],
-   "note": "Not conducted: no human usability sessions with real fans on real devices have been recorded. Automated and emulated testing does not substitute"
+   "note": "Not conducted: no human usability sessions with real fans on real devices have been recorded. Automated and emulated testing does not substitute",
+   "outstanding": {
+    "category": "testing_limitation",
+    "detail": "Human usability sessions with real fans on real devices have not been conducted and cannot be conducted by this pipeline",
+    "requires_owner_acceptance": true
+   }
   },
   {
    "id": "V10-10.3",
@@ -969,7 +1249,12 @@
     "docs/evidence/v10/production-receipt-2026-12-04.json"
    ],
    "evidence": [],
-   "note": "Release acceptance and production receipt"
+   "note": "Release acceptance and production receipt",
+   "outstanding": {
+    "category": "awaiting_event",
+    "detail": "Final versions are produced in the final acceptance package after Selection Sunday and the remaining acquisition",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-10.4",
@@ -981,7 +1266,12 @@
     "docs/V10-RELEASE-ACCEPTANCE.md"
    ],
    "evidence": [],
-   "note": "Cost audit in the release acceptance: no paid services, public-repository Actions minutes, CFBD free tier within budget"
+   "note": "Cost audit in the release acceptance: no paid services, public-repository Actions minutes, CFBD free tier within budget",
+   "outstanding": {
+    "category": "awaiting_event",
+    "detail": "Final versions are produced in the final acceptance package after Selection Sunday and the remaining acquisition",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-10.5",
@@ -994,7 +1284,12 @@
     "docs/V10-RELEASE-ACCEPTANCE.md"
    ],
    "evidence": [],
-   "note": "This matrix at evidence-backed levels"
+   "note": "This matrix at evidence-backed levels",
+   "outstanding": {
+    "category": "awaiting_event",
+    "detail": "Final versions are produced in the final acceptance package after Selection Sunday and the remaining acquisition",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-G.1",
@@ -1010,7 +1305,12 @@
     "tests/test_v10_pass_a.py::test_latency_denominator_counts_every_due_item_including_misses_and_unmeasured",
     "docs/evidence/v10/production-receipt-2026-12-04.json::\"pr\": 111,"
    ],
-   "note": "Corrected from operationally verified: the full-denominator latency ledger started 2026-12-03 and holds no completed games yet. The 95% objective stays unverified until it holds at least 100 games and 6 ranking releases (section 7)"
+   "note": "Corrected from operationally verified: the full-denominator latency ledger started 2026-12-03 and holds no completed games yet. The 95% objective stays unverified until it holds at least 100 games and 6 ranking releases (section 7)",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "The 95% objective stays unverified until the ledger holds at least 100 games and 6 ranking releases",
+    "requires_owner_acceptance": false
+   }
   },
   {
    "id": "V10-G.2",
@@ -1056,7 +1356,20 @@
    "level": "in_progress",
    "implementation": [],
    "evidence": [],
-   "note": "production monitoring"
+   "note": "production monitoring",
+   "outstanding": {
+    "category": "long_term_operational",
+    "detail": "Issue #74 stays open until its established operational acceptance criteria are met",
+    "requires_owner_acceptance": false
+   }
   }
- ]
+ ],
+ "outstanding_categories": {
+  "awaiting_event": "Completed engineering awaiting a future real-world event",
+  "awaiting_deployment": "Implemented functionality awaiting deployment (release candidate, tested)",
+  "incomplete_engineering": "Incomplete engineering",
+  "source_unavailable": "Unavailable source information",
+  "testing_limitation": "Testing limitation",
+  "long_term_operational": "Long-term operational acceptance requirement"
+ }
 }
