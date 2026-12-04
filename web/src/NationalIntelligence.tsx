@@ -45,8 +45,9 @@ export default function NationalIntelligence() {
   const evidence = Array.isArray(section.evidence) ? section.evidence : [section.evidence]
   const level = (status: string) => status.startsWith('supported historical finding') ? 'Supported Historical Finding (Reused Holdout)' : status === 'independently confirmed' ? 'Independently Confirmed' : 'Descriptive'
   const supported = evidence.some(e => e.status.startsWith('supported historical finding'))
-  return <section className="notice national-intelligence" aria-label="National Intelligence">
-    <h3>National Intelligence</h3>
+  // Named for what it classifies: Rankings > National Intelligence is the separate team-measure view (one name, one place).
+  return <section className="notice national-intelligence" aria-label="Contender Classifications">
+    <h3>Contender Classifications</h3>
     <label>View <select aria-label="National intelligence view" value={key} onChange={e => setKey(e.target.value)}>{views.map(v => <option key={v.key} value={v.key}>{v.label}</option>)}</select></label>
     <p><strong>{supported ? 'Supported Historical Finding (Reused Holdout)' : 'Descriptive'}{section.threshold_status === 'untested threshold' ? ' · Untested Threshold' : ''}</strong> · {section.rule}.</p>
     {rows.length ? <div className="table-wrap" tabIndex={0} role="region" aria-label={view.label}><table><thead><tr>{view.columns.map(c => <th key={c}>{c}</th>)}</tr></thead><tbody>{rows.map((r, i) => { const cells = view.row(r); return <tr key={i}><th scope="row">{cells[0]}</th>{cells.slice(1).map((c, j) => <td key={j}>{c}</td>)}</tr> })}</tbody></table></div> : <p role="status">No teams meet this rule right now.</p>}
