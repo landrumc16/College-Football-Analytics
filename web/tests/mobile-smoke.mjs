@@ -481,7 +481,8 @@ try {
       if (section === 'sources') await page.getByRole('heading', { name: 'Published Data and Provenance', exact: true }).waitFor();
       if (section === 'validation') await page.getByRole('region', { name: 'Retrospective Weekly Backtest', exact: true }).waitFor();
       // Only the CFP page may display the CFP projection's full statistical table.
-      if (section !== 'cfp' && await page.getByRole('columnheader', { name: 'Avg Seed If Selected' }).count()) {
+      // Matched as th text: Playwright 1.56 (pinned in CI) gives an unscoped th no columnheader role, so a role query never fired.
+      if (section !== 'cfp' && await page.locator('main th', { hasText: /^Avg Seed If Selected$/ }).count()) {
         throw new Error(`Unrelated CFP projection table leaked into ${section}`);
       }
       const horizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);

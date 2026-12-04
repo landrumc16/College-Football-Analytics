@@ -36,7 +36,8 @@ try {
     // Playoffs > Conference Races holds the single Conference Strength table, with the cross-conference record joined in.
     await openDestination(page, 'Playoffs');
     await chooseSection(page, 'Playoffs sections', 'Conference Races');
-    const strength = page.locator('table', { has: page.getByRole('columnheader', { name: 'Best Team' }) });
+    // Header cells are matched as th elements: Playwright 1.56 (pinned in CI) gives an unscoped th no columnheader role.
+    const strength = page.locator('table', { has: page.locator('th', { hasText: /^Best Team$/ }) });
     await strength.waitFor();
     // The cross-conference record arrives with v10-national.json, after the table first renders.
     await strength.locator('tbody td', { hasText: /\d+% of \d+/ }).first().waitFor();
@@ -57,7 +58,7 @@ try {
     const cards = page.getByRole('region', { name: /12-Team CFP Bracket$/ });
     await cards.waitFor();
     assert.equal(await cards.locator('.bracket-team').count(), 12);
-    assert.equal(await page.getByRole('columnheader', { name: 'Seed / Team' }).count(), 0, 'no second seed table');
+    assert.equal(await page.locator('main th', { hasText: /^Seed \/ Team$/ }).count(), 0, 'no second seed table');
     for (const label of ['How the CFP Simulations Work']) await page.locator('details.stat-explain > summary', { hasText: label }).waitFor();
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 1, 'no horizontal overflow');
     assert.deepEqual(errors, []);
