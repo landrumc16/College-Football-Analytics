@@ -111,6 +111,8 @@ def test_automation_started_refreshes_deploy_the_site_themselves():
         deploy = job.index('- name: Deploy the site when automation started this run')
         assert deploy > commit
         step = job[deploy:].split('\n      - ')[0]
-        assert "if: success() && github.ref == 'refs/heads/main' && github.triggering_actor == 'github-actions[bot]'" in step
+        # Dec 5 2026: and only when the job actually published a commit (no duplicate redeploy of the live commit).
+        assert ("if: success() && steps.commit.outputs.published == 'true' && github.ref == 'refs/heads/main' "
+                "&& github.triggering_actor == 'github-actions[bot]'") in step
         assert 'GH_TOKEN: ${{ github.token }}' in step
         assert 'gh workflow run dashboard.yml --ref main' in step

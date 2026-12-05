@@ -1,0 +1,35 @@
+{
+  "release": "V10 recovery and permanent correction: deployment coordination, provisional visibility, season-aware guard, failure reasons",
+  "head_ref": "ccr-cc826551-5uw4py",
+  "added_files": {
+    "src/cfb_analytics/failure_reasons.py": "Names the cause of a missed publication from the failed run's own record (no provider request, no new automation)"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/fast_publish.py": {
+      "sha256": "d7c46eee6a289d4911ed61d2e12002b4fbf180ff96713d2b37fe8c1c6a0d71ef",
+      "reason": "Read-back accepts a later deployment only with verified completeness, ancestry and per-file hash (Dec 5 overlap false failures); latency measured when the data went live"
+    },
+    "src/cfb_analytics/freshness_monitor.py": {
+      "sha256": "d04377b417b8d00c1a366a08547b6450852ee0b026f7b792bd4d4f8f896e9154",
+      "reason": "No status redeployment while a deployment run is still queued; failed data refresh alert names its reason"
+    },
+    "src/cfb_analytics/watch_keeper.py": {
+      "sha256": "9aed412ad836569ef587b604d27fb2bff56507049c8c3343517994a19afd0b29",
+      "reason": "Integrity audit reads the commit (clean checkout of HEAD), never a failed refresh's uncommitted files (16 false alerts and redeployments on Dec 5)"
+    },
+    "src/cfb_analytics/event_watcher.py": {
+      "sha256": "5dff947ce837a1aae66a75ab7e5de7b8172cc2e37fa3ef51b3f2d6c75257b5af",
+      "reason": "Exhausted-retries alert names the actual reason from the last refresh's run record (GitHub metadata only, no CFBD call)"
+    },
+    "src/cfb_analytics/latency_ledger.py": {
+      "sha256": "1cacbfcff5570f031b0e04781a9777e83d1c64ed4f29d1ff4d6f24c25b8a33e6",
+      "reason": "Merging a run twice is a no-op; pending_runs lists finished watcher runs not yet recorded (chained runs raise no workflow_run event)"
+    },
+    "web/src/EditorialHome.tsx": {
+      "sha256": "34b2d67003bc5b8c22fc3465c90433d6de22b204e402b488f93e4ba6ef75887d",
+      "reason": "Optional finals prop: a published final the season report does not include yet is shown in its Featured Matchups card and the favorite's My Teams row (display only)"
+    }
+  }
+}

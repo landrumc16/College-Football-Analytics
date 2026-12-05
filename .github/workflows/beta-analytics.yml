@@ -95,6 +95,7 @@ jobs:
         run: |
           node web/tests/fast-results-unit.mjs
           node web/tests/fast-results.mjs
+          node web/tests/provisional-visibility.mjs
       - name: Existing browser, historical and PWA regressions
         if: always()
         run: |

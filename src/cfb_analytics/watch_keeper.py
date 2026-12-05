@@ -62,6 +62,30 @@ def integrity_alerts(result):
             for c in result.get("checks", []) if not c["ok"]]
 
 
+def committed_audit(head, head_time, *, cwd=".", audit=None):
+    """The live integrity audit of the commit itself, never of uncommitted files.
+
+    The keeper also runs at the end of a data refresh whose test gate failed. That workspace still holds the refreshed,
+    unpublished files, so auditing it reported the live site as not matching the repository (a false critical alert).
+    Each false alert, and its clearance a minute later, redeployed the site: 16 redundant deployments on December 5.
+    A workspace with uncommitted changes is therefore audited from a clean checkout of HEAD."""
+    import subprocess
+    import tempfile
+    from . import integrity_audit
+    audit = audit or integrity_audit.audit
+    dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=cwd, capture_output=True,
+                           text=True, check=True).stdout.strip()
+    if not dirty:
+        return audit(live=True, head=head, head_time=head_time)
+    with tempfile.TemporaryDirectory() as scratch:
+        clean = str(Path(scratch) / "head")
+        subprocess.run(["git", "worktree", "add", "--detach", clean, head], cwd=cwd, capture_output=True, check=True)
+        try:
+            return audit(root=Path(clean), live=True, head=head, head_time=head_time)
+        finally:
+            subprocess.run(["git", "worktree", "remove", "--force", clean], cwd=cwd, capture_output=True)
+
+
 def recover_missed(runs, now, crons, dispatch, *, grace=freshness_monitor.SCHEDULE_GRACE):
     """Start each recoverable workflow whose latest scheduled run is more than `grace` overdue and that has not run at
     all since (any trigger, so the recovery run itself prevents a repeat). Returns the actions taken."""
@@ -110,10 +134,9 @@ def main():
         record("operations.keeper", "recovery", {"action": line})
     try:
         import subprocess
-        from . import integrity_audit
         head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
         stamp = subprocess.run(["git", "log", "-1", "--format=%cI"], capture_output=True, text=True, check=True).stdout.strip()
-        audit = integrity_audit.audit(live=True, head=head, head_time=datetime.fromisoformat(stamp))
+        audit = committed_audit(head, datetime.fromisoformat(stamp))
         problems = integrity_alerts(audit)
         record("operations.integrity_audit", "passed" if audit["ok"] else "failed", {"failed": [a["key"] for a in problems]})
         print(f"keeper: integrity audit {'passed' if audit['ok'] else 'failed: ' + ', '.join(a['key'] for a in problems)}")

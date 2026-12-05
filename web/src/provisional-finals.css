@@ -1,0 +1,14 @@
+/* V10 recovery B: provisional and verified finals shown inline in existing cards (navy and gold, mobile first). */
+.provisional-final { margin: 0.35rem 0; padding: 0.45rem 0.6rem; border-radius: 6px; line-height: 1.35; overflow-wrap: anywhere; color: #f5f0e6; }
+.provisional-final .provisional-label { display: inline-block; font-size: 11px; letter-spacing: 1px; font-weight: 800; text-transform: uppercase; padding: 1px 6px; border-radius: 3px; margin-right: 0.25rem; }
+.provisional-final small { color: #cbd8e6; }
+/* Provisional: dashed gold, never mistaken for a verified result. Verified: solid, the established success green. */
+.provisional-final.is-provisional { border: 1px dashed #c9a227; background: rgba(201, 162, 39, 0.08); }
+.provisional-final.is-provisional .provisional-label { background: #c9a227; color: #0b1626; }
+.provisional-final.is-verified { border: 1px solid #8be5c8; background: rgba(139, 229, 200, 0.08); }
+.provisional-final.is-verified .provisional-label { background: #8be5c8; color: #0b1626; }
+td .provisional-final { margin: 0; padding: 0.2rem 0.4rem; font-size: 0.9rem; }
+.team-briefing > summary .provisional-final { display: block; margin: 0.25rem 0 0; }
+.provisional-finals-home { display: grid; gap: 0.25rem; margin: 0.5rem 0; }
+.provisional-finals-home > p:not(.provisional-final) { margin: 0; }
+.editorial-game .provisional-final, .editorial-team-identity .provisional-final { display: block; margin-top: 0.35rem; font-size: 0.85rem; text-align: left; }
