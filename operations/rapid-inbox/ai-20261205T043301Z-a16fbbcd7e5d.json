@@ -1,0 +1,45 @@
+{
+  "batch_id": "ai-20261205T043301Z-a16fbbcd7e5d",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "San Diego State",
+        "away_score": 17,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "broncosports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://broncosports.com",
+            "url": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "pac-12.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://pac-12.com",
+            "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401869542,
+        "home": "Boise State",
+        "home_score": 28,
+        "independent_families": [
+          "broncosports.com",
+          "pac-12.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-05T04:33:01.688448+00:00",
+        "overtime": false,
+        "published_at": "2026-12-05T04:33:01.688448+00:00",
+        "source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      }
+    }
+  ]
+}
