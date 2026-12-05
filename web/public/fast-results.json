@@ -8,7 +8,8 @@
     "ai-20261205T023008Z-7d3633e7b559": "31fec65485a7cb9cc61642d8fa2e196b2d06a31933a1179e53b611b9e4234295",
     "ai-20261205T035225Z-28f8770b2d8f": "7fc5ba5a63b305a662fb3111fc4239f547488988bc582ea7a2a181a3c2bf6ba9",
     "ai-20261205T043301Z-a16fbbcd7e5d": "91f1b09558986546e41ef8e03ec3d0df347ccdfc42c579e59157aa7788ea3a31",
-    "ai-20261205T053442Z-8e9ca758b828": "1ec5a92ac2d3c7a98ff806fdd6bd979c597d680fa567547567309dfaafb66935"
+    "ai-20261205T053442Z-8e9ca758b828": "1ec5a92ac2d3c7a98ff806fdd6bd979c597d680fa567547567309dfaafb66935",
+    "ai-20261205T063427Z-0d1ff5ec247f": "d4d29f5229a852cd25b9155aa360faf418adb8ad99ec55f913987d7dbb61040f"
   },
   "events": [
     {
@@ -219,20 +220,20 @@
       }
     },
     {
+      "away": "Texas Tech",
+      "away_score": 33,
+      "basic_stats": {},
       "game_id": 401869533,
       "home": "Utah",
-      "away": "Texas Tech",
       "home_score": 34,
-      "away_score": 33,
-      "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
-      "observed_at": "2026-12-05T05:34:42.737902+00:00",
-      "status": "provisional",
-      "basic_stats": {},
-      "statistics_verified": false,
-      "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
-      "verified_at": null,
-      "statistics_pending": true,
       "model_ingestion_allowed": false,
+      "observed_at": "2026-12-05T05:34:42.737902+00:00",
+      "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
       "display": {
         "label": "Provisional Final",
         "note": "Statistics pending.",
@@ -240,9 +241,32 @@
           "Texas Tech: 11\u20132 (provisional) \u00b7 Utah: 13\u20130 (provisional)"
         ]
       }
+    },
+    {
+      "game_id": 401874049,
+      "home": "New Mexico",
+      "away": "North Dakota State",
+      "home_score": 30,
+      "away_score": 27,
+      "source": "https://gobison.com/calendar.ashx/calendar.ics?sport_id=2",
+      "observed_at": "2026-12-05T06:34:27.221982+00:00",
+      "status": "provisional",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://gobison.com/calendar.ashx/calendar.ics?sport_id=2",
+      "verified_at": null,
+      "statistics_pending": true,
+      "model_ingestion_allowed": false,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "North Dakota State: 10\u20133 (provisional) \u00b7 New Mexico: 11\u20132 (provisional)"
+        ]
+      }
     }
   ],
-  "generated_at": "2026-12-05T05:34:42.737902+00:00",
+  "generated_at": "2026-12-05T06:34:27.221982+00:00",
   "processed_batch_ids": [
     "ai-20261129T060959Z-93eec732b262",
     "ai-20261129T062005Z-367427e7861b",
@@ -252,9 +276,10 @@
     "ai-20261205T023008Z-7d3633e7b559",
     "ai-20261205T035225Z-28f8770b2d8f",
     "ai-20261205T043301Z-a16fbbcd7e5d",
-    "ai-20261205T053442Z-8e9ca758b828"
+    "ai-20261205T053442Z-8e9ca758b828",
+    "ai-20261205T063427Z-0d1ff5ec247f"
   ],
-  "revision": 70,
+  "revision": 71,
   "schema_version": 1,
   "records": {
     "Alabama": {
@@ -1008,9 +1033,9 @@
       "provisional_games": 0
     },
     "New Mexico": {
-      "wins": 10,
+      "wins": 11,
       "losses": 2,
-      "provisional_games": 0
+      "provisional_games": 1
     },
     "Central Michigan": {
       "wins": 6,
@@ -1019,8 +1044,8 @@
     },
     "North Dakota State": {
       "wins": 10,
-      "losses": 2,
-      "provisional_games": 0
+      "losses": 3,
+      "provisional_games": 1
     },
     "Fordham": {
       "wins": 0,

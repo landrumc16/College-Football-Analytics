@@ -8,7 +8,8 @@
     "ai-20261205T023008Z-7d3633e7b559": "31fec65485a7cb9cc61642d8fa2e196b2d06a31933a1179e53b611b9e4234295",
     "ai-20261205T035225Z-28f8770b2d8f": "7fc5ba5a63b305a662fb3111fc4239f547488988bc582ea7a2a181a3c2bf6ba9",
     "ai-20261205T043301Z-a16fbbcd7e5d": "91f1b09558986546e41ef8e03ec3d0df347ccdfc42c579e59157aa7788ea3a31",
-    "ai-20261205T053442Z-8e9ca758b828": "1ec5a92ac2d3c7a98ff806fdd6bd979c597d680fa567547567309dfaafb66935"
+    "ai-20261205T053442Z-8e9ca758b828": "1ec5a92ac2d3c7a98ff806fdd6bd979c597d680fa567547567309dfaafb66935",
+    "ai-20261205T063427Z-0d1ff5ec247f": "d4d29f5229a852cd25b9155aa360faf418adb8ad99ec55f913987d7dbb61040f"
   },
   "events": [
     {
@@ -170,9 +171,25 @@
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
+    },
+    {
+      "away": "North Dakota State",
+      "away_score": 27,
+      "basic_stats": {},
+      "game_id": 401874049,
+      "home": "New Mexico",
+      "home_score": 30,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-05T06:34:27.221982+00:00",
+      "source": "https://gobison.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://gobison.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2026-12-05T05:34:42.737902+00:00",
+  "generated_at": "2026-12-05T06:34:27.221982+00:00",
   "history": [
     {
       "authoritative": false,
@@ -2734,6 +2751,56 @@
         "verified_at": null
       },
       "revision": 70
+    },
+    {
+      "authoritative": false,
+      "id": "7c262074ef88709a650f7ddd6dc509ad5daba4afe72443145cf0fa0014269fb0",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "North Dakota State",
+        "away_score": 27,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "gobison.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://gobison.com",
+            "url": "https://gobison.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874049,
+        "home": "New Mexico",
+        "home_score": 30,
+        "independent_families": [
+          "gobison.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-05T06:34:27.221982+00:00",
+        "overtime": false,
+        "published_at": "2026-12-05T06:34:27.221982+00:00",
+        "source": "https://gobison.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      },
+      "result": {
+        "away": "North Dakota State",
+        "away_score": 27,
+        "basic_stats": {},
+        "game_id": 401874049,
+        "home": "New Mexico",
+        "home_score": 30,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-05T06:34:27.221982+00:00",
+        "source": "https://gobison.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_pending": true,
+        "statistics_source": "https://gobison.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 71
     }
   ],
   "processed_batch_ids": [
@@ -2745,8 +2812,9 @@
     "ai-20261205T023008Z-7d3633e7b559",
     "ai-20261205T035225Z-28f8770b2d8f",
     "ai-20261205T043301Z-a16fbbcd7e5d",
-    "ai-20261205T053442Z-8e9ca758b828"
+    "ai-20261205T053442Z-8e9ca758b828",
+    "ai-20261205T063427Z-0d1ff5ec247f"
   ],
-  "revision": 70,
+  "revision": 71,
   "schema_version": 1
 }
