@@ -1,12 +1,59 @@
 {
  "batches_published": {},
- "items": {},
+ "items": {
+  "game:401869533": {
+   "available_after": null,
+   "detected_at": "2026-12-05T07:01:41.121587+00:00",
+   "key": "game:401869533",
+   "path": "watcher",
+   "published_at": "2026-12-05T07:01:42.394256+00:00",
+   "run_id": "47462772949",
+   "source": "cfbd/games"
+  },
+  "game:401869535": {
+   "available_after": null,
+   "detected_at": "2026-12-05T07:01:41.121619+00:00",
+   "key": "game:401869535",
+   "path": "watcher",
+   "published_at": "2026-12-05T07:01:42.394256+00:00",
+   "run_id": "47462772949",
+   "source": "cfbd/games"
+  },
+  "game:401869542": {
+   "available_after": null,
+   "detected_at": "2026-12-05T07:01:41.121626+00:00",
+   "key": "game:401869542",
+   "path": "watcher",
+   "published_at": "2026-12-05T07:01:42.394256+00:00",
+   "run_id": "47462772949",
+   "source": "cfbd/games"
+  },
+  "game:401869546": {
+   "available_after": null,
+   "detected_at": "2026-12-05T07:01:41.121633+00:00",
+   "key": "game:401869546",
+   "path": "watcher",
+   "published_at": "2026-12-05T07:01:42.394256+00:00",
+   "run_id": "47462772949",
+   "source": "cfbd/games"
+  },
+  "game:401874049": {
+   "available_after": null,
+   "detected_at": "2026-12-05T07:01:41.121639+00:00",
+   "key": "game:401874049",
+   "path": "watcher",
+   "published_at": "2026-12-05T07:01:42.394256+00:00",
+   "run_id": "47462772949",
+   "source": "cfbd/games"
+  }
+ },
  "outages": [],
  "runs": [
   "46915916415",
   "47168590589",
   "47307763333",
-  "47402398911"
+  "47402398911",
+  "47462772949"
  ],
  "schema_version": 1,
  "started_at": "2026-12-03T02:31:48.386692+00:00"
