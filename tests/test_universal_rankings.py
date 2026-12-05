@@ -187,6 +187,14 @@ FINAL = [{'rank': i + 1, 'team': t} for i, t in enumerate(
 FIELD = ['Georgia', 'Utah', 'Notre Dame', 'Miami (FL)', 'Texas', 'Tennessee', 'Wake Forest', 'Texas Tech', 'Indiana',
          'BYU', 'Iowa', 'Boise State']                              # No. 12: an automatic qualifier outside the Top 25
 SUNDAY = datetime(2026, 12, 6, 18, 30, tzinfo=timezone.utc)
+# The real data/cfp-selections-2026.json exists from Selection Sunday on, and run() stops early when official selections are
+# already published there; these tests exercise acquisition itself, so they read a path where nothing is published yet.
+UNPUBLISHED = ROOT / 'tests' / 'fixtures' / 'pre-championship-2026' / 'cfp-selections-2026.json'   # never created
+
+
+def run_selections(*args, **kwargs):
+    assert not UNPUBLISHED.exists()
+    return cs.run(*args, path=UNPUBLISHED, **kwargs)
 
 
 def official_bracket(field=FIELD):
@@ -204,31 +212,31 @@ def snapshot(day='2026-12-06'):
 
 def test_official_selections_are_published_only_when_complete_consistent_and_after_the_final_rankings():
     fetch = pages({cs.OFFICIAL_BRACKET: official_bracket()})
-    assert cs.run(datetime(2026, 12, 6, 16, 0, tzinfo=timezone.utc), snapshot(), RESOLVE, fetch)[0] is None   # before noon ET
-    assert 'waiting for the official final' in cs.run(SUNDAY, snapshot('2026-12-01'), RESOLVE, fetch)[1]
-    selections, message = cs.run(SUNDAY, snapshot(), RESOLVE, fetch)
+    assert run_selections(datetime(2026, 12, 6, 16, 0, tzinfo=timezone.utc), snapshot(), RESOLVE, fetch)[0] is None   # before noon ET
+    assert 'waiting for the official final' in run_selections(SUNDAY, snapshot('2026-12-01'), RESOLVE, fetch)[1]
+    selections, message = run_selections(SUNDAY, snapshot(), RESOLVE, fetch)
     assert selections['status'] == 'official' and selections['verification'] == 'authoritative_secondary_pending'
     assert [s['team'] for s in selections['seeds']] == FIELD and [s['bye'] for s in selections['seeds']] == [True] * 4 + [False] * 8
     assert selections['seeds'][11] == {'seed': 12, 'team': 'Boise State', 'cfp_rank': None, 'bye': False}
     assert selections['first_round'][0] == {'home_seed': 5, 'away_seed': 12, 'home': 'Texas', 'away': 'Boise State'}
     both = pages({cs.OFFICIAL_BRACKET: official_bracket(), cs.NCAA_BRACKET: ncaa_bracket()})
-    assert cs.run(SUNDAY, snapshot(), RESOLVE, both)[0]['verification'] == 'two_publisher_verified'
+    assert run_selections(SUNDAY, snapshot(), RESOLVE, both)[0]['verification'] == 'two_publisher_verified'
 
 
 def test_selections_fail_closed_on_placeholders_inconsistency_or_conflict():
     placeholder = '<div>2026-27 CFP Bracket bracket-place-holder</div>'          # the official page before selection day
-    assert cs.run(SUNDAY, snapshot(), RESOLVE, pages({cs.OFFICIAL_BRACKET: placeholder}))[0] is None
+    assert run_selections(SUNDAY, snapshot(), RESOLVE, pages({cs.OFFICIAL_BRACKET: placeholder}))[0] is None
     out_of_order = FIELD[:]; out_of_order[0], out_of_order[1] = out_of_order[1], out_of_order[0]
-    selections, message = cs.run(SUNDAY, snapshot(), RESOLVE, pages({cs.OFFICIAL_BRACKET: official_bracket(out_of_order)}))
+    selections, message = run_selections(SUNDAY, snapshot(), RESOLVE, pages({cs.OFFICIAL_BRACKET: official_bracket(out_of_order)}))
     assert selections is None and 'does not follow the final committee rankings' in message
     other = FIELD[:11] + ['Alabama']
-    selections, message = cs.run(SUNDAY, snapshot(), RESOLVE, pages({cs.OFFICIAL_BRACKET: official_bracket(),
+    selections, message = run_selections(SUNDAY, snapshot(), RESOLVE, pages({cs.OFFICIAL_BRACKET: official_bracket(),
                                                                     cs.NCAA_BRACKET: ncaa_bracket(other)}))
     assert selections is None and message.startswith('NOT PUBLISHED') and 'different fields' in message
 
 
 def test_official_field_replaces_the_projection_which_is_archived_for_accountability(tmp_path):
-    selections, _ = cs.run(SUNDAY, snapshot(), RESOLVE, pages({cs.OFFICIAL_BRACKET: official_bracket()}))
+    selections, _ = run_selections(SUNDAY, snapshot(), RESOLVE, pages({cs.OFFICIAL_BRACKET: official_bracket()}))
     path = tmp_path / 'sel.json'
     path.write_text(json.dumps(selections))
     report = {'projected_bracket': {'seeds': [{'seed': i} for i in range(1, 13)], 'first_round': []}, 'rankings': []}
@@ -244,7 +252,7 @@ def test_official_field_replaces_the_projection_which_is_archived_for_accountabi
 
 
 def test_official_first_round_joins_the_postseason_page_with_model_picks():
-    selections, _ = cs.run(SUNDAY, snapshot(), RESOLVE, pages({cs.OFFICIAL_BRACKET: official_bracket()}))
+    selections, _ = run_selections(SUNDAY, snapshot(), RESOLVE, pages({cs.OFFICIAL_BRACKET: official_bracket()}))
     report = json.loads((ROOT / 'data/season-2026-report.json').read_text())
     doc = postseason.merge_official({'season': 2026, 'retrieved_at': 'x', 'games': []}, selections, report)
     assert len(doc['games']) == 4 and doc['games'][0]['label'] == 'CFP First Round (official) · No. 12 at No. 5'
@@ -260,7 +268,7 @@ CHAMPIONS = {'SEC': 'Georgia', 'Big 12': 'Utah', 'ACC': 'Miami (FL)', 'Big Ten':
 
 def test_field_must_match_the_official_rules_once_every_champion_is_known():
     fetch = pages({cs.OFFICIAL_BRACKET: official_bracket()})
-    selections, _ = cs.run(SUNDAY, snapshot(), RESOLVE, fetch, champions=CHAMPIONS)
+    selections, _ = run_selections(SUNDAY, snapshot(), RESOLVE, fetch, champions=CHAMPIONS)
     bids = {s['team']: s['bid'] for s in selections['seeds']}
     # Four power champions, the highest-ranked group champion (Boise State over unranked Toledo) and Notre Dame (ranked
     # No. 3, in the Top 12) are automatic; the best remaining ranked teams are at-large.
@@ -268,11 +276,11 @@ def test_field_must_match_the_official_rules_once_every_champion_is_known():
     assert selections['rules'] == 'validated against the official field rules'
     # USC (No. 12) in place of Iowa (No. 11): seeding order still looks valid, but the rules choose Iowa.
     wrong = FIELD[:10] + ['USC', 'Boise State']
-    selections, message = cs.run(SUNDAY, snapshot(), RESOLVE, pages({cs.OFFICIAL_BRACKET: official_bracket(wrong)}), champions=CHAMPIONS)
+    selections, message = run_selections(SUNDAY, snapshot(), RESOLVE, pages({cs.OFFICIAL_BRACKET: official_bracket(wrong)}), champions=CHAMPIONS)
     assert selections is None and 'differs from the official selection rules' in message
     # A champion not yet in the published results: structural checks only, never a guessed field.
     partial = {k: v for k, v in CHAMPIONS.items() if k != 'Big Ten'}
-    selections, _ = cs.run(SUNDAY, snapshot(), RESOLVE, fetch, champions=partial)
+    selections, _ = run_selections(SUNDAY, snapshot(), RESOLVE, fetch, champions=partial)
     assert selections['rules'].startswith('structural checks only') and 'bid' not in selections['seeds'][0]
 
 

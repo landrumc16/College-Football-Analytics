@@ -10,8 +10,14 @@ from cfb_analytics.parity import load_baseline
 from cfb_analytics.pipeline import build_season_report
 
 ROOT = Path(__file__).resolve().parents[1]
-SNAPSHOT = json.loads((ROOT / 'data/cfbd-2026-games.json').read_text())
-POLLS = json.loads((ROOT / 'data/poll-2026-snapshot.json').read_text())
+# Pre-championship inputs, frozen from main at daa1e9f1 (CFBD snapshot retrieved 2026-12-04T19:46Z, every
+# regular-season game final, no title game played). These tests state facts about that point in the season (title
+# games still to be played, no official selections); the production refresh rewrites data/ before running pytest, so
+# reading data/ here made the gate fail as soon as real title-game results arrived. Live data is still checked
+# elsewhere (explain_publish, v7_validation, contracts, integrity audit).
+FROZEN = ROOT / 'tests' / 'fixtures' / 'pre-championship-2026'
+SNAPSHOT = json.loads((FROZEN / 'cfbd-2026-games.json').read_text())
+POLLS = json.loads((FROZEN / 'poll-2026-snapshot.json').read_text())
 POWER = ('ACC', 'Big 12', 'Big Ten', 'SEC')
 
 

@@ -327,7 +327,11 @@ def test_all_138_programs_have_valid_records_or_documented_unavailable_fields(ou
 
 
 def test_statistics_that_disagree_with_results_are_flagged_not_silently_used():
-    report, stats = _report(), _stats()
+    # A consistent pair frozen at the same refresh: live statistics legitimately lag newly final games (and are then
+    # flagged, which is this test's subject), so the live pair cannot serve as the "everything matches" baseline.
+    frozen = ROOT / 'tests' / 'fixtures' / 'pre-championship-2026'
+    report = json.loads((frozen / 'season-2026-report.json').read_text())
+    stats = json.loads((frozen / 'v8-team-stats.json').read_text())
     first = report['rankings'][0]['team']
     from cfb_analytics.forecast_ledger import ALIASES
     provider = next(k for k in stats['teams'] if ALIASES.get(k, k) == first)
