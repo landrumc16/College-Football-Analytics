@@ -9,7 +9,8 @@
     "ai-20261205T035225Z-28f8770b2d8f": "7fc5ba5a63b305a662fb3111fc4239f547488988bc582ea7a2a181a3c2bf6ba9",
     "ai-20261205T043301Z-a16fbbcd7e5d": "91f1b09558986546e41ef8e03ec3d0df347ccdfc42c579e59157aa7788ea3a31",
     "ai-20261205T053442Z-8e9ca758b828": "1ec5a92ac2d3c7a98ff806fdd6bd979c597d680fa567547567309dfaafb66935",
-    "ai-20261205T063427Z-0d1ff5ec247f": "d4d29f5229a852cd25b9155aa360faf418adb8ad99ec55f913987d7dbb61040f"
+    "ai-20261205T063427Z-0d1ff5ec247f": "d4d29f5229a852cd25b9155aa360faf418adb8ad99ec55f913987d7dbb61040f",
+    "ai-20261205T203025Z-9b32d164aa7d": "4da56e5d21a619ce73248c9517bbb1d3719203b0984b48c25137b6c87e118ee5"
   },
   "events": [
     {
@@ -187,9 +188,26 @@
       "statistics_verified": false,
       "status": "confirmed",
       "verified_at": "2026-12-05T20:18:35.278917+00:00"
+    },
+    {
+      "away": "Wake Forest",
+      "away_score": 34,
+      "basic_stats": {},
+      "confirmed_by": "retained CFBD schedule",
+      "game_id": 401858318,
+      "home": "Miami (FL)",
+      "home_score": 31,
+      "model_ingestion_allowed": true,
+      "observed_at": "2026-12-05T20:30:25.966201+00:00",
+      "source": "https://godeacs.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://godeacs.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "confirmed",
+      "verified_at": "2026-12-05T20:30:25.966201+00:00"
     }
   ],
-  "generated_at": "2026-12-05T20:18:35.278917+00:00",
+  "generated_at": "2026-12-05T20:30:25.966201+00:00",
   "history": [
     {
       "authoritative": false,
@@ -4616,6 +4634,66 @@
         "verified_at": "2026-12-05T20:18:35.278917+00:00"
       },
       "revision": 126
+    },
+    {
+      "authoritative": false,
+      "id": "ff3de35089988f2becf10f20e28f3366ef300b29f19e500d2a7994bf7f609e9e",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Wake Forest",
+        "away_score": 34,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "godeacs.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://godeacs.com",
+            "url": "https://godeacs.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          },
+          {
+            "family": "theacc.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theacc.com",
+            "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401858318,
+        "home": "Miami (FL)",
+        "home_score": 31,
+        "independent_families": [
+          "godeacs.com",
+          "theacc.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-05T20:30:25.966201+00:00",
+        "overtime": false,
+        "published_at": "2026-12-05T20:30:25.966201+00:00",
+        "source": "https://godeacs.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      },
+      "result": {
+        "away": "Wake Forest",
+        "away_score": 34,
+        "basic_stats": {},
+        "confirmed_by": "retained CFBD schedule",
+        "game_id": 401858318,
+        "home": "Miami (FL)",
+        "home_score": 31,
+        "model_ingestion_allowed": true,
+        "observed_at": "2026-12-05T20:30:25.966201+00:00",
+        "source": "https://godeacs.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_pending": true,
+        "statistics_source": "https://godeacs.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_verified": false,
+        "status": "confirmed",
+        "verified_at": "2026-12-05T20:30:25.966201+00:00"
+      },
+      "revision": 127
     }
   ],
   "processed_batch_ids": [
@@ -4628,8 +4706,9 @@
     "ai-20261205T035225Z-28f8770b2d8f",
     "ai-20261205T043301Z-a16fbbcd7e5d",
     "ai-20261205T053442Z-8e9ca758b828",
-    "ai-20261205T063427Z-0d1ff5ec247f"
+    "ai-20261205T063427Z-0d1ff5ec247f",
+    "ai-20261205T203025Z-9b32d164aa7d"
   ],
-  "revision": 126,
+  "revision": 127,
   "schema_version": 1
 }
