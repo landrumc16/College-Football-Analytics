@@ -7,7 +7,8 @@
     "ai-20261129T073019Z-b5d0d3861279": "bc9a2f4b981ae58e5c61903249096621cc21cc5dbfa2d23ca6ac3b990eb259b9",
     "ai-20261205T023008Z-7d3633e7b559": "31fec65485a7cb9cc61642d8fa2e196b2d06a31933a1179e53b611b9e4234295",
     "ai-20261205T035225Z-28f8770b2d8f": "7fc5ba5a63b305a662fb3111fc4239f547488988bc582ea7a2a181a3c2bf6ba9",
-    "ai-20261205T043301Z-a16fbbcd7e5d": "91f1b09558986546e41ef8e03ec3d0df347ccdfc42c579e59157aa7788ea3a31"
+    "ai-20261205T043301Z-a16fbbcd7e5d": "91f1b09558986546e41ef8e03ec3d0df347ccdfc42c579e59157aa7788ea3a31",
+    "ai-20261205T053442Z-8e9ca758b828": "1ec5a92ac2d3c7a98ff806fdd6bd979c597d680fa567547567309dfaafb66935"
   },
   "events": [
     {
@@ -195,20 +196,20 @@
       }
     },
     {
+      "away": "San Diego State",
+      "away_score": 17,
+      "basic_stats": {},
       "game_id": 401869542,
       "home": "Boise State",
-      "away": "San Diego State",
       "home_score": 28,
-      "away_score": 17,
-      "source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
-      "observed_at": "2026-12-05T04:33:01.688448+00:00",
-      "status": "provisional",
-      "basic_stats": {},
-      "statistics_verified": false,
-      "statistics_source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
-      "verified_at": null,
-      "statistics_pending": true,
       "model_ingestion_allowed": false,
+      "observed_at": "2026-12-05T04:33:01.688448+00:00",
+      "source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
       "display": {
         "label": "Provisional Final",
         "note": "Statistics pending.",
@@ -216,9 +217,32 @@
           "San Diego State: 6\u20137 (provisional) \u00b7 Boise State: 11\u20132 (provisional)"
         ]
       }
+    },
+    {
+      "game_id": 401869533,
+      "home": "Utah",
+      "away": "Texas Tech",
+      "home_score": 34,
+      "away_score": 33,
+      "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "observed_at": "2026-12-05T05:34:42.737902+00:00",
+      "status": "provisional",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "verified_at": null,
+      "statistics_pending": true,
+      "model_ingestion_allowed": false,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Texas Tech: 11\u20132 (provisional) \u00b7 Utah: 13\u20130 (provisional)"
+        ]
+      }
     }
   ],
-  "generated_at": "2026-12-05T04:33:01.688448+00:00",
+  "generated_at": "2026-12-05T05:34:42.737902+00:00",
   "processed_batch_ids": [
     "ai-20261129T060959Z-93eec732b262",
     "ai-20261129T062005Z-367427e7861b",
@@ -227,9 +251,10 @@
     "ai-20261129T073019Z-b5d0d3861279",
     "ai-20261205T023008Z-7d3633e7b559",
     "ai-20261205T035225Z-28f8770b2d8f",
-    "ai-20261205T043301Z-a16fbbcd7e5d"
+    "ai-20261205T043301Z-a16fbbcd7e5d",
+    "ai-20261205T053442Z-8e9ca758b828"
   ],
-  "revision": 69,
+  "revision": 70,
   "schema_version": 1,
   "records": {
     "Alabama": {
@@ -413,9 +438,9 @@
       "provisional_games": 0
     },
     "Utah": {
-      "wins": 12,
+      "wins": 13,
       "losses": 0,
-      "provisional_games": 0
+      "provisional_games": 1
     },
     "Idaho": {
       "wins": 0,
@@ -434,8 +459,8 @@
     },
     "Texas Tech": {
       "wins": 11,
-      "losses": 1,
-      "provisional_games": 0
+      "losses": 2,
+      "provisional_games": 1
     },
     "Abilene Christian": {
       "wins": 0,

@@ -7,7 +7,8 @@
     "ai-20261129T073019Z-b5d0d3861279": "bc9a2f4b981ae58e5c61903249096621cc21cc5dbfa2d23ca6ac3b990eb259b9",
     "ai-20261205T023008Z-7d3633e7b559": "31fec65485a7cb9cc61642d8fa2e196b2d06a31933a1179e53b611b9e4234295",
     "ai-20261205T035225Z-28f8770b2d8f": "7fc5ba5a63b305a662fb3111fc4239f547488988bc582ea7a2a181a3c2bf6ba9",
-    "ai-20261205T043301Z-a16fbbcd7e5d": "91f1b09558986546e41ef8e03ec3d0df347ccdfc42c579e59157aa7788ea3a31"
+    "ai-20261205T043301Z-a16fbbcd7e5d": "91f1b09558986546e41ef8e03ec3d0df347ccdfc42c579e59157aa7788ea3a31",
+    "ai-20261205T053442Z-8e9ca758b828": "1ec5a92ac2d3c7a98ff806fdd6bd979c597d680fa567547567309dfaafb66935"
   },
   "events": [
     {
@@ -153,9 +154,25 @@
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
+    },
+    {
+      "away": "Texas Tech",
+      "away_score": 33,
+      "basic_stats": {},
+      "game_id": 401869533,
+      "home": "Utah",
+      "home_score": 34,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-05T05:34:42.737902+00:00",
+      "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2026-12-05T04:33:01.688448+00:00",
+  "generated_at": "2026-12-05T05:34:42.737902+00:00",
   "history": [
     {
       "authoritative": false,
@@ -2658,6 +2675,65 @@
         "verified_at": null
       },
       "revision": 69
+    },
+    {
+      "authoritative": false,
+      "id": "69919fe4acf78ada0acaf6957dc6730bdca0077fc7804a2a714f23d617b0631c",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Texas Tech",
+        "away_score": 33,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "texastech.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://texastech.com",
+            "url": "https://texastech.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "big12sports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://big12sports.com",
+            "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401869533,
+        "home": "Utah",
+        "home_score": 34,
+        "independent_families": [
+          "big12sports.com",
+          "texastech.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-05T05:34:42.737902+00:00",
+        "overtime": false,
+        "published_at": "2026-12-05T05:34:42.737902+00:00",
+        "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      },
+      "result": {
+        "away": "Texas Tech",
+        "away_score": 33,
+        "basic_stats": {},
+        "game_id": 401869533,
+        "home": "Utah",
+        "home_score": 34,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-05T05:34:42.737902+00:00",
+        "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_pending": true,
+        "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 70
     }
   ],
   "processed_batch_ids": [
@@ -2668,8 +2744,9 @@
     "ai-20261129T073019Z-b5d0d3861279",
     "ai-20261205T023008Z-7d3633e7b559",
     "ai-20261205T035225Z-28f8770b2d8f",
-    "ai-20261205T043301Z-a16fbbcd7e5d"
+    "ai-20261205T043301Z-a16fbbcd7e5d",
+    "ai-20261205T053442Z-8e9ca758b828"
   ],
-  "revision": 69,
+  "revision": 70,
   "schema_version": 1
 }
