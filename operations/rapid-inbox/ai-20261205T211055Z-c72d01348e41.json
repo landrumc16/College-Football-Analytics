@@ -1,0 +1,36 @@
+{
+  "batch_id": "ai-20261205T211055Z-c72d01348e41",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Toledo",
+        "away_score": 17,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "getsomemaction.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://getsomemaction.com",
+            "url": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401869536,
+        "home": "Buffalo",
+        "home_score": 16,
+        "independent_families": [
+          "getsomemaction.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-05T21:10:55.544610+00:00",
+        "overtime": false,
+        "published_at": "2026-12-05T21:10:55.544610+00:00",
+        "source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      }
+    }
+  ]
+}
