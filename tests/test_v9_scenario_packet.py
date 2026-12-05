@@ -39,13 +39,16 @@ def test_report_byte_corrections_change_digest_not_model_inputs():
 
 
 def test_source_identity_mismatch_is_rejected():
-    games = json.loads(GAMES.read_bytes())
-    report = json.loads(REPORT.read_bytes())
+    # Season-phase fact (an upcoming game exists): read the frozen pre-championship inputs, because the production refresh
+    # runs this suite on live data, which has no upcoming game once the regular season ends (Army-Navy, Dec 12).
+    frozen = Path(__file__).resolve().parents[1] / 'tests' / 'fixtures' / 'pre-championship-2026'
+    games = json.loads((frozen / 'cfbd-2026-games.json').read_bytes())
+    report = json.loads((frozen / 'season-2026-report.json').read_bytes())
     upcoming = next(g for g in report['schedule'] if not g['completed'])
     original = next(g for g in games['games'] if g['game_id'] == upcoming['game_id'])
     original['home'] = 'Not the scheduled team'
     with pytest.raises(ValueError, match='Schedule identity differs'):
-        build_packet(REPORT.read_bytes(), json.dumps(games).encode())
+        build_packet((frozen / 'season-2026-report.json').read_bytes(), json.dumps(games).encode())
 
 
 @requires_web_build

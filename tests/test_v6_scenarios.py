@@ -10,8 +10,17 @@ def inputs():
     return scenario_input(json.loads((ROOT/'data/season-2026-report.json').read_text()),json.loads((ROOT/'data/cfbd-2026-games.json').read_text()))
 
 
+# Season-phase fact (an upcoming game exists): read the frozen pre-championship inputs, because the production refresh
+# runs this suite on live data, which has no upcoming game once the regular season ends (Army-Navy, Dec 12).
+FROZEN=ROOT / 'tests' / 'fixtures' / 'pre-championship-2026'
+
+
+def frozen_inputs():
+    return scenario_input(json.loads((FROZEN/'season-2026-report.json').read_text()),json.loads((FROZEN/'cfbd-2026-games.json').read_text()))
+
+
 def test_real_scenario_reset_and_probability_sanity():
-    data=inputs();data['draws']=60
+    data=frozen_inputs();data['draws']=60
     baseline=simulate_scenario(data,now='2026-11-14T00:00:00Z')
     assert baseline==simulate_scenario(data,{},now='2026-11-14T00:00:00Z')
     assert abs(sum(t['cfp_field'] for t in baseline['teams'])-12)<.002
@@ -30,7 +39,7 @@ def test_invalid_scenario_rejected(choice):
 
 
 def test_started_completed_and_duplicate_games_rejected():
-    data=inputs();g=data['games'][-1];choice={str(g['game_id']):g['home']}
+    data=frozen_inputs();g=data['games'][-1];choice={str(g['game_id']):g['home']}
     with pytest.raises(ValueError,match='future'):simulate_scenario(data,choice,now='2027-01-01T00:00:00Z')
     g['completed']=True
     with pytest.raises(ValueError):simulate_scenario(data,choice,now='2026-11-14T00:00:00Z')
