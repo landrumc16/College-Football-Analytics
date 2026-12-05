@@ -8,13 +8,13 @@
    "data/cfbd-2026-games.json (2026 completed)"
   ],
   "status": "passed",
-  "team_game_rows_checked": 17873
+  "team_game_rows_checked": 17883
  },
  "frozen_inputs_sha256": {
-  "comparison_dir": "ec200559eac08de3557e0833684ed5c2e81fc225a9d44c8dd93510b3bb3edeac",
-  "current_results": "4af12969752d4bddc24c6413dd5330a07babf8a6de22518a6bc65bd5f19e15ef",
+  "comparison_dir": "2ca817af59dbb5c0ba567c80b50e45686ceaf9e39c297c3976bed32042639c07",
+  "current_results": "d0776c85b4b9d4e39b63e09cee2f32c031f99d4fd56594544a4f6512545842da",
   "forecast_ledger": "c4ac5f086f7c49f47566452363e4ffb541e1260d1dc99e68d551824f31a313bb",
-  "lines_dir": "a631d77f8fec1d7ce295f9ad8bf8e6eabe2e4746a3e55c98d126f1639041f307",
+  "lines_dir": "b7e92bc7ec810317616557fd77edfbc6cdcbaff5c2c3debb66caa9b2e7eb592f",
   "verified_publication_rows": "d95350dbbadd28d15d41fd916b9c84c2bdedce70cde786f06f596aade6dd80c4",
   "verified_results_archive": "281f1b2a2c838efb4e1f5b9f4058c0e5090cfc48ad41c44516840e8fdd580d4e"
  },
@@ -38,9 +38,9 @@
    "average_minus_market_brier": {
     "ci95": [
      -0.0017,
-     0.0099
+     0.0095
     ],
-    "mean": 0.0042
+    "mean": 0.004
    },
    "calibration": {
     "market_spread_implied": [
@@ -68,35 +68,35 @@
      },
      {
       "ci95": [
-       0.384,
-       0.632
+       0.393,
+       0.638
       ],
-      "games": 59,
+      "games": 60,
       "lower": 0.4,
-      "mean_predicted": 0.504,
-      "observed_home_win_rate": 0.508,
+      "mean_predicted": 0.505,
+      "observed_home_win_rate": 0.517,
       "upper": 0.6
      },
      {
       "ci95": [
-       0.604,
-       0.813
+       0.615,
+       0.819
       ],
-      "games": 68,
+      "games": 70,
       "lower": 0.6,
       "mean_predicted": 0.684,
-      "observed_home_win_rate": 0.721,
+      "observed_home_win_rate": 0.729,
       "upper": 0.8
      },
      {
       "ci95": [
-       0.72,
-       0.907
+       0.71,
+       0.898
       ],
-      "games": 60,
+      "games": 62,
       "lower": 0.8,
-      "mean_predicted": 0.892,
-      "observed_home_win_rate": 0.833,
+      "mean_predicted": 0.891,
+      "observed_home_win_rate": 0.823,
       "upper": 1.0
      }
     ],
@@ -125,52 +125,52 @@
      },
      {
       "ci95": [
-       0.359,
-       0.587
+       0.374,
+       0.599
       ],
-      "games": 70,
+      "games": 72,
       "lower": 0.4,
-      "mean_predicted": 0.508,
-      "observed_home_win_rate": 0.471,
+      "mean_predicted": 0.51,
+      "observed_home_win_rate": 0.486,
       "upper": 0.6
      },
      {
       "ci95": [
-       0.528,
-       0.757
+       0.525,
+       0.751
       ],
-      "games": 63,
+      "games": 65,
       "lower": 0.6,
-      "mean_predicted": 0.693,
-      "observed_home_win_rate": 0.651,
+      "mean_predicted": 0.696,
+      "observed_home_win_rate": 0.646,
       "upper": 0.8
      },
      {
       "ci95": [
-       0.713,
-       0.894
+       0.716,
+       0.896
       ],
-      "games": 67,
+      "games": 68,
       "lower": 0.8,
-      "mean_predicted": 0.881,
-      "observed_home_win_rate": 0.821,
+      "mean_predicted": 0.88,
+      "observed_home_win_rate": 0.824,
       "upper": 1.0
      }
     ]
    },
    "conclusion": "The closing-spread market was more accurate than the model on these games (Brier interval excludes zero). No evidence that model-market disagreement carried information beyond the market (interval includes zero).",
    "disagreement_information": {
-    "games_model_above_market": 148,
-    "games_model_below_market": 116,
-    "mean_outcome_minus_market_when_model_above": -0.007,
-    "mean_outcome_minus_market_when_model_below": -0.052,
+    "games_model_above_market": 150,
+    "games_model_below_market": 119,
+    "mean_outcome_minus_market_when_model_above": -0.003,
+    "mean_outcome_minus_market_when_model_below": -0.054,
     "reading": "Positive would mean outcomes moved, on average, in the direction the model disagreed with the market.",
     "signed_residual_toward_model": {
      "ci95": [
-      -0.0338,
-      0.0706
+      -0.0286,
+      0.0737
      ],
-     "mean": 0.0189
+     "mean": 0.0223
     }
    },
    "favorite_disagreements": {
@@ -182,25 +182,25 @@
     "model_favorite_win_rate": 0.39,
     "model_favorite_won": 16
    },
-   "games": 264,
+   "games": 269,
    "margin_mae_points": {
-    "market": 12.08,
-    "model": 12.83
+    "market": 12.04,
+    "model": 12.76
    },
    "market_spread_implied": {
-    "brier": 0.1842,
-    "log_loss": 0.5486,
-    "winner_accuracy": 0.7197
+    "brier": 0.185,
+    "log_loss": 0.5507,
+    "winner_accuracy": 0.7212
    },
    "model": {
-    "brier": 0.1979,
-    "log_loss": 0.5764,
-    "winner_accuracy": 0.6856
+    "brier": 0.1982,
+    "log_loss": 0.5771,
+    "winner_accuracy": 0.6877
    },
    "model_market_average": {
-    "brier": 0.1884,
-    "log_loss": 0.5557,
-    "winner_accuracy": 0.697
+    "brier": 0.189,
+    "log_loss": 0.5572,
+    "winner_accuracy": 0.6989
    },
    "neutral_50_50": {
     "brier": 0.25,
@@ -210,24 +210,24 @@
    "paired_differences_model_minus_market": {
     "brier": {
      "ci95": [
-      0.002,
-      0.0254
+      0.0017,
+      0.0245
      ],
-     "mean": 0.0137
+     "mean": 0.0131
     },
     "log_loss": {
      "ci95": [
-      -0.001,
-      0.0565
+      -0.0017,
+      0.054
      ],
-     "mean": 0.0278
+     "mean": 0.0264
     },
     "margin_absolute_error_points": {
      "ci95": [
-      0.2629,
-      1.2625
+      0.2264,
+      1.2197
      ],
-     "mean": 0.75
+     "mean": 0.72
     }
    },
    "population": "all forecasts recorded before kickoff with a non-disputed closing spread"
@@ -252,6 +252,11 @@
     "games": 69,
     "market_brier": 0.1755,
     "model_brier": 0.1961
+   },
+   "14": {
+    "games": 5,
+    "market_brier": 0.226,
+    "model_brier": 0.21
    }
   },
   "forecast_kind": "authentic_pregame",
@@ -460,20 +465,20 @@
   "retrospective_replays": "not used: no 2016-2025 model forecasts were archived before kickoff",
   "timing": {
    "earliest_kickoff": "2026-11-06T00:30:00.000Z",
-   "latest_kickoff": "2026-11-29T04:00:00.000Z",
-   "median_hours_forecast_before_kickoff": 306.4,
+   "latest_kickoff": "2026-12-05T02:00:00.000Z",
+   "median_hours_forecast_before_kickoff": 294.4,
    "note": "The market value is the closing spread, observed at kickoff, after the model forecast was recorded; the market therefore had later information (injuries, weather, line moves)."
   }
  },
  "national_market_checks": {
   "favorite_cover": {
    "ci95": [
-    0.485,
+    0.484,
     0.505
    ],
-   "n": 9238,
+   "n": 9243,
    "pushes": 171,
-   "rate": 0.4947
+   "rate": 0.4945
   },
   "favorite_cover_by_season": {
    "2016": {
@@ -558,22 +563,22 @@
    },
    "2026": {
     "ci95": [
-     0.481,
-     0.547
+     0.479,
+     0.545
     ],
-    "n": 875,
-    "rate": 0.5143
+    "n": 880,
+    "rate": 0.5125
    }
   },
-  "games": 9523,
+  "games": 9528,
   "home_cover_non_neutral": {
    "ci95": [
     0.488,
     0.509
    ],
-   "n": 8626,
+   "n": 8630,
    "pushes": 161,
-   "rate": 0.4985
+   "rate": 0.4984
   },
   "interpretation": "Rates near 50% are what an efficient closing market implies. These are descriptive checks of the archive, not betting strategies; the published rates exclude pushes and ignore bookmaker margin.",
   "over": {
@@ -581,7 +586,7 @@
     0.484,
     0.504
    ],
-   "n": 9120,
+   "n": 9125,
    "pushes": 94,
    "rate": 0.4941
   }
