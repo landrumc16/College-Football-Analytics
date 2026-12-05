@@ -1,11 +1,11 @@
 {
   "season": 2026,
-  "retrieved_at": "2026-12-05T20:18:35.278917+00:00",
+  "retrieved_at": "2026-12-05T20:50:38.926745+00:00",
   "source": "collegefootballdata.com/games",
   "summary": {
     "scheduled": 3793,
-    "completed": 3757,
-    "pending": 36
+    "completed": 3762,
+    "pending": 31
   },
   "games": [
     {
@@ -45182,9 +45182,9 @@
       "week": 14,
       "home": "Buffalo",
       "away": "Toledo",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 16,
+      "away_score": 17,
       "neutral_site": true,
       "start_date": "2026-12-05T17:00:00.000Z"
     },
@@ -45410,9 +45410,9 @@
       "week": 14,
       "home": "Saint John's (MN)",
       "away": "DePauw",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 45,
+      "away_score": 14,
       "neutral_site": false,
       "start_date": "2026-12-05T18:00:00.000Z"
     },
@@ -45422,9 +45422,9 @@
       "week": 14,
       "home": "Wheaton (IL)",
       "away": "Christopher Newport",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 34,
+      "away_score": 10,
       "neutral_site": false,
       "start_date": "2026-12-05T18:00:00.000Z"
     },
@@ -45434,9 +45434,9 @@
       "week": 14,
       "home": "Wisconsin Whitewater",
       "away": "Mary Hardin Baylor",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 24,
+      "away_score": 10,
       "neutral_site": false,
       "start_date": "2026-12-05T18:00:00.000Z"
     },
@@ -45482,9 +45482,9 @@
       "week": 14,
       "home": "Ferris State",
       "away": "Michigan Tech",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 35,
+      "away_score": 13,
       "neutral_site": false,
       "start_date": "2026-12-05T18:00:00.000Z"
     },
@@ -45525,5 +45525,5 @@
       "start_date": "2026-12-12T20:00:00.000Z"
     }
   ],
-  "data_changed_at": "2026-12-05T20:18:35.278917+00:00"
+  "data_changed_at": "2026-12-05T20:50:38.926745+00:00"
 }
