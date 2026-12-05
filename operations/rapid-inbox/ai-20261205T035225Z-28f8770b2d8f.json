@@ -1,0 +1,54 @@
+{
+  "batch_id": "ai-20261205T035225Z-28f8770b2d8f",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Louisiana Tech",
+        "away_score": 17,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "gseagles.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://gseagles.com",
+            "url": "https://gseagles.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "latechsports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://latechsports.com",
+            "url": "https://latechsports.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "sunbeltsports.org",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://sunbeltsports.org",
+            "url": "https://sunbeltsports.org/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401869546,
+        "home": "Georgia Southern",
+        "home_score": 41,
+        "independent_families": [
+          "gseagles.com",
+          "latechsports.com",
+          "sunbeltsports.org"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-05T03:52:25.520885+00:00",
+        "overtime": false,
+        "published_at": "2026-12-05T03:52:25.520885+00:00",
+        "source": "https://gseagles.com/calendar.ashx/calendar.ics?sport_id=3",
+        "status": "final"
+      }
+    }
+  ]
+}
