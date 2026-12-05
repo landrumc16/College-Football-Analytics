@@ -10,7 +10,8 @@
     "ai-20261205T043301Z-a16fbbcd7e5d": "91f1b09558986546e41ef8e03ec3d0df347ccdfc42c579e59157aa7788ea3a31",
     "ai-20261205T053442Z-8e9ca758b828": "1ec5a92ac2d3c7a98ff806fdd6bd979c597d680fa567547567309dfaafb66935",
     "ai-20261205T063427Z-0d1ff5ec247f": "d4d29f5229a852cd25b9155aa360faf418adb8ad99ec55f913987d7dbb61040f",
-    "ai-20261205T203025Z-9b32d164aa7d": "4da56e5d21a619ce73248c9517bbb1d3719203b0984b48c25137b6c87e118ee5"
+    "ai-20261205T203025Z-9b32d164aa7d": "4da56e5d21a619ce73248c9517bbb1d3719203b0984b48c25137b6c87e118ee5",
+    "ai-20261205T211055Z-c72d01348e41": "70153f51c976bd700cccb5339bfb596d66567c36f0d5e4bc41a97b64130e9a02"
   },
   "events": [
     {
@@ -204,9 +205,26 @@
       "statistics_verified": false,
       "status": "confirmed",
       "verified_at": "2026-12-05T20:50:38.926745+00:00"
+    },
+    {
+      "away": "Toledo",
+      "away_score": 17,
+      "basic_stats": {},
+      "confirmed_by": "retained CFBD schedule",
+      "game_id": 401869536,
+      "home": "Buffalo",
+      "home_score": 16,
+      "model_ingestion_allowed": true,
+      "observed_at": "2026-12-05T21:10:55.544610+00:00",
+      "source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "confirmed",
+      "verified_at": "2026-12-05T21:10:55.544610+00:00"
     }
   ],
-  "generated_at": "2026-12-05T20:50:38.926745+00:00",
+  "generated_at": "2026-12-05T21:10:55.544610+00:00",
   "history": [
     {
       "authoritative": false,
@@ -5089,6 +5107,57 @@
         "verified_at": "2026-12-05T20:50:38.926745+00:00"
       },
       "revision": 139
+    },
+    {
+      "authoritative": false,
+      "id": "b714a0d236680df8625b86de50dedc672ab8f6a83ca97856838b0942b7ad920e",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Toledo",
+        "away_score": 17,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "getsomemaction.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://getsomemaction.com",
+            "url": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401869536,
+        "home": "Buffalo",
+        "home_score": 16,
+        "independent_families": [
+          "getsomemaction.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-05T21:10:55.544610+00:00",
+        "overtime": false,
+        "published_at": "2026-12-05T21:10:55.544610+00:00",
+        "source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      },
+      "result": {
+        "away": "Toledo",
+        "away_score": 17,
+        "basic_stats": {},
+        "confirmed_by": "retained CFBD schedule",
+        "game_id": 401869536,
+        "home": "Buffalo",
+        "home_score": 16,
+        "model_ingestion_allowed": true,
+        "observed_at": "2026-12-05T21:10:55.544610+00:00",
+        "source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_pending": true,
+        "statistics_source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_verified": false,
+        "status": "confirmed",
+        "verified_at": "2026-12-05T21:10:55.544610+00:00"
+      },
+      "revision": 140
     }
   ],
   "processed_batch_ids": [
@@ -5102,8 +5171,9 @@
     "ai-20261205T043301Z-a16fbbcd7e5d",
     "ai-20261205T053442Z-8e9ca758b828",
     "ai-20261205T063427Z-0d1ff5ec247f",
-    "ai-20261205T203025Z-9b32d164aa7d"
+    "ai-20261205T203025Z-9b32d164aa7d",
+    "ai-20261205T211055Z-c72d01348e41"
   ],
-  "revision": 139,
+  "revision": 140,
   "schema_version": 1
 }
