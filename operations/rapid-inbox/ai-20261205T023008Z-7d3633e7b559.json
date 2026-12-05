@@ -1,0 +1,36 @@
+{
+  "batch_id": "ai-20261205T023008Z-7d3633e7b559",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Jacksonville State",
+        "away_score": 20,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "conferenceusa.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://conferenceusa.com",
+            "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          }
+        ],
+        "game_id": 401869535,
+        "home": "Liberty",
+        "home_score": 17,
+        "independent_families": [
+          "conferenceusa.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-05T02:30:08.817734+00:00",
+        "overtime": false,
+        "published_at": "2026-12-05T02:30:08.817734+00:00",
+        "source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      }
+    }
+  ]
+}
