@@ -1,0 +1,45 @@
+{
+  "batch_id": "ai-20261205T203025Z-9b32d164aa7d",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Wake Forest",
+        "away_score": 34,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "godeacs.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://godeacs.com",
+            "url": "https://godeacs.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          },
+          {
+            "family": "theacc.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theacc.com",
+            "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401858318,
+        "home": "Miami (FL)",
+        "home_score": 31,
+        "independent_families": [
+          "godeacs.com",
+          "theacc.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-05T20:30:25.966201+00:00",
+        "overtime": false,
+        "published_at": "2026-12-05T20:30:25.966201+00:00",
+        "source": "https://godeacs.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      }
+    }
+  ]
+}
