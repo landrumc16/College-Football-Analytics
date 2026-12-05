@@ -82,6 +82,14 @@ jobs:
           path: event-ledger.json
           if-no-files-found: ignore
           retention-days: 30
+      - name: Request recording of this run's publication latency
+        # Chained and keeper-started runs raise no workflow_run event (GITHUB_TOKEN), so the recorder is requested here,
+        # after the event ledger is kept. Recording runs in its own workflow and never extends this run.
+        if: always() && github.ref == 'refs/heads/main' && inputs.dry_run != true
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run latency-ledger.yml --ref main -f watcher_run="$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY"
       - name: Keep the intelligence ledger
         if: always()
         uses: actions/upload-artifact@v4

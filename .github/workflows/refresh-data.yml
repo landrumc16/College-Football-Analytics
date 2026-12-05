@@ -242,6 +242,7 @@ jobs:
         # dashboard build skips its duplicate run for this exact validated commit (see dashboard.yml).
         run: python -m pytest -q
       - name: Commit changed snapshot
+        id: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -261,12 +262,16 @@ jobs:
             git add operations/rapid-state.json web/public/fast-results.json
             if [ -d research/archive/rapid-confirmed ]; then git add research/archive/rapid-confirmed; fi
           fi
+          before="$(git rev-parse HEAD)"
           bash scripts/publish_refresh_snapshot.sh
+          # Deploy only what was published: with nothing new committed the live site already has this data, and a
+          # deployment would only redeploy the live commit (a duplicate that can overlap a real publication).
+          if [ "$(git rev-parse HEAD)" != "$before" ]; then echo "published=true" >> "$GITHUB_OUTPUT"; else echo "Nothing new to publish"; fi
       - name: Deploy the site when automation started this run
         # GitHub raises no workflow_run event for runs started with GITHUB_TOKEN (the watcher's dispatches), so
         # dashboard.yml never deployed their data (Nov 29: the 08:45 refresh committed every final but stayed unpublished).
         # A workflow_dispatch from GITHUB_TOKEN does start a run; a redundant deploy is cancelled by the pages lock.
-        if: success() && github.ref == 'refs/heads/main' && github.triggering_actor == 'github-actions[bot]'
+        if: success() && steps.commit.outputs.published == 'true' && github.ref == 'refs/heads/main' && github.triggering_actor == 'github-actions[bot]'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run dashboard.yml --ref main --repo "$GITHUB_REPOSITORY"
@@ -307,6 +312,7 @@ jobs:
             --output web/public/fast-results.json --archive research/archive/rapid-confirmed
           python -m pytest -q tests/test_rapid_results.py tests/test_rapid_monitor.py
       - name: Commit rapid presentation state with existing concurrent-change protection
+        id: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -314,12 +320,16 @@ jobs:
             git add operations/rapid-state.json web/public/fast-results.json
             if [ -d research/archive/rapid-confirmed ]; then git add research/archive/rapid-confirmed; fi
           fi
+          before="$(git rev-parse HEAD)"
           bash scripts/publish_refresh_snapshot.sh
+          # Deploy only what was published: with nothing new committed the live site already has this data, and a
+          # deployment would only redeploy the live commit (a duplicate that can overlap a real publication).
+          if [ "$(git rev-parse HEAD)" != "$before" ]; then echo "published=true" >> "$GITHUB_OUTPUT"; else echo "Nothing new to publish"; fi
       - name: Deploy the site when automation started this run
         # GitHub raises no workflow_run event for runs started with GITHUB_TOKEN (the watcher's dispatches), so
         # dashboard.yml never deployed their data (Nov 29: the 08:45 refresh committed every final but stayed unpublished).
         # A workflow_dispatch from GITHUB_TOKEN does start a run; a redundant deploy is cancelled by the pages lock.
-        if: success() && github.ref == 'refs/heads/main' && github.triggering_actor == 'github-actions[bot]'
+        if: success() && steps.commit.outputs.published == 'true' && github.ref == 'refs/heads/main' && github.triggering_actor == 'github-actions[bot]'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run dashboard.yml --ref main --repo "$GITHUB_REPOSITORY"

@@ -93,7 +93,10 @@ def observations(watcher_report, run_id=None):
 
 
 def merge(ledger, report, run_id=None):
-    """Fold one watcher report into the ledger: per item keep the earliest publication and the tightest bound."""
+    """Fold one watcher report into the ledger: per item keep the earliest publication and the tightest bound.
+    A run already merged is skipped, so a catch-up pass can never count a run's outages twice."""
+    if run_id and str(run_id) in map(str, ledger.get('runs', [])):
+        return ledger
     items = ledger.setdefault('items', {})
     published_batches = ledger.setdefault('batches_published', {})
     for b in (report.get('rapid_results') or {}).get('events', []):
@@ -280,13 +283,40 @@ def published_keys(root=ROOT):
     return keys
 
 
+def pending_runs(ledger, watcher_runs, now=None, limit=10, max_age_days=30):
+    """Finished watcher runs not yet merged, oldest first (the oldest `limit`, so a backlog drains over successive
+    passes; within the artifacts' 30-day retention).
+
+    The recorder is started by a finished watcher run, but GitHub raises no workflow_run event for runs started with
+    GITHUB_TOKEN: every chained or keeper-started watcher (Dec 5: run 47407409458, which measured the Friday title
+    games) went unrecorded. Each recorder pass therefore also merges every finished run it has not seen."""
+    now = now or datetime.now(timezone.utc)
+    merged = set(map(str, ledger.get('runs', [])))
+    rows = [r for r in watcher_runs if r.get('status') == 'completed' and str(r.get('id')) not in merged
+            and r.get('head_branch', 'main') == 'main'
+            and (t := _t(r.get('created_at'))) and now - t <= timedelta(days=max_age_days)]
+    rows.sort(key=lambda r: r.get('created_at') or '')
+    return [str(r['id']) for r in rows[:limit]]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument('command', choices=['merge', 'report'])
+    ap.add_argument('command', choices=['merge', 'report', 'pending'])
     ap.add_argument('event_ledger', nargs='?')
     ap.add_argument('--run-id')
+    ap.add_argument('--runs', help='pending: GitHub API listing of event-watcher.yml runs (JSON)')
+    ap.add_argument('--absent', action='store_true', help='merge: the run kept no event ledger; record it as merged')
     ap.add_argument('--days', type=int, default=14)
     args = ap.parse_args(argv)
+    if args.command == 'pending':
+        listing = json.loads(Path(args.runs).read_text())
+        print('\n'.join(pending_runs(load(), listing.get('workflow_runs', []) if isinstance(listing, dict) else listing)))
+        return 0
+    if args.command == 'merge' and args.absent:
+        ledger = merge(load(), {}, args.run_id)               # nothing measured; never retried
+        LEDGER.write_text(json.dumps(ledger, indent=1, sort_keys=True) + '\n')
+        print(f'latency ledger: run {args.run_id} kept no event ledger')
+        return 0
     if args.command == 'merge':
         try:
             event_report = json.loads(Path(args.event_ledger).read_text())

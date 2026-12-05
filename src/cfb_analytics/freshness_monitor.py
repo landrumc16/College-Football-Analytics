@@ -18,6 +18,7 @@ watch_keeper from other workflows.
   python -m cfb_analytics.freshness_monitor --site-status web/dist/monitor-status.json   # used by dashboard.yml
 """
 import json
+import os
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -99,9 +100,16 @@ def _alert(key, area, severity, text):
 
 
 def assess(now, *, runs, crons, snapshot, live_report=None, live_polls=None, official_cfp_exists=None, quota=None,
-           watcher_running=False, watcher_alerts=(), observed_finals=()):
-    """Alerts for the current state. `runs` maps workflow file -> recent runs (GitHub API rows, newest first)."""
+           watcher_running=False, watcher_alerts=(), observed_finals=(), refresh_failure=None):
+    """Alerts for the current state. `runs` maps workflow file -> recent runs (GitHub API rows, newest first).
+    `refresh_failure` is the named reason (failure_reasons.diagnose) when the latest data refresh failed."""
     alerts = []
+    # Failed data refresh, not superseded by a later success: name the reason (test gate, provider, quota, ...).
+    if refresh_failure:
+        # A lost commit race or a quota hold is recovered by the next refresh; a broken gate or source is not.
+        routine = refresh_failure.startswith(("publication:", "quota:", "stale data:"))
+        alerts.append(_alert("refresh-failed", "Scores and records", "warning" if routine else "critical",
+                             f"The latest data refresh failed and published nothing: {refresh_failure}"))
     # Missed scheduled executions.
     for workflow, exprs in crons.items():
         due = last_fire(exprs, now - SCHEDULE_GRACE)
@@ -311,8 +319,15 @@ def run_pass(providers, *, now=None, snapshot, quota=None, watcher_alerts=None, 
             official = providers.cfp_page(cfp_publish.official_url(day)) is not None
         except Exception as error:
             log(f"freshness: official CFP page unavailable: {str(error)[:120]}")
+    refresh_failure = None
+    failed = failed_refresh(runs.get("refresh-data.yml", []))
+    if failed:
+        from . import failure_reasons
+        # Diagnose the failed run itself: a retry already queued or running must not turn it into "stale data".
+        refresh_failure = failure_reasons.diagnose(providers, "refresh-data.yml", run=failed)
     alerts = assess(now, runs=runs, crons=workflow_crons() if crons is None else crons, snapshot=snapshot, live_report=live_report, live_polls=live_polls,
-                    official_cfp_exists=official, quota=quota, watcher_running=watcher_running, watcher_alerts=watcher_alerts or (), observed_finals=observed_finals)
+                    official_cfp_exists=official, quota=quota, watcher_running=watcher_running, watcher_alerts=watcher_alerts or (), observed_finals=observed_finals,
+                    refresh_failure=refresh_failure)
     alerts = alerts + list(integrity_alerts or ())
     for a in alerts:
         log(f"freshness {a['severity']}: {a['area']}: {a['text']}")
@@ -325,11 +340,39 @@ def run_pass(providers, *, now=None, snapshot, quota=None, watcher_alerts=None, 
             if sync_issue(providers.github, alerts, now, log, keep) != "unchanged" and critical(alerts) != before:
                 # Republish monitor-status.json so the site reflects it: a status refresh (status-only lane on the live
                 # commit), never a full rebuild, which would restamp the report and re-trigger this check.
-                providers.dispatch("dashboard.yml", {"status_refresh": "true"})
-                log("freshness: critical alerts changed; site redeployment requested")
+                waiting = queued_publication(runs.get("dashboard.yml", []), os.environ.get("GITHUB_RUN_ID"))
+                if waiting:
+                    log(f"freshness: critical alerts changed; deployment run {waiting} has not started yet and publishes "
+                        "the current status, so no redeployment was requested")
+                else:
+                    providers.dispatch("dashboard.yml", {"status_refresh": "true"})
+                    log("freshness: critical alerts changed; site redeployment requested")
         except Exception as error:
             log(f"freshness: could not update the alert issue: {str(error)[:200]}")
     return alerts
+
+
+def failed_refresh(refresh_runs):
+    """The latest finished data refresh on main when it failed, else None (a later success clears it; a run still in
+    progress does not, since it has not published anything yet)."""
+    done = [r for r in refresh_runs or () if r.get("status") == "completed" and r.get("head_branch", "main") == "main"
+            and r.get("conclusion") in ("success", "failure")]
+    latest = max(done, key=lambda r: r.get("created_at") or "", default=None)
+    return latest if latest and latest.get("conclusion") == "failure" else None
+
+
+NOT_STARTED = ("queued", "pending", "waiting", "requested")
+
+
+def queued_publication(dashboard_runs, me=None):
+    """The id of a deployment run that has not started yet, or None. Every deployment refreshes the Data status footer
+    when it runs, so a run still waiting in the queue already carries any alert change and a second request is a
+    duplicate deployment. A run already in progress may have passed that step, so it never counts; nor does the
+    calling run itself (the keeper job of a deployment run)."""
+    for r in dashboard_runs or ():
+        if r.get("status") in NOT_STARTED and r.get("head_branch", "main") == "main" and str(r.get("id")) != str(me):
+            return r.get("id")
+    return None
 
 
 def site_status(providers, now, snapshot):
