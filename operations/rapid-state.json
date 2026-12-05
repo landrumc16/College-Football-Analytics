@@ -6,7 +6,8 @@
     "ai-20261129T064137Z-414f7026ec1c": "afc479f9b81511639665a8884ea31accbb47087d16300292f05d3434559faa44",
     "ai-20261129T073019Z-b5d0d3861279": "bc9a2f4b981ae58e5c61903249096621cc21cc5dbfa2d23ca6ac3b990eb259b9",
     "ai-20261205T023008Z-7d3633e7b559": "31fec65485a7cb9cc61642d8fa2e196b2d06a31933a1179e53b611b9e4234295",
-    "ai-20261205T035225Z-28f8770b2d8f": "7fc5ba5a63b305a662fb3111fc4239f547488988bc582ea7a2a181a3c2bf6ba9"
+    "ai-20261205T035225Z-28f8770b2d8f": "7fc5ba5a63b305a662fb3111fc4239f547488988bc582ea7a2a181a3c2bf6ba9",
+    "ai-20261205T043301Z-a16fbbcd7e5d": "91f1b09558986546e41ef8e03ec3d0df347ccdfc42c579e59157aa7788ea3a31"
   },
   "events": [
     {
@@ -136,9 +137,25 @@
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
+    },
+    {
+      "away": "San Diego State",
+      "away_score": 17,
+      "basic_stats": {},
+      "game_id": 401869542,
+      "home": "Boise State",
+      "home_score": 28,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-05T04:33:01.688448+00:00",
+      "source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2026-12-05T03:52:25.520885+00:00",
+  "generated_at": "2026-12-05T04:33:01.688448+00:00",
   "history": [
     {
       "authoritative": false,
@@ -2582,6 +2599,65 @@
         "verified_at": null
       },
       "revision": 68
+    },
+    {
+      "authoritative": false,
+      "id": "d952f4cb24345f58b0385900d8db6d16f29c6107ef53dba890896e969a246bd2",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "San Diego State",
+        "away_score": 17,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "broncosports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://broncosports.com",
+            "url": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "pac-12.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://pac-12.com",
+            "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401869542,
+        "home": "Boise State",
+        "home_score": 28,
+        "independent_families": [
+          "broncosports.com",
+          "pac-12.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-05T04:33:01.688448+00:00",
+        "overtime": false,
+        "published_at": "2026-12-05T04:33:01.688448+00:00",
+        "source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      },
+      "result": {
+        "away": "San Diego State",
+        "away_score": 17,
+        "basic_stats": {},
+        "game_id": 401869542,
+        "home": "Boise State",
+        "home_score": 28,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-05T04:33:01.688448+00:00",
+        "source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_pending": true,
+        "statistics_source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 69
     }
   ],
   "processed_batch_ids": [
@@ -2591,8 +2667,9 @@
     "ai-20261129T064137Z-414f7026ec1c",
     "ai-20261129T073019Z-b5d0d3861279",
     "ai-20261205T023008Z-7d3633e7b559",
-    "ai-20261205T035225Z-28f8770b2d8f"
+    "ai-20261205T035225Z-28f8770b2d8f",
+    "ai-20261205T043301Z-a16fbbcd7e5d"
   ],
-  "revision": 68,
+  "revision": 69,
   "schema_version": 1
 }
