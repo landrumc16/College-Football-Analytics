@@ -61,7 +61,7 @@
    },
    "status": "accepted (verified archive)",
    "source": "sportsdataverse poll analytics (hashed)",
-   "restrictions": "preseason and final only; weekly history is research-only"
+   "restrictions": "preseason and final only (weekly history: weekly-polls.json)"
   },
   {
    "dataset": "AP and Coaches poll snapshots (preseason and final, by season)",
@@ -88,20 +88,58 @@
    "restrictions": "2025 source week-2 rankings were incorrectly labeled preseason; authentic August polls require separate ingestion"
   },
   {
-   "dataset": "2026 weekly AP/Coaches archive",
+   "dataset": "Weekly AP/Coaches archive (verified)",
    "path": "research/archive/polls/weekly-polls.json",
    "seasons": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
     2026
    ],
    "size": {
-    "bytes": 318249
+    "statuses": {
+     "administrative_removals": 18,
+     "excluded_team_weeks": 18,
+     "missing": 1,
+     "single_source_cpa": 1,
+     "two_source": 310,
+     "verified_archive": 42
+    }
    },
-   "status": "verified publications (poll workflow)",
-   "source": "NCAA.com, College Poll Archive, CFBD",
-   "restrictions": "facts only, attributed"
+   "status": "two-publisher verified weekly placements (College Poll Archive with SportsDataverse); preseason and final from the reviewed archives; 2026 from the poll workflow",
+   "source": "College Poll Archive, SportsDataverse (hashed), NCAA.com, CFBD",
+   "restrictions": "disputed team-weeks are unknown, never unranked; facts only, attributed"
   },
   {
-   "dataset": "CFP committee rankings",
+   "dataset": "Weekly poll archive: residual gaps and reconciliation",
+   "path": "research/archive/polls/weekly-poll-reconciliation.json",
+   "seasons": [
+    2018,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "size": {
+    "gaps": 16,
+    "statuses": {
+     "awaiting_reconciliation": 16
+    }
+   },
+   "status": "reconciliation listing (weekly-polls.json unchanged)",
+   "source": "CollegeFootballData rankings",
+   "restrictions": "a reconciliation listing is not a verified rank"
+  },
+  {
+   "dataset": "CFP committee rankings (2026 official releases)",
    "path": "docs/evidence/cfp-publication-*.json",
    "seasons": [
     2026
@@ -111,7 +149,35 @@
    },
    "status": "official releases with evidence",
    "source": "collegefootballplayoff.com (30 s crawl delay), NCAA.com confirmation",
-   "restrictions": "historical releases (2014-2025) not archived yet"
+   "restrictions": "facts only, attributed"
+  },
+  {
+   "dataset": "CFP committee rankings 2014-2025 (archive)",
+   "path": "research/archive/polls/cfp-rankings-history.json",
+   "seasons": [
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "size": {
+    "statuses": {
+     "duplicate_label": 1,
+     "single_source": 72
+    },
+    "accepted_releases": 0
+   },
+   "status": "accepted only when two sources list the same order",
+   "source": "SportsDataverse (hashed), CollegeFootballData",
+   "restrictions": "no release labelled officially confirmed; source independence not established"
   },
   {
    "dataset": "Per team-game offense/defense counts (V8)",
@@ -187,21 +253,20 @@
  "gaps": [
   {
    "requirement": "V10-6.1",
-   "gap": "Weekly AP/Coaches history 2016-2025 is research-only; 2025 preseason excluded",
-   "plan": "Verify weekly AP ranks against College Poll Archive (permitted, robots-checked, 10 s crawl delay); ingest authentic 2025 preseason polls",
+   "gap": "Weekly AP/Coaches archive 2016-2026 is two-publisher verified (built Dec 1); 2025 preseason ingested from the cross-checked archive. Residual: disputed Coaches team-weeks and the December 20, 2020 week (AP single-source, Coaches missing)",
+   "plan": "List the reconciliation source for each residual gap (cfb_analytics.ranking_history, after Selection Sunday, background budget); the verified archive itself is not altered",
    "cost": {
-    "cfbd_calls": 0,
-    "requests": "about 15 per season week",
-    "duration": "about 2-3 days of paced reads"
+    "cfbd_calls": "shared with V10-6.2 (same responses)",
+    "requests": 0
    }
   },
   {
    "requirement": "V10-6.2",
-   "gap": "CFP rankings 2014-2025 not archived",
-   "plan": "Official CFP release pages where permitted (30 s crawl delay); CFBD rankings as reconciliation within the background budget",
+   "gap": "CFP rankings 2014-2025 are single-source (SportsDataverse) until reconciled",
+   "plan": "CollegeFootballData rankings per season (cfb_analytics.ranking_history) compared with SportsDataverse (scripts/build_ranking_history.py). The official committee site is behind bot protection for automated clients and its historical release pages are not catalogued, so official confirmation is not attempted",
    "cost": {
-    "cfbd_calls": "about 12 (one per season)",
-    "requests": "about 80 official pages"
+    "cfbd_calls": "14 (12 regular seasons, 2014 and 2020 postseason)",
+    "requests": "12 public SportsDataverse files"
    }
   },
   {

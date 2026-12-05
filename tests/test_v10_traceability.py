@@ -36,3 +36,14 @@ def test_no_requirement_claims_deployment_without_a_receipt():
     for row in DOC['requirements']:
         if row['level'] == 'deployed':
             assert any('receipt' in e or 'evidence' in e for e in row['evidence']), row['id']
+
+
+def test_every_requirement_below_operational_verification_states_what_is_outstanding():
+    categories = DOC['outstanding_categories']
+    for row in DOC['requirements']:
+        if row['level'] == 'operationally_verified':
+            assert 'outstanding' not in row, row['id']
+            continue
+        out = row.get('outstanding')
+        assert out and out['category'] in categories and out['detail'], row['id']
+        assert isinstance(out['requires_owner_acceptance'], bool), row['id']

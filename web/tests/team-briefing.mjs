@@ -8,10 +8,12 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
 import { startAsDeclinedVisitor } from './consent-prompt.mjs';
 
-const PORT = 4394, base = `http://127.0.0.1:${PORT}/`;
-const server = spawn('npx', ['vite', 'preview', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'], { cwd: 'web', stdio: 'ignore', detached: true });
-const report = JSON.parse(await readFile('web/dist/season-report.json', 'utf8'));
-const paths = JSON.parse(await readFile('web/dist/v10-playoff-paths.json', 'utf8'));
+// BASE=<live url> runs the same journeys against production (no local server; data read from the site).
+const PORT = 4394, base = process.env.BASE || `http://127.0.0.1:${PORT}/`;
+const published = async name => process.env.BASE ? (await fetch(new URL(name, base)).then(r => r.text())) : readFile(`web/dist/${name}`, 'utf8');
+const server = process.env.BASE ? { pid: 0 } : spawn('npx', ['vite', 'preview', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'], { cwd: 'web', stdio: 'ignore', detached: true });
+const report = JSON.parse(await published('season-report.json'));
+const paths = JSON.parse(await published('v10-playoff-paths.json'));
 // Two saved teams from the published data: a title-game participant (own-game conditionals) and another contender.
 const first = (paths.teams.find(t => t.own_games.length) || paths.teams[0]).team;
 const second = paths.teams.find(t => t.team !== first).team;
@@ -25,7 +27,7 @@ try {
   browser = startAsDeclinedVisitor(await chromium.launch());
   for (const width of [375, 390, 430, 768, 1536]) {
     const context = await browser.newContext({ viewport: { width, height: width === 1536 ? 900 : 844 } });
-    await context.route('**/*', r => ['127.0.0.1', 'localhost'].includes(new URL(r.request().url()).hostname) ? r.continue() : r.abort());
+    await context.route('**/*', r => ['127.0.0.1', 'localhost', new URL(base).hostname].includes(new URL(r.request().url()).hostname) ? r.continue() : r.abort());
     await context.addInitScript(([favorites, last]) => { if (!sessionStorage.getItem('briefing-seeded')) { sessionStorage.setItem('briefing-seeded', '1');
       localStorage.setItem('cfba-favorites-v1', JSON.stringify(favorites)); localStorage.setItem('cfb-last-visit-v1', JSON.stringify(last)) } },
       [[first, second, null], { [first]: earlier }]);
@@ -100,5 +102,5 @@ try {
   console.log('TEAM BRIEFING AND PLAYOFF PATHS: PASSED');
 } finally {
   await browser?.close();
-  try { process.kill(-server.pid); } catch {}
+  if (server.pid) try { process.kill(-server.pid); } catch {}
 }

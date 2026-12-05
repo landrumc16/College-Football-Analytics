@@ -396,75 +396,75 @@ devices are recorded with the device list.
 
 ## 8. Traceability matrix
 
-All rows are at **Planned** unless marked otherwise. "Existing" rows are already deployed and operationally verified
+Levels below are synchronized with `docs/v10-traceability.json` (Pass E, December 4, 2026); the release acceptance (`docs/V10-RELEASE-ACCEPTANCE.md`) gives the evidence. "Existing" rows are already deployed and operationally verified
 before V10, with the evidence named. The M1 traceability test (V10-1.4) enforces that every row reaches its level with
 evidence.
 
 | ID | Requirement | M | Pass | Level now | Implementation (reuse → new) | Acceptance evidence |
 |---|---|---|---|---|---|---|
-| V10-1.1 | Specialist registry | M1 | A | Tested (Pass A) | `event_watcher` → registry | Registry validated in CI; scheduler and keeper recovery driven by it |
-| V10-1.2 | Data-contract catalogue | M1 | A | Tested (Pass A) | per-artifact checks → catalogue | CI contract test over every published JSON |
-| V10-1.3 | Intelligence ledger | M1 | A | Tested (Pass A) | event ledger → unified ledger | Append-only schema tests |
-| V10-1.4 | Traceability enforcement | M1 | A | Tested (Pass A) | this table → machine-readable | Fails on unmapped requirement |
-| V10-1.5 | Resource scheduler | M1 | A | Tested (Pass A) | `quota_client`, watcher quota plan | Research never displaces production (test) |
-| V10-2.1 | Integrity audits | M2 | A | Tested (Pass A) | `freshness_monitor` | Seeded-corruption test |
-| V10-2.2 | Recovery for all scheduled workflows | M2 | A | Tested (Pass A) | `watch_keeper.recover_missed`, chain | Fault-injection suite |
-| V10-2.3 | Health view | M2 | A | Tested (Pass A) | monitor-status → Data Sources | Browser test |
-| V10-2.4 | Dependency/security checks | M2 | A | Tested (Pass A) | protected guard | CI audit job |
-| V10-2.5 | Latency ledger with full denominator | M2 | A | Tested (Pass A) | watcher latency, fast-lane receipts | Ledger includes misses; window report |
-| V10-2.6 | Safe rollback | M2 | A | Tested (Pass A) | `fast_publish` guard | Rollback rehearsal keeps newer data |
-| V10-3.1 | Continuous forecast evaluation | M3 | B | Partial | `v5_forecast_evaluation` | 100% of finished authentic forecasts scored |
-| V10-3.2 | Calibration and drift alerts | M3 | B | Planned | calibration bins | Drift alert test |
-| V10-3.3 | Fair challenger tournament | M3 | B | Partial | `dual_evaluation`, `v8_challenger`, `v7_market_metrics` | Equivalent-information test; intervals |
-| V10-3.4 | Recommendation reports | M3 | B | Planned | `v34_promotion` | Reproducible report; owner decision record |
-| V10-3.5 | Segment accountability view | M3 | B | Planned | `PredictionAccountability.tsx` | Browser test |
-| V10-4.1 | Team intelligence contract | M4 | B | Planned | `ratings`, `v8_stats` | Contract test, all FBS teams |
-| V10-4.2 | Matchup intelligence | M4 | B | Partial | `explain_publish` | Every scheduled FBS game |
-| V10-4.3 | Form and trend detection | M4 | B | Partial | V8 trend/volatility | Threshold tests (R1) |
-| V10-4.4 | Team Profile panels | M4 | B | Planned | `TeamProfile.tsx` | Browser + usability |
-| V10-4.5 | Emerging contenders | M4/M6 | C | Implemented (Pass C) | Stock Watch, `cfp` | `national_intelligence.emerging_programs`; R7 supported historical finding (reused holdout); cutoff is an untested threshold |
-| V10-4.6 | Vulnerable contenders | M4/M6 | C | Implemented (Pass C) | Contenders & Pretenders | `vulnerable_contenders`; R5 and R8 supported historical findings (reused holdout); cutoffs untested |
-| V10-4.7 | Misleading records | M4/M6 | C | Implemented (Pass C) | ratings, close-game data | Team outlook verdict surfaced nationally; R5/R7 evidence |
-| V10-4.8 | Upset watch | M4/M6 | C | Implemented (Pass C) | incumbent probabilities | `upset_watch`; R3 explosive-underdog trait a supported historical finding (reused holdout, FDR-controlled); 80% favorite cutoff untested; probabilities unchanged |
-| V10-4.9 | Championship-caliber profiles | M4/M6 | C | Implemented, descriptive (Pass C) | V8 adjusted stats | `championship_profile`; R4 not supported (45% share, 95% 27–64%), so labelled descriptive |
-| V10-4.10 | Improvement and decline | M4/M6 | C | Partial | trajectory, Stock Watch | Pass B direction + R7/R8 regression evidence; multi-season decline view not extended |
-| V10-5.1 | Study registry and pre-registration | M5 | C | Implemented (Pass C) | V8 protocol pattern | `operations/research-registry.json`; `test_registry_preregisters_every_study_and_records_holdout_reuse` |
-| V10-5.2 | Reproducibility runner | M5 | C | Implemented (Pass C) | research scripts | `lab.runner check` (pytest + weekly workflow) reproduces all 15 results byte-identically |
-| V10-5.3 | Statistical safeguards | M5 | C | Implemented (Pass C) | as-of contracts | Season-clustered bootstrap, BH families, reused-holdout ledger, agenda train-only CV test |
-| V10-5.4 | ≥12 foundational studies (R1–R14) | M5 | C | Implemented (Pass C) | `backtest`, `v4_*`, `v34_*`, `v7_validation` | 14 studies run (6 supported on the reused holdout, 6 null, 2 descriptive) in `research/v10/studies`; none independently confirmed |
-| V10-5.5 | Continuing research agenda | M5 | C | Implemented (Pass C) | coordinator scheduler | `lab.agenda` generates/executes within budget; `v10-research.yml` weekly; retry + ledger tests |
-| V10-5.6 | Findings publication (nulls included) | M5 | C | Implemented (Pass C) | `HistoricalResults.tsx` | Research → Historical Research → Research Laboratory; Playwright phone/desktop check, no console errors |
-| V10-5.7 | Prospective confirmation: combined adjusted measures (R15) | M5 | C | Registered and frozen (Pass C) | agenda A-4de1746e70 | Design, ridge (800, chosen by leave-one-season-out from a fixed grid), coefficients and gap-only baseline frozen before 2027 data; one evaluation on 2027 games after 2028-01-25; ≥300 games, interval below 0 and ≥0.10-point RMSE gain; no promotion without owner approval |
-| V10-6.1 | Verified poll history | M6 | DP | Partial | accepted history, CPA archive | Integrity + provenance per season |
-| V10-6.2 | CFP ranking archive | M6 | DP | Partial | `cfp_publish` evidence | Coverage report with limits |
-| V10-6.3 | Ranking intelligence | M6 | C | Implemented (Pass C) | `ranking_depth`, Stock Watch | R12 poll movement + 2026 ranking movement view |
-| V10-6.4 | Trajectory intelligence | M6 | C | Existing → extend | `v5_program_trajectory` | Contract + browser |
-| V10-6.5 | Rankings/Teams upgrades | M6 | C | Partial | `PollRankings.tsx`, `RankingDepth.tsx` | National intelligence in Contenders & Pretenders; Rankings views unchanged |
-| V10-6.6 | Historical adjusted statistics | M6 | DP | Partial | `v8_sources`, quota pacing | Season adjusted EPA ranks 2016–2025 from retained team-games (comparisons, R4); no new acquisition |
-| V10-7.1 | Verified QB changes | M7 | C | Unknown by rule | `announcements`, CFBD player stats | No verified starter source retained; shown as unknown; passing attempts never used |
-| V10-7.2 | Official player availability | M7 | C | Unknown by rule | `announcements` | No official availability source retained; shown as unknown |
-| V10-7.3 | Returning production | M7 | C | Scheduled | `talent` | CFBD /player/returning acquisition built, gated to ≥2026-12-07 and background budget |
-| V10-7.4 | Transfer changes | M7 | C | Scheduled | `v34_talent_matchups` | CFBD /player/portal acquisition built, same gates |
-| V10-7.5 | Coaching changes | M7 | C | Implemented (Pass C) | `coaching`, `announcements` | Head-coach continuity 2016–2026 (V6 foundation); R14 study; team profile context |
-| V10-7.6 | Coverage and limitations | M7 | C | Implemented (Pass C) | — | `v10-personnel.json` coverage table in Research Laboratory |
-| V10-8.1 | Playoff and title paths | M8 | D | Implemented (Pass D RC) | `cfp`, `qualification`, `playoff_paths` | Every remaining verified title-game outcome enumerated (1,024 over 10 games); committee discretion named; simulation cross-check with no contradictions; point-in-time 2026 replay (`docs/evidence/v10/playoff-replay-2026.json`) |
-| V10-8.2 | Resumé comparisons | M8 | D | Implemented (Pass D RC) | M6 resumé metrics | Bubble résumés; formula tests; replayed at each 2026 CFP release |
-| V10-8.3 | Bracket intelligence | M8 | D | Implemented; live pending | `cfp_selections`, `postseason` | Field computation ≈5 ms in replay (`bracket-latency-replay.json`); live 5-minute measurement on Selection Sunday, Dec 6 |
-| V10-8.4 | Playoff accountability | M8 | D | Implemented; live pending | `cfp` outputs | Pre-selection forecasts retained; scoring runs after official selections |
-| V10-9.1 | Favorite-team briefing | M9 | D | Implemented (Pass D RC) | existing Home brief (`IntelligenceBrief`); `EditorialHome.tsx` unchanged | One collapsed line on Home; 138 teams briefed; five widths; Home 128px shorter with production data |
-| V10-9.2 | Since-last-visit changes | M9 | D | Implemented (Pass D RC) | local storage | Browser-only snapshots; unit + browser tests |
-| V10-9.3 | Multi-team follow | M9 | D | Implemented (Pass D RC) | `FavoriteDefaults.tsx` | All saved teams or first only; favorite storage unchanged |
-| V10-9.4 | Accessibility/privacy review | M9 | D | Implemented (Pass D RC) | axe-core 4.10.3 | `accessibility-pass-d.mjs` in CI: scoped and whole-page WCAG 2.1 AA zero violations, keyboard, focus, 44px targets, 200% text; `docs/evidence/v10/accessibility-pass-d.json` |
-| V10-9.5 | Structured Football Analyst | M9 | D | Implemented (Pass D RC); usability pending | `SchoolSearch.tsx`, published JSON | Free text from Home and the site search; 12 categories; 45/45 golden and refusal questions; 1,518 answers over published data; human usability sessions pending |
-| V10-10.1 | Consolidated acceptance suite | M10 | E | Planned | existing suites | CI receipt |
+| V10-1.1 | Specialist registry | M1 | A | Deployed | `event_watcher` → registry | Registry validated in CI; scheduler and keeper recovery driven by it |
+| V10-1.2 | Data-contract catalogue | M1 | A | Deployed | per-artifact checks → catalogue | CI contract test over every published JSON |
+| V10-1.3 | Intelligence ledger | M1 | A | Deployed | event ledger → unified ledger | Append-only schema tests |
+| V10-1.4 | Traceability enforcement | M1 | A | Deployed | this table → machine-readable | Fails on unmapped requirement |
+| V10-1.5 | Resource scheduler | M1 | A | Deployed | `quota_client`, watcher quota plan | Research never displaces production (test) |
+| V10-2.1 | Integrity audits | M2 | A | Deployed | `freshness_monitor` | Seeded-corruption test |
+| V10-2.2 | Recovery for all scheduled workflows | M2 | A | Deployed | `watch_keeper.recover_missed`, chain | Fault-injection suite |
+| V10-2.3 | Health view | M2 | A | Deployed | monitor-status → Data Sources | Browser test |
+| V10-2.4 | Dependency/security checks | M2 | A | Deployed | protected guard | CI audit job |
+| V10-2.5 | Latency ledger with full denominator | M2 | A | Deployed | watcher latency, fast-lane receipts | Ledger includes misses; window report |
+| V10-2.6 | Safe rollback | M2 | A | Deployed | `fast_publish` guard | Rollback rehearsal keeps newer data |
+| V10-3.1 | Continuous forecast evaluation | M3 | B | Deployed | `v5_forecast_evaluation` | 100% of finished authentic forecasts scored |
+| V10-3.2 | Calibration and drift alerts | M3 | B | Deployed | calibration bins | Drift alert test |
+| V10-3.3 | Fair challenger tournament | M3 | B | Deployed | `dual_evaluation`, `v8_challenger`, `v7_market_metrics` | Equivalent-information test; intervals |
+| V10-3.4 | Recommendation reports | M3 | B | Deployed | `v34_promotion` | Reproducible report; owner decision record |
+| V10-3.5 | Segment accountability view | M3 | B | Deployed | `PredictionAccountability.tsx` | Browser test |
+| V10-4.1 | Team intelligence contract | M4 | B | Deployed | `ratings`, `v8_stats` | Contract test, all FBS teams |
+| V10-4.2 | Matchup intelligence | M4 | B | Deployed | `explain_publish` | Every scheduled FBS game |
+| V10-4.3 | Form and trend detection | M4 | B | Deployed | V8 trend/volatility | Threshold tests (R1) |
+| V10-4.4 | Team Profile panels | M4 | B | Deployed | `TeamProfile.tsx` | Browser + usability |
+| V10-4.5 | Emerging contenders | M4/M6 | C | Deployed | Stock Watch, `cfp` | `national_intelligence.emerging_programs`; R7 supported historical finding (reused holdout); cutoff is an untested threshold |
+| V10-4.6 | Vulnerable contenders | M4/M6 | C | Deployed | Contenders & Pretenders | `vulnerable_contenders`; R5 and R8 supported historical findings (reused holdout); cutoffs untested |
+| V10-4.7 | Misleading records | M4/M6 | C | Deployed | ratings, close-game data | Team outlook verdict surfaced nationally; R5/R7 evidence |
+| V10-4.8 | Upset watch | M4/M6 | C | Deployed | incumbent probabilities | `upset_watch`; R3 explosive-underdog trait a supported historical finding (reused holdout, FDR-controlled); 80% favorite cutoff untested; probabilities unchanged |
+| V10-4.9 | Championship-caliber profiles | M4/M6 | C | Deployed | V8 adjusted stats | `championship_profile`; R4 not supported (45% share, 95% 27–64%), so labelled descriptive |
+| V10-4.10 | Improvement and decline | M4/M6 | C | Deployed | trajectory, Stock Watch | Pass B direction + R7/R8 regression evidence; multi-season decline view not extended |
+| V10-5.1 | Study registry and pre-registration | M5 | C | Deployed | V8 protocol pattern | `operations/research-registry.json`; `test_registry_preregisters_every_study_and_records_holdout_reuse` |
+| V10-5.2 | Reproducibility runner | M5 | C | Deployed | research scripts | `lab.runner check` (pytest + weekly workflow) reproduces all 15 results byte-identically |
+| V10-5.3 | Statistical safeguards | M5 | C | Deployed | as-of contracts | Season-clustered bootstrap, BH families, reused-holdout ledger, agenda train-only CV test |
+| V10-5.4 | ≥12 foundational studies (R1–R14) | M5 | C | Deployed | `backtest`, `v4_*`, `v34_*`, `v7_validation` | 14 studies run (6 supported on the reused holdout, 6 null, 2 descriptive) in `research/v10/studies`; none independently confirmed |
+| V10-5.5 | Continuing research agenda | M5 | C | Deployed | coordinator scheduler | `lab.agenda` generates/executes within budget; `v10-research.yml` weekly; retry + ledger tests |
+| V10-5.6 | Findings publication (nulls included) | M5 | C | Deployed | `HistoricalResults.tsx` | Research → Historical Research → Research Laboratory; Playwright phone/desktop check, no console errors |
+| V10-5.7 | Prospective confirmation: combined adjusted measures (R15) | M5 | C | Deployed | agenda A-4de1746e70 | Design, ridge (800, chosen by leave-one-season-out from a fixed grid), coefficients and gap-only baseline frozen before 2027 data; one evaluation on 2027 games after 2028-01-25; ≥300 games, interval below 0 and ≥0.10-point RMSE gain; no promotion without owner approval |
+| V10-6.1 | Verified poll history | M6 | DP | Tested | `weekly-polls.json` (CPA + SDV), reconciliation listing | Integrity + provenance per season |
+| V10-6.2 | CFP ranking archive | M6 | DP | Tested | `cfp_publish` evidence, `ranking_history`, `cfp-rankings-history.json` | Coverage report with limits |
+| V10-6.3 | Ranking intelligence | M6 | C | Deployed | `ranking_depth`, Stock Watch | R12 poll movement + 2026 ranking movement view |
+| V10-6.4 | Trajectory intelligence | M6 | C | Deployed | `v5_program_trajectory` | Contract + browser |
+| V10-6.5 | Rankings/Teams upgrades | M6 | C | Deployed | `PollRankings.tsx`, `RankingDepth.tsx` | National intelligence in Contenders & Pretenders; Rankings views unchanged |
+| V10-6.6 | Historical adjusted statistics | M6 | DP | Deployed | `v8_sources`, quota pacing | Season adjusted EPA ranks 2016–2025 from retained team-games (comparisons, R4); no new acquisition |
+| V10-7.1 | Verified QB changes | M7 | C | Deployed | `announcements`, CFBD player stats | No verified starter source retained; shown as unknown; passing attempts never used |
+| V10-7.2 | Official player availability | M7 | C | Deployed | `announcements` | No official availability source retained; shown as unknown |
+| V10-7.3 | Returning production | M7 | C | Tested | `talent` | CFBD /player/returning acquisition built, gated to ≥2026-12-07 and background budget |
+| V10-7.4 | Transfer changes | M7 | C | Tested | `v34_talent_matchups` | CFBD /player/portal acquisition built, same gates |
+| V10-7.5 | Coaching changes | M7 | C | Deployed | `coaching`, `announcements` | Head-coach continuity 2016–2026 (V6 foundation); R14 study; team profile context |
+| V10-7.6 | Coverage and limitations | M7 | C | Deployed | — | `v10-personnel.json` coverage table in Research Laboratory |
+| V10-8.1 | Playoff and title paths | M8 | D | Deployed | `cfp`, `qualification`, `playoff_paths` | Every remaining verified title-game outcome enumerated (1,024 over 10 games); committee discretion named; simulation cross-check with no contradictions; point-in-time 2026 replay (`docs/evidence/v10/playoff-replay-2026.json`) |
+| V10-8.2 | Resumé comparisons | M8 | D | Deployed | M6 resumé metrics | Bubble résumés; formula tests; replayed at each 2026 CFP release |
+| V10-8.3 | Bracket intelligence | M8 | D | Deployed | `cfp_selections`, `postseason` | Field computation ≈5 ms in replay (`bracket-latency-replay.json`); live 5-minute measurement on Selection Sunday, Dec 6 |
+| V10-8.4 | Playoff accountability | M8 | D | Deployed | `cfp` outputs | Pre-selection forecasts retained; scoring runs after official selections |
+| V10-9.1 | Favorite-team briefing | M9 | D | Deployed | existing Home brief (`IntelligenceBrief`); `EditorialHome.tsx` unchanged | One collapsed line on Home; 138 teams briefed; five widths; Home 128px shorter with production data |
+| V10-9.2 | Since-last-visit changes | M9 | D | Deployed | local storage | Browser-only snapshots; unit + browser tests |
+| V10-9.3 | Multi-team follow | M9 | D | Deployed | `FavoriteDefaults.tsx` | All saved teams or first only; favorite storage unchanged |
+| V10-9.4 | Accessibility/privacy review | M9 | D | Deployed | axe-core 4.10.3 | `accessibility-pass-d.mjs` in CI: scoped and whole-page WCAG 2.1 AA zero violations, keyboard, focus, 44px targets, 200% text; `docs/evidence/v10/accessibility-pass-d.json` |
+| V10-9.5 | Structured Football Analyst | M9 | D | Deployed | `SchoolSearch.tsx`, published JSON | Free text from Home and the site search; 12 categories; 45/45 golden and refusal questions; 1,518 answers over published data; human usability sessions pending |
+| V10-10.1 | Consolidated acceptance suite | M10 | E | Tested | existing suites | CI receipt |
 | V10-10.2 | Human usability testing | M10 | E | Planned | beta group (#27) | Session records with devices |
-| V10-10.3 | Release notes and evidence | M10 | E | Planned | V9 pattern | `docs/V10-RELEASE-ACCEPTANCE.md` |
-| V10-10.4 | Zero-cost verification | M10 | E | Planned | guardrails | Cost audit |
-| V10-10.5 | Capability status report | M10 | E | Planned | section 6 levels | Per-requirement status |
-| V10-G.1 | Five-minute objective (full denominator) | All | — | Existing (verified) | watcher, fast lane | Latency ledger ≥95% |
-| V10-G.2 | No methodology change without approval | All | — | Existing (verified) | promotion gate, guard | Decision records |
-| V10-G.3 | Authentic records preserved | All | — | Existing (verified) | immutable archives | Archive integrity tests |
-| V10-G.4 | Design and navigation preserved | All | — | Existing (verified) | style guards, table standard | Byte-identical guard, browser suites |
+| V10-10.3 | Release notes and evidence | M10 | E | Implemented | V9 pattern | `docs/V10-RELEASE-ACCEPTANCE.md` |
+| V10-10.4 | Zero-cost verification | M10 | E | Implemented | guardrails | Cost audit |
+| V10-10.5 | Capability status report | M10 | E | Implemented | section 6 levels | Per-requirement status |
+| V10-G.1 | Five-minute objective (full denominator) | All | — | Deployed | watcher, fast lane | Latency ledger ≥95% |
+| V10-G.2 | No methodology change without approval | All | — | Operationally verified | promotion gate, guard | Decision records |
+| V10-G.3 | Authentic records preserved | All | — | Operationally verified | immutable archives | Archive integrity tests |
+| V10-G.4 | Design and navigation preserved | All | — | Operationally verified | style guards, table standard | Byte-identical guard, browser suites |
 | V10-G.5 | V9 acceptance and issue #74 completed first | All | 0 | In progress | production monitoring | Post-Selection Sunday acceptance report |
 
 ## 9. Definition of complete (Version 10)

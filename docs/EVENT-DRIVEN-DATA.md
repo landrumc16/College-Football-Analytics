@@ -90,9 +90,14 @@ publication or data refresh, the research inbox; checked by author and commit me
 is never fast) and every changed file is a data file that workflow validated (provisional results, poll and CFP snapshot,
 postseason games, the derived poll analytics committed with them, and their unserved records and evidence), the
 workflow takes the exact artifact of that validated deployment, replaces only those files after checking that each
-parses and has its required fields, and deploys it. Code, the season report, CFP selections (which change the report)
-and anything else take the full build with the complete test suite and browser smoke; a failed fast publication
-falls back to the full build in the same run. Every deployment writes `deploy-version.json` (commit, run, artifact,
+parses and has its required fields, and deploys it. Official CFP selections also take this lane (Pass E): the committed
+official field is applied to the deployed report exactly as the full build applies it (`cfp_selections.apply`; the
+projected bracket is kept as `archived_projected_bracket`), the scenario packet is re-paired with the new report bytes,
+and the playoff paths are rebuilt from the official field. All are validated against their contracts before anything is
+written; an incomplete field, an unknown team or any failure raises, and the full build publishes instead. Code, the
+season report itself and anything else take the full build with the complete test suite and browser smoke; a failed
+fast publication falls back to the full build in the same run. A rollback also re-pairs the scenario packet with the
+rolled-forward report. Every deployment writes `deploy-version.json` (commit, run, artifact,
 lane); a deployment whose commit is older than the live one is skipped, so a re-run or out-of-order start never
 replaces newer information. The fast lane reads every replaced file back from the live site, records commit-to-live
 seconds in a receipt artifact, and the same live desktop, mobile and PWA journey verification runs afterwards. An automated re-run on the commit already live (the poll workflow's second dispatch, a poll check that found nothing new) only refreshes the Data status footer through this lane; manual runs still rebuild.

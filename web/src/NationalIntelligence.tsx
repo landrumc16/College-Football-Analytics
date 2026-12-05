@@ -33,23 +33,34 @@ const views: View[] = [
   { key: 'conference_strength', label: 'Conference Strength', group: 'history', list: 'conferences', columns: ['Conference', 'Avg. Rating', 'Vs Other FBS', 'Avg. Margin'], row: r => [plain(r.conference), num(r.average_rating), r.cross_conference_games ? `${pct(r.cross_conference_win_rate)} of ${r.cross_conference_games}` : '—', num(r.cross_conference_margin)] },
 ]
 
-export default function NationalIntelligence() {
+/** One primary home per capability: Poll Movement lives in Rankings > Poll Rankings and the cross-conference record in
+ *  Playoffs > Conference Races; Contenders keeps the contender classifications. */
+export const HOMED_ELSEWHERE = ['ranking_movement', 'conference_strength']
+export function useNational() {
   const [data, setData] = useState<Payload | null>(null)
-  const [key, setKey] = useState(views[0].key)
   useEffect(() => { let active = true; load().then(p => { if (active) setData(p) }).catch(() => undefined); return () => { active = false } }, [])
+  return data
+}
+export type ConferenceRecord = { conference: string; cross_conference_win_rate?: number; cross_conference_games?: number; cross_conference_margin?: number }
+export const conferenceRecords = (data: Payload | null) => ((data?.history.conference_strength?.conferences || []) as ConferenceRecord[])
+
+export default function NationalIntelligence({ only, title = 'Contender Classifications' }: { only?: string[]; title?: string }) {
+  const data = useNational()
+  const available = views.filter(v => only ? only.includes(v.key) : !HOMED_ELSEWHERE.includes(v.key))
+  const [key, setKey] = useState(available[0].key)
   if (!data) return null
-  const view = views.find(v => v.key === key)!
+  const view = available.find(v => v.key === key)!
   const section = data[view.group][view.key]
   if (!section) return null
   const rows = (section[view.list] || []) as Row[]
   const evidence = Array.isArray(section.evidence) ? section.evidence : [section.evidence]
   const level = (status: string) => status.startsWith('supported historical finding') ? 'Supported Historical Finding (Reused Holdout)' : status === 'independently confirmed' ? 'Independently Confirmed' : 'Descriptive'
   const supported = evidence.some(e => e.status.startsWith('supported historical finding'))
-  return <section className="notice national-intelligence" aria-label="National Intelligence">
-    <h3>National Intelligence</h3>
-    <label>View <select aria-label="National intelligence view" value={key} onChange={e => setKey(e.target.value)}>{views.map(v => <option key={v.key} value={v.key}>{v.label}</option>)}</select></label>
+  return <section className="notice national-intelligence" aria-label={title}>
+    <h3>{title}</h3>
+    {available.length > 1 && <label>View <select aria-label="National intelligence view" value={key} onChange={e => setKey(e.target.value)}>{available.map(v => <option key={v.key} value={v.key}>{v.label}</option>)}</select></label>}
     <p><strong>{supported ? 'Supported Historical Finding (Reused Holdout)' : 'Descriptive'}{section.threshold_status === 'untested threshold' ? ' · Untested Threshold' : ''}</strong> · {section.rule}.</p>
-    {rows.length ? <div className="table-wrap" tabIndex={0} role="region" aria-label={view.label}><table><thead><tr>{view.columns.map(c => <th key={c}>{c}</th>)}</tr></thead><tbody>{rows.map((r, i) => { const cells = view.row(r); return <tr key={i}><th scope="row">{cells[0]}</th>{cells.slice(1).map((c, j) => <td key={j}>{c}</td>)}</tr> })}</tbody></table></div> : <p role="status">No teams meet this rule right now.</p>}
+    {rows.length ? <div className="table-wrap" tabIndex={0} role="region" aria-label={view.label === title ? `${view.label} Table` : view.label}><table><thead><tr>{view.columns.map(c => <th key={c}>{c}</th>)}</tr></thead><tbody>{rows.map((r, i) => { const cells = view.row(r); return <tr key={i}><th scope="row">{cells[0]}</th>{cells.slice(1).map((c, j) => <td key={j}>{c}</td>)}</tr> })}</tbody></table></div> : <p role="status">No teams meet this rule right now.</p>}
     <StatExplain label="Evidence Behind This View">{evidence.map((e, i) => <p key={i}><strong>{e.study ? `${e.study}${e.title ? ` ${e.title}` : ''}` : 'Context'} · {level(e.status)}:</strong> {e.finding}</p>)}{section.note && <p>{section.note}</p>}<p>{data.policy}</p><p>Win chances shown elsewhere in the app are the Official model’s prospective predictions; these views describe teams and do not predict.</p></StatExplain>
   </section>
 }

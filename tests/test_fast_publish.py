@@ -18,7 +18,10 @@ def test_only_upstream_validated_data_takes_the_fast_lane():
                         'web/public/v5-program-report-cards.json', 'web/public/hype-ranking-depth.json']) == 'fast'
     assert fp.classify(['web/public/postseason-2026.json', 'data/postseason-announced-2026.json']) == 'fast'
     assert fp.classify(['operations/rapid-inbox.json', 'operations/rapid-inbox/ai-1.json']) == 'fast'
-    for full in (['data/season-2026-report.json'], ['data/cfp-selections-2026.json'],   # these change the report
+    # Official CFP selections (Pass E): fast, applied to the deployed report by fast_publish.apply_selections.
+    assert fp.classify(['data/cfp-selections-2026.json', 'docs/evidence/cfp-selections-2026.json',
+                        'research/archive/cfp-projections/2026-final-projected-bracket.json']) == 'fast'
+    for full in (['data/season-2026-report.json'],                                       # the report itself
                  ['src/cfb_analytics/model.py'], ['web/src/App.tsx'], ['web/public/poll-snapshot.json'],
                  ['web/public/fast-results.json', 'tests/test_x.py'], ['.github/workflows/dashboard.yml'], []):
         assert fp.classify(full) == 'full', full

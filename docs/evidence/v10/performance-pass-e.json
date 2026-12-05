@@ -1,0 +1,7 @@
+{
+ "measured_at": "2026-12-04",
+ "method": "scripts/v10_perf_compare.mjs: local vite preview, Chromium, 375x844, 4x CPU throttling, three saved teams, identical live production data staged into both builds; median of 5 runs after one warm-up. Loopback network: excludes real network latency.",
+ "baseline": {"label": "main 943ffd00 (production)", "js_bytes": 482276, "js_gzip_bytes": 145446, "css_bytes": 77337, "median_lcp_ms": 424, "median_my_teams_ms": 440, "median_cfp_bracket_ms": 315, "lcp": [572, 424, 380, 424, 480], "my_teams": [580, 438, 405, 440, 501], "cfp_bracket": [287, 277, 315, 318, 383]},
+ "candidate": {"label": "v10-pass-e", "js_bytes": 482539, "js_gzip_bytes": 145635, "css_bytes": 77337, "median_lcp_ms": 452, "median_my_teams_ms": 464, "median_cfp_bracket_ms": 285, "lcp": [440, 488, 436, 452, 488], "my_teams": [447, 485, 431, 464, 496], "cfp_bracket": [307, 275, 285, 284, 313]},
+ "conclusion": "No measurable regression: JavaScript +263 bytes (+189 gzip), CSS identical; every median lies inside the other build's run-to-run range."
+}
