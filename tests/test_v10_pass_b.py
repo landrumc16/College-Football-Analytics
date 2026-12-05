@@ -181,6 +181,9 @@ def test_every_forecast_and_every_eligible_game_is_accounted_for():
 def test_a_newly_completed_game_is_evaluated_automatically():
     """No manual step: when a forecast game completes, the next build scores it (and only with its pregame forecast)."""
     snapshot, history, fbs = _real_inputs()
+    # Season-phase fact (an upcoming game exists): read the frozen pre-championship inputs, because the production refresh
+    # runs this suite on live data, which has no upcoming game once the regular season ends (Army-Navy, Dec 12).
+    snapshot = json.loads((ROOT / 'tests/fixtures/pre-championship-2026/cfbd-2026-games.json').read_text())
     before, eligible = ma.ledger_rows(history, snapshot, fbs)
     from cfb_analytics.forecast_ledger import ALIASES
     pending = next(g for g in snapshot['games'] if not g.get('completed') and str(g['game_id']) in history
@@ -302,7 +305,20 @@ def test_momentum_requires_practical_as_well_as_statistical_significance():
     assert to.direction(noisy, spread)['overall'] == 'steady'
 
 
-def test_matchup_edges_carry_sample_sizes_and_are_clear_only_beyond_uncertainty(outlook):
+@pytest.fixture(scope='module')
+def frozen_outlook():
+    # Season-phase fact (an upcoming game exists): read the frozen pre-championship inputs, because the production refresh
+    # runs this suite on live data, which has no upcoming game once the regular season ends (Army-Navy, Dec 12).
+    frozen = ROOT / 'tests/fixtures/pre-championship-2026'
+    roster, _ = load_baseline()
+    pregame = to.pregame_probabilities(json.loads((frozen / 'cfbd-2026-games.json').read_text()), roster,
+                                       json.loads((ROOT / 'data/pregame-2026-history.json').read_text()))
+    return to.build(json.loads((frozen / 'season-2026-report.json').read_text()),
+                    json.loads((frozen / 'v8-team-stats.json').read_text()), generated_at='2026-12-02T00:00:00+00:00', pregame=pregame)
+
+
+def test_matchup_edges_carry_sample_sizes_and_are_clear_only_beyond_uncertainty(frozen_outlook):
+    outlook = frozen_outlook
     edges = [e for t in outlook['teams'] for g in t['upcoming'] for e in g['advantages'] + g['concerns']]
     assert edges
     for e in edges:
