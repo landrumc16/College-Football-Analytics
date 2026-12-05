@@ -1,0 +1,45 @@
+{
+  "batch_id": "ai-20261205T053442Z-8e9ca758b828",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Texas Tech",
+        "away_score": 33,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "texastech.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://texastech.com",
+            "url": "https://texastech.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "big12sports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://big12sports.com",
+            "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401869533,
+        "home": "Utah",
+        "home_score": 34,
+        "independent_families": [
+          "big12sports.com",
+          "texastech.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-05T05:34:42.737902+00:00",
+        "overtime": false,
+        "published_at": "2026-12-05T05:34:42.737902+00:00",
+        "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      }
+    }
+  ]
+}
