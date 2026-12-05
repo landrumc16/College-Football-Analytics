@@ -21,8 +21,16 @@ ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / 'research' / 'v6' / 'scenario-title-games-fixture.json'
 HISTORY = ROOT / 'data' / 'pregame-2026-history.json'
 HISTORY_SHA = hashlib.sha256(HISTORY.read_bytes()).hexdigest()
-SNAPSHOT = json.loads((ROOT / 'data/cfbd-2026-games.json').read_text())
-REPORT = json.loads((ROOT / 'data/season-2026-report.json').read_text())
+# Pre-championship inputs, frozen from main at daa1e9f1 (CFBD snapshot retrieved 2026-12-04T19:46Z, every
+# regular-season game final, no title game played). These tests state facts about that point in the season (title
+# games still to be played, no official selections); the production refresh rewrites data/ before running pytest, so
+# reading data/ here made the gate fail as soon as real title-game results arrived. Live data is still checked by the
+# reproduction tests below and elsewhere (explain_publish, v7_validation, contracts, integrity audit).
+FROZEN = ROOT / 'tests' / 'fixtures' / 'pre-championship-2026'
+SNAPSHOT = json.loads((FROZEN / 'cfbd-2026-games.json').read_text())
+REPORT = json.loads((FROZEN / 'season-2026-report.json').read_text())
+LIVE_SNAPSHOT = json.loads((ROOT / 'data/cfbd-2026-games.json').read_text())
+LIVE_REPORT = json.loads((ROOT / 'data/season-2026-report.json').read_text())
 REGISTRY = load_title_registry(2026)
 RULES = CFP_SELECTION_RULES[2026]
 
@@ -188,6 +196,11 @@ def test_championship_games_do_not_alter_regular_season_conference_standings(new
     assert after['cfp']['title_game_verification']['issues'] == []
     bracket = {m['conference']: m for m in after['projected_bracket']['conference_championships']}
     assert all(bracket[c]['final'] and bracket[c]['projected_champion'] == packet['title_games'][c]['home'] for c in packet['title_games'])
+    # Amendment A2 after the title games: the played championship counts in actual wins, so nothing remains projected.
+    rankings = {t['team']: t for t in after['rankings']}
+    for tg in packet['title_games'].values():
+        for team in (tg['home'], tg['away']):
+            assert rankings[team]['projected_wins'] == rankings[team]['wins'], team
 
 
 def test_conference_championship_upset_changes_the_champion_and_its_bid(packet):
@@ -280,13 +293,13 @@ def scenario_free_cfp(report):
 def test_packets_follow_the_rules_of_the_report_they_are_paired_with():
     """A report built before the amendment pairs with a packet using the incumbent rules; one built after it pairs with
     verified title games and the 2026 rules. Either way the packet reproduces the committed report's CFP odds exactly."""
-    data = scenario_input(REPORT, SNAPSHOT)
-    amended = 'title_game_verification' in REPORT['cfp']
+    data = scenario_input(LIVE_REPORT, LIVE_SNAPSHOT)                 # the committed (live) pair, at any point in the season
+    amended = 'title_game_verification' in LIVE_REPORT['cfp']
     assert bool(data['title_games']) == amended and ('selection_rules' in data) == amended
     out = simulate_cfp(data['teams'], data['games'], scale=data['scale'], home_edge=data['home_edge'], fcs_rating=data['fcs_rating'],
                        title_games=data['title_games'] or None, selection_rules=data.get('selection_rules'))
-    assert out['teams'] == REPORT['cfp']['teams']
-    assert {k: v for k, v in REPORT['cfp'].items() if k != 'title_game_verification'} == out
+    assert out['teams'] == LIVE_REPORT['cfp']['teams']
+    assert {k: v for k, v in LIVE_REPORT['cfp'].items() if k != 'title_game_verification'} == out
 
 
 def test_archived_pregame_forecasts_are_untouched(new_report, packet):

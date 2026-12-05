@@ -13,8 +13,15 @@ from cfb_analytics.parity import load_baseline
 from cfb_analytics.pipeline import build_season_report
 
 ROOT = Path(__file__).resolve().parents[1]
-SNAPSHOT = json.loads((ROOT / 'data/cfbd-2026-games.json').read_text())
-POLLS = json.loads((ROOT / 'data/poll-2026-snapshot.json').read_text())
+# Pre-championship inputs, frozen from main at daa1e9f1 (CFBD snapshot retrieved 2026-12-04T19:46Z, every
+# regular-season game final, no title game played). These tests state facts about that point in the season (title
+# games still to be played, no official selections); the production refresh rewrites data/ before running pytest, so
+# reading data/ here made the gate fail as soon as real title-game results arrived. Live data is still checked by the
+# reproduction tests below and elsewhere (explain_publish, v7_validation, contracts, integrity audit).
+FROZEN = ROOT / 'tests' / 'fixtures' / 'pre-championship-2026'
+SNAPSHOT = json.loads((FROZEN / 'cfbd-2026-games.json').read_text())
+POLLS = json.loads((FROZEN / 'poll-2026-snapshot.json').read_text())
+LIVE_POLLS = json.loads((ROOT / 'data/poll-2026-snapshot.json').read_text())     # what the fast lane reads from the repository
 
 
 @pytest.fixture(scope='module')
@@ -156,7 +163,7 @@ def _fast_site(tmp_path, report, stale_ranks):
     site = tmp_path / 'site'
     site.mkdir()
     (site / 'season-report.json').write_text(json.dumps(report))
-    earlier = deepcopy(POLLS)
+    earlier = deepcopy(LIVE_POLLS)
     earlier['cfp_top25'] = [dict(r, rank=stale_ranks.get(r['team'], r['rank'])) for r in earlier.get('cfp_top25', [])]
     (site / 'v10-playoff-paths.json').write_text(json.dumps(playoff_paths.build(report, earlier)))
     return site
@@ -164,14 +171,14 @@ def _fast_site(tmp_path, report, stale_ranks):
 
 def test_fast_lane_ranking_publication_rebuilds_the_paths_from_the_new_snapshot(tmp_path, report):
     from cfb_analytics import fast_publish
-    top = POLLS['cfp_top25'][:2]
+    top = LIVE_POLLS['cfp_top25'][:2]
     site = _fast_site(tmp_path, report, {top[0]['team']: top[1]['rank'], top[1]['team']: top[0]['rank']})
     record = fast_publish.refresh_paths(site, ROOT, ['data/poll-2026-snapshot.json'])
     doc = json.loads((site / 'v10-playoff-paths.json').read_text())
     assert record['path'] == 'v10-playoff-paths.json' and record['bytes'] == len((site / 'v10-playoff-paths.json').read_bytes())
     ranks = {t['team']: t['committee_rank'] for t in doc['teams']}
     assert all(ranks.get(r['team'], r['rank']) == r['rank'] for r in top)            # the published ranking, not the old one
-    assert doc['sources']['committee_rankings']['cfp_published_at'] == POLLS.get('cfp_published_at')
+    assert doc['sources']['committee_rankings']['cfp_published_at'] == LIVE_POLLS.get('cfp_published_at')
     assert not contracts.validate(doc, contracts.for_site('v10-playoff-paths.json'))
 
 

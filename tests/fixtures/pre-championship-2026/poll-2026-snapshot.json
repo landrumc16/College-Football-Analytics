@@ -1,0 +1,328 @@
+{
+  "season": 2026,
+  "source": "AP Top 25 week 14: NCAA.com and College Poll Archive (two publishers agree on all 25 positions); Coaches Poll week 14: CFBD rankings endpoint (reconciled the free publishers)",
+  "poll_weeks": {
+    "coaches_top25": 14,
+    "ap_top25": 14
+  },
+  "coaches_top25": [
+    {
+      "team": "Georgia",
+      "rank": 1
+    },
+    {
+      "team": "Utah",
+      "rank": 2
+    },
+    {
+      "team": "Notre Dame",
+      "rank": 3
+    },
+    {
+      "team": "Miami (FL)",
+      "rank": 4
+    },
+    {
+      "team": "Texas",
+      "rank": 5
+    },
+    {
+      "team": "Tennessee",
+      "rank": 6
+    },
+    {
+      "team": "Wake Forest",
+      "rank": 7
+    },
+    {
+      "team": "Texas Tech",
+      "rank": 8
+    },
+    {
+      "team": "Indiana",
+      "rank": 9
+    },
+    {
+      "team": "BYU",
+      "rank": 10
+    },
+    {
+      "team": "Iowa",
+      "rank": 11
+    },
+    {
+      "team": "USC",
+      "rank": 12
+    },
+    {
+      "team": "Alabama",
+      "rank": 13
+    },
+    {
+      "team": "UCLA",
+      "rank": 14
+    },
+    {
+      "team": "Arizona",
+      "rank": 15
+    },
+    {
+      "team": "Houston",
+      "rank": 16
+    },
+    {
+      "team": "Ole Miss",
+      "rank": 17
+    },
+    {
+      "team": "Oklahoma",
+      "rank": 18
+    },
+    {
+      "team": "Florida",
+      "rank": 19
+    },
+    {
+      "team": "Ohio State",
+      "rank": 20
+    },
+    {
+      "team": "Oregon",
+      "rank": 21
+    },
+    {
+      "team": "Washington",
+      "rank": 22
+    },
+    {
+      "team": "Boise State",
+      "rank": 23
+    },
+    {
+      "team": "Kentucky",
+      "rank": 24
+    },
+    {
+      "team": "Auburn",
+      "rank": 25
+    }
+  ],
+  "ap_top25": [
+    {
+      "team": "Georgia",
+      "rank": 1
+    },
+    {
+      "team": "Utah",
+      "rank": 2
+    },
+    {
+      "team": "Notre Dame",
+      "rank": 3
+    },
+    {
+      "team": "Miami (FL)",
+      "rank": 4
+    },
+    {
+      "team": "Texas",
+      "rank": 5
+    },
+    {
+      "team": "Tennessee",
+      "rank": 6
+    },
+    {
+      "team": "Wake Forest",
+      "rank": 7
+    },
+    {
+      "team": "Texas Tech",
+      "rank": 8
+    },
+    {
+      "team": "BYU",
+      "rank": 9
+    },
+    {
+      "team": "Indiana",
+      "rank": 10
+    },
+    {
+      "team": "Iowa",
+      "rank": 11
+    },
+    {
+      "team": "USC",
+      "rank": 12
+    },
+    {
+      "team": "Alabama",
+      "rank": 13
+    },
+    {
+      "team": "Arizona",
+      "rank": 14
+    },
+    {
+      "team": "UCLA",
+      "rank": 15
+    },
+    {
+      "team": "Houston",
+      "rank": 16
+    },
+    {
+      "team": "Oklahoma",
+      "rank": 17
+    },
+    {
+      "team": "Florida",
+      "rank": 18
+    },
+    {
+      "team": "Washington",
+      "rank": 19
+    },
+    {
+      "team": "Ohio State",
+      "rank": 20
+    },
+    {
+      "team": "Oregon",
+      "rank": 21
+    },
+    {
+      "team": "Liberty",
+      "rank": 22
+    },
+    {
+      "team": "Boise State",
+      "rank": 23
+    },
+    {
+      "team": "Ole Miss",
+      "rank": 24
+    },
+    {
+      "team": "Auburn",
+      "rank": 25
+    }
+  ],
+  "week": 14,
+  "retrieved_at": "2026-11-22T21:33:05+00:00",
+  "cfp_top25": [
+    {
+      "team": "Georgia",
+      "rank": 1
+    },
+    {
+      "team": "Utah",
+      "rank": 2
+    },
+    {
+      "team": "Texas",
+      "rank": 3
+    },
+    {
+      "team": "Notre Dame",
+      "rank": 4
+    },
+    {
+      "team": "Tennessee",
+      "rank": 5
+    },
+    {
+      "team": "Miami (FL)",
+      "rank": 6
+    },
+    {
+      "team": "Wake Forest",
+      "rank": 7
+    },
+    {
+      "team": "BYU",
+      "rank": 8
+    },
+    {
+      "team": "Texas Tech",
+      "rank": 9
+    },
+    {
+      "team": "Iowa",
+      "rank": 10
+    },
+    {
+      "team": "Indiana",
+      "rank": 11
+    },
+    {
+      "team": "USC",
+      "rank": 12
+    },
+    {
+      "team": "Alabama",
+      "rank": 13
+    },
+    {
+      "team": "UCLA",
+      "rank": 14
+    },
+    {
+      "team": "Oklahoma",
+      "rank": 15
+    },
+    {
+      "team": "Arizona",
+      "rank": 16
+    },
+    {
+      "team": "Oregon",
+      "rank": 17
+    },
+    {
+      "team": "Houston",
+      "rank": 18
+    },
+    {
+      "team": "Florida",
+      "rank": 19
+    },
+    {
+      "team": "Ohio State",
+      "rank": 20
+    },
+    {
+      "team": "Ole Miss",
+      "rank": 21
+    },
+    {
+      "team": "Washington",
+      "rank": 22
+    },
+    {
+      "team": "Auburn",
+      "rank": 23
+    },
+    {
+      "team": "Kentucky",
+      "rank": 24
+    },
+    {
+      "team": "Wisconsin",
+      "rank": 25
+    }
+  ],
+  "cfp_published_at": "2026-12-01",
+  "cfp_source": "https://collegefootballplayoff.com/news/2026/12/01/rankings",
+  "cfp_week": 14,
+  "ap_published_at": "2026-11-29",
+  "ap_source": "NCAA.com and College Poll Archive (two publishers agree on all 25 positions)",
+  "coaches_verification": "cfbd_reconciled",
+  "coaches_publisher": "CBS Sports",
+  "coaches_source": "CFBD rankings endpoint (reconciled the free publishers)",
+  "coaches_published_at": "2026-11-29",
+  "coaches_retrieved_at": "2026-11-30T04:25:52+00:00",
+  "cfp_verification": "two_publisher_verified",
+  "cfp_publisher": "College Football Playoff"
+}
