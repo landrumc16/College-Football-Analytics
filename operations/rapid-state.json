@@ -5,7 +5,8 @@
     "ai-20261129T063221Z-5e46dd43d4b6": "9333244d88f9ea2903d2e8bb207c57c538d182f4042e19bb4518bba201911e6f",
     "ai-20261129T064137Z-414f7026ec1c": "afc479f9b81511639665a8884ea31accbb47087d16300292f05d3434559faa44",
     "ai-20261129T073019Z-b5d0d3861279": "bc9a2f4b981ae58e5c61903249096621cc21cc5dbfa2d23ca6ac3b990eb259b9",
-    "ai-20261205T023008Z-7d3633e7b559": "31fec65485a7cb9cc61642d8fa2e196b2d06a31933a1179e53b611b9e4234295"
+    "ai-20261205T023008Z-7d3633e7b559": "31fec65485a7cb9cc61642d8fa2e196b2d06a31933a1179e53b611b9e4234295",
+    "ai-20261205T035225Z-28f8770b2d8f": "7fc5ba5a63b305a662fb3111fc4239f547488988bc582ea7a2a181a3c2bf6ba9"
   },
   "events": [
     {
@@ -119,9 +120,25 @@
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
+    },
+    {
+      "away": "Louisiana Tech",
+      "away_score": 17,
+      "basic_stats": {},
+      "game_id": 401869546,
+      "home": "Georgia Southern",
+      "home_score": 41,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-05T03:52:25.520885+00:00",
+      "source": "https://gseagles.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_pending": true,
+      "statistics_source": "https://gseagles.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2026-12-05T02:30:08.817734+00:00",
+  "generated_at": "2026-12-05T03:52:25.520885+00:00",
   "history": [
     {
       "authoritative": false,
@@ -2497,6 +2514,74 @@
         "verified_at": null
       },
       "revision": 67
+    },
+    {
+      "authoritative": false,
+      "id": "9ad3efe747c1631b435b8f55b942367db74a218171dff474b80665360608ac80",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Louisiana Tech",
+        "away_score": 17,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "gseagles.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://gseagles.com",
+            "url": "https://gseagles.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "latechsports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://latechsports.com",
+            "url": "https://latechsports.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "sunbeltsports.org",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://sunbeltsports.org",
+            "url": "https://sunbeltsports.org/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401869546,
+        "home": "Georgia Southern",
+        "home_score": 41,
+        "independent_families": [
+          "gseagles.com",
+          "latechsports.com",
+          "sunbeltsports.org"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-05T03:52:25.520885+00:00",
+        "overtime": false,
+        "published_at": "2026-12-05T03:52:25.520885+00:00",
+        "source": "https://gseagles.com/calendar.ashx/calendar.ics?sport_id=3",
+        "status": "final"
+      },
+      "result": {
+        "away": "Louisiana Tech",
+        "away_score": 17,
+        "basic_stats": {},
+        "game_id": 401869546,
+        "home": "Georgia Southern",
+        "home_score": 41,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-05T03:52:25.520885+00:00",
+        "source": "https://gseagles.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_pending": true,
+        "statistics_source": "https://gseagles.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 68
     }
   ],
   "processed_batch_ids": [
@@ -2505,8 +2590,9 @@
     "ai-20261129T063221Z-5e46dd43d4b6",
     "ai-20261129T064137Z-414f7026ec1c",
     "ai-20261129T073019Z-b5d0d3861279",
-    "ai-20261205T023008Z-7d3633e7b559"
+    "ai-20261205T023008Z-7d3633e7b559",
+    "ai-20261205T035225Z-28f8770b2d8f"
   ],
-  "revision": 67,
+  "revision": 68,
   "schema_version": 1
 }
