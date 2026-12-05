@@ -1,5 +1,6 @@
 """A new undated provider response must not discard a verified CFP publication."""
 import copy
+from datetime import datetime, timedelta, timezone
 import io
 import json
 import pytest
@@ -41,7 +42,9 @@ def test_live_poll_refresh_retains_last_independently_dated_cfp(tmp_path, monkey
 def test_undated_or_invalid_cfp_is_never_rehabilitated():
     existing = json.loads((ROOT / 'tests/fixtures/poll-2026-snapshot-week13.json').read_text())
     for mutate in [lambda d: d.pop('cfp_published_at'),
-                   lambda d: d.update(cfp_published_at='2026-12-31'),
+                   # Future-dated relative to the run (a fixed date such as 2026-12-31 stops being future on Dec 31 and would block
+                   # every refresh in January).
+                   lambda d: d.update(cfp_published_at=(datetime.now(timezone.utc).date() + timedelta(days=1)).isoformat()),
                    lambda d: d['cfp_top25'].__setitem__(1, d['cfp_top25'][0]),
                    lambda d: d.update(cfp_source='')]:
         invalid = copy.deepcopy(existing)
