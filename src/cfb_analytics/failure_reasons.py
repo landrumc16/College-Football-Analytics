@@ -54,12 +54,14 @@ def classify(run, jobs=()):
 _CACHE: dict = {}
 
 
-def diagnose(providers, workflow, after=None):
-    """The reason text for the latest `workflow` run started at or after `after` (an ISO time or datetime), e.g.
-    'test gate: the tests on the refreshed data failed, so nothing was published (step: ...) - run URL'. Never raises."""
+def diagnose(providers, workflow, after=None, run=None):
+    """The reason text for `run`, or else the latest `workflow` run started at or after `after` (an ISO time or
+    datetime), e.g. 'test gate: the tests on the refreshed data failed, so nothing was published (step: ...) - run
+    URL'. Never raises."""
     try:
-        runs = [r for r in providers.workflow_runs(workflow, 10) or [] if r.get("head_branch", "main") == "main"]
-        if after is not None:
+        runs = [run] if run is not None else \
+            [r for r in providers.workflow_runs(workflow, 10) or [] if r.get("head_branch", "main") == "main"]
+        if after is not None and run is None:
             floor = after if isinstance(after, str) else after.isoformat()
             floor = floor.replace("+00:00", "Z")[:19]
             runs = [r for r in runs if (r.get("created_at") or "")[:19] >= floor]

@@ -96,3 +96,18 @@ def test_exhausted_retries_alert_carries_the_reason():
     assert finals_of(w)[0].status == "alerted" and len(p.dispatches) == 2              # unchanged retry policy
     alert = next(a for a in w.alerts if "not visible on the live site" in a)
     assert "retries exhausted" in alert and "reason: test gate" in alert
+
+
+def test_monitor_diagnoses_the_failed_run_not_a_newer_retry():
+    """A failed test gate followed by a retry still running stays a critical test-gate alert (review of PR #145)."""
+    fr._CACHE.clear()
+    failed = run(rid=1, created="2026-12-05T02:18:00Z")
+    retry = run(rid=2, status="in_progress", conclusion=None, created="2026-12-05T02:40:00Z")
+    p = GitHubOnly([retry, failed], [job("refresh", "Validate exactly the data about to be published")])
+    chosen = fm.failed_refresh([failed, retry])
+    assert chosen["id"] == 1
+    assert fr.diagnose(p, "refresh-data.yml").startswith("stale data")              # newest run alone would hide it
+    text = fr.diagnose(p, "refresh-data.yml", run=chosen)
+    assert text.startswith("test gate") and text.endswith("/runs/1")
+    alerts = fm.assess(T0, runs={}, crons={}, snapshot={"games": []}, refresh_failure=text)
+    assert next(a for a in alerts if a["key"] == "refresh-failed")["severity"] == "critical"

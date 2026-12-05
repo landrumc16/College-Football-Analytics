@@ -320,9 +320,11 @@ def run_pass(providers, *, now=None, snapshot, quota=None, watcher_alerts=None, 
         except Exception as error:
             log(f"freshness: official CFP page unavailable: {str(error)[:120]}")
     refresh_failure = None
-    if failed_refresh(runs.get("refresh-data.yml", [])):
+    failed = failed_refresh(runs.get("refresh-data.yml", []))
+    if failed:
         from . import failure_reasons
-        refresh_failure = failure_reasons.diagnose(providers, "refresh-data.yml")
+        # Diagnose the failed run itself: a retry already queued or running must not turn it into "stale data".
+        refresh_failure = failure_reasons.diagnose(providers, "refresh-data.yml", run=failed)
     alerts = assess(now, runs=runs, crons=workflow_crons() if crons is None else crons, snapshot=snapshot, live_report=live_report, live_polls=live_polls,
                     official_cfp_exists=official, quota=quota, watcher_running=watcher_running, watcher_alerts=watcher_alerts or (), observed_finals=observed_finals,
                     refresh_failure=refresh_failure)
@@ -351,12 +353,12 @@ def run_pass(providers, *, now=None, snapshot, quota=None, watcher_alerts=None, 
 
 
 def failed_refresh(refresh_runs):
-    """True when the latest finished data refresh on main failed (a later success clears it; a run still in progress
-    does not, since it has not published anything yet)."""
+    """The latest finished data refresh on main when it failed, else None (a later success clears it; a run still in
+    progress does not, since it has not published anything yet)."""
     done = [r for r in refresh_runs or () if r.get("status") == "completed" and r.get("head_branch", "main") == "main"
             and r.get("conclusion") in ("success", "failure")]
     latest = max(done, key=lambda r: r.get("created_at") or "", default=None)
-    return bool(latest and latest.get("conclusion") == "failure")
+    return latest if latest and latest.get("conclusion") == "failure" else None
 
 
 NOT_STARTED = ("queued", "pending", "waiting", "requested")

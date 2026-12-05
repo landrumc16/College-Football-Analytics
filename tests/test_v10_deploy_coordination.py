@@ -190,3 +190,33 @@ def test_recorder_catches_up_every_finished_watcher_run_once():
     ll.merge(ledger, report, '47407409458')                                     # a second recorder pass
     assert ledger['runs'] == ['47168590589', '47407409458'] and len(ledger['outages']) == 1
     assert ll.pending_runs(ledger, runs, now=now) == []
+
+
+def test_recorder_drains_a_backlog_oldest_first_and_reads_every_page():
+    """Review of PR #145: a run older than the newest page is still found, and a backlog larger than one pass drains
+    oldest first instead of the oldest runs being skipped forever."""
+    from datetime import datetime, timezone
+    from cfb_analytics import latency_ledger as ll
+    now = datetime(2026, 12, 5, 12, 0, tzinfo=timezone.utc)
+    runs = [{'id': 100 + i, 'status': 'completed', 'created_at': f'2026-12-{1 + i // 10:02d}T{i % 10:02d}:00:00Z'} for i in range(25)]
+    ledger = {'items': {}, 'runs': [], 'outages': []}
+    first = ll.pending_runs(ledger, runs, now=now)
+    assert first == [str(100 + i) for i in range(10)]
+    ledger['runs'] += first
+    assert ll.pending_runs(ledger, runs, now=now) == [str(110 + i) for i in range(10)]
+    text = (ROOT / '.github/workflows/latency-ledger.yml').read_text()
+    listing = text.split('runs.json', 1)[0].rsplit('gh api', 1)[1]
+    assert '--paginate' in listing and 'created=%3E%3D$since' in listing
+
+
+def test_recorder_marks_a_run_absent_only_when_its_artifact_list_confirms_it():
+    """Review of PR #145: a failed download must not record a run as merged; only a confirmed missing (or expired)
+    event-ledger artifact does, and the merge step skips anything neither retrieved nor confirmed absent."""
+    text = (ROOT / '.github/workflows/latency-ledger.yml').read_text()
+    retrieve = text.split('- name: Merge and commit', 1)[0]
+    absent = retrieve.index('touch "/tmp/watcher/$id/ABSENT"')
+    assert retrieve.index('actions/runs/$id/artifacts') < absent and '[ "$kept" = 0 ]' in retrieve
+    assert 'left pending for the next pass' in retrieve
+    merge = text.split('- name: Merge and commit', 1)[1]
+    assert 'elif [ -f "/tmp/watcher/$id/ABSENT" ]; then' in merge
+    assert merge.index('-f "/tmp/watcher/$id/ABSENT"') < merge.index('merge --absent')

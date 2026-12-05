@@ -12,7 +12,7 @@
       "reason": "Read-back accepts a later deployment only with verified completeness, ancestry and per-file hash (Dec 5 overlap false failures); latency measured when the data went live"
     },
     "src/cfb_analytics/freshness_monitor.py": {
-      "sha256": "d04377b417b8d00c1a366a08547b6450852ee0b026f7b792bd4d4f8f896e9154",
+      "sha256": "be54209f13084d434c64b64e7a70d0ef94ced389ea274f5332f49ceffeefe360",
       "reason": "No status redeployment while a deployment run is still queued; failed data refresh alert names its reason"
     },
     "src/cfb_analytics/watch_keeper.py": {
@@ -24,7 +24,7 @@
       "reason": "Exhausted-retries alert names the actual reason from the last refresh's run record (GitHub metadata only, no CFBD call)"
     },
     "src/cfb_analytics/latency_ledger.py": {
-      "sha256": "1cacbfcff5570f031b0e04781a9777e83d1c64ed4f29d1ff4d6f24c25b8a33e6",
+      "sha256": "62ecc39049f4650188762229c37a76a92de48f26d27e6e4c17798e9661e35ab8",
       "reason": "Merging a run twice is a no-op; pending_runs lists finished watcher runs not yet recorded (chained runs raise no workflow_run event)"
     },
     "web/src/EditorialHome.tsx": {

@@ -40,14 +40,23 @@ jobs:
           TRIGGER_RUN: ${{ github.event.workflow_run.id || inputs.watcher_run }}
         run: |
           mkdir -p /tmp/watcher
-          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/event-watcher.yml/runs?status=completed&per_page=30" > /tmp/watcher/runs.json
+          # Every page back to the 30-day artifact retention, so an older unrecorded run is still found.
+          since=$(date -u -d '30 days ago' +%Y-%m-%d)
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/event-watcher.yml/runs?status=completed&created=%3E%3D$since&per_page=100" \
+            --jq '.workflow_runs[]' | jq -s . > /tmp/watcher/runs.json
           { [ -n "$TRIGGER_RUN" ] && echo "$TRIGGER_RUN"; PYTHONPATH=src python -m cfb_analytics.latency_ledger pending --runs /tmp/watcher/runs.json; } \
             | grep -E '^[0-9]+$' | sort -un > /tmp/watcher/ids
           while read -r id; do
             if gh run download "$id" -n event-ledger -D "/tmp/watcher/$id" -R "$GITHUB_REPOSITORY" 2>/dev/null; then
               echo "run $id: event ledger retrieved"
-            else
+            # Recorded as absent only when the run's own artifact list confirms it kept no live ledger; a failed
+            # download or listing stays pending for the next pass.
+            elif kept=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts?per_page=100" \
+                --jq '[.artifacts[] | select(.name == "event-ledger" and (.expired | not))] | length') && [ "$kept" = 0 ]; then
+              mkdir -p "/tmp/watcher/$id" && touch "/tmp/watcher/$id/ABSENT"
               echo "run $id: no event ledger kept"
+            else
+              echo "::warning::run $id: event ledger not retrieved; left pending for the next pass"
             fi
           done < /tmp/watcher/ids
       - name: Merge and commit
@@ -59,7 +68,7 @@ jobs:
             while read -r id; do
               if [ -f "/tmp/watcher/$id/event-ledger.json" ]; then
                 PYTHONPATH=src python -m cfb_analytics.latency_ledger merge "/tmp/watcher/$id/event-ledger.json" --run-id "$id"
-              else
+              elif [ -f "/tmp/watcher/$id/ABSENT" ]; then
                 PYTHONPATH=src python -m cfb_analytics.latency_ledger merge --absent --run-id "$id"
               fi
             done < /tmp/watcher/ids

@@ -284,7 +284,8 @@ def published_keys(root=ROOT):
 
 
 def pending_runs(ledger, watcher_runs, now=None, limit=10, max_age_days=30):
-    """Finished watcher runs not yet merged, oldest first (at most `limit`, within the artifacts' 30-day retention).
+    """Finished watcher runs not yet merged, oldest first (the oldest `limit`, so a backlog drains over successive
+    passes; within the artifacts' 30-day retention).
 
     The recorder is started by a finished watcher run, but GitHub raises no workflow_run event for runs started with
     GITHUB_TOKEN: every chained or keeper-started watcher (Dec 5: run 47407409458, which measured the Friday title
@@ -295,7 +296,7 @@ def pending_runs(ledger, watcher_runs, now=None, limit=10, max_age_days=30):
             and r.get('head_branch', 'main') == 'main'
             and (t := _t(r.get('created_at'))) and now - t <= timedelta(days=max_age_days)]
     rows.sort(key=lambda r: r.get('created_at') or '')
-    return [str(r['id']) for r in rows[-limit:]]
+    return [str(r['id']) for r in rows[:limit]]
 
 
 def main(argv=None):
