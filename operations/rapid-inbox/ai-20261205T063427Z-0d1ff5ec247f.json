@@ -1,0 +1,36 @@
+{
+  "batch_id": "ai-20261205T063427Z-0d1ff5ec247f",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "North Dakota State",
+        "away_score": 27,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "gobison.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://gobison.com",
+            "url": "https://gobison.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874049,
+        "home": "New Mexico",
+        "home_score": 30,
+        "independent_families": [
+          "gobison.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-05T06:34:27.221982+00:00",
+        "overtime": false,
+        "published_at": "2026-12-05T06:34:27.221982+00:00",
+        "source": "https://gobison.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      }
+    }
+  ]
+}
