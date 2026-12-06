@@ -1,0 +1,33 @@
+{
+  "authoritative": true,
+  "id": "9cd5f2ec34d777754c4973d1ea51de92d564f0b4129020859a6491a7143a2f3f",
+  "observation": {
+    "away": "North Dakota State",
+    "away_score": 27,
+    "game_id": 401874049,
+    "home": "New Mexico",
+    "home_score": 30,
+    "kind": "game_final",
+    "observed_at": "2026-12-06T05:30:41.733825+00:00",
+    "published_at": "2026-12-06T05:30:41.733825+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "status": "final"
+  },
+  "result": {
+    "away": "North Dakota State",
+    "away_score": 27,
+    "basic_stats": {},
+    "game_id": 401874049,
+    "home": "New Mexico",
+    "home_score": 30,
+    "model_ingestion_allowed": true,
+    "observed_at": "2026-12-06T05:30:41.733825+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "statistics_pending": true,
+    "statistics_source": "https://gobison.com/calendar.ashx/calendar.ics?sport_id=2",
+    "statistics_verified": false,
+    "status": "confirmed",
+    "verified_at": "2026-12-06T05:30:41.733825+00:00"
+  },
+  "revision": 240
+}
