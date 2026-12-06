@@ -1,15 +1,13 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-06T18:27:19.939122+00:00",
+ "retrieved_at": "2026-12-06T18:31:37.157154+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [
-  "Miami (OH): TimeoutError"
- ],
+ "unreadable": [],
  "games": [
   {
    "home": "Army",
@@ -71,11 +69,15 @@
    "start_date": "2026-12-22T18:30:00Z",
    "venue": "Bayam\u00f3n, Puerto Rico / Juan Ram\u00f3n Loubriel Stadium",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://bluehens.com",
      "url": "https://bluehens.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://miamiredhawks.com",
+     "url": "https://miamiredhawks.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
