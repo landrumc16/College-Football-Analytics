@@ -409,9 +409,20 @@ try {
         await navigate(page, 'profile');
       }
       if (section === 'cfp') {
-        await page.getByRole('heading', { name: 'Projected 12-Team CFP Field' }).waitFor();
+        // From Selection Sunday the committee's official field replaces the projection (cfp_selections.apply): the official
+        // field and opening-round matchups are shown, and the projected field and Playoff Bubble are no longer displayed.
+        if (report.official_cfp_selections) {
+          await page.getByRole('heading', { name: 'Official 12-Team CFP Field' }).waitFor();
+          await page.getByRole('heading', { name: 'Official Opening-Round Matchups' }).waitFor();
+          for (const projected of ['Projected 12-Team CFP Field', 'Playoff Bubble'])
+            if (await page.getByRole('heading', { name: projected }).count()) throw new Error(`${projected} shown beside the official field`);
+          const seeds = await page.getByRole('region', { name: 'Official 12-Team CFP Bracket' }).locator('.bracket-team').count();
+          if (seeds !== 12) throw new Error(`Official bracket shows ${seeds} of 12 seeds`);
+        } else {
+          await page.getByRole('heading', { name: 'Projected 12-Team CFP Field' }).waitFor();
+          await page.getByRole('heading', { name: 'Playoff Bubble' }).waitFor();
+        }
         await page.getByRole('heading', { name: 'Our Top 25 vs. Official CFP Top 25' }).waitFor();
-        await page.getByRole('heading', { name: 'Playoff Bubble' }).waitFor();
         const poll = await page.evaluate(async () => { try { const response = await fetch('./poll-snapshot.json'); return response.ok && response.headers.get('content-type')?.includes('json') ? response.json() : null; } catch { return null; } });
         if (!poll?.cfp_published_at || !poll?.cfp_top25?.length) {
           await page.getByText('A verified, publication-dated official CFP Top 25 is not available', { exact: false }).waitFor();
