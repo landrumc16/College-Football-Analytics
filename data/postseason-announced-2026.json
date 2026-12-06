@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-06T00:11:27.008934+00:00",
+ "retrieved_at": "2026-12-06T17:30:38.194811+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -29,6 +29,36 @@
     {
      "publisher": "https://theamerican.org",
      "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
+    }
+   ]
+  },
+  {
+   "home": "Iowa",
+   "away": "Tennessee",
+   "neutral_site": true,
+   "start_date": "2026-12-18T00:00:00Z",
+   "venue": "",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://utsports.com",
+     "url": "https://utsports.com/calendar.ashx/calendar.ics?sport_id=2"
+    }
+   ]
+  },
+  {
+   "home": "Miami (FL)",
+   "away": "Texas Tech",
+   "neutral_site": false,
+   "start_date": "2026-12-18T00:00:00Z",
+   "venue": "Coral Gables, FL",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://texastech.com",
+     "url": "https://texastech.com/calendar.ashx/calendar.ics?sport_id=3"
     }
    ]
   },
