@@ -248,20 +248,23 @@ try {
         // Use a school that still has a scheduled game: suggestions list only schools with pending predictions, and
         // late in the season a fixed school (e.g. Georgia after its finale, Nov 28) has none until a title game is set.
         const school = pendingSchools(report)[0];
+        // The school search filters regular-season forecasts only. Postseason cards (bowls and CFP, listed from Dec 6) share
+        // the card styling but are a separate, unfiltered section (covered by postseason.mjs), so they are excluded here.
+        const regularCards = page.locator('.prediction-card:not(section.postseason .prediction-card)');
         await page.getByLabel('Search teams').fill(school.slice(0, 5));
         await page.getByRole('listbox', { name: 'Suggested schools' }).getByRole('option', { name: school, exact: true }).click();
-        if (!(await page.locator('.prediction-card').count()) || (await page.locator('.prediction-matchup').allTextContents()).some(name => !name.includes(school))) throw new Error('Prediction autocomplete failed');
+        if (!(await regularCards.count()) || (await regularCards.locator('.prediction-matchup').allTextContents()).some(name => !name.includes(school))) throw new Error('Prediction autocomplete failed');
         await page.getByLabel('Search teams').fill('');
         // Compare is offered only when both schools are rated FBS programs; use the first such card.
         const fbsNames = new Set(report.rankings.map(t => t.team));
-        const cardTexts = await page.locator('.prediction-matchup').allInnerTexts();
+        const cardTexts = await regularCards.locator('.prediction-matchup').allInnerTexts();
         const comparable = cardTexts.map(t => t.split('@').every(part => fbsNames.has(part.trim())));
         for (const [i, ok] of comparable.entries()) {
-          const offered = await page.locator('.prediction-card').nth(i).getByRole('button', { name: 'Compare Teams' }).count();
+          const offered = await regularCards.nth(i).getByRole('button', { name: 'Compare Teams' }).count();
           if (offered !== (ok ? 1 : 0)) throw new Error(`Compare action must appear only for FBS-vs-FBS cards (card ${i})`);
         }
         if (!comparable.includes(true)) throw new Error('No FBS-vs-FBS prediction card available to verify Compare');
-        const firstCard = page.locator('.prediction-card').nth(comparable.indexOf(true));
+        const firstCard = regularCards.nth(comparable.indexOf(true));
         const matchup = (await firstCard.locator('.prediction-matchup').innerText()).split('@').map(part => part.trim());
         if (matchup.length !== 2 || !matchup.every(Boolean)) throw new Error('Prediction card lacks a valid matchup');
         await firstCard.getByRole('button', { name: 'Compare Teams' }).click();
