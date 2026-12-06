@@ -1,13 +1,15 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-06T22:14:51.740997+00:00",
+ "retrieved_at": "2026-12-06T22:37:27.153484+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "Kansas State: RemoteDisconnected"
+ ],
  "games": [
   {
    "home": "Army",
@@ -368,29 +370,18 @@
    ]
   },
   {
-   "home": "Hawai'i",
+   "home": "San Diego State",
    "away": "UNLV",
    "neutral_site": true,
    "start_date": "2026-12-25T00:00:00Z",
    "venue": "Honolulu, HI, Clarence T. C. Ching Athletics Complex",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://unlvrebels.com",
      "url": "https://unlvrebels.com/calendar.ashx/calendar.ics?sport_id=4"
-    }
-   ]
-  },
-  {
-   "home": "San Diego State",
-   "away": "UNLV",
-   "neutral_site": true,
-   "start_date": "2026-12-25T00:00:00Z",
-   "venue": "Honolulu, HI / Sheraton Hawai'i Bowl",
-   "label": "",
-   "status": "pending",
-   "sources": [
+    },
     {
      "publisher": "https://pac-12.com",
      "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4"
@@ -440,7 +431,7 @@
    "away": "North Carolina",
    "neutral_site": true,
    "start_date": "2026-12-26T20:30:00Z",
-   "venue": "Charlotte, N.C.",
+   "venue": "Charlotte, N.C., Bank of America Stadium",
    "label": "",
    "status": "verified",
    "sources": [
