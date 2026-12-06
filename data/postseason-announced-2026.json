@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-06T19:34:16.274068+00:00",
+ "retrieved_at": "2026-12-06T19:50:25.280136+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -154,6 +154,21 @@
    ]
   },
   {
+   "home": "Jacksonville State",
+   "away": "Louisiana",
+   "neutral_site": true,
+   "start_date": "2026-12-23T19:00:00Z",
+   "venue": "New Orleans, La., Caesars Superdome",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://ragincajuns.com",
+     "url": "https://ragincajuns.com/calendar.ashx/calendar.ics?sport_id=3"
+    }
+   ]
+  },
+  {
    "home": "Oregon State",
    "away": "Stanford",
    "neutral_site": true,
@@ -203,10 +218,14 @@
    "away": "Marshall",
    "neutral_site": true,
    "start_date": "2026-12-26T22:30:00Z",
-   "venue": "",
-   "label": "",
-   "status": "pending",
+   "venue": "Mobile, Ala./Hancock Whitney Stadium",
+   "label": "68 Ventures Bowl",
+   "status": "verified",
    "sources": [
+    {
+     "publisher": "https://cmuchippewas.com",
+     "url": "https://cmuchippewas.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
     {
      "publisher": "https://herdzone.com",
      "url": "https://herdzone.com/calendar.ashx/calendar.ics?sport_id=4"
@@ -229,6 +248,10 @@
     {
      "publisher": "https://goduke.com",
      "url": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5"
+    },
+    {
+     "publisher": "https://theacc.com",
+     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
     }
    ]
   },
@@ -248,6 +271,21 @@
    ]
   },
   {
+   "home": "Auburn",
+   "away": "Louisville",
+   "neutral_site": true,
+   "start_date": "2026-12-30T16:30:00Z",
+   "venue": "Jacksonville, Fla.",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://theacc.com",
+     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+    }
+   ]
+  },
+  {
    "home": "Texas Tech",
    "away": "Utah",
    "neutral_site": true,
@@ -259,6 +297,36 @@
     {
      "publisher": "https://utahutes.com",
      "url": "https://utahutes.com/calendar.ashx/calendar.ics?sport_id=2"
+    }
+   ]
+  },
+  {
+   "home": "Florida",
+   "away": "Nebraska",
+   "neutral_site": true,
+   "start_date": "2026-12-31T17:00:00Z",
+   "venue": "Tampa, Fla. / Raymond James Stadium",
+   "label": "ReliaQuest Bowl",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://floridagators.com",
+     "url": "https://floridagators.com/calendar.ashx/calendar.ics?sport_id=24"
+    }
+   ]
+  },
+  {
+   "home": "Ole Miss",
+   "away": "USC",
+   "neutral_site": true,
+   "start_date": "2026-12-31T20:30:00Z",
+   "venue": "Las Vegas, Nev.",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://olemisssports.com",
+     "url": "https://olemisssports.com/calendar.ashx/calendar.ics?sport_id=3"
     }
    ]
   },
@@ -293,11 +361,11 @@
    ]
   },
   {
-   "home": "Wisconsin",
-   "away": "Oklahoma",
-   "neutral_site": false,
+   "home": "Oklahoma",
+   "away": "Wisconsin",
+   "neutral_site": true,
    "start_date": "2027-01-02T17:00:00Z",
-   "venue": "Madison, WI",
+   "venue": "Camping World Stadium",
    "label": "",
    "status": "pending",
    "sources": [
