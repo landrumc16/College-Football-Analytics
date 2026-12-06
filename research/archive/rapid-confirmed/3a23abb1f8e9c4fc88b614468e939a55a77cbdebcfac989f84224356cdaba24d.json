@@ -1,0 +1,33 @@
+{
+  "authoritative": true,
+  "id": "3a23abb1f8e9c4fc88b614468e939a55a77cbdebcfac989f84224356cdaba24d",
+  "observation": {
+    "away": "Baylor",
+    "away_score": 27,
+    "game_id": 401856874,
+    "home": "Houston",
+    "home_score": 30,
+    "kind": "game_final",
+    "observed_at": "2026-12-06T19:22:08.946757+00:00",
+    "published_at": "2026-12-06T19:22:08.946757+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "status": "final"
+  },
+  "result": {
+    "away": "Baylor",
+    "away_score": 27,
+    "basic_stats": {},
+    "game_id": 401856874,
+    "home": "Houston",
+    "home_score": 30,
+    "model_ingestion_allowed": true,
+    "observed_at": "2026-12-06T19:22:08.946757+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "statistics_pending": true,
+    "statistics_source": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
+    "statistics_verified": false,
+    "status": "confirmed",
+    "verified_at": "2026-12-06T19:22:08.946757+00:00"
+  },
+  "revision": 275
+}

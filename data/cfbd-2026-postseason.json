@@ -2,6 +2,20 @@
  "season": 2026,
  "season_type": "postseason",
  "source": "collegefootballdata.com/games?seasonType=postseason",
- "retrieved_at": "2026-12-06T06:42:44.916352+00:00",
- "games": []
+ "retrieved_at": "2026-12-06T19:22:35.484194+00:00",
+ "games": [
+  {
+   "game_id": 401874421,
+   "season": 2026,
+   "week": 1,
+   "home": "South Carolina State",
+   "away": "Prairie View A&M",
+   "completed": false,
+   "home_score": null,
+   "away_score": null,
+   "neutral_site": true,
+   "start_date": "2026-12-12T17:00:00.000Z",
+   "label": "Cricket Celebration Bowl"
+  }
+ ]
 }

@@ -1,0 +1,33 @@
+{
+  "authoritative": true,
+  "id": "345d6c03d3917e5f7c41709b02c4d942a249aed0aef8f2a3ec469fbf6c74cc74",
+  "observation": {
+    "away": "Jacksonville State",
+    "away_score": 20,
+    "game_id": 401869535,
+    "home": "Liberty",
+    "home_score": 17,
+    "kind": "game_final",
+    "observed_at": "2026-12-06T19:22:08.946757+00:00",
+    "published_at": "2026-12-06T19:22:08.946757+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "status": "final"
+  },
+  "result": {
+    "away": "Jacksonville State",
+    "away_score": 20,
+    "basic_stats": {},
+    "game_id": 401869535,
+    "home": "Liberty",
+    "home_score": 17,
+    "model_ingestion_allowed": true,
+    "observed_at": "2026-12-06T19:22:08.946757+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "statistics_pending": true,
+    "statistics_source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+    "statistics_verified": false,
+    "status": "confirmed",
+    "verified_at": "2026-12-06T19:22:08.946757+00:00"
+  },
+  "revision": 284
+}
