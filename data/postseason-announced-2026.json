@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-06T19:04:37.150791+00:00",
+ "retrieved_at": "2026-12-06T19:18:42.424602+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -33,21 +33,6 @@
    ]
   },
   {
-   "home": "Iowa",
-   "away": "Tennessee",
-   "neutral_site": true,
-   "start_date": "2026-12-18T00:00:00Z",
-   "venue": "",
-   "label": "",
-   "status": "pending",
-   "sources": [
-    {
-     "publisher": "https://utsports.com",
-     "url": "https://utsports.com/calendar.ashx/calendar.ics?sport_id=2"
-    }
-   ]
-  },
-  {
    "home": "BYU",
    "away": "Indiana",
    "neutral_site": false,
@@ -63,11 +48,45 @@
    ]
   },
   {
+   "home": "Iowa",
+   "away": "Tennessee",
+   "neutral_site": true,
+   "start_date": "2026-12-19T17:00:00Z",
+   "venue": "",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://utsports.com",
+     "url": "https://utsports.com/calendar.ashx/calendar.ics?sport_id=2"
+    }
+   ]
+  },
+  {
+   "home": "Texas",
+   "away": "Boise State",
+   "neutral_site": false,
+   "start_date": "2026-12-19T20:30:00Z",
+   "venue": "Austin, Texas",
+   "label": "",
+   "status": "verified",
+   "sources": [
+    {
+     "publisher": "https://broncosports.com",
+     "url": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://texaslonghorns.com",
+     "url": "https://texaslonghorns.com/calendar.ashx/calendar.ics?sport_id=2"
+    }
+   ]
+  },
+  {
    "home": "Miami (FL)",
    "away": "Texas Tech",
    "neutral_site": false,
    "start_date": "2026-12-20T00:30:00Z",
-   "venue": "Coral Gables, FL",
+   "venue": "Miami Gardens, Fla. (Hard Rock Stadium)",
    "label": "",
    "status": "verified",
    "sources": [
@@ -78,6 +97,21 @@
     {
      "publisher": "https://theacc.com",
      "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+    }
+   ]
+  },
+  {
+   "home": "Texas State",
+   "away": "Western Michigan",
+   "neutral_site": true,
+   "start_date": "2026-12-21T19:30:00Z",
+   "venue": "Boise, Idaho",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://wmubroncos.com",
+     "url": "https://wmubroncos.com/calendar.ashx/calendar.ics?sport_id=2"
     }
    ]
   },
@@ -116,6 +150,40 @@
    ]
   },
   {
+   "home": "James Madison",
+   "away": "Pittsburgh",
+   "neutral_site": true,
+   "start_date": "2026-12-26T19:00:00Z",
+   "venue": "Boston, MA, Fenway Park",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://pittsburghpanthers.com",
+     "url": "https://pittsburghpanthers.com/calendar.ashx/calendar.ics?sport_id=3"
+    }
+   ]
+  },
+  {
+   "home": "Arizona",
+   "away": "Duke",
+   "neutral_site": true,
+   "start_date": "2026-12-28T22:00:00Z",
+   "venue": "San Diego, Calif. / Snapdragon Stadium",
+   "label": "",
+   "status": "verified",
+   "sources": [
+    {
+     "publisher": "https://arizonawildcats.com",
+     "url": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://goduke.com",
+     "url": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5"
+    }
+   ]
+  },
+  {
    "home": "Houston",
    "away": "Oregon",
    "neutral_site": true,
@@ -142,6 +210,21 @@
     {
      "publisher": "https://utahutes.com",
      "url": "https://utahutes.com/calendar.ashx/calendar.ics?sport_id=2"
+    }
+   ]
+  },
+  {
+   "home": "Boise State",
+   "away": "Wake Forest",
+   "neutral_site": true,
+   "start_date": "2027-01-02T01:00:00Z",
+   "venue": "Pasadena, Calif.",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://godeacs.com",
+     "url": "https://godeacs.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   }

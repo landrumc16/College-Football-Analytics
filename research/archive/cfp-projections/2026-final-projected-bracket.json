@@ -1,0 +1,1033 @@
+{
+ "season": 2026,
+ "archived_at": "2026-12-06T19:18:40+00:00",
+ "report_retrieved_at": "2026-12-06T06:42:34.290207+00:00",
+ "label": "Model projection made before the official CFP selections (not official)",
+ "projected_bracket": {
+  "methodology": "Verified scheduled conference championship games decide those titles (higher-rated team favored until final); otherwise projected top-two conference finishers play a neutral-site title game, with the higher-rated finalist favored. Official 2026 CFP rules applied to the model ranking: ACC, Big Ten, Big 12 and SEC champions, the highest-ranked American, Conference USA, MAC, Mountain West, Pac-12 or Sun Belt team and Notre Dame if in the top 12 receive automatic bids; the rest at-large; committee selections not modeled.",
+  "conference_championships": [
+   {
+    "conference": "ACC",
+    "first": "Miami (FL)",
+    "second": "Wake Forest",
+    "projected_champion": "Wake Forest",
+    "scheduled": true,
+    "final": true
+   },
+   {
+    "conference": "American",
+    "first": "UTSA",
+    "second": "North Texas",
+    "projected_champion": "UTSA",
+    "scheduled": true,
+    "final": true
+   },
+   {
+    "conference": "Big 12",
+    "first": "Utah",
+    "second": "Texas Tech",
+    "projected_champion": "Utah",
+    "scheduled": true,
+    "final": true
+   },
+   {
+    "conference": "Big Ten",
+    "first": "Indiana",
+    "second": "UCLA",
+    "projected_champion": "Indiana",
+    "scheduled": true,
+    "final": true
+   },
+   {
+    "conference": "Conference USA",
+    "first": "Liberty",
+    "second": "Jacksonville State",
+    "projected_champion": "Jacksonville State",
+    "scheduled": true,
+    "final": true
+   },
+   {
+    "conference": "MAC",
+    "first": "Buffalo",
+    "second": "Toledo",
+    "projected_champion": "Toledo",
+    "scheduled": true,
+    "final": true
+   },
+   {
+    "conference": "Mountain West",
+    "first": "New Mexico",
+    "second": "North Dakota State",
+    "projected_champion": "New Mexico",
+    "scheduled": true,
+    "final": true
+   },
+   {
+    "conference": "Pac-12",
+    "first": "Boise State",
+    "second": "San Diego State",
+    "projected_champion": "Boise State",
+    "scheduled": true,
+    "final": true
+   },
+   {
+    "conference": "SEC",
+    "first": "Georgia",
+    "second": "Texas",
+    "projected_champion": "Georgia",
+    "scheduled": true,
+    "final": true
+   },
+   {
+    "conference": "Sun Belt",
+    "first": "Georgia Southern",
+    "second": "Louisiana Tech",
+    "projected_champion": "Georgia Southern",
+    "scheduled": true,
+    "final": true
+   }
+  ],
+  "seeds": [
+   {
+    "seed": 1,
+    "team": "Georgia",
+    "conference": "SEC",
+    "bid": "automatic",
+    "bye": true
+   },
+   {
+    "seed": 2,
+    "team": "Utah",
+    "conference": "Big 12",
+    "bid": "automatic",
+    "bye": true
+   },
+   {
+    "seed": 3,
+    "team": "Notre Dame",
+    "conference": "Independent",
+    "bid": "automatic",
+    "bye": true
+   },
+   {
+    "seed": 4,
+    "team": "Wake Forest",
+    "conference": "ACC",
+    "bid": "automatic",
+    "bye": true
+   },
+   {
+    "seed": 5,
+    "team": "Miami (FL)",
+    "conference": "ACC",
+    "bid": "at_large",
+    "bye": false
+   },
+   {
+    "seed": 6,
+    "team": "Texas",
+    "conference": "SEC",
+    "bid": "at_large",
+    "bye": false
+   },
+   {
+    "seed": 7,
+    "team": "Indiana",
+    "conference": "Big Ten",
+    "bid": "automatic",
+    "bye": false
+   },
+   {
+    "seed": 8,
+    "team": "Texas Tech",
+    "conference": "Big 12",
+    "bid": "at_large",
+    "bye": false
+   },
+   {
+    "seed": 9,
+    "team": "Tennessee",
+    "conference": "SEC",
+    "bid": "at_large",
+    "bye": false
+   },
+   {
+    "seed": 10,
+    "team": "Alabama",
+    "conference": "SEC",
+    "bid": "at_large",
+    "bye": false
+   },
+   {
+    "seed": 11,
+    "team": "BYU",
+    "conference": "Big 12",
+    "bid": "at_large",
+    "bye": false
+   },
+   {
+    "seed": 12,
+    "team": "Boise State",
+    "conference": "Pac-12",
+    "bid": "automatic",
+    "bye": false
+   }
+  ],
+  "first_round": [
+   {
+    "home_seed": 5,
+    "away_seed": 12,
+    "home": "Miami (FL)",
+    "away": "Boise State"
+   },
+   {
+    "home_seed": 6,
+    "away_seed": 11,
+    "home": "Texas",
+    "away": "BYU"
+   },
+   {
+    "home_seed": 7,
+    "away_seed": 10,
+    "home": "Indiana",
+    "away": "Alabama"
+   },
+   {
+    "home_seed": 8,
+    "away_seed": 9,
+    "home": "Texas Tech",
+    "away": "Tennessee"
+   }
+  ]
+ },
+ "cfp_odds": [
+  {
+   "team": "Georgia",
+   "cfp_field": 1.0,
+   "first_round_bye": 1.0,
+   "most_likely_seed": 1
+  },
+  {
+   "team": "Notre Dame",
+   "cfp_field": 1.0,
+   "first_round_bye": 1.0,
+   "most_likely_seed": 3
+  },
+  {
+   "team": "Texas",
+   "cfp_field": 1.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": 6
+  },
+  {
+   "team": "Miami (FL)",
+   "cfp_field": 1.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": 5
+  },
+  {
+   "team": "Alabama",
+   "cfp_field": 1.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": 10
+  },
+  {
+   "team": "Utah",
+   "cfp_field": 1.0,
+   "first_round_bye": 1.0,
+   "most_likely_seed": 2
+  },
+  {
+   "team": "Wake Forest",
+   "cfp_field": 1.0,
+   "first_round_bye": 1.0,
+   "most_likely_seed": 4
+  },
+  {
+   "team": "Tennessee",
+   "cfp_field": 1.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": 9
+  },
+  {
+   "team": "Indiana",
+   "cfp_field": 1.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": 7
+  },
+  {
+   "team": "Texas Tech",
+   "cfp_field": 1.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": 8
+  },
+  {
+   "team": "BYU",
+   "cfp_field": 1.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": 11
+  },
+  {
+   "team": "Boise State",
+   "cfp_field": 1.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": 12
+  },
+  {
+   "team": "Air Force",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Akron",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Appalachian State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Arizona",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Arizona State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Arkansas",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Arkansas State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Army",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Auburn",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Ball State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Baylor",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Boston College",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Bowling Green",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Buffalo",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "California",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Central Michigan",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Charlotte",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Cincinnati",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Clemson",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Coastal Carolina",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Colorado",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Colorado State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Delaware",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Duke",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "East Carolina",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Eastern Michigan",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Florida",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Florida Atlantic",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Florida International",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Florida State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Fresno State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Georgia Southern",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Georgia State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Georgia Tech",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Hawai'i",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Houston",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Illinois",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Iowa",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Iowa State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Jacksonville State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "James Madison",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Kansas",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Kansas State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Kennesaw State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Kent State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Kentucky",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "LSU",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Liberty",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Louisiana",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Louisiana Tech",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Louisville",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Marshall",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Maryland",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Massachusetts",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Memphis",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Miami (OH)",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Michigan",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Michigan State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Middle Tennessee",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Minnesota",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Mississippi State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Missouri",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Missouri State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "NC State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Navy",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Nebraska",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Nevada",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "New Mexico",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "New Mexico State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "North Carolina",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "North Dakota State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "North Texas",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Northern Illinois",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Northwestern",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Ohio",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Ohio State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Oklahoma",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Oklahoma State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Old Dominion",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Ole Miss",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Oregon",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Oregon State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Penn State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Pittsburgh",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Purdue",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Rice",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Rutgers",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "SMU",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Sacramento State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Sam Houston State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "San Diego State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "San Jos\u00e9 State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "South Alabama",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "South Carolina",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "South Florida",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Southern Miss",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Stanford",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Syracuse",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "TCU",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Temple",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Texas A&M",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Texas State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Toledo",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Troy",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Tulane",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Tulsa",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "UAB",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "UCF",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "UCLA",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "UConn",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "ULM",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "UNLV",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "USC",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "UTEP",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "UTSA",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Utah State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Vanderbilt",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Virginia",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Virginia Tech",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Washington",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Washington State",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "West Virginia",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Western Kentucky",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Western Michigan",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Wisconsin",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  },
+  {
+   "team": "Wyoming",
+   "cfp_field": 0.0,
+   "first_round_bye": 0.0,
+   "most_likely_seed": null
+  }
+ ]
+}

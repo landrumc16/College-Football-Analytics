@@ -1,0 +1,137 @@
+{
+  "season": 2026,
+  "status": "official",
+  "announced": "2026-12-06",
+  "verification": "alternate_source_pending",
+  "retrieved_at": "2026-12-06T19:18:40+00:00",
+  "format": "12-team: seeds 1-4 receive first-round byes; No. 5-8 host No. 12-9 on campus",
+  "rules": "validated against the official field rules",
+  "seeds": [
+    {
+      "seed": 1,
+      "team": "Georgia",
+      "cfp_rank": 1,
+      "bye": true,
+      "bid": "automatic"
+    },
+    {
+      "seed": 2,
+      "team": "Utah",
+      "cfp_rank": 2,
+      "bye": true,
+      "bid": "automatic"
+    },
+    {
+      "seed": 3,
+      "team": "Notre Dame",
+      "cfp_rank": 3,
+      "bye": true,
+      "bid": "automatic"
+    },
+    {
+      "seed": 4,
+      "team": "Wake Forest",
+      "cfp_rank": 4,
+      "bye": true,
+      "bid": "automatic"
+    },
+    {
+      "seed": 5,
+      "team": "Texas",
+      "cfp_rank": 5,
+      "bye": false,
+      "bid": "at_large"
+    },
+    {
+      "seed": 6,
+      "team": "Tennessee",
+      "cfp_rank": 6,
+      "bye": false,
+      "bid": "at_large"
+    },
+    {
+      "seed": 7,
+      "team": "Miami (FL)",
+      "cfp_rank": 7,
+      "bye": false,
+      "bid": "at_large"
+    },
+    {
+      "seed": 8,
+      "team": "BYU",
+      "cfp_rank": 8,
+      "bye": false,
+      "bid": "at_large"
+    },
+    {
+      "seed": 9,
+      "team": "Indiana",
+      "cfp_rank": 9,
+      "bye": false,
+      "bid": "automatic"
+    },
+    {
+      "seed": 10,
+      "team": "Texas Tech",
+      "cfp_rank": 10,
+      "bye": false,
+      "bid": "at_large"
+    },
+    {
+      "seed": 11,
+      "team": "Iowa",
+      "cfp_rank": 11,
+      "bye": false,
+      "bid": "at_large"
+    },
+    {
+      "seed": 12,
+      "team": "Boise State",
+      "cfp_rank": null,
+      "bye": false,
+      "bid": "automatic",
+      "group_bid_reading": "highest-ranked team and highest-ranked champion"
+    }
+  ],
+  "first_round": [
+    {
+      "home_seed": 5,
+      "away_seed": 12,
+      "home": "Texas",
+      "away": "Boise State"
+    },
+    {
+      "home_seed": 6,
+      "away_seed": 11,
+      "home": "Tennessee",
+      "away": "Iowa"
+    },
+    {
+      "home_seed": 7,
+      "away_seed": 10,
+      "home": "Miami (FL)",
+      "away": "Texas Tech"
+    },
+    {
+      "home_seed": 8,
+      "away_seed": 9,
+      "home": "BYU",
+      "away": "Indiana"
+    }
+  ],
+  "sources": [
+    {
+      "publisher": "NCAA.com",
+      "role": "secondary",
+      "url": "https://www.ncaa.com/brackets/football/fbs/2026",
+      "sha256": "04044a04bd5b75955e7b359e1c56d9b71efee8cf33430c6265fd42088898ebcf"
+    }
+  ],
+  "unavailable": [
+    {
+      "publisher": "College Football Playoff",
+      "role": "authoritative",
+      "problem": "College Football Playoff lists 0 of 12 seeds"
+    }
+  ]
+}
