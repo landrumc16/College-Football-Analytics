@@ -25,6 +25,11 @@ for(const c of titleFixture.cases){
 {const c=titleFixture.completed_title_game,r=simulate(c.input,{},titleFixture.now).teams.map(({team,conference_title,cfp_field,national_title})=>({team,conference_title,cfp_field,national_title}))
  assert.deepEqual(r,c.teams,'Completed championship game: browser must match Python exactly')
  assert.equal(r.find(t=>t.team==='UCLA').conference_title,1);assert.equal(r.find(t=>t.team==='Indiana').conference_title,0)}
+// Official CFP field (cfp.py official_field): played as announced, exact Python/browser parity, independent of title-game results.
+{const o=JSON.parse(await readFile('research/v6/scenario-official-field-fixture.json','utf8')),input={...titleFixture.input,official_field:o.official_field}
+ for(const c of o.cases){const r=simulate(input,c.overrides,titleFixture.now).teams.map(({team,conference_title,cfp_field,national_title})=>({team,conference_title,cfp_field,national_title}))
+  assert.deepEqual(r,c.teams,'Official field: browser must match Python exactly')
+  assert.deepEqual(r.filter(t=>t.cfp_field).map(t=>t.team).sort(),[...o.official_field.seeds].sort())}}
 const report=JSON.parse(await readFile('data/season-2026-report.json','utf8'))
 // Retained parity fixtures stay immutable; compare live odds with the matching live packet.
 const currentInput=JSON.parse(await readFile('web/public/v6-scenario-input.json','utf8'))

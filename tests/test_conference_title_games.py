@@ -15,7 +15,7 @@ from cfb_analytics.cfp import (CFP_SELECTION_RULES, SELECTION_DAYS, conference_t
 from cfb_analytics.model import win_probability_from_rating_gap
 from cfb_analytics.parity import load_baseline
 from cfb_analytics.pipeline import build_season_report
-from cfb_analytics.v6_scenarios import ScenarioRandom, scenario_input
+from cfb_analytics.v6_scenarios import ScenarioRandom, scenario_input, simulate_scenario
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / 'research' / 'v6' / 'scenario-title-games-fixture.json'
@@ -297,7 +297,9 @@ def test_packets_follow_the_rules_of_the_report_they_are_paired_with():
     amended = 'title_game_verification' in LIVE_REPORT['cfp']
     assert bool(data['title_games']) == amended and ('selection_rules' in data) == amended
     out = simulate_cfp(data['teams'], data['games'], scale=data['scale'], home_edge=data['home_edge'], fcs_rating=data['fcs_rating'],
-                       title_games=data['title_games'] or None, selection_rules=data.get('selection_rules'))
+                       title_games=data['title_games'] or None, selection_rules=data.get('selection_rules'),
+                       official_field=data.get('official_field'))      # from Selection Sunday: the official bracket
+    assert ('official_field' in data) == (LIVE_REPORT['cfp'].get('field_source') == 'official_cfp_selections')
     assert out['teams'] == LIVE_REPORT['cfp']['teams']
     assert {k: v for k, v in LIVE_REPORT['cfp'].items() if k != 'title_game_verification'} == out
 
@@ -316,6 +318,32 @@ def test_official_selections_still_replace_the_projection(new_report, tmp_path):
     assert applied['cfp'] == new_report['cfp']
 
 
+def test_official_bracket_odds_replay_the_report_on_the_announced_field(new_report):
+    projected = [s['team'] for s in new_report['projected_bracket']['seeds']]
+    outside = next(t['team'] for t in sorted(new_report['cfp']['teams'], key=lambda t: -t['cfp_field']) if t['team'] not in projected)
+    field = projected[:11] + [outside]                       # a field the model did not pick: the committee decides
+    seeds = [{'seed': i + 1, 'team': n, 'bid': 'automatic' if i < 4 else 'at_large', 'bye': i < 4} for i, n in enumerate(field)]
+    assert cfp_selections.official_bracket_odds(new_report, SNAPSHOT) is new_report            # nothing announced yet
+    applied = dict(new_report, official_cfp_selections={'status': 'official', 'seeds': seeds})
+    out = cfp_selections.official_bracket_odds(applied, SNAPSHOT)
+    cfp, teams = out['cfp'], {t['team']: t for t in out['cfp']['teams']}
+    assert cfp['field_source'] == 'official_cfp_selections' and cfp['methodology'].startswith('Official CFP field and seeds')
+    assert (cfp['simulations'], cfp['seed']) == (new_report['cfp']['simulations'], new_report['cfp']['seed'])
+    assert cfp['title_game_verification'] == new_report['cfp']['title_game_verification']
+    for s in seeds:
+        t = teams[s['team']]
+        assert (t['cfp_field'], t['first_round_bye'], t['most_likely_seed']) == (1.0, 1.0 if s['bye'] else 0.0, s['seed'])
+    assert teams[projected[11]]['cfp_field'] == teams[projected[11]]['national_title'] == 0
+    assert teams[outside]['national_title'] > 0 and abs(sum(t['national_title'] for t in cfp['teams']) - 1) < 1e-3
+    # Everything outside the CFP block is the frozen incumbent's output, untouched.
+    assert {k: v for k, v in out.items() if k != 'cfp'} == {k: v for k, v in applied.items() if k != 'cfp'}
+    # The paired scenario packet carries the field and the browser replays the published odds exactly.
+    data = scenario_input(out, SNAPSHOT)
+    assert data['official_field']['seeds'] == field and 'official_field' not in scenario_input(applied, SNAPSHOT)
+    unknown = dict(applied, official_cfp_selections={'status': 'official', 'seeds': seeds[:11] + [dict(seeds[11], team='Not A Team')]})
+    assert cfp_selections.official_bracket_odds(unknown, SNAPSHOT) is unknown                 # fail closed, never invented
+
+
 def test_browser_parity_fixture_matches_python():
     fixture = json.loads(FIXTURE.read_text())
     titles = fixture['input']['title_games']                         # a corrected-pipeline packet (frozen Dec 3 snapshot)
@@ -332,6 +360,23 @@ def test_browser_parity_fixture_matches_python():
         assert run(fixture['input'], case['overrides']) == case['teams'], case['name']
     done = fixture['completed_title_game']
     assert run(done['input'], {}) == done['teams']
+
+
+def test_official_field_parity_fixture_matches_python_and_holds_the_announced_field():
+    fixture = json.loads((ROOT / 'research' / 'v6' / 'scenario-official-field-fixture.json').read_text())
+    data = dict(json.loads((ROOT / fixture['input_fixture']).read_text())['input'], official_field=fixture['official_field'])
+    seeds = fixture['official_field']['seeds']
+    assert len(seeds) == len(set(seeds)) == 12 and len(fixture['cases']) == 2
+    for case in fixture['cases']:
+        out = simulate_scenario(data, case['overrides'], now='2026-12-03T06:00:00Z')
+        assert sorted(({k: t[k] for k in ('team', 'conference_title', 'cfp_field', 'national_title')} for t in out['teams']),
+                      key=lambda t: t['team']) == case['teams'], case['name']
+        assert {t['team'] for t in case['teams'] if t['cfp_field']} == set(seeds)
+        assert all(t['cfp_field'] in (0, 1) and (t['national_title'] == 0 or t['team'] in seeds) for t in case['teams'])
+    # A title-game upset changes the champion, never the announced field.
+    first, upset = ({t['team']: t for t in c['teams']} for c in fixture['cases'])
+    assert upset['UCLA']['conference_title'] == 1 and upset['UCLA']['cfp_field'] == 0 and upset['Indiana']['cfp_field'] == 1
+    assert all(first[n]['cfp_field'] == upset[n]['cfp_field'] for n in first)
 
 
 def test_frozen_demo_and_non_live_sources_keep_the_incumbent_rules():

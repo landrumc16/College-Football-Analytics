@@ -65,7 +65,7 @@ def assert_production_simulation_parity(report, snapshot):
         data['teams'], data['games'], simulations=expected['simulations'],
         seed=expected['seed'], scale=data['scale'], home_edge=data['home_edge'],
         fcs_rating=data['fcs_rating'], title_games=data['title_games'],
-        selection_rules=data.get('selection_rules'))
+        selection_rules=data.get('selection_rules'), official_field=data.get('official_field'))
     assert expected['simulations'] == 10000
     assert expected['seed'] == 2026
     # Exact equality includes every team probability, seed, championship,

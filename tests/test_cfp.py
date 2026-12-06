@@ -88,3 +88,35 @@ def test_duplicate_fcs_only_fixtures_do_not_block_live_report():
     expected = simulate_cfp(teams, [], simulations=10, seed=19)
     actual = simulate_cfp(teams, [fcs_only, fcs_only], simulations=10, seed=19)
     assert actual == expected
+
+
+def test_official_field_is_played_as_announced_with_the_unchanged_game_model():
+    """From Selection Sunday the committee's field and seeds are facts: every season plays that bracket (official_field),
+    teams outside it have no playoff chance, and each first-round result follows the same rating-gap model with the
+    higher seed's home edge (2026 rules)."""
+    from cfb_analytics.model import win_probability_from_rating_gap
+    from cfb_analytics.cfp import CFP_SELECTION_RULES
+    teams = {f"T{i}": {"conference": "SEC" if i < 8 else "Big Ten", "rating": 30 - i, "wins": 9, "conference_wins": 6}
+             for i in range(16)}
+    seeds = ["T0", "T1", "T2", "T3", "T5", "T4", "T7", "T6", "T9", "T8", "T15", "T11"]   # not the model's own order
+    official = {"seeds": seeds, "automatic": ["T0", "T8"]}
+    a = simulate_cfp(teams, [], simulations=4000, seed=7, home_edge=3.0, scale=18.0,
+                     selection_rules=CFP_SELECTION_RULES[2026], official_field=official)
+    b = simulate_cfp(teams, [], simulations=4000, seed=7, home_edge=3.0, scale=18.0,
+                     selection_rules=CFP_SELECTION_RULES[2026], official_field=official)
+    assert a == b and a["field_source"] == "official_cfp_selections" and "selection_rule_sensitivity" not in a
+    rows = {r["team"]: r for r in a["teams"]}
+    for i, team in enumerate(seeds, 1):
+        assert rows[team]["cfp_field"] == 1 and rows[team]["most_likely_seed"] == i
+        assert rows[team]["first_round_bye"] == (1 if i <= 4 else 0)
+        assert rows[team]["automatic_bid"] == (1 if team in official["automatic"] else 0)
+    for team in set(teams) - set(seeds):                 # not selected: no playoff chance at any stage
+        assert all(rows[team][k] == 0 for k in ("cfp_field", "quarterfinal", "semifinal", "final", "national_title"))
+    assert abs(sum(r["national_title"] for r in a["teams"]) - 1) < 1e-3
+    # No. 5 T5 hosts No. 12 T11: the same logistic rating-gap model plus the home edge.
+    expected = win_probability_from_rating_gap(teams["T5"]["rating"] - teams["T11"]["rating"] + 3.0, 18.0)
+    assert abs(rows["T5"]["quarterfinal"] - expected) < 0.03
+    with pytest.raises(ValueError, match="official_field"):
+        simulate_cfp(teams, [], simulations=10, official_field={"seeds": seeds[:11], "automatic": []})
+    with pytest.raises(ValueError, match="official_field"):
+        simulate_cfp(teams, [], simulations=10, official_field={"seeds": seeds[:11] + ["Nowhere"], "automatic": []})
