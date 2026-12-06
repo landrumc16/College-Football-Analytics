@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-06T23:25:43.401532+00:00",
+ "retrieved_at": "2026-12-06T23:37:47.764727+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -71,6 +71,21 @@
     {
      "publisher": "https://meangreensports.com",
      "url": "https://meangreensports.com/calendar.ashx/calendar.ics?sport_id=2"
+    }
+   ]
+  },
+  {
+   "home": "Fresno State",
+   "away": "South Alabama",
+   "neutral_site": true,
+   "start_date": "2026-12-17T00:30:00Z",
+   "venue": "San Juan, Puerto Rico",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://usajaguars.com",
+     "url": "https://usajaguars.com/calendar.ashx/calendar.ics?sport_id=2"
     }
    ]
   },
