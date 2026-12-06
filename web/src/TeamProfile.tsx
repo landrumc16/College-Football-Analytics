@@ -53,8 +53,8 @@ const predictedForecast = (predictions: Prediction[], game: ScheduleGame, team: 
   return p.home === team ? p.home_win_probability : 1 - p.home_win_probability
 }
 
-export default function TeamProfile({ team, rankings, poll, cfp, schedule, predictions, recruiting, performance, conferences, modelMetadata, section, onSection, scheduleContent, onChoose, onCompare, onStats, lineupAdvisories, advisoryAsOf, onAsk, analyst }: {
-  team: string; rankings: Team[]; poll: Poll | null; cfp: Cfp[];
+export default function TeamProfile({ team, rankings, poll, cfp, schedule, predictions, recruiting, performance, conferences, modelMetadata, section, onSection, scheduleContent, onChoose, onCompare, onStats, lineupAdvisories, advisoryAsOf, onAsk, analyst, officialSeeds }: {
+  team: string; rankings: Team[]; poll: Poll | null; cfp: Cfp[]; officialSeeds?: { seed: number; team: string }[];
   schedule: ScheduleGame[]; predictions: Prediction[]; recruiting: Recruiting[];
   performance: Record<string, Performance>; conferences: Record<string, ConferenceTeam[]>; modelMetadata?: ModelMetadata;
   section: ProfileSection; onSection: (section: ProfileSection) => void; scheduleContent: ReactNode;
@@ -89,7 +89,11 @@ export default function TeamProfile({ team, rankings, poll, cfp, schedule, predi
   const conference = Object.entries(conferences).find(([, rows]) => rows.some(row => row.team === team))
   const conferenceTeam = conference?.[1].find(row => row.team === team)
   const resultsVsForecast = forecastGap == null ? 'Insufficient tracked forecasts' : forecastGap >= 1 ? 'Outperforming forecast' : forecastGap <= -1 ? 'Underperforming forecast' : 'Near expectation'
-  const playoffOutlook = playoff?.cfp_field == null ? 'Insufficient simulation data' : playoff.cfp_field >= 0.5 ? 'Playoff contender' : playoff.cfp_field >= 0.15 ? 'On the bubble' : 'Outside current projection'
+  // From Selection Sunday the committee's official field (report.official_cfp_selections) decides field status; the
+  // pre-selection simulation no longer describes it. National-title odds stay the model's.
+  const official = officialSeeds?.length === 12 ? officialSeeds.find(s => s.team === team) ?? null : undefined
+  const playoffOutlook = official !== undefined ? (official ? `Selected: No. ${official.seed} seed${official.seed <= 4 ? ' (first-round bye)' : ''}` : 'Not selected for the CFP')
+    : playoff?.cfp_field == null ? 'Insufficient simulation data' : playoff.cfp_field >= 0.5 ? 'Playoff contender' : playoff.cfp_field >= 0.15 ? 'On the bubble' : 'Outside current projection'
   const upcoming = schedule.filter(g => !g.completed && (g.home === team || g.away === team))
   const upcomingForecasts = upcoming.map(g => predictedForecast(predictions, g, team)).filter((p): p is number => p !== null)
   const forecastConfidence = upcomingForecasts.length ? Math.max(...upcomingForecasts.map(p => Math.max(p, 1 - p))) : null
@@ -124,8 +128,8 @@ export default function TeamProfile({ team, rankings, poll, cfp, schedule, predi
       {tile('Wins vs Model Expectation', forecastGap == null ? 'Insufficient forecasts' : (forecastGap > 0 ? '+' : '') + forecastGap.toFixed(2))}
       {tile('Conference Title Odds', conferenceTeam ? (100 * conferenceTeam.conference_title_odds).toFixed(1) + '%' : 'Unavailable')}
       {tile('Recruiting Development', recruitingRecord ? recruitingRecord.average_wins_above_recruiting_baseline.toFixed(2) + ' wins vs talent baseline' : 'Insufficient research')}
-      {tile('CFP Field Odds', playoff ? (playoff.cfp_field * 100).toFixed(1) + '%' : 'Unavailable')}
-      {tile('National Title Odds', playoff ? (playoff.national_title * 100).toFixed(1) + '%' : 'Unavailable')}
+      {official !== undefined ? tile('Official CFP Field', official ? 'In the field' : 'Not selected') : tile('CFP Field Odds', playoff ? (playoff.cfp_field * 100).toFixed(1) + '%' : 'Unavailable')}
+      {tile('National Title Odds', official === null ? 'Not in the CFP field' : playoff ? (playoff.national_title * 100).toFixed(1) + '%' : 'Unavailable')}
     </div>
       <div className="profile-more-form"><h4>Form and Forecasts</h4>
         <p><strong>Against forecasts:</strong> {resultsVsForecast}{forecastGap == null ? '.' : ` (${forecastGap > 0 ? '+' : ''}${forecastGap.toFixed(2)} wins across ${performanceRecord?.games_with_forecasts ?? 0} tracked games).`}</p>
@@ -133,7 +137,7 @@ export default function TeamProfile({ team, rankings, poll, cfp, schedule, predi
       </div>
     </details>
     <details><summary>Coaching, Roster and Matchup Data Availability</summary><p>Derived dominant head-coach continuity, recruiting classes and roster membership context are available in Historical Intelligence. Exact staff effective dates, coordinators, transfer-only histories, returning playing production and offense-versus-defense matchup factors remain unavailable. They are not silently estimated or treated as inputs to the incumbent prediction engine.</p></details>
-    <details><summary>CFP Outlook and Confidence Methodology</summary><p>Current CFP Outlook reflects published CFP simulation probabilities, not a separately verified Contenders & Pretenders assessment. That feature remains unavailable pending its approved evidence-backed classification. Upcoming confidence is the highest favored-side win probability among available future-game forecasts; it does not imply calibration or guarantee outcomes.</p></details>
+    <details><summary>CFP Outlook and Confidence Methodology</summary><p>Before Selection Sunday, Current CFP Outlook reflects published CFP simulation probabilities; after it, the committee's official field and seed, not a separately verified Contenders & Pretenders assessment. That feature remains unavailable pending its approved evidence-backed classification. Upcoming confidence is the highest favored-side win probability among available future-game forecasts; it does not imply calibration or guarantee outcomes.</p></details>
     <details><summary>Stock Watch and Results Versus Forecast</summary><p>The approved Team Stock Watch requires a verified 0–100 time-aware index and a four-week change. Neither is inferred from season-total wins above expectation. Results versus Forecast separately compares actual wins with the published model’s expected wins for games with forecasts; at least three forecasted games are required. It is descriptive, not a validated trajectory signal.</p></details>
     </>}
     {section === 'schedule' && <>{advisoryAsOf && lineupAdvisories?.[team] && <LineupAdvisoryNotice advisory={lineupAdvisories[team]} team={team} asOf={advisoryAsOf} />}{scheduleContent}    <details><summary>Remaining Opponent Strength</summary><p>Upcoming opponents are ordered by the current model ranking. This is a schedule-context indicator, not a verified historical strength-of-schedule adjustment.</p><ol>{rankedOpponents.map(g => <li key={g.opponent}>#{g.rank} {g.opponent}</li>)}</ol></details>
