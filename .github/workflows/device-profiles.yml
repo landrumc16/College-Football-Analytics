@@ -20,17 +20,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Install dependencies and the WebKit and Chromium engines
+      - name: Install dependencies and the WebKit, Chromium and Firefox engines
         run: |
           python -m pip install -e '.[dev]'
           npm --prefix web install --no-package-lock
           npm --prefix web install --no-save --package-lock=false playwright@1.56.1
-          cd web && npx playwright install --with-deps webkit chromium
+          cd web && npx playwright install --with-deps webkit chromium firefox
       - name: Build the offline review app from repository data (no API calls)
         run: node scripts/v9_preview.mjs
       - name: Team Outlook freshness notice (rapid finals, mixed ids, team change, periodic refresh)
         run: node web/tests/team-outlook-freshness.mjs
-      - name: Device checklist on iPhone/iPad (WebKit) and Android (Chromium) profiles
+      - name: Device checklist on iPhone/iPad/desktop Safari (WebKit), Android (Chromium) and desktop Firefox profiles
         run: |
           mkdir -p web/device-evidence
           node web/tests/device-profiles.mjs web/device-evidence

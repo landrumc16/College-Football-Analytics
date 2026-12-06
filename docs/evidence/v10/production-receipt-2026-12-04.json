@@ -1,0 +1,323 @@
+{
+ "generated_at": "2026-12-04T05:13:06+00:00",
+ "site": "https://landrumc16.github.io/College-Football-Analytics/",
+ "deployment": {
+  "commit": "943ffd0084277bba1f9d8fe924c8df3e67ff313d",
+  "run_id": "47271578942",
+  "artifact": "github-pages",
+  "lane": "full",
+  "deployed_at": "2026-12-04T05:11:47.739222+00:00",
+  "files": []
+ },
+ "merges": [
+  {
+   "pr": 111,
+   "merge_commit": "64013fe72f7d",
+   "change": "Pass A: intelligence foundation and self-maintaining operations (M1, M2)",
+   "live": true
+  },
+  {
+   "pr": 112,
+   "merge_commit": "fa02a717b0b8",
+   "change": "Hotfix: live-integrity build stamp",
+   "live": true
+  },
+  {
+   "pr": 113,
+   "merge_commit": "c2a49216c985",
+   "change": "Pass B: model accountability, team and matchup intelligence (M3, M4)",
+   "live": true
+  },
+  {
+   "pr": 114,
+   "merge_commit": "a41e487bf27d",
+   "change": "Pass B follow-up: synchronized three-model retention",
+   "live": true
+  },
+  {
+   "pr": 115,
+   "merge_commit": "f3e0170ea0dc",
+   "change": "Pass C: research laboratory, national intelligence, personnel (M5, M6, M7)",
+   "live": true
+  },
+  {
+   "pr": 117,
+   "merge_commit": "34d65cc916b2",
+   "change": "Fast lane: Pages artifact wait",
+   "live": true
+  },
+  {
+   "pr": 119,
+   "merge_commit": "b4aa89226e66",
+   "change": "Amendment A1: verified title games and 2026 selection rules",
+   "live": true
+  },
+  {
+   "pr": 121,
+   "merge_commit": "9d43a2b0f95e",
+   "change": "Group-bid disclosure and sensitivity",
+   "live": true
+  },
+  {
+   "pr": 122,
+   "merge_commit": "66de0c2bf3e3",
+   "change": "Pass D: playoff paths, briefings, Structured Football Analyst (M8, M9)",
+   "live": true
+  },
+  {
+   "pr": 123,
+   "merge_commit": "6f66d725a271",
+   "change": "Production CFP parity replay",
+   "live": true
+  },
+  {
+   "pr": 127,
+   "merge_commit": "a9274dbf074e",
+   "change": "Keeper restarts a dropped poll schedule slot",
+   "live": true
+  },
+  {
+   "pr": 129,
+   "merge_commit": "2170342782ea",
+   "change": "Official CFP field display after Selection Sunday",
+   "live": true
+  },
+  {
+   "pr": 130,
+   "merge_commit": "683656b3be5e",
+   "change": "Visual parity attribution for approved amendments",
+   "live": true
+  },
+  {
+   "pr": 131,
+   "merge_commit": "943ffd008427",
+   "change": "Temporary release manifest removed",
+   "live": true
+  }
+ ],
+ "files": [
+  {
+   "path": "fast-results.json",
+   "served": true,
+   "bytes": 27608,
+   "sha256": "e3b060a902359f154080d5c85048f9a03854a597d34d06fb29600aa605ffcd72",
+   "contract_errors": []
+  },
+  {
+   "path": "poll-snapshot.json",
+   "served": true,
+   "bytes": 5135,
+   "sha256": "e990707f8d737c07255dbad5d02c535c3756d61fc004241d78ab52cb85c94ee5",
+   "contract_errors": []
+  },
+  {
+   "path": "postseason-2026.json",
+   "served": true,
+   "bytes": 163,
+   "sha256": "bc30bf57bf6ddae2f208a2c2437b9748d3bdffa63ef9d0f3bd6fbc170265bc9a",
+   "contract_errors": []
+  },
+  {
+   "path": "season-report.json",
+   "served": true,
+   "bytes": 468234,
+   "sha256": "b676f836b4d80031624cb77ad3ff734022ee69e9b4eeacaa44c30e474c46671b",
+   "contract_errors": []
+  },
+  {
+   "path": "v5-program-report-cards.json",
+   "served": true,
+   "bytes": 427499,
+   "sha256": "4a23903b069d9e6fa613aacc7694a5ea51aed86e9e3914044642e39314c1b3fe",
+   "contract_errors": []
+  },
+  {
+   "path": "hype-ranking-depth.json",
+   "served": true,
+   "bytes": 779278,
+   "sha256": "2e84ebc798edac0339ab14f32637c6b08646f46798bdfc8f19012d13eed071c7",
+   "contract_errors": []
+  },
+  {
+   "path": "dual-projections.json",
+   "served": true,
+   "bytes": 75581,
+   "sha256": "18ce6f687f8e804171c562bace8a324980541be5857b1887044356a04c78be84",
+   "contract_errors": []
+  },
+  {
+   "path": "explanations.json",
+   "served": true,
+   "bytes": 2417,
+   "sha256": "48f1faea4f9d27f825dc386efba5cac6805f759fe672986c72edf805398b997a",
+   "contract_errors": []
+  },
+  {
+   "path": "prediction-explanations.json",
+   "served": true,
+   "bytes": 20366,
+   "sha256": "33bbcd7ad1f4a9e2a41a39fd56f161f20a2019ed77872d99022dcdfab00f78ab",
+   "contract_errors": []
+  },
+  {
+   "path": "v34-recruiting-research.json",
+   "served": true,
+   "bytes": 30794,
+   "sha256": "c31cfa1ca3a66ce1f2c5b0fbd39c532d0e83a95a0ee1bddfc9a9c7e008588ff9",
+   "contract_errors": []
+  },
+  {
+   "path": "v5-forecast-evaluation.json",
+   "served": true,
+   "bytes": 6388,
+   "sha256": "95f2272f172afa611b47ac8c4ef10f6f03483faabafb3bc83d864485b1bc78d0",
+   "contract_errors": []
+  },
+  {
+   "path": "v5-historical-games-research.json",
+   "served": true,
+   "bytes": 3080,
+   "sha256": "e73d7065f334d1d8ceaf3c2a2b8deb4e88867791b2cdc34fd55b967c56aae2df",
+   "contract_errors": []
+  },
+  {
+   "path": "v5-historical-results-preview.json",
+   "served": true,
+   "bytes": 101437,
+   "sha256": "19ae86b9c422d2b7f8e127ee7a60ceec78fe6457a33c333668c91e6ca7dbabc7",
+   "contract_errors": []
+  },
+  {
+   "path": "v5-historical-results.json",
+   "served": true,
+   "bytes": 105941,
+   "sha256": "a1c0223963b29d65e1457235e0f000b36fdf351af560f701df94e83bd1007411",
+   "contract_errors": []
+  },
+  {
+   "path": "v6-prediction-research.json",
+   "served": true,
+   "bytes": 52671,
+   "sha256": "b3ca9a23c40e264dff4873003b8952b9e30b827f92b50a073a24952dad8eb09c",
+   "contract_errors": []
+  },
+  {
+   "path": "v6-program-context.json",
+   "served": true,
+   "bytes": 296884,
+   "sha256": "b94fa52a57510ae475132e81aae59f74c05d0c8e9d3e0fbe5caf8b23342d46a9",
+   "contract_errors": []
+  },
+  {
+   "path": "v6-scenario-input.json",
+   "served": true,
+   "bytes": 16433,
+   "sha256": "5da889b350c971809b2603be61150b5d86c78a54370057b8652a26a4b7f2aa79",
+   "contract_errors": []
+  },
+  {
+   "path": "v7-market-metrics.json",
+   "served": true,
+   "bytes": 864260,
+   "sha256": "51c1832e83a4831b02341898e90edb70bdb4d914ea80b1e1566819ace2785b31",
+   "contract_errors": []
+  },
+  {
+   "path": "v7-team-market-history.json",
+   "served": true,
+   "bytes": 1360559,
+   "sha256": "a002b1393528bdcbfa9247e9b92538945ff666759d7d3c18447b80d2abd1e996",
+   "contract_errors": []
+  },
+  {
+   "path": "v8-team-stats.json",
+   "served": true,
+   "bytes": 424500,
+   "sha256": "b589743b37051682f77d8426027428ac3e4df06ddc749f994114e053e1105b63",
+   "contract_errors": []
+  },
+  {
+   "path": "monitor-status.json",
+   "served": true,
+   "bytes": 1249,
+   "sha256": "0a92c7c82315905ee2ea889445b54e6635c35a9d84254dc6265881929792d833",
+   "contract_errors": []
+  },
+  {
+   "path": "historical-backtest.json",
+   "served": true,
+   "bytes": 3478,
+   "sha256": "8e1f5cf23a5f3314d7594199c7ae029e456157fe98ba04983f98fe3b6fe878c0",
+   "contract_errors": []
+  },
+  {
+   "path": "v2-research-summary.json",
+   "served": true,
+   "bytes": 919,
+   "sha256": "2367a9a1d6f6bfa6a4b1711ab51ea06ad62f2f3afef776bb1f3381b4b503ebbe",
+   "contract_errors": []
+  },
+  {
+   "path": "team-intelligence.json",
+   "served": true,
+   "bytes": 2420952,
+   "sha256": "b4f1c1bb01319045b80d8c51802edbfd7acfcf805b02303087d8f61610633d91",
+   "contract_errors": []
+  },
+  {
+   "path": "v9-accountability.json",
+   "served": true,
+   "bytes": 294384,
+   "sha256": "6de027e2d1f89c1cd3ac637e9bafb3db33c365ec13c9526a44483864071493b1",
+   "contract_errors": []
+  },
+  {
+   "path": "v10-model-accountability.json",
+   "served": true,
+   "bytes": 19114,
+   "sha256": "91c5ac43c3656dddd46f68fe6f0de1f1f976db4c3afbbad7c04e308ecc7fba04",
+   "contract_errors": []
+  },
+  {
+   "path": "v10-team-outlook.json",
+   "served": true,
+   "bytes": 422354,
+   "sha256": "66f10dd406b899a83e411c5750acb5360f02e7169b5c1f26017cc8df8022de3d",
+   "contract_errors": []
+  },
+  {
+   "path": "v10-national.json",
+   "served": true,
+   "bytes": 30346,
+   "sha256": "68b7cedf8962fd5749a1b6e39d989fc0cf5da15d397f3c870ded1eaf9ba308c3",
+   "contract_errors": []
+  },
+  {
+   "path": "v10-playoff-paths.json",
+   "served": true,
+   "bytes": 76080,
+   "sha256": "565061fa862057626e571772e4408853e16cdaffad509941e9c0c36104238c1d",
+   "contract_errors": []
+  },
+  {
+   "path": "v10-research.json",
+   "served": true,
+   "bytes": 34907,
+   "sha256": "680cb0ea1cf2706e55a9ef74cc3cacc53781345a252000e4e5427e7aa7be06e8",
+   "contract_errors": []
+  },
+  {
+   "path": "v10-personnel.json",
+   "served": true,
+   "bytes": 24568,
+   "sha256": "a5198c984963ccdc4b378cbafb00db9a3e197a05a6e3843c4ffdc85363f5dfc1",
+   "contract_errors": []
+  }
+ ],
+ "summary": {
+  "merges_live": 14,
+  "merges": 14,
+  "files_served": 31,
+  "contract_failures": []
+ }
+}
