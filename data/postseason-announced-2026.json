@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-06T17:42:09.339382+00:00",
+ "retrieved_at": "2026-12-06T18:08:10.998642+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -48,21 +48,6 @@
    ]
   },
   {
-   "home": "Miami (FL)",
-   "away": "Texas Tech",
-   "neutral_site": false,
-   "start_date": "2026-12-18T00:00:00Z",
-   "venue": "Coral Gables, FL",
-   "label": "",
-   "status": "pending",
-   "sources": [
-    {
-     "publisher": "https://texastech.com",
-     "url": "https://texastech.com/calendar.ashx/calendar.ics?sport_id=3"
-    }
-   ]
-  },
-  {
    "home": "Delaware",
    "away": "Miami (OH)",
    "neutral_site": true,
@@ -93,6 +78,21 @@
     {
      "publisher": "https://unlvrebels.com",
      "url": "https://unlvrebels.com/calendar.ashx/calendar.ics?sport_id=4"
+    }
+   ]
+  },
+  {
+   "home": "Miami (FL)",
+   "away": "Texas Tech",
+   "neutral_site": false,
+   "start_date": "2026-12-29T00:00:00Z",
+   "venue": "Coral Gables, FL",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://texastech.com",
+     "url": "https://texastech.com/calendar.ashx/calendar.ics?sport_id=3"
     }
    ]
   }
