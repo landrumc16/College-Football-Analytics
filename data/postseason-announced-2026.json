@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-06T19:50:25.280136+00:00",
+ "retrieved_at": "2026-12-06T20:05:21.948901+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -29,6 +29,21 @@
     {
      "publisher": "https://theamerican.org",
      "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
+    }
+   ]
+  },
+  {
+   "home": "Buffalo",
+   "away": "North Texas",
+   "neutral_site": true,
+   "start_date": "2026-12-16T02:00:00Z",
+   "venue": "Frisco, TX",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://meangreensports.com",
+     "url": "https://meangreensports.com/calendar.ashx/calendar.ics?sport_id=2"
     }
    ]
   },
@@ -139,6 +154,21 @@
    ]
   },
   {
+   "home": "Georgia Southern",
+   "away": "Toledo",
+   "neutral_site": true,
+   "start_date": "2026-12-22T22:00:00Z",
+   "venue": "Orlando, FL",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://gseagles.com",
+     "url": "https://gseagles.com/calendar.ashx/calendar.ics?sport_id=3"
+    }
+   ]
+  },
+  {
    "home": "Arizona State",
    "away": "Washington",
    "neutral_site": true,
@@ -175,11 +205,30 @@
    "start_date": "2026-12-24T00:30:00Z",
    "venue": "San Diego, Calif.",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://osubeavers.com",
      "url": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://theacc.com",
+     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+    }
+   ]
+  },
+  {
+   "home": "Tulane",
+   "away": "Wyoming",
+   "neutral_site": true,
+   "start_date": "2026-12-24T19:30:00Z",
+   "venue": "Albuquerque, N.M.",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://gowyo.com",
+     "url": "https://gowyo.com/calendar.ashx/calendar.ics?sport_id=2"
     }
    ]
   },
@@ -199,17 +248,51 @@
    ]
   },
   {
+   "home": "Northwestern",
+   "away": "Virginia",
+   "neutral_site": true,
+   "start_date": "2026-12-26T17:00:00Z",
+   "venue": "Bronx, N.Y.",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://theacc.com",
+     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+    }
+   ]
+  },
+  {
    "home": "James Madison",
    "away": "Pittsburgh",
    "neutral_site": true,
    "start_date": "2026-12-26T19:00:00Z",
    "venue": "Boston, MA, Fenway Park",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://pittsburghpanthers.com",
      "url": "https://pittsburghpanthers.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://theacc.com",
+     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+    }
+   ]
+  },
+  {
+   "home": "Illinois",
+   "away": "North Carolina",
+   "neutral_site": true,
+   "start_date": "2026-12-26T20:30:00Z",
+   "venue": "Charlotte, N.C.",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://theacc.com",
+     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
     }
    ]
   },
@@ -233,6 +316,21 @@
    ]
   },
   {
+   "home": "Army",
+   "away": "Virginia Tech",
+   "neutral_site": true,
+   "start_date": "2026-12-28T19:00:00Z",
+   "venue": "Annapolis, Md.",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://theacc.com",
+     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+    }
+   ]
+  },
+  {
    "home": "Arizona",
    "away": "Duke",
    "neutral_site": true,
@@ -249,6 +347,21 @@
      "publisher": "https://goduke.com",
      "url": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5"
     },
+    {
+     "publisher": "https://theacc.com",
+     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+    }
+   ]
+  },
+  {
+   "home": "Clemson",
+   "away": "Oklahoma State",
+   "neutral_site": true,
+   "start_date": "2026-12-29T22:30:00Z",
+   "venue": "Orlando, Fla.",
+   "label": "",
+   "status": "pending",
+   "sources": [
     {
      "publisher": "https://theacc.com",
      "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
@@ -277,8 +390,12 @@
    "start_date": "2026-12-30T16:30:00Z",
    "venue": "Jacksonville, Fla.",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
+    {
+     "publisher": "https://gocards.com",
+     "url": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
     {
      "publisher": "https://theacc.com",
      "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
@@ -316,17 +433,36 @@
    ]
   },
   {
+   "home": "SMU",
+   "away": "UCLA",
+   "neutral_site": true,
+   "start_date": "2026-12-31T19:00:00Z",
+   "venue": "El Paso, Texas",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://smumustangs.com",
+     "url": "https://smumustangs.com/calendar.ashx/calendar.ics?sport_id=3"
+    }
+   ]
+  },
+  {
    "home": "Ole Miss",
    "away": "USC",
    "neutral_site": true,
    "start_date": "2026-12-31T20:30:00Z",
    "venue": "Las Vegas, Nev.",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://olemisssports.com",
      "url": "https://olemisssports.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://usctrojans.com",
+     "url": "https://usctrojans.com/calendar.ashx/calendar.ics?sport_id=2"
     }
    ]
   },
@@ -372,6 +508,21 @@
     {
      "publisher": "https://soonersports.com",
      "url": "https://soonersports.com/calendar.ashx/calendar.ics?sport_id=2"
+    }
+   ]
+  },
+  {
+   "home": "Iowa State",
+   "away": "LSU",
+   "neutral_site": true,
+   "start_date": "2027-01-03T00:30:00Z",
+   "venue": "Memphis, Tenn.",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://cyclones.com",
+     "url": "https://cyclones.com/calendar.ashx/calendar.ics?sport_id=1"
     }
    ]
   }
