@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-06T21:36:56.799939+00:00",
+ "retrieved_at": "2026-12-06T22:00:57.326104+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -75,6 +75,21 @@
    ]
   },
   {
+   "home": "Florida Atlantic",
+   "away": "UConn",
+   "neutral_site": true,
+   "start_date": "2026-12-18T16:00:00Z",
+   "venue": "Boca Raton, FL",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://uconnhuskies.com",
+     "url": "https://uconnhuskies.com/calendar.ashx/calendar.ics?sport_id=2"
+    }
+   ]
+  },
+  {
    "home": "Alabama",
    "away": "Cincinnati",
    "neutral_site": true,
@@ -139,6 +154,10 @@
     {
      "publisher": "https://texaslonghorns.com",
      "url": "https://texaslonghorns.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://pac-12.com",
+     "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -348,6 +367,21 @@
     {
      "publisher": "https://unlvrebels.com",
      "url": "https://unlvrebels.com/calendar.ashx/calendar.ics?sport_id=4"
+    }
+   ]
+  },
+  {
+   "home": "San Diego State",
+   "away": "UNLV",
+   "neutral_site": true,
+   "start_date": "2026-12-25T00:00:00Z",
+   "venue": "Honolulu, HI / Sheraton Hawai?i Bowl",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://pac-12.com",
+     "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
