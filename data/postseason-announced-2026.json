@@ -1,0 +1,70 @@
+{
+ "season": 2026,
+ "retrieved_at": "2026-12-06T00:11:27.008934+00:00",
+ "window": [
+  "2026-12-07",
+  "2027-01-31"
+ ],
+ "source": "official school and conference football calendars (ICS)",
+ "requests": 115,
+ "unreadable": [],
+ "games": [
+  {
+   "home": "Army",
+   "away": "Navy",
+   "neutral_site": true,
+   "start_date": "2026-12-12T20:00:00Z",
+   "venue": "East Rutherford, N.J., MetLife Stadium",
+   "label": "",
+   "status": "verified",
+   "sources": [
+    {
+     "publisher": "https://goarmywestpoint.com",
+     "url": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://navysports.com",
+     "url": "https://navysports.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://theamerican.org",
+     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
+    }
+   ]
+  },
+  {
+   "home": "Delaware",
+   "away": "Miami (OH)",
+   "neutral_site": true,
+   "start_date": "2026-12-22T18:30:00Z",
+   "venue": "Bayam\u00f3n, Puerto Rico / Juan Ram\u00f3n Loubriel Stadium",
+   "label": "",
+   "status": "verified",
+   "sources": [
+    {
+     "publisher": "https://bluehens.com",
+     "url": "https://bluehens.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://miamiredhawks.com",
+     "url": "https://miamiredhawks.com/calendar.ashx/calendar.ics?sport_id=4"
+    }
+   ]
+  },
+  {
+   "home": "Hawai'i",
+   "away": "UNLV",
+   "neutral_site": true,
+   "start_date": "2026-12-25T00:00:00Z",
+   "venue": "Honolulu, HI, Clarence T. C. Ching Athletics Complex",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://unlvrebels.com",
+     "url": "https://unlvrebels.com/calendar.ashx/calendar.ics?sport_id=4"
+    }
+   ]
+  }
+ ]
+}
