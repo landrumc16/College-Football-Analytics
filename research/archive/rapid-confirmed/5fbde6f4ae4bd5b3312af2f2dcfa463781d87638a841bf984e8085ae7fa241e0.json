@@ -1,0 +1,33 @@
+{
+  "authoritative": true,
+  "id": "5fbde6f4ae4bd5b3312af2f2dcfa463781d87638a841bf984e8085ae7fa241e0",
+  "observation": {
+    "away": "Texas Tech",
+    "away_score": 33,
+    "game_id": 401869533,
+    "home": "Utah",
+    "home_score": 34,
+    "kind": "game_final",
+    "observed_at": "2026-12-06T04:56:22.617781+00:00",
+    "published_at": "2026-12-06T04:56:22.617781+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "status": "final"
+  },
+  "result": {
+    "away": "Texas Tech",
+    "away_score": 33,
+    "basic_stats": {},
+    "game_id": 401869533,
+    "home": "Utah",
+    "home_score": 34,
+    "model_ingestion_allowed": true,
+    "observed_at": "2026-12-06T04:56:22.617781+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "statistics_pending": true,
+    "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+    "statistics_verified": false,
+    "status": "confirmed",
+    "verified_at": "2026-12-06T04:56:22.617781+00:00"
+  },
+  "revision": 203
+}
