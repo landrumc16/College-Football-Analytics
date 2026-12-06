@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-06T20:20:41.246428+00:00",
+ "retrieved_at": "2026-12-06T20:36:17.019991+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -33,14 +33,41 @@
    ]
   },
   {
+   "home": "Kennesaw State",
+   "away": "Tulsa",
+   "neutral_site": true,
+   "start_date": "2026-12-15T22:30:00Z",
+   "venue": "Montgomery, AL",
+   "label": "",
+   "status": "verified",
+   "sources": [
+    {
+     "publisher": "https://ksuowls.com",
+     "url": "https://ksuowls.com/calendar.ashx/calendar.ics?sport_id=20"
+    },
+    {
+     "publisher": "https://tulsahurricane.com",
+     "url": "https://tulsahurricane.com/calendar.ashx/calendar.ics?sport_id=1"
+    },
+    {
+     "publisher": "https://conferenceusa.com",
+     "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2"
+    }
+   ]
+  },
+  {
    "home": "Buffalo",
    "away": "North Texas",
    "neutral_site": true,
    "start_date": "2026-12-16T02:00:00Z",
    "venue": "Frisco, TX",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
+    {
+     "publisher": "https://ubbulls.com",
+     "url": "https://ubbulls.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
     {
      "publisher": "https://meangreensports.com",
      "url": "https://meangreensports.com/calendar.ashx/calendar.ics?sport_id=2"
@@ -122,8 +149,12 @@
    "start_date": "2026-12-21T16:00:00Z",
    "venue": "Conway, SC",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
+    {
+     "publisher": "https://goblueraiders.com",
+     "url": "https://goblueraiders.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
     {
      "publisher": "https://conferenceusa.com",
      "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2"
@@ -337,6 +368,10 @@
      "url": "https://fightingillini.com/calendar.ashx/calendar.ics?sport_id=2"
     },
     {
+     "publisher": "https://goheels.com",
+     "url": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
      "publisher": "https://theacc.com",
      "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
     }
@@ -358,6 +393,21 @@
     {
      "publisher": "https://herdzone.com",
      "url": "https://herdzone.com/calendar.ashx/calendar.ics?sport_id=4"
+    }
+   ]
+  },
+  {
+   "home": "Minnesota",
+   "away": "UCF",
+   "neutral_site": true,
+   "start_date": "2026-12-27T00:30:00Z",
+   "venue": "Tempe, AZ",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://gophersports.com",
+     "url": "https://gophersports.com/calendar.ashx/calendar.ics?sport_id=2"
     }
    ]
   },
@@ -573,6 +623,21 @@
     {
      "publisher": "https://latechsports.com",
      "url": "https://latechsports.com/calendar.ashx/calendar.ics?sport_id=2"
+    }
+   ]
+  },
+  {
+   "home": "North Dakota State",
+   "away": "Ohio",
+   "neutral_site": true,
+   "start_date": "2027-01-02T21:30:00Z",
+   "venue": "Tucson, Ariz.",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://gobison.com",
+     "url": "https://gobison.com/calendar.ashx/calendar.ics?sport_id=2"
     }
    ]
   },
