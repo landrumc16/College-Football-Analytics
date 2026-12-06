@@ -11,7 +11,8 @@
     "ai-20261205T053442Z-8e9ca758b828": "1ec5a92ac2d3c7a98ff806fdd6bd979c597d680fa567547567309dfaafb66935",
     "ai-20261205T063427Z-0d1ff5ec247f": "d4d29f5229a852cd25b9155aa360faf418adb8ad99ec55f913987d7dbb61040f",
     "ai-20261205T203025Z-9b32d164aa7d": "4da56e5d21a619ce73248c9517bbb1d3719203b0984b48c25137b6c87e118ee5",
-    "ai-20261205T211055Z-c72d01348e41": "70153f51c976bd700cccb5339bfb596d66567c36f0d5e4bc41a97b64130e9a02"
+    "ai-20261205T211055Z-c72d01348e41": "70153f51c976bd700cccb5339bfb596d66567c36f0d5e4bc41a97b64130e9a02",
+    "ai-20261206T011332Z-dc02fa94ff2b": "641c667741e989cf5eac030362a6bdfed51972cd90f7f5bea2403d421fec9a8b"
   },
   "events": [
     {
@@ -221,9 +222,26 @@
       "statistics_verified": false,
       "status": "confirmed",
       "verified_at": "2026-12-06T01:11:35.931752+00:00"
+    },
+    {
+      "away": "Texas",
+      "away_score": 17,
+      "basic_stats": {},
+      "confirmed_by": "retained CFBD schedule",
+      "game_id": 401869545,
+      "home": "Georgia",
+      "home_score": 34,
+      "model_ingestion_allowed": true,
+      "observed_at": "2026-12-06T01:13:32.335189+00:00",
+      "source": "https://georgiadogs.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://georgiadogs.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "confirmed",
+      "verified_at": "2026-12-06T01:13:32.335189+00:00"
     }
   ],
-  "generated_at": "2026-12-06T01:11:35.931752+00:00",
+  "generated_at": "2026-12-06T01:13:32.335189+00:00",
   "history": [
     {
       "authoritative": false,
@@ -6444,6 +6462,57 @@
         "verified_at": "2026-12-06T01:11:35.931752+00:00"
       },
       "revision": 179
+    },
+    {
+      "authoritative": false,
+      "id": "8684bc175a00d3632950c641bf6042abdb35a84ee2ca424bea4309d17a472876",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Texas",
+        "away_score": 17,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "georgiadogs.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://georgiadogs.com",
+            "url": "https://georgiadogs.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401869545,
+        "home": "Georgia",
+        "home_score": 34,
+        "independent_families": [
+          "georgiadogs.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-06T01:13:32.335189+00:00",
+        "overtime": false,
+        "published_at": "2026-12-06T01:13:32.335189+00:00",
+        "source": "https://georgiadogs.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      },
+      "result": {
+        "away": "Texas",
+        "away_score": 17,
+        "basic_stats": {},
+        "confirmed_by": "retained CFBD schedule",
+        "game_id": 401869545,
+        "home": "Georgia",
+        "home_score": 34,
+        "model_ingestion_allowed": true,
+        "observed_at": "2026-12-06T01:13:32.335189+00:00",
+        "source": "https://georgiadogs.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_pending": true,
+        "statistics_source": "https://georgiadogs.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_verified": false,
+        "status": "confirmed",
+        "verified_at": "2026-12-06T01:13:32.335189+00:00"
+      },
+      "revision": 180
     }
   ],
   "processed_batch_ids": [
@@ -6458,8 +6527,9 @@
     "ai-20261205T053442Z-8e9ca758b828",
     "ai-20261205T063427Z-0d1ff5ec247f",
     "ai-20261205T203025Z-9b32d164aa7d",
-    "ai-20261205T211055Z-c72d01348e41"
+    "ai-20261205T211055Z-c72d01348e41",
+    "ai-20261206T011332Z-dc02fa94ff2b"
   ],
-  "revision": 179,
+  "revision": 180,
   "schema_version": 1
 }
