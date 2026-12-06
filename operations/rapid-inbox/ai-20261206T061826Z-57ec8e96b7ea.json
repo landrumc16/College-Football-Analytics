@@ -1,0 +1,36 @@
+{
+  "batch_id": "ai-20261206T061826Z-57ec8e96b7ea",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "North Texas",
+        "away_score": 38,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "meangreensports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://meangreensports.com",
+            "url": "https://meangreensports.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          }
+        ],
+        "game_id": 401869532,
+        "home": "UTSA",
+        "home_score": 39,
+        "independent_families": [
+          "meangreensports.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-06T06:18:26.678959+00:00",
+        "overtime": false,
+        "published_at": "2026-12-06T06:18:26.678959+00:00",
+        "source": "https://meangreensports.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      }
+    }
+  ]
+}
