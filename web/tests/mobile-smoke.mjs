@@ -249,14 +249,11 @@ try {
         // late in the season a fixed school (e.g. Georgia after its finale, Nov 28) has none until a title game is set.
         const school = pendingSchools(report)[0];
         // The school search filters regular-season forecasts only. Postseason cards (bowls and CFP, listed from Dec 6) share
-        // the card styling but are a separate, unfiltered section, so they are excluded from these assertions.
+        // the card styling but are a separate, unfiltered section (covered by postseason.mjs), so they are excluded here.
         const regularCards = page.locator('.prediction-card:not(section.postseason .prediction-card)');
-        const postseasonCards = page.locator('section.postseason .prediction-card');
-        const postseasonBefore = await postseasonCards.count();
         await page.getByLabel('Search teams').fill(school.slice(0, 5));
         await page.getByRole('listbox', { name: 'Suggested schools' }).getByRole('option', { name: school, exact: true }).click();
         if (!(await regularCards.count()) || (await regularCards.locator('.prediction-matchup').allTextContents()).some(name => !name.includes(school))) throw new Error('Prediction autocomplete failed');
-        if ((await postseasonCards.count()) !== postseasonBefore) throw new Error('School search must not hide or duplicate postseason games');
         await page.getByLabel('Search teams').fill('');
         // Compare is offered only when both schools are rated FBS programs; use the first such card.
         const fbsNames = new Set(report.rankings.map(t => t.team));
