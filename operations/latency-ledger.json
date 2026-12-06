@@ -1,6 +1,24 @@
 {
  "batches_published": {},
  "items": {
+  "game:401858318": {
+   "available_after": null,
+   "detected_at": "2026-12-06T00:31:24.557156+00:00",
+   "key": "game:401858318",
+   "path": "watcher",
+   "published_at": "2026-12-06T00:31:25.893205+00:00",
+   "run_id": "47558082975",
+   "source": "cfbd/games"
+  },
+  "game:401869532": {
+   "available_after": "2026-12-06T05:07:18.287384+00:00",
+   "detected_at": "2026-12-06T05:09:29.649507+00:00",
+   "key": "game:401869532",
+   "path": "watcher",
+   "published_at": null,
+   "run_id": "47558082975",
+   "source": "cfbd/games"
+  },
   "game:401869533": {
    "available_after": null,
    "detected_at": "2026-12-05T07:01:41.121587+00:00",
@@ -8,6 +26,15 @@
    "path": "watcher",
    "published_at": "2026-12-05T07:01:42.394256+00:00",
    "run_id": "47462772949",
+   "source": "cfbd/games"
+  },
+  "game:401869534": {
+   "available_after": "2026-12-06T04:33:31.599173+00:00",
+   "detected_at": "2026-12-06T04:35:35.546699+00:00",
+   "key": "game:401869534",
+   "path": "watcher",
+   "published_at": null,
+   "run_id": "47558082975",
    "source": "cfbd/games"
   },
   "game:401869535": {
@@ -19,6 +46,15 @@
    "run_id": "47462772949",
    "source": "cfbd/games"
   },
+  "game:401869536": {
+   "available_after": null,
+   "detected_at": "2026-12-06T00:31:24.557193+00:00",
+   "key": "game:401869536",
+   "path": "watcher",
+   "published_at": "2026-12-06T00:31:25.893205+00:00",
+   "run_id": "47558082975",
+   "source": "cfbd/games"
+  },
   "game:401869542": {
    "available_after": null,
    "detected_at": "2026-12-05T07:01:41.121626+00:00",
@@ -26,6 +62,15 @@
    "path": "watcher",
    "published_at": "2026-12-05T07:01:42.394256+00:00",
    "run_id": "47462772949",
+   "source": "cfbd/games"
+  },
+  "game:401869545": {
+   "available_after": "2026-12-06T00:48:34.254468+00:00",
+   "detected_at": "2026-12-06T00:50:40.610358+00:00",
+   "key": "game:401869545",
+   "path": "watcher",
+   "published_at": null,
+   "run_id": "47558082975",
    "source": "cfbd/games"
   },
   "game:401869546": {
@@ -54,7 +99,8 @@
   "47307763333",
   "47402398911",
   "47462772949",
-  "47509461841"
+  "47509461841",
+  "47558082975"
  ],
  "schema_version": 1,
  "started_at": "2026-12-03T02:31:48.386692+00:00"
