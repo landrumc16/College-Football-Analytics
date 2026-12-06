@@ -13846,6 +13846,41 @@
      },
      "source": "CBS Sports (republication of the official poll, checked against published results; independent confirmation pending)",
      "status": "official_latest"
+    },
+    {
+     "cfbd_week": 15,
+     "excluded": [],
+     "index": 14,
+     "label": "Week 15",
+     "ranks": {
+      "Alabama": 13,
+      "Arizona": 15,
+      "Auburn": 25,
+      "BYU": 10,
+      "Boise State": 23,
+      "Florida": 19,
+      "Georgia": 1,
+      "Houston": 16,
+      "Indiana": 7,
+      "Iowa": 11,
+      "Kentucky": 24,
+      "Miami (FL)": 6,
+      "Notre Dame": 3,
+      "Ohio State": 22,
+      "Oklahoma": 18,
+      "Ole Miss": 17,
+      "Oregon": 20,
+      "Tennessee": 5,
+      "Texas": 8,
+      "Texas Tech": 9,
+      "UCLA": 14,
+      "USC": 12,
+      "Utah": 2,
+      "Wake Forest": 4,
+      "Washington": 21
+     },
+     "source": "https://api.collegefootballdata.com/rankings?year=2026&seasonType=regular",
+     "status": "official_latest"
     }
    ]
   }

@@ -1,8 +1,8 @@
 {
   "season": 2026,
-  "source": "AP Top 25 week 15: CFBD rankings endpoint (reconciled the free publishers); Coaches Poll week 14: CFBD rankings endpoint (reconciled the free publishers)",
+  "source": "AP Top 25 week 15: CFBD rankings endpoint (reconciled the free publishers); Coaches Poll week 15: CFBD rankings endpoint",
   "poll_weeks": {
-    "coaches_top25": 14,
+    "coaches_top25": 15,
     "ap_top25": 15
   },
   "coaches_top25": [
@@ -19,27 +19,27 @@
       "rank": 3
     },
     {
-      "team": "Miami (FL)",
+      "team": "Wake Forest",
       "rank": 4
     },
     {
-      "team": "Texas",
+      "team": "Tennessee",
       "rank": 5
     },
     {
-      "team": "Tennessee",
+      "team": "Miami (FL)",
       "rank": 6
     },
     {
-      "team": "Wake Forest",
+      "team": "Indiana",
       "rank": 7
     },
     {
-      "team": "Texas Tech",
+      "team": "Texas",
       "rank": 8
     },
     {
-      "team": "Indiana",
+      "team": "Texas Tech",
       "rank": 9
     },
     {
@@ -83,15 +83,15 @@
       "rank": 19
     },
     {
-      "team": "Ohio State",
+      "team": "Oregon",
       "rank": 20
     },
     {
-      "team": "Oregon",
+      "team": "Washington",
       "rank": 21
     },
     {
-      "team": "Washington",
+      "team": "Ohio State",
       "rank": 22
     },
     {
@@ -210,7 +210,7 @@
     }
   ],
   "week": 15,
-  "retrieved_at": "2026-11-22T21:33:05+00:00",
+  "retrieved_at": "2026-12-06T17:16:56+00:00",
   "cfp_top25": [
     {
       "team": "Georgia",
@@ -317,23 +317,9 @@
   "cfp_source": "https://collegefootballplayoff.com/news/2026/12/01/rankings",
   "cfp_week": 14,
   "ap_published_at": "2026-12-06",
-  "ap_source": "CFBD rankings endpoint (reconciled the free publishers)",
-  "coaches_verification": "cfbd_reconciled",
-  "coaches_publisher": "CBS Sports",
-  "coaches_source": "CFBD rankings endpoint (reconciled the free publishers)",
-  "coaches_published_at": "2026-11-29",
-  "coaches_retrieved_at": "2026-11-30T04:25:52+00:00",
-  "cfp_verification": "two_publisher_verified",
-  "cfp_publisher": "College Football Playoff",
-  "ap_verification": "cfbd_reconciled",
-  "ap_publisher": "NCAA.com",
   "ap_retrieved_at": "2026-12-06T17:00:21+00:00",
-  "cfp_selections_status": "pending",
-  "pending_polls": {
-    "coaches_top25": {
-      "week": 15,
-      "since": "2026-12-06T17:08:41+00:00",
-      "reason": "CFBD has not published the newest released week"
-    }
-  }
+  "ap_publisher": "NCAA.com",
+  "ap_verification": "cfbd_reconciled",
+  "ap_source": "CFBD rankings endpoint (reconciled the free publishers)",
+  "cfp_selections_status": "pending"
 }
