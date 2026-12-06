@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-06T01:11:35.931752+00:00",
+  "as_of": "2026-12-06T04:36:00.080272+00:00",
   "coverage": {
     "hype": {
       "eligible": 138,
@@ -59,7 +59,7 @@
         ]
       }
     },
-    "records_as_of": "2026-12-06T01:11:35.931752+00:00",
+    "records_as_of": "2026-12-06T04:36:00.080272+00:00",
     "season": 2026,
     "season_ending": {
       "AP": {
@@ -4407,19 +4407,19 @@
         "overall_score": 94.95860971111883,
         "trajectory": {
           "annual_slopes": {
-            "10": 0.053945707070707075,
-            "3": -0.007575757575757569,
-            "5": 0.19090909090909092
+            "10": 0.054766414141414144,
+            "3": 0.0,
+            "5": 0.19393939393939394
           },
           "direction": "rising",
           "method": "Mean 3/5/10-year annual FBS win-percentage slopes; 2020 excluded; stable within +/-1 percentage point/year",
           "source": "https://github.com/landrumc16/College-Football-Analytics/tree/v5-development/research/archive/verified; https://github.com/landrumc16/College-Football-Analytics/blob/main/data/season-2026-report.json",
-          "value": 0.07909301346801346,
+          "value": 0.08290193602693603,
           "verified": true,
           "windows": {
-            "10": 0.5283018867924528,
-            "3": 0.8947368421052632,
-            "5": 0.65
+            "10": 0.5327102803738317,
+            "3": 0.8974358974358975,
+            "5": 0.6557377049180327
           }
         }
       },
@@ -6150,8 +6150,8 @@
             "score": 96.35036496350365
           },
           "trajectory": {
-            "grade": "B",
-            "score": 86.71875
+            "grade": "B+",
+            "score": 87.5
           }
         },
         "hype": {
@@ -6173,7 +6173,7 @@
           }
         },
         "overall_grade": "D",
-        "overall_score": 65.52039281852238,
+        "overall_score": 65.78080948518904,
         "trajectory": {
           "annual_slopes": {
             "10": 0.02509469696969697,
@@ -7838,7 +7838,7 @@
           },
           "trajectory": {
             "grade": "B+",
-            "score": 88.28125
+            "score": 89.0625
           }
         },
         "hype": {
@@ -7860,7 +7860,7 @@
           }
         },
         "overall_grade": "D+",
-        "overall_score": 68.75431463136755,
+        "overall_score": 69.01473129803422,
         "trajectory": {
           "annual_slopes": {
             "10": 0.010846445221445223,
@@ -8052,7 +8052,7 @@
           },
           "trajectory": {
             "grade": "B+",
-            "score": 87.5
+            "score": 88.28125
           }
         },
         "hype": {
@@ -8074,7 +8074,7 @@
           }
         },
         "overall_grade": "B+",
-        "overall_score": 88.2482717336732,
+        "overall_score": 88.50868840033986,
         "trajectory": {
           "annual_slopes": {
             "10": -0.015750222000222008,
@@ -10488,7 +10488,7 @@
           },
           "trajectory": {
             "grade": "A-",
-            "score": 90.625
+            "score": 91.40625
           }
         },
         "hype": {
@@ -10510,7 +10510,7 @@
           }
         },
         "overall_grade": "F",
-        "overall_score": 44.950734754566874,
+        "overall_score": 45.211151421233545,
         "trajectory": {
           "annual_slopes": {
             "10": -0.02720959595959596,
@@ -12042,8 +12042,8 @@
             "score": 78.10218978102189
           },
           "trajectory": {
-            "grade": "A-",
-            "score": 91.40625
+            "grade": "B",
+            "score": 85.9375
           }
         },
         "hype": {
@@ -12064,23 +12064,23 @@
             "seasons": 11
           }
         },
-        "overall_grade": "B",
-        "overall_score": 83.88376564129301,
+        "overall_grade": "B-",
+        "overall_score": 82.06084897462635,
         "trajectory": {
           "annual_slopes": {
-            "10": 0.025160256410256415,
-            "3": 0.20833333333333334,
-            "5": 1.1102230246251566e-17
+            "10": 0.021688034188034187,
+            "3": 0.1762820512820513,
+            "5": -0.012820512820512808
           },
           "direction": "rising",
           "method": "Mean 3/5/10-year annual FBS win-percentage slopes; 2020 excluded; stable within +/-1 percentage point/year",
           "source": "https://github.com/landrumc16/College-Football-Analytics/tree/v5-development/research/archive/verified; https://github.com/landrumc16/College-Football-Analytics/blob/main/data/season-2026-report.json",
-          "value": 0.0778311965811966,
+          "value": 0.06171652421652423,
           "verified": true,
           "windows": {
-            "10": 0.4954128440366973,
-            "3": 0.5,
-            "5": 0.55
+            "10": 0.4909090909090909,
+            "3": 0.4864864864864865,
+            "5": 0.5409836065573771
           }
         }
       },
@@ -12685,7 +12685,7 @@
           },
           "trajectory": {
             "grade": "B",
-            "score": 85.9375
+            "score": 86.71875
           }
         },
         "hype": {
@@ -12707,7 +12707,7 @@
           }
         },
         "overall_grade": "F",
-        "overall_score": 59.14828573359595,
+        "overall_score": 59.40870240026262,
         "trajectory": {
           "annual_slopes": {
             "10": 0.03771124708624708,
@@ -13113,7 +13113,7 @@
           },
           "trajectory": {
             "grade": "B+",
-            "score": 89.0625
+            "score": 89.84375
           }
         },
         "hype": {
@@ -13135,7 +13135,7 @@
           }
         },
         "overall_grade": "B-",
-        "overall_score": 80.42611661452902,
+        "overall_score": 80.6865332811957,
         "trajectory": {
           "annual_slopes": {
             "10": 0.0008166601916601861,
@@ -13861,8 +13861,8 @@
             "score": 35.03649635036496
           },
           "trajectory": {
-            "grade": "B+",
-            "score": 89.84375
+            "grade": "A-",
+            "score": 90.625
           }
         },
         "hype": {
@@ -13884,7 +13884,7 @@
           }
         },
         "overall_grade": "D+",
-        "overall_score": 68.21405037075657,
+        "overall_score": 68.47446703742324,
         "trajectory": {
           "annual_slopes": {
             "10": 0.010569638694638695,
