@@ -1,27 +1,25 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-06T17:30:38.194811+00:00",
+ "retrieved_at": "2026-12-06T17:38:00.647770+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "Army: TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
    "away": "Navy",
    "neutral_site": true,
    "start_date": "2026-12-12T20:00:00Z",
-   "venue": "East Rutherford, N.J., MetLife Stadium",
+   "venue": "East Rutherford, N.J.",
    "label": "",
    "status": "verified",
    "sources": [
-    {
-     "publisher": "https://goarmywestpoint.com",
-     "url": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2"
-    },
     {
      "publisher": "https://navysports.com",
      "url": "https://navysports.com/calendar.ashx/calendar.ics?sport_id=2"
