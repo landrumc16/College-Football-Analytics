@@ -163,7 +163,9 @@ try {
       R.scenarioDebug = { reason: 'No unplayed games: override is unavailable; empty-state and exact reset verified' };
     }
     if (scenarioStage.controlled) {
-      const sctx = await browser.newContext({ ...devices[name] }); await serveStage(sctx, scenarioStage);
+      // Service workers are blocked here so the staged files are served: on WebKit, routing does not see requests a
+      // worker handles. The offline app is checked on the main context above and below.
+      const sctx = await browser.newContext({ ...devices[name], serviceWorkers: 'block' }); await serveStage(sctx, scenarioStage);
       const spage = await sctx.newPage(); spage.on('pageerror', e => errors.push(e.message));
       await spage.goto(base, { waitUntil: 'networkidle' });
       const staged = await scenarioJourney(spage, scenarioChoice(scenarioStage.report, scenarioStage.now).game, `${name} controlled`);
