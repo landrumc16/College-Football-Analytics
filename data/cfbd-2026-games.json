@@ -1,11 +1,11 @@
 {
   "season": 2026,
-  "retrieved_at": "2026-12-05T20:50:38.926745+00:00",
+  "retrieved_at": "2026-12-06T00:31:46.786242+00:00",
   "source": "collegefootballdata.com/games",
   "summary": {
     "scheduled": 3793,
-    "completed": 3762,
-    "pending": 31
+    "completed": 3774,
+    "pending": 19
   },
   "games": [
     {
@@ -45230,9 +45230,9 @@
       "week": 14,
       "home": "Prairie View A&M",
       "away": "Alabama A&M",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 59,
+      "away_score": 57,
       "neutral_site": false,
       "start_date": "2026-12-05T19:00:00.000Z"
     },
@@ -45278,9 +45278,9 @@
       "week": 14,
       "home": "Montana State",
       "away": "Harvard",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 48,
+      "away_score": 19,
       "neutral_site": false,
       "start_date": "2026-12-05T20:00:00.000Z"
     },
@@ -45290,9 +45290,9 @@
       "week": 14,
       "home": "Tarleton State",
       "away": "Montana",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 49,
+      "away_score": 14,
       "neutral_site": false,
       "start_date": "2026-12-05T21:00:00.000Z"
     },
@@ -45302,9 +45302,9 @@
       "week": 14,
       "home": "South Dakota State",
       "away": "Weber State",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 62,
+      "away_score": 27,
       "neutral_site": false,
       "start_date": "2026-12-05T20:00:00.000Z"
     },
@@ -45314,9 +45314,9 @@
       "week": 14,
       "home": "Lamar",
       "away": "Austin Peay",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 37,
+      "away_score": 43,
       "neutral_site": false,
       "start_date": "2026-12-05T19:00:00.000Z"
     },
@@ -45326,9 +45326,9 @@
       "week": 14,
       "home": "Stephen F. Austin",
       "away": "Lehigh",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 52,
+      "away_score": 7,
       "neutral_site": false,
       "start_date": "2026-12-05T19:00:00.000Z"
     },
@@ -45362,9 +45362,9 @@
       "week": 14,
       "home": "Northeastern State",
       "away": "Chadron State",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 48,
+      "away_score": 34,
       "neutral_site": false,
       "start_date": "2026-12-05T18:00:00.000Z"
     },
@@ -45386,9 +45386,9 @@
       "week": 14,
       "home": "Wisconsin Platteville",
       "away": "Hardin Simmons",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 34,
+      "away_score": 23,
       "neutral_site": false,
       "start_date": "2026-12-05T18:00:00.000Z"
     },
@@ -45446,9 +45446,9 @@
       "week": 14,
       "home": "Linfield",
       "away": "Wartburg",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 30,
+      "away_score": 20,
       "neutral_site": false,
       "start_date": "2026-12-05T20:00:00.000Z"
     },
@@ -45470,9 +45470,9 @@
       "week": 14,
       "home": "Slippery Rock",
       "away": "Kutztown",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 35,
+      "away_score": 23,
       "neutral_site": false,
       "start_date": "2026-12-05T18:00:00.000Z"
     },
@@ -45494,9 +45494,9 @@
       "week": 14,
       "home": "UNC Pembroke",
       "away": "Carson Newman",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 62,
+      "away_score": 59,
       "neutral_site": false,
       "start_date": "2026-12-05T18:00:00.000Z"
     },
@@ -45506,9 +45506,9 @@
       "week": 14,
       "home": "CSU Pueblo",
       "away": "Harding",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 0,
+      "away_score": 45,
       "neutral_site": false,
       "start_date": "2026-12-05T20:00:00.000Z"
     },
@@ -45525,5 +45525,5 @@
       "start_date": "2026-12-12T20:00:00.000Z"
     }
   ],
-  "data_changed_at": "2026-12-05T20:50:38.926745+00:00"
+  "data_changed_at": "2026-12-06T00:31:46.786242+00:00"
 }
