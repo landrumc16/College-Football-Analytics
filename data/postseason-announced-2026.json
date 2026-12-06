@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-06T19:18:42.424602+00:00",
+ "retrieved_at": "2026-12-06T19:34:16.274068+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -107,8 +107,12 @@
    "start_date": "2026-12-21T19:30:00Z",
    "venue": "Boise, Idaho",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
+    {
+     "publisher": "https://txst.com",
+     "url": "https://txst.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
     {
      "publisher": "https://wmubroncos.com",
      "url": "https://wmubroncos.com/calendar.ashx/calendar.ics?sport_id=2"
@@ -131,6 +135,36 @@
     {
      "publisher": "https://miamiredhawks.com",
      "url": "https://miamiredhawks.com/calendar.ashx/calendar.ics?sport_id=4"
+    }
+   ]
+  },
+  {
+   "home": "Arizona State",
+   "away": "Washington",
+   "neutral_site": true,
+   "start_date": "2026-12-23T01:30:00Z",
+   "venue": "Shreveport, La.",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://gohuskies.com",
+     "url": "https://gohuskies.com/calendar.ashx/calendar.ics?sport_id=3"
+    }
+   ]
+  },
+  {
+   "home": "Oregon State",
+   "away": "Stanford",
+   "neutral_site": true,
+   "start_date": "2026-12-24T00:30:00Z",
+   "venue": "San Diego, Calif.",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://osubeavers.com",
+     "url": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2"
     }
    ]
   },
@@ -161,6 +195,21 @@
     {
      "publisher": "https://pittsburghpanthers.com",
      "url": "https://pittsburghpanthers.com/calendar.ashx/calendar.ics?sport_id=3"
+    }
+   ]
+  },
+  {
+   "home": "Central Michigan",
+   "away": "Marshall",
+   "neutral_site": true,
+   "start_date": "2026-12-26T22:30:00Z",
+   "venue": "",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://herdzone.com",
+     "url": "https://herdzone.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -214,6 +263,21 @@
    ]
   },
   {
+   "home": "Baylor",
+   "away": "Missouri",
+   "neutral_site": true,
+   "start_date": "2027-01-01T00:30:00Z",
+   "venue": "Houston, Texas",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://baylorbears.com",
+     "url": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4"
+    }
+   ]
+  },
+  {
    "home": "Boise State",
    "away": "Wake Forest",
    "neutral_site": true,
@@ -225,6 +289,21 @@
     {
      "publisher": "https://godeacs.com",
      "url": "https://godeacs.com/calendar.ashx/calendar.ics?sport_id=4"
+    }
+   ]
+  },
+  {
+   "home": "Wisconsin",
+   "away": "Oklahoma",
+   "neutral_site": false,
+   "start_date": "2027-01-02T17:00:00Z",
+   "venue": "Madison, WI",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://soonersports.com",
+     "url": "https://soonersports.com/calendar.ashx/calendar.ics?sport_id=2"
     }
    ]
   }
