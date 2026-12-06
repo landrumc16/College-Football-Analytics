@@ -182,6 +182,65 @@ def test_live_report_rebuilt_by_the_deployment_reconciles_only_with_the_exact_re
     assert _ids(ia.live_checks(head, NOW, root=repo, site='https://s/', fetch=fetch, rebuild=lambda root: None)) == {'live_data_matches_repository'}
 
 
+def _live_site(repo, head, report):
+    served = {f: (repo / s).read_bytes() for s, f in ia.LIVE_DATA.items() if (repo / s).exists()}
+    return {'deploy-version.json': json.dumps({'commit': head, 'run_id': '1', 'artifact': 'github-pages', 'lane': 'full',
+                                               'deployed_at': 'x'}).encode(), **served,
+            'season-report.json': json.dumps(report).encode()}
+
+
+def test_rebuild_reconciliation_ignores_only_the_generated_timestamp(repo):
+    # Owner requirement (Dec 3): only the generated timestamp may differ. Any other field, at any depth, still alerts.
+    head = 'b' * 40
+    committed = json.loads((repo / 'data/season-2026-report.json').read_text())
+    rebuilt = {**committed, 'generated_at': 'rebuild', 'rankings': committed['rankings'][::-1]}
+    fetch_for = lambda site: (lambda url: site[url.rsplit('/', 1)[1]])
+    ok = _live_site(repo, head, {**rebuilt, 'generated_at': 'live'})
+    assert _ids(ia.live_checks(head, NOW, root=repo, site='https://s/', fetch=fetch_for(ok), rebuild=lambda r: rebuilt)) == set()
+    row = dict(rebuilt['rankings'][0], rating=rebuilt['rankings'][0]['rating'] + 1e-9)       # a tiny numeric change
+    for altered in ({**rebuilt, 'retrieved_at': 'other'}, {**rebuilt, 'rankings': [row, *rebuilt['rankings'][1:]]},
+                    {**rebuilt, 'extra': True}, {k: v for k, v in rebuilt.items() if k != 'rankings'}):
+        site = _live_site(repo, head, {**altered, 'generated_at': 'live'})
+        assert _ids(ia.live_checks(head, NOW, root=repo, site='https://s/', fetch=fetch_for(site),
+                                   rebuild=lambda r: rebuilt)) == {'live_data_matches_repository'}
+
+
+def test_rebuild_reconciliation_never_excuses_other_served_files(repo):
+    # A report that matches the rebuild does not excuse an unauthorized change to any other served file.
+    head = 'b' * 40
+    committed = json.loads((repo / 'data/season-2026-report.json').read_text())
+    site = _live_site(repo, head, {**committed, 'generated_at': 'live'})
+    polls = json.loads(site['poll-snapshot.json'])
+    polls['ap_top25'][0]['rank'] = 2
+    site['poll-snapshot.json'] = json.dumps(polls).encode()
+    checks = ia.live_checks(head, NOW, root=repo, site='https://s/', fetch=lambda url: site[url.rsplit('/', 1)[1]],
+                            rebuild=lambda r: committed)
+    assert _ids(checks) == {'live_data_matches_repository'}
+    assert 'poll-snapshot.json' in next(c for c in checks if c['id'] == 'live_data_matches_repository')['detail']
+
+
+def test_stale_snapshot_reconciles_only_with_the_marked_stale_committed_report(repo):
+    # A snapshot older than 72 hours: the deployment publishes the committed report marked stale. A live report
+    # without that marking, or rebuilt from the stale snapshot, is a real inconsistency.
+    head = 'b' * 40
+    games = json.loads((repo / 'data/cfbd-2026-games.json').read_text())
+    games['retrieved_at'] = '2026-11-01T00:00:00Z'
+    (repo / 'data/cfbd-2026-games.json').write_text(json.dumps(games))
+    committed = json.loads((repo / 'data/season-2026-report.json').read_text())
+    expected = ia.rebuilt_report(repo, now=datetime(2026, 12, 3, tzinfo=timezone.utc))
+    assert expected['data_freshness']['cfbd_snapshot_stale'] is True
+    rebuild = lambda r: ia.rebuilt_report(r, now=datetime(2026, 12, 3, tzinfo=timezone.utc))
+    marked = _live_site(repo, head, {**expected, 'generated_at': 'live'})
+    assert expected != committed                                         # the marking is the only difference
+    assert _ids(ia.live_checks(head, NOW, root=repo, site='https://s/', fetch=lambda url: marked[url.rsplit('/', 1)[1]],
+                               rebuild=rebuild)) == set()
+    rebuilt_from_stale = {**committed, 'rankings': committed['rankings'][::-1]}   # a rebuild the deployment never makes
+    for wrong in ({**committed, 'data_freshness': dict(committed['data_freshness'], status='stale?')}, rebuilt_from_stale):
+        site = _live_site(repo, head, {**wrong, 'generated_at': 'live'})
+        assert _ids(ia.live_checks(head, NOW, root=repo, site='https://s/', fetch=lambda url: site[url.rsplit('/', 1)[1]],
+                                   rebuild=rebuild)) == {'live_data_matches_repository'}
+
+
 def test_rebuilt_report_reproduces_the_deployment_rules(tmp_path):
     # Stale snapshot: the committed report is published marked stale (dashboard.yml); never rebuilt from stale data.
     (tmp_path / 'data').mkdir()

@@ -2,7 +2,8 @@ name: V10 research laboratory
 # Background research (V10 M5/M7). Weekly, outside game days: proves every registered study still reproduces from
 # retained data, refreshes the continuing agenda and runs automatable exploratory items (training seasons only; never
 # during an event window), and, after Selection Sunday, acquires historical personnel data only within the background
-# share of the CFBD quota. Commits research outputs only. Schedules run from the default branch, so this stays dormant
+# share of the CFBD quota, and (V10-6.1/6.2) historical rankings within their own background budget. Commits research
+# outputs only. Schedules run from the default branch, so this stays dormant
 # until Pass C is merged with owner approval. A failed run is retried by the next schedule; agenda items retry 3 times.
 on:
   schedule:
@@ -60,11 +61,19 @@ jobs:
               git push -q origin HEAD:main 2>&1 | sed "s/${TOKEN}/***/g"
             fi
           fi
+      - name: Acquire historical rankings and rebuild the CFP archive (after Selection Sunday, background budget only)
+        continue-on-error: true
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+        run: |
+          python -m cfb_analytics.ranking_history acquire
+          python -m scripts.build_ranking_history --sdv-dir "$RUNNER_TEMP/sdv" --download
       - name: Commit research outputs only
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add operations/research-registry.json research/v10 web/public/v10-research.json web/public/v10-personnel.json
+          git add operations/research-registry.json research/v10 web/public/v10-research.json web/public/v10-personnel.json \
+            research/archive/polls/cfp-rankings-history.json research/archive/polls/weekly-poll-reconciliation.json
           if git diff --cached --quiet; then echo 'No research changes'; exit 0; fi
           git commit -m 'Research laboratory: agenda and personnel coverage update'
           for attempt in 1 2 3 4; do

@@ -68,3 +68,19 @@ def test_security_job_audits_dependencies():
     text = (ROOT / '.github' / 'workflows' / 'tests.yml').read_text()
     assert 'npm audit --omit=dev --audit-level=high' in text and 'pip check' in text
     assert 'pip-audit --skip-editable' in text                              # vulnerabilities, not only compatibility
+
+
+def test_development_servers_are_never_publicly_exposed():
+    """The open dev-only advisories (esbuild through Vite, GHSA-67mh-4wv8-2f99) concern a running development server.
+    Production is static files; no workflow or test starts `vite dev`, and every preview server binds to loopback."""
+    sources = list((ROOT / 'web' / 'tests').glob('*.mjs')) + list((ROOT / '.github' / 'workflows').glob('*.yml'))
+    starts = 0
+    for path in sources:
+        text = path.read_text()
+        assert not re.search(r"vite['\"]?\s*,?\s*['\"]?dev\b|npm run dev\b|'run',\s*'dev'", text), path.name
+        for line in text.splitlines():
+            if re.search(r"vite['\"]?,\s*\[?['\"]preview|'run',\s*'preview'|vite preview|npm run preview", line):
+                starts += 1
+                assert "'--host', '127.0.0.1'" in line or "'--host','127.0.0.1'" in line or '--host 127.0.0.1' in line, \
+                    f'{path.name}: preview server not bound to loopback: {line.strip()[:120]}'
+    assert starts >= 20

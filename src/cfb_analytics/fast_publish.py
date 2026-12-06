@@ -43,6 +43,12 @@ SERVED = {
 UNSERVED = re.compile(r'^(operations/rapid-state\.json|operations/rapid-inbox(\.json|/.*)|research/archive/(rapid-confirmed|polls|cfp-projections)/.*'
                       r'|docs/evidence/(polls/.*|cfp-publication-[0-9-]+\.json|announcements/.*)'
                       r'|data/postseason-announced-2026\.json|operations/announcements-seen\.json|operations/latency-ledger\.json)$')
+# Official CFP selections (Selection Sunday) take the fast lane too (Pass E): the committed, validated field is applied
+# to the deployed report exactly as the full build applies it (cfp_selections.apply), and every file paired with the
+# report is rebuilt from the new bytes (scenario packet, playoff paths). Anything that cannot be rebuilt and validated
+# raises, and the existing full build publishes instead.
+SELECTIONS_SOURCE = 'data/cfp-selections-2026.json'
+UNSERVED = re.compile(UNSERVED.pattern[:-2] + r'|docs/evidence/cfp-selections-[0-9]+\.json)$')
 # Rollback (V10-2.6) restores an earlier validated application artifact and rolls every verified data file forward
 # from the current commit, so a rollback never replaces newer verified information. The season report is data too.
 ROLLBACK_DATA = {**SERVED, 'data/season-2026-report.json': 'season-report.json'}
@@ -54,7 +60,7 @@ def classify(changed):
     changed = [p for p in changed if p]
     if not changed:
         return 'full'
-    return 'fast' if all(p in SERVED or UNSERVED.match(p) for p in changed) else 'full'
+    return 'fast' if all(p in SERVED or p == SELECTIONS_SOURCE or UNSERVED.match(p) for p in changed) else 'full'
 
 
 REPO = os.environ.get('GITHUB_REPOSITORY', 'landrumc16/College-Football-Analytics')
@@ -186,7 +192,7 @@ def refresh_paths(site, repo='.', changed=None):
     bubble resumes, the fixed-committee-order check). Rebuild them from the deployed report and outlook with the new
     snapshot, validated like any served file, so the site never pairs a new ranking with paths from the previous one.
     Returns the replaced-file record, or None when nothing needs rebuilding. Any failure raises: the full build runs."""
-    if changed is not None and 'data/poll-2026-snapshot.json' not in changed:
+    if changed is not None and not {'data/poll-2026-snapshot.json', SELECTIONS_SOURCE} & set(changed):
         return None
     site, repo = Path(site), Path(repo)
     if not (site / PATHS_FILE).is_file():
@@ -205,6 +211,76 @@ def refresh_paths(site, repo='.', changed=None):
         raise ValueError(f'{PATHS_FILE}: ' + '; '.join(problems))
     (site / PATHS_FILE).write_bytes(data)
     return {'path': PATHS_FILE, 'sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data)}
+
+
+REPORT_FILE, SCENARIO_FILE = 'season-report.json', 'v6-scenario-input.json'
+
+
+def _record_bytes(path, data):
+    return {'path': path, 'sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data)}
+
+
+def scenario_packet(report_bytes, repo='.'):
+    """The scenario packet paired to exact report bytes, serialized as scripts/build_v6_product publishes it."""
+    from .v6_scenarios import scenario_input
+    packet = scenario_input(json.loads(report_bytes), json.loads((Path(repo) / 'data/cfbd-2026-games.json').read_bytes()))
+    packet['report_sha256'] = hashlib.sha256(report_bytes).hexdigest()
+    return (json.dumps(packet, sort_keys=True, separators=(',', ':'), allow_nan=False) + '\n').encode()
+
+
+def refresh_scenario(site, repo='.'):
+    """Re-pair the served scenario packet with the served report (the Scenario page refuses a mismatched pair). Returns
+    the replaced-file record, or None when the artifact has no packet or it already matches. Failures raise."""
+    from . import contracts
+    site = Path(site)
+    if not (site / SCENARIO_FILE).is_file():
+        return None
+    report_bytes = (site / REPORT_FILE).read_bytes()
+    if json.loads((site / SCENARIO_FILE).read_bytes()).get('report_sha256') == hashlib.sha256(report_bytes).hexdigest():
+        return None
+    data = scenario_packet(report_bytes, repo)
+    problems = contracts.validate_bytes(data, contracts.for_site(SCENARIO_FILE, contracts.load()))
+    if problems:
+        raise ValueError(f'{SCENARIO_FILE}: ' + '; '.join(problems))
+    (site / SCENARIO_FILE).write_bytes(data)
+    return _record_bytes(SCENARIO_FILE, data)
+
+
+def apply_selections(site, repo='.', changed=None):
+    """Publish committed official CFP selections into the deployed report (cfp_selections.apply: the field replaces the
+    projected bracket, which is kept as archived_projected_bracket) and re-pair the scenario packet. Returns the
+    replaced-file records ([] when the selections did not change). Everything is validated before anything is written;
+    any failure raises so the full build publishes instead."""
+    if changed is not None and SELECTIONS_SOURCE not in changed:
+        return []
+    from . import cfp_selections, contracts
+    site, repo = Path(site), Path(repo)
+    selections = cfp_selections.official(repo / SELECTIONS_SOURCE)
+    if not selections:
+        raise ValueError(f'{SELECTIONS_SOURCE}: not a complete official field')
+    report = json.loads((site / REPORT_FILE).read_bytes())
+    known = {row['team'] for row in report.get('rankings', [])}
+    unknown = [s['team'] for s in selections['seeds'] if s.get('team') not in known]
+    if unknown or sorted(s['seed'] for s in selections['seeds']) != list(range(1, 13)):
+        raise ValueError(f'{SELECTIONS_SOURCE}: seeds 1-12 must be published FBS teams (unknown: {unknown})')
+    updated = cfp_selections.apply(report, repo / SELECTIONS_SOURCE)
+    data = (json.dumps(updated, indent=2, allow_nan=False) + '\n').encode()
+    catalogue = contracts.load()
+    problems = contracts.validate_bytes(data, contracts.for_site(REPORT_FILE, catalogue))
+    if problems:
+        raise ValueError(f'{REPORT_FILE}: ' + '; '.join(problems))
+    packet = None
+    if (site / SCENARIO_FILE).is_file():
+        packet = scenario_packet(data, repo)
+        problems = contracts.validate_bytes(packet, contracts.for_site(SCENARIO_FILE, catalogue))
+        if problems:
+            raise ValueError(f'{SCENARIO_FILE}: ' + '; '.join(problems))
+    (site / REPORT_FILE).write_bytes(data)                       # both validated first: never a half-paired site
+    files = [_record_bytes(REPORT_FILE, data)]
+    if packet is not None:
+        (site / SCENARIO_FILE).write_bytes(packet)
+        files.append(_record_bytes(SCENARIO_FILE, packet))
+    return files
 
 
 def version(commit, run_id, artifact, lane, files=(), now=None):
@@ -284,6 +360,7 @@ def main(argv=None):
     if args.command == 'overlay':
         changed = [] if args.base == args.head else changed_between(args.base, args.head)
         files = overlay(args.site, '.', changed)
+        files += apply_selections(args.site, '.', changed)      # official field first: the paths derive from it
         paths = refresh_paths(args.site, '.', changed)
         if paths:
             files.append(paths)
@@ -299,6 +376,9 @@ def main(argv=None):
         paths = refresh_paths(args.site, '.')                    # derived from the rolled-forward report and ranking
         if paths:
             files.append(paths)
+        scenario = refresh_scenario(args.site, '.')              # re-paired with the rolled-forward report bytes
+        if scenario:
+            files.append(scenario)
         (Path(args.site) / VERSION_FILE).write_text(json.dumps(dict(
             version(args.head, args.run_id, args.artifact, 'rollback', files), application_run=args.base)) + '\n')
         Path('fast-files.json').write_text(json.dumps(files))

@@ -1,0 +1,499 @@
+{
+ "generated": "2026-12-04",
+ "benchmark": "web/tests/v6-browser.mjs: scenario simulation, 4x CPU throttling, median of 5 runs, predeclared 3,000 ms budget (unchanged)",
+ "source": "CI job logs of v5-acceptance, v8-acceptance, beta-analytics and final-performance-comparison runs created since 2026-11-28 (every run whose log carried the benchmark line)",
+ "finding": "Variation is mainly between runner CPU models: on one model the medians of separate runs stay close (Intel Xeon 6975P-C, 17 runs: 2,468-2,548 ms), while models differ by about 1,100 ms. Throttling multiplies the host speed, so the fixed budget is hardware-dependent: every over-budget median (3 of 32) was on the two oldest runner CPU types (AMD EPYC 7763, Intel Xeon Platinum 8370C). The PR #132 failure (3,128 ms, AMD EPYC 7763) passed on its single re-run on an AMD EPYC 9V45 runner (1,920 ms); the other two were not tracked here. No code-related regression is indicated.",
+ "decision": "The 3,000 ms budget and the median-of-five method stay unchanged. Runner CPU and samples continue to be logged so a slow-runner failure is distinguishable from a regression; a failure on a fast runner model would indicate a real regression.",
+ "by_cpu": [
+  {
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "runs": 4,
+   "median_of_medians_ms": 1922.0,
+   "min_ms": 1735,
+   "max_ms": 2045,
+   "over_budget": 0
+  },
+  {
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "runs": 17,
+   "median_of_medians_ms": 2500,
+   "min_ms": 2468,
+   "max_ms": 2548,
+   "over_budget": 0
+  },
+  {
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "runs": 6,
+   "median_of_medians_ms": 2561.0,
+   "min_ms": 2359,
+   "max_ms": 2739,
+   "over_budget": 0
+  },
+  {
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "runs": 3,
+   "median_of_medians_ms": 2995,
+   "min_ms": 2959,
+   "max_ms": 3128,
+   "over_budget": 1
+  },
+  {
+   "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "runs": 2,
+   "median_of_medians_ms": 3050.0,
+   "min_ms": 3043,
+   "max_ms": 3057,
+   "over_budget": 2
+  }
+ ],
+ "runs": [
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47286246569,
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "cores": 4,
+   "median_ms": 2517,
+   "samples_ms": [
+    2309,
+    2511,
+    2517,
+    2517,
+    2518
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47286030770,
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "cores": 4,
+   "median_ms": 1735,
+   "samples_ms": [
+    1660,
+    1732,
+    1735,
+    1847,
+    1884
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47281596301,
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "cores": 4,
+   "median_ms": 2359,
+   "samples_ms": [
+    2242,
+    2310,
+    2359,
+    2365,
+    2383
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47278254897,
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "cores": 4,
+   "median_ms": 3128,
+   "samples_ms": [
+    2862,
+    3045,
+    3128,
+    3139,
+    3144
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47278254897,
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "cores": 4,
+   "median_ms": 1920,
+   "samples_ms": [
+    1519,
+    1633,
+    1920,
+    1993,
+    2037
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47276766129,
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "cores": 4,
+   "median_ms": 2995,
+   "samples_ms": [
+    2801,
+    2982,
+    2995,
+    3023,
+    3039
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47276286476,
+   "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "cores": 4,
+   "median_ms": 3057,
+   "samples_ms": [
+    2942,
+    3041,
+    3057,
+    3057,
+    3086
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47274540945,
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "cores": 4,
+   "median_ms": 2482,
+   "samples_ms": [
+    2332,
+    2481,
+    2482,
+    2486,
+    2489
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47273051655,
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "cores": 4,
+   "median_ms": 2483,
+   "samples_ms": [
+    2321,
+    2480,
+    2483,
+    2492,
+    2493
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47268515272,
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "cores": 4,
+   "median_ms": 2520,
+   "samples_ms": [
+    2359,
+    2519,
+    2520,
+    2526,
+    2549
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47261027720,
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "cores": 4,
+   "median_ms": 2691,
+   "samples_ms": [
+    2323,
+    2391,
+    2691,
+    2799,
+    2967
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47260207983,
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "cores": 4,
+   "median_ms": 2515,
+   "samples_ms": [
+    2323,
+    2500,
+    2515,
+    3080,
+    3198
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47259999948,
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "cores": 4,
+   "median_ms": 2498,
+   "samples_ms": [
+    2320,
+    2496,
+    2498,
+    2508,
+    2509
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47258823610,
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "cores": 4,
+   "median_ms": 1924,
+   "samples_ms": [
+    1797,
+    1920,
+    1924,
+    1926,
+    1941
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47242407631,
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "cores": 4,
+   "median_ms": 2500,
+   "samples_ms": [
+    2433,
+    2475,
+    2500,
+    2537,
+    2546
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47233013358,
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "cores": 4,
+   "median_ms": 2521,
+   "samples_ms": [
+    2332,
+    2507,
+    2521,
+    2571,
+    2686
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47229805540,
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "cores": 4,
+   "median_ms": 2472,
+   "samples_ms": [
+    2369,
+    2470,
+    2472,
+    2479,
+    2492
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47229067160,
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "cores": 4,
+   "median_ms": 2959,
+   "samples_ms": [
+    2808,
+    2928,
+    2959,
+    2977,
+    3031
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47224061377,
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "cores": 4,
+   "median_ms": 2506,
+   "samples_ms": [
+    2333,
+    2491,
+    2506,
+    2516,
+    2669
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47222807817,
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "cores": 4,
+   "median_ms": 2548,
+   "samples_ms": [
+    2488,
+    2489,
+    2548,
+    2570,
+    2714
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47222423739,
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "cores": 4,
+   "median_ms": 2364,
+   "samples_ms": [
+    2292,
+    2348,
+    2364,
+    2396,
+    2421
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47222362459,
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "cores": 4,
+   "median_ms": 2607,
+   "samples_ms": [
+    2421,
+    2536,
+    2607,
+    2628,
+    3048
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47222146802,
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "cores": 4,
+   "median_ms": 2045,
+   "samples_ms": [
+    1824,
+    1837,
+    2045,
+    2084,
+    2093
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47214948970,
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "cores": 4,
+   "median_ms": 2468,
+   "samples_ms": [
+    2307,
+    2464,
+    2468,
+    2468,
+    2469
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47202403967,
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "cores": 4,
+   "median_ms": 2516,
+   "samples_ms": [
+    2338,
+    2511,
+    2516,
+    2550,
+    2590
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47199658649,
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "cores": 4,
+   "median_ms": 2519,
+   "samples_ms": [
+    2297,
+    2491,
+    2519,
+    2573,
+    2586
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47198813190,
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "cores": 4,
+   "median_ms": 2491,
+   "samples_ms": [
+    2384,
+    2477,
+    2491,
+    2542,
+    2643
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47198593186,
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "cores": 4,
+   "median_ms": 2494,
+   "samples_ms": [
+    2321,
+    2492,
+    2494,
+    2543,
+    2573
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47169697037,
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "cores": 4,
+   "median_ms": 2545,
+   "samples_ms": [
+    2310,
+    2501,
+    2545,
+    2561,
+    2573
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47136329842,
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "cores": 4,
+   "median_ms": 2739,
+   "samples_ms": [
+    2282,
+    2345,
+    2739,
+    2777,
+    2918
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47120957366,
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "cores": 4,
+   "median_ms": 2492,
+   "samples_ms": [
+    2280,
+    2485,
+    2492,
+    2498,
+    2531
+   ]
+  },
+  {
+   "workflow": "v5-acceptance.yml",
+   "run_id": 47119183760,
+   "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "cores": 4,
+   "median_ms": 3043,
+   "samples_ms": [
+    2832,
+    3011,
+    3043,
+    3044,
+    3045
+   ]
+  }
+ ]
+}

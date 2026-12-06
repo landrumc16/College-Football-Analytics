@@ -51,7 +51,7 @@ def inventory():
     items.append({'dataset': 'AP and Coaches preseason/final ranks (accepted)', 'path': 'research/archive/verified/accepted-poll-history.json.gz',
                   'seasons': seasons, 'size': {'rows': len(polls), 'ranked_rows': sum(ranked.values())},
                   'status': 'accepted (verified archive)', 'source': 'sportsdataverse poll analytics (hashed)',
-                  'restrictions': 'preseason and final only; weekly history is research-only'})
+                  'restrictions': 'preseason and final only (weekly history: weekly-polls.json)'})
 
     manifest = _json('research/archive/polls/manifest.json')
     items.append({'dataset': 'AP and Coaches poll snapshots (preseason and final, by season)', 'path': 'research/archive/polls/',
@@ -60,16 +60,31 @@ def inventory():
                   'source': 'sportsdataverse releases (hashed)', 'restrictions': manifest.get('exclusion_reason')})
 
     weekly = _json('research/archive/polls/weekly-polls.json')
-    items.append({'dataset': '2026 weekly AP/Coaches archive', 'path': 'research/archive/polls/weekly-polls.json',
-                  'seasons': [2026], 'size': {'bytes': (ROOT / 'research/archive/polls/weekly-polls.json').stat().st_size},
-                  'status': 'verified publications (poll workflow)', 'source': 'NCAA.com, College Poll Archive, CFBD',
-                  'restrictions': 'facts only, attributed'})
+    items.append({'dataset': 'Weekly AP/Coaches archive (verified)', 'path': 'research/archive/polls/weekly-polls.json',
+                  'seasons': [int(s) for s in weekly['seasons']], 'size': {'statuses': weekly['summary']},
+                  'status': 'two-publisher verified weekly placements (College Poll Archive with SportsDataverse); '
+                            'preseason and final from the reviewed archives; 2026 from the poll workflow',
+                  'source': 'College Poll Archive, SportsDataverse (hashed), NCAA.com, CFBD',
+                  'restrictions': 'disputed team-weeks are unknown, never unranked; facts only, attributed'})
+
+    recon = _json('research/archive/polls/weekly-poll-reconciliation.json')
+    items.append({'dataset': 'Weekly poll archive: residual gaps and reconciliation', 'path': 'research/archive/polls/weekly-poll-reconciliation.json',
+                  'seasons': sorted({i['season'] for i in recon['items']}), 'size': {'gaps': len(recon['items']), 'statuses': recon['summary']},
+                  'status': 'reconciliation listing (weekly-polls.json unchanged)', 'source': 'CollegeFootballData rankings',
+                  'restrictions': 'a reconciliation listing is not a verified rank'})
 
     cfp = sorted(glob.glob(str(ROOT / 'docs/evidence/cfp-publication-*.json')))
-    items.append({'dataset': 'CFP committee rankings', 'path': 'docs/evidence/cfp-publication-*.json',
+    items.append({'dataset': 'CFP committee rankings (2026 official releases)', 'path': 'docs/evidence/cfp-publication-*.json',
                   'seasons': [2026], 'size': {'releases': len(cfp)}, 'status': 'official releases with evidence',
                   'source': 'collegefootballplayoff.com (30 s crawl delay), NCAA.com confirmation',
-                  'restrictions': 'historical releases (2014-2025) not archived yet'})
+                  'restrictions': 'facts only, attributed'})
+
+    history = _json('research/archive/polls/cfp-rankings-history.json')
+    items.append({'dataset': 'CFP committee rankings 2014-2025 (archive)', 'path': 'research/archive/polls/cfp-rankings-history.json',
+                  'seasons': [int(s) for s in history['seasons']], 'size': {'statuses': history['summary'],
+                  'accepted_releases': sum(v['accepted_releases'] for v in history['seasons'].values())},
+                  'status': 'accepted only when two sources list the same order', 'source': 'SportsDataverse (hashed), CollegeFootballData',
+                  'restrictions': 'no release labelled officially confirmed; source independence not established'})
 
     team_games = sorted(glob.glob(str(ROOT / 'research/v8/team-games/*.json.gz')))
     rows = {Path(p).name.split('.')[0]: len(json.load(gzip.open(p, 'rt'))['rows']) for p in team_games}
@@ -91,12 +106,17 @@ def inventory():
                   'status': 'research-only', 'source': 'CFBD recruiting teams', 'restrictions': 'derived only'})
 
     gaps = [
-        {'requirement': 'V10-6.1', 'gap': 'Weekly AP/Coaches history 2016-2025 is research-only; 2025 preseason excluded',
-         'plan': 'Verify weekly AP ranks against College Poll Archive (permitted, robots-checked, 10 s crawl delay); ingest authentic 2025 preseason polls',
-         'cost': {'cfbd_calls': 0, 'requests': 'about 15 per season week', 'duration': 'about 2-3 days of paced reads'}},
-        {'requirement': 'V10-6.2', 'gap': 'CFP rankings 2014-2025 not archived',
-         'plan': 'Official CFP release pages where permitted (30 s crawl delay); CFBD rankings as reconciliation within the background budget',
-         'cost': {'cfbd_calls': 'about 12 (one per season)', 'requests': 'about 80 official pages'}},
+        {'requirement': 'V10-6.1', 'gap': 'Weekly AP/Coaches archive 2016-2026 is two-publisher verified (built Dec 1); 2025 '
+                                         'preseason ingested from the cross-checked archive. Residual: disputed Coaches team-weeks '
+                                         'and the December 20, 2020 week (AP single-source, Coaches missing)',
+         'plan': 'List the reconciliation source for each residual gap (cfb_analytics.ranking_history, after Selection Sunday, '
+                 'background budget); the verified archive itself is not altered',
+         'cost': {'cfbd_calls': 'shared with V10-6.2 (same responses)', 'requests': 0}},
+        {'requirement': 'V10-6.2', 'gap': 'CFP rankings 2014-2025 are single-source (SportsDataverse) until reconciled',
+         'plan': 'CollegeFootballData rankings per season (cfb_analytics.ranking_history) compared with SportsDataverse '
+                 '(scripts/build_ranking_history.py). The official committee site is behind bot protection for automated '
+                 'clients and its historical release pages are not catalogued, so official confirmation is not attempted',
+         'cost': {'cfbd_calls': '14 (12 regular seasons, 2014 and 2020 postseason)', 'requests': '12 public SportsDataverse files'}},
         {'requirement': 'V10-6.6', 'gap': 'Opponent-adjusted season aggregates for studies are not materialized',
          'plan': 'Compute from the existing V8 team-game counts 2016-2026 (offline; no new acquisition)',
          'cost': {'cfbd_calls': 0, 'requests': 0}},

@@ -1,0 +1,652 @@
+{
+ "schema_version": 1,
+ "requirement": "V10-6.2",
+ "first_season": 2014,
+ "last_season": 2025,
+ "policy": "A CFP committee release is accepted only when SportsDataverse and CollegeFootballData list the same 25 teams in the same order. Single-source and disputed releases are recorded, never accepted or repaired. No release is labelled officially confirmed: the committee site is not readable by this pipeline outside the release-day path, and its historical release pages are not catalogued.",
+ "independence": "SportsDataverse and CollegeFootballData are both aggregators that use the same team ids; their independence is not established, so agreement is two-source corroboration, not official confirmation.",
+ "sources": [
+  {
+   "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_poll_analytics/cfb_poll_analytics_2014.csv",
+   "sha256": "5757ed8d0d417a44fed34f69b5f3fb950450ea4ebb5a3fb9a40bc5a95a0d5a94"
+  },
+  {
+   "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_poll_analytics/cfb_poll_analytics_2015.csv",
+   "sha256": "3d8a4e06a404050038bc171f6dc2ba289898d8a5a20a80681b5bc8bde6af1a12"
+  },
+  {
+   "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_poll_analytics/cfb_poll_analytics_2016.csv",
+   "sha256": "630c72a4bd5c9d0b34ece578747048ce32c59ff00d06a01adf8101d59f30bc39"
+  },
+  {
+   "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_poll_analytics/cfb_poll_analytics_2017.csv",
+   "sha256": "1d81f9cc66b6db666965e34c5c0b478f11bb55fbb2a2706c912b4e296fcda43f"
+  },
+  {
+   "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_poll_analytics/cfb_poll_analytics_2018.csv",
+   "sha256": "0de8ba6005c18847e9027c2e7d51657a0ff4399ac3bbb595fba587a82c9ce5d2"
+  },
+  {
+   "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_poll_analytics/cfb_poll_analytics_2019.csv",
+   "sha256": "435f7a7914d4eb02c4a14bc3b01ab25d4ad23e97be4aafefe99f0df7b5bea820"
+  },
+  {
+   "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_poll_analytics/cfb_poll_analytics_2020.csv",
+   "sha256": "35132baac2883a83f6ebaa2f0c1766f64d912bfbfa366e8f3efc218761914381"
+  },
+  {
+   "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_poll_analytics/cfb_poll_analytics_2021.csv",
+   "sha256": "df61866c1c3df378b70cc04650f241057a5709d02aca532642abbcd8e328a85c"
+  },
+  {
+   "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_poll_analytics/cfb_poll_analytics_2022.csv",
+   "sha256": "c987be285fe4e2f211b6c473592d924895adb5e7bdbcab7964da653b8928a135"
+  },
+  {
+   "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_poll_analytics/cfb_poll_analytics_2023.csv",
+   "sha256": "63ef8aa1772d6db8fe8c9530c73b352138b02294c55f20a0f1be26230204ee3d"
+  },
+  {
+   "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_poll_analytics/cfb_poll_analytics_2024.csv",
+   "sha256": "b443ade848b25d31c9f5aeb76468697847591c521487fff94ac2ae6dabe3b833"
+  },
+  {
+   "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_poll_analytics/cfb_poll_analytics_2025.csv",
+   "sha256": "29af02ce80c95ba0bfbda70b678a56937d6eab26c061591f29dc9c08d776365e"
+  },
+  {
+   "collegefootballdata_seasons_acquired": [],
+   "path": "research/v10/rankings"
+  }
+ ],
+ "summary": {
+  "duplicate_label": 1,
+  "single_source": 72
+ },
+ "seasons": {
+  "2014": {
+   "releases": [
+    {
+     "season_type": "regular",
+     "week": 10,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": [
+      "151"
+     ]
+    },
+    {
+     "season_type": "regular",
+     "week": 11,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 12,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 13,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 14,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 15,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 16,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "postseason",
+     "week": 1,
+     "status": "duplicate_label",
+     "note": "identical to the regular-season week 16 release; not a separate release"
+    }
+   ],
+   "accepted_releases": 0,
+   "collegefootballdata_acquired": false
+  },
+  "2015": {
+   "releases": [
+    {
+     "season_type": "regular",
+     "week": 10,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 11,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 12,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 13,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 14,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 15,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    }
+   ],
+   "accepted_releases": 0,
+   "collegefootballdata_acquired": false
+  },
+  "2016": {
+   "releases": [
+    {
+     "season_type": "regular",
+     "week": 10,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 11,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 12,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 13,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 14,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 15,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    }
+   ],
+   "accepted_releases": 0,
+   "collegefootballdata_acquired": false
+  },
+  "2017": {
+   "releases": [
+    {
+     "season_type": "regular",
+     "week": 10,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 11,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 12,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 13,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 14,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 15,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    }
+   ],
+   "accepted_releases": 0,
+   "collegefootballdata_acquired": false
+  },
+  "2018": {
+   "releases": [
+    {
+     "season_type": "regular",
+     "week": 10,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 11,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 12,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 13,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 14,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 15,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    }
+   ],
+   "accepted_releases": 0,
+   "collegefootballdata_acquired": false
+  },
+  "2019": {
+   "releases": [
+    {
+     "season_type": "regular",
+     "week": 11,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 12,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 13,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 14,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 15,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 16,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    }
+   ],
+   "accepted_releases": 0,
+   "collegefootballdata_acquired": false
+  },
+  "2020": {
+   "releases": [
+    {
+     "season_type": "regular",
+     "week": 13,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 14,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 15,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 16,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "postseason",
+     "week": 1,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    }
+   ],
+   "accepted_releases": 0,
+   "collegefootballdata_acquired": false
+  },
+  "2021": {
+   "releases": [
+    {
+     "season_type": "regular",
+     "week": 10,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 11,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 12,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 13,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 14,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 15,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    }
+   ],
+   "accepted_releases": 0,
+   "collegefootballdata_acquired": false
+  },
+  "2022": {
+   "releases": [
+    {
+     "season_type": "regular",
+     "week": 10,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 11,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 12,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 13,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 14,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 15,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    }
+   ],
+   "accepted_releases": 0,
+   "collegefootballdata_acquired": false
+  },
+  "2023": {
+   "releases": [
+    {
+     "season_type": "regular",
+     "week": 10,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 11,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 12,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 13,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 14,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 15,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    }
+   ],
+   "accepted_releases": 0,
+   "collegefootballdata_acquired": false
+  },
+  "2024": {
+   "releases": [
+    {
+     "season_type": "regular",
+     "week": 11,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 12,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 13,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 14,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 15,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 16,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    }
+   ],
+   "accepted_releases": 0,
+   "collegefootballdata_acquired": false
+  },
+  "2025": {
+   "releases": [
+    {
+     "season_type": "regular",
+     "week": 11,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 12,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 13,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 14,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 15,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    },
+    {
+     "season_type": "regular",
+     "week": 16,
+     "status": "single_source",
+     "source": "sportsdataverse",
+     "unresolved_team_ids": []
+    }
+   ],
+   "accepted_releases": 0,
+   "collegefootballdata_acquired": false
+  }
+ }
+}

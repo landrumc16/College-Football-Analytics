@@ -13,9 +13,11 @@ import { startAsDeclinedVisitor } from './consent-prompt.mjs';
 
 const require = createRequire(new URL('../package.json', import.meta.url));
 const axeSource = await readFile(require.resolve('axe-core/axe.min.js'), 'utf8');
-const PORT = 4396, base = `http://127.0.0.1:${PORT}/`;
-const server = spawn('npx', ['vite', 'preview', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'], { cwd: 'web', stdio: 'ignore', detached: true });
-const paths = JSON.parse(await readFile('web/dist/v10-playoff-paths.json', 'utf8'));
+// BASE=<live url> runs the same journeys against production (no local server; data read from the site).
+const PORT = 4396, base = process.env.BASE || `http://127.0.0.1:${PORT}/`;
+const published = async name => process.env.BASE ? (await fetch(new URL(name, base)).then(r => r.text())) : readFile(`web/dist/${name}`, 'utf8');
+const server = process.env.BASE ? { pid: 0 } : spawn('npx', ['vite', 'preview', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'], { cwd: 'web', stdio: 'ignore', detached: true });
+const paths = JSON.parse(await published('v10-playoff-paths.json'));
 const first = (paths.teams.find(t => t.own_games.length) || paths.teams[0]).team;
 const second = paths.teams.find(t => t.team !== first).team;
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
@@ -36,7 +38,7 @@ const smallTargets = (page, selectors) => page.evaluate(selectors => [...documen
 const focusRing = page => page.evaluate(() => { const s = getComputedStyle(document.activeElement); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2 || s.boxShadow !== 'none' });
 const overflow = page => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 
-const evidence = { generated_at: new Date().toISOString(), standard: 'axe-core WCAG 2.1 A/AA', components: ['.home-briefing', '.football-analyst', '.playoff-paths', '.school-search', '.profile-analyst'], widths: [] };
+const evidence = { generated_at: new Date().toISOString(), target: base, standard: 'axe-core WCAG 2.1 A/AA', components: ['.home-briefing', '.football-analyst', '.playoff-paths', '.school-search', '.profile-analyst'], widths: [] };
 let browser;
 try {
   for (let i = 0; i < 60; i++) { try { if ((await fetch(base)).ok) break; } catch {} await delay(300); }
@@ -44,7 +46,7 @@ try {
   for (const width of [375, 390, 768, 1536]) {
     const row = { width, scoped_violations: {}, page_violations: {}, small_targets: [], keyboard: {}, text_200: {} };
     const context = await browser.newContext({ viewport: { width, height: width === 1536 ? 900 : 844 } });
-    await context.route('**/*', r => ['127.0.0.1', 'localhost'].includes(new URL(r.request().url()).hostname) ? r.continue() : r.abort());
+    await context.route('**/*', r => ['127.0.0.1', 'localhost', new URL(base).hostname].includes(new URL(r.request().url()).hostname) ? r.continue() : r.abort());
     await context.addInitScript(favorites => localStorage.setItem('cfba-favorites-v1', JSON.stringify(favorites)), [first, second]);
     const page = await context.newPage();
     await page.goto(base, { waitUntil: 'networkidle' });
@@ -110,9 +112,9 @@ try {
     console.log(`${width}px: Pass D components accessible (axe scoped 0; keyboard, focus, 44px targets, 200% text)`);
   }
   await mkdir('web/accessibility-evidence', { recursive: true });
-  await writeFile('web/accessibility-evidence/pass-d.json', JSON.stringify(evidence, null, 2) + '\n');
+  await writeFile(process.env.BASE ? 'web/accessibility-evidence/pass-d-live.json' : 'web/accessibility-evidence/pass-d.json', JSON.stringify(evidence, null, 2) + '\n');
   console.log('PASS D ACCESSIBILITY: PASSED');
 } finally {
   await browser?.close();
-  try { process.kill(-server.pid); } catch {}
+  if (server.pid) try { process.kill(-server.pid); } catch {}
 }
