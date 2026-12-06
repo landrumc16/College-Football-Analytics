@@ -112,9 +112,10 @@ try {
   if(phase==='after'){
    // Attribution of the owner-approved amendments (A1 #119 and #121: verified conference title games and the official
    // 2026 selection rules; A2 #122: first-round home field). They act only through the packet's title_games and
-   // selection_rules. The same build, with only those two fields removed from the same packet, must reproduce the frozen
-   // V6 result exactly (compared below), so any remaining scenario difference comes solely from the approved amendments.
-   await context.route('**/v6-scenario-input.json',async route=>{const {title_games,selection_rules,...plain}=scenarioInput;await route.fulfill({contentType:'application/json',body:JSON.stringify(plain)})})
+   // selection_rules; after Selection Sunday also official_field, the committee's announced field and seeds, #160). The
+   // same build, with only those fields removed from the same packet, must reproduce the frozen V6 result exactly
+   // (compared below), so any remaining scenario difference comes solely from the approved amendments.
+   await context.route('**/v6-scenario-input.json',async route=>{const {title_games,selection_rules,official_field,...plain}=scenarioInput;await route.fulfill({contentType:'application/json',body:JSON.stringify(plain)})})
    await page.reload({waitUntil:'networkidle'})
    await nav.getByRole('button',{name:'Playoffs',exact:true}).click()
    await scenario.getByRole('button',{name:L('Explore Scenarios','Explore scenarios'),exact:true}).click()
@@ -142,7 +143,7 @@ try {
    // Scenario: exact V6 parity without the amendment inputs; a difference with them only when the packet carries them.
    assert.equal(scenarioWithoutAmendments,beforeScenario,'Without the approved amendment inputs the scenario must match the frozen V6 result exactly')
    if(afterScenario!==beforeScenario){
-    assert.ok(scenarioInput.title_games&&scenarioInput.selection_rules,'A scenario difference is authorized only by the approved amendment inputs')
+    assert.ok((scenarioInput.title_games&&scenarioInput.selection_rules)||scenarioInput.official_field,'A scenario difference is authorized only by the approved amendment inputs')
     authorized.push({width:records[i].width,pick:records[i].pick,frozen_v6:beforeScenario,with_amendments:afterScenario})
    }
   }
