@@ -1,15 +1,13 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-06T22:07:22.232900+00:00",
+ "retrieved_at": "2026-12-06T22:14:51.740997+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [
-  "Coastal Carolina: TimeoutError"
- ],
+ "unreadable": [],
  "games": [
   {
    "home": "Army",
@@ -81,10 +79,14 @@
    "away": "UConn",
    "neutral_site": true,
    "start_date": "2026-12-18T16:00:00Z",
-   "venue": "Boca Raton, FL",
+   "venue": "Boca Raton, Fla., Howard Schnellenberger Field at Flagler Credit Union Stadium",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
+    {
+     "publisher": "https://fausports.com",
+     "url": "https://fausports.com/calendar.ashx/calendar.ics?sport_id=5"
+    },
     {
      "publisher": "https://uconnhuskies.com",
      "url": "https://uconnhuskies.com/calendar.ashx/calendar.ics?sport_id=2"
@@ -385,7 +387,7 @@
    "away": "UNLV",
    "neutral_site": true,
    "start_date": "2026-12-25T00:00:00Z",
-   "venue": "Honolulu, HI / Sheraton Hawai?i Bowl",
+   "venue": "Honolulu, HI / Sheraton Hawai'i Bowl",
    "label": "",
    "status": "pending",
    "sources": [
