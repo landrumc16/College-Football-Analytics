@@ -13,7 +13,8 @@
     "ai-20261205T203025Z-9b32d164aa7d": "4da56e5d21a619ce73248c9517bbb1d3719203b0984b48c25137b6c87e118ee5",
     "ai-20261205T211055Z-c72d01348e41": "70153f51c976bd700cccb5339bfb596d66567c36f0d5e4bc41a97b64130e9a02",
     "ai-20261206T011332Z-dc02fa94ff2b": "641c667741e989cf5eac030362a6bdfed51972cd90f7f5bea2403d421fec9a8b",
-    "ai-20261206T045123Z-6335166a2578": "4b66f713e9eb4098ea525057547cec340a0c2a575006844cbc7230e34b5cc0b4"
+    "ai-20261206T045123Z-6335166a2578": "4b66f713e9eb4098ea525057547cec340a0c2a575006844cbc7230e34b5cc0b4",
+    "ai-20261206T061826Z-57ec8e96b7ea": "aa9451c5b13713ef7e7e1dc25442e660981472a2a0366f5d7792f25f22417c05"
   },
   "events": [
     {
@@ -255,9 +256,26 @@
       "statistics_verified": false,
       "status": "confirmed",
       "verified_at": "2026-12-06T05:30:41.733825+00:00"
+    },
+    {
+      "away": "North Texas",
+      "away_score": 38,
+      "basic_stats": {},
+      "confirmed_by": "retained CFBD schedule",
+      "game_id": 401869532,
+      "home": "UTSA",
+      "home_score": 39,
+      "model_ingestion_allowed": true,
+      "observed_at": "2026-12-06T06:18:26.678959+00:00",
+      "source": "https://meangreensports.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://meangreensports.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "confirmed",
+      "verified_at": "2026-12-06T06:18:26.678959+00:00"
     }
   ],
-  "generated_at": "2026-12-06T05:30:41.733825+00:00",
+  "generated_at": "2026-12-06T06:18:26.678959+00:00",
   "history": [
     {
       "authoritative": false,
@@ -8527,6 +8545,57 @@
         "verified_at": "2026-12-06T05:30:41.733825+00:00"
       },
       "revision": 240
+    },
+    {
+      "authoritative": false,
+      "id": "ac64ebd2e03efa78f42400dab5dc29c90401d9db988f8f1d310c6698cec1255a",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "North Texas",
+        "away_score": 38,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "meangreensports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://meangreensports.com",
+            "url": "https://meangreensports.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          }
+        ],
+        "game_id": 401869532,
+        "home": "UTSA",
+        "home_score": 39,
+        "independent_families": [
+          "meangreensports.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-06T06:18:26.678959+00:00",
+        "overtime": false,
+        "published_at": "2026-12-06T06:18:26.678959+00:00",
+        "source": "https://meangreensports.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      },
+      "result": {
+        "away": "North Texas",
+        "away_score": 38,
+        "basic_stats": {},
+        "confirmed_by": "retained CFBD schedule",
+        "game_id": 401869532,
+        "home": "UTSA",
+        "home_score": 39,
+        "model_ingestion_allowed": true,
+        "observed_at": "2026-12-06T06:18:26.678959+00:00",
+        "source": "https://meangreensports.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_pending": true,
+        "statistics_source": "https://meangreensports.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_verified": false,
+        "status": "confirmed",
+        "verified_at": "2026-12-06T06:18:26.678959+00:00"
+      },
+      "revision": 241
     }
   ],
   "processed_batch_ids": [
@@ -8543,8 +8612,9 @@
     "ai-20261205T203025Z-9b32d164aa7d",
     "ai-20261205T211055Z-c72d01348e41",
     "ai-20261206T011332Z-dc02fa94ff2b",
-    "ai-20261206T045123Z-6335166a2578"
+    "ai-20261206T045123Z-6335166a2578",
+    "ai-20261206T061826Z-57ec8e96b7ea"
   ],
-  "revision": 240,
+  "revision": 241,
   "schema_version": 1
 }
