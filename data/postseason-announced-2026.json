@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-06T21:06:57.203262+00:00",
+ "retrieved_at": "2026-12-06T21:36:56.799939+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -322,10 +322,14 @@
    "away": "Wyoming",
    "neutral_site": true,
    "start_date": "2026-12-24T19:30:00Z",
-   "venue": "Albuquerque, N.M.",
+   "venue": "Albuquereque, N.M., University Stadium",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
+    {
+     "publisher": "https://tulanegreenwave.com",
+     "url": "https://tulanegreenwave.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
     {
      "publisher": "https://gowyo.com",
      "url": "https://gowyo.com/calendar.ashx/calendar.ics?sport_id=2"
@@ -367,10 +371,14 @@
    "away": "Pittsburgh",
    "neutral_site": true,
    "start_date": "2026-12-26T19:00:00Z",
-   "venue": "Boston, MA, Fenway Park",
+   "venue": "Boston, Mass.",
    "label": "",
    "status": "verified",
    "sources": [
+    {
+     "publisher": "https://jmusports.com",
+     "url": "https://jmusports.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
     {
      "publisher": "https://pittsburghpanthers.com",
      "url": "https://pittsburghpanthers.com/calendar.ashx/calendar.ics?sport_id=3"
@@ -430,11 +438,15 @@
    "start_date": "2026-12-27T00:30:00Z",
    "venue": "Tempe, AZ",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://gophersports.com",
      "url": "https://gophersports.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://big12sports.com",
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -473,6 +485,10 @@
     {
      "publisher": "https://theacc.com",
      "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://big12sports.com",
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -507,6 +523,10 @@
     {
      "publisher": "https://theacc.com",
      "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://big12sports.com",
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -517,11 +537,15 @@
    "start_date": "2026-12-30T02:00:00Z",
    "venue": "San Antonio, Texas",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://uhcougars.com",
      "url": "https://uhcougars.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://big12sports.com",
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -551,11 +575,15 @@
    "start_date": "2026-12-31T00:30:00Z",
    "venue": "Glendale, Ariz. / State Farm Stadium",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://utahutes.com",
      "url": "https://utahutes.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://big12sports.com",
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -619,11 +647,15 @@
    "start_date": "2027-01-01T00:30:00Z",
    "venue": "Houston, Texas",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://baylorbears.com",
      "url": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4"
+    },
+    {
+     "publisher": "https://big12sports.com",
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -694,11 +726,15 @@
    "start_date": "2027-01-03T00:30:00Z",
    "venue": "Memphis, Tenn.",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://cyclones.com",
      "url": "https://cyclones.com/calendar.ashx/calendar.ics?sport_id=1"
+    },
+    {
+     "publisher": "https://big12sports.com",
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   }
