@@ -1,0 +1,67 @@
+{
+  "batch_id": "ai-20261206T062112Z-97d72c667662",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "North Texas",
+        "away_score": 38,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "meangreensports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://meangreensports.com",
+            "url": "https://meangreensports.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          }
+        ],
+        "game_id": 401869532,
+        "home": "UTSA",
+        "home_score": 39,
+        "independent_families": [
+          "meangreensports.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-06T06:21:12.269185+00:00",
+        "overtime": false,
+        "published_at": "2026-12-06T06:21:12.269185+00:00",
+        "source": "https://meangreensports.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      }
+    },
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "UCLA",
+        "away_score": 21,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "iuhoosiers.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://iuhoosiers.com",
+            "url": "https://iuhoosiers.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401869534,
+        "home": "Indiana",
+        "home_score": 31,
+        "independent_families": [
+          "iuhoosiers.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-06T06:21:12.269185+00:00",
+        "overtime": false,
+        "published_at": "2026-12-06T06:21:12.269185+00:00",
+        "source": "https://iuhoosiers.com/calendar.ashx/calendar.ics?sport_id=3",
+        "status": "final"
+      }
+    }
+  ]
+}
