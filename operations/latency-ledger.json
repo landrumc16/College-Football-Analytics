@@ -90,6 +90,24 @@
    "published_at": "2026-12-05T07:01:42.394256+00:00",
    "run_id": "47462772949",
    "source": "cfbd/games"
+  },
+  "poll:ap_top25:15": {
+   "available_after": null,
+   "detected_at": "2026-12-06T17:00:57.198403+00:00",
+   "key": "poll:ap_top25:15",
+   "path": "watcher",
+   "published_at": null,
+   "run_id": "47636933835",
+   "source": "cfbd/rankings"
+  },
+  "poll:coaches_top25:15": {
+   "available_after": null,
+   "detected_at": "2026-12-06T17:30:25.833101+00:00",
+   "key": "poll:coaches_top25:15",
+   "path": "watcher",
+   "published_at": null,
+   "run_id": "47636933835",
+   "source": "cfbd/rankings"
   }
  },
  "outages": [],
@@ -101,7 +119,8 @@
   "47462772949",
   "47509461841",
   "47558082975",
-  "47593791490"
+  "47593791490",
+  "47636933835"
  ],
  "schema_version": 1,
  "started_at": "2026-12-03T02:31:48.386692+00:00"
