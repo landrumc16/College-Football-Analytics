@@ -1,13 +1,15 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-06T18:08:10.998642+00:00",
+ "retrieved_at": "2026-12-06T18:12:30.089615+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "California: TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
@@ -29,6 +31,21 @@
     {
      "publisher": "https://theamerican.org",
      "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
+    }
+   ]
+  },
+  {
+   "home": "BYU",
+   "away": "Indiana",
+   "neutral_site": false,
+   "start_date": "2026-12-18T00:00:00Z",
+   "venue": "Provo, Utah",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://iuhoosiers.com",
+     "url": "https://iuhoosiers.com/calendar.ashx/calendar.ics?sport_id=3"
     }
    ]
   },
