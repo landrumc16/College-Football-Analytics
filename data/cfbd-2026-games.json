@@ -1,11 +1,11 @@
 {
   "season": 2026,
-  "retrieved_at": "2026-12-06T06:22:14.259437+00:00",
+  "retrieved_at": "2026-12-06T06:42:34.290207+00:00",
   "source": "collegefootballdata.com/games",
   "summary": {
     "scheduled": 3793,
-    "completed": 3777,
-    "pending": 16
+    "completed": 3778,
+    "pending": 15
   },
   "games": [
     {
@@ -45254,9 +45254,9 @@
       "week": 14,
       "home": "South Dakota",
       "away": "Northern Arizona",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 35,
+      "away_score": 28,
       "neutral_site": false,
       "start_date": "2026-12-06T03:00:00.000Z"
     },
@@ -45525,5 +45525,5 @@
       "start_date": "2026-12-12T20:00:00.000Z"
     }
   ],
-  "data_changed_at": "2026-12-06T05:09:48.745840+00:00"
+  "data_changed_at": "2026-12-06T06:42:34.290207+00:00"
 }
