@@ -328,5 +328,12 @@
   "ap_verification": "cfbd_reconciled",
   "ap_publisher": "NCAA.com",
   "ap_retrieved_at": "2026-12-06T17:00:21+00:00",
-  "cfp_selections_status": "pending"
+  "cfp_selections_status": "pending",
+  "pending_polls": {
+    "coaches_top25": {
+      "week": 15,
+      "since": "2026-12-06T17:08:41+00:00",
+      "reason": "CFBD has not published the newest released week"
+    }
+  }
 }
