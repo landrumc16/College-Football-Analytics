@@ -1,0 +1,187 @@
+{
+  "poll": "AP Top 25",
+  "season": 2026,
+  "week": 15,
+  "verification": "authoritative_secondary_pending",
+  "released": null,
+  "games_through": "2026-12-05",
+  "retrieved_at": "2026-12-06T17:00:21+00:00",
+  "policy": "Published from the most authoritative publisher with the newest complete, consistent release; confirmed when an independent publisher lists the same release identically; disputes go to CFBD.",
+  "sources": [
+    {
+      "publisher": "NCAA.com",
+      "role": "authoritative",
+      "url": "https://www.ncaa.com/rankings/football/fbs/associated-press",
+      "sha256": "71c03f7c15129daed0015ef00bce7afe0f3f7df56f1bb1942a70ee6d70c1e24b",
+      "week": 15,
+      "games_through": "2026-12-05"
+    },
+    {
+      "publisher": "College Poll Archive",
+      "role": "secondary",
+      "url": "https://www.collegepollarchive.com/football/ap/seasons.cfm?appollid=1281",
+      "sha256": "e72119a629f4ef1aef8a6b6b5276129f8eb10f937d57f03e8910b730246df9bf",
+      "week": 14,
+      "latest_release": "2026-11-29"
+    }
+  ],
+  "unavailable": [
+    {
+      "publisher": "CBS Sports",
+      "role": "alternative",
+      "problem": "not authorized (terms of use; CBS_POLLS_AUTHORIZED not set)"
+    }
+  ],
+  "rows": [
+    {
+      "team": "Georgia",
+      "rank": 1,
+      "points": 1641,
+      "record": "12-1"
+    },
+    {
+      "team": "Utah",
+      "rank": 2,
+      "points": 1591,
+      "record": "13-0"
+    },
+    {
+      "team": "Notre Dame",
+      "rank": 3,
+      "points": 1505,
+      "record": "11-1"
+    },
+    {
+      "team": "Wake Forest",
+      "rank": 4,
+      "points": 1465,
+      "record": "12-1"
+    },
+    {
+      "team": "Texas",
+      "rank": 5,
+      "points": 1314,
+      "record": "10-3"
+    },
+    {
+      "team": "Miami (FL)",
+      "rank": 6,
+      "points": 1291,
+      "record": "11-2"
+    },
+    {
+      "team": "Tennessee",
+      "rank": 7,
+      "points": 1268,
+      "record": "10-2"
+    },
+    {
+      "team": "Indiana",
+      "rank": 8,
+      "points": 1205,
+      "record": "11-2"
+    },
+    {
+      "team": "Texas Tech",
+      "rank": 9,
+      "points": 1135,
+      "record": "11-2"
+    },
+    {
+      "team": "BYU",
+      "rank": 10,
+      "points": 1088,
+      "record": "10-2"
+    },
+    {
+      "team": "Iowa",
+      "rank": 11,
+      "points": 1007,
+      "record": "10-2"
+    },
+    {
+      "team": "USC",
+      "rank": 12,
+      "points": 895,
+      "record": "9-3"
+    },
+    {
+      "team": "Alabama",
+      "rank": 13,
+      "points": 854,
+      "record": "9-3"
+    },
+    {
+      "team": "Arizona",
+      "rank": 14,
+      "points": 756,
+      "record": "9-3"
+    },
+    {
+      "team": "UCLA",
+      "rank": 15,
+      "points": 659,
+      "record": "10-3"
+    },
+    {
+      "team": "Houston",
+      "rank": 16,
+      "points": 612,
+      "record": "9-3"
+    },
+    {
+      "team": "Oklahoma",
+      "rank": 17,
+      "points": 572,
+      "record": "8-4"
+    },
+    {
+      "team": "Florida",
+      "rank": 18,
+      "points": 452,
+      "record": "8-4"
+    },
+    {
+      "team": "Washington",
+      "rank": 19,
+      "points": 376,
+      "record": "8-4"
+    },
+    {
+      "team": "Oregon",
+      "rank": 20,
+      "points": 309,
+      "record": "8-4"
+    },
+    {
+      "team": "Boise State",
+      "rank": 21,
+      "points": 291,
+      "record": "11-2"
+    },
+    {
+      "team": "Ohio State",
+      "rank": 22,
+      "points": 277,
+      "record": "8-4"
+    },
+    {
+      "team": "Auburn",
+      "rank": 23,
+      "points": 253,
+      "record": "8-4"
+    },
+    {
+      "team": "Ole Miss",
+      "rank": 24,
+      "points": 239,
+      "record": "8-4"
+    },
+    {
+      "team": "New Mexico",
+      "rank": 25,
+      "points": 137,
+      "record": "11-2"
+    }
+  ]
+}

@@ -13270,6 +13270,41 @@
      },
      "source": "NCAA.com and College Poll Archive (two publishers agree on all 25 positions)",
      "status": "official_latest"
+    },
+    {
+     "cfbd_week": 15,
+     "excluded": [],
+     "index": 14,
+     "label": "Week 15",
+     "ranks": {
+      "Alabama": 13,
+      "Arizona": 14,
+      "Auburn": 23,
+      "BYU": 10,
+      "Boise State": 21,
+      "Florida": 18,
+      "Georgia": 1,
+      "Houston": 16,
+      "Indiana": 8,
+      "Iowa": 11,
+      "Miami (FL)": 6,
+      "New Mexico": 25,
+      "Notre Dame": 3,
+      "Ohio State": 22,
+      "Oklahoma": 17,
+      "Ole Miss": 24,
+      "Oregon": 20,
+      "Tennessee": 7,
+      "Texas": 5,
+      "Texas Tech": 9,
+      "UCLA": 15,
+      "USC": 12,
+      "Utah": 2,
+      "Wake Forest": 4,
+      "Washington": 19
+     },
+     "source": "CFBD rankings endpoint (reconciled the free publishers)",
+     "status": "official_latest"
     }
    ],
    "Coaches": [
