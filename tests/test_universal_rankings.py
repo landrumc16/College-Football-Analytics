@@ -223,6 +223,54 @@ def test_official_selections_are_published_only_when_complete_consistent_and_aft
     assert run_selections(SUNDAY, snapshot(), RESOLVE, both)[0]['verification'] == 'two_publisher_verified'
 
 
+def ncaa_markup_bracket(field=FIELD):
+    """NCAA.com's live bracket markup (Selection Sunday 2026): seed and name spans, no records, "St." abbreviations."""
+    name = lambda t: {'Miami (FL)': 'Miami (FL)', 'Boise State': 'Boise St.'}.get(t, t)
+    slots = ''.join(f'<div class="team" data-v-1><img alt="x" data-v-1><span class="seed" data-v-1>{i}</span>'
+                    f'<span class="name" data-v-1>{name(t)}</span></div>' for i, t in enumerate(field, 1))
+    return f'<html><body><h2>2026-27 College Football Playoff Bracket</h2>{slots}</body></html>'
+
+
+def test_selections_read_the_ncaa_bracket_markup_and_keep_every_check():
+    fetch = pages({cs.NCAA_BRACKET: ncaa_markup_bracket()})                 # the official site refuses automated reads
+    selections, message = run_selections(SUNDAY, snapshot(), RESOLVE, fetch, champions=CHAMPIONS)
+    assert selections['verification'] == 'alternate_source_pending', message      # one secondary publisher: never "verified"
+    assert [s['team'] for s in selections['seeds']] == FIELD and selections['rules'] == 'validated against the official field rules'
+    assert selections['first_round'][0] == {'home_seed': 5, 'away_seed': 12, 'home': 'Texas', 'away': 'Boise State'}
+    # The same checks still fail closed: rules, ranking order, an incomplete or unknown field.
+    wrong = FIELD[:10] + ['USC', 'Boise State']
+    assert 'differs from the official selection rules' in run_selections(
+        SUNDAY, snapshot(), RESOLVE, pages({cs.NCAA_BRACKET: ncaa_markup_bracket(wrong)}), champions=CHAMPIONS)[1]
+    swapped = FIELD[:]; swapped[0], swapped[1] = swapped[1], swapped[0]
+    assert 'does not follow the final committee rankings' in run_selections(
+        SUNDAY, snapshot(), RESOLVE, pages({cs.NCAA_BRACKET: ncaa_markup_bracket(swapped)}))[1]
+    assert run_selections(SUNDAY, snapshot(), RESOLVE, pages({cs.NCAA_BRACKET: ncaa_markup_bracket(FIELD[:11])}))[0] is None
+    unknown = FIELD[:11] + ['Nowhere St.']
+    assert run_selections(SUNDAY, snapshot(), RESOLVE, pages({cs.NCAA_BRACKET: ncaa_markup_bracket(unknown)}))[0] is None
+    # Agreement with the official site's layout upgrades to two-publisher verification; disagreement is never published.
+    both = pages({cs.OFFICIAL_BRACKET: official_bracket(), cs.NCAA_BRACKET: ncaa_markup_bracket()})
+    assert run_selections(SUNDAY, snapshot(), RESOLVE, both)[0]['verification'] == 'two_publisher_verified'
+    conflict = pages({cs.OFFICIAL_BRACKET: official_bracket(), cs.NCAA_BRACKET: ncaa_markup_bracket(FIELD[:11] + ['Alabama'])})
+    assert run_selections(SUNDAY, snapshot(), RESOLVE, conflict)[1].startswith('NOT PUBLISHED')
+
+
+def test_announced_field_is_displayed_as_official_while_source_verification_stays_pending(tmp_path):
+    """Owner direction (Selection Sunday 2026): the committee's announcement makes the field official. Once one permitted
+    publisher's bracket passes every validation check it replaces the projection, while the internal record keeps the
+    pending independent-confirmation status and provenance; it never claims a second publisher."""
+    selections, _ = run_selections(SUNDAY, snapshot(), RESOLVE, pages({cs.NCAA_BRACKET: ncaa_markup_bracket()}), champions=CHAMPIONS)
+    assert selections['status'] == 'official' and selections['verification'] == 'alternate_source_pending'
+    assert [s['publisher'] for s in selections['sources']] == ['NCAA.com']
+    assert [u['publisher'] for u in selections['unavailable']] == ['College Football Playoff']
+    path = tmp_path / 'sel.json'
+    path.write_text(json.dumps(selections))
+    assert cs.official(path) == selections                                  # display is not gated on the second publisher
+    report = {'projected_bracket': {'seeds': [{'seed': i} for i in range(1, 13)], 'first_round': []}, 'rankings': []}
+    applied = cs.apply(report, path)
+    assert 'projected_bracket' not in applied and applied['official_cfp_selections']['verification'] == 'alternate_source_pending'
+    assert applied['archived_projected_bracket'] == report['projected_bracket']
+
+
 def test_selections_fail_closed_on_placeholders_inconsistency_or_conflict():
     placeholder = '<div>2026-27 CFP Bracket bracket-place-holder</div>'          # the official page before selection day
     assert run_selections(SUNDAY, snapshot(), RESOLVE, pages({cs.OFFICIAL_BRACKET: placeholder}))[0] is None

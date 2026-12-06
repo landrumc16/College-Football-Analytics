@@ -20,6 +20,7 @@ postseason page (`postseason.merge_official`). Projections are never labelled of
 never inferred from projections.
 """
 import hashlib
+import html as htmllib
 import json
 import re
 from datetime import date, datetime, timezone
@@ -40,6 +41,9 @@ SEED_PATTERNS = (
     re.compile(r"#\s?(\d{1,2})\s+Seed\s+([A-Z][\w.&'()\- ]+?)\s+\(?(\d{1,2}-\d{1,2})\)?(?=\s|$)"),
     re.compile(r"(?:No\.\s?|\(|\b)(\d{1,2})\)?\s+(?:seed\s+)?([A-Z][\w.&'()\- ]+?)\s+\((\d{1,2}-\d{1,2})\)"),
 )
+# NCAA.com's bracket (Selection Sunday 2026) marks each slot up as <span class="seed">10</span><span class="name">Texas Tech</span>
+# and prints no records; its visible text ("10 Texas Tech 7 Miami (FL)") has no unambiguous separator, so the markup is read.
+NCAA_SEED_MARKUP = re.compile(r'<span class="seed"[^>]*>\s*(\d{1,2})\s*</span>\s*<span class="name"[^>]*>([^<]+)</span>')
 
 
 # Official 2026-27 field rules: the ACC, Big Ten, Big 12 and SEC champions; one bid for the American, Conference USA,
@@ -130,6 +134,20 @@ def parse_seeds(page, resolve):
                     continue
         if len(seeds) == 12:
             break
+    if len(seeds) < 12:
+        markup = {}
+        for m in NCAA_SEED_MARKUP.finditer(page):
+            seed, name = int(m.group(1)), re.sub(r"\s+", " ", htmllib.unescape(m.group(2))).strip()
+            if 1 <= seed <= 12 and seed not in markup:
+                # NCAA.com abbreviates "State" as "St." ("Boise St."), the rule its rankings reader also applies.
+                for candidate in (name, name[:-4] + " State") if name.endswith(" St.") else (name,):
+                    try:
+                        markup[seed] = (resolve(candidate), None)     # no record printed: nothing to check
+                        break
+                    except ValueError:
+                        continue
+        if len(markup) > len(seeds):
+            seeds = markup
     return seeds
 
 
@@ -149,7 +167,7 @@ def validate(seeds, final_rows, results, resolve, publisher, champions=None, con
     if sum(r == 99 for r in ranks) > 5:
         raise NotSelected(f"{publisher} lists more than five teams outside the final Top 25")
     if results is not None:
-        records = {seeds[s][0]: seeds[s][1] for s in seeds}
+        records = {seeds[s][0]: seeds[s][1] for s in seeds if seeds[s][1] is not None}   # only records the publisher prints
         poll_sources.check_records({"records": records}, resolve, results, publisher)
     readings = [(rule, rules_field(final_rows, champions or {}, conference_of, rule)) for rule in ("team", "champion")]
     readings = [(rule, field) for rule, field in readings if field]
