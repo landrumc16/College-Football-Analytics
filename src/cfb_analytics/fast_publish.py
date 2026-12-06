@@ -229,6 +229,7 @@ def confirm(live_url, files, commit_time, *, fetch=None, attempts=20, pause=3, c
     """Read every replaced file back from the live site until its bytes match, and measure commit-to-live time."""
     base = live_url.rstrip('/') + '/'
     pending = {f['path']: f['sha256'] for f in files}
+    data_at = None                                               # when every data file (not the version record) was live
     for _ in range(attempts):
         for path in list(pending):
             try:
@@ -238,13 +239,55 @@ def confirm(live_url, files, commit_time, *, fetch=None, attempts=20, pause=3, c
                 continue
             if hashlib.sha256(body).hexdigest() == pending[path]:
                 del pending[path]
+        if data_at is None and not set(pending) - {VERSION_FILE}:
+            data_at = clock()
         if not pending:
             break
         time.sleep(pause)
     live_at = datetime.fromtimestamp(clock(), timezone.utc)
     committed = datetime.fromisoformat(commit_time.replace('Z', '+00:00'))
+    if pending and data_at is not None:
+        live_at = datetime.fromtimestamp(data_at, timezone.utc)   # a later deployment replaced only the version record
     return {'confirmed': not pending, 'unconfirmed': sorted(pending), 'committed_at': committed.isoformat(),
             'live_at': live_at.isoformat(), 'commit_to_live_seconds': round((live_at - committed).total_seconds(), 1)}
+
+
+def superseded(live, head, run_id, unconfirmed, served, ancestor_fn=is_ancestor):
+    """Whether files this deployment could not read back were replaced by a later, verified deployment.
+
+    Deployments queue back to back on game days, so the next one can replace `deploy-version.json` (and a data file it
+    also publishes) before this run's read-back finishes. Dec 5 runs 47469242701 and 47478929562 reported failure for
+    exactly that reason although every data file they published went live. A later deployment is accepted only when:
+    its record is complete (the deploy-version contract), it is a different run, and its commit is ours or descends
+    from ours (ancestry: it can never be older information); a data file counts only when that deployment's own
+    record lists it and the live bytes match the hash it recorded (integrity). Anything else stays unconfirmed.
+    `served(path)` returns the live bytes. Returns (accepted, detail)."""
+    from . import contracts
+    if not live:
+        return False, 'live deployment record unreadable'
+    problems = contracts.validate(live, contracts.for_site(VERSION_FILE))
+    if problems:
+        return False, 'live deployment record incomplete: ' + '; '.join(problems)
+    if str(live.get('run_id')) == str(run_id):
+        return False, 'live record is this deployment'
+    try:
+        newer = live['commit'] == head or ancestor_fn(head, live['commit'])
+    except Exception as error:
+        return False, f'ancestry unavailable: {str(error)[:80]}'
+    if not newer:
+        return False, f"live commit {str(live['commit'])[:8]} does not contain {head[:8]}"
+    recorded = {f.get('path'): f.get('sha256') for f in live.get('files') or [] if isinstance(f, dict)}
+    for path in unconfirmed:
+        if path == VERSION_FILE:
+            continue
+        if path not in recorded:
+            return False, f'{path} is not recorded by the later deployment'
+        try:
+            if hashlib.sha256(served(path)).hexdigest() != recorded[path]:
+                return False, f'{path} does not match the later deployment record'
+        except Exception as error:
+            return False, f'{path} unreadable: {type(error).__name__}'
+    return True, f"superseded by run {live['run_id']} ({live['lane']}, commit {str(live['commit'])[:8]})"
 
 
 def _record(decision, detail):
@@ -321,6 +364,14 @@ def main(argv=None):
     status_only = not any(f['path'] != VERSION_FILE for f in files)
     receipt = confirm(args.live_url, files, args.commit_time)
     receipt.update(lane=args.lane, commit=args.head, run_id=args.run_id, status_only=status_only)
+    if not receipt['confirmed']:
+        base = args.live_url.rstrip('/') + '/'
+        served = lambda path: urlopen(Request(base + path + f'?t={int(time.time())}', headers={'Cache-Control': 'no-cache'}),
+                                      timeout=15).read()
+        accepted, detail = superseded(live_version(args.live_url), args.head, args.run_id, receipt['unconfirmed'], served)
+        receipt['supersession'] = detail
+        if accepted:
+            receipt.update(confirmed=True, superseded=receipt['unconfirmed'])
     if status_only:
         # A status refresh publishes no new data: its commit may be hours old, so this is not a publication latency.
         receipt['commit_to_live_seconds'] = None

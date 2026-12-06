@@ -3,6 +3,7 @@ import { ask, SUPPORTED_FORMS } from './analyst'
 import { briefing, changesSince, snapshot, type AccountabilityLike, type Link, type NationalLike, type OutlookLike, type PathsLike,
   type PersonnelLike, type PollLike, type ReportLike, type Snapshot, type Sources } from './briefing'
 import { usePublished } from './usePublished'
+import { ProvisionalFinal, teamFinal, useProvisionalFinals } from './provisionalFinals'
 import './team-briefing.css'
 
 // V10 M9: the compact favorite-team briefing on Home (inside the existing My Teams intelligence brief), what changed
@@ -41,6 +42,8 @@ export function HomeBriefing({ team, strength, onUnderstand }: { team: string; s
   const [scope, setScope] = useState<'all' | 'first'>(() => read('localStorage', SCOPE) === 'first' ? 'first' : 'all')
   const [open, setOpen] = useState(false)
   const saved = value?.saved ?? []
+  // A favorite's newest final appears in its line at once (provisional or verified), before the report includes it.
+  const finals = useProvisionalFinals(value?.report.schedule)
   const current = useMemo(() => sources ? Object.fromEntries(saved.map(t => [t, snapshot(t, sources)]).filter(([, s]) => s)) as Record<string, Snapshot> : {}, [saved, sources])
   useEffect(() => { if (Object.keys(current).length) write('localStorage', LAST_VISIT, { ...(read('localStorage', LAST_VISIT) || {}), ...current }) }, [current])
   if (!value || !sources) return null
@@ -53,6 +56,7 @@ export function HomeBriefing({ team, strength, onUnderstand }: { team: string; s
     <details className="team-briefing" onToggle={e => setOpen((e.target as HTMLDetailsElement).open)}>
       <summary aria-label={`${team}: ${lead.headline}. My Teams Briefing: ${changeCount ? `${changeCount} change${changeCount === 1 ? '' : 's'} since your last visit` : 'no changes since your last visit'}`}>
         <span><strong>{team}</strong> · {lead.headline}</span>
+        {teamFinal(finals, team) && <ProvisionalFinal event={teamFinal(finals, team)!} team={team} compact inline />}
         {' · '}<span className="briefing-open">Briefing{changeCount ? <span className="briefing-count"> · {changeCount} New</span> : null}</span></summary>
       {open && <div className="briefing-body">
         {saved.length > 1 && <label className="briefing-scope">Brief <select aria-label="Teams to brief" value={scope} onChange={e => { const v = e.target.value as 'all' | 'first'; setScope(v); write('localStorage', SCOPE, v) }}><option value="all">All My Teams</option><option value="first">First Team Only</option></select></label>}
@@ -61,6 +65,7 @@ export function HomeBriefing({ team, strength, onUnderstand }: { team: string; s
           const changes = changesSince(baseline[t], current[t], value.report)
           return <article key={t} className="briefing-card" aria-label={`${t} briefing details`}>
             {t !== team ? <p><strong>{t}</strong> · {b.headline}</p> : strength && <p className="briefing-strength"><strong>Strength {strength}</strong></p>}
+            {t !== team && teamFinal(finals, t) && <ProvisionalFinal event={teamFinal(finals, t)!} team={t} />}
             {b.path && <p>{b.path}</p>}
             <p className="briefing-changes"><strong>Since Your Last Visit:</strong> {!baseline[t] ? 'First visit saved in this browser; changes appear next time.' : changes.length ? changes.map(c => c.text).join(' · ') : 'No changes.'}</p>
             <p className="briefing-links"><button type="button" onClick={() => t === team ? onUnderstand() : value.onOpen({ label: 'Profile', tab: 'profile' }, t)}>{t === team ? 'Understand This Team' : 'Team Profile'}</button> <button type="button" onClick={() => value.onOpen({ label: 'Paths', tab: 'cfp' }, t)}>Playoff Path</button></p>

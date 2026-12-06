@@ -5,6 +5,13 @@ on:
   pull_request:
     branches: [main]
     paths:
+      # Every input that can change the shipped JavaScript runs the gzip budget below (Dec 5 2026: ten V10 frontend
+      # commits never ran it because only the analytics files were listed).
+      - 'web/src/**'
+      - 'web/index.html'
+      - 'web/package.json'
+      - 'web/vite.config.ts'
+      - 'web/tsconfig*.json'
       - 'web/src/analytics.ts'
       - 'web/src/AnalyticsPrivacy.tsx'
       - 'web/tests/*analytics*'
@@ -95,6 +102,8 @@ jobs:
         run: |
           node web/tests/fast-results-unit.mjs
           node web/tests/fast-results.mjs
+          node web/tests/provisional-visibility.mjs
+          node web/tests/season-lifecycle.mjs
       - name: Existing browser, historical and PWA regressions
         if: always()
         run: |
@@ -105,12 +114,13 @@ jobs:
           node web/tests/v6-browser.mjs
           node web/tests/table-usability.mjs
       - name: Compare gzip JavaScript against the current production source
-        # Owner-authorized Option C: current production main b204bd6 (2026-11-26).
-        # Build both revisions with the same environment and dependencies.
-        # Preserve the 10,240-byte growth allowance and every privacy/browser safeguard.
+        # Owner-authorized revised baseline (2026-12-05, PR #145): verified production main 8bee33a2, measured at
+        # 145,552 gzip bytes. Previous baseline: Option C b204bd6 (2026-11-26, 115,434 bytes). History and
+        # justification: docs/V10-RELEASE-RECORDS.md. Build both revisions with the same environment and dependencies.
+        # Preserve the 10,240-byte growth allowance and every privacy/browser safeguard; no other allowance exists.
         run: |
           cp -a web/dist /tmp/analytics-dist
-          git worktree add --detach /tmp/cfa-without-analytics b204bd6f38629540d45bfb4a885b20909b7f2c0b
+          git worktree add --detach /tmp/cfa-without-analytics 8bee33a2c220da9a57a68ebb70fd7659e8cf89d2
           ln -s "$GITHUB_WORKSPACE/web/node_modules" /tmp/cfa-without-analytics/web/node_modules
           cp web/public/*.json /tmp/cfa-without-analytics/web/public/
           npm --prefix /tmp/cfa-without-analytics/web run build

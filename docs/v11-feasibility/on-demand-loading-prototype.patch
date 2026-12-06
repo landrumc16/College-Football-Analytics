@@ -1,0 +1,67 @@
+--- a/web/src/main.tsx
++++ b/web/src/main.tsx
+@@ -2,40 +2,40 @@
+ import { ProvisionalFinal, useProvisionalFinals } from './provisionalFinals'
+ import { FavoriteDefaultsProvider, useFavoriteDefaults, useFavoriteSelection } from './FavoriteDefaults'
+ import { favoriteGame, defaultSchool, withSchoolAliases } from './favoriteDefaults'
+-import PredictionAccountability from './PredictionAccountability'
++const PredictionAccountability = React.lazy(() => import('./PredictionAccountability'))
+ import { titleCase } from './titleCase'
+ import { IntelligenceRankings, IntelligenceMatchup, IntelligenceResearch, PostseasonInterpretation } from './Intelligence'
+-import PlayoffScenarios from './PlayoffScenarios'
++const PlayoffScenarios = React.lazy(() => import('./PlayoffScenarios'))
+ import { hypothetical } from './hypothetical'
+-import PlayoffPaths from './PlayoffPaths'
++const PlayoffPaths = React.lazy(() => import('./PlayoffPaths'))
+ import { BriefingContext, FootballAnalyst, type BriefingValue } from './TeamBriefing'
+ import type { Link as BriefingLink } from './briefing'
+ import AnalyticsPrivacy from './AnalyticsPrivacy'
+ import PollRankings, { type PollSortKey } from './PollRankings'
+ import { analyticsError, observePage, setAnalyticsSchools } from './analytics'
+ import DataBoundary from './DataBoundary'
+-import ProgramContext from './ProgramContext'
+-import PredictionResearch from './PredictionResearch'
++const ProgramContext = React.lazy(() => import('./ProgramContext'))
++const PredictionResearch = React.lazy(() => import('./PredictionResearch'))
+ import React, { useEffect, useMemo, useRef, useState } from 'react'
+ import { createRoot } from 'react-dom/client'
+ import './style.css'
+-import ProgramIntelligence from './ProgramIntelligence'
++const ProgramIntelligence = React.lazy(() => import('./ProgramIntelligence'))
+ import TeamProfile, { matchingForecast } from './TeamProfile'
+ import MarketAnalysis, { type MarketGame } from './MarketAnalysis'
+ import SchoolSearch from './SchoolSearch'
+ import { rankSchools } from './schoolSearch'
+-import ProgramReportCard from './ProgramReportCard'
+-import ForecastEvidence from './ForecastEvidence'
+-import HistoricalResults from './HistoricalResults'
+-import HistoricalGameCoverage from './HistoricalGameCoverage'
++const ProgramReportCard = React.lazy(() => import('./ProgramReportCard'))
++const ForecastEvidence = React.lazy(() => import('./ForecastEvidence'))
++const HistoricalResults = React.lazy(() => import('./HistoricalResults'))
++const HistoricalGameCoverage = React.lazy(() => import('./HistoricalGameCoverage'))
+ import { destinations, SectionTabs, type View as NavigationView } from './Navigation'
+-import OffenseDefense from './OffenseDefense'
+-import ModelProjections from './ModelProjections'
+-import WhyThisPrediction from './WhyThisPrediction'
+-import PostseasonGames from './Postseason'
++const OffenseDefense = React.lazy(() => import('./OffenseDefense'))
++const ModelProjections = React.lazy(() => import('./ModelProjections'))
++const WhyThisPrediction = React.lazy(() => import('./WhyThisPrediction'))
++const PostseasonGames = React.lazy(() => import('./Postseason'))
+ import { freshness, statusSummary, type FreshnessItem, type MonitorStatus } from './dataFreshness'
+ import { loadMonitorStatus } from './monitorStatus'
+-import ApplicationHealth from './ApplicationHealth'
++const ApplicationHealth = React.lazy(() => import('./ApplicationHealth'))
+ import { Explain, StatExplain, Takeaway } from './StatExplain'
+ import { cfpTakeaway, expectationTakeaway, outlookTakeaway, rankingsTakeaway } from './statTakeaways'
+ import './data-freshness.css'
+@@ -47,7 +47,7 @@
+ import EditorialHome, { EditorialMasthead, EditorialNavigation } from './EditorialHome'
+ import './editorial-polish.css'
+ import './sticky-tables.css'
+-import ResearchLab from './ResearchLab'
++const ResearchLab = React.lazy(() => import('./ResearchLab'))
+ 
+ type RecruitingResearch = { historical_asof_verified: false; joined_team_seasons: number; scorecard: { evaluated_team_seasons: number; heldout_seasons: number; win_mae: number }; program_recruiting_residuals: { programs: { team: string; heldout_seasons: number; average_wins_above_recruiting_baseline: number }[] } }
+ type Team = { ranking_explanation?: { wins_contribution: number; rating_contribution: number; tie_break_contribution: number; score: number; scope: string }; rank: number; team: string; rating: number; wins: number; losses: number; projected_wins: number; projected_conference_wins: number; rank_score: number }

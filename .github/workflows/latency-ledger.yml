@@ -8,6 +8,14 @@ on:
     workflows: ['Event-driven game-day watcher']
     types: [completed]
     branches: [main]
+  # GitHub raises no workflow_run event for watcher runs started with GITHUB_TOKEN (the chain and the keeper), so each
+  # watcher run requests its own recording at its end; every pass also catches up any finished run not yet merged.
+  workflow_dispatch:
+    inputs:
+      watcher_run:
+        description: Finished watcher run whose event ledger to merge (the catch-up merges any others not yet recorded)
+        type: string
+        default: ''
 
 permissions:
   contents: write    # commits operations/latency-ledger.json
@@ -26,27 +34,47 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Retrieve the watcher's event ledger
-        id: ledger
-        continue-on-error: true
-        uses: actions/download-artifact@v4
-        with:
-          name: event-ledger
-          run-id: ${{ github.event.workflow_run.id }}
-          github-token: ${{ github.token }}
-          path: /tmp/watcher
+      - name: Retrieve the event ledgers of every finished watcher run not yet recorded
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRIGGER_RUN: ${{ github.event.workflow_run.id || inputs.watcher_run }}
+        run: |
+          mkdir -p /tmp/watcher
+          # Every page back to the 30-day artifact retention, so an older unrecorded run is still found.
+          since=$(date -u -d '30 days ago' +%Y-%m-%d)
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/event-watcher.yml/runs?status=completed&created=%3E%3D$since&per_page=100" \
+            --jq '.workflow_runs[]' | jq -s . > /tmp/watcher/runs.json
+          { [ -n "$TRIGGER_RUN" ] && echo "$TRIGGER_RUN"; PYTHONPATH=src python -m cfb_analytics.latency_ledger pending --runs /tmp/watcher/runs.json; } \
+            | grep -E '^[0-9]+$' | sort -un > /tmp/watcher/ids
+          while read -r id; do
+            if gh run download "$id" -n event-ledger -D "/tmp/watcher/$id" -R "$GITHUB_REPOSITORY" 2>/dev/null; then
+              echo "run $id: event ledger retrieved"
+            # Recorded as absent only when the run's own artifact list confirms it kept no live ledger; a failed
+            # download or listing stays pending for the next pass.
+            elif kept=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts?per_page=100" \
+                --jq '[.artifacts[] | select(.name == "event-ledger" and (.expired | not))] | length') && [ "$kept" = 0 ]; then
+              mkdir -p "/tmp/watcher/$id" && touch "/tmp/watcher/$id/ABSENT"
+              echo "run $id: no event ledger kept"
+            else
+              echo "::warning::run $id: event ledger not retrieved; left pending for the next pass"
+            fi
+          done < /tmp/watcher/ids
       - name: Merge and commit
-        if: steps.ledger.outcome == 'success'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           for attempt in 1 2 3; do
             git fetch -q origin main && git reset -q --hard origin/main
-            PYTHONPATH=src python -m cfb_analytics.latency_ledger merge /tmp/watcher/event-ledger.json \
-              --run-id "${{ github.event.workflow_run.id }}"
+            while read -r id; do
+              if [ -f "/tmp/watcher/$id/event-ledger.json" ]; then
+                PYTHONPATH=src python -m cfb_analytics.latency_ledger merge "/tmp/watcher/$id/event-ledger.json" --run-id "$id"
+              elif [ -f "/tmp/watcher/$id/ABSENT" ]; then
+                PYTHONPATH=src python -m cfb_analytics.latency_ledger merge --absent --run-id "$id"
+              fi
+            done < /tmp/watcher/ids
             git add operations/latency-ledger.json
             git diff --cached --quiet && { echo 'Latency ledger unchanged.'; exit 0; }
             git commit -q -m "Record publication latency" && git push -q origin HEAD:main && exit 0
             sleep $((attempt * 5))
           done
-          echo '::warning::latency ledger not recorded after 3 attempts (the next watcher run merges its own report)'
+          echo '::warning::latency ledger not recorded after 3 attempts (the next recorder pass catches up)'

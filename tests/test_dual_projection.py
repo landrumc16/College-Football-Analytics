@@ -107,7 +107,12 @@ def test_published_projections_are_internally_consistent():
     import json
     from pathlib import Path
     data = json.loads(Path("web/public/dual-projections.json").read_text())
-    assert data["games"] and len(data["teams"]) >= 130
+    assert len(data["teams"]) >= 130 and isinstance(data["games"], list)
+    # Games are required while the season report has any left to play. After the last regular-season game (Army-Navy,
+    # Dec 12) none remain: an empty list is then legitimate and every team check below still applies (no remaining
+    # games, expected wins equal to wins). A missing list, or an empty one while games remain, still fails.
+    remaining = [g for g in json.loads(Path("data/season-2026-report.json").read_text())["schedule"] if not g.get("completed")]
+    assert data["games"] or not remaining
     for g in data["games"]:
         for k in ("standard", "momentum"):
             m = g[k]

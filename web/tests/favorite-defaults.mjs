@@ -70,7 +70,10 @@ try{
   const match=field(p,'Scenario matchup');await match.waitFor()
   if(hasPendingGame(report,'Texas Tech')){await p.waitForFunction(()=>document.querySelector('[aria-label="Scenario matchup"]')?.value)
   assert.match(await match.locator('option:checked').innerText(),/Texas Tech/)}
-  await value(p,'Scenario winner','') // selecting a game never forces its outcome
+  // No favorite game left (e.g. after its season or conference title game): choose any remaining game, so the check
+  // that selecting a game never forces its outcome still runs in every season phase that has games left.
+  else if(await match.locator('option').count()>1)await match.selectOption({index:1})
+  if(await match.inputValue())await value(p,'Scenario winner','') // selecting a game never forces its outcome // selecting a game never forces its outcome
   for(const destination of ['Home','Rankings','Teams','Playoffs','Research']){await section(p,destination);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1)}
   await section(p,'Home');await p.locator('.editorial-favorite-editor > summary').click();await p.getByRole('button',{name:'Remove Texas Tech from favorites',exact:true}).click()
   await section(p,'Teams','Team Profiles');await value(p,'Choose School','Baylor')
