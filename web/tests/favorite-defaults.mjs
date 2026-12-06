@@ -68,9 +68,13 @@ try{
   await section(p,'Home');await section(p,'Research','Market Intelligence');assert.equal(await p.locator('.market-selected-game').innerText(),chosen)
   await section(p,'Playoffs');await p.getByRole('button',{name:'Explore Scenarios',exact:true}).click()
   const match=field(p,'Scenario matchup');await match.waitFor()
+  await p.waitForFunction(()=>{const s=document.querySelector('[aria-label="Scenario matchup"]');return s&&!s.disabled})
   if(hasPendingGame(report,'Texas Tech')){await p.waitForFunction(()=>document.querySelector('[aria-label="Scenario matchup"]')?.value)
   assert.match(await match.locator('option:checked').innerText(),/Texas Tech/)}
-  await value(p,'Scenario winner','') // selecting a game never forces its outcome
+  else{ // Season stage: no Texas Tech game left, so nothing is preselected and no winner control is offered until a game is chosen.
+   assert.equal(await match.inputValue(),'');assert.equal(await p.getByLabel('Scenario winner',{exact:true}).count(),0)
+   if(await match.locator('option').count()>1)await match.selectOption({index:1})}
+  if(await match.inputValue())await value(p,'Scenario winner','') // selecting a game never forces its outcome
   for(const destination of ['Home','Rankings','Teams','Playoffs','Research']){await section(p,destination);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1)}
   await section(p,'Home');await p.locator('.editorial-favorite-editor > summary').click();await p.getByRole('button',{name:'Remove Texas Tech from favorites',exact:true}).click()
   await section(p,'Teams','Team Profiles');await value(p,'Choose School','Baylor')
