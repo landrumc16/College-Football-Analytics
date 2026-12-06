@@ -1,11 +1,11 @@
 {
   "season": 2026,
-  "retrieved_at": "2026-12-06T04:56:22.617781+00:00",
+  "retrieved_at": "2026-12-06T05:09:48.745840+00:00",
   "source": "collegefootballdata.com/games",
   "summary": {
     "scheduled": 3793,
-    "completed": 3776,
-    "pending": 17
+    "completed": 3777,
+    "pending": 16
   },
   "games": [
     {
@@ -45134,9 +45134,9 @@
       "week": 14,
       "home": "UTSA",
       "away": "North Texas",
-      "completed": false,
-      "home_score": null,
-      "away_score": null,
+      "completed": true,
+      "home_score": 39,
+      "away_score": 38,
       "neutral_site": false,
       "start_date": "2026-12-06T01:00:00.000Z"
     },
@@ -45525,5 +45525,5 @@
       "start_date": "2026-12-12T20:00:00.000Z"
     }
   ],
-  "data_changed_at": "2026-12-06T04:36:00.080272+00:00"
+  "data_changed_at": "2026-12-06T05:09:48.745840+00:00"
 }
