@@ -1,0 +1,36 @@
+{
+  "batch_id": "ai-20261206T011332Z-dc02fa94ff2b",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Texas",
+        "away_score": 17,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "georgiadogs.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://georgiadogs.com",
+            "url": "https://georgiadogs.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401869545,
+        "home": "Georgia",
+        "home_score": 34,
+        "independent_families": [
+          "georgiadogs.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-06T01:13:32.335189+00:00",
+        "overtime": false,
+        "published_at": "2026-12-06T01:13:32.335189+00:00",
+        "source": "https://georgiadogs.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      }
+    }
+  ]
+}
