@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-07T02:23:58.257154+00:00",
+ "retrieved_at": "2026-12-07T03:48:03.204527+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -338,6 +338,21 @@
    ]
   },
   {
+   "home": "Air Force",
+   "away": "UTSA",
+   "neutral_site": true,
+   "start_date": "2026-12-23T22:30:00Z",
+   "venue": "Fort Worth, TX",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://goairforcefalcons.com",
+     "url": "https://goairforcefalcons.com/calendar.ashx/calendar.ics?sport_id=4"
+    }
+   ]
+  },
+  {
    "home": "Oregon State",
    "away": "Stanford",
    "neutral_site": true,
@@ -384,7 +399,7 @@
    "away": "Wyoming",
    "neutral_site": true,
    "start_date": "2026-12-24T19:30:00Z",
-   "venue": "Albuquereque, N.M., University Stadium",
+   "venue": "Albuquerque, N.M., University Stadium",
    "label": "",
    "status": "verified",
    "sources": [
@@ -747,11 +762,15 @@
    "start_date": "2027-01-02T17:00:00Z",
    "venue": "Camping World Stadium",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://soonersports.com",
      "url": "https://soonersports.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://uwbadgers.com",
+     "url": "https://uwbadgers.com/calendar.ashx/calendar.ics?sport_id=1"
     }
    ]
   },
