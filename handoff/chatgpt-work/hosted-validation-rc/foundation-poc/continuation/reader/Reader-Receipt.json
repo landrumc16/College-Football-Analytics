@@ -1,0 +1,26 @@
+{
+  "implementation_sha256": {
+    "reader.mjs": "6b2c0febe2f02d4f263ec9714cb0bafe6f2c2440136037c59f870f6171b7a19d",
+    "test.mjs": "11069881e8bf7718704f9d3c9654cae5d3c804aa25f6085ca66652275cd3b448",
+    "http-readback.mjs": "b3873d7e18d068173f58bcfc99470685895279d6b66e23cfb8bdf0af4a5abedd"
+  },
+  "fixture": {
+    "checks": 16,
+    "passed": true,
+    "wall_ms": 8.029986000000008,
+    "node": "v24.22.3",
+    "evidence_kind": "local controlled fixtures; no browser or installed PWA demonstration",
+    "production_spec_revision": "793f150bb2c9998db44df019641c97a1fe3e42bc"
+  },
+  "publisher_integration": {
+    "passed": true,
+    "checks": 8,
+    "requests": 19,
+    "transport": "ordinary loopback HTTP, separate independent Node consumer of Python publisher files",
+    "external_public": false,
+    "complete_revision": 2
+  },
+  "scope": "Controlled local tests; external public CDN/PWA untested",
+  "service_cost_usd": 0,
+  "production_writes": 0
+}

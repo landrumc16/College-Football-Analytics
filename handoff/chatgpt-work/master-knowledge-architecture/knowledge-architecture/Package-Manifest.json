@@ -1,0 +1,262 @@
+{
+  "source_commit": "c517803eea0242124cb61c89e1e2370f026bed99",
+  "production_changes": 0,
+  "hosted_resources_created": 0,
+  "scope": "knowledge-first design plus local standard-library proof",
+  "files": {
+    "knowledge-architecture/Application-Retrieval-Guide.md": {
+      "bytes": 15689,
+      "sha256": "376fe58b6d159e8aa306cd863c3025a03e3d36e29180c36b56bb636bd79b661a"
+    },
+    "knowledge-architecture/CabinetInventory.md": {
+      "bytes": 14805,
+      "sha256": "747de73440e0c158c9cafb119b46fa0f2bdea55fdf56dea2887712e3873c3a09"
+    },
+    "knowledge-architecture/DetailedFolderRecordDirectory.md": {
+      "bytes": 44721,
+      "sha256": "89b251fc7a4a2aa848ead0b6fd204814567b8a506da79ec0730671c8bc5cd1ba"
+    },
+    "knowledge-architecture/Executive-Decision-Brief.md": {
+      "bytes": 7688,
+      "sha256": "d3d868bf4b19f74c15aa998a755bd639cca3b9b6d853743198d19bd75856a4fc"
+    },
+    "knowledge-architecture/Knowledge-Catalog-Preview.html": {
+      "bytes": 217439,
+      "sha256": "eb395724861b3dc0e38cb1cd4f52fb46874b5585a196905059f66738741e4aed"
+    },
+    "knowledge-architecture/Knowledge-First-Roadmap.md": {
+      "bytes": 8728,
+      "sha256": "e1ba70e7102e21caaa1dd361a7deff3382e47abbc58c919eb3d19f1c75bbf365"
+    },
+    "knowledge-architecture/Master-Knowledge-Architecture.md": {
+      "bytes": 194657,
+      "sha256": "1b542c02683438abcbe00b83514bf20339f28918643ae35269143e16319d3854"
+    },
+    "knowledge-architecture/Missing-Information-And-Acquisition.md": {
+      "bytes": 8593,
+      "sha256": "3c04b35cb5876142859a0492854011c899748a6d407c9c9578b6dcaf3fd2db74"
+    },
+    "knowledge-architecture/Preservation-And-Reuse-Register.md": {
+      "bytes": 3443,
+      "sha256": "6a09cb55bc669042932f6db7b2ad9122fb65dc59f1f10f46f6c20bbca69d1b5a"
+    },
+    "knowledge-architecture/Proof-Validation-And-Limits.md": {
+      "bytes": 5063,
+      "sha256": "cdfa98b5518b567b32bb89babddd55c7bf4e613bc6891b91b6dd6adf59f2d78b"
+    },
+    "knowledge-architecture/README.md": {
+      "bytes": 2812,
+      "sha256": "3d1a83f4552c3995128aa06ab5126c5b3473e5cb3b773b61450327673374c065"
+    },
+    "knowledge-architecture/Requirements-Knowledge-Traceability.csv": {
+      "bytes": 190221,
+      "sha256": "ee081747d383dc2e35f5fa8ddbfdcc3414a01155ff716d66d30f750ff4fe746b"
+    },
+    "knowledge-architecture/Requirements-Preservation.json": {
+      "bytes": 791,
+      "sha256": "27bb0ca0dc2ff8c255e0fe0a073a606a5f44dfcd7e0fbe754d56184df32e8ee8"
+    },
+    "knowledge-architecture/Research-Integration.md": {
+      "bytes": 10567,
+      "sha256": "8ad9cf5ff494254a5ffa491c05269c19790488b86dea7d842a8e829341653de5"
+    },
+    "knowledge-architecture/Storage-And-Infrastructure-Decision.md": {
+      "bytes": 6143,
+      "sha256": "569742f1f3458c297a19d693aabc874f2b1a76db520928efddb65bda5c57b49e"
+    },
+    "knowledge-architecture/audit-evidence/Independent-Review-Receipt.json": {
+      "bytes": 1294,
+      "sha256": "f5a069819297cdddafbe863370b5aaf725e8b07fcba3bfc2d76fd310a5aa4629"
+    },
+    "knowledge-architecture/audit-evidence/Independent-Review.md": {
+      "bytes": 2894,
+      "sha256": "3e0c62bd809d882d811a3bbd753f6328e4a19719aa91553ee288d21833d6ba8a"
+    },
+    "knowledge-architecture/audit-evidence/Independent-Tests-After-Root-Fixes.txt": {
+      "bytes": 1978,
+      "sha256": "47ea12edba29b32e857a56c6f2516ef6c412d6bcead17f38dc4df28db73872bc"
+    },
+    "knowledge-architecture/audit-evidence/Independent-Tests-Final.txt": {
+      "bytes": 2133,
+      "sha256": "be82b5091a6f9a6cb9803bf737c7757bfc4ac4c5ce2d964719b03abc808c54f4"
+    },
+    "knowledge-architecture/audit-evidence/Independent-Tests-Initial.txt": {
+      "bytes": 4798,
+      "sha256": "e009ec96b07544e820d4111875cb85540ad1fde08e53d9d7c795bf15f89a9241"
+    },
+    "knowledge-architecture/audit-evidence/Ranking-Identity-Gap.json": {
+      "bytes": 51,
+      "sha256": "faa2228cb9b43da126a6a9e10d0c713ec7eb41ab1666c11f1363b08f21797a3d"
+    },
+    "knowledge-architecture/audit-evidence/build_inventory.py": {
+      "bytes": 4230,
+      "sha256": "946e7acff734a06c1c865e35625e71f901f35200e8553c5e39bf8ef124624447"
+    },
+    "knowledge-architecture/audit-evidence/expected-tree.json": {
+      "bytes": 570094,
+      "sha256": "140201459ce66869ba2936937640ba2e234e7547e38fd97a6941136148a1f4f0"
+    },
+    "knowledge-architecture/audit-evidence/inventory-summary.json": {
+      "bytes": 616,
+      "sha256": "0002b3c3cbe32d9cd82ee5844bf62e81d59b77d73b9f48e56c964c60e0ee740f"
+    },
+    "knowledge-architecture/audit-evidence/record-shapes.json": {
+      "bytes": 267126,
+      "sha256": "82ba96ed18706ffd330d36310b0659e5a6dececb6d1614154f2bf3e914617a21"
+    },
+    "knowledge-architecture/audit-evidence/source-acquisition.json": {
+      "bytes": 732,
+      "sha256": "c4407b9913e9bc2621cd48c9064d4e3351d2d9a40c95811a94de2c7c32c5a9d1"
+    },
+    "knowledge-architecture/build_package.py": {
+      "bytes": 4431,
+      "sha256": "f18b36cb0e0e42ecadffa8743507d9975920094f67eba2ee47d7d2302e74bfb3"
+    },
+    "knowledge-architecture/build_traceability.py": {
+      "bytes": 22127,
+      "sha256": "4e51ed0ace9821ccc47393357664240ee966fc13e288e690bd612c70614154eb"
+    },
+    "knowledge-architecture/cabinet-spec-validation.json": {
+      "bytes": 638,
+      "sha256": "a556bd03f220bfd165fdd2610f4fe09f6cd95220391a4ffa63bddaed154fe48c"
+    },
+    "knowledge-architecture/cabinet-specs.json": {
+      "bytes": 61613,
+      "sha256": "fb05c15a7c084579d678d8a801094449233edce18aa110711ccd555674d95cd5"
+    },
+    "knowledge-architecture/docs/Knowledge-Relationship-Map.md": {
+      "bytes": 12394,
+      "sha256": "644e8f537fe3f4a91f29f19fa82cfff0cbfd7ba805bc1808a3cfa4806ec6d691"
+    },
+    "knowledge-architecture/docs/Master-Catalog-Specification.md": {
+      "bytes": 28570,
+      "sha256": "38f786ce57fe26453caea596807afdd91aed1ab6e79fbcaee85a4a2acdf785c1"
+    },
+    "knowledge-architecture/docs/Universal-Filing-Standards.md": {
+      "bytes": 14209,
+      "sha256": "5f409bbad70d4e7d9bd27df94cf81ef0e88b1133947608fdae1513c1b877685d"
+    },
+    "knowledge-architecture/migration.csv": {
+      "bytes": 664012,
+      "sha256": "aa62c7be58ba607cf77d8e8118b0b9adba60c7ebfe4474889c5abb9a75e96257"
+    },
+    "knowledge-architecture/proof/build_preview.py": {
+      "bytes": 8054,
+      "sha256": "602c8124742f50c7f2d6deb146945493030b8256cecaa7a4a20dc469041cae14"
+    },
+    "knowledge-architecture/proof/catalog.py": {
+      "bytes": 23269,
+      "sha256": "1b0b4962d6276b545629ec084631fd6958eb7a087c88c4e06c75bce13da344f1"
+    },
+    "knowledge-architecture/proof/demo.py": {
+      "bytes": 15471,
+      "sha256": "af938f4e2947a43f1b68aecac67ad96c64acff84f546a34d19c85c2bf8541791"
+    },
+    "knowledge-architecture/proof/filing.py": {
+      "bytes": 1139,
+      "sha256": "65f5cfc00d966ae99a9c247779dbba008368895260082aa3e5045ad3a8bd4c9c"
+    },
+    "knowledge-architecture/proof/serve.py": {
+      "bytes": 2399,
+      "sha256": "65bd155c0522d78d74ab02184c92fb31880e43e753a22058234ffe4baff57add"
+    },
+    "knowledge-architecture/proof/test_catalog.py": {
+      "bytes": 7546,
+      "sha256": "b7fc5ebb27e3775d9fb0a164714e311b9177cef06642ad410d23087ed0b5e4fe"
+    },
+    "knowledge-architecture/proof/test_independent.py": {
+      "bytes": 8904,
+      "sha256": "9b27f52457cda9d85ad57648ff5e99611b659844b63ef2573b12e39f148b87b4"
+    },
+    "knowledge-architecture/proof/verify_http.py": {
+      "bytes": 2607,
+      "sha256": "68f208ae62a3393e5f55c068820ec1e9e143b080ca2976a5e5430e316b5d4702"
+    },
+    "knowledge-architecture/resources.md": {
+      "bytes": 4926,
+      "sha256": "78beb285b3d51dca7abfaefbc96c06fc919d81e4f7af69436cb62cf896675cfd"
+    },
+    "knowledge-architecture/results/HTTP-Receipt.json": {
+      "bytes": 1066,
+      "sha256": "c1a11fb13d1410989acfb7934b428c76d9bd6285b3c321c3fb93d020318a2c4a"
+    },
+    "knowledge-architecture/results/Proof-Receipt.json": {
+      "bytes": 2999,
+      "sha256": "8ab093c1be9392e09c1a0710b05a1b641438c92098a5bb967ef3c2304132376b"
+    },
+    "knowledge-architecture/results/Prototype-Scope.json": {
+      "bytes": 961,
+      "sha256": "c622a32e2f0cce87fe7dcaa4b0701da33baa4cc72ef1399081d8f63359bfdd23"
+    },
+    "knowledge-architecture/results/catalog-snapshot.json": {
+      "bytes": 209343,
+      "sha256": "e758e3f4594079ae0983b2a5269763caa263086aaad3fb356a999f6dcdcdbf77"
+    },
+    "knowledge-architecture/results/demo.log": {
+      "bytes": 1137,
+      "sha256": "dd0a29b77ab2fabadb138e83d36d5b91f7f5a588cb534d3efabd366f2604c09c"
+    },
+    "knowledge-architecture/results/preview-script.mjs": {
+      "bytes": 3711,
+      "sha256": "5f02b8e67ef0025530e144dce85779e982ff6f43e9e79755c553be2b35621282"
+    },
+    "knowledge-architecture/results/scenario-receipts.json": {
+      "bytes": 1547,
+      "sha256": "ded3d129589b978ff121ac81fa5e7be3a9dff4f27a6ebda1b980ed024cb86474"
+    },
+    "knowledge-architecture/results/tests.log": {
+      "bytes": 4273,
+      "sha256": "7f9b9e1bf161c4c7053ba4de205eba3e88acbb9a28fd40ada02953ce7a66ff5b"
+    },
+    "knowledge-architecture/retained-sample.json": {
+      "bytes": 25899,
+      "sha256": "43ddbea6d96e4436639bb0be1e52358ede998528b8348cff33961b5c92c070a9"
+    },
+    "knowledge-architecture/sourceaudit.md": {
+      "bytes": 8676,
+      "sha256": "05598f0d8da5c4cacb4fdfe73dcc51ba591989dc69b8750e01ae57e7bb5e7da5"
+    },
+    "knowledge-architecture/sourcesregister.csv": {
+      "bytes": 2256,
+      "sha256": "315b87610ced4106a28c3a97b9e1c9523d96e8e19bf9b8c5f89b6da1be32a862"
+    },
+    "prior/foundation-poc/hosted-validation/Requirements-Hosted-Validation.csv": {
+      "bytes": 144455,
+      "sha256": "b8af7c77de5081e441fe27a002450eaa6302a35349cde7eecf8528507eae1551"
+    },
+    "prior/foundation-poc/hosted-validation/parity/Latest-Production-Parity.md": {
+      "bytes": 7091,
+      "sha256": "a094d3738e497086f281028410ef0893bc5d43ffc0f0afe0fd769e6ae66064f9"
+    },
+    "prior/foundation-poc/continuation/portability/Numerical-Environment-Lock.json": {
+      "bytes": 2689,
+      "sha256": "6f9568dee91cfeafa41ddd039458507693e9490bbeb0438e7c5240626972aa8c"
+    },
+    "prior/foundation-poc/continuation/portability/Runtime-Acquisition-Lock.json": {
+      "bytes": 493,
+      "sha256": "04bfa2f59868daa29123b92fbdd28eb73f2d30351fc006af19559d1c2c0d3488"
+    },
+    "prior/foundation-poc/results/pass_b/P3-receipt.json": {
+      "bytes": 4088,
+      "sha256": "e0edb6dde3f753ea0edbd097b10b5bedef6734c2a9de6eb19a96380d4f8c3936"
+    },
+    "prior/foundation-poc/results/pass_b/P3-measurements.json": {
+      "bytes": 20832,
+      "sha256": "4b2e6975b9ae5a46710aaf3b5f9519349286b40993364ef4ffaf19eeb365f029"
+    },
+    "prior/continuation-inputs/SELECTION-SUNDAY-PRODUCTION-VERIFICATION-2026-12-07.md": {
+      "bytes": 11180,
+      "sha256": "d27f76423d9e779887ff7eb28460f132d52cf651f92d1b8fbdfc2e9044ef4b3b"
+    },
+    "prior/continuation-inputs/MAINTENANCE-MODE-TRANSITION-2026-12-07.md": {
+      "bytes": 6300,
+      "sha256": "7b7c144fc076f1ee3682129129a634fbd0cce6d09752b9446e906a6bb0868186"
+    }
+  },
+  "exclusions": [
+    "complete source checkout and compressed archive",
+    "generated SQLite/WAL and content-object copies (reproducible with demo.py)",
+    "Python caches",
+    "binary runtimes and original full prior package"
+  ]
+}

@@ -1,0 +1,1274 @@
+{
+  "scope": "retained-source demonstration; no new provider acquisition; current snapshot is not independently reverified",
+  "commit": "c517803eea0242124cb61c89e1e2370f026bed99",
+  "provenance": {
+    "data/season-2026-report.json": {
+      "sha256": "192b3446503aee79381eb9abb7d620b4db6e031684d822bc22a35360f87fd4d0",
+      "url": "https://github.com/landrumc16/College-Football-Analytics/blob/c517803eea0242124cb61c89e1e2370f026bed99/data/season-2026-report.json"
+    },
+    "data/poll-2026-snapshot.json": {
+      "sha256": "e8c743acadfd5a81341d511501cd2e74df5b65c1e7d2ab4752b86546aa70e64c",
+      "url": "https://github.com/landrumc16/College-Football-Analytics/blob/c517803eea0242124cb61c89e1e2370f026bed99/data/poll-2026-snapshot.json"
+    },
+    "data/cfp-selections-2026.json": {
+      "sha256": "2d500c2df00c6844e8c3361857f0f68f98e12b3422d854402f8317a291460808",
+      "url": "https://github.com/landrumc16/College-Football-Analytics/blob/c517803eea0242124cb61c89e1e2370f026bed99/data/cfp-selections-2026.json"
+    },
+    "research/v10/studies/R9.json": {
+      "sha256": "d013ecfc7a7f80773bf5695a9e6c0a3aed7397347813f36b751a8c8add313db9",
+      "url": "https://github.com/landrumc16/College-Football-Analytics/blob/c517803eea0242124cb61c89e1e2370f026bed99/research/v10/studies/R9.json"
+    }
+  },
+  "games": [
+    {
+      "game_id": 401856634,
+      "week": 1,
+      "home": "Alabama",
+      "away": "East Carolina",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 48,
+      "away_score": 10
+    },
+    {
+      "game_id": 401856635,
+      "week": 1,
+      "home": "Arkansas",
+      "away": "North Alabama",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 31,
+      "away_score": 14
+    },
+    {
+      "game_id": 401856636,
+      "week": 1,
+      "home": "Auburn",
+      "away": "Baylor",
+      "neutral_site": true,
+      "completed": true,
+      "home_score": 17,
+      "away_score": 16
+    },
+    {
+      "game_id": 401856637,
+      "week": 1,
+      "home": "Florida",
+      "away": "Florida Atlantic",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 66,
+      "away_score": 21
+    },
+    {
+      "game_id": 401856658,
+      "week": 1,
+      "home": "Georgia",
+      "away": "Tennessee State",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 63,
+      "away_score": 3
+    },
+    {
+      "game_id": 401856659,
+      "week": 1,
+      "home": "Kentucky",
+      "away": "Youngstown State",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 45,
+      "away_score": 13
+    },
+    {
+      "game_id": 401856660,
+      "week": 1,
+      "home": "LSU",
+      "away": "Clemson",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 51,
+      "away_score": 10
+    },
+    {
+      "game_id": 401856661,
+      "week": 1,
+      "home": "Ole Miss",
+      "away": "Louisville",
+      "neutral_site": true,
+      "completed": true,
+      "home_score": 41,
+      "away_score": 38
+    },
+    {
+      "game_id": 401856662,
+      "week": 1,
+      "home": "Mississippi State",
+      "away": "ULM",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 62,
+      "away_score": 13
+    },
+    {
+      "game_id": 401856663,
+      "week": 1,
+      "home": "Missouri",
+      "away": "Arkansas-Pine Bluff",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 54,
+      "away_score": 14
+    },
+    {
+      "game_id": 401856664,
+      "week": 1,
+      "home": "Oklahoma",
+      "away": "UTEP",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 51,
+      "away_score": 0
+    },
+    {
+      "game_id": 401856665,
+      "week": 1,
+      "home": "South Carolina",
+      "away": "Kent State",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 57,
+      "away_score": 0
+    },
+    {
+      "game_id": 401856666,
+      "week": 1,
+      "home": "Tennessee",
+      "away": "Furman",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 56,
+      "away_score": 9
+    },
+    {
+      "game_id": 401856667,
+      "week": 1,
+      "home": "Texas",
+      "away": "Texas State",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 59,
+      "away_score": 7
+    },
+    {
+      "game_id": 401856668,
+      "week": 1,
+      "home": "Texas A&M",
+      "away": "Missouri State",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 50,
+      "away_score": 0
+    },
+    {
+      "game_id": 401856669,
+      "week": 1,
+      "home": "Vanderbilt",
+      "away": "Austin Peay",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 28,
+      "away_score": 9
+    },
+    {
+      "game_id": 401856766,
+      "week": 1,
+      "home": "TCU",
+      "away": "North Carolina",
+      "neutral_site": true,
+      "completed": true,
+      "home_score": 10,
+      "away_score": 15
+    },
+    {
+      "game_id": 401856767,
+      "week": 1,
+      "home": "UCF",
+      "away": "Bethune-Cookman",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 73,
+      "away_score": 6
+    },
+    {
+      "game_id": 401856768,
+      "week": 1,
+      "home": "Utah",
+      "away": "Idaho",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 66,
+      "away_score": 14
+    },
+    {
+      "game_id": 401856769,
+      "week": 1,
+      "home": "Kansas",
+      "away": "Long Island University",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 51,
+      "away_score": 6
+    },
+    {
+      "game_id": 401856770,
+      "week": 1,
+      "home": "Texas Tech",
+      "away": "Abilene Christian",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 33,
+      "away_score": 10
+    },
+    {
+      "game_id": 401856771,
+      "week": 1,
+      "home": "Kansas State",
+      "away": "Nicholls",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 71,
+      "away_score": 3
+    },
+    {
+      "game_id": 401856772,
+      "week": 1,
+      "home": "Tulsa",
+      "away": "Oklahoma State",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 24,
+      "away_score": 10
+    },
+    {
+      "game_id": 401856773,
+      "week": 1,
+      "home": "Arizona",
+      "away": "Northern Arizona",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 35,
+      "away_score": 7
+    },
+    {
+      "game_id": 401856774,
+      "week": 1,
+      "home": "Arizona State",
+      "away": "Morgan State",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 70,
+      "away_score": 7
+    },
+    {
+      "game_id": 401856775,
+      "week": 1,
+      "home": "BYU",
+      "away": "Utah Tech",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 63,
+      "away_score": 7
+    },
+    {
+      "game_id": 401856776,
+      "week": 1,
+      "home": "Georgia Tech",
+      "away": "Colorado",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 13,
+      "away_score": 14
+    },
+    {
+      "game_id": 401856777,
+      "week": 1,
+      "home": "Cincinnati",
+      "away": "Boston College",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 34,
+      "away_score": 15
+    },
+    {
+      "game_id": 401856778,
+      "week": 1,
+      "home": "Houston",
+      "away": "Oregon State",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 33,
+      "away_score": 20
+    },
+    {
+      "game_id": 401856779,
+      "week": 1,
+      "home": "Iowa State",
+      "away": "Southeast Missouri State",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 38,
+      "away_score": 10
+    },
+    {
+      "game_id": 401856780,
+      "week": 1,
+      "home": "West Virginia",
+      "away": "Coastal Carolina",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 31,
+      "away_score": 24
+    },
+    {
+      "game_id": 401858201,
+      "week": 1,
+      "home": "Stanford",
+      "away": "Hawai'i",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 37,
+      "away_score": 27
+    },
+    {
+      "game_id": 401858202,
+      "week": 1,
+      "home": "Virginia",
+      "away": "NC State",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 34,
+      "away_score": 8
+    },
+    {
+      "game_id": 401858204,
+      "week": 1,
+      "home": "Wake Forest",
+      "away": "Akron",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 38,
+      "away_score": 16
+    },
+    {
+      "game_id": 401858206,
+      "week": 1,
+      "home": "Stanford",
+      "away": "Miami (FL)",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 6,
+      "away_score": 45
+    },
+    {
+      "game_id": 401858207,
+      "week": 1,
+      "home": "Pittsburgh",
+      "away": "Miami (OH)",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 59,
+      "away_score": 14
+    },
+    {
+      "game_id": 401858208,
+      "week": 1,
+      "home": "Syracuse",
+      "away": "New Hampshire",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 66,
+      "away_score": 3
+    },
+    {
+      "game_id": 401858209,
+      "week": 1,
+      "home": "Duke",
+      "away": "Tulane",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 17,
+      "away_score": 3
+    },
+    {
+      "game_id": 401858210,
+      "week": 1,
+      "home": "California",
+      "away": "UCLA",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 24,
+      "away_score": 45
+    },
+    {
+      "game_id": 401858211,
+      "week": 1,
+      "home": "Virginia Tech",
+      "away": "VMI",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 73,
+      "away_score": 3
+    },
+    {
+      "game_id": 401858212,
+      "week": 1,
+      "home": "Florida State",
+      "away": "SMU",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 24,
+      "away_score": 27
+    },
+    {
+      "game_id": 401858422,
+      "week": 1,
+      "home": "Minnesota",
+      "away": "Eastern Illinois",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 59,
+      "away_score": 7
+    },
+    {
+      "game_id": 401858423,
+      "week": 1,
+      "home": "Rutgers",
+      "away": "Massachusetts",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 21,
+      "away_score": 37
+    },
+    {
+      "game_id": 401858424,
+      "week": 1,
+      "home": "Illinois",
+      "away": "UAB",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 42,
+      "away_score": 23
+    },
+    {
+      "game_id": 401858425,
+      "week": 1,
+      "home": "Indiana",
+      "away": "North Texas",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 52,
+      "away_score": 16
+    },
+    {
+      "game_id": 401858426,
+      "week": 1,
+      "home": "Iowa",
+      "away": "Northern Illinois",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 40,
+      "away_score": 0
+    },
+    {
+      "game_id": 401858427,
+      "week": 1,
+      "home": "Maryland",
+      "away": "Hampton",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 62,
+      "away_score": 0
+    },
+    {
+      "game_id": 401858428,
+      "week": 1,
+      "home": "Michigan",
+      "away": "Western Michigan",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 13,
+      "away_score": 12
+    },
+    {
+      "game_id": 401858429,
+      "week": 1,
+      "home": "Michigan State",
+      "away": "Toledo",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 30,
+      "away_score": 20
+    },
+    {
+      "game_id": 401858430,
+      "week": 1,
+      "home": "Nebraska",
+      "away": "Ohio",
+      "neutral_site": false,
+      "completed": true,
+      "home_score": 49,
+      "away_score": 21
+    }
+  ],
+  "teams": [
+    {
+      "team": "Georgia",
+      "wins": 12,
+      "losses": 1
+    },
+    {
+      "team": "Utah",
+      "wins": 13,
+      "losses": 0
+    },
+    {
+      "team": "Notre Dame",
+      "wins": 11,
+      "losses": 1
+    },
+    {
+      "team": "Wake Forest",
+      "wins": 12,
+      "losses": 1
+    },
+    {
+      "team": "Miami (FL)",
+      "wins": 11,
+      "losses": 2
+    },
+    {
+      "team": "Texas",
+      "wins": 10,
+      "losses": 3
+    },
+    {
+      "team": "Indiana",
+      "wins": 11,
+      "losses": 2
+    },
+    {
+      "team": "Texas Tech",
+      "wins": 11,
+      "losses": 2
+    },
+    {
+      "team": "Tennessee",
+      "wins": 10,
+      "losses": 2
+    },
+    {
+      "team": "Alabama",
+      "wins": 9,
+      "losses": 3
+    },
+    {
+      "team": "BYU",
+      "wins": 10,
+      "losses": 2
+    },
+    {
+      "team": "Iowa",
+      "wins": 10,
+      "losses": 2
+    },
+    {
+      "team": "Ohio State",
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "USC",
+      "wins": 9,
+      "losses": 3
+    },
+    {
+      "team": "Boise State",
+      "wins": 11,
+      "losses": 2
+    },
+    {
+      "team": "UCLA",
+      "wins": 10,
+      "losses": 3
+    },
+    {
+      "team": "Oregon",
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "New Mexico",
+      "wins": 11,
+      "losses": 2
+    },
+    {
+      "team": "Arizona",
+      "wins": 9,
+      "losses": 3
+    },
+    {
+      "team": "Ole Miss",
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "Liberty",
+      "wins": 11,
+      "losses": 2
+    },
+    {
+      "team": "Houston",
+      "wins": 9,
+      "losses": 3
+    },
+    {
+      "team": "Oklahoma",
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "LSU",
+      "wins": 7,
+      "losses": 5
+    },
+    {
+      "team": "Florida",
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "UTSA",
+      "wins": 11,
+      "losses": 2
+    },
+    {
+      "team": "Louisville",
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "Auburn",
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "Wisconsin",
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "Washington",
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "James Madison",
+      "wins": 9,
+      "losses": 3
+    },
+    {
+      "team": "Toledo",
+      "wins": 11,
+      "losses": 2
+    },
+    {
+      "team": "Missouri",
+      "wins": 7,
+      "losses": 5
+    },
+    {
+      "team": "Kentucky",
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "North Dakota State",
+      "wins": 10,
+      "losses": 3
+    },
+    {
+      "team": "Georgia Southern",
+      "wins": 9,
+      "losses": 4
+    },
+    {
+      "team": "Oklahoma State",
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "Nebraska",
+      "wins": 7,
+      "losses": 5
+    },
+    {
+      "team": "Jacksonville State",
+      "wins": 10,
+      "losses": 3
+    },
+    {
+      "team": "Clemson",
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "team": "Northwestern",
+      "wins": 7,
+      "losses": 5
+    },
+    {
+      "team": "Louisiana Tech",
+      "wins": 9,
+      "losses": 4
+    },
+    {
+      "team": "Duke",
+      "wins": 7,
+      "losses": 5
+    },
+    {
+      "team": "Penn State",
+      "wins": 7,
+      "losses": 5
+    },
+    {
+      "team": "North Texas",
+      "wins": 8,
+      "losses": 5
+    },
+    {
+      "team": "SMU",
+      "wins": 7,
+      "losses": 5
+    },
+    {
+      "team": "Louisiana",
+      "wins": 9,
+      "losses": 3
+    },
+    {
+      "team": "Baylor",
+      "wins": 6,
+      "losses": 6
+    },
+    {
+      "team": "South Carolina",
+      "wins": 6,
+      "losses": 6
+    },
+    {
+      "team": "Virginia",
+      "wins": 7,
+      "losses": 5
+    }
+  ],
+  "ranking_release": {
+    "season": 2026,
+    "source": "AP Top 25 week 15: CFBD rankings endpoint (reconciled the free publishers); Coaches Poll week 15: CFBD rankings endpoint",
+    "poll_weeks": {
+      "coaches_top25": 15,
+      "ap_top25": 15
+    },
+    "coaches_top25": [
+      {
+        "team": "Georgia",
+        "rank": 1
+      },
+      {
+        "team": "Utah",
+        "rank": 2
+      },
+      {
+        "team": "Notre Dame",
+        "rank": 3
+      },
+      {
+        "team": "Wake Forest",
+        "rank": 4
+      },
+      {
+        "team": "Tennessee",
+        "rank": 5
+      },
+      {
+        "team": "Miami (FL)",
+        "rank": 6
+      },
+      {
+        "team": "Indiana",
+        "rank": 7
+      },
+      {
+        "team": "Texas",
+        "rank": 8
+      },
+      {
+        "team": "Texas Tech",
+        "rank": 9
+      },
+      {
+        "team": "BYU",
+        "rank": 10
+      },
+      {
+        "team": "Iowa",
+        "rank": 11
+      },
+      {
+        "team": "USC",
+        "rank": 12
+      },
+      {
+        "team": "Alabama",
+        "rank": 13
+      },
+      {
+        "team": "UCLA",
+        "rank": 14
+      },
+      {
+        "team": "Arizona",
+        "rank": 15
+      },
+      {
+        "team": "Houston",
+        "rank": 16
+      },
+      {
+        "team": "Ole Miss",
+        "rank": 17
+      },
+      {
+        "team": "Oklahoma",
+        "rank": 18
+      },
+      {
+        "team": "Florida",
+        "rank": 19
+      },
+      {
+        "team": "Oregon",
+        "rank": 20
+      },
+      {
+        "team": "Washington",
+        "rank": 21
+      },
+      {
+        "team": "Ohio State",
+        "rank": 22
+      },
+      {
+        "team": "Boise State",
+        "rank": 23
+      },
+      {
+        "team": "Kentucky",
+        "rank": 24
+      },
+      {
+        "team": "Auburn",
+        "rank": 25
+      }
+    ],
+    "ap_top25": [
+      {
+        "team": "Georgia",
+        "rank": 1
+      },
+      {
+        "team": "Utah",
+        "rank": 2
+      },
+      {
+        "team": "Notre Dame",
+        "rank": 3
+      },
+      {
+        "team": "Wake Forest",
+        "rank": 4
+      },
+      {
+        "team": "Texas",
+        "rank": 5
+      },
+      {
+        "team": "Miami (FL)",
+        "rank": 6
+      },
+      {
+        "team": "Tennessee",
+        "rank": 7
+      },
+      {
+        "team": "Indiana",
+        "rank": 8
+      },
+      {
+        "team": "Texas Tech",
+        "rank": 9
+      },
+      {
+        "team": "BYU",
+        "rank": 10
+      },
+      {
+        "team": "Iowa",
+        "rank": 11
+      },
+      {
+        "team": "USC",
+        "rank": 12
+      },
+      {
+        "team": "Alabama",
+        "rank": 13
+      },
+      {
+        "team": "Arizona",
+        "rank": 14
+      },
+      {
+        "team": "UCLA",
+        "rank": 15
+      },
+      {
+        "team": "Houston",
+        "rank": 16
+      },
+      {
+        "team": "Oklahoma",
+        "rank": 17
+      },
+      {
+        "team": "Florida",
+        "rank": 18
+      },
+      {
+        "team": "Washington",
+        "rank": 19
+      },
+      {
+        "team": "Oregon",
+        "rank": 20
+      },
+      {
+        "team": "Boise State",
+        "rank": 21
+      },
+      {
+        "team": "Ohio State",
+        "rank": 22
+      },
+      {
+        "team": "Auburn",
+        "rank": 23
+      },
+      {
+        "team": "Ole Miss",
+        "rank": 24
+      },
+      {
+        "team": "New Mexico",
+        "rank": 25
+      }
+    ],
+    "week": 15,
+    "retrieved_at": "2026-12-06T17:16:56+00:00",
+    "cfp_top25": [
+      {
+        "team": "Georgia",
+        "rank": 1
+      },
+      {
+        "team": "Utah",
+        "rank": 2
+      },
+      {
+        "team": "Notre Dame",
+        "rank": 3
+      },
+      {
+        "team": "Wake Forest",
+        "rank": 4
+      },
+      {
+        "team": "Texas",
+        "rank": 5
+      },
+      {
+        "team": "Tennessee",
+        "rank": 6
+      },
+      {
+        "team": "Miami (FL)",
+        "rank": 7
+      },
+      {
+        "team": "BYU",
+        "rank": 8
+      },
+      {
+        "team": "Indiana",
+        "rank": 9
+      },
+      {
+        "team": "Texas Tech",
+        "rank": 10
+      },
+      {
+        "team": "Iowa",
+        "rank": 11
+      },
+      {
+        "team": "USC",
+        "rank": 12
+      },
+      {
+        "team": "Alabama",
+        "rank": 13
+      },
+      {
+        "team": "Oklahoma",
+        "rank": 14
+      },
+      {
+        "team": "UCLA",
+        "rank": 15
+      },
+      {
+        "team": "Arizona",
+        "rank": 16
+      },
+      {
+        "team": "Oregon",
+        "rank": 17
+      },
+      {
+        "team": "Houston",
+        "rank": 18
+      },
+      {
+        "team": "Florida",
+        "rank": 19
+      },
+      {
+        "team": "Ohio State",
+        "rank": 20
+      },
+      {
+        "team": "Ole Miss",
+        "rank": 21
+      },
+      {
+        "team": "Washington",
+        "rank": 22
+      },
+      {
+        "team": "Auburn",
+        "rank": 23
+      },
+      {
+        "team": "Kentucky",
+        "rank": 24
+      },
+      {
+        "team": "Wisconsin",
+        "rank": 25
+      }
+    ],
+    "cfp_published_at": "2026-12-06",
+    "cfp_source": "https://www.ncaa.com/rankings/football/fbs/college-football-playoff",
+    "cfp_week": 15,
+    "ap_published_at": "2026-12-06",
+    "ap_retrieved_at": "2026-12-06T17:00:21+00:00",
+    "ap_publisher": "NCAA.com",
+    "ap_verification": "cfbd_reconciled",
+    "ap_source": "CFBD rankings endpoint (reconciled the free publishers)",
+    "cfp_selections_status": "official",
+    "cfp_verification": "alternate_source_pending",
+    "cfp_publisher": "NCAA.com"
+  },
+  "official_field": {
+    "season": 2026,
+    "status": "official",
+    "announced": "2026-12-06",
+    "verification": "alternate_source_pending",
+    "retrieved_at": "2026-12-06T19:18:40+00:00",
+    "format": "12-team: seeds 1-4 receive first-round byes; No. 5-8 host No. 12-9 on campus",
+    "rules": "validated against the official field rules",
+    "seeds": [
+      {
+        "seed": 1,
+        "team": "Georgia",
+        "cfp_rank": 1,
+        "bye": true,
+        "bid": "automatic"
+      },
+      {
+        "seed": 2,
+        "team": "Utah",
+        "cfp_rank": 2,
+        "bye": true,
+        "bid": "automatic"
+      },
+      {
+        "seed": 3,
+        "team": "Notre Dame",
+        "cfp_rank": 3,
+        "bye": true,
+        "bid": "automatic"
+      },
+      {
+        "seed": 4,
+        "team": "Wake Forest",
+        "cfp_rank": 4,
+        "bye": true,
+        "bid": "automatic"
+      },
+      {
+        "seed": 5,
+        "team": "Texas",
+        "cfp_rank": 5,
+        "bye": false,
+        "bid": "at_large"
+      },
+      {
+        "seed": 6,
+        "team": "Tennessee",
+        "cfp_rank": 6,
+        "bye": false,
+        "bid": "at_large"
+      },
+      {
+        "seed": 7,
+        "team": "Miami (FL)",
+        "cfp_rank": 7,
+        "bye": false,
+        "bid": "at_large"
+      },
+      {
+        "seed": 8,
+        "team": "BYU",
+        "cfp_rank": 8,
+        "bye": false,
+        "bid": "at_large"
+      },
+      {
+        "seed": 9,
+        "team": "Indiana",
+        "cfp_rank": 9,
+        "bye": false,
+        "bid": "automatic"
+      },
+      {
+        "seed": 10,
+        "team": "Texas Tech",
+        "cfp_rank": 10,
+        "bye": false,
+        "bid": "at_large"
+      },
+      {
+        "seed": 11,
+        "team": "Iowa",
+        "cfp_rank": 11,
+        "bye": false,
+        "bid": "at_large"
+      },
+      {
+        "seed": 12,
+        "team": "Boise State",
+        "cfp_rank": null,
+        "bye": false,
+        "bid": "automatic",
+        "group_bid_reading": "highest-ranked team and highest-ranked champion"
+      }
+    ],
+    "first_round": [
+      {
+        "home_seed": 5,
+        "away_seed": 12,
+        "home": "Texas",
+        "away": "Boise State"
+      },
+      {
+        "home_seed": 6,
+        "away_seed": 11,
+        "home": "Tennessee",
+        "away": "Iowa"
+      },
+      {
+        "home_seed": 7,
+        "away_seed": 10,
+        "home": "Miami (FL)",
+        "away": "Texas Tech"
+      },
+      {
+        "home_seed": 8,
+        "away_seed": 9,
+        "home": "BYU",
+        "away": "Indiana"
+      }
+    ],
+    "sources": [
+      {
+        "publisher": "NCAA.com",
+        "role": "secondary",
+        "url": "https://www.ncaa.com/brackets/football/fbs/2026",
+        "sha256": "04044a04bd5b75955e7b359e1c56d9b71efee8cf33430c6265fd42088898ebcf"
+      }
+    ],
+    "unavailable": [
+      {
+        "publisher": "College Football Playoff",
+        "role": "authoritative",
+        "problem": "College Football Playoff lists 0 of 12 seeds"
+      }
+    ]
+  },
+  "research_finding": {
+    "id": "R9",
+    "title": "Calibration",
+    "kind": "confirmatory",
+    "registration_sha256": "327f07e698608f4d41cdbb40ba1b1d893792b4681ed3c38e22dafb4da8ba481d",
+    "data_receipts": {
+      "research/v10/frozen/r9-authentic.json": "1b05e3bd3db255c816b1088ff4118a48203cb0737554725d0616e7c8cace798e",
+      "research/v8/challenger-features.json.gz": "58ec8344e3ab499df1f30b503122cb0272bd9d4ce93dca6dcb36a4ab25ca5d94"
+    },
+    "holdout_status": "reused: 2022-2025 were test seasons for the V8 challenger and dual-model evaluations; results on them are not independent validation and are labelled reused",
+    "retrospective_replay": {
+      "label": "retrospective replay, not archived forecasts",
+      "games": 5405,
+      "calibration_slope": 0.854,
+      "ci95": [
+        0.8155,
+        0.9027
+      ],
+      "intercept": 0.016
+    },
+    "authentic_2026": {
+      "games": 259,
+      "calibration_slope": 0.919,
+      "brier": 0.20175
+    },
+    "conclusion": "not supported",
+    "finding": "Retrospective slope 0.85 (95% interval 0.82 to 0.90) over 5405 games; authentic 2026 slope 0.92 over 259 games. Both sit inside the 0.8-1.2 review band: no recalibration is indicated.",
+    "alternatives": [
+      "The replay omits talent and coaching inputs the 2026 engine uses, so it is not identical."
+    ],
+    "next_research": [
+      "Track calibration by week in 2027 with authentic forecasts from the first week."
+    ]
+  }
+}

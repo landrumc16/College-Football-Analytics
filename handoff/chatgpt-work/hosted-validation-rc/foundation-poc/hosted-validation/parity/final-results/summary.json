@@ -1,0 +1,55 @@
+{
+  "case": "current",
+  "source_commit": "793f150bb2c9998db44df019641c97a1fe3e42bc",
+  "implementation_sha256": {
+    "worker.py": "3c55ea1a525153fa0024b4cb0320b850492fb1150e95ec6dcc09cd2e177e4d3c",
+    "run.py": "d8aa0e3c75b0cb6dcfb85bda8df06a47447a642a12d7d2484eb8b9c2c2bbb4b2"
+  },
+  "runs": [
+    {
+      "name": "reference",
+      "command": [
+        "/workspace/scratch/8ef5396949e3/foundation-poc/continuation/portability/python311/bin/python3.11",
+        "/workspace/scratch/8ef5396949e3/foundation-poc/hosted-validation/parity/worker.py",
+        "--root",
+        "/workspace/scratch/8ef5396949e3/foundation-poc/hosted-validation/parity/final-results/reference/root",
+        "--output",
+        "/workspace/scratch/8ef5396949e3/foundation-poc/hosted-validation/parity/final-results/reference/evidence"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "portable",
+      "command": [
+        "/workspace/scratch/8ef5396949e3/foundation-poc/continuation/portability/python311/bin/python3.11",
+        "/workspace/scratch/8ef5396949e3/foundation-poc/hosted-validation/parity/worker.py",
+        "--root",
+        "/workspace/scratch/8ef5396949e3/foundation-poc/hosted-validation/parity/final-results/portable/root",
+        "--output",
+        "/workspace/scratch/8ef5396949e3/foundation-poc/hosted-validation/parity/final-results/portable/evidence"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "wall_seconds": 32.073170619999985,
+  "same_machine_and_python": true,
+  "cost_incremental_service_usd": 0,
+  "exact_output_equality": true,
+  "input_hashes_equal": true,
+  "per_component_exact": {
+    "accountability": true,
+    "accuracy": true,
+    "committed_post_dual": true,
+    "dual": true,
+    "performance": true,
+    "postseason": true,
+    "report": true
+  },
+  "retained_simulation_exact_all": true,
+  "golden_numeric_exact_all": true,
+  "archives_unchanged_all": true,
+  "overwrite_rejected_all": true,
+  "runtime_network_attempts": 0,
+  "unexplained_differences": 0,
+  "status": "Passed (bounded same-host process/root portability)"
+}

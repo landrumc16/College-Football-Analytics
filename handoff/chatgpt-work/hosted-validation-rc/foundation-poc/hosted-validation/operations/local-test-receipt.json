@@ -1,0 +1,20 @@
+{
+  "status": "Passed",
+  "tests_run": 12,
+  "failures": 0,
+  "errors": 0,
+  "elapsed_seconds": 0.7921037879998494,
+  "peak_rss_bytes": 32116736,
+  "network": "loopback synthetic only; Cloudflare cleanup mocked; no GitHub/cloud writes",
+  "hosted_soak_or_cleanup_verified": false,
+  "implementation_hashes": {
+    "cleanup_cron.py": "bac98f4c54e79ce6376269b3def2af9f041d2de2376a5f2ee140e37c5d0eea38",
+    "guarded_segment.py": "7f765193ccbfc42c0587b9c3235372af3f06e13ee2b0945c2c1968155e912869",
+    "observer.py": "8043146f7c6aea520d64587d810a830e99dc00df6c25f759ea9ee3db0a7d88fd",
+    "publish_evidence.py": "dfa2d0e672c90f6cb55b89e85e8736e721fd71ba7bf273047d561e5e3466858a",
+    "record_event.py": "1fc5cec30703aec4dbc0618616877007953653d53729c7b91b473afee6a5230f",
+    "stop_observer.py": "47208e7b0bdc6dc821c30cc7bd578c68208b8b01372d05d0a462e09c26aaaccd",
+    "summarize_segments.py": "4c8215edccabc74871e40bbb3089f65192f308c972a1c4268cde4ef55db86c91",
+    "test_operations.py": "4207b2541b9459171410dde40cdc1216d9a1acd9c1fce33f2af8fae287070554"
+  }
+}

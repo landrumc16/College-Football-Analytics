@@ -1,0 +1,76 @@
+{
+  "clock_source": "UTC wall clock plus time.perf_counter/process_time; no external clock certification",
+  "code_commit": "sha256:ef3e44f2313e51bd78dedb5bef35f04605d86483f4123fc13fe7ad21d8fb54e6",
+  "command": [
+    "foundation-poc/experiments/pass_b/harness.py",
+    "all"
+  ],
+  "costs": {
+    "additional_service_fees_usd": 0,
+    "existing_host_cost": "not metered; no new service purchase",
+    "network_data_acquisition_calls": 0,
+    "new_accounts": 0,
+    "recurring_automations": 0
+  },
+  "cpu_seconds": 0.014197832999999993,
+  "evidence_artifacts": [
+    "results/pass_b/seasons/2026.json",
+    "results/pass_b/seasons/2027.json",
+    "results/pass_b/seasons/case-results.json"
+  ],
+  "exit_code": 0,
+  "experiment": "P6",
+  "finished_at": "2026-12-06T16:15:28.262195+00:00",
+  "host": {
+    "cpu_count": 9,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "ram_total_bytes": 10451402752
+  },
+  "hypothesis": "Portable bounded local implementation can demonstrate the specified invariants; external deployment remains unproven.",
+  "input_hashes": {
+    "forecast-archive": "c4ac5f086f7c49f47566452363e4ffb541e1260d1dc99e68d551824f31a313bb",
+    "retained-identities": "3a5c7303a6442c86dc9a150db5ab83a0c198a148e59aa91d85bb58342cd058db"
+  },
+  "limitations": [
+    "Configuration router and phase interfaces demonstrated locally. It does not port the existing 2026-only report.py/pipeline to another season. 2027 dates, membership addition, playoff size and prior absence are controlled synthetic fixtures, never official rules or new methodology. No actual 2027 forecast produced."
+  ],
+  "measurements": {
+    "facts_work_without_priors": true,
+    "historical_hashes_unchanged": true,
+    "january_season_correct": true,
+    "overlapping_historical_active_seasons": true,
+    "phase_cases_pass": true,
+    "seasons_tested": 2,
+    "source_edits_per_rollover": 0,
+    "transition_cases": 16,
+    "unapproved_forecasts_blocked": true
+  },
+  "outcome": "Partially demonstrated",
+  "output_hashes": {
+    "results/pass_b/seasons/2026.json": "c5193bc3c59945268aca8f9ea2d6894f03cf0951078a332ca7019e0f753fb0e8",
+    "results/pass_b/seasons/2027.json": "ceaaee08104aed4017f4a804e514a254b445bb33d9c21959bba7152d7cd49fac",
+    "results/pass_b/seasons/case-results.json": "fd002a1855ad6df3fc8cd1b27b7a7982cc6e5350b7b36679920870aa21a548e0"
+  },
+  "peak_ram_bytes": 15990784,
+  "permission_allowlist": [
+    "local retained public repository data",
+    "controlled synthetic season/identity/journal fixtures",
+    "local package installation only; no new services"
+  ],
+  "question": "Can phase, season, membership and prior selection be controlled by data rather than annual source edits?",
+  "runtime_versions": {
+    "python": "3.12.16",
+    "sqlite": "3.53.1"
+  },
+  "schema_versions": [
+    "pass-b/1"
+  ],
+  "started_at": "2026-12-06T16:14:42.596287+00:00",
+  "upstream_revision": "439da36db801434d832fc915dbe69f8a7468cbe2",
+  "stdout_stderr_hash": "5e457ab6df0365da9eea2fc2076976bcd51dfb482d6d6608db40574c9c2f056c",
+  "execution_log": "results/pass_b-run-final.log",
+  "metadata_sealer_sha256": "6dc9bb2db0948fdee3b61a1e4d4ba4ee5b8a5290d519724ff4d797889ca5c419",
+  "implementation_revision_kind": "SHA-256 of exact harness source; not a Git commit",
+  "failures": [],
+  "initial_harness_failure": "Initial run failed loading restored Python source without extension. Corrected loader, then complete pass rerun; thresholds and methodologies unchanged."
+}

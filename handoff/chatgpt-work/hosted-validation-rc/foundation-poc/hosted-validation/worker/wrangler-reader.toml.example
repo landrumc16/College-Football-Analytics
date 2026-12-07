@@ -1,0 +1,12 @@
+name = "cfa-proof-reader"
+main = "reader-worker.mjs"
+compatibility_date = "2026-07-01"
+workers_dev = true
+[vars]
+PUBLIC_FACTS_ORIGIN = "https://cfa-proof-facts.REPLACE.workers.dev"
+STOP_AT = "REPLACE_WITH_APPROVED_UTC_STOP_MAX_14_DAYS"
+[assets]
+directory = "../reader/public"
+binding = "ASSETS"
+run_worker_first = true
+# No cron, D1, acquisition credentials or ingestion secret on the reader.

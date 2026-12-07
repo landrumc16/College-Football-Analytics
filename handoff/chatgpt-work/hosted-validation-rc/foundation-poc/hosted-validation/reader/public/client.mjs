@@ -1,0 +1,16 @@
+export async function sha256(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(v=>v.toString(16).padStart(2,'0')).join('')}
+export class PublicReader {
+ constructor(origin,get=fetch){const u=new URL(origin);if(u.protocol!=='https:'&&!(u.protocol==='http:'&&['127.0.0.1','localhost'].includes(u.hostname)))throw Error('Unsafe Origin');this.origin=u.origin;this.get=get;this.serial=0;this.state={status:'Unavailable',revision:null,facts:null,readback_at:null,error:null};}
+ async restore(saved){try{if(!saved||saved.origin!==this.origin)throw Error('origin');const m=saved.manifest,bytes=new TextEncoder().encode(saved.raw);if(await sha256(bytes)!==m.facts_sha256||m.schema!=='hosted-facts-manifest/1')throw Error('checksum');const facts=JSON.parse(saved.raw);if(facts.season!==m.season||JSON.stringify(facts.official_field)!==JSON.stringify(m.official_field))throw Error('facts');this.state={status:'Offline · Last Verified Facts',revision:m.facts_revision,facts,manifest:m,raw:saved.raw,readback_at:saved.readback_at,error:null};return true;}catch{return false;}}
+ async refresh(){const serial=++this.serial;try{
+  const mres=await this.get(this.origin+'/v1/manifest',{cache:'no-store',credentials:'omit',redirect:'error'});if(!mres.ok)throw Error('Manifest HTTP '+mres.status);const m=await mres.json();
+  if(m.schema!=='hosted-facts-manifest/1'||!Number.isSafeInteger(m.facts_revision)||m.facts_revision<0||!Number.isInteger(m.season))throw Error('Unsupported Manifest');
+  const url=new URL(m.artifact.path,this.origin);if(url.origin!==this.origin||url.pathname!=='/v1/facts'||url.searchParams.get('revision')!==String(m.facts_revision))throw Error('Unsafe Artifact');
+  const f=await this.get(url.href,{cache:'no-store',credentials:'omit',redirect:'error'});if(!f.ok)throw Error('Facts HTTP '+f.status);const bytes=await f.arrayBuffer();if(bytes.byteLength>131072)throw Error('Oversized Facts');const hash=await sha256(bytes);if(hash!==m.facts_sha256||hash!==m.artifact.sha256)throw Error('Checksum Mismatch');
+  const facts=JSON.parse(new TextDecoder().decode(bytes));if(facts.season!==m.season||JSON.stringify(facts.official_field)!==JSON.stringify(m.official_field))throw Error('Mixed Facts');
+  if(serial!==this.serial)return this.state;if(this.state.revision===m.facts_revision&&this.state.manifest?.facts_sha256!==m.facts_sha256)throw Error('Revision Content Changed');if(this.state.revision!==null&&m.facts_revision<this.state.revision)throw Error('Revision Rollback');
+  this.state={status:'Verified',revision:m.facts_revision,facts,manifest:m,raw:new TextDecoder().decode(bytes),readback_at:new Date().toISOString(),error:null};
+ }catch(e){if(serial===this.serial)this.state={...this.state,status:this.state.facts?'Offline Or Invalid · Last Verified Facts':'Unavailable',error:e.message};}return this.state;}
+}
+export function gamesOf(facts){return Array.isArray(facts.games)?facts.games:Object.values(facts.games||{});}
+export function selectNext(team,facts){const games=gamesOf(facts).filter(g=>(g.completed===false||g.status==='scheduled')&&[g.home,g.away,g.home_id,g.away_id].includes(team));games.sort((a,b)=>(a.sequence??Infinity)-(b.sequence??Infinity)||String(a.game_id).localeCompare(String(b.game_id)));return games[0]||null;}

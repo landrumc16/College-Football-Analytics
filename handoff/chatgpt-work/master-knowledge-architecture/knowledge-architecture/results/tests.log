@@ -1,0 +1,33 @@
+test_all_seven_knowledge_classes_remain_distinct (test_catalog.CatalogContracts.test_all_seven_knowledge_classes_remain_distinct) ... ok
+test_backup_covers_catalog_and_relocated_objects (test_catalog.CatalogContracts.test_backup_covers_catalog_and_relocated_objects) ... ok
+test_cabinet_is_not_technology_or_multiple_owner (test_catalog.CatalogContracts.test_cabinet_is_not_technology_or_multiple_owner) ... ok
+test_concurrent_expected_version_only_one_wins (test_catalog.CatalogContracts.test_concurrent_expected_version_only_one_wins) ... ok
+test_content_corruption_fails_closed (test_catalog.CatalogContracts.test_content_corruption_fails_closed) ... ok
+test_duplicate_names_are_not_identity_merge (test_catalog.CatalogContracts.test_duplicate_names_are_not_identity_merge) ... ok
+test_forecast_never_overwritten_and_cannot_be_fact (test_catalog.CatalogContracts.test_forecast_never_overwritten_and_cannot_be_fact) ... ok
+test_historical_event_not_backdated_knowledge (test_catalog.CatalogContracts.test_historical_event_not_backdated_knowledge) ... ok
+test_idempotent_and_collision (test_catalog.CatalogContracts.test_idempotent_and_collision) ... ok
+test_many_paths_one_authoritative_record (test_catalog.CatalogContracts.test_many_paths_one_authoritative_record) ... ok
+test_media_link_does_not_authorize_media (test_catalog.CatalogContracts.test_media_link_does_not_authorize_media) ... ok
+test_new_fact_independent_of_failed_research (test_catalog.CatalogContracts.test_new_fact_independent_of_failed_research) ... ok
+test_permissions_expiry_and_no_unauthorized_raw_storage (test_catalog.CatalogContracts.test_permissions_expiry_and_no_unauthorized_raw_storage) ... ok
+test_person_or_partial_field_cannot_be_team_ranking (test_catalog.CatalogContracts.test_person_or_partial_field_cannot_be_team_ranking) ... ok
+test_relationships_pinned_and_contradictions_preserved (test_catalog.CatalogContracts.test_relationships_pinned_and_contradictions_preserved) ... ok
+test_withdraw_hides_current_and_pinned_without_byte_erasure_claim (test_catalog.CatalogContracts.test_withdraw_hides_current_and_pinned_without_byte_erasure_claim) ... ok
+test_atomic_interruption_has_no_accepted_record_search_or_outbox (test_independent.IndependentContracts.test_atomic_interruption_has_no_accepted_record_search_or_outbox) ... ok
+test_completed_flag_is_a_boolean_not_truthy_text (test_independent.IndependentContracts.test_completed_flag_is_a_boolean_not_truthy_text) ... ok
+test_conflicting_verified_same_event_does_not_silently_replace_fact (test_independent.IndependentContracts.test_conflicting_verified_same_event_does_not_silently_replace_fact) ... ok
+test_explicit_version_cannot_bypass_known_at_cutoff (test_independent.IndependentContracts.test_explicit_version_cannot_bypass_known_at_cutoff) ... ok
+test_historical_text_search_uses_the_correct_version (test_independent.IndependentContracts.test_historical_text_search_uses_the_correct_version) ... ok
+test_new_fact_marks_existing_forecast_stale_without_reissuing_it (test_independent.IndependentContracts.test_new_fact_marks_existing_forecast_stale_without_reissuing_it) ... ok
+test_public_query_and_bundle_do_not_return_private_payload (test_independent.IndependentContracts.test_public_query_and_bundle_do_not_return_private_payload) ... ok
+test_ranking_cannot_publish_unresolved_person_as_team (test_independent.IndependentContracts.test_ranking_cannot_publish_unresolved_person_as_team) ... ok
+test_relocation_changes_neither_public_identity_nor_payload (test_independent.IndependentContracts.test_relocation_changes_neither_public_identity_nor_payload) ... ok
+test_revocation_applies_to_pinned_versions_and_dependencies_without_mutating_forecast (test_independent.IndependentContracts.test_revocation_applies_to_pinned_versions_and_dependencies_without_mutating_forecast) ... ok
+test_unknown_or_canceled_kickoff_does_not_beat_next_known_game (test_independent.IndependentContracts.test_unknown_or_canceled_kickoff_does_not_beat_next_known_game) ... ok
+test_verified_game_cannot_rely_on_unresolved_school_identity (test_independent.IndependentContracts.test_verified_game_cannot_rely_on_unresolved_school_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.128s
+
+OK

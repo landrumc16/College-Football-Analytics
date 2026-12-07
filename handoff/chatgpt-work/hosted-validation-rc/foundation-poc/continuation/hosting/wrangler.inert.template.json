@@ -1,0 +1,13 @@
+{
+  "name": "cfa-proof-facts",
+  "compatibility_date": "2026-12-07",
+  "workers_dev": false,
+  "triggers": {"crons": []},
+  "vars": {
+    "PROOF_MODE": "DISABLED_PENDING_OWNER_APPROVAL",
+    "STOP_AT": "UNSET_FAIL_CLOSED",
+    "SOURCE_OBSERVATION_ENABLED": "false"
+  },
+  "d1_databases": [],
+  "observability": {"enabled": false}
+}

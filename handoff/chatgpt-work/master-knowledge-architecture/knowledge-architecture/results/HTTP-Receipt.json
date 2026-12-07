@@ -1,0 +1,28 @@
+{
+  "status": "Passed",
+  "checks": 18,
+  "cases": [
+    "ordinary HTTP response /api/record",
+    "independent payload checksum",
+    "ordinary HTTP response /api/page",
+    "shared page contract Home",
+    "ordinary HTTP response /api/page",
+    "shared page contract Rankings",
+    "ordinary HTTP response /api/page",
+    "shared page contract Teams",
+    "ordinary HTTP response /api/page",
+    "shared page contract Playoffs",
+    "ordinary HTTP response /api/page",
+    "shared page contract Research",
+    "ordinary HTTP response /api/record",
+    "physical relocation invisible to HTTP client",
+    "ordinary HTTP response /api/public/catalog",
+    "public reader hides all retained source content",
+    "ordinary HTTP response /api/record",
+    "history preserved independently"
+  ],
+  "wall_seconds": 0.19320502599975953,
+  "evidence_kind": "real loopback HTTP with separate server process; not hosted public internet",
+  "scope": "No model arithmetic or source acquisition; default internal endpoint is loopback owner-review only",
+  "external_calls": 0
+}

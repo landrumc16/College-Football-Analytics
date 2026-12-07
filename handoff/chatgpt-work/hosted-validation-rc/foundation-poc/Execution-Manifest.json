@@ -1,0 +1,166 @@
+{
+  "assertion": "No synthetic timing is substituted for an actual-event SLO, no tolerance hides engine differences, no unapproved media right inferred.",
+  "blocked": {
+    "fourteen_day_observation": "Not performed; no persistent timer authorized",
+    "hosted_staging": "Separate account/resource authorization required",
+    "independent_backup": "No authorized separate device/account destination established",
+    "matching_python311": "Automatic approval review rejected runtime acquisition; no retry/bypass"
+  },
+  "captured_log_hashes": {
+    "results/p1/execution.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/p1/execution.stdout": "93e18c55e72ddd6d9bb3c21525add1f216387a47a9d7bbf07db6d3b76000e2b4",
+    "results/p1/prior/execution.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/p1/prior/execution.stdout": "06169db22671fa4ad289db3ffbfb3c8c1c0de1e5c76e270798ef2fa7c8e5dc1f",
+    "results/p2-local-stdout.json": "8751e83ab63c1bc65bb057147e69e1f1fad8d33afae2cda40d95c4e412f62f43",
+    "results/p2/live-followup-stdout.json": "73152d1fefe24eb683216d88d9553c188b9772a81eb3d9fc4cb9e1c6475e844e",
+    "results/p2/live-initial-stdout.json": "3fa876047b938c86f838aea2cabae388273cedcc57a8fcc323727a12c29468a9",
+    "results/p4/final-current-run.txt": "3b5d875e2365c28cb61b1b7d1256be8ed8ac916b53bb5030c331cfa9f0de696d",
+    "results/p4/final-current/portable.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/p4/final-current/portable.stdout.txt": "f06ac3aa4c0d6e127fb51e5a28273e0b6e7ddb1c6e2659e0b5219cbc6fc86010",
+    "results/p4/final-current/reference.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/p4/final-current/reference.stdout.txt": "a51572242c05015c1b1eb8efe7a0204bead8b08d4786338fae046b47a4829ed7",
+    "results/p4/final-prechamp-run.txt": "611343ce5237e067fef54421ad69de319ce2b5b79fc803ee4dcfa7c9bb378494",
+    "results/p4/final-prechamp/portable.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/p4/final-prechamp/portable.stdout.txt": "e465978f23388c9667884b04a0d6dc76382599707f3ef131a2473c87157f1cbb",
+    "results/p4/final-prechamp/reference.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/p4/final-prechamp/reference.stdout.txt": "44b851dcdaa22e9ad327a18be8ace84c5b700a2fcaf10800d1c354be7ed5c826",
+    "results/p4/portable.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/p4/portable.stdout.txt": "25f288f417b4795d08eedfd706906cf69ea683fc22d7a967035c4ebc6d40e66c",
+    "results/p4/pre-championship/portable.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/p4/pre-championship/portable.stdout.txt": "ec71959dcdc880377fb41092f2780c806e1fc8ecb2a6a17e5480b43d6a2fa45a",
+    "results/p4/pre-championship/reference.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/p4/pre-championship/reference.stdout.txt": "f1ad69a50e3ab3a09c6ced749b124bd6a6079fa36613d3071de9767bfcd029ae",
+    "results/p4/reference.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/p4/reference.stdout.txt": "293303f5407769359dc9b27f614c0e5af4008546e27f5492469367cb827b00d3",
+    "results/p5/essential-independent-reader.log": "ac9f6e8e0eab68cd97c6cc31f250676b4fbeda021341e01e2e431289726362ed",
+    "results/p5/independent-validation.log": "b3cd476d16089071806cc917d20d417551aeaafba2252f0df01dfa5e15b5e04a",
+    "results/p5/reproduce-1.log": "68e8a3b09e88bb3d373f7095f0a4174f35d4aa0ce1b1be7df11a2fb4013b6b7e",
+    "results/p5/reproduce-2.log": "68e8a3b09e88bb3d373f7095f0a4174f35d4aa0ce1b1be7df11a2fb4013b6b7e",
+    "results/pass_b-run-final.log": "5e457ab6df0365da9eea2fc2076976bcd51dfb482d6d6608db40574c9c2f056c",
+    "results/pass_b-run.log": "e9e2580a1e22093baf443b90f8ed22386b4a2ce4e81971b7b86c05a7d713c57d"
+  },
+  "code_hashes": {
+    "build_summary.py": "2aed5302be7ebce8a2b770c8b781ad8e632869bb9e26f20194527a7022ddbc5b",
+    "experiments/p1/harness.py": "01a5dbc236aafbaaa3e7cab8a4a5c16cf55bb0b1765dd41c0ac9da1554b677bd",
+    "experiments/p1/reader.py": "678c1b835e55ed66ce5320eed37c8a54cc90e9684185dc835fa9b5df27c510d6",
+    "experiments/p2.py": "290649420ae667db64f53988255c17c14e55273bcc0f6bdc3305a21c0298dcd3",
+    "experiments/p4/run.py": "c553a10659d4f0c6563b586a17fbf8fc416c93421ac0e70898e7a44870b8f0e3",
+    "experiments/p4/run.v1.py": "b95d96a5dd25be78d3f2934a497b2be05ed2d4370bd582d0173c7046f497033a",
+    "experiments/p4/summarize.py": "508445813b72c55bff4925f3fca1b97358bce4a3ba77cc7331a1e0d0578a5c6c",
+    "experiments/p4/worker.py": "43664108a48b94c49922dd02a3c7597047cec90c7ebecb094879ef851b24ea03",
+    "experiments/p4/worker.v1.py": "ae4801cd321dc0334acf72542a50537c05f84e28700cb636324095db10a7d3d6",
+    "experiments/p5/independent_validate.py": "b3d388247fc7b8abb7b56b20c5e9eada4c34148da77c7a56f3bd459e1e9a0e6d",
+    "experiments/p5/reproduce.py": "9581ef1a83513bd8680e9fd0a32e9076234901873faddd6b2dcd91dfcaba1af4",
+    "experiments/p5/run.py": "95ec9d97e50171a738973270b629ca3c8ed9d9442315124b919ab73b535f383d",
+    "experiments/p8.py": "12163fa44a31e17a2ea2ed7e900b7dafec1511e483779b7a7caaeac5b96d8887",
+    "experiments/pass_b/harness.py": "ef3e44f2313e51bd78dedb5bef35f04605d86483f4123fc13fe7ad21d8fb54e6",
+    "experiments/pass_b/seal_evidence.py": "6dc9bb2db0948fdee3b61a1e4d4ba4ee5b8a5290d519724ff4d797889ca5c419",
+    "inputs/evaluate_receipt.py": "8725690e1c1162f4068df14e94f640e089105f71aba2857a8379217cc79d49d3",
+    "package_delivery.py": "ecfe4034912b27dc4de7f44a5ac91186c2ac35552c2f3ad01440f8b06a587e00",
+    "prepare_source.py": "77a0e3975f13a1f3214d6bd57e2aaa1fd3c1a44c5cbfc4636f187cef6706cecf"
+  },
+  "cost_scope": "No new service fee; existing workspace/subscriptions/resources not financially audited",
+  "environment_notes": [
+    "No GPU used",
+    "Actual runtime/build versions and per-process RSS in receipts",
+    "Physical memory/hard sandbox limits not independently established",
+    "P2/P8 root tools printed stdout to the conversation; P2 JSON stdout files retained; absent stream captures are not invented"
+  ],
+  "execution_receipts": {
+    "results/P2-receipt.json": {
+      "experiment": "P2",
+      "sha256": "b26bff51effae69f90ee8cfc15db9afef39e087b30efb4e3baac13297277dece"
+    },
+    "results/P8-receipt.json": {
+      "experiment": "P8",
+      "sha256": "0bb1b6d51f26dc1ba9c588ca750be9a5fb301d80b18fc57efddf37b28a86199c"
+    },
+    "results/p1/receipt.json": {
+      "experiment": "P1",
+      "sha256": "a797846a1095abffc3fa3f1f5c4a5e0da9c223d93a3b6e764ff44953c0f02ec1"
+    },
+    "results/p4/P4-receipt.json": {
+      "experiment": "P4",
+      "sha256": "35e00cf64882ce785c95238f0ec79602b583a40e1856a60ff41d3e16df36adf5"
+    },
+    "results/p5/receipt.json": {
+      "experiment": "P5",
+      "sha256": "762ea46f191c3c3f5b3ad15b3ffcb9c10e97deac934bc59afec2cfb1717317b9"
+    },
+    "results/pass_b/P3-receipt.json": {
+      "experiment": "P3",
+      "sha256": "e0edb6dde3f753ea0edbd097b10b5bedef6734c2a9de6eb19a96380d4f8c3936"
+    },
+    "results/pass_b/P6-receipt.json": {
+      "experiment": "P6",
+      "sha256": "7f1eb17d040d27fd696b147f231e0eac81b9b09ee8c1ada54a06d103f2ba56fb"
+    },
+    "results/pass_b/P7-receipt.json": {
+      "experiment": "P7",
+      "sha256": "5f4f42eb3c22fb1f21ab7d748964d68f66db33c3725cbcce087cce79cf5b1596"
+    }
+  },
+  "experimental_source_revision_sha256": "73c27b0fe8fbdd2627375c22f9839ffca0a2343e902ffe80d4faa915c7260870",
+  "host": {
+    "clock": "UTC system clock, monotonic perf_counter; independent actual-event clock not established",
+    "logical_cpus": 9,
+    "machines": 1,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+  },
+  "outcomes": {
+    "P1": {
+      "boundary": "Local loopback only; external staging, authenticated writers, CDN and existing frontend/open-session untested.",
+      "outcome": "Partially demonstrated"
+    },
+    "P2": {
+      "boundary": "Fourteen-day hosted observation and independent actual-event timestamps absent; 95% real-event objective is Insufficient evidence.",
+      "outcome": "Partially demonstrated"
+    },
+    "P3": {
+      "boundary": "Bounded retained team-game sample; expanded future institution, hosted storage and private retention not certified.",
+      "outcome": "Passed"
+    },
+    "P4": {
+      "boundary": "Unchanged roots equal, but retained golden Official float leaves differ; exact matching-runtime acceptance blocks migration.",
+      "outcome": "Failed"
+    },
+    "P5": {
+      "boundary": "Shared architecture and limited independent calculation, not seven expert departments, novel science or autonomous AI.",
+      "outcome": "Partially demonstrated"
+    },
+    "P6": {
+      "boundary": "Manifest/router boundary works; existing season-limited analytical application not fully integrated.",
+      "outcome": "Partially demonstrated"
+    },
+    "P7": {
+      "boundary": "Local component recovery only; independent account/device backup remains Blocked.",
+      "outcome": "Partially demonstrated"
+    },
+    "P8": {
+      "boundary": "Eight candidate references; twenty owner-approved entries and media grants absent; zero footage processing.",
+      "outcome": "Partially demonstrated"
+    }
+  },
+  "purpose": "Actual bounded local foundational experiments; external acceptance incomplete",
+  "restrictions": {
+    "cfbd_calls": 0,
+    "deployments": 0,
+    "methodology_changes": 0,
+    "new_persistent_automations": 0,
+    "new_service_accounts": 0,
+    "paid_services": 0,
+    "production_merges": 0,
+    "production_writes": 0,
+    "restricted_media_bytes": 0
+  },
+  "sealed_at": "2026-12-06T16:21:47.613942+00:00",
+  "service_cost_usd": 0,
+  "source_commit": "439da36db801434d832fc915dbe69f8a7468cbe2",
+  "source_preparation": "Original repository remains externally authoritative; source checkout is not duplicated wholesale in delivery. prepare_source.py copies an existing clean pinned checkout.",
+  "upstream_preservation": {
+    "copied_files_checked": 786,
+    "differences": [],
+    "original_checkout_clean_at_readback": true
+  }
+}

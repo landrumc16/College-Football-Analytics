@@ -1,0 +1,24 @@
+{
+  "status": "Passed bounded catalog demonstration",
+  "original_question": "Can one authoritative versioned catalog serve multiple classifications/pages while separating evidence, rights and storage?",
+  "source_commit": "c517803eea0242124cb61c89e1e2370f026bed99",
+  "retained_games_imported": 50,
+  "synthetic_scenarios": 7,
+  "records": 187,
+  "record_versions": 188,
+  "public_visible_records": 16,
+  "public_retained_records": 0,
+  "storage_relocation_identity_and_hash_preserved": true,
+  "forecast_sha256_unchanged": "34841d4231dab41aaadb1aaac2ac3edbf5ca2664efb5083da828f35ae783079a",
+  "wall_seconds": 1.0820936879999863,
+  "peak_rss_bytes": 25165824,
+  "prototype_storage_bytes": 5057212,
+  "external_source_calls": 0,
+  "service_fees_usd": 0,
+  "limits": [
+    "Catalog code is a prototype; not all162 target record schemas implemented.",
+    "Retained data permissions are local review/analyze only; public reader hides it.",
+    "No actual film analysis, transfer data, new coaching fact or research finding asserted.",
+    "No model execution, methodology change, hosted deployment or real-event latency acceptance."
+  ]
+}

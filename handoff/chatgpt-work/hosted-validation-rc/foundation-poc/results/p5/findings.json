@@ -1,0 +1,58 @@
+[
+  {
+    "id": "F-HISTORY",
+    "study": "HISTORY",
+    "verdict": "descriptive",
+    "claim": "SYNTHETIC: rule version A preserved before B; no historical football claim",
+    "synthetic": 1,
+    "source_hash": "f21a6f095ee269918fc088c20aa8299b54b63b15c652cf5bfe8d1c9ec70294c4"
+  },
+  {
+    "id": "F-NULL",
+    "study": "PREDICT",
+    "verdict": "not supported",
+    "claim": "Retrospective slope 0.85 (95% interval 0.82 to 0.90) over 5405 games; authentic 2026 slope 0.92 over 259 games. Both sit inside the 0.8-1.2 review band: no recalibration is indicated.",
+    "synthetic": 0,
+    "source_hash": "d013ecfc7a7f80773bf5695a9e6c0a3aed7397347813f36b751a8c8add313db9"
+  },
+  {
+    "id": "F-PLAYER",
+    "study": "PLAYER",
+    "verdict": "unresolved",
+    "claim": "SYNTHETIC: player evaluation blocked; playing-time evidence unknown",
+    "synthetic": 1,
+    "source_hash": "f21a6f095ee269918fc088c20aa8299b54b63b15c652cf5bfe8d1c9ec70294c4"
+  },
+  {
+    "id": "F-R5",
+    "study": "STATS",
+    "verdict": "supported",
+    "claim": "First-half turnover margin correlates 0.17 with second-half turnover margin and one-score win rate 0.08, against 0.54 for point margin: both largely regress, so records built on them are fragile.",
+    "synthetic": 0,
+    "source_hash": "f478ae95e2b8575b7de01f9f27216a5722f0f78665b32b1c70742a9183d67425"
+  },
+  {
+    "id": "F-RECRUIT",
+    "study": "RECRUIT",
+    "verdict": "descriptive",
+    "claim": "SYNTHETIC: 2 contributors / 4 entrants = 0.5; no program development inference",
+    "synthetic": 1,
+    "source_hash": "f21a6f095ee269918fc088c20aa8299b54b63b15c652cf5bfe8d1c9ec70294c4"
+  },
+  {
+    "id": "F-S1",
+    "study": "SCHEME",
+    "verdict": "synthetic_supported",
+    "claim": "SYNTHETIC: style signature supports a candidate scheme hypothesis",
+    "synthetic": 1,
+    "source_hash": "f21a6f095ee269918fc088c20aa8299b54b63b15c652cf5bfe8d1c9ec70294c4"
+  },
+  {
+    "id": "F-S2",
+    "study": "SCHEME",
+    "verdict": "synthetic_contradictory",
+    "claim": "SYNTHETIC: same style signature refutes unique scheme identification",
+    "synthetic": 1,
+    "source_hash": "f21a6f095ee269918fc088c20aa8299b54b63b15c652cf5bfe8d1c9ec70294c4"
+  }
+]

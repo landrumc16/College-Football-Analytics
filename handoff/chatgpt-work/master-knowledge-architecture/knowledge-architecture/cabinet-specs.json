@@ -1,0 +1,1057 @@
+{
+  "schema": "cfa-knowledge-cabinets/1",
+  "status": "Proposed logical information architecture; no implementation or hosted creation authorized by this document",
+  "cabinet_count": 15,
+  "physical_storage_policy": "One shared logical registry and relational core, optional columnar historical facts and permitted content-addressed objects; NOT fifteen databases, folders or independently running services. Filesystem paths below are navigation/export views, not physical duplication requirements.",
+  "requirements_baseline": {
+    "path": "/workspace/scratch/8ef5396949e3/prior/foundation-poc/hosted-validation/Requirements-Hosted-Validation.csv",
+    "sha256": "b8af7c77de5081e441fe27a002450eaa6302a35349cde7eecf8528507eae1551",
+    "count": 104,
+    "note": "Read-only recovered baseline; these cabinet records do not replace requirement acceptance evidence."
+  },
+  "common_required_fields": {
+    "record_id": "Opaque immutable globally unique identifier; recommended typed UUID, never name/school/season composite. Cabinet location changes do not change identity.",
+    "record_type": "Versioned registered type from cabinet directory.",
+    "revision_id": "Immutable revision identifier and content hash; supersedes_revision_id nullable.",
+    "valid_from/valid_to": "When fact applies; nullable date precision explicit.",
+    "recorded_at": "UTC transaction timestamp; distinct from event, source availability and observation time.",
+    "source_ids/evidence_ids": "At least one provenance reference or explicit synthetic fixture marker for every factual assertion.",
+    "verification_state": "provisional | verified | disputed | rejected | unknown; separate from permission_status.",
+    "permission_status/rights_record_id": "allowed | restricted | unknown | expired; allowed_actions separately list acquire, retain, transform, publish, link.",
+    "provenance_kind": "observed | official_reported | derived | human_interpreted | synthetic; never silently relabel.",
+    "owner_type/owner_record_id": "One authoritative typed record; navigation folders and derived views reference it.",
+    "method_version/input_revision_ids": "Required for derived records; nullable with stated not_applicable for reported facts.",
+    "visibility/retention": "Public/private/restricted classification, retention/deletion policy and permitted release projection.",
+    "quality_flags": "Missingness, coverage, conflicts, uncertainty, validation checks, identity-resolution status.",
+    "status_history": "Append transitions; historical record retrieval remains reproducible subject to source deletion duties."
+  },
+  "global_relationship_rules": [
+    "ID owns each person once; player, coach and professional roles reference the same person_id. Source crosswalks preserve source namespace and historical keys.",
+    "Organization identity is independent of seasonal membership; SE owns dated membership and rule versions.",
+    "GE owns game/event facts; ST stats; RA rankings/awards; PL college spells; RE transactions/evaluations; CO appointments; PR professional spells; consumers reference exact revisions.",
+    "One field assertion may have multiple source observations and conflicts; no last-write-wins truth for contradictory evidence.",
+    "Derived team/program profiles are materialized views with input_revision_ids, as_of and coverage, not a sixteenth canonical cabinet.",
+    "Permanent knowledge means durable reproducible permitted knowledge, not indefinite retention of all acquired material. Rights expiry/takedown applies across caches, exports and derived release projections.",
+    "No public-information source implicitly authorizes acquisition, retention, transformation or republication.",
+    "Historical exports include referenced dictionary/method/rule/rights versions and identifier crosswalks; restore checks relational integrity plus analytical outputs."
+  ],
+  "cabinets": [
+    {
+      "code": "ID",
+      "name": "Identities & Organizations",
+      "purpose": "Resolve stable people, teams, schools, conferences, leagues, venues and source identifiers.",
+      "exclusions": "Season memberships (SE), player participation (PL), coaching appointments (CO), and assertions of motive.",
+      "authoritative_owner": "ID owns only its registered record types; other cabinets link canonical record/revision IDs, never copied masters. Domain steward role assigned by owner; no new staffing implied.",
+      "directories": [
+        {
+          "drawer": "people",
+          "folder_template": "ID/people/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "person",
+            "person_alias",
+            "identity_link",
+            "identity_review"
+          ],
+          "required_fields": "person_id, display_name, entity_type; alias_text, language, valid_interval; source_namespace, source_key, match_method, confidence, review_status",
+          "relationships": "person_id \u2192 PL/CO/PR/RE; aliases \u2192 person_id"
+        },
+        {
+          "drawer": "organizations",
+          "folder_template": "ID/organizations/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "organization",
+            "organization_alias",
+            "organization_relationship",
+            "venue"
+          ],
+          "required_fields": "organization_id, organization_type, display_name, valid_interval; parent_id, relationship_type; venue_id, location_precision",
+          "relationships": "organization_id \u2192 SE/GE/PL/CO/RE/PR; venue_id \u2192 GE"
+        },
+        {
+          "drawer": "resolution",
+          "folder_template": "ID/resolution/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "match_candidate",
+            "merge_decision",
+            "split_decision"
+          ],
+          "required_fields": "candidate_entity_ids, evidence_ids, decision, reviewer_id, decision_at, supersedes_decision_id",
+          "relationships": "never merge on name alone; retired IDs retain redirects; erroneous merges reversible"
+        }
+      ],
+      "acquisition_and_validation_cadence": "New entities at intake; aliases and changes on evidence arrival; unresolved identity queue reviewed before verified publication.",
+      "history_policy": "Slow-changing masters; append identity decisions and dated aliases, preserve old identifiers.",
+      "permissions": "Personal data limited to documented athletic/professional relevance; minors exclude contact, private school/living details and inferred sensitive traits.",
+      "expected_growth": {
+        "basis": "Planning estimate, not measured. Incremental metadata/structured facts for 1/5/10 additional years, all FBS programs; excluding existing imported history, replicated backups, unrestricted raw documents and video. Broad uncertainty; benchmark before capacity commitment.",
+        "one_five_ten_year_estimate": "0.05\u20130.3 GB / 0.2\u20131 GB / 0.5\u20132 GB"
+      },
+      "storage_characteristic": "Indexed relational master and crosswalk; normalized aliases, unique source namespaces.",
+      "consumers": "Every cabinet; public team/person pages; reconciliation"
+    },
+    {
+      "code": "SE",
+      "name": "Seasons, Competitions & Rules",
+      "purpose": "Keep time-dependent competition structure, season phases, conference membership, eligibility frameworks and historical rules.",
+      "exclusions": "Individual games (GE), season statistics (ST), current membership overwritten across history.",
+      "authoritative_owner": "SE owns only its registered record types; other cabinets link canonical record/revision IDs, never copied masters. Domain steward role assigned by owner; no new staffing implied.",
+      "directories": [
+        {
+          "drawer": "season_manifests",
+          "folder_template": "SE/season_manifests/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "season",
+            "phase",
+            "competition",
+            "calendar_event"
+          ],
+          "required_fields": "season_id, label, sport, competition_id; phase_id, starts_at, ends_at, timezone; selection_effective_at",
+          "relationships": "season_id \u2192 every season-scoped cabinet"
+        },
+        {
+          "drawer": "membership_and_format",
+          "folder_template": "SE/membership_and_format/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "membership",
+            "format_version",
+            "postseason_slot"
+          ],
+          "required_fields": "organization_id, competition_id, effective_from, effective_to; format_id, rule_version_id; qualification_basis",
+          "relationships": "ID organizations; GE fixtures; AN simulation rules"
+        },
+        {
+          "drawer": "rules_and_eligibility",
+          "folder_template": "SE/rules_and_eligibility/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "rule_version",
+            "eligibility_policy",
+            "policy_application"
+          ],
+          "required_fields": "rule_version_id, authority_id, effective_interval, source_ids; policy_id; application_scope, decision_basis",
+          "relationships": "HI rule-change narrative links versions; PL eligibility uses policy references"
+        }
+      ],
+      "acquisition_and_validation_cadence": "Preseason approval plus event-triggered official changes; phase checks daily in active season.",
+      "history_policy": "Freeze effective dated versions; corrections append superseding versions, never reinterpret past seasons with current rules.",
+      "permissions": "Official documents may be linked and facts extracted within permission; retention of complete documents requires EV rights.",
+      "expected_growth": {
+        "basis": "Planning estimate, not measured. Incremental metadata/structured facts for 1/5/10 additional years, all FBS programs; excluding existing imported history, replicated backups, unrestricted raw documents and video. Broad uncertainty; benchmark before capacity commitment.",
+        "one_five_ten_year_estimate": "0.01\u20130.05 GB / 0.03\u20130.15 GB / 0.05\u20130.3 GB"
+      },
+      "storage_characteristic": "Small relational configuration plus immutable versioned manifests.",
+      "consumers": "Season management; schedules; all historical research; playoffs and forecasts"
+    },
+    {
+      "code": "GE",
+      "name": "Games & Events",
+      "purpose": "Authoritative contest identity, schedule, status, essential scores, official release events and observation/publication timing.",
+      "exclusions": "Statistical aggregates (ST), rankings (RA), predictions (AN), speculative outcomes.",
+      "authoritative_owner": "GE owns only its registered record types; other cabinets link canonical record/revision IDs, never copied masters. Domain steward role assigned by owner; no new staffing implied.",
+      "directories": [
+        {
+          "drawer": "schedule_and_status",
+          "folder_template": "GE/schedule_and_status/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "game",
+            "schedule_revision",
+            "status_transition"
+          ],
+          "required_fields": "game_id, season_id, competition_id, home_team_id, away_team_id, scheduled_at, venue_id; state, observed_at",
+          "relationships": "ID teams; SE seasons; ST/AN/ME reference game_id"
+        },
+        {
+          "drawer": "results_and_reconciliation",
+          "folder_template": "GE/results_and_reconciliation/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "result_observation",
+            "accepted_result",
+            "conflict_case"
+          ],
+          "required_fields": "game_id, source_record_id, observed_at, source_available_at, actual_event_at nullable, score_home, score_away, status, verification_state, revision",
+          "relationships": "EV evidence/rights; accepted revision has source observations, no silent conflict overwrite"
+        },
+        {
+          "drawer": "release_and_publication_events",
+          "folder_template": "GE/release_and_publication_events/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "release_event",
+            "publication_receipt",
+            "reader_receipt"
+          ],
+          "required_fields": "event_id, event_type, actual_at nullable, uncertainty, source_available_at, detected_at, validated_at, published_at, publicly_verified_at, content_hash",
+          "relationships": "RA releases refer event_id; EV operational logs refer receipt IDs"
+        }
+      ],
+      "acquisition_and_validation_cadence": "Authorized active-window polling within source budgets; independent verification each accepted revision.",
+      "history_policy": "Event-sourced observations; immutable accepted revisions; provisional/verified/conflict states explicit.",
+      "permissions": "Authorized source allowlist mandatory; no experimental acquisition on production quota. Unknown actual event time remains null.",
+      "expected_growth": {
+        "basis": "Planning estimate, not measured. Incremental metadata/structured facts for 1/5/10 additional years, all FBS programs; excluding existing imported history, replicated backups, unrestricted raw documents and video. Broad uncertainty; benchmark before capacity commitment.",
+        "one_five_ten_year_estimate": "0.05\u20130.3 GB / 0.2\u20131.5 GB / 0.4\u20133 GB"
+      },
+      "storage_characteristic": "Hot indexed facts; cold observations columnar; immutable publication bundles separate from research.",
+      "consumers": "Home; schedules/results; latency accountability; ST/AN/RS"
+    },
+    {
+      "code": "ST",
+      "name": "Statistics & Performance",
+      "purpose": "Own observed team, player, unit and play performance facts with denominators and coverage.",
+      "exclusions": "Model-derived ratings (AN), recruiting grades (RE), qualitative scouting (SC/RS), unlicensed proprietary grades.",
+      "authoritative_owner": "ST owns only its registered record types; other cabinets link canonical record/revision IDs, never copied masters. Domain steward role assigned by owner; no new staffing implied.",
+      "directories": [
+        {
+          "drawer": "games_and_plays",
+          "folder_template": "ST/games_and_plays/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "team_game_stat",
+            "player_game_stat",
+            "play",
+            "drive"
+          ],
+          "required_fields": "game_id, entity_id, stat_definition_id, value, unit, denominator, coverage; play_id, drive_id, sequence, clock, situation",
+          "relationships": "ID entities; GE game_id; SE rule versions"
+        },
+        {
+          "drawer": "season_and_units",
+          "folder_template": "ST/season_and_units/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "season_stat",
+            "position_group_stat",
+            "special_teams_stat",
+            "participation"
+          ],
+          "required_fields": "season_id, entity_id, metric_id, aggregation_method, sample_n; position_group_version, participation_basis, snaps nullable",
+          "relationships": "PL roster/position intervals; snaps require source and coverage, not inferred from box scores"
+        },
+        {
+          "drawer": "definitions_and_adjustments",
+          "folder_template": "ST/definitions_and_adjustments/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "stat_definition",
+            "correction",
+            "derived_metric"
+          ],
+          "required_fields": "definition_id, formula_version, units, opportunity_basis; original_record_id, correction_reason; input_revision_ids",
+          "relationships": "AN owns predictive transforms; RS findings reference exact ST revisions"
+        }
+      ],
+      "acquisition_and_validation_cadence": "After authorized provider releases; correction reconciliation weekly in season and season-close snapshot.",
+      "history_policy": "Retain raw permitted observations and versioned aggregates; distinguish missing, not applicable, zero and estimated.",
+      "permissions": "Field-level source entitlements; snap/tracking data unavailable until source permission established.",
+      "expected_growth": {
+        "basis": "Planning estimate, not measured. Incremental metadata/structured facts for 1/5/10 additional years, all FBS programs; excluding existing imported history, replicated backups, unrestricted raw documents and video. Broad uncertainty; benchmark before capacity commitment.",
+        "one_five_ten_year_estimate": "0.2\u20132 GB / 1\u201310 GB / 2\u201325 GB"
+      },
+      "storage_characteristic": "Relational hot summaries; Parquet cold play-level facts; query indexes by season/game/entity.",
+      "consumers": "Rankings; Teams; player research; all statistical and predictive studies"
+    },
+    {
+      "code": "RA",
+      "name": "Rankings & Honors",
+      "purpose": "Store complete official ranking releases, historical polls, honors and awards as dated source facts.",
+      "exclusions": "Proprietary team ratings (AN), incomplete mixed ranking releases, inferred awards.",
+      "authoritative_owner": "RA owns only its registered record types; other cabinets link canonical record/revision IDs, never copied masters. Domain steward role assigned by owner; no new staffing implied.",
+      "directories": [
+        {
+          "drawer": "polls_and_releases",
+          "folder_template": "RA/polls_and_releases/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "poll",
+            "ranking_release",
+            "ranked_entry",
+            "ballot_if_permitted"
+          ],
+          "required_fields": "poll_id, authority_id; release_id, season_id, effective_at, completeness, expected_entry_count; rank, team_id, points nullable",
+          "relationships": "GE release_event; ID team/person; SE season"
+        },
+        {
+          "drawer": "awards_and_honors",
+          "folder_template": "RA/awards_and_honors/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "award_definition",
+            "award_result",
+            "selection"
+          ],
+          "required_fields": "award_id, awarding_body_id, criteria_version, level; recipient_id, season_id, selection_type, announced_at",
+          "relationships": "PR professional awards link same RA master; no duplicate award ownership"
+        },
+        {
+          "drawer": "historical_ranking_research",
+          "folder_template": "RA/historical_ranking_research/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "historical_ranking_snapshot",
+            "provenance_gap"
+          ],
+          "required_fields": "source_release_id, transcription_method, verification_status, gap_reason",
+          "relationships": "RS owns interpretation; RA owns factual historical rank entries"
+        }
+      ],
+      "acquisition_and_validation_cadence": "At official release with atomic whole-release validation; historical ingestion reviewed per batch.",
+      "history_policy": "Immutable complete release editions; corrections supersede; no partial ranking promotion.",
+      "permissions": "Poll facts and full ballots have distinct rights; no assumed right to reproduce proprietary narratives.",
+      "expected_growth": {
+        "basis": "Planning estimate, not measured. Incremental metadata/structured facts for 1/5/10 additional years, all FBS programs; excluding existing imported history, replicated backups, unrestricted raw documents and video. Broad uncertainty; benchmark before capacity commitment.",
+        "one_five_ten_year_estimate": "0.01\u20130.1 GB / 0.05\u20130.4 GB / 0.1\u20130.8 GB"
+      },
+      "storage_characteristic": "Small relational releases plus atomic immutable snapshot bundles.",
+      "consumers": "Rankings; Home; historical studies; honors and professional outcomes"
+    },
+    {
+      "code": "PL",
+      "name": "Player Careers, Rosters & Development",
+      "purpose": "Maintain college participation, roster and position histories, eligibility evidence, retention and development measures.",
+      "exclusions": "Person master (ID), recruiting/transfer transactions (RE), pro facts (PR), unsupported reasons for leaving.",
+      "authoritative_owner": "PL owns only its registered record types; other cabinets link canonical record/revision IDs, never copied masters. Domain steward role assigned by owner; no new staffing implied.",
+      "directories": [
+        {
+          "drawer": "rosters_and_roles",
+          "folder_template": "PL/rosters_and_roles/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "roster_membership",
+            "position_assignment",
+            "position_group",
+            "depth_observation"
+          ],
+          "required_fields": "person_id, team_id, season_id, valid_interval, roster_status, source_ids; position_code, role_basis; depth_as_of",
+          "relationships": "ID person_id remains constant through school/position changes; CO staff references same person master"
+        },
+        {
+          "drawer": "eligibility_and_departures",
+          "folder_template": "PL/eligibility_and_departures/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "eligibility_observation",
+            "departure",
+            "retention_cohort"
+          ],
+          "required_fields": "policy_id, person_id, season_id, status, basis, confidence; departure_type, eligible_return_status, reason_claim_id nullable; cohort_definition_id",
+          "relationships": "SE eligibility policies; RE transfer event; EV reason evidence; unknown motives remain unknown"
+        },
+        {
+          "drawer": "development_and_continuity",
+          "folder_template": "PL/development_and_continuity/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "contribution_milestone",
+            "development_measure",
+            "continuity_measure"
+          ],
+          "required_fields": "person_id, input_stat_revisions, metric_definition, opportunity_denominator, baseline_date; cohort_ids, uncertainty, comparison_group",
+          "relationships": "ST facts; RE initial expectations; RS validated interpretation; measures not causal coaching credit"
+        }
+      ],
+      "acquisition_and_validation_cadence": "Preseason roster baseline, permitted update windows and postseason audit; derived cohorts recomputed only from versioned inputs.",
+      "history_policy": "Append dated roster/eligibility/position observations; preserve unresolved disappearance versus confirmed departure.",
+      "permissions": "No inferred NIL, dissatisfaction, personal or medical cause; evidence-scoped athletic information only.",
+      "expected_growth": {
+        "basis": "Planning estimate, not measured. Incremental metadata/structured facts for 1/5/10 additional years, all FBS programs; excluding existing imported history, replicated backups, unrestricted raw documents and video. Broad uncertainty; benchmark before capacity commitment.",
+        "one_five_ten_year_estimate": "0.05\u20130.5 GB / 0.3\u20132 GB / 0.7\u20135 GB"
+      },
+      "storage_characteristic": "Temporal relational career graph; versioned cohort tables; evidence-linked claims.",
+      "consumers": "Teams; position groups; retention/turnover; player evaluation; longitudinal RS/AN"
+    },
+    {
+      "code": "RE",
+      "name": "Recruiting & Transfer Transactions",
+      "purpose": "Own permitted recruiting evaluations, commitments, college-entry and transfer transactions with event/as-of dates.",
+      "exclusions": "Canonical person identities (ID), inferred transfer motivations, private portal or paid scouting databases.",
+      "authoritative_owner": "RE owns only its registered record types; other cabinets link canonical record/revision IDs, never copied masters. Domain steward role assigned by owner; no new staffing implied.",
+      "directories": [
+        {
+          "drawer": "recruiting",
+          "folder_template": "RE/recruiting/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "recruit_evaluation",
+            "commitment",
+            "signing",
+            "class_membership"
+          ],
+          "required_fields": "person_id, recruiting_cycle, provider_id, provider_player_key, rating_scale_version, rating, rank_scope, as_of; committed_team_id, event_type",
+          "relationships": "ID crosswalk; SE cycle/season mapping; PL eventual roster membership"
+        },
+        {
+          "drawer": "transfers_and_movement",
+          "folder_template": "RE/transfers_and_movement/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "transfer_event",
+            "destination_event",
+            "transaction_reversal"
+          ],
+          "required_fields": "person_id, origin_team_id nullable, destination_team_id nullable, event_type, announced_at, effective_at nullable, evidence_ids",
+          "relationships": "PL departure/arrival and PR professional entry link events; event corrections retain lineage"
+        },
+        {
+          "drawer": "class_and_acquisition_measures",
+          "folder_template": "RE/class_and_acquisition_measures/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "recruiting_class_snapshot",
+            "acquisition_cohort",
+            "reason_claim_reference"
+          ],
+          "required_fields": "team_id, cycle, as_of, completeness, provider_methodology; input_event_ids, metric_definition; EV claim_id",
+          "relationships": "RS recruiting effectiveness and scheme-fit studies use exact snapshots, never future ratings"
+        }
+      ],
+      "acquisition_and_validation_cadence": "Permitted signing/portal-window checks; freeze dated baselines before outcomes; source correction audit.",
+      "history_policy": "Capture as-of ratings, commitments/decommitments and final enrollment separately; missing and unranked distinct.",
+      "permissions": "Public access is not acquisition permission; no restricted portal enablement. Documented reason claim never replaced by destination-based inference.",
+      "expected_growth": {
+        "basis": "Planning estimate, not measured. Incremental metadata/structured facts for 1/5/10 additional years, all FBS programs; excluding existing imported history, replicated backups, unrestricted raw documents and video. Broad uncertainty; benchmark before capacity commitment.",
+        "one_five_ten_year_estimate": "0.05\u20130.4 GB / 0.2\u20131.5 GB / 0.5\u20134 GB"
+      },
+      "storage_characteristic": "Temporal transactions and snapshots; source-specific rating scales retained.",
+      "consumers": "Recruiting; roster construction; transfer effectiveness; career/outcome studies; preseason research"
+    },
+    {
+      "code": "CO",
+      "name": "Coaches & Staff",
+      "purpose": "Own staff appointments, responsibilities, coaching relationships and evidence-backed development associations.",
+      "exclusions": "Person identities (ID), tactical concept definitions (SC), unsupported development credit or private employment information.",
+      "authoritative_owner": "CO owns only its registered record types; other cabinets link canonical record/revision IDs, never copied masters. Domain steward role assigned by owner; no new staffing implied.",
+      "directories": [
+        {
+          "drawer": "appointments_and_responsibilities",
+          "folder_template": "CO/appointments_and_responsibilities/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "appointment",
+            "responsibility_interval",
+            "interim_assignment"
+          ],
+          "required_fields": "person_id, organization_id, title, start_at, end_at nullable, responsibility_type, evidence_ids",
+          "relationships": "ID people/teams; SE effective season intervals; PL exposure linkage"
+        },
+        {
+          "drawer": "relationships_and_trees",
+          "folder_template": "CO/relationships_and_trees/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "coaching_relationship",
+            "mentorship_claim",
+            "staff_overlap"
+          ],
+          "required_fields": "person_id, related_person_id, relation_type, interval, evidence_ids, assertion_status",
+          "relationships": "HI histories and SC influences reference evidence; staff overlap alone is not proven mentorship"
+        },
+        {
+          "drawer": "evaluation_context",
+          "folder_template": "CO/evaluation_context/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "staff_context",
+            "player_staff_exposure",
+            "coaching_measure"
+          ],
+          "required_fields": "appointment_ids, roster_interval_ids, contact_basis, overlap_duration; metric_version, controls, uncertainty",
+          "relationships": "PL development, ST performance; RS owns causal interpretation; PR outcomes not sole credit"
+        }
+      ],
+      "acquisition_and_validation_cadence": "Official hire/departure monitoring within authorized budgets; offseason full staff audit.",
+      "history_policy": "Temporal appointment ledger; duty uncertainty explicit; trees are sourced typed relationships.",
+      "permissions": "Source factual roles with provenance; no implied personal relationships or unverified reasons for departure.",
+      "expected_growth": {
+        "basis": "Planning estimate, not measured. Incremental metadata/structured facts for 1/5/10 additional years, all FBS programs; excluding existing imported history, replicated backups, unrestricted raw documents and video. Broad uncertainty; benchmark before capacity commitment.",
+        "one_five_ten_year_estimate": "0.01\u20130.1 GB / 0.05\u20130.4 GB / 0.1\u20131 GB"
+      },
+      "storage_characteristic": "Small relational temporal relationship graph with claim references.",
+      "consumers": "Team profiles; coaching intelligence; history; development attribution; RS/AN"
+    },
+    {
+      "code": "PR",
+      "name": "Professional Outcomes",
+      "purpose": "Follow college participants into draft, undrafted entry and professional careers, including incomplete and non-NFL outcomes.",
+      "exclusions": "Person master (ID), college development causal attribution, presumed failure for players not matched to NFL.",
+      "authoritative_owner": "PR owns only its registered record types; other cabinets link canonical record/revision IDs, never copied masters. Domain steward role assigned by owner; no new staffing implied.",
+      "directories": [
+        {
+          "drawer": "entry_and_draft",
+          "folder_template": "PR/entry_and_draft/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "draft_selection",
+            "undrafted_entry",
+            "professional_identity_link",
+            "outcome_followup"
+          ],
+          "required_fields": "person_id, league_id, draft_year, round, overall_pick, team_id; entry_date, entry_type; followup_cutoff, match_status",
+          "relationships": "ID shared person_id; PL all college spells; RE initial expectations"
+        },
+        {
+          "drawer": "careers_and_opportunities",
+          "folder_template": "PR/careers_and_opportunities/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "professional_roster_spell",
+            "pro_stat",
+            "pro_start",
+            "pro_snap",
+            "injury_availability_if_permitted"
+          ],
+          "required_fields": "person_id, team_id, season_id, interval, roster_status; metric_id, value, opportunity_basis, coverage",
+          "relationships": "RA honors master; ST metric definitions where shared; pro facts owned here not copied into PL"
+        },
+        {
+          "drawer": "longitudinal_outcomes",
+          "folder_template": "PR/longitudinal_outcomes/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "career_window",
+            "survival_status",
+            "expected_outcome_residual",
+            "attribution_allocation"
+          ],
+          "required_fields": "person_id, entry_cohort, horizon_years, censor_date, exposure, endpoint_definition; allocation_method_version, college_spell_weights",
+          "relationships": "1/3/5/10-year censor-aware comparisons; zero NFL match is unknown until coverage-qualified followup; RS owns conclusions"
+        }
+      ],
+      "acquisition_and_validation_cadence": "After authorized weekly/season provider releases; annual horizon/censoring refresh.",
+      "history_policy": "Preserve draft and UDFA separately; retired/active/unknown status with as-of date; outcomes survive school changes.",
+      "permissions": "nflverse code/data licenses separately recorded in EV; official/proprietary awards and injury fields reviewed individually. Postcareer data limited to documented football-relevant roles.",
+      "expected_growth": {
+        "basis": "Planning estimate, not measured. Incremental metadata/structured facts for 1/5/10 additional years, all FBS programs; excluding existing imported history, replicated backups, unrestricted raw documents and video. Broad uncertainty; benchmark before capacity commitment.",
+        "one_five_ten_year_estimate": "0.05\u20130.4 GB / 0.2\u20131.5 GB / 0.4\u20134 GB"
+      },
+      "storage_characteristic": "Temporal relational careers and columnar season statistics; censored endpoint tables.",
+      "consumers": "NFL success; recruiting/development research; program outlook; coaching attribution sensitivity"
+    },
+    {
+      "code": "HI",
+      "name": "Football History & Evolution",
+      "purpose": "Preserve sourced historical narratives, innovations, coaching influences, era context and contradictions.",
+      "exclusions": "Canonical rule versions (SE), tactical definitions (SC), factual ranking releases (RA), unlicensed full historical books.",
+      "authoritative_owner": "HI owns only its registered record types; other cabinets link canonical record/revision IDs, never copied masters. Domain steward role assigned by owner; no new staffing implied.",
+      "directories": [
+        {
+          "drawer": "eras_and_timelines",
+          "folder_template": "HI/eras_and_timelines/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "historical_event",
+            "era",
+            "innovation_claim"
+          ],
+          "required_fields": "event_id, event_date_or_range, date_precision, organizations, people, claim_ids, confidence",
+          "relationships": "ID entities; SE rules; SC concepts; GE historic games"
+        },
+        {
+          "drawer": "histories_and_lineages",
+          "folder_template": "HI/histories_and_lineages/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "program_history",
+            "coaching_lineage_narrative",
+            "concept_lineage"
+          ],
+          "required_fields": "subject_id, period, evidence_ids, competing_claim_ids, publication_revision",
+          "relationships": "CO typed relationship master; SC concept master; no duplicate lineage facts"
+        },
+        {
+          "drawer": "historical_sources_and_disputes",
+          "folder_template": "HI/historical_sources_and_disputes/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "transcription",
+            "historical_gap",
+            "contested_origin"
+          ],
+          "required_fields": "source_id, permitted_excerpt, transcription_method, reviewer_id; uncertainty, competing_evidence",
+          "relationships": "EV sources/rights; RS findings; RA historical ranking facts linked"
+        }
+      ],
+      "acquisition_and_validation_cadence": "Human-directed research intake; periodic evidence/citation audit, no fabricated cadence requirement.",
+      "history_policy": "Version interpretations; preserve contradictory origin claims and date uncertainty.",
+      "permissions": "Link/quote within rights and word limits; no automatic full-book/article retention.",
+      "expected_growth": {
+        "basis": "Planning estimate, not measured. Incremental metadata/structured facts for 1/5/10 additional years, all FBS programs; excluding existing imported history, replicated backups, unrestricted raw documents and video. Broad uncertainty; benchmark before capacity commitment.",
+        "one_five_ten_year_estimate": "0.02\u20130.2 GB / 0.1\u20130.8 GB / 0.2\u20132 GB"
+      },
+      "storage_characteristic": "Versioned narrative documents plus relational evidence/concept links.",
+      "consumers": "Research repository; scheme knowledge; historical team profiles; education references"
+    },
+    {
+      "code": "SC",
+      "name": "Schemes, Tactics & Technique",
+      "purpose": "Define football concepts, personnel roles and evidence-backed observed scheme applications.",
+      "exclusions": "Proven automated scouting, personality/motive inference, copyrighted playbooks, statistical facts copied from ST.",
+      "authoritative_owner": "SC owns only its registered record types; other cabinets link canonical record/revision IDs, never copied masters. Domain steward role assigned by owner; no new staffing implied.",
+      "directories": [
+        {
+          "drawer": "concept_library",
+          "folder_template": "SC/concept_library/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "concept",
+            "concept_variant",
+            "prerequisite",
+            "countermeasure",
+            "terminology_alias"
+          ],
+          "required_fields": "concept_id, domain offense/defense/special_teams, definition_version, personnel_roles, evidence_ids, ambiguity",
+          "relationships": "ID people/org; HI evolution; ME authorized observation references"
+        },
+        {
+          "drawer": "team_and_play_observations",
+          "folder_template": "SC/team_and_play_observations/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "scheme_observation",
+            "tactical_adjustment",
+            "personnel_package"
+          ],
+          "required_fields": "team_id, game_id, play_id nullable, concept_id, interval, observer_id, evidence_locator, confidence, independent_labels",
+          "relationships": "GE/ST play IDs; PL roles; observation scope prevents treating highlights as full-game evidence"
+        },
+        {
+          "drawer": "evaluation_and_fit",
+          "folder_template": "SC/evaluation_and_fit/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "technique_rubric",
+            "scheme_fit_hypothesis",
+            "position_dependency"
+          ],
+          "required_fields": "rubric_id, label_definition, opportunities, visibility_limitations, reviewer; person_id, concept_id, basis",
+          "relationships": "RS validation owns findings; AN integration only through governed model versions"
+        }
+      ],
+      "acquisition_and_validation_cadence": "Authorized human/assisted observations at study intake; independent label review before validated claims.",
+      "history_policy": "Version definitions/rubrics and disagreements; uncertain classification explicit.",
+      "permissions": "Film observation only within ME/EV permission; no unauthorized download or automated full-game evaluation.",
+      "expected_growth": {
+        "basis": "Planning estimate, not measured. Incremental metadata/structured facts for 1/5/10 additional years, all FBS programs; excluding existing imported history, replicated backups, unrestricted raw documents and video. Broad uncertainty; benchmark before capacity commitment.",
+        "one_five_ten_year_estimate": "0.02\u20130.2 GB / 0.1\u20130.8 GB / 0.2\u20132 GB"
+      },
+      "storage_characteristic": "Small concept graph and structured labels; no tracking video assumed.",
+      "consumers": "Scheme research; player fit; coaching/history; team profiles; experimental forecasts"
+    },
+    {
+      "code": "ME",
+      "name": "Film, Media & Coaching Education",
+      "purpose": "Catalog official footage, authorized links and coaching educational references with permissions and provenance.",
+      "exclusions": "Restricted footage downloads, redistribution, full-game automatic evaluation, speculative licensing.",
+      "authoritative_owner": "ME owns only its registered record types; other cabinets link canonical record/revision IDs, never copied masters. Domain steward role assigned by owner; no new staffing implied.",
+      "directories": [
+        {
+          "drawer": "catalog",
+          "folder_template": "ME/catalog/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "media_reference",
+            "coaching_presentation",
+            "channel_reference"
+          ],
+          "required_fields": "media_id, source_id, URL, publisher_id, published_at, team_ids, opponent_ids, game_id nullable, footage_type, completeness",
+          "relationships": "EV rights master; GE game; ID teams/speakers; SC concepts"
+        },
+        {
+          "drawer": "rights_and_access_views",
+          "folder_template": "ME/rights_and_access_views/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "permission_reference",
+            "access_check",
+            "availability_event"
+          ],
+          "required_fields": "media_id, rights_record_id, allowed_actions, expires_at, access_checked_at, availability_state",
+          "relationships": "EV authoritative legal/permission record; ME view references not copied policy"
+        },
+        {
+          "drawer": "annotations_and_research_links",
+          "folder_template": "ME/annotations_and_research_links/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "media_locator",
+            "observation_session",
+            "research_attachment"
+          ],
+          "required_fields": "media_id, start_timecode, end_timecode, label_scope, study_id, observer_id, evidence_id",
+          "relationships": "SC observations; RS studies; restricted media retains catalog metadata only if permitted"
+        }
+      ],
+      "acquisition_and_validation_cadence": "Bounded approved source discovery; link/permission refresh before use; no automatic right expansion.",
+      "history_policy": "Retain URL metadata and access history; takedowns disable use without erasing legitimate audit lineage.",
+      "permissions": "Default link-only/unknown; download/process/redistribute separately authorized. High-school records only appropriate documented athletic information.",
+      "expected_growth": {
+        "basis": "Planning estimate, not measured. Incremental metadata/structured facts for 1/5/10 additional years, all FBS programs; excluding existing imported history, replicated backups, unrestricted raw documents and video. Broad uncertainty; benchmark before capacity commitment.",
+        "one_five_ten_year_estimate": "0.01\u20130.1 GB / 0.05\u20130.4 GB / 0.1\u20131 GB metadata; authorized video excluded"
+      },
+      "storage_characteristic": "Relational metadata and locators; optional authorized blob storage separately budgeted, not assumed.",
+      "consumers": "Film discovery; tactical/statistical research crosslinks; coaching presentations"
+    },
+    {
+      "code": "AN",
+      "name": "Models, Forecasts & Accountability",
+      "purpose": "Own exact versioned analytical engines, inputs, immutable forecasts, simulations and outcome accountability.",
+      "exclusions": "Official methodology changes via research, overwritten forecasts, future-leaking data, model promotion by test success alone.",
+      "authoritative_owner": "AN owns only its registered record types; other cabinets link canonical record/revision IDs, never copied masters. Domain steward role assigned by owner; no new staffing implied.",
+      "directories": [
+        {
+          "drawer": "methods_and_models",
+          "folder_template": "AN/methods_and_models/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "methodology_version",
+            "model_version",
+            "configuration",
+            "input_snapshot"
+          ],
+          "required_fields": "model_id, role official/challenger, code_revision, method_hash, config_hash, seeds, simulation_parameters, training_cutoff",
+          "relationships": "ST/GE/PL/SE/RE revision references; EV execution environment"
+        },
+        {
+          "drawer": "forecasts_and_simulations",
+          "folder_template": "AN/forecasts_and_simulations/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "forecast",
+            "conference_projection",
+            "cfp_simulation",
+            "forecast_archive"
+          ],
+          "required_fields": "forecast_id, issued_at, target_game_or_season_id, input_snapshot_id, expected_margin, win_probability, mode standard/momentum, immutable_hash",
+          "relationships": "GE targets; SE historical format; preserve exact incumbent outputs"
+        },
+        {
+          "drawer": "evaluation_and_promotion",
+          "folder_template": "AN/evaluation_and_promotion/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "accountability_result",
+            "calibration",
+            "comparison_population",
+            "promotion_decision"
+          ],
+          "required_fields": "forecast_ids, outcome_revision_ids, scoring_rule, chronology, population_hash, confidence_interval, evaluator_id; approval_id nullable",
+          "relationships": "RS predictive study; independent reproduction; protected Official promotion explicit owner-governed"
+        }
+      ],
+      "acquisition_and_validation_cadence": "Existing production cadence retained; challengers bounded separate runs; accountable scoring when verified outcomes arrive.",
+      "history_policy": "Forecasts immutable before events; correction or invalidation append only; archive exact historical inputs/rules.",
+      "permissions": "Authorized data features only; no holdout peeking; rights travel into derived outputs and reproducibility artifacts.",
+      "expected_growth": {
+        "basis": "Planning estimate, not measured. Incremental metadata/structured facts for 1/5/10 additional years, all FBS programs; excluding existing imported history, replicated backups, unrestricted raw documents and video. Broad uncertainty; benchmark before capacity commitment.",
+        "one_five_ten_year_estimate": "0.05\u20130.5 GB / 0.3\u20133 GB / 0.7\u20138 GB; simulation trace detail excluded unless budgeted"
+      },
+      "storage_characteristic": "Immutable forecast objects + indexed evaluation facts; parameter/code manifests; large traces optional.",
+      "consumers": "Predictions; Playoffs; accountability; independent equivalence; RS challengers"
+    },
+    {
+      "code": "RS",
+      "name": "Research & Findings",
+      "purpose": "Coordinate seven research functions using registered studies, shared evidence and independently assessed findings.",
+      "exclusions": "Seven always-on AI agents, automatic scientific validity, promoted Official changes, duplicate authoritative facts.",
+      "authoritative_owner": "RS owns only its registered record types; other cabinets link canonical record/revision IDs, never copied masters. Domain steward role assigned by owner; no new staffing implied.",
+      "directories": [
+        {
+          "drawer": "study_registry",
+          "folder_template": "RS/study_registry/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "question",
+            "hypothesis",
+            "protocol",
+            "study_run"
+          ],
+          "required_fields": "study_id, department_responsibilities, question, competing_explanations, method_version, input_revision_ids, registration_at, planned_tests, budget",
+          "relationships": "All cabinets through immutable references; EV rights/execution constraints"
+        },
+        {
+          "drawer": "results_and_validation",
+          "folder_template": "RS/results_and_validation/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "finding",
+            "null_result",
+            "contradiction",
+            "validation",
+            "reproduction"
+          ],
+          "required_fields": "finding_id, study_run_id, result_type, effect_size nullable, uncertainty, limitations, claim_status; validator_id, independence_basis, execution_hash",
+          "relationships": "EV evidence; AN predictive implications; no method same-run repeat labeled independent validation"
+        },
+        {
+          "drawer": "knowledge_and_coordination",
+          "folder_template": "RS/knowledge_and_coordination/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "knowledge_claim",
+            "followup",
+            "research_queue",
+            "resource_reservation",
+            "publication"
+          ],
+          "required_fields": "claim_id, evidence_ids, competing_claim_ids, status, supersedes; priority, compute_budget, retry_limit; publication_revision, integration_status",
+          "relationships": "Seven responsibilities are labels and queues sharing tools; essential facts cannot wait on research"
+        }
+      ],
+      "acquisition_and_validation_cadence": "Bounded scheduled/conditional jobs only when authorized; human-directed protocol registration and publication review.",
+      "history_policy": "Retain failed, negative, contradicted and unresolved findings searchable; permanent versioned knowledge with provenance.",
+      "permissions": "Source-specific retention and derivative/publication rights enforced; permission failure blocks affected study only.",
+      "expected_growth": {
+        "basis": "Planning estimate, not measured. Incremental metadata/structured facts for 1/5/10 additional years, all FBS programs; excluding existing imported history, replicated backups, unrestricted raw documents and video. Broad uncertainty; benchmark before capacity commitment.",
+        "one_five_ten_year_estimate": "0.02\u20130.3 GB / 0.1\u20131.5 GB / 0.3\u20134 GB excluding separately budgeted raw data"
+      },
+      "storage_characteristic": "Shared relational registry/claim graph plus versioned reports; bounded queue and content hashes.",
+      "consumers": "Research Center; departments; team synthesis; AN candidate studies"
+    },
+    {
+      "code": "EV",
+      "name": "Sources, Evidence, Rights & Operations",
+      "purpose": "Own source register, permission decisions, evidence lineage, validation and operational/recovery governance.",
+      "exclusions": "Football fact masters, credentials in records, blanket public-web permissions, claims that backups are proven without restoration.",
+      "authoritative_owner": "EV owns only its registered record types; other cabinets link canonical record/revision IDs, never copied masters. Domain steward role assigned by owner; no new staffing implied.",
+      "directories": [
+        {
+          "drawer": "sources_and_permissions",
+          "folder_template": "EV/sources_and_permissions/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "source",
+            "rights_record",
+            "authorization",
+            "quota_policy"
+          ],
+          "required_fields": "source_id, canonical_URL, provider, access_method, fields, coverage, update_pattern, license_version, permission_status, acquisition/retention/republishing_rules, quota, checked_at",
+          "relationships": "All other records reference source_id/rights_record_id; credentials only external secret references"
+        },
+        {
+          "drawer": "evidence_and_quality",
+          "folder_template": "EV/evidence_and_quality/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "evidence_object",
+            "provenance_edge",
+            "verification",
+            "conflict",
+            "publication_policy"
+          ],
+          "required_fields": "evidence_id, source_record_key, fetched_at, content_hash, storage_locator_if_permitted, retention_deadline, validator; subject_revision_id, decision",
+          "relationships": "Evidence facts distinct from interpretation; rights and quality statuses separate"
+        },
+        {
+          "drawer": "operations_and_recovery",
+          "folder_template": "EV/operations_and_recovery/{record_type}/{record_id}/",
+          "subfolders": [
+            "revisions/{revision_id}/",
+            "references/ (IDs only)",
+            "validation/ (decision references)"
+          ],
+          "record_types": [
+            "run_receipt",
+            "budget_reservation",
+            "backup_manifest",
+            "restore_test",
+            "incident",
+            "access_decision"
+          ],
+          "required_fields": "run_id, code_revision, environment, commands, duration, cpu, peak_memory, cost, exit_status; checksums, recovery_point, restore_duration, permissions",
+          "relationships": "GE essential priority; RS resource isolation; all cabinets export through coherent snapshot manifests"
+        }
+      ],
+      "acquisition_and_validation_cadence": "Permission check before acquisition/use; quota checks every job; rights review on change/expiry; bounded backup/restore drills only as approved.",
+      "history_policy": "Append audit decisions with bitemporal effective/recorded times; secret-free logs; tombstone restricted payloads while preserving lawful audit hashes.",
+      "permissions": "Unknown permissions fail closed for acquisition/retention/publication; legal approval not inferred from metadata or robots alone.",
+      "expected_growth": {
+        "basis": "Planning estimate, not measured. Incremental metadata/structured facts for 1/5/10 additional years, all FBS programs; excluding existing imported history, replicated backups, unrestricted raw documents and video. Broad uncertainty; benchmark before capacity commitment.",
+        "one_five_ten_year_estimate": "0.05\u20130.5 GB / 0.3\u20132.5 GB / 0.7\u20136 GB with bounded operational retention; raw evidence size separately inventoried"
+      },
+      "storage_characteristic": "Shared governance tables and content-addressed permitted objects; immutable manifests; short-lived verbose logs not permanent knowledge.",
+      "consumers": "All cabinets; intake validators; publication; quotas; backup; independent audit"
+    }
+  ]
+}

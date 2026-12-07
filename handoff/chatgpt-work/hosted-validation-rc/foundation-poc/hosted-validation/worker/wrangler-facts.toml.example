@@ -1,0 +1,18 @@
+name = "cfa-proof-facts"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+workers_dev = true
+# No route to production, no cron, no paid binding.
+[vars]
+ROLE = "publisher"
+START_AT = "REPLACE_WITH_APPROVED_UTC_START"
+STOP_AT = "REPLACE_WITH_APPROVED_UTC_STOP_MAX_14_DAYS"
+REAL_SOURCES_ENABLED = "false"
+ENABLE_FIXTURE_INGESTION = "true"
+SEASON = "2026"
+READER_ORIGIN = "https://cfa-proof-reader.REPLACE.workers.dev"
+[[d1_databases]]
+binding = "STATE"
+database_name = "cfa-proof-state"
+database_id = "REPLACE_WITH_APPROVED_STAGING_DATABASE_ID"
+# INGEST_SECRET is a separately supplied secret, never a file or public variable.

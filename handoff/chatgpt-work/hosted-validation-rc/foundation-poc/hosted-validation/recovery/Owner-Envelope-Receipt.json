@@ -1,0 +1,24 @@
+{
+  "outcome": "Passed \u2014 bounded ephemeral public-recipient envelope test",
+  "assertions": {
+    "rsa3072_public_only_encrypt": true,
+    "exact_plaintext_roundtrip": true,
+    "random_nonce_per_object": true,
+    "private_key_persisted": false,
+    "wrong_recipient_rejected": true,
+    "wrong_oaep_private_key_rejected": true,
+    "tampered_ciphertext_rejected": true,
+    "tampered_aad_rejected": true,
+    "encrypted_private_key_memory_roundtrip": true
+  },
+  "wall_seconds": 0.45678762900001857,
+  "envelope_bytes": 1505,
+  "objects": 3,
+  "implementation_sha256": "325ab8f18fdf92a5db01edbcf3c8ea453304a14dcf90343db3373bcba8fade30",
+  "secret_persistence": "No test private key, passphrase or unwrapped AES key written to disk; only this nonsecret receipt may be retained",
+  "limits": [
+    "Owner has not supplied a real public recipient or verified offline private-key custody.",
+    "Encryption is not producer-authentication or append-only storage; independently trusted export hash still required.",
+    "No cloud credential or external storage write performed."
+  ]
+}

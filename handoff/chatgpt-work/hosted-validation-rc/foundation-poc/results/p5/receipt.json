@@ -1,0 +1,308 @@
+{
+  "experiment": "P5",
+  "status": "Passed (bounded local architecture); Partially demonstrated (institutional capability)",
+  "question": "Can seven research responsibilities share evidence, registry, bounded queue and knowledge without blocking essential facts?",
+  "hypothesis": "Shared deterministic registry and independent storage permits reproducible bounded work and isolated failures.",
+  "code_commit": "content-sha256:c5c42c84ff2c5c51c23b144b1fcb5922eaf95b7348d0e2d76fed78f813b88355",
+  "upstream_commit": "439da36db801434d832fc915dbe69f8a7468cbe2",
+  "implementation_hashes": {
+    "independent_validate.py": "b3d388247fc7b8abb7b56b20c5e9eada4c34148da77c7a56f3bd459e1e9a0e6d",
+    "reproduce.py": "9581ef1a83513bd8680e9fd0a32e9076234901873faddd6b2dcd91dfcaba1af4",
+    "run.py": "95ec9d97e50171a738973270b629ca3c8ed9d9442315124b919ab73b535f383d"
+  },
+  "input_hashes": {
+    "operations/research-registry.json": "33283adfc4c3aa0597863eb45076dbe144ef1399b2de1d956a087ce36f341fb2",
+    "research/v10/data-inventory.json": "2f5c871d719712259c9739dada778db89021d25ff72bf6ce110b4fa6e0612213",
+    "research/v10/studies/R1.json": "13a2f1f8539d5ecd84e61749a18e03ce966bb81e78a5a7fa555b368a5b22b4c6",
+    "research/v10/studies/R14.json": "3b8a749a9b75055437041f3cee60c7acd604e18b16b99ca85494986860680de1",
+    "research/v10/studies/R5.json": "0890847fda70c166159a860a6c9c501be7bcfbd87b2fb72ff1c1d0fd52839065",
+    "research/v10/studies/R9.json": "d013ecfc7a7f80773bf5695a9e6c0a3aed7397347813f36b751a8c8add313db9",
+    "research/v8/team-games/2016.json.gz": "f2dd3c891d3ef378b8bcdd2de66323c01a7bdf60e59f792fef63cc8ce672fa84",
+    "research/v8/team-games/2017.json.gz": "fd01bb200bf8a345c99cd3f247b01d321320afed190fb3ccbf012d9085334cab",
+    "research/v8/team-games/2018.json.gz": "a995ce2630d1170c69835fb872be483308bc8cbc0dea9731994b8f4d5ae4e424",
+    "research/v8/team-games/2019.json.gz": "9b9a06ce8eb677abbe7e890caa44621e3942c32c129efd1e01ce8d625aebe093",
+    "research/v8/team-games/2020.json.gz": "663639b9d769260ed0543b55ac85627d147d049092c40e209ff5ea094675edf7",
+    "research/v8/team-games/2021.json.gz": "dfff79b19ef73d6838b75c459f97894b1184b0617b9f58af38c969958a7ed27e",
+    "research/v8/team-games/2022.json.gz": "574d471c1c1b435f63da3c2f95dbcda3be7af3e597ff5cce35680d2b2558b593",
+    "research/v8/team-games/2023.json.gz": "cf3cb3f7b0970027e50b748b18b38b53db081f761f950a9b473123486294a15e",
+    "research/v8/team-games/2024.json.gz": "38ae77023a06522a1b8e137fbfc094724393743c65b126abd9ccc531d5751771",
+    "research/v8/team-games/2025.json.gz": "9f3ad8b8469012a1109632dc3fad2cb7ce5b60c897d16bb28432d29008ce57da",
+    "research/v8/team-games/2026.json.gz": "dec70140de6000cc88aa80aa0871020f5168bbc591387c59f55ce49122a57f1d",
+    "src/cfb_analytics/lab/__init__.py": "d4742e9bce79698af0031f29035e6b78858c3343fbb36f226199fd38649fc151",
+    "src/cfb_analytics/lab/agenda.py": "f4dc1f543a0e4b7bb855503575f376ec2e7b2925a96b96493b2ed5276bce14fd",
+    "src/cfb_analytics/lab/data.py": "dd09b2b556f18f982a81c3fccf94044232410ae0f75bfbf986a7adabf314bc86",
+    "src/cfb_analytics/lab/runner.py": "6ef513c7d2e7da60b16eb7a6b806d801f48b148cd1f57159674be8f5b442f58e",
+    "src/cfb_analytics/lab/stats.py": "14b50e9bc7785d59a8f5c00e244832918ec91effc1fb6076290612af16925e6e",
+    "src/cfb_analytics/lab/studies.py": "e2b7aa03d7563143a10d5ceb86f4c5e56bfd3ed6c967df771898dc2813a902d8"
+  },
+  "schema_versions": [
+    "p5-research/1"
+  ],
+  "runtime_versions": {
+    "python": "3.12.16",
+    "sqlite": "3.53.1"
+  },
+  "host": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu_count": 9,
+    "single_machine": true
+  },
+  "clock_source": "UTC wall clock + monotonic perf_counter; not externally synchronized",
+  "started_at": "2026-12-06T16:12:44.504785+00:00",
+  "finished_at": "2026-12-06T16:12:49.982016+00:00",
+  "command": [
+    "experiments/p5/run.py",
+    "--upstream",
+    "upstream",
+    "--out",
+    "results/p5"
+  ],
+  "permission_allowlist": [
+    "retained_repository_local_analysis",
+    "synthetic_fixture"
+  ],
+  "measurements": {
+    "departments_represented": 7,
+    "reproduced_hashes": true,
+    "null_and_contradiction_searchable": true,
+    "failed_job_isolated": true,
+    "essential_calls_used": 0,
+    "automatic_model_promotions": 0,
+    "jobs_per_round": 3,
+    "wall_seconds": 5.475193702000013,
+    "parent_cpu_seconds": 0.109440956,
+    "child_cpu_seconds": 5.3227340000000005,
+    "peak_ram_bytes": 46911488,
+    "sqlite_bytes": 77824,
+    "network_acquisition_requests": 0
+  },
+  "assertions": [
+    {
+      "name": "registered protocol changes rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "command succeeded: reproduce-1.log",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "command succeeded: reproduce-2.log",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "R5 exact normalized output reproduced",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "command succeeded: independent-validation.log",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "independent SQL validates synthetic cohort denominator",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "max three jobs per round",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "failed job bounded to two attempts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "failed job did not block following jobs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finding mutation rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "command succeeded: essential-independent-reader.log",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "essential file unchanged under research writer failure",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "null contradiction unresolved and edge durable/searchable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seven departments registered",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sqlite integrity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "shared upstream unchanged",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "jobs": [
+        "STATS",
+        "SCHEME",
+        "PLAYER"
+      ]
+    },
+    {
+      "round": 2,
+      "jobs": [
+        "HISTORY",
+        "COACH",
+        "PREDICT"
+      ]
+    },
+    {
+      "round": 3,
+      "jobs": [
+        "COACH",
+        "RECRUIT"
+      ]
+    }
+  ],
+  "job_states": [
+    [
+      "STATS",
+      "completed",
+      1
+    ],
+    [
+      "SCHEME",
+      "completed",
+      1
+    ],
+    [
+      "PLAYER",
+      "completed",
+      1
+    ],
+    [
+      "HISTORY",
+      "completed",
+      1
+    ],
+    [
+      "COACH",
+      "failed_terminal",
+      2
+    ],
+    [
+      "PREDICT",
+      "completed",
+      1
+    ],
+    [
+      "RECRUIT",
+      "completed",
+      1
+    ]
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/8ef5396949e3/foundation-poc/experiments/p5/reproduce.py",
+        "--upstream",
+        "/workspace/scratch/8ef5396949e3/foundation-poc/upstream",
+        "--output",
+        "/workspace/scratch/8ef5396949e3/foundation-poc/results/p5/R5-run-1.json"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.633625226999982,
+      "cpu_seconds": 2.6204820000000004,
+      "stdout_stderr_sha256": "68e8a3b09e88bb3d373f7095f0a4174f35d4aa0ce1b1be7df11a2fb4013b6b7e",
+      "log": "reproduce-1.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/8ef5396949e3/foundation-poc/experiments/p5/reproduce.py",
+        "--upstream",
+        "/workspace/scratch/8ef5396949e3/foundation-poc/upstream",
+        "--output",
+        "/workspace/scratch/8ef5396949e3/foundation-poc/results/p5/R5-run-2.json"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.5015437510000424,
+      "cpu_seconds": 2.5005339999999996,
+      "stdout_stderr_sha256": "68e8a3b09e88bb3d373f7095f0a4174f35d4aa0ce1b1be7df11a2fb4013b6b7e",
+      "log": "reproduce-2.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/8ef5396949e3/foundation-poc/experiments/p5/independent_validate.py",
+        "--upstream",
+        "/workspace/scratch/8ef5396949e3/foundation-poc/upstream",
+        "--result",
+        "/workspace/scratch/8ef5396949e3/foundation-poc/results/p5/R5-run-1.json",
+        "--output",
+        "/workspace/scratch/8ef5396949e3/foundation-poc/results/p5/independent-validation.json"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.18438987099995074,
+      "cpu_seconds": 0.18382399999999954,
+      "stdout_stderr_sha256": "b3cd476d16089071806cc917d20d417551aeaafba2252f0df01dfa5e15b5e04a",
+      "log": "independent-validation.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-c",
+        "import sqlite3,sys,json; c=sqlite3.connect('file:'+sys.argv[1]+'?mode=ro',uri=True,timeout=.2); r=c.execute('select * from facts').fetchall(); assert r==[('synthetic-game',24,21)]; print(json.dumps(r))",
+        "/workspace/scratch/8ef5396949e3/foundation-poc/results/p5/essential-reference.sqlite"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.018378814000016064,
+      "cpu_seconds": 0.017894000000000965,
+      "stdout_stderr_sha256": "ac9f6e8e0eab68cd97c6cc31f250676b4fbeda021341e01e2e431289726362ed",
+      "log": "essential-independent-reader.log"
+    }
+  ],
+  "costs": {
+    "additional_service_fees_usd": 0,
+    "additional_recurring_commitments_usd": 0,
+    "existing_environment_cost_not_audited": true
+  },
+  "limitations": [
+    "Five of seven department jobs are synthetic architecture/control-flow records, not completed domain research.",
+    "COACH deliberately fails; Predictive job catalogs an existing null result, not a new challenger.",
+    "Independent validator checks R5 sample/counts/point correlations only; bootstrap intervals use same-code reproduction.",
+    "Same retained data and known results; no fresh scientific confirmation or human-independent review.",
+    "Essential isolation is separate local databases/processes; no hosted production outage, timing SLO or Cloudflare CPU test.",
+    "No AI inference or genuinely autonomous discovery demonstrated.",
+    "Local persistence is not independent offsite backup."
+  ],
+  "evidence_artifacts": [
+    "research.sqlite",
+    "findings.json",
+    "R5-run-1.json",
+    "R5-run-2.json",
+    "independent-validation.json",
+    "essential-independent-reader.log",
+    "permission-decision.json"
+  ]
+}

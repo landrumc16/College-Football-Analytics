@@ -1,0 +1,30 @@
+reference 1  es':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,'network_denial_self_test':network_denial_self_test,'runtime_network_attempts':network_attempts,'golden_field_comparisons':golden,'golden_numeric_exact':all(golden[x] for x in golden_numeric_fields),'retained_simulation_exact':replayed==expected,'draws':10000,'seed':2026,'volatile_exclusions':volatile,'archive_overwrite_rejected':archive_overwrite_rejected,'archive_before':archive_before,'archive_after':archive_after,'input_hashes':inputs,'output_sha256':sha(a.output/'outputs.json'),'counts':{'ratings':len(report['rankings']),'official_predictions':len(report['predictions']),'standard_momentum_games':len(dual['games']),'model_teams':len(dual['teams']),'ledger_games':len(history),'archive_files':len(archive_paths),'accountability_games':accountability['incumbent_baseline']['games']}}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ~~~~~~^^^
+KeyError: 'projected_bracket'
+
+{
+  "case": "current",
+  "source_commit": "793f150bb2c9998db44df019641c97a1fe3e42bc",
+  "implementation_sha256": {
+    "worker.py": "066309832a429fc972087c0085e98540dbc3cfd34735f8d3abd286782d037578",
+    "run.py": "d8aa0e3c75b0cb6dcfb85bda8df06a47447a642a12d7d2484eb8b9c2c2bbb4b2"
+  },
+  "runs": [
+    {
+      "name": "reference",
+      "command": [
+        "/workspace/scratch/8ef5396949e3/foundation-poc/continuation/portability/python311/bin/python3.11",
+        "/workspace/scratch/8ef5396949e3/foundation-poc/hosted-validation/parity/worker.py",
+        "--root",
+        "/workspace/scratch/8ef5396949e3/foundation-poc/hosted-validation/parity/results/reference/root",
+        "--output",
+        "/workspace/scratch/8ef5396949e3/foundation-poc/hosted-validation/parity/results/reference/evidence"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "wall_seconds": 16.55503186699997,
+  "same_machine_and_python": true,
+  "cost_incremental_service_usd": 0,
+  "status": "Failed"
+}

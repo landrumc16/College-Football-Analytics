@@ -1,0 +1,28 @@
+{
+  "status": "Passed bounded contracts",
+  "checks": [
+    "duplicate names are ambiguous",
+    "provider identity collision rejected",
+    "season-scoped unstable keys kept separate",
+    "retained-only evidence never republished",
+    "unauthorized retention rejected",
+    "string false cannot grant republication",
+    "empty provider scope rejected",
+    "unregistered provenance rejected",
+    "transfers preserve both universities",
+    "unknown relationship dates stay null",
+    "unsupported departure motivation rejected",
+    "reversed time interval rejected",
+    "unknown team foreign key rejected",
+    "canonical rekey rejected",
+    "seven responsibilities share existing registry",
+    "registered protocol immutable",
+    "research state isolated from facts store"
+  ],
+  "count": 17,
+  "wall_seconds": 0.016343677999998363,
+  "data": "entirely fictional player fixtures; no real source acquisition",
+  "capability_limit": "No nationwide player crosswalk, development attribution or completed new research study demonstrated",
+  "reuse": "experiments/p5/run.py SCHEMA and seven department constants",
+  "source_sha256": "2ae93c752c3c7bb75a29ec3930757a8474c9a9e3f4ce7521451cedd5760cf7c8"
+}

@@ -1,0 +1,571 @@
+{
+  "experiment": "P8",
+  "status": "Partially demonstrated",
+  "resources": [
+    {
+      "id": "texas-tech-channel",
+      "url": "https://www.youtube.com/channel/UCeGcdO4Xell4mdc_RLIjEew",
+      "title": "Texas Tech official video channel",
+      "kind": "official_channel",
+      "publisher": "Texas Tech",
+      "provenance": "prior official university/channel reference; no video page fetched",
+      "checked_at": "2026-12-06T16:12:20.260005+00:00",
+      "completeness": "unknown / not a complete-game assertion"
+    },
+    {
+      "id": "texas-tech-brand",
+      "url": "https://www.youtube.com/watch?v=qQ9Uy68N0wg",
+      "title": "Texas Tech documentary episode reference",
+      "kind": "documentary_reference",
+      "publisher": "Texas Tech",
+      "provenance": "prior official channel search result; not full-game film",
+      "checked_at": "2026-12-06T16:12:20.260005+00:00",
+      "completeness": "unknown / not a complete-game assertion"
+    },
+    {
+      "id": "texas-tech-fan",
+      "url": "https://texastech.com/sports/2026/5/19/fan-zone",
+      "title": "University fan video directory",
+      "kind": "official_directory",
+      "publisher": "Texas Tech",
+      "provenance": "official university directory reference",
+      "checked_at": "2026-12-06T16:12:20.260005+00:00",
+      "completeness": "unknown / not a complete-game assertion"
+    },
+    {
+      "id": "afca-situational",
+      "url": "https://www.afca.com/building-an-efficient-offensive-game-plan-through-organization-and-situational-football",
+      "title": "Situational game-planning coaching presentation reference",
+      "kind": "coaching_presentation",
+      "publisher": "AFCA",
+      "provenance": "primary AFCA page inspected December 6, 2026",
+      "checked_at": "2026-12-06T16:12:20.260005+00:00",
+      "completeness": "unknown / not a complete-game assertion"
+    },
+    {
+      "id": "afca-video",
+      "url": "https://www.youtube.com/watch?v=pGSkfNYeV8A",
+      "title": "AFCA game-planning presentation video reference",
+      "kind": "coaching_video_reference",
+      "publisher": "AFCA",
+      "provenance": "primary AFCA presentation discovery; video not fetched",
+      "checked_at": "2026-12-06T16:12:20.260005+00:00",
+      "completeness": "unknown / not a complete-game assertion"
+    },
+    {
+      "id": "ncaa-rules",
+      "url": "https://www.ncaa.org/championships/playing-rules/football-playing-rules",
+      "title": "Official football rules and review resources",
+      "kind": "rules_education",
+      "publisher": "NCAA",
+      "provenance": "primary NCAA resource page inspected December 6, 2026",
+      "checked_at": "2026-12-06T16:12:20.260005+00:00",
+      "completeness": "unknown / not a complete-game assertion"
+    },
+    {
+      "id": "usa-resources",
+      "url": "https://usafootball.com/resources",
+      "title": "Football coaching resource directory",
+      "kind": "coaching_directory",
+      "publisher": "USA Football",
+      "provenance": "primary resource hub inspected December 6, 2026",
+      "checked_at": "2026-12-06T16:12:20.260005+00:00",
+      "completeness": "unknown / not a complete-game assertion"
+    },
+    {
+      "id": "usa-coaches",
+      "url": "https://fdm.usafootball.com/coaches/coach-resources",
+      "title": "Coach education resource references",
+      "kind": "coaching_directory",
+      "publisher": "USA Football",
+      "provenance": "primary search result; access may require account for some material",
+      "checked_at": "2026-12-06T16:12:20.260005+00:00",
+      "completeness": "unknown / not a complete-game assertion"
+    }
+  ],
+  "rights": [
+    {
+      "resource": "texas-tech-channel",
+      "action": "reference_link",
+      "state": "allowed",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "Owner-authorized local reference catalog only"
+    },
+    {
+      "resource": "texas-tech-channel",
+      "action": "embed",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "texas-tech-channel",
+      "action": "metadata_cache",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "texas-tech-channel",
+      "action": "transcript",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "texas-tech-channel",
+      "action": "download",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "texas-tech-channel",
+      "action": "process",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "texas-tech-channel",
+      "action": "retain_media",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "texas-tech-channel",
+      "action": "republish_media",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "texas-tech-brand",
+      "action": "reference_link",
+      "state": "allowed",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "Owner-authorized local reference catalog only"
+    },
+    {
+      "resource": "texas-tech-brand",
+      "action": "embed",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "texas-tech-brand",
+      "action": "metadata_cache",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "texas-tech-brand",
+      "action": "transcript",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "texas-tech-brand",
+      "action": "download",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "texas-tech-brand",
+      "action": "process",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "texas-tech-brand",
+      "action": "retain_media",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "texas-tech-brand",
+      "action": "republish_media",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "texas-tech-fan",
+      "action": "reference_link",
+      "state": "allowed",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "Owner-authorized local reference catalog only"
+    },
+    {
+      "resource": "texas-tech-fan",
+      "action": "embed",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "texas-tech-fan",
+      "action": "metadata_cache",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "texas-tech-fan",
+      "action": "transcript",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "texas-tech-fan",
+      "action": "download",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "texas-tech-fan",
+      "action": "process",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "texas-tech-fan",
+      "action": "retain_media",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "texas-tech-fan",
+      "action": "republish_media",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "afca-situational",
+      "action": "reference_link",
+      "state": "allowed",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "Owner-authorized local reference catalog only"
+    },
+    {
+      "resource": "afca-situational",
+      "action": "embed",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "afca-situational",
+      "action": "metadata_cache",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "afca-situational",
+      "action": "transcript",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "afca-situational",
+      "action": "download",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "afca-situational",
+      "action": "process",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "afca-situational",
+      "action": "retain_media",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "afca-situational",
+      "action": "republish_media",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "afca-video",
+      "action": "reference_link",
+      "state": "allowed",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "Owner-authorized local reference catalog only"
+    },
+    {
+      "resource": "afca-video",
+      "action": "embed",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "afca-video",
+      "action": "metadata_cache",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "afca-video",
+      "action": "transcript",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "afca-video",
+      "action": "download",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "afca-video",
+      "action": "process",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "afca-video",
+      "action": "retain_media",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "afca-video",
+      "action": "republish_media",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "ncaa-rules",
+      "action": "reference_link",
+      "state": "allowed",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "Owner-authorized local reference catalog only"
+    },
+    {
+      "resource": "ncaa-rules",
+      "action": "embed",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "ncaa-rules",
+      "action": "metadata_cache",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "ncaa-rules",
+      "action": "transcript",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "ncaa-rules",
+      "action": "download",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "ncaa-rules",
+      "action": "process",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "ncaa-rules",
+      "action": "retain_media",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "ncaa-rules",
+      "action": "republish_media",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "usa-resources",
+      "action": "reference_link",
+      "state": "allowed",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "Owner-authorized local reference catalog only"
+    },
+    {
+      "resource": "usa-resources",
+      "action": "embed",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "usa-resources",
+      "action": "metadata_cache",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "usa-resources",
+      "action": "transcript",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "usa-resources",
+      "action": "download",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "usa-resources",
+      "action": "process",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "usa-resources",
+      "action": "retain_media",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "usa-resources",
+      "action": "republish_media",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "usa-coaches",
+      "action": "reference_link",
+      "state": "allowed",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "Owner-authorized local reference catalog only"
+    },
+    {
+      "resource": "usa-coaches",
+      "action": "embed",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "usa-coaches",
+      "action": "metadata_cache",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "usa-coaches",
+      "action": "transcript",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "usa-coaches",
+      "action": "download",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "usa-coaches",
+      "action": "process",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "usa-coaches",
+      "action": "retain_media",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    },
+    {
+      "resource": "usa-coaches",
+      "action": "republish_media",
+      "state": "unknown",
+      "expires": "2027-01-05T16:12:20.260026+00:00",
+      "authority": "No affirmative grant established"
+    }
+  ],
+  "assertions": {
+    "duplicate_rejected": true,
+    "reference_link_permitted": true,
+    "unknown_media_actions_blocked": true,
+    "expiry_blocks": true,
+    "unsafe_url_file:///etc/passwd": true,
+    "unsafe_url_http://localhost/x": true,
+    "unsafe_url_https://user:pass@example.com": true,
+    "unsafe_url_https://127.0.0.1/a": true,
+    "tactical_evidence_join": true,
+    "unavailable_item_retained": true
+  },
+  "measurements": {
+    "candidate_references": 8,
+    "owner_approved_entries_supplied": 0,
+    "explicit_media_processing_grants": 0,
+    "video_bytes_acquired": 0,
+    "transcript_bytes_acquired": 0,
+    "media_processing_runs": 0,
+    "external_requests_by_harness": 0,
+    "cpu_seconds": 0.003251696000000002,
+    "wall_seconds": 0.014684887999976581,
+    "peak_ram_bytes": 11010048
+  },
+  "source_discovery": "Manual primary-source lookup and existing official reference records; no autonomous discovery claim",
+  "evidence_kind": "actual local catalog plus explicitly marked synthetic rights/expiry/unavailability tests",
+  "cost_usd": 0,
+  "started_at": "2026-12-06T16:12:20.260005+00:00",
+  "finished_at": "2026-12-06T16:12:20.264699+00:00",
+  "limitations": [
+    "Twenty owner-approved entries not supplied; not invented",
+    "No complete-game, All-22 or processing license established",
+    "Original annotations only; no copied articles, thumbnails, transcripts or video",
+    "Publisher grant for media use is unknown; presentation does not establish tactical result"
+  ]
+}

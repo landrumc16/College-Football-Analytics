@@ -1,0 +1,32 @@
+{
+  "status": "Passed local WebCrypto and service-worker policy contracts",
+  "checks": 21,
+  "cases": [
+    "raw bytes and facts validated",
+    "new revision promotes",
+    "rollback refused",
+    "corrupt bytes refused",
+    "different official field refused",
+    "cross origin artifact refused",
+    "failure recovery accepted",
+    "verified cache restored",
+    "cached facts explicitly old",
+    "tampered persistent cache rejected",
+    "credentials in insecure origin not permitted",
+    "shell install excludes facts/config",
+    "only own old cache removed",
+    "live bypasses cache /v1/manifest",
+    "live bypasses cache /v1/facts?revision=1",
+    "live bypasses cache /config.json",
+    "offline shell available",
+    "actual hosted dictionary game contract supported",
+    "completed finals never become next games",
+    "explicit upcoming game recognized",
+    "initial hosted revision zero valid"
+  ],
+  "elapsed_seconds": 0.025431357999999987,
+  "node": "v24.22.3",
+  "scope": "Actual JS module and service-worker handlers evaluated locally; not a browser installation test",
+  "external_calls": 0,
+  "cost_usd": 0
+}

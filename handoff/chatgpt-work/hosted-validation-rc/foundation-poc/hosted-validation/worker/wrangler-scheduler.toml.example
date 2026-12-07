@@ -1,0 +1,20 @@
+name = "cfa-proof-scheduler"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+workers_dev = true
+# DO NOT DEPLOY THIS TRIGGER UNTIL AUTOMATIC CONTROL-PLANE TEARDOWN IS VERIFIED.
+# STOP_AT rejects execution but does not remove future Cloudflare invocations.
+[triggers]
+crons = ["* * * * *"]
+[vars]
+ROLE = "scheduler"
+START_AT = "REPLACE_WITH_APPROVED_UTC_START"
+STOP_AT = "REPLACE_WITH_APPROVED_UTC_STOP_MAX_14_DAYS"
+REAL_SOURCES_ENABLED = "false"
+ENABLE_FIXTURE_INGESTION = "false"
+SEASON = "2026"
+READER_ORIGIN = "https://cfa-proof-reader.REPLACE.workers.dev"
+[[d1_databases]]
+binding = "STATE"
+database_name = "cfa-proof-state"
+database_id = "REPLACE_WITH_APPROVED_STAGING_DATABASE_ID"

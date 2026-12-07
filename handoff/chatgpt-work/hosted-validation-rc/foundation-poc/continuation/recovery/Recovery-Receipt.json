@@ -1,0 +1,99 @@
+{
+  "experiment": "P7 continuation \u2014 stronger loss-of-primary exercise",
+  "outcome": "Partially demonstrated; new end-to-end reader exercise Failed; external restore Blocked",
+  "implementation_hashes": {
+    "run_recovery.py": "b2c78a8f83deb07a5656413bc02df359db72b2e52bae68da47de2f3fe68c8bae",
+    "restore_worker.py": "3206f1ad5c1df29313022897b95be1e19d38283593819f54bf02410050c554b1",
+    "schema_migration.py": "564ea24c414da213aab1d4835b3a877264a320c5f91588f508728b89ae4b9834"
+  },
+  "upstream_revision": "439da36db801434d832fc915dbe69f8a7468cbe2",
+  "completed_phase_markers": [
+    "sealed",
+    "decrypted",
+    "objects restored",
+    "analytics restored",
+    "server ready"
+  ],
+  "kernel_policy": "x86_64 seccomp denies open,creat,openat,openat2; denies new IP sockets; only preopened backup/output/readback/loopback descriptors retained",
+  "phase_evidence": "restore_worker.py emits objects restored and analytics restored only after exact physical-file, model-vector and aggregate assertions complete",
+  "failure": {
+    "type": "subprocess.TimeoutExpired",
+    "timeout_seconds": 10,
+    "last_marker": "server ready",
+    "independent_http_reader_completed": false,
+    "complete_rto_seconds": null
+  },
+  "encrypted_export_bytes": 404014,
+  "original_objects": {
+    "contracts.json": {
+      "bytes": 7831,
+      "sha256": "8c54734fc90c0f70804560bf3d16b9eaf8cc593fa113f592cdd9d70e8327179c"
+    },
+    "facts-journal.json": {
+      "bytes": 193,
+      "sha256": "58c066125adb0d93a370e2b5a1b2cf28404bca5fd9c9d7e757d8a86cd64f45bd"
+    },
+    "facts.json": {
+      "bytes": 446499,
+      "sha256": "51739e186ddb3dce73188016b38f202d3e792c40c1a22aafd6fe323e7d8132eb"
+    },
+    "forecasts.json": {
+      "bytes": 530959,
+      "sha256": "c4ac5f086f7c49f47566452363e4ffb541e1260d1dc99e68d551824f31a313bb"
+    },
+    "hotfacts.sqlite": {
+      "bytes": 77824,
+      "sha256": "c715ca003bb36436ae5e95c9d41cc5a9dc1d5444ba2ae2c2f5a3043cdb3b47aa"
+    },
+    "methodology.py": {
+      "bytes": 3234,
+      "sha256": "2b09c584e722a4f34cb7afe0436a5c7c717fecaff0f8db8ef807e54310bb6266"
+    },
+    "player-identities.json": {
+      "bytes": 260,
+      "sha256": "37b0834d672caecf3c5717f4b36b203e3a74e4e845b36fddbe1c34b9d723e875"
+    },
+    "publication-state.json": {
+      "bytes": 157,
+      "sha256": "d2998fe19ceec1089d00bcf91d18bca84221ec7f8cbcee4a939fdba147f09551"
+    },
+    "research.json": {
+      "bytes": 1326,
+      "sha256": "d013ecfc7a7f80773bf5695a9e6c0a3aed7397347813f36b751a8c8add313db9"
+    },
+    "statistics.json.gz": {
+      "bytes": 138569,
+      "sha256": "9f3ad8b8469012a1109632dc3fad2cb7ce5b60c897d16bb28432d29008ce57da"
+    },
+    "team-identities.json": {
+      "bytes": 66234,
+      "sha256": "3a5c7303a6442c86dc9a150db5ab83a0c198a148e59aa91d85bb58342cd058db"
+    }
+  },
+  "local_crypto": {
+    "algorithm": "AES-256-GCM",
+    "library": "cryptography50.0.0",
+    "rotation": "two ephemeral256bit keys used; equal plaintext and wrong-key/tampered-ciphertext InvalidTag checks completed before child launch",
+    "keys_persisted_by_harness": false,
+    "real_owner_key_custody_established": false
+  },
+  "rpo": "No new real RPO measured; prior P7 controlled30s/60s scenarios remain synthetic",
+  "limitations": [
+    "Independent HTTP reader in stronger sandbox did not finish; do not claim this exercisePassed.",
+    "Local filesystem only; no independent provider/device/account backup write or restore.",
+    "Kernel restriction demonstrates this trusted process cannot reopen primary files; not a security certification or sandbox for hostile code.",
+    "bwrap net namespace EPERM, Landlock ENOSYS, AF_UNIXsocket denied by host; preconnectedloopback used."
+  ],
+  "costs": {
+    "new_service_fee_usd": 0,
+    "external_writes": 0,
+    "new_accounts": 0,
+    "source_data_requests": 0,
+    "persistent_automations": 0
+  },
+  "commands": [
+    "python continuation/recovery/run_recovery.py",
+    "python continuation/recovery/schema_migration.py"
+  ],
+  "failed_run_log_hash": "440f08e1a00ab5377d9b00ac1cddb9b26a28bd90fe549fb8ed35cfe3cdb988c0"
+}

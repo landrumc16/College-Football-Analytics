@@ -1,0 +1,22 @@
+{
+  "source": "GitHub connector get_repo, read-only metadata",
+  "checked_for": "landrumc16/cfb-analytics-private-data",
+  "id": "1460344960",
+  "visibility": "private",
+  "archived": false,
+  "size_kb": 155614,
+  "default_branch": "main",
+  "connection_permissions_observed": {
+    "admin": true,
+    "pull": true,
+    "push": true
+  },
+  "not_verified": [
+    "remaining quota/storage/billing allowance",
+    "backup-specific ACL",
+    "independent admin credential",
+    "protected backup branch",
+    "export/retention permission of each future dataset"
+  ],
+  "external_writes": 0
+}

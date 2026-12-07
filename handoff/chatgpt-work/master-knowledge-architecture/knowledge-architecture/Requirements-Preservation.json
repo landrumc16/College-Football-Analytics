@@ -1,0 +1,18 @@
+{
+  "source": "prior/foundation-poc/hosted-validation/Requirements-Hosted-Validation.csv",
+  "source_sha256": "b8af7c77de5081e441fe27a002450eaa6302a35349cde7eecf8528507eae1551",
+  "output": "Requirements-Knowledge-Traceability.csv",
+  "output_sha256": "ee081747d383dc2e35f5fa8ddbfdcc3414a01155ff716d66d30f750ff4fe746b",
+  "rows": 104,
+  "original_column_count": 20,
+  "appended_columns": [
+    "Cabinets",
+    "RetrievalContract",
+    "AcceptanceTest",
+    "CurrentStatus"
+  ],
+  "original_ids_order_and_all_cells_preserved": true,
+  "cabinet_count": 15,
+  "code_sha256": "4e51ed0ace9821ccc47393357664240ee966fc13e288e690bd612c70614154eb",
+  "scope": "Architecture traceability and acceptance recipes; prior feasibility and experiment fields unchanged; no blanket completion declaration."
+}

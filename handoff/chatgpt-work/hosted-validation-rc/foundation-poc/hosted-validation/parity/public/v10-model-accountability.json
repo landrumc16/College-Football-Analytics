@@ -1,0 +1,938 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-12-07T13:33:38+00:00",
+ "outcomes_as_of": "2026-12-07T13:30:37.147618+00:00",
+ "incumbent_baseline": {
+  "tier": "ledger: Official forecasts recorded before kickoff, completed FBS-vs-FBS games",
+  "eligible_completed_games": 774,
+  "forecast_coverage": 0.3463,
+  "games": 268,
+  "winner_accuracy": 0.6828,
+  "brier": 0.20186,
+  "log_loss": 0.58786,
+  "calibration_intercept": -0.1841,
+  "calibration_slope": 0.9192,
+  "expected_calibration_error": 0.0594,
+  "calibration": [
+   {
+    "bin": 0,
+    "games": 3,
+    "mean_predicted": 0.078,
+    "observed": 0.0
+   },
+   {
+    "bin": 1,
+    "games": 15,
+    "mean_predicted": 0.1559,
+    "observed": 0.1333
+   },
+   {
+    "bin": 2,
+    "games": 21,
+    "mean_predicted": 0.2587,
+    "observed": 0.2857
+   },
+   {
+    "bin": 3,
+    "games": 26,
+    "mean_predicted": 0.3557,
+    "observed": 0.2692
+   },
+   {
+    "bin": 4,
+    "games": 31,
+    "mean_predicted": 0.4519,
+    "observed": 0.4516
+   },
+   {
+    "bin": 5,
+    "games": 42,
+    "mean_predicted": 0.5533,
+    "observed": 0.5238
+   },
+   {
+    "bin": 6,
+    "games": 36,
+    "mean_predicted": 0.6475,
+    "observed": 0.5
+   },
+   {
+    "bin": 7,
+    "games": 31,
+    "mean_predicted": 0.7491,
+    "observed": 0.8065
+   },
+   {
+    "bin": 8,
+    "games": 46,
+    "mean_predicted": 0.8483,
+    "observed": 0.7609
+   },
+   {
+    "bin": 9,
+    "games": 17,
+    "mean_predicted": 0.9317,
+    "observed": 0.9412
+   }
+  ],
+  "margin_games": 268,
+  "margin_mae": 12.626,
+  "home_margin_bias": -0.968,
+  "favorite_margin_bias": -0.283,
+  "segments": [
+   {
+    "segment": "matchup",
+    "value": "group vs group",
+    "games": 134,
+    "winner_accuracy": 0.7015,
+    "brier": 0.18833,
+    "brier_vs_overall": -0.0135,
+    "home_margin_bias": -0.428
+   },
+   {
+    "segment": "matchup",
+    "value": "power vs group",
+    "games": 1,
+    "note": "fewer than 10 games: not evaluated"
+   },
+   {
+    "segment": "matchup",
+    "value": "power vs power",
+    "games": 133,
+    "winner_accuracy": 0.6617,
+    "brier": 0.21599,
+    "brier_vs_overall": 0.0141,
+    "home_margin_bias": -1.425
+   },
+   {
+    "segment": "month",
+    "value": "2026-11",
+    "games": 259,
+    "winner_accuracy": 0.6795,
+    "brier": 0.20175,
+    "brier_vs_overall": -0.0001,
+    "home_margin_bias": -1.036
+   },
+   {
+    "segment": "month",
+    "value": "2026-12",
+    "games": 9,
+    "note": "fewer than 10 games: not evaluated"
+   },
+   {
+    "segment": "predicted_margin",
+    "value": "14 or more",
+    "games": 45,
+    "winner_accuracy": 0.8667,
+    "brier": 0.11333,
+    "brier_vs_overall": -0.0885,
+    "home_margin_bias": -1.29
+   },
+   {
+    "segment": "predicted_margin",
+    "value": "3 to 7",
+    "games": 75,
+    "winner_accuracy": 0.6133,
+    "brier": 0.23635,
+    "brier_vs_overall": 0.0345,
+    "home_margin_bias": -1.292
+   },
+   {
+    "segment": "predicted_margin",
+    "value": "7 to 14",
+    "games": 80,
+    "winner_accuracy": 0.775,
+    "brier": 0.17743,
+    "brier_vs_overall": -0.0244,
+    "home_margin_bias": 1.149
+   },
+   {
+    "segment": "predicted_margin",
+    "value": "under 3",
+    "games": 68,
+    "winner_accuracy": 0.5294,
+    "brier": 0.25112,
+    "brier_vs_overall": 0.0493,
+    "home_margin_bias": -2.89
+   },
+   {
+    "segment": "site",
+    "value": "home",
+    "games": 264,
+    "winner_accuracy": 0.6818,
+    "brier": 0.20198,
+    "brier_vs_overall": 0.0001,
+    "home_margin_bias": -1.025
+   },
+   {
+    "segment": "site",
+    "value": "neutral",
+    "games": 4,
+    "note": "fewer than 10 games: not evaluated"
+   }
+  ],
+  "recent_vs_earlier": {
+   "recent_weeks": [
+    11,
+    12,
+    13,
+    14
+   ],
+   "recent": {
+    "games": 211,
+    "winner_accuracy": 0.7014,
+    "brier": 0.19623,
+    "log_loss": 0.57416,
+    "calibration_intercept": -0.0652,
+    "calibration_slope": 0.9317,
+    "expected_calibration_error": 0.0479,
+    "calibration": [
+     {
+      "bin": 0,
+      "games": 3,
+      "mean_predicted": 0.078,
+      "observed": 0.0
+     },
+     {
+      "bin": 1,
+      "games": 11,
+      "mean_predicted": 0.1537,
+      "observed": 0.1818
+     },
+     {
+      "bin": 2,
+      "games": 18,
+      "mean_predicted": 0.2612,
+      "observed": 0.3333
+     },
+     {
+      "bin": 3,
+      "games": 20,
+      "mean_predicted": 0.3545,
+      "observed": 0.25
+     },
+     {
+      "bin": 4,
+      "games": 25,
+      "mean_predicted": 0.4553,
+      "observed": 0.44
+     },
+     {
+      "bin": 5,
+      "games": 34,
+      "mean_predicted": 0.554,
+      "observed": 0.5588
+     },
+     {
+      "bin": 6,
+      "games": 28,
+      "mean_predicted": 0.6448,
+      "observed": 0.5714
+     },
+     {
+      "bin": 7,
+      "games": 22,
+      "mean_predicted": 0.7484,
+      "observed": 0.8182
+     },
+     {
+      "bin": 8,
+      "games": 34,
+      "mean_predicted": 0.8522,
+      "observed": 0.7941
+     },
+     {
+      "bin": 9,
+      "games": 16,
+      "mean_predicted": 0.9336,
+      "observed": 0.9375
+     }
+    ],
+    "margin_games": 211,
+    "margin_mae": 12.382,
+    "home_margin_bias": 0.548,
+    "favorite_margin_bias": 0.407
+   },
+   "earlier": {
+    "games": 57,
+    "winner_accuracy": 0.614,
+    "brier": 0.22268,
+    "log_loss": 0.63854,
+    "calibration_intercept": -0.6375,
+    "calibration_slope": 0.9578,
+    "expected_calibration_error": 0.1572,
+    "margin_games": 57,
+    "margin_mae": 13.527,
+    "home_margin_bias": -6.582,
+    "favorite_margin_bias": -2.836
+   }
+  }
+ },
+ "coverage_reconciliation": {
+  "retained_official_forecasts": 976,
+  "forecasts_by_outcome": {
+   "evaluated": 268,
+   "invalid team or probability": 1,
+   "not FBS vs FBS": 706,
+   "not yet played": 1
+  },
+  "ledger_began": "2026-11-01T14:03:06.678059+00:00",
+  "duplicate_game_ids_in_snapshot": 0,
+  "conflicting_finals": 0,
+  "eligible_completed_games": 774,
+  "evaluated": 268,
+  "eligible_without_evaluation": {
+   "before the ledger began": 500,
+   "forecast after kickoff": 1,
+   "no archived forecast": 5
+  },
+  "by_week": [
+   {
+    "week": 1,
+    "eligible": 51,
+    "evaluated": 0
+   },
+   {
+    "week": 2,
+    "eligible": 49,
+    "evaluated": 0
+   },
+   {
+    "week": 3,
+    "eligible": 57,
+    "evaluated": 0
+   },
+   {
+    "week": 4,
+    "eligible": 58,
+    "evaluated": 0
+   },
+   {
+    "week": 5,
+    "eligible": 56,
+    "evaluated": 0
+   },
+   {
+    "week": 6,
+    "eligible": 58,
+    "evaluated": 0
+   },
+   {
+    "week": 7,
+    "eligible": 59,
+    "evaluated": 0
+   },
+   {
+    "week": 8,
+    "eligible": 56,
+    "evaluated": 0
+   },
+   {
+    "week": 9,
+    "eligible": 56,
+    "evaluated": 0
+   },
+   {
+    "week": 10,
+    "eligible": 62,
+    "evaluated": 57
+   },
+   {
+    "week": 11,
+    "eligible": 67,
+    "evaluated": 67
+   },
+   {
+    "week": 12,
+    "eligible": 66,
+    "evaluated": 66
+   },
+   {
+    "week": 13,
+    "eligible": 69,
+    "evaluated": 69
+   },
+   {
+    "week": 14,
+    "eligible": 10,
+    "evaluated": 9
+   }
+  ]
+ },
+ "model_comparison": {
+  "tier": "information-matched: three retained pregame forecasts built from the same data snapshot",
+  "sources": {
+   "synchronized_archive_games": 10,
+   "first_retention_matched_games": 4
+  },
+  "status": "preliminary",
+  "common_games": 14,
+  "models": {
+   "official": {
+    "games": 14,
+    "winner_accuracy": 0.7143,
+    "brier": 0.20549,
+    "log_loss": 0.59317,
+    "calibration_intercept": null,
+    "calibration_slope": null,
+    "expected_calibration_error": 0.1742,
+    "calibration": [
+     {
+      "bin": 0,
+      "games": 0,
+      "mean_predicted": null,
+      "observed": null
+     },
+     {
+      "bin": 1,
+      "games": 1,
+      "mean_predicted": 0.1005,
+      "observed": 0.0
+     },
+     {
+      "bin": 2,
+      "games": 2,
+      "mean_predicted": 0.2691,
+      "observed": 0.5
+     },
+     {
+      "bin": 3,
+      "games": 0,
+      "mean_predicted": null,
+      "observed": null
+     },
+     {
+      "bin": 4,
+      "games": 0,
+      "mean_predicted": null,
+      "observed": null
+     },
+     {
+      "bin": 5,
+      "games": 5,
+      "mean_predicted": 0.5737,
+      "observed": 0.8
+     },
+     {
+      "bin": 6,
+      "games": 2,
+      "mean_predicted": 0.6441,
+      "observed": 0.5
+     },
+     {
+      "bin": 7,
+      "games": 3,
+      "mean_predicted": 0.7707,
+      "observed": 0.6667
+     },
+     {
+      "bin": 8,
+      "games": 1,
+      "mean_predicted": 0.855,
+      "observed": 1.0
+     },
+     {
+      "bin": 9,
+      "games": 0,
+      "mean_predicted": null,
+      "observed": null
+     }
+    ],
+    "margin_games": 14,
+    "margin_mae": 8.838,
+    "home_margin_bias": -0.531,
+    "favorite_margin_bias": -2.935
+   },
+   "standard": {
+    "games": 14,
+    "winner_accuracy": 0.6429,
+    "brier": 0.20082,
+    "log_loss": 0.58509,
+    "calibration_intercept": null,
+    "calibration_slope": null,
+    "expected_calibration_error": 0.2809,
+    "calibration": [
+     {
+      "bin": 0,
+      "games": 0,
+      "mean_predicted": null,
+      "observed": null
+     },
+     {
+      "bin": 1,
+      "games": 1,
+      "mean_predicted": 0.1634,
+      "observed": 0.0
+     },
+     {
+      "bin": 2,
+      "games": 1,
+      "mean_predicted": 0.2442,
+      "observed": 0.0
+     },
+     {
+      "bin": 3,
+      "games": 1,
+      "mean_predicted": 0.3211,
+      "observed": 1.0
+     },
+     {
+      "bin": 4,
+      "games": 1,
+      "mean_predicted": 0.472,
+      "observed": 1.0
+     },
+     {
+      "bin": 5,
+      "games": 3,
+      "mean_predicted": 0.5798,
+      "observed": 0.3333
+     },
+     {
+      "bin": 6,
+      "games": 3,
+      "mean_predicted": 0.6231,
+      "observed": 1.0
+     },
+     {
+      "bin": 7,
+      "games": 3,
+      "mean_predicted": 0.759,
+      "observed": 0.6667
+     },
+     {
+      "bin": 8,
+      "games": 1,
+      "mean_predicted": 0.8296,
+      "observed": 1.0
+     },
+     {
+      "bin": 9,
+      "games": 0,
+      "mean_predicted": null,
+      "observed": null
+     }
+    ],
+    "margin_games": 14,
+    "margin_mae": 9.403,
+    "home_margin_bias": -1.009,
+    "favorite_margin_bias": -3.824
+   },
+   "momentum": {
+    "games": 14,
+    "winner_accuracy": 0.7857,
+    "brier": 0.19106,
+    "log_loss": 0.56695,
+    "calibration_intercept": null,
+    "calibration_slope": null,
+    "expected_calibration_error": 0.2203,
+    "calibration": [
+     {
+      "bin": 0,
+      "games": 0,
+      "mean_predicted": null,
+      "observed": null
+     },
+     {
+      "bin": 1,
+      "games": 1,
+      "mean_predicted": 0.1579,
+      "observed": 0.0
+     },
+     {
+      "bin": 2,
+      "games": 1,
+      "mean_predicted": 0.2979,
+      "observed": 1.0
+     },
+     {
+      "bin": 3,
+      "games": 1,
+      "mean_predicted": 0.3049,
+      "observed": 0.0
+     },
+     {
+      "bin": 4,
+      "games": 1,
+      "mean_predicted": 0.4471,
+      "observed": 0.0
+     },
+     {
+      "bin": 5,
+      "games": 3,
+      "mean_predicted": 0.5615,
+      "observed": 0.6667
+     },
+     {
+      "bin": 6,
+      "games": 3,
+      "mean_predicted": 0.6577,
+      "observed": 1.0
+     },
+     {
+      "bin": 7,
+      "games": 4,
+      "mean_predicted": 0.7823,
+      "observed": 0.75
+     },
+     {
+      "bin": 8,
+      "games": 0,
+      "mean_predicted": null,
+      "observed": null
+     },
+     {
+      "bin": 9,
+      "games": 0,
+      "mean_predicted": null,
+      "observed": null
+     }
+    ],
+    "margin_games": 14,
+    "margin_mae": 8.397,
+    "home_margin_bias": -1.276,
+    "favorite_margin_bias": -3.439
+   }
+  },
+  "differences_vs_official": {
+   "standard": {
+    "brier": {
+     "mean_difference": -0.00467,
+     "ci95": [
+      -0.0215,
+      0.01168
+     ],
+     "games": 14,
+     "excludes_zero": false,
+     "games_needed_at_this_effect": 192
+    },
+    "log_loss": {
+     "mean_difference": -0.00808,
+     "ci95": [
+      -0.0464,
+      0.02871
+     ],
+     "games": 14,
+     "excludes_zero": false,
+     "games_needed_at_this_effect": 317
+    },
+    "winner_accuracy": {
+     "mean_difference": -0.07143,
+     "ci95": [
+      -0.21429,
+      0.0
+     ],
+     "games": 14,
+     "excludes_zero": false,
+     "games_needed_at_this_effect": 54
+    }
+   },
+   "momentum": {
+    "brier": {
+     "mean_difference": -0.01443,
+     "ci95": [
+      -0.04751,
+      0.00836
+     ],
+     "games": 14,
+     "excludes_zero": false,
+     "games_needed_at_this_effect": 60
+    },
+    "log_loss": {
+     "mean_difference": -0.02622,
+     "ci95": [
+      -0.09579,
+      0.02453
+     ],
+     "games": 14,
+     "excludes_zero": false,
+     "games_needed_at_this_effect": 82
+    },
+    "winner_accuracy": {
+     "mean_difference": 0.07143,
+     "ci95": [
+      0.0,
+      0.21429
+     ],
+     "games": 14,
+     "excludes_zero": false,
+     "games_needed_at_this_effect": 54
+    }
+   }
+  },
+  "as_retained": {
+   "note": "Earliest authentic forecast of each model; the three were often built from different data snapshots, so this cohort cannot rank the models",
+   "common_games": 69,
+   "information_matched_games": 6,
+   "snapshot_gap_hours": {
+    "median": 143.9,
+    "max": 322.4
+   },
+   "models": {
+    "official": {
+     "games": 69,
+     "winner_accuracy": 0.7246,
+     "brier": 0.18728,
+     "log_loss": 0.55909,
+     "calibration_intercept": -0.0261,
+     "calibration_slope": 1.011,
+     "expected_calibration_error": 0.1552,
+     "margin_games": 69,
+     "margin_mae": 11.772,
+     "home_margin_bias": 1.866,
+     "favorite_margin_bias": 0.553
+    },
+    "standard": {
+     "games": 69,
+     "winner_accuracy": 0.7246,
+     "brier": 0.18302,
+     "log_loss": 0.54912,
+     "calibration_intercept": -0.0024,
+     "calibration_slope": 1.1351,
+     "expected_calibration_error": 0.1373,
+     "margin_games": 69,
+     "margin_mae": 11.655,
+     "home_margin_bias": 1.706,
+     "favorite_margin_bias": -0.473
+    },
+    "momentum": {
+     "games": 69,
+     "winner_accuracy": 0.7391,
+     "brier": 0.18104,
+     "log_loss": 0.54597,
+     "calibration_intercept": -0.039,
+     "calibration_slope": 1.1559,
+     "expected_calibration_error": 0.1459,
+     "margin_games": 69,
+     "margin_mae": 11.361,
+     "home_margin_bias": 1.447,
+     "favorite_margin_bias": -0.876
+    }
+   },
+   "differences_vs_official": {
+    "standard": {
+     "brier": {
+      "mean_difference": -0.00426,
+      "ci95": [
+       -0.01359,
+       0.00417
+      ],
+      "games": 69,
+      "excludes_zero": false,
+      "games_needed_at_this_effect": 314
+     },
+     "log_loss": {
+      "mean_difference": -0.00997,
+      "ci95": [
+       -0.0334,
+       0.01085
+      ],
+      "games": 69,
+      "excludes_zero": false,
+      "games_needed_at_this_effect": 350
+     },
+     "winner_accuracy": {
+      "mean_difference": 0.0,
+      "ci95": [
+       -0.05797,
+       0.05797
+      ],
+      "games": 69,
+      "excludes_zero": false,
+      "games_needed_at_this_effect": null
+     }
+    },
+    "momentum": {
+     "brier": {
+      "mean_difference": -0.00624,
+      "ci95": [
+       -0.01805,
+       0.00516
+      ],
+      "games": 69,
+      "excludes_zero": false,
+      "games_needed_at_this_effect": 240
+     },
+     "log_loss": {
+      "mean_difference": -0.01312,
+      "ci95": [
+       -0.04373,
+       0.01591
+      ],
+      "games": 69,
+      "excludes_zero": false,
+      "games_needed_at_this_effect": 356
+     },
+     "winner_accuracy": {
+      "mean_difference": 0.01449,
+      "ci95": [
+       -0.02899,
+       0.05797
+      ],
+      "games": 69,
+      "excludes_zero": false,
+      "games_needed_at_this_effect": 804
+     }
+    }
+   }
+  },
+  "scored_per_model": {
+   "official": 202,
+   "standard": 69,
+   "momentum": 69
+  },
+  "exclusions": {
+   "legacy_without_complete_pregame_evidence": 20,
+   "non_fbs_matchup": 753,
+   "invalid_timing_version_or_probability": 114,
+   "unsettled_forecast": 4,
+   "identity_mismatch": 4
+  }
+ },
+ "drift": {
+  "incumbent": {
+   "k": 0.5,
+   "h": 8.0,
+   "alarms": [],
+   "drift_detected": false,
+   "games": 268
+  },
+  "weekly": [
+   {
+    "week": 10,
+    "games": 57,
+    "brier": 0.2227,
+    "expected_brier_if_calibrated": 0.1948
+   },
+   {
+    "week": 11,
+    "games": 67,
+    "brier": 0.1977,
+    "expected_brier_if_calibrated": 0.1977
+   },
+   {
+    "week": 12,
+    "games": 66,
+    "brier": 0.1937,
+    "expected_brier_if_calibrated": 0.1828
+   },
+   {
+    "week": 13,
+    "games": 69,
+    "brier": 0.1961,
+    "expected_brier_if_calibrated": 0.1857
+   },
+   {
+    "week": 14,
+    "games": 9,
+    "brier": 0.205,
+    "expected_brier_if_calibrated": 0.2039
+   }
+  ]
+ },
+ "recommendation": {
+  "decision": "no_change",
+  "rules": {
+   "minimum_common_games": 300,
+   "confidence": 0.95,
+   "metrics": [
+    "brier",
+    "log_loss"
+   ],
+   "segment_guard": "no segment with at least 40 games may be significantly worse",
+   "drift_cusum": {
+    "k": 0.5,
+    "h": 8.0
+   }
+  },
+  "reasons": [
+   "Standard vs Official on 14 common games: Brier difference -0.0047 (95% interval -0.0215 to +0.0117); about 192 games would be needed to resolve an effect this size",
+   "Momentum vs Official on 14 common games: Brier difference -0.0144 (95% interval -0.0475 to +0.0084); about 60 games would be needed to resolve an effect this size",
+   "Preliminary evidence: 14 common authentic games, below the pre-registered minimum of 300. No model is recommended over the incumbent."
+  ],
+  "production_change": "none (any methodology change requires explicit owner approval)"
+ },
+ "retrospective": {
+  "label": "retrospective replay: computed after the fact from pre-week data; not authentic forecasts",
+  "pooled_2017_2025": {
+   "games": 6266,
+   "incumbent_replay": {
+    "brier": 0.18336,
+    "calibration_slope": 0.81315,
+    "games": 6266,
+    "log_loss": 0.54283,
+    "margin_mae": 12.85164,
+    "winner_accuracy": 0.71752
+   },
+   "momentum": {
+    "brier": 0.18221,
+    "calibration_slope": 1.01937,
+    "games": 6266,
+    "log_loss": 0.53894,
+    "margin_mae": 12.9081,
+    "score_mae": 9.39449,
+    "total_mae": 13.49021,
+    "winner_accuracy": 0.71577
+   },
+   "momentum_geo70": {
+    "brier": 0.18404,
+    "calibration_slope": 1.01947,
+    "games": 6266,
+    "log_loss": 0.54346,
+    "margin_mae": 13.00632,
+    "score_mae": 9.47585,
+    "total_mae": 13.60452,
+    "winner_accuracy": 0.71385
+   },
+   "momentum_geo80": {
+    "brier": 0.18234,
+    "calibration_slope": 1.01764,
+    "games": 6266,
+    "log_loss": 0.53921,
+    "margin_mae": 12.90229,
+    "score_mae": 9.38975,
+    "total_mae": 13.47076,
+    "winner_accuracy": 0.71673
+   },
+   "momentum_geo90": {
+    "brier": 0.18158,
+    "calibration_slope": 1.01766,
+    "games": 6266,
+    "log_loss": 0.53741,
+    "margin_mae": 12.86667,
+    "score_mae": 9.35279,
+    "total_mae": 13.39948,
+    "winner_accuracy": 0.7196
+   },
+   "standard": {
+    "brier": 0.18186,
+    "calibration_slope": 1.02064,
+    "games": 6266,
+    "log_loss": 0.53824,
+    "margin_mae": 12.89392,
+    "score_mae": 9.35532,
+    "total_mae": 13.37624,
+    "winner_accuracy": 0.71944
+   }
+  },
+  "protocol": {
+   "as_of": "every projection uses games strictly before the game's week",
+   "cohort": "FBS vs FBS completed non-tied games, 2017-2025 (2020 reported but excluded from pooled results)",
+   "incumbent": "retrospective replay of the incumbent rating method (prior = previous season's final rating); not archived forecasts",
+   "momentum_selection": "decay chosen by pooled Brier on [2017, 2018, 2019, 2021]; reported untouched on [2022, 2023, 2024, 2025]",
+   "parameters": {
+    "clip_points": 24.0,
+    "prior_games": 3.0,
+    "regress": 0.9,
+    "stage1_prior_games": 2.0
+   },
+   "season_records": "retrospective snapshot as of week 8 versus actual final regular-season wins"
+  }
+ },
+ "limitations": [
+  "Authentic forecasts began mid-season: the ledger covers part of the 2026 season only.",
+  "Model comparisons that can support a decision use only games whose three retained pregame forecasts were built from the same data snapshot; the earliest-forecast cohort is descriptive only.",
+  "Retrospective replays are reported separately and never mixed with authentic forecasts.",
+  "Bootstrap intervals assume games are exchangeable; same-week games share conditions."
+ ]
+}

@@ -1,0 +1,28 @@
+{
+  "commit": "c517803eea0242124cb61c89e1e2370f026bed99",
+  "tracked_blobs": 1971,
+  "tracked_bytes": 54406988,
+  "git_blob_mismatches": [],
+  "by_prefix": {
+    "web": 13053298,
+    "README.md": 3804,
+    "data": 2138520,
+    ".gitignore": 488,
+    "AGENTS.md": 11501,
+    "operations": 482438,
+    "docs": 25412715,
+    "ops": 7553,
+    "pyproject.toml": 396,
+    "src": 1111956,
+    ".github": 262447,
+    "tests": 3441286,
+    "research": 8210314,
+    "scripts": 270272
+  },
+  "machine": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "",
+    "logical_cpus": 9
+  }
+}

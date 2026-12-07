@@ -1,0 +1,32 @@
+{
+  "calls": 314,
+  "differing_calls": 231,
+  "first_difference": {
+    "call": 4,
+    "same_ordered_inputs": true,
+    "result311": "0x1.ca2397a751123p+5",
+    "result312": "0x1.ca2397a751124p+5",
+    "input_hex": [
+      "0x1.1b67ba237cdcdp+3",
+      "0x1.930f70b64b810p+1",
+      "0x1.03cb91636a32ap+2",
+      "0x1.63f4f2bb73deep+3",
+      "0x1.0c239cbd3a884p-1",
+      "-0x1.22c9539b88870p+0",
+      "0x1.72a535af0e75ep+2",
+      "-0x1.ac61acc3420a0p-1",
+      "0x1.02cb11e1a9d3bp+1",
+      "0x1.ab4603198ff3fp+1",
+      "-0x1.4f16bcdae741cp+3",
+      "0x1.1def7ea87c8b6p+2",
+      "0x1.16cd27659f971p+4",
+      "-0x1.01734cfeb653cp-2",
+      "0x1.4b11b59f899d9p+3",
+      "-0x1.2399a1fd1569ep+0"
+    ]
+  },
+  "identical_input_different_native_sum_calls": 44,
+  "different_ratings": 60,
+  "documentation": "https://docs.python.org/3.12/whatsnew/3.12.html#other-language-changes",
+  "interpretation": "First difference has identical ordered float inputs but different native builtin sum result. Python3.12 documented Neumaier summation changes are directly implicated; matching3.11 golden replay establishes preserved output boundary."
+}

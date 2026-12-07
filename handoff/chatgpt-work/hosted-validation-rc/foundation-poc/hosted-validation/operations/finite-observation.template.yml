@@ -1,0 +1,2920 @@
+# INERT TEMPLATE outside .github/workflows. Requires dedicated PUBLIC proof repo approval.
+# One dispatch; finite dependent jobs; no cron or dispatch loop; production queue stops chain.
+name: Finite Foundation Public Observation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: finite-foundation-observation
+  cancel-in-progress: false
+jobs:
+  observe_01:
+    if: github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-01" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_02:
+    needs: observe_01
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_01.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-02" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_03:
+    needs: observe_02
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_02.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-03" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_04:
+    needs: observe_03
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_03.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-04" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_05:
+    needs: observe_04
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_04.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-05" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_06:
+    needs: observe_05
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_05.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-06" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_07:
+    needs: observe_06
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_06.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-07" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_08:
+    needs: observe_07
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_07.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-08" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_09:
+    needs: observe_08
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_08.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-09" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_10:
+    needs: observe_09
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_09.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-10" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_11:
+    needs: observe_10
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_10.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-11" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_12:
+    needs: observe_11
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_11.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-12" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_13:
+    needs: observe_12
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_12.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-13" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_14:
+    needs: observe_13
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_13.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-14" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_15:
+    needs: observe_14
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_14.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-15" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_16:
+    needs: observe_15
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_15.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-16" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_17:
+    needs: observe_16
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_16.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-17" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_18:
+    needs: observe_17
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_17.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-18" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_19:
+    needs: observe_18
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_18.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-19" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_20:
+    needs: observe_19
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_19.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-20" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_21:
+    needs: observe_20
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_20.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-21" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_22:
+    needs: observe_21
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_21.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-22" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_23:
+    needs: observe_22
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_22.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-23" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_24:
+    needs: observe_23
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_23.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-24" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_25:
+    needs: observe_24
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_24.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-25" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_26:
+    needs: observe_25
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_25.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-26" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_27:
+    needs: observe_26
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_26.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-27" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_28:
+    needs: observe_27
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_27.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-28" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_29:
+    needs: observe_28
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_28.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-29" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_30:
+    needs: observe_29
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_29.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-30" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_31:
+    needs: observe_30
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_30.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-31" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_32:
+    needs: observe_31
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_31.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-32" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_33:
+    needs: observe_32
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_32.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-33" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_34:
+    needs: observe_33
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_33.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-34" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_35:
+    needs: observe_34
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_34.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-35" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_36:
+    needs: observe_35
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_35.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-36" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_37:
+    needs: observe_36
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_36.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-37" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_38:
+    needs: observe_37
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_37.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-38" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_39:
+    needs: observe_38
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_38.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-39" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_40:
+    needs: observe_39
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_39.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-40" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_41:
+    needs: observe_40
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_40.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-41" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_42:
+    needs: observe_41
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_41.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-42" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_43:
+    needs: observe_42
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_42.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-43" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_44:
+    needs: observe_43
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_43.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-44" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_45:
+    needs: observe_44
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_44.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-45" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_46:
+    needs: observe_45
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_45.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-46" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_47:
+    needs: observe_46
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_46.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-47" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_48:
+    needs: observe_47
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_47.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-48" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_49:
+    needs: observe_48
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_48.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-49" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_50:
+    needs: observe_49
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_49.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-50" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_51:
+    needs: observe_50
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_50.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-51" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_52:
+    needs: observe_51
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_51.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-52" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_53:
+    needs: observe_52
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_52.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-53" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_54:
+    needs: observe_53
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_53.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-54" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_55:
+    needs: observe_54
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_54.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-55" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_56:
+    needs: observe_55
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_55.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-56" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_57:
+    needs: observe_56
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_56.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-57" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_58:
+    needs: observe_57
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_57.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-58" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_59:
+    needs: observe_58
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_58.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-59" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  observe_60:
+    needs: observe_59
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1 && needs.observe_59.outputs.go_next == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write # dedicated proof repo only: bounded public evidence
+    outputs:
+      go_next: ${{ steps.segment.outputs.go_next }}
+    steps:
+      - name: Obtain pinned public proof code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Materialize ephemeral configuration-authentication key
+        working-directory: proof
+        env:
+          PROOF_CONFIG_HMAC_HEX: ${{ secrets.PROOF_CONFIG_HMAC_HEX }}
+        run: |
+          python3 - <<'PYKEY'
+          import os
+          from pathlib import Path
+          raw=bytes.fromhex(os.environ['PROOF_CONFIG_HMAC_HEX'])
+          if len(raw)!=32: raise ValueError('configuration-authentication key missing')
+          p=Path(os.environ['RUNNER_TEMP'])/'proof-config.key'
+          p.write_bytes(raw);p.chmod(0o600)
+          PYKEY
+      - name: Production-priority guard and finite public observation
+        id: segment
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 operations/guarded_segment.py --config run-config.json --key "$RUNNER_TEMP/proof-config.key" --out "$RUNNER_TEMP/evidence" --slice-seconds 20700
+      - name: Preserve observations or abort receipt
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-segment-60" --execute
+      - name: Remove ephemeral key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/proof-config.key"
+  cleanup:
+    needs: [observe_01, observe_02, observe_03, observe_04, observe_05, observe_06, observe_07, observe_08, observe_09, observe_10, observe_11, observe_12, observe_13, observe_14, observe_15, observe_16, observe_17, observe_18, observe_19, observe_20, observe_21, observe_22, observe_23, observe_24, observe_25, observe_26, observe_27, observe_28, observe_29, observe_30, observe_31, observe_32, observe_33, observe_34, observe_35, observe_36, observe_37, observe_38, observe_39, observe_40, observe_41, observe_42, observe_43, observe_44, observe_45, observe_46, observe_47, observe_48, observe_49, observe_50, observe_51, observe_52, observe_53, observe_54, observe_55, observe_56, observe_57, observe_58, observe_59, observe_60]
+    if: always() && github.repository == 'landrumc16/College-Football-Analytics-Foundation-Proof' && github.run_number == 1 && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Obtain exact approved cleanup code
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PUBLIC_REPOSITORY: ${{ github.repository }}
+        run: |
+          git clone --quiet "https://github.com/${PUBLIC_REPOSITORY}.git" proof
+          git -C proof checkout --quiet "$EXPECTED_SHA"
+      - name: Remove only the experimental scheduler cron
+        working-directory: proof
+        env:
+          CF_PROOF_ACCOUNT_ID: ${{ secrets.CF_PROOF_ACCOUNT_ID }}
+          CF_PROOF_CLEANUP_TOKEN: ${{ secrets.CF_PROOF_CLEANUP_TOKEN }}
+        run: |
+          python3 operations/cleanup_cron.py --execute --out "$RUNNER_TEMP/evidence/cleanup-receipt.json"
+      - name: Preserve cleanup success or failure
+        if: always()
+        working-directory: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_id }}
+        run: |
+          python3 operations/publish_evidence.py --directory "$RUNNER_TEMP/evidence" --segment "run-${RUN_NUMBER}-cleanup" --execute
