@@ -696,7 +696,11 @@ class Watcher:
                     e.status = "detected"                # re-dispatch once
                 else:
                     e.status = "alerted"
-                    self._alert(f"{e.kind} {e.detail} not visible on the live site {VERIFY_TIMEOUT} after two refreshes")
+                    # Name the actual reason from the last refresh's own record (GitHub metadata only, no CFBD call).
+                    from . import failure_reasons
+                    why = failure_reasons.diagnose(self.p, e.detail.get("workflow", "refresh-data.yml"), e.dispatched_at)
+                    self._alert(f"{e.kind} {e.detail} not visible on the live site {VERIFY_TIMEOUT} after two refreshes "
+                                f"(retries exhausted); reason: {why}")
 
     def redispatch(self):
         retry = [e for e in self.events if e.status == "detected" and e.kind in ("final", "correction")]

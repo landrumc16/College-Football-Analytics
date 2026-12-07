@@ -4,6 +4,8 @@ import type { ReactNode } from 'react'
 import { primaryDestinations } from './Navigation'
 import { useReportCards } from './ProgramReportCard'
 import './editorial-home.css'
+import type { FastEvent } from './fastResults'
+import { ProvisionalFinal } from './provisionalFinals'
 
 type Team = { team: string; rank: number; wins: number; losses: number }
 type Game = { game_id: number; week: number; home: string; away: string; predicted_winner: string; home_win_probability: number; home_margin: number }
@@ -43,8 +45,9 @@ export function EditorialNavigation({ destination, onChange }: { destination: st
   </nav>
 }
 
-export default function EditorialHome({ report, games, favorites, poll, favoriteControls, onGame, onTeam, onRankings, onPlayoffs, onSpotlight, onAllGames }: {
+export default function EditorialHome({ report, games, favorites, poll, favoriteControls, onGame, onTeam, onRankings, onPlayoffs, onSpotlight, onAllGames, finals }: {
   report: HomeReport; games: Game[]; favorites: (string | null)[];
+  finals?: Map<string, FastEvent>;     // V10 recovery B: published finals the season report does not include yet
   poll: { season: number; ap_top25: { team: string; rank: number }[] } | null;
   favoriteControls: ReactNode; onGame: (game: Game) => void; onTeam: (team: string) => void;
   onRankings: () => void; onPlayoffs: () => void; onSpotlight: (team: string) => void; onAllGames: () => void;
@@ -79,6 +82,7 @@ export default function EditorialHome({ report, games, favorites, poll, favorite
         <strong><span>#{rank(game.away) ?? '—'} {game.away}</span><small>at</small><span>#{rank(game.home) ?? '—'} {game.home}</span></strong>
         <span className="editorial-pick">{game.predicted_winner} <b>{percent(game.predicted_winner === game.home ? game.home_win_probability : 1-game.home_win_probability)}</b><span aria-hidden="true"> →</span></span>
         <span className="editorial-game-note">{Math.abs(game.home_margin).toFixed(1)}-point projected margin</span>
+        {finals?.get(String(game.game_id)) && <ProvisionalFinal event={finals.get(String(game.game_id))!} compact inline />}
       </button>)}</div>
       {!featured.length && <p>No upcoming games in the published report.</p>}
     </section>
@@ -89,7 +93,8 @@ export default function EditorialHome({ report, games, favorites, poll, favorite
           const game = games.filter(game => game.home === name || game.away === name).sort((a,b) => a.week-b.week)[0]
           const probability = game ? game.home === name ? game.home_win_probability : 1-game.home_win_probability : null
           return <button className="editorial-team-row" key={name} onClick={() => onTeam(name)} aria-label={`Open ${name} Team Profile`}>
-            <span className="editorial-team-identity"><strong>{name}</strong><small>{game ? `W${game.week} · ${game.home === name ? 'vs.' : 'at'} ${game.home === name ? game.away : game.home} · #${rank(game.home === name ? game.away : game.home) ?? '—'}` : 'No upcoming game listed'}</small></span>
+            <span className="editorial-team-identity"><strong>{name}</strong><small>{game ? `W${game.week} · ${game.home === name ? 'vs.' : 'at'} ${game.home === name ? game.away : game.home} · #${rank(game.home === name ? game.away : game.home) ?? '—'}` : 'No upcoming game listed'}</small>
+              {game && finals?.get(String(game.game_id)) && <ProvisionalFinal event={finals.get(String(game.game_id))!} team={name} compact inline />}</span>
             <span className="editorial-team-numbers"><strong>{team ? `#${team.rank} · ${team.wins}–${team.losses}` : 'Unranked'}</strong><small>{probability !== null ? `${percent(probability)} to win` : 'Forecast unavailable'}</small></span><span className="editorial-row-arrow" aria-hidden="true">›</span>
           </button>
         })}</div>

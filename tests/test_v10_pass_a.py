@@ -342,7 +342,9 @@ def test_latency_recording_never_extends_a_watcher_run():
     ledger = (ROOT / '.github/workflows/latency-ledger.yml').read_text()
     assert 'latency_ledger merge' not in watcher
     assert "workflows: ['Event-driven game-day watcher']" in ledger and 'group: latency-ledger' in ledger
-    assert 'latency_ledger merge' in ledger and 'run-id: ${{ github.event.workflow_run.id }}' in ledger
+    assert 'latency_ledger merge' in ledger and 'github.event.workflow_run.id || inputs.watcher_run' in ledger
+    # The watcher only requests recording (chained runs raise no workflow_run event); the merge stays in the recorder.
+    assert 'gh workflow run latency-ledger.yml' in watcher and 'latency_ledger pending' in ledger
 
 
 def test_status_refresh_dispatch_never_forces_a_full_rebuild_and_smoke_test_tolerates_propagation():
