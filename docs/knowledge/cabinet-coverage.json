@@ -1,0 +1,366 @@
+{
+ "schema": "cfa-knowledge-coverage/1",
+ "catalog_fingerprint": "9a3ba819f30dedd134e2ec5c5d22e78765718a1a1bee3e27d510090865df912a",
+ "totals": {
+  "records": 6897,
+  "cabinets_with_records": 11,
+  "record_types_registered": 162,
+  "record_types_populated": 27
+ },
+ "cabinets": [
+  {
+   "code": "ID",
+   "name": "Identities & Organizations",
+   "records": 727,
+   "record_types_registered": 11,
+   "record_types_populated": 1,
+   "populated": {
+    "organization": 727
+   },
+   "empty_types": [
+    "identity_link",
+    "identity_review",
+    "match_candidate",
+    "merge_decision",
+    "organization_alias",
+    "organization_relationship",
+    "person",
+    "person_alias",
+    "split_decision",
+    "venue"
+   ],
+   "holds": "Programs and conferences only (138 FBS programs, 578 non-FBS opponents, 11 conferences). No player, coach or venue identities: the repository holds no named people.",
+   "next_permitted_step": "Venue identities from the existing CFBD game feed; people only from a source that names them."
+  },
+  {
+   "code": "SE",
+   "name": "Seasons, Competitions & Rules",
+   "records": 146,
+   "record_types_registered": 10,
+   "record_types_populated": 5,
+   "populated": {
+    "format_version": 1,
+    "membership": 138,
+    "postseason_slot": 4,
+    "competition": 2,
+    "season": 1
+   },
+   "empty_types": [
+    "calendar_event",
+    "eligibility_policy",
+    "phase",
+    "policy_application",
+    "rule_version"
+   ],
+   "holds": "2026 season, CFP 2026 competition and format version, 138 conference memberships, the four first-round slots. Prior seasons' memberships and rule versions are not filed.",
+   "next_permitted_step": "File historical memberships from the existing 2014-2025 research data."
+  },
+  {
+   "code": "GE",
+   "name": "Games & Events",
+   "records": 3845,
+   "record_types_registered": 9,
+   "record_types_populated": 1,
+   "populated": {
+    "game": 3845
+   },
+   "empty_types": [
+    "accepted_result",
+    "conflict_case",
+    "publication_receipt",
+    "reader_receipt",
+    "release_event",
+    "result_observation",
+    "schedule_revision",
+    "status_transition"
+   ],
+   "holds": "All 2026 regular-season and postseason games in the CFBD feed plus announced bowls. One completed game (Washburn 16, Colorado School of Mines 16, game 401907138) is rejected as an invalid tie and held for review. No drives or plays are filed (the raw per-game storage was excluded from the repository).",
+   "next_permitted_step": "File prior-season games from the research archive; drives/plays only in a private store."
+  },
+  {
+   "code": "ST",
+   "name": "Statistics & Performance",
+   "records": 139,
+   "record_types_registered": 11,
+   "record_types_populated": 2,
+   "populated": {
+    "stat_definition": 1,
+    "season_stat": 138
+   },
+   "empty_types": [
+    "correction",
+    "derived_metric",
+    "drive",
+    "participation",
+    "play",
+    "player_game_stat",
+    "position_group_stat",
+    "special_teams_stat",
+    "team_game_stat"
+   ],
+   "holds": "2026 team season statistics (138) and their definition. No player or game-level box scores.",
+   "next_permitted_step": "File per-game team statistics from the existing v8 pipeline outputs."
+  },
+  {
+   "code": "RA",
+   "name": "Rankings & Honors",
+   "records": 20,
+   "record_types_registered": 9,
+   "record_types_populated": 2,
+   "populated": {
+    "championship": 10,
+    "selection": 1,
+    "ranking_release": 9
+   },
+   "empty_types": [
+    "award_definition",
+    "award_result",
+    "ballot_if_permitted",
+    "historical_ranking_snapshot",
+    "poll",
+    "provenance_gap",
+    "ranked_entry"
+   ],
+   "holds": "CFP rankings weeks 11-15, AP and Coaches weeks 14-15, the 2026 official CFP selection and 10 conference championships. Earlier poll weeks and historical honors are not in the repository.",
+   "next_permitted_step": "Earlier 2026 poll weeks from the permitted poll sources already used in production."
+  },
+  {
+   "code": "PL",
+   "name": "Player Careers, Rosters & Development",
+   "records": 0,
+   "record_types_registered": 10,
+   "record_types_populated": 0,
+   "populated": {},
+   "empty_types": [
+    "continuity_measure",
+    "contribution_milestone",
+    "departure",
+    "depth_observation",
+    "development_measure",
+    "eligibility_observation",
+    "position_assignment",
+    "position_group",
+    "retention_cohort",
+    "roster_membership"
+   ],
+   "holds": "Empty. The repository contains no player rosters or careers.",
+   "next_permitted_step": "Needs a permitted roster source; not acquired (no restricted-source acquisition)."
+  },
+  {
+   "code": "RE",
+   "name": "Recruiting & Transfer Transactions",
+   "records": 133,
+   "record_types_registered": 10,
+   "record_types_populated": 1,
+   "populated": {
+    "acquisition_cohort": 133
+   },
+   "empty_types": [
+    "class_membership",
+    "commitment",
+    "destination_event",
+    "reason_claim_reference",
+    "recruit_evaluation",
+    "recruiting_class_snapshot",
+    "signing",
+    "transaction_reversal",
+    "transfer_event"
+   ],
+   "holds": "133 recruiting acquisition cohorts (team-level). No individual recruits or transfer transactions.",
+   "next_permitted_step": "Transfer events only from a permitted source; the lifecycle demonstration is labeled synthetic."
+  },
+  {
+   "code": "CO",
+   "name": "Coaches & Staff",
+   "records": 138,
+   "record_types_registered": 9,
+   "record_types_populated": 1,
+   "populated": {
+    "staff_context": 138
+   },
+   "empty_types": [
+    "appointment",
+    "coaching_measure",
+    "coaching_relationship",
+    "interim_assignment",
+    "mentorship_claim",
+    "player_staff_exposure",
+    "responsibility_interval",
+    "staff_overlap"
+   ],
+   "holds": "Head-coach continuity (continuing/new/unknown) for 138 programs. The source does not name coaches, so no person identities or appointments are filed; names stay unknown.",
+   "next_permitted_step": "Named appointments need a source that names coaches; the lifecycle demonstration is labeled synthetic."
+  },
+  {
+   "code": "PR",
+   "name": "Professional Outcomes",
+   "records": 0,
+   "record_types_registered": 13,
+   "record_types_populated": 0,
+   "populated": {},
+   "empty_types": [
+    "attribution_allocation",
+    "career_window",
+    "draft_selection",
+    "expected_outcome_residual",
+    "injury_availability_if_permitted",
+    "outcome_followup",
+    "pro_snap",
+    "pro_start",
+    "pro_stat",
+    "professional_identity_link",
+    "professional_roster_spell",
+    "survival_status",
+    "undrafted_entry"
+   ],
+   "holds": "Empty. No professional-outcome data in the repository.",
+   "next_permitted_step": "Not scheduled; requires a permitted source."
+  },
+  {
+   "code": "HI",
+   "name": "Football History & Evolution",
+   "records": 136,
+   "record_types_registered": 9,
+   "record_types_populated": 1,
+   "populated": {
+    "program_history": 136
+   },
+   "empty_types": [
+    "coaching_lineage_narrative",
+    "concept_lineage",
+    "contested_origin",
+    "era",
+    "historical_event",
+    "historical_gap",
+    "innovation_claim",
+    "transcription"
+   ],
+   "holds": "136 program history summaries from the existing research data.",
+   "next_permitted_step": "Season-by-season records from the research archive."
+  },
+  {
+   "code": "SC",
+   "name": "Schemes, Tactics & Technique",
+   "records": 0,
+   "record_types_registered": 11,
+   "record_types_populated": 0,
+   "populated": {},
+   "empty_types": [
+    "concept",
+    "concept_variant",
+    "countermeasure",
+    "personnel_package",
+    "position_dependency",
+    "prerequisite",
+    "scheme_fit_hypothesis",
+    "scheme_observation",
+    "tactical_adjustment",
+    "technique_rubric",
+    "terminology_alias"
+   ],
+   "holds": "Empty. No scheme or tactical data in the repository.",
+   "next_permitted_step": "Not scheduled."
+  },
+  {
+   "code": "ME",
+   "name": "Film, Media & Coaching Education",
+   "records": 0,
+   "record_types_registered": 9,
+   "record_types_populated": 0,
+   "populated": {},
+   "empty_types": [
+    "access_check",
+    "availability_event",
+    "channel_reference",
+    "coaching_presentation",
+    "media_locator",
+    "media_reference",
+    "observation_session",
+    "permission_reference",
+    "research_attachment"
+   ],
+   "holds": "Empty. No film or media references in the repository.",
+   "next_permitted_step": "Not scheduled; media stays metadata-only when added."
+  },
+  {
+   "code": "AN",
+   "name": "Models, Forecasts & Accountability",
+   "records": 1050,
+   "record_types_registered": 12,
+   "record_types_populated": 5,
+   "populated": {
+    "accountability_result": 2,
+    "cfp_simulation": 1,
+    "forecast": 1041,
+    "forecast_archive": 3,
+    "model_version": 3
+   },
+   "empty_types": [
+    "calibration",
+    "comparison_population",
+    "conference_projection",
+    "configuration",
+    "input_snapshot",
+    "methodology_version",
+    "promotion_decision"
+   ],
+   "holds": "Three model versions (Official/Standard/Momentum) with code hashes, 1,041 forecasts including the archived pregame history and the Official postseason forecasts pinned to the game version they were computed for, three forecast archives, the CFP simulation and two accountability results.",
+   "next_permitted_step": "Conference projections and per-week simulation history from existing outputs."
+  },
+  {
+   "code": "RS",
+   "name": "Research & Findings",
+   "records": 38,
+   "record_types_registered": 14,
+   "record_types_populated": 5,
+   "populated": {
+    "finding": 8,
+    "null_result": 6,
+    "protocol": 1,
+    "question": 22,
+    "study_run": 1
+   },
+   "empty_types": [
+    "contradiction",
+    "followup",
+    "hypothesis",
+    "knowledge_claim",
+    "publication",
+    "reproduction",
+    "research_queue",
+    "resource_reservation",
+    "validation"
+   ],
+   "holds": "Research Lab study run, protocol, 8 findings, 6 null results and 22 open questions.",
+   "next_permitted_step": "Contradictions and replication records as studies produce them."
+  },
+  {
+   "code": "EV",
+   "name": "Sources, Evidence, Rights & Operations",
+   "records": 525,
+   "record_types_registered": 15,
+   "record_types_populated": 3,
+   "populated": {
+    "evidence_object": 504,
+    "incident": 12,
+    "source": 9
+   },
+   "empty_types": [
+    "access_decision",
+    "authorization",
+    "backup_manifest",
+    "budget_reservation",
+    "conflict",
+    "provenance_edge",
+    "publication_policy",
+    "quota_policy",
+    "restore_test",
+    "rights_record",
+    "run_receipt",
+    "verification"
+   ],
+   "holds": "9 registered sources with grants, 504 repository evidence objects (metadata; restricted bytes never published) and 12 operational incidents.",
+   "next_permitted_step": "Rights review records per source; source-health observations."
+  }
+ ]
+}

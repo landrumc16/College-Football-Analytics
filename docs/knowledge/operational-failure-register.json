@@ -1,0 +1,140 @@
+{
+ "schema": "cfa-operational-failures/1",
+ "as_of": "2026-12-07",
+ "source": "Maintenance-mode transition report, section 3 (failure register), Dec 7 2026",
+ "note": "Events are recorded as they were observed; foundation_response says how the knowledge foundation addresses each, or null when it does not.",
+ "incidents": [
+  {
+   "id": "maintenance-2026-12-07/01",
+   "title": "Scheduled baseline refresh not started",
+   "what_happened": "GitHub dropped the `23 11 * * *` cron on Dec 7, and nothing else dispatches a full baseline outside game windows.",
+   "lesson": "the successor needs a scheduler with guaranteed execution, or a watchdog that confirms the daily baseline happened.",
+   "detail_documents": [
+    "docs/reconstruction-handoff/MAINTENANCE-MODE-TRANSITION-2026-12-07.md",
+    "docs/reconstruction-handoff/CHAMPIONSHIP-WEEKEND-SELECTION-SUNDAY-FAILURE-RECORD-2026-12-06.md"
+   ],
+   "foundation_response": "Catalog publication does not depend on a scheduler: essential publication runs at filing time (publish.py), and the generation ledger shows whether a baseline exists."
+  },
+  {
+   "id": "maintenance-2026-12-07/02",
+   "title": "Derived-output ordering (P1)",
+   "what_happened": "`dashboard.yml` runs `dual_publish` before regenerating the season report, so derived files can come from a stale report.",
+   "lesson": "build derived outputs from one dependency graph, with each step reading the output of the step before it.",
+   "detail_documents": [
+    "docs/reconstruction-handoff/MAINTENANCE-MODE-TRANSITION-2026-12-07.md",
+    "docs/reconstruction-handoff/CHAMPIONSHIP-WEEKEND-SELECTION-SUNDAY-FAILURE-RECORD-2026-12-06.md"
+   ],
+   "foundation_response": "One dependency graph: derived outputs pin the exact input versions they used; the reverse dependency index marks them stale (Update Pending) instead of mixing generations."
+  },
+  {
+   "id": "maintenance-2026-12-07/03",
+   "title": "Repeated rapid-only dispatches of an already-refused batch",
+   "what_happened": "Batch `ai-20261206T062112Z-97d72c667662` was dispatched four times on Dec 7 (05:42, 06:03, 11:32, 11:52 UTC). Each was refused as stale, ended in a failed run, and skipped its refresh.",
+   "lesson": "make dispatch idempotent with terminal states recorded, so refused inputs are never re-sent.",
+   "detail_documents": [
+    "docs/reconstruction-handoff/MAINTENANCE-MODE-TRANSITION-2026-12-07.md",
+    "docs/reconstruction-handoff/CHAMPIONSHIP-WEEKEND-SELECTION-SUNDAY-FAILURE-RECORD-2026-12-06.md"
+   ],
+   "foundation_response": "Idempotent filing: an observation key is bound to its exact bytes; a refused or duplicate input returns a terminal outcome and is never re-sent."
+  },
+  {
+   "id": "maintenance-2026-12-07/04",
+   "title": "Concurrent poll refreshes collided",
+   "what_happened": "Run 47744903550 failed with a merge conflict on `data/postseason-announced-2026.json`.",
+   "lesson": "use single-writer publication with serialized commits.",
+   "detail_documents": [
+    "docs/reconstruction-handoff/MAINTENANCE-MODE-TRANSITION-2026-12-07.md",
+    "docs/reconstruction-handoff/CHAMPIONSHIP-WEEKEND-SELECTION-SUNDAY-FAILURE-RECORD-2026-12-06.md"
+   ],
+   "foundation_response": "Single writer: every filing is one SQLite transaction with compare-and-swap on the current version; concurrent writers cannot both win."
+  },
+  {
+   "id": "maintenance-2026-12-07/05",
+   "title": "Workflow success is not proof of publication",
+   "what_happened": "Verification has to read the live artifacts, as was done here.",
+   "lesson": "end-to-end publication checks belong in the successor's contract.",
+   "detail_documents": [
+    "docs/reconstruction-handoff/MAINTENANCE-MODE-TRANSITION-2026-12-07.md",
+    "docs/reconstruction-handoff/CHAMPIONSHIP-WEEKEND-SELECTION-SUNDAY-FAILURE-RECORD-2026-12-06.md"
+   ],
+   "foundation_response": "Publication verification reads the published bytes back and checks every hash in the generation manifest."
+  },
+  {
+   "id": "maintenance-2026-12-07/06",
+   "title": "Performance benchmark is machine-sensitive",
+   "what_happened": "The v6-browser 4× CPU benchmark measured 3,175 ms and 3,388 ms against a 3,000 ms budget, and passed on a third run.",
+   "lesson": "use stable performance budgets measured on controlled hardware.",
+   "detail_documents": [
+    "docs/reconstruction-handoff/MAINTENANCE-MODE-TRANSITION-2026-12-07.md",
+    "docs/reconstruction-handoff/CHAMPIONSHIP-WEEKEND-SELECTION-SUNDAY-FAILURE-RECORD-2026-12-06.md"
+   ],
+   "foundation_response": null
+  },
+  {
+   "id": "maintenance-2026-12-07/07",
+   "title": "Missing postseason facts",
+   "what_happened": "Until Dec 7 no approved source gave CFP dates or kickoff times. CFBD has listed kickoff times since the Dec 7 refresh, and the app shows them. TV networks, stadium names for campus games and team logos remain unavailable from any approved source.",
+   "lesson": "the successor's data plan needs licensed sources for these.",
+   "detail_documents": [
+    "docs/reconstruction-handoff/MAINTENANCE-MODE-TRANSITION-2026-12-07.md",
+    "docs/reconstruction-handoff/CHAMPIONSHIP-WEEKEND-SELECTION-SUNDAY-FAILURE-RECORD-2026-12-06.md"
+   ],
+   "foundation_response": "Missing facts stay explicit nulls with a reason (TV network, stadium, logos), never estimated."
+  },
+  {
+   "id": "maintenance-2026-12-07/08",
+   "title": "Championship weekend and Selection Sunday",
+   "what_happened": "Full details are in `CHAMPIONSHIP-WEEKEND-SELECTION-SUNDAY-FAILURE-RECORD-2026-12-06.md`.",
+   "lesson": null,
+   "detail_documents": [
+    "docs/reconstruction-handoff/MAINTENANCE-MODE-TRANSITION-2026-12-07.md",
+    "docs/reconstruction-handoff/CHAMPIONSHIP-WEEKEND-SELECTION-SUNDAY-FAILURE-RECORD-2026-12-06.md"
+   ],
+   "foundation_response": "Essential facts (scores, rankings, selections) publish independently of analytics and research."
+  },
+  {
+   "id": "maintenance-2026-12-07/09",
+   "title": "Source label format changed without notice",
+   "what_happened": "On Dec 7 CFBD's own CFP listing (\"College Football Playoff First Round Game\") replaced the placeholders built from the official selections. Round recognition keyed on one spelling broke the seeds and playoff ordering on live cards.",
+   "lesson": "treat round and stage as structured fields, never parsed display text, and test against each source's real formats.",
+   "detail_documents": [
+    "docs/reconstruction-handoff/MAINTENANCE-MODE-TRANSITION-2026-12-07.md",
+    "docs/reconstruction-handoff/CHAMPIONSHIP-WEEKEND-SELECTION-SUNDAY-FAILURE-RECORD-2026-12-06.md"
+   ],
+   "foundation_response": "CFP round is a structured field decided once at filing from the label and the official bracket slots; pages never parse display text."
+  },
+  {
+   "id": "maintenance-2026-12-07/10",
+   "title": "Tests coupled to the data state",
+   "what_happened": "The Model Projections test expected \"No remaining games\" for a team without regular-season games. It passed at merge time, before postseason projections existed, and failed once real data arrived. My production acceptance script had the same coupling to the old labels.",
+   "lesson": "make tests assert behavior for each data state explicitly (before, during and after the postseason).",
+   "detail_documents": [
+    "docs/reconstruction-handoff/MAINTENANCE-MODE-TRANSITION-2026-12-07.md",
+    "docs/reconstruction-handoff/CHAMPIONSHIP-WEEKEND-SELECTION-SUNDAY-FAILURE-RECORD-2026-12-06.md"
+   ],
+   "foundation_response": "Bundle tests assert behavior per data state (before, during and after the postseason)."
+  },
+  {
+   "id": "maintenance-2026-12-07/11",
+   "title": "Release exception file left on main",
+   "what_happened": "The branch exception manifest `.github/release-manifests/favorite-next-game.json` is still on main after #164's merge. Under the #129 precedent it is removed after merge. It applies only to that branch name, so it grants nothing now. Removal is deferred under maintenance mode.",
+   "lesson": null,
+   "detail_documents": [
+    "docs/reconstruction-handoff/MAINTENANCE-MODE-TRANSITION-2026-12-07.md",
+    "docs/reconstruction-handoff/CHAMPIONSHIP-WEEKEND-SELECTION-SUNDAY-FAILURE-RECORD-2026-12-06.md"
+   ],
+   "foundation_response": null
+  },
+  {
+   "id": "maintenance-2026-12-07/12",
+   "title": "Home two-phone-screen budget already exceeded with real data",
+   "what_happened": "The `editorial-home` and `editorial-polish` checks require Home to fit within 1,688px at 375px (three saved favorites: Texas Tech, Texas A&M, Georgia). Measured locally with CI's data staging: 1,749px at the merge state of #164 (`7476d4c0`), 1,731px on current `main` after the refresh, and 1,763px with the CFP label fix (the official seeds and real kickoff line make the Texas Tech card wrap: 273px versus 235px). CI passed at merge time on the data available then. The next frontend CI run on `main` is likely to fail this check, and `model-projections` too (its expected message predates postseason projections; corrected on the fix branch). Fitting Home back within two screens needs a change to the protected `EditorialHome.tsx` layout or an owner decision on the budget. I have not changed either.",
+   "lesson": "layout budgets need testing against worst-case real content, not only the data on hand at merge.",
+   "detail_documents": [
+    "docs/reconstruction-handoff/MAINTENANCE-MODE-TRANSITION-2026-12-07.md",
+    "docs/reconstruction-handoff/CHAMPIONSHIP-WEEKEND-SELECTION-SUNDAY-FAILURE-RECORD-2026-12-06.md"
+   ],
+   "foundation_response": null
+  }
+ ]
+}
