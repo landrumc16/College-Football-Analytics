@@ -1,0 +1,13 @@
+{
+  "release": "Selection Sunday usability correction: the favorite team's next game, including CFP games, on Home (owner instruction 2026-12-07)",
+  "head_ref": "fix/favorite-next-game",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "web/src/EditorialHome.tsx": {
+      "sha256": "9ca83e21beb2bb572488032e17229eebaabf9ec76e5b391e973d41f7293d1a16",
+      "reason": "Owner-authorization requested (2026-12-07 Immediate Production Usability Correction): the first saved team's next game, including its official CFP game or first-round bye, leads Featured Matchups with seeds, kickoff, the published forecast and its next possible opponent; My Teams rows name postseason games; regular-season behaviour and the two-screen Home are unchanged"
+    }
+  }
+}
