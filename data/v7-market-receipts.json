@@ -441,7 +441,7 @@
   "2026": {
    "coverage": {
     "archive_games": 902,
-    "completed": 896,
+    "completed": 901,
     "conflicting_duplicates": 0,
     "matched": 902,
     "selected_spread_providers": {
@@ -456,7 +456,7 @@
     "spread_ok": 898,
     "spread_open_available": 894,
     "spread_priority_replaced": 0,
-    "spread_single_provider": 14,
+    "spread_single_provider": 13,
     "spread_suspicious": 0,
     "total_consensus_replaced": 0,
     "total_disputed": 3,
@@ -468,14 +468,14 @@
     "unmatched": 0
    },
    "postseason": {
-    "retrieved_at": "2026-12-05T19:21:51.569707+00:00",
-    "rows": 0,
-    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    "retrieved_at": "2026-12-07T13:30:50.577142+00:00",
+    "rows": 40,
+    "sha256": "3bb910d0a25dd990f5e6211c1e1b0e8bf6124d9706bd7d421eb2b921ba36767c"
    },
    "regular": {
-    "retrieved_at": "2026-12-05T19:21:49.922642+00:00",
+    "retrieved_at": "2026-12-07T13:30:47.979537+00:00",
     "rows": 1569,
-    "sha256": "0463b9581158e057d8e6551a9604ff7cb0038aa341839f42863076caa4e25a30"
+    "sha256": "bc444c8f25a1c025a3fd332a6715bc0f102954a7c1cf4fe480f97113e432281a"
    }
   }
  },
