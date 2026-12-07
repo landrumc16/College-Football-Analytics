@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-07T15:35:49.216960+00:00",
+ "retrieved_at": "2026-12-07T16:06:08.350229+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -121,10 +121,14 @@
    "away": "Cincinnati",
    "neutral_site": true,
    "start_date": "2026-12-18T19:30:00Z",
-   "venue": "(Union Home Mortgage Gasparilla Bowl) Tampa, Fla. / Raymond James Stadium",
+   "venue": "Tampa, Fla.",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
+    {
+     "publisher": "https://rolltide.com",
+     "url": "https://rolltide.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
     {
      "publisher": "https://big12sports.com",
      "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
@@ -540,10 +544,14 @@
    "away": "Virginia Tech",
    "neutral_site": true,
    "start_date": "2026-12-28T19:00:00Z",
-   "venue": "Annapolis, Md.",
+   "venue": "Annapolis, Md., Navy-Marine Corps Memorial Stadium",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
+    {
+     "publisher": "https://goarmywestpoint.com",
+     "url": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
     {
      "publisher": "https://theacc.com",
      "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
