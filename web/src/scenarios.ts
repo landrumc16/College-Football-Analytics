@@ -3,7 +3,7 @@ export type ScenarioTeam = { conference: string; rating: number; wins: number; c
 export type ScenarioGame = { game_id: number; week: number; home: string; away: string; completed: boolean; neutral_site: boolean; start_date: string | null }
 export type TitleGame = { game_id: number | string | null; home: string; away: string; winner: string | null }
 export type SelectionRules = { power_conferences: string[]; group_conferences: string[]; ranked_independent: string; ranked_independent_top: number; field_size: number }
-export type ScenarioInput = { schema_version: number; season: number; retrieved_at: string | null; report_sha256: string; teams: Record<string,ScenarioTeam>; games: ScenarioGame[]; title_games?: Record<string,TitleGame>; selection_rules?: SelectionRules; scale: number; home_edge: number; fcs_rating: number; draws: number; seed: number }
+export type ScenarioInput = { schema_version: number; season: number; retrieved_at: string | null; report_sha256: string; teams: Record<string,ScenarioTeam>; games: ScenarioGame[]; title_games?: Record<string,TitleGame>; selection_rules?: SelectionRules; official_field?: { seeds: string[]; automatic: string[] }; scale: number; home_edge: number; fcs_rating: number; draws: number; seed: number }
 export type ScenarioResult = { teams: { team: string; conference_title: number; cfp_field: number; national_title: number }[]; milliseconds: number }
 const cmp=(a:string,b:string)=>a<b?-1:a>b?1:0
 const round=(n:number)=>Math.round(n*10000)/10000
@@ -73,6 +73,8 @@ export function simulate(data:ScenarioInput, overrides:Record<string,string>, no
       auto=champions.sort(order).slice(0,5)
       field=[...auto,...names.filter(n=>!auto.includes(n)).sort(order).slice(0,7)].sort(order)
     }
+    // From Selection Sunday the committee's announced field and seeds are played as facts (as cfp.py official_field).
+    if(data.official_field)field=[...data.official_field.seeds]
     for(const n of field)totals[n].cfp_field++
     if(field.length!==12)continue
     const game=(a:string,b:string,edge=0)=>random()<p(teams[a].rating-teams[b].rating+edge)?a:b

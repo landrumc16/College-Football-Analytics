@@ -1,0 +1,35 @@
+{
+  "release": "CFP probabilities simulated on the official bracket after Selection Sunday (Dec 6, 2026); merge only with owner approval of the final tested SHA",
+  "head_ref": "fix/official-bracket-simulation",
+  "added_files": {
+    "research/v6/scenario-official-field-fixture.json": "Python/browser parity fixture: the official field is played as announced"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/cfp.py": {
+      "sha256": "8aff747f2fdb4eece3741cdfb58ce0d1c0b5db2c6cc22c753055e5b10ff986a5",
+      "reason": "Optional official_field: the announced 12 seeds and automatic bids replace the model's field selection; the game model, draws, venues and title games are unchanged; field_source and methodology disclose it"
+    },
+    "src/cfb_analytics/cfp_selections.py": {
+      "sha256": "06ba54930f19b084e7585a78ec008c5ce727bbf7df41d4280baf67ded1184942",
+      "reason": "official_bracket_odds replays the report's own scenario packet on the official field once announced; unchanged report otherwise (fail closed)"
+    },
+    "src/cfb_analytics/report.py": {
+      "sha256": "a318aa904da946b10715f1636b2be8fb89f74ce2fa0e70d7c9236508d46d44a6",
+      "reason": "Applies official_bracket_odds after cfp_selections.apply; the frozen incumbent pipeline is untouched"
+    },
+    "src/cfb_analytics/v6_scenarios.py": {
+      "sha256": "c4708bdfe317b4b2d72e808605ab2614035550508b025c1b59fd8b308302cd6c",
+      "reason": "Packet carries official_field only when the paired report simulated it, so the browser reproduces the published odds"
+    },
+    "src/cfb_analytics/dual_publish.py": {
+      "sha256": "2858eca9623f666a547c5fc7de08709377b4a53588cf3bf6b0ee71fbc5664337",
+      "reason": "Standard and Momentum projections play the same official field"
+    },
+    "web/src/scenarios.ts": {
+      "sha256": "54af6d13ab0188f8a1765befe84a31c99cbca7bfd3832c8489857f80c6d02582",
+      "reason": "Browser port of official_field (exact Python parity, fixture-tested)"
+    }
+  }
+}

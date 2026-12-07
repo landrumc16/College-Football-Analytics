@@ -132,12 +132,16 @@ def conference_title_games(games, conferences, selection_day):
 def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
                  scale=18.0, home_edge=3.0, fcs_rating=-26.0,
                  winner_overrides=None, random_source=None, title_games=None,
-                 selection_rules=None):
+                 selection_rules=None, official_field=None):
     """teams: name -> {conference,rating,wins,conference_wins}.
     games: remaining {home,away,neutral_site} records.
     title_games: optional {conference: {home, away, winner}} from conference_title_games. A final title game fixes
     the champion; a scheduled one is played once as a remaining game and its winner is the champion.
     selection_rules: optional CFP_SELECTION_RULES entry; None keeps the incumbent five-highest-champions rule.
+    official_field: optional {"seeds": [12 team names in seed order], "automatic": [names]} from the committee's official
+    selections (cfp_selections). Once announced, the field and seeds are facts: every simulated season plays the bracket
+    from them with the unchanged game model (same probabilities, first-round home edge and neutral later rounds) and the
+    same random draws, instead of selecting and seeding its own field from model scores.
     """
     if simulations <= 0:
         raise ValueError("simulations must be positive")
@@ -172,6 +176,12 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
         g = by_id.get(str(game_id))
         if not g or g.get('completed') or winner not in (g['home'], g['away']):
             raise ValueError('Invalid or completed-game scenario override')
+    if official_field is not None:
+        official_seeds = list(official_field["seeds"])
+        official_automatic = set(official_field.get("automatic") or ())
+        if len(official_seeds) != 12 or len(set(official_seeds)) != 12 or any(n not in teams for n in official_seeds) \
+                or not official_automatic <= set(official_seeds):
+            raise ValueError("official_field must name 12 distinct modeled teams in seed order")
     if selection_rules:
         power, group = set(selection_rules["power_conferences"]), set(selection_rules["group_conferences"])
     rng = random_source if random_source is not None else Random(seed)
@@ -291,6 +301,9 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
             automatic = sorted(champions, key=lambda n: (-scores[n], n))[:5]
             others = sorted((n for n in names if n not in automatic), key=lambda n: (-scores[n], n))
             field = sorted(automatic + others[:7], key=lambda n: (-scores[n], n))
+        if official_field is not None:
+            # The committee's announced field replaces the model-selected one (no random numbers are drawn above).
+            field, automatic = official_seeds, [n for n in official_seeds if n in official_automatic]
         if selection_rules:
             for index, winner in enumerate(results):
                 outcome_counts[index, winner] += 1
@@ -330,7 +343,7 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
         return max(histogram)
 
     sensitivity = None
-    if selection_rules:
+    if selection_rules and official_field is None:          # the group-bid reading no longer matters once announced
         differing = sorted(({"team": n, "cfp_field": round(totals[n]["cfp_field"]/simulations, 4),
                              "cfp_field_alternative_reading": round(alternative_field[n]/simulations, 4)} for n in names
                             if totals[n]["cfp_field"] != alternative_field[n]),
@@ -367,12 +380,15 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
                 entry["insufficient_seasons"] = True
             impacts.append(entry)
     rule_text = ("Official 2026 CFP rules: ACC, Big Ten, Big 12 and SEC champions, the highest-ranked team from the American, Conference USA, MAC, Mountain West, Pac-12 and Sun Belt (champion or not) and Notre Dame if ranked in the top 12 receive automatic bids; the rest are at-large; straight seeding with byes for the top four; first-round games at the higher seed's home field, later rounds at neutral sites. "
-                 f"Group-bid wording follows the NCAA.com 2026-27 format article; the CFP's own protocol text could not be verified. If the bid instead goes to the highest-ranked group champion, no team's playoff chance changes by more than {sensitivity['max_cfp_field_difference'] * 100:.1f} percentage points. "
-                 "Ranked means the model's projected-win/rating score, not the committee's ranking; committee decisions and conference tiebreakers not modeled.") if selection_rules else None
+                 + (f"Group-bid wording follows the NCAA.com 2026-27 format article; the CFP's own protocol text could not be verified. If the bid instead goes to the highest-ranked group champion, no team's playoff chance changes by more than {sensitivity['max_cfp_field_difference'] * 100:.1f} percentage points. " if sensitivity else "")
+                 + "Ranked means the model's projected-win/rating score, not the committee's ranking; committee decisions and conference tiebreakers not modeled.") if selection_rules else None
     return {
         "simulations": simulations, "seed": seed,
         "scenario": "current_model_probabilities",
-        "methodology": ("Verified scheduled conference championship games decide those titles; otherwise neutral-site championship games between each conference's two leading conference-win teams, ties resolved by model rating. " if title_games else "Neutral-site championship games between each conference's two leading conference-win teams; ties resolved by model rating. ") + (rule_text if selection_rules else "Five highest-ranked champions plus seven at-large. Conference-specific qualification and tiebreak rules and CFP committee decisions not modeled."),
+        **({"field_source": "official_cfp_selections"} if official_field is not None else {}),
+        "methodology": ("Official CFP field and seeds as announced by the selection committee; the remaining bracket is "
+                        "simulated from them with the same game model (first round at the higher seed's home field, later "
+                        "rounds neutral). " if official_field is not None else "") + ("Verified scheduled conference championship games decide those titles; otherwise neutral-site championship games between each conference's two leading conference-win teams, ties resolved by model rating. " if title_games else "Neutral-site championship games between each conference's two leading conference-win teams; ties resolved by model rating. ") + (rule_text if selection_rules else "Five highest-ranked champions plus seven at-large. Conference-specific qualification and tiebreak rules and CFP committee decisions not modeled."),
         "conference_championships": [
             {"conference": conference,
              "most_common_matchup": list(max(matchups, key=matchups.get)) if matchups else [],

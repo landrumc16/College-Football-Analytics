@@ -38,12 +38,16 @@ def scenario_input(report,snapshot):
                                         for g in report['schedule'] if g['home'] in teams and g['away'] in teams],
                                        conferences,registry,SELECTION_DAYS.get(report['season'])) if registry else ({},[])
     rules=CFP_SELECTION_RULES.get(report['season']) if registry else None
+    # The official field, only when the report's own simulation played it (cfp.field_source), so the packet reproduces it.
+    official=report.get('official_cfp_selections') if (report.get('cfp') or {}).get('field_source')=='official_cfp_selections' else None
+    official_field={'seeds':[s['team'] for s in sorted(official['seeds'],key=lambda s:s['seed'])],
+                    'automatic':[s['team'] for s in sorted(official['seeds'],key=lambda s:s['seed']) if s.get('bid')=='automatic']} if official else None
     for conf,tg in title_games.items():
         if tg.get('unscheduled'):                       # verified game missing from the schedule snapshot
             games.append({'game_id':tg['game_id'],'week':None,'home':tg['home'],'away':tg['away'],'completed':False,
                           'neutral_site':tg['unscheduled']['neutral_site'],'start_date':tg['unscheduled']['start_date']})
     return {'schema_version':1,'season':report['season'],'retrieved_at':report.get('retrieved_at'),
-            'teams':teams,'games':games,'title_games':title_games,**({'selection_rules':rules} if rules else {}),'scale':metadata['prediction_scale'],
+            'teams':teams,'games':games,'title_games':title_games,**({'selection_rules':rules} if rules else {}),**({'official_field':official_field} if official_field else {}),'scale':metadata['prediction_scale'],
             'home_edge':metadata['home_field_advantage'],'fcs_rating':-26.0,'draws':DRAWS,'seed':SEED}
 
 
@@ -60,4 +64,5 @@ def simulate_scenario(data,overrides=None,*,now):
     return simulate_cfp(data['teams'],data['games'],simulations=data['draws'],seed=data['seed'],
                         scale=data['scale'],home_edge=data['home_edge'],fcs_rating=data['fcs_rating'],
                         winner_overrides=overrides,random_source=ScenarioRandom(data['seed']),
-                        title_games=data.get('title_games'),selection_rules=data.get('selection_rules'))
+                        title_games=data.get('title_games'),selection_rules=data.get('selection_rules'),
+                        official_field=data.get('official_field'))
