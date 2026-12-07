@@ -47,14 +47,22 @@ try {
     assert.deepEqual(await nav.getByRole('button').allTextContents(), PRIMARY);
     assert.equal(await page.getByRole('tab', { name: 'This Week', exact: true }).count(), 0);
     assert.equal(await page.getByRole('tab', { name: 'Game Predictions', exact: true }).count(), 0);
-    const data = await page.evaluate(async () => ({ season: await (await fetch('./season-report.json')).json(), cards: await (await fetch('./v5-program-report-cards.json')).json() }));
+    const data = await page.evaluate(async () => ({ season: await (await fetch('./season-report.json')).json(), cards: await (await fetch('./v5-program-report-cards.json')).json(),
+      postseason: await fetch('./postseason-2026.json').then(r => r.ok ? r.json() : null).catch(() => null) }));
     const remaining = new Set(data.season.schedule.filter(game => !game.completed).map(game => game.game_id));
     const upcoming = data.season.predictions.filter(game => remaining.has(game.game_id));
     const nextWeek = Math.min(...upcoming.map(game => game.week));
     const availableFeatured = upcoming.filter(game => game.week === nextWeek);
     assert.ok(availableFeatured.length > 0, 'Need a published upcoming matchup for featured-link acceptance');
-    assert.equal(await page.locator('.editorial-game').count(), Math.min(3, availableFeatured.length));
-    assert.equal(await page.locator('.editorial-game:visible').count(), Math.min(width < 768 ? 2 : 3, availableFeatured.length));
+    // The primary favorite's next game leads Featured Matchups: an extra card when it is not a game of that week (a later
+    // regular-season game, a bowl or CFP game, or a bye seed's quarterfinal).
+    const primary = 'Texas Tech', plays = g => [g.home, g.away].includes(primary)
+    const officialSeed = data.season.official_cfp_selections?.seeds?.length === 12 ? data.season.official_cfp_selections.seeds.find(s => s.team === primary)?.seed : undefined
+    const favoriteElsewhere = !availableFeatured.some(plays) && (upcoming.some(plays) || (data.postseason?.games || []).some(g => !g.completed && plays(g)) || (officialSeed ?? 99) <= 4)
+    const featuredCount = availableFeatured.length + (favoriteElsewhere ? 1 : 0)
+    assert.equal(await page.locator('.editorial-game').count(), Math.min(3, featuredCount));
+    assert.equal(await page.locator('.editorial-game:visible').count(), Math.min(width < 768 ? 2 : 3, featuredCount));
+    if (upcoming.some(plays) || (data.postseason?.games || []).some(g => !g.completed && plays(g))) assert.match(await page.locator('.editorial-game').first().innerText(), /^NEXT GAME · /);
     assert.equal(await page.locator('.editorial-team-row').count(), 3);
     assert.equal(await page.locator('.editorial-rankings li').count(), 5);
     const tech = data.cards.programs.find(row => row.team === 'Texas Tech');
@@ -99,7 +107,15 @@ try {
     }
     await nav.getByRole('button', { name: 'Home', exact: true }).click();
     // Links open the existing, actual detailed application views.
-    const featured = page.locator('.editorial-game:visible').first();
+    // A favorite's bowl or CFP game opens the matchup analysis for that game; scheduled regular-season games open Game Predictions.
+    const playoffCard = page.locator('.editorial-game:visible', { hasText: /^NEXT GAME · (CFP|.*BOWL)/ });
+    if (await playoffCard.count()) {
+      await playoffCard.first().click();
+      await page.getByRole('heading', { name: 'Compare Teams', exact: true }).waitFor();
+      assert.match(await page.locator('.matchup-inputs').innerText(), /Selected: Texas Tech/);
+      await nav.getByRole('button', { name: 'Home', exact: true }).click();
+    }
+    const featured = page.locator('.editorial-game:visible').filter({ hasNotText: /^NEXT GAME · (CFP|.*BOWL)/ }).first();
     const matchupText = await featured.innerText();
     await featured.click();
     await page.getByRole('heading', { name: 'Game Predictions', exact: true }).waitFor();
@@ -156,8 +172,11 @@ try {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 } }), page = activePage = await context.newPage();
     await page.goto(url, { waitUntil: 'networkidle' });
     await page.getByRole('heading', { name: 'Featured Matchups', exact: true }).waitFor();
-    assert.equal(await page.locator('.editorial-game').count(), Math.min(3, upcoming.filter(g => g.week === nextWeek).length));
-    if (!upcoming.length) await page.getByText('No upcoming games in the published report.', { exact: true }).waitFor();
+    // Without saved teams: that week's games; once the regular season is over, the upcoming playoff games.
+    const postseason = await page.evaluate(() => fetch('./postseason-2026.json').then(r => r.ok ? r.json() : null).catch(() => null))
+    const playoffGames = (postseason?.games || []).filter(g => !g.completed && /\bCFP (First Round|Quarterfinal|Semifinal|National Championship)\b/i.test(g.label || ''))
+    assert.equal(await page.locator('.editorial-game').count(), Math.min(3, upcoming.length ? upcoming.filter(g => g.week === nextWeek).length : playoffGames.length));
+    if (!upcoming.length && !playoffGames.length) await page.getByText('No upcoming games in the published report.', { exact: true }).waitFor();
     const official = live.official_cfp_selections?.seeds?.length === 12;
     await page.getByRole('button', { name: official ? 'Official Bracket' : 'CFP Outlook', exact: false }).waitFor();
     await context.close();

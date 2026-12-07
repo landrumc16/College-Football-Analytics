@@ -1,0 +1,73 @@
+// A favorite's next game across the regular season and postseason, and its next possible playoff opponent
+// (web/src/nextGame.ts): fixtures, plus every official seed in the published report and postseason file.
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import ts from 'typescript'
+
+const source = (await readFile('web/src/nextGame.ts', 'utf8')).replace(/^import \{ useEffect, useState \} from 'react'$/m, 'const useEffect = () => {}, useState = () => [null, () => {}]')
+const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText
+const n = await import('data:text/javascript,' + encodeURIComponent(js.replace(/import\.meta\.env\.BASE_URL/g, "'/'")))
+
+const seeds = ['Georgia', 'Utah', 'Notre Dame', 'Wake Forest', 'Texas', 'Tennessee', 'Miami (FL)', 'BYU', 'Indiana', 'Texas Tech', 'Iowa', 'Boise State'].map((team, i) => ({ seed: i + 1, team }))
+const cfp = (h, a, extra = {}) => ({ game_id: `cfp-${h}-${a}`, home: seeds[h - 1].team, away: seeds[a - 1].team, neutral_site: false, start_date: null, label: `CFP First Round (official) · No. ${a} at No. ${h}`,
+  completed: false, home_score: null, away_score: null, prediction: { home_margin: 6.87, home_win_probability: 0.7066, predicted_winner: seeds[h - 1].team }, ...extra })
+const post = { season: 2026, retrieved_at: '2026-12-06T19:22:35Z', games: [
+  { game_id: 'bowl', home: 'Arizona', away: 'Duke', neutral_site: true, start_date: '2026-12-28T22:00:00Z', label: 'Arizona: #14 AP / #16 CFP · San Diego', completed: false, home_score: null, away_score: null, prediction: { home_margin: 3, home_win_probability: 0.64, predicted_winner: 'Arizona' } },
+  cfp(5, 12), cfp(6, 11), cfp(7, 10), cfp(8, 9)] }
+const regular = [{ game_id: 9, week: 15, home: 'Army', away: 'Navy', neutral_site: true, home_margin: 4, home_win_probability: 0.626, predicted_winner: 'Army' }]
+
+// A ranking that mentions "CFP" is not a playoff game; playoff rounds are.
+assert.equal(n.isCfp(post.games[0]), false)
+assert.equal(n.isCfp({ label: 'Rose Bowl - CFP Quarterfinal' }), true)
+assert.equal(n.isCfp({ label: 'CFP First Round (official) · No. 10 at No. 7' }), true)
+
+// The regular season comes first while a team still has a regular-season game; otherwise its postseason game.
+assert.equal(n.nextGameFor('Army', regular, post, seeds).regular.game_id, 9)
+const tech = n.nextGameFor('Texas Tech', regular, post, seeds)
+assert.deepEqual([tech.home, tech.away, tech.homeSeed, tech.awaySeed, tech.cfp, tech.neutral, tech.regular], ['Miami (FL)', 'Texas Tech', 7, 10, true, false, null])
+const f = n.teamForecast(tech, 'Texas Tech')
+assert.ok(Math.abs(f.win - 0.2934) < 1e-9 && Math.abs(f.margin + 6.87) < 1e-9 && f.winner === 'Miami (FL)')
+assert.equal(n.nextGameFor('Arizona', regular, post, seeds).homeSeed, null, 'bowl teams carry no playoff seed')
+assert.equal(n.nextGameFor('Alabama', regular, post, seeds), null)
+assert.equal(n.nextGameFor('Georgia', regular, post, seeds), null, 'a bye seed has no listed game until the quarterfinal is scheduled')
+// Completed postseason games are not "next"; without a postseason file the regular season still works.
+assert.equal(n.nextGameFor('Texas Tech', regular, { ...post, games: post.games.map(g => ({ ...g, completed: true })) }, seeds), null)
+assert.equal(n.nextGameFor('Texas Tech', regular, null, seeds), null)
+
+// Playoff games first, then by date.
+assert.deepEqual(n.upcomingPostseason(post, seeds).map(g => g.cfp), [true, true, true, true, false])
+
+// Next possible opponent from the official bracket: 5-12 meet seed 4-1 with a win; 1-4 meet the winner of 8/9 ... 5/12.
+assert.equal(n.nextPlayoffOpponent('Texas Tech', seeds, post), 'With a first-round win: No. 2 Utah in the quarterfinals.')
+assert.equal(n.nextPlayoffOpponent('Boise State', seeds, post), 'With a first-round win: No. 4 Wake Forest in the quarterfinals.')
+assert.equal(n.nextPlayoffOpponent('BYU', seeds, post), 'With a first-round win: No. 1 Georgia in the quarterfinals.')
+assert.equal(n.nextPlayoffOpponent('Georgia', seeds, post), 'First-round bye. Quarterfinal opponent: the winner of No. 8 BYU vs. No. 9 Indiana.')
+assert.deepEqual(n.byeOpponents('Utah', seeds, post), { seed: 2, high: { seed: 7, team: 'Miami (FL)' }, low: { seed: 10, team: 'Texas Tech' } })
+assert.equal(n.byeOpponents('Texas Tech', seeds, post), null)
+assert.equal(n.nextPlayoffOpponent('Alabama', seeds, post), null)
+assert.equal(n.nextPlayoffOpponent('Texas Tech', seeds, post, true), 'Next with a win: No. 2 Utah')
+assert.equal(n.nextPlayoffOpponent('Georgia', seeds, post, true), 'Bye · QF vs. No. 8/9 winner')
+assert.equal(n.nextPlayoffOpponent('Texas Tech', null, post), null, 'no official field, no bracket opponent')
+const played = { ...post, games: post.games.map(g => g.away === 'Texas Tech' ? { ...g, completed: true } : g) }
+assert.equal(n.nextPlayoffOpponent('Texas Tech', seeds, played), null, 'once the first-round game is played the bracket moves on')
+assert.equal(n.nextPlayoffOpponent('Utah', seeds, played), null)
+
+// Kickoff wording never invents a date.
+assert.equal(n.kickoff(null), 'Date and kickoff time not yet announced')
+assert.match(n.kickoff('2026-12-19T20:00:00Z'), /Dec/)
+assert.equal(n.seeded('Texas Tech', 10), 'No. 10 Texas Tech')
+
+// Every official seed in the published report has a next game or a bye opponent, consistent with the postseason file.
+const report = JSON.parse(await readFile('data/season-2026-report.json', 'utf8'))
+const official = report.official_cfp_selections?.seeds
+let file = null
+try { file = JSON.parse(await readFile('web/public/postseason-2026.json', 'utf8')) } catch { /* not staged */ }
+if (official?.length === 12 && file?.games?.some(n.isCfp)) {
+  for (const { team, seed } of official) {
+    const game = n.nextGameFor(team, [], file, official)
+    if (seed <= 4) assert.ok(n.byeOpponents(team, official, file) || game, `${team}: bye opponent`)
+    else { assert.ok(game?.cfp, `${team}: first-round game`); assert.equal(game.home === team ? game.homeSeed : game.awaySeed, seed) }
+  }
+  console.log('Published official field: every seed has its first-round game or quarterfinal opponent')
+} else console.log('No official field with CFP games staged; fixture checks only')
+console.log('next-game unit checks passed')
