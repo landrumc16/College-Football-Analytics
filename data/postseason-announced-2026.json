@@ -1,13 +1,15 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-07T03:48:03.204527+00:00",
+ "retrieved_at": "2026-12-07T05:42:30.200679+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "Illinois: TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
@@ -475,14 +477,10 @@
    "away": "North Carolina",
    "neutral_site": true,
    "start_date": "2026-12-26T20:30:00Z",
-   "venue": "Charlotte, N.C., Bank of America Stadium",
+   "venue": "Charlotte, N.C., Bank Of America Stadium",
    "label": "",
    "status": "verified",
    "sources": [
-    {
-     "publisher": "https://fightingillini.com",
-     "url": "https://fightingillini.com/calendar.ashx/calendar.ics?sport_id=2"
-    },
     {
      "publisher": "https://goheels.com",
      "url": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3"
