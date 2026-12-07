@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-06T20:36:17.019991+00:00",
+ "retrieved_at": "2026-12-07T02:23:58.257154+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -38,7 +38,7 @@
    "neutral_site": true,
    "start_date": "2026-12-15T22:30:00Z",
    "venue": "Montgomery, AL",
-   "label": "",
+   "label": "IS4S Salute to Veterans Bowl",
    "status": "verified",
    "sources": [
     {
@@ -75,17 +75,78 @@
    ]
   },
   {
+   "home": "Fresno State",
+   "away": "South Alabama",
+   "neutral_site": true,
+   "start_date": "2026-12-17T00:30:00Z",
+   "venue": "San Juan, Puerto Rico",
+   "label": "",
+   "status": "verified",
+   "sources": [
+    {
+     "publisher": "https://gobulldogs.com",
+     "url": "https://gobulldogs.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://usajaguars.com",
+     "url": "https://usajaguars.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://pac-12.com",
+     "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4"
+    }
+   ]
+  },
+  {
+   "home": "Florida Atlantic",
+   "away": "UConn",
+   "neutral_site": true,
+   "start_date": "2026-12-18T16:00:00Z",
+   "venue": "Boca Raton, Fla., Howard Schnellenberger Field at Flagler Credit Union Stadium",
+   "label": "",
+   "status": "verified",
+   "sources": [
+    {
+     "publisher": "https://fausports.com",
+     "url": "https://fausports.com/calendar.ashx/calendar.ics?sport_id=5"
+    },
+    {
+     "publisher": "https://uconnhuskies.com",
+     "url": "https://uconnhuskies.com/calendar.ashx/calendar.ics?sport_id=2"
+    }
+   ]
+  },
+  {
+   "home": "Alabama",
+   "away": "Cincinnati",
+   "neutral_site": true,
+   "start_date": "2026-12-18T19:30:00Z",
+   "venue": "(Union Home Mortgage Gasparilla Bowl) Tampa, Fla. / Raymond James Stadium",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://big12sports.com",
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
+    }
+   ]
+  },
+  {
    "home": "BYU",
    "away": "Indiana",
    "neutral_site": false,
    "start_date": "2026-12-19T01:00:00Z",
    "venue": "Provo, Utah",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://iuhoosiers.com",
      "url": "https://iuhoosiers.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://big12sports.com",
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -120,6 +181,10 @@
     {
      "publisher": "https://texaslonghorns.com",
      "url": "https://texaslonghorns.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://pac-12.com",
+     "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -139,6 +204,10 @@
     {
      "publisher": "https://theacc.com",
      "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://big12sports.com",
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -147,10 +216,14 @@
    "away": "Middle Tennessee",
    "neutral_site": true,
    "start_date": "2026-12-21T16:00:00Z",
-   "venue": "Conway, SC",
+   "venue": "Conway, S.C.",
    "label": "",
    "status": "verified",
    "sources": [
+    {
+     "publisher": "https://appstatesports.com",
+     "url": "https://appstatesports.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
     {
      "publisher": "https://goblueraiders.com",
      "url": "https://goblueraiders.com/calendar.ashx/calendar.ics?sport_id=2"
@@ -177,6 +250,10 @@
     {
      "publisher": "https://wmubroncos.com",
      "url": "https://wmubroncos.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://pac-12.com",
+     "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -225,11 +302,15 @@
    "start_date": "2026-12-23T01:30:00Z",
    "venue": "Shreveport, La.",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://gohuskies.com",
      "url": "https://gohuskies.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://big12sports.com",
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -272,6 +353,10 @@
     {
      "publisher": "https://theacc.com",
      "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://pac-12.com",
+     "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -280,10 +365,14 @@
    "away": "New Mexico",
    "neutral_site": true,
    "start_date": "2026-12-24T02:00:00Z",
-   "venue": "Frisco, TX",
+   "venue": "Frisco, Texas",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
+    {
+     "publisher": "https://libertyflames.com",
+     "url": "https://libertyflames.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
     {
      "publisher": "https://conferenceusa.com",
      "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2"
@@ -295,10 +384,14 @@
    "away": "Wyoming",
    "neutral_site": true,
    "start_date": "2026-12-24T19:30:00Z",
-   "venue": "Albuquerque, N.M.",
+   "venue": "Albuquereque, N.M., University Stadium",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
+    {
+     "publisher": "https://tulanegreenwave.com",
+     "url": "https://tulanegreenwave.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
     {
      "publisher": "https://gowyo.com",
      "url": "https://gowyo.com/calendar.ashx/calendar.ics?sport_id=2"
@@ -306,17 +399,21 @@
    ]
   },
   {
-   "home": "Hawai'i",
+   "home": "San Diego State",
    "away": "UNLV",
    "neutral_site": true,
    "start_date": "2026-12-25T00:00:00Z",
    "venue": "Honolulu, HI, Clarence T. C. Ching Athletics Complex",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://unlvrebels.com",
      "url": "https://unlvrebels.com/calendar.ashx/calendar.ics?sport_id=4"
+    },
+    {
+     "publisher": "https://pac-12.com",
+     "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -340,10 +437,14 @@
    "away": "Pittsburgh",
    "neutral_site": true,
    "start_date": "2026-12-26T19:00:00Z",
-   "venue": "Boston, MA, Fenway Park",
+   "venue": "Boston, Mass.",
    "label": "",
    "status": "verified",
    "sources": [
+    {
+     "publisher": "https://jmusports.com",
+     "url": "https://jmusports.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
     {
      "publisher": "https://pittsburghpanthers.com",
      "url": "https://pittsburghpanthers.com/calendar.ashx/calendar.ics?sport_id=3"
@@ -359,7 +460,7 @@
    "away": "North Carolina",
    "neutral_site": true,
    "start_date": "2026-12-26T20:30:00Z",
-   "venue": "Charlotte, N.C.",
+   "venue": "Charlotte, N.C., Bank of America Stadium",
    "label": "",
    "status": "verified",
    "sources": [
@@ -403,11 +504,15 @@
    "start_date": "2026-12-27T00:30:00Z",
    "venue": "Tempe, AZ",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://gophersports.com",
      "url": "https://gophersports.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://big12sports.com",
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -432,7 +537,7 @@
    "neutral_site": true,
    "start_date": "2026-12-28T22:00:00Z",
    "venue": "San Diego, Calif. / Snapdragon Stadium",
-   "label": "",
+   "label": "Arizona: #14 AP / #16 CFP",
    "status": "verified",
    "sources": [
     {
@@ -446,6 +551,25 @@
     {
      "publisher": "https://theacc.com",
      "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://big12sports.com",
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
+    }
+   ]
+  },
+  {
+   "home": "East Carolina",
+   "away": "South Carolina",
+   "neutral_site": true,
+   "start_date": "2026-12-29T19:00:00Z",
+   "venue": "Birmingham, Ala., Protective Stadium",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://ecupirates.com",
+     "url": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2"
     }
    ]
   },
@@ -465,6 +589,10 @@
     {
      "publisher": "https://theacc.com",
      "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://big12sports.com",
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -473,13 +601,17 @@
    "away": "Oregon",
    "neutral_site": true,
    "start_date": "2026-12-30T02:00:00Z",
-   "venue": "San Antonio, Texas",
+   "venue": "San Antonio, Texas, Alamodome",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://uhcougars.com",
      "url": "https://uhcougars.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://big12sports.com",
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -509,11 +641,15 @@
    "start_date": "2026-12-31T00:30:00Z",
    "venue": "Glendale, Ariz. / State Farm Stadium",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://utahutes.com",
      "url": "https://utahutes.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://big12sports.com",
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -539,11 +675,15 @@
    "start_date": "2026-12-31T19:00:00Z",
    "venue": "El Paso, Texas",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://smumustangs.com",
      "url": "https://smumustangs.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://theacc.com",
+     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
     }
    ]
   },
@@ -573,11 +713,15 @@
    "start_date": "2027-01-01T00:30:00Z",
    "venue": "Houston, Texas",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://baylorbears.com",
      "url": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4"
+    },
+    {
+     "publisher": "https://big12sports.com",
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -648,11 +792,15 @@
    "start_date": "2027-01-03T00:30:00Z",
    "venue": "Memphis, Tenn.",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://cyclones.com",
      "url": "https://cyclones.com/calendar.ashx/calendar.ics?sport_id=1"
+    },
+    {
+     "publisher": "https://big12sports.com",
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   }

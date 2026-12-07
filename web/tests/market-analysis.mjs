@@ -8,17 +8,20 @@ import { chromium } from 'playwright';
 import { startAsDeclinedVisitor } from './consent-prompt.mjs';
 import { openDestination, PRIMARY } from './section-navigation.mjs';
 import { escapeRegExp as esc } from './schedule-data.mjs';
+import { stageFor, serveStage } from './season-stage.mjs';
 
 const PORT = 4183;
 const base = `http://127.0.0.1:${PORT}/`;
-const report = JSON.parse(await readFile('web/public/season-report.json', 'utf8'));
+// The games Market Analysis offers: upcoming FBS-vs-FBS published forecasts, soonest first (as the app builds them).
+const offered = r => { const fbs = new Set(r.rankings.map(t => t.team)), upcoming = new Set((r.schedule || []).filter(g => !g.completed).map(g => g.game_id));
+  return r.predictions.filter(p => upcoming.has(p.game_id) && fbs.has(p.home) && fbs.has(p.away)).sort((a, b) => a.week - b.week || a.game_id - b.game_id); };
+const disjointPair = list => list.some(a => list.some(b => ![b.home, b.away].some(t => [a.home, a.away].includes(t))));
+// Two games with no school in common: live when the season still has them, otherwise the controlled championship-week stage.
+const stage = await stageFor(s => disjointPair(offered(s.report)));
+const report = stage.report;
 const metrics = JSON.parse(await readFile('web/public/v7-market-metrics.json', 'utf8'));
 const byId = new Map(report.predictions.map(p => [String(p.game_id), p]));
-// The games Market Analysis offers: upcoming FBS-vs-FBS published forecasts, soonest first (as the app builds them).
-const fbsTeams = new Set(report.rankings.map(t => t.team));
-const upcoming = new Set((report.schedule || []).filter(g => !g.completed).map(g => g.game_id));
-const gamesList = report.predictions.filter(p => upcoming.has(p.game_id) && fbsTeams.has(p.home) && fbsTeams.has(p.away))
-  .sort((a, b) => a.week - b.week || a.game_id - b.game_id);
+const gamesList = offered(report);
 // The game shown is identified by the calculator's own team radios (home first), matched to the published prediction.
 async function currentGame(page) {
   const [home, away] = await page.locator('.market-calculator').getByRole('radio').evaluateAll(rs => rs.map(r => r.value));
@@ -46,6 +49,7 @@ try {
   for (const width of [375, 390, 430, 768, 1536]) {
     const height = width === 1536 ? 900 : 844;
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: [390, 768, 1536].includes(width) ? 2 : 1 });
+    await serveStage(page, stage);
     const requests = [];
     page.on('request', r => requests.push({ url: r.url(), body: r.postData() || '' }));
     await page.goto(base);
@@ -155,10 +159,26 @@ try {
     await page.close();
     console.log(`Market Analysis page passed at ${width}px`);
   }
+  // Live stage without two disjoint games: Market Analysis offers exactly the live games, or says none has a forecast.
+  if (stage.controlled) {
+    const live = offered(stage.live.report);
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.goto(base);
+    await openDestination(page, 'Market');
+    await page.getByRole('heading', { name: 'Market Analysis', exact: true, level: 2 }).waitFor();
+    if (live.length) {
+      assert.match(await page.locator('.market-selected-game').innerText(), new RegExp(`${esc(live[0].away)} (vs\\.|at) ${esc(live[0].home)}`));
+      await page.getByLabel('Find a Game by Team Name', { exact: true }).fill(live[0].home);
+      assert.equal(await page.getByRole('group', { name: 'Matching games' }).getByRole('button').count(), live.filter(g => [g.home, g.away].some(t => t.toLowerCase().includes(live[0].home.toLowerCase()))).length);
+    } else await page.getByText('No upcoming FBS-vs-FBS game has a published forecast right now.', { exact: true }).waitFor();
+    await page.close();
+    console.log(`Live publication offers ${live.length} upcoming FBS game(s) in Market Analysis`);
+  }
   // Information architecture: five-item bottom bar, Market as a destination, Research & Data in the menu,
   // deep links and Back/Forward, and the calculator present only on Market Analysis.
   for (const width of [390, 1536]) {
     const page = await browser.newPage({ viewport: { width, height: width === 1536 ? 900 : 844 } });
+    await serveStage(page, stage);
     const nav = page.getByRole('navigation', { name: 'Main navigation', exact: true });
     await page.goto(base);
     await nav.getByRole('button', { name: 'Home', exact: true }).waitFor();

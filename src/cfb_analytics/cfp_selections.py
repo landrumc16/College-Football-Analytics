@@ -229,6 +229,35 @@ def apply(report, path=SELECTIONS):
     return report
 
 
+def official_bracket_odds(report, snapshot):
+    """The report with its CFP probabilities simulated on the official bracket, once announced.
+
+    The frozen incumbent pipeline simulates a model-selected field. After Selection Sunday the committee's field and
+    seeds are facts, so the same simulation is replayed from the report's own validated inputs (v6_scenarios.scenario_input,
+    the packet the production report is reproduced from) with the official field fixed: the same game model, draws,
+    seed, scale, home edge and title games. Before the announcement, or if a selected team is not modeled, the report is
+    returned unchanged."""
+    selections = report.get("official_cfp_selections")
+    if not selections or not report.get("cfp"):
+        return report
+    from .cfp import simulate_cfp
+    from .v6_scenarios import scenario_input
+    data = scenario_input(report, snapshot)
+    ordered = sorted(selections["seeds"], key=lambda s: s["seed"])
+    if any(s["team"] not in data["teams"] for s in ordered):
+        return report
+    official_field = {"seeds": [s["team"] for s in ordered],
+                      "automatic": [s["team"] for s in ordered if s.get("bid") == "automatic"]}
+    base = report["cfp"]
+    cfp = simulate_cfp(data["teams"], data["games"], simulations=base["simulations"], seed=base["seed"],
+                       scale=data["scale"], home_edge=data["home_edge"], fcs_rating=data["fcs_rating"],
+                       title_games=data["title_games"], selection_rules=data.get("selection_rules"),
+                       official_field=official_field)
+    if "title_game_verification" in base:
+        cfp["title_game_verification"] = base["title_game_verification"]
+    return dict(report, cfp=cfp)
+
+
 def archive_projection(report_path, now, path=PROJECTION_ARCHIVE):
     """Permanently keep the last model projection made before the official field (written once, never replaced)."""
     if path.exists() or not report_path.exists():

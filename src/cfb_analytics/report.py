@@ -124,6 +124,8 @@ def main():
         # alongside (archived_projected_bracket) for accountability. No change before Selection Sunday.
         from . import cfp_selections
         result = cfp_selections.apply(result)
+        # ... and from then on the playoff probabilities are simulated on that official bracket.
+        result = cfp_selections.official_bracket_odds(result, snapshot_data)
         atomic_json(output, result)
     finally:
         roster_path.unlink(missing_ok=True)

@@ -132,6 +132,16 @@ jobs:
         run: node web/tests/postseason.mjs
       - name: Verify the official CFP field display after Selection Sunday (official seeds, first round, archived projection)
         run: node web/tests/official-selections.mjs
+      - name: Verify season-stage-dependent pages on the controlled championship-week stage (games pending, pre-selection)
+        # The steps above use the live staged stage, or this controlled stage when the live one lacks the games they
+        # need. Forcing it here keeps both stages covered in every season (web/tests/season-stage.mjs).
+        env:
+          SEASON_STAGE: controlled
+        run: |
+          node web/tests/editorial-home.mjs
+          node web/tests/market-calculator.mjs
+          node web/tests/market-analysis.mjs
+          node web/tests/prediction-explanations.mjs
       - name: Verify numbers, takeaways and collapsed explanations across Teams, Rankings, Polls and Playoffs (five widths)
         run: node web/tests/stat-explanations.mjs
       - name: Verify team briefings, Structured Football Analyst, playoff paths and Pass D accessibility (five widths)

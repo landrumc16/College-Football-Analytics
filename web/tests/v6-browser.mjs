@@ -7,6 +7,9 @@ import {chromium} from 'playwright'
 import {startAsDeclinedVisitor} from './consent-prompt.mjs'
 import ts from 'typescript'
 import {chooseSection,assertNavigationFits,openDestination,chooseSchool} from './section-navigation.mjs'
+import {stageFor,serveStage,futureScenarioGames} from './season-stage.mjs'
+// A what-if game still to be played: live while one remains, otherwise the controlled championship-week stage.
+const stage=await stageFor(s=>futureScenarioGames(s.scenario,s.now).length>0)
 const server=spawn('npm',['run','preview','--','--host','127.0.0.1','--port','4180','--strictPort'],{cwd:'web',stdio:'ignore',detached:true})
 const url='http://127.0.0.1:4180/'
 let browser,page
@@ -20,6 +23,7 @@ try {
  const fixture=JSON.parse(await readFile('research/v6/scenario-python-fixtures.json','utf8'))
  for(const width of [375,390,430,768,1536]) {
   const context=await browser.newContext({viewport:{width,height:width===1536?900:844},deviceScaleFactor:1})
+  await serveStage(context,stage)
   page=await context.newPage();page.setDefaultTimeout(20000)
   const errors=[];page.on('pageerror',e=>errors.push(e.message))
   await page.goto(url,{waitUntil:'networkidle'})
@@ -55,8 +59,8 @@ try {
   await page.getByRole('combobox',{name:'Scenario matchup',exact:true}).waitFor()
   await page.waitForFunction(()=>{const s=document.querySelector('select[aria-label="Scenario matchup"]');return s&&!s.disabled})
   const baseline=await scenario.locator('tbody').innerText()
-  const input=JSON.parse(await readFile('web/public/v6-scenario-input.json','utf8'))
-  const g=input.games.find(g=>g.start_date&&Date.parse(g.start_date)>Date.now()&&g.home==='Army')||input.games.find(g=>g.start_date&&Date.parse(g.start_date)>Date.now())
+  const future=futureScenarioGames(stage.scenario,stage.now)
+  const g=future.find(g=>g.home==='Army')||future[0]
   assert.ok(g,'Need an actually future scheduled game for scenario acceptance')
   await page.getByRole('combobox',{name:'Scenario matchup',exact:true}).selectOption(String(g.game_id))
   await page.getByRole('combobox',{name:'Scenario winner',exact:true}).selectOption(g.away)

@@ -6,6 +6,10 @@ import {setTimeout as delay} from 'node:timers/promises'
 import {createHash} from 'node:crypto'
 import {chromium} from 'playwright'
 import {chooseSection,assertNavigationFits,openDestination,PRIMARY,chooseSchool} from './section-navigation.mjs'
+import {stageFor,serveStage,futureScenarioGames} from './season-stage.mjs'
+// A what-if game still to be played: live while one remains, otherwise the controlled championship-week stage, served
+// identically to both phases so they still compare the same data.
+const stage=await stageFor(s=>futureScenarioGames(s.scenario,s.now).length>0)
 const phase=process.env.EDITORIAL_PHASE
 // V9 Title Cases visible labels; the 'before' phase runs against the released V6 source, which predates it.
 const L=(v9,released)=>phase==='before'?released:v9
@@ -23,6 +27,7 @@ try {
  browser=await chromium.launch({headless:true})
  for(const width of [375,390,430,768,1536]) {
   const context=await browser.newContext({viewport:{width,height:width===1536?900:844},deviceScaleFactor:1})
+  await serveStage(context,stage)
   await context.addInitScript(()=>localStorage.setItem('cfba-favorites-v1',JSON.stringify(['Texas Tech','Texas A&M','Georgia'])))
   page=await context.newPage();page.setDefaultTimeout(20000)
   const errors=[];page.on('pageerror',e=>errors.push(e.message))
@@ -95,8 +100,8 @@ try {
   await page.waitForFunction(()=>{const s=document.querySelector('[aria-label="Scenario matchup"]');return s&&!s.disabled})
   const baseline=await scenario.locator('tbody').textContent()
   // A genuinely future scheduled game from the staged data (a fixed game id goes stale once it is played).
-  const scenarioInput=JSON.parse(await readFile('web/public/v6-scenario-input.json','utf8'))
-  const future=scenarioInput.games.filter(g=>g.start_date&&Date.parse(g.start_date)>Date.now())
+  const scenarioInput=stage.scenario
+  const future=futureScenarioGames(scenarioInput,stage.now)
   const pick=future.find(g=>g.home==='Army')||future[0]
   assert.ok(pick,'Need a future scheduled game for scenario parity')
   proof.pick=`${pick.away} beats ${pick.home} (game ${pick.game_id})`
@@ -112,9 +117,10 @@ try {
   if(phase==='after'){
    // Attribution of the owner-approved amendments (A1 #119 and #121: verified conference title games and the official
    // 2026 selection rules; A2 #122: first-round home field). They act only through the packet's title_games and
-   // selection_rules. The same build, with only those two fields removed from the same packet, must reproduce the frozen
-   // V6 result exactly (compared below), so any remaining scenario difference comes solely from the approved amendments.
-   await context.route('**/v6-scenario-input.json',async route=>{const {title_games,selection_rules,...plain}=scenarioInput;await route.fulfill({contentType:'application/json',body:JSON.stringify(plain)})})
+   // selection_rules; after Selection Sunday also official_field, the committee's announced field and seeds, #160). The
+   // same build, with only those fields removed from the same packet, must reproduce the frozen V6 result exactly
+   // (compared below), so any remaining scenario difference comes solely from the approved amendments.
+   await context.route('**/v6-scenario-input.json',async route=>{const {title_games,selection_rules,official_field,...plain}=scenarioInput;await route.fulfill({contentType:'application/json',body:JSON.stringify(plain)})})
    await page.reload({waitUntil:'networkidle'})
    await nav.getByRole('button',{name:'Playoffs',exact:true}).click()
    await scenario.getByRole('button',{name:L('Explore Scenarios','Explore scenarios'),exact:true}).click()
@@ -134,7 +140,7 @@ try {
  if(phase==='after'){
   const before=JSON.parse(await readFile('web/polish-evidence/before/proof.json','utf8'))
   assert.deepEqual(hashes,before.hashes,'Before/after must use identical real data bytes')
-  const authorized=[],scenarioInput=JSON.parse(await readFile('web/public/v6-scenario-input.json','utf8'))
+  const authorized=[],scenarioInput=stage.scenario
   for(let i=0;i<records.length;i++){
    // Navigation is asserted per phase above; every other visible metric and behaviour must stay identical.
    const {layout:beforeLayout,navigation:beforeNavigation,scenario:beforeScenario,...a}=before.records[i],{layout:afterLayout,navigation:afterNavigation,scenario:afterScenario,scenarioWithoutAmendments,...b}=records[i]
@@ -142,7 +148,7 @@ try {
    // Scenario: exact V6 parity without the amendment inputs; a difference with them only when the packet carries them.
    assert.equal(scenarioWithoutAmendments,beforeScenario,'Without the approved amendment inputs the scenario must match the frozen V6 result exactly')
    if(afterScenario!==beforeScenario){
-    assert.ok(scenarioInput.title_games&&scenarioInput.selection_rules,'A scenario difference is authorized only by the approved amendment inputs')
+    assert.ok((scenarioInput.title_games&&scenarioInput.selection_rules)||scenarioInput.official_field,'A scenario difference is authorized only by the approved amendment inputs')
     authorized.push({width:records[i].width,pick:records[i].pick,frozen_v6:beforeScenario,with_amendments:afterScenario})
    }
   }
