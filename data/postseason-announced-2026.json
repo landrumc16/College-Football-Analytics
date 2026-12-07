@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-07T06:12:43.258122+00:00",
+ "retrieved_at": "2026-12-07T15:35:49.216960+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -287,11 +287,15 @@
    "start_date": "2026-12-22T22:00:00Z",
    "venue": "Orlando, FL",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://gseagles.com",
      "url": "https://gseagles.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://utrockets.com",
+     "url": "https://utrockets.com/calendar.ashx/calendar.ics?sport_id=2"
     }
    ]
   },
