@@ -7,6 +7,8 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
 import { startAsDeclinedVisitor } from './consent-prompt.mjs';
 import { chooseSection, openDestination } from './section-navigation.mjs';
+// Game Predictions' own intro; postseason adds a second .predictions-intro (CFP and bowl games) above it.
+const gameIntro = page => page.locator('.predictions-intro').filter({ has: page.getByRole('heading', { name: 'Game Predictions', exact: true }) });
 
 const PORT = 4192, base = `http://127.0.0.1:${PORT}/`;
 const evidence = 'docs/evidence/school-search';
@@ -188,10 +190,10 @@ try {
       assert.equal(await predicted.first().innerText(), predictionSchool, 'Eligible prediction school ranks first');
       await pick(predicted.first());
       assert.equal(await predictions.inputValue(), predictionSchool);
-      assert.match(await page.locator('.predictions-intro').innerText(), /Showing [1-9]\d* remaining FBS matchup/);
+      assert.match(await gameIntro(page).innerText(), /Showing [1-9]\d* remaining FBS matchup/);
     } else {
       assert.equal(await predicted.count(), 0, 'No upcoming games means no selectable prediction schools');
-      assert.match(await page.locator('.predictions-intro').innerText(), /Showing 0 remaining FBS matchup/);
+      assert.match(await gameIntro(page).innerText(), /Showing 0 remaining FBS matchup/);
     }
 
     // Favorites: find with the same search (abbreviation + touch), save, survive reload, remove.

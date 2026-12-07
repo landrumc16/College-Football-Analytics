@@ -10,6 +10,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { chromium, webkit, devices } from 'playwright';
 import { startAsDeclinedVisitor } from './consent-prompt.mjs';
 import { chooseSection, openDestination } from './section-navigation.mjs';
+import { stageFor, serveStage } from './season-stage.mjs';
 
 const out = process.argv[2];
 const PORT = 4391, base = `http://127.0.0.1:${PORT}/`;
@@ -22,15 +23,25 @@ const fixtureIntelligence = JSON.parse(await readFile('web/dist/team-intelligenc
 const fixtureAccountability = JSON.parse(await readFile('web/dist/v9-accountability.json', 'utf8'));
 const fixtureEvaluation = JSON.parse(await readFile('web/dist/v10-model-accountability.json', 'utf8'));
 const fixtureOutlook = JSON.parse(await readFile('web/dist/v10-team-outlook.json', 'utf8'));
-const pendingIds = new Set(fixtureReport.schedule.filter(g => !g.completed).map(g => g.game_id));
-const fieldChance = new Map((fixtureReport.cfp?.teams || []).map(t => [t.team, t.cfp_field]));
-const pendingPredictions = fixtureReport.predictions.filter(p => pendingIds.has(p.game_id));
-const bubbleDistance = g => Math.min(...[g.home, g.away].map(t => Math.abs((fieldChance.get(t) ?? 0) - 0.5)));
-// Prefer Texas Tech's game only while its playoff place is still open; once a team's place is settled (Nov 28 data:
-// both championship teams at 100%) overriding its game cannot change the table, so use the most bubble-sensitive game.
-const techOpen = (fieldChance.get('Texas Tech') ?? 0) > 0.02 && (fieldChance.get('Texas Tech') ?? 0) < 0.98;
-const scenarioGame = (techOpen && pendingPredictions.find(g => [g.home, g.away].includes('Texas Tech')))
-  || [...pendingPredictions].sort((a, b) => bubbleDistance(a) - bubbleDistance(b))[0];
+// Choose only games the staged data still lists as unplayed: Texas Tech's game while its playoff place is still open
+// (once a team's place is settled, e.g. Nov 28 data with both championship teams at 100%, overriding its game cannot
+// change the table), otherwise the most bubble-sensitive game.
+function scenarioChoice(report, now = Date.parse(report.retrieved_at)) {
+  const pendingIds = new Set(report.schedule.filter(g => !g.completed && (!g.start_date || Date.parse(g.start_date) > now)).map(g => g.game_id));
+  const fieldChance = new Map((report.cfp?.teams || []).map(t => [t.team, t.cfp_field]));
+  const pending = report.predictions.filter(p => pendingIds.has(p.game_id));
+  const open = t => { const c = fieldChance.get(t) ?? 0; return c > 0 && c < 1; };
+  const bubbleDistance = g => Math.min(...[g.home, g.away].map(t => Math.abs((fieldChance.get(t) ?? 0) - 0.5)));
+  const techOpen = (fieldChance.get('Texas Tech') ?? 0) > 0.02 && (fieldChance.get('Texas Tech') ?? 0) < 0.98;
+  const game = (techOpen && pending.find(g => [g.home, g.away].includes('Texas Tech'))) || [...pending].sort((a, b) => bubbleDistance(a) - bubbleDistance(b))[0];
+  // A pick can move the playoff table only while some unplayed game involves a team whose field place is undecided.
+  return { game, consequential: pending.some(g => open(g.home) || open(g.away)) };
+}
+const liveChoice = scenarioChoice(fixtureReport), scenarioGame = liveChoice.game;
+// Once no pick can move the table (official field, or only games between teams already in or out), the override that
+// must change it runs on the controlled pre-championship stage; the live stage must then apply a pick without change.
+const scenarioStage = await stageFor(s => scenarioChoice(s.report, s.now).consequential,
+  { report: 'web/dist/season-report.json', explanations: 'web/dist/prediction-explanations.json', scenario: 'web/dist/v6-scenario-input.json' });
 const results = {}, defects = [];
 const overflow = p => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 async function pick(page, label, team) {
@@ -40,6 +51,27 @@ async function pick(page, label, team) {
   const list = await field.getAttribute('aria-controls');
   const option = list ? page.locator(`#${list.replace(/:/g, '\\:')}`).getByRole('option', { name: team, exact: true }) : null;
   if (option && await option.count()) await option.tap();
+}
+async function openScenarios(page) {
+  await openDestination(page, 'Playoffs'); await page.getByRole('button', { name: 'Explore Scenarios' }).tap();
+  await page.waitForFunction(() => document.querySelector('[aria-label="Playoff what-if scenarios"] .table-wrap[aria-busy="false"]'), null, { timeout: 60000 });
+}
+// Force the non-predicted winner of `game`, record the table, then require Reset to restore the baseline exactly.
+async function scenarioJourney(page, game, name) {
+  await openScenarios(page);
+  const sc = page.locator('[aria-label="Playoff what-if scenarios"]');
+  const baseline = await sc.locator('tbody').innerText();
+  await page.getByRole('combobox', { name: 'Scenario matchup', exact: true }).selectOption(String(game.game_id));
+  const forcedWinner = game.predicted_winner === game.home ? game.away : game.home;
+  await page.getByRole('combobox', { name: 'Scenario winner', exact: true }).selectOption(forcedWinner);
+  await page.waitForFunction(() => { const s = document.querySelector('[aria-label="Playoff what-if scenarios"]'); return /1 pick applied/.test(s.innerText) && s.querySelector('.table-wrap[aria-busy="false"]') }, null, { timeout: 60000 });
+  await page.waitForTimeout(500);
+  const changed = await sc.locator('tbody').innerText();
+  const debug = { gameId: game.game_id, forcedWinner, status: (await sc.getByRole('status').first().innerText().catch(() => '')).slice(0, 120), baselineHead: baseline.slice(0, 120), changedHead: changed.slice(0, 120), techBaseline: (baseline.split('\n').find(l => l.includes('Texas Tech')) || '').slice(0, 120), techChanged: (changed.split('\n').find(l => l.includes('Texas Tech')) || '').slice(0, 120) };
+  await sc.scrollIntoViewIfNeeded(); await page.screenshot({ path: `${out}/${name.replace(/\W+/g, '-').toLowerCase()}-scenario.png` });
+  await sc.getByRole('button', { name: 'Reset to Baseline', exact: true }).tap();
+  await page.waitForFunction(b => document.querySelector('[aria-label="Playoff what-if scenarios"] tbody')?.innerText === b, baseline, { timeout: 60000 });
+  return { baseline, changed, debug };
 }
 const openDetails = async (loc) => { if (!(await loc.evaluate(s => s.parentElement.open))) await loc.tap(); };
 try {
@@ -117,27 +149,29 @@ try {
     await chooseSection(page, 'Research sections', 'Market Intelligence'); await page.waitForTimeout(400);
     J.market = /Market/.test(await page.locator('main h2').first().innerText());
     // Playoffs what-if: override and exact reset.
-    await openDestination(page, 'Playoffs'); await page.getByRole('button', { name: 'Explore Scenarios' }).tap();
-    const sc = page.locator('[aria-label="Playoff what-if scenarios"]');
-    await page.waitForFunction(() => document.querySelector('[aria-label="Playoff what-if scenarios"] .table-wrap[aria-busy="false"]'), null, { timeout: 60000 });
-    const baseline = await sc.locator('tbody').innerText();
     if (scenarioGame) {
-      await page.getByRole('combobox', { name: 'Scenario matchup', exact: true }).selectOption(String(scenarioGame.game_id));
-      const forcedWinner = scenarioGame.predicted_winner === scenarioGame.home ? scenarioGame.away : scenarioGame.home;
-      await page.getByRole('combobox', { name: 'Scenario winner', exact: true }).selectOption(forcedWinner);
-      await page.waitForFunction(() => { const s = document.querySelector('[aria-label="Playoff what-if scenarios"]'); return /1 pick applied/.test(s.innerText) && s.querySelector('.table-wrap[aria-busy="false"]') }, null, { timeout: 60000 });
-      await page.waitForTimeout(500);
-      const changed = await sc.locator('tbody').innerText();
-      R.scenarioDebug = { gameId: scenarioGame.game_id, forcedWinner, status: (await sc.getByRole('status').first().innerText().catch(() => '')).slice(0, 120), baselineHead: baseline.slice(0, 120), changedHead: changed.slice(0, 120), techBaseline: (baseline.split('\n').find(l => l.includes('Texas Tech')) || '').slice(0, 120), techChanged: (changed.split('\n').find(l => l.includes('Texas Tech')) || '').slice(0, 120) };
-      await sc.scrollIntoViewIfNeeded(); await page.screenshot({ path: `${out}/${name.replace(/\W+/g, '-').toLowerCase()}-scenario.png` });
-      await sc.getByRole('button', { name: 'Reset to Baseline', exact: true }).tap();
-      await page.waitForFunction(b => document.querySelector('[aria-label="Playoff what-if scenarios"] tbody')?.innerText === b, baseline, { timeout: 60000 });
-      J.scenarioOverrideAndExactReset = changed !== baseline;
+      const live = await scenarioJourney(page, scenarioGame, name);
+      R.scenarioDebug = live.debug;
+      if (liveChoice.consequential) J.scenarioOverrideAndExactReset = live.changed !== live.baseline;
+      else J.settledFieldPickLeavesTableExact = live.changed === live.baseline;
     } else {
+      await openScenarios(page);
+      const sc = page.locator('[aria-label="Playoff what-if scenarios"]'), baseline = await sc.locator('tbody').innerText();
       J.noRemainingScenarioChoices = await page.getByRole('combobox', { name: 'Scenario matchup', exact: true }).locator('option').count() === 1;
       await sc.getByRole('button', { name: 'Reset to Baseline', exact: true }).tap();
       J.emptySeasonExactReset = await sc.locator('tbody').innerText() === baseline;
       R.scenarioDebug = { reason: 'No unplayed games: override is unavailable; empty-state and exact reset verified' };
+    }
+    if (scenarioStage.controlled) {
+      // Service workers are blocked here so the staged files are served: on WebKit, routing does not see requests a
+      // worker handles. The offline app is checked on the main context above and below.
+      const sctx = await browser.newContext({ ...devices[name], serviceWorkers: 'block' }); await serveStage(sctx, scenarioStage);
+      const spage = await sctx.newPage(); spage.on('pageerror', e => errors.push(e.message));
+      await spage.goto(base, { waitUntil: 'networkidle' });
+      const staged = await scenarioJourney(spage, scenarioChoice(scenarioStage.report, scenarioStage.now).game, `${name} controlled`);
+      R.controlledScenarioDebug = staged.debug;
+      J.scenarioOverrideAndExactReset = staged.changed !== staged.baseline;
+      await sctx.close();
     }
     // Touch targets on phones.
     R.smallTargets = await page.evaluate(() => [...document.querySelectorAll('button, select, summary, input')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && (r.width < 24 || r.height < 24) }).length);
@@ -163,5 +197,5 @@ try {
   try { process.kill(-server.pid, 'SIGTERM'); } catch {}
   await writeFile(`${out}/device-profile-results.json`, JSON.stringify({ results, defects }, null, 1));
   if (defects.length) process.exitCode = 1;
-  console.log(JSON.stringify({ defects, summary: Object.fromEntries(Object.entries(results).map(([k, v]) => [k, { engine: v.engine, journeys: v.journeys, sw: v.serviceWorker, controlled: v.controlled, offline: v.offlinePage, offlineText: v.offlineText, offlineNavError: v.offlineNavError, reloadError: v.reloadError, recovered: v.onlineRecovered, pwaError: v.pwaError, scenario: v.scenarioDebug }])) }, null, 1));
+  console.log(JSON.stringify({ defects, summary: Object.fromEntries(Object.entries(results).map(([k, v]) => [k, { engine: v.engine, journeys: v.journeys, sw: v.serviceWorker, controlled: v.controlled, controlledScenario: v.controlledScenarioDebug, offline: v.offlinePage, offlineText: v.offlineText, offlineNavError: v.offlineNavError, reloadError: v.reloadError, recovered: v.onlineRecovered, pwaError: v.pwaError, scenario: v.scenarioDebug }])) }, null, 1));
 }

@@ -5,6 +5,12 @@ import { spawn } from 'node:child_process';
 import { chromium } from 'playwright';
 import { startAsDeclinedVisitor } from './consent-prompt.mjs';
 import { setTimeout as delay } from 'node:timers/promises';
+import { stageFor, serveStage } from './season-stage.mjs';
+
+// Featured Matchups need a published upcoming game: live while one remains, otherwise the controlled championship-week
+// stage (which also exercises the pre-selection CFP Outlook). The live stage's own Home is checked below either way.
+const upcomingIn = report => { const remaining = new Set(report.schedule.filter(g => !g.completed).map(g => g.game_id)); return report.predictions.filter(p => remaining.has(p.game_id)); };
+const stage = await stageFor(s => upcomingIn(s.report).length > 0);
 
 const server = spawn('npm', ['run', 'preview', '--', '--host', '127.0.0.1', '--port', '4179', '--strictPort'], { cwd: 'web', stdio: 'ignore', detached: true });
 const url = 'http://127.0.0.1:4179/';
@@ -17,6 +23,7 @@ try {
   const results = [];
   for (const width of [375,390,430,768,1536]) {
     const context = await browser.newContext({ viewport: { width, height: width === 1536 ? 900 : 844 }, deviceScaleFactor: 1 });
+    await serveStage(context, stage);
     const page = await context.newPage();
     activePage = page;
     page.setDefaultTimeout(10000);
@@ -105,8 +112,11 @@ try {
     await page.getByRole('button', { name: 'Full Rankings', exact: false }).click();
     await page.getByRole('heading', { name: 'Model Rankings', exact: true }).waitFor();
     await nav.getByRole('button', { name: 'Home', exact: true }).click();
-    await page.getByRole('button', { name: 'CFP Outlook', exact: false }).click();
-    await page.getByRole('heading', { name: 'Projected 12-Team CFP Field', exact: true }).waitFor();
+    // Season stage: once the committee's 12 seeds are published, Home links to the official bracket instead of the projection.
+    const officialField = data.season.official_cfp_selections?.seeds?.length === 12;
+    await page.getByRole('button', { name: officialField ? 'Official Bracket' : 'CFP Outlook', exact: false }).click();
+    await page.getByRole('heading', { name: officialField ? 'Official 12-Team CFP Field' : 'Projected 12-Team CFP Field', exact: true }).waitFor();
+    assert.equal(await page.getByRole('heading', { name: officialField ? 'Projected 12-Team CFP Field' : 'Official 12-Team CFP Field', exact: true }).count(), 0);
     await nav.getByRole('button', { name: 'Home', exact: true }).click();
     await page.locator('.editorial-spotlight button').click();
     await assertSection(page, 'Team Profile Sections', 'Historical Intelligence');
@@ -139,6 +149,19 @@ try {
     results.push({ width, dimensions, featured: matchupText, spotlight, favoriteTeams: ['Texas Tech','Texas A&M','Georgia'], detailedLinks: 'passed', browserErrors: errors });
     console.log(`Editorial homepage acceptance passed at ${width}px: ${dimensions.scrollHeight}px document`);
     await context.close();
+  }
+  // The live stage's own Home: its featured games (or the no-games notice) and the bracket link matching its CFP stage.
+  if (stage.controlled) {
+    const live = stage.live.report, upcoming = upcomingIn(live), nextWeek = Math.min(...upcoming.map(g => g.week));
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 } }), page = activePage = await context.newPage();
+    await page.goto(url, { waitUntil: 'networkidle' });
+    await page.getByRole('heading', { name: 'Featured Matchups', exact: true }).waitFor();
+    assert.equal(await page.locator('.editorial-game').count(), Math.min(3, upcoming.filter(g => g.week === nextWeek).length));
+    if (!upcoming.length) await page.getByText('No upcoming games in the published report.', { exact: true }).waitFor();
+    const official = live.official_cfp_selections?.seeds?.length === 12;
+    await page.getByRole('button', { name: official ? 'Official Bracket' : 'CFP Outlook', exact: false }).waitFor();
+    await context.close();
+    console.log(`Live Home: ${upcoming.length} upcoming game(s), ${official ? 'official bracket' : 'CFP outlook'} link`);
   }
   await writeFile('web/editorial-evidence/preview-checks.json', JSON.stringify(results,null,2));
 } catch (error) {

@@ -6,16 +6,22 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { chromium, devices } from 'playwright';
 import { startAsDeclinedVisitor } from './consent-prompt.mjs';
 import { openDestination } from './section-navigation.mjs';
+import { stageFor, serveStage } from './season-stage.mjs';
 
 const PORT = 4208, base = process.env.BASE || `http://127.0.0.1:${PORT}/`;
 const evidence = process.env.EVIDENCE || 'docs/evidence/prediction-explanations';
 await mkdir(evidence, { recursive: true });
-const data = JSON.parse(await readFile(process.env.DATA || 'web/public/prediction-explanations.json', 'utf8'));
 // Explain only games the served report still lists as upcoming with the same official margin.
-const report = JSON.parse(await readFile(process.env.REPORT || 'web/public/season-report.json', 'utf8'));
-const upcoming = new Set(report.schedule.filter(g => !g.completed).map(g => g.game_id));
-const shown = new Map(report.predictions.map(p => [p.game_id, p]));
-const usable = data.games.filter(g => upcoming.has(g.game_id) && Math.abs(shown.get(g.game_id).home_margin - g.official.home_margin) < 0.01);
+const usableIn = (report, data) => { if (!data) return [];
+  const upcoming = new Set(report.schedule.filter(g => !g.completed).map(g => g.game_id)), shown = new Map(report.predictions.map(p => [p.game_id, p]));
+  return data.games.filter(g => upcoming.has(g.game_id) && shown.has(g.game_id) && Math.abs(shown.get(g.game_id).home_margin - g.official.home_margin) < 0.01); };
+const twoDisjoint = (report, data) => { const u = usableIn(report, data); return u.some(a => u.some(b => ![b.home, b.away].some(t => [a.home, a.away].includes(t)))); };
+const files = { report: process.env.REPORT || 'web/public/season-report.json', explanations: process.env.DATA || 'web/public/prediction-explanations.json' };
+// Two explained upcoming games: live when the season still has them, otherwise the controlled championship-week stage
+// (a deployed site given by BASE is always checked with its own data).
+const stage = process.env.BASE ? { report: JSON.parse(await readFile(files.report, 'utf8')), explanations: JSON.parse(await readFile(files.explanations, 'utf8')), controlled: false } : await stageFor(s => twoDisjoint(s.report, s.explanations), { report: files.report, explanations: files.explanations });
+const { report, explanations: data } = stage;
+const usable = usableIn(report, data);
 // Exact audit wording applies only to the audited pregame snapshot; other data gets the structural checks.
 const auditCase = data.data_retrieved_at === '2026-11-20T06:48:33.393964+00:00' ? usable.find(g => g.home === 'Baylor' && g.away === 'Texas Tech') : undefined;
 const tt = auditCase || usable[0];
@@ -65,7 +71,7 @@ try {
   const contexts = [375, 390, 430, 768, 1536].map(width => ({ label: `${width}px`, options: { viewport: { width, height: width === 1536 ? 900 : 844 }, deviceScaleFactor: width === 390 || width === 1536 ? 2 : 1 } }));
   contexts.push({ label: 'Android Pixel 7', options: { ...devices['Pixel 7'] } });
   for (const { label, options } of contexts) {
-    const ctx = await browser.newContext(options), page = await ctx.newPage();
+    const ctx = await browser.newContext(options); await serveStage(ctx, stage); const page = await ctx.newPage();
     const errors = []; page.on('pageerror', e => errors.push(e.message));
     await openPredictions(page);
     // Texas Tech at Baylor: the audit case.
@@ -116,9 +122,23 @@ try {
     await ctx.close();
     console.log(`Why this prediction passed at ${label}`);
   }
+  // Live stage with fewer explained games: each one it has is still explained, with its own official margin.
+  if (stage.controlled) {
+    const live = usableIn(stage.live.report, stage.live.explanations);
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    for (const g of live) {
+      await openPredictions(page);
+      const why = await openWhy(page, await cardFor(page, g));
+      const fav = g.official.home_margin >= 0 ? g.home : g.away;
+      assert.ok((await why.innerText()).replace(/\s+/g, ' ').includes(`Official forecast: ${fav} by ${Math.abs(g.official.home_margin).toFixed(1)} points.`));
+    }
+    await page.close();
+    console.log(`Live publication explains its ${live.length} remaining upcoming game(s)`);
+  }
   if (!process.env.BASE) {
     // Missing data: the card keeps its published one-line summary.
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await serveStage(page, stage);
     await page.route('**/prediction-explanations.json', route => route.fulfill({ status: 404, body: 'missing' }));
     await openPredictions(page);
     const card = await cardFor(page, tt);
@@ -127,6 +147,7 @@ try {
     await page.close();
     // Stale data (margin differs from the card): the card keeps its published summary, never mismatched numbers.
     const stale = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await serveStage(stale, stage);
     await stale.route('**/prediction-explanations.json', route => route.fulfill({ contentType: 'application/json',
       body: JSON.stringify({ ...data, games: data.games.map(g => ({ ...g, official: { ...g.official, home_margin: g.official.home_margin + 2 } })) }) }));
     await openPredictions(stale);
