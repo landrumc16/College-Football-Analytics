@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-06T23:52:18.690780+00:00",
+ "retrieved_at": "2026-12-07T02:23:58.257154+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -216,10 +216,14 @@
    "away": "Middle Tennessee",
    "neutral_site": true,
    "start_date": "2026-12-21T16:00:00Z",
-   "venue": "Conway, SC",
+   "venue": "Conway, S.C.",
    "label": "",
    "status": "verified",
    "sources": [
+    {
+     "publisher": "https://appstatesports.com",
+     "url": "https://appstatesports.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
     {
      "publisher": "https://goblueraiders.com",
      "url": "https://goblueraiders.com/calendar.ashx/calendar.ics?sport_id=2"
