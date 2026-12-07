@@ -2,19 +2,22 @@
 // Covers published vs hypothetical model sources, perspective reversal, invalid input, missing model data,
 // keyboard use, layout, and that entered market numbers never leave the page (requests, URL, storage).
 import assert from 'node:assert/strict';
-import { readFile, mkdir } from 'node:fs/promises';
+import { mkdir } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
 import { startAsDeclinedVisitor } from './consent-prompt.mjs';
 import { chooseSection, chooseSchool } from './section-navigation.mjs';
+import { pendingIds } from './schedule-data.mjs';
+import { stageFor, serveStage } from './season-stage.mjs';
 
 const PORT = 4181;
 const base = `http://127.0.0.1:${PORT}/`;
-const report = JSON.parse(await readFile('web/public/season-report.json', 'utf8'));
-const fbs = new Set(report.rankings.map(t => t.team));
-const game = report.predictions.find(p => fbs.has(p.home) && fbs.has(p.away) && !p.neutral_site);
-assert.ok(game, 'need a scheduled FBS-vs-FBS home/away prediction');
+// A scheduled FBS-vs-FBS home/away forecast: live when one remains, otherwise the controlled championship-week stage.
+const homeAway = r => { const fbs = new Set(r.rankings.map(t => t.team)), pending = pendingIds(r); return r.predictions.find(p => pending.has(p.game_id) && fbs.has(p.home) && fbs.has(p.away) && !p.neutral_site); };
+const stage = await stageFor(s => Boolean(homeAway(s.report)));
+const report = stage.report;
+const game = homeAway(report);
 const scheduledNeutral = report.predictions.some(p => p.home === game.home && p.away === game.away && p.neutral_site);
 const evidence = 'docs/evidence/v7-market-calculator';
 await mkdir(evidence, { recursive: true });
@@ -39,6 +42,7 @@ try {
 
   for (const width of [320, 375, 390, 430, 768, 1536]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: width === 390 ? 2 : 1 });
+    await serveStage(page, stage);
     const outbound = [];
     page.on('request', r => outbound.push(`${r.url()} ${r.postData() || ''}`));
     await page.goto(base);
@@ -141,10 +145,28 @@ try {
     console.log(`Market calculator passed at ${width}px`);
   }
 
+  // Live stage with no scheduled home/away forecast: any FBS pair is a hypothetical matchup, never a published forecast.
+  if (stage.controlled) {
+    const live = stage.live.report, scheduled = new Set(live.predictions.flatMap(p => [`${p.home}|${p.away}`, `${p.away}|${p.home}`]));
+    const [home, away] = live.rankings.map(t => t.team).flatMap((a, i, all) => all.slice(i + 1).map(b => [a, b])).find(([a, b]) => !scheduled.has(`${a}|${b}`));
+    const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
+    await page.goto(base);
+    await openCompare(page);
+    await chooseSchool(page, 'First School', home);
+    await chooseSchool(page, 'Second School', away);
+    await page.getByLabel('Game Location').selectOption('home');
+    await page.getByRole('button', { name: 'Compare This Matchup with a Market Line in Market Analysis' }).click();
+    const calc = page.locator('.market-calculator');
+    await calc.getByText('Hypothetical matchup', { exact: true }).waitFor();
+    assert.equal(await calc.getByText('Published forecast', { exact: true }).count(), 0);
+    await page.close();
+    console.log(`Live publication: ${away} at ${home} is a hypothetical matchup, not a published forecast`);
+  }
+
   // Missing model output: remove the scheduled game's published probability. The calculator must say so and never estimate it.
   const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
   await page.route('**/season-report.json', async route => {
-    const body = JSON.parse(await (await route.fetch()).text());
+    const body = structuredClone(report);
     body.predictions = body.predictions.map(p => p.game_id === game.game_id ? { ...p, home_win_probability: null } : p);
     await route.fulfill({ contentType: 'application/json', body: JSON.stringify(body) });
   });

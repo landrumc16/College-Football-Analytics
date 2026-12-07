@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-06T22:14:51.740997+00:00",
+ "retrieved_at": "2026-12-07T02:23:58.257154+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -71,6 +71,29 @@
     {
      "publisher": "https://meangreensports.com",
      "url": "https://meangreensports.com/calendar.ashx/calendar.ics?sport_id=2"
+    }
+   ]
+  },
+  {
+   "home": "Fresno State",
+   "away": "South Alabama",
+   "neutral_site": true,
+   "start_date": "2026-12-17T00:30:00Z",
+   "venue": "San Juan, Puerto Rico",
+   "label": "",
+   "status": "verified",
+   "sources": [
+    {
+     "publisher": "https://gobulldogs.com",
+     "url": "https://gobulldogs.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://usajaguars.com",
+     "url": "https://usajaguars.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://pac-12.com",
+     "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -193,10 +216,14 @@
    "away": "Middle Tennessee",
    "neutral_site": true,
    "start_date": "2026-12-21T16:00:00Z",
-   "venue": "Conway, SC",
+   "venue": "Conway, S.C.",
    "label": "",
    "status": "verified",
    "sources": [
+    {
+     "publisher": "https://appstatesports.com",
+     "url": "https://appstatesports.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
     {
      "publisher": "https://goblueraiders.com",
      "url": "https://goblueraiders.com/calendar.ashx/calendar.ics?sport_id=2"
@@ -338,10 +365,14 @@
    "away": "New Mexico",
    "neutral_site": true,
    "start_date": "2026-12-24T02:00:00Z",
-   "venue": "Frisco, TX",
+   "venue": "Frisco, Texas",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
+    {
+     "publisher": "https://libertyflames.com",
+     "url": "https://libertyflames.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
     {
      "publisher": "https://conferenceusa.com",
      "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2"
@@ -368,29 +399,18 @@
    ]
   },
   {
-   "home": "Hawai'i",
+   "home": "San Diego State",
    "away": "UNLV",
    "neutral_site": true,
    "start_date": "2026-12-25T00:00:00Z",
    "venue": "Honolulu, HI, Clarence T. C. Ching Athletics Complex",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://unlvrebels.com",
      "url": "https://unlvrebels.com/calendar.ashx/calendar.ics?sport_id=4"
-    }
-   ]
-  },
-  {
-   "home": "San Diego State",
-   "away": "UNLV",
-   "neutral_site": true,
-   "start_date": "2026-12-25T00:00:00Z",
-   "venue": "Honolulu, HI / Sheraton Hawai'i Bowl",
-   "label": "",
-   "status": "pending",
-   "sources": [
+    },
     {
      "publisher": "https://pac-12.com",
      "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4"
@@ -440,7 +460,7 @@
    "away": "North Carolina",
    "neutral_site": true,
    "start_date": "2026-12-26T20:30:00Z",
-   "venue": "Charlotte, N.C.",
+   "venue": "Charlotte, N.C., Bank of America Stadium",
    "label": "",
    "status": "verified",
    "sources": [
@@ -517,7 +537,7 @@
    "neutral_site": true,
    "start_date": "2026-12-28T22:00:00Z",
    "venue": "San Diego, Calif. / Snapdragon Stadium",
-   "label": "",
+   "label": "Arizona: #14 AP / #16 CFP",
    "status": "verified",
    "sources": [
     {
@@ -581,7 +601,7 @@
    "away": "Oregon",
    "neutral_site": true,
    "start_date": "2026-12-30T02:00:00Z",
-   "venue": "San Antonio, Texas",
+   "venue": "San Antonio, Texas, Alamodome",
    "label": "",
    "status": "verified",
    "sources": [
