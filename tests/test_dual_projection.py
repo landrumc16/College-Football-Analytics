@@ -179,3 +179,27 @@ def test_cfp_simulation_is_paired_and_identical_ratings_give_identical_odds():
     a = simulate_cfp(teams, games, simulations=2000, seed=7, scale=22.0, home_edge=3.3, fcs_rating=-30)
     b = simulate_cfp(teams, games, simulations=2000, seed=7, scale=22.0, home_edge=3.3, fcs_rating=-30)
     assert a["teams"] == b["teams"]
+
+
+def test_postseason_projections_use_the_same_projection_and_skip_unrated_or_completed_games():
+    from cfb_analytics.dual_publish import postseason_projections
+    fit = {"mean": 27.0, "home": 1.5}
+    base = {"Miami": (8.0, -3.0), "Texas Tech": (4.0, -1.0), "Duke": (0.0, 0.0), dp.FCS: (-10.0, 10.0)}
+    ratings = {"standard": base, "momentum": {**base, "Texas Tech": (6.0, -1.0)}}
+    scales = {"standard": 12.0, "momentum": 11.0}
+    post = {"games": [
+        {"game_id": "cfp-1", "label": "CFP First Round (official) · No. 10 at No. 7", "start_date": None, "home": "Miami (FL)", "away": "Texas Tech",
+         "neutral_site": False, "completed": False, "prediction": {"home_margin": 6.87, "home_win_probability": 0.7066, "predicted_winner": "Miami (FL)"}},
+        {"game_id": "bowl-x", "label": "Bowl", "home": "Duke", "away": "Unrated U", "neutral_site": True, "completed": False},
+        {"game_id": "done", "label": "Bowl", "home": "Duke", "away": "Miami (FL)", "neutral_site": True, "completed": True}]}
+    out = postseason_projections(post, {"Miami (FL)": "Miami"}, ratings, fit, scales, ("standard", "momentum"))
+    assert [g["game_id"] for g in out] == ["cfp-1"]                        # unrated and completed games are omitted
+    g = out[0]
+    assert g["home"] == "Miami (FL)" and g["away"] == "Texas Tech"           # published (report) names are kept
+    for k in ("standard", "momentum"):
+        hp, ap, m = dp.project("Miami", "Texas Tech", False, ratings[k], fit)
+        assert g[k] == {"home_points": round(hp, 1), "away_points": round(ap, 1), "home_margin": round(m, 2),
+                        "home_win_probability": round(dp.probability(m, scales[k]), 4)}
+    assert g["momentum"]["home_win_probability"] < g["standard"]["home_win_probability"]
+    assert g["official"] == {"home_win_probability": 0.7066, "home_margin": 6.87}
+    assert postseason_projections(None, {}, ratings, fit, scales, ("standard",)) == []

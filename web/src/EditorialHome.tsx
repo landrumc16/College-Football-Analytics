@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { primaryDestinations } from './Navigation'
 import { useReportCards } from './ProgramReportCard'
 import './editorial-home.css'
+import { byeOpponents, kickoff, nextGameFor, nextPlayoffOpponent, postseasonStatus, seeded, teamForecast, upcomingPostseason, type NextGame, type Postseason } from './nextGame'
 
 type Team = { team: string; rank: number; wins: number; losses: number }
 type Game = { game_id: number; week: number; home: string; away: string; predicted_winner: string; home_win_probability: number; home_margin: number }
@@ -43,8 +44,9 @@ export function EditorialNavigation({ destination, onChange }: { destination: st
   </nav>
 }
 
-export default function EditorialHome({ report, games, favorites, poll, favoriteControls, onGame, onTeam, onRankings, onPlayoffs, onSpotlight, onAllGames }: {
-  report: HomeReport; games: Game[]; favorites: (string | null)[];
+export default function EditorialHome({ report, games, postseason, favorites, poll, favoriteControls, onGame, onMatchup, onTeam, onRankings, onPlayoffs, onSpotlight, onAllGames }: {
+  report: HomeReport; games: Game[]; postseason: Postseason | null; favorites: (string | null)[];
+  onMatchup: (home: string, away: string, neutral: boolean) => void;
   poll: { season: number; ap_top25: { team: string; rank: number }[] } | null;
   favoriteControls: ReactNode; onGame: (game: Game) => void; onTeam: (team: string) => void;
   onRankings: () => void; onPlayoffs: () => void; onSpotlight: (team: string) => void; onAllGames: () => void;
@@ -67,6 +69,27 @@ export default function EditorialHome({ report, games, favorites, poll, favorite
   const spotlight = cards?.coverage.trajectory.national_grades_available ? cards.programs.filter(program => program.trajectory?.direction === 'rising' && program.categories.trajectory.score !== null)
     .sort((a,b) => Number(favorites.includes(b.team))-Number(favorites.includes(a.team)) || (b.trajectory?.value ?? 0)-(a.trajectory?.value ?? 0))[0] : null
   const saved = favorites.filter((team): team is string => team !== null)
+  // The primary favorite's next game, regular season or postseason (bowls and CFP), leads Featured Matchups.
+  const officialSeeds = official ? official.map(s => ({ seed: s.seed, team: s.team })) : null
+  const nextFor = (team: string) => nextGameFor(team, games, postseason, officialSeeds)
+  const yourGame = saved[0] ? nextFor(saved[0]) : null
+  const regularFeatured = featured.filter(game => !yourGame?.regular || yourGame.regular.game_id !== game.game_id)
+  // With no regular-season games left, the featured slots show the upcoming playoff games.
+  const postseasonFeatured = regularFeatured.length ? [] : upcomingPostseason(postseason, officialSeeds).filter(g => g.cfp && g.key !== yourGame?.key).slice(0, 3 - (yourGame || (saved[0] && byeOpponents(saved[0], officialSeeds, postseason)) ? 1 : 0))
+  const openGame = (game: NextGame) => game.regular ? onGame(game.regular) : onMatchup(game.home, game.away, game.neutral)
+  const shortLabel = (game: NextGame) => game.label.split(' · ')[0].replace(/\s*\(official\)/i, '')
+  // Featured Matchups keeps its three slots (two on phones): the favorite's next game, or its bye-week quarterfinal, takes the first.
+  const bye = !yourGame && saved[0] ? byeOpponents(saved[0], officialSeeds, postseason) : null
+  const yourCard = yourGame && saved[0] ? <NextGameCard game={yourGame} team={saved[0]} kicker={`NEXT GAME · ${shortLabel(yourGame).toUpperCase()}`} rank={rank}
+    note={nextPlayoffOpponent(saved[0], officialSeeds, postseason, true)} onOpen={() => openGame(yourGame)} />
+    : bye && saved[0] ? <button className="editorial-game editorial-next-game" onClick={onPlayoffs} aria-label={`Your next game: ${saved[0]} in the CFP quarterfinals. Open the official bracket`}>
+      <span className="editorial-game-kicker">NEXT GAME · CFP QUARTERFINAL</span>
+      <strong><span>{seeded(saved[0], bye.seed)}</span><small>vs.</small><span>Winner of No. {bye.high.seed} {bye.high.team} / No. {bye.low.seed} {bye.low.team}</span></strong>
+      <span className="editorial-game-note">First-round bye · date, kickoff and TV TBA</span>
+      <span className="editorial-pick">Official bracket<span aria-hidden="true"> →</span></span>
+    </button> : null
+  const lead = yourCard ? 1 : 0
+  const third = (index: number) => index === 2 ? 'editorial-third-game' : ''
   const officialPositions = official ? saved.map(name => { const s = official.find(seed => seed.team === name); return `${name} ${s ? `No. ${s.seed} seed${s.seed <= 4 ? ' (bye)' : ''}` : 'not selected'}` }) : []
   return <div className="editorial-home">
     <div className="editorial-lede"><p className="editorial-kicker">THE WEEK AHEAD</p><h2>This Week in College Football.</h2>
@@ -74,22 +97,27 @@ export default function EditorialHome({ report, games, favorites, poll, favorite
     </div>
     <section className="editorial-featured" aria-labelledby="featured-heading">
       <div className="editorial-section-heading"><h2 id="featured-heading">Featured Matchups</h2><button type="button" onClick={onAllGames}>All Games <span aria-hidden="true">↗</span></button></div>
-      <div className="editorial-game-grid">{featured.map((game,index) => <button className={`editorial-game ${index === 2 ? 'editorial-third-game' : ''}`} key={game.game_id} onClick={() => onGame(game)}>
+      <div className="editorial-game-grid">{yourCard}
+        {postseasonFeatured.map((game, i) => <NextGameCard key={game.key} game={game} kicker={shortLabel(game).toUpperCase()} rank={rank} third={third(lead + i)} onOpen={() => openGame(game)} />)}
+        {regularFeatured.slice(0, 3 - lead).map((game,index0) => { const index = lead + index0; return <button className={`editorial-game ${third(index)}`} key={game.game_id} onClick={() => onGame(game)}>
         <span className="editorial-game-kicker">{rank(game.home) && rank(game.home)! <= 25 && rank(game.away) && rank(game.away)! <= 25 ? 'MODEL TOP 25 MATCHUP' : `WEEK ${game.week}`}</span>
         <strong><span>#{rank(game.away) ?? '—'} {game.away}</span><small>at</small><span>#{rank(game.home) ?? '—'} {game.home}</span></strong>
         <span className="editorial-pick">{game.predicted_winner} <b>{percent(game.predicted_winner === game.home ? game.home_win_probability : 1-game.home_win_probability)}</b><span aria-hidden="true"> →</span></span>
         <span className="editorial-game-note">{Math.abs(game.home_margin).toFixed(1)}-point projected margin</span>
-      </button>)}</div>
-      {!featured.length && <p>No upcoming games in the published report.</p>}
+      </button> })}</div>
+      {!featured.length && !yourGame && !postseasonFeatured.length && <p>No upcoming games in the published report.</p>}
     </section>
     <div className="editorial-news-grid">
       <section className="editorial-my-teams" aria-labelledby="my-teams-heading"><div className="editorial-section-heading"><h2 id="my-teams-heading">My Teams</h2><details className="editorial-favorite-editor"><summary>Edit Teams</summary><div>{favoriteControls}</div></details></div>
         {saved[0] && <IntelligenceBrief team={saved[0]} onOpen={() => onTeam(saved[0])} />}<div>{saved.map(name => {
           const team = report.rankings.find(team => team.team === name)
-          const game = games.filter(game => game.home === name || game.away === name).sort((a,b) => a.week-b.week)[0]
-          const probability = game ? game.home === name ? game.home_win_probability : 1-game.home_win_probability : null
+          const game = nextFor(name)
+          const opponent = game ? game.home === name ? game.away : game.home : null
+          const probability = game ? teamForecast(game, name)?.win ?? null : null
+          const line = game && opponent ? game.regular ? `W${game.regular.week} · ${game.home === name ? 'vs.' : 'at'} ${opponent} · #${rank(opponent) ?? '—'}`
+            : `${shortLabel(game)} · ${game.neutral ? 'vs.' : game.home === name ? 'vs.' : 'at'} ${seeded(opponent, game.home === name ? game.awaySeed : game.homeSeed)}` : postseasonStatus(name, officialSeeds, postseason) ?? 'No upcoming game listed'
           return <button className="editorial-team-row" key={name} onClick={() => onTeam(name)} aria-label={`Open ${name} Team Profile`}>
-            <span className="editorial-team-identity"><strong>{name}</strong><small>{game ? `W${game.week} · ${game.home === name ? 'vs.' : 'at'} ${game.home === name ? game.away : game.home} · #${rank(game.home === name ? game.away : game.home) ?? '—'}` : 'No upcoming game listed'}</small></span>
+            <span className="editorial-team-identity"><strong>{name}</strong><small>{line}</small></span>
             <span className="editorial-team-numbers"><strong>{team ? `#${team.rank} · ${team.wins}–${team.losses}` : 'Unranked'}</strong><small>{probability !== null ? `${percent(probability)} to win` : 'Forecast unavailable'}</small></span><span className="editorial-row-arrow" aria-hidden="true">›</span>
           </button>
         })}</div>
@@ -109,4 +137,21 @@ export default function EditorialHome({ report, games, favorites, poll, favorite
       </section>
     </div>
   </div>
+}
+
+/** The Featured Matchups card for a game that may be in the postseason: official seeds, kickoff and the published forecast. */
+function NextGameCard({ game, team, kicker, note, rank, third = '', onOpen }: { game: NextGame; team?: string; kicker: string; note?: string | null; rank: (team: string) => number | undefined; third?: string; onOpen: () => void }) {
+  const f = game.forecast
+  const pick = f ? (f.winner === game.home ? f.homeWin : 1 - f.homeWin) : null
+  const mine = team ? teamForecast(game, team) : null
+  const label = (name: string, seed: number | null) => seed ? seeded(name, seed) : `#${rank(name) ?? '—'} ${name}`
+  return <button className={`editorial-game${team ? ' editorial-next-game' : ''} ${third}`} onClick={onOpen} aria-label={`${kicker}: ${game.away} ${game.neutral ? 'vs.' : 'at'} ${game.home}.${mine && team ? ` ${team} ${percent(mine.win)} to win.` : ''} Open the matchup`}>
+    <span className="editorial-game-kicker">{kicker}</span>
+    <strong><span>{label(game.away, game.awaySeed)}</span><small>{game.neutral ? 'vs.' : 'at'}</small><span>{label(game.home, game.homeSeed)}</span></strong>
+    {f && pick !== null ? <span className="editorial-pick">{f.winner} <b>{percent(pick)}</b><span aria-hidden="true"> →</span></span> : <span className="editorial-game-note">No published forecast for this game.</span>}
+    {/* The two-screen Home keeps one detail line: the next playoff opponent when known, otherwise the margin. */}
+    {f && !note && <span className="editorial-game-note">{Math.abs(f.homeMargin).toFixed(1)}-point projected margin</span>}
+    {!game.regular && <span className="editorial-game-note">{game.start ? `${kickoff(game.start)} · TV TBA` : 'Date, kickoff and TV TBA'}</span>}
+    {note && <span className="editorial-game-note">{note}</span>}
+  </button>
 }
