@@ -9,6 +9,8 @@ import ProgramReportCard, { useReportCards } from './ProgramReportCard'
 import HistoricalResults from './HistoricalResults'
 import { useEffect, useState, type ReactNode } from 'react'
 import { SectionTabs } from './Navigation'
+import TeamNextGame, { roundLabel } from './TeamNextGame'
+import { fromPostseason, postseasonStatus, teamForecast, type Postseason } from './nextGame'
 
 export type ProfileSection = 'overview' | 'schedule' | 'history' | 'card'
 const profileSections = [{ id: 'overview', label: 'Overview' }, { id: 'schedule', label: 'Schedule & Predictions' }, { id: 'history', label: 'Historical Intelligence' }, { id: 'card', label: 'Program Report Card' }] as const
@@ -53,8 +55,9 @@ const predictedForecast = (predictions: Prediction[], game: ScheduleGame, team: 
   return p.home === team ? p.home_win_probability : 1 - p.home_win_probability
 }
 
-export default function TeamProfile({ team, rankings, poll, cfp, schedule, predictions, recruiting, performance, conferences, modelMetadata, section, onSection, scheduleContent, onChoose, onCompare, onStats, lineupAdvisories, advisoryAsOf, onAsk, analyst, officialSeeds }: {
+export default function TeamProfile({ team, rankings, poll, cfp, schedule, predictions, recruiting, performance, conferences, modelMetadata, section, onSection, scheduleContent, onChoose, onCompare, onStats, lineupAdvisories, advisoryAsOf, onAsk, analyst, officialSeeds, postseason = null, onMatchup, onPaths }: {
   team: string; rankings: Team[]; poll: Poll | null; cfp: Cfp[]; officialSeeds?: { seed: number; team: string }[];
+  postseason?: Postseason | null; onMatchup?: (home: string, away: string, neutral: boolean) => void; onPaths?: (team: string) => void;
   schedule: ScheduleGame[]; predictions: Prediction[]; recruiting: Recruiting[];
   performance: Record<string, Performance>; conferences: Record<string, ConferenceTeam[]>; modelMetadata?: ModelMetadata;
   section: ProfileSection; onSection: (section: ProfileSection) => void; scheduleContent: ReactNode;
@@ -91,13 +94,19 @@ export default function TeamProfile({ team, rankings, poll, cfp, schedule, predi
   const resultsVsForecast = forecastGap == null ? 'Insufficient tracked forecasts' : forecastGap >= 1 ? 'Outperforming forecast' : forecastGap <= -1 ? 'Underperforming forecast' : 'Near expectation'
   // From Selection Sunday the committee's official field (report.official_cfp_selections) decides field status; the
   // pre-selection simulation no longer describes it. National-title odds stay the model's.
-  const official = officialSeeds?.length === 12 ? officialSeeds.find(s => s.team === team) ?? null : undefined
-  const playoffOutlook = official !== undefined ? (official ? `Selected: No. ${official.seed} seed${official.seed <= 4 ? ' (first-round bye)' : ''}` : 'Not selected for the CFP')
-    : playoff?.cfp_field == null ? 'Insufficient simulation data' : playoff.cfp_field >= 0.5 ? 'Playoff contender' : playoff.cfp_field >= 0.15 ? 'On the bubble' : 'Outside current projection'
   const upcoming = schedule.filter(g => !g.completed && (g.home === team || g.away === team))
-  const upcomingForecasts = upcoming.map(g => predictedForecast(predictions, g, team)).filter((p): p is number => p !== null)
+  // Bowl and CFP games come from the published postseason file with their published forecasts (the same ones Home shows).
+  const seeds = officialSeeds?.length === 12 ? officialSeeds : null
+  const upcomingPost = (postseason?.games || []).filter(g => !g.completed && (g.home === team || g.away === team)).map(g => fromPostseason(g, seeds))
+  const status = postseasonStatus(team, seeds, postseason)
+  const eliminated = status === 'Eliminated from the CFP'
+  const upcomingForecasts = [...upcoming.map(g => predictedForecast(predictions, g, team)), ...upcomingPost.map(g => teamForecast(g, team)?.win ?? null)].filter((p): p is number => p !== null)
   const forecastConfidence = upcomingForecasts.length ? Math.max(...upcomingForecasts.map(p => Math.max(p, 1 - p))) : null
-  const opponentStrength = upcoming.map(g => ({ opponent: g.home === team ? g.away : g.home, rank: rankings.find(r => r.team === (g.home === team ? g.away : g.home))?.rank }))
+  const opponentStrength = [...upcoming, ...upcomingPost].map(g => ({ opponent: g.home === team ? g.away : g.home, rank: rankings.find(r => r.team === (g.home === team ? g.away : g.home))?.rank }))
+  const regularUpcoming = upcoming.flatMap(g => { const p = matchingForecast(predictions, g); return p ? [{ ...p, week: g.week, home_margin: p.home_margin ?? 0 }] : [] })
+  const official = officialSeeds?.length === 12 ? officialSeeds.find(s => s.team === team) ?? null : undefined
+  const playoffOutlook = official !== undefined ? (official ? (eliminated ? `Eliminated (No. ${official.seed} seed)` : `Selected: No. ${official.seed} seed${official.seed <= 4 ? ' (first-round bye)' : ''}`) : 'Not selected for the CFP')
+    : playoff?.cfp_field == null ? 'Insufficient simulation data' : playoff.cfp_field >= 0.5 ? 'Playoff contender' : playoff.cfp_field >= 0.15 ? 'On the bubble' : 'Outside current projection'
   const rankedOpponents = opponentStrength.filter(g => g.rank != null).sort((a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity))
   const ap = poll?.ap_top25.find(r => r.team === team)?.rank
   const coaches = poll?.coaches_top25.find(r => r.team === team)?.rank
@@ -106,6 +115,7 @@ export default function TeamProfile({ team, rankings, poll, cfp, schedule, predi
     <h2>Team Profile</h2><div className="profile-tools"><SchoolSearch label="Choose School" value={team} onChange={onChoose} onAsk={onAsk} schools={rankings.map(r => r.team).sort((a, b) => a.localeCompare(b))} /><button type="button" onClick={() => onCompare(team)} disabled={!team}>Compare This School</button>{onStats && <button type="button" onClick={() => onStats(team)} disabled={!team}>Offense &amp; Defense</button>}</div>
     {analyst}
     {team && <><h3>{team}</h3>
+    {onMatchup && onPaths && <TeamNextGame team={team} rank={t => rankings.find(r => r.team === t)?.rank} regular={regularUpcoming} postseason={postseason} seeds={seeds} onMatchup={onMatchup} onPaths={onPaths} />}
     <SectionTabs label="Team Profile Sections" items={profileSections} value={section} onChange={value => onSection(value as ProfileSection)} panelId="profile-panel" onDropdownChange={setSectionDropdown} />
     <div id="profile-panel" role={sectionDropdown ? "region" : "tabpanel"} aria-labelledby={sectionDropdown ? "profile-panel-selection" : `profile-panel-${section}`}>
     {section === 'card' && <ProgramReportCard team={team} />}
@@ -129,7 +139,7 @@ export default function TeamProfile({ team, rankings, poll, cfp, schedule, predi
       {tile('Conference Title Odds', conferenceTeam ? (100 * conferenceTeam.conference_title_odds).toFixed(1) + '%' : 'Unavailable')}
       {tile('Recruiting Development', recruitingRecord ? recruitingRecord.average_wins_above_recruiting_baseline.toFixed(2) + ' wins vs talent baseline' : 'Insufficient research')}
       {official !== undefined ? tile('Official CFP Field', official ? 'In the field' : 'Not selected') : tile('CFP Field Odds', playoff ? (playoff.cfp_field * 100).toFixed(1) + '%' : 'Unavailable')}
-      {tile('National Title Odds', official === null ? 'Not in the CFP field' : playoff ? (playoff.national_title * 100).toFixed(1) + '%' : 'Unavailable')}
+      {tile('National Title Odds', official === null ? 'Not in the CFP field' : eliminated ? 'Eliminated' : playoff ? (playoff.national_title * 100).toFixed(1) + '%' : 'Unavailable')}
     </div>
       <div className="profile-more-form"><h4>Form and Forecasts</h4>
         <p><strong>Against forecasts:</strong> {resultsVsForecast}{forecastGap == null ? '.' : ` (${forecastGap > 0 ? '+' : ''}${forecastGap.toFixed(2)} wins across ${performanceRecord?.games_with_forecasts ?? 0} tracked games).`}</p>
@@ -151,8 +161,15 @@ export default function TeamProfile({ team, rankings, poll, cfp, schedule, predi
         const gap = ourRating == null || theirRating == null ? null : ourRating - theirRating
         const probability = predictedForecast(predictions, g, team)
         return <tr key={g.game_id}><td>{g.week}</td><td>{g.away} at {g.home}</td><td>{probability == null ? "Unavailable" : (probability * 100).toFixed(1) + "%"}</td><td>{gap == null ? "Unavailable" : (gap > 0 ? "+" : "") + gap.toFixed(1)}</td><td>{forecast?.confidence || "Unavailable"}</td></tr>
+      })}{upcomingPost.map(g => {
+        const opponent = g.home === team ? g.away : g.home
+        const ourRating = rankings.find(r => r.team === team)?.rating
+        const theirRating = rankings.find(r => r.team === opponent)?.rating
+        const gap = ourRating == null || theirRating == null ? null : ourRating - theirRating
+        const probability = teamForecast(g, team)?.win ?? null
+        return <tr key={g.key}><td>{roundLabel(g)}</td><td>{g.away} {g.neutral ? 'vs.' : 'at'} {g.home}</td><td>{probability == null ? "Unavailable" : (probability * 100).toFixed(1) + "%"}</td><td>{gap == null ? "Unavailable" : (gap > 0 ? "+" : "") + gap.toFixed(1)}</td><td>{probability == null ? "Unavailable" : "Published postseason pick"}</td></tr>
       })}</tbody></table></div>
-      {!upcoming.length && <p>No remaining scheduled games.</p>}
+      {!upcoming.length && !upcomingPost.length && <p>{status ?? 'No remaining scheduled games.'}</p>}
       <p>Model status: {modelMetadata?.model_status || 'Not published'}. Home-field setting: {modelMetadata?.home_field_advantage ?? 'Unavailable'} rating points. Rating scale: {modelMetadata?.prediction_scale ?? 'Unavailable'}.</p>
     </details>
 </>}

@@ -89,7 +89,29 @@ def tiebreak_swaps(conference, standard, momentum, contenders):
     return {t: sorted(v, key=lambda x: x["rival"]) for t, v in out.items()}
 
 
-def build(report, snapshot, evaluation, membership):
+def postseason_projections(postseason, to_model, ratings, fit, scales, kinds):
+    """Standard and Momentum projections for upcoming published postseason games (bowls and CFP), with the same
+    dp.project/dp.probability as the regular-season games and the official pick already published for that game.
+    Names stay as published (report names); games with a team outside the model ratings are omitted, never estimated.
+    Kept apart from "games" so the season records, distributions and playoff simulation are unchanged."""
+    out = []
+    for g in (postseason or {}).get("games", []):
+        home, away = to_model.get(g["home"], g["home"]), to_model.get(g["away"], g["away"])
+        if g.get("completed") or any(t not in ratings[k] for t in (home, away) for k in kinds):
+            continue
+        entry = {"game_id": g["game_id"], "label": g.get("label") or "", "start_date": g.get("start_date"), "home": g["home"],
+                 "away": g["away"], "neutral_site": bool(g.get("neutral_site"))}
+        for k in kinds:
+            hp, ap, m = dp.project(home, away, entry["neutral_site"], ratings[k], fit)
+            entry[k] = {"home_points": round(hp, 1), "away_points": round(ap, 1), "home_margin": round(m, 2),
+                        "home_win_probability": round(dp.probability(m, scales[k]), 4)}
+        o = g.get("prediction")
+        entry["official"] = {"home_win_probability": round(o["home_win_probability"], 4), "home_margin": round(o["home_margin"], 2)} if o else None
+        out.append(entry)
+    return out
+
+
+def build(report, snapshot, evaluation, membership, postseason=None):
     season = snapshot["season"]
     fbs = set(membership[str(season)])
     to_report = report_names(fbs)
@@ -202,7 +224,8 @@ def build(report, snapshot, evaluation, membership):
                            "authentic_2026_games": evaluation["authentic_2026"]["games"],
                            "season_records_mae_wins": {k: round(evaluation["season_records"][key]["mae_wins"], 3) for k, key in
                                                        (("standard", "standard"), ("momentum", momentum), ("incumbent_replay", "incumbent"))}},
-            "games": games, "teams": teams}
+            "games": games, "teams": teams,
+            "postseason_games": postseason_projections(postseason, to_model, ratings, fit, scales, kinds)}
 
 
 def main(argv=None):
@@ -211,9 +234,11 @@ def main(argv=None):
     args = ap.parse_args(argv)
     report = json.loads(Path("data/season-2026-report.json").read_text())
     snapshot = json.loads(Path("data/cfbd-2026-games.json").read_text())
-    payload = build(report, snapshot, json.loads(EVAL.read_text()), json.loads(Path("research/v8/fbs-membership.json").read_text()))
+    post = Path("web/public/postseason-2026.json")
+    payload = build(report, snapshot, json.loads(EVAL.read_text()), json.loads(Path("research/v8/fbs-membership.json").read_text()),
+                    json.loads(post.read_text()) if post.exists() else None)
     args.out.write_text(json.dumps(payload, separators=(",", ":"), sort_keys=True) + "\n")
-    print(f"{args.out}: {len(payload['games'])} upcoming games, {len(payload['teams'])} teams, {args.out.stat().st_size} bytes")
+    print(f"{args.out}: {len(payload['games'])} upcoming games, {len(payload['postseason_games'])} postseason games, {len(payload['teams'])} teams, {args.out.stat().st_size} bytes")
 
 
 if __name__ == "__main__":

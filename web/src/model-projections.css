@@ -12,7 +12,7 @@
 .mp-week select{min-height:48px}
 .mp-muted,.model-projections p.mp-muted{color:#a9b8cb;font-size:14px}
 .mp-games{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
-.mp-game{background:#132137;border:1px solid #34445a;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.mp-game,.mp-post-game{background:#132137;border:1px solid #34445a;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .mp-game-head{display:flex;flex-direction:column;gap:2px}
 .mp-game-head strong{font-size:17px;color:#f5f0e6}
 .mp-game-head .mp-muted{font-size:13px}

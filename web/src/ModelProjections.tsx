@@ -2,7 +2,8 @@ import { useFavoriteSelection } from './FavoriteDefaults'
 import { titleCase } from './titleCase'
 import { useEffect, useMemo, useState } from 'react'
 import SchoolSearch from './SchoolSearch'
-import { disagreement, favourite, likelyRecord, pct, scoreLine, tiebreakNote, weeks, type DualProjections, type ModelKey, type ProjectedGame, type TeamProjection, type View } from './modelProjections'
+import { disagreement, favourite, likelyRecord, pct, scoreLine, tiebreakNote, weeks, type DualProjections, type ModelKey, type PostseasonProjectedGame, type ProjectedGame, type TeamProjection, type View } from './modelProjections'
+import { isCfp } from './nextGame'
 import './model-projections.css'
 
 const VIEWS: { id: View; label: string }[] = [{ id: 'compare', label: 'Compare' }, { id: 'standard', label: 'Standard' }, { id: 'momentum', label: 'Momentum' }]
@@ -21,7 +22,7 @@ export function useDualProjections() {
   return { data, failed }
 }
 
-function ModelPanel({ g, k, data, large }: { g: ProjectedGame; k: ModelKey; data: DualProjections; large?: boolean }) {
+function ModelPanel({ g, k, data, large }: { g: ProjectedGame | PostseasonProjectedGame; k: ModelKey; data: DualProjections; large?: boolean }) {
   const f = favourite(g, k)
   return <div className={`mp-model${large ? ' mp-large' : ''}`}>
     <span className="mp-model-name">{titleCase(data.models[k].label)}</span>
@@ -69,6 +70,19 @@ function GameCard({ g, view, data }: { g: ProjectedGame; view: View; data: DualP
   </li>
 }
 
+/** A bowl or CFP game: the same model panels and official forecast, labelled by round instead of week. */
+function PostseasonCard({ g, view, data }: { g: PostseasonProjectedGame; view: View; data: DualProjections }) {
+  const when = g.start_date ? new Date(g.start_date).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) : 'Date TBA'
+  const official = g.official ? (g.official.home_win_probability >= 0.5 ? `${g.home} ${pct(g.official.home_win_probability)}` : `${g.away} ${pct(1 - g.official.home_win_probability)}`) : null
+  return <li className="mp-post-game">
+    <div className="mp-game-head"><strong>{g.away} {g.neutral_site ? 'vs' : 'at'} {g.home}</strong><span className="mp-muted">{g.label.split(' · ')[0].replace(/\s*\(official\)/i, '')} · {when}{g.neutral_site ? ' · neutral site' : ''}</span></div>
+    {view === 'compare'
+      ? <div className="mp-models"><ModelPanel g={g} k="standard" data={data} /><ModelPanel g={g} k="momentum" data={data} /></div>
+      : <ModelPanel g={g} k={view} data={data} large />}
+    {official && <p className="mp-official">Official forecast: {official}</p>}
+  </li>
+}
+
 export default function ModelProjections({ initialTeam = '', onTeam, onResearch }: { initialTeam?: string; onTeam?: (team: string) => void; onResearch?: () => void }) {
   const { data, failed } = useDualProjections()
   const [view, setView] = useState<View>('compare')
@@ -83,6 +97,8 @@ export default function ModelProjections({ initialTeam = '', onTeam, onResearch 
   const schools = Object.keys(data.teams).sort((a, b) => a.localeCompare(b))
   const games = data.games.filter(g => (week === 'all' || g.week === week) && (!team || g.home === team || g.away === team))
   const shownGames = showAllGames ? games : games.slice(0, 12)
+  // Postseason games: the chosen team's bowl or CFP games, otherwise the playoff games (labelled CFP rounds).
+  const postGames = (data.postseason_games || []).filter(g => team ? g.home === team || g.away === team : isCfp(g))
   const sortKey: ModelKey = view === 'momentum' ? 'momentum' : 'standard'
   const teamRows = Object.entries(data.teams)
     .filter(([name]) => !team || name === team)
@@ -101,9 +117,12 @@ export default function ModelProjections({ initialTeam = '', onTeam, onResearch 
       <SchoolSearch label="Find a Team" value={team} onChange={t => { setTeam(t); if (t) setWeek('all'); onTeam?.(t) }} schools={schools} />
     </div>
     {team && <p><button type="button" className="mp-link" onClick={() => setTeam('')}>Show Every Team</button></p>}
+    {postGames.length > 0 && <section aria-labelledby="mp-post-title"><h3 id="mp-post-title">{team ? `${team} in the Postseason` : 'College Football Playoff'}</h3>
+      <ol className="mp-games mp-post-games">{postGames.map(g => <PostseasonCard key={g.game_id} g={g} view={view} data={data} />)}</ol>
+    </section>}
     <section aria-labelledby="mp-games-title"><h3 id="mp-games-title">Upcoming Games</h3>
       {games.length ? <ol className="mp-games">{shownGames.map(g => <GameCard key={g.game_id} g={g} view={view} data={data} />)}</ol>
-        : <p role="status">No remaining games match this selection.</p>}
+        : <p role="status">{postGames.length ? 'No remaining regular-season games match this selection.' : 'No remaining games match this selection.'}</p>}
       {games.length > 12 && <button type="button" className="mp-more" onClick={() => setShowAllGames(!showAllGames)}>{titleCase(showAllGames ? 'Show fewer games' : `Show all ${games.length} games`)}</button>}
     </section>
     <section aria-labelledby="mp-records-title"><h3 id="mp-records-title">Projected Records and Playoff Odds</h3>

@@ -22,19 +22,23 @@ export type DualProjections = {
     games: number; test_games: number; authentic_2026: Record<string, number>; authentic_2026_games: number
     season_records_mae_wins: Record<string, number> }
   games: ProjectedGame[]; teams: Record<string, TeamProjection>
+  /** Upcoming bowl and CFP games (absent in older files): same projection per model, plus the published official pick. */
+  postseason_games?: PostseasonProjectedGame[]
 }
+export type PostseasonProjectedGame = { game_id: number | string; label: string; start_date: string | null; home: string; away: string; neutral_site: boolean
+  standard: GameProjection; momentum: GameProjection; official: { home_win_probability: number; home_margin: number } | null }
 
 export const pct = (p: number | null | undefined) => (p == null ? 'N/A' : `${Math.round(100 * p)}%`)
 export const points = (p: number) => String(Math.round(p))
 
 /** Favoured team and its win probability for one model. */
-export function favourite(g: ProjectedGame, k: ModelKey) {
+export function favourite(g: Pick<ProjectedGame, 'home' | 'away' | ModelKey>, k: ModelKey) {
   const p = g[k].home_win_probability
   return p >= 0.5 ? { team: g.home, probability: p } : { team: g.away, probability: 1 - p }
 }
 
 /** "Texas Tech 31, Baylor 29" with the projected winner first (ties keep the home team first). */
-export function scoreLine(g: ProjectedGame, k: ModelKey) {
+export function scoreLine(g: Pick<ProjectedGame, 'home' | 'away' | ModelKey>, k: ModelKey) {
   const m = g[k], homeFirst = Math.round(m.home_points) >= Math.round(m.away_points)
   return homeFirst ? `${g.home} ${points(m.home_points)}, ${g.away} ${points(m.away_points)}` : `${g.away} ${points(m.away_points)}, ${g.home} ${points(m.home_points)}`
 }

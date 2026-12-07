@@ -136,6 +136,8 @@ jobs:
         run: node web/tests/official-selections.mjs
       - name: Verify a fan finds the favorite's next game, including CFP games, on Home, Teams and Game Predictions (Android, 390, 1536)
         run: node web/tests/favorite-next-game.mjs
+      - name: Verify the Team page leads with the next game and its sections include postseason games (Android, 390, 1536)
+        run: node web/tests/team-next-game.mjs
       - name: Verify season-stage-dependent pages on the controlled championship-week stage (games pending, pre-selection)
         # The steps above use the live staged stage, or this controlled stage when the live one lacks the games they
         # need. Forcing it here keeps both stages covered in every season (web/tests/season-stage.mjs).

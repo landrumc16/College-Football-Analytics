@@ -1,5 +1,5 @@
 {
-  "release": "Selection Sunday usability correction: the favorite team's next game, including CFP games, on Home (owner instruction 2026-12-07)",
+  "release": "Selection Sunday usability correction: the favorite team's next game, including CFP games, on Home and the Team page (owner instructions 2026-12-07)",
   "head_ref": "fix/favorite-next-game",
   "added_files": {},
   "added_file_patterns": {},
@@ -8,6 +8,10 @@
     "web/src/EditorialHome.tsx": {
       "sha256": "f8fb2bf17b4c1adbe7f4aab3e2c5f77fd0327c5119d7335db8658b96f2e224ff",
       "reason": "Owner-authorization requested (2026-12-07 Immediate Production Usability Correction): the first saved team's next game, including its official CFP game or first-round bye, leads Featured Matchups with seeds, kickoff, the published forecast and its next possible opponent; My Teams rows name postseason games; regular-season behaviour and the two-screen Home are unchanged"
+    },
+    "src/cfb_analytics/dual_publish.py": {
+      "sha256": "33491b7f900c2d9b1b6f04c78e7697248c3dd661610d4d1e38918e64a13730fc",
+      "reason": "Owner-authorization requested (2026-12-07 Required Team Page Postseason Integration): adds a separate postseason_games list (upcoming bowl and CFP games) with the existing dp.project/dp.probability Standard and Momentum projections and the published official pick; games, teams, records, distributions and the playoff simulation are unchanged; no methodology change"
     }
   }
 }
