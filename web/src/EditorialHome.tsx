@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import { primaryDestinations } from './Navigation'
 import { useReportCards } from './ProgramReportCard'
 import './editorial-home.css'
-import { byeOpponents, kickoff, nextGameFor, nextPlayoffOpponent, seeded, teamForecast, upcomingPostseason, type NextGame, type Postseason } from './nextGame'
+import { byeOpponents, kickoff, nextGameFor, nextPlayoffOpponent, postseasonStatus, seeded, teamForecast, upcomingPostseason, type NextGame, type Postseason } from './nextGame'
 
 type Team = { team: string; rank: number; wins: number; losses: number }
 type Game = { game_id: number; week: number; home: string; away: string; predicted_winner: string; home_win_probability: number; home_margin: number }
@@ -114,9 +114,8 @@ export default function EditorialHome({ report, games, postseason, favorites, po
           const game = nextFor(name)
           const opponent = game ? game.home === name ? game.away : game.home : null
           const probability = game ? teamForecast(game, name)?.win ?? null : null
-          const bye = !game && (officialSeeds?.find(s => s.team === name)?.seed ?? 99) <= 4
           const line = game && opponent ? game.regular ? `W${game.regular.week} · ${game.home === name ? 'vs.' : 'at'} ${opponent} · #${rank(opponent) ?? '—'}`
-            : `${shortLabel(game)} · ${game.neutral ? 'vs.' : game.home === name ? 'vs.' : 'at'} ${seeded(opponent, game.home === name ? game.awaySeed : game.homeSeed)}` : bye ? 'First-round bye · CFP quarterfinal next' : officialSeeds ? 'Not in the CFP field · no bowl game listed yet' : 'No upcoming game listed'
+            : `${shortLabel(game)} · ${game.neutral ? 'vs.' : game.home === name ? 'vs.' : 'at'} ${seeded(opponent, game.home === name ? game.awaySeed : game.homeSeed)}` : postseasonStatus(name, officialSeeds, postseason) ?? 'No upcoming game listed'
           return <button className="editorial-team-row" key={name} onClick={() => onTeam(name)} aria-label={`Open ${name} Team Profile`}>
             <span className="editorial-team-identity"><strong>{name}</strong><small>{line}</small></span>
             <span className="editorial-team-numbers"><strong>{team ? `#${team.rank} · ${team.wins}–${team.losses}` : 'Unranked'}</strong><small>{probability !== null ? `${percent(probability)} to win` : 'Forecast unavailable'}</small></span><span className="editorial-row-arrow" aria-hidden="true">›</span>

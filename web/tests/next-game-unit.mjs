@@ -52,6 +52,19 @@ const played = { ...post, games: post.games.map(g => g.away === 'Texas Tech' ? {
 assert.equal(n.nextPlayoffOpponent('Texas Tech', seeds, played), null, 'once the first-round game is played the bracket moves on')
 assert.equal(n.nextPlayoffOpponent('Utah', seeds, played), null)
 
+// Postseason status without a listed game: membership comes from the official seeds, not from a listed game.
+assert.equal(n.postseasonStatus('Georgia', seeds, post), 'First-round bye · CFP quarterfinal next')
+assert.equal(n.postseasonStatus('Texas Tech', seeds, null), 'No. 10 seed · CFP game not yet listed', 'a missing postseason file never reads as non-selection')
+assert.equal(n.postseasonStatus('Georgia', seeds, null), 'First-round bye · CFP quarterfinal next')
+assert.equal(n.postseasonStatus('Alabama', seeds, post), 'Not in the CFP field · no bowl game listed yet')
+assert.equal(n.postseasonStatus('Texas Tech', null, post), null, 'before selections the regular wording stays')
+const lost = { ...post, games: post.games.map(g => g.away === 'Texas Tech' ? { ...g, completed: true, home_score: 31, away_score: 17 } : g) }
+assert.equal(n.postseasonStatus('Texas Tech', seeds, lost), 'Eliminated from the CFP')
+assert.equal(n.postseasonStatus('Miami (FL)', seeds, lost), 'Advanced · next CFP game not yet listed')
+assert.equal(n.postseasonStatus('Utah', seeds, lost), 'No. 2 seed · CFP game not yet listed', 'no bye claim once its first-round opponent is decided')
+const bowled = { ...post, games: post.games.map(g => g.game_id === 'bowl' ? { ...g, completed: true, home_score: 20, away_score: 10 } : g) }
+assert.equal(n.postseasonStatus('Duke', seeds, bowled), 'Postseason game completed')
+
 // Kickoff wording never invents a date.
 assert.equal(n.kickoff(null), 'Date and kickoff time not yet announced')
 assert.match(n.kickoff('2026-12-19T20:00:00Z'), /Dec/)

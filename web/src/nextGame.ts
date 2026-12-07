@@ -98,3 +98,17 @@ export function byeOpponents(team: string, seeds: Seed[] | null, postseason: Pos
   const name = (s: number) => seeds!.find(x => x.seed === s)!.team
   return { seed, high: { seed: 9 - seed, team: name(9 - seed) }, low: { seed: 8 + seed, team: name(8 + seed) } }
 }
+
+/** A saved team's postseason status when it has no listed next game. Field membership comes from the official seeds,
+ *  never from whether a game is listed (the postseason file may be missing or the next round not yet scheduled). */
+export function postseasonStatus(team: string, seeds: Seed[] | null, postseason: Postseason | null): string | null {
+  if (seeds?.length !== 12) return null
+  const mine = (postseason?.games || []).filter(g => g.completed && (g.home === team || g.away === team))
+  const won = (g: PostseasonGame) => g.home_score != null && g.away_score != null && (g.home === team ? g.home_score > g.away_score : g.away_score > g.home_score)
+  const cfpPlayed = mine.filter(isCfp)
+  const seed = seedOf(seeds, team)
+  if (cfpPlayed.length) return cfpPlayed.some(g => !won(g)) ? 'Eliminated from the CFP' : 'Advanced · next CFP game not yet listed'
+  if (seed && byeOpponents(team, seeds, postseason)) return 'First-round bye · CFP quarterfinal next'
+  if (seed) return `No. ${seed} seed · CFP game not yet listed`
+  return mine.length ? 'Postseason game completed' : 'Not in the CFP field · no bowl game listed yet'
+}

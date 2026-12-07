@@ -11,6 +11,9 @@ import {stageFor,serveStage,futureScenarioGames} from './season-stage.mjs'
 // identically to both phases so they still compare the same data.
 const stage=await stageFor(s=>futureScenarioGames(s.scenario,s.now).length>0)
 const phase=process.env.EDITORIAL_PHASE
+const SAVED=['Texas Tech','Texas A&M','Georgia']
+// The postseason wordings of a saved-team row (web/src/EditorialHome.tsx, nextGame.ts postseasonStatus), never a week.
+const POSTSEASON_LINE=/ · (vs\.|at) |^First-round bye · CFP quarterfinal next$|^No\. \d+ seed · CFP game not yet listed$|^Not in the CFP field · no bowl game listed yet$|^Eliminated from the CFP$|^Advanced · next CFP game not yet listed$|^Postseason game completed$/
 // V9 Title Cases visible labels; the 'before' phase runs against the released V6 source, which predates it.
 const L=(v9,released)=>phase==='before'?released:v9
 assert.ok(['before','after'].includes(phase))
@@ -28,7 +31,7 @@ try {
  for(const width of [375,390,430,768,1536]) {
   const context=await browser.newContext({viewport:{width,height:width===1536?900:844},deviceScaleFactor:1})
   await serveStage(context,stage)
-  await context.addInitScript(()=>localStorage.setItem('cfba-favorites-v1',JSON.stringify(['Texas Tech','Texas A&M','Georgia'])))
+  await context.addInitScript(saved=>localStorage.setItem('cfba-favorites-v1',JSON.stringify(saved)),SAVED)
   page=await context.newPage();page.setDefaultTimeout(20000)
   const errors=[];page.on('pageerror',e=>errors.push(e.message))
   const proof={width,layout:{}}
@@ -140,11 +143,24 @@ try {
  if(phase==='after'){
   const before=JSON.parse(await readFile('web/polish-evidence/before/proof.json','utf8'))
   assert.deepEqual(hashes,before.hashes,'Before/after must use identical real data bytes')
-  const authorized=[],scenarioInput=stage.scenario
+  const authorized=[],authorizedFavorites=[],scenarioInput=stage.scenario
   for(let i=0;i<records.length;i++){
    // Navigation is asserted per phase above; every other visible metric and behaviour must stay identical.
-   const {layout:beforeLayout,navigation:beforeNavigation,scenario:beforeScenario,...a}=before.records[i],{layout:afterLayout,navigation:afterNavigation,scenario:afterScenario,scenarioWithoutAmendments,...b}=records[i]
+   const {layout:beforeLayout,navigation:beforeNavigation,scenario:beforeScenario,favorites:beforeFavorites,...a}=before.records[i],{layout:afterLayout,navigation:afterNavigation,scenario:afterScenario,scenarioWithoutAmendments,favorites:afterFavorites,...b}=records[i]
    assert.deepEqual(b,a,'Visible metrics, model output, favorites and research must remain identical')
+   // Saved-team rows: identical, except that where the released Home had no regular-season game to name ("No upcoming
+   // game listed", "Forecast unavailable") a row may name the published postseason status instead (owner correction
+   // 2026-12-07, #164). Team, rank and record stay identical; a regular-season row may not change at all.
+   assert.equal(afterFavorites.length,beforeFavorites.length,'Saved-team rows must remain identical')
+   afterFavorites.forEach((row,j)=>{
+    const was=beforeFavorites[j]
+    if(row===was)return
+    const name=SAVED[j],m=was.match(/^(.*)No upcoming game listed(#\d+ · \d+–\d+|Unranked)Forecast unavailable›$/)
+    assert.ok(m&&m[1]===name,`Only a saved team without a regular-season game may change: ${was} -> ${row}`)
+    const rest=row.startsWith(name)&&row.slice(name.length),tail=rest&&rest.match(new RegExp(`^(.+)${m[2]}(Forecast unavailable|\\d+\\.\\d% to win)›$`))
+    assert.ok(tail&&!/^W\d+ · /.test(tail[1])&&POSTSEASON_LINE.test(tail[1]),`A changed saved-team row may only name its postseason status: ${row}`)
+    authorizedFavorites.push({width:records[i].width,released:was,with_postseason:row})
+   })
    // Scenario: exact V6 parity without the amendment inputs; a difference with them only when the packet carries them.
    assert.equal(scenarioWithoutAmendments,beforeScenario,'Without the approved amendment inputs the scenario must match the frozen V6 result exactly')
    if(afterScenario!==beforeScenario){
@@ -152,7 +168,7 @@ try {
     authorized.push({width:records[i].width,pick:records[i].pick,frozen_v6:beforeScenario,with_amendments:afterScenario})
    }
   }
-  await writeFile('web/polish-evidence/behavior-parity.json',JSON.stringify({status:'passed',viewports:records.map(r=>r.width),sameData:true,unchanged:['navigation','favorites','rankings','profile metrics','program metrics','matchup probabilities','verified scoring','research tables','tracked ledger','scenario results without amendment inputs (exact)','scenario reset'],authorized_amendment_differences:authorized,reference:'docs/VISUAL-PARITY-AMENDMENTS.md'},null,2)+'\n')
+  await writeFile('web/polish-evidence/behavior-parity.json',JSON.stringify({status:'passed',viewports:records.map(r=>r.width),sameData:true,unchanged:['navigation','favorites (team, rank and record; regular-season rows exactly)','rankings','profile metrics','program metrics','matchup probabilities','verified scoring','research tables','tracked ledger','scenario results without amendment inputs (exact)','scenario reset'],authorized_amendment_differences:authorized,authorized_postseason_status_rows:authorizedFavorites,reference:'docs/VISUAL-PARITY-AMENDMENTS.md'},null,2)+'\n')
  }
  console.log(`${phase}: seven pages captured at all five widths; data and functionality verified`)
 } catch(error){if(page)await page.screenshot({path:`${directory}/failure.png`,fullPage:true}).catch(()=>{});throw error}

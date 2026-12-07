@@ -87,6 +87,15 @@ try {
     await page.getByLabel('Search teams').fill(team(10))
     await page.getByRole('heading', { name: `${team(10)} in the Postseason` }).waitFor()
     assert.equal(await page.locator('section.postseason .prediction-card').count(), 1)
+    // The same school typed in lower case, and a partial name, filter postseason games like the regular-season search.
+    await page.getByLabel('Search teams').fill(team(10).toLowerCase())
+    await page.getByRole('heading', { name: `${team(10)} in the Postseason` }).waitFor()
+    const part = team(10).slice(0, 4).toLowerCase()
+    await page.getByLabel('Search teams').fill(part)
+    await page.getByRole('heading', { name: `Postseason Games Matching “${part}”` }).waitFor()
+    const listed = await page.locator('section.postseason .prediction-matchup').allInnerTexts()
+    assert.ok(listed.length && listed.every(t => t.toLowerCase().includes(part)), listed.join(' | '))
+    await page.getByLabel('Search teams').fill('')
     // A change of favorite updates Home at once: a bye seed, then a team outside the field.
     await setFavorite(page, team(10), team(1))
     await page.locator('.editorial-next-game', { hasText: 'NEXT GAME · CFP QUARTERFINAL' }).waitFor()
@@ -97,6 +106,16 @@ try {
       await setFavorite(page, team(1), outside)
       await page.locator('.editorial-team-row', { hasText: outside }).getByText('Not in the CFP field').waitFor()
       assert.equal(await page.locator('.editorial-next-game').count(), 0)
+    }
+    // Without the postseason file the official field still says the team is in it (never "Not in the CFP field").
+    if (label === 'Android Pixel 7') {
+      const offline = await browser.newContext(options)
+      await offline.addInitScript(f => localStorage.setItem('cfba-favorites-v1', JSON.stringify([f, null, null])), team(10))
+      await offline.route('**/postseason-2026.json', r => r.fulfill({ status: 404, body: '' }))
+      const p2 = await offline.newPage(); await p2.clock.setFixedTime(Date.parse(report.retrieved_at) + 60_000)
+      await p2.goto(base, { waitUntil: 'networkidle' })
+      await p2.locator('.editorial-team-row').first().getByText('No. 10 seed · CFP game not yet listed').waitFor()
+      await offline.close()
     }
     assert.deepEqual(errors, [])
     console.log(`Favorite next game passed at ${label}`)

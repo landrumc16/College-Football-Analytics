@@ -43,3 +43,18 @@ The test picks Navy to beat Army (Dec 12).
 | Approved 2026 rules | Liberty, 80.5% (the group-of-five champion bid) | 79.8% |
 
 Other teams' title odds move with the different field, for example Indiana 64.7% → 75.6%.
+
+## Saved-team postseason status (owner correction, 2026-12-07, #164)
+
+The released Home names a saved team's next **regular-season** game and says "No upcoming game listed" otherwise.
+After the owner's Selection Sunday usability correction, a saved team with no regular-season game names its published
+postseason status instead: its CFP or bowl game, a first-round bye, its official seed, or "Not in the CFP field".
+
+`web/tests/editorial-polish.mjs` keeps every saved-team row identical except in this one case:
+
+- The released row must read "No upcoming game listed" and "Forecast unavailable".
+- The team name, rank and record must be identical.
+- The new line must be one of the postseason wordings. A week ("W15 · …") is not allowed.
+
+Each such row is recorded in `polish-evidence/behavior-parity.json` (`authorized_postseason_status_rows`). Regular-season
+rows must still match exactly. No other metric, table, probability or behaviour comparison changed.
