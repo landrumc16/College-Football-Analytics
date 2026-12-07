@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-07T16:06:08.350229+00:00",
+ "retrieved_at": "2026-12-07T21:25:48.467324+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -808,11 +808,15 @@
    "start_date": "2027-01-02T21:30:00Z",
    "venue": "Tucson, Ariz.",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://gobison.com",
      "url": "https://gobison.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://ohiobobcats.com",
+     "url": "https://ohiobobcats.com/calendar.ashx/calendar.ics?sport_id=3"
     }
    ]
   },
