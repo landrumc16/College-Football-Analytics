@@ -60,6 +60,9 @@ assert.equal(n.postseasonStatus('Alabama', seeds, post), 'Not in the CFP field �
 assert.equal(n.postseasonStatus('Texas Tech', null, post), null, 'before selections the regular wording stays')
 const lost = { ...post, games: post.games.map(g => g.away === 'Texas Tech' ? { ...g, completed: true, home_score: 31, away_score: 17 } : g) }
 assert.equal(n.postseasonStatus('Texas Tech', seeds, lost), 'Eliminated from the CFP')
+assert.equal(n.lostCfpGame('Texas Tech', seeds, lost), true)
+assert.equal(n.lostCfpGame('Texas Tech', seeds, null), false)
+assert.equal(n.lostCfpGame('Texas Tech', null, lost), false)
 assert.equal(n.postseasonStatus('Miami (FL)', seeds, lost), 'Advanced · next CFP game not yet listed')
 assert.equal(n.postseasonStatus('Utah', seeds, lost), 'No. 2 seed · CFP game not yet listed', 'no bye claim once its first-round opponent is decided')
 const bowled = { ...post, games: post.games.map(g => g.game_id === 'bowl' ? { ...g, completed: true, home_score: 20, away_score: 10 } : g) }

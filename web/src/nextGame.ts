@@ -99,6 +99,13 @@ export function byeOpponents(team: string, seeds: Seed[] | null, postseason: Pos
   return { seed, high: { seed: 9 - seed, team: name(9 - seed) }, low: { seed: 8 + seed, team: name(8 + seed) } }
 }
 
+/** True only when the team has lost a completed CFP game (a fact, never inferred from a simulated probability). */
+export function lostCfpGame(team: string, seeds: Seed[] | null, postseason: Postseason | null) {
+  if (seeds?.length !== 12) return false
+  return (postseason?.games || []).some(g => g.completed && isCfp(g) && (g.home === team || g.away === team) && g.home_score != null && g.away_score != null
+    && (g.home === team ? g.home_score < g.away_score : g.away_score < g.home_score))
+}
+
 /** A saved team's postseason status when it has no listed next game. Field membership comes from the official seeds,
  *  never from whether a game is listed (the postseason file may be missing or the next round not yet scheduled). */
 export function postseasonStatus(team: string, seeds: Seed[] | null, postseason: Postseason | null): string | null {

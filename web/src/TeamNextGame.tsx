@@ -38,8 +38,7 @@ export default function TeamNextGame({ team, rank, regular, postseason, seeds, o
       <p className="tng-kicker" id="tng-title">{bye ? 'NEXT GAME · CFP QUARTERFINAL' : 'NEXT GAME'}</p>
       {bye ? <>
         <h4 className="tng-matchup">{seeded(team, bye.seed)} <small>vs.</small> Winner of No. {bye.high.seed} {bye.high.team} / No. {bye.low.seed} {bye.low.team}</h4>
-        <p className="tng-meta">First-round bye · Neutral site · Date, kickoff and TV network TBA</p>
-        <p className="tng-note">The quarterfinal forecast is published once the opponent is known.</p>
+        <p className="tng-meta">First-round bye · Neutral site · Date, kickoff and TV network TBA · forecast published once the opponent is known</p>
       </> : <p className="tng-status">{status}</p>}
       {paths && <div className="tng-actions">{paths}</div>}
     </section>
@@ -52,15 +51,13 @@ export default function TeamNextGame({ team, rank, regular, postseason, seeds, o
   return <section className="team-next-game" aria-labelledby="tng-title">
     <p className="tng-kicker" id="tng-title">NEXT GAME · {roundLabel(game).toUpperCase()}</p>
     <h4 className="tng-matchup">{name(game.away, game.awaySeed)} <small>{game.neutral ? 'vs.' : 'at'}</small> {name(game.home, game.homeSeed)}</h4>
-    <p className="tng-meta">{gameLocation(game)}</p>
-    <p className="tng-meta">{game.start ? kickoff(game.start) : 'Date and kickoff time TBA'} · TV network TBA</p>
+    <p className="tng-meta">{gameLocation(game)} · {game.start ? kickoff(game.start) : 'Date and kickoff TBA'} · TV network TBA</p>
     <dl className="tng-models">
-      <div><dt>Official</dt><dd>{mine ? <><b>{pct(mine.win)}</b> {team} win probability · {Math.abs(mine.margin).toFixed(1)}-point projected {mine.margin >= 0 ? 'win' : 'loss'}</> : 'No published forecast'}</dd></div>
+      <div><dt>Official</dt><dd>{mine ? <><b>{pct(mine.win)}</b> to win · projected to {mine.margin >= 0 ? 'win' : 'lose'} by {Math.abs(mine.margin).toFixed(1)}</> : 'No published forecast'}</dd></div>
       {(['standard', 'momentum'] as const).map(k => { const line = projected ? modelLine(projected[k], game, team) : null
-        return <div key={k}><dt>{k === 'standard' ? 'Standard' : 'Momentum'}</dt><dd>{line ? <><b>{pct(line.win)}</b> {line.score}</> : 'Projection unavailable'}</dd></div> })}
+        return <div key={k}><dt>{k === 'standard' ? 'Standard' : 'Momentum'}</dt><dd>{line ? <><b>{pct(line.win)}</b> to win · {line.score}</> : 'Projection unavailable'}</dd></div> })}
     </dl>
     {next && <p className="tng-note">{next}</p>}
     <div className="tng-actions"><button type="button" className="tng-link" onClick={() => onMatchup(game.home, game.away, game.neutral)}>Detailed Matchup Analysis</button>{paths}</div>
-    <p className="tng-fine">Official is the published forecast; Standard and Momentum are the preview models' projected scores. Team logos are not published in the app's data.</p>
   </section>
 }

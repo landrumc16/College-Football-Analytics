@@ -1,17 +1,17 @@
 /* Team page next-game card: the Home Featured Matchups palette (navy panel, gold accents), compact on phones. */
-.team-next-game{background:#17283e;border:1px solid #455168;border-top:3px solid #9e5860;border-radius:7px;padding:14px 16px;margin:14px 0;display:flex;flex-direction:column;gap:8px;color:#f1ebdf;min-width:0}
+.team-next-game{background:#17283e;border:1px solid #455168;border-top:3px solid #9e5860;border-radius:7px;padding:12px 14px;margin:14px 0;display:flex;flex-direction:column;gap:6px;color:#f1ebdf;min-width:0}
 .team-next-game .tng-kicker{font-size:10px;letter-spacing:1px;color:#b5c4d7;margin:0}
 .team-next-game .tng-matchup{font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1.15;margin:0;color:#f1ebdf}
 .team-next-game .tng-matchup small{font-size:13px;font-weight:400;color:#9caec5}
 .team-next-game .tng-meta,.team-next-game .tng-status{font-size:13px;color:#d7dfe9;margin:0}
 .team-next-game .tng-status{font-size:15px}
 .team-next-game .tng-models{display:grid;gap:6px;margin:4px 0 0}
-.team-next-game .tng-models>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;align-items:baseline;border-top:1px solid #2c3d55;padding-top:6px}
+.team-next-game .tng-models{gap:3px}
+.team-next-game .tng-models>div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:baseline;border-top:1px solid #2c3d55;padding-top:4px}
 .team-next-game .tng-models dt{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:#d7c097}
 .team-next-game .tng-models dd{margin:0;font-size:14px;color:#f1ebdf;font-variant-numeric:tabular-nums}
 .team-next-game .tng-models b{font-size:17px;margin-right:4px}
 .team-next-game .tng-note{font-size:13px;color:#d7c097;margin:0}
-.team-next-game .tng-fine{font-size:11px;color:#9caec5;margin:0}
 .team-next-game .tng-actions{display:flex;flex-wrap:wrap;gap:8px}
 .team-next-game .tng-link{min-height:44px}
-@media (max-width:600px){.team-next-game{padding:12px}.team-next-game .tng-matchup{font-size:19px}.team-next-game .tng-actions>button{flex:1 1 100%}}
+@media (max-width:600px){.team-next-game{padding:12px}.team-next-game .tng-matchup{font-size:19px}.team-next-game .tng-actions>button{flex:1 1 0;padding-left:6px;padding-right:6px}}

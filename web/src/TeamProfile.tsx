@@ -10,7 +10,7 @@ import HistoricalResults from './HistoricalResults'
 import { useEffect, useState, type ReactNode } from 'react'
 import { SectionTabs } from './Navigation'
 import TeamNextGame, { roundLabel } from './TeamNextGame'
-import { fromPostseason, postseasonStatus, teamForecast, type Postseason } from './nextGame'
+import { fromPostseason, lostCfpGame, postseasonStatus, teamForecast, type Postseason } from './nextGame'
 
 export type ProfileSection = 'overview' | 'schedule' | 'history' | 'card'
 const profileSections = [{ id: 'overview', label: 'Overview' }, { id: 'schedule', label: 'Schedule & Predictions' }, { id: 'history', label: 'Historical Intelligence' }, { id: 'card', label: 'Program Report Card' }] as const
@@ -99,23 +99,25 @@ export default function TeamProfile({ team, rankings, poll, cfp, schedule, predi
   const seeds = officialSeeds?.length === 12 ? officialSeeds : null
   const upcomingPost = (postseason?.games || []).filter(g => !g.completed && (g.home === team || g.away === team)).map(g => fromPostseason(g, seeds))
   const status = postseasonStatus(team, seeds, postseason)
-  const eliminated = status === 'Eliminated from the CFP'
+  // A completed CFP loss (the same published status Home shows); a simulated 0% is never described this way.
+  const lostCfp = lostCfpGame(team, seeds, postseason)
   const upcomingForecasts = [...upcoming.map(g => predictedForecast(predictions, g, team)), ...upcomingPost.map(g => teamForecast(g, team)?.win ?? null)].filter((p): p is number => p !== null)
   const forecastConfidence = upcomingForecasts.length ? Math.max(...upcomingForecasts.map(p => Math.max(p, 1 - p))) : null
   const opponentStrength = [...upcoming, ...upcomingPost].map(g => ({ opponent: g.home === team ? g.away : g.home, rank: rankings.find(r => r.team === (g.home === team ? g.away : g.home))?.rank }))
   const regularUpcoming = upcoming.flatMap(g => { const p = matchingForecast(predictions, g); return p ? [{ ...p, week: g.week, home_margin: p.home_margin ?? 0 }] : [] })
   const official = officialSeeds?.length === 12 ? officialSeeds.find(s => s.team === team) ?? null : undefined
-  const playoffOutlook = official !== undefined ? (official ? (eliminated ? `Eliminated (No. ${official.seed} seed)` : `Selected: No. ${official.seed} seed${official.seed <= 4 ? ' (first-round bye)' : ''}`) : 'Not selected for the CFP')
+  const playoffOutlook = official !== undefined ? (official ? (lostCfp ? `${status} (No. ${official.seed} seed)` : `Selected: No. ${official.seed} seed${official.seed <= 4 ? ' (first-round bye)' : ''}`) : 'Not selected for the CFP')
     : playoff?.cfp_field == null ? 'Insufficient simulation data' : playoff.cfp_field >= 0.5 ? 'Playoff contender' : playoff.cfp_field >= 0.15 ? 'On the bubble' : 'Outside current projection'
   const rankedOpponents = opponentStrength.filter(g => g.rank != null).sort((a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity))
   const ap = poll?.ap_top25.find(r => r.team === team)?.rank
   const coaches = poll?.coaches_top25.find(r => r.team === team)?.rank
+  // The next game sits right after the headline tiles (which stay on the first phone screen) and leads Schedule & Predictions.
+  const nextGame = onMatchup && onPaths ? <TeamNextGame team={team} rank={t => rankings.find(r => r.team === t)?.rank} regular={regularUpcoming} postseason={postseason} seeds={seeds} onMatchup={onMatchup} onPaths={onPaths} /> : null
   const tile = (name: string, value: string) => <div className="team-profile-tile" key={name}><small>{name}</small><strong>{value}</strong></div>
   return <section className="notice team-profile">
     <h2>Team Profile</h2><div className="profile-tools"><SchoolSearch label="Choose School" value={team} onChange={onChoose} onAsk={onAsk} schools={rankings.map(r => r.team).sort((a, b) => a.localeCompare(b))} /><button type="button" onClick={() => onCompare(team)} disabled={!team}>Compare This School</button>{onStats && <button type="button" onClick={() => onStats(team)} disabled={!team}>Offense &amp; Defense</button>}</div>
     {analyst}
     {team && <><h3>{team}</h3>
-    {onMatchup && onPaths && <TeamNextGame team={team} rank={t => rankings.find(r => r.team === t)?.rank} regular={regularUpcoming} postseason={postseason} seeds={seeds} onMatchup={onMatchup} onPaths={onPaths} />}
     <SectionTabs label="Team Profile Sections" items={profileSections} value={section} onChange={value => onSection(value as ProfileSection)} panelId="profile-panel" onDropdownChange={setSectionDropdown} />
     <div id="profile-panel" role={sectionDropdown ? "region" : "tabpanel"} aria-labelledby={sectionDropdown ? "profile-panel-selection" : `profile-panel-${section}`}>
     {section === 'card' && <ProgramReportCard team={team} />}
@@ -126,7 +128,7 @@ export default function TeamProfile({ team, rankings, poll, cfp, schedule, predi
       {tile('Projected Wins', current ? current.projected_wins.toFixed(1) : 'Unavailable')}
       {tile('AP Poll', !poll ? 'Poll unavailable' : ap ? '#' + ap : 'Unranked')}
       {tile('Coaches Poll', !poll ? 'Poll unavailable' : coaches ? '#' + coaches : 'Unranked')}
-    </div>{current && <StatExplain><p><strong>Model rank</strong> places {team} among all {rankings.length} FBS teams using an equal mix of projected wins and team strength. <strong>Current strength</strong> is the model rating in points: the gap between two teams' ratings is roughly the expected margin on a neutral field.</p><p><strong>Projected wins</strong> are wins so far plus the model's win chances in the remaining games added together, an average rather than a guaranteed record.</p><p>The <strong>AP</strong> and <strong>Coaches</strong> polls are votes by journalists and coaches, shown for comparison. They are not inputs to the model, so the two can disagree.</p></StatExplain>}{current && <><IntelligenceProfile team={team} /><details className="profile-more"><summary>Existing Strength Rankings & Blended Score</summary><StrengthBreakdown team={team} rankings={rankings} schedule={schedule} /></details></>}<details className="profile-more"><summary>Form, Conference and Postseason Details</summary><div className="team-profile-grid">
+    </div>{nextGame}{current && <StatExplain><p><strong>Model rank</strong> places {team} among all {rankings.length} FBS teams using an equal mix of projected wins and team strength. <strong>Current strength</strong> is the model rating in points: the gap between two teams' ratings is roughly the expected margin on a neutral field.</p><p><strong>Projected wins</strong> are wins so far plus the model's win chances in the remaining games added together, an average rather than a guaranteed record.</p><p>The <strong>AP</strong> and <strong>Coaches</strong> polls are votes by journalists and coaches, shown for comparison. They are not inputs to the model, so the two can disagree.</p></StatExplain>}{current && <><IntelligenceProfile team={team} /><details className="profile-more"><summary>Existing Strength Rankings & Blended Score</summary><StrengthBreakdown team={team} rankings={rankings} schedule={schedule} /></details></>}<details className="profile-more"><summary>Form, Conference and Postseason Details</summary><div className="team-profile-grid">
       {tile('Wins vs Current Model Top 25', schedule.some(g => g.completed && (g.home === team || g.away === team) && g.home_score != null && g.away_score != null) ? String(winsAgainstCurrentTop25) : 'No scored games')}
       {tile('Last Five Completed Games', lastFive.count ? `${lastFive.wins}–${lastFive.losses} (${lastFive.count} games)` : 'No scored games')}
       {tile('Conference', conference?.[0] || 'Unavailable')}
@@ -139,7 +141,7 @@ export default function TeamProfile({ team, rankings, poll, cfp, schedule, predi
       {tile('Conference Title Odds', conferenceTeam ? (100 * conferenceTeam.conference_title_odds).toFixed(1) + '%' : 'Unavailable')}
       {tile('Recruiting Development', recruitingRecord ? recruitingRecord.average_wins_above_recruiting_baseline.toFixed(2) + ' wins vs talent baseline' : 'Insufficient research')}
       {official !== undefined ? tile('Official CFP Field', official ? 'In the field' : 'Not selected') : tile('CFP Field Odds', playoff ? (playoff.cfp_field * 100).toFixed(1) + '%' : 'Unavailable')}
-      {tile('National Title Odds', official === null ? 'Not in the CFP field' : eliminated ? 'Eliminated' : playoff ? (playoff.national_title * 100).toFixed(1) + '%' : 'Unavailable')}
+      {tile('National Title Odds', official === null ? 'Not in the CFP field' : lostCfp && status ? status : playoff ? (playoff.national_title * 100).toFixed(1) + '%' : 'Unavailable')}
     </div>
       <div className="profile-more-form"><h4>Form and Forecasts</h4>
         <p><strong>Against forecasts:</strong> {resultsVsForecast}{forecastGap == null ? '.' : ` (${forecastGap > 0 ? '+' : ''}${forecastGap.toFixed(2)} wins across ${performanceRecord?.games_with_forecasts ?? 0} tracked games).`}</p>
@@ -150,7 +152,7 @@ export default function TeamProfile({ team, rankings, poll, cfp, schedule, predi
     <details><summary>CFP Outlook and Confidence Methodology</summary><p>Before Selection Sunday, Current CFP Outlook reflects published CFP simulation probabilities; after it, the committee's official field and seed, not a separately verified Contenders & Pretenders assessment. That feature remains unavailable pending its approved evidence-backed classification. Upcoming confidence is the highest favored-side win probability among available future-game forecasts; it does not imply calibration or guarantee outcomes.</p></details>
     <details><summary>Stock Watch and Results Versus Forecast</summary><p>The approved Team Stock Watch requires a verified 0–100 time-aware index and a four-week change. Neither is inferred from season-total wins above expectation. Results versus Forecast separately compares actual wins with the published model’s expected wins for games with forecasts; at least three forecasted games are required. It is descriptive, not a validated trajectory signal.</p></details>
     </>}
-    {section === 'schedule' && <>{advisoryAsOf && lineupAdvisories?.[team] && <LineupAdvisoryNotice advisory={lineupAdvisories[team]} team={team} asOf={advisoryAsOf} />}{scheduleContent}    <details><summary>Remaining Opponent Strength</summary><p>Upcoming opponents are ordered by the current model ranking. This is a schedule-context indicator, not a verified historical strength-of-schedule adjustment.</p><ol>{rankedOpponents.map(g => <li key={g.opponent}>#{g.rank} {g.opponent}</li>)}</ol></details>
+    {section === 'schedule' && <>{nextGame}{advisoryAsOf && lineupAdvisories?.[team] && <LineupAdvisoryNotice advisory={lineupAdvisories[team]} team={team} asOf={advisoryAsOf} />}{scheduleContent}    <details><summary>Remaining Opponent Strength</summary><p>Upcoming opponents are ordered by the current model ranking. This is a schedule-context indicator, not a verified historical strength-of-schedule adjustment.</p><ol>{rankedOpponents.map(g => <li key={g.opponent}>#{g.rank} {g.opponent}</li>)}</ol></details>
     <details><summary>Upcoming Prediction Explanations</summary><p>Forecast movement: unavailable. Comparable, independently publication-verified pregame snapshots for these upcoming games have not been established; today’s recomputation is not treated as an older forecast.</p>
       <p>Published model probabilities are shown alongside the current rating comparison. Ratings and home-field advantage provide context, not an audited feature-level attribution. Coaching and roster context in Historical Intelligence is descriptive and does not change these probabilities. A current rating gap is not proof of a player- or coaching-level cause.</p>
       <div className="table-wrap"><table><thead><tr><th scope="col">Week</th><th scope="col">Matchup</th><th scope="col">Team Win Probability</th><th scope="col">Current Rating Gap</th><th scope="col">Forecast</th></tr></thead><tbody>{upcoming.map(g => {
