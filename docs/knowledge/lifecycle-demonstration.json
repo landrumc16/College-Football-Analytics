@@ -1,11 +1,11 @@
 {
  "schema": "cfa-lifecycle-demonstration/1",
- "catalog_fingerprint_after": "b364c943e16fce0c0e0c81c477b74414fe3a91d9b969de3311578627dce71d18",
+ "catalog_fingerprint_after": "5c0261ebfbd3e1cb7c4de534ef01a3d3293cc17fbe149a89003bfe5e92f528ed",
  "verify": true,
  "receipts": [
   {
    "event": "baseline",
-   "generation": 2,
+   "generation": 1,
    "texas_tech_next_game": "urn:cfa:game:322654c4-6c06-5b63-b17d-d7338ff378dd"
   },
   {
@@ -15,9 +15,9 @@
     "version": 1,
     "duplicate": false
    },
-   "generation": 3,
-   "filing_seconds": 0.005,
-   "filing_to_verified_publication_seconds": 0.984,
+   "generation": 2,
+   "filing_seconds": 0.008,
+   "filing_to_verified_publication_seconds": 1.485,
    "analytics_run": false,
    "observed": {
     "game_published": true,
@@ -33,9 +33,9 @@
     "version": 2,
     "duplicate": false
    },
-   "generation": 4,
+   "generation": 3,
    "filing_seconds": 0.004,
-   "filing_to_verified_publication_seconds": 0.973,
+   "filing_to_verified_publication_seconds": 1.264,
    "analytics_run": false,
    "observed": {
     "old_kickoff": "2026-12-20T00:30:00.000Z",
@@ -52,9 +52,9 @@
     "version": 3,
     "duplicate": false
    },
-   "generation": 5,
-   "filing_seconds": 0.006,
-   "filing_to_verified_publication_seconds": 0.978,
+   "generation": 4,
+   "filing_seconds": 0.004,
+   "filing_to_verified_publication_seconds": 0.99,
    "analytics_run": false,
    "observed": {
     "completed": true,
@@ -73,9 +73,9 @@
     "version": 1,
     "duplicate": false
    },
-   "generation": 6,
-   "filing_seconds": 0.005,
-   "filing_to_verified_publication_seconds": 1.15,
+   "generation": 5,
+   "filing_seconds": 0.007,
+   "filing_to_verified_publication_seconds": 1.168,
    "analytics_run": false,
    "observed": {
     "latest_cfp_week": 16,
@@ -97,9 +97,9 @@
     "version": 2,
     "duplicate": false
    },
-   "generation": 7,
-   "filing_seconds": 0.005,
-   "filing_to_verified_publication_seconds": 0.996,
+   "generation": 6,
+   "filing_seconds": 0.006,
+   "filing_to_verified_publication_seconds": 1.19,
    "analytics_run": false,
    "observed": {
     "selection_version": "2",
@@ -115,9 +115,9 @@
     "version": 1,
     "duplicate": false
    },
-   "generation": 8,
-   "filing_seconds": 0.008,
-   "filing_to_verified_publication_seconds": 1.069,
+   "generation": 7,
+   "filing_seconds": 0.012,
+   "filing_to_verified_publication_seconds": 1.16,
    "analytics_run": false,
    "observed": {
     "texas_tech_head_coach": {
@@ -135,9 +135,9 @@
     "version": 1,
     "duplicate": false
    },
-   "generation": 9,
+   "generation": 8,
    "filing_seconds": 0.009,
-   "filing_to_verified_publication_seconds": 1.01,
+   "filing_to_verified_publication_seconds": 1.011,
    "analytics_run": false,
    "observed": {
     "transfers_published": [
@@ -163,9 +163,9 @@
     "version": 1,
     "duplicate": false
    },
-   "generation": 10,
-   "filing_seconds": 0.003,
-   "filing_to_verified_publication_seconds": 1.058,
+   "generation": 9,
+   "filing_seconds": 0.005,
+   "filing_to_verified_publication_seconds": 1.174,
    "analytics_run": false,
    "observed": {
     "finding_published": true,

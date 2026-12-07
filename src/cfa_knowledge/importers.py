@@ -170,9 +170,12 @@ class Importer:
         ev = self.evidence(path, "CFBD 2026 games snapshot")
         observed = snapshot["retrieved_at"]
         self.game_ids = {}
+        held = []
         with self.catalog.transaction():
             for g in snapshot["games"]:
-                self._game(g, ev, observed, "cfbd", "regular" if g.get("week", 0) <= 16 else "postseason")
+                if not self._game(g, ev, observed, "cfbd", "regular" if g.get("week", 0) <= 16 else "postseason"):
+                    held.append(g)
+        self._run_receipt("cfbd", "CFBD 2026 games snapshot", snapshot, ev, held)
         post, ppath = read_json("data/cfbd-2026-postseason.json")
         pev = self.evidence(ppath, "CFBD 2026 postseason listing")
         selections, _ = read_json("data/cfp-selections-2026.json")
@@ -191,7 +194,30 @@ class Importer:
         announced, apath = read_json("data/postseason-announced-2026.json")
         aev = self.evidence(apath, "Official athletics calendar postseason listings")
         for g in announced["games"]:
+            if g.get("status") != "verified":
+                # Production's rule: a listing needs two official calendars. Pending listings are not games yet.
+                self.report["announced_pending_not_filed"] += 1
+                continue
             self._announced(g, aev, announced["retrieved_at"])
+
+    def _run_receipt(self, source, title, snapshot, ev, held):
+        """EV run receipt for one acquisition snapshot: its retrieval metadata, the order rule, and every provider row
+        that failed validation. A held row is retained as the source's observation awaiting review, never as a game
+        fact; it is what lets the catalog reproduce the engine's input file exactly."""
+        meta = {k: v for k, v in snapshot.items() if k != "games"}
+        rid = cfa_id("run_receipt", f"{source}/{SEASON}/{snapshot.get('retrieved_at')}")
+        self.file({"record_id": rid, "kind": "run_receipt", "title": f"{title}, retrieved {snapshot.get('retrieved_at')}",
+                   "payload": {"source_id": source, "snapshot_metadata": meta, "rows": len(snapshot["games"]),
+                               "row_order": "week, then provider game id", "filed": len(snapshot["games"]) - len(held),
+                               "provider_game_ids": [g["game_id"] for g in snapshot["games"] if g not in held],
+                               # Catalog payloads are canonical (sorted keys); the producer's field order is kept here.
+                               "field_order": {"document": list(snapshot), "nested": {k: list(v) for k, v in meta.items() if isinstance(v, dict)},
+                                               "row": list(snapshot["games"][0]) if snapshot["games"] else []},
+                               "held_for_review": held},
+                   "source_ids": [source], "facets": {"subject": ["acquisition", "run-receipt"], "season": [str(SEASON)]},
+                   "links": [self.link("documents", ev)], "verification": "verified", "provenance": "observed",
+                   "observed_at": snapshot.get("retrieved_at")})
+        self.snapshot_receipt = rid
 
     def _game_payload(self, g, season_type):
         home, away = self.school(g["home"]), self.school(g["away"])

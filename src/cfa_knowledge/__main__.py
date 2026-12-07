@@ -8,6 +8,7 @@
   python -m cfa_knowledge restore --from <dir> --to <dir>
   python -m cfa_knowledge export  --root build/knowledge --to <file.jsonl>
   python -m cfa_knowledge coverage  --root build/knowledge   (writes docs/knowledge/CABINET-COVERAGE.md)
+  python -m cfa_knowledge demo-update --root <scratch> --publish <dir> --event kickoff|ap|cfp   (synthetic, scratch only)
   python -m cfa_knowledge registry           (extend the committed organization registry, append-only)
 """
 from __future__ import annotations
@@ -29,12 +30,13 @@ def open_catalog(root):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="cfa_knowledge")
-    ap.add_argument("command", choices=["build", "publish", "verify", "inventory", "backup", "restore", "export", "registry", "coverage"])
+    ap.add_argument("command", choices=["build", "publish", "verify", "inventory", "backup", "restore", "export", "registry", "coverage", "demo-update"])
     ap.add_argument("--root", default="build/knowledge")
     ap.add_argument("--publish")
     ap.add_argument("--from", dest="source")
     ap.add_argument("--to")
     ap.add_argument("--season", type=int, default=2026)
+    ap.add_argument("--event", choices=["kickoff", "ap", "cfp"])
     a = ap.parse_args(argv)
     if a.command == "registry":
         from .importers import organization_registry
@@ -65,6 +67,10 @@ def main(argv=None):
         from .coverage import write
         t = write(catalog, "docs/knowledge/cabinet-coverage.json", "docs/knowledge/CABINET-COVERAGE.md")["totals"]
         print(json.dumps(t))
+    if a.command == "demo-update":
+        # Scratch catalogs only: files one labeled synthetic change and publishes one generation.
+        from .lifecycle_demo import single_update
+        print(json.dumps(single_update(catalog, a.event, a.publish)))
     if a.command == "export":
         print(json.dumps(recovery.export_jsonl(catalog, a.to)))
     return 0

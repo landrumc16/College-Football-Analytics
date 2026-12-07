@@ -139,3 +139,31 @@ def run_on_copy(backup_dir, out_path=None):
     if out_path:
         Path(out_path).write_text(json.dumps(result, indent=1) + "\n")
     return result
+
+
+def single_update(catalog: Catalog, event, publish_dir):
+    """File exactly one synthetic record change on a scratch catalog and publish one generation (browser propagation test)."""
+    ids = Identities(load_registry())
+    catalog.register_source(DEMO_SOURCE, GRANTS, "demonstration", description="Synthetic lifecycle demonstration fixtures")
+    life = Lifecycle(catalog, DEMO_SOURCE, synthetic=True)
+    facts = _facts(publish_dir)
+    tt = ids.require("Texas Tech")
+    if event == "kickoff":
+        gid = facts["by_school"][tt]["next_game"]
+        # A different day as well as a different time, so date-only lists show the change too.
+        filed = life.change_kickoff(gid, "2026-12-21T17:00:00.000Z", "Demonstration: kickoff moved (synthetic)")
+        expected = {"game": gid, "start_date": "2026-12-21T17:00:00.000Z"}
+    elif event in {"ap", "cfp"}:
+        poll = "AP Top 25" if event == "ap" else "CFP Rankings"
+        latest = facts["rankings"]["latest"][poll]
+        entries = [dict(e) for e in latest["entries"]]
+        first, second = entries[0], entries[1]
+        first["rank"], second["rank"] = 2, 1
+        entries = [{k: v for k, v in e.items() if k != "points"} for e in entries]
+        filed = life.release_ranking(cfa_id("ranking_release", f"demonstration/{poll}/2026/week-{latest['week'] + 1}"), poll, 2026,
+                                     latest["week"] + 1, entries, "2026-12-21T01:00:00Z", f"{poll}, 2026 Week {latest['week'] + 1} (synthetic)")
+        expected = {"poll": poll, "week": latest["week"] + 1, "new_first": second["team"], "new_second": first["team"]}
+    else:
+        raise ValueError(event)
+    receipt = publish(catalog, publish_dir)
+    return {"event": event, "record": f"{filed['record_id']}@{filed['version']}", "generation": receipt["generation"], **expected}

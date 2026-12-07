@@ -74,7 +74,7 @@ def build_facts(catalog, season):
     season_games = [g for g in cur["game"] if g["payload"]["season"] == season]
     for g in season_games:
         p = g["payload"]
-        if p["home_id"] not in fbs and p["away_id"] not in fbs:
+        if p["home_id"] not in fbs and p["away_id"] not in fbs and p.get("season_type") != "postseason":
             continue
         item = {"id": g["record_id"], "ref": ref(g), **{k: p.get(k) for k in (
             "provider_game_id", "week", "season_type", "home_id", "away_id", "home", "away", "neutral_site", "start_date",

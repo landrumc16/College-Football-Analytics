@@ -1,11 +1,11 @@
 {
  "schema": "cfa-knowledge-coverage/1",
- "catalog_fingerprint": "9a3ba819f30dedd134e2ec5c5d22e78765718a1a1bee3e27d510090865df912a",
+ "catalog_fingerprint": "e68b343f23623c8e3c75856cf9bea4818925578ed6ed71bd9daa128b889bfff1",
  "totals": {
   "records": 6897,
   "cabinets_with_records": 11,
   "record_types_registered": 162,
-  "record_types_populated": 27
+  "record_types_populated": 28
  },
  "cabinets": [
   {
@@ -58,11 +58,11 @@
   {
    "code": "GE",
    "name": "Games & Events",
-   "records": 3845,
+   "records": 3844,
    "record_types_registered": 9,
    "record_types_populated": 1,
    "populated": {
-    "game": 3845
+    "game": 3844
    },
    "empty_types": [
     "accepted_result",
@@ -337,12 +337,13 @@
   {
    "code": "EV",
    "name": "Sources, Evidence, Rights & Operations",
-   "records": 525,
+   "records": 526,
    "record_types_registered": 15,
-   "record_types_populated": 3,
+   "record_types_populated": 4,
    "populated": {
     "evidence_object": 504,
     "incident": 12,
+    "run_receipt": 1,
     "source": 9
    },
    "empty_types": [
@@ -356,7 +357,6 @@
     "quota_policy",
     "restore_test",
     "rights_record",
-    "run_receipt",
     "verification"
    ],
    "holds": "9 registered sources with grants, 504 repository evidence objects (metadata; restricted bytes never published) and 12 operational incidents.",

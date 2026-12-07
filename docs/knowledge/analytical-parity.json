@@ -1,0 +1,26 @@
+{
+  "input": {
+    "file": "data/cfbd-2026-games.json",
+    "original_sha256": "b50efa49f3de77f972346530f6db2609106bd1ba90e2d10ef27876203ca5abf3",
+    "rebuilt_sha256": "b50efa49f3de77f972346530f6db2609106bd1ba90e2d10ef27876203ca5abf3",
+    "byte_identical": true,
+    "bytes": 1094419
+  },
+  "engine_command": "python -m cfb_analytics.report --season 2026",
+  "clock_field": "top-level generated_at is the build's wall-clock time; two runs on the same input differ only there",
+  "outputs_compared": [
+    {
+      "file": "data/season-2026-report.json",
+      "committed_input_sha256": "271d7d4f3e9fec4c5937489c510eb90d30fcdf28f735c4d262a48ce56a00f1f7",
+      "catalog_input_sha256": "6e2ba1159ee4b46fc19817e5bcdd248b80599dc76228fdfc422439fcfc2d22a3",
+      "sha256_without_generated_at": [
+        "c89d2866994f239eefee8716dff5ecd99fb6df898178899ba13c5b11cb36124d",
+        "c89d2866994f239eefee8716dff5ecd99fb6df898178899ba13c5b11cb36124d"
+      ],
+      "identical_except_generated_at": true
+    }
+  ],
+  "all_outputs_identical": true,
+  "catalog_fingerprint": "e68b343f23623c8e3c75856cf9bea4818925578ed6ed71bd9daa128b889bfff1",
+  "seconds": 6.4
+}
