@@ -1,0 +1,33 @@
+{
+  "authoritative": true,
+  "id": "5b6239d0bb18958fe097b4ceb06d20aec312525df02bc40440989758410267ef",
+  "observation": {
+    "away": "Nevada",
+    "away_score": 14,
+    "game_id": 401864548,
+    "home": "UNLV",
+    "home_score": 34,
+    "kind": "game_final",
+    "observed_at": "2026-12-08T12:26:45.449075+00:00",
+    "published_at": "2026-12-08T12:26:45.449075+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "status": "final"
+  },
+  "result": {
+    "away": "Nevada",
+    "away_score": 14,
+    "basic_stats": {},
+    "game_id": 401864548,
+    "home": "UNLV",
+    "home_score": 34,
+    "model_ingestion_allowed": true,
+    "observed_at": "2026-12-08T12:26:45.449075+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "statistics_pending": true,
+    "statistics_source": "https://nevadawolfpack.com/calendar.ashx/calendar.ics?sport_id=2",
+    "statistics_verified": false,
+    "status": "confirmed",
+    "verified_at": "2026-12-08T12:26:45.449075+00:00"
+  },
+  "revision": 327
+}
