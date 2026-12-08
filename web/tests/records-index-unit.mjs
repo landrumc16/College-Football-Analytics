@@ -3,7 +3,7 @@
 // Checks that each question opens only the partitions it needs (never the whole records room), that every historical
 // record is individually retrievable, that related-record navigation works, and that a tampered partition is refused.
 import assert from 'node:assert/strict'
-import { readFile, readdir } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { build } from 'esbuild'
 
 const dir = process.env.KNOWLEDGE_DIR || 'web/public/knowledge'
@@ -21,7 +21,7 @@ globalThis.fetch = async url => {
   const name = String(url).replace(/^\/knowledge\//, '')
   let raw
   try { raw = await readFile(`${dir}/${name}`) } catch { return new Response('missing', { status: 404 }) }
-  if (tamper && name.endsWith(tamper + ".gz")) raw = Buffer.concat([raw.subarray(0, raw.length - 1), Buffer.from(' ')])
+  if (tamper && name.endsWith(tamper)) raw = Buffer.concat([raw.subarray(0, raw.length - 1), Buffer.from(' ')])
   bytes += raw.length; requests++
   return new Response(raw, { status: 200, headers: { 'content-type': 'application/json' } })
 }
@@ -36,11 +36,11 @@ const m = await fresh()
 const generation = await m.K.loadManifest()
 assert.ok(generation.index, 'the generation names its index')
 const indexDir = generation.index.replace(/manifest\.json$/, '')
-let total = 0
-for (const sub of ['records', 'search', 'school']) for (const f of await readdir(`${dir}/${indexDir}${sub}`)) total += (await readFile(`${dir}/${indexDir}${sub}/${f}`)).length
 const { result: idx, bytes: openBytes } = await measure('open index', () => m.RecordsIndex.open(generation))
 assert.ok(idx.manifest.records > 50_000, 'every public record is counted')
 assert.ok(openBytes < 400_000, `the index manifest is small (${openBytes})`)
+// Stored bytes of the record, search and school partitions, from the verified manifest (they may live in shared parts/).
+const total = Object.entries(idx.manifest.files).filter(([n]) => /^(records|search|school)\//.test(n)).reduce((t, [, m]) => t + m.bytes, 0)
 
 // A school named in the text opens that school's partition (all seasons); another word narrows it.
 const tech = idx.manifest.schools.find(s => s.name === 'Texas Tech')
@@ -80,7 +80,7 @@ assert.ok(narrowed.rows.length > 0 && narrowed.rows.every(r => /\bgame\b/i.test(
 const fresh2 = await fresh()
 const idx2 = await fresh2.RecordsIndex.open(await fresh2.K.loadManifest())
 const shard = `records/r${String(await fresh2.bucket(game2016.id, idx2.manifest.shards.records)).padStart(3, '0')}.json`
-tamper = shard
+tamper = idx2.manifest.files[shard].path ?? shard
 await assert.rejects(idx2.record(game2016.id), /does not match/)
 tamper = null
 console.log(`records index checks passed (${idx.manifest.records.toLocaleString()} records; ${(total / 1e6).toFixed(0)} MB of record, search and school partitions, none downloaded whole)`)

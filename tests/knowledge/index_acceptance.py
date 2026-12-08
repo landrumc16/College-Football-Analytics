@@ -38,7 +38,7 @@ def load(pub, name):
 def test_partitions_are_stored_compressed_and_verified_both_ways(pub):
     files = pub["index"]["files"]
     stored, raw = sum(m["bytes"] for m in files.values()), sum(m["raw_bytes"] for m in files.values())
-    assert all(m["path"] == n + ".gz" and (pub["dir"] / m["path"]).exists() for n, m in files.items())
+    assert all(m["path"] == f"../parts/{m['sha256'][:2]}/{m['sha256']}.json.gz" and (pub["dir"] / m["path"]).exists() for m in files.values())
     assert not any((pub["dir"] / n).exists() for n in files)
     assert stored * 4 < raw, (stored, raw)
 
@@ -102,6 +102,10 @@ def test_index_is_deterministic_and_old_index_folders_are_pruned(pub):
     assert third["generation"] == second["generation"] + 1
     assert second["files"][f"index-{second['generation']:05d}/manifest.json"]["sha256"] == \
         third["files"][f"index-{third['generation']:05d}/manifest.json"]["sha256"]
+    # Unchanged partitions are shared: two identical generations store each partition once, and nothing unreferenced stays.
+    parts = sorted(p for p in (out / "parts").rglob("*.json.gz"))
+    m3 = json.loads((out / f"index-{third['generation']:05d}" / "manifest.json").read_bytes())
+    assert len(parts) == len({m["sha256"] for m in m3["files"].values()})
     folders = sorted(p.name for p in out.glob("index-*"))
     assert folders == [f"index-{second['generation']:05d}", f"index-{third['generation']:05d}"], folders
     assert m2["index"] == f"index-{third['generation']:05d}/manifest.json"

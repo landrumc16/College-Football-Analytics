@@ -17,7 +17,9 @@ hash, not embedded; their records stay individually retrievable.
 Storage (schema 2): every partition is stored gzip-compressed (`<name>.gz`, fixed header, so rebuilds are byte-identical)
 and decompressed by the client after verification. The JSON is highly repetitive (field names, titles, row summaries
 repeated across search, school and browse partitions), so this keeps about one seventh of the raw bytes on the static
-host. The manifest stays plain JSON and keeps the logical partition names; each entry gives the stored `path`, the
+host. Published generations share content-addressed partitions (`parts/<aa>/<sha256>.json.gz` beside the index folders),
+so a partition unchanged by a filing is stored once for every retained generation and a deployment uploads only what
+changed. The manifest stays plain JSON and keeps the logical partition names; each entry gives the stored `path`, the
 SHA-256 and size of the stored bytes, and the SHA-256 and size of the decoded JSON (`raw_sha256`, `raw_bytes`), so a
 host that decodes gzip in transit is still verified.
 """
@@ -216,18 +218,28 @@ def school_list(by_school, names):
                    for s, v in out.items()), key=lambda x: (x["name"], x["id"]))
 
 
-def write_index(out_dir, records, links, school_names, season, synthetic_label=None):
-    """Write every partition plus index/manifest.json; return the manifest entry (hash and size) for the generation."""
+def write_index(out_dir, records, links, school_names, season, synthetic_label=None, shared=None):
+    """Write every partition plus index/manifest.json; return the manifest entry (hash and size) for the generation.
+
+    With `shared` (the generation root's `parts` folder, a sibling of the final index folder), partitions are stored once
+    by content hash and named relative to the index folder (`../parts/...`); otherwise they sit inside the index folder."""
     built = build_index(records, links, season)
     root = out_dir
+    root.mkdir(parents=True, exist_ok=True)
     files = {}
     for name, data in sorted(built["files"].items()):
-        path = root / (name + ".gz")
-        path.parent.mkdir(parents=True, exist_ok=True)
         raw = _dump(data)
         stored = compress(raw)
-        path.write_bytes(stored)
-        files[name] = {"path": name + ".gz", "sha256": digest(stored), "bytes": len(stored), "raw_sha256": digest(raw), "raw_bytes": len(raw)}
+        sha = digest(stored)
+        if shared is not None:
+            rel = f"../parts/{sha[:2]}/{sha}.json.gz"
+            path = shared / sha[:2] / f"{sha}.json.gz"
+        else:
+            rel, path = name + ".gz", root / (name + ".gz")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if not (shared is not None and path.exists() and digest(path.read_bytes()) == sha):
+            path.write_bytes(stored)
+        files[name] = {"path": rel, "sha256": sha, "bytes": len(stored), "raw_sha256": digest(raw), "raw_bytes": len(raw)}
     season_counts = defaultdict(int)
     for rw in built["rows"].values():
         for s in rw["seasons"] or ["none"]:
@@ -247,7 +259,21 @@ def write_index(out_dir, records, links, school_names, season, synthetic_label=N
     return {"sha256": digest(raw), "bytes": len(raw)}, manifest
 
 
-def publish_index(catalog, out_dir, season, records=None):
+def publish_index(catalog, out_dir, season, records=None, shared=None):
     records = records if records is not None else catalog.current(audience="public")
     names = {r["record_id"]: r["payload"].get("name") or r["title"] for r in records if r["kind"] == "organization"}
-    return write_index(out_dir, records, _edges(catalog, records), names, season)
+    return write_index(out_dir, records, _edges(catalog, records), names, season, shared=shared)
+
+
+def prune_parts(gen_root):
+    """Remove shared partitions that no retained index folder names. Returns the number removed."""
+    keep = set()
+    for manifest in gen_root.glob("index-*/manifest.json"):
+        for meta in json.loads(manifest.read_bytes())["files"].values():
+            keep.add((manifest.parent / meta.get("path", "")).resolve())
+    removed = 0
+    for path in (gen_root / "parts").rglob("*.json.gz") if (gen_root / "parts").exists() else []:
+        if path.resolve() not in keep:
+            path.unlink()
+            removed += 1
+    return removed

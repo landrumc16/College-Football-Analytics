@@ -186,7 +186,9 @@ def publish(catalog, out_dir, season=2026, channel="essential"):
     # the partitions it names while this generation is moved into place.
     from .index import publish_index
     index_dir = f"index-{generation:05d}"
-    files[f"{index_dir}/manifest.json"] = publish_index(catalog, staging / index_dir, season, records)[0]
+    # Partitions go straight into the shared, content-addressed parts folder: adding files there never changes what an
+    # existing generation reads, and the new index folder names them relative to its final location.
+    files[f"{index_dir}/manifest.json"] = publish_index(catalog, staging / index_dir, season, records, shared=out_dir / "parts")[0]
     manifest = {"schema": "cfa-knowledge-manifest/1", "channel": channel, "generation": generation, "season": season,
                 "published_at": now(), "started_at": started, "outbox_through": through, "outbox_entries_covered": pending,
                 "catalog_fingerprint": catalog.fingerprint(), "files": files, "index": f"{index_dir}/manifest.json",
@@ -218,6 +220,8 @@ def publish(catalog, out_dir, season=2026, channel="essential"):
     for old in sorted(out_dir.glob("index-*")):
         if old.is_dir() and old.name < f"index-{generation - 1:05d}":
             shutil.rmtree(old)
+    from .index import prune_parts
+    prune_parts(out_dir)
     recorded = catalog.record_generation(channel, digest(manifest_raw), sum(1 for _ in files), through)
     return {"generation": generation, "catalog_generation_id": recorded, "outbox_through": through, "outbox_entries_covered": pending,
             "files": files, "manifest_sha256": digest(manifest_raw), "verified_readback": True}

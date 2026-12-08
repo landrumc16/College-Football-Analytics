@@ -68,7 +68,7 @@ try {
     const team = clean(await page.locator('.team-next-game').innerText())
     assert.match(team, /Mon, Dec 21, 5:00 PM/, `Teams card: ${team}`)
     const partitions = []
-    page.on('request', r => { if (/\/knowledge\/index-\d+\/(records|search|school|browse)\//.test(r.url())) partitions.push(r.url()) })
+    page.on('request', r => { if (/\/knowledge\/(index-\d+\/(records|search|school|browse)|parts)\//.test(r.url())) partitions.push(r.url()) })
     await recordsRoom(page, kickoff.generation)
     // A school named in the search opens that school's partition (every season); "Miami" narrows it to the game.
     await page.getByLabel('Find a record').fill('Texas Tech Miami')

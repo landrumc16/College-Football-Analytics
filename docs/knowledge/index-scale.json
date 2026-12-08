@@ -3,7 +3,7 @@
  "runs": [
   {
    "broad_words": 35,
-   "build_seconds": 6.6,
+   "build_seconds": 11.7,
    "bytes_per_question": {
     "one cabinet x season page": 263495,
     "one school, one decade": 863131,
@@ -31,11 +31,19 @@
     "school": 44,
     "search": 68
    },
+   "stored_bytes_per_question": {
+    "one cabinet x season page": 32399,
+    "one school, one decade": 145694,
+    "open one record": 150546,
+    "two-word name or title search": 482452
+   },
+   "stored_ratio": 0.1547,
+   "stored_total_bytes": 28894100,
    "total_bytes": 186798240
   },
   {
    "broad_words": 54,
-   "build_seconds": 20.8,
+   "build_seconds": 31.9,
    "bytes_per_question": {
     "one cabinet x season page": 200400,
     "one school, one decade": 614866,
@@ -63,11 +71,19 @@
     "school": 135,
     "search": 254
    },
+   "stored_bytes_per_question": {
+    "one cabinet x season page": 7925,
+    "one school, one decade": 51310,
+    "open one record": 58697,
+    "two-word name or title search": 206737
+   },
+   "stored_ratio": 0.0641,
+   "stored_total_bytes": 32483119,
    "total_bytes": 506435623
   },
   {
    "broad_words": 192,
-   "build_seconds": 87.1,
+   "build_seconds": 130.7,
    "bytes_per_question": {
     "one cabinet x season page": 210060,
     "one school, one decade": 630422,
@@ -95,6 +111,14 @@
     "school": 537,
     "search": 632
    },
+   "stored_bytes_per_question": {
+    "one cabinet x season page": 9537,
+    "one school, one decade": 49748,
+    "open one record": 58381,
+    "two-word name or title search": 58464
+   },
+   "stored_ratio": 0.0613,
+   "stored_total_bytes": 111702306,
    "total_bytes": 1822601990
   }
  ]
