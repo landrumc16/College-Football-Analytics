@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-08T16:27:01.588272+00:00",
+ "retrieved_at": "2026-12-08T17:13:46.662995+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -71,6 +71,10 @@
     {
      "publisher": "https://meangreensports.com",
      "url": "https://meangreensports.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://getsomemaction.com",
+     "url": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -256,8 +260,27 @@
      "url": "https://wmubroncos.com/calendar.ashx/calendar.ics?sport_id=2"
     },
     {
+     "publisher": "https://getsomemaction.com",
+     "url": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4"
+    },
+    {
      "publisher": "https://pac-12.com",
      "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4"
+    }
+   ]
+  },
+  {
+   "home": "Delaware",
+   "away": "Miami (FL)",
+   "neutral_site": true,
+   "start_date": "2026-12-22T18:30:00Z",
+   "venue": "Sanders Grossman Law Puerto Rico Bowl (Bayam\u00f3n, Puerto Rico)",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://getsomemaction.com",
+     "url": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -300,6 +323,10 @@
     {
      "publisher": "https://utrockets.com",
      "url": "https://utrockets.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://getsomemaction.com",
+     "url": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -447,6 +474,10 @@
      "url": "https://unlvrebels.com/calendar.ashx/calendar.ics?sport_id=4"
     },
     {
+     "publisher": "https://themw.com",
+     "url": "https://themw.com/calendar.ashx/calendar.ics?sport_id=4"
+    },
+    {
      "publisher": "https://pac-12.com",
      "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4"
     }
@@ -529,6 +560,10 @@
     {
      "publisher": "https://herdzone.com",
      "url": "https://herdzone.com/calendar.ashx/calendar.ics?sport_id=4"
+    },
+    {
+     "publisher": "https://getsomemaction.com",
+     "url": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -829,6 +864,14 @@
     {
      "publisher": "https://ohiobobcats.com",
      "url": "https://ohiobobcats.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://getsomemaction.com",
+     "url": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4"
+    },
+    {
+     "publisher": "https://themw.com",
+     "url": "https://themw.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
