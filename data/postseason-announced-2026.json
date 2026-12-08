@@ -1,15 +1,13 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-08T08:35:30.643024+00:00",
+ "retrieved_at": "2026-12-08T09:05:55.559315+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
- "requests": 114,
- "unreadable": [
-  "Florida Atlantic: PermissionError"
- ],
+ "requests": 115,
+ "unreadable": [],
  "games": [
   {
    "home": "Army",
@@ -104,10 +102,14 @@
    "away": "UConn",
    "neutral_site": true,
    "start_date": "2026-12-18T16:00:00Z",
-   "venue": "Boca Raton, FL, Flagler Credit Union Stadium",
+   "venue": "Boca Raton, Fla., Howard Schnellenberger Field at Flagler Credit Union Stadium",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
+    {
+     "publisher": "https://fausports.com",
+     "url": "https://fausports.com/calendar.ashx/calendar.ics?sport_id=5"
+    },
     {
      "publisher": "https://uconnhuskies.com",
      "url": "https://uconnhuskies.com/calendar.ashx/calendar.ics?sport_id=2"
