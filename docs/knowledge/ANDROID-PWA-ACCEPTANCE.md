@@ -14,6 +14,10 @@ A phone can only test a site it can reach. This branch is not deployed, and no d
 
 Nothing here needs a purchase, an account, a developer mode or a USB cable.
 
+**Before acceptance (optional):** the nonproduction preview (a private claude.ai page; the link is in the RC report)
+opens on a phone browser when you are signed in. It shows the Records Room with the same compressed, shared generation,
+so step 6 can be tried there early. It is not an installable app, so steps 1, 2, 4, 5 and 7 do not apply to it.
+
 ## Before you start
 
 - An Android phone with Chrome up to date (Settings › Apps › Chrome › App details in store).
@@ -41,7 +45,10 @@ Record a pass or fail for each step, with a screenshot (power + volume down) whe
    - the summary shows a generation number and "every file verified against its manifest";
    - type `Texas Tech 2016` or choose School = Texas Tech and Season = 2016: games from 2016 are listed;
    - tap a game: its details appear, with **Related records** links; tap one and it opens;
-   - the line "Index partitions opened for this question" shows a small number (normally 1–4).
+   - the line "Index partitions opened for this question" shows a small number (1–10).
+   - Index partitions are stored compressed (index schema 2) and decompressed on the phone. Any Chrome from 2020 or later
+     supports this. If the Records Room says it cannot open compressed partitions, record Chrome's version: that is a
+     failure to report, and the rest of the app must keep working.
 7. **Recovery.** In Chrome (not the app) open ⋮ › Settings › Site settings › All sites › the site › **Clear & reset**.
    Open the app again on Wi-Fi. Expected: it reloads and works as in step 2.
 
