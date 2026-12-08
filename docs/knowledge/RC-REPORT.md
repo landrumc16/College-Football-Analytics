@@ -1,104 +1,83 @@
-# Master Knowledge Architecture — foundation release candidate
+# Master Knowledge Architecture — foundational construction, second pass (release candidate)
 
-Status: **nonproduction release candidate on `foundation/knowledge-architecture`**, built on `main` at `792678af`.
-Nothing here is merged or deployed. Production still publishes from the existing files. Merging or migrating needs
-explicit owner approval at a tested SHA.
+Status: **nonproduction release candidate on `foundation/knowledge-architecture`** (includes `main` through `b83632c6`).
+Nothing is merged, migrated or deployed. Production still publishes from the existing files. Merging or migrating
+needs explicit owner approval at a tested SHA. Version 10 maintenance (PR #145, CFP round labels) is kept separate and
+untouched.
 
-## What was built
+## What this pass delivered
 
-| Handoff part | Delivered | Evidence |
+| Directive | Delivered | Evidence |
 |---|---|---|
-| A. Records room | SQLite catalog with immutable versions, opaque IDs, 15 cabinets / 45 drawers / 162 types, audited identities, links pinned to versions, sources and grants, retrieval, hash-verified generations, backup/restore/export | `src/cfa_knowledge/`, `tests/knowledge/` (39 tests) |
-| B. Existing knowledge | 6,897 current records in 11 of 15 cabinets, 28 of 162 types; deterministic rebuild (fingerprint `e68b343f2362…`) | `CABINET-COVERAGE.md`, `cabinet-coverage.json` |
-| C. Lifecycles | 8 events (announced game, kickoff change, result, ranking, playoff selection, coaching change, transfer, finding), each 1.0–1.5 s from filing to verified publication, no analytics run | `lifecycle-demonstration.json` |
-| D. Five destinations | Home, Rankings, Teams, Playoffs and Research read one verified generation; one filing reaches every destination that shows it | `web/src/knowledge.ts`, `web/tests/knowledge-propagation.mjs` |
-| E. Expansion | 12 ordered steps; 1–7 need engineering time only, 8–12 wait for owner-approved sources | `EXPANSION-ROADMAP.md` |
-| F. Operations | Keep GitHub Actions + Pages at $0; no hosted service; 95%/5-minute unproven | `INFRASTRUCTURE-RECOMMENDATION.md`, `operational-failure-register.json` |
+| P1 Fill the cabinets | 50,629 records in 12 of 15 cabinets, 38 of 162 types. Seasons 2016–2025 (8,635 games), memberships, season records, weekly and final polls, per-game team statistics 2016–2026, derived metrics, coaching/continuity/recruiting measures, retrospective evaluations, conference projections, program context, venues. Reconciled with original sources: records 1,310/1,310 by identity; 3 documented score conflicts reproduced and filed as open cases; poll placements 174/177 agree, the rest classified; 2014–2015 recorded as an archive gap | `historical-migration.json`, `CABINET-COVERAGE.md`, `tests/knowledge/history_acceptance.py` |
+| Determinism | An independent rebuild of the full catalog reproduces fingerprint `4cf59b833cde…` exactly (50,629 records) | `cabinet-coverage.json`, `analytical-parity.json` |
+| P2 Analytical parity | All 9 production steps rerun in a tree holding only code plus the 345 inputs rebuilt from catalog records: inputs and outputs byte-identical, no reads outside the tree | `analytical-parity.json`, `engine-inputs.json` |
+| P3 Universal filing | Each acquisition mechanism's artifact (CFBD games and postseason, polls, CFP selections, rapid results) files through one intake with run receipts. Corrections, stale snapshots, same-time conflicts, retries, interruptions, missed runs and season transition are handled | `src/cfa_knowledge/intake.py`, `tests/knowledge/test_intake.py` (9 tests) |
+| P4 Application acceptance | The five named suites run every existing assertion twice: against existing files and against a Records Room generation filed by the real importers from catalog-format fixtures | `web/tests/knowledge-fixture.mjs`; suite results below |
+| P5 Sources and permissions | Zero-cost-first plan per empty cabinet; CFBD terms verified; nothing acquired | `SOURCE-EXPANSION-PLAN.md` |
+| P6 Reliability | $0 harness from artifact write to independent public readback: 24/24 events correct, all within 5 minutes (p95 2.8 s), final state intact | `operational-reliability.json`, `tests/knowledge/reliability_acceptance.py` |
+| P7 Separation | No V10 maintenance change, no revert, no merge | — |
 
-Interactive preview (private artifact): the built app reading the catalog generation. The catalog browser is under
-Research › Data Sources › Records Room.
+## Defects found and fixed in this pass (all branch-only)
 
-## Analytical parity
+1. **A lagging snapshot could withdraw a confirmed final** (found by the reliability harness). A CFBD postseason
+   refresh that had not yet caught up with a rapid result filed the game as not completed. Intake now holds such a
+   row for review and keeps the final; regression test added.
+2. **Full-history publication crashed** (found by `knowledge-propagation`): historical membership rows carry no
+   `program_id`. Publication reads only current-season memberships; a full-build publication test was added.
+3. **The visitor's index grew with the archive** (found by `mobile-smoke`): full history made `catalog.json` 26 MB and
+   the PWA reload timed out. The index now counts every record but lists only the current season and season-less
+   records (12,228 of 50,629; 6.2 MB); research no longer embeds whole forecast-archive documents. The Records Room
+   says so. Size bound added to the acceptance test.
+4. **Empty postseason in the Records Room still showed the section**: fixed in `nextGame.ts`.
+5. `historical-migration.json` now writes sorted keys so identical builds produce identical bytes.
 
-`analytical-parity.json` (catalog fingerprint `e68b343f2362…`):
-
-- **Input:** `data/cfbd-2026-games.json` rebuilt from catalog records is byte-identical to the committed file
-  (SHA-256 `b50efa49…`, 1,094,419 bytes), including the one row held for review (invalid 16–16 tie, game 401907138).
-- **Engine:** the unchanged `python -m cfb_analytics.report --season 2026`, run on the committed input and on the
-  catalog-rebuilt input in scratch copies, writes identical outputs except the build's wall-clock `generated_at`.
-- The frozen engine (`model.py`, `pipeline.py`, `predictions.py`) is unchanged and hash-guarded. Model outputs are not
-  overridden by the catalog; only essential facts (postseason schedule, official field, polls) are.
-
-## Migration and integrity
-
-- `verify`: no problems; rebuilding from the repository gives the same fingerprint every time.
-- Backup → restore into an empty directory → verify passes; a tampered object is rejected (`test_kernel.py`).
-- Publication writes four files, reads them back and checks every SHA-256 before recording the generation. The app
-  checks the same hashes with `crypto.subtle` and falls back to the existing files on any mismatch (knowledge-unit
-  tamper test).
-- Synthetic demonstration records carry provenance `synthetic` and are labelled wherever they appear.
-
-## Tests actually run (on the working tree committed with this report)
+## Tests actually run (working tree committed with this report)
 
 | Check | Result |
 |---|---|
-| `pytest tests/knowledge` | 39 passed |
-| Full Python suite (`pytest -q`) | 1,342 passed, 2 skipped |
-| `npm run build` (tsc + vite) | passed; guarded `style.css` and `editorial-polish.css` byte-identical to main |
-| `knowledge-unit.mjs` | passed: tamper rejection, official field and poll parity, Texas Tech next game, every school's next game equals the shared selector (82 schools) |
-| `next-game-unit.mjs` | passed (legacy path) |
-| `knowledge-propagation.mjs` | passed: kickoff change → Home card, Game Predictions, Teams card, Records Room (game version 2, dependent forecast *Update Pending*); AP release → Poll Rankings, Teams AP tile, Records Room; CFP release → Playoffs official comparison, Records Room |
-| Preview in the artifact viewer | renders; Records Room shows generation 1 verified |
+| Full Python suite (`pytest -q`) | 1,351 passed, 2 skipped (198 s; guard unchanged) |
+| `tests/knowledge` | passed (see final run below) |
+| History acceptance (explicit, `CFB_TEST_LIMIT_SECONDS=900`) | 11 passed, including full-build publication |
+| Reliability acceptance (explicit, `CFB_TEST_LIMIT_SECONDS=600`) | 4 passed |
+| `npm run build` | passed; guarded `style.css` and `editorial-polish.css` byte-identical to main |
 
-### Existing browser suites (same staging for all three runs)
+### Browser suites, local CI-equivalent staging (v5-acceptance staging steps reproduced)
 
-| Suite | main `792678af` | Foundation, no generation (fallback) | Foundation, generation on |
-|---|---|---|---|
-| mobile-smoke | FAIL (backtest region not staged locally) | FAIL (same) | FAIL (same) |
-| editorial-home | FAIL (Home 1,731px > 1,688px budget) | FAIL (same) | FAIL (1,763px) |
-| official-selections | FAIL (Home 1,733px > budget) | FAIL (same) | FAIL (fixture conflict) |
-| poll-rankings | PASS | PASS | FAIL (fixture conflict) |
-| postseason | PASS | PASS | FAIL (fixture conflict) |
-| team-next-game | PASS | PASS | FAIL (fixture conflict) |
-| favorite-next-game | PASS | PASS | FAIL (fixture conflict) |
-| table-usability | PASS | PASS | PASS (after the Records Room fix below) |
-| editorial-polish | FAIL (needs the CI before/after phase) | FAIL (same) | FAIL (same) |
-| team-briefing | PASS | PASS | PASS |
-| school-search | PASS | PASS | PASS |
+Both builds were staged identically and the whole `web/tests` set run on each.
 
-Reading the table:
+| Result | Suites |
+|---|---|
+| Pass on this branch, both modes where applicable | poll-rankings, postseason, team-next-game, favorite-next-game, official-selections, table-usability, knowledge-unit, knowledge-propagation, mobile-smoke (5 widths + Android Chrome PWA install/update/offline/recovery), school-search, offense-defense, market-analysis, market-calculator, prediction-explanations, stat-explanations, strength-scores, v6-scenarios, v6-browser, fast-results, historical-publication, all unit suites |
+| Fail identically on `main` 792678af and this branch | accessibility-pass-d, team-briefing, team-outlook-freshness, device-profiles (need team-intelligence.json, which CI stages only for those steps); beta-analytics (consent dialog needs the CI analytics configuration); editorial-home and editorial-polish (staging-dependent sections; CI phase); model-projections; favorite-defaults; adversarial-reliability (`comparison-empty-same-and-repeated` on both) |
+| Fails on main only | poll-rankings (this branch's updated suite passes) |
 
-- **Fallback equals main on all 11 suites.** With no generation published, the foundation behaves exactly like main.
-- **Fixture conflicts (5):** these suites inject test data by intercepting the legacy files (`poll-snapshot.json`,
-  `postseason-2026.json`, `season-report.json`, `dual-projections.json`). With a generation published, the app reads
-  the catalog instead, so the injected fixture is ignored. They pass on the same build without a generation. Before a
-  production migration they need catalog-format fixtures. They were not changed or weakened.
-- **Genuine finding fixed:** the Records Room cabinet table had a button in each row, which made the shared table
-  standard assume 58px rows and show 15 rows instead of 12. The cabinet filter is now a dropdown and the table passes.
-- **Home height with the generation on:** 1,763px vs 1,731px on main at 375px. The catalog supplies the official seeds,
-  so the next-game card reads "No. 10 Texas Tech at No. 7 Miami (FL)" where main shows poll ranks ("#8 … #5"); the seed
-  label wraps to two lines at phone width. Main already exceeds the 1,688px budget; the owner's Home budget decision
-  is still open.
-- The failures shared with main come from local staging (backtest file, CI phase argument) or the Home budget.
+- Home two-screen height: with the Home briefing staged (production-like) both builds exceed the 1,688 px guide
+  (main 1,731–1,733 px); the owner treats the height as a guideline. Not changed.
+- Before CI staging was reproduced, Scenario Explorer suites failed on the branch only. The cause was a stale local
+  `season-report.json` that did not match the committed scenario snapshot, not code.
 
-## Known limitations
+## Limitations
 
-- Not production: no migration, no production deployment, no merge.
-- Five existing browser suites need catalog-format fixtures before the knowledge path can be the production default.
-- The 95%-within-5-minutes objective is unmeasured; catalog publication takes about 1 s, the rest is GitHub's.
-- Installed-PWA acceptance of the knowledge path and five-width live acceptance have not been run.
-- Coaches are not named (the source records only continuing/new/unknown); players, professional outcomes, schemes and
-  media cabinets are empty because no permitted source exists. Unknown stays unknown.
-- Texas Tech–Utah (Dec 31) is filed as a conditional quarterfinal from the official bracket; production's pair-only
-  matcher excludes it. This is an intentional, documented difference.
-- Dual projections show "Projection unavailable" for the first-round games with the staged data on both main and the
-  foundation; not caused by this work.
-- JavaScript grows by about 2.9 KB gzip; main is already over the historical budget in `beta-analytics.yml`.
+- Not production: no migration, deployment or merge.
+- Latency: the harness measures this repository's chain after an artifact exists. Provider availability, scheduler
+  start delay and Pages deployment are not measured; the production 95%/5-minute figure stays unknown.
+- Mechanisms still write their JSON artifacts; intake reads them. Calling filing directly from each workflow is a
+  production-transition step.
+- Coaches, players, recruits as individuals, professional outcomes, schemes and media remain empty: no approved source.
+  CFBD endpoints for them are unconfirmed and its terms grant no rights to names or likenesses.
+- 2014–2015 seasons are not in the retained archive.
+- The browsable index lists the current season only; earlier seasons are counted and filed, not listed.
+- Installed-PWA acceptance used Android Chrome emulation; no physical device.
+- Evidence objects hash the repository files they document; a build taken while browser suites have rewritten tracked
+  screenshots records those transient bytes. Builds for evidence must run on a clean tree (as this one did).
 
-## Acceptance required before any migration
+## Production-transition requirements
 
-1. Owner review of this RC and the preview; approval of roadmap step 1 at a tested SHA.
-2. Catalog-format fixtures for the five suites above, then all browser suites green in CI with the generation on.
-3. Five-width live acceptance and installed-PWA update/offline checks on the knowledge path.
-4. Parity re-run at the tested SHA (input byte identity, engine outputs).
-5. Owner decision on the Home two-screen budget.
+1. Owner review of this RC and the preview; approval of migration step 1 at a tested SHA.
+2. CI run of every browser suite on that SHA with the generation on (local results above are not CI).
+3. Parity re-run at that SHA (inputs and all 9 outputs byte-identical).
+4. Workflows file through intake in production; the latency ledger records real events (source time, filing time,
+   public readback) before any 95%/5-minute claim.
+5. Owner decisions: Home height guideline; publishing coach and player names (CFBD §8); recruiting upstream rights.
+6. Rollback: the app already falls back to the existing files when no verified generation is present.

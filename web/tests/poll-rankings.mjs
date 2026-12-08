@@ -6,6 +6,7 @@ import { mkdir } from 'node:fs/promises'
 import { setTimeout as delay } from 'node:timers/promises'
 import { chromium } from 'playwright'
 import { chooseSection } from './section-navigation.mjs'
+import { knowledgeGeneration, legacyOnly, serveKnowledge } from './knowledge-fixture.mjs'
 
 const url = 'http://127.0.0.1:4196/', out = 'web/mobile-evidence'
 await mkdir(out, { recursive: true })
@@ -15,13 +16,19 @@ const ap = [['Georgia', 1], ['Utah', 2], ['Notre Dame', 3], ['Texas Tech', 3], [
 const coaches = [['Utah', 1], ['Georgia', 2], ['Texas Tech', 3], ['Notre Dame', 4], ['Miami', 5], ['Alabama', 6]]
 const fixture = { season: report.season, week: 11, source: 'Test fixture', ap_top25: ap.map(([team, rank]) => ({ team, rank })),
   coaches_top25: coaches.map(([team, rank]) => ({ team, rank })) }
+// The same polls as a Records Room generation filed by the real importers: the newest release week, no CFP rankings.
+const filed = await import('node:fs').then(fs => JSON.parse(fs.readFileSync('data/poll-2026-snapshot.json', 'utf8')))
+const week = Math.max(filed.week, ...Object.values(filed.poll_weeks)) + 1
+const GEN = knowledgeGeneration({ withdraw: ['cfp_rankings'], overlay: { 'data/poll-2026-snapshot.json': {
+  ...filed, week, poll_weeks: { ap_top25: week, coaches_top25: week }, ap_top25: fixture.ap_top25, coaches_top25: fixture.coaches_top25 } } })
 let browser
 try {
   for (let i = 0; i < 40; i++) { try { if ((await fetch(url)).ok) break } catch {} await delay(250) }
   browser = await chromium.launch({ headless: true })
-  for (const width of [375, 390, 430, 768, 1536]) {
+  for (const mode of ['existing files', 'Records Room']) for (const width of [375, 390, 430, 768, 1536]) {
     const context = await browser.newContext({ viewport: { width, height: width === 1536 ? 900 : 844 }, serviceWorkers: 'block' })
     await context.route('**/poll-snapshot.json', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fixture) }))
+    if (mode === 'Records Room') await serveKnowledge(context, GEN); else await legacyOnly(context)
     const page = await context.newPage(); page.setDefaultTimeout(15000)
     const errors = []; page.on('pageerror', e => errors.push(e.message))
     await page.goto(url, { waitUntil: 'networkidle' })
@@ -60,9 +67,9 @@ try {
     // Mobile fit: no horizontal page or table overflow.
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'page overflow')
     assert.ok(await page.locator('.poll-rankings-table').evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'poll table overflow')
-    await page.locator('.poll-rankings').screenshot({ path: `${out}/poll-rankings-${width}.png` })
+    await page.locator('.poll-rankings').screenshot({ path: `${out}/poll-rankings-${width}${mode === 'Records Room' ? '-records-room' : ''}.png` })
     assert.deepEqual(errors, [])
-    console.log(`Poll Rankings passed at ${width}px`)
+    console.log(`Poll Rankings passed at ${width}px (${mode})`)
     await context.close()
   }
 } finally { await browser?.close(); try { process.kill(-server.pid, 'SIGTERM') } catch (error) { if (error.code !== 'ESRCH') throw error } }

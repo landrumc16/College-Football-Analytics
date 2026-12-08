@@ -10,6 +10,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { chromium, devices } from 'playwright'
 import { startAsDeclinedVisitor } from './consent-prompt.mjs'
 import { chooseSection, openDestination } from './section-navigation.mjs'
+import { knowledgeGeneration, legacyOnly, serveKnowledge, withGames } from './knowledge-fixture.mjs'
 
 const PORT = 4216, base = `http://127.0.0.1:${PORT}/`
 const report = JSON.parse(await readFile('web/dist/season-report.json', 'utf8'))
@@ -27,6 +28,12 @@ const DUAL = { ...dual, postseason_games: POST.games.map(g => ({ game_id: g.game
   standard: proj(38.5, 27.4, 0.7624), momentum: proj(36.1, 28.0, 0.6866), official: { home_win_probability: 0.707, home_margin: 6.9 } })) }
 // An eliminated team: No. 12 lost its completed first-round game.
 const LOST = { ...POST, games: POST.games.map(g => g.game_id === 'cfp-5-12' ? { ...g, completed: true, home_score: 31, away_score: 17 } : g) }
+// The same postseason files as Records Room generations filed by the real importers (catalog-format fixtures).
+const generation = p => knowledgeGeneration({ overlay: {
+  'data/cfbd-2026-postseason.json': withGames('data/cfbd-2026-postseason.json', p.games.map(({ prediction, ...g }) => g)),
+  'data/postseason-announced-2026.json': withGames('data/postseason-announced-2026.json', []),
+  'web/public/postseason-2026.json': withGames('web/public/postseason-2026.json', p.games) } })
+const GEN = new Map([[POST, generation(POST)], [LOST, generation(LOST)]])
 const outside = report.rankings.map(r => r.team).find(t => !seeds.some(s => s.team === t))
 const clean = t => t.replace(/\s+/g, ' ')
 
@@ -44,11 +51,12 @@ let browser
 try {
   for (let i = 0; i < 40; i++) { try { if ((await fetch(base)).ok) break; } catch {} await delay(500) }
   browser = startAsDeclinedVisitor(await chromium.launch())
-  for (const [label, options] of [['Android Pixel 7', { ...devices['Pixel 7'] }], ['390px', { viewport: { width: 390, height: 844 } }], ['1536px', { viewport: { width: 1536, height: 900 } }]]) {
+  for (const mode of ['existing files', 'Records Room']) for (const [label, options] of [['Android Pixel 7', { ...devices['Pixel 7'] }], ['390px', { viewport: { width: 390, height: 844 } }], ['1536px', { viewport: { width: 1536, height: 900 } }]]) {
     const ctx = await browser.newContext(options)
     await ctx.addInitScript(f => { if (localStorage.getItem('cfba-favorites-v1') === null) localStorage.setItem('cfba-favorites-v1', JSON.stringify([f, null, null])) }, team(10))
     let post = POST
     await ctx.route('**/postseason-2026.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(post) }))
+    if (mode === 'Records Room') await serveKnowledge(ctx, () => GEN.get(post)); else await legacyOnly(ctx)
     await ctx.route('**/dual-projections.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(DUAL) }))
     const page = await ctx.newPage(); await page.clock.setFixedTime(Date.parse(report.retrieved_at) + 60_000)
     const errors = []; page.on('pageerror', e => errors.push(e.message))
@@ -120,7 +128,7 @@ try {
     const out = clean(await page.locator('details.profile-more', { hasText: 'Form, Conference and Postseason Details' }).locator('.team-profile-grid').textContent())
     assert.ok(out.includes('Eliminated from the CFP (No. 12 seed)') && /National Title Odds\s*Eliminated from the CFP/.test(out), out)
     assert.deepEqual(errors, [])
-    console.log(`Team page next game passed at ${label}`)
+    console.log(`Team page next game passed at ${label} (${mode})`)
     await ctx.close()
   }
 } finally {

@@ -11,6 +11,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
 import { startAsDeclinedVisitor } from './consent-prompt.mjs';
 import { openDestination, chooseSection } from './section-navigation.mjs';
+import { knowledgeGeneration, legacyOnly, serveKnowledge } from './knowledge-fixture.mjs';
 
 const PORT = 4397, base = `http://127.0.0.1:${PORT}/`, file = 'web/dist/season-report.json';
 const original = await readFile(file, 'utf8');
@@ -30,15 +31,23 @@ const official = { season: report.season, status: 'official', announced: '2026-1
 const applied = { ...report, official_cfp_selections: official, archived_projected_bracket: report.projected_bracket };
 delete applied.projected_bracket;
 const favorites = [team(1), projected[11].team, outside.team];
+// Records Room: before selections no official field is filed; after, the same official field filed by the real importer
+// from the repository's selections format (seeds and first-round pairings become the selection record and its slots).
+const filed = JSON.parse(await readFile('data/cfp-selections-2026.json', 'utf8'));
+const GEN = {
+  before: knowledgeGeneration({ withdraw: ['selection'] }),
+  after: knowledgeGeneration({ overlay: { 'data/cfp-selections-2026.json': { ...filed, ...official } } }) };
+let phase = 'before';
 
 const server = spawn('npx', ['vite', 'preview', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'], { cwd: 'web', stdio: 'ignore', detached: true });
 let browser;
 try {
   for (let i = 0; i < 60; i++) { try { if ((await fetch(base)).ok) break; } catch {} await delay(300); }
   browser = startAsDeclinedVisitor(await chromium.launch());
-  for (const width of [375, 1536]) {
+  for (const mode of ['existing files', 'Records Room']) for (const width of [375, 1536]) {
     const context = await browser.newContext({ viewport: { width, height: width === 1536 ? 900 : 844 } });
     await context.route('**/*', r => ['127.0.0.1', 'localhost'].includes(new URL(r.request().url()).hostname) ? r.continue() : r.abort());
+    if (mode === 'Records Room') await serveKnowledge(context, () => GEN[phase]); else await legacyOnly(context);
     // Saved teams: a top seed (bye), the projected No. 12 that is not selected, and the team selected in its place.
     await context.addInitScript(f => localStorage.setItem('cfba-favorites-v1', JSON.stringify(f)), favorites);
     const page = await context.newPage();
@@ -46,7 +55,7 @@ try {
     const watch = page.locator('.editorial-playoffs');
     const homeHeight = () => page.evaluate(() => document.documentElement.scrollHeight);
     // Before selections: the projection, labelled as one, never as official.
-    await writeFile(file, JSON.stringify(report, null, 2) + '\n');
+    await writeFile(file, JSON.stringify(report, null, 2) + '\n'); phase = 'before';
     await page.goto(base, { waitUntil: 'networkidle' });
     await watch.waitFor();
     assert.match(await watch.innerText(), /PROJECTED LEADING SEEDS/);
@@ -54,7 +63,7 @@ try {
     assert.doesNotMatch(await watch.innerText(), /OFFICIAL|Official:/);
     if (width < 768) assert.ok(await homeHeight() <= 1688, `pre-selection Home within two phone screens (${await homeHeight()}px)`);
     // After selections: the official top seeds and each saved team's official position; no bubble or projection.
-    await writeFile(file, JSON.stringify(applied, null, 2) + '\n');
+    await writeFile(file, JSON.stringify(applied, null, 2) + '\n'); phase = 'after';
     await page.reload({ waitUntil: 'networkidle' });
     await watch.getByText('OFFICIAL CFP FIELD · TOP SEEDS').waitFor();
     assert.equal(await watch.locator('strong').first().innerText(), seeds.slice(0, 4).map(s => s.team).join(' · '));
@@ -84,7 +93,7 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 1, 'no horizontal overflow');
     assert.deepEqual(errors, []);
     await context.close();
-    console.log(`${width}px: official CFP field, seeds, first round and archived projection displayed`);
+    console.log(`${width}px (${mode}): official CFP field, seeds, first round and archived projection displayed`);
   }
   console.log('OFFICIAL SELECTIONS DISPLAY: PASSED');
 } finally {

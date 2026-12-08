@@ -124,6 +124,10 @@ class Intake:
         outcome = self._classify(old, payload)
         if outcome == "unchanged":
             return outcome
+        if old and old.get("completed") and not completed:
+            # A snapshot that has not caught up (e.g. CFBD after a rapid result) never withdraws a filed final.
+            getattr(self, "held", []).append({"provider_game_id": g["game_id"], "reason": "filed final not withdrawn by a snapshot that lacks it"})
+            return "held_for_review"
         facets = current["facets"] if old else {"school": sorted({home, away}), "game": [rid], "season": [str(season)]}
         facets = {k: v for k, v in facets.items() if k not in {"information_type", "source"}}
         title = current["title"] if old else f"{g['away']} {'vs.' if core['neutral_site'] else 'at'} {g['home']}"
@@ -172,11 +176,12 @@ class Intake:
                          "home_score": e["home_score"], "away_score": e["away_score"], "observed_at": e.get("observed_at")})
         outcomes = Counter()
         observed = doc.get("generated_at")
+        self.held = []
         with self.catalog.transaction():
             for row in rows:
                 outcomes[self._game(row, season, row["observed_at"] or observed, "cfbd", cfa_id("season", f"football/{season}"), None)] += 1
             receipt = self._receipt(mechanism, "cfbd", "web/public/fast-results.json", observed, outcomes, len(rows), 0.0,
-                                    {"revision": doc.get("revision")})
+                                    {"revision": doc.get("revision"), "held": self.held[:200]})
         return {"mechanism": mechanism, "observed_at": observed, "outcomes": dict(outcomes), "receipt": receipt}
 
     # ------------------------------------------------------------------------------------------------ rankings / selection

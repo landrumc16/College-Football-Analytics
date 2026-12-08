@@ -8,7 +8,7 @@ import './records-room.css'
 type Row = { id: string; v: number; kind: string; cabinet: string; drawer: string; title: string; epistemic: string; verification: string
   synthetic: boolean; known_at: string; schools: string[]; sha256: string; stale: boolean }
 type Cabinet = { code: string; name: string; records: number; drawers: { drawer: string; record_types: string[]; records: Record<string, number> }[] }
-type Catalog = { schema: 'cfa-knowledge-catalog/1'; cabinets: Cabinet[]; records: Row[]; sources: { id: string; description: string | null; revoked: number }[] }
+type Catalog = { schema: 'cfa-knowledge-catalog/1'; cabinets: Cabinet[]; records: Row[]; listing?: { season: number; listed: number; counted: number }; sources: { id: string; description: string | null; revoked: number }[] }
 
 const label = (s: string) => s.replace(/_/g, ' ')
 
@@ -40,6 +40,7 @@ export default function RecordsRoom() {
     <Takeaway>{`Generation ${manifest.generation} · ${total.toLocaleString()} current public records in ${filled} of 15 cabinets · every file verified against its manifest`}</Takeaway>
     <p>Published {new Date(manifest.published_at).toLocaleString()} · catalog fingerprint <code>{manifest.catalog_fingerprint.slice(0, 12)}</code> · filings through #{manifest.outbox_through.toLocaleString()}.
       Home, Rankings, Teams, Playoffs and Research read this same generation.</p>
+    {catalog.listing && catalog.listing.listed < catalog.listing.counted && <p>Search lists the {catalog.listing.season} season and records without a season ({catalog.listing.listed.toLocaleString()} of {catalog.listing.counted.toLocaleString()}). Earlier seasons are filed and counted above.</p>}
     <div className="table-wrap"><table><thead><tr><th>Cabinet</th><th>Records</th><th>Drawers in use</th><th>Record types in use</th></tr></thead><tbody>
       {catalog.cabinets.map(c => <tr key={c.code}><th scope="row">{c.code} · {c.name}</th>
         <td>{c.records ? c.records.toLocaleString() : 'None yet'}</td>

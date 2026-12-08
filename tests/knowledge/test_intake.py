@@ -147,3 +147,17 @@ def test_ranking_revision_and_unknown_names(cat):
     unknown["ap_top25"][3]["team"] = "Not A Real School"
     out = Intake(cat).polls(unknown)["outcomes"]
     assert out["identity_case"] == 1  # never guessed; the whole release waits for review
+
+
+def test_a_lagging_snapshot_never_withdraws_a_confirmed_final(cat):
+    post = artifact("data/cfbd-2026-postseason.json")
+    gid = next(g["game_id"] for g in post["games"] if not g.get("completed") and g["game_id"] != UPCOMING
+               and game(cat, g["game_id"])["available"])
+    confirmed = {"generated_at": T(10), "revision": 1, "events": [{"game_id": gid, "home_score": 27, "away_score": 24,
+                                                                    "observed_at": T(10), "status": "confirmed"}]}
+    assert Intake(cat).fast_results(confirmed)["outcomes"] == {"result": 1}
+    lagging = Intake(cat).games(one_game(post, gid, T(11)), mechanism="cfbd_postseason")  # CFBD has not reported it yet
+    assert lagging["outcomes"] == {"held_for_review": 1}
+    current = game(cat, gid)["payload"]
+    assert current["completed"] and (current["home_score"], current["away_score"]) == (27, 24)
+    assert "not withdrawn" in cat.resolve(lagging["receipt"])["payload"]["held"][0]["reason"]

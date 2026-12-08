@@ -47,7 +47,9 @@ def build_facts(catalog, season):
     forecasts = catalog.current(["forecast"], audience="public")
     orgs = {r["record_id"]: r for r in cur["organization"]}
     fbs = {rid for rid, r in orgs.items() if r["payload"].get("division") == "FBS"}
-    membership = {r["payload"]["program_id"]: r for r in cur["membership"] if r["payload"]["season"] == season}
+    # Current-season conference memberships; historical engine-input rows (membership documents) carry no program_id.
+    membership = {r["payload"]["program_id"]: r for r in cur["membership"]
+                  if r["payload"].get("season") == season and "program_id" in r["payload"]}
     coaches = {}
     people = {r["record_id"]: r for r in cur["person"]}
     for s in cur["staff_context"]:
@@ -140,13 +142,21 @@ def build_facts(catalog, season):
     }
 
 
-def build_catalog_index(catalog):
-    """The Records Room: every public current record, by cabinet and drawer, with coverage counts."""
+def _listed(record, season):
+    """Browsable in the published index: records of the current season, or with no season (identities, studies, sources)."""
+    seasons = record["facets"].get("season")
+    return not seasons or str(season) in seasons
+
+
+def build_catalog_index(catalog, season=2026):
+    """The Records Room: coverage counts for every public current record, by cabinet and drawer, and a browsable list of
+    the current season's and season-independent records. Earlier seasons stay filed and counted but are not listed, so the
+    file a visitor loads does not grow with the archive (the full history made it 26 MB)."""
     records = catalog.current(audience="public")
     rows = [{"id": r["record_id"], "v": r["version"], "kind": r["kind"], "cabinet": r["cabinet"], "drawer": DRAWERS[r["kind"]],
              "title": r["title"], "epistemic": r["epistemic"], "verification": r["verification"], "synthetic": r["synthetic"],
              "known_at": r["known_at"], "schools": r["facets"].get("school", [])[:4], "sha256": r["sha256"],
-             "stale": bool(r["stale_dependencies"])} for r in records]
+             "stale": bool(r["stale_dependencies"]), "_listed": _listed(r, season)} for r in records]
     counts = {}
     for row in rows:
         counts.setdefault(row["cabinet"], {}).setdefault(row["drawer"], {}).setdefault(row["kind"], 0)
@@ -161,7 +171,10 @@ def build_catalog_index(catalog):
                 continue
             drawers.append({"drawer": drawer, "record_types": types, "records": filled})
         cabinets.append({"code": code, "name": name, "records": sum(sum(d["records"].values()) for d in drawers), "drawers": drawers})
-    return {"schema": "cfa-knowledge-catalog/1", "cabinets": cabinets, "records": rows,
+    listed = [{k: v for k, v in row.items() if k != "_listed"} for row in rows if row["_listed"]]
+    return {"schema": "cfa-knowledge-catalog/1", "cabinets": cabinets, "records": listed,
+            "listing": {"season": season, "listed": len(listed), "counted": len(rows),
+                        "scope": f"{season} season records and records without a season; earlier seasons are counted, not listed"},
             "sources": [{k: s[k] for k in ("id", "grants", "independence_group", "description", "revoked", "expires_at")} for s in catalog.sources()]}
 
 
@@ -171,7 +184,7 @@ def build_research(catalog):
     out = {}
     for kind in kinds:
         out[kind] = [{"ref": ref(r), "title": r["title"], "epistemic": r["epistemic"], "verification": r["verification"],
-                      "known_at": r["known_at"], "payload": r["payload"] if kind not in {"cfp_simulation", "accountability_result"} else None,
+                      "known_at": r["known_at"], "payload": r["payload"] if kind not in {"cfp_simulation", "accountability_result", "forecast_archive"} else None,
                       "stale_dependencies": r["stale_dependencies"]} for r in catalog.current([kind], audience="public")]
     return {"schema": "cfa-knowledge-research/1", **out}
 
@@ -188,7 +201,7 @@ def publish(catalog, out_dir, season=2026, channel="essential"):
     staging.mkdir()
     files = {}
     files["facts.json"] = _write(staging / "facts.json", dict(build_facts(catalog, season), fingerprint=catalog.fingerprint()))
-    files["catalog.json"] = _write(staging / "catalog.json", build_catalog_index(catalog))
+    files["catalog.json"] = _write(staging / "catalog.json", build_catalog_index(catalog, season))
     files["research.json"] = _write(staging / "research.json", build_research(catalog))
     generation = len(catalog.generations(channel)) + 1
     manifest = {"schema": "cfa-knowledge-manifest/1", "channel": channel, "generation": generation, "season": season,

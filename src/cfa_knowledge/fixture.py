@@ -16,7 +16,7 @@ from pathlib import Path
 from .catalog import Catalog
 from .identity import Identities, cfa_id
 
-WITHDRAWALS = {"selection", "postseason_games"}
+WITHDRAWALS = {"selection", "postseason_games", "cfp_rankings"}
 
 
 def build(spec: dict, out_dir, season=2026):
@@ -44,6 +44,10 @@ def build(spec: dict, out_dir, season=2026):
                     for g in catalog.current(["game"]):
                         if g["payload"].get("season_type") == "postseason":
                             catalog.withdraw(g["record_id"], "fixture: no postseason games listed yet")
+                if item == "cfp_rankings":
+                    for r in catalog.current(["ranking_release"]):
+                        if r["payload"].get("poll") == "CFP Rankings":
+                            catalog.withdraw(r["record_id"], "fixture: no CFP rankings in this scenario")
             return publish(catalog, out_dir, season=season)
         finally:
             if previous is None:

@@ -116,3 +116,16 @@ def test_engine_parity_from_catalog_inputs(built, tmp_path):
     result = engine_parity(built["catalog"], pinned_clock(), tmp_path, rebuild, steps=steps)
     assert result["all_parity"], result["steps"]
     assert result["inputs_byte_identical"] == result["external_inputs"] >= 2
+
+
+def test_the_full_build_publishes_a_verified_generation(built, tmp_path):
+    from cfa_knowledge.publish import publish
+    receipt = publish(built["catalog"], tmp_path / "pub")
+    assert receipt["verified_readback"]
+    facts = json.loads((tmp_path / "pub" / "facts.json").read_bytes())
+    tech = next(s for s in facts["schools"] if s["name"] == "Texas Tech")
+    assert tech["conference"] == "Big 12"  # current memberships survive the historical membership rows
+    index = json.loads((tmp_path / "pub" / "catalog.json").read_bytes())
+    assert index["listing"]["counted"] == sum(c["records"] for c in index["cabinets"]) > 50_000  # every record counted
+    sizes = {name: meta["bytes"] for name, meta in receipt["files"].items()}
+    assert max(sizes.values()) < 8_000_000, sizes  # the visitor's files do not grow with the archive

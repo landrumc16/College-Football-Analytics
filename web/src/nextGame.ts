@@ -25,7 +25,7 @@ export function usePostseason(): Postseason | null {
   const [data, setData] = useState<Postseason | null>(null)
   useEffect(() => {
     let on = true
-    void loadKnowledge().then(k => k ? (on && setData(postseasonFromFacts(k)), undefined) : fetch(import.meta.env.BASE_URL + 'postseason-2026.json', { cache: 'no-store' })
+    void loadKnowledge().then(k => k ? void (on && (p => p.games.length && setData(p))(postseasonFromFacts(k))) : fetch(import.meta.env.BASE_URL + 'postseason-2026.json', { cache: 'no-store' })
       .then(r => (r.ok && r.headers.get('content-type')?.includes('json') ? r.json() : null))
       .then((d: Postseason | null) => { if (on && d?.games?.length) setData(d) }))
       .catch(() => {})

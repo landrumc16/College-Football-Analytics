@@ -45,4 +45,6 @@ def run_parity(catalog, work: Path):
 
 
 def write_history(report, gaps):
-    _write_json(DOCS / "historical-migration.json", {"reconciliation": report, "filing_gaps": gaps})
+    # Sorted keys: some sections are built from sets, so insertion order would churn between identical builds.
+    value = json.loads(json.dumps({"reconciliation": report, "filing_gaps": gaps}, default=str))
+    (DOCS / "historical-migration.json").write_text(json.dumps(value, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
