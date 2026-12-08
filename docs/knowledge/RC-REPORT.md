@@ -1,108 +1,115 @@
-# Master Knowledge Architecture — foundational construction, third pass (release candidate)
+# Master Knowledge Architecture — foundational construction, fourth pass (release candidate)
 
-Status: **nonproduction release candidate on `foundation/knowledge-architecture`**. Nothing is merged, migrated or
-deployed. Production still publishes from the existing files. Merging or migrating needs explicit owner approval at a
-tested SHA. Version 10 maintenance (PR #145) is kept separate and untouched. No source was acquired and no paid
-service was used.
+**Status: a nonproduction release candidate on `foundation/knowledge-architecture`.**
+- Nothing is merged, migrated or deployed. Production still publishes from the existing files.
+- Merging, migrating or starting any transition stage needs your explicit approval at a tested SHA.
+- Version 10 maintenance (PR #145) is kept separate and untouched.
+- No source was acquired, no message was sent, and no paid service or storage was used.
+- The frozen engine (model.py, pipeline.py, predictions.py) and the approved stylesheets are unchanged.
+
+The third-pass report is preserved in the branch history (commit `0173b5c8` and earlier).
 
 ## What this pass delivered
 
 | Directive | Delivered | Evidence |
 |---|---|---|
-| P1 Foundational acceptance | A nonproduction CI workflow builds the full catalog, files through intake, checks parity, takes a backup, runs the acceptance modules, then on a **fresh runner** restores from the retained backup artifact, rolls back a labelled change and republishes; a third job runs the browser suites with the generation staged | `.github/workflows/knowledge-acceptance.yml`, `src/cfa_knowledge/drill.py`, CI results below |
-| P1 Local vs actual reliability | Kept separate: the local harness measures the chain after an artifact exists; the production ledger is reported on its own, and source-to-public stays **unknown** because no production event carries both timestamps | `reliability-scope.json` |
-| P1 Android | Physical-device steps prepared (install, update, offline, recovery, Records Room) for the owner or a tester; not executed | `ANDROID-PWA-ACCEPTANCE.md` |
-| P2 Scalable retrieval | The app no longer downloads the records room. A generation holds a partitioned, hash-verified index (records, words, school × decade, cabinet × season pages); a question opens 1–10 partitions. Filters: cabinet, season and decade, school, free text, exact record id; related and referencing records open on demand | `src/cfa_knowledge/index.py`, `web/src/recordsIndex.ts`, `web/src/RecordsRoom.tsx`, `index-scale.json` |
-| P3 Knowledge expansion | 50,728 records in 13 of 15 cabinets (46 of 162 types). New: first-party concept library (83 entries, SC and HI) and four cross-cabinet investigations (RS) | `CABINET-COVERAGE.md`, `cabinet-coverage.json` |
-| P4 Permissions | Register of 12 sources separating facts, names, likeness, trademarks, copyright and contracts; CFBD person endpoints confirmed (not acquired); seven questions drafted for CFBD, **not sent** | `PERMISSION-REGISTER.md`, `CFBD-PERMISSION-REQUEST-DRAFT.md` |
-| P5 Expertise framework | Domains, relations, evidence ladder and rules; no team-specific tactical evaluation, no named people | `FOOTBALL-EXPERTISE-FRAMEWORK.md`, `data/knowledge/football-concepts.json` |
-| P6 Institutional research | Four reproducible investigations filed with question, run, inputs by cabinet, input digest, seed, result, contradictions, limitations and implication | `src/cfa_knowledge/investigations.py`, table below |
-| P7 Simplicity | Plain Python and TypeScript; no new dependency or service | — |
+| **P1** Model-projections failure | **Outdated expectation, not an app defect.** After the conference championships, Texas Tech has no remaining regular-season games but does have a bowl game. The app correctly says "No remaining regular-season games match this selection." The test now derives the expected text from the postseason data. The original requirement (an honest empty state) is preserved | `web/tests/model-projections.mjs` |
+| **P1** Browser steps with the generation active | The controlled-stage tests now withhold the live generation, as they already withheld other live files. Every browser step passed locally with the generation staged (list below) | `web/tests/season-stage.mjs` |
+| **P1** Parity at the final catalog | 345 engine inputs and 9 outputs byte-identical, rebuilt from 50,970 records | `analytical-parity.json` |
+| **P1** Android and preview | Steps updated for compressed partitions. The preview was updated to this pass's generation and checked | `ANDROID-PWA-ACCEPTANCE.md`, preview below |
+| **P2** Operational transition | Four stages: dormant (the default, failing closed), parallel, observation and active. Seven timestamps are measured per item, each tagged with its origin. An activation gate lists the blockers. A rehearsal was run on the production ledger's 10 actual games. **Nothing is executed in production** | `transition.py`, `TRANSITION-PLAN.md`, `transition-rehearsal.json` |
+| **P3** Football knowledge | Library grown from 83 to **313 entries** across all twelve named areas, with 195 acyclic relations. 56 entries await a citation and 13 are hypotheses. No team-specific schemes, player evaluations or invented history | `football-concepts.json`, `FOOTBALL-EXPERTISE-FRAMEWORK.md` |
+| **P4** Permissions | Complete CFBD request **for your review, not sent**: recipient verified in their terms §14, subject, seven questions. Also an NCAA.com usage review and a source-alternatives investigation. Facts, copyright, contract, trademark and likeness are assessed separately | `CFBD-PERMISSION-REQUEST-DRAFT.md`, `NCAA-COM-USAGE-REVIEW.md`, `SOURCE-ALTERNATIVES.md`, `PERMISSION-REGISTER.md` |
+| **P5** Institutional research | Four new studies, eight in total. Each has controls, a 95% interval, alternative explanations and an independent replication on 2016–2020 vs 2021–2025. One new null result is preserved. No methodology change | `investigations.py`, table below |
+| **P6** Storage | Size per generation cut from **187 MB to 29 MB**; two generations share storage and need 32 MB. Each filing uploads only the partitions it changed | `STORAGE-EFFICIENCY.md`, `index-scale.json` |
+| **P7** Requirements | Updated against all 104 requirements, with a blocking dependency named for every one of the 48 not yet implemented | `requirements-traceability.csv`, `REQUIREMENT-DEPENDENCIES.md` |
 
-## Scalable retrieval (P2)
+## Storage (P6)
 
-| Dataset | Records | Partitions | Total | Largest question |
-|---|---:|---:|---:|---:|
-| real catalog, 50,728 public current records | 50,728 | 336 | 187 MB | 2.9 MB (1.55% of total) |
-| synthetic, 250,000 records | 250,000 | 1,400 | 506 MB | 2.9 MB (0.57% of total) |
-| synthetic, 1,000,000 records | 1,000,000 | 3,632 | 1,823 MB | 1.0 MB (0.06% of total) |
+**Why the index was about 187 MB:** repetition. Each record's listing row was repeated under every word, school-decade and season it was filed under, and field names and identifiers repeated on every row. The text compressed 6.5×.
 
-Bytes for one question stay flat as the archive grows; the larger datasets are synthetic, labelled in every payload
-and never filed or published. Words that would post to more than 1,500 records are listed as "broad" rather than
-posted, so the client asks for a narrower word or a filter instead of downloading a huge list. A browser test
-asserts that finding and opening a record requests between 1 and 10 partitions.
+**What changed:**
+- **Index schema 2.** Every partition is stored as deterministic gzip and verified twice: the stored bytes against `sha256`, and the decoded JSON against `raw_sha256`.
+- **Shared, content-addressed parts** (`parts/<aa>/<sha256>.json.gz`). Retained generations share unchanged partitions, and partitions no generation names are pruned.
+- **Download per question:** the bytes for one question fell by the same factor, and a question still opens 1–10 partitions.
 
-**Size limit.** Each generation is about 190 MB of static files, and publication keeps two index generations. That fits
-GitHub Pages' 1 GB site limit today, but an archive of roughly a million records (about 1.8 GB) would not; at that
-size, partitions would need another static host or object storage. Gzip transfer is about one tenth of the raw bytes.
+| Dataset | Before | After |
+|---|---:|---:|
+| Real catalog, one generation | 186.8 MB | 28.9 MB |
+| Two retained generations | 373.6 MB | 32.4 MB |
+| 1,000,000 synthetic records | 1,823 MB | 111 MB |
 
-## Cross-cabinet investigations (P6)
+**Considered but not done:**
+- **Compact keys:** they would save only 5.7% after compression.
+- **Row references:** they would cost an extra fetch per question.
 
-All use only retained records; bootstrap intervals use 2,000 resamples with seed 2026; each run files its input digest.
+## Transition rehearsal (P2), on actual events
 
-| Question | Cabinets | Sample | Result | Filed as |
-|---|---|---:|---|---|
-| After a change of dominant head coach, does win percentage change differently from programs that kept their coach, once regression toward the mean is removed? | CO, HI | 1,092 season pairs | Residual difference −0.071 in win percentage (95% interval −0.098 to −0.042); unadjusted −0.036 | Finding |
-| Is the share of last season's roster that returns associated with the change in win percentage? | PL, HI | 1,171 season pairs | r = 0.036 (−0.024 to 0.094) | Null result |
-| Is mean recruiting grade associated with win percentage in the same season? | RE, HI | 1,310 team-seasons | r = 0.335 (0.283 to 0.384) | Finding (association, not cause) |
-| How many points is home field worth between FBS teams, and was 2020 different? | GE | 6,961 games | Mean home margin +4.3 points; 2020 was 2.35 points lower (−4.14 to −0.45) | Finding |
+| Segment | Items | Median | Clock |
+|---|---:|---:|---|
+| Kickoff → source available | 3 | 3 h 49 min | actual |
+| Source available → detected | 3 | 126 s | production |
+| Validated → filed | 10 | 0.008 s | local |
+| Filed → published | 10 | 0.25 s | local |
+| Published → independent readback | 10 | < 0.01 s | local |
 
-Limitations are filed with each result: observational data; dominant-coach attribution per season; recruiting grades
-from an upstream publisher and no schedule-strength control; the raw home margin is not adjusted for team strength
-(home teams are often stronger); 2020 schedules were irregular. The possible predictive implications are recorded as
-hypotheses only; **the protected prediction engine is unchanged**.
+- **Objective (95% within 5 minutes): unknown.** No production chain is complete.
+- **The ledger's gap:** 3 of its 12 items record availability and 7 record publication, but none records both.
+- **Comparison rule:** segments that mix a production time with a local time are excluded rather than compared.
+- **Representative evidence** requires 100 games, 6 ranking releases, 6 game days, 3 Saturdays and a 40-game day. The rest of the 2026 season cannot supply that, so activation evidence realistically comes in the 2027 season.
 
-## Tests actually run
+## Institutional research (P5)
 
-All local runs used this commit's working tree; CI results for the pushed commit are reported separately.
+| Study | Controlled estimate (95% interval) | Replication | Verdict |
+|---|---|---|---|
+| Pace and scoring | r = 0.162 (0.104 to 0.221) | Both halves agree in sign | Supported |
+| Turnover margin persistence | Year-to-year r 0.195 vs yards per play 0.518; difference 0.323 (0.257 to 0.387) | Both halves | Supported: turnover margin is far less persistent |
+| 2023 clock rule and plays per game | −2.72 plays, but a placebo period shows −2.59; beyond trend −0.13 (−2.42 to 2.36) | — | **Null result, preserved** |
+| Explosive-play margin | r = 0.216 (0.195 to 0.237) | Both halves | Supported |
+
+Together with the four third-pass studies, eight investigations are filed in RS with inputs, digests and limitations. These are research evidence, not authorization to change the protected prediction methodology.
+
+## Tests actually run (this pass)
 
 | Check | Result |
 |---|---|
-| Full Python suite (`pytest -q`, guard unchanged at 300 s) | 1,355 passed, 2 skipped in 237 s |
-| `tests/knowledge` (kernel, intake, index, handoff contracts) | 52 passed |
-| Acceptance modules (history 13, reliability 4, index 5, drill 3; explicit, raised per-test limit) | 25 passed in 596 s |
-| Index scale (`python -m cfa_knowledge.scale`) | real catalog plus 250,000 and 1,000,000 synthetic records (table above) |
-| Browser, local CI-equivalent staging, generation staged | `records-index-unit`, `knowledge-unit`, `knowledge-propagation` (1–10 partitions per question), poll-rankings, postseason, team-next-game, favorite-next-game, official-selections, mobile-smoke, table-usability passed |
-| Preview smoke (published build, 390 px) | Records Room opened generation 1; "Texas Tech Miami" fetched 4 partitions; no page errors |
-| CI Python model tests, `d9df58c7` (run 48086497958) | pytest 1,355 passed, 2 skipped in 250 s (guard unchanged); security and dashboard build passed. The first attempt failed in two Vite builds on npm's optional-dependency install bug (`@rollup/rollup-linux-x64-gnu`; no `web/` change since the last green run); a re-run of the failed jobs passed |
-| CI Records Room acceptance, `d9df58c7` (run 48086497953) | **file-and-back-up passed** (full build, intake, parity, backup, 25 acceptance tests); **restore-and-roll-back passed** on a fresh runner from the retained backup artifact; **browser failed** at `model-projections` line 124, after the generation check, partitioned-index propagation, poll rankings, mobile/PWA journeys, editorial home, V6, market, strength, school search and Offense & Defense steps passed. The same assertion fails on current `main` (`d26498b4`) under identical local staging, so it is pre-existing and data-dependent (a "no remaining games" state after Selection Sunday), not caused by this branch. CI skipped the later steps; locally, postseason, official-selections, team/favorite next game and table-usability passed |
+| Full Python suite, local (`pytest -q`, guard unchanged) | 1,361 passed, 2 skipped in 283 s |
+| `tests/knowledge` | 52 passed (after schema 2), then the new transition tests |
+| Acceptance modules | history plus drill 16 passed (489 s); index 9 passed; transition 4 passed (29 s) |
+| Full catalog rebuild | 50,970 records, verified; publish readback verified; coverage regenerated; parity all true |
+| Browser with the generation staged, local | prediction-explanations, postseason, official-selections, favorite-next-game, team-next-game, editorial-home (controlled), market-calculator, market-analysis (controlled), stat-explanations, team-briefing, accessibility-pass-d, PWA assets and poll snapshot, model-projections, knowledge-propagation, knowledge-unit, mobile-smoke, records-index-unit |
+| Preview, local browser (decoded parts) | Generation verified; "Texas Tech 2016" returned 49 results, opened 3 partitions, no page errors |
+| CI | Reported with the final tested SHA in the delivered RC summary |
 
-## Defects found and fixed in this pass (branch-only)
+**A CI finding fixed in this pass.** At `0173b5c8` the CI fast suite took 315 s, over its unchanged 300 s guard, after the transition tests were added. The catalog-building transition tests were moved into `transition_acceptance.py`, which the Records Room workflow runs; the pure stage, report and gate tests stay in the fast suite. The guard was not changed.
 
-1. **Suite time budget.** Adding catalog-building tests pushed the CI Python suite to 343 s against the unchanged
-   300 s guard. The catalog-building tests moved into explicit acceptance modules that the Records Room workflow
-   runs; the fast suite now takes about 237 s. The guard was not changed.
-2. A single school's index partition grew with history; it is now keyed by school and decade.
-3. The browser propagation test read the detail panel before the on-demand fetch finished; it now waits for the
-   chosen record.
-4. An investigation's contradiction text was written before the data; it is now computed, and empty when signs agree.
+## Preview
 
-## Production-transition recommendation
+- **Link:** https://claude.ai/artifact/VZJ2d3KkTEMee7dU3w5Vic (private to you). It is updated to this pass's generation: 50,970 records, schema 2, shared parts.
+- **One difference from a real deployment.** The preview host serves no binary archive type, so the preview carries the same parts decoded, as `.json`.
+  - The app verifies them against `raw_sha256`, the same path it uses when a host decodes gzip in transit.
+  - GitHub Pages serves the compressed files as the generation stores them.
 
-**Recommendation: do not migrate yet. Approve a staged transition after the blockers below are cleared.** The
-foundation is ready for review as a nonproduction RC: the records room rebuilds deterministically, reproduces every
-engine input and output byte-identically, restores from an independent backup, and serves the app in small verified
-pieces. What it does not yet have is production evidence.
+## Recommendation
 
-Suggested order, each step owner-approved at a tested SHA:
+**Do not migrate yet. Approve stage 1 (dormant) when you are ready.** Stage 1 adds the code with nothing filed or published. Stage 2 (parallel filing) follows only with your separate approval. Activation must wait for:
+- representative production evidence (realistically the 2027 season);
+- a physical Android run;
+- your approval at a tested SHA.
 
-1. Merge the foundation code with the Records Room **off** in production (the app already falls back to existing
-   files when no verified generation is present).
-2. Let production workflows file through intake alongside today's files; record real source, filing and public
-   timestamps in the latency ledger.
-3. Publish the Records Room generation once two weeks of production ledger events meet the objective, and after a
-   physical Android check.
+## Decisions for you
+
+1. **Send the CFBD request?** It is complete and unsent. Before anything is sent, you choose the "From" address.
+2. **Publishing person names:** yes or no. This decision, together with CFBD's reply, unblocks about 19 requirements.
+3. **NCAA.com.** Choose option B (remove it from automated use, recommended), A or C, as a Version 10 maintenance item.
+4. **The 2014–2015 CFBD backfill.** It uses terms the project already follows and stays within the free quota.
+5. **A reviewer** for the concept library.
+6. **Approve stage 1** of the transition, at a tested SHA.
 
 ## Remaining blockers
 
-- `model-projections` browser suite fails on `main` and this branch alike (line 124, season-stage data); it needs a production-maintenance fix outside this pass before CI can run the later browser steps in one job.
-
-- Production source-to-public latency: no production event has both timestamps; the 95%/5-minute objective is unknown.
-- Physical Android PWA acceptance not run (instructions prepared).
-- Person-level knowledge (coaches, players, recruits, professional outcomes) waits on CFBD's written answers and the
-  owner's decision about publishing names. The draft questions need owner review before sending.
-- **For owner review:** NCAA.com's Terms of Service prohibit reproducing or publishing its content. The existing poll
-  pipeline lists NCAA.com among poll publishers; whether that use fits the terms should be reviewed.
-- Dated historical events await citations from sources that could not be reached here.
-- Hosting size at much larger archives (above).
-- 2014–2015 seasons are not in the retained archive.
+- **Production timing:** the source-to-public objective is unknown, with 0 complete production chains.
+- **Android:** physical acceptance has not been run. The steps are prepared.
+- **People and film:** person-level knowledge (F family) and film (G family) are blocked by permissions, not by engineering.
+- **Citations:** 56 library entries await citations from hosts this environment cannot reach.
+- **History:** the 2014–2015 seasons await the backfill go-ahead.
