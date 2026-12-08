@@ -2,7 +2,9 @@
 
 Second development pass, P5. **Nothing in this plan has been acquired.** It ranks candidate sources for the cabinets
 that are still empty, zero-cost first, and records exactly what has been verified about each one's permissions.
-Every acquisition needs owner approval before it starts. Unknown terms stay unknown, and a source is never treated as
+Every acquisition needs owner approval before it starts.
+
+**Third-pass update (2026-12-08):** the CFBD person-level endpoints are now confirmed from the official `cfbd-python` client README (`/coaches`, `/coaches/tenures`, `/roster`, `/player/search`, `/player/portal`, `/recruiting/players`, `/draft/picks`); still not acquired. The current source-by-source status, including nflverse (CC BY 4.0) and NCAA.com (terms prohibit reproduction), is in `PERMISSION-REGISTER.md`, and the questions for CFBD are drafted, unsent, in `CFBD-PERMISSION-REQUEST-DRAFT.md`. Where this plan says "unconfirmed endpoint", read the register instead. Unknown terms stay unknown, and a source is never treated as
 permitted because it is reachable.
 
 ## Evidence gathered on 2026-12-08

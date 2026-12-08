@@ -1,4 +1,9 @@
-"""Intake from committed artifacts, backup, and the restore/rollback drill (CI runs the drill on a separate runner)."""
+"""Intake from committed artifacts, backup, and the restore/rollback drill (CI also runs the drill on a separate runner).
+
+Acceptance module, run explicitly (builds a catalog, beyond the default suite's time budget):
+
+    CFB_TEST_LIMIT_SECONDS=300 PYTHONPATH=src python -m pytest -q tests/knowledge/drill_acceptance.py
+"""
 from __future__ import annotations
 
 import json

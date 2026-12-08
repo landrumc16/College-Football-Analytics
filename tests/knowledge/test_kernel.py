@@ -132,4 +132,4 @@ def test_coverage_inventory_matches_catalog(built):
     assert len(data["cabinets"]) == 15
     assert data["totals"]["records"] == built["catalog"].verify()["counts"]["records"]
     empty = {c["code"] for c in data["cabinets"] if not c["records"]}
-    assert empty == {"PL", "PR", "SC", "ME"}
+    assert empty == {"PL", "PR", "ME"}  # SC holds the first-party concept library

@@ -41,7 +41,14 @@ SOURCES = {
                       "Evidence and archive files in the public repository, registered by hash (metadata only)."),
     "cfa-operations": ({"metadata": ["store", "read", "analyze", "publish"], "facts": ["store", "read", "analyze", "publish"]}, "cfa-first-party",
                        "Operational records: failures, incidents and recovery evidence."),
+    "cfa-editorial": ({"facts": ["store", "read", "analyze", "publish"], "metadata": ["store", "read", "analyze", "publish"]}, "cfa-first-party",
+                      "First-party football reference written for this project (general definitions; dated claims await citation)."),
 }
+
+# Football concept library: evidence status -> (epistemic class, verification). Definitions are provisional until reviewed;
+# dated claims stay unresolved until cited; tactical interactions and hypotheses are never filed as facts.
+CONCEPT_EVIDENCE = {"general_definition": ("fact", "provisional"), "pending_citation": ("fact", "unresolved"),
+                    "commonly_described_interaction": ("hypothesis", "unresolved"), "hypothesis": ("hypothesis", "registered")}
 
 # Round is decided once, here, as a structured field. Pages never parse labels.
 ROUNDS = [("national_championship", r"\b(National Championship)\b"), ("semifinal", r"\bSemifinal\b"),
@@ -591,6 +598,40 @@ class Importer:
                        "payload": item, "source_ids": ["cfa-research"], "facets": {"subject": ["research", "agenda"]},
                        "epistemic": "unresolved_question", "verification": "registered", "provenance": "derived", "links": [self.link("documents", ev)]})
 
+    # ---------------------------------------------------------------- SC / HI: football expertise
+    def expertise(self):
+        """File the first-party concept library (data/knowledge/football-concepts.json) with its relationships."""
+        data, path = read_json("data/knowledge/football-concepts.json")
+        ev = self.evidence(path, "Football concept library (first-party reference)")
+        entries = {e["id"]: e for e in data["entries"]}
+        rid = {key: cfa_id(e["kind"], "football-concepts/" + key) for key, e in entries.items()}
+        done = set()
+
+        def file_entry(key, trail=()):
+            if key in done:
+                return
+            if key in trail:
+                raise ValueError(f"concept relation cycle: {' -> '.join(trail + (key,))}")
+            e = entries[key]
+            for rel in e.get("relations", []):
+                file_entry(rel["target"], trail + (key,))
+            epistemic, verification = CONCEPT_EVIDENCE[e["evidence_status"]]
+            payload = {**{k: v for k, v in e.items() if k != "relations"},
+                       "evidence_meaning": data["evidence_statuses"][e["evidence_status"]],
+                       "relations": [{"type": r["type"], "meaning": data["relation_types"][r["type"]], "target": rid[r["target"]],
+                                      "target_key": r["target"]} for r in e.get("relations", [])],
+                       "authorship": data["authorship"]}
+            facets = {"subject": ["football knowledge", e["domain"]], "discipline": ["Football Expertise"], "scheme": [key]}
+            if e.get("year"):
+                facets["period"] = [str(e["year"])]
+            self.file({"record_id": rid[key], "kind": e["kind"], "title": e["title"], "payload": payload, "source_ids": ["cfa-editorial"],
+                       "facets": facets, "epistemic": epistemic, "verification": verification, "provenance": "derived",
+                       "links": [self.link("documents", ev)] + [self.link("related_to", rid[r["target"]]) for r in e.get("relations", [])]})
+            done.add(key)
+
+        for key in entries:
+            file_entry(key)
+
     # ---------------------------------------------------------------- EV: operations and evidence
     def operations(self):
         record = ROOT / "docs/knowledge/operational-failure-register.json"
@@ -654,10 +695,13 @@ def populate(catalog: Catalog, history: bool = True, identities: Identities | No
     imp = Importer(catalog, identities)
     for step in (imp.sources, imp.organizations, imp.season, imp.games, imp.rankings, imp.selection, imp.championships,
                  imp.coaches, imp.statistics, imp.recruiting_and_history, imp.models, imp.forecasts,
-                 imp.accountability_and_archives, imp.research, imp.operations, imp.evidence_archive, imp.handoff):
+                 imp.accountability_and_archives, imp.research, imp.expertise, imp.operations, imp.evidence_archive, imp.handoff):
         step()
     imp.history_report = None
     if history:
         from .history import History
         imp.history_report = History(imp).run()
+        # Cross-cabinet investigations need the 2016-2025 record, so they run after the history is filed.
+        from .investigations import file_all
+        imp.investigations = file_all(imp)
     return imp

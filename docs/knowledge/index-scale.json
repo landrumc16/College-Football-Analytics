@@ -3,39 +3,39 @@
  "runs": [
   {
    "broad_words": 35,
-   "build_seconds": 6.5,
+   "build_seconds": 6.6,
    "bytes_per_question": {
     "one cabinet x season page": 263495,
     "one school, one decade": 863131,
-    "open one record": 1037261,
-    "two-word name or title search": 2903308
+    "open one record": 1031652,
+    "two-word name or title search": 2904717
    },
-   "dataset": "real catalog, 50,629 public current records",
+   "dataset": "real catalog, 50,728 public current records",
    "largest_partition_bytes": {
     "browse": 263495,
-    "records": 1116915,
+    "records": 1111513,
     "school": 1254375,
-    "search": 1941915
+    "search": 1941873
    },
-   "largest_question_share_of_total": 0.01557,
+   "largest_question_share_of_total": 0.01555,
    "median_partition_bytes": {
     "browse": 35863,
-    "records": 1022113,
+    "records": 1024502,
     "school": 726528,
-    "search": 594568
+    "search": 599584
    },
-   "partitions": 335,
-   "records": 50629,
+   "partitions": 336,
+   "records": 50728,
    "shards": {
     "records": 97,
     "school": 44,
     "search": 68
    },
-   "total_bytes": 186457638
+   "total_bytes": 186798240
   },
   {
    "broad_words": 54,
-   "build_seconds": 20.4,
+   "build_seconds": 20.8,
    "bytes_per_question": {
     "one cabinet x season page": 200400,
     "one school, one decade": 614866,
@@ -67,7 +67,7 @@
   },
   {
    "broad_words": 192,
-   "build_seconds": 85.7,
+   "build_seconds": 87.1,
    "bytes_per_question": {
     "one cabinet x season page": 210060,
     "one school, one decade": 630422,

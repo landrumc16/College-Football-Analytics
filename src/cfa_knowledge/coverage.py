@@ -11,40 +11,39 @@ from pathlib import Path
 from .catalog import CABINET_NAMES, TYPES
 
 GAPS = {
-    "ID": ("Programs and conferences only (138 FBS programs, 578 non-FBS opponents, 11 conferences). No player, coach "
-           "or venue identities: the repository holds no named people.",
-           "Venue identities from the existing CFBD game feed; people only from a source that names them."),
-    "SE": ("2026 season, CFP 2026 competition and format version, 138 conference memberships, the four first-round "
-           "slots. Prior seasons' memberships and rule versions are not filed.",
-           "File historical memberships from the existing 2014-2025 research data."),
-    "GE": ("All 2026 regular-season and postseason games in the CFBD feed plus announced bowls. One completed game "
-           "(Washburn 16, Colorado School of Mines 16, game 401907138) is rejected as an invalid tie and held for review. "
-           "No drives or plays are filed (the raw per-game storage was excluded from the repository).",
-           "File prior-season games from the research archive; drives/plays only in a private store."),
-    "ST": ("2026 team season statistics (138) and their definition. No player or game-level box scores.",
-           "File per-game team statistics from the existing v8 pipeline outputs."),
-    "RA": ("CFP rankings weeks 11-15, AP and Coaches weeks 14-15, the 2026 official CFP selection and 10 conference "
-           "championships. Earlier poll weeks and historical honors are not in the repository.",
-           "Earlier 2026 poll weeks from the permitted poll sources already used in production."),
-    "PL": ("Empty. The repository contains no player rosters or careers.",
-           "Needs a permitted roster source; not acquired (no restricted-source acquisition)."),
-    "RE": ("133 recruiting acquisition cohorts (team-level). No individual recruits or transfer transactions.",
-           "Transfer events only from a permitted source; the lifecycle demonstration is labeled synthetic."),
-    "CO": ("Head-coach continuity (continuing/new/unknown) for 138 programs. The source does not name coaches, so no "
-           "person identities or appointments are filed; names stay unknown.",
-           "Named appointments need a source that names coaches; the lifecycle demonstration is labeled synthetic."),
-    "PR": ("Empty. No professional-outcome data in the repository.", "Not scheduled; requires a permitted source."),
-    "HI": ("136 program history summaries from the existing research data.", "Season-by-season records from the research archive."),
-    "SC": ("Empty. No scheme or tactical data in the repository.", "Not scheduled."),
+    "ID": ("Programs and conferences (727 organizations) and 41 venues. No player or coach identities: the repository "
+           "holds no named people.",
+           "People only from a source that permits names (see PERMISSION-REGISTER.md)."),
+    "SE": ("Seasons 2016-2026 with conference memberships (1,586), the CFP 2026 competition, format version and the four "
+           "first-round slots.", "Pre-2016 seasons need a readable, permitted historical source."),
+    "GE": ("12,479 games, 2016-2026, from the retained research archive and the 2026 CFBD feed. One 2026 game is held as "
+           "an invalid tie for review. No drives or plays (raw per-game storage stays private).",
+           "Drives and plays only in a private store."),
+    "ST": ("19,068 per-game team statistic lines (2016-2026), 5,815 derived metrics, 138 team season statistics and "
+           "their definition. No player box scores.", "Player-level statistics need a permitted source that names players."),
+    "RA": ("555 historical ranking snapshots (2016-2026), 2026 CFP and poll releases, the 2026 official selection and "
+           "10 conference championships.", "Pre-2016 polls once a permitted archive is readable."),
+    "PL": ("1,449 team-season roster-continuity measures (2016-2026). No named players, rosters or careers.",
+           "Individual players wait on the CFBD answer about names (CFBD-PERMISSION-REQUEST-DRAFT.md)."),
+    "RE": ("1,449 team-season recruiting class snapshots and 133 acquisition cohorts. No individual recruits or "
+           "transfer transactions.", "Individual ratings wait on the CFBD answer about upstream recruiting rights."),
+    "CO": ("1,450 head-coach continuity measures (2016-2026) and 138 staff contexts. Coaches are not named; names stay "
+           "unknown.", "Named appointments wait on the CFBD answer about factual names and the owner's decision."),
+    "PR": ("Empty. No professional-outcome data in the repository.",
+           "nflverse draft data (CC BY 4.0) after its per-table source statement is read; not acquired."),
+    "HI": ("1,310 team-season records (2016-2025), 413 program history summaries, 10 historical events awaiting "
+           "citation and 2 eras.", "Citations for the dated events; pre-2016 history from a permitted source."),
+    "SC": ("First-party concept library: 46 concepts, 12 position dependencies, 4 terminology aliases, 4 personnel "
+           "packages, 4 countermeasures and 1 registered hypothesis. No team-specific tactical observations.",
+           "Team observations need a permitted charting or film source and an inter-rater protocol."),
     "ME": ("Empty. No film or media references in the repository.", "Not scheduled; media stays metadata-only when added."),
-    "AN": ("Three model versions (Official/Standard/Momentum) with code hashes, 1,041 forecasts including the archived "
-           "pregame history and the Official postseason forecasts pinned to the game version they were computed for, "
-           "three forecast archives, the CFP simulation and two accountability results.",
-           "Conference projections and per-week simulation history from existing outputs."),
-    "RS": ("Research Lab study run, protocol, 8 findings, 6 null results and 22 open questions.",
-           "Contradictions and replication records as studies produce them."),
-    "EV": ("9 registered sources with grants, 504 repository evidence objects (metadata; restricted bytes never "
-           "published) and 12 operational incidents.", "Rights review records per source; source-health observations."),
+    "AN": ("Three model versions with code hashes, 1,041 forecasts, 1,383 forecast archives, 345 input snapshots, 414 "
+           "conference projections, the CFP simulation, 11 evaluations and 2 accountability results.",
+           "Per-week simulation history from existing outputs."),
+    "RS": ("Research Lab and cross-cabinet investigations: 26 questions, 11 study runs, 1 protocol, 11 findings and 7 "
+           "null results.", "Replication records as studies are rerun on new seasons."),
+    "EV": ("10 registered sources with grants, 561 evidence objects (metadata; restricted bytes never published), 12 "
+           "operational incidents and a run receipt.", "Rights review records per source; source-health observations."),
 }
 
 

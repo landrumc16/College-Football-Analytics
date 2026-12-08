@@ -129,3 +129,29 @@ def test_the_full_build_publishes_a_verified_generation(built, tmp_path):
     assert index["listing"]["counted"] == sum(c["records"] for c in index["cabinets"]) > 50_000  # every record counted
     sizes = {name: meta["bytes"] for name, meta in receipt["files"].items()}
     assert max(sizes.values()) < 8_000_000, sizes  # the visitor's files do not grow with the archive
+
+
+def test_cross_cabinet_investigations_are_filed_with_their_inputs(built):
+    filed = {f["key"]: f for f in built["importer"].investigations}
+    assert len(filed) == 4
+    assert sum(1 for f in filed.values() if len(f["inputs"]) >= 2) >= 3  # read from more than one cabinet
+    catalog = built["catalog"]
+    for key, f in filed.items():
+        result = catalog.resolve(cfa_id(f["kind"], "investigations/" + key))
+        assert result["available"] and result["payload"]["limitations"] and result["payload"]["predictive_implication"]
+        run = catalog.resolve(cfa_id("study_run", "investigations/" + key))
+        assert run["payload"]["inputs"]["input_digest"] == result["payload"]["inputs"]["input_digest"]
+        assert len(result["payload"]["result"]["interval_95"]) == 2
+    kinds = {f["kind"] for f in filed.values()}
+    assert kinds <= {"finding", "null_result"}
+
+
+def test_the_concept_library_is_filed_with_evidence_status(built):
+    concepts = built["catalog"].current(["concept", "countermeasure", "historical_event", "scheme_fit_hypothesis"])
+    assert len(concepts) >= 50
+    for r in concepts:
+        status = r["payload"]["evidence_status"]
+        assert (r["epistemic"], r["verification"]) == {
+            "general_definition": ("fact", "provisional"), "pending_citation": ("fact", "unresolved"),
+            "commonly_described_interaction": ("hypothesis", "unresolved"), "hypothesis": ("hypothesis", "registered")}[status]
+        assert "school" not in r["facets"]  # no team-specific tactical evaluation
