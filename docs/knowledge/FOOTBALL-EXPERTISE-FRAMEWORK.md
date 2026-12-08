@@ -1,24 +1,35 @@
 # Football expertise framework
 
 How football knowledge is filed, related and labelled in the records room, and what evidence each kind of claim needs.
-The first-party concept library (`data/knowledge/football-concepts.json`, 83 entries) is the first content filed under
-this framework. It holds general definitions only: **no team-specific tactical evaluation, no named people, no copied
-text.**
+The first-party concept library (`data/knowledge/football-concepts.json`, **313 entries, 195 typed relations**, up from 83
+in the third pass) is filed under this framework. It holds general knowledge only: **no team-specific tactical
+evaluation, no player evaluation, no named people, no copied text.** Every dated statement is `pending_citation` with
+the kind of source that would cite it (`citation_needed`); every hypothesis names the evidence that would test it and
+whether the project holds that evidence (`evidence_required`, `evidence_held`); entries whose subject needs data the
+project lacks carry an `evidence_gap`.
 
 ## Domains and where they are filed
 
-| Domain | Record types | Cabinet › drawer |
-|---|---|---|
-| Offensive schemes and concepts (spread, Air Raid, option, pro-style, West Coast, run and shoot, Wing-T; zone, power, counter, RPO, play-action, screens, pass concepts) | `concept`, `concept_variant` | SC › concept library |
-| Defensive fronts, coverages and pressure (4-3, 3-4, 4-2-5, 3-3-5; Cover 0/1/2/3/4/6, Tampa 2; zone and simulated pressure; run fits) | `concept`, `concept_variant` | SC › concept library |
-| Special teams (punt formations, rugby punt, onside kick, fakes, directional punting) | `concept` | SC › concept library |
-| Terminology (gap letters, technique numbers, personnel groupings, box, shells) | `terminology_alias`, `personnel_package` | SC › concept library, team and play observations |
-| Position responsibilities | `position_dependency` | SC › evaluation and fit |
-| Tactical interactions | `countermeasure`, `tactical_adjustment` | SC › concept library |
-| Coaching philosophies and lineages | `coaching_lineage_narrative`, `concept_lineage`, `coaching_relationship` | HI, CO (empty: needs named people; see the permission register) |
-| Historical evolution (rules, formats, eras) | `historical_event`, `era`, `innovation_claim`, `contested_origin` | HI › eras and timelines, historical sources and disputes |
-| Team tendencies | `scheme_observation`, `tactical_adjustment` | SC › team and play observations (empty: needs a permitted charting or film source) |
-| Hypotheses | `scheme_fit_hypothesis` | SC › evaluation and fit |
+| Domain | Entries | Content | Record types | Cabinet › drawer |
+|---|---:|---|---|---|
+| Offense | 82 | Systems (spread, Air Raid, power spread, option families, veer, pro-style, West Coast, I-formation, single wing, T); zone and gap blocking; inside/outside zone, split zone, duo, power, counter, trap, iso, toss, draw, jet; zone read, speed, midline, inverted veer, QB power; RPOs (pre/post-snap); 15 pass concepts; protections (slide, man, max, chips); formations (empty, trips, bunch, condensed, motion); situational (two-minute, four-minute, red zone, checks); positions | `concept`, `concept_variant`, `position_dependency`, `technique_rubric` | SC › concept library, evaluation and fit |
+| Defense | 46 | Even/odd, over/under, tite, bear/46 fronts; nickel and dime; one- and two-gap, spill and box, force and alley, linebacker keys; Cover 0–6, Tampa 2, palms, robber, split-field, spot-drop vs pattern match, press/off, disguise; man blitz, zone and simulated pressure, stunts, A-gap mugs; prevent, bend-don't-break, multiple; tackling | same | SC |
+| Special teams | 17 | Kickoff, squib/pooch, punt formations and rugby punt, return and block units, field goal, fair catch, field position, gunners, returners, holder, specialists, third-phase philosophy | `concept`, `position_dependency` | SC |
+| Terminology and analytics | 27 | Down and distance, field/boundary, strong/weak, receiver numbering, leverage, conflict defender, hash marks, launch point, gap and technique numbers, personnel, box, shells; success rate, EPA, explosive plays, havoc, pressure rate, garbage time, points per drive, yards per play, turnover margin, pace (each with its convention stated) | `terminology_alias`, `personnel_package`, `concept` | SC |
+| Player development | 21 | 12 technique rubrics (QB footwork and reads, OL pass sets and run blocks, receiver release, back vision, DL get-off, pass-rush moves, linebacker flow, DB footwork, ball skills, kicking); redshirt, eligibility clock, depth chart, scout team, practice calendar, strength and conditioning, position changes, snap share, availability | `technique_rubric`, `concept`, `eligibility_policy` | SC › evaluation and fit; SE › rules and eligibility |
+| Recruiting and roster construction | 14 | Recruiting cycle, visits, commitment and signing, signing periods, ratings and composites, blue-chip ratio, walk-ons, grayshirt/blueshirt, junior college, transfer portal and windows, scholarship and roster limits, NIL and collectives, roster construction, continuity | `concept`, `eligibility_policy` | SC; SE |
+| Professional pathways | 7 | Draft and eligibility, early entry, combine and pro days, all-star games, undrafted free agents, other leagues, outcome measures (blocked: no identity link) | `concept`, `eligibility_policy` | SC; SE |
+| Coaching philosophy | 12 | Complementary football, possessions and tempo, fourth-down decisions, game management, situational football, scripted openers, self-scouting, identity, develop vs acquire, simple vs multiple, staff structure, play-call communication | `concept` | SC |
+| Tactical evolution and history | 45 | 9 concept lineages (single wing → T → option; spread passing; shotgun → RPO; defensive responses to the spread; pattern matching; rugby punt; pistol; two-high shells); 9 eras; 22 dated events (1869 to 2025); 1 innovation claim and 3 contested origins filed as disputes | `concept_lineage`, `era`, `historical_event`, `innovation_claim`, `contested_origin` | HI |
+| Interactions and countermeasures | 19 | 15 new described interactions (play-action vs run fits, screens and quick game vs pressure, motion vs disguise, empty vs mugs, tite vs inside runs, heavy vs nickel, tempo vs disguise, scrape exchange, smash vs Cover 2, four verticals vs Cover 3, mesh vs man, bunch vs press, pattern match vs combinations, rugby punt vs returns) | `countermeasure` | SC |
+| Research hypotheses | 11 | Each names its test evidence and whether it is held (7 testable from retained data, 1 partly, 3 blocked on person-level data); seven carry their filed investigation result (pace: finding; turnover persistence: finding; explosive plays: finding; clock rule: null; returning roster: null; recruiting: association only; coach change: finding). A twelfth hypothesis sits under Offense | `scheme_fit_hypothesis` | SC › evaluation and fit |
+| Film study and coaching education | 6 | Film angles, cut-ups, charting, scouting reports, inter-rater agreement, coaching education (copyright) | `concept` | SC |
+| Missing evidence | 6 | No team scheme labels, no coaching trees, no film references, no player evaluations, citations pending, 2014–2015 missing | `historical_gap` | HI › historical sources and disputes |
+
+Still empty by design: team tendencies (`scheme_observation`, `tactical_adjustment`: need permitted charting or film),
+coaching trees and lineages tied to people (`coaching_lineage_narrative`, `coaching_relationship`: need the name decision
+and a permitting source), film and coaching-education references (ME cabinet: nothing licensed), and player-level
+development, recruiting and professional records (PL, RE person records, PR: await CFBD's answers and the name decision).
 
 ## Relationships
 
