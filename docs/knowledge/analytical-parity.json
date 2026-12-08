@@ -1,26 +1,2320 @@
 {
-  "input": {
-    "file": "data/cfbd-2026-games.json",
-    "original_sha256": "b50efa49f3de77f972346530f6db2609106bd1ba90e2d10ef27876203ca5abf3",
-    "rebuilt_sha256": "b50efa49f3de77f972346530f6db2609106bd1ba90e2d10ef27876203ca5abf3",
-    "byte_identical": true,
-    "bytes": 1094419
+ "pinned_clock": "2026-12-08T01:04:51.804008+00:00",
+ "external_inputs": 345,
+ "inputs_byte_identical": 345,
+ "inputs": [
+  {
+   "path": "data/cfbd-2026-games.json",
+   "sha256": "316ff1084b4ba8d6b26e65a2a4feedca85d89757e4eb22ceaddb6221545eb611",
+   "bytes": 1094419,
+   "byte_identical": true
   },
-  "engine_command": "python -m cfb_analytics.report --season 2026",
-  "clock_field": "top-level generated_at is the build's wall-clock time; two runs on the same input differ only there",
-  "outputs_compared": [
+  {
+   "path": "data/cfp-selections-2026.json",
+   "sha256": "2d500c2df00c6844e8c3361857f0f68f98e12b3422d854402f8317a291460808",
+   "bytes": 2736,
+   "byte_identical": true
+  },
+  {
+   "path": "data/pregame-2026-history.json",
+   "sha256": "bc9f0201bcdf85303cd430010ceaa032ab31f6564f678895f380410d181a476b",
+   "bytes": 536521,
+   "byte_identical": true
+  },
+  {
+   "path": "data/season-2026-report.json",
+   "sha256": "063ddd18ed33b4f70515be4459218341590b889e36415c234fb65c517e825a47",
+   "bytes": 451767,
+   "byte_identical": true
+  },
+  {
+   "path": "operations/conference-championships.json",
+   "sha256": "62412f71b760bbadbc3787db70d25185f804e053f10ae52a0354eadff5b8e5b8",
+   "bytes": 11004,
+   "byte_identical": true
+  },
+  {
+   "path": "tests/fixtures/2026-week7-games-01.json",
+   "sha256": "174d85d4e503c78ced2f9e1ca8629ed77b8265bd0ed8273cfcb37b5c1d2097c1",
+   "bytes": 8366,
+   "byte_identical": true
+  },
+  {
+   "path": "tests/fixtures/2026-week7-games-02.json",
+   "sha256": "65ca4ab437c54f4d4621f11aa6507b4852f87c248702f516549bc3f9392ee2ab",
+   "bytes": 8253,
+   "byte_identical": true
+  },
+  {
+   "path": "tests/fixtures/2026-week7-games-03.json",
+   "sha256": "a509c04c9e4d401cd47d19080884af08dac26992b8d95f51796e64648a7c3e4b",
+   "bytes": 8224,
+   "byte_identical": true
+  },
+  {
+   "path": "tests/fixtures/2026-week7-games-04.json",
+   "sha256": "b9bd879b77000b4e7c91f60224fdb1cbd8f45a76a792243707bb172f9f60c3e8",
+   "bytes": 8315,
+   "byte_identical": true
+  },
+  {
+   "path": "tests/fixtures/2026-week7-games-05.json",
+   "sha256": "f6773ddafd215b421b9b958365ff46da1e4fa089a37b7709c15b2987948a9b11",
+   "bytes": 8229,
+   "byte_identical": true
+  },
+  {
+   "path": "tests/fixtures/2026-week7-games-06.json",
+   "sha256": "a411c8a72f4232e0adea941edc1d1e85d4cc307f7e9376a2bc2281d8bb30ee21",
+   "bytes": 796,
+   "byte_identical": true
+  },
+  {
+   "path": "tests/fixtures/2026-week7-teams-01.json",
+   "sha256": "b609b20ea4b383e4f01c1f8692cdf0f03f1584c97a8fd67d370b58f8afddd2ac",
+   "bytes": 7503,
+   "byte_identical": true
+  },
+  {
+   "path": "tests/fixtures/2026-week7-teams-02.json",
+   "sha256": "1b73d184fdfbd758af47fb0a327d551ca2e93a1affdc908a31af9eed8686c589",
+   "bytes": 7579,
+   "byte_identical": true
+  },
+  {
+   "path": "tests/fixtures/2026-week7-teams-03.json",
+   "sha256": "8fb1b68ff9ddb2483d9c476c7df8be05fe1de1454fbb83a14f9ec05b3f111016",
+   "bytes": 7533,
+   "byte_identical": true
+  },
+  {
+   "path": "tests/fixtures/2026-week7-teams-04.json",
+   "sha256": "4a8efa1afb6912a7bf656082453c77c571b443753d5d16230983037f2ae6df31",
+   "bytes": 7768,
+   "byte_identical": true
+  },
+  {
+   "path": "tests/fixtures/2026-week7-teams-05.json",
+   "sha256": "bb16f1e868da43a361725382d2b66ab0ad14742f33fb30f1dd98996282831f11",
+   "bytes": 7686,
+   "byte_identical": true
+  },
+  {
+   "path": "tests/fixtures/2026-week7-teams-06.json",
+   "sha256": "7ea43c7e0db234c18c7116d0193cfd594144b3754704435ab0c1b97b007515c3",
+   "bytes": 7542,
+   "byte_identical": true
+  },
+  {
+   "path": "tests/fixtures/2026-week7-teams-07.json",
+   "sha256": "d52ff326a8f5386522f163d944982f9472a1c2097bafdd077546f502e355c13b",
+   "bytes": 6975,
+   "byte_identical": true
+  },
+  {
+   "path": "research/dual/evaluation.json",
+   "sha256": "c5c62a17c75b6af825d4b6b0dda8248105caeacf7427b19d3e707e8ae2099991",
+   "bytes": 29775,
+   "byte_identical": true
+  },
+  {
+   "path": "research/v8/fbs-membership.json",
+   "sha256": "e919aae2c6a0f73052d5d720dc2f0fa0a8db882b9f4a901590f645c33dc22294",
+   "bytes": 41259,
+   "byte_identical": true
+  },
+  {
+   "path": "research/v8/team-games/2016.json.gz",
+   "sha256": "f2dd3c891d3ef378b8bcdd2de66323c01a7bdf60e59f792fef63cc8ce672fa84",
+   "bytes": 129745,
+   "byte_identical": true
+  },
+  {
+   "path": "research/v8/team-games/2017.json.gz",
+   "sha256": "fd01bb200bf8a345c99cd3f247b01d321320afed190fb3ccbf012d9085334cab",
+   "bytes": 130651,
+   "byte_identical": true
+  },
+  {
+   "path": "research/v8/team-games/2018.json.gz",
+   "sha256": "a995ce2630d1170c69835fb872be483308bc8cbc0dea9731994b8f4d5ae4e424",
+   "bytes": 132549,
+   "byte_identical": true
+  },
+  {
+   "path": "research/v8/team-games/2019.json.gz",
+   "sha256": "9b9a06ce8eb677abbe7e890caa44621e3942c32c129efd1e01ce8d625aebe093",
+   "bytes": 132485,
+   "byte_identical": true
+  },
+  {
+   "path": "research/v8/team-games/2020.json.gz",
+   "sha256": "663639b9d769260ed0543b55ac85627d147d049092c40e209ff5ea094675edf7",
+   "bytes": 84043,
+   "byte_identical": true
+  },
+  {
+   "path": "research/v8/team-games/2021.json.gz",
+   "sha256": "dfff79b19ef73d6838b75c459f97894b1184b0617b9f58af38c969958a7ed27e",
+   "bytes": 132744,
+   "byte_identical": true
+  },
+  {
+   "path": "research/v8/team-games/2022.json.gz",
+   "sha256": "574d471c1c1b435f63da3c2f95dbcda3be7af3e597ff5cce35680d2b2558b593",
+   "bytes": 134346,
+   "byte_identical": true
+  },
+  {
+   "path": "research/v8/team-games/2023.json.gz",
+   "sha256": "cf3cb3f7b0970027e50b748b18b38b53db081f761f950a9b473123486294a15e",
+   "bytes": 135016,
+   "byte_identical": true
+  },
+  {
+   "path": "research/v8/team-games/2024.json.gz",
+   "sha256": "38ae77023a06522a1b8e137fbfc094724393743c65b126abd9ccc531d5751771",
+   "bytes": 136505,
+   "byte_identical": true
+  },
+  {
+   "path": "research/v8/team-games/2025.json.gz",
+   "sha256": "9f3ad8b8469012a1109632dc3fad2cb7ce5b60c897d16bb28432d29008ce57da",
+   "bytes": 138569,
+   "byte_identical": true
+  },
+  {
+   "path": "web/public/postseason-2026.json",
+   "sha256": "09fcf3c524774d862570ec5e5ffa16457e4d8157363fbe48789099f97ea31607",
+   "bytes": 13008,
+   "byte_identical": true
+  },
+  {
+   "path": "research/v8/sources-receipt.json",
+   "sha256": "f848e100771479c7acd28f749021c9b19217ff8dc7687ebb442be5874adc6832",
+   "bytes": 2495,
+   "byte_identical": true
+  },
+  {
+   "path": "research/v8/team-games/2026.json.gz",
+   "sha256": "76f364d2b25439b07d97bfb8576bd90407ba98ccc2d8f2b78491eb15523963d8",
+   "bytes": 133842,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856756-momentum.json",
+   "sha256": "c7250553ab1e39eb04baf1048b4125ab40f6678bb2769ed9757cc93987e8f9d6",
+   "bytes": 1017,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856756-official.json",
+   "sha256": "c1ff9d50cc516fdf7ece71c7091030420ed9744ad1408fb57f3f97e5d2407b6a",
+   "bytes": 1049,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856756-standard.json",
+   "sha256": "581aefe2ced6638d65eca3f3e53b237197963e8c6cefffef8fb1d1e4cad6109c",
+   "bytes": 1017,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856757-momentum.json",
+   "sha256": "be83439901dc928c5de419c7648d07732972733b4e2fc30225098e4a802aac95",
+   "bytes": 1016,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856757-official.json",
+   "sha256": "2803fbd0f0acfd42eb18075b449f6c54128229def787129ea3623ddd9c337ac7",
+   "bytes": 1047,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856757-standard.json",
+   "sha256": "d868ae64b7e9693d1f313e7ad9235a6e85ff74d23d377716d43821a6534eaac0",
+   "bytes": 1016,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856758-momentum.json",
+   "sha256": "bfbe9fa1d264f2be11df2b8d660f5af19d47573bfbb7ff335224801d76d7c0b4",
+   "bytes": 1013,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856758-official.json",
+   "sha256": "e73a931af18b81493fce640e28d16aff5b1a3fe500403c7d5445501bc552fc1e",
+   "bytes": 1048,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856758-standard.json",
+   "sha256": "d47393963e005a2f2a6574e46ce27766f508921c5f25b97c3456151945a70bf3",
+   "bytes": 1015,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856759-momentum.json",
+   "sha256": "e4eb5e3bd5d1e4b948681b2b529fbd1018a309040d3b250dd0011b4072015561",
+   "bytes": 1022,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856759-official.json",
+   "sha256": "19a9430533e20cce0eaf8856fcb6fbb21ed7139af78884eb855af5e765adfac1",
+   "bytes": 1055,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856759-standard.json",
+   "sha256": "8c6e9c1f83c3c7daa46832788ee990413bfac1e1fa9bedcb81821f05cfeda5c0",
+   "bytes": 1023,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856760-momentum.json",
+   "sha256": "41cb5d49cd888ef485198a76333d2bfa7ddd1e8cf80d69cc3008564ab5d0cce4",
+   "bytes": 1022,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856760-official.json",
+   "sha256": "dc6945fa97ecea71bd569ce923254793ea2a0505f3289e0ea288e98688936ea3",
+   "bytes": 1053,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856760-standard.json",
+   "sha256": "5ee6c948de6c2aa3c6c395c2f61b09606e5ca63e54b6fdcbccc7e1e80d3a4bbc",
+   "bytes": 1022,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856761-momentum.json",
+   "sha256": "8bac5a9d8f573b1d02897b11cbe0ff2cb346e02fa01a0b1756ae2c5511838ea5",
+   "bytes": 1021,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856761-official.json",
+   "sha256": "5895fa2d7c35c75f22f7f6160f46a174fd12b0f1a63b5982677afb895db728f0",
+   "bytes": 1054,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856761-standard.json",
+   "sha256": "6ffddf694be68b79550d12d8ca3ffde60e1cb48224e110a3a79ce81cfd633138",
+   "bytes": 1021,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856762-momentum.json",
+   "sha256": "10e3ebf01e68eda7f35c7710648259d5fd89c830b3a1c066c07e2f076f230037",
+   "bytes": 1028,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856762-official.json",
+   "sha256": "a9491ccf895383eb348bc43a36073c7f27867e219f7a63eb56a22d5ce17621f5",
+   "bytes": 1060,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856762-standard.json",
+   "sha256": "effad041eb6885548c2eb927fbfff61e7b52a33413b710ced20d055e1a6dd7bd",
+   "bytes": 1028,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856763-momentum.json",
+   "sha256": "278b5b74095433c1e077ee32d8d0b615604347c7c276b85e8b1942c324cbb659",
+   "bytes": 1018,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856763-official.json",
+   "sha256": "950b2e0b60b3cbb08da0967bb900d9dee899ca2ec5991f9ec5a0412749a91264",
+   "bytes": 1050,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856763-standard.json",
+   "sha256": "cb8b6cf88a5b234f3b575aa0e1452aa54161e62527d3408f8c45af6d35703eb5",
+   "bytes": 1018,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856764-momentum.json",
+   "sha256": "1f092dc12ce64ed206a46335a594bac50149fae25c85e6a32bea8b7e9f077505",
+   "bytes": 1023,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856764-official.json",
+   "sha256": "7255e993ab922d67708ce885d4d0abe9d1430685e6d9277bf0aee32814953bca",
+   "bytes": 1055,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856764-standard.json",
+   "sha256": "aab19b18ead52462beff0179a90ceffc92630a0fb31944a597424f997955f9f2",
+   "bytes": 1023,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856765-momentum.json",
+   "sha256": "532fdf129321f68ddedcaebc006ab5f534c5fda3c23296725d0094362ffe75a7",
+   "bytes": 1022,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856765-official.json",
+   "sha256": "a683f9fd79f4468bece66b243e86c1f308ff8b3f66b64feb5e0af9f447249227",
+   "bytes": 1056,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856765-standard.json",
+   "sha256": "f280cdd71c415dac2ff553745b2c4d1dbecbf7cab839c9bec723254f4585c11b",
+   "bytes": 1023,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856873-momentum.json",
+   "sha256": "9384f448caf83df9aaa09ada4047936a645b38f7cd9c33fd5d412644f2d96dea",
+   "bytes": 1022,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856873-official.json",
+   "sha256": "5019f5188ec4e8efdf9900f690a7faaa173e7aed4e720860a1a1d9b7c819c0bf",
+   "bytes": 1055,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856873-standard.json",
+   "sha256": "66ea0301a99de07bdabc1dab293d700ce4b02608b17300f65655f081d22c15b9",
+   "bytes": 1023,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856874-momentum.json",
+   "sha256": "b0294de65216f32815048b9b87a6fbb89d6e5313f419880edf067cc32df4ef07",
+   "bytes": 1015,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856874-official.json",
+   "sha256": "3d6f8edb04217968a59d32e07ba013020a205248cee6d0a8406b3306d6590f03",
+   "bytes": 1047,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856874-standard.json",
+   "sha256": "10b7fea5b86a7b68292561b73dca41e217bfe71425eac23ff6e10f37dbb17346",
+   "bytes": 1015,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856875-momentum.json",
+   "sha256": "cb60bdf980c7428819e543b79b2099b23b9d51af39029d6bd6396052b83921c8",
+   "bytes": 1014,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856875-official.json",
+   "sha256": "2b4ecc6f19e689d30e11efc9c72f0b646ecf25baa1a153bc5f8f586cb224dddb",
+   "bytes": 1048,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856875-standard.json",
+   "sha256": "fca5cd0a35051aaa57c9be195570574c94e47966c81e3fa2e04a44406961801b",
+   "bytes": 1014,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856876-momentum.json",
+   "sha256": "f6495fc79fc97b5a7e94d65620892cbc24dc73dad7a176614dc6a1138c0532c8",
+   "bytes": 1015,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856876-official.json",
+   "sha256": "4c4fb15d47016ba857634aff810e54283752d09473da176b7a4850e3e1c02695",
+   "bytes": 1048,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856876-standard.json",
+   "sha256": "c9c4940cc8851b9555a387535a9717edee7c4121dbfe2d3059773fe9e198ae1d",
+   "bytes": 1016,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856877-momentum.json",
+   "sha256": "88094e440deb9d44cb607dbe4ab8d962946abaae8fc5667ae528abc3d54b6ed8",
+   "bytes": 1021,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856877-official.json",
+   "sha256": "5ff6d9cac308825d55ad196c8a01b63edd5ad4efd6e6d11521bf316e5300c911",
+   "bytes": 1053,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856877-standard.json",
+   "sha256": "97a8d702ee4997ba8b2bfa9209be8ecd2aeaee53f25ff8eae1f8025cdfcb2ec8",
+   "bytes": 1022,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856878-momentum.json",
+   "sha256": "bc2bfd6875981e559a289ef3062b0ef859d626678e2320312e180e4f020811d3",
+   "bytes": 1024,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856878-official.json",
+   "sha256": "22935c4fc452437f88bbfd93911881a0bc25080ed8bd0f816f64c47779fe45af",
+   "bytes": 1057,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856878-standard.json",
+   "sha256": "3e7cbc2693a3a7751eef9af5757be9fc8caafab0b32d7fb9c295000fd2390baf",
+   "bytes": 1023,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856879-momentum.json",
+   "sha256": "0163df5e4d4590989ee18855121209fd6f9ba5a7595b06155c0862fd9fc831d6",
+   "bytes": 1016,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856879-official.json",
+   "sha256": "351407ab776161357bbffb12d3bf97a217ecf6155c9a4c4a0a30d82b67c7d8fc",
+   "bytes": 1048,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856879-standard.json",
+   "sha256": "074ce9a980d6a76aa3bb78b8732c6ade64b647fe3f83f6093ce1785df575591a",
+   "bytes": 1015,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856880-momentum.json",
+   "sha256": "2a416a72342876fe752e8fedb678039756e58eb4a35bd2aa575de7bbbce5cf79",
+   "bytes": 1019,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856880-official.json",
+   "sha256": "968134300dc299a821cbd3d2111f61ac42d09e894062589a80e7d9b6a21635e1",
+   "bytes": 1052,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401856880-standard.json",
+   "sha256": "b38d41423a5ea102a06e5db5adc793a4af272cb12117691f38bcc0ce57c428c3",
+   "bytes": 1020,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858311-official.json",
+   "sha256": "d3c21aa453662ded3cecf32733849673b2be834f00f391f8ba33152d6f6f94c0",
+   "bytes": 1057,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858312-momentum.json",
+   "sha256": "1f48bb32e2fdec866da26dac94ffec4a1d1a022d9165ce8c18104fb5c7741aa2",
+   "bytes": 1018,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858312-official.json",
+   "sha256": "f126259a80cc6818cdb5d432d29b840bd29e6f83b40133999978103d2cab027f",
+   "bytes": 1049,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858312-standard.json",
+   "sha256": "76bd61e37496f3a001d046b1d9c9a2d59a90ec1521859098a6493ea8a322dd32",
+   "bytes": 1018,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858313-momentum.json",
+   "sha256": "ca43b793188267ea887e3b71cd6417e2b2a50e9957681f8e6d74f0cedcb1f70b",
+   "bytes": 1025,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858313-official.json",
+   "sha256": "8e4c0994045dc0e1830be21f0ce1849d345a3426d52cdba7bbeedc08b33c5786",
+   "bytes": 1056,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858313-standard.json",
+   "sha256": "e8dbe207c78f0ba8abcb4690bb369675dbe87b5b7c02a6d829de6cb2e7d4f8d7",
+   "bytes": 1024,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858314-momentum.json",
+   "sha256": "881cdf9f4aa8229fe5ca865676c7079cd43fdc9acf703115746680fc1ee7c8d8",
+   "bytes": 1022,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858314-official.json",
+   "sha256": "99194dfa155308e072cbd1f9b3873ad99be732af39bd452705c4cc69e166ac40",
+   "bytes": 1055,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858314-standard.json",
+   "sha256": "596f4e0cafa709adc5065f80f972cac579a920785cdfe775261e65518a090969",
+   "bytes": 1022,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858315-momentum.json",
+   "sha256": "0e65a04cea95b53295604b2f1684c588e0b5f0e127c72916ad24261965eeacb0",
+   "bytes": 1024,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858315-official.json",
+   "sha256": "59a38f0ed784ce55b2831919406c06fee6f7f57f69843b8a83ea5ff6d2651876",
+   "bytes": 1057,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858315-standard.json",
+   "sha256": "9c031e8cb75dfa7a346f1f7e81fead1ad3a39879f0bb511c7a3a2d0c517b8f0f",
+   "bytes": 1024,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858316-momentum.json",
+   "sha256": "1047d19cd5acea5d419b63e7aa0992bbb2d695b3f8f8180587780e1597697587",
+   "bytes": 1013,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858316-official.json",
+   "sha256": "afc18bd8210a14fb06500c4388c4c0b1c6ecf593acfb52b055a8cc801f06bfe4",
+   "bytes": 1047,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858316-standard.json",
+   "sha256": "8920de787dc0ecde86133c4dff1ec75ea48e14b9a45ada291ea281028d14f0e6",
+   "bytes": 1014,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858317-momentum.json",
+   "sha256": "40bdcc63a3282c35fd1378fb51a04a111fd183516645520860e8473eed334902",
+   "bytes": 1024,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858317-official.json",
+   "sha256": "1dbc8a8bb64088929448282e91edc87af5e17a927eb6d3f870f5d2c3038d6d29",
+   "bytes": 1058,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858317-standard.json",
+   "sha256": "b4dd210c12d0916fef5bc2a69f7d1b8ba556c9790d9876f7686cb40aa3ecad54",
+   "bytes": 1024,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858318-official.json",
+   "sha256": "50e12d47006cf91b2a39f8a7576a21d98a2567b2988ce294146dbd26b1fd7130",
+   "bytes": 1055,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858536-momentum.json",
+   "sha256": "8fb195371790270c8ca4f9d27743e5a88aef88e343fa18aab405650763a410ee",
+   "bytes": 1014,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858536-official.json",
+   "sha256": "f3469b6ddd6f0cf182fa8cdd1d27115193ad79b893b99ce9773caeb9650e960e",
+   "bytes": 1046,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858536-standard.json",
+   "sha256": "2e4fd17d6b023269675142ff67ca16ac4e6fafc4b94c01135e93ffc2f420fd4d",
+   "bytes": 1013,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858537-momentum.json",
+   "sha256": "0fdade03215d32721a0866bd1b17ead44e9a107a4035ac67e85a7936c6590de0",
+   "bytes": 1022,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858537-official.json",
+   "sha256": "6e99b19db3dc201d5101368e067919a46b34a3b9ee0a82497e824149d1ffa9d7",
+   "bytes": 1053,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858537-standard.json",
+   "sha256": "35a2ae7a64a061f7b79b2f20571db31cc9f8825dd81956131b48d146de345095",
+   "bytes": 1022,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858538-momentum.json",
+   "sha256": "b77dd8d5735fe1d388ebd7a4980023b150684526ea68456e636679e857a890a3",
+   "bytes": 1016,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858538-official.json",
+   "sha256": "02c00d3d5e88990b52b4289e771c3463495b025f69f1823284d5f7988c0a967a",
+   "bytes": 1047,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858538-standard.json",
+   "sha256": "2dbcd7037907e3d956d9bc2a5a60b36c5744faf25de3d68463fdaf3dfde7e4e6",
+   "bytes": 1016,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858539-momentum.json",
+   "sha256": "49e1af36fb0658d9fca8d85d1e629b6d9baabdee3e72551aa8a80a08ff7cf87a",
+   "bytes": 1021,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858539-official.json",
+   "sha256": "78208ac71d680f7d2a4e545e92238dd074615077275433e0fedf9220a9725048",
+   "bytes": 1055,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858539-standard.json",
+   "sha256": "051c48c3e00839ee21fd047c3f8dcf2d906a16f3b6dee5cdab7031e5c49bc49b",
+   "bytes": 1021,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858540-momentum.json",
+   "sha256": "b3ffa99b4ddc9e0d076cf6cfc1804b1972b49cad27c2c4b8e4da3e3c6982288f",
+   "bytes": 1021,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858540-official.json",
+   "sha256": "6d71de390fe99c4a899863c38303a4afe5fcbd2de3a005b219dc9ab9e9224803",
+   "bytes": 1053,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858540-standard.json",
+   "sha256": "0bafd0a28e09d9203243bf9ba63d81d58de64e210b58bf842c9055cc6246e9e2",
+   "bytes": 1021,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858541-momentum.json",
+   "sha256": "6e340e0f25fda85f0d1a0c9a8f4015949cba83b8af704ebafdbeedf12d1ba105",
+   "bytes": 1019,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858541-official.json",
+   "sha256": "315e15774c75ac0432ebb032dc3020e992ab029d77283c3bf640299c3380475d",
+   "bytes": 1051,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858541-standard.json",
+   "sha256": "d74f3bba5b626134acf77a3e8da7cf2fbcf21a9bb89e28da333e16a38a18c0d6",
+   "bytes": 1019,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858542-momentum.json",
+   "sha256": "1ebadda63dca58698dbbcff1b47ff26216c33e045c6494387c6e0d8cad62a0c3",
+   "bytes": 1024,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858542-official.json",
+   "sha256": "f774b35b060ba8ebe96bf4ae1af612ad5f098f9bd2a9b7b107fbdff8c512749f",
+   "bytes": 1056,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858542-standard.json",
+   "sha256": "6563b11829772d74902330c9c4c23d843021d8ac04f66eaa3b3f8ca4405eaf0b",
+   "bytes": 1024,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858543-momentum.json",
+   "sha256": "2762bd4048663400dc831ed9c4778aa8b3c444b21dd92c190769c60dd90aa9bc",
+   "bytes": 1009,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858543-official.json",
+   "sha256": "9e2a7e59a87f8732e9fd173ead3f376e8a36a422872b25f939d1e6aefc5616af",
+   "bytes": 1042,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858543-standard.json",
+   "sha256": "a544f0f52bc8fc2e0fbea264fae61670e758d366302e4521bd2428d5a9aad0e7",
+   "bytes": 1008,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858544-momentum.json",
+   "sha256": "334daa1bc2fb74a91305a8af831036a6897c69f3934d06a7ff292c6aec1f7885",
+   "bytes": 1019,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858544-official.json",
+   "sha256": "f362c890c194c23fa15ee6dc05ae4e95a7f24261c3a21ea0cfadb12e7d878782",
+   "bytes": 1052,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401858544-standard.json",
+   "sha256": "688c9978af35db0bdfdf07c351e3e0ade08764ec1ebeaa0ebcf8e1a7d4e6c8fe",
+   "bytes": 1019,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401860926-momentum.json",
+   "sha256": "c2fa9f1e31c92ccea0da1cc262680b42d7ec9f19d6eb8d4e1b9a26e8afa2eb99",
+   "bytes": 1029,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401860926-official.json",
+   "sha256": "aa26bbe9b0a5e0ad56bf7adb6b873ea076f48ffa408ec26435afba078f43c9a8",
+   "bytes": 1062,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401860926-standard.json",
+   "sha256": "7605e40bbe36aeb879af2f398f985c40339158594db42686169974eb34ff41c5",
+   "bytes": 1029,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401860927-momentum.json",
+   "sha256": "b6c5db236c7b9f994579e0fb4cfcc7fdfd375533cac0dcf825eaa19e7c42c462",
+   "bytes": 1026,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401860927-official.json",
+   "sha256": "5d00ccaa9c2dd806fd80a87bb6bb6ab816e7915546e6a645d4cc5c4e26712128",
+   "bytes": 1059,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401860927-standard.json",
+   "sha256": "3d56fb13ff57e3890633f8e90faa9936fd6bc2974e38b893db2f463b5eeb90a3",
+   "bytes": 1026,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401860928-momentum.json",
+   "sha256": "5711d371d40b73cb431edcecc30f02b011d9df2cacd2ebfa302382d77e44ccbc",
+   "bytes": 1023,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401860928-official.json",
+   "sha256": "51e74ac49f89232f1a51e04cadef0aee3b6e52a4878d239ec8efe7a972de62be",
+   "bytes": 1056,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401860928-standard.json",
+   "sha256": "e8327ca326c1c5834dd18331c286996e5083bb506e9b7ff80cedabafb7a4e4af",
+   "bytes": 1024,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401860929-momentum.json",
+   "sha256": "4f7672ac4e5620eef102c0b70a8ab38e8acc7e80c79bb5541b32cd605dc472b1",
+   "bytes": 1032,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401860929-official.json",
+   "sha256": "e36876a0b86611670a3fc19e053a1a5d2b0e57a447f61be970131c56f383e48b",
+   "bytes": 1066,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401860929-standard.json",
+   "sha256": "284ee0a831237e6ba540e0cd704b6ac73b5a59cf65dcb519eb4598926256d3d7",
+   "bytes": 1033,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401861969-momentum.json",
+   "sha256": "f61c4c920c5c0e187f0a0804b2c80aea5747930dfe99f5866892a4f7e8f11ee7",
+   "bytes": 1014,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401861969-official.json",
+   "sha256": "47c2a5c7c3adb60e581d9055b9e7f22ff40453bc3b7e001f96d0b1ed80244dbc",
+   "bytes": 1048,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401861969-standard.json",
+   "sha256": "67edbbc22be88fae16c011060ccfc581c6ba8334605d0ccf112d34fa9f8bf580",
+   "bytes": 1015,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401862837-momentum.json",
+   "sha256": "0f89a27939832bb9af34345edcfd278afea8add446d5289b217fcebb427c3e4d",
+   "bytes": 1031,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401862837-official.json",
+   "sha256": "f78413b5a6060a99e5ef1634d3aee75e7a8875f8dbbcd2a49bc3cbfa3ec39f29",
+   "bytes": 1063,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401862837-standard.json",
+   "sha256": "3c99b724b8e6846c0751cdbfe6b919e3b2bab15765f714f052b8d2f9638a1856",
+   "bytes": 1030,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401862838-momentum.json",
+   "sha256": "b39a932b80bd5f42df1469ff95c94802ac5a042bac02f7ebf0225f11c10b965e",
+   "bytes": 1016,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401862838-official.json",
+   "sha256": "f6e8d792a58a5e1bd740291c24308023b8b67ec634b994bec8bba8fd6ca3d63b",
+   "bytes": 1048,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401862838-standard.json",
+   "sha256": "9dc992ce306797049e900fe64749c0ef8c22ca322a95ea4bed02879044e90213",
+   "bytes": 1016,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401862839-momentum.json",
+   "sha256": "6cea73338162555d55b6bbf01bd1c4a968ae70c1b8c50234a33fc482b152cd88",
+   "bytes": 1021,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401862839-official.json",
+   "sha256": "bbbebf6370a4b89675830c1f968f65e3d6cb6677f51dae3141afa41d89bc1cc8",
+   "bytes": 1053,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401862839-standard.json",
+   "sha256": "2f25f127236655011260fa589eb70384c797488c2f9f4cde69abf3a2c18606b3",
+   "bytes": 1021,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401862840-momentum.json",
+   "sha256": "2b0a1b3cda2bf94ae5fe40921c021bdda4896b188399eea04708ffb7008ecf6f",
+   "bytes": 1011,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401862840-official.json",
+   "sha256": "7c0aa251633b2faa0a7b281f49aab6e3819c5b2b5c0fe6cbf4e282f2978bef6d",
+   "bytes": 1043,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401862840-standard.json",
+   "sha256": "4e7685b7a868867d514ce66753b754f74f6783008c269db10db1b39d4235fc30",
+   "bytes": 1011,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401862841-momentum.json",
+   "sha256": "c4e1f3de9105697dd2bb1bde567ea85dcf592f17c066927a47ebebc92a1aaf06",
+   "bytes": 1012,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401862841-official.json",
+   "sha256": "df59994008a388a579eb9a417a92f5415cddc6259f86538304bf9f54381ad69a",
+   "bytes": 1044,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401862841-standard.json",
+   "sha256": "3aeec32218b6209069912f86ea772989bf89ad76392fea252d1f8cfeb4f8080a",
+   "bytes": 1012,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401862842-momentum.json",
+   "sha256": "82284afe75a736f7bf10b553e67096ec279faa4c8d35a454b92b69ab4a4f20c7",
+   "bytes": 1017,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401862842-official.json",
+   "sha256": "0a7d2be2d4330ecc251652ac5f7431f6f0fea512ed00a9c40388797f1651bef8",
+   "bytes": 1048,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401862842-standard.json",
+   "sha256": "6c1d6397f414a9830b9048198c46bf63114b9542f47fece2f5952a30ea444618",
+   "bytes": 1017,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401862843-momentum.json",
+   "sha256": "8b726f480552eccd38b5a41ee0d3dd47c5e8582ef70f9de3d7d23678c11604c5",
+   "bytes": 1017,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401862843-official.json",
+   "sha256": "b1122b8bac3991116ec78a44770682dc30081604e97171351b95763873eacdf3",
+   "bytes": 1049,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401862843-standard.json",
+   "sha256": "b0260d0f49b2952b11baf56c894267521fa1b378d73be27134b8a031662e0f51",
+   "bytes": 1017,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401862844-momentum.json",
+   "sha256": "9f5710911b7eee9b4af93ec474db5188b06766439bd09175dcada56b53281484",
+   "bytes": 1009,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401862844-official.json",
+   "sha256": "015a2c39c449fde975d19f9fdcddaabc019d95c8a786956ca756b5b540920444",
+   "bytes": 1043,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401862844-standard.json",
+   "sha256": "a085674f9da7fffcfdd30eefcb4ac3725a042246f2a851919b01b4766829a66d",
+   "bytes": 1010,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401864546-momentum.json",
+   "sha256": "bf5da76d637b4ca782dfbf61ee5dd8e92d8489ab03a95c0bdf19d801ee156e0f",
+   "bytes": 1022,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401864546-official.json",
+   "sha256": "b1d0f5a4253b5a2a0ce41b24dd916e370d3ac24877cb0df34aa08bab6bb84ac5",
+   "bytes": 1054,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401864546-standard.json",
+   "sha256": "2370cb7e7b233bff577728b59a4a02f2b164e5e66fd2fef20de3af1c7a1607a7",
+   "bytes": 1022,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401864547-momentum.json",
+   "sha256": "2b1d69c8f34fdc470c8ae817356068aad75c33b424cbbb28b9c68a8406ff40c5",
+   "bytes": 1026,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401864547-official.json",
+   "sha256": "278cba1becc84399070ad4fde523e2d3cc859c9a25149c5e29fb4d892778acdb",
+   "bytes": 1057,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401864547-standard.json",
+   "sha256": "689a6830341d4947a4bd1e209d87d2a65e7c42304924c5926340e8a6e3eb3967",
+   "bytes": 1026,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401864548-momentum.json",
+   "sha256": "cf0b34d856cf3766864dc35e905fd13849707d6e4bc5c8784ff97616067c3aad",
+   "bytes": 1012,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401864548-official.json",
+   "sha256": "4e503ef4e3f6650a8f32e105b3ca335ebb156181ebb3b346505343fdac3afe67",
+   "bytes": 1044,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401864548-standard.json",
+   "sha256": "c1e27cc265565631f48501ad8afebc5dbf2712ebc63187382d11f6a296fc8570",
+   "bytes": 1012,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401864549-momentum.json",
+   "sha256": "6afe75358459ff7af8a5ba57bc5ba9eac55973626060beb2c55ef1ad6a409730",
+   "bytes": 1039,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401864549-official.json",
+   "sha256": "f8377555f4f0b77b1ac23c5790410bb98d815c4dce91866495bcf84c9ecb1c01",
+   "bytes": 1073,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401864549-standard.json",
+   "sha256": "6e27e7d982bbe6d79bb0e0bd2ec3e3123e8427482936dbec603b7435037ddaed",
+   "bytes": 1040,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401864550-momentum.json",
+   "sha256": "aeea207d6b5f784b8d5ec6fafb0bf593b7fbf451397c99633dc6f2d92c68eb17",
+   "bytes": 1022,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401864550-official.json",
+   "sha256": "352d0fd6da6a535d48117b4ba0e100d1d0182fa909a24c3b1cad1a1ecd06160c",
+   "bytes": 1055,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401864550-standard.json",
+   "sha256": "51d65f40ffa6af23c5b49f51baedd003e55fea21cac572088b305385b58b2416",
+   "bytes": 1023,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401866472-momentum.json",
+   "sha256": "3362111b0a65962108fbba7bd46d6fa3e91625437c7d3759b89818e7e246186c",
+   "bytes": 1015,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401866472-official.json",
+   "sha256": "6fdb5fd8c5f27bc2d0622e54f3c81c51fa52d1f0bbd9b2d57e8ae37457853937",
+   "bytes": 1048,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401866472-standard.json",
+   "sha256": "b8548684ee57aabd6106471d9e86e1b8f2f0aabfbc3ed63f10631e6d89b07b8b",
+   "bytes": 1015,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401866473-momentum.json",
+   "sha256": "63811d1e1912b9d00d81ed4e5f52b2e59c0b8e87204069ed4444c53ca6517488",
+   "bytes": 1013,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401866473-official.json",
+   "sha256": "165c8b5de2dd36746da53de3e2c2d7c920c0e60ce40d04f806fee70d04746832",
+   "bytes": 1044,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401866473-standard.json",
+   "sha256": "5b51489c469ff454ca6d5724b211cecbee338b3c2ce93d6c7d293e028a6d87b6",
+   "bytes": 1013,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401866474-momentum.json",
+   "sha256": "46270bd25711924b43a0285e337e6f4498a41678d66b751b79fc309f464e7a18",
+   "bytes": 1028,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401866474-official.json",
+   "sha256": "6fbcaf74fa02c3fcbc523713e697f21d91adfcd6453b1a3affb03fb5c70ddffc",
+   "bytes": 1063,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401866474-standard.json",
+   "sha256": "b2356c8b3170f1a8beea6b4a7631128ffee15bc48b2414f91f05870d57d71cff",
+   "bytes": 1029,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401866475-momentum.json",
+   "sha256": "5e866632bc6b7b69941091a7db253f41d515737903b5678a0169bc0a63f4cd8a",
+   "bytes": 1028,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401866475-official.json",
+   "sha256": "b3d2ea2bc5869182d93eb4b3ebcf443ee132c3298760e00de78440a3cc02627a",
+   "bytes": 1061,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401866475-standard.json",
+   "sha256": "cb35632e83ecf7e1e85bf6b352724ba9af742eb365be3f5a98cbdb879860af23",
+   "bytes": 1028,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401868354-official.json",
+   "sha256": "266cedf3147310bc0d04dfc4ea742842d86aa585c58ae9fca168146526ad88e1",
+   "bytes": 1041,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401868957-official.json",
+   "sha256": "e029a7ba36dfad445e269a23502657049f593d0f1be08c90d453cfc5a32183d6",
+   "bytes": 1022,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869532-momentum.json",
+   "sha256": "b8aedf4dd503f2ce48855cea1e5457f2eb249fb78d639ff1c988aff39b45c353",
+   "bytes": 1015,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869532-official.json",
+   "sha256": "7ac12fab567d72a459098a1216dff5b466851bcceb95917a51b080d368401372",
+   "bytes": 1050,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869532-standard.json",
+   "sha256": "9a2053df81d99bfcfa6a144306b80d5f6d35e079fb29c68b37db571db2aacff7",
+   "bytes": 1018,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869533-momentum.json",
+   "sha256": "4cbcaf52f331b8cefa74c3500847d1d82335533265ed62d0eb41aa79c1cd6e17",
+   "bytes": 1015,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869533-official.json",
+   "sha256": "2b7b6d85e6c9dddf19e6884a675363c3f04a8dcf47776d279088539d73f350f7",
+   "bytes": 1049,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869533-standard.json",
+   "sha256": "c636b84547d24fcf1ad1c6d11409d57e6c3bbc82eb4cf91554155f0bc003df12",
+   "bytes": 1016,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869534-momentum.json",
+   "sha256": "aa9460150c28486721ea12e451cce0e505114672441d57abbf33be3934902a82",
+   "bytes": 1014,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869534-official.json",
+   "sha256": "f6c1d53cc5d27f3066347b0a7a7559a6bb28a41e80f7bd2498263bc460f21335",
+   "bytes": 1045,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869534-standard.json",
+   "sha256": "0f6dabd1e82645665d3835aff0c47ed8a4d82af451d4713e380de21f1201a3bb",
+   "bytes": 1014,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869535-momentum.json",
+   "sha256": "22603d306984c90f090d9dffbd4926acf672f21d084116e8d4ba2408342ae309",
+   "bytes": 1028,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869535-official.json",
+   "sha256": "6d86425210eab42a1628240b2f7821efc8e5d1f03b15157fa5f73a913d391c8d",
+   "bytes": 1059,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869535-standard.json",
+   "sha256": "ca7be71ff54fb062583cd5a593b72f274ce56c731a217fe328956d087a98c2bc",
+   "bytes": 1027,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869536-momentum.json",
+   "sha256": "62d5c010e1c33bcd84d0e93449b947dcd5dcd1cdb81dbbe98c644ef70d027b8d",
+   "bytes": 1015,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869536-official.json",
+   "sha256": "b7395cdcae3d3705c0ef7c3bc2ae5ddb79c3a24ed0c3f568f6f2a15e58326db5",
+   "bytes": 1049,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869536-standard.json",
+   "sha256": "07fb44a90c8f125bd666c714c845f0ede2a2ebcc502412f864cdaa06498644d0",
+   "bytes": 1017,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869542-momentum.json",
+   "sha256": "86902ba37e1e680419f22b0a513907a978e02e25e5594c60c55e5699f6c22b6d",
+   "bytes": 1029,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869542-official.json",
+   "sha256": "fba6ad96abd8d08553f09229e6fa989204d873065fd226d9b2b077a55bfedb8f",
+   "bytes": 1061,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869542-standard.json",
+   "sha256": "dd5f88f4ad20990e7a25d3ed31c25105ee28bf60d7f79ef0422487fea4e7eba6",
+   "bytes": 1029,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869545-momentum.json",
+   "sha256": "36c0fd6fd48229a9dfa783065e6a55d9dff9b283059660a872f56627e6faa281",
+   "bytes": 1014,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869545-official.json",
+   "sha256": "8b7259624d280ced2415171177d413e42189f3930c512f280e060bf88f825809",
+   "bytes": 1047,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869545-standard.json",
+   "sha256": "68e4867b7c69fbc770c56783030333c4614d7652419809c6ce19b4fb7d70a1df",
+   "bytes": 1014,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869546-momentum.json",
+   "sha256": "4229d2c72ffb95a658904d93d56559960fa676e00b3040b3a74b43123175d002",
+   "bytes": 1032,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869546-official.json",
+   "sha256": "3f7ab62d3dc5c5b7c71bc7c62204cc750b46503290efd56d710f6d7e7a263b54",
+   "bytes": 1065,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869546-standard.json",
+   "sha256": "fd32b0518bb068373a42053bb40238cb97cd0b823715496499d1144a269b1c25",
+   "bytes": 1032,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869930-official.json",
+   "sha256": "ec269d22028f73ca0b56d8aec898a75247821df064d28d99ca42a0979c2df929",
+   "bytes": 1064,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869939-momentum.json",
+   "sha256": "2fa4ae9263ff67ef55ed84a9bdda9fa1c8e1bb44698451dd021fe6a879effef9",
+   "bytes": 1020,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869939-official.json",
+   "sha256": "4d65e99deefbf9f0b425bd0ae7f3acadc2d598df2118d7d6fff24486dbda306a",
+   "bytes": 1052,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869939-standard.json",
+   "sha256": "b5808a15104d763e5765a0888260fa06b2dc2323fecb50f6b4d3bfbbd9e80d34",
+   "bytes": 1018,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869947-momentum.json",
+   "sha256": "89bb9cf84c8f5c9222eb2f5ae07a3ad8fd82d2d4a2d8ce5ae1376014bffa0a76",
+   "bytes": 1032,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869947-official.json",
+   "sha256": "66e2bbdb6799ba9f9cc6b06904d3f6a009270e1cca5077b7786a9b5b4b8b728d",
+   "bytes": 1063,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869947-standard.json",
+   "sha256": "e45697c605892da2d4cda9dce3f6c536d362e18944995770abccd234b2b58275",
+   "bytes": 1031,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869954-momentum.json",
+   "sha256": "98fbb3b7af923989360f8901d5f24510495ff3e9e600fdbabd523cfd0c2a2d6e",
+   "bytes": 1032,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869954-official.json",
+   "sha256": "ed10ee87c0a60b3173e6a397e26b0359bb42d87cf5f8a690f5bcd9032237c767",
+   "bytes": 1067,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869954-standard.json",
+   "sha256": "5d0188a56c51a1915021f951cdbc1c9dc87e0dc287e88fcf5ff46db3a38dd9c5",
+   "bytes": 1032,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869959-momentum.json",
+   "sha256": "97e523bf0f630894c1a2f857904f2ffa11ba342879ee0d800aefd60a9c69b33e",
+   "bytes": 1025,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869959-official.json",
+   "sha256": "02c87e2531b13efdf1efdd4e2854ce3d314f3b4412c153370a13f35598f32cdf",
+   "bytes": 1058,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401869959-standard.json",
+   "sha256": "e0605c3e04fbffc91591c40574a1f67aa96f3605d5afcd2c626400940338c91e",
+   "bytes": 1024,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401870804-momentum.json",
+   "sha256": "20d7b21e28722fc99ae072802b7e81e7b8fdff0cbf969632ef6a6a9023033692",
+   "bytes": 1031,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401870804-official.json",
+   "sha256": "6055e79cf095ed7fc693dcef25bf0c5f311d1f534f1371b1ad41c2b3b6bbafcd",
+   "bytes": 1064,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401870804-standard.json",
+   "sha256": "55d483d8b1f838e35805bc418bfb1d857c55cd32d0827ca26e062852034799a0",
+   "bytes": 1032,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401871062-momentum.json",
+   "sha256": "2327770383c02eaa53106ec1dd59482316f55af97c87d5ee17736be3834c589e",
+   "bytes": 1029,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401871062-official.json",
+   "sha256": "350ab4f3fda7228735e9baf1c76e9449ff98c58cce93b6f74ef21b8293f87222",
+   "bytes": 1061,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401871062-standard.json",
+   "sha256": "d9432e712259e46303cf4209610e247c199b5458db95a884c8c773b9af3f305f",
+   "bytes": 1029,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401871063-momentum.json",
+   "sha256": "c4ae4c00f13a4c2ebb6338f510da84ef7e75040398343e551b27d563dc981fd1",
+   "bytes": 1025,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401871063-official.json",
+   "sha256": "e801c172eac1fabe622be3e5432ba85be8b07023da68f0aa2731e177013fda4e",
+   "bytes": 1058,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401871063-standard.json",
+   "sha256": "38de6f3d4d1c8d236e7db0756a94762f39a7a529a8ac87b4db23a6e0b5506edf",
+   "bytes": 1025,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401871082-official.json",
+   "sha256": "c35284e867746a8d0264e51ac22d6d52e2eb75b1e7104c518875e97560a5697b",
+   "bytes": 1073,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401871083-momentum.json",
+   "sha256": "07eaaabdf2a0cce14703cabf787d697f59c1c7ad29a05b7b65fb615a72d00a60",
+   "bytes": 1034,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401871083-official.json",
+   "sha256": "6129cf0d967450ace84de3eed220d7e74d2432e47633151c47b1930ce912568d",
+   "bytes": 1067,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401871083-standard.json",
+   "sha256": "e0dd90e9a71e55739c5bf7761c7e6455c22311cd1e4f91e55511ee3af0e78c1a",
+   "bytes": 1033,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401871102-official.json",
+   "sha256": "0d8168a57599958addb5590bf2b7f1083f3f8fde4145ca61bab26badbcbd0673",
+   "bytes": 1046,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401871103-momentum.json",
+   "sha256": "e75df450c807951606dd0470d9678c1766294f62cb19f001e72aae3f017af576",
+   "bytes": 1027,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401871103-official.json",
+   "sha256": "cff7e4d301443eec9cd81a0d6e0c599b013ad944b5864f93a230d735182de2cb",
+   "bytes": 1059,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401871103-standard.json",
+   "sha256": "394f96b088af10014a44ce461b2c9ca4e1849de7681c247bbf90584aa8b95dcc",
+   "bytes": 1027,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401872642-official.json",
+   "sha256": "06f90766f0e51be641c02a88576bdf2b2a6dad4a308b83e54f81e7fa9b49324b",
+   "bytes": 1047,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401874049-momentum.json",
+   "sha256": "e9035a034842a5c85bb7253385686a2d9e32100b2613bd61968343e2afe6bf98",
+   "bytes": 1031,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401874049-official.json",
+   "sha256": "36dacaec5edcf7e0c542a1f4d22259a93367c49b5ea70776cbadc60dcbdb5538",
+   "bytes": 1061,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401874049-standard.json",
+   "sha256": "4313fa9a7b1ee8f04ada1466ab581bf75aa29187818bee9c7ecc5a0beea30cab",
+   "bytes": 1030,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934095-official.json",
+   "sha256": "42e37e72140d2699e3a360623b79ff0e63ac43a862426b9c9735a2433c0f107c",
+   "bytes": 1035,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934096-official.json",
+   "sha256": "b3caeb1819980167f1edeb0662c50b6a1c2db52641116191d2d1c75bf5953948",
+   "bytes": 1043,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934097-official.json",
+   "sha256": "2f77239796a931415ece8810fc443019819e94413a5aaf345f717926532357af",
+   "bytes": 1033,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934098-official.json",
+   "sha256": "a06c88fb18197e2ddb8ef50079fda5de92a6471a554d2c197f1c8901064f0a67",
+   "bytes": 1045,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934099-official.json",
+   "sha256": "a70bba43a83a3ac889fbbfb92ec003d62ca5ff9c18a5b5a55589969dd5fbc630",
+   "bytes": 1047,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934100-official.json",
+   "sha256": "101bd0c7094212c6d0870c8e5096e9b284e3d6630f6683883ce0435d7721b68b",
+   "bytes": 1040,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934101-official.json",
+   "sha256": "94b3a7d2e95d8954dfbb61f65c594a8608dea8cfc285cf2f16b49cad31cca708",
+   "bytes": 1058,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934102-official.json",
+   "sha256": "9bd6c1fa8abd39afe8eff44fffa3fdeb18ab866b4ddc6fa3cec69002f6c7835a",
+   "bytes": 1041,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934103-official.json",
+   "sha256": "97f62d83ff66f3d81b8c1414addae6556c8a42ca9fae161d6b86740764ab0428",
+   "bytes": 1048,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934104-official.json",
+   "sha256": "0f843f19c4fd3921e0ffc0b0e00e2616c078f5397c6cab4039c18c88a7301d37",
+   "bytes": 1038,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934105-official.json",
+   "sha256": "941821d7d40ea1d7c6a59be808db465cb11aae401bcf0dd84dd6f0d9ee17c5d8",
+   "bytes": 1040,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934106-official.json",
+   "sha256": "2ac88785fbacc376fb4ee76d3c612d9da123297e28f4a3228d8d844cd1ae23e0",
+   "bytes": 1041,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934107-official.json",
+   "sha256": "daf080b6b8cface75d99d9e9b3a697ca951b0ed6efde0e45363da0a81698467e",
+   "bytes": 1049,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934108-official.json",
+   "sha256": "12660c11801beb5f15f32fd53b621675401aa9ce19df264a1b9e0cfc0530def4",
+   "bytes": 1036,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934109-official.json",
+   "sha256": "f066d7d1a3d1406debb7b0100e9d9823dab2bc0ad85d102ac928d8273a8722bc",
+   "bytes": 1043,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934110-official.json",
+   "sha256": "30545a50a6de443bcecb1358abebc556dc1eca1a5ee1f89f5263225e9966f03a",
+   "bytes": 1050,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934111-official.json",
+   "sha256": "71ddf794d775d39b8a5282c5d631c79b71b765ab26f19eccf640fc265a434d42",
+   "bytes": 1039,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934112-official.json",
+   "sha256": "dd15b69932585a209241135e5e22a9e70a752595bf844a69da077a3ec88555c4",
+   "bytes": 1054,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934113-official.json",
+   "sha256": "5136612c7c6ff70f5b025470d9a11740a6dffb6785cebf0e886d96731a716ae0",
+   "bytes": 1046,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934114-official.json",
+   "sha256": "6367e305d53bd4e255921cc9e02a20ebe0c2bbc03a4f894c989a8eee840fa39f",
+   "bytes": 1048,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934575-official.json",
+   "sha256": "3eb09cc003dcd7864602a1910a6916d6dcc3edb2e48d2a2d650e60fdbc92c4a0",
+   "bytes": 1050,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934576-official.json",
+   "sha256": "27a51f948052ed6f488cb56a8a97cef4211d4ca4d5ec5aee07605ff71548810d",
+   "bytes": 1047,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934577-official.json",
+   "sha256": "1a12818f9f60754323d9d6d6121fa0cf3a2173a8f74b29b1a1c0b77f9570362e",
+   "bytes": 1049,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934578-official.json",
+   "sha256": "215c7a6e6edc5a4265c854c1645a945ec8ece71363a0d4ea74e95d0bddeaeae8",
+   "bytes": 1044,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934579-official.json",
+   "sha256": "5d2810e6e2b87dd90f8f6ec7d2395274bbb8cb60e898833f78def1d927bfe7cd",
+   "bytes": 1061,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934580-official.json",
+   "sha256": "9143f0610781d1fa191a25853a086014cf5fb3ed63448dec362a6110e997c5af",
+   "bytes": 1042,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934581-official.json",
+   "sha256": "fa026e9642cb1086a799329f060d99f98dd8a67d69d1b57a7ee016bc7a9376ee",
+   "bytes": 1034,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401934582-official.json",
+   "sha256": "b1c89aad809fb9c3740f82ec196c9d54453baad93bd9f1fb372a1e2a8cdfba08",
+   "bytes": 1045,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401935693-official.json",
+   "sha256": "3d0b7ba0107e9463c2f6ffd910357f040d888c4daf76d2705309e1b688c9ba27",
+   "bytes": 1048,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401935694-official.json",
+   "sha256": "2c869d0bbcbeb958b0a3656f3e16a8eceb6059f46ff48bec2f2dd65d3f91d32e",
+   "bytes": 1051,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401936245-official.json",
+   "sha256": "e28c1f84cdf464cf4c39d3f59968085ec0be38ad3b1160f39ece7ffec00193c8",
+   "bytes": 1040,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401936246-official.json",
+   "sha256": "eb35c5999c09d249867abe333f4cbd608bf67402bb07e412d635550e1c2c64fc",
+   "bytes": 1045,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401936247-official.json",
+   "sha256": "dce8f0a18b3a93cdf01b9b13df9306c8a6c024f591532f1a63c0333001a4fa6e",
+   "bytes": 1040,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401936252-official.json",
+   "sha256": "897386278f27b7b0a3acbdb1dc1e498812bfad0e66a4c14f0a25042e8acace3e",
+   "bytes": 1039,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401936253-official.json",
+   "sha256": "8a3c20428bbd532792359f0ccd033648cccb9fdd257c72c1a41dc016f0d9b1c9",
+   "bytes": 1044,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401936254-official.json",
+   "sha256": "6be3b3fa2f960ccde1f0bab741eea67c1636d9572b4af67b4b2c902fc5f56adb",
+   "bytes": 1051,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401936255-official.json",
+   "sha256": "27709e1c3056fc059b9b3bb842a2f7ecf9ccaf4435130eecd100be9c1c4e62ae",
+   "bytes": 1044,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401936256-official.json",
+   "sha256": "6cc81546dfc16e10446e867b22ab14b0f9540808d85902adf3db90d556b55c12",
+   "bytes": 1048,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401936257-official.json",
+   "sha256": "ad7c0f71bd8ec3b339e4b4d961e15a54531a784dc58bfc32f1525c87a7075831",
+   "bytes": 1048,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401936258-official.json",
+   "sha256": "920c419ac1b7f8e9f92af445e2810825c0b6f3655d252fdf4ea86340fb70352b",
+   "bytes": 1047,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401936259-official.json",
+   "sha256": "7779161e9b0be82c3ec620010acbf2e6acef71bde26f57f1f916350e9264c1de",
+   "bytes": 1040,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401936260-official.json",
+   "sha256": "c436fa93d59854ebad75b2fb9f62cc5df01aa681dabc1168c57c5d9aae88b25f",
+   "bytes": 1046,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401936266-official.json",
+   "sha256": "5f9ee9454cd5242c08fcc9253bc3f5915c6d89b1fb575a496e80531d8f0a95d5",
+   "bytes": 1051,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401936273-official.json",
+   "sha256": "6fc2443ca38b0f556f0a6a1c572dfbca1fe5f51d828ee7236f60867976e269ba",
+   "bytes": 1040,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401936274-official.json",
+   "sha256": "29dcbe7528dfde2e9dbcf9703244eb6bc0366f2b8689d70d5b39daa8dd3a32b6",
+   "bytes": 1062,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401936275-official.json",
+   "sha256": "d50b97f967d97dc20f34c61af66f760f731b2aefbeb71914dfbdf3415ee4528f",
+   "bytes": 1048,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401937273-official.json",
+   "sha256": "b9d28b7e623c5d1dcc929b3e53f5877175c13a876ff99477f20c955190efbd28",
+   "bytes": 1048,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401937274-official.json",
+   "sha256": "1885762a61c7b9b9824c961c1c6164afc1d81ad5609d7e397032b388c29f9167",
+   "bytes": 1055,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401937275-official.json",
+   "sha256": "550ff61d773cb68fbed7f3c013e284730aada697e297d3806741537a0c605338",
+   "bytes": 1040,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401937276-official.json",
+   "sha256": "d2ae453148cd7177ae7a6b745ec655b05411aceb547699d4460de13119892553",
+   "bytes": 1043,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401937277-official.json",
+   "sha256": "1dc688279db7a03be68b78b06ca806904ca88e49f19055f44b38d5def3ff5e0f",
+   "bytes": 1051,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401937278-official.json",
+   "sha256": "c5c018ee09b45db8c4d76275ad4d1870c3c411b7ca37648350764753480bb04c",
+   "bytes": 1058,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401937279-official.json",
+   "sha256": "711b663fff2188c66823b78bdc2c9789ad3ec3d6115fae733e2b6dae5a492709",
+   "bytes": 1036,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401937280-official.json",
+   "sha256": "c14e60f7ae31d486f7cc72ff5d20c2a53ba5ca5c7d84d6358bacd1560653e7dc",
+   "bytes": 1039,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401937293-official.json",
+   "sha256": "c57decb12c3c7ff00b77019651f335255aa71a775e97271e5676a7898318357a",
+   "bytes": 1041,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401937294-official.json",
+   "sha256": "ea79f10c89a0a82190d29fca4d6638a3e23a2d2d27326f2b83db0ed64d95355a",
+   "bytes": 1045,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401937295-official.json",
+   "sha256": "b215935199a5e6b5b2551b67d81095d906db9102b8b5a9403c735f8a27c1b141",
+   "bytes": 1045,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401937297-official.json",
+   "sha256": "a14c4d2c42aa76833e8862a6f9c4e9fc7c47dcdf801943bb7190e54561160f87",
+   "bytes": 1037,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401938638-official.json",
+   "sha256": "62507a851f1ccd92be612549e4bddefc1e1b32e41613c8e8a9dc339441fc2c03",
+   "bytes": 1040,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401938639-official.json",
+   "sha256": "178d5dadcb47eba39e6bb7013f01405f9509912ef9e94dad94e9db37d4b7a5bf",
+   "bytes": 1056,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401938640-official.json",
+   "sha256": "da004bc4085b019708bc893dec1e18db6c5ac0174390ae27226d9bf3e9f06968",
+   "bytes": 1057,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401938641-official.json",
+   "sha256": "0f5fddde0909931271ba2bc7d18371a0818d74cdb7946f11c673a927a3e98e1b",
+   "bytes": 1041,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401938677-official.json",
+   "sha256": "40a22e8118e505150b714a7eacbb8aaed7b4adb7c7bcbc98703dd8fb7c4d0b58",
+   "bytes": 1045,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v9/pregame/2026-401938678-official.json",
+   "sha256": "9ab38d61201b0e38c19a8e215d08a71cbf07765414d78522a7e5b2fb7412d131",
+   "bytes": 1039,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v10/synchronized/2026-401858318.jsonl",
+   "sha256": "66106b0c216c74a729af815075c1f704ea6c1bc10903c3feee21543bf507a7c9",
+   "bytes": 6615,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v10/synchronized/2026-401862844.jsonl",
+   "sha256": "948dba8cd32e2cacc2094af2fd0702bfd5d630de7f9b2b520ee640f73de645d0",
+   "bytes": 17328,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v10/synchronized/2026-401869532.jsonl",
+   "sha256": "60b6caed669645317bfb96e9353e2ae0785fc26cc4231b503fe11d7fe9af8bfa",
+   "bytes": 10219,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v10/synchronized/2026-401869533.jsonl",
+   "sha256": "57995adbbdba1b3864dc79c4606484635f62557733be967203f35bc19b9ee9e9",
+   "bytes": 4374,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v10/synchronized/2026-401869534.jsonl",
+   "sha256": "0a237a79fce76b6b3e1ffdc320c67e14cbb99b95f724328c7ac052c10813d6a3",
+   "bytes": 10160,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v10/synchronized/2026-401869535.jsonl",
+   "sha256": "c0f523265934a10230f1fba621d1729d4cf99146195aa41c3dd16a7d98567839",
+   "bytes": 4452,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v10/synchronized/2026-401869536.jsonl",
+   "sha256": "daf8270f5099eebff8266fae316dd5d7ae26b8b32627639e9ec66c4514f2c763",
+   "bytes": 6582,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v10/synchronized/2026-401869542.jsonl",
+   "sha256": "7af533775d635a8c5e178d1d0696e1776c90a0184e4d72412bb00101dbfab6e1",
+   "bytes": 4458,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v10/synchronized/2026-401869545.jsonl",
+   "sha256": "b663f5a8e025213fbaae600bec7390bc6aee05e42ff51df6a278fc4cf144a407",
+   "bytes": 8711,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v10/synchronized/2026-401869546.jsonl",
+   "sha256": "8b241b7431828545a83c410079f93fe4334af1c961f888e29b598e98f279dee0",
+   "bytes": 4470,
+   "byte_identical": true
+  },
+  {
+   "path": "docs/evidence/v10/synchronized/2026-401874049.jsonl",
+   "sha256": "4757baf3499c9f355a50a2115012b3f7f649c245ddfbf8632c77fc13955b2021",
+   "bytes": 4452,
+   "byte_identical": true
+  },
+  {
+   "path": "data/poll-2026-snapshot.json",
+   "sha256": "e8c743acadfd5a81341d511501cd2e74df5b65c1e7d2ab4752b86546aa70e64c",
+   "bytes": 4960,
+   "byte_identical": true
+  },
+  {
+   "path": "research/archive/polls/cpa-weekly-ap.json",
+   "sha256": "a249f5170a47e19b8ba1b3c81c06c622dee15dda1133002baa97dbf7b4398ae5",
+   "bytes": 357262,
+   "byte_identical": true
+  },
+  {
+   "path": "research/archive/results/team-season-records-2016-2025.json",
+   "sha256": "a48189a9e635ab74bc13bbc07629c9e9fb8b189747ed762ca8f3c947a86bb385",
+   "bytes": 446393,
+   "byte_identical": true
+  },
+  {
+   "path": "research/v10/studies/R12.json",
+   "sha256": "7e283c820e435b741be1b89ee039cada17ed915c1d98b147a97e8221afb1e7f5",
+   "bytes": 4226,
+   "byte_identical": true
+  },
+  {
+   "path": "research/v10/studies/R3.json",
+   "sha256": "e6e5a424b2db06b0884ca880422ac04396d24c017a5ad003ea235be7ab2c330e",
+   "bytes": 4259,
+   "byte_identical": true
+  },
+  {
+   "path": "research/v10/studies/R4.json",
+   "sha256": "bdff651517f42171f226ef6cb171c348ba565c63a4568f8d156f06dbc65705be",
+   "bytes": 2331,
+   "byte_identical": true
+  },
+  {
+   "path": "research/v10/studies/R5.json",
+   "sha256": "0890847fda70c166159a860a6c9c501be7bcfbd87b2fb72ff1c1d0fd52839065",
+   "bytes": 2444,
+   "byte_identical": true
+  },
+  {
+   "path": "research/v10/studies/R7.json",
+   "sha256": "801cd391381e80872718cdd23bb223d99b0b5c1c5c6a2a12fe46f647156ee7f5",
+   "bytes": 1382,
+   "byte_identical": true
+  },
+  {
+   "path": "research/v10/studies/R8.json",
+   "sha256": "4deeb48eb8e1ac738a11f525ac46553214f1f1e900601bd5d76c33ccb626f071",
+   "bytes": 1349,
+   "byte_identical": true
+  },
+  {
+   "path": "research/archive/cfp-projections/2026-final-projected-bracket.json",
+   "sha256": "a5f1da3dcce11e8ceac49f030c569c5358aeaf87eeb747cde4e82a7d4f3c9ef8",
+   "bytes": 19536,
+   "byte_identical": true
+  }
+ ],
+ "steps": [
+  {
+   "step": "official_predictions_cfp_simulation",
+   "command": "python -m cfb_analytics.report --season 2026",
+   "returncode": [
+    0,
+    0
+   ],
+   "inputs_read": 21,
+   "outputs": [
     {
-      "file": "data/season-2026-report.json",
-      "committed_input_sha256": "271d7d4f3e9fec4c5937489c510eb90d30fcdf28f735c4d262a48ce56a00f1f7",
-      "catalog_input_sha256": "6e2ba1159ee4b46fc19817e5bcdd248b80599dc76228fdfc422439fcfc2d22a3",
-      "sha256_without_generated_at": [
-        "c89d2866994f239eefee8716dff5ecd99fb6df898178899ba13c5b11cb36124d",
-        "c89d2866994f239eefee8716dff5ecd99fb6df898178899ba13c5b11cb36124d"
-      ],
-      "identical_except_generated_at": true
+     "path": "data/season-2026-report.json",
+     "committed_sha256": "930d44e298852f5c36f85eea60dc23997f77b147fa651451b608af5dcf2efcf1",
+     "catalog_sha256": "930d44e298852f5c36f85eea60dc23997f77b147fa651451b608af5dcf2efcf1",
+     "byte_identical": true
     }
-  ],
-  "all_outputs_identical": true,
-  "catalog_fingerprint": "e68b343f23623c8e3c75856cf9bea4818925578ed6ed71bd9daa128b889bfff1",
-  "seconds": 6.4
+   ],
+   "reads_outside_tree": [],
+   "parity": true,
+   "stderr_tail": ""
+  },
+  {
+   "step": "standard_momentum_conference_simulations",
+   "command": "python -m cfb_analytics.dual_publish --out web/public/dual-projections.json",
+   "returncode": [
+    0,
+    0
+   ],
+   "inputs_read": 16,
+   "outputs": [
+    {
+     "path": "web/public/dual-projections.json",
+     "committed_sha256": "b498f2b7c2f45b2a15b09067bd934818baeb4997659228357aac8fcb79616159",
+     "catalog_sha256": "b498f2b7c2f45b2a15b09067bd934818baeb4997659228357aac8fcb79616159",
+     "byte_identical": true
+    }
+   ],
+   "reads_outside_tree": [],
+   "parity": true,
+   "stderr_tail": ""
+  },
+  {
+   "step": "prediction_explanations",
+   "command": "python -m cfb_analytics.explain_publish",
+   "returncode": [
+    0,
+    0
+   ],
+   "inputs_read": 27,
+   "outputs": [
+    {
+     "path": "web/public/prediction-explanations.json",
+     "committed_sha256": "9ae1f42ba6d1855c97b0a1a98f57c18e64a8c8438009a1976c5a0d4e8fe27b6e",
+     "catalog_sha256": "9ae1f42ba6d1855c97b0a1a98f57c18e64a8c8438009a1976c5a0d4e8fe27b6e",
+     "byte_identical": true
+    }
+   ],
+   "reads_outside_tree": [],
+   "parity": true,
+   "stderr_tail": ""
+  },
+  {
+   "step": "advanced_statistics",
+   "command": "python -m cfb_analytics.v8_publish --season 2026",
+   "returncode": [
+    0,
+    0
+   ],
+   "inputs_read": 2,
+   "outputs": [
+    {
+     "path": "web/public/v8-team-stats.json",
+     "committed_sha256": "26ed9796f4d8ef2d814850cb38cd4a68ee3d82157cd1e08b3f3847dafb1d8bf0",
+     "catalog_sha256": "26ed9796f4d8ef2d814850cb38cd4a68ee3d82157cd1e08b3f3847dafb1d8bf0",
+     "byte_identical": true
+    }
+   ],
+   "reads_outside_tree": [],
+   "parity": true,
+   "stderr_tail": ""
+  },
+  {
+   "step": "prediction_accountability_v9",
+   "command": "python -m scripts.v9_accountability --retain --output web/public/v9-accountability.json",
+   "returncode": [
+    0,
+    0
+   ],
+   "inputs_read": 308,
+   "outputs": [
+    {
+     "path": "web/public/v9-accountability.json",
+     "committed_sha256": "a0673e52ad4d7553100d11dc35164d8ea7ff2534987c66473d66c6ba67f2f1aa",
+     "catalog_sha256": "a0673e52ad4d7553100d11dc35164d8ea7ff2534987c66473d66c6ba67f2f1aa",
+     "byte_identical": true
+    }
+   ],
+   "reads_outside_tree": [],
+   "parity": true,
+   "stderr_tail": ""
+  },
+  {
+   "step": "prediction_accountability_v10",
+   "command": "python -m cfb_analytics.model_accountability --output web/public/v10-model-accountability.json",
+   "returncode": [
+    0,
+    0
+   ],
+   "inputs_read": 319,
+   "outputs": [
+    {
+     "path": "web/public/v10-model-accountability.json",
+     "committed_sha256": "e85ab0a5d4db5a97d1fc1eed0c9ebfe0460422eade7f4a5cb7ba7243acef21e9",
+     "catalog_sha256": "e85ab0a5d4db5a97d1fc1eed0c9ebfe0460422eade7f4a5cb7ba7243acef21e9",
+     "byte_identical": true
+    }
+   ],
+   "reads_outside_tree": [],
+   "parity": true,
+   "stderr_tail": ""
+  },
+  {
+   "step": "team_outlook",
+   "command": "python -m cfb_analytics.team_outlook --output web/public/v10-team-outlook.json",
+   "returncode": [
+    0,
+    0
+   ],
+   "inputs_read": 17,
+   "outputs": [
+    {
+     "path": "web/public/v10-team-outlook.json",
+     "committed_sha256": "a5c15664338358407044ed60dc03f788fbade7ff47474dba711a0b14dc3110b1",
+     "catalog_sha256": "a5c15664338358407044ed60dc03f788fbade7ff47474dba711a0b14dc3110b1",
+     "byte_identical": true
+    }
+   ],
+   "reads_outside_tree": [],
+   "parity": true,
+   "stderr_tail": ""
+  },
+  {
+   "step": "national_intelligence",
+   "command": "python -m cfb_analytics.national_intelligence --outlook web/public/v10-team-outlook.json --output web/public/v10-national.json",
+   "returncode": [
+    0,
+    0
+   ],
+   "inputs_read": 22,
+   "outputs": [
+    {
+     "path": "web/public/v10-national.json",
+     "committed_sha256": "7c82b83e5691f8eeb55317b5bb6ef69a9bb5ae945f1621b1caf3be268d724683",
+     "catalog_sha256": "7c82b83e5691f8eeb55317b5bb6ef69a9bb5ae945f1621b1caf3be268d724683",
+     "byte_identical": true
+    }
+   ],
+   "reads_outside_tree": [],
+   "parity": true,
+   "stderr_tail": ""
+  },
+  {
+   "step": "cfp_paths",
+   "command": "python -m cfb_analytics.playoff_paths --outlook web/public/v10-team-outlook.json --output web/public/v10-playoff-paths.json",
+   "returncode": [
+    0,
+    0
+   ],
+   "inputs_read": 5,
+   "outputs": [
+    {
+     "path": "web/public/v10-playoff-paths.json",
+     "committed_sha256": "3c1ba51ed66f9a9f19cc763abf395a2daf8ddec359d81e795f121b5fa1c4229f",
+     "catalog_sha256": "3c1ba51ed66f9a9f19cc763abf395a2daf8ddec359d81e795f121b5fa1c4229f",
+     "byte_identical": true
+    }
+   ],
+   "reads_outside_tree": [],
+   "parity": true,
+   "stderr_tail": ""
+  }
+ ],
+ "files_written": 9,
+ "files_byte_identical": 9,
+ "outputs": [
+  {
+   "path": "data/season-2026-report.json",
+   "committed_sha256": "930d44e298852f5c36f85eea60dc23997f77b147fa651451b608af5dcf2efcf1",
+   "catalog_sha256": "930d44e298852f5c36f85eea60dc23997f77b147fa651451b608af5dcf2efcf1",
+   "byte_identical": true
+  },
+  {
+   "path": "web/public/dual-projections.json",
+   "committed_sha256": "b498f2b7c2f45b2a15b09067bd934818baeb4997659228357aac8fcb79616159",
+   "catalog_sha256": "b498f2b7c2f45b2a15b09067bd934818baeb4997659228357aac8fcb79616159",
+   "byte_identical": true
+  },
+  {
+   "path": "web/public/prediction-explanations.json",
+   "committed_sha256": "9ae1f42ba6d1855c97b0a1a98f57c18e64a8c8438009a1976c5a0d4e8fe27b6e",
+   "catalog_sha256": "9ae1f42ba6d1855c97b0a1a98f57c18e64a8c8438009a1976c5a0d4e8fe27b6e",
+   "byte_identical": true
+  },
+  {
+   "path": "web/public/v10-model-accountability.json",
+   "committed_sha256": "e85ab0a5d4db5a97d1fc1eed0c9ebfe0460422eade7f4a5cb7ba7243acef21e9",
+   "catalog_sha256": "e85ab0a5d4db5a97d1fc1eed0c9ebfe0460422eade7f4a5cb7ba7243acef21e9",
+   "byte_identical": true
+  },
+  {
+   "path": "web/public/v10-national.json",
+   "committed_sha256": "7c82b83e5691f8eeb55317b5bb6ef69a9bb5ae945f1621b1caf3be268d724683",
+   "catalog_sha256": "7c82b83e5691f8eeb55317b5bb6ef69a9bb5ae945f1621b1caf3be268d724683",
+   "byte_identical": true
+  },
+  {
+   "path": "web/public/v10-playoff-paths.json",
+   "committed_sha256": "3c1ba51ed66f9a9f19cc763abf395a2daf8ddec359d81e795f121b5fa1c4229f",
+   "catalog_sha256": "3c1ba51ed66f9a9f19cc763abf395a2daf8ddec359d81e795f121b5fa1c4229f",
+   "byte_identical": true
+  },
+  {
+   "path": "web/public/v10-team-outlook.json",
+   "committed_sha256": "a5c15664338358407044ed60dc03f788fbade7ff47474dba711a0b14dc3110b1",
+   "catalog_sha256": "a5c15664338358407044ed60dc03f788fbade7ff47474dba711a0b14dc3110b1",
+   "byte_identical": true
+  },
+  {
+   "path": "web/public/v8-team-stats.json",
+   "committed_sha256": "26ed9796f4d8ef2d814850cb38cd4a68ee3d82157cd1e08b3f3847dafb1d8bf0",
+   "catalog_sha256": "26ed9796f4d8ef2d814850cb38cd4a68ee3d82157cd1e08b3f3847dafb1d8bf0",
+   "byte_identical": true
+  },
+  {
+   "path": "web/public/v9-accountability.json",
+   "committed_sha256": "a0673e52ad4d7553100d11dc35164d8ea7ff2534987c66473d66c6ba67f2f1aa",
+   "catalog_sha256": "a0673e52ad4d7553100d11dc35164d8ea7ff2534987c66473d66c6ba67f2f1aa",
+   "byte_identical": true
+  }
+ ],
+ "all_parity": true,
+ "seconds": 63.6,
+ "catalog_fingerprint": "4cf59b833cdee5fde7a0ba2cfb7f58e180c436d5be2dc1661f33ab07235351ee"
 }

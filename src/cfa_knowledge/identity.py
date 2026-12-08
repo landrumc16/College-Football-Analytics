@@ -21,6 +21,11 @@ REGISTRY_PATH = Path(__file__).resolve().parents[2] / "data" / "knowledge" / "or
 # The audited display aliases already verified in production (V9 favorite defaults, CFP publication).
 AUDITED_SCHOOL_ALIASES = {"Miami": "Miami (FL)", "App State": "Appalachian State",
                           "Sam Houston": "Sam Houston State", "UL Monroe": "ULM"}
+# Full conference names used by the CFBD membership archive for 2016-2026 (the same conferences, formal names).
+# Spellings used by the retained 2016-2025 archives for registered schools.
+ARCHIVE_SCHOOL_ALIASES = {"San Jose State": "San José State", "Mississippi": "Ole Miss", "Southern California": "USC",
+                          "Hawaii": "Hawai'i", "Connecticut": "UConn", "Louisiana-Lafayette": "Louisiana"}
+AUDITED_CONFERENCE_ALIASES = {"Mid-American": "MAC", "American Athletic": "American"}
 
 
 def cfa_id(kind: str, provider_key: str) -> str:
@@ -96,6 +101,16 @@ def build_registry(fbs_teams, conferences, extra_teams, previous=None):
             if o["name"] == canonical_name and alias not in o["aliases"]:
                 o["aliases"].append(alias)
                 o["provider_keys"].append({"namespace": "display-alias", "key": alias, "basis": "audited production alias"})
+    for alias, canonical_name in ARCHIVE_SCHOOL_ALIASES.items():
+        for o in orgs.values():
+            if o["name"] == canonical_name and o["entity_kind"] == "program" and alias not in o["aliases"] and alias not in known:
+                o["aliases"].append(alias)
+                o["provider_keys"].append({"namespace": "archive-alias", "key": alias, "basis": "spelling in retained historical archives"})
+    for alias, canonical_name in AUDITED_CONFERENCE_ALIASES.items():
+        for o in orgs.values():
+            if o["name"] == canonical_name and o["entity_kind"] == "conference" and alias not in o["aliases"]:
+                o["aliases"].append(alias)
+                o["provider_keys"].append({"namespace": "cfbd-conference-name", "key": alias, "basis": "formal conference name"})
     return {"schema": "cfa-organizations/1",
             "policy": "IDs are permanent. Edit only by appending organizations or aliases; never rename an id.",
             "organizations": sorted(orgs.values(), key=lambda o: (o["entity_kind"], o["name"]))}

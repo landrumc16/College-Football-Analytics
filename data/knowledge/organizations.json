@@ -18,11 +18,18 @@
    "id": "urn:cfa:organization:f1db48b5-e9ff-5ff9-a613-be5f1829b776",
    "name": "American",
    "entity_kind": "conference",
-   "aliases": [],
+   "aliases": [
+    "American Athletic"
+   ],
    "provider_keys": [
     {
      "namespace": "cfbd-conference-name",
      "key": "American"
+    },
+    {
+     "namespace": "cfbd-conference-name",
+     "key": "American Athletic",
+     "basis": "formal conference name"
     }
    ]
   },
@@ -84,11 +91,18 @@
    "id": "urn:cfa:organization:b1a72ae1-1c12-57de-a225-44736af3fb27",
    "name": "MAC",
    "entity_kind": "conference",
-   "aliases": [],
+   "aliases": [
+    "Mid-American"
+   ],
    "provider_keys": [
     {
      "namespace": "cfbd-conference-name",
      "key": "MAC"
+    },
+    {
+     "namespace": "cfbd-conference-name",
+     "key": "Mid-American",
+     "basis": "formal conference name"
     }
    ]
   },
@@ -3322,11 +3336,18 @@
    "id": "urn:cfa:organization:4101a462-6223-5588-bdaa-9fc217412d0f",
    "name": "Hawai'i",
    "entity_kind": "program",
-   "aliases": [],
+   "aliases": [
+    "Hawaii"
+   ],
    "provider_keys": [
     {
      "namespace": "cfbd-team-name",
      "key": "Hawai'i"
+    },
+    {
+     "namespace": "archive-alias",
+     "key": "Hawaii",
+     "basis": "spelling in retained historical archives"
     }
    ],
    "division": "FBS",
@@ -4390,11 +4411,18 @@
    "id": "urn:cfa:organization:3b67dfb7-4bea-5392-8f06-45e73b7cdc09",
    "name": "Louisiana",
    "entity_kind": "program",
-   "aliases": [],
+   "aliases": [
+    "Louisiana-Lafayette"
+   ],
    "provider_keys": [
     {
      "namespace": "cfbd-team-name",
      "key": "Louisiana"
+    },
+    {
+     "namespace": "archive-alias",
+     "key": "Louisiana-Lafayette",
+     "basis": "spelling in retained historical archives"
     }
    ],
    "division": "FBS",
@@ -6159,11 +6187,18 @@
    "id": "urn:cfa:organization:f0e5ff81-6732-5a8d-b06c-832e9a38475a",
    "name": "Ole Miss",
    "entity_kind": "program",
-   "aliases": [],
+   "aliases": [
+    "Mississippi"
+   ],
    "provider_keys": [
     {
      "namespace": "cfbd-team-name",
      "key": "Ole Miss"
+    },
+    {
+     "namespace": "archive-alias",
+     "key": "Mississippi",
+     "basis": "spelling in retained historical archives"
     }
    ],
    "division": "FBS",
@@ -6984,11 +7019,18 @@
    "id": "urn:cfa:organization:32c49a78-a3b8-5b65-a883-a2de4a4bdd0c",
    "name": "San José State",
    "entity_kind": "program",
-   "aliases": [],
+   "aliases": [
+    "San Jose State"
+   ],
    "provider_keys": [
     {
      "namespace": "cfbd-team-name",
      "key": "San José State"
+    },
+    {
+     "namespace": "archive-alias",
+     "key": "San Jose State",
+     "basis": "spelling in retained historical archives"
     }
    ],
    "division": "FBS",
@@ -8175,11 +8217,18 @@
    "id": "urn:cfa:organization:4b50da31-0691-5128-b24e-0115e70f3582",
    "name": "UConn",
    "entity_kind": "program",
-   "aliases": [],
+   "aliases": [
+    "Connecticut"
+   ],
    "provider_keys": [
     {
      "namespace": "cfbd-team-name",
      "key": "UConn"
+    },
+    {
+     "namespace": "archive-alias",
+     "key": "Connecticut",
+     "basis": "spelling in retained historical archives"
     }
    ],
    "division": "FBS",
@@ -8263,11 +8312,18 @@
    "id": "urn:cfa:organization:1d51e7b8-c55f-56cf-befc-ad98c1d5eebc",
    "name": "USC",
    "entity_kind": "program",
-   "aliases": [],
+   "aliases": [
+    "Southern California"
+   ],
    "provider_keys": [
     {
      "namespace": "cfbd-team-name",
      "key": "USC"
+    },
+    {
+     "namespace": "archive-alias",
+     "key": "Southern California",
+     "basis": "spelling in retained historical archives"
     }
    ],
    "division": "FBS",

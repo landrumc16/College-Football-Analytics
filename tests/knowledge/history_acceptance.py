@@ -1,0 +1,118 @@
+"""Historical migration, reconciliation, lossless engine inputs and engine parity from catalog records.
+
+Acceptance module, run explicitly (the full build takes several minutes, beyond the default suite's time budget):
+
+    CFB_TEST_LIMIT_SECONDS=900 PYTHONPATH=src python -m pytest -q tests/knowledge/history_acceptance.py
+
+Not named test_*.py, so the default `pytest` run (and its 5-minute budget) does not collect it.
+"""
+from __future__ import annotations
+
+import gzip
+import json
+
+import pytest
+
+from cfa_knowledge import Catalog
+from cfa_knowledge.documents import DocumentFiler, apply_shape, rebuild, shape
+from cfa_knowledge.engines import STEPS, engine_parity
+from cfa_knowledge.identity import cfa_id
+from cfa_knowledge.importers import ROOT, populate
+from cfa_knowledge.reports import pinned_clock
+
+
+@pytest.fixture(scope="module")
+def built(tmp_path_factory):
+    root = tmp_path_factory.mktemp("history")
+    catalog = Catalog(root / "catalog.sqlite", root / "objects", durable=False)
+    importer = populate(catalog)
+    return {"root": root, "catalog": catalog, "importer": importer, "report": importer.history_report}
+
+
+def test_population_verifies_and_holds_only_the_invalid_tie(built):
+    report = built["catalog"].verify()
+    assert report["ok"], report["problems"][:5]
+    assert report["counts"]["records"] > 50_000
+    assert [g["reason"] for g in built["importer"].gaps] == ["invalid completed scores"]
+
+
+def test_every_engine_input_is_filed_and_rebuilt_byte_for_byte(built):
+    listed = json.loads((ROOT / "docs/knowledge/engine-inputs.json").read_bytes())["inputs"]
+    engine = built["report"]["engine_inputs"]
+    assert engine["documents"] == len(listed) == engine["rebuilt_byte_identical"]
+    assert engine["rows_by_type"]["team_game_stat"] > 19_000 and engine["rows_by_type"]["membership"] > 1_400
+
+
+def test_games_reproduce_the_independent_ncaa_review(built):
+    games = built["report"]["games"]
+    assert games["filed"] == 8635 and games["matches_documented_coverage"]
+    assert games["score_conflicts"] == games["documented_conflicts_reproduced"] == ["401014983", "401021686", "401309645"]
+    conflict = built["catalog"].resolve(cfa_id("conflict_case", "score/401014983"))
+    assert conflict["verification"] == "unresolved" and conflict["payload"]["status"] == "open"
+    game = built["catalog"].resolve(cfa_id("game", "cfbd-game/401014983"))
+    assert game["verification"] == "unresolved"  # the disputed score is never presented as verified
+
+
+def test_season_records_and_rankings_reconcile(built):
+    records = built["report"]["season_records"]
+    assert records["differs_from_filed_games"] == 0 and records["differs_from_accepted"] == 0
+    assert records["not_in_accepted_cohort"] == records["season_conflicts_filed"] == 2
+    polls = built["report"]["weekly_polls"]
+    assert polls["difference_types"].get("contradiction", 0) == 0
+    assert built["report"]["poll_history"]["difference_count"] == 0
+
+
+def test_retrospective_rows_are_never_authentic_forecasts(built):
+    record = built["catalog"].resolve(cfa_id("evaluation", "v6-paired-retrospective/2022"))
+    assert record["kind"] == "evaluation" and "not authentic" in record["title"]
+    assert {r["prediction_kind"] for r in record["payload"]["rows"]} == {"retrospective"}
+    assert built["report"]["retrospective_predictions"]["outcomes_agree"] == built["report"]["retrospective_predictions"]["rows"]
+
+
+def test_unknowns_stay_unknown(built):
+    assert built["report"]["gaps"][0]["seasons"] == [2014, 2015]
+    assert not built["catalog"].resolve(cfa_id("season", "football/2015"))["available"]
+    assert built["report"]["foundation"]["named_coaches"] == 0
+    venue = built["catalog"].current(["venue"])[0]["payload"]
+    assert venue["normalized_name"] is None and venue["city"] is None
+
+
+def test_shape_round_trip_restores_key_order():
+    doc = {"b": 1, "a": [{"z": 1, "y": {"q": 2, "p": 3}}, {"a": 1}], "c": {"x": None}}
+    assert json.dumps(apply_shape(json.loads(json.dumps(doc, sort_keys=True)), shape(doc))) == json.dumps(doc)
+    assert shape({"a": 1, "b": [1, {"c": 2}]}) is None
+
+
+def test_a_corrected_row_gets_a_new_version_and_old_snapshots_still_rebuild(built, tmp_path, monkeypatch):
+    rel = "research/v8/fbs-membership.json"
+    catalog = built["catalog"]
+    snap = catalog.resolve(cfa_id("input_snapshot", "engine-input/" + rel))
+    original = (ROOT / rel).read_bytes()
+    changed = json.loads(original)
+    changed["2016"]["Air Force"] = "Mountain West (corrected)"
+    fake_root = tmp_path / "repo"
+    (fake_root / rel).parent.mkdir(parents=True)
+    (fake_root / rel).write_text(json.dumps(changed, indent=1) + "\n")
+    import cfa_knowledge.documents as documents
+    import cfa_knowledge.importers as importers
+    monkeypatch.setattr(documents, "ROOT", fake_root)
+    monkeypatch.setattr(importers, "ROOT", fake_root)
+    DocumentFiler(built["importer"]).file(rel)
+    row = catalog.resolve(cfa_id("membership", "fbs-membership/2016/Air Force"))
+    assert row["version"] == 2 and row["payload"]["conference"] == "Mountain West (corrected)"
+    assert rebuild(catalog, rel) == (fake_root / rel).read_bytes()
+    assert rebuild(catalog, rel, snap["version"]) == original  # the version the engines read is still exact
+
+
+def test_gzip_inputs_rebuild_exact_bytes(built):
+    rel = "research/v8/team-games/2016.json.gz"
+    raw = rebuild(built["catalog"], rel)
+    assert raw == (ROOT / rel).read_bytes() and gzip.decompress(raw)
+
+
+def test_engine_parity_from_catalog_inputs(built, tmp_path):
+    """The unchanged advanced-statistics engine, run on code plus catalog-rebuilt inputs only, writes identical bytes."""
+    steps = [s for s in STEPS if s[0] == "advanced_statistics"]
+    result = engine_parity(built["catalog"], pinned_clock(), tmp_path, rebuild, steps=steps)
+    assert result["all_parity"], result["steps"]
+    assert result["inputs_byte_identical"] == result["external_inputs"] >= 2

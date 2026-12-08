@@ -19,7 +19,7 @@ from cfa_knowledge.recovery import backup, export_jsonl, restore
 def built(tmp_path_factory):
     root = tmp_path_factory.mktemp("kb")
     catalog = Catalog(root / "catalog.sqlite", root / "objects")
-    importer = populate(catalog)
+    importer = populate(catalog, history=False)  # the 2016-2025 history is covered by test_history.py
     receipt = publish(catalog, root / "pub")
     return {"root": root, "catalog": catalog, "importer": importer, "receipt": receipt,
             "facts": json.loads((root / "pub" / "facts.json").read_bytes())}
@@ -93,7 +93,7 @@ def test_coaches_are_never_named_from_a_continuity_source(built):
 
 def test_rebuild_is_deterministic(built, tmp_path):
     again = Catalog(tmp_path / "catalog.sqlite", tmp_path / "objects")
-    populate(again)
+    populate(again, history=False)
     assert again.fingerprint() == built["catalog"].fingerprint()
 
 

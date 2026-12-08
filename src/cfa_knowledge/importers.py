@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 from collections import Counter
 from pathlib import Path
@@ -57,8 +58,21 @@ def cfp_round(label):
     return None
 
 
+def overlay_dir():
+    """Test fixtures only: CFA_OVERLAY names a directory whose files replace the repository files at the same paths."""
+    value = os.environ.get("CFA_OVERLAY")
+    return Path(value).resolve() if value else None
+
+
+def source(rel):
+    overlay = overlay_dir()
+    if overlay and (overlay / rel).exists():
+        return overlay / rel
+    return ROOT / rel
+
+
 def read_json(path):
-    path = ROOT / path
+    path = source(path)
     return json.loads(path.read_bytes()), path
 
 
@@ -84,20 +98,31 @@ class Importer:
         return result
 
     def link(self, predicate, target, dependency=False):
+        if target not in self.versions:  # filed by an earlier run: pin the current version
+            current = self.catalog.resolve(target)
+            if not current["available"]:
+                raise KeyError(target)
+            self.versions[target] = current["version"]
         return {"predicate": predicate, "target": target, "version": self.versions[target], "dependency": dependency}
 
     def evidence(self, path, title=None):
         """Register a repository file as an EV evidence object (metadata and hash only; bytes stay in Git)."""
         path = Path(path)
-        rel = str(path.relative_to(ROOT))
+        overlay = overlay_dir()
+        rel = str(path.relative_to(overlay)) if overlay and path.is_relative_to(overlay) else str(path.relative_to(ROOT))
         rid = cfa_id("evidence_object", "repo-path/" + rel)
         if rid in self.versions:
             return rid
         raw = path.read_bytes()
+        payload = {"repository_path": rel, "sha256": digest(raw), "bytes": len(raw),
+                   "media_type": "application/json" if rel.endswith(".json") else "text/plain",
+                   "custody": "public Git repository; bytes not copied into the catalog"}
+        existing = self.catalog.resolve(rid)
+        if existing["available"] and existing["payload"] == payload:
+            self.versions[rid] = existing["version"]
+            return rid
         self.file({"record_id": rid, "kind": "evidence_object", "title": title or rel, "scope": "metadata",
-                   "payload": {"repository_path": rel, "sha256": digest(raw), "bytes": len(raw),
-                               "media_type": "application/json" if rel.endswith(".json") else "text/plain",
-                               "custody": "public Git repository; bytes not copied into the catalog"},
+                   "expected_version": existing["version"] if existing["available"] else 0, "payload": payload,
                    "source_ids": ["repo-evidence"], "facets": {"subject": ["evidence"]}, "verification": "verified",
                    "provenance": "imported_archive"})
         return rid
@@ -299,7 +324,7 @@ class Importer:
         first-round game hosted by seed 9 - s (1 v 8/9, 2 v 7/10, 3 v 6/11, 4 v 5/12). A listing that names a
         first-round team is conditional on that team winning; nothing is inferred for any other pairing."""
         if not hasattr(self, "_official"):
-            self._official = json.loads((ROOT / "data/cfp-selections-2026.json").read_bytes())
+            self._official = read_json("data/cfp-selections-2026.json")[0]
         seeds = {s["team"]: s["seed"] for s in self._official["seeds"]}
         if home not in seeds or away not in seeds:
             return None
@@ -603,10 +628,10 @@ class Importer:
 
 def organization_registry(write=True):
     """Create/extend the committed organization registry from repository data (append-only)."""
-    report = json.loads((ROOT / "data/season-2026-report.json").read_bytes())
-    games = json.loads((ROOT / "data/cfbd-2026-games.json").read_bytes())["games"]
-    post = json.loads((ROOT / "data/cfbd-2026-postseason.json").read_bytes())["games"]
-    announced = json.loads((ROOT / "data/postseason-announced-2026.json").read_bytes())["games"]
+    report = read_json("data/season-2026-report.json")[0]
+    games = read_json("data/cfbd-2026-games.json")[0]["games"]
+    post = read_json("data/cfbd-2026-postseason.json")[0]["games"]
+    announced = read_json("data/postseason-announced-2026.json")[0]["games"]
     fbs = [(row["team"], conf) for conf, rows in report["conference_standings"].items() for row in rows]
     conferences = [c if c != "Independent" else "FBS Independents" for c in report["conference_standings"]]
     fbs_names = {n for n, _ in fbs}
@@ -623,11 +648,16 @@ def organization_registry(write=True):
     return registry
 
 
-def populate(catalog: Catalog):
-    identities = Identities(load_registry())
+def populate(catalog: Catalog, history: bool = True, identities: Identities | None = None):
+    """Current-season knowledge, then (history=True) the retained 2016-2025 record and every engine input."""
+    identities = identities or Identities(load_registry())
     imp = Importer(catalog, identities)
     for step in (imp.sources, imp.organizations, imp.season, imp.games, imp.rankings, imp.selection, imp.championships,
                  imp.coaches, imp.statistics, imp.recruiting_and_history, imp.models, imp.forecasts,
                  imp.accountability_and_archives, imp.research, imp.operations, imp.evidence_archive, imp.handoff):
         step()
+    imp.history_report = None
+    if history:
+        from .history import History
+        imp.history_report = History(imp).run()
     return imp

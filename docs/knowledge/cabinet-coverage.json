@@ -1,21 +1,22 @@
 {
  "schema": "cfa-knowledge-coverage/1",
- "catalog_fingerprint": "e68b343f23623c8e3c75856cf9bea4818925578ed6ed71bd9daa128b889bfff1",
+ "catalog_fingerprint": "4cf59b833cdee5fde7a0ba2cfb7f58e180c436d5be2dc1661f33ab07235351ee",
  "totals": {
-  "records": 6897,
-  "cabinets_with_records": 11,
+  "records": 50629,
+  "cabinets_with_records": 12,
   "record_types_registered": 162,
-  "record_types_populated": 28
+  "record_types_populated": 38
  },
  "cabinets": [
   {
    "code": "ID",
    "name": "Identities & Organizations",
-   "records": 727,
+   "records": 768,
    "record_types_registered": 11,
-   "record_types_populated": 1,
+   "record_types_populated": 2,
    "populated": {
-    "organization": 727
+    "organization": 727,
+    "venue": 41
    },
    "empty_types": [
     "identity_link",
@@ -26,8 +27,7 @@
     "organization_relationship",
     "person",
     "person_alias",
-    "split_decision",
-    "venue"
+    "split_decision"
    ],
    "holds": "Programs and conferences only (138 FBS programs, 578 non-FBS opponents, 11 conferences). No player, coach or venue identities: the repository holds no named people.",
    "next_permitted_step": "Venue identities from the existing CFBD game feed; people only from a source that names them."
@@ -35,15 +35,15 @@
   {
    "code": "SE",
    "name": "Seasons, Competitions & Rules",
-   "records": 146,
+   "records": 1614,
    "record_types_registered": 10,
    "record_types_populated": 5,
    "populated": {
     "format_version": 1,
-    "membership": 138,
+    "membership": 1586,
     "postseason_slot": 4,
-    "competition": 2,
-    "season": 1
+    "competition": 12,
+    "season": 11
    },
    "empty_types": [
     "calendar_event",
@@ -58,15 +58,15 @@
   {
    "code": "GE",
    "name": "Games & Events",
-   "records": 3844,
+   "records": 12484,
    "record_types_registered": 9,
-   "record_types_populated": 1,
+   "record_types_populated": 2,
    "populated": {
-    "game": 3844
+    "conflict_case": 5,
+    "game": 12479
    },
    "empty_types": [
     "accepted_result",
-    "conflict_case",
     "publication_receipt",
     "reader_receipt",
     "release_event",
@@ -80,23 +80,23 @@
   {
    "code": "ST",
    "name": "Statistics & Performance",
-   "records": 139,
+   "records": 25022,
    "record_types_registered": 11,
-   "record_types_populated": 2,
+   "record_types_populated": 4,
    "populated": {
+    "derived_metric": 5815,
     "stat_definition": 1,
+    "team_game_stat": 19068,
     "season_stat": 138
    },
    "empty_types": [
     "correction",
-    "derived_metric",
     "drive",
     "participation",
     "play",
     "player_game_stat",
     "position_group_stat",
-    "special_teams_stat",
-    "team_game_stat"
+    "special_teams_stat"
    ],
    "holds": "2026 team season statistics (138) and their definition. No player or game-level box scores.",
    "next_permitted_step": "File per-game team statistics from the existing v8 pipeline outputs."
@@ -104,19 +104,19 @@
   {
    "code": "RA",
    "name": "Rankings & Honors",
-   "records": 20,
+   "records": 575,
    "record_types_registered": 9,
-   "record_types_populated": 2,
+   "record_types_populated": 3,
    "populated": {
     "championship": 10,
     "selection": 1,
+    "historical_ranking_snapshot": 555,
     "ranking_release": 9
    },
    "empty_types": [
     "award_definition",
     "award_result",
     "ballot_if_permitted",
-    "historical_ranking_snapshot",
     "poll",
     "provenance_gap",
     "ranked_entry"
@@ -127,12 +127,13 @@
   {
    "code": "PL",
    "name": "Player Careers, Rosters & Development",
-   "records": 0,
+   "records": 1449,
    "record_types_registered": 10,
-   "record_types_populated": 0,
-   "populated": {},
+   "record_types_populated": 1,
+   "populated": {
+    "continuity_measure": 1449
+   },
    "empty_types": [
-    "continuity_measure",
     "contribution_milestone",
     "departure",
     "depth_observation",
@@ -149,11 +150,12 @@
   {
    "code": "RE",
    "name": "Recruiting & Transfer Transactions",
-   "records": 133,
+   "records": 1582,
    "record_types_registered": 10,
-   "record_types_populated": 1,
+   "record_types_populated": 2,
    "populated": {
-    "acquisition_cohort": 133
+    "acquisition_cohort": 133,
+    "recruiting_class_snapshot": 1449
    },
    "empty_types": [
     "class_membership",
@@ -161,7 +163,6 @@
     "destination_event",
     "reason_claim_reference",
     "recruit_evaluation",
-    "recruiting_class_snapshot",
     "signing",
     "transaction_reversal",
     "transfer_event"
@@ -172,15 +173,15 @@
   {
    "code": "CO",
    "name": "Coaches & Staff",
-   "records": 138,
+   "records": 1588,
    "record_types_registered": 9,
-   "record_types_populated": 1,
+   "record_types_populated": 2,
    "populated": {
+    "coaching_measure": 1450,
     "staff_context": 138
    },
    "empty_types": [
     "appointment",
-    "coaching_measure",
     "coaching_relationship",
     "interim_assignment",
     "mentorship_claim",
@@ -219,11 +220,12 @@
   {
    "code": "HI",
    "name": "Football History & Evolution",
-   "records": 136,
+   "records": 1723,
    "record_types_registered": 9,
    "record_types_populated": 1,
    "populated": {
-    "program_history": 136
+    "historical_record": 1310,
+    "program_history": 413
    },
    "empty_types": [
     "coaching_lineage_narrative",
@@ -285,22 +287,23 @@
   {
    "code": "AN",
    "name": "Models, Forecasts & Accountability",
-   "records": 1050,
+   "records": 3199,
    "record_types_registered": 12,
-   "record_types_populated": 5,
+   "record_types_populated": 7,
    "populated": {
     "accountability_result": 2,
+    "evaluation": 11,
     "cfp_simulation": 1,
+    "conference_projection": 414,
     "forecast": 1041,
-    "forecast_archive": 3,
+    "forecast_archive": 1382,
+    "input_snapshot": 345,
     "model_version": 3
    },
    "empty_types": [
     "calibration",
     "comparison_population",
-    "conference_projection",
     "configuration",
-    "input_snapshot",
     "methodology_version",
     "promotion_decision"
    ],
@@ -310,7 +313,7 @@
   {
    "code": "RS",
    "name": "Research & Findings",
-   "records": 38,
+   "records": 44,
    "record_types_registered": 14,
    "record_types_populated": 5,
    "populated": {
@@ -318,7 +321,7 @@
     "null_result": 6,
     "protocol": 1,
     "question": 22,
-    "study_run": 1
+    "study_run": 7
    },
    "empty_types": [
     "contradiction",
@@ -337,11 +340,11 @@
   {
    "code": "EV",
    "name": "Sources, Evidence, Rights & Operations",
-   "records": 526,
+   "records": 581,
    "record_types_registered": 15,
    "record_types_populated": 4,
    "populated": {
-    "evidence_object": 504,
+    "evidence_object": 559,
     "incident": 12,
     "run_receipt": 1,
     "source": 9

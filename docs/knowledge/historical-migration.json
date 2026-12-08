@@ -1,0 +1,328 @@
+{
+ "reconciliation": {
+  "seasons": {
+   "filed": 10,
+   "range": [
+    2016,
+    2025
+   ]
+  },
+  "engine_inputs": {
+   "documents": 345,
+   "rebuilt_byte_identical": 345,
+   "row_records": 23388,
+   "rows_by_type": {
+    "forecast_archive": 1379,
+    "historical_ranking_snapshot": 177,
+    "historical_record": 1310,
+    "membership": 1448,
+    "study_run": 6,
+    "team_game_stat": 19068
+   }
+  },
+  "games": {
+   "source": "research/archive/verified/espn-games.json.gz (2016-2025)",
+   "independent_check": "NCAA schedules, V5 reconciliation identities",
+   "per_season": [
+    {
+     "season": 2016,
+     "games": 873,
+     "fbs_vs_fbs": 760,
+     "ncaa_score_matches": 760
+    },
+    {
+     "season": 2017,
+     "games": 874,
+     "fbs_vs_fbs": 776,
+     "ncaa_score_matches": 776
+    },
+    {
+     "season": 2018,
+     "games": 884,
+     "fbs_vs_fbs": 772,
+     "ncaa_score_matches": 770
+    },
+    {
+     "season": 2019,
+     "games": 888,
+     "fbs_vs_fbs": 774,
+     "ncaa_score_matches": 774
+    },
+    {
+     "season": 2020,
+     "games": 570,
+     "fbs_vs_fbs": 534,
+     "ncaa_score_matches": 534
+    },
+    {
+     "season": 2021,
+     "games": 887,
+     "fbs_vs_fbs": 770,
+     "ncaa_score_matches": 769
+    },
+    {
+     "season": 2022,
+     "games": 896,
+     "fbs_vs_fbs": 776,
+     "ncaa_score_matches": 776
+    },
+    {
+     "season": 2023,
+     "games": 910,
+     "fbs_vs_fbs": 792,
+     "ncaa_score_matches": 792
+    },
+    {
+     "season": 2024,
+     "games": 919,
+     "fbs_vs_fbs": 798,
+     "ncaa_score_matches": 798
+    },
+    {
+     "season": 2025,
+     "games": 934,
+     "fbs_vs_fbs": 808,
+     "ncaa_score_matches": 808
+    }
+   ],
+   "filed": 8635,
+   "held_ties": 0,
+   "unresolved_identities": 0,
+   "score_conflicts": [
+    "401014983",
+    "401021686",
+    "401309645"
+   ],
+   "documented_conflicts_reproduced": [
+    "401014983",
+    "401021686",
+    "401309645"
+   ],
+   "undocumented_conflicts": [],
+   "matches_documented_coverage": true
+  },
+  "season_records": {
+   "team_seasons": 1310,
+   "fbs_record_equals_filed_games": 1310,
+   "differs_from_filed_games": 0,
+   "differences": [],
+   "equals_accepted_two_source": 1308,
+   "differs_from_accepted": 0,
+   "not_in_accepted_cohort": 2,
+   "season_conflicts_filed": 2
+  },
+  "weekly_polls": {
+   "snapshots_filed": 358,
+   "ap_weeks_compared_with_poll_archive_pages": 177,
+   "ap_weeks_all_placements_agree": 174,
+   "difference_types": {
+    "contradiction": 0,
+    "held_unknown_in_verified_archive": 2,
+    "absent_from_archive_page_extract": 25
+   },
+   "disagreements": [
+    {
+     "season": 2023,
+     "label": "October 22",
+     "page_rows_extracted": 24,
+     "differences": {
+      "James Madison": [
+       25,
+       null
+      ]
+     }
+    },
+    {
+     "season": 2023,
+     "label": "Final",
+     "page_rows_extracted": 1,
+     "differences": {
+      "Florida State": [
+       6,
+       null
+      ],
+      "Liberty": [
+       25,
+       null
+      ],
+      "Iowa": [
+       24,
+       null
+      ],
+      "Georgia": [
+       4,
+       null
+      ],
+      "Missouri": [
+       8,
+       null
+      ],
+      "Ole Miss": [
+       9,
+       null
+      ],
+      "SMU": [
+       22,
+       null
+      ],
+      "Oklahoma": [
+       15,
+       null
+      ],
+      "Oregon": [
+       6,
+       null
+      ],
+      "Texas": [
+       3,
+       null
+      ],
+      "Clemson": [
+       20,
+       null
+      ],
+      "Tennessee": [
+       17,
+       null
+      ],
+      "Ohio State": [
+       10,
+       null
+      ],
+      "Washington": [
+       2,
+       null
+      ],
+      "Kansas State": [
+       18,
+       null
+      ],
+      "LSU": [
+       12,
+       null
+      ],
+      "Notre Dame": [
+       14,
+       null
+      ],
+      "Louisville": [
+       19,
+       null
+      ],
+      "Penn State": [
+       13,
+       null
+      ],
+      "Arizona": [
+       11,
+       null
+      ],
+      "NC State": [
+       21,
+       null
+      ],
+      "Kansas": [
+       23,
+       null
+      ],
+      "Oklahoma State": [
+       16,
+       null
+      ],
+      "Alabama": [
+       5,
+       null
+      ]
+     }
+    },
+    {
+     "season": 2026,
+     "label": "October 4",
+     "page_rows_extracted": 35,
+     "differences": {
+      "Missouri": [
+       null,
+       15
+      ],
+      "Tennessee": [
+       null,
+       14
+      ]
+     }
+    }
+   ],
+   "unresolved_names": {}
+  },
+  "poll_history": {
+   "rows": 2540,
+   "snapshots_filed": 20,
+   "placements_checked_against_weekly_archive": 991,
+   "agree": 991,
+   "differences": [],
+   "difference_count": 0
+  },
+  "foundation": {
+   "team_seasons": 1452,
+   "coaching_measure": 1450,
+   "continuity_measure": 1449,
+   "recruiting_class_snapshot": 1449,
+   "coaching_measure_unknown": 2,
+   "continuity_measure_unknown": 3,
+   "recruiting_class_snapshot_unknown": 3,
+   "named_coaches": 0,
+   "note": "coach identities stay in the private source cache; only measures are filed"
+  },
+  "features": {
+   "records": 5815,
+   "linked_to_filed_games": 5815
+  },
+  "retrospective_predictions": {
+   "rows": 3059,
+   "prediction_kind": {
+    "retrospective": 3059
+   },
+   "outcomes_checked_against_games": 3059,
+   "outcomes_agree": 3059
+  },
+  "evaluations": {
+   "filed": [
+    "research/v7/historical-validation.json",
+    "research/v8/challenger-evaluation.json",
+    "research/v6/prediction-research.json",
+    "research/v6/challenger-model.json",
+    "research/v6/incumbent-baseline.json",
+    "research/v8/evaluation-protocol.json",
+    "research/v6/evaluation-protocol.json"
+   ]
+  },
+  "conference_projections": {
+   "filed": 414,
+   "generated_at": "2026-12-08T00:35:02+00:00"
+  },
+  "program_context": {
+   "program-context": 139,
+   "report-card": 138
+  },
+  "venues": {
+   "listings": 41,
+   "games_without_venue": 1,
+   "note": "the repository has no stadium registry; NCAA schedules carry attendance but no venue"
+  },
+  "gaps": [
+   {
+    "seasons": [
+     2014,
+     2015
+    ],
+    "reason": "no retained game, ranking, membership or statistics records for 2014-2015 in the repository; not estimated. Filling them needs a permitted historical source (see SOURCE-EXPANSION-PLAN.md)."
+   }
+  ]
+ },
+ "filing_gaps": [
+  {
+   "record_id": "urn:cfa:game:88e0acef-cd7d-55c1-933c-9b097695d2e1",
+   "kind": "game",
+   "reason": "invalid completed scores"
+  }
+ ]
+}
