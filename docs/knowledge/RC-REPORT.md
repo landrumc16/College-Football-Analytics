@@ -60,12 +60,12 @@ The third-pass report is preserved in the branch history (commit `0173b5c8` and 
 
 ## Institutional research (P5)
 
-| Study | Controlled estimate (95% interval) | Replication | Verdict |
+| Study | Controlled estimate (95% interval) | Replication (2016–2020 and 2021–2025) | Verdict |
 |---|---|---|---|
-| Pace and scoring | r = 0.162 (0.104 to 0.221) | Both halves agree in sign | Supported |
-| Turnover margin persistence | Year-to-year r 0.195 vs yards per play 0.518; difference 0.323 (0.257 to 0.387) | Both halves | Supported: turnover margin is far less persistent |
+| Pace and scoring | r = 0.162 (0.104 to 0.221) | 0.107 (n 630) and 0.134 (n 664) | Supported |
+| Turnover margin persistence | Year-to-year r 0.195 vs yards per play 0.518; difference 0.323 (0.257 to 0.387) | Difference 0.333 (n 499) and 0.314 (n 640) | Supported: turnover margin is far less persistent |
 | 2023 clock rule and plays per game | −2.72 plays, but a placebo period shows −2.59; beyond trend −0.13 (−2.42 to 2.36) | — | **Null result, preserved** |
-| Explosive-play margin | r = 0.216 (0.195 to 0.237) | Both halves | Supported |
+| Explosive-play margin | r = 0.216 (0.195 to 0.237) | 0.244 (n 3,596) and 0.188 (n 3,943) | Supported |
 
 Together with the four third-pass studies, eight investigations are filed in RS with inputs, digests and limitations. These are research evidence, not authorization to change the protected prediction methodology.
 
