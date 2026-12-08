@@ -15,7 +15,7 @@ import pytest
 
 from cfa_knowledge import Catalog
 from cfa_knowledge.importers import populate
-from cfa_knowledge.index import BROAD_POSTINGS, LARGE_PAYLOAD, bucket, words
+from cfa_knowledge.index import BROAD_POSTINGS, LARGE_PAYLOAD, bucket, read_partition, words
 from cfa_knowledge.publish import publish
 
 
@@ -32,7 +32,15 @@ def pub(tmp_path_factory):
 
 
 def load(pub, name):
-    return json.loads((pub["dir"] / name).read_bytes())
+    return read_partition(pub["dir"], pub["index"], name)
+
+
+def test_partitions_are_stored_compressed_and_verified_both_ways(pub):
+    files = pub["index"]["files"]
+    stored, raw = sum(m["bytes"] for m in files.values()), sum(m["raw_bytes"] for m in files.values())
+    assert all(m["path"] == n + ".gz" and (pub["dir"] / m["path"]).exists() for n, m in files.items())
+    assert not any((pub["dir"] / n).exists() for n in files)
+    assert stored * 4 < raw, (stored, raw)
 
 
 def test_every_public_record_is_in_exactly_one_record_shard(pub):

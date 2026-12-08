@@ -13,9 +13,17 @@ Shard counts grow with the data (byte budgets below), so the bytes fetched per q
 archive grows. Very common words ("game", "2024") are not posted; they narrow results from another word, a school, a
 season or a cabinet instead. Payloads above LARGE_PAYLOAD bytes (engine input documents) are listed with their size and
 hash, not embedded; their records stay individually retrievable.
+
+Storage (schema 2): every partition is stored gzip-compressed (`<name>.gz`, fixed header, so rebuilds are byte-identical)
+and decompressed by the client after verification. The JSON is highly repetitive (field names, titles, row summaries
+repeated across search, school and browse partitions), so this keeps about one seventh of the raw bytes on the static
+host. The manifest stays plain JSON and keeps the logical partition names; each entry gives the stored `path`, the
+SHA-256 and size of the stored bytes, and the SHA-256 and size of the decoded JSON (`raw_sha256`, `raw_bytes`), so a
+host that decodes gzip in transit is still verified.
 """
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import math
@@ -24,7 +32,7 @@ from collections import defaultdict
 
 from .catalog import CABINET_NAMES, DRAWERS, TYPES, digest
 
-SCHEMA = "cfa-knowledge-index/1"
+SCHEMA = "cfa-knowledge-index/2"
 RECORD_BUDGET = 1_000_000      # raw bytes per record shard (HTTP compression reduces transfer roughly tenfold)
 SEARCH_BUDGET = 500_000
 SCHOOL_BUDGET = 500_000
@@ -50,6 +58,23 @@ def decade(season: str) -> str:
 
 def _dump(data) -> bytes:
     return json.dumps(data, ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode()
+
+
+def compress(raw: bytes) -> bytes:
+    """Deterministic gzip (no timestamp or file name in the header)."""
+    return gzip.compress(raw, compresslevel=9, mtime=0)
+
+
+def read_partition(index_dir, manifest, name):
+    """Decoded JSON of one partition, verified against the index manifest (schema 1 plain files or schema 2 gzip)."""
+    meta = manifest["files"][name]
+    stored = (index_dir / meta.get("path", name)).read_bytes()
+    if digest(stored) != meta["sha256"] or len(stored) != meta["bytes"]:
+        raise ValueError(f"index partition {name} does not match its manifest")
+    raw = gzip.decompress(stored) if meta.get("path", name).endswith(".gz") else stored
+    if "raw_sha256" in meta and digest(raw) != meta["raw_sha256"]:
+        raise ValueError(f"index partition {name} does not decode to its manifest hash")
+    return json.loads(raw)
 
 
 def row(r) -> dict:
@@ -197,11 +222,12 @@ def write_index(out_dir, records, links, school_names, season, synthetic_label=N
     root = out_dir
     files = {}
     for name, data in sorted(built["files"].items()):
-        path = root / name
+        path = root / (name + ".gz")
         path.parent.mkdir(parents=True, exist_ok=True)
         raw = _dump(data)
-        path.write_bytes(raw)
-        files[name] = {"sha256": digest(raw), "bytes": len(raw)}
+        stored = compress(raw)
+        path.write_bytes(stored)
+        files[name] = {"path": name + ".gz", "sha256": digest(stored), "bytes": len(stored), "raw_sha256": digest(raw), "raw_bytes": len(raw)}
     season_counts = defaultdict(int)
     for rw in built["rows"].values():
         for s in rw["seasons"] or ["none"]:
@@ -213,7 +239,7 @@ def write_index(out_dir, records, links, school_names, season, synthetic_label=N
         "shards": {"records": built["record_shards"], "search": built["search_shards"], "school": built["school_shards"]},
         "broad_words": built["broad"], "browse": built["browse"], "files": files,
         "rules": {"words": "lower-case [a-z0-9]+ (apostrophe suffix kept), length >= 2, '&' read as 'and'",
-                  "bucket": "int(sha256(key)[:8], 16) % shards", "large_payload_bytes": LARGE_PAYLOAD, "backlink_cap": BACKLINK_CAP},
+                  "bucket": "int(sha256(key)[:8], 16) % shards", "encoding": "gzip; sha256/bytes describe the stored file, raw_sha256/raw_bytes the decoded JSON", "large_payload_bytes": LARGE_PAYLOAD, "backlink_cap": BACKLINK_CAP},
         **({"synthetic": synthetic_label} if synthetic_label else {}),
     }
     raw = json.dumps(manifest, ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode()

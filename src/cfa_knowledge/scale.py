@@ -17,7 +17,7 @@ import time
 from pathlib import Path
 
 from .catalog import TYPES
-from .index import _dump, bucket, build_index, words
+from .index import _dump, bucket, build_index, compress, words
 
 LABEL = "SYNTHETIC scale-evaluation record (not real data)"
 FIRST = ["Avery", "Blake", "Casey", "Drew", "Elliot", "Finley", "Gray", "Harper", "Jordan", "Kendall", "Logan", "Morgan",
@@ -74,7 +74,10 @@ def synthetic(n, seed=7):
 def measure(records, links):
     started = time.time()
     built = build_index(records, links)
-    sizes = {name: len(_dump(data)) for name, data in built["files"].items()}
+    sizes, stored = {}, {}
+    for name, data in built["files"].items():
+        raw = _dump(data)
+        sizes[name], stored[name] = len(raw), len(compress(raw))
     elapsed = time.time() - started
 
     def part(name):
@@ -85,19 +88,24 @@ def measure(records, links):
     rec = next(r for r in records[len(records) // 2:] if r["facets"].get("school") and r["facets"].get("season"))
     school = rec["facets"]["school"][0] + "|" + rec["facets"]["season"][0][:3] + "0s"
     title_words = [w for w in words(rec["title"]) if w not in built["broad"]][:2]
-    questions = {
-        "open one record": part(f"records/r{bucket(rec['record_id'], sh['records']):03d}.json"),
-        "one school, one decade": part(f"school/s{bucket(school, sh['school']):03d}.json"),
-        "two-word name or title search": sum(part(f"search/t{bucket(w, sh['search']):03d}.json") for w in title_words),
-        "one cabinet x season page": max(by("browse/")),
+    names = {
+        "open one record": [f"records/r{bucket(rec['record_id'], sh['records']):03d}.json"],
+        "one school, one decade": [f"school/s{bucket(school, sh['school']):03d}.json"],
+        "two-word name or title search": [f"search/t{bucket(w, sh['search']):03d}.json" for w in title_words],
+        "one cabinet x season page": [max((k for k in sizes if k.startswith("browse/")), key=sizes.get)],
     }
+    questions = {q: sum(part(n) for n in ns) for q, ns in names.items()}
     total = sum(sizes.values())
     return {"records": len(records), "build_seconds": round(elapsed, 1), "partitions": len(sizes), "total_bytes": total,
             "shards": sh, "broad_words": len(built["broad"]),
             "largest_partition_bytes": {p: max(by(p + "/")) for p in ("records", "search", "school", "browse")},
             "median_partition_bytes": {p: int(statistics.median(by(p + "/"))) for p in ("records", "search", "school", "browse")},
             "bytes_per_question": questions,
-            "largest_question_share_of_total": round(max(questions.values()) / total, 5)}
+            "largest_question_share_of_total": round(max(questions.values()) / total, 5),
+            # Schema 2 stores every partition gzip-compressed (index.compress); these are the bytes on the static host.
+            "stored_total_bytes": sum(stored.values()),
+            "stored_bytes_per_question": {q: sum(stored.get(n, 0) for n in ns) for q, ns in names.items()},
+            "stored_ratio": round(sum(stored.values()) / total, 4)}
 
 
 def main(argv):

@@ -21,14 +21,14 @@ globalThis.fetch = async url => {
   const name = String(url).replace(/^\/knowledge\//, '')
   let raw
   try { raw = await readFile(`${dir}/${name}`) } catch { return new Response('missing', { status: 404 }) }
-  if (tamper && name.endsWith(tamper)) raw = Buffer.concat([raw.subarray(0, raw.length - 1), Buffer.from(' ')])
+  if (tamper && name.endsWith(tamper + ".gz")) raw = Buffer.concat([raw.subarray(0, raw.length - 1), Buffer.from(' ')])
   bytes += raw.length; requests++
   return new Response(raw, { status: 200, headers: { 'content-type': 'application/json' } })
 }
 const measure = async (label, fn) => {
   bytes = 0; requests = 0
   const result = await fn()
-  console.log(`${label}: ${requests} files, ${(bytes / 1e6).toFixed(2)} MB uncompressed`)
+  console.log(`${label}: ${requests} files, ${(bytes / 1e6).toFixed(2)} MB stored`)
   return { result, bytes, requests }
 }
 

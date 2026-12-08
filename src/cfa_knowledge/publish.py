@@ -207,10 +207,13 @@ def publish(catalog, out_dir, season=2026, channel="essential"):
         if digest(raw) != meta["sha256"] or len(raw) != meta["bytes"]:
             raise RuntimeError(f"published {name} does not match its manifest; generation not recorded")
     index_root = out_dir / index_dir
-    for name, meta in json.loads((index_root / "manifest.json").read_bytes())["files"].items():
-        raw = (index_root / name).read_bytes()
-        if digest(raw) != meta["sha256"] or len(raw) != meta["bytes"]:
-            raise RuntimeError(f"published index partition {name} does not match its manifest; generation not recorded")
+    from .index import read_partition
+    index_manifest = json.loads((index_root / "manifest.json").read_bytes())
+    for name in index_manifest["files"]:
+        try:
+            read_partition(index_root, index_manifest, name)
+        except ValueError as e:
+            raise RuntimeError(f"published index partition {name} does not match its manifest; generation not recorded") from e
     # Keep this generation's index and the previous one (readers mid-switch); older index folders are removed.
     for old in sorted(out_dir.glob("index-*")):
         if old.is_dir() and old.name < f"index-{generation - 1:05d}":

@@ -1,6 +1,7 @@
 // On-demand retrieval from the Records Room's partitioned index (src/cfa_knowledge/index.py). Only the partitions a
 // question needs are fetched, and each one is checked against the SHA-256 in the index manifest, which is itself checked
-// against the generation manifest. Nothing here downloads the whole records room.
+// against the generation manifest. Nothing here downloads the whole records room. Schema 2 partitions are stored
+// gzip-compressed; the stored bytes are verified, then decompressed, and the decoded JSON is verified as well.
 import { verifiedFile, type Manifest } from './knowledge'
 
 export type Row = { id: string; v: number; kind: string; cabinet: string; drawer: string; title: string; synthetic: boolean
@@ -11,14 +12,37 @@ export type FullRecord = Row & { sha256: string; epistemic: string; verification
   stale_dependencies: { record_id: string; pinned_version: number; current_version: number }[]
   links: Link[]; backlinks: Link[]; backlink_count: number }
 export type Cabinet = { code: string; name: string; records: number; drawers: { drawer: string; record_types: string[]; records: Record<string, number> }[] }
-export type IndexManifest = { schema: 'cfa-knowledge-index/1'; current_season: number; records: number; cabinets: Cabinet[]
+type Part = { sha256: string; bytes: number; path?: string; raw_sha256?: string; raw_bytes?: number }
+export type IndexManifest = { schema: 'cfa-knowledge-index/1' | 'cfa-knowledge-index/2'; current_season: number; records: number; cabinets: Cabinet[]
   seasons: Record<string, number>; schools: { id: string; name: string; records: number; decades: Record<string, number> }[]
   shards: { records: number; search: number; school: number }; broad_words: Record<string, number>
-  browse: Record<string, Record<string, { records: number; pages: string[] }>>; files: Record<string, { sha256: string; bytes: number }> }
+  browse: Record<string, Record<string, { records: number; pages: string[] }>>; files: Record<string, Part> }
 export type Query = { text: string; cabinet: string; season: string; school: string }
 export type Found = { rows: Row[]; note: string | null; school: string | null; more: boolean; fetched: string[] }
 
 const encoder = new TextEncoder(), decoder = new TextDecoder()
+const hex = (buf: ArrayBuffer) => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('')
+
+const sha = async (buf: ArrayBuffer) => hex(await crypto.subtle.digest('SHA-256', buf))
+
+/** One partition's decoded JSON bytes, fetched once. Schema 2 stores gzip: the stored bytes must match `sha256`, then the
+ *  decompressed bytes `raw_sha256`. A host that decodes gzip in transit (Content-Encoding) delivers the JSON itself, which
+ *  must then match `raw_sha256`. Schema 1 partitions are plain JSON matching `sha256`. Anything else is refused. */
+async function verifiedPart(path: string, meta: Part | undefined): Promise<ArrayBuffer> {
+  const r = await fetch(import.meta.env.BASE_URL + 'knowledge/' + path, { cache: 'no-store' })
+  if (!meta || !r.ok) throw Error(path + ' unavailable')
+  const got = await r.arrayBuffer()
+  const rawOk = async (raw: ArrayBuffer) => !!meta.raw_sha256 && raw.byteLength === meta.raw_bytes && await sha(raw) === meta.raw_sha256
+  if (got.byteLength === meta.bytes && await sha(got) === meta.sha256) {
+    if (!meta.path?.endsWith('.gz')) return got
+    if (typeof DecompressionStream === 'undefined') throw Error('This browser cannot open compressed Records Room partitions')
+    const raw = await new Response(new Blob([got]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+    if (await rawOk(raw)) return raw
+    throw Error(path + ' does not decode to its manifest')
+  }
+  if (await rawOk(got)) return got
+  throw Error(path + ' does not match its manifest')
+}
 
 /** The builder's word rule: lower-case [a-z0-9]+ (apostrophe suffix kept), two or more characters, '&' read as 'and'. */
 export const words = (text: string) => [...new Set(text.toLowerCase().replace(/&/g, ' and ').match(/[a-z0-9]+(?:'[a-z]+)?/g) ?? [])].filter(w => w.length >= 2)
@@ -36,15 +60,21 @@ export class RecordsIndex {
   static async open(generation: Manifest & { index?: string }) {
     if (!generation.index) throw Error('This generation has no partitioned index')
     const manifest = JSON.parse(decoder.decode(await verifiedFile(generation.index, generation))) as IndexManifest
-    if (manifest.schema !== 'cfa-knowledge-index/1') throw Error('Unknown index')
+    if (manifest.schema !== 'cfa-knowledge-index/1' && manifest.schema !== 'cfa-knowledge-index/2') throw Error('Unknown index')
     return new RecordsIndex(generation, generation.index.replace(/manifest\.json$/, ''), manifest)
   }
 
   /** One partition, verified against the index manifest; fetched at most once per page view. */
   part<T>(name: string): Promise<T> {
     if (!this.parts.has(name)) {
-      const files = { [this.dir + name]: this.manifest.files[name] }
-      this.parts.set(name, verifiedFile(this.dir + name, { ...this.generation, files }).then(raw => { this.fetched.push(name); return JSON.parse(decoder.decode(raw)) }))
+      const meta = this.manifest.files[name]
+      const load = async () => {
+        if (!meta) throw Error(name + ' unavailable')
+        const raw = await verifiedPart(this.dir + (meta.path ?? name), meta)
+        this.fetched.push(name)
+        return JSON.parse(decoder.decode(raw))
+      }
+      this.parts.set(name, load())
     }
     return this.parts.get(name) as Promise<T>
   }
