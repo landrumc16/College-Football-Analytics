@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-08T09:05:55.559315+00:00",
+ "retrieved_at": "2026-12-08T16:27:01.588272+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -352,11 +352,15 @@
    "start_date": "2026-12-23T22:30:00Z",
    "venue": "Fort Worth, TX",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://goairforcefalcons.com",
      "url": "https://goairforcefalcons.com/calendar.ashx/calendar.ics?sport_id=4"
+    },
+    {
+     "publisher": "https://themw.com",
+     "url": "https://themw.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -399,6 +403,10 @@
     {
      "publisher": "https://conferenceusa.com",
      "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://themw.com",
+     "url": "https://themw.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
@@ -418,6 +426,10 @@
     {
      "publisher": "https://gowyo.com",
      "url": "https://gowyo.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://themw.com",
+     "url": "https://themw.com/calendar.ashx/calendar.ics?sport_id=4"
     }
    ]
   },
