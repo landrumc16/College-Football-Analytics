@@ -348,7 +348,7 @@
   }
  ],
  "label": "Rehearsal of stages 2-3 on actual events from the production latency ledger. Production timestamps are labelled 'production'; validation, filing, publication and readback ran locally.",
- "ledger": "../ledger-main.json",
+ "ledger": "operations/latency-ledger.json at main cbd85f37",
  "ledger_items": 12,
  "replayed": 10,
  "report": {
