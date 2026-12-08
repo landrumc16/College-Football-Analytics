@@ -388,3 +388,30 @@ def main(argv):
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
+
+
+def production_ledger_summary(path="operations/latency-ledger.json", report="docs/knowledge/operational-reliability.json"):
+    """Keep two measurements apart: this harness's local processing time (artifact written -> independent public
+    readback) and what the production latency ledger records for real events (source availability -> detection ->
+    publication). A figure is reported only where both of its timestamps were recorded; the rest stay unknown."""
+    def t(x):
+        return datetime.fromisoformat(x.replace("Z", "+00:00")) if x else None
+
+    ledger = json.loads(Path(path).read_text())
+    items = list(ledger["items"].values()) if isinstance(ledger["items"], dict) else ledger["items"]
+    detect = [(t(i["detected_at"]) - t(i["available_after"])).total_seconds() for i in items if i.get("available_after") and i.get("detected_at")]
+    publish = [(t(i["published_at"]) - t(i["detected_at"])).total_seconds() for i in items if i.get("published_at") and i.get("detected_at")]
+    end = [(t(i["published_at"]) - t(i["available_after"])).total_seconds() for i in items if i.get("published_at") and i.get("available_after")]
+    harness = json.loads(Path(report).read_text()) if Path(report).exists() else {}
+    span = lambda xs: {"events": len(xs), "max_seconds": round(max(xs), 1) if xs else None, "median_seconds": round(sorted(xs)[len(xs) // 2], 1) if xs else None}
+    return {
+        "local_processing_harness": {"what": "artifact written -> detection -> filing -> publication -> independent readback, on one machine",
+                                     "events": harness.get("events"), "latency_seconds": harness.get("latency_seconds"),
+                                     "excludes": "provider availability, scheduler start delay, runner provisioning, Pages deployment, CDN"},
+        "production_actual_events": {"ledger": path, "started_at": ledger.get("started_at"), "events": len(items), "runs": len(ledger.get("runs", [])),
+                                     "source_available_to_detected": span(detect), "detected_to_published": span(publish),
+                                     "source_available_to_public": span(end),
+                                     "events_missing_a_timestamp": sum(1 for i in items if not (i.get("available_after") and i.get("published_at")))},
+        "objective_95_percent_within_5_minutes": "unknown in production" if len(end) < 20 else ("met" if sum(1 for x in end if x <= 300) / len(end) >= 0.95 else "not met"),
+        "note": "Production ledger events come from the existing pipeline (production publishes from existing files). The Records Room is not in production.",
+    }

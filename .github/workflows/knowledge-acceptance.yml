@@ -1,0 +1,272 @@
+name: Records Room acceptance (nonproduction)
+
+# Foundation branch only. Builds the full catalog from committed data (no provider calls), files every acquisition
+# mechanism's committed artifact through intake, checks analytical parity, backs the catalog up, then on separate fresh
+# runners (a) restores the backup and runs the recovery/rollback drill and (b) runs the complete browser acceptance
+# suite with the published generation active. Nothing is deployed and production is not touched.
+on:
+  push:
+    branches: [foundation/knowledge-architecture]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: records-room-acceptance-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  file-and-back-up:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install project and tests
+        run: python -m pip install -e '.[dev]'
+      - name: Build the full catalog (2016-2026 and every engine input) and verify it
+        run: python -m cfa_knowledge build --root build/knowledge | tee build-verify.json
+      - name: File every acquisition mechanism's committed artifact through intake; publish one verified generation
+        run: python -m cfa_knowledge intake --root build/knowledge --publish build/generation --to build/intake-receipt.json
+      - name: Analytical parity at this commit (all production steps from catalog-rebuilt inputs)
+        run: python -m cfa_knowledge parity --root build/knowledge --work build/parity-work
+      - name: Back up the catalog (independent retained copy)
+        run: python -m cfa_knowledge backup --root build/knowledge --to build/backup
+      - name: Knowledge acceptance modules (full history, reliability harness)
+        env:
+          CFB_TEST_LIMIT_SECONDS: '900'
+        run: python -m pytest -q tests/knowledge/history_acceptance.py tests/knowledge/reliability_acceptance.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: records-room-backup
+          path: build/backup
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: records-room-generation
+          path: build/generation
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: records-room-filing-evidence
+          path: |
+            build-verify.json
+            build/intake-receipt.json
+            docs/knowledge/analytical-parity.json
+          retention-days: 14
+
+  restore-and-roll-back:
+    # A fresh runner that never built the catalog: only the downloaded backup and generation.
+    needs: file-and-back-up
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install -e .
+      - uses: actions/download-artifact@v4
+        with:
+          name: records-room-backup
+          path: retained/backup
+      - uses: actions/download-artifact@v4
+        with:
+          name: records-room-generation
+          path: retained/generation
+      - name: Restore, republish identical bytes, file a change, roll back to the pre-change bytes
+        run: python -m cfa_knowledge drill --from retained/backup --work build/drill --expect retained/generation --to drill-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: records-room-drill-report
+          path: drill-report.json
+          retention-days: 14
+
+  browser:
+    # The complete frontend acceptance suite of v5-acceptance.yml, with a verified Records Room generation published
+    # into the built app, so every journey reads the catalog path (the app falls back to existing files without it).
+    needs: file-and-back-up
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install dependencies
+        working-directory: web
+        run: npm install --no-package-lock
+      - name: Stage actual season report for browser acceptance
+        run: |
+          python -m pip install -e .
+          python -m scripts.build_v6_product
+          python -m cfb_analytics.backtest --output web/public/historical-backtest.json
+          cp data/v2-research-summary.json web/public/v2-research-summary.json
+          cp data/season-2026-report.json web/public/season-report.json
+          cp data/poll-2026-snapshot.json web/public/poll-snapshot.json
+          # Explanations must describe the staged report, as in production (dashboard.yml regenerates them at deploy).
+          python -m cfb_analytics.explain_publish
+          # Production-generated V10 evidence, built exactly as dashboard.yml publishes it, so browser journeys see the
+          # same panels and layout as the deployed site (a PR once passed here while production mobile smoke failed).
+          mkdir -p /tmp/v10-evidence
+          python -m cfb_analytics.model_accountability --output /tmp/v10-evidence/v10-model-accountability.json
+          python -m cfb_analytics.team_outlook --output /tmp/v10-evidence/v10-team-outlook.json
+          python -m cfb_analytics.national_intelligence --outlook /tmp/v10-evidence/v10-team-outlook.json --output /tmp/v10-evidence/v10-national.json
+          python -m cfb_analytics.playoff_paths --outlook /tmp/v10-evidence/v10-team-outlook.json --output /tmp/v10-evidence/v10-playoff-paths.json
+          python - <<'PY_CHECK'
+          import json
+          from cfb_analytics import contracts
+          for name in ('v10-model-accountability.json', 'v10-team-outlook.json', 'v10-national.json', 'v10-playoff-paths.json'):
+              errors = contracts.validate(json.load(open(f'/tmp/v10-evidence/{name}')), contracts.for_site(name))
+              assert not errors, (name, errors)
+          PY_CHECK
+          cp /tmp/v10-evidence/v10-model-accountability.json /tmp/v10-evidence/v10-team-outlook.json /tmp/v10-evidence/v10-national.json /tmp/v10-evidence/v10-playoff-paths.json web/public/
+      - name: Record exact candidate revision
+        run: |
+          mkdir -p web/mobile-evidence web/editorial-evidence
+          git rev-parse HEAD > web/mobile-evidence/tested-sha.txt
+          git rev-parse HEAD > web/editorial-evidence/tested-sha.txt
+          sha256sum data/season-2026-report.json data/poll-2026-snapshot.json web/public/v5-program-report-cards.json > web/editorial-evidence/data-sha256.txt
+      - name: Compile and build V5 app
+        working-directory: web
+        run: npm run build
+      - name: Verify production dashboard bundle identity
+        run: python scripts/verify_dashboard_bundle.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: records-room-generation
+          path: web/dist/knowledge
+      - uses: actions/download-artifact@v4
+        with:
+          name: records-room-backup
+          path: build/backup
+      - name: Records Room generation is active and verified (partitioned index, every season)
+        run: |
+          python -m cfa_knowledge restore --from build/backup --to build/knowledge
+          KNOWLEDGE_DIR=web/dist/knowledge node web/tests/knowledge-unit.mjs
+          KNOWLEDGE_DIR=web/dist/knowledge node web/tests/records-index-unit.mjs
+      - name: Check historical publication safeguards
+        run: |
+          node web/tests/historical-publication.mjs
+          node web/tests/v6-scenarios.mjs
+      - name: Market Analysis Calculator math fixtures (moneyline, spread, probability, perspective)
+        run: node web/tests/market-calculator-unit.mjs
+      - name: Team strength three-score fixtures and TypeScript/Python parity on the published report
+        run: node web/tests/strength-scores-unit.mjs
+      - name: School search ranking fixtures (exact, abbreviation, prefix, partial, accents, every FBS school)
+        run: node web/tests/school-search-unit.mjs
+      - name: V8 Offense & Defense helpers (formatting, matchup expectations, edges, real published file)
+        run: node web/tests/v8-stats-unit.mjs
+      - name: Dual model projection helpers (score lines, disagreement explanations, records, real file)
+        run: node web/tests/model-projections-unit.mjs
+      - name: Favorite next game helpers (regular season, postseason, official seeds, next playoff opponent)
+        run: node web/tests/next-game-unit.mjs
+      - name: Verify prediction explanation helper (exact sums, Texas Tech at Baylor audit case)
+        run: node web/tests/prediction-explanations-unit.mjs
+      - name: Verify per-area data freshness states (scores, polls, CFP, model)
+        run: node web/tests/data-freshness-unit.mjs
+      - name: Verify statistics takeaways (wording thresholds and agreement with published numbers)
+        run: node web/tests/stat-takeaways-unit.mjs
+      - name: Briefing and Structured Football Analyst unit tests
+        run: node web/tests/briefing-unit.mjs
+      - name: Structured Football Analyst golden questions and published-data coverage
+        run: node web/tests/analyst-golden.mjs
+      - name: Install browser acceptance dependencies
+        working-directory: web
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1 axe-core@4.10.3
+          npx playwright install --with-deps chromium
+      - name: One filing reaches every destination through a new generation (kickoff, AP, CFP)
+        run: KNOWLEDGE_ROOT=build/knowledge node web/tests/knowledge-propagation.mjs
+      - name: Verify consolidated Poll Rankings (ties, NR, sorting, keyboard, five widths)
+        run: node web/tests/poll-rankings.mjs
+      - name: Run real Chromium mobile and desktop journeys
+        run: node web/tests/mobile-smoke.mjs
+      - name: Verify approved editorial homepage and capture all five viewports
+        run: node web/tests/editorial-home.mjs
+      - name: Verify V6 research, program parity and bounded mobile scenarios
+        run: node web/tests/v6-browser.mjs
+      - name: Verify Market Analysis Calculator (five widths, perspective, invalid input, missing model, privacy)
+        run: node web/tests/market-calculator.mjs
+      - name: Verify Market Analysis page (entry point, matchup transfer, deep links, Back/Forward, privacy)
+        run: node web/tests/market-analysis.mjs
+      - name: Verify Team Profile strength breakdown (five widths, official outputs unchanged)
+        run: node web/tests/strength-scores.mjs
+      - name: Verify shared school search (five widths, touch, keyboard, ARIA, clipping, Compare, Market, Favorites)
+        run: node web/tests/school-search.mjs
+      - name: Verify V8 Offense & Defense destination (five widths, views, matchup, entry points, contrast)
+        run: node web/tests/offense-defense.mjs
+      - name: Verify dual model projections (Compare / Standard / Momentum, records, five widths)
+        run: node web/tests/model-projections.mjs
+      - name: Verify Why this prediction? in Game Predictions (five widths, Android, missing data)
+        run: node web/tests/prediction-explanations.mjs
+      - name: Verify the Bowls and College Football Playoff section (five widths, Android, hidden without games)
+        run: node web/tests/postseason.mjs
+      - name: Verify the official CFP field display after Selection Sunday (official seeds, first round, archived projection)
+        run: node web/tests/official-selections.mjs
+      - name: Verify a fan finds the favorite's next game, including CFP games, on Home, Teams and Game Predictions (Android, 390, 1536)
+        run: node web/tests/favorite-next-game.mjs
+      - name: Verify the Team page leads with the next game and its sections include postseason games (Android, 390, 1536)
+        run: node web/tests/team-next-game.mjs
+      - name: Verify season-stage-dependent pages on the controlled championship-week stage (games pending, pre-selection)
+        # The steps above use the live staged stage, or this controlled stage when the live one lacks the games they
+        # need. Forcing it here keeps both stages covered in every season (web/tests/season-stage.mjs).
+        env:
+          SEASON_STAGE: controlled
+        run: |
+          node web/tests/editorial-home.mjs
+          node web/tests/market-calculator.mjs
+          node web/tests/market-analysis.mjs
+          node web/tests/prediction-explanations.mjs
+      - name: Verify numbers, takeaways and collapsed explanations across Teams, Rankings, Polls and Playoffs (five widths)
+        run: node web/tests/stat-explanations.mjs
+      - name: Verify team briefings, Structured Football Analyst, playoff paths and Pass D accessibility (five widths)
+        run: |
+          # Production publishes team-intelligence.json, which places the briefing on Home; stage it only for this step.
+          mkdir -p /tmp/v9-intelligence
+          node scripts/v9_intelligence.mjs /tmp/v9-intelligence
+          cp /tmp/v9-intelligence/team-intelligence.json web/dist/
+          node web/tests/team-briefing.mjs
+          node web/tests/accessibility-pass-d.mjs
+          rm web/dist/team-intelligence.json
+      - name: Check PWA assets and poll snapshot
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=Path('web/dist')
+          assert (d/'index.html').exists()
+          assert (d/'manifest.webmanifest').exists()
+          assert (d/'sw.js').exists()
+          manifest=json.loads((d/'manifest.webmanifest').read_text())
+          assert manifest['display']=='standalone'
+          snapshot=json.loads(Path('data/poll-2026-snapshot.json').read_text())
+          assert snapshot.get('season') == 2026
+          for key in ('ap_top25','coaches_top25','cfp_top25'):
+              assert key in snapshot, f'Missing required poll: {key}'
+              rows=snapshot[key]
+              assert len(rows)==25, key
+              assert {r['rank'] for r in rows}==set(range(1,26)), key
+              assert len({r['team'] for r in rows})==25, key
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: records-room-browser-evidence
+          path: |
+            web/mobile-evidence/
+            web/editorial-evidence/
+            web/accessibility-evidence/
+            web/v6-evidence/
+          retention-days: 14
+          if-no-files-found: warn

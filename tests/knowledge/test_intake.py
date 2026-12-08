@@ -161,3 +161,13 @@ def test_a_lagging_snapshot_never_withdraws_a_confirmed_final(cat):
     current = game(cat, gid)["payload"]
     assert current["completed"] and (current["home_score"], current["away_score"]) == (27, 24)
     assert "not withdrawn" in cat.resolve(lagging["receipt"])["payload"]["held"][0]["reason"]
+
+
+def test_production_ledger_and_harness_timings_are_reported_separately():
+    from cfa_knowledge.reliability import production_ledger_summary
+    r = production_ledger_summary()
+    assert r["local_processing_harness"]["events"] >= 20
+    prod = r["production_actual_events"]
+    assert prod["events"] >= 1 and prod["source_available_to_public"]["events"] <= prod["events"]
+    if prod["source_available_to_public"]["events"] < 20:
+        assert r["objective_95_percent_within_5_minutes"] == "unknown in production"

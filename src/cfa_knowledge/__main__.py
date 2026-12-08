@@ -12,6 +12,10 @@
   python -m cfa_knowledge registry           (extend the committed organization registry, append-only)
   python -m cfa_knowledge build --root <dir> [--no-history]   (history: 2016-2025 record + every engine input)
   python -m cfa_knowledge fixture --spec <spec.json> --to <dir>   (tests: catalog-format fixture generation)
+  python -m cfa_knowledge intake --root build/knowledge [--publish <dir>] [--to receipt.json]
+                                             (file every acquisition mechanism's committed artifact; one verified generation)
+  python -m cfa_knowledge drill --from <backup> --work <scratch> [--expect <generation dir>] [--to report.json]
+                                             (restore, republish, file a synthetic change, roll back; see drill.py)
   python -m cfa_knowledge parity --root build/knowledge --work <scratch>   (engine parity from catalog-rebuilt inputs;
                                              writes docs/knowledge/engine-inputs.json and analytical-parity.json)
 """
@@ -34,7 +38,7 @@ def open_catalog(root):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="cfa_knowledge")
-    ap.add_argument("command", choices=["build", "publish", "verify", "inventory", "backup", "restore", "export", "registry", "coverage", "demo-update", "parity", "fixture"])
+    ap.add_argument("command", choices=["build", "publish", "verify", "inventory", "backup", "restore", "export", "registry", "coverage", "demo-update", "parity", "fixture", "intake", "drill"])
     ap.add_argument("--spec")
     ap.add_argument("--no-history", action="store_true")
     ap.add_argument("--work")
@@ -44,6 +48,7 @@ def main(argv=None):
     ap.add_argument("--to")
     ap.add_argument("--season", type=int, default=2026)
     ap.add_argument("--event", choices=["kickoff", "ap", "cfp"])
+    ap.add_argument("--expect")
     a = ap.parse_args(argv)
     if a.command == "registry":
         from .importers import organization_registry
@@ -54,6 +59,13 @@ def main(argv=None):
         receipt = build(json.loads(Path(a.spec).read_bytes()), a.to)
         print(json.dumps({"generation": receipt.get("generation"), "verified_readback": receipt.get("verified_readback")}))
         return 0
+    if a.command == "drill":
+        from .drill import drill
+        report = drill(a.source, a.work or "build/drill", a.expect)
+        if a.to:
+            Path(a.to).write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
+        print(json.dumps({k: report[k] for k in ("ok", "restore", "rollback")}, indent=1))
+        return 0 if report["ok"] else 1
     if a.command == "restore":
         print(json.dumps(recovery.restore(a.source, a.to), indent=1))
         return 0
@@ -91,6 +103,14 @@ def main(argv=None):
         result = run_parity(catalog, Path(a.work or "build/parity-work"))
         print(json.dumps({k: result[k] for k in ("external_inputs", "inputs_byte_identical", "files_written", "files_byte_identical", "all_parity")}))
         return 0 if result["all_parity"] else 1
+    if a.command == "intake":
+        from .intake import run
+        result = run(catalog, Path("."), season=a.season, publish_dir=a.publish)
+        if a.to:
+            Path(a.to).write_text(json.dumps(result, indent=1, sort_keys=True) + "\n")
+        print(json.dumps([{"mechanism": r.get("mechanism"), "outcomes": r.get("outcomes")} for r in result["receipts"]], indent=1))
+        if result["publication"]:
+            print(json.dumps({k: result["publication"][k] for k in ("generation", "verified_readback")}))
     if a.command == "export":
         print(json.dumps(recovery.export_jsonl(catalog, a.to)))
     return 0
