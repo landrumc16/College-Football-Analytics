@@ -121,7 +121,10 @@ try {
     if (ttGames.length) assert.equal(await cards.first().locator('.mp-model').count(), 1);
     else {
       assert.equal(await cards.count(), 0, 'A completed season has no remaining projection cards');
-      assert.ok(await mp.getByRole('status').filter({ hasText: 'No remaining games match this selection.' }).isVisible());
+      // With a remaining bowl or CFP game the empty state says only regular-season games are exhausted; otherwise none remain.
+      const ttPost = (data.postseason_games || []).some(g => g.home === TEAM || g.away === TEAM);
+      const empty = ttPost ? 'No remaining regular-season games match this selection.' : 'No remaining games match this selection.';
+      assert.ok(await mp.getByRole('status').filter({ hasText: empty }).isVisible(), empty);
     }
     await mp.locator('.mp-views label', { hasText: 'Compare' }).click();
     if (width === 390 || width === 1536) {
