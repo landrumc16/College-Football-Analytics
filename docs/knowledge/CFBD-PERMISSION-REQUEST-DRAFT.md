@@ -1,7 +1,19 @@
-# Draft: permission questions to CollegeFootballData
+# Permission request to CollegeFootballData: complete draft for owner review
 
-**Status: draft for the owner's review. Not sent.** Send it only after you approve the wording and choose the sender and
-channel (CFBD lists support and contact options on its site). Remove anything you do not want to disclose.
+**Status: complete and ready for your review. NOT SENT.**
+- Nothing is sent until you approve the wording and choose the sender.
+- Your approval is not permission from CFBD; only CFBD's written answer is.
+- No CFBD endpoint named below has been called for person-level data.
+
+| Field | Value | Evidence |
+|---|---|---|
+| **To** | `admin@collegefootballdata.com` | CFBD Terms of Use, section 14 "Contact", effective August 12, 2026: "Questions may be sent to [address] or discussed in the community Discord". Read on 2026-12-08 from collegefootballdata.com/terms; the address is shown on the page in the browser's standard encoded form |
+| **Alternative channel** | CFBD community Discord (invite linked from the same section) | Same section. Public, so not suitable for questions about this project's plans unless you prefer that |
+| **From** | Your own address, chosen by you | Not filled in here: the project does not put your contact details in files |
+| **Subject** | Questions about display of names and individual records under the CFBD Terms of Use | — |
+| **Attachments** | None | — |
+
+## Message
 
 ---
 
@@ -45,6 +57,9 @@ Thank you. We will keep raw responses private either way and will follow your an
 ---
 
 ## Notes for the owner (not part of the message)
+
+- Before sending, replace the opening line's description of the application if you prefer not to describe it, and sign
+  with the name you want CFBD to use.
 
 - These questions follow the verified terms (`PERMISSION-REGISTER.md`). No answer from CFBD is assumed.
 - Your approval of the message is not a permission from CFBD; only CFBD's written answer is.
