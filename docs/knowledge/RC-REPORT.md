@@ -64,7 +64,8 @@ All local runs used this commit's working tree; CI results for the pushed commit
 | Index scale (`python -m cfa_knowledge.scale`) | real catalog plus 250,000 and 1,000,000 synthetic records (table above) |
 | Browser, local CI-equivalent staging, generation staged | `records-index-unit`, `knowledge-unit`, `knowledge-propagation` (1–10 partitions per question), poll-rankings, postseason, team-next-game, favorite-next-game, official-selections, mobile-smoke, table-usability passed |
 | Preview smoke (published build, 390 px) | Records Room opened generation 1; "Texas Tech Miami" fetched 4 partitions; no page errors |
-| CI on `7d42b4c8` (previous commit) | Records Room acceptance: filing, backup and acceptance job passed; restore/roll-back and browser jobs recorded in the final report. Python model tests failed on the 300 s guard (343 s), fixed by this commit |
+| CI Python model tests, `d9df58c7` (run 48086497958) | pytest 1,355 passed, 2 skipped in 250 s (guard unchanged); security and dashboard build passed. The first attempt failed in two Vite builds on npm's optional-dependency install bug (`@rollup/rollup-linux-x64-gnu`; no `web/` change since the last green run); a re-run of the failed jobs passed |
+| CI Records Room acceptance, `d9df58c7` (run 48086497953) | **file-and-back-up passed** (full build, intake, parity, backup, 25 acceptance tests); **restore-and-roll-back passed** on a fresh runner from the retained backup artifact; **browser failed** at `model-projections` line 124, after the generation check, partitioned-index propagation, poll rankings, mobile/PWA journeys, editorial home, V6, market, strength, school search and Offense & Defense steps passed. The same assertion fails on current `main` (`d26498b4`) under identical local staging, so it is pre-existing and data-dependent (a "no remaining games" state after Selection Sunday), not caused by this branch. CI skipped the later steps; locally, postseason, official-selections, team/favorite next game and table-usability passed |
 
 ## Defects found and fixed in this pass (branch-only)
 
@@ -93,6 +94,8 @@ Suggested order, each step owner-approved at a tested SHA:
    physical Android check.
 
 ## Remaining blockers
+
+- `model-projections` browser suite fails on `main` and this branch alike (line 124, season-stage data); it needs a production-maintenance fix outside this pass before CI can run the later browser steps in one job.
 
 - Production source-to-public latency: no production event has both timestamps; the 95%/5-minute objective is unknown.
 - Physical Android PWA acceptance not run (instructions prepared).
