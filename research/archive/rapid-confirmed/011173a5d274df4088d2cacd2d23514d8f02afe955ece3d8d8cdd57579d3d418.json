@@ -1,0 +1,33 @@
+{
+  "authoritative": true,
+  "id": "011173a5d274df4088d2cacd2d23514d8f02afe955ece3d8d8cdd57579d3d418",
+  "observation": {
+    "away": "Louisiana Tech",
+    "away_score": 17,
+    "game_id": 401869546,
+    "home": "Georgia Southern",
+    "home_score": 41,
+    "kind": "game_final",
+    "observed_at": "2026-12-08T00:34:51.804008+00:00",
+    "published_at": "2026-12-08T00:34:51.804008+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "status": "final"
+  },
+  "result": {
+    "away": "Louisiana Tech",
+    "away_score": 17,
+    "basic_stats": {},
+    "game_id": 401869546,
+    "home": "Georgia Southern",
+    "home_score": 41,
+    "model_ingestion_allowed": true,
+    "observed_at": "2026-12-08T00:34:51.804008+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "statistics_pending": true,
+    "statistics_source": "https://gseagles.com/calendar.ashx/calendar.ics?sport_id=3",
+    "statistics_verified": false,
+    "status": "confirmed",
+    "verified_at": "2026-12-08T00:34:51.804008+00:00"
+  },
+  "revision": 320
+}
