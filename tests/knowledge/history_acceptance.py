@@ -133,7 +133,7 @@ def test_the_full_build_publishes_a_verified_generation(built, tmp_path):
 
 def test_cross_cabinet_investigations_are_filed_with_their_inputs(built):
     filed = {f["key"]: f for f in built["importer"].investigations}
-    assert len(filed) == 4
+    assert len(filed) == 8
     assert sum(1 for f in filed.values() if len(f["inputs"]) >= 2) >= 3  # read from more than one cabinet
     catalog = built["catalog"]
     for key, f in filed.items():
@@ -144,6 +144,14 @@ def test_cross_cabinet_investigations_are_filed_with_their_inputs(built):
         assert len(result["payload"]["result"]["interval_95"]) == 2
     kinds = {f["kind"] for f in filed.values()}
     assert kinds <= {"finding", "null_result"}
+    assert "null_result" in kinds  # null results are filed, not dropped
+    # The game-statistics studies carry an independent replication on both halves of the archive.
+    for key in ("pace-vs-total-scoring", "turnover-margin-persistence", "explosive-margin-vs-score-margin"):
+        halves = filed[key]["result"]["replication"]
+        assert set(halves) == {"2016-2020", "2021-2025"} and all(h["n"] > 100 for h in halves.values())
+    # The clock-rule verdict rests on the change beyond the placebo trend, not the raw before/after difference.
+    clock = filed["clock-rule-plays-per-game"]["result"]
+    assert len(clock["difference_beyond_trend_interval_95"]) == 2 and "placebo_difference" in clock
 
 
 def test_the_concept_library_is_filed_with_evidence_status(built):
