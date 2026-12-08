@@ -1,0 +1,33 @@
+{
+  "authoritative": true,
+  "id": "f76bf032dabdce2dca8eed1bb5fae6b6a3d91400a5dbc9a3640cab2278cea1fc",
+  "observation": {
+    "away": "San Diego State",
+    "away_score": 17,
+    "game_id": 401869542,
+    "home": "Boise State",
+    "home_score": 28,
+    "kind": "game_final",
+    "observed_at": "2026-12-08T12:26:45.449075+00:00",
+    "published_at": "2026-12-08T12:26:45.449075+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "status": "final"
+  },
+  "result": {
+    "away": "San Diego State",
+    "away_score": 17,
+    "basic_stats": {},
+    "game_id": 401869542,
+    "home": "Boise State",
+    "home_score": 28,
+    "model_ingestion_allowed": true,
+    "observed_at": "2026-12-08T12:26:45.449075+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "statistics_pending": true,
+    "statistics_source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
+    "statistics_verified": false,
+    "status": "confirmed",
+    "verified_at": "2026-12-08T12:26:45.449075+00:00"
+  },
+  "revision": 334
+}
