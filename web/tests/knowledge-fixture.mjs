@@ -3,7 +3,7 @@
 // and returns one verified generation (manifest, facts, catalog, research). `serveKnowledge` serves it to the app, and
 // `legacyOnly` hides any staged generation so the existing-file path is tested on its own. Both paths run the same assertions.
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 
@@ -20,19 +20,23 @@ export function knowledgeGeneration(spec) {
     { env: { ...process.env, PYTHONPATH: 'src' }, encoding: 'utf8', timeout: 300_000 })
   if (run.status !== 0) throw Error(`fixture generation failed: ${run.stderr || run.error}`)
   const files = {}
-  for (const name of readdirSync(out)) files[name] = readFileSync(path.join(out, name))
+  const read = (rel) => { for (const name of readdirSync(path.join(out, rel))) {
+    const r = rel ? `${rel}/${name}` : name
+    if (statSync(path.join(out, r)).isDirectory()) read(r); else files[r] = readFileSync(path.join(out, r))
+  } }
+  read('')
   return files
 }
 
-/** Serve a generation (or a function returning the current one) at knowledge/*.json for a page or context. */
+/** Serve a generation (or a function returning the current one) at knowledge/** (index partitions included). */
 export async function serveKnowledge(target, generation) {
-  await target.route('**/knowledge/*.json', r => {
+  await target.route('**/knowledge/**', r => {
     const files = typeof generation === 'function' ? generation() : generation
-    const name = new URL(r.request().url()).pathname.split('/').pop()
+    const name = new URL(r.request().url()).pathname.split('/knowledge/').pop()
     if (!files?.[name]) return r.fulfill({ status: 404, body: '' })
     return r.fulfill({ status: 200, contentType: 'application/json', body: files[name] })
   })
 }
 
 /** The existing-file path: no Records Room generation, whatever is staged. */
-export const legacyOnly = (target) => target.route('**/knowledge/*.json', r => r.fulfill({ status: 404, body: '' }))
+export const legacyOnly = (target) => target.route('**/knowledge/**', r => r.fulfill({ status: 404, body: '' }))

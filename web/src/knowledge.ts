@@ -29,7 +29,7 @@ export type Facts = {
   by_school: Record<string, { next_game: string | null; next_game_label: string | null; unscheduled_games: string[]; seed?: number }>
 }
 export type Manifest = { schema: 'cfa-knowledge-manifest/1'; generation: number; published_at: string; outbox_through: number
-  catalog_fingerprint: string; files: Record<string, { sha256: string; bytes: number }> }
+  catalog_fingerprint: string; files: Record<string, { sha256: string; bytes: number }>; index?: string }
 export type Knowledge = { manifest: Manifest; facts: Facts; schoolId: Map<string, string>; games: Map<string, FactGame> }
 
 const hex = (buf: ArrayBuffer) => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('')

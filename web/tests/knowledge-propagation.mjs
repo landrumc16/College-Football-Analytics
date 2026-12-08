@@ -67,15 +67,24 @@ try {
     await openDestination(page, 'Teams'); await chooseSection(page, 'Teams sections', 'Team Profiles')
     const team = clean(await page.locator('.team-next-game').innerText())
     assert.match(team, /Mon, Dec 21, 5:00 PM/, `Teams card: ${team}`)
+    const partitions = []
+    page.on('request', r => { if (/\/knowledge\/index-\d+\/(records|search|school|browse)\//.test(r.url())) partitions.push(r.url()) })
     await recordsRoom(page, kickoff.generation)
-    await page.getByLabel('Find a record').fill('Texas Tech')
+    // A school named in the search opens that school's partition (every season); "Miami" narrows it to the game.
+    await page.getByLabel('Find a record').fill('Texas Tech Miami')
     // The game record itself now has version 2; the forecast that depends on it is flagged Update Pending.
     const result = kind => page.locator('.records-results li').filter({ hasText: 'Miami' }).filter({ hasText: new RegExp(`› ${kind}\\b`) }).first()
+    // Record details load on demand from the record's index partition; wait for the chosen record before reading it.
+    const detail = kind => page.locator('.records-detail').filter({ hasText: new RegExp(`› ${kind}(?![a-z_])`) })
     await result('game').getByRole('button').click()
+    await detail('game').waitFor()
     const game = clean(await page.locator('.records-detail').innerText())
     assert.ok(game.includes(`${kickoff.record.split("@")[0]} · version ${kickoff.record.split("@")[1]}`), `game record: ${game}`)
     await result('forecast').getByRole('button').click()
+    await detail('forecast').waitFor()
     assert.match(clean(await page.locator('.records-detail').innerText()), /Update Pending/)
+    // The search and both records came from a handful of index partitions, never the whole records room.
+    assert.ok(partitions.length > 0 && partitions.length <= 10, `index partitions fetched: ${partitions.length}`)
     assert.deepEqual(errors, [])
     await ctx.close()
     console.log(`kickoff: generation ${kickoff.generation}, ${kickoff.record} -> Home, Game Predictions, Teams, Research`)

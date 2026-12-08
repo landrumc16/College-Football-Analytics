@@ -16,7 +16,7 @@ import shutil
 from pathlib import Path
 
 from .bundles import next_game
-from .catalog import CABINET_NAMES, DRAWERS, TYPES, canonical, digest, now
+from .catalog import canonical, digest, now
 
 ROUND_NAMES = {"first_round": "CFP First Round", "quarterfinal": "CFP Quarterfinal", "semifinal": "CFP Semifinal",
                "national_championship": "CFP National Championship"}
@@ -142,39 +142,16 @@ def build_facts(catalog, season):
     }
 
 
-def _listed(record, season):
-    """Browsable in the published index: records of the current season, or with no season (identities, studies, sources)."""
-    seasons = record["facets"].get("season")
-    return not seasons or str(season) in seasons
-
-
-def build_catalog_index(catalog, season=2026):
-    """The Records Room: coverage counts for every public current record, by cabinet and drawer, and a browsable list of
-    the current season's and season-independent records. Earlier seasons stay filed and counted but are not listed, so the
-    file a visitor loads does not grow with the archive (the full history made it 26 MB)."""
-    records = catalog.current(audience="public")
-    rows = [{"id": r["record_id"], "v": r["version"], "kind": r["kind"], "cabinet": r["cabinet"], "drawer": DRAWERS[r["kind"]],
-             "title": r["title"], "epistemic": r["epistemic"], "verification": r["verification"], "synthetic": r["synthetic"],
-             "known_at": r["known_at"], "schools": r["facets"].get("school", [])[:4], "sha256": r["sha256"],
-             "stale": bool(r["stale_dependencies"]), "_listed": _listed(r, season)} for r in records]
-    counts = {}
-    for row in rows:
-        counts.setdefault(row["cabinet"], {}).setdefault(row["drawer"], {}).setdefault(row["kind"], 0)
-        counts[row["cabinet"]][row["drawer"]][row["kind"]] += 1
-    cabinets = []
-    for code, name in CABINET_NAMES.items():
-        drawers = []
-        for drawer in sorted({spec["drawer"] for spec in TYPES.values() if spec["cabinet"] == code}):
-            types = sorted(k for k, spec in TYPES.items() if spec["cabinet"] == code and spec["drawer"] == drawer and not spec.get("legacy_proof_kind"))
-            filled = counts.get(code, {}).get(drawer, {})
-            if not types and not filled:
-                continue
-            drawers.append({"drawer": drawer, "record_types": types, "records": filled})
-        cabinets.append({"code": code, "name": name, "records": sum(sum(d["records"].values()) for d in drawers), "drawers": drawers})
-    listed = [{k: v for k, v in row.items() if k != "_listed"} for row in rows if row["_listed"]]
-    return {"schema": "cfa-knowledge-catalog/1", "cabinets": cabinets, "records": listed,
-            "listing": {"season": season, "listed": len(listed), "counted": len(rows),
-                        "scope": f"{season} season records and records without a season; earlier seasons are counted, not listed"},
+def build_catalog_index(catalog, season=2026, records=None):
+    """The Records Room's small entry file: coverage counts for every public current record by cabinet, drawer and record
+    type, plus the sources. Records themselves are retrieved through the partitioned index (index.py), so this file does
+    not grow with the archive (listing every record made it 26 MB with full history)."""
+    from .index import coverage, row
+    records = records if records is not None else catalog.current(audience="public")
+    rows = {r["record_id"]: row(r) for r in records}
+    return {"schema": "cfa-knowledge-catalog/1", "cabinets": coverage(rows),
+            "listing": {"season": season, "counted": len(rows),
+                        "scope": "every public current record, all seasons, is individually retrievable through the partitioned index"},
             "sources": [{k: s[k] for k in ("id", "grants", "independence_group", "description", "revoked", "expires_at")} for s in catalog.sources()]}
 
 
@@ -201,17 +178,26 @@ def publish(catalog, out_dir, season=2026, channel="essential"):
     staging.mkdir()
     files = {}
     files["facts.json"] = _write(staging / "facts.json", dict(build_facts(catalog, season), fingerprint=catalog.fingerprint()))
-    files["catalog.json"] = _write(staging / "catalog.json", build_catalog_index(catalog, season))
+    records = catalog.current(audience="public")
+    files["catalog.json"] = _write(staging / "catalog.json", build_catalog_index(catalog, season, records))
     files["research.json"] = _write(staging / "research.json", build_research(catalog))
     generation = len(catalog.generations(channel)) + 1
+    # The partitioned index lives in a generation-numbered folder, so a reader holding the previous manifest still finds
+    # the partitions it names while this generation is moved into place.
+    from .index import publish_index
+    index_dir = f"index-{generation:05d}"
+    files[f"{index_dir}/manifest.json"] = publish_index(catalog, staging / index_dir, season, records)[0]
     manifest = {"schema": "cfa-knowledge-manifest/1", "channel": channel, "generation": generation, "season": season,
                 "published_at": now(), "started_at": started, "outbox_through": through, "outbox_entries_covered": pending,
-                "catalog_fingerprint": catalog.fingerprint(), "files": files,
+                "catalog_fingerprint": catalog.fingerprint(), "files": files, "index": f"{index_dir}/manifest.json",
                 "policy": "Public audience only. Essential facts publish without waiting for analytics or research."}
     manifest_raw = json.dumps(manifest, indent=1, sort_keys=True).encode()
     (staging / "manifest.json").write_bytes(manifest_raw)
+    shutil.rmtree(out_dir / index_dir, ignore_errors=True)
+    os.replace(staging / index_dir, out_dir / index_dir)
     for name in files:
-        os.replace(staging / name, out_dir / name)
+        if "/" not in name:
+            os.replace(staging / name, out_dir / name)
     os.replace(staging / "manifest.json", out_dir / "manifest.json")
     staging.rmdir()
     # Read back what a reader would get; never record a generation that is not actually available.
@@ -220,6 +206,15 @@ def publish(catalog, out_dir, season=2026, channel="essential"):
         raw = (out_dir / name).read_bytes()
         if digest(raw) != meta["sha256"] or len(raw) != meta["bytes"]:
             raise RuntimeError(f"published {name} does not match its manifest; generation not recorded")
+    index_root = out_dir / index_dir
+    for name, meta in json.loads((index_root / "manifest.json").read_bytes())["files"].items():
+        raw = (index_root / name).read_bytes()
+        if digest(raw) != meta["sha256"] or len(raw) != meta["bytes"]:
+            raise RuntimeError(f"published index partition {name} does not match its manifest; generation not recorded")
+    # Keep this generation's index and the previous one (readers mid-switch); older index folders are removed.
+    for old in sorted(out_dir.glob("index-*")):
+        if old.is_dir() and old.name < f"index-{generation - 1:05d}":
+            shutil.rmtree(old)
     recorded = catalog.record_generation(channel, digest(manifest_raw), sum(1 for _ in files), through)
     return {"generation": generation, "catalog_generation_id": recorded, "outbox_through": through, "outbox_entries_covered": pending,
             "files": files, "manifest_sha256": digest(manifest_raw), "verified_readback": True}

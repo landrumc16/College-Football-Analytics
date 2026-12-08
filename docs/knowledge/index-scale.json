@@ -1,0 +1,101 @@
+{
+ "label": "Index scale evaluation. Larger datasets are SYNTHETIC, generated in memory, labelled in every payload, and never filed or published.",
+ "runs": [
+  {
+   "broad_words": 35,
+   "build_seconds": 6.5,
+   "bytes_per_question": {
+    "one cabinet x season page": 263495,
+    "one school, one decade": 863131,
+    "open one record": 1037261,
+    "two-word name or title search": 2903308
+   },
+   "dataset": "real catalog, 50,629 public current records",
+   "largest_partition_bytes": {
+    "browse": 263495,
+    "records": 1116915,
+    "school": 1254375,
+    "search": 1941915
+   },
+   "largest_question_share_of_total": 0.01557,
+   "median_partition_bytes": {
+    "browse": 35863,
+    "records": 1022113,
+    "school": 726528,
+    "search": 594568
+   },
+   "partitions": 335,
+   "records": 50629,
+   "shards": {
+    "records": 97,
+    "school": 44,
+    "search": 68
+   },
+   "total_bytes": 186457638
+  },
+  {
+   "broad_words": 54,
+   "build_seconds": 20.4,
+   "bytes_per_question": {
+    "one cabinet x season page": 200400,
+    "one school, one decade": 614866,
+    "open one record": 1058164,
+    "two-word name or title search": 2870179
+   },
+   "dataset": "synthetic, 250,000 records",
+   "largest_partition_bytes": {
+    "browse": 200400,
+    "records": 1108135,
+    "school": 776330,
+    "search": 1901450
+   },
+   "largest_question_share_of_total": 0.00567,
+   "median_partition_bytes": {
+    "browse": 86580,
+    "records": 1029646,
+    "school": 620541,
+    "search": 494048
+   },
+   "partitions": 1400,
+   "records": 250000,
+   "shards": {
+    "records": 221,
+    "school": 135,
+    "search": 254
+   },
+   "total_bytes": 506435623
+  },
+  {
+   "broad_words": 192,
+   "build_seconds": 85.7,
+   "bytes_per_question": {
+    "one cabinet x season page": 210060,
+    "one school, one decade": 630422,
+    "open one record": 1043175,
+    "two-word name or title search": 811272
+   },
+   "dataset": "synthetic, 1,000,000 records",
+   "largest_partition_bytes": {
+    "browse": 210060,
+    "records": 1128450,
+    "school": 1075107,
+    "search": 2249136
+   },
+   "largest_question_share_of_total": 0.00057,
+   "median_partition_bytes": {
+    "browse": 171210,
+    "records": 1029993,
+    "school": 624476,
+    "search": 433710
+   },
+   "partitions": 3632,
+   "records": 1000000,
+   "shards": {
+    "records": 884,
+    "school": 537,
+    "search": 632
+   },
+   "total_bytes": 1822601990
+  }
+ ]
+}
