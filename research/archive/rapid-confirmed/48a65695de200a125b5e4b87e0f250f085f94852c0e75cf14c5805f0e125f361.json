@@ -1,0 +1,33 @@
+{
+  "authoritative": true,
+  "id": "48a65695de200a125b5e4b87e0f250f085f94852c0e75cf14c5805f0e125f361",
+  "observation": {
+    "away": "UCLA",
+    "away_score": 21,
+    "game_id": 401869534,
+    "home": "Indiana",
+    "home_score": 31,
+    "kind": "game_final",
+    "observed_at": "2026-12-08T22:27:35.265809+00:00",
+    "published_at": "2026-12-08T22:27:35.265809+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "status": "final"
+  },
+  "result": {
+    "away": "UCLA",
+    "away_score": 21,
+    "basic_stats": {},
+    "game_id": 401869534,
+    "home": "Indiana",
+    "home_score": 31,
+    "model_ingestion_allowed": true,
+    "observed_at": "2026-12-08T22:27:35.265809+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "statistics_pending": true,
+    "statistics_source": "https://iuhoosiers.com/calendar.ashx/calendar.ics?sport_id=3",
+    "statistics_verified": false,
+    "status": "confirmed",
+    "verified_at": "2026-12-08T22:27:35.265809+00:00"
+  },
+  "revision": 347
+}

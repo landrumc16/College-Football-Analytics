@@ -1,0 +1,33 @@
+{
+  "authoritative": true,
+  "id": "cf0d35ee5f653b4cb5668e5f44852d0685f74577718fd325d0499734900a4dcb",
+  "observation": {
+    "away": "North Texas",
+    "away_score": 38,
+    "game_id": 401869532,
+    "home": "UTSA",
+    "home_score": 39,
+    "kind": "game_final",
+    "observed_at": "2026-12-08T22:27:35.265809+00:00",
+    "published_at": "2026-12-08T22:27:35.265809+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "status": "final"
+  },
+  "result": {
+    "away": "North Texas",
+    "away_score": 38,
+    "basic_stats": {},
+    "game_id": 401869532,
+    "home": "UTSA",
+    "home_score": 39,
+    "model_ingestion_allowed": true,
+    "observed_at": "2026-12-08T22:27:35.265809+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "statistics_pending": true,
+    "statistics_source": "https://meangreensports.com/calendar.ashx/calendar.ics?sport_id=2",
+    "statistics_verified": false,
+    "status": "confirmed",
+    "verified_at": "2026-12-08T22:27:35.265809+00:00"
+  },
+  "revision": 345
+}

@@ -22,6 +22,16 @@ const regular = [{ game_id: 9, week: 15, home: 'Army', away: 'Navy', neutral_sit
 assert.equal(n.isCfp(post.games[0]), false)
 assert.equal(n.isCfp({ label: 'Rose Bowl - CFP Quarterfinal' }), true)
 assert.equal(n.isCfp({ label: 'CFP First Round (official) · No. 10 at No. 7' }), true)
+// The provider's spelled-out round names (published postseason file since Dec 7, 2026) are playoff games too.
+assert.equal(n.isCfp({ label: 'College Football Playoff First Round Game' }), true)
+assert.equal(n.isCfp({ label: 'College Football Playoff Semifinal at the Cotton Bowl' }), true)
+assert.equal(n.isCfp({ label: 'College Football Playoff National Championship' }), true)
+assert.equal(n.isCfp({ label: 'Lockheed Martin Armed Forces Bowl' }), false)
+{
+  const provider = { ...post, games: post.games.map(g => g.label.startsWith('CFP') ? { ...g, label: 'College Football Playoff First Round Game' } : g) }
+  const t = n.nextGameFor('Texas Tech', [], provider, seeds)
+  assert.deepEqual([t.homeSeed, t.awaySeed, t.cfp], [7, 10, true], 'provider-labelled playoff games carry the official seeds')
+}
 
 // The regular season comes first while a team still has a regular-season game; otherwise its postseason game.
 assert.equal(n.nextGameFor('Army', regular, post, seeds).regular.game_id, 9)
