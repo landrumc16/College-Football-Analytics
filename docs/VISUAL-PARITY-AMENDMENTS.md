@@ -58,3 +58,11 @@ postseason status instead: its CFP or bowl game, a first-round bye, its official
 
 Each such row is recorded in `polish-evidence/behavior-parity.json` (`authorized_postseason_status_rows`). Regular-season
 rows must still match exactly. No other metric, table, probability or behaviour comparison changed.
+
+## Official seed line on the Home CFP card (owner decision, 2026-12-09, Option A)
+
+On the Featured Matchups card for a CFP game or first-round bye, each official seed ("No. 10") is its own compact gold
+line above the team name on phones (under 768px); wider screens keep it inline ("No. 10 Texas Tech"). The approved
+first-card team-name size is unchanged, so names like "Texas Tech" stay on one line and Home stays within two phone
+screens (`editorial-polish.mjs`: 1669px at 375px, limit 1688px, unchanged). The card's text, seeds, forecast and
+behaviour are identical; only the line break differs. Pinned by `.github/release-manifests/cfp-provider-round-labels.json`.

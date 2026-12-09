@@ -84,7 +84,7 @@ export default function EditorialHome({ report, games, postseason, favorites, po
     note={nextPlayoffOpponent(saved[0], officialSeeds, postseason, true)} onOpen={() => openGame(yourGame)} />
     : bye && saved[0] ? <button className="editorial-game editorial-next-game" onClick={onPlayoffs} aria-label={`Your next game: ${saved[0]} in the CFP quarterfinals. Open the official bracket`}>
       <span className="editorial-game-kicker">NEXT GAME · CFP QUARTERFINAL</span>
-      <strong><span>{seeded(saved[0], bye.seed)}</span><small>vs.</small><span>Winner of No. {bye.high.seed} {bye.high.team} / No. {bye.low.seed} {bye.low.team}</span></strong>
+      <strong><span><SeedName team={saved[0]} seed={bye.seed} /></span><small>vs.</small><span>Winner of No. {bye.high.seed} {bye.high.team} / No. {bye.low.seed} {bye.low.team}</span></strong>
       <span className="editorial-game-note">First-round bye · date, kickoff and TV TBA</span>
       <span className="editorial-pick">Official bracket<span aria-hidden="true"> →</span></span>
     </button> : null
@@ -139,12 +139,17 @@ export default function EditorialHome({ report, games, postseason, favorites, po
   </div>
 }
 
+/** An official CFP seed on its own compact line above the name (phones), so the larger team-name font keeps one line. */
+function SeedName({ team, seed }: { team: string; seed: number }) {
+  return <><small className="editorial-seed">No. {seed} </small>{team}</>
+}
+
 /** The Featured Matchups card for a game that may be in the postseason: official seeds, kickoff and the published forecast. */
 function NextGameCard({ game, team, kicker, note, rank, third = '', onOpen }: { game: NextGame; team?: string; kicker: string; note?: string | null; rank: (team: string) => number | undefined; third?: string; onOpen: () => void }) {
   const f = game.forecast
   const pick = f ? (f.winner === game.home ? f.homeWin : 1 - f.homeWin) : null
   const mine = team ? teamForecast(game, team) : null
-  const label = (name: string, seed: number | null) => seed ? seeded(name, seed) : `#${rank(name) ?? '—'} ${name}`
+  const label = (name: string, seed: number | null) => seed ? <SeedName team={name} seed={seed} /> : `#${rank(name) ?? '—'} ${name}`
   return <button className={`editorial-game${team ? ' editorial-next-game' : ''} ${third}`} onClick={onOpen} aria-label={`${kicker}: ${game.away} ${game.neutral ? 'vs.' : 'at'} ${game.home}.${mine && team ? ` ${team} ${percent(mine.win)} to win.` : ''} Open the matchup`}>
     <span className="editorial-game-kicker">{kicker}</span>
     <strong><span>{label(game.away, game.awaySeed)}</span><small>{game.neutral ? 'vs.' : 'at'}</small><span>{label(game.home, game.homeSeed)}</span></strong>
