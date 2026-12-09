@@ -62,9 +62,18 @@ def _dump(data) -> bytes:
     return json.dumps(data, ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode()
 
 
+_COMPRESSED: dict[str, bytes] = {}
+
+
 def compress(raw: bytes) -> bytes:
-    """Deterministic gzip (no timestamp or file name in the header)."""
-    return gzip.compress(raw, compresslevel=9, mtime=0)
+    """Deterministic gzip (no timestamp or file name in the header). Identical input gives identical bytes, so an
+    unchanged partition from an earlier generation in this process is reused instead of being compressed again."""
+    key = digest(raw)
+    if key not in _COMPRESSED:
+        if len(_COMPRESSED) > 20000:
+            _COMPRESSED.clear()
+        _COMPRESSED[key] = gzip.compress(raw, compresslevel=9, mtime=0)
+    return _COMPRESSED[key]
 
 
 def read_partition(index_dir, manifest, name):
