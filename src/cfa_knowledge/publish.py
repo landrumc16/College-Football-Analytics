@@ -42,9 +42,20 @@ def _write(path: Path, data) -> dict:
     return {"sha256": digest(raw), "bytes": len(raw)}
 
 
-def build_facts(catalog, season):
-    cur = {k: catalog.current([k], audience="public") for k in ESSENTIAL_KINDS}
-    forecasts = catalog.current(["forecast"], audience="public")
+def _by_kind(catalog, kinds, records):
+    """Current public records of each kind: from one snapshot already read (`records`), or read per kind."""
+    if records is None:
+        return {k: catalog.current([k], audience="public") for k in kinds}
+    out = {k: [] for k in kinds}
+    for r in records:
+        if r["kind"] in out:
+            out[r["kind"]].append(r)
+    return out
+
+
+def build_facts(catalog, season, records=None):
+    cur = _by_kind(catalog, [*ESSENTIAL_KINDS, "forecast"], records)
+    forecasts = cur["forecast"]
     orgs = {r["record_id"]: r for r in cur["organization"]}
     fbs = {rid for rid, r in orgs.items() if r["payload"].get("division") == "FBS"}
     # Current-season conference memberships; historical engine-input rows (membership documents) carry no program_id.
@@ -155,14 +166,14 @@ def build_catalog_index(catalog, season=2026, records=None):
             "sources": [{k: s[k] for k in ("id", "grants", "independence_group", "description", "revoked", "expires_at")} for s in catalog.sources()]}
 
 
-def build_research(catalog):
+def build_research(catalog, records=None):
     kinds = ["finding", "null_result", "question", "protocol", "study_run", "incident", "model_version", "forecast_archive",
              "accountability_result", "cfp_simulation"]
     out = {}
     for kind in kinds:
         out[kind] = [{"ref": ref(r), "title": r["title"], "epistemic": r["epistemic"], "verification": r["verification"],
                       "known_at": r["known_at"], "payload": r["payload"] if kind not in {"cfp_simulation", "accountability_result", "forecast_archive"} else None,
-                      "stale_dependencies": r["stale_dependencies"]} for r in catalog.current([kind], audience="public")]
+                      "stale_dependencies": r["stale_dependencies"]} for r in _by_kind(catalog, [kind], records)[kind]]
     return {"schema": "cfa-knowledge-research/1", **out}
 
 
@@ -180,10 +191,11 @@ def publish(catalog, out_dir, season=2026, channel="essential", programs=False):
     shutil.rmtree(staging, ignore_errors=True)
     staging.mkdir()
     files = {}
-    files["facts.json"] = _write(staging / "facts.json", dict(build_facts(catalog, season), fingerprint=catalog.fingerprint()))
+    # One consistent snapshot of the public catalog feeds every file of this generation.
     records = catalog.current(audience="public")
+    files["facts.json"] = _write(staging / "facts.json", dict(build_facts(catalog, season, records), fingerprint=catalog.fingerprint()))
     files["catalog.json"] = _write(staging / "catalog.json", build_catalog_index(catalog, season, records))
-    files["research.json"] = _write(staging / "research.json", build_research(catalog))
+    files["research.json"] = _write(staging / "research.json", build_research(catalog, records))
     generation = len(catalog.generations(channel)) + 1
     # The partitioned index lives in a generation-numbered folder, so a reader holding the previous manifest still finds
     # the partitions it names while this generation is moved into place.

@@ -134,7 +134,8 @@ def run_on_copy(backup_dir, out_path=None):
     from .recovery import restore
     with tempfile.TemporaryDirectory() as tmp:
         restore(backup_dir, Path(tmp) / "catalog")
-        catalog = Catalog(Path(tmp) / "catalog" / "catalog.sqlite", Path(tmp) / "catalog" / "objects")
+        # A throwaway copy deleted afterwards (as transition.py's rehearsal copy): no per-write fsync needed.
+        catalog = Catalog(Path(tmp) / "catalog" / "catalog.sqlite", Path(tmp) / "catalog" / "objects", durable=False)
         result = run(catalog, tmp)
     if out_path:
         Path(out_path).write_text(json.dumps(result, indent=1) + "\n")

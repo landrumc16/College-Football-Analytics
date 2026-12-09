@@ -1,5 +1,5 @@
 {
-  "release": "Version 10 dormant knowledge foundation (Records Room): owner-approved Stage 1 dormant merge (DR-4, seventh pass). Additions only; no knowledge generation is published and production behaviour is unchanged",
+  "release": "Version 10 dormant knowledge foundation (Records Room): owner-approved Stage 1 dormant merge (DR-4, seventh pass). Additions only, plus the owner-approved CFP seed line from PR #176 that this branch carries (one pinned file); no knowledge generation is published and production behaviour is unchanged",
   "head_ref": "foundation/knowledge-architecture",
   "added_files": {
     "data/knowledge/acquired/advanced_stats-2014.json": "Owner-approved derived team-level file (team-level advanced season statistics), filed by the Records Room; not read by the production pipeline",
@@ -115,5 +115,10 @@
   },
   "added_file_patterns": {},
   "modified_additive_only": {},
-  "modified_exact": {}
+  "modified_exact": {
+    "web/src/EditorialHome.tsx": {
+      "sha256": "584d7d27579ae45236d99b4eeaa4b8b1dbb83bcb99be92e77dd3395c70fc1840",
+      "reason": "Carried from PR #176 (owner-approved 2026-12-09, Option A); byte-identical to that pin, and no longer a change once #176 is on main"
+    }
+  }
 }
