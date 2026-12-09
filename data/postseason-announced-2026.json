@@ -1,15 +1,13 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-09T21:09:30.926290+00:00",
+ "retrieved_at": "2026-12-09T21:39:44.230614+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [
-  "Conference USA: RemoteDisconnected"
- ],
+ "unreadable": [],
  "games": [
   {
    "home": "Army",
@@ -54,6 +52,10 @@
     {
      "publisher": "https://theamerican.org",
      "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://conferenceusa.com",
+     "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2"
     }
    ]
   },
@@ -241,6 +243,10 @@
     {
      "publisher": "https://goblueraiders.com",
      "url": "https://goblueraiders.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://conferenceusa.com",
+     "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2"
     }
    ]
   },
@@ -302,6 +308,10 @@
     {
      "publisher": "https://miamiredhawks.com",
      "url": "https://miamiredhawks.com/calendar.ashx/calendar.ics?sport_id=4"
+    },
+    {
+     "publisher": "https://conferenceusa.com",
+     "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2"
     }
    ]
   },
@@ -363,6 +373,10 @@
     {
      "publisher": "https://ragincajuns.com",
      "url": "https://ragincajuns.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://conferenceusa.com",
+     "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2"
     }
    ]
   },
@@ -424,6 +438,10 @@
     {
      "publisher": "https://libertyflames.com",
      "url": "https://libertyflames.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://conferenceusa.com",
+     "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2"
     },
     {
      "publisher": "https://themw.com",
