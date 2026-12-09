@@ -1,13 +1,16 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-09T21:39:44.230614+00:00",
+ "retrieved_at": "2026-12-09T22:55:21.251182+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "Duke: TimeoutError",
+  "Syracuse: TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
@@ -637,10 +640,6 @@
     {
      "publisher": "https://arizonawildcats.com",
      "url": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3"
-    },
-    {
-     "publisher": "https://goduke.com",
-     "url": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5"
     },
     {
      "publisher": "https://theacc.com",
