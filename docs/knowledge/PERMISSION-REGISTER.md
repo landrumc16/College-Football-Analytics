@@ -35,7 +35,7 @@ Kept apart throughout, because a source can permit one and not another:
 | **Sports Reference** | Historical records, draft | Unreachable | — | Automated-use terms unverified, historically restrictive | **Do not acquire** |
 | **Official school athletics sites** | Staff directories, rosters, bios | Per site | — | Per-site terms unverified; likeness risk in photos and bios | Not used; per-site review needed |
 | **Film and coaching-education** (team video channels, clinic publishers) | Film references, coaching education | Not checked | — | Platform terms unverified; publishers paid (excluded at zero cost) | Metadata-only links at most, after a per-platform permission test |
-| **First-party editorial** (this project) | Concept library, definitions | Own work | Publication | Dated claims await citation | Filed (313 records across SC, HI and SE) |
+| **First-party editorial** (this project) | Concept library, definitions | Own work | Publication | Dated claims await citation | Filed (319 records across SC, HI and SE) |
 
 ## What can be filed now, at zero cost, without new permission
 

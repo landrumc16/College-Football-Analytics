@@ -188,6 +188,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: One filing reaches every destination through a new generation (kickoff, AP, CFP)
         run: KNOWLEDGE_ROOT=build/knowledge node web/tests/knowledge-propagation.mjs
+      - name: Program intelligence in Teams for any FBS program (five widths, four programs, fails closed)
+        run: KNOWLEDGE_ROOT=build/knowledge node web/tests/program-file.mjs
       - name: Verify consolidated Poll Rankings (ties, NR, sorting, keyboard, five widths)
         run: node web/tests/poll-rankings.mjs
       - name: Run real Chromium mobile and desktop journeys

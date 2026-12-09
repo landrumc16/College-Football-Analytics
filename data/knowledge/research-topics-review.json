@@ -1,0 +1,308 @@
+{
+ "schema": "cfa-research-topics-review/1",
+ "reviewed_at": "2026-12-08",
+ "origin": "Independent report 'Institutional Research Protocols and Requirements Assessment' (8 December 2026), advisory only",
+ "summary_findings": [
+  "The report says topics 1-10 can all begin with current records; three of them cannot (1 returning production, 8 special teams, 10 fourth-down decisions), because the catalog does not hold the data.",
+  "Topics 2, 3, 4, 6 and 13 are existing studies or extensions of them, not new investigations.",
+  "Availability below is checked against the catalog by code (priority_studies.check_availability), not taken from the report."
+ ],
+ "topics": [
+  {
+   "number": 1,
+   "topic": "Returning production vs win-percentage change",
+   "report_says": "Can begin: Yes",
+   "relation": "new (proxy already studied)",
+   "requires": [
+    {
+     "kind": "player_game_stat",
+     "field": null
+    },
+    {
+     "kind": "position_group_stat",
+     "field": null
+    }
+   ],
+   "status": "blocked",
+   "note": "Player-level production is not in the catalog; observed roster membership is a different measure and is already studied (roster-retention-vs-win-change). Filed as blocked question returning-production-vs-improvement."
+  },
+  {
+   "number": 2,
+   "topic": "Explosive-play margin persistence",
+   "report_says": "Extension; can begin",
+   "relation": "extension of explosive-margin-vs-score-margin",
+   "requires": [
+    {
+     "kind": "team_game_stat",
+     "field": "entry.off.expl"
+    }
+   ],
+   "status": "completed",
+   "note": "explosive-rate-persistence (null: explosive rate is about as persistent as success rate)."
+  },
+  {
+   "number": 3,
+   "topic": "Turnover margin vs yards-per-play persistence",
+   "report_says": "Extension; can begin",
+   "relation": "existing study + extension",
+   "requires": [
+    {
+     "kind": "team_game_stat",
+     "field": "entry.off.turnovers"
+    }
+   ],
+   "status": "completed",
+   "note": "Year-to-year: turnover-margin-persistence (existing). Within season: turnover-margin-within-season (new, supported)."
+  },
+  {
+   "number": 4,
+   "topic": "Pace and scoring efficiency interaction",
+   "report_says": "Existing controlled study",
+   "relation": "existing study (replication already filed)",
+   "requires": [
+    {
+     "kind": "team_game_stat",
+     "field": "entry.off.plays"
+    }
+   ],
+   "status": "existing",
+   "note": "pace-vs-total-scoring already carries a two-halves replication; no new run."
+  },
+  {
+   "number": 5,
+   "topic": "Home-field advantage adjusted for team strength",
+   "report_says": "Can begin (with limitations)",
+   "relation": "extension of home-field-margin",
+   "requires": [
+    {
+     "kind": "game",
+     "field": "neutral_site"
+    }
+   ],
+   "status": "completed",
+   "note": "home-field-opponent-adjusted (supported: about 2.2 points against a 4.2-point raw margin)."
+  },
+  {
+   "number": 6,
+   "topic": "Clock-rule residual",
+   "report_says": "Existing null",
+   "relation": "existing study",
+   "requires": [
+    {
+     "kind": "team_game_stat",
+     "field": "entry.off.plays"
+    }
+   ],
+   "status": "existing",
+   "note": "clock-rule-plays-per-game (null result preserved)."
+  },
+  {
+   "number": 7,
+   "topic": "Early- vs late-season efficiency",
+   "report_says": "Can begin",
+   "relation": "new investigation",
+   "requires": [
+    {
+     "kind": "game",
+     "field": "week"
+    }
+   ],
+   "status": "completed",
+   "note": "early-season-vs-prior-season-signal (supported: weeks 1-6 ratings beat prior-season ratings on week 8+ games)."
+  },
+  {
+   "number": 8,
+   "topic": "Special-teams contribution proxies",
+   "report_says": "Can begin with current ST/GE records",
+   "relation": "new",
+   "requires": [
+    {
+     "kind": "special_teams_stat",
+     "field": null
+    }
+   ],
+   "status": "blocked",
+   "note": "No special-teams statistics in the catalog (the ST cabinet holds offensive plays, drives, red zone, third down, sacks, turnovers). Filed as blocked question special-teams-contribution."
+  },
+  {
+   "number": 9,
+   "topic": "Red-zone efficiency",
+   "report_says": "Can begin",
+   "relation": "new investigation",
+   "requires": [
+    {
+     "kind": "team_game_stat",
+     "field": "entry.off.rz_trips"
+    },
+    {
+     "kind": "team_game_stat",
+     "field": "entry.off.rz_td"
+    }
+   ],
+   "status": "completed",
+   "note": "red-zone-td-rate-persistence (supported: red-zone touchdown rate is much less persistent than points per drive)."
+  },
+  {
+   "number": 10,
+   "topic": "Fourth-down decision quality",
+   "report_says": "Can begin where play data exists",
+   "relation": "new",
+   "requires": [
+    {
+     "kind": "play",
+     "field": null
+    }
+   ],
+   "status": "blocked",
+   "note": "Play-level records (down, distance, field position, decision) are not in the catalog; only team-game aggregates are."
+  },
+  {
+   "number": 11,
+   "topic": "Transfer-portal net talent inflow",
+   "report_says": "Already permitted or easily derived",
+   "relation": "new",
+   "requires": [
+    {
+     "kind": "transfer_event",
+     "field": null
+    },
+    {
+     "kind": "transfer",
+     "field": null
+    }
+   ],
+   "status": "blocked",
+   "note": "No transfer records are filed. CFBD's terms permit team-level derived outputs, but no portal acquisition step exists; building one is new CFBD acquisition and waits on the owner."
+  },
+  {
+   "number": 12,
+   "topic": "Coordinator-level staff continuity",
+   "report_says": "Can begin at team level",
+   "relation": "new",
+   "requires": [
+    {
+     "kind": "coaching_measure",
+     "field": "coaching.coordinators"
+    }
+   ],
+   "status": "blocked",
+   "note": "Coaching measures cover the dominant head coach only; no coordinator data."
+  },
+  {
+   "number": 13,
+   "topic": "Recruiting class rank vs multi-year win %",
+   "report_says": "Mostly available",
+   "relation": "extension of recruiting-grade-vs-win-pct",
+   "requires": [
+    {
+     "kind": "recruiting_class_snapshot",
+     "field": "recruiting.mean_publisher_grade"
+    }
+   ],
+   "status": "completed",
+   "note": "recruiting-talent-vs-future-wins (supported, partial r about 0.34)."
+  },
+  {
+   "number": 14,
+   "topic": "Scholarship continuity",
+   "report_says": "Mostly available",
+   "relation": "new",
+   "requires": [
+    {
+     "kind": "roster_membership",
+     "field": "scholarship"
+    }
+   ],
+   "status": "blocked",
+   "note": "No scholarship status in any record."
+  },
+  {
+   "number": 15,
+   "topic": "COVID residual effects",
+   "report_says": "Mostly available",
+   "relation": "new",
+   "requires": [
+    {
+     "kind": "game",
+     "field": "season"
+    }
+   ],
+   "status": "available_not_started",
+   "note": "2016-2025 games include 2020; the 2020 contrast appears in both home-field studies. A dedicated study needs a registered question before it starts."
+  },
+  {
+   "number": 16,
+   "topic": "Position-group continuity (OL/DL)",
+   "report_says": "Longer-term",
+   "relation": "new",
+   "requires": [
+    {
+     "kind": "position_assignment",
+     "field": null
+    }
+   ],
+   "status": "blocked",
+   "note": "No position-level roster records; requires person-level data and the names decision."
+  },
+  {
+   "number": 17,
+   "topic": "Early-entry draft rate effects",
+   "report_says": "Longer-term",
+   "relation": "new",
+   "requires": [
+    {
+     "kind": "draft_selection",
+     "field": null
+    }
+   ],
+   "status": "blocked",
+   "note": "No draft records acquired (CFBD /draft/picks not acquired; names decision pending)."
+  },
+  {
+   "number": 18,
+   "topic": "Media-guide philosophy vs statistical identity",
+   "report_says": "Longer-term",
+   "relation": "new",
+   "requires": [
+    {
+     "kind": "scheme_observation",
+     "field": null
+    }
+   ],
+   "status": "blocked",
+   "note": "Media-guide access is unverified (inventory items 13-32) and 'philosophy' labels would need expert coding; not feasible under current permissions."
+  },
+  {
+   "number": 19,
+   "topic": "Conference realignment trajectories",
+   "report_says": "Longer-term",
+   "relation": "extension of conference-strength-persistence",
+   "requires": [
+    {
+     "kind": "membership",
+     "field": "conference"
+    }
+   ],
+   "status": "available_not_started",
+   "note": "Membership by season and research ratings exist; conference-strength-persistence notes the 2024 realignment. A program-level before/after study can start once registered."
+  },
+  {
+   "number": 20,
+   "topic": "Cross-conference scheduling residuals",
+   "report_says": "Longer-term",
+   "relation": "covered by conference-strength-persistence",
+   "requires": [
+    {
+     "kind": "game",
+     "field": "home_id"
+    },
+    {
+     "kind": "membership",
+     "field": "conference"
+    }
+   ],
+   "status": "completed",
+   "note": "The out-of-sample check in conference-strength-persistence (prior-season conference gap vs cross-conference margins, r about 0.46)."
+  }
+ ]
+}

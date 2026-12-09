@@ -447,9 +447,10 @@ STUDIES = [coaching_continuity, roster_retention, recruiting_strength, home_fiel
 
 def file_all(imp):
     """Run every study on the importer's catalog and file question -> study run -> finding / null result."""
+    from .priority_studies import BLOCKED, STUDIES as PRIORITY
     protocol = cfa_id("protocol", "v10-research/protocol")
     filed = []
-    for study in STUDIES:
+    for study in STUDIES + PRIORITY:
         r = study(imp.catalog)
         base = "investigations/" + r["key"]
         q = cfa_id("question", base)
@@ -461,6 +462,7 @@ def file_all(imp):
         imp.file({"record_id": run, "kind": "study_run", "title": f"Investigation run: {r['key'].replace('-', ' ')}",
                   "source_ids": ["cfa-research"],
                   "payload": {"method": r["method"], "inputs": r["inputs"], "seed": SEED, "resamples": RESAMPLES,
+                              "relation": r.get("relation", "original study"), "protocol": r.get("protocol"),
                               "reproduce": "PYTHONPATH=src python -m cfa_knowledge.investigations --root <catalog>"},
                   "facets": {"subject": ["research", "investigation"], "discipline": ["Institutional Research"]},
                   "epistemic": "derived_statistic", "verification": "registered", "provenance": "derived",
@@ -476,7 +478,30 @@ def file_all(imp):
                   "facets": {"subject": ["research", "investigation"], "discipline": ["Institutional Research"]},
                   "epistemic": "analytical_conclusion", "verification": "registered", "provenance": "derived",
                   "links": [imp.link("derived_from", run)]})
-        filed.append({"key": r["key"], "kind": kind, "result": r["result"], "inputs": r["inputs"]["by_cabinet"]})
+        filed.append({"key": r["key"], "kind": kind, "result": r["result"], "inputs": r["inputs"]["by_cabinet"],
+                      "relation": r.get("relation", "original study")})
+    # Topics whose data the catalog does not hold are filed as blocked questions, never estimated from a substitute.
+    for b in BLOCKED:
+        imp.file({"record_id": cfa_id("question", "investigations/" + b["key"]), "kind": "question",
+                  "title": b["question"][:140], "source_ids": ["cfa-research"],
+                  "payload": {"question": b["question"], "topic": b["topic"], "status": "blocked: required data not in the catalog",
+                              "data_requirement": b["requirement"], "next_action": b["next_action"],
+                              "origin": "owner priority topic (fifth pass)"},
+                  "facets": {"subject": ["research", "investigation", "blocked"], "discipline": ["Institutional Research"]},
+                  "epistemic": "unresolved_question", "verification": "registered", "provenance": "derived"})
+        filed.append({"key": b["key"], "kind": "blocked", "requirement": b["requirement"]})
+    # The independent report's twenty proposed topics, each with its availability measured in this catalog.
+    from pathlib import Path
+    from .priority_studies import review_topics
+    review = json.loads((Path(__file__).resolve().parents[2] / "data/knowledge/research-topics-review.json").read_text())
+    imp.topic_review = review_topics(imp.catalog, review)
+    for t in imp.topic_review:
+        imp.file({"record_id": cfa_id("research_queue", f"research-topics/{t['number']:02d}"), "kind": "research_queue",
+                  "title": f"Proposed topic {t['number']}: {t['topic']}"[:140], "source_ids": ["cfa-research"],
+                  "payload": {k: t[k] for k in ("number", "topic", "report_says", "relation", "status", "note", "availability",
+                                                "data_available")} | {"origin": review["origin"]},
+                  "facets": {"subject": ["research", "proposed topic"], "discipline": ["Institutional Research"]},
+                  "epistemic": "unresolved_question", "verification": "registered", "provenance": "derived"})
     return filed
 
 
@@ -487,7 +512,8 @@ def main(argv=None):
     ap.add_argument("--root", default="build/knowledge")
     a = ap.parse_args(argv)
     catalog = open_catalog(a.root)
-    for study in STUDIES:
+    from .priority_studies import STUDIES as PRIORITY
+    for study in STUDIES + PRIORITY:
         r = study(catalog)
         print(json.dumps({"key": r["key"], "supported": r["supported"], "inputs": r["inputs"]["by_cabinet"],
                           "result": {k: v for k, v in r["result"].items() if k != "by_season"}}))

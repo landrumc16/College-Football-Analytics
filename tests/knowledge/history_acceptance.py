@@ -132,8 +132,10 @@ def test_the_full_build_publishes_a_verified_generation(built, tmp_path):
 
 
 def test_cross_cabinet_investigations_are_filed_with_their_inputs(built):
-    filed = {f["key"]: f for f in built["importer"].investigations}
-    assert len(filed) == 8
+    everything = {f["key"]: f for f in built["importer"].investigations}
+    blocked = {k: f for k, f in everything.items() if f["kind"] == "blocked"}
+    filed = {k: f for k, f in everything.items() if f["kind"] != "blocked"}
+    assert len(filed) == 15 and set(blocked) == {"returning-production-vs-improvement", "special-teams-contribution"}
     assert sum(1 for f in filed.values() if len(f["inputs"]) >= 2) >= 3  # read from more than one cabinet
     catalog = built["catalog"]
     for key, f in filed.items():
@@ -149,6 +151,22 @@ def test_cross_cabinet_investigations_are_filed_with_their_inputs(built):
     for key in ("pace-vs-total-scoring", "turnover-margin-persistence", "explosive-margin-vs-score-margin"):
         halves = filed[key]["result"]["replication"]
         assert set(halves) == {"2016-2020", "2021-2025"} and all(h["n"] > 100 for h in halves.values())
+    # Fifth-pass priority studies: a complete protocol, a stated relation to earlier work, and two-part replication.
+    for key in ("home-field-opponent-adjusted", "early-season-vs-prior-season-signal", "conference-strength-persistence",
+                "explosive-rate-persistence", "recruiting-talent-vs-future-wins", "turnover-margin-within-season",
+                "red-zone-td-rate-persistence"):
+        run = catalog.resolve(cfa_id("study_run", "investigations/" + key))["payload"]
+        assert {"data", "control", "uncertainty", "validation", "leakage", "causal_statement"} <= set(run["protocol"])
+        assert run["relation"] and len(filed[key]["result"]["replication"]) == 2
+    adjusted = filed["home-field-opponent-adjusted"]["result"]
+    assert 0 < adjusted["adjusted_home_points"] < adjusted["raw_mean_home_margin"]  # scheduling inflates the raw margin
+    for key, f in blocked.items():
+        q = catalog.resolve(cfa_id("question", "investigations/" + key))["payload"]
+        assert q["status"].startswith("blocked") and q["data_requirement"] and q["next_action"]
+    # Every proposed topic carries a measured availability check that agrees with its status.
+    topics = built["importer"].topic_review
+    assert len(topics) == 20 and all(t["consistent"] for t in topics)
+    assert {t["number"] for t in topics if t["status"] == "blocked"} >= {1, 8, 10}
     # The clock-rule verdict rests on the change beyond the placebo trend, not the raw before/after difference.
     clock = filed["clock-rule-plays-per-game"]["result"]
     assert len(clock["difference_beyond_trend_interval_95"]) == 2 and "placebo_difference" in clock

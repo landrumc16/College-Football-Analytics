@@ -1,0 +1,494 @@
+{
+ "schema": "requirement-assessments/1",
+ "assessed": "2026-12-08",
+ "feasibility_scale": {
+  "feasible_now": "Engineering in this environment; no decision or new source needed",
+  "after_owner_decision": "Buildable once the owner decides; no new source or cost",
+  "after_external_permission": "Needs a third party's permission or a source this project does not yet have",
+  "after_reviewer": "Needs a named human football expert",
+  "experimental": "Unproven; needs licensed material, labelled samples and compute that are not authorized",
+  "not_currently_viable": "Not viable with any source or budget available to the project"
+ },
+ "assessments": [
+  {
+   "id": "D-01",
+   "current_implementation": "82 offense entries (concepts, lineages, variants, personnel packages) filed as general definitions. Team pace, success rate and explosive rate are filed as statistics and explicitly not labelled as schemes.",
+   "dependency": "A permitted play-level charting or film source with formation and personnel per snap (none verified); a human reviewer for definitions.",
+   "next_action": "None in engineering. Owner decides whether to pursue a charting licence; until then team pages keep stating that no scheme is known.",
+   "information_required": "Per-snap formation, personnel and motion with terms allowing derived storage; reviewer sign-off on the 82 definitions.",
+   "acceptance_criteria": "Each team-season scheme description cites at least one permitted play-level source and a reviewer sign-off; a test proves no proxy statistic is published as a scheme label.",
+   "feasibility": "after_external_permission",
+   "feasibility_note": ""
+  },
+  {
+   "id": "D-02",
+   "current_implementation": "46 defense entries filed as general definitions. Team defensive efficiency is filed as statistics; no front or coverage is recorded for any team.",
+   "dependency": "Same charting source as D-01, but it must carry front and coverage per snap. CFBD play records do not include these fields.",
+   "next_action": "None in engineering. Include front and coverage fields in any charting licence the owner pursues for D-01.",
+   "information_required": "Per-snap front, coverage shell and pressure with dates; reviewer for terminology (13 terminology aliases exist).",
+   "acceptance_criteria": "Each team-season front or coverage tendency is a measured frequency with sample size from a permitted source; definitions are reviewer-signed.",
+   "feasibility": "after_external_permission",
+   "feasibility_note": ""
+  },
+  {
+   "id": "D-03",
+   "current_implementation": "17 special-teams entries filed as definitions. The special-teams contribution study is filed as blocked: the catalog holds no kick, punt or return records (topic 8).",
+   "dependency": "Owner go-ahead for a bounded CFBD acquisition of special-teams play types for 2016-2025 under the existing terms (no new source, no cost).",
+   "next_action": "Owner approves the acquisition; then add an importer for punt, kickoff, field-goal and return plays and run the registered special-teams study.",
+   "information_required": "Per-play special-teams type, result, yards and field position for 2016-2025 from CFBD.",
+   "acceptance_criteria": "Special-teams plays reconcile with team-game totals; the blocked study is run with its protocol and filed as a finding or a null result.",
+   "feasibility": "after_owner_decision",
+   "feasibility_note": "Phase-specific responsibilities (who covers which lane) still need charting, as in D-01."
+  },
+  {
+   "id": "D-04",
+   "current_implementation": "19 interaction entries and 19 countermeasures filed; 18 are marked 'commonly described, unresolved'.",
+   "dependency": "Play-level linkage of an offensive look to the defensive response and the result, from the D-01 and D-02 charting source.",
+   "next_action": "None in engineering; the 18 unresolved interactions stay unresolved until charted plays exist.",
+   "information_required": "Charted plays that pair formation, response and outcome, with enough samples per pairing.",
+   "acceptance_criteria": "Each interaction has a measured association on charted plays with a 95% interval, or keeps the 'commonly described, unresolved' label.",
+   "feasibility": "after_external_permission",
+   "feasibility_note": ""
+  },
+  {
+   "id": "D-05",
+   "current_implementation": "21 position-dependency entries and 13 technique rubrics filed as provisional. The validation standard in acquisition.py requires a human expert before any technique or player evaluation can be verified; this is enforced in code and tested.",
+   "dependency": "A named human expert reviewer. Player-level evaluation also needs the names decision (F family).",
+   "next_action": "Owner names a reviewer; the reviewer signs off or corrects the 13 rubrics and 21 position definitions.",
+   "information_required": "Reviewer identity and dated sign-off per rubric.",
+   "acceptance_criteria": "Every rubric shows its reviewer and date; no player-level grade is published without both the reviewer and the names decision.",
+   "feasibility": "after_reviewer",
+   "feasibility_note": ""
+  },
+  {
+   "id": "D-06",
+   "current_implementation": "12 coaching-philosophy entries filed as general definitions; no statements attributed to any coach.",
+   "dependency": "A permitted source of attributed statements (press conferences, books; citation only, 50-word quotation limit) and the names decision, because attribution names coaches.",
+   "next_action": "Owner names decision. Then identify individual sources with locators; Nelson's book is citation-only but has no access location.",
+   "information_required": "Attributed statements with speaker, date, source and passage; observed tactics linked separately.",
+   "acceptance_criteria": "Each philosophy claim is attributed with source, date and passage, quotations stay within 50 words, and stated philosophy is kept separate from observed tactics.",
+   "feasibility": "after_owner_decision",
+   "feasibility_note": "Also needs individually identified sources (inventory items are unidentified or blocked)."
+  },
+  {
+   "id": "D-07",
+   "current_implementation": "Team-level coaching continuity is filed for 2016-2025 (whether the same dominant head coach continued, with an ambiguity flag). Coaches are not named.",
+   "dependency": "The names decision, plus a source of named employment histories with dates. CFBD terms grant no name or likeness rights.",
+   "next_action": "Owner decides on names; the drafted CFBD question on coach names is sent if the owner approves it.",
+   "information_required": "Coach identity, school, role and start/end season for head coaches and coordinators.",
+   "acceptance_criteria": "Each tree edge has overlapping employment dates from a permitted source; 'mentor' is used only when attributed, otherwise 'worked under'.",
+   "feasibility": "after_owner_decision",
+   "feasibility_note": "Coordinator data also needs a source (none identified)."
+  },
+  {
+   "id": "D-08",
+   "current_implementation": "51 history entries, including 28 dated events; 62 await citation (6 added this pass). This pass's review rejected 3 inaccurate proposed claims, filed with contradiction records.",
+   "dependency": "Access to the library hosts holding the cited works (denied for this environment), or copies supplied by the owner; a reviewer for contested origins.",
+   "next_action": "Owner either allows a named list of library hosts or supplies the sources. The acquisition process then extracts passages from verified public-domain or permitted works.",
+   "information_required": "Located passages (page or section) from works whose permission is verified, for each of the 62 pending events.",
+   "acceptance_criteria": "Each dated event cites a verified passage; rule dates are cross-checked against a second source; the 3 rejected claims stay rejected unless new evidence is filed.",
+   "feasibility": "after_external_permission",
+   "feasibility_note": ""
+  },
+  {
+   "id": "D-09",
+   "current_implementation": "National season-by-season proxies are filed: plays per game, explosive rate and success rate for 2016-2026, plus the 2023 clock-rule study (a null result). No formation-usage frequencies exist.",
+   "dependency": "For proxy trends, none. For tactical trends, the D-01 charting source.",
+   "next_action": "Feasible now: register a national proxy-trend study with a breakpoint test and two-half replication, labelled as proxies, not tactics.",
+   "information_required": "Already filed team-game statistics.",
+   "acceptance_criteria": "Each trend is reported with a 95% interval and replication and labelled 'proxy'; any tactical trend cites charted frequencies.",
+   "feasibility": "feasible_now",
+   "feasibility_note": "The tactical part remains after_external_permission."
+  },
+  {
+   "id": "D-10",
+   "current_implementation": "12 scheme-fit hypotheses are filed, all marked as hypotheses.",
+   "dependency": "Player roles (F family) and scheme labels (D-01), so both permission paths.",
+   "next_action": "None until both paths open; the hypotheses stay hypotheses.",
+   "information_required": "Person-level roles and skills, team scheme labels, and an evaluation-uncertainty measure.",
+   "acceptance_criteria": "Each hypothesis is tested with role-level data, an interval and a filed result, including null results.",
+   "feasibility": "after_external_permission",
+   "feasibility_note": ""
+  },
+  {
+   "id": "D-11",
+   "current_implementation": "The coaching-continuity investigation is filed, and every program file flags head-coach change seasons (for example Alabama 2024). Attribution limits are stated.",
+   "dependency": "None for a team-level study. Evaluating an individual coach across schools needs names.",
+   "next_action": "Feasible now: register a team-level study comparing performance change after a head-coach change with matched programs without one, controlling for prior rating (regression to the mean) and recruiting.",
+   "information_required": "Filed ratings, coaching measures and recruiting aggregates for 2016-2025.",
+   "acceptance_criteria": "A protocol with controls, a 95% interval and two-half replication; the result is stated as an association, never as a coach's effectiveness.",
+   "feasibility": "feasible_now",
+   "feasibility_note": ""
+  },
+  {
+   "id": "E-01",
+   "current_implementation": "This pass builds a program file for every 2026 FBS member (138 files): seasons 2016-2026, research ratings, trajectory, unit ranks, recruiting, coaching continuity and AP history. Files are hash-verified and shown in Teams, and the view shows nothing when no verified file exists.",
+   "dependency": "Owner go-ahead for the 2014-2015 backfill; production migration approval to show it publicly.",
+   "next_action": "Run the browser acceptance of the Teams program file at five widths; then the owner decides on the backfill.",
+   "information_required": "CFBD 2014-2015 games and statistics (existing terms).",
+   "acceptance_criteria": "Every FBS member has a verified file in each generation; season records reconcile with filed records; Teams passes browser checks at five widths.",
+   "feasibility": "after_owner_decision",
+   "feasibility_note": "Person and scheme sections remain outside scope."
+  },
+  {
+   "id": "E-02",
+   "current_implementation": "Team-level roster-retention share is filed per season. The returning-production study is blocked because no production measure is filed.",
+   "dependency": "Team level: owner go-ahead to acquire CFBD's team-level returning-production measure (no person names; existing terms). Person level: the names decision.",
+   "next_action": "Ask the owner for the bounded team-level acquisition; that unblocks topic 1 without publishing any person.",
+   "information_required": "Team-season returning-production shares for 2016-2025; person-level starters and availability later.",
+   "acceptance_criteria": "The topic 1 study runs with its protocol; any person-level change record has a dated, permitted source.",
+   "feasibility": "after_owner_decision",
+   "feasibility_note": ""
+  },
+  {
+   "id": "E-03",
+   "current_implementation": "Head-coach change seasons are detected from coaching measures, with ambiguous seasons flagged. There are no names and no effective dates, so interim coaches are not distinguished.",
+   "dependency": "The names decision and a source with dated staff assignments.",
+   "next_action": "Owner names decision; then identify dated sources (school announcements, citation only).",
+   "information_required": "Effective dates of hires, departures and interim appointments.",
+   "acceptance_criteria": "Each change carries an effective date from a cited source; interim appointments are distinguished; ambiguous seasons stay flagged until resolved.",
+   "feasibility": "after_owner_decision",
+   "feasibility_note": ""
+  },
+  {
+   "id": "E-04",
+   "current_implementation": "Only labelled style proxies (pace, explosive rate, success rate by season) exist; no scheme change is recorded.",
+   "dependency": "The D-01 charting source and a reviewer.",
+   "next_action": "None in engineering; program files keep the statement that no scheme is known.",
+   "information_required": "Charted tendencies across seasons and expert review.",
+   "acceptance_criteria": "A scheme change is claimed only with expert-supported charted evidence; proxies are always labelled 'style proxy'.",
+   "feasibility": "after_external_permission",
+   "feasibility_note": ""
+  },
+  {
+   "id": "E-05",
+   "current_implementation": "Opponent-adjusted research ratings per season are filed. Trajectory is rising or falling beyond a fixed slope of ±1 point per season. Studies measure persistence: turnover margin r about 0.14, yards per play about 0.52, red-zone touchdown rate about 0.20.",
+   "dependency": "None.",
+   "next_action": "Feasible now: bootstrap a 95% interval for each program's trajectory slope, label 'rising' or 'falling' only when the interval excludes zero, and backtest the labels.",
+   "information_required": "Filed games and ratings.",
+   "acceptance_criteria": "Every trajectory label carries an interval; a backtest shows that labels from 2016-2020 predict the direction in 2021-2025 better than a no-change baseline, or the result is filed as null.",
+   "feasibility": "feasible_now",
+   "feasibility_note": ""
+  },
+  {
+   "id": "E-06",
+   "current_implementation": "Detection (artifact digests), investigation (registered protocols), validation (replication halves) and learning (filed findings, null results, blocked questions) exist. Adapting the forecast is not built: the incumbent engine is protected.",
+   "dependency": "Any change to prediction methodology needs explicit owner approval, which is not given.",
+   "next_action": "Link findings to the existing challenger walk-forward framework as candidate features only, recorded as owner-decision records. The incumbent is not changed.",
+   "information_required": "Challenger evaluation results and owner decisions.",
+   "acceptance_criteria": "Each candidate change has a chain of finding, candidate, walk-forward result and owner decision; the incumbent stays byte-identical until approval.",
+   "feasibility": "after_owner_decision",
+   "feasibility_note": ""
+  },
+  {
+   "id": "F-01",
+   "current_implementation": "Team-level recruiting aggregates are filed (signees, mean stars, blue-chip share, rank, 2016-2025). The multi-year talent study is filed (partial r about 0.34).",
+   "dependency": "The names decision, which covers minors because many prospects are under 18; the CFBD reply on person-level data.",
+   "next_action": "Owner names decision, with a recommendation not to publish prospect names; send the CFBD request if approved.",
+   "information_required": "Prospect identity, provider ratings, evaluation dates.",
+   "acceptance_criteria": "Prospect records stay pseudonymous unless the decision allows names; each rating carries its provider and evaluation date; no minor is named without an explicit decision.",
+   "feasibility": "after_owner_decision",
+   "feasibility_note": ""
+  },
+  {
+   "id": "F-02",
+   "current_implementation": "Nothing at person level; team signee counts are filed.",
+   "dependency": "The names decision and a source with commitment and signing dates (none identified; CFBD recruit records carry the committed school, not dates).",
+   "next_action": "Identify a dated source after the names decision.",
+   "information_required": "Commitment, decommitment and signing dates per prospect.",
+   "acceptance_criteria": "Each event carries a date and source; missing dates stay unknown.",
+   "feasibility": "after_external_permission",
+   "feasibility_note": ""
+  },
+  {
+   "id": "F-03",
+   "current_implementation": "Team acquisition cohorts and recruiting aggregates are filed; there is no position, scheme or entry-path data per person.",
+   "dependency": "The F person family and D-01 scheme labels.",
+   "next_action": "None until both are available.",
+   "information_required": "Position, entry path (high school, transfer, junior college) and scheme per person.",
+   "acceptance_criteria": "Fit is measured against later role outcomes, never asserted.",
+   "feasibility": "after_external_permission",
+   "feasibility_note": ""
+  },
+  {
+   "id": "F-04",
+   "current_implementation": "No person-level development data. A team-level proxy is possible: performance above what recruiting predicts.",
+   "dependency": "Team level: none. Person level: names and the CFBD reply.",
+   "next_action": "Feasible now: a team-level study of whether a program's performance residual against recruiting repeats across seasons, labelled as team-level.",
+   "information_required": "Filed ratings and recruiting aggregates.",
+   "acceptance_criteria": "Team-level study with protocol, interval and replication; person development waits for longitudinal person records.",
+   "feasibility": "feasible_now",
+   "feasibility_note": "Person-level development is after_owner_decision."
+  },
+  {
+   "id": "F-05",
+   "current_implementation": "Nothing filed.",
+   "dependency": "The names decision and the CFBD reply (player usage is person-level).",
+   "next_action": "None until the decision.",
+   "information_required": "Snaps, starts and usage by person with availability.",
+   "acceptance_criteria": "Usage reconciles with team totals; unknown availability is recorded as unknown.",
+   "feasibility": "after_owner_decision",
+   "feasibility_note": ""
+  },
+  {
+   "id": "F-06",
+   "current_implementation": "Team-level retained share is filed per season, and the roster-retention investigation is filed.",
+   "dependency": "Person-level episodes need the names decision.",
+   "next_action": "Team level is complete for 2016-2025; person level waits on the decision.",
+   "information_required": "Person-season roster membership with eligibility year.",
+   "acceptance_criteria": "Person episodes reconcile with the filed team shares within a stated tolerance.",
+   "feasibility": "after_owner_decision",
+   "feasibility_note": ""
+  },
+  {
+   "id": "F-07",
+   "current_implementation": "Nothing filed (topic 11 blocked).",
+   "dependency": "The names decision, or an owner decision that team-level counts derived from a person-level feed are acceptable without publishing names; CFBD terms permit team-level derived outputs.",
+   "next_action": "Ask the owner whether counts-only use is acceptable; if so, add a bounded CFBD portal acquisition.",
+   "information_required": "Portal entry, destination, withdrawal and dates.",
+   "acceptance_criteria": "Counts reconcile with the feed; withdrawals are distinguished; dates are recorded; no name is published without the decision.",
+   "feasibility": "after_owner_decision",
+   "feasibility_note": ""
+  },
+  {
+   "id": "F-08",
+   "current_implementation": "Nothing filed; the policy is that reasons are unknown unless publicly attributed.",
+   "dependency": "The names decision, citation-only sources and a reviewer; this is privacy-sensitive.",
+   "next_action": "Recommend leaving it unknown by default; take no action until the names decision.",
+   "information_required": "Reasons attributed by the person or the school, with source and date.",
+   "acceptance_criteria": "Every reason is attributed and cited; everything else stays 'unknown'; no inferred reasons.",
+   "feasibility": "after_owner_decision",
+   "feasibility_note": "Low priority because of privacy risk."
+  },
+  {
+   "id": "F-09",
+   "current_implementation": "Team and unit statistics are filed; no player statistics.",
+   "dependency": "The names decision and the CFBD reply.",
+   "next_action": "None until the decision.",
+   "information_required": "Player season and game statistics with role and opponent context.",
+   "acceptance_criteria": "Each statistic carries role, opponent and missing-data flags; it reconciles with team totals.",
+   "feasibility": "after_owner_decision",
+   "feasibility_note": ""
+  },
+  {
+   "id": "F-10",
+   "current_implementation": "Nothing filed (topic 17 blocked).",
+   "dependency": "The names decision, the CFBD reply on draft data, and a cross-league person identifier.",
+   "next_action": "None until the decision.",
+   "information_required": "Draft picks with the college person identifier.",
+   "acceptance_criteria": "Each pick links to a college person with a stated match confidence; unmatched picks stay unmatched.",
+   "feasibility": "after_owner_decision",
+   "feasibility_note": ""
+  },
+  {
+   "id": "F-11",
+   "current_implementation": "Nothing filed.",
+   "dependency": "F-10's identity bridge; a per-table source statement for nflverse (CC BY 4.0), whose hosts were not checked from here.",
+   "next_action": "None until F-10 exists.",
+   "information_required": "Career games and seasons with a data cutoff date.",
+   "acceptance_criteria": "Right-censoring is stated at the cutoff; attribution meets CC BY; outcomes link through the F-10 bridge.",
+   "feasibility": "after_external_permission",
+   "feasibility_note": ""
+  },
+  {
+   "id": "F-12",
+   "current_implementation": "Team-level evidence only: the multi-year recruiting study (partial r about 0.34 controlling prior rating) and coaching-continuity measures.",
+   "dependency": "The F family for the full requirement; E-05 intervals for a team-level version.",
+   "next_action": "After E-05, register a team-level talent-conversion study with schedule and coaching-change controls.",
+   "information_required": "Filed team data; person data later.",
+   "acceptance_criteria": "Results stated as associations with intervals and controls; no school or coach is ranked as 'effective' without an interval.",
+   "feasibility": "after_owner_decision",
+   "feasibility_note": "Team-level part is feasible now once E-05 intervals exist."
+  },
+  {
+   "id": "G-01",
+   "current_implementation": "Nothing filed.",
+   "dependency": "Per-platform terms review on a network that reaches the platforms; an owner decision on metadata-only links.",
+   "next_action": "Owner reads the platform terms (unreachable from here) and decides.",
+   "information_required": "Approved official publishers, their channels and the date their terms were checked.",
+   "acceptance_criteria": "Only approved publishers are catalogued, each with a rights record carrying a check date.",
+   "feasibility": "after_owner_decision",
+   "feasibility_note": ""
+  },
+  {
+   "id": "G-02",
+   "current_implementation": "The media cabinet is registered; evidence objects are metadata-only. This pass's acquisition process adds rights records with re-evaluation dates that can hold per-link rights.",
+   "dependency": "G-01.",
+   "next_action": "After G-01, file links through the acquisition process (rights_record per link).",
+   "information_required": "URI, title, date, publisher and rights for each link.",
+   "acceptance_criteria": "Each link has a rights record and re-evaluation date; dead links are flagged; no media is stored.",
+   "feasibility": "after_owner_decision",
+   "feasibility_note": ""
+  },
+  {
+   "id": "G-03",
+   "current_implementation": "Nothing filed. The acquisition process allows facts with 50-word quotations from citation-only works.",
+   "dependency": "Individually identified presentation sources and a reviewer.",
+   "next_action": "Identify sources with locators; clinic notes are usually copyrighted, so citation only.",
+   "information_required": "Presentation notes with speaker, date and passage.",
+   "acceptance_criteria": "Each claim is cited with a passage within quotation limits and reviewer-signed.",
+   "feasibility": "after_external_permission",
+   "feasibility_note": ""
+  },
+  {
+   "id": "G-04",
+   "current_implementation": "Claims link to records through catalog relations (supports, contradicts, qualifies); there are no play or person links.",
+   "dependency": "D-01 and the F family.",
+   "next_action": "None until those sources exist.",
+   "information_required": "Play and person identifiers on claims.",
+   "acceptance_criteria": "Each tactical claim links to the plays or people it rests on, with uncertainty.",
+   "feasibility": "after_external_permission",
+   "feasibility_note": ""
+  },
+  {
+   "id": "G-05",
+   "current_implementation": "Nothing filed.",
+   "dependency": "An explicit processing licence and an expert-labelled sample; neither is available, and no purchase is authorized.",
+   "next_action": "None.",
+   "information_required": "Licensed film, labels and an expert.",
+   "acceptance_criteria": "Agreement between evaluations and the expert labels is measured on a held-out sample.",
+   "feasibility": "experimental",
+   "feasibility_note": ""
+  },
+  {
+   "id": "G-06",
+   "current_implementation": "Nothing filed.",
+   "dependency": "Licensed video, field calibration, labels and compute; no budget authorized.",
+   "next_action": "None.",
+   "information_required": "Licensed video and calibration data.",
+   "acceptance_criteria": "Tracking error is measured against ground truth.",
+   "feasibility": "experimental",
+   "feasibility_note": ""
+  },
+  {
+   "id": "G-07",
+   "current_implementation": "Nothing filed.",
+   "dependency": "A licensed national corpus, validated role evaluation and substantial compute.",
+   "next_action": "None; reassess only if G-05 and G-06 succeed.",
+   "information_required": "All of G-05 and G-06 at national scale.",
+   "acceptance_criteria": "Not defined while not viable.",
+   "feasibility": "not_currently_viable",
+   "feasibility_note": ""
+  },
+  {
+   "id": "H-01",
+   "current_implementation": "15 studies are filed (8 earlier, 7 this pass) with protocols, intervals and replication; 2 are filed as blocked; 20 topics have been reviewed for data availability.",
+   "dependency": "None for re-running studies; a compute queue has no approved use yet.",
+   "next_action": "Feasible now: re-run every registered study when a new season is filed, and file the result as a new version linked to the old one.",
+   "information_required": "Filed data.",
+   "acceptance_criteria": "Each study re-runs at each new season, with the result difference filed; null results are kept.",
+   "feasibility": "feasible_now",
+   "feasibility_note": ""
+  },
+  {
+   "id": "H-02",
+   "current_implementation": "The concept library and ontology are filed (82 offense, 46 defense, 19 interaction entries).",
+   "dependency": "The D-01 charting source and a reviewer.",
+   "next_action": "None in engineering.",
+   "information_required": "As D-01.",
+   "acceptance_criteria": "Scheme findings cite charted evidence and reviewer sign-off.",
+   "feasibility": "after_external_permission",
+   "feasibility_note": ""
+  },
+  {
+   "id": "H-03",
+   "current_implementation": "Nothing at person level. Validation code refuses to verify player evaluations without an expert, and this is tested.",
+   "dependency": "The names decision and a reviewer.",
+   "next_action": "None until both.",
+   "information_required": "Person-level longitudinal evidence.",
+   "acceptance_criteria": "No player evaluation is published without expert sign-off and the names decision.",
+   "feasibility": "after_reviewer",
+   "feasibility_note": ""
+  },
+  {
+   "id": "H-04",
+   "current_implementation": "51 history entries and 28 events are filed, 62 pending citation. This pass added the acquisition process and rejected 3 inaccurate claims.",
+   "dependency": "Library host access or sources supplied by the owner.",
+   "next_action": "As D-08.",
+   "information_required": "As D-08.",
+   "acceptance_criteria": "As D-08.",
+   "feasibility": "after_external_permission",
+   "feasibility_note": ""
+  },
+  {
+   "id": "H-05",
+   "current_implementation": "Program files cover every FBS program; coaching continuity is unnamed.",
+   "dependency": "None for E-05 and D-11; names for personnel.",
+   "next_action": "Do E-05 intervals and the D-11 study (both feasible now).",
+   "information_required": "Filed data.",
+   "acceptance_criteria": "Program files carry intervals and the coaching-change association with its controls.",
+   "feasibility": "feasible_now",
+   "feasibility_note": "Personnel timelines are after_owner_decision."
+  },
+  {
+   "id": "H-06",
+   "current_implementation": "The model registry, accountability, issued forecasts and walk-forward validation exist; forecasts are filed, and retrospective calculations are labelled as not authentic pregame forecasts.",
+   "dependency": "None.",
+   "next_action": "Feasible now: file each accountability evaluation as a study record linked to the forecasts it scores.",
+   "information_required": "Filed forecasts and results.",
+   "acceptance_criteria": "Every model evaluation is reproducible from catalog records, with authentic and retrospective forecasts labelled.",
+   "feasibility": "feasible_now",
+   "feasibility_note": ""
+  },
+  {
+   "id": "H-07",
+   "current_implementation": "Team-level recruiting and the multi-year study are filed.",
+   "dependency": "The F family.",
+   "next_action": "As F-01 and F-04.",
+   "information_required": "As F-01.",
+   "acceptance_criteria": "As F-01 and F-04.",
+   "feasibility": "after_owner_decision",
+   "feasibility_note": "The F-04 team-level study is feasible now."
+  },
+  {
+   "id": "H-08",
+   "current_implementation": "The study registry carries protocol, status, blocked status with data requirement and next action (this pass), and an availability check for each topic.",
+   "dependency": "None.",
+   "next_action": "Feasible now: add a responsible person and study dependencies (depends_on) to registry records.",
+   "information_required": "Owner-assigned responsibility per study.",
+   "acceptance_criteria": "Each study names who is responsible, its dependencies and its status; blocked studies name their unblocking requirement.",
+   "feasibility": "feasible_now",
+   "feasibility_note": "Responsibility needs the owner to name people; the structure is buildable now."
+  },
+  {
+   "id": "H-09",
+   "current_implementation": "13 hypotheses are filed and 20 topics reviewed; topics 15 (COVID residual) and 19 (realignment trajectories) are available but not started.",
+   "dependency": "None.",
+   "next_action": "Feasible now: register and run topics 15 and 19 with full protocols.",
+   "information_required": "Filed games, memberships and ratings.",
+   "acceptance_criteria": "Exploratory and confirmatory work are labelled; each topic has a registered question before it runs; results are filed, including null results.",
+   "feasibility": "feasible_now",
+   "feasibility_note": ""
+  },
+  {
+   "id": "H-10",
+   "current_implementation": "No AI is used. Validation excludes AI-generated sources as independent evidence (tested).",
+   "dependency": "Owner decision; no paid AI is authorized.",
+   "next_action": "None unless the owner decides; a free-tier investigation was done earlier.",
+   "information_required": "Approved model terms, budget and citation rules.",
+   "acceptance_criteria": "AI output never becomes evidence; every AI-assisted statement cites filed records; the budget is zero unless approved.",
+   "feasibility": "experimental",
+   "feasibility_note": ""
+  },
+  {
+   "id": "H-11",
+   "current_implementation": "Versioned claims and supports, contradicts and qualifies relations are filed. This pass adds contradiction records for 3 inaccurate claims, match candidates and re-evaluation dates.",
+   "dependency": "A reviewer for verification; production migration approval.",
+   "next_action": "Owner migration decision; reviewer.",
+   "information_required": "Reviewer sign-offs.",
+   "acceptance_criteria": "Each claim's history, relations and re-evaluation date are retrievable; superseded versions stay readable.",
+   "feasibility": "after_owner_decision",
+   "feasibility_note": ""
+  },
+  {
+   "id": "H-12",
+   "current_implementation": "Null results (explosive persistence, clock rule), blocked questions, contradictions and rejected proposals are filed; versions keep supersession history.",
+   "dependency": "None.",
+   "next_action": "Feasible now: file failed study runs as run records, and on a re-run (H-01) link the new version as superseding the old.",
+   "information_required": "Filed run receipts.",
+   "acceptance_criteria": "Each verdict type (supported, null, contradictory, unresolved, failed, superseded) can be retrieved, with history.",
+   "feasibility": "feasible_now",
+   "feasibility_note": ""
+  }
+ ]
+}

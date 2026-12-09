@@ -8,7 +8,7 @@ trademarks and likeness are kept apart as in `PERMISSION-REGISTER.md`.
 | Area | Candidate | Verified today | Facts / copyright / contract / likeness | May do now | Next step (owner approval) |
 |---|---|---|---|---|---|
 | **Historical records** | CFBD games, records and rankings for earlier seasons | Terms read in full (effective Aug 12, 2026): derived outputs permitted, no bulk or raw redistribution | Facts; contract permits derived use | Already used for 2016 onward. **The missing 2014–2015 seasons are available under the same, already-permitted terms** | Approve a bounded backfill run (API calls within the free quota) |
-| | NCAA.org records books and rules history | Unreachable | Facts citable; book text copyrighted | Cite by title and page once read; never copy | Read from a network that allows ncaa.org to cite the 56 pending-citation entries |
+| | NCAA.org records books and rules history | Unreachable | Facts citable; book text copyrighted | Cite by title and page once read; never copy | Read from a network that allows ncaa.org to cite the 62 pending-citation entries |
 | | College Poll Archive | Unreachable now; used earlier for verified history | Facts | Retained verified placements stay filed | — |
 | | Wikipedia / Wikidata | Unreachable | Wikipedia text CC BY-SA (share-alike); Wikidata believed CC0, **unverified** | Nothing | Read both licence pages before any use |
 | | Sports Reference | Unreachable; historically restrictive automated-use terms | Contract risk | **Do not acquire** | — |
@@ -20,7 +20,7 @@ trademarks and likeness are kept apart as in `PERMISSION-REGISTER.md`.
 | | Recruiting publishers (247Sports, On3, ESPN, Rivals) | Not checked: paid or terms-restricted | Copyrighted evaluations | Excluded (zero-cost rule) | — |
 | **Draft and professional careers** | CFBD `/draft/picks` | Endpoint confirmed | Facts; names pending | Nothing | CFBD Q5 |
 | | nflverse data | Repository licence CC BY 4.0. **README states the data is "powered/scraped via GitHub Actions"**, so upstream rights are not granted by the repository licence | Upstream contract risk | Nothing | Not a clean source unless a per-table upstream statement permits use |
-| **Terminology and tactics** | First-party concept library | Own work | Own copyright | **Done: 313 entries** | Reviewer pass to move definitions to verified |
+| **Terminology and tactics** | First-party concept library | Own work | Own copyright | **Done: 319 entries** | Reviewer pass to move definitions to verified |
 | | Rulebooks and coaching literature | Not read here | Text copyrighted | Cite only | Citations for pending entries |
 | **Authorized film references** | School and conference channels on video platforms | Platform terms unreachable | Video is copyrighted; likeness | Nothing; the ME cabinet stays empty | A per-platform test of metadata-only links (title, channel, URL) under the platform's terms |
 | | Coaching-clinic publishers | Paid | Copyrighted | Excluded | — |
@@ -35,5 +35,5 @@ trademarks and likeness are kept apart as in `PERMISSION-REGISTER.md`.
 3. **nflverse is not a clean shortcut.** Its README says the data is scraped, so its CC BY licence does not carry upstream
    rights.
 4. **Film:** nothing is authorized, and the ME cabinet stays empty by design.
-5. **Citations:** the 56 pending-citation entries need ncaa.org and similar sources, which are blocked from this
+5. **Citations:** the 62 pending-citation entries need ncaa.org and similar sources, which are blocked from this
    environment.

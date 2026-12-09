@@ -23,6 +23,14 @@ until the owner approves a migration.
   already reads. If no generation is published (or a hash does not match), the app uses its existing files unchanged.
 - **Recovery** (`recovery.py`): backup with manifest, verified restore (tamper detection), portable JSONL export.
 - **Parity** (`parity.py`): rebuilds the frozen engine's input from the catalog and runs the unchanged report build.
+- **Acquisition** (`acquisition.py`): the ten-stage process every new source or proposed knowledge entry goes through
+  before anything is filed as knowledge (`KNOWLEDGE-ACQUISITION.md`). It files into the existing cabinets; it is not a
+  second store.
+- **Program intelligence** (`program_intelligence.py`): one file per FBS program built from filed records, published as
+  `programs-<generation>/<id>.json` by `build --publish`/`intake` and shown in Teams › Team Profiles › Historical
+  Intelligence (`web/src/ProgramFile.tsx`). It shows nothing unless the file is in a verified generation.
+- **Studies** (`investigations.py`, `priority_studies.py`): registered research questions with full protocols, filed as
+  findings, null results or blocked questions.
 
 ## Commands
 
@@ -45,6 +53,9 @@ python -m cfa_knowledge registry                               # extend the orga
 PYTHONPATH=src python -m pytest tests/knowledge -q            # kernel, lifecycles, recovery, ChatGPT Work proof contracts
 node web/tests/knowledge-unit.mjs                              # needs web/public/knowledge (build above)
 node web/tests/knowledge-propagation.mjs                       # needs web/dist (npm run build) and build/knowledge
+node web/tests/program-file.mjs                                # same; five widths, four programs, fails closed
+CFB_TEST_LIMIT_SECONDS=900 python -m pytest -q tests/knowledge/history_acceptance.py   # full build, studies, ~8 min
+python scripts/knowledge_traceability.py                       # regenerates the matrix and REQUIREMENT-ASSESSMENTS.md
 ```
 
 ## Rules that keep it trustworthy

@@ -1,27 +1,27 @@
 {
  "schema": "cfa-knowledge-coverage/1",
- "catalog_fingerprint": "546197260051843f4562d06ab8a6995707a6a7a4c4c0388499ce8d589fc4eb91",
+ "catalog_fingerprint": "ede30c1cb4ede9b9b28cde18b7586b5c46f5a8514ba842a790db2f5cf712f5e8",
  "totals": {
-  "records": 50970,
+  "records": 51251,
   "cabinets_with_records": 13,
   "record_types_registered": 162,
-  "record_types_populated": 53
+  "record_types_populated": 62
  },
  "cabinets": [
   {
    "code": "ID",
    "name": "Identities & Organizations",
-   "records": 768,
+   "records": 783,
    "record_types_registered": 11,
-   "record_types_populated": 2,
+   "record_types_populated": 3,
    "populated": {
     "organization": 727,
-    "venue": 41
+    "venue": 41,
+    "match_candidate": 15
    },
    "empty_types": [
     "identity_link",
     "identity_review",
-    "match_candidate",
     "merge_decision",
     "organization_alias",
     "organization_relationship",
@@ -29,7 +29,7 @@
     "person_alias",
     "split_decision"
    ],
-   "holds": "Programs and conferences (727 organizations) and 41 venues. No player or coach identities: the repository holds no named people.",
+   "holds": "Programs and conferences (727 organizations), 41 venues and 15 duplicate-match candidates from the acquisition review. No player or coach identities: the repository holds no named people.",
    "next_permitted_step": "People only from a source that permits names (see PERMISSION-REGISTER.md)."
   },
   {
@@ -220,12 +220,12 @@
   {
    "code": "HI",
    "name": "Football History & Evolution",
-   "records": 1773,
+   "records": 1779,
    "record_types_registered": 9,
    "record_types_populated": 7,
    "populated": {
     "era": 9,
-    "historical_event": 22,
+    "historical_event": 28,
     "historical_record": 1310,
     "innovation_claim": 1,
     "contested_origin": 3,
@@ -237,7 +237,7 @@
     "coaching_lineage_narrative",
     "transcription"
    ],
-   "holds": "1,310 team-season records (2016-2025), 413 program history summaries, 10 historical events awaiting citation and 2 eras.",
+   "holds": "1,310 team-season records (2016-2025), 413 program history summaries, 28 historical events awaiting citation, 9 eras, 9 concept lineages, 6 historical gaps, 3 contested origins and 1 innovation claim.",
    "next_permitted_step": "Citations for the dated events; pre-2016 history from a permitted source."
   },
   {
@@ -261,7 +261,7 @@
     "scheme_observation",
     "tactical_adjustment"
    ],
-   "holds": "First-party concept library: 46 concepts, 12 position dependencies, 4 terminology aliases, 4 personnel packages, 4 countermeasures and 1 registered hypothesis. No team-specific tactical observations.",
+   "holds": "First-party concept library: 161 concepts, 21 position dependencies, 19 countermeasures, 13 terminology aliases, 13 technique rubrics, 12 scheme-fit hypotheses, 8 variants and 4 personnel packages. No team-specific tactical observations.",
    "next_permitted_step": "Team observations need a permitted charting or film source and an inter-rater protocol."
   },
   {
@@ -314,41 +314,43 @@
   {
    "code": "RS",
    "name": "Research & Findings",
-   "records": 68,
+   "records": 244,
    "record_types_registered": 14,
-   "record_types_populated": 5,
+   "record_types_populated": 11,
    "populated": {
-    "finding": 14,
-    "null_result": 8,
+    "followup": 28,
+    "knowledge_claim": 23,
+    "publication": 28,
+    "research_queue": 48,
+    "contradiction": 3,
+    "finding": 20,
+    "null_result": 9,
+    "validation": 23,
     "protocol": 1,
-    "question": 30,
-    "study_run": 15
+    "question": 39,
+    "study_run": 22
    },
    "empty_types": [
-    "contradiction",
-    "followup",
     "hypothesis",
-    "knowledge_claim",
-    "publication",
     "reproduction",
-    "research_queue",
-    "resource_reservation",
-    "validation"
+    "resource_reservation"
    ],
-   "holds": "Research Lab and cross-cabinet investigations: 26 questions, 11 study runs, 1 protocol, 11 findings and 7 null results.",
+   "holds": "Research Lab and cross-cabinet investigations: 39 questions (2 filed as blocked), 22 study runs, 20 findings, 9 null results and 1 protocol; 48 queue items (28 inventory sources, 20 reviewed topics), 28 publication records, 23 proposed claims with their validations, 3 contradictions and 28 re-evaluation dates.",
    "next_permitted_step": "Replication records as studies are rerun on new seasons."
   },
   {
    "code": "EV",
    "name": "Sources, Evidence, Rights & Operations",
-   "records": 584,
+   "records": 668,
    "record_types_registered": 15,
-   "record_types_populated": 4,
+   "record_types_populated": 6,
    "populated": {
     "evidence_object": 561,
+    "verification": 28,
     "incident": 12,
     "run_receipt": 1,
-    "source": 10
+    "rights_record": 28,
+    "source": 38
    },
    "empty_types": [
     "access_decision",
@@ -359,12 +361,10 @@
     "provenance_edge",
     "publication_policy",
     "quota_policy",
-    "restore_test",
-    "rights_record",
-    "verification"
+    "restore_test"
    ],
-   "holds": "10 registered sources with grants, 561 evidence objects (metadata; restricted bytes never published), 12 operational incidents and a run receipt.",
-   "next_permitted_step": "Rights review records per source; source-health observations."
+   "holds": "38 sources (10 registered with grants, 28 from the acquisition inventory), 28 rights records and 28 credibility verifications, 561 evidence objects (metadata; restricted bytes never published), 12 operational incidents and a run receipt.",
+   "next_permitted_step": "Re-check blocked sources when due; source-health observations."
   }
  ]
 }

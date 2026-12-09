@@ -166,8 +166,11 @@ def build_research(catalog):
     return {"schema": "cfa-knowledge-research/1", **out}
 
 
-def publish(catalog, out_dir, season=2026, channel="essential"):
-    """Publish one generation atomically and verify it by reading it back. Returns the receipt."""
+def publish(catalog, out_dir, season=2026, channel="essential", programs=False):
+    """Publish one generation atomically and verify it by reading it back. Returns the receipt.
+
+    programs=True also publishes one program-intelligence file per active FBS program (programs-<generation>/<id>.json),
+    listed and hashed in the manifest like every other file; the full-build CLI paths turn it on."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     through = catalog.outbox_high_water()
@@ -189,14 +192,31 @@ def publish(catalog, out_dir, season=2026, channel="essential"):
     # Partitions go straight into the shared, content-addressed parts folder: adding files there never changes what an
     # existing generation reads, and the new index folder names them relative to its final location.
     files[f"{index_dir}/manifest.json"] = publish_index(catalog, staging / index_dir, season, records, shared=out_dir / "parts")[0]
+    program_dir = None
+    if programs:
+        from .program_intelligence import build_all
+        program_dir = f"programs-{generation:05d}"
+        (staging / program_dir).mkdir()
+        built = build_all(catalog, season)
+        index = []
+        for p in built["programs"]:
+            name = f"{program_dir}/{p['program_id'].rsplit(':', 1)[-1]}.json"
+            files[name] = _write(staging / name, p)
+            index.append({"program_id": p["program_id"], "team": p["team"], "file": name})
+        files[f"{program_dir}/index.json"] = _write(staging / program_dir / "index.json",
+                                                    {"schema": built["schema"], "season": season, "programs": index, "scope": built["scope"]})
     manifest = {"schema": "cfa-knowledge-manifest/1", "channel": channel, "generation": generation, "season": season,
                 "published_at": now(), "started_at": started, "outbox_through": through, "outbox_entries_covered": pending,
                 "catalog_fingerprint": catalog.fingerprint(), "files": files, "index": f"{index_dir}/manifest.json",
+                **({"programs": f"{program_dir}/index.json"} if program_dir else {}),
                 "policy": "Public audience only. Essential facts publish without waiting for analytics or research."}
     manifest_raw = json.dumps(manifest, indent=1, sort_keys=True).encode()
     (staging / "manifest.json").write_bytes(manifest_raw)
     shutil.rmtree(out_dir / index_dir, ignore_errors=True)
     os.replace(staging / index_dir, out_dir / index_dir)
+    if program_dir:
+        shutil.rmtree(out_dir / program_dir, ignore_errors=True)
+        os.replace(staging / program_dir, out_dir / program_dir)
     for name in files:
         if "/" not in name:
             os.replace(staging / name, out_dir / name)
@@ -217,9 +237,10 @@ def publish(catalog, out_dir, season=2026, channel="essential"):
         except ValueError as e:
             raise RuntimeError(f"published index partition {name} does not match its manifest; generation not recorded") from e
     # Keep this generation's index and the previous one (readers mid-switch); older index folders are removed.
-    for old in sorted(out_dir.glob("index-*")):
-        if old.is_dir() and old.name < f"index-{generation - 1:05d}":
-            shutil.rmtree(old)
+    for prefix in ("index", "programs"):
+        for old in sorted(out_dir.glob(prefix + "-*")):
+            if old.is_dir() and old.name < f"{prefix}-{generation - 1:05d}":
+                shutil.rmtree(old)
     from .index import prune_parts
     prune_parts(out_dir)
     recorded = catalog.record_generation(channel, digest(manifest_raw), sum(1 for _ in files), through)

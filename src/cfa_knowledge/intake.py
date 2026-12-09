@@ -255,7 +255,7 @@ ARTIFACTS = {  # mechanism -> (artifact path template, intake method)
 }
 
 
-def run(catalog: Catalog, root: Path, season=2026, publish_dir=None):
+def run(catalog: Catalog, root: Path, season=2026, publish_dir=None, programs=False):
     """One intake cycle over every mechanism's current artifact, then one essential publication with readback."""
     intake, receipts = Intake(catalog), []
     for mechanism, (template, method) in ARTIFACTS.items():
@@ -269,5 +269,5 @@ def run(catalog: Catalog, root: Path, season=2026, publish_dir=None):
     publication = None
     if publish_dir:
         from .publish import publish
-        publication = publish(catalog, publish_dir, season=season)
+        publication = publish(catalog, publish_dir, season=season, programs=programs)
     return {"receipts": receipts, "publication": publication}

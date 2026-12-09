@@ -85,7 +85,7 @@ def main(argv=None):
             return 1
     if a.command in {"build", "publish"} and a.publish:
         from .publish import publish
-        print(json.dumps(publish(catalog, a.publish, season=a.season), indent=1))
+        print(json.dumps(publish(catalog, a.publish, season=a.season, programs=True), indent=1))
     if a.command == "inventory":
         print(json.dumps(catalog.inventory(), indent=1))
     if a.command == "backup":
@@ -105,7 +105,7 @@ def main(argv=None):
         return 0 if result["all_parity"] else 1
     if a.command == "intake":
         from .intake import run
-        result = run(catalog, Path("."), season=a.season, publish_dir=a.publish)
+        result = run(catalog, Path("."), season=a.season, publish_dir=a.publish, programs=True)
         if a.to:
             Path(a.to).write_text(json.dumps(result, indent=1, sort_keys=True) + "\n")
         print(json.dumps([{"mechanism": r.get("mechanism"), "outcomes": r.get("outcomes")} for r in result["receipts"]], indent=1))

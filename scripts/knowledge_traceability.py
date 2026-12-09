@@ -5,6 +5,7 @@ Output: docs/knowledge/requirements-traceability.csv (same rows and columns, plu
 Status is assigned per infrastructure family, the grouping the original matrix uses; nothing is marked accepted.
 """
 import csv
+import json
 from collections import Counter
 from pathlib import Path
 
@@ -37,9 +38,10 @@ FAMILY = {
     "Shared registry; evidence/claim store; bounded compute queue; optional AI adapter": (
         "Partially implemented",
         "Research studies, findings, null results, retrospective evaluations (labelled not authentic pregame forecasts) and conference projections filed; "
-        "eight reproducible cross-cabinet investigations (coaching continuity, roster retention, recruiting strength, home field, pace, turnover "
-        "persistence, 2023 clock rule, explosive margin) filed with question, controls, 95% intervals, alternative explanations, independent "
-        "2016-2020/2021-2025 replication, finding or null result (src/cfa_knowledge/investigations.py)",
+        "fifteen reproducible cross-cabinet investigations with question, protocol (data, control, uncertainty, validation, leakage, causal statement), "
+        "95% intervals, alternative explanations and independent 2016-2020/2021-2025 replication, filed as finding or null result; two questions filed "
+        "as blocked with their data requirement; 20 proposed topics reviewed for data availability (src/cfa_knowledge/investigations.py, "
+        "priority_studies.py); ten-stage knowledge acquisition process (src/cfa_knowledge/acquisition.py)",
         "No compute queue or AI adapter built; departmental science not claimed"),
     "Preserved React components/design; compatible read contracts; static search index": (
         "Implemented (nonproduction RC)",
@@ -49,9 +51,9 @@ FAMILY = {
         "Partitioned index: a question opens 1-10 verified partitions, gzip-stored and shared across generations (187 MB to 29 MB per generation; "
         "docs/knowledge/STORAGE-EFFICIENCY.md, index-scale.json to 1M labelled synthetic records); production PWA acceptance not run; physical Android steps prepared (ANDROID-PWA-ACCEPTANCE.md), not executed"),
     "Temporal evidence catalogue; tactical ontology; expert review; shared studies": (
-        "Partially implemented", "First-party concept library (313 entries in twelve domains: eras, offense, defense, special teams, positions, coaching philosophies, "
+        "Partially implemented", "Ten-stage acquisition process (discovery, credibility, permission, examination, extraction, validation, duplicates, filing, relationships, re-evaluation) filing into the existing cabinets; 28-item source inventory assessed individually; 23 proposed entries reviewed (3 inaccurate claims rejected with contradiction records); first-party concept library (319 entries in twelve domains: eras, offense, defense, special teams, positions, coaching philosophies, "
         "tactical evolution, interactions and countermeasures, player development, recruiting and roster, professional pathways, film and coaching "
-        "education; 56 pending citation, 13 hypotheses with filed results where testable) filed with evidence status and relations (data/knowledge/football-concepts.json, docs/knowledge/FOOTBALL-EXPERTISE-FRAMEWORK.md)",
+        "education; 62 pending citation, 13 hypotheses with filed results where testable) filed with evidence status and relations (data/knowledge/football-concepts.json, docs/knowledge/FOOTBALL-EXPERTISE-FRAMEWORK.md)",
         "No team-specific tactical observations (needs a permitted charting/film source); no expert reviewer pass; dated events await citation"),
     "Frozen datasets; portable Python analytical jobs; versioned methods": (
         "Implemented (nonproduction RC)",
@@ -64,12 +66,14 @@ FAMILY = {
         "(interruption leaves no partial state); season transition and recovery exercised in the reliability harness",
         "Hosted restore and rollback drill on a fresh CI runner from the retained backup artifact (src/cfa_knowledge/drill.py); production restore not exercised"),
     "Rights-aware link/evidence catalogue; optional isolated media jobs": (
-        "Architecture only", "ME cabinet registered; evidence objects metadata-only; plan limits film to metadata-only links",
+        "Architecture only", "ME cabinet registered; evidence objects metadata-only; plan limits film to metadata-only links; rights records with check dates and re-evaluation schedule from the acquisition process",
         "No media references or grants"),
     "Canonical school/personnel timeline; change detector; investigation/study registry": (
         "Partially implemented",
         "Permanent school/conference registry with audited archive aliases; seasons 2016-2026, memberships, records reconciled 1310/1310 by identity; "
-        "artifact change detection by digest in the reliability watcher",
+        "artifact change detection by digest in the reliability watcher; a verified program file for every 2026 FBS member (seasons, research ratings, "
+        "trajectory, unit ranks, recruiting, coaching continuity, AP history) published per generation and shown in Teams "
+        "(src/cfa_knowledge/program_intelligence.py, web/src/ProgramFile.tsx)",
         "Cross-cabinet investigations filed back into RS; personnel timelines not filed; 2014-2015 gap recorded"),
 }
 
@@ -95,6 +99,11 @@ BLOCKING = {
         "Personnel timelines wait on the person family; 2014-2015 wait on the backfill go-ahead",
 }
 
+ASSESSMENTS = {a["id"]: a for a in json.load(open("data/knowledge/requirement-assessments.json"))["assessments"]}
+INDIVIDUAL = {"Assessment Current Implementation": "current_implementation", "Assessment Dependency": "dependency",
+              "Assessment Next Action": "next_action", "Assessment Information Required": "information_required",
+              "Assessment Acceptance Criteria": "acceptance_criteria", "Assessment Feasibility": "feasibility"}
+
 rows = list(csv.DictReader(SRC.open()))
 assert len(rows) == 104
 for r in rows:
@@ -102,8 +111,37 @@ for r in rows:
     status, evidence, remaining = FAMILY[family]
     r.update({"Foundation Status": status, "Foundation Evidence": evidence, "Foundation Remaining Acceptance": remaining,
               "Foundation Blocking Dependency": BLOCKING[family]})
+    a = ASSESSMENTS.get(r["ID"])
+    assert (a is None) == (status == "Implemented (nonproduction RC)"), r["ID"]  # every partial/architecture row assessed individually
+    r.update({col: (a[key] if a else "") for col, key in INDIVIDUAL.items()})
 with OUT.open("w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0]))
     w.writeheader()
     w.writerows(rows)
-print(Counter(r["Foundation Status"] for r in rows))
+print(Counter(r["Foundation Status"] for r in rows), Counter(r["Assessment Feasibility"] for r in rows if r["Assessment Feasibility"]))
+
+# Individual assessments of every requirement that is not yet implemented, one block each (not grouped).
+FEAS_LABEL = {"feasible_now": "Feasible now", "after_owner_decision": "After an owner decision",
+              "after_external_permission": "After outside permission or a new source", "after_reviewer": "After a human reviewer",
+              "experimental": "Experimental", "not_currently_viable": "Not currently viable"}
+doc = json.load(open("data/knowledge/requirement-assessments.json"))
+lines = ["# Individual requirement assessments", "",
+         f"Each of the {len(ASSESSMENTS)} requirements that are partially implemented or architecture only, assessed on its own "
+         f"({doc['assessed']}). Generated by `scripts/knowledge_traceability.py` from `data/knowledge/requirement-assessments.json`; "
+         "the same text is in the `Assessment ...` columns of `requirements-traceability.csv`.", "",
+         "| Feasibility | Meaning | Count |", "|---|---|---:|"]
+counts = Counter(a["feasibility"] for a in ASSESSMENTS.values())
+for key, meaning in doc["feasibility_scale"].items():
+    lines.append(f"| {FEAS_LABEL[key]} | {meaning} | {counts.get(key, 0)} |")
+names = {r["ID"]: (r["Requirement"], r["Foundation Status"], r["Feasibility"]) for r in rows}
+for a in doc["assessments"]:
+    name, status, original = names[a["id"]]
+    lines += ["", f"## {a['id']} {name}", "",
+              f"**Status:** {status}. **Assessed feasibility:** {FEAS_LABEL[a['feasibility']]}"
+              + (f" ({a['feasibility_note']})" if a["feasibility_note"] else "") + f". Original matrix: {original}.", "",
+              f"- **Current implementation:** {a['current_implementation']}",
+              f"- **Dependency:** {a['dependency']}",
+              f"- **Next action:** {a['next_action']}",
+              f"- **Information required:** {a['information_required']}",
+              f"- **Acceptance criteria:** {a['acceptance_criteria']}"]
+Path("docs/knowledge/REQUIREMENT-ASSESSMENTS.md").write_text("\n".join(lines) + "\n")

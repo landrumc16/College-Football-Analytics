@@ -11,8 +11,8 @@ from pathlib import Path
 from .catalog import CABINET_NAMES, TYPES
 
 GAPS = {
-    "ID": ("Programs and conferences (727 organizations) and 41 venues. No player or coach identities: the repository "
-           "holds no named people.",
+    "ID": ("Programs and conferences (727 organizations), 41 venues and 15 duplicate-match candidates from the "
+           "acquisition review. No player or coach identities: the repository holds no named people.",
            "People only from a source that permits names (see PERMISSION-REGISTER.md)."),
     "SE": ("Seasons 2016-2026 with conference memberships (1,586), the CFP 2026 competition, format version and the four "
            "first-round slots.", "Pre-2016 seasons need a readable, permitted historical source."),
@@ -31,19 +31,23 @@ GAPS = {
            "unknown.", "Named appointments wait on the CFBD answer about factual names and the owner's decision."),
     "PR": ("Empty. No professional-outcome data in the repository.",
            "nflverse draft data (CC BY 4.0) after its per-table source statement is read; not acquired."),
-    "HI": ("1,310 team-season records (2016-2025), 413 program history summaries, 10 historical events awaiting "
-           "citation and 2 eras.", "Citations for the dated events; pre-2016 history from a permitted source."),
-    "SC": ("First-party concept library: 46 concepts, 12 position dependencies, 4 terminology aliases, 4 personnel "
-           "packages, 4 countermeasures and 1 registered hypothesis. No team-specific tactical observations.",
+    "HI": ("1,310 team-season records (2016-2025), 413 program history summaries, 28 historical events awaiting "
+           "citation, 9 eras, 9 concept lineages, 6 historical gaps, 3 contested origins and 1 innovation claim.", "Citations for the dated events; pre-2016 history from a permitted source."),
+    "SC": ("First-party concept library: 161 concepts, 21 position dependencies, 19 countermeasures, 13 terminology "
+           "aliases, 13 technique rubrics, 12 scheme-fit hypotheses, 8 variants and 4 personnel packages. No "
+           "team-specific tactical observations.",
            "Team observations need a permitted charting or film source and an inter-rater protocol."),
     "ME": ("Empty. No film or media references in the repository.", "Not scheduled; media stays metadata-only when added."),
     "AN": ("Three model versions with code hashes, 1,041 forecasts, 1,383 forecast archives, 345 input snapshots, 414 "
            "conference projections, the CFP simulation, 11 evaluations and 2 accountability results.",
            "Per-week simulation history from existing outputs."),
-    "RS": ("Research Lab and cross-cabinet investigations: 26 questions, 11 study runs, 1 protocol, 11 findings and 7 "
-           "null results.", "Replication records as studies are rerun on new seasons."),
-    "EV": ("10 registered sources with grants, 561 evidence objects (metadata; restricted bytes never published), 12 "
-           "operational incidents and a run receipt.", "Rights review records per source; source-health observations."),
+    "RS": ("Research Lab and cross-cabinet investigations: 39 questions (2 filed as blocked), 22 study runs, 20 findings, "
+           "9 null results and 1 protocol; 48 queue items (28 inventory sources, 20 reviewed topics), 28 publication "
+           "records, 23 proposed claims with their validations, 3 contradictions and 28 re-evaluation dates.",
+           "Replication records as studies are rerun on new seasons."),
+    "EV": ("38 sources (10 registered with grants, 28 from the acquisition inventory), 28 rights records and 28 "
+           "credibility verifications, 561 evidence objects (metadata; restricted bytes never published), 12 "
+           "operational incidents and a run receipt.", "Re-check blocked sources when due; source-health observations."),
 }
 
 

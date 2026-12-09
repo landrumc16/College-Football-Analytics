@@ -1,0 +1,731 @@
+{
+ "schema": "cfa-source-inventory-review/1",
+ "reviewed_at": "2026-12-08",
+ "origin": "Independent report 'Football Research Library and Source Inventory' (8 December 2026), accepted as advisory only",
+ "summary_findings": [
+  "The report's 'approximately 40 resources verified' is not supported: no item hosted on archive.org, openresearchlibrary.org, wikisource, iro.uiowa.edu, ncaa.org, wikidata or the Notre Dame library guide could be read from this session, and the owner declined adding those hosts on 2026-12-08.",
+  "Numbered ranges (13-22, 23-32, 34-40, 43-50) are groups, not individual publications; they are recorded as one candidate each (or one per bullet) and cannot be examined until items are named.",
+  "Only CFBD (item 42) was verified today: its Terms of Use (effective August 12, 2026) were read in full and match the permission register.",
+  "Reprints (items 6 and 9) and 1955/1960 works (items 10, 34-40) are not public domain by default; open access is not permission."
+ ],
+ "items": [
+  {
+   "key": "spalding-guide-1899",
+   "number": "1",
+   "title": "Spalding's Official Foot Ball Guide for 1899",
+   "creator": "Walter Camp (ed.); American Sports Publishing",
+   "date": "1899",
+   "edition": "1899 annual",
+   "locator": "https://openresearchlibrary.org/content/10d104a3-c27c-47d6-8587-17cd3f15baa7",
+   "category": "historical guide",
+   "cabinets": [
+    "HI",
+    "SE"
+   ],
+   "claimed_rights": "Public domain",
+   "checks": [
+    {
+     "at": "2026-12-08",
+     "by": "web-fetch tool and container proxy",
+     "outcome": "blocked",
+     "evidence": "openresearchlibrary.org: outside this session's network policy (DNS refused for the fetch tool; proxy 403 in the container); the owner declined adding hosts on 2026-12-08"
+    }
+   ],
+   "issues": [
+    "Year 1899 and US publication make public-domain status likely, but neither the title page nor the item record was read; status stays unverified."
+   ],
+   "next_action": "Read the item record and title page once the host is reachable; record the printed year.",
+   "origin": "primary_contemporary",
+   "us_publication": true
+  },
+  {
+   "key": "spalding-guide-1915",
+   "number": "2",
+   "title": "Spalding's Official Foot Ball Guide (1915)",
+   "creator": "Walter Camp (ed.); NCAA rules",
+   "date": "1915",
+   "edition": "1915 annual",
+   "locator": "https://archive.org/details/spaldingsoffici00campgoog",
+   "category": "historical guide",
+   "cabinets": [
+    "HI",
+    "SE",
+    "GE"
+   ],
+   "claimed_rights": "Public domain (NOT_IN_COPYRIGHT)",
+   "checks": [
+    {
+     "at": "2026-12-08",
+     "by": "web-fetch tool and container proxy",
+     "outcome": "blocked",
+     "evidence": "archive.org: outside this session's network policy (DNS refused for the fetch tool; proxy 403 in the container); the owner declined adding hosts on 2026-12-08"
+    }
+   ],
+   "issues": [
+    "The identifier 'spaldingsoffici00campgoog' does not itself show the year; the 1915 edition must be confirmed on the title page (Google-scanned items often have uncertain volume years)."
+   ],
+   "next_action": "Confirm the printed year and the item's rights statement.",
+   "origin": "primary_contemporary",
+   "us_publication": true
+  },
+  {
+   "key": "spalding-guide-1920-1921",
+   "number": "3",
+   "title": "Official Foot Ball Guide (1920 / 1921 editions)",
+   "creator": "NCAA / American Sports Publishing",
+   "date": "1920-1921",
+   "edition": "unknown (two editions merged)",
+   "locator": "",
+   "category": "historical guide",
+   "cabinets": [
+    "HI",
+    "SE"
+   ],
+   "claimed_rights": "Public domain",
+   "issues": [
+    "Two editions are merged into one entry and no specific item is given ('search officialfootball1920nati and related'); each edition needs its own record and locator."
+   ],
+   "next_action": "Identify each edition's item and record them separately.",
+   "origin": "primary_contemporary",
+   "checks": [],
+   "us_publication": true
+  },
+  {
+   "key": "camp-how-to-play",
+   "number": "4",
+   "title": "Spalding's How to Play Foot Ball",
+   "creator": "Walter Camp",
+   "date": "unknown (c. 1902-1910 editions claimed)",
+   "edition": "unknown",
+   "locator": "https://archive.org/details/spaldingshowtopl02camp",
+   "category": "coaching literature",
+   "cabinets": [
+    "SC"
+   ],
+   "claimed_rights": "Public domain",
+   "checks": [
+    {
+     "at": "2026-12-08",
+     "by": "web-fetch tool and container proxy",
+     "outcome": "blocked",
+     "evidence": "archive.org: outside this session's network policy (DNS refused for the fetch tool; proxy 403 in the container); the owner declined adding hosts on 2026-12-08"
+    }
+   ],
+   "issues": [
+    "Edition and year not identified; 'how-to' technique from this era is historical technique, not modern accepted practice."
+   ],
+   "next_action": "Confirm edition year; file technique content as historical technique only.",
+   "origin": "primary_contemporary",
+   "us_publication": true
+  },
+  {
+   "key": "camp-book-of-foot-ball",
+   "number": "5",
+   "title": "The Book of Foot-Ball",
+   "creator": "Walter Camp",
+   "date": "unknown ('early 20th century' claimed)",
+   "edition": "unknown",
+   "locator": "https://archive.org/details/bookoffootball00camp",
+   "category": "coaching literature",
+   "cabinets": [
+    "HI",
+    "SC"
+   ],
+   "claimed_rights": "Public domain",
+   "checks": [
+    {
+     "at": "2026-12-08",
+     "by": "web-fetch tool and container proxy",
+     "outcome": "blocked",
+     "evidence": "archive.org: outside this session's network policy (DNS refused for the fetch tool; proxy 403 in the container); the owner declined adding hosts on 2026-12-08"
+    }
+   ],
+   "issues": [
+    "No year given; public-domain status depends on the printed year."
+   ],
+   "next_action": "Confirm the printed year.",
+   "origin": "primary_contemporary",
+   "us_publication": true
+  },
+  {
+   "key": "warner-course-in-football",
+   "number": "6",
+   "title": "A Course in Football for Players and Coaches",
+   "creator": "Glenn S. Warner",
+   "date": "1912 claimed (reprint at the cited item)",
+   "edition": "unknown reprint",
+   "locator": "https://archive.org/details/courseinfootball0000warn",
+   "category": "coaching literature",
+   "cabinets": [
+    "SC",
+    "HI"
+   ],
+   "claimed_rights": "Public domain (original 1912)",
+   "checks": [
+    {
+     "at": "2026-12-08",
+     "by": "web-fetch tool and container proxy",
+     "outcome": "blocked",
+     "evidence": "archive.org: outside this session's network policy (DNS refused for the fetch tool; proxy 403 in the container); the owner declined adding hosts on 2026-12-08"
+    }
+   ],
+   "issues": [
+    "The cited item is described as a reprint; a modern reprint can carry new copyrightable material and may be a lending-library (borrow-only) copy. The 1912 original's public-domain status does not transfer to a reprint's added content."
+   ],
+   "next_action": "Locate a scan of the 1912 original; do not use a borrow-only copy.",
+   "origin": "primary_contemporary",
+   "us_publication": true
+  },
+  {
+   "key": "yost-player-and-spectator",
+   "number": "7",
+   "title": "Football for Player and Spectator",
+   "creator": "Fielding H. Yost",
+   "date": "1905",
+   "edition": "1905",
+   "locator": "https://en.wikisource.org/wiki/Football_for_Player_and_Spectator",
+   "category": "coaching literature",
+   "cabinets": [
+    "SC",
+    "HI"
+   ],
+   "claimed_rights": "Public domain",
+   "checks": [
+    {
+     "at": "2026-12-08",
+     "by": "web-fetch tool and container proxy",
+     "outcome": "blocked",
+     "evidence": "en.wikisource.org: outside this session's network policy (DNS refused for the fetch tool; proxy 403 in the container); the owner declined adding hosts on 2026-12-08"
+    }
+   ],
+   "issues": [
+    "Transcription host; the transcription's fidelity to the 1905 printing must be checked against a page scan before page citations are used."
+   ],
+   "next_action": "Read the Wikisource page and its linked scan.",
+   "origin": "primary_contemporary",
+   "us_publication": true
+  },
+  {
+   "key": "bachman-manual",
+   "number": "8",
+   "title": "A Manual of Football for High School Coaches",
+   "creator": "Charles W. Bachman",
+   "date": "1923 claimed",
+   "edition": "unknown",
+   "locator": "",
+   "category": "coaching literature",
+   "cabinets": [
+    "SC"
+   ],
+   "claimed_rights": "Public domain",
+   "issues": [
+    "No specific item location ('Internet Archive / Wikimedia Commons (manualoffootball00bach)' is a guessed identifier, not a link). High-school technique of the 1920s is historical, not modern accepted practice."
+   ],
+   "next_action": "Find and record the item; confirm the year.",
+   "origin": "primary_contemporary",
+   "checks": [],
+   "us_publication": true
+  },
+  {
+   "key": "heisman-principles",
+   "number": "9",
+   "title": "Principles of Football",
+   "creator": "John W. Heisman",
+   "date": "1922 claimed (reprint at the cited item)",
+   "edition": "unknown reprint",
+   "locator": "https://archive.org/details/principlesoffoot0000heis",
+   "category": "coaching literature",
+   "cabinets": [
+    "SC"
+   ],
+   "claimed_rights": "Original public domain; verify reprint terms",
+   "checks": [
+    {
+     "at": "2026-12-08",
+     "by": "web-fetch tool and container proxy",
+     "outcome": "blocked",
+     "evidence": "archive.org: outside this session's network policy (DNS refused for the fetch tool; proxy 403 in the container); the owner declined adding hosts on 2026-12-08"
+    }
+   ],
+   "issues": [
+    "Same reprint/borrow-only risk as item 6; the inventory itself says reprint terms are unverified."
+   ],
+   "next_action": "Locate an original-printing scan.",
+   "origin": "primary_contemporary",
+   "us_publication": true
+  },
+  {
+   "key": "green-1955-chronology",
+   "number": "10",
+   "title": "A Chronology of Changes in Collegiate Football Rules, 1873 to 1954",
+   "creator": "Lawrence James Green",
+   "date": "1955",
+   "edition": "doctoral dissertation, University of Iowa",
+   "locator": "https://iro.uiowa.edu/esploro/outputs/doctoral/A-chronology-of-changes-in-collegiate/9985153348402771",
+   "category": "rule chronology",
+   "cabinets": [
+    "HI",
+    "SE"
+   ],
+   "origin": "scholarly_secondary",
+   "claimed_rights": "Open access, no known copyright restrictions",
+   "checks": [
+    {
+     "at": "2026-12-08",
+     "by": "web-fetch tool and container proxy",
+     "outcome": "blocked",
+     "evidence": "iro.uiowa.edu: outside this session's network policy (DNS refused for the fetch tool; proxy 403 in the container); the owner declined adding hosts on 2026-12-08"
+    }
+   ],
+   "issues": [
+    "'Open access, no known copyright restrictions' is not a permission; a 1955 work is not automatically public domain (it depends on publication and renewal). Treat as citation-only until the repository's rights statement is read."
+   ],
+   "next_action": "Read the repository rights statement; until then cite facts with page references only.",
+   "us_publication": true
+  },
+  {
+   "key": "ncaa-rules-history",
+   "number": "11",
+   "title": "NCAA historical rules-change summaries (records books)",
+   "creator": "NCAA",
+   "date": "various",
+   "edition": "various",
+   "locator": "",
+   "category": "rulebook",
+   "cabinets": [
+    "HI",
+    "SE"
+   ],
+   "origin": "primary_official",
+   "claimed_rights": "Copyrighted; factual extraction and citation only",
+   "issues": [
+    "No specific document or URL; www.ncaa.org is outside this session's network policy."
+   ],
+   "next_action": "Name each document (year, title, URL) before it can be examined.",
+   "checks": [],
+   "us_publication": true
+  },
+  {
+   "key": "nelson-anatomy-of-a-game",
+   "number": "12",
+   "title": "The Anatomy of a Game: Football, the Rules, and the Men Who Made the Game",
+   "creator": "David M. Nelson",
+   "date": "1994",
+   "edition": "1994",
+   "locator": "",
+   "category": "rule history",
+   "cabinets": [
+    "HI"
+   ],
+   "origin": "scholarly_secondary",
+   "claimed_rights": "Copyrighted; citation only",
+   "issues": [
+    "In-copyright book with no permitted access location; only page-cited facts from a lawfully held copy would be usable. Not acquired."
+   ],
+   "next_action": "Owner decision whether to obtain a lawful copy (purchase not authorized).",
+   "checks": [],
+   "us_publication": true
+  },
+  {
+   "key": "notre-dame-joyce-media-guides",
+   "number": "13-22",
+   "title": "Notre Dame Joyce Sports Research Collection: college football media guides",
+   "creator": "University of Notre Dame (collection); schools (publishers)",
+   "date": "1930s-",
+   "edition": "various",
+   "locator": "https://libguides.library.nd.edu/joyce-sports-collection",
+   "category": "institutional archive",
+   "cabinets": [
+    "HI",
+    "CO",
+    "PL",
+    "GE"
+   ],
+   "origin": "institutional_archive",
+   "grouped": true,
+   "claimed_rights": "Varies; copyright with schools",
+   "checks": [
+    {
+     "at": "2026-12-08",
+     "by": "web-fetch tool and container proxy",
+     "outcome": "blocked",
+     "evidence": "libguides.library.nd.edu: outside this session's network policy (DNS refused for the fetch tool; proxy 403 in the container); the owner declined adding hosts on 2026-12-08"
+    }
+   ],
+   "issues": [
+    "Ten inventory numbers describe one collection guide; no individual guide (school, year) is identified. Library research access is not a redistribution permission; contains names and likenesses."
+   ],
+   "next_action": "Identify specific guides needed for a named question; per-item rights review.",
+   "us_publication": true
+  },
+  {
+   "key": "university-media-guides",
+   "number": "23-32",
+   "title": "Individual university digital media guides and yearbooks",
+   "creator": "various schools",
+   "date": "various",
+   "edition": "various",
+   "locator": "",
+   "category": "institutional archive",
+   "cabinets": [
+    "HI",
+    "CO",
+    "PL"
+   ],
+   "origin": "institutional_archive",
+   "grouped": true,
+   "claimed_rights": "School copyright + likeness",
+   "issues": [
+    "Ten numbers with four example schools and no documents named; cannot be examined."
+   ],
+   "next_action": "Name documents per school when a question needs them.",
+   "checks": [],
+   "us_publication": true
+  },
+  {
+   "key": "ncaa-records-book",
+   "number": "33",
+   "title": "NCAA Football: The Official College Football Records Book",
+   "creator": "NCAA",
+   "date": "various years",
+   "edition": "various",
+   "locator": "",
+   "category": "official records",
+   "cabinets": [
+    "RA",
+    "HI",
+    "ST"
+   ],
+   "origin": "primary_official",
+   "claimed_rights": "Copyrighted modern editions; citation of specific records",
+   "issues": [
+    "No edition or URL identified; ncaa.org not reachable in this session."
+   ],
+   "next_action": "Name the edition and URL.",
+   "checks": [],
+   "us_publication": true
+  },
+  {
+   "key": "ia-ncaa-record-book-1960",
+   "number": "34-40",
+   "title": "NCAA Official Collegiate Football Record Book (1960; others unnamed)",
+   "creator": "NCAA",
+   "date": "1960 (one item identified)",
+   "edition": "1960",
+   "locator": "https://archive.org/details/1960-ncaa-official-collegiate-football-record-book-national-champions",
+   "category": "official records",
+   "cabinets": [
+    "RA",
+    "HI"
+   ],
+   "origin": "primary_official",
+   "grouped": true,
+   "claimed_rights": "Varies; older volumes often public domain or open",
+   "checks": [
+    {
+     "at": "2026-12-08",
+     "by": "web-fetch tool and container proxy",
+     "outcome": "blocked",
+     "evidence": "archive.org: outside this session's network policy (DNS refused for the fetch tool; proxy 403 in the container); the owner declined adding hosts on 2026-12-08"
+    }
+   ],
+   "issues": [
+    "Seven numbers, one item identified. A 1960 publication is not public domain by age; status depends on notice and renewal. 'Often public domain or open' is not a determination."
+   ],
+   "next_action": "Check the 1960 item's rights; identify the others individually.",
+   "us_publication": true
+  },
+  {
+   "key": "wikidata",
+   "number": "41",
+   "title": "Wikidata college football entities",
+   "creator": "Wikimedia Foundation community",
+   "date": "continuous",
+   "edition": "live",
+   "locator": "https://www.wikidata.org",
+   "category": "structured data",
+   "cabinets": [
+    "ID"
+   ],
+   "origin": "aggregator",
+   "claimed_rights": "CC0 for structured data",
+   "checks": [
+    {
+     "at": "2026-12-08",
+     "by": "web-fetch tool and container proxy",
+     "outcome": "blocked",
+     "evidence": "www.wikidata.org: outside this session's network policy (DNS refused for the fetch tool; proxy 403 in the container); the owner declined adding hosts on 2026-12-08"
+    }
+   ],
+   "issues": [
+    "CC0 covers the structured data, but claims are community-edited and need corroboration before use as evidence; useful for identity crosswalks only."
+   ],
+   "next_action": "Read the licensing page; use only for identity crosswalk candidates.",
+   "us_publication": true
+  },
+  {
+   "key": "cfbd-api",
+   "number": "42",
+   "title": "CollegeFootballData.com API",
+   "creator": "Rad Sports Analytics LLC",
+   "date": "Terms effective 2026-08-12",
+   "edition": "Terms of Use effective August 12, 2026",
+   "locator": "https://collegefootballdata.com/terms",
+   "category": "data provider",
+   "cabinets": [
+    "GE",
+    "ST",
+    "RA",
+    "CO",
+    "RE",
+    "PR"
+   ],
+   "origin": "data_provider",
+   "claimed_rights": "Permitted caching, retention, derived use; no bulk raw redistribution; no name/likeness rights",
+   "checks": [
+    {
+     "at": "2026-12-08",
+     "by": "container browser (allowed host)",
+     "outcome": "read",
+     "evidence": "https://collegefootballdata.com/terms, page text SHA-256 4461c9588856899d592af858d1a1ff287a5f3713598ec31bd5c04e48acee0cca, effective date August 12, 2026 (unchanged since the fourth-pass reading)",
+     "grants": "Section 4: private caching, storage and retention; derived outputs; historical analysis and model training; commercial use",
+     "limits": "Section 5: no standalone datasets, bulk downloads, raw feeds or raw access for third parties; Section 8: no rights to player names or likenesses, trademarks or logos"
+    }
+   ],
+   "issues": [
+    "The inventory's summary matches the terms read today. The inventory's 'expand 2014-2015' is an owner decision (backfill), not a permission question."
+   ],
+   "next_action": "Recheck the terms page every 180 days; send the drafted questions only after owner approval.",
+   "us_publication": true
+  },
+  {
+   "key": "camp-book-of-college-sports",
+   "number": "43-50 (a)",
+   "title": "Walter Camp's Book of College Sports",
+   "creator": "Walter Camp",
+   "date": "1900 claimed",
+   "edition": "unknown",
+   "locator": "",
+   "category": "additional resource",
+   "cabinets": [
+    "HI",
+    "SC"
+   ],
+   "origin": "unknown",
+   "grouped": true,
+   "claimed_rights": "Public domain",
+   "issues": [
+    "Listed as one bullet among ten under numbers 43-50; no individual publication, edition or link identified."
+   ],
+   "next_action": "Identify a specific item before review.",
+   "checks": [],
+   "us_publication": true
+  },
+  {
+   "key": "spalding-regional-editions",
+   "number": "43-50 (b)",
+   "title": "Early regional Spalding editions (Eastern/Western)",
+   "creator": "American Sports Publishing",
+   "date": "various",
+   "edition": "unknown",
+   "locator": "",
+   "category": "additional resource",
+   "cabinets": [
+    "HI",
+    "SE"
+   ],
+   "origin": "unknown",
+   "grouped": true,
+   "claimed_rights": "Public domain",
+   "issues": [
+    "Listed as one bullet among ten under numbers 43-50; no individual publication, edition or link identified."
+   ],
+   "next_action": "Identify a specific item before review.",
+   "checks": [],
+   "us_publication": true
+  },
+  {
+   "key": "open-dissertations-rules",
+   "number": "43-50 (c)",
+   "title": "University of Iowa and other open dissertations on rules",
+   "creator": "various",
+   "date": "various",
+   "edition": "unknown",
+   "locator": "",
+   "category": "additional resource",
+   "cabinets": [
+    "HI"
+   ],
+   "origin": "unknown",
+   "grouped": true,
+   "claimed_rights": "Open access",
+   "issues": [
+    "Listed as one bullet among ten under numbers 43-50; no individual publication, edition or link identified."
+   ],
+   "next_action": "Identify a specific item before review.",
+   "checks": [],
+   "us_publication": true
+  },
+  {
+   "key": "dpla-photographs",
+   "number": "43-50 (d)",
+   "title": "Digital Public Library of America public-domain photographs",
+   "creator": "various institutions",
+   "date": "various",
+   "edition": "unknown",
+   "locator": "",
+   "category": "additional resource",
+   "cabinets": [
+    "HI"
+   ],
+   "origin": "unknown",
+   "grouped": true,
+   "claimed_rights": "Public domain",
+   "issues": [
+    "Listed as one bullet among ten under numbers 43-50; no individual publication, edition or link identified.",
+    "Photographs carry likeness considerations even when the image is public domain; factual context only."
+   ],
+   "next_action": "Identify a specific item before review.",
+   "checks": [],
+   "us_publication": true
+  },
+  {
+   "key": "chronicling-america",
+   "number": "43-50 (e)",
+   "title": "Chronicling America historical newspapers",
+   "creator": "Library of Congress (host); newspapers (publishers)",
+   "date": "various",
+   "edition": "unknown",
+   "locator": "",
+   "category": "additional resource",
+   "cabinets": [
+    "GE",
+    "HI"
+   ],
+   "origin": "unknown",
+   "grouped": true,
+   "claimed_rights": "Public domain (pre-1931 issues)",
+   "issues": [
+    "Listed as one bullet among ten under numbers 43-50; no individual publication, edition or link identified."
+   ],
+   "next_action": "Identify a specific item before review.",
+   "checks": [],
+   "us_publication": true
+  },
+  {
+   "key": "orl-spalding-volumes",
+   "number": "43-50 (f)",
+   "title": "Open Research Library additional Spalding volumes",
+   "creator": "American Sports Publishing",
+   "date": "various",
+   "edition": "unknown",
+   "locator": "",
+   "category": "additional resource",
+   "cabinets": [
+    "HI",
+    "SE"
+   ],
+   "origin": "unknown",
+   "grouped": true,
+   "claimed_rights": "Public domain",
+   "issues": [
+    "Listed as one bullet among ten under numbers 43-50; no individual publication, edition or link identified."
+   ],
+   "next_action": "Identify a specific item before review.",
+   "checks": [],
+   "us_publication": true
+  },
+  {
+   "key": "hathitrust-spalding",
+   "number": "43-50 (g)",
+   "title": "HathiTrust public-domain Spalding/NCAA guides",
+   "creator": "various",
+   "date": "various",
+   "edition": "unknown",
+   "locator": "",
+   "category": "additional resource",
+   "cabinets": [
+    "HI",
+    "SE"
+   ],
+   "origin": "unknown",
+   "grouped": true,
+   "claimed_rights": "Public domain",
+   "issues": [
+    "Listed as one bullet among ten under numbers 43-50; no individual publication, edition or link identified."
+   ],
+   "next_action": "Identify a specific item before review.",
+   "checks": [],
+   "us_publication": true
+  },
+  {
+   "key": "gutenberg-early-manuals",
+   "number": "43-50 (h)",
+   "title": "Project Gutenberg early soccer/football manuals",
+   "creator": "various",
+   "date": "various",
+   "edition": "unknown",
+   "locator": "",
+   "category": "additional resource",
+   "cabinets": [
+    "SC"
+   ],
+   "origin": "unknown",
+   "grouped": true,
+   "claimed_rights": "Public domain",
+   "issues": [
+    "Listed as one bullet among ten under numbers 43-50; no individual publication, edition or link identified.",
+    "Soccer manuals are a different sport; only comparative value. www.gutenberg.org is outside this session's network policy (adding it was declined)."
+   ],
+   "next_action": "Identify a specific item before review.",
+   "checks": [],
+   "us_publication": true
+  },
+  {
+   "key": "hall-of-fame-inductees",
+   "number": "43-50 (i)",
+   "title": "College Football Hall of Fame public inductee lists",
+   "creator": "National Football Foundation",
+   "date": "current",
+   "edition": "unknown",
+   "locator": "",
+   "category": "additional resource",
+   "cabinets": [
+    "RA"
+   ],
+   "origin": "unknown",
+   "grouped": true,
+   "claimed_rights": "Factual",
+   "issues": [
+    "Listed as one bullet among ten under numbers 43-50; no individual publication, edition or link identified.",
+    "Inductee lists are named people; publishing names awaits the owner's names decision."
+   ],
+   "next_action": "Identify a specific item before review.",
+   "checks": [],
+   "us_publication": true
+  },
+  {
+   "key": "conference-history-pages",
+   "number": "43-50 (j)",
+   "title": "Official conference historical summaries",
+   "creator": "conferences",
+   "date": "various",
+   "edition": "unknown",
+   "locator": "",
+   "category": "additional resource",
+   "cabinets": [
+    "HI",
+    "SE"
+   ],
+   "origin": "unknown",
+   "grouped": true,
+   "claimed_rights": "Citation only",
+   "issues": [
+    "Listed as one bullet among ten under numbers 43-50; no individual publication, edition or link identified."
+   ],
+   "next_action": "Identify a specific item before review.",
+   "checks": [],
+   "us_publication": true
+  }
+ ]
+}

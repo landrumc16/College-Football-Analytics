@@ -133,3 +133,19 @@ def test_coverage_inventory_matches_catalog(built):
     assert data["totals"]["records"] == built["catalog"].verify()["counts"]["records"]
     empty = {c["code"] for c in data["cabinets"] if not c["records"]}
     assert empty == {"PL", "PR", "ME"}  # SC holds the first-party concept library
+
+
+def test_acquisition_process_files_every_stage_in_its_owning_cabinet(built):
+    report = built["importer"].acquisition_report
+    catalog = built["catalog"]
+    for row in report["inventory"]:
+        key = "acquisition/" + row["key"]
+        for kind, cabinet in (("research_queue", "RS"), ("source", "EV"), ("verification", "EV"), ("rights_record", "EV"),
+                              ("publication", "RS"), ("followup", "RS")):
+            r = catalog.resolve(cfa_id(kind, key))
+            assert r["available"] and r["cabinet"] == cabinet, (kind, key)
+        assert catalog.resolve(cfa_id("rights_record", key))["payload"]["open_access_is_not_permission"]
+    review = {r["title"]: r for r in report["review"]}
+    assert review["T formation"]["validation"] == "rejected"
+    assert catalog.resolve(cfa_id("contradiction", "expertise-review/t-formation"))["available"]
+    assert catalog.resolve(cfa_id("match_candidate", "expertise-review/two-point-1958"))["available"]

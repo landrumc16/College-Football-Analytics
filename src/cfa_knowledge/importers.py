@@ -632,6 +632,11 @@ class Importer:
         for key in entries:
             file_entry(key)
 
+    def acquisition(self):
+        """Run the committed source inventory and expertise review through the ten-stage acquisition process."""
+        from .acquisition import run
+        self.acquisition_report = run(self)
+
     # ---------------------------------------------------------------- EV: operations and evidence
     def operations(self):
         record = ROOT / "docs/knowledge/operational-failure-register.json"
@@ -695,7 +700,7 @@ def populate(catalog: Catalog, history: bool = True, identities: Identities | No
     imp = Importer(catalog, identities)
     for step in (imp.sources, imp.organizations, imp.season, imp.games, imp.rankings, imp.selection, imp.championships,
                  imp.coaches, imp.statistics, imp.recruiting_and_history, imp.models, imp.forecasts,
-                 imp.accountability_and_archives, imp.research, imp.expertise, imp.operations, imp.evidence_archive, imp.handoff):
+                 imp.accountability_and_archives, imp.research, imp.expertise, imp.acquisition, imp.operations, imp.evidence_archive, imp.handoff):
         step()
     imp.history_report = None
     if history:

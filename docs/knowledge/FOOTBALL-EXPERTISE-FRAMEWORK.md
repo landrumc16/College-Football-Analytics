@@ -1,7 +1,7 @@
 # Football expertise framework
 
 How football knowledge is filed, related and labelled in the records room, and what evidence each kind of claim needs.
-The first-party concept library (`data/knowledge/football-concepts.json`, **313 entries, 195 typed relations**, up from 83
+The first-party concept library (`data/knowledge/football-concepts.json`, **319 entries, 195 typed relations**, up from 83
 in the third pass) is filed under this framework. It holds general knowledge only: **no team-specific tactical
 evaluation, no player evaluation, no named people, no copied text.** Every dated statement is `pending_citation` with
 the kind of source that would cite it (`citation_needed`); every hypothesis names the evidence that would test it and

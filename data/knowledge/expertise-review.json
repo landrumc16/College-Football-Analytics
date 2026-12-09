@@ -1,0 +1,268 @@
+{
+ "schema": "cfa-expertise-review/1",
+ "reviewed_at": "2026-12-08",
+ "origin": "Independent report 'Football Expertise and Program Intelligence Package' (8 December 2026), advisory only",
+ "reviewer_note": "First-party review assisted by an AI system. It is not independent evidence and verifies no claim; it decides only what is imported, merged, rejected or held.",
+ "standards_review": [
+  "The report's graduated table requires a human for every historical claim to reach 'verified'. The owner's directive does not require expert review for documented historical facts; the catalog standard (acquisition.STANDARDS) accepts one primary source or two independent sources instead.",
+  "The report's 'basic definitions: authoritative rulebook + cross-source agreement' is stricter than the existing first-party definition standard; definitions stay accepted on reviewer agreement because they claim no team or result.",
+  "'Agreement between AI systems is not independent evidence' is adopted: sources in the ai-generated group never count toward corroboration."
+ ],
+ "summary_findings": [
+  "The report contains 19 individually written proposals (1-4, twelve milestones listed under 5-15, 16-18) and four grouped ranges standing for 82 numbers; it does not contain 100 completed records.",
+  "Three proposals contain historical errors (2, 3, 17) and three dated milestones are unsupported (huddle 1916, ball size 1926, facemasks 1951).",
+  "Its 'citation resolution' paragraph resolves no citation: it names likely sources but gives no passage or page.",
+  "Six useful entries are completed in the library (dated rule events, pending citation with the exact evidence required); seven proposals merge into existing entries."
+ ],
+ "proposals": [
+  {
+   "number": "1",
+   "key": "forward-pass-1906",
+   "title": "Forward pass legalization (1906)",
+   "text": "The forward pass was legalized in 1906 under restrictions (five yards left or right of center) following the 1905 safety crisis.",
+   "claim_type": "historical_fact",
+   "assessment": "consistent_with_library",
+   "note": "Same event as the library's event/1906-forward-pass. The added restriction detail is plausible but its wording is unverified; the report itself notes secondary sources differ.",
+   "action": "merged: event/1906-forward-pass keeps pending_citation; restriction detail recorded here as a candidate only",
+   "year": 1906
+  },
+  {
+   "number": "2",
+   "key": "downs-1912",
+   "title": "Four downs and ten yards (1912)",
+   "text": "Changed from three downs and five yards to four downs and ten yards; end zone established.",
+   "claim_type": "historical_fact",
+   "assessment": "inaccurate",
+   "note": "The stated prior rule is wrong for 1912: the distance had already become ten yards in three downs in the 1906 reforms, so 1912 added a fourth down rather than changing five yards to ten. The library's event/1912-scoring-and-downs does not repeat the error.",
+   "action": "not imported; library entry unchanged",
+   "year": 1912,
+   "contradicts": "event/1912-scoring-and-downs"
+  },
+  {
+   "number": "3",
+   "key": "touchdown-six-1912",
+   "title": "Touchdown value set to six points (1912)",
+   "text": "Touchdown raised to six points; field goal later standardized at three.",
+   "claim_type": "historical_fact",
+   "assessment": "inaccurate",
+   "note": "'Later' is wrong: the field goal was reduced to three points in 1909, before the 1912 touchdown change. The six-point touchdown is already in event/1912-scoring-and-downs.",
+   "action": "not imported; the 1909 field goal is added to the library as its own pending-citation event",
+   "year": 1912,
+   "contradicts": "event/1912-scoring-and-downs"
+  },
+  {
+   "number": "4",
+   "key": "eleven-and-scrimmage-1880",
+   "title": "Eleven players and scrimmage (1880)",
+   "text": "Walter Camp reforms reduced players to 11 and established the scrimmage line.",
+   "claim_type": "historical_fact",
+   "assessment": "consistent_with_library",
+   "note": "Same event as event/1880-line-of-scrimmage. The named attribution is excluded under the library's no-named-people policy until the owner's names decision.",
+   "action": "merged: library entry keeps pending_citation; no named attribution",
+   "year": 1880
+  },
+  {
+   "number": "5-15",
+   "key": "downs-system-1882",
+   "title": "Downs system (1882)",
+   "text": "A team had to gain a set distance within a set number of downs or surrender the ball.",
+   "claim_type": "historical_fact",
+   "assessment": "consistent",
+   "note": "New to the library; dated rule believed accurate (three downs to gain five yards).",
+   "action": "added to the library as event/1882-downs (pending_citation)",
+   "year": 1882
+  },
+  {
+   "number": "5-15",
+   "key": "field-goal-three-1909",
+   "title": "Field goal set at three points (1909)",
+   "text": "The field goal was reduced to three points.",
+   "claim_type": "historical_fact",
+   "assessment": "consistent",
+   "note": "New to the library.",
+   "action": "added as event/1909-field-goal (pending_citation)",
+   "year": 1909
+  },
+  {
+   "number": "5-15",
+   "key": "seven-on-line-1910",
+   "title": "Seven players on the line (1910)",
+   "text": "Rules required at least seven offensive players on the line of scrimmage.",
+   "claim_type": "historical_fact",
+   "assessment": "consistent",
+   "note": "New to the library.",
+   "action": "added as event/1910-seven-on-line (pending_citation)",
+   "year": 1910
+  },
+  {
+   "number": "5-15",
+   "key": "huddle-1916",
+   "title": "Huddle (1916)",
+   "text": "The huddle was introduced in 1916.",
+   "claim_type": "historical_fact",
+   "assessment": "unsupported",
+   "note": "Not a rule change, no source given, and its origin is variously attributed; a dated rule milestone cannot be filed without a primary source.",
+   "action": "not imported",
+   "year": 1916
+  },
+  {
+   "number": "5-15",
+   "key": "ball-size-1926",
+   "title": "Ball size reduction (1926)",
+   "text": "The ball size was reduced in 1926.",
+   "claim_type": "historical_fact",
+   "assessment": "unsupported",
+   "note": "No source; ball dimensions changed in several seasons and this date is not corroborated.",
+   "action": "not imported",
+   "year": 1926
+  },
+  {
+   "number": "5-15",
+   "key": "inbounds-lines-1933",
+   "title": "Hash marks (1933)",
+   "text": "Inbounds lines (hash marks) were introduced so plays start away from the sideline.",
+   "claim_type": "historical_fact",
+   "assessment": "consistent",
+   "note": "New to the library; the existing term/hash-marks defines the term without a date.",
+   "action": "added as event/1933-inbounds-lines (pending_citation)",
+   "year": 1933
+  },
+  {
+   "number": "5-15",
+   "key": "helmets-1939",
+   "title": "Mandatory head protection (1939)",
+   "text": "Helmets became mandatory in college football.",
+   "claim_type": "historical_fact",
+   "assessment": "consistent",
+   "note": "New to the library.",
+   "action": "added as event/1939-helmets (pending_citation)",
+   "year": 1939
+  },
+  {
+   "number": "5-15",
+   "key": "substitution-1941",
+   "title": "Two-platoon possibility (1941)",
+   "text": "Substitution rules were relaxed in 1941, making two-platoon play possible.",
+   "claim_type": "historical_fact",
+   "assessment": "consistent_with_library",
+   "note": "Covered by era/two-platoon and event/1965-free-substitution, which describe the changing substitution limits; a separate 1941 entry would duplicate them without a citation.",
+   "action": "merged: no new entry",
+   "year": 1941
+  },
+  {
+   "number": "5-15",
+   "key": "pass-behind-line-1945",
+   "title": "Forward pass from anywhere behind the line (1945)",
+   "text": "A forward pass could be thrown from anywhere behind the line of scrimmage.",
+   "claim_type": "historical_fact",
+   "assessment": "consistent",
+   "note": "New to the library.",
+   "action": "added as event/1945-pass-behind-line (pending_citation)",
+   "year": 1945
+  },
+  {
+   "number": "5-15",
+   "key": "facemasks-1951",
+   "title": "Facemasks (1951)",
+   "text": "Facemasks were introduced in 1951.",
+   "claim_type": "historical_fact",
+   "assessment": "unsupported",
+   "note": "No source; equipment adoption is not a dated rule change and the year is not corroborated.",
+   "action": "not imported",
+   "year": 1951
+  },
+  {
+   "number": "5-15",
+   "key": "two-point-1958",
+   "title": "Two-point conversion (1958)",
+   "text": "The two-point conversion was added in 1958.",
+   "claim_type": "historical_fact",
+   "assessment": "consistent_with_library",
+   "note": "Duplicate of event/1958-two-point-conversion.",
+   "action": "merged",
+   "year": 1958
+  },
+  {
+   "number": "5-15",
+   "key": "overtime-1996",
+   "title": "Overtime (1996)",
+   "text": "Overtime was introduced in 1996.",
+   "claim_type": "historical_fact",
+   "assessment": "consistent_with_library",
+   "note": "Duplicate of event/1996-overtime.",
+   "action": "merged",
+   "year": 1996
+  },
+  {
+   "number": "16",
+   "key": "single-wing",
+   "title": "Single wing",
+   "text": "Unbalanced formation with wingback, popularized by Pop Warner; direct snap to fullback or tailback.",
+   "claim_type": "established_concept",
+   "assessment": "consistent_with_library",
+   "note": "Duplicate of offense/single-wing; the named attribution is excluded (names policy).",
+   "action": "merged"
+  },
+  {
+   "number": "17",
+   "key": "t-formation",
+   "title": "T formation",
+   "text": "Quarterback under center; evolved from single wing for better deception.",
+   "claim_type": "historical_fact",
+   "assessment": "inaccurate",
+   "note": "The T-formation is the older alignment: it predates the single wing and later displaced it, as lineage/single-wing-to-t records. 'Evolved from single wing' reverses the lineage.",
+   "action": "not imported",
+   "contradicts": "lineage/single-wing-to-t"
+  },
+  {
+   "number": "18",
+   "key": "spread-formation",
+   "title": "Spread formation",
+   "text": "Receivers aligned wide to stretch defense horizontally.",
+   "claim_type": "basic_definition",
+   "assessment": "consistent_with_library",
+   "note": "Duplicate of offense/spread.",
+   "action": "merged"
+  },
+  {
+   "number": "19-30",
+   "key": "offense-group",
+   "title": "Offensive concepts (grouped)",
+   "text": "Zone blocking principles, gap schemes (power, counter, trap), option families (veer, triple option), RPO concepts, protections (slide, man), empty and trips formations.",
+   "claim_type": "established_concept",
+   "assessment": "grouped_placeholder",
+   "note": "Grouped placeholder. Every named concept, including man protection (concept/man-protection), already has a library entry.",
+   "action": "no import; coverage checked topic by topic"
+  },
+  {
+   "number": "31-45",
+   "key": "defense-group",
+   "title": "Defensive concepts (grouped)",
+   "text": "Even/odd fronts, one-gap vs two-gap, Cover 2/3/4/6, Tampa 2, pattern matching, pressure concepts, nickel/dime.",
+   "claim_type": "established_concept",
+   "assessment": "grouped_placeholder",
+   "note": "Grouped placeholder; every named concept already has a library entry.",
+   "action": "no import; coverage checked topic by topic"
+  },
+  {
+   "number": "46-70",
+   "key": "special-positions-group",
+   "title": "Special teams, positions, philosophies (grouped)",
+   "text": "Kickoff and punt techniques, return units, field goal units, position responsibilities (QB footwork, OL sets, DB leverage), complementary football, tempo philosophies, develop-vs-acquire.",
+   "claim_type": "established_concept",
+   "assessment": "grouped_placeholder",
+   "note": "Grouped placeholder; every named topic already has a library entry.",
+   "action": "no import; coverage checked topic by topic"
+  },
+  {
+   "number": "71-100",
+   "key": "development-group",
+   "title": "Development, lineages, interactions (grouped)",
+   "text": "Player development principles (redshirt, depth chart, snap share), historical lineages, and tactical interactions (play-action vs run fits, motion vs disguise).",
+   "claim_type": "established_concept",
+   "assessment": "grouped_placeholder",
+   "note": "Grouped placeholder; the named topics already exist (development/redshirt, development/depth-chart, development/snap-share, concept/play-action, interaction/motion-reveals-coverage). Thirty numbers do not correspond to thirty written entries.",
+   "action": "no import; coverage checked topic by topic"
+  }
+ ]
+}
