@@ -1,0 +1,4427 @@
+{
+ "data": {
+  "Air Force": {
+   "defense": {
+    "explosiveness": 1.2147109189632566,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.297,
+     "averageStart": 71
+    },
+    "havoc": {
+     "db": 0.082,
+     "frontSeven": 0.127,
+     "total": 0.208
+    },
+    "plays": 758,
+    "pointsPerOpportunity": 3.375,
+    "ppa": 0.05856529310148627,
+    "successRate": 0.4050131926121372
+   },
+   "offense": {
+    "explosiveness": 0.9726693303828353,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.368,
+     "averageStart": 70.3
+    },
+    "havoc": {
+     "db": 0.023,
+     "frontSeven": 0.102,
+     "total": 0.125
+    },
+    "plays": 894,
+    "pointsPerOpportunity": 4.2125,
+    "ppa": 0.2288938247856931,
+    "successRate": 0.5313199105145414
+   }
+  },
+  "Akron": {
+   "defense": {
+    "explosiveness": 1.0319826278276651,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.714,
+     "averageStart": 66
+    },
+    "havoc": {
+     "db": 0.052,
+     "frontSeven": 0.088,
+     "total": 0.14
+    },
+    "plays": 878,
+    "pointsPerOpportunity": 3.659340659340659,
+    "ppa": 0.1596923399801214,
+    "successRate": 0.4806378132118451
+   },
+   "offense": {
+    "explosiveness": 1.2665846820144968,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.239,
+     "averageStart": 72.1
+    },
+    "havoc": {
+     "db": 0.078,
+     "frontSeven": 0.217,
+     "total": 0.295
+    },
+    "plays": 728,
+    "pointsPerOpportunity": 1.5849056603773586,
+    "ppa": -0.1822647304042337,
+    "successRate": 0.3090659340659341
+   }
+  },
+  "Alabama": {
+   "defense": {
+    "explosiveness": 1.0768194141749685,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.211,
+     "averageStart": 72.2
+    },
+    "havoc": {
+     "db": 0.098,
+     "frontSeven": 0.135,
+     "total": 0.232
+    },
+    "plays": 891,
+    "pointsPerOpportunity": 2.6052631578947367,
+    "ppa": -0.08352684100761458,
+    "successRate": 0.3961840628507295
+   },
+   "offense": {
+    "explosiveness": 1.3253549734576422,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.62,
+     "averageStart": 67.3
+    },
+    "havoc": {
+     "db": 0.042,
+     "frontSeven": 0.109,
+     "total": 0.151
+    },
+    "plays": 852,
+    "pointsPerOpportunity": 4.67741935483871,
+    "ppa": 0.38199618102862304,
+    "successRate": 0.528169014084507
+   }
+  },
+  "App State": {
+   "defense": {
+    "explosiveness": 1.3392818541355749,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.131,
+     "averageStart": 73.6
+    },
+    "havoc": {
+     "db": 0.084,
+     "frontSeven": 0.119,
+     "total": 0.203
+    },
+    "plays": 957,
+    "pointsPerOpportunity": 3.315068493150685,
+    "ppa": 0.0075062826323872905,
+    "successRate": 0.3667711598746082
+   },
+   "offense": {
+    "explosiveness": 1.3474489266479366,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.505,
+     "averageStart": 68.8
+    },
+    "havoc": {
+     "db": 0.066,
+     "frontSeven": 0.103,
+     "total": 0.168
+    },
+    "plays": 975,
+    "pointsPerOpportunity": 4.662921348314606,
+    "ppa": 0.242012785939933,
+    "successRate": 0.4369230769230769
+   }
+  },
+  "Arizona": {
+   "defense": {
+    "explosiveness": 1.119742026690951,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.544,
+     "averageStart": 68.1
+    },
+    "havoc": {
+     "db": 0.072,
+     "frontSeven": 0.095,
+     "total": 0.167
+    },
+    "plays": 905,
+    "pointsPerOpportunity": 4.161290322580645,
+    "ppa": 0.20371463722514813,
+    "successRate": 0.4994475138121547
+   },
+   "offense": {
+    "explosiveness": 1.2924536631877612,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.081,
+     "averageStart": 74.6
+    },
+    "havoc": {
+     "db": 0.072,
+     "frontSeven": 0.104,
+     "total": 0.175
+    },
+    "plays": 878,
+    "pointsPerOpportunity": 3.63768115942029,
+    "ppa": 0.1606870012044966,
+    "successRate": 0.43621867881548976
+   }
+  },
+  "Arizona State": {
+   "defense": {
+    "explosiveness": 1.1328136179038262,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.098,
+     "averageStart": 74.5
+    },
+    "havoc": {
+     "db": 0.076,
+     "frontSeven": 0.139,
+     "total": 0.215
+    },
+    "plays": 933,
+    "pointsPerOpportunity": 3.6986301369863015,
+    "ppa": 0.07465186277398524,
+    "successRate": 0.42765273311897106
+   },
+   "offense": {
+    "explosiveness": 1.1539085293487419,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.525,
+     "averageStart": 68.5
+    },
+    "havoc": {
+     "db": 0.047,
+     "frontSeven": 0.13,
+     "total": 0.178
+    },
+    "plays": 866,
+    "pointsPerOpportunity": 3.0352941176470587,
+    "ppa": 0.09018882080561968,
+    "successRate": 0.42032332563510394
+   }
+  },
+  "Arkansas": {
+   "defense": {
+    "explosiveness": 1.2206615681423774,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.4,
+     "averageStart": 69.9
+    },
+    "havoc": {
+     "db": 0.073,
+     "frontSeven": 0.112,
+     "total": 0.184
+    },
+    "plays": 841,
+    "pointsPerOpportunity": 4.285714285714286,
+    "ppa": 0.2338645257804911,
+    "successRate": 0.47205707491082044
+   },
+   "offense": {
+    "explosiveness": 1.2560918497538869,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.324,
+     "averageStart": 70.8
+    },
+    "havoc": {
+     "db": 0.143,
+     "frontSeven": 0.112,
+     "total": 0.255
+    },
+    "plays": 797,
+    "pointsPerOpportunity": 2.6515151515151514,
+    "ppa": -0.027698682301714645,
+    "successRate": 0.38143036386449186
+   }
+  },
+  "Arkansas State": {
+   "defense": {
+    "explosiveness": 1.2337341045328591,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.352,
+     "averageStart": 70.9
+    },
+    "havoc": {
+     "db": 0.064,
+     "frontSeven": 0.104,
+     "total": 0.168
+    },
+    "plays": 1035,
+    "pointsPerOpportunity": 4.051020408163265,
+    "ppa": 0.12350662794679373,
+    "successRate": 0.4396135265700483
+   },
+   "offense": {
+    "explosiveness": 1.3597116359452834,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.418,
+     "averageStart": 70
+    },
+    "havoc": {
+     "db": 0.089,
+     "frontSeven": 0.129,
+     "total": 0.218
+    },
+    "plays": 940,
+    "pointsPerOpportunity": 4.068181818181818,
+    "ppa": 0.15355510583991108,
+    "successRate": 0.42127659574468085
+   }
+  },
+  "Army": {
+   "defense": {
+    "explosiveness": 1.1591643605973325,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.452,
+     "averageStart": 69.4
+    },
+    "havoc": {
+     "db": 0.041,
+     "frontSeven": 0.112,
+     "total": 0.153
+    },
+    "plays": 797,
+    "pointsPerOpportunity": 3.579710144927536,
+    "ppa": 0.1076929187931939,
+    "successRate": 0.4328732747804266
+   },
+   "offense": {
+    "explosiveness": 1.0248598009254564,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.278,
+     "averageStart": 71.7
+    },
+    "havoc": {
+     "db": 0.026,
+     "frontSeven": 0.091,
+     "total": 0.118
+    },
+    "plays": 876,
+    "pointsPerOpportunity": 4.2105263157894735,
+    "ppa": 0.16518469790393114,
+    "successRate": 0.4954337899543379
+   }
+  },
+  "Auburn": {
+   "defense": {
+    "explosiveness": 1.181978507345905,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.268,
+     "averageStart": 71.8
+    },
+    "havoc": {
+     "db": 0.086,
+     "frontSeven": 0.148,
+     "total": 0.234
+    },
+    "plays": 905,
+    "pointsPerOpportunity": 2.4657534246575343,
+    "ppa": -0.021255355245856252,
+    "successRate": 0.3679558011049724
+   },
+   "offense": {
+    "explosiveness": 1.086427923701103,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.502,
+     "averageStart": 68.8
+    },
+    "havoc": {
+     "db": 0.039,
+     "frontSeven": 0.118,
+     "total": 0.157
+    },
+    "plays": 958,
+    "pointsPerOpportunity": 4.266666666666667,
+    "ppa": 0.14320393709046889,
+    "successRate": 0.4561586638830898
+   }
+  },
+  "BYU": {
+   "defense": {
+    "explosiveness": 1.0665668010754408,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.202,
+     "averageStart": 72.6
+    },
+    "havoc": {
+     "db": 0.061,
+     "frontSeven": 0.105,
+     "total": 0.166
+    },
+    "plays": 931,
+    "pointsPerOpportunity": 3.3580246913580245,
+    "ppa": 0.0654261658064255,
+    "successRate": 0.43286788399570353
+   },
+   "offense": {
+    "explosiveness": 1.179268331966575,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.381,
+     "averageStart": 70.2
+    },
+    "havoc": {
+     "db": 0.099,
+     "frontSeven": 0.112,
+     "total": 0.211
+    },
+    "plays": 944,
+    "pointsPerOpportunity": 3.2222222222222223,
+    "ppa": 0.1307690644194552,
+    "successRate": 0.4597457627118644
+   }
+  },
+  "Ball State": {
+   "defense": {
+    "explosiveness": 1.1888342877350706,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.368,
+     "averageStart": 70.6
+    },
+    "havoc": {
+     "db": 0.094,
+     "frontSeven": 0.12,
+     "total": 0.215
+    },
+    "plays": 889,
+    "pointsPerOpportunity": 3.7325581395348837,
+    "ppa": 0.12049019915434633,
+    "successRate": 0.44881889763779526
+   },
+   "offense": {
+    "explosiveness": 1.1989643939051498,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.413,
+     "averageStart": 69.7
+    },
+    "havoc": {
+     "db": 0.058,
+     "frontSeven": 0.138,
+     "total": 0.195
+    },
+    "plays": 921,
+    "pointsPerOpportunity": 4.011363636363637,
+    "ppa": 0.17264274978919783,
+    "successRate": 0.46145494028230183
+   }
+  },
+  "Baylor": {
+   "defense": {
+    "explosiveness": 1.075127235516883,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.247,
+     "averageStart": 72.5
+    },
+    "havoc": {
+     "db": 0.09,
+     "frontSeven": 0.166,
+     "total": 0.256
+    },
+    "plays": 1042,
+    "pointsPerOpportunity": 2.740740740740741,
+    "ppa": 0.010343036051710332,
+    "successRate": 0.41554702495201534
+   },
+   "offense": {
+    "explosiveness": 1.2047591362338248,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.354,
+     "averageStart": 70.8
+    },
+    "havoc": {
+     "db": 0.066,
+     "frontSeven": 0.149,
+     "total": 0.215
+    },
+    "plays": 953,
+    "pointsPerOpportunity": 3.806451612903226,
+    "ppa": 0.1743572857716187,
+    "successRate": 0.453305351521511
+   }
+  },
+  "Boise State": {
+   "defense": {
+    "explosiveness": 1.2440351427315872,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.3,
+     "averageStart": 71.2
+    },
+    "havoc": {
+     "db": 0.077,
+     "frontSeven": 0.128,
+     "total": 0.205
+    },
+    "plays": 936,
+    "pointsPerOpportunity": 3.533333333333333,
+    "ppa": 0.033216458549063806,
+    "successRate": 0.4049145299145299
+   },
+   "offense": {
+    "explosiveness": 1.2371440933653324,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.458,
+     "averageStart": 69.7
+    },
+    "havoc": {
+     "db": 0.064,
+     "frontSeven": 0.102,
+     "total": 0.166
+    },
+    "plays": 997,
+    "pointsPerOpportunity": 3.99009900990099,
+    "ppa": 0.16838783694923043,
+    "successRate": 0.45235707121364094
+   }
+  },
+  "Boston College": {
+   "defense": {
+    "explosiveness": 1.2419355835967987,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.358,
+     "averageStart": 70.7
+    },
+    "havoc": {
+     "db": 0.056,
+     "frontSeven": 0.138,
+     "total": 0.194
+    },
+    "plays": 1005,
+    "pointsPerOpportunity": 3.860215053763441,
+    "ppa": 0.18037827222563227,
+    "successRate": 0.45671641791044776
+   },
+   "offense": {
+    "explosiveness": 1.180521313861307,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.202,
+     "averageStart": 72.9
+    },
+    "havoc": {
+     "db": 0.062,
+     "frontSeven": 0.106,
+     "total": 0.168
+    },
+    "plays": 973,
+    "pointsPerOpportunity": 4,
+    "ppa": 0.17263192608907993,
+    "successRate": 0.43268242548818087
+   }
+  },
+  "Bowling Green": {
+   "defense": {
+    "explosiveness": 1.287665047953532,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.512,
+     "averageStart": 69.1
+    },
+    "havoc": {
+     "db": 0.059,
+     "frontSeven": 0.109,
+     "total": 0.168
+    },
+    "plays": 808,
+    "pointsPerOpportunity": 4.072289156626506,
+    "ppa": 0.25400129810844063,
+    "successRate": 0.4715346534653465
+   },
+   "offense": {
+    "explosiveness": 1.0912420361303805,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.41,
+     "averageStart": 69.5
+    },
+    "havoc": {
+     "db": 0.067,
+     "frontSeven": 0.137,
+     "total": 0.203
+    },
+    "plays": 841,
+    "pointsPerOpportunity": 2.324324324324324,
+    "ppa": -0.08377739927994005,
+    "successRate": 0.3769322235434007
+   }
+  },
+  "Buffalo": {
+   "defense": {
+    "explosiveness": 1.1563681100624494,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.555,
+     "averageStart": 67.8
+    },
+    "havoc": {
+     "db": 0.068,
+     "frontSeven": 0.143,
+     "total": 0.211
+    },
+    "plays": 790,
+    "pointsPerOpportunity": 3.125,
+    "ppa": -0.01946197984411323,
+    "successRate": 0.3822784810126582
+   },
+   "offense": {
+    "explosiveness": 1.1195435427611093,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.418,
+     "averageStart": 69.6
+    },
+    "havoc": {
+     "db": 0.06,
+     "frontSeven": 0.093,
+     "total": 0.153
+    },
+    "plays": 947,
+    "pointsPerOpportunity": 4.022222222222222,
+    "ppa": 0.15117542171613982,
+    "successRate": 0.4530095036958817
+   }
+  },
+  "California": {
+   "defense": {
+    "explosiveness": 1.0971430382549807,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.398,
+     "averageStart": 69.9
+    },
+    "havoc": {
+     "db": 0.076,
+     "frontSeven": 0.129,
+     "total": 0.205
+    },
+    "plays": 963,
+    "pointsPerOpportunity": 3.186046511627907,
+    "ppa": 0.06696055673576067,
+    "successRate": 0.42782969885773625
+   },
+   "offense": {
+    "explosiveness": 1.256870885315944,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.176,
+     "averageStart": 73.5
+    },
+    "havoc": {
+     "db": 0.065,
+     "frontSeven": 0.128,
+     "total": 0.193
+    },
+    "plays": 849,
+    "pointsPerOpportunity": 3.619718309859155,
+    "ppa": 0.07348633161890236,
+    "successRate": 0.3910482921083628
+   }
+  },
+  "Central Michigan": {
+   "defense": {
+    "explosiveness": 1.2554901701316443,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.495,
+     "averageStart": 68.7
+    },
+    "havoc": {
+     "db": 0.076,
+     "frontSeven": 0.156,
+     "total": 0.232
+    },
+    "plays": 953,
+    "pointsPerOpportunity": 3.7419354838709675,
+    "ppa": 0.026121408117735893,
+    "successRate": 0.40083945435466944
+   },
+   "offense": {
+    "explosiveness": 1.1733218092775506,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.489,
+     "averageStart": 69
+    },
+    "havoc": {
+     "db": 0.078,
+     "frontSeven": 0.105,
+     "total": 0.183
+    },
+    "plays": 1006,
+    "pointsPerOpportunity": 3.806451612903226,
+    "ppa": 0.127958903415081,
+    "successRate": 0.4463220675944334
+   }
+  },
+  "Charlotte": {
+   "defense": {
+    "explosiveness": 1.2868450098109645,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.499,
+     "averageStart": 68.6
+    },
+    "havoc": {
+     "db": 0.065,
+     "frontSeven": 0.143,
+     "total": 0.207
+    },
+    "plays": 834,
+    "pointsPerOpportunity": 3.951219512195122,
+    "ppa": 0.20309459429693807,
+    "successRate": 0.4448441247002398
+   },
+   "offense": {
+    "explosiveness": 1.3227057898540506,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.194,
+     "averageStart": 72.8
+    },
+    "havoc": {
+     "db": 0.053,
+     "frontSeven": 0.106,
+     "total": 0.159
+    },
+    "plays": 860,
+    "pointsPerOpportunity": 3.951219512195122,
+    "ppa": 0.15708692361599388,
+    "successRate": 0.4418604651162791
+   }
+  },
+  "Cincinnati": {
+   "defense": {
+    "explosiveness": 1.1606114893073993,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.151,
+     "averageStart": 73.7
+    },
+    "havoc": {
+     "db": 0.076,
+     "frontSeven": 0.14,
+     "total": 0.216
+    },
+    "plays": 998,
+    "pointsPerOpportunity": 2.567901234567901,
+    "ppa": 0.021417361129191285,
+    "successRate": 0.3937875751503006
+   },
+   "offense": {
+    "explosiveness": 1.1284226392732846,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.479,
+     "averageStart": 68.9
+    },
+    "havoc": {
+     "db": 0.064,
+     "frontSeven": 0.109,
+     "total": 0.172
+    },
+    "plays": 1003,
+    "pointsPerOpportunity": 4.188888888888889,
+    "ppa": 0.13229341957989016,
+    "successRate": 0.43968095712861416
+   }
+  },
+  "Clemson": {
+   "defense": {
+    "explosiveness": 1.1343049326009353,
+    "fieldPosition": {
+     "averagePredictedPoints": -0.981,
+     "averageStart": 75.6
+    },
+    "havoc": {
+     "db": 0.09,
+     "frontSeven": 0.163,
+     "total": 0.253
+    },
+    "plays": 975,
+    "pointsPerOpportunity": 3.188679245283019,
+    "ppa": -0.09128207913206382,
+    "successRate": 0.3487179487179487
+   },
+   "offense": {
+    "explosiveness": 1.2711299775506735,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.41,
+     "averageStart": 69.9
+    },
+    "havoc": {
+     "db": 0.055,
+     "frontSeven": 0.082,
+     "total": 0.137
+    },
+    "plays": 1080,
+    "pointsPerOpportunity": 4.581196581196581,
+    "ppa": 0.3324583389733628,
+    "successRate": 0.5092592592592593
+   }
+  },
+  "Coastal Carolina": {
+   "defense": {
+    "explosiveness": 1.2143932958945547,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.525,
+     "averageStart": 68.3
+    },
+    "havoc": {
+     "db": 0.057,
+     "frontSeven": 0.134,
+     "total": 0.192
+    },
+    "plays": 767,
+    "pointsPerOpportunity": 3.8205128205128207,
+    "ppa": 0.17109780632553756,
+    "successRate": 0.4654498044328553
+   },
+   "offense": {
+    "explosiveness": 1.1207131210345747,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.441,
+     "averageStart": 69.4
+    },
+    "havoc": {
+     "db": 0.045,
+     "frontSeven": 0.11,
+     "total": 0.155
+    },
+    "plays": 865,
+    "pointsPerOpportunity": 3.841463414634146,
+    "ppa": 0.14780954425922216,
+    "successRate": 0.47398843930635837
+   }
+  },
+  "Colorado": {
+   "defense": {
+    "explosiveness": 1.193684942167437,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.218,
+     "averageStart": 72.6
+    },
+    "havoc": {
+     "db": 0.073,
+     "frontSeven": 0.103,
+     "total": 0.176
+    },
+    "plays": 826,
+    "pointsPerOpportunity": 3.883116883116883,
+    "ppa": 0.21536498044009544,
+    "successRate": 0.48789346246973364
+   },
+   "offense": {
+    "explosiveness": 1.1367925778486145,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.194,
+     "averageStart": 72.3
+    },
+    "havoc": {
+     "db": 0.044,
+     "frontSeven": 0.109,
+     "total": 0.153
+    },
+    "plays": 863,
+    "pointsPerOpportunity": 3.6911764705882355,
+    "ppa": 0.1219674105078592,
+    "successRate": 0.43684820393974505
+   }
+  },
+  "Colorado State": {
+   "defense": {
+    "explosiveness": 1.2298016088834658,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.428,
+     "averageStart": 69.3
+    },
+    "havoc": {
+     "db": 0.073,
+     "frontSeven": 0.129,
+     "total": 0.202
+    },
+    "plays": 827,
+    "pointsPerOpportunity": 4.108108108108108,
+    "ppa": 0.10789539325213494,
+    "successRate": 0.4135429262394196
+   },
+   "offense": {
+    "explosiveness": 1.2581086435404965,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.257,
+     "averageStart": 71.8
+    },
+    "havoc": {
+     "db": 0.073,
+     "frontSeven": 0.132,
+     "total": 0.205
+    },
+    "plays": 854,
+    "pointsPerOpportunity": 3.1818181818181817,
+    "ppa": 0.11665232065360769,
+    "successRate": 0.44379391100702575
+   }
+  },
+  "Duke": {
+   "defense": {
+    "explosiveness": 1.222305768038771,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.401,
+     "averageStart": 69.7
+    },
+    "havoc": {
+     "db": 0.079,
+     "frontSeven": 0.117,
+     "total": 0.195
+    },
+    "plays": 865,
+    "pointsPerOpportunity": 3.6097560975609757,
+    "ppa": 0.0700135335389973,
+    "successRate": 0.3976878612716763
+   },
+   "offense": {
+    "explosiveness": 1.1212745173940397,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.478,
+     "averageStart": 68.9
+    },
+    "havoc": {
+     "db": 0.086,
+     "frontSeven": 0.124,
+     "total": 0.21
+    },
+    "plays": 887,
+    "pointsPerOpportunity": 3.9558823529411766,
+    "ppa": -0.05687367601014415,
+    "successRate": 0.37316798196166856
+   }
+  },
+  "East Carolina": {
+   "defense": {
+    "explosiveness": 1.3016161525926488,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.321,
+     "averageStart": 70.9
+    },
+    "havoc": {
+     "db": 0.058,
+     "frontSeven": 0.12,
+     "total": 0.179
+    },
+    "plays": 873,
+    "pointsPerOpportunity": 4.367088607594937,
+    "ppa": 0.21201663210158447,
+    "successRate": 0.46048109965635736
+   },
+   "offense": {
+    "explosiveness": 1.133603539832909,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.172,
+     "averageStart": 73.6
+    },
+    "havoc": {
+     "db": 0.11,
+     "frontSeven": 0.138,
+     "total": 0.248
+    },
+    "plays": 919,
+    "pointsPerOpportunity": 3.182926829268293,
+    "ppa": 0.08872560011928418,
+    "successRate": 0.4200217627856366
+   }
+  },
+  "Eastern Michigan": {
+   "defense": {
+    "explosiveness": 1.1154474127840512,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.307,
+     "averageStart": 71.2
+    },
+    "havoc": {
+     "db": 0.06,
+     "frontSeven": 0.087,
+     "total": 0.147
+    },
+    "plays": 930,
+    "pointsPerOpportunity": 3.555555555555556,
+    "ppa": 0.19652812791831267,
+    "successRate": 0.4774193548387097
+   },
+   "offense": {
+    "explosiveness": 1.1576953021865606,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.322,
+     "averageStart": 70.9
+    },
+    "havoc": {
+     "db": 0.053,
+     "frontSeven": 0.149,
+     "total": 0.202
+    },
+    "plays": 895,
+    "pointsPerOpportunity": 4.034883720930233,
+    "ppa": 0.14885781905207232,
+    "successRate": 0.4659217877094972
+   }
+  },
+  "Florida": {
+   "defense": {
+    "explosiveness": 1.2006608880397427,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.203,
+     "averageStart": 72.5
+    },
+    "havoc": {
+     "db": 0.079,
+     "frontSeven": 0.148,
+     "total": 0.227
+    },
+    "plays": 819,
+    "pointsPerOpportunity": 2.646153846153846,
+    "ppa": -0.012373093255961604,
+    "successRate": 0.3797313797313797
+   },
+   "offense": {
+    "explosiveness": 1.301103238786939,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.425,
+     "averageStart": 69.7
+    },
+    "havoc": {
+     "db": 0.078,
+     "frontSeven": 0.09,
+     "total": 0.168
+    },
+    "plays": 877,
+    "pointsPerOpportunity": 3.8526315789473684,
+    "ppa": 0.1985020298194467,
+    "successRate": 0.45610034207525657
+   }
+  },
+  "Florida Atlantic": {
+   "defense": {
+    "explosiveness": 1.27739386693771,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.168,
+     "averageStart": 73.1
+    },
+    "havoc": {
+     "db": 0.066,
+     "frontSeven": 0.147,
+     "total": 0.213
+    },
+    "plays": 988,
+    "pointsPerOpportunity": 3,
+    "ppa": -0.0019113301983712818,
+    "successRate": 0.37550607287449395
+   },
+   "offense": {
+    "explosiveness": 1.3147259521368453,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.535,
+     "averageStart": 68.2
+    },
+    "havoc": {
+     "db": 0.058,
+     "frontSeven": 0.122,
+     "total": 0.18
+    },
+    "plays": 1067,
+    "pointsPerOpportunity": 3.982142857142857,
+    "ppa": 0.16812113918713167,
+    "successRate": 0.4245548266166823
+   }
+  },
+  "Florida International": {
+   "defense": {
+    "explosiveness": 1.195792319333114,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.342,
+     "averageStart": 70.7
+    },
+    "havoc": {
+     "db": 0.071,
+     "frontSeven": 0.116,
+     "total": 0.187
+    },
+    "plays": 917,
+    "pointsPerOpportunity": 3.511627906976744,
+    "ppa": 0.0901347900864847,
+    "successRate": 0.42639040348964014
+   },
+   "offense": {
+    "explosiveness": 1.1446224988203302,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.288,
+     "averageStart": 71.8
+    },
+    "havoc": {
+     "db": 0.078,
+     "frontSeven": 0.103,
+     "total": 0.181
+    },
+    "plays": 893,
+    "pointsPerOpportunity": 3.7195121951219514,
+    "ppa": 0.11142482143650653,
+    "successRate": 0.4232922732362822
+   }
+  },
+  "Florida State": {
+   "defense": {
+    "explosiveness": 1.057161787917526,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.498,
+     "averageStart": 68.9
+    },
+    "havoc": {
+     "db": 0.079,
+     "frontSeven": 0.099,
+     "total": 0.177
+    },
+    "plays": 1065,
+    "pointsPerOpportunity": 3.295918367346939,
+    "ppa": 0.08092727924072933,
+    "successRate": 0.4356807511737089
+   },
+   "offense": {
+    "explosiveness": 1.387850454603659,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.203,
+     "averageStart": 72.8
+    },
+    "havoc": {
+     "db": 0.081,
+     "frontSeven": 0.15,
+     "total": 0.231
+    },
+    "plays": 915,
+    "pointsPerOpportunity": 3.7,
+    "ppa": 0.11825518661603152,
+    "successRate": 0.40437158469945356
+   }
+  },
+  "Fresno State": {
+   "defense": {
+    "explosiveness": 1.121872707169601,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.32,
+     "averageStart": 71.2
+    },
+    "havoc": {
+     "db": 0.091,
+     "frontSeven": 0.12,
+     "total": 0.211
+    },
+    "plays": 890,
+    "pointsPerOpportunity": 3.7341772151898733,
+    "ppa": 0.0980271086061789,
+    "successRate": 0.45393258426966293
+   },
+   "offense": {
+    "explosiveness": 1.1713105011050222,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.433,
+     "averageStart": 69.7
+    },
+    "havoc": {
+     "db": 0.066,
+     "frontSeven": 0.112,
+     "total": 0.178
+    },
+    "plays": 777,
+    "pointsPerOpportunity": 3.8536585365853657,
+    "ppa": 0.14176198515142927,
+    "successRate": 0.4594594594594595
+   }
+  },
+  "Georgia": {
+   "defense": {
+    "explosiveness": 1.0959234210766897,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.042,
+     "averageStart": 74.9
+    },
+    "havoc": {
+     "db": 0.083,
+     "frontSeven": 0.108,
+     "total": 0.191
+    },
+    "plays": 906,
+    "pointsPerOpportunity": 2.155172413793103,
+    "ppa": -0.038513286289706156,
+    "successRate": 0.3675496688741722
+   },
+   "offense": {
+    "explosiveness": 1.0904962646457523,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.425,
+     "averageStart": 70.2
+    },
+    "havoc": {
+     "db": 0.056,
+     "frontSeven": 0.087,
+     "total": 0.143
+    },
+    "plays": 964,
+    "pointsPerOpportunity": 3.9574468085106385,
+    "ppa": 0.16241222882386117,
+    "successRate": 0.470954356846473
+   }
+  },
+  "Georgia Southern": {
+   "defense": {
+    "explosiveness": 1.260000882089767,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.311,
+     "averageStart": 71.1
+    },
+    "havoc": {
+     "db": 0.092,
+     "frontSeven": 0.136,
+     "total": 0.229
+    },
+    "plays": 887,
+    "pointsPerOpportunity": 3.5625,
+    "ppa": 0.10782537950069455,
+    "successRate": 0.41149943630214203
+   },
+   "offense": {
+    "explosiveness": 1.1631614801057677,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.429,
+     "averageStart": 69.6
+    },
+    "havoc": {
+     "db": 0.033,
+     "frontSeven": 0.132,
+     "total": 0.165
+    },
+    "plays": 847,
+    "pointsPerOpportunity": 3.3846153846153846,
+    "ppa": 0.0718310870755484,
+    "successRate": 0.4002361275088548
+   }
+  },
+  "Georgia State": {
+   "defense": {
+    "explosiveness": 1.322146042142446,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.397,
+     "averageStart": 70.1
+    },
+    "havoc": {
+     "db": 0.079,
+     "frontSeven": 0.098,
+     "total": 0.177
+    },
+    "plays": 819,
+    "pointsPerOpportunity": 4.7875,
+    "ppa": 0.23515419484599578,
+    "successRate": 0.46153846153846156
+   },
+   "offense": {
+    "explosiveness": 1.1645705100818267,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.292,
+     "averageStart": 71.1
+    },
+    "havoc": {
+     "db": 0.066,
+     "frontSeven": 0.107,
+     "total": 0.173
+    },
+    "plays": 897,
+    "pointsPerOpportunity": 3.857142857142857,
+    "ppa": 0.15793343626737863,
+    "successRate": 0.47268673355629875
+   }
+  },
+  "Georgia Tech": {
+   "defense": {
+    "explosiveness": 1.1485433067093416,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.632,
+     "averageStart": 67
+    },
+    "havoc": {
+     "db": 0.062,
+     "frontSeven": 0.116,
+     "total": 0.179
+    },
+    "plays": 885,
+    "pointsPerOpportunity": 3.5714285714285716,
+    "ppa": 0.1641651641983427,
+    "successRate": 0.4429378531073446
+   },
+   "offense": {
+    "explosiveness": 1.2209915881053401,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.136,
+     "averageStart": 73.7
+    },
+    "havoc": {
+     "db": 0.063,
+     "frontSeven": 0.177,
+     "total": 0.239
+    },
+    "plays": 719,
+    "pointsPerOpportunity": 2.6842105263157894,
+    "ppa": -0.03654349495033773,
+    "successRate": 0.36022253129346316
+   }
+  },
+  "Hawai'i": {
+   "defense": {
+    "explosiveness": 1.2042850383588064,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.437,
+     "averageStart": 69.5
+    },
+    "havoc": {
+     "db": 0.074,
+     "frontSeven": 0.09,
+     "total": 0.164
+    },
+    "plays": 1045,
+    "pointsPerOpportunity": 3.8857142857142857,
+    "ppa": 0.15833722431378852,
+    "successRate": 0.4574162679425837
+   },
+   "offense": {
+    "explosiveness": 1.2162192594747698,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.234,
+     "averageStart": 72.4
+    },
+    "havoc": {
+     "db": 0.084,
+     "frontSeven": 0.08,
+     "total": 0.164
+    },
+    "plays": 1064,
+    "pointsPerOpportunity": 3.923076923076923,
+    "ppa": 0.18902752894608277,
+    "successRate": 0.5
+   }
+  },
+  "Houston": {
+   "defense": {
+    "explosiveness": 1.350204399107642,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.252,
+     "averageStart": 72.8
+    },
+    "havoc": {
+     "db": 0.093,
+     "frontSeven": 0.109,
+     "total": 0.202
+    },
+    "plays": 828,
+    "pointsPerOpportunity": 4,
+    "ppa": 0.19779377434736625,
+    "successRate": 0.4492753623188406
+   },
+   "offense": {
+    "explosiveness": 1.2596302382518008,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.424,
+     "averageStart": 69.9
+    },
+    "havoc": {
+     "db": 0.077,
+     "frontSeven": 0.156,
+     "total": 0.233
+    },
+    "plays": 797,
+    "pointsPerOpportunity": 3.4266666666666667,
+    "ppa": 0.10427338164032453,
+    "successRate": 0.4215809284818068
+   }
+  },
+  "Illinois": {
+   "defense": {
+    "explosiveness": 1.127270425511632,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.263,
+     "averageStart": 72.2
+    },
+    "havoc": {
+     "db": 0.049,
+     "frontSeven": 0.153,
+     "total": 0.202
+    },
+    "plays": 967,
+    "pointsPerOpportunity": 3.588888888888889,
+    "ppa": 0.024439373187466515,
+    "successRate": 0.42088934850051707
+   },
+   "offense": {
+    "explosiveness": 1.2256776826637121,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.381,
+     "averageStart": 70.1
+    },
+    "havoc": {
+     "db": 0.087,
+     "frontSeven": 0.16,
+     "total": 0.247
+    },
+    "plays": 854,
+    "pointsPerOpportunity": 3.4743589743589745,
+    "ppa": 0.02695330927583278,
+    "successRate": 0.38173302107728335
+   }
+  },
+  "Indiana": {
+   "defense": {
+    "explosiveness": 1.182613271477647,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.191,
+     "averageStart": 73
+    },
+    "havoc": {
+     "db": 0.06,
+     "frontSeven": 0.125,
+     "total": 0.185
+    },
+    "plays": 856,
+    "pointsPerOpportunity": 3.5526315789473686,
+    "ppa": 0.05630350045650057,
+    "successRate": 0.40186915887850466
+   },
+   "offense": {
+    "explosiveness": 1.1200288132286758,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.364,
+     "averageStart": 70.9
+    },
+    "havoc": {
+     "db": 0.063,
+     "frontSeven": 0.098,
+     "total": 0.161
+    },
+    "plays": 953,
+    "pointsPerOpportunity": 3.67032967032967,
+    "ppa": 0.14563420112622946,
+    "successRate": 0.4648478488982162
+   }
+  },
+  "Iowa": {
+   "defense": {
+    "explosiveness": 0.9798141432564033,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.294,
+     "averageStart": 71
+    },
+    "havoc": {
+     "db": 0.085,
+     "frontSeven": 0.107,
+     "total": 0.192
+    },
+    "plays": 843,
+    "pointsPerOpportunity": 2.3636363636363638,
+    "ppa": -0.01494322683744907,
+    "successRate": 0.3997627520759193
+   },
+   "offense": {
+    "explosiveness": 1.0873177517955275,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.463,
+     "averageStart": 70
+    },
+    "havoc": {
+     "db": 0.075,
+     "frontSeven": 0.117,
+     "total": 0.192
+    },
+    "plays": 890,
+    "pointsPerOpportunity": 3.3333333333333335,
+    "ppa": 0.10151728129528996,
+    "successRate": 0.45393258426966293
+   }
+  },
+  "Iowa State": {
+   "defense": {
+    "explosiveness": 1.0880122690855394,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.235,
+     "averageStart": 72.6
+    },
+    "havoc": {
+     "db": 0.085,
+     "frontSeven": 0.121,
+     "total": 0.207
+    },
+    "plays": 914,
+    "pointsPerOpportunity": 3.6176470588235294,
+    "ppa": 0.098247540742284,
+    "successRate": 0.4288840262582057
+   },
+   "offense": {
+    "explosiveness": 1.2515465171592264,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.583,
+     "averageStart": 66.9
+    },
+    "havoc": {
+     "db": 0.126,
+     "frontSeven": 0.102,
+     "total": 0.229
+    },
+    "plays": 910,
+    "pointsPerOpportunity": 3.752688172043011,
+    "ppa": 0.16827845836139088,
+    "successRate": 0.45604395604395603
+   }
+  },
+  "Kansas": {
+   "defense": {
+    "explosiveness": 1.0904278492634527,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.528,
+     "averageStart": 68.7
+    },
+    "havoc": {
+     "db": 0.07,
+     "frontSeven": 0.107,
+     "total": 0.177
+    },
+    "plays": 934,
+    "pointsPerOpportunity": 3.7604166666666665,
+    "ppa": 0.22952762868962032,
+    "successRate": 0.493576017130621
+   },
+   "offense": {
+    "explosiveness": 1.3112479457084663,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.248,
+     "averageStart": 72.1
+    },
+    "havoc": {
+     "db": 0.068,
+     "frontSeven": 0.134,
+     "total": 0.202
+    },
+    "plays": 778,
+    "pointsPerOpportunity": 3.573529411764706,
+    "ppa": 0.08426145991148423,
+    "successRate": 0.41002570694087404
+   }
+  },
+  "Kansas State": {
+   "defense": {
+    "explosiveness": 1.262167121824284,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.25,
+     "averageStart": 71.9
+    },
+    "havoc": {
+     "db": 0.081,
+     "frontSeven": 0.101,
+     "total": 0.182
+    },
+    "plays": 793,
+    "pointsPerOpportunity": 2.576923076923077,
+    "ppa": 0.11830246764831524,
+    "successRate": 0.41740226986128626
+   },
+   "offense": {
+    "explosiveness": 1.1553660729688928,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.416,
+     "averageStart": 70
+    },
+    "havoc": {
+     "db": 0.047,
+     "frontSeven": 0.14,
+     "total": 0.187
+    },
+    "plays": 849,
+    "pointsPerOpportunity": 3.7051282051282053,
+    "ppa": 0.15332772648665174,
+    "successRate": 0.44051825677267376
+   }
+  },
+  "Kent State": {
+   "defense": {
+    "explosiveness": 1.1225606278568627,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.3,
+     "averageStart": 71.6
+    },
+    "havoc": {
+     "db": 0.045,
+     "frontSeven": 0.118,
+     "total": 0.163
+    },
+    "plays": 991,
+    "pointsPerOpportunity": 4.126436781609195,
+    "ppa": 0.21396314030474248,
+    "successRate": 0.49142280524722504
+   },
+   "offense": {
+    "explosiveness": 1.0769437351171451,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.345,
+     "averageStart": 70.9
+    },
+    "havoc": {
+     "db": 0.042,
+     "frontSeven": 0.171,
+     "total": 0.213
+    },
+    "plays": 933,
+    "pointsPerOpportunity": 3.5057471264367814,
+    "ppa": 0.1724892866601026,
+    "successRate": 0.4662379421221865
+   }
+  },
+  "Kentucky": {
+   "defense": {
+    "explosiveness": 1.2012272783344926,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.202,
+     "averageStart": 73.1
+    },
+    "havoc": {
+     "db": 0.085,
+     "frontSeven": 0.13,
+     "total": 0.215
+    },
+    "plays": 801,
+    "pointsPerOpportunity": 3.014705882352941,
+    "ppa": 0.046190129407623175,
+    "successRate": 0.4069912609238452
+   },
+   "offense": {
+    "explosiveness": 1.2732487953302543,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.383,
+     "averageStart": 70.7
+    },
+    "havoc": {
+     "db": 0.087,
+     "frontSeven": 0.133,
+     "total": 0.22
+    },
+    "plays": 835,
+    "pointsPerOpportunity": 3.763157894736842,
+    "ppa": 0.11238521189706761,
+    "successRate": 0.42634730538922155
+   }
+  },
+  "LSU": {
+   "defense": {
+    "explosiveness": 1.335144662979301,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.064,
+     "averageStart": 74
+    },
+    "havoc": {
+     "db": 0.107,
+     "frontSeven": 0.125,
+     "total": 0.233
+    },
+    "plays": 1014,
+    "pointsPerOpportunity": 3.0864197530864197,
+    "ppa": 0.031443593777224305,
+    "successRate": 0.36587771203155817
+   },
+   "offense": {
+    "explosiveness": 1.2379560077908314,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.412,
+     "averageStart": 70.5
+    },
+    "havoc": {
+     "db": 0.066,
+     "frontSeven": 0.096,
+     "total": 0.162
+    },
+    "plays": 1095,
+    "pointsPerOpportunity": 4.74015748031496,
+    "ppa": 0.39071293124186446,
+    "successRate": 0.5579908675799087
+   }
+  },
+  "Liberty": {
+   "defense": {
+    "explosiveness": 1.2322754300970862,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.384,
+     "averageStart": 70.1
+    },
+    "havoc": {
+     "db": 0.064,
+     "frontSeven": 0.133,
+     "total": 0.197
+    },
+    "plays": 941,
+    "pointsPerOpportunity": 3.458823529411765,
+    "ppa": 0.11427639934869771,
+    "successRate": 0.4208289054197662
+   },
+   "offense": {
+    "explosiveness": 1.2361612763371987,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.191,
+     "averageStart": 73.3
+    },
+    "havoc": {
+     "db": 0.08,
+     "frontSeven": 0.102,
+     "total": 0.182
+    },
+    "plays": 901,
+    "pointsPerOpportunity": 4.055555555555555,
+    "ppa": 0.18472452452258012,
+    "successRate": 0.4594894561598224
+   }
+  },
+  "Louisiana": {
+   "defense": {
+    "explosiveness": 1.0495588740832136,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.101,
+     "averageStart": 74.2
+    },
+    "havoc": {
+     "db": 0.083,
+     "frontSeven": 0.088,
+     "total": 0.171
+    },
+    "plays": 977,
+    "pointsPerOpportunity": 2.8705882352941177,
+    "ppa": 0.0541763297896929,
+    "successRate": 0.4452405322415558
+   },
+   "offense": {
+    "explosiveness": 1.1584726021907175,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.489,
+     "averageStart": 69.2
+    },
+    "havoc": {
+     "db": 0.055,
+     "frontSeven": 0.076,
+     "total": 0.131
+    },
+    "plays": 1012,
+    "pointsPerOpportunity": 4.330275229357798,
+    "ppa": 0.2867652439099056,
+    "successRate": 0.5247035573122529
+   }
+  },
+  "Louisiana Tech": {
+   "defense": {
+    "explosiveness": 1.0871073095105361,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.339,
+     "averageStart": 70.9
+    },
+    "havoc": {
+     "db": 0.085,
+     "frontSeven": 0.144,
+     "total": 0.229
+    },
+    "plays": 953,
+    "pointsPerOpportunity": 3.037037037037037,
+    "ppa": -0.01639734327589664,
+    "successRate": 0.4155299055613851
+   },
+   "offense": {
+    "explosiveness": 1.1350434964065808,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.363,
+     "averageStart": 71.1
+    },
+    "havoc": {
+     "db": 0.071,
+     "frontSeven": 0.108,
+     "total": 0.179
+    },
+    "plays": 946,
+    "pointsPerOpportunity": 3.8876404494382024,
+    "ppa": 0.13233022882661125,
+    "successRate": 0.4630021141649049
+   }
+  },
+  "Louisville": {
+   "defense": {
+    "explosiveness": 1.2689508773704077,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.431,
+     "averageStart": 70
+    },
+    "havoc": {
+     "db": 0.088,
+     "frontSeven": 0.135,
+     "total": 0.222
+    },
+    "plays": 914,
+    "pointsPerOpportunity": 4.238095238095238,
+    "ppa": 0.17018188243061405,
+    "successRate": 0.4485776805251641
+   },
+   "offense": {
+    "explosiveness": 1.4793977824506475,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.337,
+     "averageStart": 70.9
+    },
+    "havoc": {
+     "db": 0.064,
+     "frontSeven": 0.18,
+     "total": 0.244
+    },
+    "plays": 877,
+    "pointsPerOpportunity": 4.025316455696203,
+    "ppa": 0.2201058382126864,
+    "successRate": 0.4321550741163056
+   }
+  },
+  "Marshall": {
+   "defense": {
+    "explosiveness": 1.2032301492837882,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.364,
+     "averageStart": 70.7
+    },
+    "havoc": {
+     "db": 0.07,
+     "frontSeven": 0.091,
+     "total": 0.161
+    },
+    "plays": 903,
+    "pointsPerOpportunity": 3.5675675675675675,
+    "ppa": 0.07749786628791934,
+    "successRate": 0.4219269102990033
+   },
+   "offense": {
+    "explosiveness": 1.1523350023754086,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.201,
+     "averageStart": 72.9
+    },
+    "havoc": {
+     "db": 0.055,
+     "frontSeven": 0.098,
+     "total": 0.154
+    },
+    "plays": 905,
+    "pointsPerOpportunity": 3.2531645569620253,
+    "ppa": 0.09168860656340345,
+    "successRate": 0.4243093922651934
+   }
+  },
+  "Maryland": {
+   "defense": {
+    "explosiveness": 1.0966603269844166,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.444,
+     "averageStart": 70
+    },
+    "havoc": {
+     "db": 0.057,
+     "frontSeven": 0.132,
+     "total": 0.19
+    },
+    "plays": 922,
+    "pointsPerOpportunity": 4.065934065934066,
+    "ppa": 0.14896167678499173,
+    "successRate": 0.4544468546637744
+   },
+   "offense": {
+    "explosiveness": 1.3713788436817778,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.341,
+     "averageStart": 70.4
+    },
+    "havoc": {
+     "db": 0.078,
+     "frontSeven": 0.154,
+     "total": 0.233
+    },
+    "plays": 765,
+    "pointsPerOpportunity": 3.5454545454545454,
+    "ppa": -0.02967825036360597,
+    "successRate": 0.3633986928104575
+   }
+  },
+  "Massachusetts": {
+   "defense": {
+    "explosiveness": 1.253927282820055,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.648,
+     "averageStart": 67.1
+    },
+    "havoc": {
+     "db": 0.046,
+     "frontSeven": 0.085,
+     "total": 0.131
+    },
+    "plays": 876,
+    "pointsPerOpportunity": 5.079207920792079,
+    "ppa": 0.34306956075789063,
+    "successRate": 0.5353881278538812
+   },
+   "offense": {
+    "explosiveness": 1.2198708456797047,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.486,
+     "averageStart": 68.6
+    },
+    "havoc": {
+     "db": 0.104,
+     "frontSeven": 0.168,
+     "total": 0.272
+    },
+    "plays": 827,
+    "pointsPerOpportunity": 3.15,
+    "ppa": -0.10496749603285337,
+    "successRate": 0.34461910519951633
+   }
+  },
+  "Memphis": {
+   "defense": {
+    "explosiveness": 1.2278988794224237,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.198,
+     "averageStart": 72.3
+    },
+    "havoc": {
+     "db": 0.067,
+     "frontSeven": 0.116,
+     "total": 0.183
+    },
+    "plays": 1011,
+    "pointsPerOpportunity": 3.6506024096385543,
+    "ppa": 0.0820898703909302,
+    "successRate": 0.39861523244312563
+   },
+   "offense": {
+    "explosiveness": 1.3617242769066058,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.513,
+     "averageStart": 68.9
+    },
+    "havoc": {
+     "db": 0.062,
+     "frontSeven": 0.147,
+     "total": 0.209
+    },
+    "plays": 1009,
+    "pointsPerOpportunity": 3.7264150943396226,
+    "ppa": 0.25229676467537504,
+    "successRate": 0.47472745292368684
+   }
+  },
+  "Miami": {
+   "defense": {
+    "explosiveness": 1.2961537652370847,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.323,
+     "averageStart": 71.2
+    },
+    "havoc": {
+     "db": 0.071,
+     "frontSeven": 0.196,
+     "total": 0.267
+    },
+    "plays": 863,
+    "pointsPerOpportunity": 3.15625,
+    "ppa": 0.015860395284372213,
+    "successRate": 0.35341830822711473
+   },
+   "offense": {
+    "explosiveness": 1.2545937884560046,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.581,
+     "averageStart": 67.4
+    },
+    "havoc": {
+     "db": 0.116,
+     "frontSeven": 0.13,
+     "total": 0.246
+    },
+    "plays": 853,
+    "pointsPerOpportunity": 3.5176470588235293,
+    "ppa": 0.07751931779564004,
+    "successRate": 0.4126611957796014
+   }
+  },
+  "Miami (OH)": {
+   "defense": {
+    "explosiveness": 1.1688928117708781,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.332,
+     "averageStart": 70.7
+    },
+    "havoc": {
+     "db": 0.06,
+     "frontSeven": 0.145,
+     "total": 0.205
+    },
+    "plays": 1020,
+    "pointsPerOpportunity": 3.7586206896551726,
+    "ppa": 0.0733770250663584,
+    "successRate": 0.42549019607843136
+   },
+   "offense": {
+    "explosiveness": 1.1236585797002263,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.504,
+     "averageStart": 68.6
+    },
+    "havoc": {
+     "db": 0.076,
+     "frontSeven": 0.158,
+     "total": 0.234
+    },
+    "plays": 894,
+    "pointsPerOpportunity": 3.0952380952380953,
+    "ppa": -0.012255669950277302,
+    "successRate": 0.38031319910514544
+   }
+  },
+  "Michigan": {
+   "defense": {
+    "explosiveness": 1.2011277358148347,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.22,
+     "averageStart": 72.6
+    },
+    "havoc": {
+     "db": 0.08,
+     "frontSeven": 0.139,
+     "total": 0.22
+    },
+    "plays": 846,
+    "pointsPerOpportunity": 3.1641791044776117,
+    "ppa": 0.02460186554518291,
+    "successRate": 0.375886524822695
+   },
+   "offense": {
+    "explosiveness": 1.1663440002984136,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.487,
+     "averageStart": 69.1
+    },
+    "havoc": {
+     "db": 0.078,
+     "frontSeven": 0.108,
+     "total": 0.186
+    },
+    "plays": 915,
+    "pointsPerOpportunity": 4.108695652173913,
+    "ppa": 0.14446519258444346,
+    "successRate": 0.4491803278688525
+   }
+  },
+  "Michigan State": {
+   "defense": {
+    "explosiveness": 1.202124065047778,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.313,
+     "averageStart": 71.3
+    },
+    "havoc": {
+     "db": 0.077,
+     "frontSeven": 0.175,
+     "total": 0.252
+    },
+    "plays": 853,
+    "pointsPerOpportunity": 3.36231884057971,
+    "ppa": 0.010265774961196667,
+    "successRate": 0.37631887456037516
+   },
+   "offense": {
+    "explosiveness": 1.1327648586914625,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.371,
+     "averageStart": 70.3
+    },
+    "havoc": {
+     "db": 0.08,
+     "frontSeven": 0.099,
+     "total": 0.179
+    },
+    "plays": 952,
+    "pointsPerOpportunity": 2.911111111111111,
+    "ppa": 0.017795299391652714,
+    "successRate": 0.4012605042016807
+   }
+  },
+  "Middle Tennessee": {
+   "defense": {
+    "explosiveness": 1.1338809229963847,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.445,
+     "averageStart": 69.5
+    },
+    "havoc": {
+     "db": 0.073,
+     "frontSeven": 0.127,
+     "total": 0.199
+    },
+    "plays": 908,
+    "pointsPerOpportunity": 3.6705882352941175,
+    "ppa": 0.15212910673747598,
+    "successRate": 0.4669603524229075
+   },
+   "offense": {
+    "explosiveness": 1.2439419690457831,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.149,
+     "averageStart": 73.5
+    },
+    "havoc": {
+     "db": 0.085,
+     "frontSeven": 0.119,
+     "total": 0.204
+    },
+    "plays": 780,
+    "pointsPerOpportunity": 3.6103896103896105,
+    "ppa": 0.1504748615518003,
+    "successRate": 0.4358974358974359
+   }
+  },
+  "Minnesota": {
+   "defense": {
+    "explosiveness": 1.1623357374786467,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.324,
+     "averageStart": 71.4
+    },
+    "havoc": {
+     "db": 0.103,
+     "frontSeven": 0.114,
+     "total": 0.217
+    },
+    "plays": 796,
+    "pointsPerOpportunity": 3.264705882352941,
+    "ppa": 0.007290945009882626,
+    "successRate": 0.40703517587939697
+   },
+   "offense": {
+    "explosiveness": 1.248811369630264,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.371,
+     "averageStart": 70.8
+    },
+    "havoc": {
+     "db": 0.073,
+     "frontSeven": 0.119,
+     "total": 0.192
+    },
+    "plays": 885,
+    "pointsPerOpportunity": 4.204819277108434,
+    "ppa": 0.24670564493122352,
+    "successRate": 0.47570621468926555
+   }
+  },
+  "Mississippi State": {
+   "defense": {
+    "explosiveness": 1.2498924175667816,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.517,
+     "averageStart": 68.6
+    },
+    "havoc": {
+     "db": 0.095,
+     "frontSeven": 0.137,
+     "total": 0.232
+    },
+    "plays": 831,
+    "pointsPerOpportunity": 3.857142857142857,
+    "ppa": 0.12587554185290148,
+    "successRate": 0.44885679903730447
+   },
+   "offense": {
+    "explosiveness": 1.2098609789539538,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.202,
+     "averageStart": 72.8
+    },
+    "havoc": {
+     "db": 0.076,
+     "frontSeven": 0.128,
+     "total": 0.204
+    },
+    "plays": 851,
+    "pointsPerOpportunity": 4.294871794871795,
+    "ppa": 0.17948895278598223,
+    "successRate": 0.4594594594594595
+   }
+  },
+  "Missouri": {
+   "defense": {
+    "explosiveness": 1.2704373849846153,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.157,
+     "averageStart": 73.2
+    },
+    "havoc": {
+     "db": 0.092,
+     "frontSeven": 0.132,
+     "total": 0.224
+    },
+    "plays": 782,
+    "pointsPerOpportunity": 2.857142857142857,
+    "ppa": -0.026927883834210048,
+    "successRate": 0.34271099744245526
+   },
+   "offense": {
+    "explosiveness": 1.0930574655019842,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.261,
+     "averageStart": 72.3
+    },
+    "havoc": {
+     "db": 0.069,
+     "frontSeven": 0.115,
+     "total": 0.184
+    },
+    "plays": 864,
+    "pointsPerOpportunity": 3.194444444444444,
+    "ppa": 0.0738960364894,
+    "successRate": 0.41550925925925924
+   }
+  },
+  "NC State": {
+   "defense": {
+    "explosiveness": 1.2353168533627394,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.436,
+     "averageStart": 70
+    },
+    "havoc": {
+     "db": 0.081,
+     "frontSeven": 0.132,
+     "total": 0.213
+    },
+    "plays": 868,
+    "pointsPerOpportunity": 3.6627906976744184,
+    "ppa": 0.16091290919918932,
+    "successRate": 0.41935483870967744
+   },
+   "offense": {
+    "explosiveness": 1.0809967441674087,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.164,
+     "averageStart": 73.7
+    },
+    "havoc": {
+     "db": 0.111,
+     "frontSeven": 0.14,
+     "total": 0.251
+    },
+    "plays": 899,
+    "pointsPerOpportunity": 3.4507042253521125,
+    "ppa": 0.025785832957106642,
+    "successRate": 0.42269187986651835
+   }
+  },
+  "Navy": {
+   "defense": {
+    "explosiveness": 1.186121643641189,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.37,
+     "averageStart": 70.2
+    },
+    "havoc": {
+     "db": 0.089,
+     "frontSeven": 0.154,
+     "total": 0.243
+    },
+    "plays": 790,
+    "pointsPerOpportunity": 3.1470588235294117,
+    "ppa": 0.045090099758415415,
+    "successRate": 0.389873417721519
+   },
+   "offense": {
+    "explosiveness": 1.3526506860130556,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.276,
+     "averageStart": 71.4
+    },
+    "havoc": {
+     "db": 0.021,
+     "frontSeven": 0.113,
+     "total": 0.134
+    },
+    "plays": 887,
+    "pointsPerOpportunity": 4.559523809523809,
+    "ppa": 0.289944450892058,
+    "successRate": 0.47801578354002255
+   }
+  },
+  "Nebraska": {
+   "defense": {
+    "explosiveness": 1.1453086130214032,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.328,
+     "averageStart": 71.4
+    },
+    "havoc": {
+     "db": 0.084,
+     "frontSeven": 0.171,
+     "total": 0.255
+    },
+    "plays": 843,
+    "pointsPerOpportunity": 3.41025641025641,
+    "ppa": 0.05000234107256501,
+    "successRate": 0.42704626334519574
+   },
+   "offense": {
+    "explosiveness": 1.1603840539909014,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.359,
+     "averageStart": 71
+    },
+    "havoc": {
+     "db": 0.048,
+     "frontSeven": 0.151,
+     "total": 0.199
+    },
+    "plays": 874,
+    "pointsPerOpportunity": 3.4691358024691357,
+    "ppa": 0.06893222770576854,
+    "successRate": 0.4302059496567506
+   }
+  },
+  "Nevada": {
+   "defense": {
+    "explosiveness": 1.3099023543456594,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.371,
+     "averageStart": 70.9
+    },
+    "havoc": {
+     "db": 0.066,
+     "frontSeven": 0.117,
+     "total": 0.183
+    },
+    "plays": 869,
+    "pointsPerOpportunity": 4.049382716049383,
+    "ppa": 0.15303046712204227,
+    "successRate": 0.4234752589182969
+   },
+   "offense": {
+    "explosiveness": 1.1583005841683258,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.337,
+     "averageStart": 70.4
+    },
+    "havoc": {
+     "db": 0.079,
+     "frontSeven": 0.179,
+     "total": 0.258
+    },
+    "plays": 948,
+    "pointsPerOpportunity": 3.011904761904762,
+    "ppa": 0.022924295736054173,
+    "successRate": 0.39662447257383965
+   }
+  },
+  "New Mexico": {
+   "defense": {
+    "explosiveness": 1.3379484977126725,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.436,
+     "averageStart": 69.6
+    },
+    "havoc": {
+     "db": 0.059,
+     "frontSeven": 0.101,
+     "total": 0.16
+    },
+    "plays": 871,
+    "pointsPerOpportunity": 3.951219512195122,
+    "ppa": 0.2483030933918753,
+    "successRate": 0.44202066590126293
+   },
+   "offense": {
+    "explosiveness": 1.1886167207252338,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.18,
+     "averageStart": 73.3
+    },
+    "havoc": {
+     "db": 0.069,
+     "frontSeven": 0.11,
+     "total": 0.179
+    },
+    "plays": 843,
+    "pointsPerOpportunity": 3.125,
+    "ppa": 0.016629410200654355,
+    "successRate": 0.40213523131672596
+   }
+  },
+  "New Mexico State": {
+   "defense": {
+    "explosiveness": 1.1813124394287555,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.439,
+     "averageStart": 69.5
+    },
+    "havoc": {
+     "db": 0.065,
+     "frontSeven": 0.093,
+     "total": 0.158
+    },
+    "plays": 894,
+    "pointsPerOpportunity": 4,
+    "ppa": 0.2302768001846524,
+    "successRate": 0.4854586129753915
+   },
+   "offense": {
+    "explosiveness": 1.1041431141793554,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.459,
+     "averageStart": 69
+    },
+    "havoc": {
+     "db": 0.081,
+     "frontSeven": 0.152,
+     "total": 0.233
+    },
+    "plays": 842,
+    "pointsPerOpportunity": 2.9594594594594597,
+    "ppa": -0.00022346210674392195,
+    "successRate": 0.3978622327790974
+   }
+  },
+  "North Carolina": {
+   "defense": {
+    "explosiveness": 1.1850140459417506,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.286,
+     "averageStart": 71.2
+    },
+    "havoc": {
+     "db": 0.074,
+     "frontSeven": 0.137,
+     "total": 0.211
+    },
+    "plays": 905,
+    "pointsPerOpportunity": 3.074074074074074,
+    "ppa": 0.052204745100316974,
+    "successRate": 0.41325966850828727
+   },
+   "offense": {
+    "explosiveness": 1.2800713255757017,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.262,
+     "averageStart": 72.2
+    },
+    "havoc": {
+     "db": 0.057,
+     "frontSeven": 0.138,
+     "total": 0.195
+    },
+    "plays": 974,
+    "pointsPerOpportunity": 4,
+    "ppa": 0.22103790303665674,
+    "successRate": 0.45687885010266943
+   }
+  },
+  "North Texas": {
+   "defense": {
+    "explosiveness": 1.263321007805479,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.305,
+     "averageStart": 71.4
+    },
+    "havoc": {
+     "db": 0.069,
+     "frontSeven": 0.115,
+     "total": 0.184
+    },
+    "plays": 875,
+    "pointsPerOpportunity": 3.9078947368421053,
+    "ppa": 0.1447896783055271,
+    "successRate": 0.42857142857142855
+   },
+   "offense": {
+    "explosiveness": 1.2399413744897227,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.559,
+     "averageStart": 67.9
+    },
+    "havoc": {
+     "db": 0.079,
+     "frontSeven": 0.136,
+     "total": 0.215
+    },
+    "plays": 866,
+    "pointsPerOpportunity": 3.4457831325301207,
+    "ppa": 0.0632691163611365,
+    "successRate": 0.42725173210161665
+   }
+  },
+  "Northern Illinois": {
+   "defense": {
+    "explosiveness": 1.21762937619513,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.577,
+     "averageStart": 67.6
+    },
+    "havoc": {
+     "db": 0.049,
+     "frontSeven": 0.142,
+     "total": 0.191
+    },
+    "plays": 774,
+    "pointsPerOpportunity": 3.728395061728395,
+    "ppa": 0.1124628111818348,
+    "successRate": 0.4263565891472868
+   },
+   "offense": {
+    "explosiveness": 1.1846421263948763,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.106,
+     "averageStart": 74
+    },
+    "havoc": {
+     "db": 0.101,
+     "frontSeven": 0.165,
+     "total": 0.266
+    },
+    "plays": 838,
+    "pointsPerOpportunity": 3.6129032258064515,
+    "ppa": 0.010792426565556379,
+    "successRate": 0.3937947494033413
+   }
+  },
+  "Northwestern": {
+   "defense": {
+    "explosiveness": 1.1369774365390064,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.609,
+     "averageStart": 67.4
+    },
+    "havoc": {
+     "db": 0.088,
+     "frontSeven": 0.117,
+     "total": 0.205
+    },
+    "plays": 806,
+    "pointsPerOpportunity": 3.257142857142857,
+    "ppa": 0.029240665165625228,
+    "successRate": 0.39081885856079407
+   },
+   "offense": {
+    "explosiveness": 1.069662432512652,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.261,
+     "averageStart": 72.1
+    },
+    "havoc": {
+     "db": 0.092,
+     "frontSeven": 0.157,
+     "total": 0.249
+    },
+    "plays": 848,
+    "pointsPerOpportunity": 2.8813559322033897,
+    "ppa": -0.07080067870624929,
+    "successRate": 0.36556603773584906
+   }
+  },
+  "Notre Dame": {
+   "defense": {
+    "explosiveness": 1.0738074797139712,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.153,
+     "averageStart": 73.7
+    },
+    "havoc": {
+     "db": 0.068,
+     "frontSeven": 0.19,
+     "total": 0.258
+    },
+    "plays": 906,
+    "pointsPerOpportunity": 3.1194029850746268,
+    "ppa": -0.029098030849175664,
+    "successRate": 0.39072847682119205
+   },
+   "offense": {
+    "explosiveness": 1.2734825084261947,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.484,
+     "averageStart": 69
+    },
+    "havoc": {
+     "db": 0.071,
+     "frontSeven": 0.116,
+     "total": 0.187
+    },
+    "plays": 900,
+    "pointsPerOpportunity": 4.076923076923077,
+    "ppa": 0.21615735358110608,
+    "successRate": 0.4588888888888889
+   }
+  },
+  "Ohio": {
+   "defense": {
+    "explosiveness": 1.1921388646905964,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.153,
+     "averageStart": 73.4
+    },
+    "havoc": {
+     "db": 0.073,
+     "frontSeven": 0.109,
+     "total": 0.182
+    },
+    "plays": 895,
+    "pointsPerOpportunity": 3.447058823529412,
+    "ppa": 0.15939930851290324,
+    "successRate": 0.43798882681564244
+   },
+   "offense": {
+    "explosiveness": 1.1993795946263754,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.564,
+     "averageStart": 67.7
+    },
+    "havoc": {
+     "db": 0.07,
+     "frontSeven": 0.102,
+     "total": 0.172
+    },
+    "plays": 872,
+    "pointsPerOpportunity": 4.090909090909091,
+    "ppa": 0.25277817932190366,
+    "successRate": 0.49426605504587157
+   }
+  },
+  "Ohio State": {
+   "defense": {
+    "explosiveness": 1.2042309939820448,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.096,
+     "averageStart": 73.8
+    },
+    "havoc": {
+     "db": 0.098,
+     "frontSeven": 0.177,
+     "total": 0.275
+    },
+    "plays": 880,
+    "pointsPerOpportunity": 2.5172413793103448,
+    "ppa": -0.09501070287687519,
+    "successRate": 0.3340909090909091
+   },
+   "offense": {
+    "explosiveness": 1.2883375479784804,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.635,
+     "averageStart": 67
+    },
+    "havoc": {
+     "db": 0.032,
+     "frontSeven": 0.095,
+     "total": 0.126
+    },
+    "plays": 1077,
+    "pointsPerOpportunity": 4.582677165354331,
+    "ppa": 0.34538035447313076,
+    "successRate": 0.5078922934076138
+   }
+  },
+  "Oklahoma": {
+   "defense": {
+    "explosiveness": 1.2427393199770076,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.242,
+     "averageStart": 72
+    },
+    "havoc": {
+     "db": 0.065,
+     "frontSeven": 0.173,
+     "total": 0.238
+    },
+    "plays": 890,
+    "pointsPerOpportunity": 3.7261904761904763,
+    "ppa": 0.11137232993062222,
+    "successRate": 0.41460674157303373
+   },
+   "offense": {
+    "explosiveness": 1.2432509136334504,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.309,
+     "averageStart": 71.5
+    },
+    "havoc": {
+     "db": 0.056,
+     "frontSeven": 0.11,
+     "total": 0.167
+    },
+    "plays": 960,
+    "pointsPerOpportunity": 4.287128712871287,
+    "ppa": 0.35991855743627915,
+    "successRate": 0.5395833333333333
+   }
+  },
+  "Oklahoma State": {
+   "defense": {
+    "explosiveness": 1.2076176761829969,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.309,
+     "averageStart": 71.4
+    },
+    "havoc": {
+     "db": 0.103,
+     "frontSeven": 0.111,
+     "total": 0.214
+    },
+    "plays": 939,
+    "pointsPerOpportunity": 3.5294117647058822,
+    "ppa": 0.08020368611693574,
+    "successRate": 0.42385516506922255
+   },
+   "offense": {
+    "explosiveness": 1.2110782763479409,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.287,
+     "averageStart": 72.2
+    },
+    "havoc": {
+     "db": 0.063,
+     "frontSeven": 0.145,
+     "total": 0.208
+    },
+    "plays": 942,
+    "pointsPerOpportunity": 3.4683544303797467,
+    "ppa": 0.1510479185039023,
+    "successRate": 0.44798301486199577
+   }
+  },
+  "Old Dominion": {
+   "defense": {
+    "explosiveness": 1.1883673330371618,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.546,
+     "averageStart": 68.6
+    },
+    "havoc": {
+     "db": 0.076,
+     "frontSeven": 0.139,
+     "total": 0.216
+    },
+    "plays": 798,
+    "pointsPerOpportunity": 3.8181818181818183,
+    "ppa": 0.08365492359725928,
+    "successRate": 0.4273182957393484
+   },
+   "offense": {
+    "explosiveness": 1.1608553905542236,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.481,
+     "averageStart": 68.4
+    },
+    "havoc": {
+     "db": 0.073,
+     "frontSeven": 0.183,
+     "total": 0.256
+    },
+    "plays": 821,
+    "pointsPerOpportunity": 2.6031746031746033,
+    "ppa": -0.10535309342451743,
+    "successRate": 0.3520097442143727
+   }
+  },
+  "Ole Miss": {
+   "defense": {
+    "explosiveness": 1.2285898526420445,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.288,
+     "averageStart": 71.7
+    },
+    "havoc": {
+     "db": 0.069,
+     "frontSeven": 0.139,
+     "total": 0.208
+    },
+    "plays": 872,
+    "pointsPerOpportunity": 3.088607594936709,
+    "ppa": 0.14106037186560488,
+    "successRate": 0.4426605504587156
+   },
+   "offense": {
+    "explosiveness": 1.3077461972643982,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.195,
+     "averageStart": 72.5
+    },
+    "havoc": {
+     "db": 0.106,
+     "frontSeven": 0.114,
+     "total": 0.22
+    },
+    "plays": 900,
+    "pointsPerOpportunity": 3.126582278481013,
+    "ppa": 0.1171408027606286,
+    "successRate": 0.41888888888888887
+   }
+  },
+  "Oregon": {
+   "defense": {
+    "explosiveness": 1.0440141196769301,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.153,
+     "averageStart": 73.4
+    },
+    "havoc": {
+     "db": 0.091,
+     "frontSeven": 0.128,
+     "total": 0.219
+    },
+    "plays": 987,
+    "pointsPerOpportunity": 2.432098765432099,
+    "ppa": -0.05738871179225906,
+    "successRate": 0.3860182370820669
+   },
+   "offense": {
+    "explosiveness": 1.2186830599098204,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.477,
+     "averageStart": 69.3
+    },
+    "havoc": {
+     "db": 0.05,
+     "frontSeven": 0.101,
+     "total": 0.151
+    },
+    "plays": 961,
+    "pointsPerOpportunity": 3.98019801980198,
+    "ppa": 0.22830488539323823,
+    "successRate": 0.46514047866805414
+   }
+  },
+  "Oregon State": {
+   "defense": {
+    "explosiveness": 1.2797377902630425,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.427,
+     "averageStart": 69.9
+    },
+    "havoc": {
+     "db": 0.055,
+     "frontSeven": 0.133,
+     "total": 0.188
+    },
+    "plays": 894,
+    "pointsPerOpportunity": 3.8241758241758244,
+    "ppa": 0.18785476329087744,
+    "successRate": 0.4552572706935123
+   },
+   "offense": {
+    "explosiveness": 1.2704707229075127,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.245,
+     "averageStart": 72.2
+    },
+    "havoc": {
+     "db": 0.078,
+     "frontSeven": 0.097,
+     "total": 0.175
+    },
+    "plays": 835,
+    "pointsPerOpportunity": 4.571428571428571,
+    "ppa": 0.19414588480940972,
+    "successRate": 0.4562874251497006
+   }
+  },
+  "Penn State": {
+   "defense": {
+    "explosiveness": 1.254148606368733,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.06,
+     "averageStart": 74.9
+    },
+    "havoc": {
+     "db": 0.067,
+     "frontSeven": 0.153,
+     "total": 0.22
+    },
+    "plays": 946,
+    "pointsPerOpportunity": 2.689189189189189,
+    "ppa": -0.0025376526225829653,
+    "successRate": 0.36469344608879495
+   },
+   "offense": {
+    "explosiveness": 1.2666593251767309,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.579,
+     "averageStart": 67.9
+    },
+    "havoc": {
+     "db": 0.064,
+     "frontSeven": 0.137,
+     "total": 0.201
+    },
+    "plays": 891,
+    "pointsPerOpportunity": 4.315217391304348,
+    "ppa": 0.21054474197555534,
+    "successRate": 0.45342312008978675
+   }
+  },
+  "Pittsburgh": {
+   "defense": {
+    "explosiveness": 1.1580880550233679,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.351,
+     "averageStart": 70.6
+    },
+    "havoc": {
+     "db": 0.129,
+     "frontSeven": 0.153,
+     "total": 0.282
+    },
+    "plays": 924,
+    "pointsPerOpportunity": 3.4583333333333335,
+    "ppa": 0.0021504568402936283,
+    "successRate": 0.3647186147186147
+   },
+   "offense": {
+    "explosiveness": 1.013435351691538,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.245,
+     "averageStart": 72.4
+    },
+    "havoc": {
+     "db": 0.096,
+     "frontSeven": 0.108,
+     "total": 0.203
+    },
+    "plays": 973,
+    "pointsPerOpportunity": 2.619047619047619,
+    "ppa": 0.0018025486949666612,
+    "successRate": 0.40698869475847893
+   }
+  },
+  "Purdue": {
+   "defense": {
+    "explosiveness": 1.2198896436260203,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.597,
+     "averageStart": 67.8
+    },
+    "havoc": {
+     "db": 0.06,
+     "frontSeven": 0.133,
+     "total": 0.193
+    },
+    "plays": 882,
+    "pointsPerOpportunity": 3.2988505747126435,
+    "ppa": 0.13933242445498925,
+    "successRate": 0.4421768707482993
+   },
+   "offense": {
+    "explosiveness": 1.1598635513023505,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.103,
+     "averageStart": 74.7
+    },
+    "havoc": {
+     "db": 0.104,
+     "frontSeven": 0.127,
+     "total": 0.231
+    },
+    "plays": 874,
+    "pointsPerOpportunity": 4,
+    "ppa": 0.04187320704417976,
+    "successRate": 0.41418764302059496
+   }
+  },
+  "Rice": {
+   "defense": {
+    "explosiveness": 1.187226906046182,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.114,
+     "averageStart": 74.4
+    },
+    "havoc": {
+     "db": 0.083,
+     "frontSeven": 0.136,
+     "total": 0.219
+    },
+    "plays": 772,
+    "pointsPerOpportunity": 3.806451612903226,
+    "ppa": 0.1561119794853639,
+    "successRate": 0.43005181347150256
+   },
+   "offense": {
+    "explosiveness": 1.158142144669645,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.405,
+     "averageStart": 69.7
+    },
+    "havoc": {
+     "db": 0.08,
+     "frontSeven": 0.151,
+     "total": 0.231
+    },
+    "plays": 763,
+    "pointsPerOpportunity": 3.3174603174603177,
+    "ppa": -0.017404941370732303,
+    "successRate": 0.37745740498034075
+   }
+  },
+  "Rutgers": {
+   "defense": {
+    "explosiveness": 1.2204470172753725,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.418,
+     "averageStart": 70.7
+    },
+    "havoc": {
+     "db": 0.071,
+     "frontSeven": 0.09,
+     "total": 0.16
+    },
+    "plays": 836,
+    "pointsPerOpportunity": 4.093023255813954,
+    "ppa": 0.23275030761061868,
+    "successRate": 0.46411483253588515
+   },
+   "offense": {
+    "explosiveness": 1.066205476561439,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.228,
+     "averageStart": 72.6
+    },
+    "havoc": {
+     "db": 0.067,
+     "frontSeven": 0.132,
+     "total": 0.199
+    },
+    "plays": 745,
+    "pointsPerOpportunity": 2.6382978723404253,
+    "ppa": -0.11467522928935112,
+    "successRate": 0.3395973154362416
+   }
+  },
+  "SMU": {
+   "defense": {
+    "explosiveness": 1.2730017468097958,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.266,
+     "averageStart": 72.3
+    },
+    "havoc": {
+     "db": 0.089,
+     "frontSeven": 0.16,
+     "total": 0.249
+    },
+    "plays": 1019,
+    "pointsPerOpportunity": 3.6263736263736264,
+    "ppa": 0.08957064322680794,
+    "successRate": 0.41609421000981356
+   },
+   "offense": {
+    "explosiveness": 1.2861942299191231,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.516,
+     "averageStart": 68.4
+    },
+    "havoc": {
+     "db": 0.07,
+     "frontSeven": 0.102,
+     "total": 0.172
+    },
+    "plays": 1046,
+    "pointsPerOpportunity": 4.25,
+    "ppa": 0.18676332571274787,
+    "successRate": 0.4378585086042065
+   }
+  },
+  "San Diego State": {
+   "defense": {
+    "explosiveness": 1.0745023339371966,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.006,
+     "averageStart": 76.1
+    },
+    "havoc": {
+     "db": 0.121,
+     "frontSeven": 0.143,
+     "total": 0.264
+    },
+    "plays": 812,
+    "pointsPerOpportunity": 2.5357142857142856,
+    "ppa": -0.07559478529142133,
+    "successRate": 0.3682266009852217
+   },
+   "offense": {
+    "explosiveness": 1.0470299505445384,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.511,
+     "averageStart": 68.9
+    },
+    "havoc": {
+     "db": 0.07,
+     "frontSeven": 0.138,
+     "total": 0.209
+    },
+    "plays": 954,
+    "pointsPerOpportunity": 2.7848101265822787,
+    "ppa": 0.035408547752929696,
+    "successRate": 0.40670859538784065
+   }
+  },
+  "San Jos\u00e9 State": {
+   "defense": {
+    "explosiveness": 1.1033249649964711,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.271,
+     "averageStart": 72.2
+    },
+    "havoc": {
+     "db": 0.061,
+     "frontSeven": 0.124,
+     "total": 0.185
+    },
+    "plays": 920,
+    "pointsPerOpportunity": 3.7529411764705882,
+    "ppa": 0.13084884749217576,
+    "successRate": 0.4706521739130435
+   },
+   "offense": {
+    "explosiveness": 1.190390419929075,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.372,
+     "averageStart": 70.5
+    },
+    "havoc": {
+     "db": 0.131,
+     "frontSeven": 0.089,
+     "total": 0.22
+    },
+    "plays": 824,
+    "pointsPerOpportunity": 4.146341463414634,
+    "ppa": 0.16497282470429578,
+    "successRate": 0.4550970873786408
+   }
+  },
+  "South Alabama": {
+   "defense": {
+    "explosiveness": 1.0943889912648677,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.569,
+     "averageStart": 68.5
+    },
+    "havoc": {
+     "db": 0.064,
+     "frontSeven": 0.12,
+     "total": 0.184
+    },
+    "plays": 864,
+    "pointsPerOpportunity": 3.6,
+    "ppa": 0.11917567080550588,
+    "successRate": 0.45717592592592593
+   },
+   "offense": {
+    "explosiveness": 1.1374215361490043,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.135,
+     "averageStart": 73.9
+    },
+    "havoc": {
+     "db": 0.062,
+     "frontSeven": 0.161,
+     "total": 0.222
+    },
+    "plays": 796,
+    "pointsPerOpportunity": 2.890625,
+    "ppa": -0.04982797222127565,
+    "successRate": 0.37814070351758794
+   }
+  },
+  "South Carolina": {
+   "defense": {
+    "explosiveness": 1.176385145103062,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.2,
+     "averageStart": 73.3
+    },
+    "havoc": {
+     "db": 0.082,
+     "frontSeven": 0.117,
+     "total": 0.199
+    },
+    "plays": 870,
+    "pointsPerOpportunity": 2.9594594594594597,
+    "ppa": 0.07548712187640533,
+    "successRate": 0.4149425287356322
+   },
+   "offense": {
+    "explosiveness": 1.1020691055353695,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.3,
+     "averageStart": 71.5
+    },
+    "havoc": {
+     "db": 0.082,
+     "frontSeven": 0.105,
+     "total": 0.187
+    },
+    "plays": 879,
+    "pointsPerOpportunity": 3.014705882352941,
+    "ppa": 0.021291681533150936,
+    "successRate": 0.4072810011376564
+   }
+  },
+  "South Florida": {
+   "defense": {
+    "explosiveness": 1.1785678893520255,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.495,
+     "averageStart": 68.7
+    },
+    "havoc": {
+     "db": 0.05,
+     "frontSeven": 0.194,
+     "total": 0.244
+    },
+    "plays": 897,
+    "pointsPerOpportunity": 3.2790697674418605,
+    "ppa": 0.08568245602317481,
+    "successRate": 0.4459308807134894
+   },
+   "offense": {
+    "explosiveness": 1.2014572129870469,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.347,
+     "averageStart": 70.8
+    },
+    "havoc": {
+     "db": 0.054,
+     "frontSeven": 0.174,
+     "total": 0.228
+    },
+    "plays": 780,
+    "pointsPerOpportunity": 3.5522388059701493,
+    "ppa": 0.05066726316634741,
+    "successRate": 0.3858974358974359
+   }
+  },
+  "Southern Miss": {
+   "defense": {
+    "explosiveness": 1.3312448215855397,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.403,
+     "averageStart": 70.6
+    },
+    "havoc": {
+     "db": 0.058,
+     "frontSeven": 0.15,
+     "total": 0.208
+    },
+    "plays": 811,
+    "pointsPerOpportunity": 3.375,
+    "ppa": 0.09450953473733147,
+    "successRate": 0.3921085080147966
+   },
+   "offense": {
+    "explosiveness": 1.323064735793106,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.201,
+     "averageStart": 72.8
+    },
+    "havoc": {
+     "db": 0.072,
+     "frontSeven": 0.143,
+     "total": 0.216
+    },
+    "plays": 886,
+    "pointsPerOpportunity": 3,
+    "ppa": 0.06892253324312823,
+    "successRate": 0.39954853273137697
+   }
+  },
+  "Stanford": {
+   "defense": {
+    "explosiveness": 1.2049413312635426,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.238,
+     "averageStart": 72.5
+    },
+    "havoc": {
+     "db": 0.063,
+     "frontSeven": 0.12,
+     "total": 0.183
+    },
+    "plays": 832,
+    "pointsPerOpportunity": 3.7857142857142856,
+    "ppa": 0.1928835068971345,
+    "successRate": 0.4807692307692308
+   },
+   "offense": {
+    "explosiveness": 1.1553180929983105,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.157,
+     "averageStart": 73.3
+    },
+    "havoc": {
+     "db": 0.101,
+     "frontSeven": 0.12,
+     "total": 0.221
+    },
+    "plays": 804,
+    "pointsPerOpportunity": 3.3134328358208953,
+    "ppa": 0.10428017535473964,
+    "successRate": 0.42786069651741293
+   }
+  },
+  "Syracuse": {
+   "defense": {
+    "explosiveness": 1.249036287919869,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.188,
+     "averageStart": 73.1
+    },
+    "havoc": {
+     "db": 0.092,
+     "frontSeven": 0.109,
+     "total": 0.201
+    },
+    "plays": 930,
+    "pointsPerOpportunity": 3.7837837837837838,
+    "ppa": 0.09459351072169933,
+    "successRate": 0.432258064516129
+   },
+   "offense": {
+    "explosiveness": 1.2246727467930638,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.489,
+     "averageStart": 68.7
+    },
+    "havoc": {
+     "db": 0.053,
+     "frontSeven": 0.144,
+     "total": 0.197
+    },
+    "plays": 924,
+    "pointsPerOpportunity": 3.2222222222222223,
+    "ppa": 0.052780119516263824,
+    "successRate": 0.38636363636363635
+   }
+  },
+  "TCU": {
+   "defense": {
+    "explosiveness": 1.2442351327104753,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.341,
+     "averageStart": 71
+    },
+    "havoc": {
+     "db": 0.102,
+     "frontSeven": 0.116,
+     "total": 0.218
+    },
+    "plays": 783,
+    "pointsPerOpportunity": 3.646153846153846,
+    "ppa": 0.02404957605742525,
+    "successRate": 0.3716475095785441
+   },
+   "offense": {
+    "explosiveness": 1.063400126691959,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.453,
+     "averageStart": 69.8
+    },
+    "havoc": {
+     "db": 0.074,
+     "frontSeven": 0.131,
+     "total": 0.206
+    },
+    "plays": 929,
+    "pointsPerOpportunity": 3.642857142857143,
+    "ppa": 0.08358069595176805,
+    "successRate": 0.43595263724434874
+   }
+  },
+  "Temple": {
+   "defense": {
+    "explosiveness": 1.2727044026286498,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.341,
+     "averageStart": 70.7
+    },
+    "havoc": {
+     "db": 0.067,
+     "frontSeven": 0.13,
+     "total": 0.197
+    },
+    "plays": 1005,
+    "pointsPerOpportunity": 2.944444444444444,
+    "ppa": 0.02591357891958612,
+    "successRate": 0.39104477611940297
+   },
+   "offense": {
+    "explosiveness": 1.209775195687738,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.281,
+     "averageStart": 71.9
+    },
+    "havoc": {
+     "db": 0.073,
+     "frontSeven": 0.102,
+     "total": 0.175
+    },
+    "plays": 958,
+    "pointsPerOpportunity": 3.392405063291139,
+    "ppa": 0.04298189504344853,
+    "successRate": 0.4175365344467641
+   }
+  },
+  "Tennessee": {
+   "defense": {
+    "explosiveness": 1.118270892365704,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.308,
+     "averageStart": 71.3
+    },
+    "havoc": {
+     "db": 0.082,
+     "frontSeven": 0.114,
+     "total": 0.195
+    },
+    "plays": 880,
+    "pointsPerOpportunity": 2.8875,
+    "ppa": 0.0293607529184915,
+    "successRate": 0.4147727272727273
+   },
+   "offense": {
+    "explosiveness": 1.2378668124309842,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.335,
+     "averageStart": 71.1
+    },
+    "havoc": {
+     "db": 0.075,
+     "frontSeven": 0.121,
+     "total": 0.196
+    },
+    "plays": 835,
+    "pointsPerOpportunity": 3.1621621621621623,
+    "ppa": 0.06515393908441033,
+    "successRate": 0.41077844311377243
+   }
+  },
+  "Texas": {
+   "defense": {
+    "explosiveness": 1.1705130958636694,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.266,
+     "averageStart": 71.6
+    },
+    "havoc": {
+     "db": 0.062,
+     "frontSeven": 0.121,
+     "total": 0.183
+    },
+    "plays": 934,
+    "pointsPerOpportunity": 3.3516483516483517,
+    "ppa": 0.11654700555992806,
+    "successRate": 0.4464668094218415
+   },
+   "offense": {
+    "explosiveness": 1.2340287008200876,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.261,
+     "averageStart": 72
+    },
+    "havoc": {
+     "db": 0.072,
+     "frontSeven": 0.118,
+     "total": 0.19
+    },
+    "plays": 956,
+    "pointsPerOpportunity": 4.182795698924731,
+    "ppa": 0.24854375654779753,
+    "successRate": 0.4790794979079498
+   }
+  },
+  "Texas A&M": {
+   "defense": {
+    "explosiveness": 1.213455186680561,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.226,
+     "averageStart": 72.8
+    },
+    "havoc": {
+     "db": 0.092,
+     "frontSeven": 0.126,
+     "total": 0.218
+    },
+    "plays": 856,
+    "pointsPerOpportunity": 3.055555555555556,
+    "ppa": 0.06758267885454093,
+    "successRate": 0.39953271028037385
+   },
+   "offense": {
+    "explosiveness": 1.0775878813403188,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.423,
+     "averageStart": 69.8
+    },
+    "havoc": {
+     "db": 0.09,
+     "frontSeven": 0.107,
+     "total": 0.197
+    },
+    "plays": 898,
+    "pointsPerOpportunity": 4.189873417721519,
+    "ppa": 0.13216831762639697,
+    "successRate": 0.4755011135857461
+   }
+  },
+  "Texas State": {
+   "defense": {
+    "explosiveness": 1.078304270659117,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.618,
+     "averageStart": 67.5
+    },
+    "havoc": {
+     "db": 0.066,
+     "frontSeven": 0.08,
+     "total": 0.146
+    },
+    "plays": 790,
+    "pointsPerOpportunity": 4.05,
+    "ppa": 0.15994165607530522,
+    "successRate": 0.45949367088607596
+   },
+   "offense": {
+    "explosiveness": 1.3371638964270167,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.225,
+     "averageStart": 72.6
+    },
+    "havoc": {
+     "db": 0.088,
+     "frontSeven": 0.157,
+     "total": 0.245
+    },
+    "plays": 702,
+    "pointsPerOpportunity": 2.5689655172413794,
+    "ppa": -0.07482364357557718,
+    "successRate": 0.3561253561253561
+   }
+  },
+  "Texas Tech": {
+   "defense": {
+    "explosiveness": 1.339216734355116,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.172,
+     "averageStart": 73.3
+    },
+    "havoc": {
+     "db": 0.063,
+     "frontSeven": 0.132,
+     "total": 0.195
+    },
+    "plays": 887,
+    "pointsPerOpportunity": 3.24390243902439,
+    "ppa": 0.17604310110914642,
+    "successRate": 0.42390078917700114
+   },
+   "offense": {
+    "explosiveness": 1.0976403649859767,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.33,
+     "averageStart": 71
+    },
+    "havoc": {
+     "db": 0.089,
+     "frontSeven": 0.099,
+     "total": 0.188
+    },
+    "plays": 955,
+    "pointsPerOpportunity": 3.393258426966292,
+    "ppa": 0.12704597421929759,
+    "successRate": 0.45340314136125653
+   }
+  },
+  "Toledo": {
+   "defense": {
+    "explosiveness": 1.2902508636407828,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.345,
+     "averageStart": 71
+    },
+    "havoc": {
+     "db": 0.077,
+     "frontSeven": 0.119,
+     "total": 0.196
+    },
+    "plays": 873,
+    "pointsPerOpportunity": 4.059523809523809,
+    "ppa": 0.21311262893920674,
+    "successRate": 0.45933562428407787
+   },
+   "offense": {
+    "explosiveness": 1.2277031377326857,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.274,
+     "averageStart": 72.2
+    },
+    "havoc": {
+     "db": 0.084,
+     "frontSeven": 0.135,
+     "total": 0.219
+    },
+    "plays": 866,
+    "pointsPerOpportunity": 3.5194805194805197,
+    "ppa": 0.12774558578280149,
+    "successRate": 0.4284064665127021
+   }
+  },
+  "Troy": {
+   "defense": {
+    "explosiveness": 1.2869443169770542,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.337,
+     "averageStart": 70.9
+    },
+    "havoc": {
+     "db": 0.052,
+     "frontSeven": 0.116,
+     "total": 0.168
+    },
+    "plays": 850,
+    "pointsPerOpportunity": 4.038461538461538,
+    "ppa": 0.16205365854239726,
+    "successRate": 0.4505882352941176
+   },
+   "offense": {
+    "explosiveness": 1.1826624704342956,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.326,
+     "averageStart": 71.7
+    },
+    "havoc": {
+     "db": 0.088,
+     "frontSeven": 0.102,
+     "total": 0.19
+    },
+    "plays": 906,
+    "pointsPerOpportunity": 3.8636363636363638,
+    "ppa": 0.15973580887249603,
+    "successRate": 0.46688741721854304
+   }
+  },
+  "Tulane": {
+   "defense": {
+    "explosiveness": 1.2489599966219291,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.317,
+     "averageStart": 71
+    },
+    "havoc": {
+     "db": 0.075,
+     "frontSeven": 0.124,
+     "total": 0.199
+    },
+    "plays": 905,
+    "pointsPerOpportunity": 3.9358974358974357,
+    "ppa": 0.09495406619846729,
+    "successRate": 0.40773480662983425
+   },
+   "offense": {
+    "explosiveness": 1.2411256786953655,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.443,
+     "averageStart": 70
+    },
+    "havoc": {
+     "db": 0.041,
+     "frontSeven": 0.115,
+     "total": 0.156
+    },
+    "plays": 957,
+    "pointsPerOpportunity": 3.7,
+    "ppa": 0.17181502820793249,
+    "successRate": 0.4618599791013584
+   }
+  },
+  "Tulsa": {
+   "defense": {
+    "explosiveness": 1.2524437703654572,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.42,
+     "averageStart": 70.1
+    },
+    "havoc": {
+     "db": 0.071,
+     "frontSeven": 0.11,
+     "total": 0.18
+    },
+    "plays": 849,
+    "pointsPerOpportunity": 3.972972972972973,
+    "ppa": 0.10281006778473467,
+    "successRate": 0.38987043580683156
+   },
+   "offense": {
+    "explosiveness": 1.2569279322095486,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.217,
+     "averageStart": 72.9
+    },
+    "havoc": {
+     "db": 0.109,
+     "frontSeven": 0.141,
+     "total": 0.25
+    },
+    "plays": 959,
+    "pointsPerOpportunity": 3.493827160493827,
+    "ppa": 0.08687188283405697,
+    "successRate": 0.3983315954118874
+   }
+  },
+  "UAB": {
+   "defense": {
+    "explosiveness": 1.2642216609750927,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.341,
+     "averageStart": 70.7
+    },
+    "havoc": {
+     "db": 0.072,
+     "frontSeven": 0.193,
+     "total": 0.265
+    },
+    "plays": 903,
+    "pointsPerOpportunity": 2.960526315789474,
+    "ppa": -0.05746593757988249,
+    "successRate": 0.34219269102990035
+   },
+   "offense": {
+    "explosiveness": 1.1800780105718718,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.375,
+     "averageStart": 70.7
+    },
+    "havoc": {
+     "db": 0.062,
+     "frontSeven": 0.141,
+     "total": 0.202
+    },
+    "plays": 910,
+    "pointsPerOpportunity": 3.011904761904762,
+    "ppa": -0.011958037973105327,
+    "successRate": 0.3923076923076923
+   }
+  },
+  "UCF": {
+   "defense": {
+    "explosiveness": 1.178180771458455,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.271,
+     "averageStart": 71.8
+    },
+    "havoc": {
+     "db": 0.111,
+     "frontSeven": 0.158,
+     "total": 0.269
+    },
+    "plays": 998,
+    "pointsPerOpportunity": 3.2133333333333334,
+    "ppa": -0.01190852202538493,
+    "successRate": 0.3667334669338677
+   },
+   "offense": {
+    "explosiveness": 1.3737349486217272,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.331,
+     "averageStart": 71.3
+    },
+    "havoc": {
+     "db": 0.053,
+     "frontSeven": 0.111,
+     "total": 0.164
+    },
+    "plays": 1025,
+    "pointsPerOpportunity": 4,
+    "ppa": 0.2510112962731017,
+    "successRate": 0.45658536585365855
+   }
+  },
+  "UCLA": {
+   "defense": {
+    "explosiveness": 1.2846537543759848,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.32,
+     "averageStart": 70.6
+    },
+    "havoc": {
+     "db": 0.051,
+     "frontSeven": 0.121,
+     "total": 0.172
+    },
+    "plays": 826,
+    "pointsPerOpportunity": 4.2439024390243905,
+    "ppa": 0.2566728451578109,
+    "successRate": 0.4782082324455206
+   },
+   "offense": {
+    "explosiveness": 1.198487023563315,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.337,
+     "averageStart": 70.6
+    },
+    "havoc": {
+     "db": 0.081,
+     "frontSeven": 0.161,
+     "total": 0.243
+    },
+    "plays": 923,
+    "pointsPerOpportunity": 3.3552631578947367,
+    "ppa": 0.05889387551038833,
+    "successRate": 0.437703141928494
+   }
+  },
+  "UConn": {
+   "defense": {
+    "explosiveness": 1.2913950729238515,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.34,
+     "averageStart": 71.3
+    },
+    "havoc": {
+     "db": 0.066,
+     "frontSeven": 0.085,
+     "total": 0.15
+    },
+    "plays": 804,
+    "pointsPerOpportunity": 4.573170731707317,
+    "ppa": 0.26267433814511604,
+    "successRate": 0.5
+   },
+   "offense": {
+    "explosiveness": 1.2764981544207339,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.321,
+     "averageStart": 71.1
+    },
+    "havoc": {
+     "db": 0.073,
+     "frontSeven": 0.138,
+     "total": 0.211
+    },
+    "plays": 820,
+    "pointsPerOpportunity": 2.591549295774648,
+    "ppa": -0.019337374465770923,
+    "successRate": 0.37682926829268293
+   }
+  },
+  "UL Monroe": {
+   "defense": {
+    "explosiveness": 1.2433095755011612,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.285,
+     "averageStart": 71.6
+    },
+    "havoc": {
+     "db": 0.05,
+     "frontSeven": 0.11,
+     "total": 0.161
+    },
+    "plays": 878,
+    "pointsPerOpportunity": 4.5064935064935066,
+    "ppa": 0.19624578145801017,
+    "successRate": 0.47266514806378135
+   },
+   "offense": {
+    "explosiveness": 1.2554109203122188,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.219,
+     "averageStart": 72.5
+    },
+    "havoc": {
+     "db": 0.086,
+     "frontSeven": 0.066,
+     "total": 0.152
+    },
+    "plays": 877,
+    "pointsPerOpportunity": 3.738095238095238,
+    "ppa": 0.15718269531606954,
+    "successRate": 0.43557582668187
+   }
+  },
+  "UNLV": {
+   "defense": {
+    "explosiveness": 1.1886394787048808,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.496,
+     "averageStart": 68.7
+    },
+    "havoc": {
+     "db": 0.068,
+     "frontSeven": 0.097,
+     "total": 0.165
+    },
+    "plays": 855,
+    "pointsPerOpportunity": 3.5227272727272725,
+    "ppa": 0.14956865206525327,
+    "successRate": 0.45380116959064326
+   },
+   "offense": {
+    "explosiveness": 1.2386661597372188,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.238,
+     "averageStart": 72.3
+    },
+    "havoc": {
+     "db": 0.086,
+     "frontSeven": 0.098,
+     "total": 0.183
+    },
+    "plays": 840,
+    "pointsPerOpportunity": 3.3134328358208953,
+    "ppa": 0.023383983668892317,
+    "successRate": 0.4
+   }
+  },
+  "USC": {
+   "defense": {
+    "explosiveness": 1.1316743290371236,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.288,
+     "averageStart": 71.9
+    },
+    "havoc": {
+     "db": 0.078,
+     "frontSeven": 0.114,
+     "total": 0.193
+    },
+    "plays": 944,
+    "pointsPerOpportunity": 3.611764705882353,
+    "ppa": 0.15337526884484745,
+    "successRate": 0.4682203389830508
+   },
+   "offense": {
+    "explosiveness": 1.1479546718984546,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.251,
+     "averageStart": 72.4
+    },
+    "havoc": {
+     "db": 0.075,
+     "frontSeven": 0.131,
+     "total": 0.206
+    },
+    "plays": 916,
+    "pointsPerOpportunity": 4.181818181818182,
+    "ppa": 0.20891419532083372,
+    "successRate": 0.49890829694323147
+   }
+  },
+  "UTEP": {
+   "defense": {
+    "explosiveness": 1.3190090987868002,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.532,
+     "averageStart": 68
+    },
+    "havoc": {
+     "db": 0.057,
+     "frontSeven": 0.073,
+     "total": 0.13
+    },
+    "plays": 784,
+    "pointsPerOpportunity": 4.372093023255814,
+    "ppa": 0.29806849087631787,
+    "successRate": 0.4732142857142857
+   },
+   "offense": {
+    "explosiveness": 1.2175450447716134,
+    "fieldPosition": {
+     "averagePredictedPoints": 0.987,
+     "averageStart": 75.3
+    },
+    "havoc": {
+     "db": 0.078,
+     "frontSeven": 0.147,
+     "total": 0.226
+    },
+    "plays": 780,
+    "pointsPerOpportunity": 3.5714285714285716,
+    "ppa": 0.07094074159899791,
+    "successRate": 0.3974358974358974
+   }
+  },
+  "UTSA": {
+   "defense": {
+    "explosiveness": 1.2451036224198169,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.52,
+     "averageStart": 68.7
+    },
+    "havoc": {
+     "db": 0.054,
+     "frontSeven": 0.17,
+     "total": 0.224
+    },
+    "plays": 808,
+    "pointsPerOpportunity": 3.715909090909091,
+    "ppa": 0.14620533617723205,
+    "successRate": 0.46163366336633666
+   },
+   "offense": {
+    "explosiveness": 1.1518823974575643,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.132,
+     "averageStart": 73.9
+    },
+    "havoc": {
+     "db": 0.073,
+     "frontSeven": 0.154,
+     "total": 0.226
+    },
+    "plays": 826,
+    "pointsPerOpportunity": 3.1333333333333333,
+    "ppa": 0.006414726613098981,
+    "successRate": 0.387409200968523
+   }
+  },
+  "Utah": {
+   "defense": {
+    "explosiveness": 1.2436978486442118,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.164,
+     "averageStart": 73.2
+    },
+    "havoc": {
+     "db": 0.113,
+     "frontSeven": 0.12,
+     "total": 0.233
+    },
+    "plays": 820,
+    "pointsPerOpportunity": 2.564516129032258,
+    "ppa": -0.0519305260151919,
+    "successRate": 0.3597560975609756
+   },
+   "offense": {
+    "explosiveness": 1.1894785025009127,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.343,
+     "averageStart": 70.8
+    },
+    "havoc": {
+     "db": 0.041,
+     "frontSeven": 0.112,
+     "total": 0.153
+    },
+    "plays": 919,
+    "pointsPerOpportunity": 3.9021739130434785,
+    "ppa": 0.22878863317901063,
+    "successRate": 0.4896626768226333
+   }
+  },
+  "Utah State": {
+   "defense": {
+    "explosiveness": 1.07508076584599,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.32,
+     "averageStart": 71.2
+    },
+    "havoc": {
+     "db": 0.082,
+     "frontSeven": 0.11,
+     "total": 0.192
+    },
+    "plays": 1026,
+    "pointsPerOpportunity": 3.670103092783505,
+    "ppa": 0.10730677040265524,
+    "successRate": 0.46296296296296297
+   },
+   "offense": {
+    "explosiveness": 1.1431023509525515,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.195,
+     "averageStart": 72.7
+    },
+    "havoc": {
+     "db": 0.09,
+     "frontSeven": 0.103,
+     "total": 0.193
+    },
+    "plays": 985,
+    "pointsPerOpportunity": 3.4597701149425286,
+    "ppa": 0.08031746596498847,
+    "successRate": 0.4355329949238579
+   }
+  },
+  "Vanderbilt": {
+   "defense": {
+    "explosiveness": 1.2087742658422742,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.343,
+     "averageStart": 71.1
+    },
+    "havoc": {
+     "db": 0.062,
+     "frontSeven": 0.123,
+     "total": 0.185
+    },
+    "plays": 806,
+    "pointsPerOpportunity": 3.566265060240964,
+    "ppa": 0.18276892239540068,
+    "successRate": 0.46774193548387094
+   },
+   "offense": {
+    "explosiveness": 1.2109683226140258,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.132,
+     "averageStart": 73.7
+    },
+    "havoc": {
+     "db": 0.092,
+     "frontSeven": 0.135,
+     "total": 0.227
+    },
+    "plays": 753,
+    "pointsPerOpportunity": 2.5384615384615383,
+    "ppa": -0.04398575186198183,
+    "successRate": 0.35723771580345287
+   }
+  },
+  "Virginia": {
+   "defense": {
+    "explosiveness": 1.3469312321098312,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.155,
+     "averageStart": 73.4
+    },
+    "havoc": {
+     "db": 0.087,
+     "frontSeven": 0.136,
+     "total": 0.223
+    },
+    "plays": 915,
+    "pointsPerOpportunity": 3.5833333333333335,
+    "ppa": 0.10350004797569431,
+    "successRate": 0.4021857923497268
+   },
+   "offense": {
+    "explosiveness": 1.1158760958541212,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.709,
+     "averageStart": 65.7
+    },
+    "havoc": {
+     "db": 0.091,
+     "frontSeven": 0.12,
+     "total": 0.211
+    },
+    "plays": 982,
+    "pointsPerOpportunity": 3.93,
+    "ppa": 0.12806367353013867,
+    "successRate": 0.46028513238289204
+   }
+  },
+  "Virginia Tech": {
+   "defense": {
+    "explosiveness": 1.367623311234741,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.243,
+     "averageStart": 72.2
+    },
+    "havoc": {
+     "db": 0.077,
+     "frontSeven": 0.136,
+     "total": 0.213
+    },
+    "plays": 905,
+    "pointsPerOpportunity": 3.1973684210526314,
+    "ppa": 0.03559232577312997,
+    "successRate": 0.36906077348066296
+   },
+   "offense": {
+    "explosiveness": 1.1073612945856641,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.442,
+     "averageStart": 69.4
+    },
+    "havoc": {
+     "db": 0.049,
+     "frontSeven": 0.128,
+     "total": 0.177
+    },
+    "plays": 899,
+    "pointsPerOpportunity": 4.073170731707317,
+    "ppa": 0.10033221606912146,
+    "successRate": 0.43159065628476084
+   }
+  },
+  "Wake Forest": {
+   "defense": {
+    "explosiveness": 1.1972367477129555,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.234,
+     "averageStart": 72.3
+    },
+    "havoc": {
+     "db": 0.073,
+     "frontSeven": 0.123,
+     "total": 0.196
+    },
+    "plays": 953,
+    "pointsPerOpportunity": 3.7023809523809526,
+    "ppa": 0.10393563097621637,
+    "successRate": 0.4144805876180483
+   },
+   "offense": {
+    "explosiveness": 1.143577321002125,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.279,
+     "averageStart": 71.5
+    },
+    "havoc": {
+     "db": 0.091,
+     "frontSeven": 0.092,
+     "total": 0.183
+    },
+    "plays": 1079,
+    "pointsPerOpportunity": 3.911111111111111,
+    "ppa": 0.10633152353668174,
+    "successRate": 0.42446709916589437
+   }
+  },
+  "Washington": {
+   "defense": {
+    "explosiveness": 1.0355025525226171,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.143,
+     "averageStart": 73.6
+    },
+    "havoc": {
+     "db": 0.058,
+     "frontSeven": 0.117,
+     "total": 0.175
+    },
+    "plays": 890,
+    "pointsPerOpportunity": 2.5443037974683542,
+    "ppa": 0.0047067401204905065,
+    "successRate": 0.42134831460674155
+   },
+   "offense": {
+    "explosiveness": 1.1430267577895203,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.581,
+     "averageStart": 68.1
+    },
+    "havoc": {
+     "db": 0.049,
+     "frontSeven": 0.112,
+     "total": 0.162
+    },
+    "plays": 889,
+    "pointsPerOpportunity": 4.0256410256410255,
+    "ppa": 0.17945793602871613,
+    "successRate": 0.4645669291338583
+   }
+  },
+  "Washington State": {
+   "defense": {
+    "explosiveness": 1.204357603147206,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.337,
+     "averageStart": 70.9
+    },
+    "havoc": {
+     "db": 0.055,
+     "frontSeven": 0.113,
+     "total": 0.168
+    },
+    "plays": 895,
+    "pointsPerOpportunity": 3.752808988764045,
+    "ppa": 0.15312586582394674,
+    "successRate": 0.46368715083798884
+   },
+   "offense": {
+    "explosiveness": 1.1232630936395993,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.35,
+     "averageStart": 70.4
+    },
+    "havoc": {
+     "db": 0.115,
+     "frontSeven": 0.07,
+     "total": 0.184
+    },
+    "plays": 934,
+    "pointsPerOpportunity": 4.587628865979381,
+    "ppa": 0.1840802325718427,
+    "successRate": 0.5107066381156317
+   }
+  },
+  "West Virginia": {
+   "defense": {
+    "explosiveness": 1.0812477537066294,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.305,
+     "averageStart": 71.2
+    },
+    "havoc": {
+     "db": 0.076,
+     "frontSeven": 0.129,
+     "total": 0.204
+    },
+    "plays": 886,
+    "pointsPerOpportunity": 3.8076923076923075,
+    "ppa": 0.12047417329077101,
+    "successRate": 0.4582392776523702
+   },
+   "offense": {
+    "explosiveness": 1.230551857755391,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.375,
+     "averageStart": 70.6
+    },
+    "havoc": {
+     "db": 0.086,
+     "frontSeven": 0.185,
+     "total": 0.271
+    },
+    "plays": 801,
+    "pointsPerOpportunity": 3.101449275362319,
+    "ppa": -0.009378641274638439,
+    "successRate": 0.36704119850187267
+   }
+  },
+  "Western Kentucky": {
+   "defense": {
+    "explosiveness": 1.2253692808523433,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.15,
+     "averageStart": 73.2
+    },
+    "havoc": {
+     "db": 0.079,
+     "frontSeven": 0.102,
+     "total": 0.181
+    },
+    "plays": 847,
+    "pointsPerOpportunity": 2.7971014492753623,
+    "ppa": -0.0006179001509208325,
+    "successRate": 0.3789846517119244
+   },
+   "offense": {
+    "explosiveness": 1.1180028260947137,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.476,
+     "averageStart": 69.5
+    },
+    "havoc": {
+     "db": 0.079,
+     "frontSeven": 0.115,
+     "total": 0.193
+    },
+    "plays": 915,
+    "pointsPerOpportunity": 2.9529411764705884,
+    "ppa": 0.08211232037767571,
+    "successRate": 0.4459016393442623
+   }
+  },
+  "Western Michigan": {
+   "defense": {
+    "explosiveness": 1.1190773079610437,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.274,
+     "averageStart": 71.6
+    },
+    "havoc": {
+     "db": 0.078,
+     "frontSeven": 0.144,
+     "total": 0.222
+    },
+    "plays": 949,
+    "pointsPerOpportunity": 3.2758620689655173,
+    "ppa": 0.05525717983077449,
+    "successRate": 0.4488935721812434
+   },
+   "offense": {
+    "explosiveness": 1.2845594696841807,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.491,
+     "averageStart": 68.8
+    },
+    "havoc": {
+     "db": 0.096,
+     "frontSeven": 0.102,
+     "total": 0.198
+    },
+    "plays": 926,
+    "pointsPerOpportunity": 3.7294117647058824,
+    "ppa": 0.20613474741202423,
+    "successRate": 0.44600431965442766
+   }
+  },
+  "Wisconsin": {
+   "defense": {
+    "explosiveness": 1.3371379357836468,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.219,
+     "averageStart": 72.1
+    },
+    "havoc": {
+     "db": 0.108,
+     "frontSeven": 0.167,
+     "total": 0.275
+    },
+    "plays": 845,
+    "pointsPerOpportunity": 3.014925373134328,
+    "ppa": -0.03467892258471571,
+    "successRate": 0.35502958579881655
+   },
+   "offense": {
+    "explosiveness": 1.0793665385453646,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.486,
+     "averageStart": 69.2
+    },
+    "havoc": {
+     "db": 0.035,
+     "frontSeven": 0.12,
+     "total": 0.155
+    },
+    "plays": 973,
+    "pointsPerOpportunity": 4.076086956521739,
+    "ppa": 0.21208535864897793,
+    "successRate": 0.49640287769784175
+   }
+  },
+  "Wyoming": {
+   "defense": {
+    "explosiveness": 1.162439131289997,
+    "fieldPosition": {
+     "averagePredictedPoints": -1.197,
+     "averageStart": 72.3
+    },
+    "havoc": {
+     "db": 0.089,
+     "frontSeven": 0.125,
+     "total": 0.214
+    },
+    "plays": 959,
+    "pointsPerOpportunity": 2.3698630136986303,
+    "ppa": -0.021914754265991543,
+    "successRate": 0.38894681960375393
+   },
+   "offense": {
+    "explosiveness": 1.240753960018136,
+    "fieldPosition": {
+     "averagePredictedPoints": 1.444,
+     "averageStart": 69.8
+    },
+    "havoc": {
+     "db": 0.064,
+     "frontSeven": 0.092,
+     "total": 0.156
+    },
+    "plays": 845,
+    "pointsPerOpportunity": 3.3157894736842106,
+    "ppa": 0.11170816443127225,
+    "successRate": 0.40473372781065087
+   }
+  }
+ },
+ "kind": "advanced_stats",
+ "scope": "team-level derived",
+ "season": 2019
+}
