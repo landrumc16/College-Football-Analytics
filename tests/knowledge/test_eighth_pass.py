@@ -38,8 +38,8 @@ def test_committed_discovery_batches_are_valid_and_honest_about_review():
     data = discovery.load_all()
     for path in batches:
         b = json.loads(path.read_text())
-        others = [x for x in discovery.load_batches() if x.get("batch") != b["batch"]]
-        assert discovery.check_batch(b, discovery.merge(discovery.pk.load(), others)) == [], path.name
+        prior = discovery.prior_batches(path)
+        assert discovery.check_batch(b, discovery.merge(discovery.pk.load(), prior)) == [], path.name
         assert all(s.get("review") in discovery.REVIEW_LEVELS for s in b["sources"]), path.name
     assert len(data["entries"]) > 83
 
@@ -64,3 +64,23 @@ def test_blue_chip_exceptions_are_checked_against_the_published_ratio(league, mo
     assert not r["supported"]
     assert any("in-house stars" in d for d in r["data_quality"])
     assert all(p["url"].startswith("https://") for p in ss.PUBLIC_BLUE_CHIP)
+
+
+def test_a_later_cycle_can_only_revisit_entries_that_exist():
+    b = _batch()
+    b["entries"][0]["revisits"] = ["pk/c1/odd-stack-335"]
+    assert any("revisits unknown entry" in p for p in discovery.check_batch(b))
+    existing = {"sources": [], "entries": [{"id": "pk/c1/odd-stack-335", "title": "3-3-5 odd stack"}]}
+    assert discovery.check_batch(b, existing) == []
+    merged = discovery.merge({"sources": [], "entries": [{"id": "pk/c1/odd-stack-335", "title": "x", "domain": "defense"}],
+                              "connections": []}, [b])
+    assert merged["entries"][-1]["revisits"] == ["pk/c1/odd-stack-335"]
+
+
+def test_discovery_run_log_records_every_cycle_and_its_review_level():
+    log = discovery.runs()
+    ids = [r["id"] for r in log["runs"]]
+    assert ids[:2] == ["2026-12-09-r1", "2026-12-09-r2"]          # the blocked run stays recorded
+    summary_runs = [r for r in log["runs"] if r.get("pages_read") == 0 and r["outcome"].startswith("completed")]
+    assert len(summary_runs) >= 2 and all("search" in r["method"] for r in summary_runs)
+    assert any(r.get("revisits") for r in summary_runs)            # later cycles revisit earlier conclusions

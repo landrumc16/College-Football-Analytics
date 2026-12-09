@@ -47,6 +47,14 @@ def load_batches(directory=BATCHES):
     return [json.loads(p.read_bytes()) for p in sorted(Path(directory).glob("*.json"))] if Path(directory).exists() else []
 
 
+def prior_batches(batch_path, directory=BATCHES):
+    """The batches filed before this one (file names sort in filing order): what a batch is checked against, so a
+    later cycle may revisit an earlier one but a batch is never compared with itself or with later cycles."""
+    name = Path(batch_path).name
+    paths = sorted(Path(directory).glob("*.json")) if Path(directory).exists() else []
+    return [json.loads(p.read_bytes()) for p in paths if p.name < name]
+
+
 def check_batch(batch, existing=None):
     """Problems with one discovery batch (an empty list means it can be merged)."""
     problems, existing = [], existing or {"sources": [], "entries": []}
@@ -74,6 +82,7 @@ def check_batch(batch, existing=None):
         ids.add(s.get("id"))
     by_id = {s["id"]: {"review": s.get("review", "page read")} for s in batch["sources"]}
     titles = {e["title"].lower() for e in existing["entries"]}
+    known_entries = {e.get("id") for e in existing["entries"]}
     slugs = set()
     for e in batch["entries"]:
         name = e.get("slug", "?")
@@ -99,6 +108,9 @@ def check_batch(batch, existing=None):
         if e.get("confidence") == "high" and e.get("sources") and all(
                 by_id.get(sid, {}).get("review") == "search summary" for sid in e["sources"]):
             problems.append(f"entry {name}: summary-only sources support at most moderate confidence")
+        for prior in e.get("revisits", []):   # a later cycle confirming, narrowing or correcting an earlier entry
+            if prior not in known_entries:
+                problems.append(f"entry {name}: revisits unknown entry {prior}")
         if e.get("player_evaluation"):
             problems.append(f"entry {name}: player evaluations need the stronger evidence standard, not this tier")
         if e.get("title", "").lower() in titles:
@@ -122,9 +134,11 @@ def merge(base, batches):
             entry = {"id": f"pk/{b['batch']}/{e['slug']}", "concept": e.get("concept"), "domain": e["domain"], "title": e["title"],
                      "knowledge": e["knowledge"], "status": e["status"], "sources": e.get("sources", []),
                      "confidence": e.get("confidence", "moderate"), "batch": b["batch"]}
-            for key in ("open_questions", "contradiction", "testable", "teams"):
+            for key in ("open_questions", "contradiction", "testable", "teams", "revisits"):
                 if e.get(key):
                     entry[key] = e[key]
+            if isinstance(entry.get("contradiction"), str):   # batches may state the disagreement in plain words
+                entry["contradiction"] = {"finding": entry["contradiction"], "resolution": "unresolved"}
             data["entries"].append(entry)
         data["batches"].append({"batch": b["batch"], "accessed": b["accessed"], "sources": len(b["sources"]),
                                 "entries": len(b["entries"])})
@@ -247,8 +261,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if args.cmd == "check":
         candidate = json.loads(Path(args.batch).read_bytes())
-        others = [b for b in load_batches() if b.get("batch") != candidate.get("batch")]
-        problems = check_batch(candidate, merge(pk.load(), others))   # never compare a batch with itself
+        problems = check_batch(candidate, merge(pk.load(), prior_batches(args.batch)))
         print("\n".join(problems) or "batch is valid")
         return 1 if problems else 0
     report = cycle()
