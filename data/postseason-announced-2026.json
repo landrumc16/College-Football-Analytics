@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-09T16:04:15.822465+00:00",
+ "retrieved_at": "2026-12-09T18:06:16.134630+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -48,6 +48,10 @@
     {
      "publisher": "https://tulsahurricane.com",
      "url": "https://tulsahurricane.com/calendar.ashx/calendar.ics?sport_id=1"
+    },
+    {
+     "publisher": "https://theamerican.org",
+     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
     },
     {
      "publisher": "https://conferenceusa.com",
@@ -117,6 +121,10 @@
     {
      "publisher": "https://uconnhuskies.com",
      "url": "https://uconnhuskies.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://theamerican.org",
+     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
     }
    ]
   },
@@ -602,6 +610,10 @@
     {
      "publisher": "https://theacc.com",
      "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://theamerican.org",
+     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
     }
    ]
   },
