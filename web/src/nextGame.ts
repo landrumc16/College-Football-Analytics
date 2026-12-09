@@ -30,13 +30,17 @@ export function usePostseason(): Postseason | null {
   return data
 }
 
-// A playoff round in the label ("CFP First Round", "Rose Bowl - CFP Quarterfinal"), not a ranking such as "#16 CFP".
-export const isCfp = (g: { label?: string | null }) => /\bCFP (First Round|Quarterfinal|Semifinal|National Championship)\b/i.test(g.label || '')
+// A playoff round in the label ("CFP First Round", "Rose Bowl - CFP Quarterfinal", or the provider's spelled-out
+// "College Football Playoff First Round Game"), not a ranking such as "#16 CFP".
+export const isCfp = (g: { label?: string | null }) => /\b(CFP|College Football Playoff) (First Round|Quarterfinal|Semifinal|National Championship)\b/i.test(g.label || '')
 const seedOf = (seeds: Seed[] | null, team: string) => seeds?.find(s => s.team === team)?.seed ?? null
+// The app's short playoff wording for the provider's spelled-out label ("College Football Playoff First Round Game" →
+// "CFP First Round"), so a playoff card reads the same whichever source named the round.
+export const shortCfpLabel = (label: string) => label.replace(/\bCollege Football Playoff\b/i, 'CFP').replace(/^(CFP (?:First Round|Quarterfinal|Semifinal|National Championship)) Game\b/i, '$1')
 
 export function fromPostseason(g: PostseasonGame, seeds: Seed[] | null): NextGame {
   const cfp = isCfp(g)
-  return { key: `post-${g.game_id}`, home: g.home, away: g.away, neutral: g.neutral_site, label: g.label || 'Postseason', start: g.start_date,
+  return { key: `post-${g.game_id}`, home: g.home, away: g.away, neutral: g.neutral_site, label: cfp ? shortCfpLabel(g.label || '') : g.label || 'Postseason', start: g.start_date,
     homeSeed: cfp ? seedOf(seeds, g.home) : null, awaySeed: cfp ? seedOf(seeds, g.away) : null, cfp,
     forecast: g.prediction ? { homeWin: g.prediction.home_win_probability, homeMargin: g.prediction.home_margin, winner: g.prediction.predicted_winner } : null, regular: null }
 }

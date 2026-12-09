@@ -1,0 +1,13 @@
+{
+  "release": "CFP provider round labels and official seeds on the Home Featured Matchups card (owner decision 2026-12-09: Option A)",
+  "head_ref": "hotfix/cfp-provider-round-labels",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "web/src/EditorialHome.tsx": {
+      "sha256": "584d7d27579ae45236d99b4eeaa4b8b1dbb83bcb99be92e77dd3395c70fc1840",
+      "reason": "Owner-approved 2026-12-09 (Option A): official CFP seeds sit on a separate compact line above each team name on phones (inline on wider screens), keeping the approved larger first-card team-name font and the two-screen Home; no data, forecast or behaviour change"
+    }
+  }
+}
