@@ -1,6 +1,6 @@
 {
  "schema": "requirement-assessments/1",
- "assessed": "2026-12-09 (sixth pass; first assessed 2026-12-08)",
+ "assessed": "2026-12-09 (seventh pass; first assessed 2026-12-08)",
  "feasibility_scale": {
   "implemented": "Delivered in the sixth pass with implementation and test evidence (nonproduction RC)",
   "feasible_now": "Engineering in this environment; no decision or new source needed",
@@ -43,7 +43,7 @@
   },
   {
    "id": "D-04",
-   "current_implementation": "19 interaction entries and 19 countermeasures filed; 18 are marked 'commonly described, unresolved'.",
+   "current_implementation": "19 interaction entries and 19 countermeasures filed; 18 are marked 'commonly described, unresolved'. Seventh pass: one interaction is now measured at team-season level: offensive pace raises the same team's yards allowed per game more than per play (difference in r 0.22, 95% 0.19-0.25, replicated in both halves; study tempo-defense-interaction). Play-level interactions remain unresolved.",
    "dependency": "Play-level linkage of an offensive look to the defensive response and the result, from the D-01 and D-02 charting source.",
    "next_action": "None in engineering; the 18 unresolved interactions stay unresolved until charted plays exist.",
    "information_required": "Charted plays that pair formation, response and outcome, with enough samples per pairing.",
@@ -123,7 +123,7 @@
   },
   {
    "id": "E-01",
-   "current_implementation": "2014-2015 acquired under owner approval (run 48212823350, 54/54 calls): 3,067 games, 128 FBS members each season, provider season records reconciled 128/128 each season, AP/Coaches/CFP poll snapshots, team statistics; filed and used by every study and program file.",
+   "current_implementation": "2014-2015 acquired under owner approval (run 48212823350, 54/54 calls): 3,067 games, 128 FBS members each season, provider season records reconciled 128/128 each season, AP/Coaches/CFP poll snapshots, team statistics; filed and used by every study and program file. Seventh pass: every FBS program can be asked five multi-department questions (src/cfa_knowledge/football_questions.py) that join its own record with the national studies and public knowledge, citing each record; run for all 138 programs of 2026 without error, with missing data listed as unknown.",
    "dependency": "Production migration approval (DR-4) to show it publicly.",
    "next_action": "Owner decision DR-4.",
    "information_required": "CFBD 2014-2015 games and statistics (existing terms).",
@@ -173,7 +173,7 @@
   },
   {
    "id": "E-06",
-   "current_implementation": "Detection (artifact digests), investigation (registered protocols), validation (replication halves) and learning (filed findings, null results, blocked questions) exist. Adapting the forecast is not built: the incumbent engine is protected.",
+   "current_implementation": "Detection (artifact digests), investigation (registered protocols), validation (replication halves) and learning (filed findings, null results, blocked questions) exist. Adapting the forecast is not built: the incumbent engine is protected. Seventh pass: the public-knowledge loop is automated except reading and writing (src/cfa_knowledge/discovery.py): agenda from gaps, unsupported concepts, untested principles and open V10 agenda items; batch validation; ledger merge; filing; concept and program connection; next gaps. Unsuccessful runs are filed as such.",
    "dependency": "Any change to prediction methodology needs explicit owner approval, which is not given.",
    "next_action": "Link findings to the existing challenger walk-forward framework as candidate features only, recorded as owner-decision records. The incumbent is not changed.",
    "information_required": "Challenger evaluation results and owner decisions.",
@@ -213,7 +213,7 @@
   },
   {
    "id": "F-04",
-   "current_implementation": "Registered study recruiting-residual-persistence: the residual of research rating on four-class talent repeats year to year (r 0.45, 95% 0.39-0.51, replicated), but adds almost nothing once this season's rating and next season's talent are known (r -0.02); every program file shows its own performance against recruiting by season. Labelled team level.",
+   "current_implementation": "Registered study recruiting-residual-persistence: the residual of research rating on four-class talent repeats year to year (r 0.45, 95% 0.39-0.51, replicated), but adds almost nothing once this season's rating and next season's talent are known (r -0.02); every program file shows its own performance against recruiting by season. Labelled team level. Seventh pass: program answers state team-level unit development (expected-points rank change over four seasons) next to recruiting effectiveness and the national persistence finding; no player is evaluated.",
    "dependency": "Team level: none. Person level: names and the CFBD reply.",
    "next_action": "None for this scope; re-runs each new season through the research cycle (H-01).",
    "information_required": "Filed ratings and recruiting aggregates.",
@@ -433,7 +433,7 @@
   },
   {
    "id": "H-07",
-   "current_implementation": "Team-level recruiting and the multi-year study are filed.",
+   "current_implementation": "Team-level recruiting and the multi-year study are filed. Seventh pass: the public 'blue-chip ratio' rule was tested against our record: 5 of 7 champions met 50% (Michigan 2023 and Indiana 2025 did not; both kept as contradictions), while teams at or above 50% finished top four of our ratings 31% of the time against 1% below it.",
    "dependency": "The F family.",
    "next_action": "As F-01 and F-04.",
    "information_required": "As F-01.",
@@ -453,7 +453,7 @@
   },
   {
    "id": "H-09",
-   "current_implementation": "Topics 15 (COVID 2020 residual) and 19 (realignment trajectories) registered and run with full protocols: 2020 persistence was lower than typical (difference -0.13, 95% -0.26 to -0.02; filed as a null result because the replication criterion is not met) and moves to a stronger conference showed no distinguishable change (-1.4 points, 95% -4.7 to 1.9). Every study states 'confirmatory' or 'exploratory' registration.",
+   "current_implementation": "Topics 15 (COVID 2020 residual) and 19 (realignment trajectories) registered and run with full protocols: 2020 persistence was lower than typical (difference -0.13, 95% -0.26 to -0.02; filed as a null result because the replication criterion is not met) and moves to a stronger conference showed no distinguishable change (-1.4 points, 95% -4.7 to 1.9). Every study states 'confirmatory' or 'exploratory' registration. Seventh pass: five public principles tested against 2014-2025 team seasons (efficiency vs explosiveness, havoc, tempo interaction, finishing drives, blue-chip ratio); four supported, one not supported as stated; each linked to the public entry and library concept it tests.",
    "dependency": "None.",
    "next_action": "None for this scope; re-runs each new season through the research cycle (H-01).",
    "information_required": "Filed games, memberships and ratings.",
@@ -483,7 +483,7 @@
   },
   {
    "id": "H-12",
-   "current_implementation": "Failed runs are filed as study runs with status 'failed' and the error; blocked studies are filed as blocked questions, never null results; superseded verdicts stay retrievable with their history; answered questions link to their verdict. Each verdict type is retrievable (test_research_cycle.py).",
+   "current_implementation": "Failed runs are filed as study runs with status 'failed' and the error; blocked studies are filed as blocked questions, never null results; superseded verdicts stay retrievable with their history; answered questions link to their verdict. Each verdict type is retrievable (test_research_cycle.py). Seventh pass: a discovery run blocked by the network policy is filed as a blocked run with zero pages read; the not-supported blue-chip rule and its contradicting champions are filed beside the public statement, whose status is unchanged.",
    "dependency": "None.",
    "next_action": "None for this scope; re-runs each new season through the research cycle (H-01).",
    "information_required": "Filed run receipts.",

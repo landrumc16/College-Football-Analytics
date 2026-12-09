@@ -609,7 +609,8 @@ class Importer:
         rid = {key: cfa_id(e["kind"], "football-concepts/" + key) for key, e in entries.items()}
         # Owner direction 2026-12-09: dated claims are re-evaluated against the practical public-knowledge ledger.
         from . import public_knowledge
-        ledger = public_knowledge.load(source(public_knowledge.LEDGER))
+        from .discovery import load_all
+        ledger = load_all(source(public_knowledge.LEDGER))   # base ledger plus accepted discovery batches
         done = set()
 
         def file_entry(key, trail=()):
@@ -737,4 +738,9 @@ def populate(catalog: Catalog, history: bool = True, identities: Identities | No
         # P8: the institutional learning workflow, demonstrated on the acquired topics and refused for person-level names.
         from .learning_workflow import demonstrate
         imp.learning = demonstrate(imp) if imp.research_cycle else None
+        # Seventh pass: data-quality reconciliation of the acquired shares, then the public discovery cycle (agenda,
+        # batches, connections, next gaps) on the final state of the catalog.
+        from . import discovery, reconciliation
+        imp.reconciliation = reconciliation.file(imp) if imp.acquired.get("status") == "filed" else None
+        imp.discovery = discovery.file_cycle(imp)
     return imp

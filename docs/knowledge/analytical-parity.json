@@ -1,11 +1,11 @@
 {
- "pinned_clock": "2026-12-08T12:56:45.449075+00:00",
+ "pinned_clock": "2026-12-09T13:17:56.288548+00:00",
  "external_inputs": 345,
  "inputs_byte_identical": 345,
  "inputs": [
   {
    "path": "data/cfbd-2026-games.json",
-   "sha256": "6d655216ba5884118c18adf28bba519c4946211a60318103dbb4ecd32287aa36",
+   "sha256": "39441115b153f8239e325231c89befc6105f99d4f96f99faf52d0275de94f4d5",
    "bytes": 1094419,
    "byte_identical": true
   },
@@ -23,7 +23,7 @@
   },
   {
    "path": "data/season-2026-report.json",
-   "sha256": "ca05742be37435c806ea15acca642a86edcd9fb566ac3e7dcc0dda2dc82b10c0",
+   "sha256": "37d8e08091f92eb19d060f9df1257af8de06de88d0fc9e9ff1b8835f2ccffc9d",
    "bytes": 451767,
    "byte_identical": true
   },
@@ -185,8 +185,8 @@
   },
   {
    "path": "web/public/postseason-2026.json",
-   "sha256": "86619088863f2d80dcdb8d38a4b6c05230e0e4dd51d21bbd06326e8d31dbdc87",
-   "bytes": 13008,
+   "sha256": "923a819e7a13e22c7a0c660d510ebcda207b5163a57bfe4c23f469ff79555a17",
+   "bytes": 13007,
    "byte_identical": true
   },
   {
@@ -1955,8 +1955,8 @@
   },
   {
    "path": "docs/evidence/v10/synchronized/2026-401862844.jsonl",
-   "sha256": "3a70ff91eec547740666f2de67bcf3a6e144d3c8ce0a0a3b06efe27a0a358dd1",
-   "bytes": 18050,
+   "sha256": "dbe5df05100215dc8c281b130c090fd8d29d870ebed33acb9ed6a8be896864e0",
+   "bytes": 19494,
    "byte_identical": true
   },
   {
@@ -2086,8 +2086,8 @@
    "outputs": [
     {
      "path": "data/season-2026-report.json",
-     "committed_sha256": "1fbd3d6f948d15e9402b7338262f5a29f131b2373b576f34427db0ee9361f08f",
-     "catalog_sha256": "1fbd3d6f948d15e9402b7338262f5a29f131b2373b576f34427db0ee9361f08f",
+     "committed_sha256": "054d3662e9da08b58bd3c49a217ff3d8a24ad08e61c7718796e31e4654255426",
+     "catalog_sha256": "054d3662e9da08b58bd3c49a217ff3d8a24ad08e61c7718796e31e4654255426",
      "byte_identical": true
     }
    ],
@@ -2106,8 +2106,8 @@
    "outputs": [
     {
      "path": "web/public/dual-projections.json",
-     "committed_sha256": "8b67acd5510dd239fe2636c88713ce6d5888e320af8f879f8de1f5491d13a61e",
-     "catalog_sha256": "8b67acd5510dd239fe2636c88713ce6d5888e320af8f879f8de1f5491d13a61e",
+     "committed_sha256": "22dbfb2274458fa5aacf7d73da4da3787271fb056e63c162b949634e09d81e89",
+     "catalog_sha256": "22dbfb2274458fa5aacf7d73da4da3787271fb056e63c162b949634e09d81e89",
      "byte_identical": true
     }
    ],
@@ -2126,8 +2126,8 @@
    "outputs": [
     {
      "path": "web/public/prediction-explanations.json",
-     "committed_sha256": "641007796cb5c3fd25c2d92441b278eda6c2dc6edfb1a75045cbe1de645f6b9c",
-     "catalog_sha256": "641007796cb5c3fd25c2d92441b278eda6c2dc6edfb1a75045cbe1de645f6b9c",
+     "committed_sha256": "81443094f384f446c09b1556752b6c852cd908d6773f65108e853dec3ca77113",
+     "catalog_sha256": "81443094f384f446c09b1556752b6c852cd908d6773f65108e853dec3ca77113",
      "byte_identical": true
     }
    ],
@@ -2146,8 +2146,8 @@
    "outputs": [
     {
      "path": "web/public/v8-team-stats.json",
-     "committed_sha256": "fa993ececddda6ff1b8c1ef9eda3113076a54dfa1c33f06b0bfc4eced05408c8",
-     "catalog_sha256": "fa993ececddda6ff1b8c1ef9eda3113076a54dfa1c33f06b0bfc4eced05408c8",
+     "committed_sha256": "727316913c8da8488a3cd91c41e0ae062d0dc293b503c6f03fd90a50ac4fa56e",
+     "catalog_sha256": "727316913c8da8488a3cd91c41e0ae062d0dc293b503c6f03fd90a50ac4fa56e",
      "byte_identical": true
     }
    ],
@@ -2166,8 +2166,8 @@
    "outputs": [
     {
      "path": "web/public/v9-accountability.json",
-     "committed_sha256": "133b3afecb9522034cb6702544673f4e2373ef78f486c72bc85b369e27b07abe",
-     "catalog_sha256": "133b3afecb9522034cb6702544673f4e2373ef78f486c72bc85b369e27b07abe",
+     "committed_sha256": "fcd3d9f0a5f285eabef08e18a7350b440d544cacf9b67e7c158982687e1fb2db",
+     "catalog_sha256": "fcd3d9f0a5f285eabef08e18a7350b440d544cacf9b67e7c158982687e1fb2db",
      "byte_identical": true
     }
    ],
@@ -2186,8 +2186,8 @@
    "outputs": [
     {
      "path": "web/public/v10-model-accountability.json",
-     "committed_sha256": "0529c6a29ed042a31ecb79e73695f68bc25327051cf91e68eb6cb96faf23ef60",
-     "catalog_sha256": "0529c6a29ed042a31ecb79e73695f68bc25327051cf91e68eb6cb96faf23ef60",
+     "committed_sha256": "cc21b4aceec27295151593f5c494020f77b67066f89cfd9463986d35fd477425",
+     "catalog_sha256": "cc21b4aceec27295151593f5c494020f77b67066f89cfd9463986d35fd477425",
      "byte_identical": true
     }
    ],
@@ -2206,8 +2206,8 @@
    "outputs": [
     {
      "path": "web/public/v10-team-outlook.json",
-     "committed_sha256": "43aa659c053009d36d8d9d6d88b437f99f851163f8e717ead770eaa29feaa38c",
-     "catalog_sha256": "43aa659c053009d36d8d9d6d88b437f99f851163f8e717ead770eaa29feaa38c",
+     "committed_sha256": "2f6da84753a33eb39f706f416dd02411516aa2e7a6ef67150c105c5dbf49771d",
+     "catalog_sha256": "2f6da84753a33eb39f706f416dd02411516aa2e7a6ef67150c105c5dbf49771d",
      "byte_identical": true
     }
    ],
@@ -2226,8 +2226,8 @@
    "outputs": [
     {
      "path": "web/public/v10-national.json",
-     "committed_sha256": "14ff6ebc46dacb4d8fb29be2d2a7335b8dd6e56010ecd7d1680b109a802a5f89",
-     "catalog_sha256": "14ff6ebc46dacb4d8fb29be2d2a7335b8dd6e56010ecd7d1680b109a802a5f89",
+     "committed_sha256": "456184040c8b2bfd907d17ae2882e5dc0bafff5a776f7b3039f60d0ffa849b85",
+     "catalog_sha256": "456184040c8b2bfd907d17ae2882e5dc0bafff5a776f7b3039f60d0ffa849b85",
      "byte_identical": true
     }
    ],
@@ -2246,8 +2246,8 @@
    "outputs": [
     {
      "path": "web/public/v10-playoff-paths.json",
-     "committed_sha256": "d5e8664165ed11fe04d5c2334ea1a5a1f22c726f5ecf907aae01056fc3836867",
-     "catalog_sha256": "d5e8664165ed11fe04d5c2334ea1a5a1f22c726f5ecf907aae01056fc3836867",
+     "committed_sha256": "bc9726840e63c6d32b23dd65b774deeabd4cce1c44b41cb7a8fc44aa2bf40e5f",
+     "catalog_sha256": "bc9726840e63c6d32b23dd65b774deeabd4cce1c44b41cb7a8fc44aa2bf40e5f",
      "byte_identical": true
     }
    ],
@@ -2261,60 +2261,60 @@
  "outputs": [
   {
    "path": "data/season-2026-report.json",
-   "committed_sha256": "1fbd3d6f948d15e9402b7338262f5a29f131b2373b576f34427db0ee9361f08f",
-   "catalog_sha256": "1fbd3d6f948d15e9402b7338262f5a29f131b2373b576f34427db0ee9361f08f",
+   "committed_sha256": "054d3662e9da08b58bd3c49a217ff3d8a24ad08e61c7718796e31e4654255426",
+   "catalog_sha256": "054d3662e9da08b58bd3c49a217ff3d8a24ad08e61c7718796e31e4654255426",
    "byte_identical": true
   },
   {
    "path": "web/public/dual-projections.json",
-   "committed_sha256": "8b67acd5510dd239fe2636c88713ce6d5888e320af8f879f8de1f5491d13a61e",
-   "catalog_sha256": "8b67acd5510dd239fe2636c88713ce6d5888e320af8f879f8de1f5491d13a61e",
+   "committed_sha256": "22dbfb2274458fa5aacf7d73da4da3787271fb056e63c162b949634e09d81e89",
+   "catalog_sha256": "22dbfb2274458fa5aacf7d73da4da3787271fb056e63c162b949634e09d81e89",
    "byte_identical": true
   },
   {
    "path": "web/public/prediction-explanations.json",
-   "committed_sha256": "641007796cb5c3fd25c2d92441b278eda6c2dc6edfb1a75045cbe1de645f6b9c",
-   "catalog_sha256": "641007796cb5c3fd25c2d92441b278eda6c2dc6edfb1a75045cbe1de645f6b9c",
+   "committed_sha256": "81443094f384f446c09b1556752b6c852cd908d6773f65108e853dec3ca77113",
+   "catalog_sha256": "81443094f384f446c09b1556752b6c852cd908d6773f65108e853dec3ca77113",
    "byte_identical": true
   },
   {
    "path": "web/public/v10-model-accountability.json",
-   "committed_sha256": "0529c6a29ed042a31ecb79e73695f68bc25327051cf91e68eb6cb96faf23ef60",
-   "catalog_sha256": "0529c6a29ed042a31ecb79e73695f68bc25327051cf91e68eb6cb96faf23ef60",
+   "committed_sha256": "cc21b4aceec27295151593f5c494020f77b67066f89cfd9463986d35fd477425",
+   "catalog_sha256": "cc21b4aceec27295151593f5c494020f77b67066f89cfd9463986d35fd477425",
    "byte_identical": true
   },
   {
    "path": "web/public/v10-national.json",
-   "committed_sha256": "14ff6ebc46dacb4d8fb29be2d2a7335b8dd6e56010ecd7d1680b109a802a5f89",
-   "catalog_sha256": "14ff6ebc46dacb4d8fb29be2d2a7335b8dd6e56010ecd7d1680b109a802a5f89",
+   "committed_sha256": "456184040c8b2bfd907d17ae2882e5dc0bafff5a776f7b3039f60d0ffa849b85",
+   "catalog_sha256": "456184040c8b2bfd907d17ae2882e5dc0bafff5a776f7b3039f60d0ffa849b85",
    "byte_identical": true
   },
   {
    "path": "web/public/v10-playoff-paths.json",
-   "committed_sha256": "d5e8664165ed11fe04d5c2334ea1a5a1f22c726f5ecf907aae01056fc3836867",
-   "catalog_sha256": "d5e8664165ed11fe04d5c2334ea1a5a1f22c726f5ecf907aae01056fc3836867",
+   "committed_sha256": "bc9726840e63c6d32b23dd65b774deeabd4cce1c44b41cb7a8fc44aa2bf40e5f",
+   "catalog_sha256": "bc9726840e63c6d32b23dd65b774deeabd4cce1c44b41cb7a8fc44aa2bf40e5f",
    "byte_identical": true
   },
   {
    "path": "web/public/v10-team-outlook.json",
-   "committed_sha256": "43aa659c053009d36d8d9d6d88b437f99f851163f8e717ead770eaa29feaa38c",
-   "catalog_sha256": "43aa659c053009d36d8d9d6d88b437f99f851163f8e717ead770eaa29feaa38c",
+   "committed_sha256": "2f6da84753a33eb39f706f416dd02411516aa2e7a6ef67150c105c5dbf49771d",
+   "catalog_sha256": "2f6da84753a33eb39f706f416dd02411516aa2e7a6ef67150c105c5dbf49771d",
    "byte_identical": true
   },
   {
    "path": "web/public/v8-team-stats.json",
-   "committed_sha256": "fa993ececddda6ff1b8c1ef9eda3113076a54dfa1c33f06b0bfc4eced05408c8",
-   "catalog_sha256": "fa993ececddda6ff1b8c1ef9eda3113076a54dfa1c33f06b0bfc4eced05408c8",
+   "committed_sha256": "727316913c8da8488a3cd91c41e0ae062d0dc293b503c6f03fd90a50ac4fa56e",
+   "catalog_sha256": "727316913c8da8488a3cd91c41e0ae062d0dc293b503c6f03fd90a50ac4fa56e",
    "byte_identical": true
   },
   {
    "path": "web/public/v9-accountability.json",
-   "committed_sha256": "133b3afecb9522034cb6702544673f4e2373ef78f486c72bc85b369e27b07abe",
-   "catalog_sha256": "133b3afecb9522034cb6702544673f4e2373ef78f486c72bc85b369e27b07abe",
+   "committed_sha256": "fcd3d9f0a5f285eabef08e18a7350b440d544cacf9b67e7c158982687e1fb2db",
+   "catalog_sha256": "fcd3d9f0a5f285eabef08e18a7350b440d544cacf9b67e7c158982687e1fb2db",
    "byte_identical": true
   }
  ],
  "all_parity": true,
- "seconds": 70.7,
- "catalog_fingerprint": "db9eebd3ba4c6f1aa34db2148f659d06937d12430e49f7fb8204c1d8fcd94add"
+ "seconds": 57.2,
+ "catalog_fingerprint": "2e69d2a2f80ccf992eb4ab1d85a50a6f0beaa46403c1a5e151495e0ac5dc41b1"
 }

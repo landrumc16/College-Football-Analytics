@@ -226,10 +226,12 @@ def rerun(imp, reason, cycle=2):
     from .investigations import STUDIES as BASE
     from .priority_studies import BLOCKED, STUDIES as PRIORITY
     from .sixth_studies import STUDIES as SIXTH
-    rows = run_studies(imp, BASE + PRIORITY + SIXTH, cycle, reason)
+    from .seventh_studies import STUDIES as SEVENTH, link_principles
+    rows = run_studies(imp, BASE + PRIORITY + SIXTH + SEVENTH, cycle, reason)
     answered = answer_blocked(imp, rows, BLOCKED, cycle)
+    principles = link_principles(imp, rows)
     accountability = accountability_study(imp, cycle)
-    report = {"cycle": cycle, "reason": reason, "studies": rows, "answered_blocked_questions": answered,
+    report = {"cycle": cycle, "reason": reason, "studies": rows, "answered_blocked_questions": answered, "principles": principles,
               "accountability": accountability,
               "outcomes": {o: sum(1 for r in rows if r["outcome"] == o) for o in sorted({r["outcome"] for r in rows})}}
     receipt = cfa_id("run_receipt", f"research-cycle/{cycle}")
@@ -251,10 +253,11 @@ def main(argv=None):
     from .investigations import STUDIES as BASE
     from .priority_studies import STUDIES as PRIORITY
     from .sixth_studies import STUDIES as SIXTH
+    from .seventh_studies import STUDIES as SEVENTH
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default="build/knowledge")
     catalog = open_catalog(ap.parse_args(argv).root)
-    for study in BASE + PRIORITY + SIXTH:
+    for study in BASE + PRIORITY + SIXTH + SEVENTH:
         r = study(catalog)
         print(json.dumps({"key": r["key"], "supported": r["supported"], "registration": _registration(r),
                           "result": {k: v for k, v in r["result"].items() if not isinstance(v, (dict, list)) or k == "interval_95"}},
