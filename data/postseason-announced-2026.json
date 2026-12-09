@@ -1,15 +1,13 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-09T07:14:40.259888+00:00",
+ "retrieved_at": "2026-12-09T07:25:44.663932+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [
-  "Washington: TimeoutError"
- ],
+ "unreadable": [],
  "games": [
   {
    "home": "Army",
@@ -337,10 +335,14 @@
    "away": "Washington",
    "neutral_site": true,
    "start_date": "2026-12-23T01:30:00Z",
-   "venue": "(Radiance Technologies Independence Bowl) Shreveport, La. / Independence Stadium",
+   "venue": "Shreveport, La.",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
+    {
+     "publisher": "https://gohuskies.com",
+     "url": "https://gohuskies.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
     {
      "publisher": "https://big12sports.com",
      "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
