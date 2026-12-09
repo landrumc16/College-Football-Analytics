@@ -13,9 +13,10 @@ import json
 import statistics
 from collections import defaultdict
 
+from .identity import cfa_id
 from .priority_studies import CAP, fit_ratings
 
-HISTORY = range(2016, 2026)
+HISTORY = range(2014, 2026)  # 2014-2015 from the owner-approved backfill (sixth pass)
 STAT_KEYS = {  # offense measure: (numerator, denominator, higher is better for the offense)
     "points_per_drive": ("drive_pts", "drives", True), "success_rate": ("succ", "plays", True),
     "explosive_rate": ("expl", "plays", True), "yards_per_play": ("yards", "plays", True),
@@ -65,6 +66,50 @@ class League:
         self._stats()
         self._polls()
         self.findings = {r["payload"].get("question"): r for r in current("finding") + current("null_result")}
+        self._acquired()
+
+    def study(self, key):
+        """The current verdict record of a registered study (finding or null result), or None."""
+        for kind in ("finding", "null_result"):
+            r = self.catalog.resolve(cfa_id(kind, "investigations/" + key))
+            if r["available"] and r["payload"].get("status") != "superseded":
+                return r
+        return None
+
+    def _acquired(self):
+        """Team-season tables from the approved acquisition, plus league-wide ranks and recruiting residuals."""
+        from .sixth_studies import context
+        ctx = context(self.catalog)
+        self.ctx = ctx
+        fbs_of = lambda s: {t for t, by in self.conference.items() if s in by}
+        self.adv, self.special, self.returning, self.portal = (ctx.tables[k] for k in
+                                                                ("derived_metric", "special_teams_stat", "development_measure", "retention_cohort"))
+        self.adv_pop, self.net_start, self.ret_pop, self.resid = defaultdict(dict), defaultdict(dict), defaultdict(dict), defaultdict(dict)
+        for (t, s), r in self.adv.items():
+            a = r["payload"]["advanced"]
+            if t in fbs_of(s):
+                for side in ("offense", "defense"):
+                    for f in ("ppa", "successRate"):
+                        v = (a.get(side) or {}).get(f)
+                        if v is not None:
+                            self.adv_pop[(s, side, f)][t] = v
+        for (t, s), r in self.special.items():
+            st = r["payload"]["special_teams"]
+            if t in fbs_of(s) and st.get("offense_average_start") is not None and st.get("defense_average_start") is not None:
+                self.net_start[s][t] = st["defense_average_start"] - st["offense_average_start"]
+        for (t, s), r in self.returning.items():
+            v = r["payload"]["returning_production"].get("percentPPA")
+            if v is not None and t in fbs_of(s):
+                self.ret_pop[s][t] = v
+        # Recruiting effectiveness: residual of the research rating on four-class talent, fitted within each season.
+        for s in HISTORY:
+            rows = [(t, self.ratings[s][t], ctx.talent(t, s)[0]) for t in self.ratings.get(s, {})]
+            rows = [x for x in rows if x[2] is not None]
+            if len(rows) < 30:
+                continue
+            fit = statistics.linear_regression([x[2] for x in rows], [x[1] for x in rows])
+            for t, y, x in rows:
+                self.resid[s][t] = y - fit.intercept - fit.slope * x
 
     def _ratings(self):
         games = defaultdict(list)
@@ -207,13 +252,101 @@ def build_program(league: League, tid: str):
         "change": round(statistics.fmean(recent) - statistics.fmean(prior), 2) if recent and prior else None,
         "slope_points_per_season_2021_2025": round(slope, 2) if slope is not None else None,
         "slope_95_interval": interval,
-        "direction": (None if slope is None else "rising" if slope > 1 else "falling" if slope < -1 else "steady"),
+        "direction": (None if interval is None else "rising" if interval[0] > 0 else "falling" if interval[1] < 0 else "steady"),
+        "fixed_rule_direction": (None if slope is None else "rising" if slope > 1 else "falling" if slope < -1 else "steady"),
         "distinguishable_from_flat": None if interval is None else (interval[0] > 0 or interval[1] < 0),
         "definition": "Research rating = points better than an average FBS team on a neutral field (margins capped at "
-                      f"{CAP}); 'rising'/'falling' means a 2021-2025 slope beyond one point per season. The 95% interval "
-                      "comes from only four or five seasons; when it includes zero the direction cannot be told apart from "
-                      "year-to-year noise.",
+                      f"{CAP}). 'Rising' or 'falling' is used only when the 95% interval of the 2021-2025 slope excludes zero; "
+                      "otherwise the trend is 'steady' (not distinguishable from year-to-year noise). The earlier fixed rule "
+                      "(a slope beyond one point per season) is kept for comparison. The trajectory backtest found that neither "
+                      "label predicts the next three seasons better than no change, so the label describes the past only.",
     }
+    tb = league.study("trajectory-label-backtest")
+    if tb:
+        take(tb)
+        trajectory["backtest"] = {"verdict": tb["payload"]["conclusion"], "study": "trajectory-label-backtest",
+                                  "mae_trend": tb["payload"]["result"].get("mae_trend"),
+                                  "mae_no_change": tb["payload"]["result"].get("mae_no_change")}
+    # Historical comparisons: the program against its own earlier era, and the programs whose earlier five-season
+    # path most resembles its 2021-2025 path, with what followed for them (precedent, not a forecast).
+    rating = lambda t, y: league.ratings.get(y, {}).get(t)
+    own = [rating(tid, y) for y in range(2021, 2026)]
+    comparisons = {"kind": "derived_statistic"}
+    early = [v for v in (rating(tid, y) for y in range(2014, 2018)) if v is not None]
+    late = [v for v in (rating(tid, y) for y in range(2022, 2026)) if v is not None]
+    if early and late:
+        comparisons["era_2014_2017_mean"] = round(statistics.fmean(early), 2)
+        comparisons["era_2022_2025_mean"] = round(statistics.fmean(late), 2)
+        comparisons["era_change"] = round(statistics.fmean(late) - statistics.fmean(early), 2)
+    if None not in own:
+        cands = []
+        for other in league.conference:
+            for start in range(2014, 2017):
+                path = [rating(other, y) for y in range(start, start + 5)]
+                after = rating(other, start + 5)
+                if None in path or after is None or other == tid:
+                    continue
+                d = (sum((a - b) ** 2 for a, b in zip(path, own)) / 5) ** 0.5
+                cands.append((d, other, start, path, after))
+        cands.sort(key=lambda c: c[0])
+        comparisons["analogs"] = [{"team": league.name.get(o, o), "seasons": f"{st}-{st + 4}", "distance_points": round(d, 2),
+                                   "path": [round(v, 1) for v in path], "next_season": st + 5, "next_season_rating": round(after, 1),
+                                   "next_season_change": round(after - path[-1], 1)} for d, o, st, path, after in cands[:3]]
+        comparisons["analog_note"] = ("Closest earlier five-season rating paths (root-mean-square distance in rating points, 2014-2021 "
+                                      "windows). What followed for them is precedent, not a forecast; three analogs are too few to "
+                                      "estimate anything.")
+    # Offense and defense development 2014-2025 (provider advanced measures), ranked among FBS programs each season.
+    development = []
+    for y in HISTORY:
+        r = take(league.adv.get((tid, y)))
+        if not r:
+            continue
+        a = r["payload"]["advanced"]
+        row = {"season": y}
+        for side, higher in (("offense", True), ("defense", False)):
+            for f, label in (("ppa", "ppa"), ("successRate", "success_rate")):
+                v = (a.get(side) or {}).get(f)
+                pop = league.adv_pop.get((y, side, f), {})
+                row[f"{side}_{label}"] = round(v, 4) if v is not None else None
+                row[f"{side}_{label}_rank"] = _rank(pop, tid, higher)[0] if tid in pop else None
+        row["of"] = len(league.adv_pop.get((y, "offense", "ppa"), {}))
+        development.append(row)
+    def unit_trend(field):
+        pts = [(d["season"], d[field]) for d in development if d[field] is not None and d["season"] >= 2021]
+        if len(pts) < 4:
+            return None
+        return round(statistics.linear_regression([a for a, _ in pts], [b for _, b in pts]).slope, 4)
+    development_summary = {"offense_ppa_slope_2021_2025": unit_trend("offense_ppa"), "defense_ppa_slope_2021_2025": unit_trend("defense_ppa"),
+                           "note": "Predicted points added per play (offense: higher is better; defense: lower allowed is better). "
+                                   "Slopes are descriptive; unit trends were not backtested."}
+    # Special teams: net starting field position (defense start minus offense start), FBS rank each season.
+    special = []
+    for y in HISTORY:
+        r = take(league.special.get((tid, y)))
+        if not r:
+            continue
+        st = r["payload"]["special_teams"]
+        pop = league.net_start.get(y, {})
+        special.append({"season": y, "net_start_yards": round(pop[tid], 2) if tid in pop else None,
+                        "net_start_rank": _rank(pop, tid)[0] if tid in pop else None, "of": len(pop),
+                        "kick_return_average": st.get("kickReturn_average"), "punt_return_average": st.get("puntReturn_average")})
+    # Recruiting effectiveness: performance against four-class talent (team level).
+    effectiveness = [{"season": y, "rating_minus_talent_expectation": round(league.resid[y][tid], 2),
+                      "rank": _rank(league.resid[y], tid)[0], "of": len(league.resid[y])} for y in HISTORY if tid in league.resid.get(y, {})]
+    eff_mean = round(statistics.fmean(e["rating_minus_talent_expectation"] for e in effectiveness), 2) if effectiveness else None
+    # Roster development: returning production and transfer-portal counts (team level, counts only).
+    roster = []
+    for y in list(HISTORY) + [league.season]:
+        rp = take(league.returning.get((tid, y)))
+        pc = take(league.portal.get((tid, y)))
+        if not (rp or pc):
+            continue
+        ret = rp["payload"]["returning_production"] if rp else {}
+        pop = league.ret_pop.get(y, {})
+        counts = (pc["payload"].get("portal_counts") or {}) if pc else {}
+        roster.append({"season": y, "returning_ppa_share": round(ret["percentPPA"], 3) if ret.get("percentPPA") is not None else None,
+                       "returning_rank": _rank(pop, tid)[0] if tid in pop else None, "of": len(pop),
+                       "portal_in": counts.get("transfers_in"), "portal_out": counts.get("transfers_out"), "portal_net": counts.get("net")})
     # Offense and defense: latest complete season and current season, ranked among FBS programs.
     unit = {}
     for s in (2025, league.season):
@@ -266,7 +399,7 @@ def build_program(league: League, tid: str):
     h = league.home.get(tid)
     if h and sum(h):
         findings.append({"kind": "research_finding", "study": "home-field-opponent-adjusted",
-                         "statement": f"Home record against FBS opponents 2016-2025: {h[0]}-{h[1]}. Across FBS, home field is worth about "
+                         "statement": f"Home record against FBS opponents 2014-2025: {h[0]}-{h[1]}. Across FBS, home field is worth about "
                                       "2.2 points once team strength is removed (raw home margin about 4.2), so raw home records "
                                       "overstate home advantage."})
     st25 = league.stats.get((tid, 2025))
@@ -285,21 +418,95 @@ def build_program(league: League, tid: str):
         findings.append({"kind": "research_finding", "study": "recruiting residual cohort (research-only)",
                          "statement": f"Average {v:+.2f} wins per season relative to a recruiting-based baseline across "
                                       f"{cohort['payload']['heldout_seasons']} held-out seasons. Not a coaching or development ranking."})
+    # Findings from the sixth-pass studies, each stated next to this program's own numbers.
+    def verdict(key):
+        r = take(league.study(key))
+        return r["payload"] if r else None
+    rp = verdict("returning-production-vs-improvement")
+    latest_ret = next((x for x in reversed(roster) if x["returning_ppa_share"] is not None), None)
+    if rp and latest_ret:
+        findings.append({"kind": "research_finding", "study": "returning-production-vs-improvement",
+                         "statement": f"{latest_ret['season']} returning production {latest_ret['returning_ppa_share'] * 100:.0f}% "
+                                      f"(rank {latest_ret['returning_rank']} of {latest_ret['of']}). Nationally, each 10 percentage points of "
+                                      f"returning production goes with about {rp['result']['points_per_10pct_returning']:+.2f} rating points of "
+                                      "change after regression to the mean: a real but small association."})
+    stc = verdict("special-teams-contribution")
+    latest_st = next((x for x in reversed(special) if x["net_start_yards"] is not None), None)
+    if stc and latest_st:
+        findings.append({"kind": "research_finding", "study": "special-teams-contribution",
+                         "statement": f"{latest_st['season']} net starting field position {latest_st['net_start_yards']:+.1f} yards "
+                                      f"(rank {latest_st['net_start_rank']} of {latest_st['of']}). Nationally each yard goes with about "
+                                      f"{stc['result']['points_per_yard_net_start']:+.2f} rating points beyond efficiency; return averages "
+                                      f"barely repeat from year to year (r about {stc['result']['persistence']['kr']['year_to_year_r']:.2f} for kick returns)."})
+    rr = verdict("recruiting-residual-persistence")
+    if rr and effectiveness:
+        findings.append({"kind": "research_finding", "study": "recruiting-residual-persistence",
+                         "statement": f"Performance against recruiting talent averaged {eff_mean:+.1f} rating points per season across "
+                                      f"{len(effectiveness)} seasons. Nationally the residual repeats (r about "
+                                      f"{rr['result']['residual_year_to_year_r']:.2f}), mostly because team strength persists."})
+    # Coaching: the matched national association (D-11), attached when this program changed head coach recently.
+    coach = verdict("coaching-change-matched")
+    recent_change = [c["season"] for c in coaching if c["same_dominant_coach_as_prior"] is False and c["season"] >= 2022]
+    coaching_association = None
+    if coach:
+        res = coach["result"]
+        coaching_association = {"kind": "research_finding", "study": "coaching-change-matched", "applies": bool(recent_change),
+                                "change_seasons_since_2022": recent_change,
+                                "matched_difference_points": res.get("matched_difference_points"), "interval_95": res.get("interval_95"),
+                                "controls": "prior rating (regression to the mean) and four-class recruiting talent",
+                                "statement": (f"Nationally, programs in the season after a head-coach change changed by about "
+                                              f"{res.get('matched_difference_points'):+.1f} rating points relative to matched programs without one "
+                                              f"(95% {res['interval_95'][0]:+.1f} to {res['interval_95'][1]:+.1f}). An association, not a measure "
+                                              "of any coach.")}
+    # Strengths and weaknesses: factual ranks in the top or bottom fifth of FBS in the latest complete season.
+    strengths, weaknesses = [], []
+    def place(label, rank, of, season):
+        if rank and of:
+            row = {"measure": label, "rank": rank, "of": of, "season": season}
+            if rank <= of / 5:
+                strengths.append(row)
+            elif rank > of * 4 / 5:
+                weaknesses.append(row)
+    for m in (unit.get("2025") or {}).get("measures", []):
+        place(("" if m["unit"] == "team" else m["unit"].capitalize() + ": ") + m["measure"], m["rank"], m["of"], 2025)
+    if latest_st:
+        place("Net starting field position", latest_st["net_start_rank"], latest_st["of"], latest_st["season"])
+    if effectiveness:
+        place("Performance against recruiting talent", effectiveness[-1]["rank"], effectiveness[-1]["of"], effectiveness[-1]["season"])
+    # Predictive implications with uncertainty: research persistence only, never the protected prediction engine.
+    implications = []
+    sp = verdict("strength-persistence-2014-2025")
+    base_season = max((y for y in league.ratings if tid in league.ratings[y]), default=None)
+    if sp and sp.get("implication_basis") and base_season is not None:
+        b = sp["implication_basis"]
+        now_rating = league.ratings[base_season][tid]
+        mid = b["intercept"] + b["slope"] * now_rating
+        half = 1.96 * b["residual_sd"]
+        implications.append({"kind": "derived_statistic", "study": "strength-persistence-2014-2025",
+                             "from_season": base_season, "provisional": base_season == league.season,
+                             "next_season_rating_range": [round(mid - half, 1), round(mid + half, 1)], "midpoint": round(mid, 1),
+                             "statement": (f"From a {base_season} research rating of {now_rating:+.1f}, twelve seasons of persistence put the "
+                                           f"next season around {mid:+.1f} (95% range {mid - half:+.1f} to {mid + half:+.1f}). The range is wide: "
+                                           "a single season's rating leaves most of next season unknown. Research only; the protected "
+                                           "prediction engine is unchanged.")})
     hypotheses = [{"kind": "hypothesis",
                    "statement": "Early-season results (weeks 1-6) carry more information about late-season games than the prior "
                                 "season's rating (supported nationally); this program's 2026 early rating is not yet tested separately.",
                    "test": "Registered study: per-program out-of-sample error of early vs prior ratings."}]
-    gaps = ["2014-2015 seasons are not in the catalog (backfill not approved).",
-            "Special-teams play and player-level returning production are not in the catalog.",
+    gaps = ["Special teams are team-season aggregates (returns and starting field position); kicking accuracy, punt distance and "
+            "play-level special-teams outcomes are not in the catalog.",
+            "Returning production and transfer-portal figures are team-level counts and shares; no player is named or evaluated, "
+            "and transfer quality is not measured.",
             "Coaching continuity is team-level; coaches are not named (name decision and CFBD answer pending).",
-            "No scheme, technique or player evaluation: requires permitted charting or film and expert review."]
+            "No scheme, technique or player evaluation: requires permitted charting or film and expert review. Unit measures "
+            "are statistical proxies, not tactical descriptions."]
     if any(x["record"] is None for x in seasons if not x["partial_season"]):
-        gaps.append("Some 2016-2025 seasons have no FBS season record for this program (not FBS that season, or missing).")
+        gaps.append("Some 2014-2025 seasons have no FBS season record for this program (not FBS that season, or missing).")
     return {
         "program_id": tid, "team": name, "season": league.season,
         "conference": league.conference.get(tid, {}).get(league.season, (None,))[0],
         "conference_history": sorted({(s, c[0]) for s, c in league.conference.get(tid, {}).items()}),
-        "summary": {"kind": "fact", "seasons_2016_2025": len(wins), "wins": total_w, "losses": total_l,
+        "summary": {"kind": "fact", "seasons_2014_2025": len(wins), "wins": total_w, "losses": total_l,
                     "win_pct": round(total_w / (total_w + total_l), 4) if total_w + total_l else None,
                     "ap_final_appearances": sum(1 for x in seasons if x["ap"]["final"]),
                     "ap_weeks_ranked": sum(x["ap"]["weeks"] for x in seasons)},
@@ -309,6 +516,20 @@ def build_program(league: League, tid: str):
                      if staff else None},
         "recruiting": {"kind": "derived_statistic", "by_season": recruiting},
         "report_card": {k: hist["payload"]["categories"][k] for k in hist["payload"].get("categories", {})} if hist else None,
+        "comparisons": comparisons,
+        "development": {"kind": "derived_statistic", "by_season": development, "summary": development_summary},
+        "special_teams": {"kind": "derived_statistic", "by_season": special},
+        "recruiting_effectiveness": {"kind": "derived_statistic", "by_season": effectiveness, "mean": eff_mean,
+                                     "definition": "Research rating minus the rating expected from four-class recruiting talent, fitted "
+                                                   "within each season among FBS programs. Team level; not player development."},
+        "roster": {"kind": "derived_statistic", "by_season": roster,
+                   "note": "Returning production: share of the prior season's predicted points added that returns (provider measure). "
+                           "Portal: counts of transfers in and out for the transfer year; no identities."},
+        "coaching_association": coaching_association,
+        "strengths": strengths, "weaknesses": weaknesses,
+        "strengths_definition": "Measures ranked in the top or bottom fifth of FBS in the latest complete season. Ranks, not "
+                                "tactical judgments.",
+        "implications": implications,
         "findings": findings, "hypotheses": hypotheses, "evidence_gaps": gaps, "scope": SCOPE,
         "sources": sorted(refs),
     }

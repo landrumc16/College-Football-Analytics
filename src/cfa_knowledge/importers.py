@@ -709,4 +709,21 @@ def populate(catalog: Catalog, history: bool = True, identities: Identities | No
         # Cross-cabinet investigations need the 2016-2025 record, so they run after the history is filed.
         from .investigations import file_all
         imp.investigations = file_all(imp)
+        # Owner-approved team-level acquisition (2014-2015 backfill, returning production, special teams, portal counts),
+        # then research cycle 2: every registered study re-runs on the enlarged record and changed results are versioned.
+        from .backfill import file_acquired
+        from .research_cycle import rerun
+        imp.acquired = file_acquired(imp)
+        if imp.acquired.get("status") == "filed":
+            for gap in imp.history_report.get("gaps", []):
+                if gap["seasons"] == [2014, 2015]:
+                    gap["status"] = "closed"
+                    gap["closed_by"] = ("owner-approved team-level acquisition (CollegeFootballData, existing terms); "
+                                        f"{sum(imp.acquired.get(str(y), {}).get('games_filed', 0) for y in (2014, 2015))} games filed, "
+                                        "provider season records reconciled")
+        imp.research_cycle = rerun(imp, reason="Approved team-level acquisition filed: 2014-2015 seasons, returning "
+                                                "production, special teams and transfer-portal counts") if imp.acquired.get("status") == "filed" else None
+        # P8: the institutional learning workflow, demonstrated on the acquired topics and refused for person-level names.
+        from .learning_workflow import demonstrate
+        imp.learning = demonstrate(imp) if imp.research_cycle else None
     return imp

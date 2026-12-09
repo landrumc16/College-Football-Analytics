@@ -54,10 +54,24 @@ try {
     const seasons = region.getByRole('table', { name: 'Season by season, Texas Tech' })
     const rows = await seasons.locator('tbody tr').allInnerTexts()
     assert.ok(rows.length >= 10, `seasons shown: ${rows.length}`)
-    assert.match(clean(rows[rows.length - 1]), /^2016 /)
+    assert.match(clean(rows[rows.length - 1]), /^2014 /)  // the owner-approved 2014-2015 backfill
     assert.ok(rows.some(r => /^2025\s+12-2\b/.test(clean(r))), 'filed 2025 record 12-2')
     const trend = clean(await region.locator('.team-profile-tile').nth(1).innerText())
     assert.match(trend, /95%: .* to .*within noise/, `trend tile states its interval: ${trend}`)
+    assert.match(trend, /^Strength Trend 2021–25 Steady\b/, `label follows the interval, not the fixed slope rule: ${trend}`)
+    // Sixth-pass sections: ranks-based strengths and weaknesses, and the expandable development, special-teams,
+    // comparison and research sections (lengthy material stays collapsed).
+    assert.match(clean(await region.innerText()), /Strengths: .*Net starting field position: 1 of \d+ \(2025\)/)
+    for (const name of [/^Offense and Defense Development, 2014–2025$/, /^Special Teams, Returning Production and Transfers$/,
+      /^Historical Comparisons and Recruiting Effectiveness$/]) {
+      const summary = region.locator('summary').filter({ hasText: name })
+      assert.equal(await summary.count(), 1, String(name))
+      await summary.click()
+    }
+    const dev = await region.getByRole('table', { name: 'Unit development, Texas Tech' }).locator('tbody tr').allInnerTexts()
+    assert.equal(dev.length, 12)
+    const st = await region.getByRole('table', { name: 'Special teams and roster, Texas Tech' }).locator('tbody tr').allInnerTexts()
+    assert.match(clean(st[0]), /^2026 .* 23\/20$/, 'portal counts only for the 2026 transfer year')
     const units = region.getByRole('table', { name: 'Unit measures and FBS ranks' })
     assert.equal(await units.count(), 1)
     // Shared table standard: more than 12 rows are framed and scroll internally; 12 or fewer keep natural height.

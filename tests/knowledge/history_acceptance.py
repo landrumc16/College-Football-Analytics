@@ -70,8 +70,10 @@ def test_retrospective_rows_are_never_authentic_forecasts(built):
 
 
 def test_unknowns_stay_unknown(built):
-    assert built["report"]["gaps"][0]["seasons"] == [2014, 2015]
-    assert not built["catalog"].resolve(cfa_id("season", "football/2015"))["available"]
+    gap = built["report"]["gaps"][0]
+    # The retained files lacked 2014-2015; the owner-approved acquisition filed them, and the gap is closed, not erased.
+    assert gap["seasons"] == [2014, 2015] and gap["status"] == "closed" and "owner-approved" in gap["closed_by"]
+    assert not built["catalog"].resolve(cfa_id("season", "football/2013"))["available"]
     assert built["report"]["foundation"]["named_coaches"] == 0
     venue = built["catalog"].current(["venue"])[0]["payload"]
     assert venue["normalized_name"] is None and venue["city"] is None
@@ -161,7 +163,8 @@ def test_cross_cabinet_investigations_are_filed_with_their_inputs(built):
     adjusted = filed["home-field-opponent-adjusted"]["result"]
     assert 0 < adjusted["adjusted_home_points"] < adjusted["raw_mean_home_margin"]  # scheduling inflates the raw margin
     for key, f in blocked.items():
-        q = catalog.resolve(cfa_id("question", "investigations/" + key))["payload"]
+        # Cycle 1 filed the question as blocked (version 1); the research cycle later answers it in a new version.
+        q = catalog.resolve(cfa_id("question", "investigations/" + key), version=1)["payload"]
         assert q["status"].startswith("blocked") and q["data_requirement"] and q["next_action"]
     # Every proposed topic carries a measured availability check that agrees with its status.
     topics = built["importer"].topic_review
@@ -181,3 +184,87 @@ def test_the_concept_library_is_filed_with_evidence_status(built):
             "general_definition": ("fact", "provisional"), "pending_citation": ("fact", "unresolved"),
             "commonly_described_interaction": ("hypothesis", "unresolved"), "hypothesis": ("hypothesis", "registered")}[status]
         assert "school" not in r["facets"]  # no team-specific tactical evaluation
+
+
+# ------------------------------------------------------------------------------------------------ sixth pass
+def test_the_approved_backfill_reconciles_with_the_provider(built):
+    acquired = built["importer"].acquired
+    assert acquired["status"] == "filed" and acquired["calls"] == {"ok": 54, "failed": 0, "failed_items": []}
+    for year in ("2014", "2015"):
+        season = acquired[year]
+        assert season["fbs_members"] == 128 and season["records_differ"] == 0
+        assert season["records_agree_with_provider"] == season["fbs_members"]  # every derived record equals the provider's
+        assert season["games_filed"] > 1_400 and season["poll_snapshots"] > 30
+    for kind in ("season-stats", "special-teams", "advanced-stats", "returning-production", "portal-counts"):
+        assert acquired[kind] > 1_500
+    catalog = built["catalog"]
+    portal = catalog.current(["retention_cohort"])
+    counts = [r for r in portal if "portal_counts" in r["payload"]]
+    assert counts and all(set(r["payload"]["portal_counts"]) == {"transfers_in", "transfers_out", "net"} for r in counts)  # no identities
+
+
+def test_research_cycle_reruns_versions_and_answers_blocked_questions(built):
+    cycle = built["importer"].research_cycle
+    rows = {r["key"]: r for r in cycle["studies"]}
+    assert len(rows) == 26 and not [r for r in rows.values() if r["kind"] == "failed"]
+    assert sum(1 for r in rows.values() if r["kind"] == "null_result") >= 5  # null results are kept
+    assert set(cycle["answered_blocked_questions"]) == {"returning-production-vs-improvement", "special-teams-contribution"}
+    catalog = built["catalog"]
+    changed = [r for r in rows.values() if r["outcome"] in ("new version", "verdict changed")]
+    assert changed, "the 2014-2015 backfill changes at least one earlier study"
+    for r in changed:
+        rid = cfa_id(r["kind"], "investigations/" + r["key"])
+        assert {"predicate": "supersedes", "target_version": r["previous_version"]} in [
+            {k: d[k] for k in ("predicate", "target_version")} for d in catalog.dependents(rid) if d["record_id"] == rid]
+    for key, r in rows.items():
+        run = catalog.resolve(cfa_id("study_run", "investigations/" + key))["payload"]
+        assert run["registry"]["responsible"] and run["registry"]["registration"] in ("confirmatory", "exploratory")
+        assert run["cycle"] == 2 and run["registry"]["depends_on"]
+    # Requirement studies: protocol, interval, replication, and a stated practical magnitude next to the significance.
+    for key in ("national-proxy-trends", "coaching-change-matched", "recruiting-residual-persistence", "covid-2020-residual",
+                "realignment-trajectories", "returning-production-vs-improvement", "special-teams-contribution",
+                "transfer-portal-net-vs-change", "strength-persistence-2014-2025"):
+        result = rows[key]["result"]
+        intervals = [m["interval_95"] for m in result["measures"].values()] if key == "national-proxy-trends" else [result["interval_95"]]
+        assert all(len(i) == 2 for i in intervals) and "practical_importance" in result and "not by itself" in result["note"]
+    coach = rows["coaching-change-matched"]["result"]
+    assert set(coach["replication"]) == {"2014-2020", "2021-2025"}
+
+
+def test_accountability_evaluations_are_reproducible_study_records(built):
+    acc = {a["key"]: a for a in built["importer"].research_cycle["accountability"]}
+    archived = acc["accountability-official-archived"]
+    assert archived["forecasts_linked"] == archived["result"]["forecasts_scored"] > 900
+    assert "authentic archived pregame forecast" in archived["result"]["forecast_label"]
+    assert archived["result"]["fbs_vs_fbs"]["forecasts_scored"] > 200
+    run = built["catalog"].resolve(cfa_id("study_run", "accountability/accountability-official-archived"))
+    assert run["payload"]["result"] == archived["result"]
+
+
+def test_learning_workflow_runs_end_to_end_and_refuses_person_level_names(built):
+    runs = {r["topic"]: r for r in built["importer"].learning}
+    for topic in ("returning-production", "special-teams"):
+        r = runs[topic]
+        assert r["completed"] and [s["stage"] for s in r["stages"]] == ["question", "discovery", "permission", "extraction",
+                                                                       "validation", "filing", "relationships", "application", "follow_up"]
+        assert r["stages"][0]["evidence"]["blocked_version"]  # the question was filed as blocked before the data existed
+    names = runs["coach-names"]
+    assert not names["completed"] and names["stopped_at"] == "permission"
+    assert [s["stage"] for s in names["stages"]] == ["question", "discovery", "permission"]  # nothing extracted
+
+
+def test_program_files_cover_every_fbs_program_with_sixth_pass_sections(built):
+    from cfa_knowledge.program_intelligence import build_all
+    data = build_all(built["catalog"])
+    assert data["population"] >= 134
+    labels = {p["trajectory"]["direction"] for p in data["programs"]}
+    assert labels <= {"rising", "falling", "steady", None}
+    for p in data["programs"]:
+        t = p["trajectory"]
+        if t["direction"] in ("rising", "falling"):
+            assert t["distinguishable_from_flat"]  # a direction only when the interval excludes zero
+    tech = next(p for p in data["programs"] if p["team"] == "Texas Tech")
+    assert tech["seasons"][0]["season"] == 2014 and len(tech["development"]["by_season"]) == 12
+    assert tech["coaching_association"]["controls"] and tech["implications"][0]["next_season_rating_range"]
+    assert any(s["measure"] == "Net starting field position" for s in tech["strengths"] + tech["weaknesses"]) or tech["special_teams"]["by_season"]
+    assert all("names" not in g or "not named" in g for g in tech["evidence_gaps"])

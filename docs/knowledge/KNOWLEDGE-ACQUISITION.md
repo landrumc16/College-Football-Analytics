@@ -62,5 +62,5 @@ One entry (spread formation, a basic definition) validates as verified. Historic
 
 ## Unblocking
 
-- The library hosts checked (archive.org, openresearchlibrary.org, en.wikisource.org, iro.uiowa.edu, libguides.library.nd.edu, www.wikidata.org) are outside the network policy, and the request to allow www.gutenberg.org was declined. Either allow a named host list, or supply copies. The process then records the check, verifies the year and extracts passages.
+- The library hosts checked (archive.org, openresearchlibrary.org, en.wikisource.org, iro.uiowa.edu, libguides.library.nd.edu, www.wikidata.org) are outside the network policy, and the request to allow www.gutenberg.org was declined. Either allow a named host list, or supply copies. The process then records the check, verifies the year and extracts passages. Sixth pass: each host's value and minimum permission is in `LIBRARY-HOSTS.md`, and every pending citation has a precise external research request in `CITATION-RESEARCH-REQUESTS.md`.
 - Re-evaluation dates are filed: blocked items are due 30 days after this check.

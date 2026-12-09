@@ -1,7 +1,8 @@
 {
  "schema": "requirement-assessments/1",
- "assessed": "2026-12-08",
+ "assessed": "2026-12-09 (sixth pass; first assessed 2026-12-08)",
  "feasibility_scale": {
+  "implemented": "Delivered in the sixth pass with implementation and test evidence (nonproduction RC)",
   "feasible_now": "Engineering in this environment; no decision or new source needed",
   "after_owner_decision": "Buildable once the owner decides; no new source or cost",
   "after_external_permission": "Needs a third party's permission or a source this project does not yet have",
@@ -32,8 +33,8 @@
   },
   {
    "id": "D-03",
-   "current_implementation": "17 special-teams entries filed as definitions. The special-teams contribution study is filed as blocked: the catalog holds no kick, punt or return records (topic 8).",
-   "dependency": "Owner go-ahead for a bounded CFBD acquisition of special-teams play types for 2016-2025 under the existing terms (no new source, no cost).",
+   "current_implementation": "Team-season special teams (return totals and averages, starting field position) 2014-2025 filed from the approved acquisition; study special-teams-contribution: +0.41 rating points per yard of net starting field position beyond efficiency (95% 0.33-0.50), return averages barely persist (r 0.12-0.14).",
+   "dependency": "Kicking accuracy, punt distance and per-play outcomes: DR-3 (aggregate the already-permitted private play snapshot).",
    "next_action": "Owner approves the acquisition; then add an importer for punt, kickoff, field-goal and return plays and run the registered special-teams study.",
    "information_required": "Per-play special-teams type, result, yards and field position for 2016-2025 from CFBD.",
    "acceptance_criteria": "Special-teams plays reconcile with team-game totals; the blocked study is run with its protocol and filed as a finding or a null result.",
@@ -92,13 +93,13 @@
   },
   {
    "id": "D-09",
-   "current_implementation": "National season-by-season proxies are filed: plays per game, explosive rate and success rate for 2016-2026, plus the 2023 clock-rule study (a null result). No formation-usage frequencies exist.",
+   "current_implementation": "Registered study national-proxy-trends (src/cfa_knowledge/sixth_studies.py): national plays per game, success and explosive rates 2014-2025 with season slopes, 95% intervals, a 2023 breakpoint check and two-half replication, every series labelled 'proxy, not tactics'; filed as a finding with its practical magnitude (a few tenths of a point per season). Test: history_acceptance (sixth-pass block).",
    "dependency": "For proxy trends, none. For tactical trends, the D-01 charting source.",
-   "next_action": "Feasible now: register a national proxy-trend study with a breakpoint test and two-half replication, labelled as proxies, not tactics.",
+   "next_action": "None for this scope; re-runs each new season through the research cycle (H-01).",
    "information_required": "Already filed team-game statistics.",
    "acceptance_criteria": "Each trend is reported with a 95% interval and replication and labelled 'proxy'; any tactical trend cites charted frequencies.",
-   "feasibility": "feasible_now",
-   "feasibility_note": "The tactical part remains after_external_permission."
+   "feasibility": "implemented",
+   "feasibility_note": "Tactical (formation) trends remain after_external_permission (D-01 charting source)."
   },
   {
    "id": "D-10",
@@ -112,19 +113,19 @@
   },
   {
    "id": "D-11",
-   "current_implementation": "The coaching-continuity investigation is filed, and every program file flags head-coach change seasons (for example Alabama 2024). Attribution limits are stated.",
+   "current_implementation": "Registered study coaching-change-matched: 1,212 team-season pairs 2014-2025; seasons after a head-coach change compared with matched programs on prior rating and four-class talent; matched difference -2.4 rating points (95% -3.9 to -0.8), replicated in 2014-2020 and 2021-2025; stated as an association, never a coach's effectiveness. Shown in every program file with its controls.",
    "dependency": "None for a team-level study. Evaluating an individual coach across schools needs names.",
-   "next_action": "Feasible now: register a team-level study comparing performance change after a head-coach change with matched programs without one, controlling for prior rating (regression to the mean) and recruiting.",
+   "next_action": "None for this scope; re-runs each new season through the research cycle (H-01).",
    "information_required": "Filed ratings, coaching measures and recruiting aggregates for 2016-2025.",
    "acceptance_criteria": "A protocol with controls, a 95% interval and two-half replication; the result is stated as an association, never as a coach's effectiveness.",
-   "feasibility": "feasible_now",
-   "feasibility_note": ""
+   "feasibility": "implemented",
+   "feasibility_note": "Evaluating individual coaches needs names (DR-1)."
   },
   {
    "id": "E-01",
-   "current_implementation": "This pass builds a program file for every 2026 FBS member (138 files): seasons 2016-2026, research ratings, trajectory, unit ranks, recruiting, coaching continuity and AP history. Files are hash-verified and shown in Teams, and the view shows nothing when no verified file exists.",
-   "dependency": "Owner go-ahead for the 2014-2015 backfill; production migration approval to show it publicly.",
-   "next_action": "Run the browser acceptance of the Teams program file at five widths; then the owner decides on the backfill.",
+   "current_implementation": "2014-2015 acquired under owner approval (run 48212823350, 54/54 calls): 3,067 games, 128 FBS members each season, provider season records reconciled 128/128 each season, AP/Coaches/CFP poll snapshots, team statistics; filed and used by every study and program file.",
+   "dependency": "Production migration approval (DR-4) to show it publicly.",
+   "next_action": "Owner decision DR-4.",
    "information_required": "CFBD 2014-2015 games and statistics (existing terms).",
    "acceptance_criteria": "Every FBS member has a verified file in each generation; season records reconcile with filed records; Teams passes browser checks at five widths.",
    "feasibility": "after_owner_decision",
@@ -132,8 +133,8 @@
   },
   {
    "id": "E-02",
-   "current_implementation": "Team-level roster-retention share is filed per season. The returning-production study is blocked because no production measure is filed.",
-   "dependency": "Team level: owner go-ahead to acquire CFBD's team-level returning-production measure (no person names; existing terms). Person level: the names decision.",
+   "current_implementation": "Team-level returning production 2014-2025 filed (1,555 team-seasons); the study finds +0.53 rating points per 10 percentage points of returning production after regression to the mean (r 0.19, 95% 0.15-0.25).",
+   "dependency": "Person level: DR-1 (names) and DR-2 (CFBD reply).",
    "next_action": "Ask the owner for the bounded team-level acquisition; that unblocks topic 1 without publishing any person.",
    "information_required": "Team-season returning-production shares for 2016-2025; person-level starters and availability later.",
    "acceptance_criteria": "The topic 1 study runs with its protocol; any person-level change record has a dated, permitted source.",
@@ -162,12 +163,12 @@
   },
   {
    "id": "E-05",
-   "current_implementation": "Opponent-adjusted research ratings per season are filed. Trajectory is rising or falling beyond a fixed slope of ±1 point per season. Studies measure persistence: turnover margin r about 0.14, yards per play about 0.52, red-zone touchdown rate about 0.20.",
+   "current_implementation": "Program files label a trend 'rising' or 'falling' only when the 95% interval of the 2021-2025 slope excludes zero (otherwise 'steady'); the earlier fixed rule is kept for comparison. Registered backtest trajectory-label-backtest: labels from 2016-2020 did not beat no-change or regression-to-the-mean baselines for 2021-2025 (filed as a null result); trajectory-methodology-sensitivity compares 9 window/measure variants with an out-of-sample check (null: labels describe the chosen window).",
    "dependency": "None.",
-   "next_action": "Feasible now: bootstrap a 95% interval for each program's trajectory slope, label 'rising' or 'falling' only when the interval excludes zero, and backtest the labels.",
+   "next_action": "None for this scope; re-runs each new season through the research cycle (H-01).",
    "information_required": "Filed games and ratings.",
    "acceptance_criteria": "Every trajectory label carries an interval; a backtest shows that labels from 2016-2020 predict the direction in 2021-2025 better than a no-change baseline, or the result is filed as null.",
-   "feasibility": "feasible_now",
+   "feasibility": "implemented",
    "feasibility_note": ""
   },
   {
@@ -212,13 +213,13 @@
   },
   {
    "id": "F-04",
-   "current_implementation": "No person-level development data. A team-level proxy is possible: performance above what recruiting predicts.",
+   "current_implementation": "Registered study recruiting-residual-persistence: the residual of research rating on four-class talent repeats year to year (r 0.45, 95% 0.39-0.51, replicated), but adds almost nothing once this season's rating and next season's talent are known (r -0.02); every program file shows its own performance against recruiting by season. Labelled team level.",
    "dependency": "Team level: none. Person level: names and the CFBD reply.",
-   "next_action": "Feasible now: a team-level study of whether a program's performance residual against recruiting repeats across seasons, labelled as team-level.",
+   "next_action": "None for this scope; re-runs each new season through the research cycle (H-01).",
    "information_required": "Filed ratings and recruiting aggregates.",
    "acceptance_criteria": "Team-level study with protocol, interval and replication; person development waits for longitudinal person records.",
-   "feasibility": "feasible_now",
-   "feasibility_note": "Person-level development is after_owner_decision."
+   "feasibility": "implemented",
+   "feasibility_note": "Person-level development needs longitudinal person records (DR-1/DR-2)."
   },
   {
    "id": "F-05",
@@ -242,8 +243,8 @@
   },
   {
    "id": "F-07",
-   "current_implementation": "Nothing filed (topic 11 blocked).",
-   "dependency": "The names decision, or an owner decision that team-level counts derived from a person-level feed are acceptable without publishing names; CFBD terms permit team-level derived outputs.",
+   "current_implementation": "Team-level transfer-portal counts 2021-2026 filed (counts only, no identities); the study finds no distinguishable association of net transfers with rating change (null result).",
+   "dependency": "Person-level entries, destinations and dates: DR-1 and DR-2.",
    "next_action": "Ask the owner whether counts-only use is acceptable; if so, add a bounded CFBD portal acquisition.",
    "information_required": "Portal entry, destination, withdrawal and dates.",
    "acceptance_criteria": "Counts reconcile with the feed; withdrawals are distinguished; dates are recorded; no name is published without the decision.",
@@ -292,7 +293,7 @@
   },
   {
    "id": "F-12",
-   "current_implementation": "Team-level evidence only: the multi-year recruiting study (partial r about 0.34 controlling prior rating) and coaching-continuity measures.",
+   "current_implementation": "Team-level version available: recruiting effectiveness, returning production and portal counts per program with intervals from E-05; person-level version waits on the F family.",
    "dependency": "The F family for the full requirement; E-05 intervals for a team-level version.",
    "next_action": "After E-05, register a team-level talent-conversion study with schedule and coaching-change controls.",
    "information_required": "Filed team data; person data later.",
@@ -372,12 +373,12 @@
   },
   {
    "id": "H-01",
-   "current_implementation": "15 studies are filed (8 earlier, 7 this pass) with protocols, intervals and replication; 2 are filed as blocked; 20 topics have been reviewed for data availability.",
+   "current_implementation": "Research cycle (src/cfa_knowledge/research_cycle.py): after the 2014-2015 backfill was filed, all 15 earlier studies re-ran with the 11 new ones; results that changed were filed as new versions of the same record linked by 'supersedes' with the difference stated; unchanged results are not re-versioned; a verdict that changes kind supersedes the old verdict. Tests: tests/knowledge/test_research_cycle.py; history_acceptance (cycle report).",
    "dependency": "None for re-running studies; a compute queue has no approved use yet.",
-   "next_action": "Feasible now: re-run every registered study when a new season is filed, and file the result as a new version linked to the old one.",
+   "next_action": "None for this scope; re-runs each new season through the research cycle (H-01).",
    "information_required": "Filed data.",
    "acceptance_criteria": "Each study re-runs at each new season, with the result difference filed; null results are kept.",
-   "feasibility": "feasible_now",
+   "feasibility": "implemented",
    "feasibility_note": ""
   },
   {
@@ -412,22 +413,22 @@
   },
   {
    "id": "H-05",
-   "current_implementation": "Program files cover every FBS program; coaching continuity is unnamed.",
+   "current_implementation": "Every FBS program file carries the trajectory slope interval, interval-based label, backtest verdict, the D-11 coaching-change association with its controls, unit development 2014-2025, special teams, recruiting effectiveness, returning production, portal counts, strengths and weaknesses by FBS rank, historical analogs and a persistence-based implication with its 95% range (program_intelligence.py, ProgramFile.tsx; browser test web/tests/program-file.mjs).",
    "dependency": "None for E-05 and D-11; names for personnel.",
-   "next_action": "Do E-05 intervals and the D-11 study (both feasible now).",
+   "next_action": "None for this scope; re-runs each new season through the research cycle (H-01).",
    "information_required": "Filed data.",
    "acceptance_criteria": "Program files carry intervals and the coaching-change association with its controls.",
-   "feasibility": "feasible_now",
+   "feasibility": "implemented",
    "feasibility_note": "Personnel timelines are after_owner_decision."
   },
   {
    "id": "H-06",
-   "current_implementation": "The model registry, accountability, issued forecasts and walk-forward validation exist; forecasts are filed, and retrospective calculations are labelled as not authentic pregame forecasts.",
+   "current_implementation": "Each accountability evaluation is filed as a study run linked by 'evaluated_against' to every forecast it scores and to each game: 962 authentic archived pregame forecasts scored from catalog records (FBS vs FBS: 68.0% straight-up, Brier 0.203); currently published forecasts are filed as unscored; retrospective backtests stay separate and labelled. Reproducible from catalog records only.",
    "dependency": "None.",
-   "next_action": "Feasible now: file each accountability evaluation as a study record linked to the forecasts it scores.",
+   "next_action": "None for this scope; re-runs each new season through the research cycle (H-01).",
    "information_required": "Filed forecasts and results.",
    "acceptance_criteria": "Every model evaluation is reproducible from catalog records, with authentic and retrospective forecasts labelled.",
-   "feasibility": "feasible_now",
+   "feasibility": "implemented",
    "feasibility_note": ""
   },
   {
@@ -442,22 +443,22 @@
   },
   {
    "id": "H-08",
-   "current_implementation": "The study registry carries protocol, status, blocked status with data requirement and next action (this pass), and an availability check for each topic.",
+   "current_implementation": "Every study run carries registry.responsible, registry.depends_on (cabinets read plus the input digest), registration type and status; blocked studies keep their data requirement and next action.",
    "dependency": "None.",
-   "next_action": "Feasible now: add a responsible person and study dependencies (depends_on) to registry records.",
+   "next_action": "Owner names the study steward (DR-8).",
    "information_required": "Owner-assigned responsibility per study.",
    "acceptance_criteria": "Each study names who is responsible, its dependencies and its status; blocked studies name their unblocking requirement.",
-   "feasibility": "feasible_now",
-   "feasibility_note": "Responsibility needs the owner to name people; the structure is buildable now."
+   "feasibility": "implemented",
+   "feasibility_note": "The responsible field holds the steward role until the owner names a person (DR-8)."
   },
   {
    "id": "H-09",
-   "current_implementation": "13 hypotheses are filed and 20 topics reviewed; topics 15 (COVID residual) and 19 (realignment trajectories) are available but not started.",
+   "current_implementation": "Topics 15 (COVID 2020 residual) and 19 (realignment trajectories) registered and run with full protocols: 2020 persistence was lower than typical (difference -0.13, 95% -0.26 to -0.02; filed as a null result because the replication criterion is not met) and moves to a stronger conference showed no distinguishable change (-1.4 points, 95% -4.7 to 1.9). Every study states 'confirmatory' or 'exploratory' registration.",
    "dependency": "None.",
-   "next_action": "Feasible now: register and run topics 15 and 19 with full protocols.",
+   "next_action": "None for this scope; re-runs each new season through the research cycle (H-01).",
    "information_required": "Filed games, memberships and ratings.",
    "acceptance_criteria": "Exploratory and confirmatory work are labelled; each topic has a registered question before it runs; results are filed, including null results.",
-   "feasibility": "feasible_now",
+   "feasibility": "implemented",
    "feasibility_note": ""
   },
   {
@@ -482,12 +483,12 @@
   },
   {
    "id": "H-12",
-   "current_implementation": "Null results (explosive persistence, clock rule), blocked questions, contradictions and rejected proposals are filed; versions keep supersession history.",
+   "current_implementation": "Failed runs are filed as study runs with status 'failed' and the error; blocked studies are filed as blocked questions, never null results; superseded verdicts stay retrievable with their history; answered questions link to their verdict. Each verdict type is retrievable (test_research_cycle.py).",
    "dependency": "None.",
-   "next_action": "Feasible now: file failed study runs as run records, and on a re-run (H-01) link the new version as superseding the old.",
+   "next_action": "None for this scope; re-runs each new season through the research cycle (H-01).",
    "information_required": "Filed run receipts.",
    "acceptance_criteria": "Each verdict type (supported, null, contradictory, unresolved, failed, superseded) can be retrieved, with history.",
-   "feasibility": "feasible_now",
+   "feasibility": "implemented",
    "feasibility_note": ""
   }
  ]

@@ -38,7 +38,10 @@ FAMILY = {
     "Shared registry; evidence/claim store; bounded compute queue; optional AI adapter": (
         "Partially implemented",
         "Research studies, findings, null results, retrospective evaluations (labelled not authentic pregame forecasts) and conference projections filed; "
-        "fifteen reproducible cross-cabinet investigations with question, protocol (data, control, uncertainty, validation, leakage, causal statement), "
+        "twenty-six registered studies (15 earlier, 11 in the sixth pass) re-run as research cycle 2 after the 2014-2015 backfill, changed results versioned with "
+        "'supersedes' links, failed runs filed, registry fields responsible/depends_on/registration (src/cfa_knowledge/research_cycle.py, sixth_studies.py); "
+        "accountability evaluations filed as study runs linked to the 962 archived forecasts they score; learning workflow demonstrated end to end "
+        "(src/cfa_knowledge/learning_workflow.py); originally fifteen reproducible cross-cabinet investigations with question, protocol (data, control, uncertainty, validation, leakage, causal statement), "
         "95% intervals, alternative explanations and independent 2016-2020/2021-2025 replication, filed as finding or null result; two questions filed "
         "as blocked with their data requirement; 20 proposed topics reviewed for data availability (src/cfa_knowledge/investigations.py, "
         "priority_studies.py); ten-stage knowledge acquisition process (src/cfa_knowledge/acquisition.py)",
@@ -58,8 +61,10 @@ FAMILY = {
     "Frozen datasets; portable Python analytical jobs; versioned methods": (
         "Implemented (nonproduction RC)",
         "Per-game team statistics 2016-2026 (team_game_stat), derived metrics linked to games, historical records and polls filed losslessly; every "
-        "engine input rebuilds byte-identical from records (src/cfa_knowledge/documents.py)",
-        "No player/unit statistics; 2014-2015 not in the retained archive"),
+        "engine input rebuilds byte-identical from records (src/cfa_knowledge/documents.py); 2014-2015 games, memberships, records and polls plus "
+        "team season, advanced, special-teams, returning-production and portal-count records 2014-2026 from the owner-approved acquisition "
+        "(src/cfa_knowledge/team_acquisition.py, backfill.py; run 48212823350, raw responses private)",
+        "No player statistics; play-level special teams not aggregated (DR-3)"),
     "Domain contracts; permissions; temporal data; portability and recovery": (
         "Implemented (nonproduction RC)",
         "Source grants at publication; withdraw/revoke; as-of reads; backup/restore with tamper detection; JSONL export; atomic artifact filing "
@@ -72,9 +77,11 @@ FAMILY = {
         "Partially implemented",
         "Permanent school/conference registry with audited archive aliases; seasons 2016-2026, memberships, records reconciled 1310/1310 by identity; "
         "artifact change detection by digest in the reliability watcher; a verified program file for every 2026 FBS member (seasons, research ratings, "
-        "trajectory, unit ranks, recruiting, coaching continuity, AP history) published per generation and shown in Teams "
+        "interval-based trajectory, historical analogs, unit development, special teams, recruiting effectiveness, returning production, portal counts, "
+        "strengths and weaknesses, coaching-change association, persistence implication with its range, unit ranks, recruiting, coaching continuity, "
+        "AP history, 2014-2026) published per generation and shown in Teams "
         "(src/cfa_knowledge/program_intelligence.py, web/src/ProgramFile.tsx)",
-        "Cross-cabinet investigations filed back into RS; personnel timelines not filed; 2014-2015 gap recorded"),
+        "Cross-cabinet investigations filed back into RS; personnel timelines not filed (names decision DR-1)"),
 }
 
 # What blocks each family from the next status, and who can unblock it (docs/knowledge/REQUIREMENT-DEPENDENCIES.md).
@@ -91,12 +98,12 @@ BLOCKING = {
     "Temporal evidence catalogue; tactical ontology; expert review; shared studies":
         "Permitted charting or film source (none verified); human expert reviewer; citation sources blocked from this environment",
     "Frozen datasets; portable Python analytical jobs; versioned methods":
-        "Owner go-ahead for the bounded CFBD 2014-2015 backfill; person-level statistics wait on the person family",
+        "Done: 2014-2015 backfill approved and filed; person-level statistics wait on the person family (DR-1, DR-2)",
     "Domain contracts; permissions; temporal data; portability and recovery": "Owner: production restore drill approval",
     "Rights-aware link/evidence catalogue; optional isolated media jobs":
         "Per-platform terms review (hosts unreachable here) and owner decision on metadata-only links",
     "Canonical school/personnel timeline; change detector; investigation/study registry":
-        "Personnel timelines wait on the person family; 2014-2015 wait on the backfill go-ahead",
+        "Personnel timelines wait on the person family (DR-1, DR-2); public display waits on migration approval (DR-4)",
 }
 
 ASSESSMENTS = {a["id"]: a for a in json.load(open("data/knowledge/requirement-assessments.json"))["assessments"]}
@@ -121,7 +128,7 @@ with OUT.open("w", newline="") as f:
 print(Counter(r["Foundation Status"] for r in rows), Counter(r["Assessment Feasibility"] for r in rows if r["Assessment Feasibility"]))
 
 # Individual assessments of every requirement that is not yet implemented, one block each (not grouped).
-FEAS_LABEL = {"feasible_now": "Feasible now", "after_owner_decision": "After an owner decision",
+FEAS_LABEL = {"implemented": "Implemented (sixth pass)", "feasible_now": "Feasible now", "after_owner_decision": "After an owner decision",
               "after_external_permission": "After outside permission or a new source", "after_reviewer": "After a human reviewer",
               "experimental": "Experimental", "not_currently_viable": "Not currently viable"}
 doc = json.load(open("data/knowledge/requirement-assessments.json"))

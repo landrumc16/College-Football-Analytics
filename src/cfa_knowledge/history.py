@@ -11,7 +11,8 @@ reconciliation line to `self.reconciliation`:
   snapshots, retrospective paired predictions (labelled retrospective), evaluations, current conference projections,
   program context and report cards, and announced postseason venue listings.
 
-The repository holds no 2014-2015 records; those seasons are reported as a gap, not estimated.
+The retained repository files hold no 2014-2015 records; this step reports those seasons as a gap, not estimated. The
+owner-approved acquisition (backfill.py, sixth pass) files them afterwards and the build marks the gap closed.
 """
 from __future__ import annotations
 

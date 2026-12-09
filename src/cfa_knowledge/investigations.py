@@ -448,38 +448,11 @@ STUDIES = [coaching_continuity, roster_retention, recruiting_strength, home_fiel
 def file_all(imp):
     """Run every study on the importer's catalog and file question -> study run -> finding / null result."""
     from .priority_studies import BLOCKED, STUDIES as PRIORITY
-    protocol = cfa_id("protocol", "v10-research/protocol")
+    from .research_cycle import file_study
     filed = []
     for study in STUDIES + PRIORITY:
         r = study(imp.catalog)
-        base = "investigations/" + r["key"]
-        q = cfa_id("question", base)
-        imp.file({"record_id": q, "kind": "question", "title": r["question"][:140], "source_ids": ["cfa-research"],
-                  "payload": {"question": r["question"], "status": "investigated", "origin": "cross-cabinet investigation"},
-                  "facets": {"subject": ["research", "investigation"], "discipline": ["Institutional Research"]},
-                  "epistemic": "unresolved_question", "verification": "registered", "provenance": "derived"})
-        run = cfa_id("study_run", base)
-        imp.file({"record_id": run, "kind": "study_run", "title": f"Investigation run: {r['key'].replace('-', ' ')}",
-                  "source_ids": ["cfa-research"],
-                  "payload": {"method": r["method"], "inputs": r["inputs"], "seed": SEED, "resamples": RESAMPLES,
-                              "relation": r.get("relation", "original study"), "protocol": r.get("protocol"),
-                              "reproduce": "PYTHONPATH=src python -m cfa_knowledge.investigations --root <catalog>"},
-                  "facets": {"subject": ["research", "investigation"], "discipline": ["Institutional Research"]},
-                  "epistemic": "derived_statistic", "verification": "registered", "provenance": "derived",
-                  "links": [imp.link("derived_from", q), imp.link("uses_methodology", protocol)]})
-        kind = "finding" if r["supported"] else "null_result"
-        result_id = cfa_id(kind, base)
-        imp.file({"record_id": result_id, "kind": kind,
-                  "title": ("Finding: " if r["supported"] else "Null result: ") + r["key"].replace("-", " "),
-                  "source_ids": ["cfa-research"],
-                  "payload": {"question": r["question"], "result": r["result"], "conclusion": "supported" if r["supported"] else "not supported",
-                              "contradictions": r["contradictions"], "limitations": r["limitations"],
-                              "predictive_implication": IMPLICATION, "inputs": r["inputs"]},
-                  "facets": {"subject": ["research", "investigation"], "discipline": ["Institutional Research"]},
-                  "epistemic": "analytical_conclusion", "verification": "registered", "provenance": "derived",
-                  "links": [imp.link("derived_from", run)]})
-        filed.append({"key": r["key"], "kind": kind, "result": r["result"], "inputs": r["inputs"]["by_cabinet"],
-                      "relation": r.get("relation", "original study")})
+        filed.append(file_study(imp, r, cycle=1, extra_run={"seed": SEED, "resamples": RESAMPLES}))
     # Topics whose data the catalog does not hold are filed as blocked questions, never estimated from a substitute.
     for b in BLOCKED:
         imp.file({"record_id": cfa_id("question", "investigations/" + b["key"]), "kind": "question",
