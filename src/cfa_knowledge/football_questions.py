@@ -247,10 +247,17 @@ class Analyst:
             line = f"The four classes through {s} were {ratio * 100:.0f}% blue-chip recruits ({_place(r, of)} in FBS)."
             if bc:
                 res = bc["result"]
-                line += (f" The public rule that champions need at least 50% held for {res['champions_meeting_50pct']} of "
-                         f"{len(res['champions'])} champions in our record; the exceptions ("
-                         + ", ".join(f"{c['champion']} {c['season']} at {c['ratio'] * 100:.0f}%" for c in bc["contradictions"])
-                         + ") show the line is a strong tendency, not a requirement.")
+                cross = bc.get("crosscheck") or {}
+                line += (" Our figure counts signed classes with the publisher's own stars, so it runs below the published "
+                         "roster-based ratio and is best read as a ranking.")
+                if bc["contradictions"]:
+                    line += (" The public rule that champions need at least 50% failed for "
+                             + ", ".join(f"{c['champion']} {c['season']} (published {c.get('public_ratio', c['ratio']) * 100:.0f}%)"
+                                         for c in bc["contradictions"])
+                             + ", so the line is a strong tendency, not a requirement.")
+                if cross.get("withdrawn"):
+                    line += (" " + ", ".join(f"{c['champion']} {c['season']}" for c in cross["withdrawn"])
+                             + " looked like an exception in our record but met the line in the published figure.")
             text.append(line)
         else:
             unknowns.append("Four-class blue-chip ratio: one or more of the last four class records is missing.")

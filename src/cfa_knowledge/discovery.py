@@ -32,6 +32,9 @@ RESTRICTIONS = {
 }
 BLOCKED_HOSTS = {"gutenberg.org"}           # owner decision: not used
 DOMAIN_CODES = set().union(*pk.DOMAINS.values()) | {"history", "rules"}
+# How much of a source was examined: the page itself, or only a search service's summary of it (used when this
+# environment's network policy blocks page fetches). A summary-only source never supports more than moderate confidence.
+REVIEW_LEVELS = {"page read", "search summary"}
 STATUSES = {"established", "partially_supported", "disputed", "unsupported"}
 QUOTED = re.compile(r"[\"“]([^\"”]{60,})[\"”]")   # a long quotation suggests copied text
 AUTOMATED = ["agenda generation", "batch validation", "ledger merge", "catalog filing", "concept and program connection",
@@ -62,11 +65,14 @@ def check_batch(batch, existing=None):
             problems.append(f"source {s.get('id')}: host {host} is not used (owner decision)")
         if s.get("restriction") not in RESTRICTIONS:
             problems.append(f"source {s.get('id')}: restriction must be one of {sorted(RESTRICTIONS)}")
+        if s.get("review", "page read") not in REVIEW_LEVELS:
+            problems.append(f"source {s.get('id')}: review must be one of {sorted(REVIEW_LEVELS)}")
         if not s.get("title") or not s.get("publisher"):
             problems.append(f"source {s.get('id')}: title and publisher are required")
         if s.get("id") in ids:
             problems.append(f"source {s.get('id')}: duplicate id")
         ids.add(s.get("id"))
+    by_id = {s["id"]: {"review": s.get("review", "page read")} for s in batch["sources"]}
     titles = {e["title"].lower() for e in existing["entries"]}
     slugs = set()
     for e in batch["entries"]:
@@ -90,6 +96,9 @@ def check_batch(batch, existing=None):
                 problems.append(f"entry {name}: unknown source {sid}")
         if e.get("status") == "disputed" and not e.get("contradiction"):
             problems.append(f"entry {name}: a disputed entry keeps every position in 'contradiction'")
+        if e.get("confidence") == "high" and e.get("sources") and all(
+                by_id.get(sid, {}).get("review") == "search summary" for sid in e["sources"]):
+            problems.append(f"entry {name}: summary-only sources support at most moderate confidence")
         if e.get("player_evaluation"):
             problems.append(f"entry {name}: player evaluations need the stronger evidence standard, not this tier")
         if e.get("title", "").lower() in titles:
@@ -107,7 +116,8 @@ def merge(base, batches):
         for s in b["sources"]:
             data["sources"].append({"id": s["id"], "title": s["title"], "url": s["url"], "publisher": s["publisher"],
                                     "source_type": s.get("source_type", "reference"), "accessed": b["accessed"],
-                                    "restrictions": RESTRICTIONS[s["restriction"]]})
+                                    "restrictions": RESTRICTIONS[s["restriction"]],
+                                    "review": s.get("review", "page read")})
         for e in b["entries"]:
             entry = {"id": f"pk/{b['batch']}/{e['slug']}", "concept": e.get("concept"), "domain": e["domain"], "title": e["title"],
                      "knowledge": e["knowledge"], "status": e["status"], "sources": e.get("sources", []),
@@ -236,7 +246,9 @@ def main(argv=None):
     c.add_argument("batch")
     args = ap.parse_args(argv)
     if args.cmd == "check":
-        problems = check_batch(json.loads(Path(args.batch).read_bytes()), load_all())
+        candidate = json.loads(Path(args.batch).read_bytes())
+        others = [b for b in load_batches() if b.get("batch") != candidate.get("batch")]
+        problems = check_batch(candidate, merge(pk.load(), others))   # never compare a batch with itself
         print("\n".join(problems) or "batch is valid")
         return 1 if problems else 0
     report = cycle()
