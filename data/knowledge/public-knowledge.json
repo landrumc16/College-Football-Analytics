@@ -1,0 +1,1808 @@
+{
+ "schema": "cfa-public-knowledge/1",
+ "standard": "Practical public-knowledge standard (owner direction, 2026-12-09): established football knowledge needs one reliable public website reference (title, link, date accessed, restrictions); disputed claims record every conflicting reference; specific player evaluations, team-specific tactical assertions and original statistical discoveries keep their stronger standards.",
+ "expression": "Every knowledge statement is written independently for this project; no source text is reproduced.",
+ "discovery_run": {
+  "date": "2026-12-09",
+  "method": "public web search with result review",
+  "queries": 26
+ },
+ "statuses": {
+  "established": "One or more reliable public references agree; usable as working knowledge.",
+  "partially_supported": "The core is supported; named details remain open questions.",
+  "disputed": "Public references conflict; every position is recorded and none is chosen.",
+  "unsupported": "No reliable public reference was located; the item stays pending."
+ },
+ "sources": [
+  {
+   "id": "rutgers-birthplace",
+   "title": "Birthplace of College Football",
+   "url": "https://www.rutgers.edu/news/birthplace-college-football",
+   "publisher": "Rutgers University",
+   "source_type": "official",
+   "accessed": "2026-12-09",
+   "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced."
+  },
+  {
+   "id": "wiki-1869-game",
+   "title": "1869 Princeton vs. Rutgers football game",
+   "url": "https://en.wikipedia.org/wiki/1869_Princeton_vs._Rutgers_football_game",
+   "publisher": "Wikipedia",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Wikipedia text is CC BY-SA; facts used for understanding and restated independently, no text copied."
+  },
+  {
+   "id": "wiki-early-history",
+   "title": "Early history of American football",
+   "url": "https://en.wikipedia.org/wiki/Early_history_of_American_football",
+   "publisher": "Wikipedia",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Wikipedia text is CC BY-SA; facts used for understanding and restated independently, no text copied."
+  },
+  {
+   "id": "wiki-1906-season",
+   "title": "1906 college football season",
+   "url": "https://en.wikipedia.org/wiki/1906_college_football_season",
+   "publisher": "Wikipedia",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Wikipedia text is CC BY-SA; facts used for understanding and restated independently, no text copied."
+  },
+  {
+   "id": "history-forward-pass",
+   "title": "The forward pass: invention and origins",
+   "url": "https://www.history.com/articles/forward-pass-football-invented-origins",
+   "publisher": "History.com",
+   "source_type": "news",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "ncaa-history",
+   "title": "History of the NCAA",
+   "url": "https://www.ncaa.org/sports/2021/5/4/history.aspx",
+   "publisher": "NCAA",
+   "source_type": "official",
+   "accessed": "2026-12-09",
+   "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced."
+  },
+  {
+   "id": "wiki-1909-season",
+   "title": "1909 college football season",
+   "url": "https://en.wikipedia.org/wiki/1909_college_football_season",
+   "publisher": "Wikipedia",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Wikipedia text is CC BY-SA; facts used for understanding and restated independently, no text copied."
+  },
+  {
+   "id": "pfhof-1909",
+   "title": "Football history: 1909",
+   "url": "https://www.profootballhof.com/football-history/football-history/1869-1939/1909",
+   "publisher": "Pro Football Hall of Fame",
+   "source_type": "museum",
+   "accessed": "2026-12-09",
+   "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced."
+  },
+  {
+   "id": "britannica-violence",
+   "title": "American football: managing the violence of the game",
+   "url": "https://www.britannica.com/sports/American-football/Managing-the-violence-of-the-game",
+   "publisher": "Encyclopaedia Britannica",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "wiki-1910-season",
+   "title": "1910 college football season",
+   "url": "https://en.wikipedia.org/wiki/1910_college_football_season",
+   "publisher": "Wikipedia",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Wikipedia text is CC BY-SA; facts used for understanding and restated independently, no text copied."
+  },
+  {
+   "id": "pfhof-1912",
+   "title": "Football history: 1912",
+   "url": "https://www.profootballhof.com/football-history/football-history/1869-1939/1912",
+   "publisher": "Pro Football Hall of Fame",
+   "source_type": "museum",
+   "accessed": "2026-12-09",
+   "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced."
+  },
+  {
+   "id": "wiki-1912-season",
+   "title": "1912 college football season",
+   "url": "https://en.wikipedia.org/wiki/1912_college_football_season",
+   "publisher": "Wikipedia",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Wikipedia text is CC BY-SA; facts used for understanding and restated independently, no text copied."
+  },
+  {
+   "id": "wiki-two-point",
+   "title": "Two-point conversion",
+   "url": "https://en.wikipedia.org/wiki/Two-point_conversion",
+   "publisher": "Wikipedia",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Wikipedia text is CC BY-SA; facts used for understanding and restated independently, no text copied."
+  },
+  {
+   "id": "ncaa-ot-2021",
+   "title": "New football overtime rules displayed this season",
+   "url": "https://www.ncaa.org/news/2021/10/27/general-new-football-overtime-rules-displayed-this-season",
+   "publisher": "NCAA",
+   "source_type": "official",
+   "accessed": "2026-12-09",
+   "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced."
+  },
+  {
+   "id": "wiki-1978-iaa",
+   "title": "1978 NCAA Division I-AA football season",
+   "url": "https://en.wikipedia.org/wiki/1978_NCAA_Division_I-AA_football_season",
+   "publisher": "Wikipedia",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Wikipedia text is CC BY-SA; facts used for understanding and restated independently, no text copied."
+  },
+  {
+   "id": "wiki-fbs",
+   "title": "NCAA Division I Football Bowl Subdivision",
+   "url": "https://en.wikipedia.org/wiki/NCAA_Division_I_Football_Bowl_Subdivision",
+   "publisher": "Wikipedia",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Wikipedia text is CC BY-SA; facts used for understanding and restated independently, no text copied."
+  },
+  {
+   "id": "wiki-ap-poll",
+   "title": "AP poll",
+   "url": "https://en.wikipedia.org/wiki/AP_poll",
+   "publisher": "Wikipedia",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Wikipedia text is CC BY-SA; facts used for understanding and restated independently, no text copied."
+  },
+  {
+   "id": "wiki-modern-history",
+   "title": "Modern history of American football",
+   "url": "https://en.wikipedia.org/wiki/Modern_history_of_American_football",
+   "publisher": "Wikipedia",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Wikipedia text is CC BY-SA; facts used for understanding and restated independently, no text copied."
+  },
+  {
+   "id": "wiki-two-platoon",
+   "title": "Two-platoon system",
+   "url": "https://en.wikipedia.org/wiki/Two-platoon_system",
+   "publisher": "Wikipedia",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Wikipedia text is CC BY-SA; facts used for understanding and restated independently, no text copied."
+  },
+  {
+   "id": "wiki-one-platoon",
+   "title": "One-platoon system",
+   "url": "https://en.wikipedia.org/wiki/One-platoon_system",
+   "publisher": "Wikipedia",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Wikipedia text is CC BY-SA; facts used for understanding and restated independently, no text copied."
+  },
+  {
+   "id": "britannica-bcs",
+   "title": "Bowl Championship Series",
+   "url": "https://www.britannica.com/sports/BCS",
+   "publisher": "Encyclopaedia Britannica",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "ncaa-targeting-2013",
+   "title": "A new process implemented for targeting fouls review",
+   "url": "https://www.ncaa.org/news/2013/10/4/a-new-process-implemented-for-targeting-fouls-review.aspx",
+   "publisher": "NCAA",
+   "source_type": "official",
+   "accessed": "2026-12-09",
+   "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced."
+  },
+  {
+   "id": "espn-targeting-2013",
+   "title": "NCAA targeting calls now get automatic review",
+   "url": "https://www.espn.com/college-football/story/_/id/9769568/ncaa-targeting-calls-now-automatic-review",
+   "publisher": "ESPN",
+   "source_type": "news",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "ncaa-targeting-2019",
+   "title": "Targeting protocols approved for football",
+   "url": "https://www.ncaa.org/news/2019/4/23/targeting-protocols-approved-for-football.aspx",
+   "publisher": "NCAA",
+   "source_type": "official",
+   "accessed": "2026-12-09",
+   "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced."
+  },
+  {
+   "id": "ncaa-targeting-2020",
+   "title": "Football players flagged for targeting will be able to remain in bench area",
+   "url": "https://www.ncaa.org/news/2020/4/21/football-players-flagged-for-targeting-will-be-able-to-remain-in-bench-area",
+   "publisher": "NCAA",
+   "source_type": "official",
+   "accessed": "2026-12-09",
+   "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced."
+  },
+  {
+   "id": "wiki-transfer-portal",
+   "title": "NCAA transfer portal",
+   "url": "https://wikipedia.com/wiki/Transfer_portal",
+   "publisher": "Wikipedia",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Wikipedia text is CC BY-SA; facts used for understanding and restated independently, no text copied."
+  },
+  {
+   "id": "nbc-cft-2018",
+   "title": "NCAA passes significant transfer reforms, redshirt rule",
+   "url": "https://collegefootballtalk.nbcsports.com/2018/06/13/ncaa-passes-significant-transfer-reforms-redshirt-rule/",
+   "publisher": "NBC Sports",
+   "source_type": "news",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "si-redshirt-2018",
+   "title": "Football players can now play up to four games without losing a season of eligibility",
+   "url": "https://www.si.com/college/2018/06/13/new-redshirt-rule-play-four-football-games-season-eligibility",
+   "publisher": "Sports Illustrated",
+   "source_type": "news",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "cbs-nil-2021",
+   "title": "NCAA approves interim name, image and likeness policy",
+   "url": "https://www.cbssports.com/college-football/news/ncaa-approves-interim-name-image-and-likeness-policy-removing-restrictions-for-college-athletes-to-earn-money",
+   "publisher": "CBS Sports",
+   "source_type": "news",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "ncaa-nil-2022",
+   "title": "DI Board approves clarifications for interim NIL policy",
+   "url": "https://www.ncaa.org/news/2022/10/26/media-center-di-board-approves-clarifications-for-interim-nil-policy.aspx",
+   "publisher": "NCAA",
+   "source_type": "official",
+   "accessed": "2026-12-09",
+   "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced."
+  },
+  {
+   "id": "espn-clock-2023",
+   "title": "NCAA approves rule change to run clock after first downs",
+   "url": "https://www.espn.com/college-football/story/_/id/36255797/ncaa-approves-rule-change-run-clock-first-downs",
+   "publisher": "ESPN",
+   "source_type": "news",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "cbs-clock-2023",
+   "title": "Early returns show change in first-down rule hasn't resulted in feared negative impact",
+   "url": "https://www.cbssports.com/college-football/news/early-returns-show-change-in-first-down-rule-hasnt-resulted-in-feared-negative-impact-on-college-football",
+   "publisher": "CBS Sports",
+   "source_type": "news",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "ncaa-cfp-2024",
+   "title": "How the College Football Playoff works (2024)",
+   "url": "https://www.ncaa.com/news/football/article/2024-11-27/how-college-football-playoff-works",
+   "publisher": "NCAA.com",
+   "source_type": "official",
+   "accessed": "2026-12-09",
+   "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced."
+  },
+  {
+   "id": "cfp-seeding-2025",
+   "title": "CFP seeding revision for 2025-26",
+   "url": "https://collegefootballplayoff.com/news/2025/5/22/2526-seeding-rev",
+   "publisher": "College Football Playoff",
+   "source_type": "official",
+   "accessed": "2026-12-09",
+   "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced."
+  },
+  {
+   "id": "cbs-house-approved",
+   "title": "House v. NCAA settlement approved",
+   "url": "https://www.cbssports.com/college-football/news/house-v-ncaa-settlement-approved-landmark-decision-opens-door-for-revenue-sharing-in-college-athletics",
+   "publisher": "CBS Sports",
+   "source_type": "news",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "ropesgray-house",
+   "title": "House v. NCAA settlement approved: era of direct payments begins",
+   "url": "https://www.ropesgray.com/en/insights/alerts/2025/06/house-v-ncaa-settlement-approved-era-of-direct-payments-to-college-athletes-begins",
+   "publisher": "Ropes & Gray",
+   "source_type": "legal_analysis",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "espn-early-signing",
+   "title": "Collegiate Commissioners Association approves early signing period",
+   "url": "https://www.espn.com/college-football/story/_/id/19339267",
+   "publisher": "ESPN",
+   "source_type": "news",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "cbs-early-signing",
+   "title": "Early signing period crosses final hurdle, officially approved",
+   "url": "https://www.cbssports.com/college-football/news/early-signing-period-crosses-final-hurdle-officially-approved-4-things-to-know",
+   "publisher": "CBS Sports",
+   "source_type": "news",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "ncaa-covid-sar",
+   "title": "COVID-19 season-of-competition and extension-of-eligibility guidance",
+   "url": "https://ncaaorg.s3.amazonaws.com/compliance/d1/2021D1SAR_Covid19SOCExtensionEligibility.pdf",
+   "publisher": "NCAA",
+   "source_type": "official",
+   "accessed": "2026-12-09",
+   "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced."
+  },
+  {
+   "id": "pbs-five-in-five",
+   "title": "NCAA panel approves eligibility rules giving Division I athletes 5 years to play 5 seasons",
+   "url": "https://www.pbs.org/newshour/nation/ncaa-panel-approves-new-eligibility-rules-giving-division-i-athletes-5-years-to-play-5-seasons",
+   "publisher": "PBS NewsHour",
+   "source_type": "news",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "nfl-draft-rules",
+   "title": "NFL Draft rules",
+   "url": "https://operations.nfl.com/journey-to-the-nfl/the-nfl-draft/the-rules-of-the-draft/",
+   "publisher": "NFL Football Operations",
+   "source_type": "official",
+   "accessed": "2026-12-09",
+   "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced."
+  },
+  {
+   "id": "nfl-underclassmen-2026",
+   "title": "2026 NFL Draft underclassmen tracker",
+   "url": "https://www.nfl.com/_amp/2026-nfl-draft-underclassmen-tracker-which-college-football-players-intend-to-enter",
+   "publisher": "NFL.com",
+   "source_type": "official",
+   "accessed": "2026-12-09",
+   "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced."
+  },
+  {
+   "id": "mizzou-split-t",
+   "title": "Don Faurot's Split-T formation",
+   "url": "https://mutigers.com/don-faurots-split-t-formation",
+   "publisher": "University of Missouri Athletics",
+   "source_type": "official",
+   "accessed": "2026-12-09",
+   "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced."
+  },
+  {
+   "id": "popik-veer",
+   "title": "Veer (football offensive formation)",
+   "url": "https://barrypopik.com/blog/veer_football_offensive_formation",
+   "publisher": "Barry Popik (etymology reference)",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "espn-wishbone",
+   "title": "Texas' iconic wishbone offense (50 influential college football)",
+   "url": "https://www.espn.com/college-football/story/_/id/24175747/texas-iconic-wishbone-offense-50-influential-college-football",
+   "publisher": "ESPN",
+   "source_type": "news",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "wiki-pistol",
+   "title": "Pistol offense",
+   "url": "https://en.wikipedia.org/wiki/Pistol_offense",
+   "publisher": "Wikipedia",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Wikipedia text is CC BY-SA; facts used for understanding and restated independently, no text copied."
+  },
+  {
+   "id": "espn-mumme",
+   "title": "Why Nick Saban and college football are afraid of Hal Mumme",
+   "url": "https://www.espn.com/espn/feature/story/_/id/11547946/why-nick-saban-college-football-afraid-hal-mumme",
+   "publisher": "ESPN",
+   "source_type": "news",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "wiki-air-raid",
+   "title": "Air raid offense",
+   "url": "https://www.wikipedia.org/wiki/Air_raid_offense",
+   "publisher": "Wikipedia",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Wikipedia text is CC BY-SA; facts used for understanding and restated independently, no text copied."
+  },
+  {
+   "id": "538-leach",
+   "title": "Mike Leach remade football in his pass-happy image",
+   "url": "https://fivethirtyeight.com/features/mike-leach-remade-football-in-his-pass-happy-image",
+   "publisher": "FiveThirtyEight",
+   "source_type": "news",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "wiki-rpo",
+   "title": "Run-pass option",
+   "url": "https://en.wikipedia.org/wiki/Run-pass_option",
+   "publisher": "Wikipedia",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Wikipedia text is CC BY-SA; facts used for understanding and restated independently, no text copied."
+  },
+  {
+   "id": "ringer-rpo",
+   "title": "Run-pass option evolution",
+   "url": "https://www.theringer.com/2018/08/14/nfl/run-pass-option-evolution-chiefs-eagles-college-offense",
+   "publisher": "The Ringer",
+   "source_type": "news",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "wiki-zone-blitz",
+   "title": "Zone blitz",
+   "url": "https://en.wikipedia.org/wiki/Zone_blitz",
+   "publisher": "Wikipedia",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Wikipedia text is CC BY-SA; facts used for understanding and restated independently, no text copied."
+  },
+  {
+   "id": "wiki-blitz",
+   "title": "Blitz (gridiron football)",
+   "url": "https://en.wikipedia.org/wiki/Blitz_(gridiron_football)",
+   "publisher": "Wikipedia",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Wikipedia text is CC BY-SA; facts used for understanding and restated independently, no text copied."
+  },
+  {
+   "id": "ew-pattern-match",
+   "title": "Film study: Nick Saban's pattern-matching pass defense",
+   "url": "https://elevenwarriors.com/ohio-state-football/2014/12/46950/film-study-nick-sabans-pattern-matching-pass-defense",
+   "publisher": "Eleven Warriors",
+   "source_type": "coaching_analysis",
+   "accessed": "2026-12-09",
+   "restrictions": "Coaching or analysis publication (copyrighted); used for general tactical understanding only."
+  },
+  {
+   "id": "usaf-rip-liz",
+   "title": "Details of Rip/Liz coverage",
+   "url": "https://blogs.usafootball.com/blog/7272/high-school-coordinator-explains-the-details-of-rip-liz-coverage",
+   "publisher": "USA Football",
+   "source_type": "coaching_analysis",
+   "accessed": "2026-12-09",
+   "restrictions": "Coaching or analysis publication (copyrighted); used for general tactical understanding only."
+  },
+  {
+   "id": "fox-rugby-punt",
+   "title": "Rugby punts bounding through college football",
+   "url": "https://www.foxsports.com/stories/college-football/rugby-punts-bounding-through-college-football",
+   "publisher": "FOX Sports",
+   "source_type": "news",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "538-punt-return",
+   "title": "Is college football abandoning the punt return?",
+   "url": "https://fivethirtyeight.com/features/is-college-football-abandoning-the-punt-return/",
+   "publisher": "FiveThirtyEight",
+   "source_type": "news",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "wiki-hash-mark",
+   "title": "Hash mark (sports)",
+   "url": "https://en.wikipedia.org/wiki/Hash_mark_(sports)",
+   "publisher": "Wikipedia",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Wikipedia text is CC BY-SA; facts used for understanding and restated independently, no text copied."
+  },
+  {
+   "id": "pfhof-1933",
+   "title": "Football history: 1933",
+   "url": "https://www.profootballhof.com/football-history/football-history/1869-1939/1933",
+   "publisher": "Pro Football Hall of Fame",
+   "source_type": "museum",
+   "accessed": "2026-12-09",
+   "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced."
+  },
+  {
+   "id": "osu-practice",
+   "title": "Playing and practice seasons",
+   "url": "https://osubeavers.com/sports/2014/5/1/209486918",
+   "publisher": "Oregon State Athletics compliance",
+   "source_type": "official",
+   "accessed": "2026-12-09",
+   "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced."
+  },
+  {
+   "id": "umd-practice",
+   "title": "Playing and practice seasons",
+   "url": "https://umterps.com/sports/2019/8/20/playing-and-practice-seasons",
+   "publisher": "Maryland Athletics compliance",
+   "source_type": "official",
+   "accessed": "2026-12-09",
+   "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced."
+  },
+  {
+   "id": "ncaa-kickoff-2018",
+   "title": "Change to football's kickoff rule recommended",
+   "url": "https://www.ncaa.org/news/2018/3/2/change-to-football-s-kickoff-rule-recommended.aspx",
+   "publisher": "NCAA",
+   "source_type": "official",
+   "accessed": "2026-12-09",
+   "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced."
+  },
+  {
+   "id": "si-kickoff-2018",
+   "title": "NCAA approves rule aimed at decreasing kickoff returns",
+   "url": "https://www.si.com/college/2018/04/14/ncaa-rule-changes-kickoff-returns-touchback",
+   "publisher": "Sports Illustrated",
+   "source_type": "news",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "cfbtrack-success",
+   "title": "Success rate (glossary)",
+   "url": "https://cfbtrack.com/glossary/success-rate",
+   "publisher": "CFB Track",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Coaching or analysis publication (copyrighted); used for general tactical understanding only."
+  },
+  {
+   "id": "cfbd-metrics",
+   "title": "Metrics and definitions",
+   "url": "https://api.collegefootballdata.com/metrics-and-definitions",
+   "publisher": "CollegeFootballData",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced."
+  },
+  {
+   "id": "espn-epa",
+   "title": "Explaining the expected points metric",
+   "url": "https://www.espn.com/nfl/story/_/id/8379024/nflexplainingexpectedpointsmetric",
+   "publisher": "ESPN",
+   "source_type": "news",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "cfbtrack-havoc",
+   "title": "Havoc rate (glossary)",
+   "url": "https://cfbtrack.com/glossary/havoc-rate",
+   "publisher": "CFB Track",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Coaching or analysis publication (copyrighted); used for general tactical understanding only."
+  },
+  {
+   "id": "espn-spplus-2022",
+   "title": "Final SP+ college football rankings, 2022 season",
+   "url": "https://africa.espn.com/college-football/insider/story/_/id/35425301/final-sp+-college-football-rankings-2022-season",
+   "publisher": "ESPN",
+   "source_type": "news",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "arxiv-hfa-survey",
+   "title": "Home advantage in football: survey (Benz, Bliss and Lopez)",
+   "url": "https://arxiv.org/abs/2401.16392v2",
+   "publisher": "arXiv",
+   "source_type": "research",
+   "accessed": "2026-12-09",
+   "restrictions": "Research preprint; findings summarized independently, no text reproduced."
+  },
+  {
+   "id": "cbs-bcr-2025",
+   "title": "Blue-Chip Ratio 2025",
+   "url": "https://www.cbssports.com/college-football/news/blue-chip-ratio-2025-the-college-football-teams-that-have-done-less-with-more-talent",
+   "publisher": "CBS Sports",
+   "source_type": "news",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "cbs-saban-tree",
+   "title": "Nick Saban coaching tree",
+   "url": "https://www.cbssports.com/college-football/news/nick-saban-coaching-tree-kirby-smart-lane-kiffin-jimbo-fisher-among-many-who-worked-under-legend",
+   "publisher": "CBS Sports",
+   "source_type": "news",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "si-saban-semifinal",
+   "title": "CFP semifinal to feature four former Nick Saban assistants",
+   "url": "https://www.si.com/college-football/cfp-semifinal-feature-four-former-nick-saban-assistants-head-coach",
+   "publisher": "Sports Illustrated",
+   "source_type": "news",
+   "accessed": "2026-12-09",
+   "restrictions": "Copyrighted article; read for understanding only, facts restated independently, no text reproduced."
+  },
+  {
+   "id": "wiki-blocking",
+   "title": "Blocking (American football)",
+   "url": "https://en.wikipedia.org/wiki/Blocking_(American_football)",
+   "publisher": "Wikipedia",
+   "source_type": "reference",
+   "accessed": "2026-12-09",
+   "restrictions": "Wikipedia text is CC BY-SA; facts used for understanding and restated independently, no text copied."
+  },
+  {
+   "id": "usaf-inside-zone",
+   "title": "Blocking covered vs. uncovered in inside zone runs",
+   "url": "https://blogs.usafootball.com/blog/590/strategies-for-blocking-covered-vs-uncovered-in-inside-zone-runs",
+   "publisher": "USA Football",
+   "source_type": "coaching_analysis",
+   "accessed": "2026-12-09",
+   "restrictions": "Coaching or analysis publication (copyrighted); used for general tactical understanding only."
+  },
+  {
+   "id": "ncaa-scholarship-waiver-2021",
+   "title": "DI Council approves one-year waiver of football scholarship limits",
+   "url": "https://www.ncaa.org/news/2021/10/6/general-di-council-approves-one-year-waiver-of-football-scholarship-limits.aspx",
+   "publisher": "NCAA",
+   "source_type": "official",
+   "accessed": "2026-12-09",
+   "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced."
+  }
+ ],
+ "entries": [
+  {
+   "id": "pk/1869-first-game",
+   "concept": "event/1869-first-game",
+   "domain": "history",
+   "title": "First intercollegiate game",
+   "knowledge": "Rutgers beat Princeton 6-4 on November 6, 1869, in New Brunswick, New Jersey, playing rules closer to soccer than to the modern game.",
+   "status": "established",
+   "sources": [
+    "rutgers-birthplace",
+    "wiki-1869-game"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/1880s-scrimmage",
+   "concept": "event/1880-line-of-scrimmage",
+   "domain": "rules",
+   "title": "Line of scrimmage and the snap",
+   "knowledge": "In the early 1880s rule changes associated with Walter Camp replaced rugby's scrum with a line of scrimmage and a snap to the quarterback.",
+   "status": "partially_supported",
+   "sources": [
+    "wiki-early-history"
+   ],
+   "confidence": "moderate",
+   "open_questions": [
+    "The exact season (1880) was not confirmed by a second public source."
+   ]
+  },
+  {
+   "id": "pk/1880s-downs",
+   "concept": "event/1882-downs",
+   "domain": "rules",
+   "title": "Downs and distance",
+   "knowledge": "Shortly after the scrimmage was introduced, a downs-and-distance requirement ended unlimited possession: a team had to gain a set distance in a set number of downs or surrender the ball.",
+   "status": "partially_supported",
+   "sources": [
+    "wiki-early-history"
+   ],
+   "confidence": "moderate",
+   "open_questions": [
+    "The exact season (1882) was not confirmed by a second public source."
+   ]
+  },
+  {
+   "id": "pk/1906-forward-pass",
+   "concept": "event/1906-forward-pass",
+   "domain": "rules",
+   "title": "Legal forward pass",
+   "knowledge": "The forward pass became legal for the 1906 season with heavy restrictions; the first legal pass is generally credited to Saint Louis University's Bradbury Robinson on September 5, 1906.",
+   "status": "established",
+   "sources": [
+    "wiki-1906-season",
+    "history-forward-pass"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/ncaa-origin",
+   "concept": "event/1906-governing-body",
+   "domain": "history",
+   "title": "Origin of the NCAA",
+   "knowledge": "After a violent 1905 season, a meeting on December 28, 1905 formed the Intercollegiate Athletic Association of the United States; its constitution followed on March 31, 1906 and it took the name NCAA in 1910.",
+   "status": "established",
+   "sources": [
+    "ncaa-history"
+   ],
+   "confidence": "high",
+   "correction": {
+    "field": "year",
+    "library_value": 1906,
+    "public_value": "formed December 28, 1905; constituted March 31, 1906",
+    "note": "The library's 1906 is the constitution date; formation began in late 1905."
+   }
+  },
+  {
+   "id": "pk/1909-field-goal",
+   "concept": "event/1909-field-goal",
+   "domain": "rules",
+   "title": "Field goal value",
+   "knowledge": "The field goal was cut from four points to three in 1909 and has remained three points since.",
+   "status": "established",
+   "sources": [
+    "wiki-1909-season",
+    "pfhof-1909"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/1910-seven-on-line",
+   "concept": "event/1910-seven-on-line",
+   "domain": "rules",
+   "title": "Seven players on the line",
+   "knowledge": "The 1910 rules required seven offensive players on the line at the snap and banned pushing or pulling the ball carrier, ending mass-momentum play.",
+   "status": "established",
+   "sources": [
+    "britannica-violence",
+    "wiki-1910-season"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/1912-scoring",
+   "concept": "event/1912-scoring-and-downs",
+   "domain": "rules",
+   "title": "1912 scoring, downs and field",
+   "knowledge": "In 1912 the touchdown rose from five to six points, a fourth down was added to gain ten yards, and the field was shortened to 100 yards with end zones added.",
+   "status": "established",
+   "sources": [
+    "pfhof-1912",
+    "wiki-1912-season"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/1933-inbounds",
+   "concept": "event/1933-inbounds-lines",
+   "domain": "rules",
+   "title": "Inbounds lines (hash marks)",
+   "knowledge": "Public sources place the first hash marks and the 1933 inbounds rule in professional football (an NFL playoff game in 1932 and the NFL's own 1933 rule book). No public source found gives a 1933 college adoption.",
+   "status": "unsupported",
+   "sources": [
+    "wiki-hash-mark",
+    "pfhof-1933"
+   ],
+   "confidence": "low",
+   "contradiction": {
+    "claim": "college football added inbounds lines in 1933",
+    "finding": "the located sources describe the NFL, not college, in 1932-1933",
+    "resolution": "unresolved; the library date stays pending until a college rule history is located"
+   }
+  },
+  {
+   "id": "pk/1936-ap-poll",
+   "concept": "event/1936-ap-poll",
+   "domain": "history",
+   "title": "AP poll",
+   "knowledge": "The Associated Press media poll of college football began in 1936, after a 1934 precursor.",
+   "status": "established",
+   "sources": [
+    "wiki-ap-poll"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/1939-helmets",
+   "concept": "event/1939-helmets",
+   "domain": "rules",
+   "title": "Helmets required",
+   "knowledge": "College football made helmets mandatory in 1939.",
+   "status": "established",
+   "sources": [
+    "wiki-modern-history"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "id": "pk/1945-pass",
+   "concept": "event/1945-pass-behind-line",
+   "domain": "rules",
+   "title": "Passing from anywhere behind the line",
+   "knowledge": "The located sources date the pass-from-anywhere-behind-the-line rule to the NFL's 1933 rule book; no public source found confirms the 1945 college date.",
+   "status": "unsupported",
+   "sources": [
+    "pfhof-1933"
+   ],
+   "confidence": "low",
+   "contradiction": {
+    "claim": "college rules allowed a pass from any point behind the line in 1945",
+    "finding": "located sources describe the NFL change of 1933 only",
+    "resolution": "unresolved; the college date stays pending"
+   }
+  },
+  {
+   "id": "pk/1950-coaches-poll",
+   "concept": "event/1950-coaches-poll",
+   "domain": "history",
+   "title": "Coaches poll",
+   "knowledge": "A coaches poll began in 1950 under United Press and later ran under other sponsors, including USA Today from 1991.",
+   "status": "established",
+   "sources": [
+    "wiki-ap-poll"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "id": "pk/1958-two-point",
+   "concept": "event/1958-two-point-conversion",
+   "domain": "rules",
+   "title": "Two-point conversion",
+   "knowledge": "College football adopted the two-point conversion in January 1958; teams attempted it after roughly half of their touchdowns that first season.",
+   "status": "established",
+   "sources": [
+    "wiki-two-point"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/substitution",
+   "concept": "event/1965-free-substitution",
+   "domain": "rules",
+   "title": "Substitution history",
+   "knowledge": "Substitution rules swung repeatedly: free substitution was permitted in 1941, the one-platoon game returned in 1953, and unlimited substitution came back in the mid-1960s, making separate offensive and defensive units standard.",
+   "status": "disputed",
+   "sources": [
+    "wiki-two-platoon",
+    "wiki-one-platoon"
+   ],
+   "confidence": "moderate",
+   "contradiction": {
+    "claim": "unlimited substitution returned in 1965",
+    "finding": "public references give 1964 and 1965 for the return",
+    "resolution": "the mid-1960s return is established; the exact season is disputed and stays open"
+   }
+  },
+  {
+   "id": "pk/1978-split",
+   "concept": "event/1978-division-split",
+   "domain": "history",
+   "title": "Division I split",
+   "knowledge": "Division I football split into I-A and I-AA for the 1978 season.",
+   "status": "established",
+   "sources": [
+    "wiki-1978-iaa"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/2006-names",
+   "concept": "event/2006-fbs-fcs-names",
+   "domain": "history",
+   "title": "FBS and FCS names",
+   "knowledge": "Division I-A and I-AA were renamed the Football Bowl Subdivision and Football Championship Subdivision in 2006.",
+   "status": "established",
+   "sources": [
+    "wiki-fbs"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/bowl-arrangements",
+   "concept": "event/1992-bowl-coalition",
+   "domain": "history",
+   "title": "Bowl Coalition and Bowl Alliance",
+   "knowledge": "Before the BCS, the Bowl Coalition (1992-1994) and the Bowl Alliance (1995-1997) tried to pair top teams in bowl games.",
+   "status": "established",
+   "sources": [
+    "britannica-bcs"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/1996-overtime",
+   "concept": "event/1996-overtime",
+   "domain": "rules",
+   "title": "Overtime",
+   "knowledge": "Overtime replaced tie games in the top division from 1996.",
+   "status": "established",
+   "sources": [
+    "ncaa-ot-2021"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/bcs",
+   "concept": "event/1998-bcs",
+   "domain": "history",
+   "title": "Bowl Championship Series",
+   "knowledge": "The BCS ran from the 1998 season through 2013, with a standalone national championship game added from the 2006 season.",
+   "status": "established",
+   "sources": [
+    "britannica-bcs"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/2013-targeting",
+   "concept": "event/2013-targeting-ejection",
+   "domain": "rules",
+   "title": "Targeting ejection",
+   "knowledge": "Targeting became a 15-yard foul in 2008; from 2013 it also carried ejection, with replay able to overturn the ejection but not the yardage. From 2019 replay must confirm every element or the foul is overturned, and from 2020 an ejected player may stay in the team area.",
+   "status": "established",
+   "sources": [
+    "ncaa-targeting-2013",
+    "espn-targeting-2013",
+    "ncaa-targeting-2019",
+    "ncaa-targeting-2020"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/2014-cfp",
+   "concept": "event/2014-cfp",
+   "domain": "history",
+   "title": "Four-team playoff",
+   "knowledge": "The College Football Playoff replaced the BCS from the 2014 season with four teams chosen by a selection committee.",
+   "status": "established",
+   "sources": [
+    "britannica-bcs"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/2018-portal-redshirt",
+   "concept": "event/2018-transfer-portal",
+   "domain": "rules",
+   "title": "Transfer portal and redshirt rule",
+   "knowledge": "In June 2018 the Division I Council replaced permission-to-contact with a notification rule (schools must enter a requesting athlete in a national database within two business days); the database launched in October 2018. The same month, football players were allowed up to four games a season without using a season of competition, from 2018-19.",
+   "status": "established",
+   "sources": [
+    "nbc-cft-2018",
+    "si-redshirt-2018",
+    "wiki-transfer-portal"
+   ],
+   "confidence": "high",
+   "open_questions": [
+    "The exact launch day (October 15) appears in only one public reference."
+   ]
+  },
+  {
+   "id": "pk/overtime-changes",
+   "concept": "event/2019-overtime-change",
+   "domain": "rules",
+   "title": "Overtime changes",
+   "knowledge": "Overtime moved toward alternating two-point plays to shorten games: from 2021, a two-point try is required after a touchdown in the second overtime and from the third overtime teams alternate two-point plays.",
+   "status": "partially_supported",
+   "sources": [
+    "ncaa-ot-2021"
+   ],
+   "confidence": "moderate",
+   "open_questions": [
+    "The 2019 step (alternating plays from the fifth overtime) was reported but not confirmed by a retained public link."
+   ]
+  },
+  {
+   "id": "pk/2021-nil",
+   "concept": "event/2021-nil",
+   "domain": "rules",
+   "title": "Interim NIL policy",
+   "knowledge": "NCAA governing bodies approved an interim name, image and likeness policy on June 30, 2021, effective July 1 in all three divisions; pay-for-play and recruiting inducements remained prohibited.",
+   "status": "established",
+   "sources": [
+    "cbs-nil-2021",
+    "ncaa-nil-2022"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/2023-clock",
+   "concept": "event/2023-clock-rule",
+   "domain": "rules",
+   "title": "First-down clock rule",
+   "knowledge": "From 2023 the clock no longer stops after a first down except in the last two minutes of each half. The rules committee projected seven or eight fewer plays from about 180 per game; early 2023 FBS games averaged about five fewer plays than the same weeks of 2022.",
+   "status": "established",
+   "sources": [
+    "espn-clock-2023",
+    "cbs-clock-2023"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/2024-twelve-team",
+   "concept": "event/2024-twelve-team-cfp",
+   "domain": "rules",
+   "title": "Twelve-team playoff",
+   "knowledge": "From 2024 the playoff has twelve teams: the five highest-ranked conference champions and seven at-large teams, with seeds 5-8 hosting first-round games on campus. In 2024 the top four conference champions received byes; from 2025 seeding follows the committee ranking, so byes no longer require a conference title.",
+   "status": "established",
+   "sources": [
+    "ncaa-cfp-2024",
+    "cfp-seeding-2025"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/2025-house",
+   "concept": "event/2025-roster-limits",
+   "domain": "rules",
+   "title": "House settlement",
+   "knowledge": "The House v. NCAA settlement received final approval on June 6, 2025. Opted-in schools may share revenue directly with athletes up to about $20.5 million in 2025-26, rising 4% a year over the ten-year agreement; scholarship limits gave way to roster limits (105 in football), with exemptions for athletes whose spots would otherwise have been cut.",
+   "status": "established",
+   "sources": [
+    "cbs-house-approved",
+    "ropesgray-house"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/signing-periods",
+   "concept": "recruiting/signing-periods",
+   "domain": "recruiting",
+   "title": "Signing periods",
+   "knowledge": "An early football signing period was approved in 2017 (Division I Council in April, Commissioners Association in May) and first held December 20-22, 2017; the traditional signing day remains the first Wednesday of February.",
+   "status": "established",
+   "sources": [
+    "espn-early-signing",
+    "cbs-early-signing"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/scholarship-limits",
+   "concept": "roster/scholarship-limits",
+   "domain": "roster",
+   "title": "Scholarship and roster limits",
+   "knowledge": "For decades FBS programs could hold 85 full scholarships at a time; under the 2025 settlement this gave way to a 105-player football roster limit within which every player may receive a scholarship.",
+   "status": "established",
+   "sources": [
+    "wiki-fbs",
+    "cbs-house-approved",
+    "ncaa-scholarship-waiver-2021"
+   ],
+   "confidence": "moderate",
+   "open_questions": [
+    "The year the 85 limit began (1992 is commonly given) was found only in a fan forum."
+   ]
+  },
+  {
+   "id": "pk/five-year-clock",
+   "concept": "development/five-year-clock",
+   "domain": "development",
+   "title": "Five-year clock and the 2020 season",
+   "knowledge": "Division I athletes traditionally had five years to play four seasons. The 2020 fall season did not count against eligibility and extended each athlete's five-year clock by a year. A later Division I change moved toward five seasons within five years.",
+   "status": "established",
+   "sources": [
+    "ncaa-covid-sar",
+    "pbs-five-in-five"
+   ],
+   "confidence": "moderate",
+   "open_questions": [
+    "The effective date of the five-in-five model was not confirmed."
+   ]
+  },
+  {
+   "id": "pk/practice-limits",
+   "concept": "development/practice-calendar",
+   "domain": "development",
+   "title": "Practice-time limits",
+   "knowledge": "In season, countable athletic activities are capped at 20 hours a week and four a day (a game counts as three); outside the season most sports are capped at eight hours a week, with football under its own provisions.",
+   "status": "partially_supported",
+   "sources": [
+    "osu-practice",
+    "umd-practice"
+   ],
+   "confidence": "moderate",
+   "open_questions": [
+    "Football's offseason and spring-practice limits (commonly 15 spring sessions) were not confirmed."
+   ]
+  },
+  {
+   "id": "pk/redshirt",
+   "concept": "development/redshirt",
+   "domain": "development",
+   "title": "Redshirt rule",
+   "knowledge": "Since 2018-19 a football player may appear in up to four games in a season and still keep that season of competition.",
+   "status": "established",
+   "sources": [
+    "si-redshirt-2018",
+    "nbc-cft-2018"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/draft-eligibility",
+   "concept": "pro/draft",
+   "domain": "pro_pathways",
+   "title": "NFL draft eligibility",
+   "knowledge": "A player becomes eligible for the NFL draft by exhausting college eligibility or, as an underclassman, by being at least three years removed from high school and petitioning the league.",
+   "status": "partially_supported",
+   "sources": [
+    "nfl-draft-rules"
+   ],
+   "confidence": "high",
+   "open_questions": [
+    "The seven-round format and its start year were not confirmed."
+   ]
+  },
+  {
+   "id": "pk/early-entry",
+   "concept": "pro/early-entry",
+   "domain": "pro_pathways",
+   "title": "Early entry",
+   "knowledge": "Underclassmen petition the NFL for special eligibility by a January deadline (January 15 in recent cycles, with an earlier January deadline added for 2026); the league then publishes the approved list.",
+   "status": "established",
+   "sources": [
+    "nfl-draft-rules",
+    "nfl-underclassmen-2026"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/commitment",
+   "concept": "recruiting/commitment-vs-signing",
+   "domain": "recruiting",
+   "title": "Commitment versus signing",
+   "knowledge": "No public source was found this run for a change to the written signing instrument; the general distinction (a verbal commitment is non-binding, a signed agreement binds under the rules of the time) stands as the library states it.",
+   "status": "unsupported",
+   "sources": [],
+   "confidence": "low",
+   "open_questions": [
+    "Whether the National Letter of Intent program ended in 2024 was not confirmed."
+   ]
+  },
+  {
+   "id": "pk/grayshirt",
+   "concept": "recruiting/grayshirt-blueshirt",
+   "domain": "recruiting",
+   "title": "Grayshirt and blueshirt",
+   "knowledge": "Not yet located in a public reference this run.",
+   "status": "unsupported",
+   "sources": [],
+   "confidence": "low"
+  },
+  {
+   "id": "pk/visits",
+   "concept": "recruiting/visits",
+   "domain": "recruiting",
+   "title": "Official and unofficial visits",
+   "knowledge": "Not yet located in a public reference this run.",
+   "status": "unsupported",
+   "sources": [],
+   "confidence": "low"
+  },
+  {
+   "id": "pk/nil-collectives",
+   "concept": "roster/nil-collectives",
+   "domain": "roster",
+   "title": "NIL and collectives",
+   "knowledge": "Athletes may be paid for their name, image and likeness from July 2021, and from 2025-26 opted-in schools may also pay athletes directly under the House settlement.",
+   "status": "partially_supported",
+   "sources": [
+    "cbs-nil-2021",
+    "cbs-house-approved"
+   ],
+   "confidence": "moderate",
+   "open_questions": [
+    "How collectives are organized was not researched this run."
+   ]
+  },
+  {
+   "id": "pk/transfer-portal",
+   "concept": "roster/transfer-portal",
+   "domain": "roster",
+   "title": "Transfer portal",
+   "knowledge": "The portal is a national NCAA database that schools must use to record an athlete's notice of intent to transfer (since 2018).",
+   "status": "established",
+   "sources": [
+    "wiki-transfer-portal",
+    "nbc-cft-2018"
+   ],
+   "confidence": "high",
+   "open_questions": [
+    "Current transfer windows were not researched this run."
+   ]
+  },
+  {
+   "id": "pk/forward-pass-claims",
+   "concept": "claim/forward-pass-adoption",
+   "domain": "history",
+   "title": "First use of the forward pass",
+   "knowledge": "The first legal forward pass is widely credited to Saint Louis University in September 1906; other programs are credited elsewhere with early or effective use.",
+   "status": "disputed",
+   "sources": [
+    "wiki-1906-season",
+    "history-forward-pass"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "id": "pk/rpo-origin",
+   "concept": "claim/origin-rpo",
+   "domain": "offense",
+   "title": "Origin of the RPO",
+   "knowledge": "Run-pass options are described as an outgrowth of option football. Public accounts point to several sources: Texas high school offenses of the 1990s, Purdue in the Joe Tiller era, and wide college adoption once ineligible linemen could block up to three yards downfield.",
+   "status": "disputed",
+   "sources": [
+    "wiki-rpo",
+    "ringer-rpo"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "id": "pk/zone-blitz-origin",
+   "concept": "claim/origin-zone-blitz",
+   "domain": "defense",
+   "title": "Origin of the zone blitz",
+   "knowledge": "Public references most often credit Bill Arnsparger's Miami Dolphins defenses of the early 1970s and say Dick LeBeau's Cincinnati defenses later spread the idea; some references hedge the attribution. A fire zone is a five-man rush with three deep and three underneath defenders.",
+   "status": "disputed",
+   "sources": [
+    "wiki-zone-blitz",
+    "wiki-blitz"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "id": "pk/spread-origin",
+   "concept": "claim/origin-spread",
+   "domain": "offense",
+   "title": "Origin of the spread offense",
+   "knowledge": "Not researched this run.",
+   "status": "unsupported",
+   "sources": [],
+   "confidence": "low"
+  },
+  {
+   "id": "pk/single-wing-to-t",
+   "concept": "lineage/single-wing-to-t",
+   "domain": "offense",
+   "title": "Single wing to T formation",
+   "knowledge": "Missouri's split-T of 1941 shows the T formation established as a base for further innovation by the early 1940s.",
+   "status": "partially_supported",
+   "sources": [
+    "mizzou-split-t"
+   ],
+   "confidence": "moderate",
+   "open_questions": [
+    "When the T displaced the single wing as the common base was not dated this run."
+   ]
+  },
+  {
+   "id": "pk/option-lineage",
+   "concept": "lineage/t-to-option",
+   "domain": "offense",
+   "title": "T formation to option offenses",
+   "knowledge": "Option football grew from T backfields: Don Faurot's split-T at Missouri (1941), Bill Yeoman's veer at Houston (installed in 1964), and the Texas wishbone of 1968, credited to Emory Bellard under Darrell Royal.",
+   "status": "established",
+   "sources": [
+    "mizzou-split-t",
+    "popik-veer",
+    "espn-wishbone"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/spread-passing",
+   "concept": "lineage/spread-passing",
+   "domain": "offense",
+   "title": "Spread passing lineage",
+   "knowledge": "Hal Mumme built the Air Raid after studying LaVell Edwards' BYU passing game, adding ideas from Bill Walsh and from Mouse Davis's run-and-shoot; Mike Leach carried and extended it.",
+   "status": "established",
+   "sources": [
+    "espn-mumme",
+    "wiki-air-raid",
+    "538-leach"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/shotgun-to-rpo",
+   "concept": "lineage/shotgun-to-rpo",
+   "domain": "offense",
+   "title": "Shotgun read game to RPOs",
+   "knowledge": "RPOs spread widely through shotgun spread offenses in college football after 2009 and later reached the NFL.",
+   "status": "established",
+   "sources": [
+    "wiki-rpo",
+    "ringer-rpo"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "id": "pk/defense-vs-spread",
+   "concept": "lineage/defense-vs-spread",
+   "domain": "defense",
+   "title": "Defensive answers to the spread",
+   "knowledge": "Coaching analysis describes two-high, split-field match coverages (Nick Saban's Cover 7 family) used mainly against wide formations.",
+   "status": "partially_supported",
+   "sources": [
+    "ew-pattern-match"
+   ],
+   "confidence": "low",
+   "open_questions": [
+    "Nickel fronts, odd stack and tite fronts were not researched this run."
+   ]
+  },
+  {
+   "id": "pk/pattern-matching",
+   "concept": "lineage/pattern-matching",
+   "domain": "defense",
+   "title": "Pattern-matching coverage",
+   "knowledge": "Pattern matching is traced to the early-1990s Cleveland Browns staff (Bill Belichick and Nick Saban), who adapted Cover 3 so defenders match routes after the snap, chiefly to handle four verticals; Rip and Liz name the side the safety rotates toward.",
+   "status": "established",
+   "sources": [
+    "ew-pattern-match",
+    "usaf-rip-liz"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "id": "pk/rugby-punt",
+   "concept": "lineage/rugby-punt",
+   "domain": "special_teams",
+   "title": "Rugby-style punting",
+   "knowledge": "By 2014 rugby-style punts, run toward the sideline with a low, rolling kick, were spreading in college football to buy coverage time and limit clean returns.",
+   "status": "partially_supported",
+   "sources": [
+    "fox-rugby-punt",
+    "538-punt-return"
+   ],
+   "confidence": "moderate",
+   "open_questions": [
+    "Who first used it in college was not established."
+   ]
+  },
+  {
+   "id": "pk/pistol",
+   "concept": "lineage/pistol",
+   "domain": "offense",
+   "title": "The pistol",
+   "knowledge": "Nevada's Chris Ault named and popularized the pistol in 2005, with the quarterback a few yards behind center and the back directly behind him; one reference credits an earlier version of the alignment to a California high school coach.",
+   "status": "established",
+   "sources": [
+    "wiki-pistol"
+   ],
+   "confidence": "moderate",
+   "contradiction": {
+    "claim": "the pistol originated at Nevada in 2005",
+    "finding": "a reference credits an earlier high school version",
+    "resolution": "Nevada 2005 is recorded as the popularization; origin stays attributed with that caveat"
+   }
+  },
+  {
+   "id": "pk/two-high",
+   "concept": "lineage/two-high-era",
+   "domain": "defense",
+   "title": "Two-high safety era",
+   "knowledge": "Not yet located in a public reference this run.",
+   "status": "unsupported",
+   "sources": [],
+   "confidence": "low"
+  },
+  {
+   "id": "pk/era/pre-forward-pass",
+   "concept": "era/pre-forward-pass",
+   "domain": "history",
+   "title": "Pre-forward-pass era",
+   "knowledge": "Ends with the 1905 reform crisis, the formation of the IAAUS and the legal forward pass for 1906. Era boundaries are a project convention anchored to these events.",
+   "status": "established",
+   "sources": [
+    "ncaa-history",
+    "wiki-1906-season"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "id": "pk/era/early-modern",
+   "concept": "era/early-modern",
+   "domain": "history",
+   "title": "Early modern era",
+   "knowledge": "Starts with the 1906 forward pass and the 1909-1912 scoring and downs rules. Era boundaries are a project convention anchored to these events.",
+   "status": "established",
+   "sources": [
+    "wiki-1906-season",
+    "pfhof-1912"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "id": "pk/era/t-and-option",
+   "concept": "era/t-and-option",
+   "domain": "history",
+   "title": "T and option era",
+   "knowledge": "Anchored by the split-T (1941), veer (1964) and wishbone (1968). Era boundaries are a project convention anchored to these events.",
+   "status": "established",
+   "sources": [
+    "mizzou-split-t",
+    "popik-veer",
+    "espn-wishbone"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "id": "pk/era/two-platoon",
+   "concept": "era/two-platoon",
+   "domain": "history",
+   "title": "Two-platoon era",
+   "knowledge": "Starts with the mid-1960s return of unlimited substitution; 1964 versus 1965 is disputed. Era boundaries are a project convention anchored to these events.",
+   "status": "disputed",
+   "sources": [
+    "wiki-two-platoon",
+    "wiki-one-platoon"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "id": "pk/era/bcs",
+   "concept": "era/bcs",
+   "domain": "history",
+   "title": "BCS era",
+   "knowledge": "1998 through 2013. Era boundaries are a project convention anchored to these events.",
+   "status": "established",
+   "sources": [
+    "britannica-bcs"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "id": "pk/era/four-team-cfp",
+   "concept": "era/four-team-cfp",
+   "domain": "history",
+   "title": "Four-team CFP era",
+   "knowledge": "2014 through 2023. Era boundaries are a project convention anchored to these events.",
+   "status": "established",
+   "sources": [
+    "britannica-bcs",
+    "ncaa-cfp-2024"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "id": "pk/era/playoff",
+   "concept": "era/playoff",
+   "domain": "history",
+   "title": "Playoff era",
+   "knowledge": "From 2014. Era boundaries are a project convention anchored to these events.",
+   "status": "established",
+   "sources": [
+    "britannica-bcs"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "id": "pk/era/portal-nil-twelve",
+   "concept": "era/portal-nil-twelve",
+   "domain": "history",
+   "title": "Portal, NIL and twelve-team era",
+   "knowledge": "Built from the 2018 portal, 2021 NIL and the 2024 twelve-team playoff; the 2024 start is a project convention. Era boundaries are a project convention anchored to these events.",
+   "status": "established",
+   "sources": [
+    "wiki-transfer-portal",
+    "cbs-nil-2021",
+    "ncaa-cfp-2024"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "id": "pk/era/spread",
+   "concept": "era/spread",
+   "domain": "history",
+   "title": "Spread era",
+   "knowledge": "Not dated from a public reference this run. Era boundaries are a project convention anchored to these events.",
+   "status": "unsupported",
+   "sources": [],
+   "confidence": "low"
+  },
+  {
+   "id": "pk/new/2009-lineman-downfield",
+   "concept": null,
+   "domain": "rules",
+   "title": "Ineligible linemen downfield (college)",
+   "knowledge": "College rules let ineligible linemen be up to three yards downfield on a forward pass, more than the NFL allows; RPO growth is tied to that tolerance.",
+   "status": "established",
+   "sources": [
+    "wiki-rpo"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "id": "pk/new/fire-zone",
+   "concept": null,
+   "domain": "defense",
+   "title": "Fire zone",
+   "knowledge": "A fire zone is a zone pressure that rushes five and plays three deep and three underneath behind it.",
+   "status": "established",
+   "sources": [
+    "wiki-zone-blitz"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "id": "pk/new/cover-7",
+   "concept": null,
+   "domain": "defense",
+   "title": "Split-field match coverage",
+   "knowledge": "Split-field coverages divide the field into halves so that each safety handles one side's routes, a common answer to wide formations.",
+   "status": "established",
+   "sources": [
+    "ew-pattern-match"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "pk/new/wishbone-name",
+   "concept": null,
+   "domain": "offense",
+   "title": "Naming the wishbone",
+   "knowledge": "The Texas 1968 offense was first nicknamed the pulley-bone by a reporter before becoming known as the wishbone.",
+   "status": "established",
+   "sources": [
+    "espn-wishbone"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "id": "pk/new/nfl-1933-rulebook",
+   "concept": null,
+   "domain": "history",
+   "title": "NFL's own rule book (1933)",
+   "knowledge": "The NFL played under college rules until it adopted its own rule book in 1933, which let passes be thrown from anywhere behind the line.",
+   "status": "established",
+   "sources": [
+    "pfhof-1933"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "id": "pk/new/cfp-byes-2025",
+   "concept": null,
+   "domain": "rules",
+   "title": "Playoff byes from 2025",
+   "knowledge": "From 2025 the top four seeds, not the top four conference champions, receive byes, and independents cannot be seeded above fifth.",
+   "status": "established",
+   "sources": [
+    "cfp-seeding-2025"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/new/house-cap-growth",
+   "concept": null,
+   "domain": "roster",
+   "title": "Revenue-sharing cap growth",
+   "knowledge": "The settlement's revenue-sharing cap rises 4% a year from about $20.5 million in 2025-26 over a ten-year term.",
+   "status": "established",
+   "sources": [
+    "cbs-house-approved"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/new/plays-per-game",
+   "concept": null,
+   "domain": "analytics",
+   "title": "Plays per game baseline",
+   "knowledge": "FBS games averaged about 179-180 total plays in 2022; the 2023 clock rule was expected to reduce that by seven or eight, and early 2023 returns showed about five fewer.",
+   "status": "established",
+   "sources": [
+    "espn-clock-2023",
+    "cbs-clock-2023"
+   ],
+   "confidence": "high",
+   "detail": "Season-level play counts are directly testable against the project's play-by-play snapshot."
+  },
+  {
+   "id": "pk/new/early-signing-share",
+   "concept": null,
+   "domain": "recruiting",
+   "title": "Early signing becomes primary",
+   "knowledge": "Since 2017 most FBS prospects sign in the December period rather than on the February date.",
+   "status": "established",
+   "sources": [
+    "espn-early-signing",
+    "cbs-early-signing"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "id": "pk/new/2018-kickoff-fair-catch",
+   "concept": null,
+   "domain": "special_teams",
+   "title": "Kickoff fair catch inside the 25",
+   "knowledge": "From 2018 a fair catch of a kickoff inside the receiving team's 25-yard line is treated as a touchback, so the offense starts at the 25; the change targeted player safety and high, short pooch kicks.",
+   "status": "established",
+   "sources": [
+    "ncaa-kickoff-2018",
+    "si-kickoff-2018"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/new/targeting-2008",
+   "concept": null,
+   "domain": "rules",
+   "title": "Targeting foul origin",
+   "knowledge": "Targeting was introduced as a 15-yard personal foul in 2008, five seasons before ejection was added.",
+   "status": "established",
+   "sources": [
+    "ncaa-targeting-2013",
+    "espn-targeting-2013"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/success-rate",
+   "concept": "metric/success-rate",
+   "domain": "analytics",
+   "title": "Success rate",
+   "knowledge": "A play is successful when it gains at least half the needed yards on first down, 70% on second, and all of them on third or fourth; providers differ slightly at the edges.",
+   "status": "established",
+   "sources": [
+    "cfbtrack-success",
+    "cfbd-metrics"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/epa",
+   "concept": "metric/epa",
+   "domain": "analytics",
+   "title": "Expected points added",
+   "knowledge": "Expected points value a situation by down, distance and field position; a play's EPA is the expected points after it minus those before it.",
+   "status": "established",
+   "sources": [
+    "espn-epa",
+    "cfbd-metrics"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/havoc",
+   "concept": "metric/havoc",
+   "domain": "analytics",
+   "title": "Havoc rate",
+   "knowledge": "Havoc rate is the share of plays on which the defense makes a disruptive play, usually tackles for loss, sacks, takeaways and passes defended; the exact formula differs by provider.",
+   "status": "established",
+   "sources": [
+    "cfbtrack-havoc"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "id": "pk/zone-blocking",
+   "concept": "concept/zone-blocking",
+   "domain": "technique",
+   "title": "Zone blocking",
+   "knowledge": "Zone-blocking linemen block areas rather than assigned defenders: a covered lineman engages the defender over him, and an uncovered one helps and then climbs to a linebacker.",
+   "status": "established",
+   "sources": [
+    "wiki-blocking",
+    "usaf-inside-zone"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "pk/outside-zone",
+   "concept": "concept/outside-zone",
+   "domain": "technique",
+   "title": "Outside zone",
+   "knowledge": "On outside zone the line takes wider first steps and the back aims outside the play-side tackle, against inside zone's aim at an interior gap.",
+   "status": "established",
+   "sources": [
+    "usaf-inside-zone"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "id": "pk/blue-chip-ratio",
+   "concept": "recruiting/blue-chip-ratio",
+   "domain": "research",
+   "title": "Blue-chip ratio",
+   "knowledge": "The blue-chip ratio is the share of a roster's last four recruiting classes rated four or five stars. Its author reports that every national champion since 2011 had at least 50%; the measure leaves out transfers.",
+   "status": "established",
+   "sources": [
+    "cbs-bcr-2025"
+   ],
+   "confidence": "moderate",
+   "open_questions": [
+    "Test the 50% threshold against the project's own recruiting and title records, with transfers counted."
+   ]
+  },
+  {
+   "id": "pk/new/sp-plus",
+   "concept": null,
+   "domain": "predictive_modeling",
+   "title": "SP+ ratings",
+   "knowledge": "SP+ is a tempo- and opponent-adjusted efficiency rating built to predict, expressed as points per game better or worse than an average FBS team.",
+   "status": "established",
+   "sources": [
+    "espn-spplus-2022"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "id": "pk/new/preseason-priors",
+   "concept": null,
+   "domain": "predictive_modeling",
+   "title": "Preseason priors in ratings",
+   "knowledge": "Public predictive ratings lean on preseason projections early in a season and phase them out week by week as games accumulate.",
+   "status": "established",
+   "sources": [
+    "espn-spplus-2022"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "id": "pk/new/hfa-decline",
+   "concept": null,
+   "domain": "research",
+   "title": "Home advantage over time",
+   "knowledge": "A 2024 survey of the research reports home advantage declining in the NFL and at the highest collegiate levels, but not in amateur football.",
+   "status": "established",
+   "sources": [
+    "arxiv-hfa-survey"
+   ],
+   "confidence": "moderate",
+   "detail": "Tested against the project's 2016-2025 FBS record (see data validations)."
+  },
+  {
+   "id": "pk/new/saban-tree",
+   "concept": null,
+   "domain": "coaching",
+   "title": "Saban coaching tree",
+   "knowledge": "Many of Nick Saban's former assistants became head coaches, among them Kirby Smart (Georgia), Dan Lanning (Oregon), Lane Kiffin, Mario Cristobal and Curt Cignetti.",
+   "status": "established",
+   "sources": [
+    "cbs-saban-tree",
+    "si-saban-semifinal"
+   ],
+   "confidence": "moderate",
+   "contradiction": {
+    "claim": "the number of active FBS head coaches from the tree",
+    "finding": "public counts differ (fourteen versus eighteen) by date and definition",
+    "resolution": "membership is established; the count is not fixed"
+   }
+  }
+ ]
+}

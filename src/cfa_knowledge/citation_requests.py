@@ -90,7 +90,10 @@ def requests():
 
 def markdown(rows):
     lines = ["# Citation research requests (pending citations)", "",
-             "**Status:** ready for the owner to run with an external researcher (ChatGPT or Grok). Nothing has been sent.", "",
+             "**Status: suspended (owner direction, 2026-12-09).** The external academic-citation research assignment is suspended. "
+             "These items were re-evaluated under the practical public-knowledge standard in `data/knowledge/public-knowledge.json` "
+             "(see `docs/knowledge/PUBLIC-KNOWLEDGE.md`); that ledger, not this list, now records each item's status. The list is "
+             "kept as a record of the earlier approach.", "",
              "Why this exists: the library and archive hosts that hold these works are outside this environment's network "
              "policy, and the request to allow one was declined. Each request below names the claim, the publication and edition "
              "to check, and the evidence that must come back. The publications are places to look, not citations. Each entry "

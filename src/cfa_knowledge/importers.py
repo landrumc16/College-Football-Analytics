@@ -43,6 +43,8 @@ SOURCES = {
                        "Operational records: failures, incidents and recovery evidence."),
     "cfa-editorial": ({"facts": ["store", "read", "analyze", "publish"], "metadata": ["store", "read", "analyze", "publish"]}, "cfa-first-party",
                       "First-party football reference written for this project (general definitions; dated claims await citation)."),
+    "public-web-references": ({"facts": ["store", "read", "analyze", "publish"], "metadata": ["store", "read", "analyze", "publish"]}, "public-web",
+                              "Public website references: general football knowledge learned from them and written independently (links, no copied text)."),
 }
 
 # Football concept library: evidence status -> (epistemic class, verification). Definitions are provisional until reviewed;
@@ -605,6 +607,9 @@ class Importer:
         ev = self.evidence(path, "Football concept library (first-party reference)")
         entries = {e["id"]: e for e in data["entries"]}
         rid = {key: cfa_id(e["kind"], "football-concepts/" + key) for key, e in entries.items()}
+        # Owner direction 2026-12-09: dated claims are re-evaluated against the practical public-knowledge ledger.
+        from . import public_knowledge
+        ledger = public_knowledge.load(source(public_knowledge.LEDGER))
         done = set()
 
         def file_entry(key, trail=()):
@@ -616,7 +621,12 @@ class Importer:
             for rel in e.get("relations", []):
                 file_entry(rel["target"], trail + (key,))
             epistemic, verification = CONCEPT_EVIDENCE[e["evidence_status"]]
+            public = public_knowledge.reevaluate(e, ledger)
+            if public:
+                epistemic, verification, entry = public
             payload = {**{k: v for k, v in e.items() if k != "relations"},
+                       **({"public_knowledge": {"entry": entry["id"], "status": entry["status"], "knowledge": entry["knowledge"],
+                                                "sources": entry["sources"]}} if public else {}),
                        "evidence_meaning": data["evidence_statuses"][e["evidence_status"]],
                        "relations": [{"type": r["type"], "meaning": data["relation_types"][r["type"]], "target": rid[r["target"]],
                                       "target_key": r["target"]} for r in e.get("relations", [])],
@@ -631,6 +641,7 @@ class Importer:
 
         for key in entries:
             file_entry(key)
+        self.public_knowledge = public_knowledge.file_all(self, ledger, data)
 
     def acquisition(self):
         """Run the committed source inventory and expertise review through the ten-stage acquisition process."""

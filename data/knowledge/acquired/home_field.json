@@ -1,0 +1,66 @@
+{
+ "data": {
+  "2016": {
+   "games": 693,
+   "home_margin_mean": 4.241,
+   "home_margin_sd": 22.002,
+   "home_win_share": 0.583
+  },
+  "2017": {
+   "games": 715,
+   "home_margin_mean": 4.431,
+   "home_margin_sd": 21.436,
+   "home_win_share": 0.5804
+  },
+  "2018": {
+   "games": 710,
+   "home_margin_mean": 4.369,
+   "home_margin_sd": 21.252,
+   "home_win_share": 0.5958
+  },
+  "2019": {
+   "games": 714,
+   "home_margin_mean": 4.597,
+   "home_margin_sd": 22.135,
+   "home_win_share": 0.6022
+  },
+  "2020": {
+   "games": 499,
+   "home_margin_mean": 2.132,
+   "home_margin_sd": 21.032,
+   "home_win_share": 0.5651
+  },
+  "2021": {
+   "games": 712,
+   "home_margin_mean": 3.678,
+   "home_margin_sd": 21.024,
+   "home_win_share": 0.5843
+  },
+  "2022": {
+   "games": 715,
+   "home_margin_mean": 4.2,
+   "home_margin_sd": 19.95,
+   "home_win_share": 0.586
+  },
+  "2023": {
+   "games": 728,
+   "home_margin_mean": 4.159,
+   "home_margin_sd": 20.152,
+   "home_win_share": 0.5838
+  },
+  "2024": {
+   "games": 717,
+   "home_margin_mean": 5.293,
+   "home_margin_sd": 20.31,
+   "home_win_share": 0.5941
+  },
+  "2025": {
+   "games": 739,
+   "home_margin_mean": 5.215,
+   "home_margin_sd": 20.477,
+   "home_win_share": 0.5968
+  }
+ },
+ "schema": "cfa-home-field/1",
+ "scope": "completed non-neutral FBS-vs-FBS regular-season games; season aggregates only"
+}

@@ -1,0 +1,67 @@
+{
+ "data": {
+  "2016": {
+   "all_rows_mean": 185.81,
+   "games": 706,
+   "scrimmage_mean": 142.49,
+   "scrimmage_sd": 15.85
+  },
+  "2017": {
+   "all_rows_mean": 182.78,
+   "games": 732,
+   "scrimmage_mean": 139.61,
+   "scrimmage_sd": 13.45
+  },
+  "2018": {
+   "all_rows_mean": 182.33,
+   "games": 731,
+   "scrimmage_mean": 139.63,
+   "scrimmage_sd": 13.98
+  },
+  "2019": {
+   "all_rows_mean": 180.88,
+   "games": 733,
+   "scrimmage_mean": 138.13,
+   "scrimmage_sd": 12.6
+  },
+  "2020": {
+   "all_rows_mean": 181.25,
+   "games": 508,
+   "scrimmage_mean": 139.13,
+   "scrimmage_sd": 12.86
+  },
+  "2021": {
+   "all_rows_mean": 179.17,
+   "games": 732,
+   "scrimmage_mean": 135.59,
+   "scrimmage_sd": 14.07
+  },
+  "2022": {
+   "all_rows_mean": 177.95,
+   "games": 734,
+   "scrimmage_mean": 134.69,
+   "scrimmage_sd": 14.74
+  },
+  "2023": {
+   "all_rows_mean": 175.43,
+   "games": 750,
+   "scrimmage_mean": 132.21,
+   "scrimmage_sd": 12.06
+  },
+  "2024": {
+   "all_rows_mean": 177.65,
+   "games": 752,
+   "scrimmage_mean": 131.92,
+   "scrimmage_sd": 11.95
+  },
+  "2025": {
+   "all_rows_mean": 177.7,
+   "games": 762,
+   "scrimmage_mean": 132.81,
+   "scrimmage_sd": 12.47
+  }
+ },
+ "definition": "all_rows counts every play row; scrimmage excludes kicks, tries, penalties, timeouts and period markers",
+ "schema": "cfa-plays-per-game/1",
+ "scope": "FBS-vs-FBS regular-season games; season means only"
+}

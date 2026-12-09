@@ -129,6 +129,11 @@ def extract(claim, permission):
 
 # ---------------------------------------------------------------- 6. graduated validation
 STANDARDS = {
+    # Owner direction 2026-12-09: established football knowledge (rules, history, eligibility, widely described schemes)
+    # needs one reliable public website reference, written up independently; no academic citation, original publication,
+    # page number or individual expert approval. Disputed items record every position (public_knowledge.validate).
+    "established_public_knowledge": {"min_sources": 1, "independent_groups": 1, "human_expert": False, "public_reference": True,
+                                     "rule": "One reliable public website reference (title, link, date accessed, restrictions)."},
     "basic_definition": {"min_sources": 0, "independent_groups": 0, "human_expert": False,
                          "rule": "First-party definition accepted on reviewer agreement; no team or result is claimed."},
     "established_concept": {"min_sources": 1, "independent_groups": 1, "human_expert": False,
@@ -152,6 +157,12 @@ STANDARDS = {
 def validate(claim):
     """Return verified / candidate / insufficient with the reason, under the claim type's standard."""
     std = STANDARDS[claim["claim_type"]]
+    if std.get("public_reference"):
+        refs = [s for s in claim.get("sources", []) if s.get("independence_group") != "ai-generated"
+                and all(s.get(f) for f in ("title", "url", "accessed", "restrictions"))]
+        if claim.get("disputed"):
+            return {"status": "candidate", "reason": "disputed: every conflicting public account is recorded; none is chosen"}
+        return {"status": "verified" if refs else "insufficient", "reason": std["rule"]}
     sources = [s for s in claim.get("sources", []) if s.get("independence_group") != "ai-generated" and s.get("passage_located")]
     groups = {s["independence_group"] for s in sources}
     if std.get("human_expert") and not claim.get("expert_review"):

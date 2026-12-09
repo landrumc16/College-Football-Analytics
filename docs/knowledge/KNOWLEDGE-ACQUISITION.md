@@ -20,8 +20,11 @@ that already owns that record type. There is no second knowledge store. The impo
 
 ## Graduated validation
 
+Established football knowledge follows the practical public-knowledge standard (`src/cfa_knowledge/public_knowledge.py`, `docs/knowledge/PUBLIC-KNOWLEDGE.md`): no academic citation, original publication, page number or individual expert approval is required. Disputed claims record every conflicting account. Player evaluations, team-specific tactical assertions and original statistical findings keep the stronger standards below.
+
 | Claim type | Needs | Human expert |
 |---|---|---|
+| **Established public knowledge** (rules, history, eligibility, widely described schemes) | One reliable public website reference: title, link, date accessed, restrictions; knowledge written independently (owner direction, 2026-12-09) | No |
 | Basic definition | First-party definition; no team or result claimed | No |
 | Established concept | One authoritative published description (coaching literature, rulebook) | No |
 | Historical fact | One primary source with a located passage, or two independent secondary ones | No |
