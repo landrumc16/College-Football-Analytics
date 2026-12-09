@@ -30,8 +30,9 @@ export function usePostseason(): Postseason | null {
   return data
 }
 
-// A playoff round in the label ("CFP First Round", "Rose Bowl - CFP Quarterfinal"), not a ranking such as "#16 CFP".
-export const isCfp = (g: { label?: string | null }) => /\bCFP (First Round|Quarterfinal|Semifinal|National Championship)\b/i.test(g.label || '')
+// A playoff round in the label ("CFP First Round", "Rose Bowl - CFP Quarterfinal", or the provider's spelled-out
+// "College Football Playoff First Round Game"), not a ranking such as "#16 CFP".
+export const isCfp = (g: { label?: string | null }) => /\b(CFP|College Football Playoff) (First Round|Quarterfinal|Semifinal|National Championship)\b/i.test(g.label || '')
 const seedOf = (seeds: Seed[] | null, team: string) => seeds?.find(s => s.team === team)?.seed ?? null
 
 export function fromPostseason(g: PostseasonGame, seeds: Seed[] | null): NextGame {

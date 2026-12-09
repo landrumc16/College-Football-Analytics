@@ -108,14 +108,14 @@ try {
     await nav.getByRole('button', { name: 'Home', exact: true }).click();
     // Links open the existing, actual detailed application views.
     // A favorite's bowl or CFP game opens the matchup analysis for that game; scheduled regular-season games open Game Predictions.
-    const playoffCard = page.locator('.editorial-game:visible', { hasText: /^NEXT GAME · (CFP|.*BOWL)/ });
+    const playoffCard = page.locator('.editorial-game:visible', { hasText: /^NEXT GAME · (CFP|COLLEGE FOOTBALL PLAYOFF|.*BOWL)/ });
     if (await playoffCard.count()) {
       await playoffCard.first().click();
       await page.getByRole('heading', { name: 'Compare Teams', exact: true }).waitFor();
       assert.match(await page.locator('.matchup-inputs').innerText(), /Selected: Texas Tech/);
       await nav.getByRole('button', { name: 'Home', exact: true }).click();
     }
-    const featured = page.locator('.editorial-game:visible').filter({ hasNotText: /^NEXT GAME · (CFP|.*BOWL)/ }).first();
+    const featured = page.locator('.editorial-game:visible').filter({ hasNotText: /^NEXT GAME · (CFP|COLLEGE FOOTBALL PLAYOFF|.*BOWL)/ }).first();
     const matchupText = await featured.innerText();
     await featured.click();
     await page.getByRole('heading', { name: 'Game Predictions', exact: true }).waitFor();
@@ -174,7 +174,7 @@ try {
     await page.getByRole('heading', { name: 'Featured Matchups', exact: true }).waitFor();
     // Without saved teams: that week's games; once the regular season is over, the upcoming playoff games.
     const postseason = await page.evaluate(() => fetch('./postseason-2026.json').then(r => r.ok ? r.json() : null).catch(() => null))
-    const playoffGames = (postseason?.games || []).filter(g => !g.completed && /\bCFP (First Round|Quarterfinal|Semifinal|National Championship)\b/i.test(g.label || ''))
+    const playoffGames = (postseason?.games || []).filter(g => !g.completed && /\b(CFP|College Football Playoff) (First Round|Quarterfinal|Semifinal|National Championship)\b/i.test(g.label || ''))
     assert.equal(await page.locator('.editorial-game').count(), Math.min(3, upcoming.length ? upcoming.filter(g => g.week === nextWeek).length : playoffGames.length));
     if (!upcoming.length && !playoffGames.length) await page.getByText('No upcoming games in the published report.', { exact: true }).waitFor();
     const official = live.official_cfp_selections?.seeds?.length === 12;
