@@ -1,0 +1,72 @@
+name: Records Room approved team-level acquisition (nonproduction)
+
+# Runs once per change of data/knowledge/acquisition-request.json (the owner approval record) on the foundation branch.
+# About 54 CollegeFootballData calls, each reserved through the shared quota ledger at the supplemental level; refuses to
+# start unless at least 300 calls beyond the plan remain. Raw responses go only to the private snapshot store; the
+# branch receives team-level derived files and a receipt. Production workflows, data and deployment are not touched.
+on:
+  push:
+    branches: [foundation/knowledge-architecture]
+    paths: [data/knowledge/acquisition-request.json]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: records-room-team-acquisition
+  cancel-in-progress: false
+
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e .
+      - name: Restore private snapshot store for raw responses (must be private)
+        continue-on-error: true
+        env:
+          TOKEN: ${{ secrets.CFBD_SNAPSHOT_TOKEN }}
+          SNAPSHOT_REPO: ${{ vars.CFBD_SNAPSHOT_REPO || 'landrumc16/cfb-analytics-private-data' }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo 'No private store configured: raw responses are hashed, not retained'; exit 0; fi
+          visibility=$(curl -sS -H "Authorization: Bearer $TOKEN" -H 'Accept: application/vnd.github+json' \
+            "https://api.github.com/repos/$SNAPSHOT_REPO" | python -c "import json,sys; print(json.load(sys.stdin).get('visibility'))")
+          if [ "$visibility" != "private" ] && [ "$visibility" != "internal" ]; then echo "snapshot store not private ($visibility)"; exit 1; fi
+          git clone -q "https://x-access-token:${TOKEN}@github.com/${SNAPSHOT_REPO}.git" "$RUNNER_TEMP/private-store" 2>&1 | sed "s/${TOKEN}/***/g"
+          echo "RAW_STORE=$RUNNER_TEMP/private-store/foundation-team-acquisition" >> "$GITHUB_ENV"
+      - name: Acquire (shared quota ledger, supplemental level)
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          CFBD_SHARED_QUOTA: github
+          CFBD_ACQUISITION_LIMIT: '60'
+        run: python -m cfa_knowledge.team_acquisition acquire --out data/knowledge/acquired ${RAW_STORE:+--store "$RAW_STORE"}
+      - name: Keep raw responses in the private store
+        if: env.RAW_STORE != ''
+        env:
+          TOKEN: ${{ secrets.CFBD_SNAPSHOT_TOKEN }}
+        run: |
+          cd "$RUNNER_TEMP/private-store"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add foundation-team-acquisition
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Foundation team-level acquisition raw responses (run ${GITHUB_RUN_ID})"
+            git push -q origin HEAD:main 2>&1 | sed "s/${TOKEN}/***/g"
+          fi
+      - name: Commit derived team-level files to the foundation branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/knowledge/acquired
+          if git diff --cached --quiet; then echo 'Nothing acquired'; exit 1; fi
+          git commit -q -m "Approved team-level acquisition: derived files and receipt (run ${GITHUB_RUN_ID})"
+          for attempt in 1 2 3 4; do
+            git pull --rebase -q origin foundation/knowledge-architecture && git push -q origin HEAD:foundation/knowledge-architecture && exit 0
+            sleep $((attempt * 15))
+          done
+          exit 1
