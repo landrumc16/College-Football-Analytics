@@ -1,0 +1,143 @@
+{
+  "cfbd_calls": 0,
+  "cost_usd": 0,
+  "finished_at": "2026-12-06T16:11:00.624724+00:00",
+  "kind": "actual_read_only_single_vantage_observation",
+  "label": "initial",
+  "limitations": [
+    "One vantage and isolated spot reads, not availability SLA",
+    "No independent actual-event clock",
+    "No fourteen-day hosted timer",
+    "No CFBD quota consumed; no paid adapter"
+  ],
+  "new_accounts": 0,
+  "official_source_observations": [
+    {
+      "authorization": "Existing owner-authorized official-feed registry, not a new source",
+      "duration_seconds": 4.836721984999997,
+      "finished_at": "2026-12-06T16:10:50.832152+00:00",
+      "name": "Texas Tech",
+      "outcome": "deferred_crawl_delay",
+      "requests_attempted": 1,
+      "robots_allowed": true,
+      "robots_crawl_delay": 30,
+      "robots_sha256": "35185bdefdb85ec0979b206d2345788e2fcb0c01785b74fe645fdce2cf468d7d",
+      "started_at": "2026-12-06T16:10:45.995417+00:00",
+      "url": "https://texastech.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+      "authorization": "Existing owner-authorized official-feed registry, not a new source",
+      "duration_seconds": 5.138147666000009,
+      "finished_at": "2026-12-06T16:10:51.134286+00:00",
+      "name": "Alabama",
+      "outcome": "deferred_crawl_delay",
+      "requests_attempted": 1,
+      "robots_allowed": true,
+      "robots_crawl_delay": 30,
+      "robots_sha256": "b3c06d7c6f83d821a6c7d26482bf333c0568fed173db7c5062a0dafeac25c054",
+      "started_at": "2026-12-06T16:10:45.996130+00:00",
+      "url": "https://rolltide.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+      "authorization": "Existing owner-authorized official-feed registry, not a new source",
+      "duration_seconds": 4.711936202000004,
+      "finished_at": "2026-12-06T16:10:50.708652+00:00",
+      "name": "Big 12",
+      "outcome": "deferred_crawl_delay",
+      "requests_attempted": 1,
+      "robots_allowed": true,
+      "robots_crawl_delay": 5,
+      "robots_sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9",
+      "started_at": "2026-12-06T16:10:45.996708+00:00",
+      "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
+    }
+  ],
+  "ordinary_public_reads": [
+    {
+      "age": "0",
+      "bytes": 193,
+      "content_type": "application/json; charset=utf-8",
+      "duration_seconds": 2.7794338840000137,
+      "etag": "\"6b14accb-c1\"",
+      "http_date": "Sun, 06 Dec 2026 16:10:53 GMT",
+      "http_status": 200,
+      "last_modified": "Sun, 06 Dec 2026 00:31:07 GMT",
+      "marker": {
+        "artifact": "github-pages-fast",
+        "commit": "1508bb1b36c9b397898d46c8e9d2f1c9ecc4fdf3",
+        "deployed_at": "2026-12-06T00:31:01.430437+00:00",
+        "files": [],
+        "lane": "fast",
+        "run_id": "47588149695"
+      },
+      "observed_at": "2026-12-06T16:10:53.914066+00:00",
+      "outcome": "available",
+      "sha256": "a92c6fdc7d611292b5f6ff1742f4e56ea09fc974d03f8319f67fa4ca68405912",
+      "started_at": "2026-12-06T16:10:51.134694+00:00",
+      "url": "https://landrumc16.github.io/College-Football-Analytics/deploy-version.json"
+    },
+    {
+      "age": "0",
+      "bytes": 454395,
+      "completed_schedule_count": 898,
+      "content_type": "application/json; charset=utf-8",
+      "duration_seconds": 3.7390603349999765,
+      "etag": "\"6b14accb-6eefb\"",
+      "generated_at": "2026-12-05T20:55:02.837407+00:00",
+      "http_date": "Sun, 06 Dec 2026 16:10:57 GMT",
+      "http_status": 200,
+      "last_modified": "Sun, 06 Dec 2026 00:31:07 GMT",
+      "observed_at": "2026-12-06T16:10:57.653113+00:00",
+      "outcome": "available",
+      "schedule_count": 902,
+      "sha256": "92d61949290eebd29f036960f8c50e9e7fe0bb7629b9c813432b191619828331",
+      "started_at": "2026-12-06T16:10:53.914138+00:00",
+      "url": "https://landrumc16.github.io/College-Football-Analytics/season-report.json"
+    },
+    {
+      "age": "0",
+      "bytes": 5135,
+      "content_type": "application/json; charset=utf-8",
+      "duration_seconds": 2.971047994999992,
+      "etag": "\"6b14accb-140f\"",
+      "http_date": "Sun, 06 Dec 2026 16:11:00 GMT",
+      "http_status": 200,
+      "last_modified": "Sun, 06 Dec 2026 00:31:07 GMT",
+      "metadata": {
+        "ap_published_at": "2026-11-29",
+        "ap_source": "NCAA.com and College Poll Archive (two publishers agree on all 25 positions)",
+        "cfp_published_at": "2026-12-01",
+        "cfp_publisher": "College Football Playoff",
+        "cfp_source": "https://collegefootballplayoff.com/news/2026/12/01/rankings",
+        "cfp_verification": "two_publisher_verified",
+        "cfp_week": 14,
+        "coaches_published_at": "2026-11-29",
+        "coaches_publisher": "CBS Sports",
+        "coaches_retrieved_at": "2026-11-30T04:25:52+00:00",
+        "coaches_source": "CFBD rankings endpoint (reconciled the free publishers)",
+        "coaches_verification": "cfbd_reconciled",
+        "retrieved_at": "2026-11-22T21:33:05+00:00",
+        "season": 2026,
+        "source": "AP Top 25 week 14: NCAA.com and College Poll Archive (two publishers agree on all 25 positions); Coaches Poll week 14: CFBD rankings endpoint (reconciled the free publishers)",
+        "week": 14
+      },
+      "observed_at": "2026-12-06T16:11:00.624213+00:00",
+      "outcome": "available",
+      "sha256": "e990707f8d737c07255dbad5d02c535c3756d61fc004241d78ab52cb85c94ee5",
+      "started_at": "2026-12-06T16:10:57.653211+00:00",
+      "url": "https://landrumc16.github.io/College-Football-Analytics/poll-snapshot.json"
+    }
+  ],
+  "production_writes": 0,
+  "public_requests": 3,
+  "retained_ledger_analysis": {
+    "detected_to_published_p95_seconds": 1.336049,
+    "items": 10,
+    "missing_publication_time": 3,
+    "warning": "published_at semantics are inherited; not an independently observed final whistle or ordinary public receipt",
+    "with_detected_to_published_pair": 7,
+    "with_independent_actual_event_time": 0
+  },
+  "source_requests_attempted": 3,
+  "status": "Insufficient evidence for real-event SLO"
+}

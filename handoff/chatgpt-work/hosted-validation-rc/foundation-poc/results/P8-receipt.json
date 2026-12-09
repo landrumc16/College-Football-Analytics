@@ -1,0 +1,81 @@
+{
+  "assertions": {
+    "duplicate_rejected": true,
+    "expiry_blocks": true,
+    "reference_link_permitted": true,
+    "tactical_evidence_join": true,
+    "unavailable_item_retained": true,
+    "unknown_media_actions_blocked": true,
+    "unsafe_url_file:///etc/passwd": true,
+    "unsafe_url_http://localhost/x": true,
+    "unsafe_url_https://127.0.0.1/a": true,
+    "unsafe_url_https://user:pass@example.com": true
+  },
+  "clock_source": "UTC system clock and monotonic perf_counter; no externally certified actual-event clock",
+  "code_commit": "content-sha256:12163fa44a31e17a2ea2ed7e900b7dafec1511e483779b7a7caaeac5b96d8887",
+  "command": "python experiments/p8.py",
+  "costs": {
+    "additional_service_fee_usd": 0
+  },
+  "cpu_seconds": 0.003251696000000002,
+  "evidence_artifacts": [
+    "results/p8"
+  ],
+  "exit_code": 0,
+  "experiment": "P8",
+  "failures": [],
+  "finished_at": "2026-12-06T16:12:20.264699+00:00",
+  "host": {
+    "clock": "UTC system clock and monotonic perf_counter; no externally certified actual-event clock",
+    "logical_cpus": 9,
+    "machine_count": 1,
+    "memory_limit": "not independently established; per-process peak RSS measured",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+  },
+  "input_hashes": {
+    "experiments/p8.py": "12163fa44a31e17a2ea2ed7e900b7dafec1511e483779b7a7caaeac5b96d8887"
+  },
+  "limitations": [
+    "Eight candidate references; twenty owner-approved entries and media grants absent; zero footage processing."
+  ],
+  "local_measurements": {
+    "candidate_references": 8,
+    "cpu_seconds": 0.003251696000000002,
+    "explicit_media_processing_grants": 0,
+    "external_requests_by_harness": 0,
+    "media_processing_runs": 0,
+    "owner_approved_entries_supplied": 0,
+    "peak_ram_bytes": 11010048,
+    "transcript_bytes_acquired": 0,
+    "video_bytes_acquired": 0,
+    "wall_seconds": 0.014684887999976581
+  },
+  "measurements": {
+    "all_permission_states_present": true,
+    "approved_entries": 0,
+    "tactical_evidence_join_verified": true,
+    "transcript_bytes_acquired": 0,
+    "unknown_rights_processing_blocked": true,
+    "video_bytes_acquired": 0
+  },
+  "original_question": "Rights-aware reference discovery/catalog",
+  "outcome": "Partially demonstrated",
+  "peak_ram_bytes": 11010048,
+  "permission_allowlist": [
+    "retained local inputs",
+    "controlled fixtures",
+    "original reference annotations; no media download"
+  ],
+  "public_readbacks_if_applicable": "not applicable; local catalog only",
+  "runtime_versions": {
+    "python": "3.12.16",
+    "sqlite": "3.53.1"
+  },
+  "schema_versions": {
+    "P8": "controlled-poc/1"
+  },
+  "started_at": "2026-12-06T16:12:20.260005+00:00",
+  "tested_hypothesis": "Separate action-specific rights and evidence links prevent media misuse",
+  "upstream_commit": "439da36db801434d832fc915dbe69f8a7468cbe2"
+}

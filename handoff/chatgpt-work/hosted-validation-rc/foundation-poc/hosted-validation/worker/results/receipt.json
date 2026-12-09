@@ -1,0 +1,116 @@
+{
+  "status": "Passed local workerd/Miniflare D1 emulation checks; NOT hosted acceptance",
+  "started_at": "2026-12-07T14:25:31.617Z",
+  "finished_at": "2026-12-07T14:25:35.905Z",
+  "assertions": {
+    "genesis_revision_zero": true,
+    "signed_ingest_accepted": true,
+    "nonce_replay_blocked": true,
+    "batch_duplicate_terminal": true,
+    "duplicate_does_not_advance": true,
+    "actual_immutable_read_hash": true,
+    "exact_cors": true,
+    "unapproved_origin_no_cors": true,
+    "unsigned_write_rejected": true,
+    "bad_mac_rejected": true,
+    "expired_signature_rejected": true,
+    "negative_score_rejected": true,
+    "unknown_team_rejected": true,
+    "real_source_stays_disabled": true,
+    "invalid_calendar_time_rejected": true,
+    "non_synthetic_provenance_rejected": true,
+    "partial_poll_rejected": true,
+    "unsafe_rejections_no_pointer_change": true,
+    "concurrent_revision_cas_one_winner": true,
+    "whole_poll_visible_only": true,
+    "same_edition_conflict_quarantined": true,
+    "old_source_new_observation_terminal": true,
+    "stale_redelivery_0": true,
+    "stale_redelivery_1": true,
+    "stale_redelivery_2": true,
+    "official_field_atomic": true,
+    "concurrent_idempotency_collision_single_winner": true,
+    "verified_correction_state_and_lineage": true,
+    "earlier_provisional_revision_immutable": true,
+    "same_canonical_team_two_seasons": true,
+    "cross_season_game_identity_rejected": true,
+    "second_season_canonical_facts_independent": true,
+    "d1_batch_rolls_back_all_statements": true,
+    "same_cron_slot_idempotent": true,
+    "scheduled_vs_actual_start_recorded": true,
+    "actual_workerd_scheduled_handler": true,
+    "actual_baseline_catchup_without_game_window": true,
+    "expired_scheduler_no_mutations": true,
+    "slow_body_started_before_and_finished_after_stop": true,
+    "workerd_slow_body_expiry_returns_410": true,
+    "workerd_slow_body_expiry_zero_d1_mutations": true,
+    "expired_ingestion_before_d1": true,
+    "longer_than_14days_rejected": true,
+    "snapshot_byte_budget_atomic_rejection": true,
+    "observation_byte_budget_atomic_rejection": true,
+    "physical_stop_blocks_nonce_and_fact_writes": true,
+    "physical_stop_blocks_scheduler_writes": true,
+    "daily_write_cap_fail_closed": true,
+    "redelivery_cannot_bypass_daily_cap": true
+  },
+  "metrics": {
+    "checks": 49,
+    "wall_ms": 4287.509591,
+    "node_cpu_us": {
+      "user": 1598001,
+      "system": 619002
+    },
+    "node_peak_rss_bytes": 224309248
+  },
+  "runtime": {
+    "node": "v24.22.3",
+    "miniflare": "4.20260730.0"
+  },
+  "source_hashes": {
+    "worker.mjs": "5aa5106df036115d245ba794201d0b57b0516f629cf806648bdacc5b5ed2b991",
+    "reader-worker.mjs": "b05938c5de9d8a7805c462d042ebee8bda71efdc9ae53529aa665d340c277f91",
+    "schema.sql": "554c166e59ebf2811df06999cf1f235505e5508f2d9f6e0189e4f5c619d8b2db",
+    "seed.mjs": "b3c9c660a442ed75cc14e54d0c493b481ffef4e8a383382799ff52875dfd4ea9",
+    "test.mjs": "3f6e7ec2be1eb4e1ef92e64bb2bcc06eda4f199e6bdc89e1ff7bd2914d5f9a54",
+    "package-lock.json": "5e6192f509735571afb1dad83d41cd4cabcfbaa499e4bed24b46616f7feb7f27"
+  },
+  "d1_usage": [
+    {
+      "day": "2026-12-07",
+      "ingests": 128,
+      "ticks": 1
+    }
+  ],
+  "d1_physical_metadata": {
+    "served_by": "miniflare.db",
+    "duration": 0,
+    "changes": 0,
+    "last_row_id": 16,
+    "changed_db": false,
+    "size_after": 143360,
+    "rows_read": 0,
+    "rows_written": 0
+  },
+  "limits": {
+    "MAX_BODY": 16384,
+    "MAX_OBSERVATIONS": 8,
+    "MAX_SNAPSHOT": 65536,
+    "MAX_INGESTS_DAY": 128,
+    "MAX_TICKS_DAY": 1500,
+    "MAX_TOTAL_REVISION_BYTES": 8388608,
+    "MAX_TOTAL_OBSERVATION_BYTES": 8388608,
+    "PHYSICAL_STOP_OBSERVED_BYTES": 41943040
+  },
+  "source_acquisition": "disabled",
+  "new_service_accounts": 0,
+  "external_deployments": 0,
+  "additional_service_fees_usd": 0,
+  "limitations": [
+    "Emulation does not enforce or prove Cloudflare Free CPU 10ms fit, edge scheduling, public availability, network latency or production SLO.",
+    "STOP_AT rejects execution before D1; removing cron control-plane trigger still requires verified external teardown before actual deployment.",
+    "Source requests and real data-provider latency untested; all ingest observations synthetic.",
+    "Node resource metrics exclude workerd child process; hosted CPU/RAM not measured.",
+    "Only one cron belongs to scheduler; reader and facts have none.",
+    "Storage counters enforce UTF-8 payload byte limits. A returned size_after>=40MiB latches future writes; emulation and current fixtures do not establish a universal physical 50MiB ceiling."
+  ]
+}

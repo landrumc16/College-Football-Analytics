@@ -1,0 +1,1018 @@
+{
+ "schema": "cfa-knowledge-reliability/1",
+ "generated_at": "2026-12-08T04:53:58.467264+00:00",
+ "scope": "Nonproduction, isolated root on one machine. Latency runs from each event's artifact write to its independent public readback. Provider availability, scheduler start delay and the production Pages deployment are not measured here and remain unknown.",
+ "objective": {
+  "share": 0.95,
+  "seconds": 300
+ },
+ "setup_seconds": 15.5,
+ "baseline_cycle": {
+  "detected_at": "2026-12-08T04:53:16.303495+00:00",
+  "filed_at": "2026-12-08T04:53:19.388632+00:00",
+  "published": {
+   "2026": 1
+  },
+  "published_at": "2026-12-08T04:53:19.388675+00:00"
+ },
+ "events": 24,
+ "correct": 24,
+ "within_objective": 24,
+ "share_within_objective": 1.0,
+ "final_state_ok": true,
+ "final_state_failures": [],
+ "objective_met_in_harness": true,
+ "latency_seconds": {
+  "min": 1.071,
+  "median": 1.226,
+  "p95": 2.797,
+  "max": 2.956
+ },
+ "catalog_verify": true,
+ "catalog_problems": [],
+ "categories": [
+  "conflict",
+  "correction",
+  "interruption",
+  "kickoff_change",
+  "missed_run",
+  "poll_release",
+  "poll_revision",
+  "rapid_result",
+  "result",
+  "retry",
+  "season_transition",
+  "stale"
+ ],
+ "ledger": [
+  {
+   "event": 1,
+   "name": "final result 401874421",
+   "category": "result",
+   "accepted_change": true,
+   "acquired_at": "2026-12-08T04:53:19.401409+00:00",
+   "detected_at": "2026-12-08T04:53:19.425057+00:00",
+   "filed_at": "2026-12-08T04:53:20.839896+00:00",
+   "published_at": "2026-12-08T04:53:20.839913+00:00",
+   "readback_ok": true,
+   "readback_generation": [
+    2
+   ],
+   "cycles": 1,
+   "interrupted_first_cycle": false,
+   "outcomes": {
+    "2026/cfbd_postseason": {
+     "result": 1,
+     "unchanged": 40
+    }
+   },
+   "latency_seconds": 1.487,
+   "within_objective": true,
+   "ok": true,
+   "readback": [
+    {
+     "expected": {
+      "completed": true,
+      "home_score": 24,
+      "away_score": 17
+     },
+     "seen": {
+      "completed": true,
+      "home_score": 24,
+      "away_score": 17
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "event": 2,
+   "name": "final result 401874403",
+   "category": "result",
+   "accepted_change": true,
+   "acquired_at": "2026-12-08T04:53:20.888810+00:00",
+   "detected_at": "2026-12-08T04:53:20.903867+00:00",
+   "filed_at": "2026-12-08T04:53:22.019243+00:00",
+   "published_at": "2026-12-08T04:53:22.019262+00:00",
+   "readback_ok": true,
+   "readback_generation": [
+    3
+   ],
+   "cycles": 1,
+   "interrupted_first_cycle": false,
+   "outcomes": {
+    "2026/cfbd_postseason": {
+     "unchanged": 40,
+     "result": 1
+    }
+   },
+   "latency_seconds": 1.179,
+   "within_objective": true,
+   "ok": true,
+   "readback": [
+    {
+     "expected": {
+      "completed": true,
+      "home_score": 25,
+      "away_score": 17
+     },
+     "seen": {
+      "completed": true,
+      "home_score": 25,
+      "away_score": 17
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "event": 3,
+   "name": "final result 401874404",
+   "category": "result",
+   "accepted_change": true,
+   "acquired_at": "2026-12-08T04:53:22.067731+00:00",
+   "detected_at": "2026-12-08T04:53:22.085982+00:00",
+   "filed_at": "2026-12-08T04:53:23.213095+00:00",
+   "published_at": "2026-12-08T04:53:23.213112+00:00",
+   "readback_ok": true,
+   "readback_generation": [
+    4
+   ],
+   "cycles": 1,
+   "interrupted_first_cycle": false,
+   "outcomes": {
+    "2026/cfbd_postseason": {
+     "unchanged": 40,
+     "result": 1
+    }
+   },
+   "latency_seconds": 1.194,
+   "within_objective": true,
+   "ok": true,
+   "readback": [
+    {
+     "expected": {
+      "completed": true,
+      "home_score": 26,
+      "away_score": 17
+     },
+     "seen": {
+      "completed": true,
+      "home_score": 26,
+      "away_score": 17
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "event": 4,
+   "name": "final result 401932016",
+   "category": "result",
+   "accepted_change": true,
+   "acquired_at": "2026-12-08T04:53:23.262026+00:00",
+   "detected_at": "2026-12-08T04:53:23.276905+00:00",
+   "filed_at": "2026-12-08T04:53:24.318245+00:00",
+   "published_at": "2026-12-08T04:53:24.318258+00:00",
+   "readback_ok": true,
+   "readback_generation": [
+    5
+   ],
+   "cycles": 1,
+   "interrupted_first_cycle": false,
+   "outcomes": {
+    "2026/cfbd_postseason": {
+     "unchanged": 40,
+     "result": 1
+    }
+   },
+   "latency_seconds": 1.121,
+   "within_objective": true,
+   "ok": true,
+   "readback": [
+    {
+     "expected": {
+      "completed": true,
+      "home_score": 27,
+      "away_score": 17
+     },
+     "seen": {
+      "completed": true,
+      "home_score": 27,
+      "away_score": 17
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "event": 5,
+   "name": "final result 401874405",
+   "category": "result",
+   "accepted_change": true,
+   "acquired_at": "2026-12-08T04:53:24.382730+00:00",
+   "detected_at": "2026-12-08T04:53:24.398549+00:00",
+   "filed_at": "2026-12-08T04:53:25.402902+00:00",
+   "published_at": "2026-12-08T04:53:25.402915+00:00",
+   "readback_ok": true,
+   "readback_generation": [
+    6
+   ],
+   "cycles": 1,
+   "interrupted_first_cycle": false,
+   "outcomes": {
+    "2026/cfbd_postseason": {
+     "unchanged": 40,
+     "result": 1
+    }
+   },
+   "latency_seconds": 1.071,
+   "within_objective": true,
+   "ok": true,
+   "readback": [
+    {
+     "expected": {
+      "completed": true,
+      "home_score": 28,
+      "away_score": 17
+     },
+     "seen": {
+      "completed": true,
+      "home_score": 28,
+      "away_score": 17
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "event": 6,
+   "name": "final result 401874406",
+   "category": "result",
+   "accepted_change": true,
+   "acquired_at": "2026-12-08T04:53:25.454115+00:00",
+   "detected_at": "2026-12-08T04:53:25.467858+00:00",
+   "filed_at": "2026-12-08T04:53:26.476778+00:00",
+   "published_at": "2026-12-08T04:53:26.476797+00:00",
+   "readback_ok": true,
+   "readback_generation": [
+    7
+   ],
+   "cycles": 1,
+   "interrupted_first_cycle": false,
+   "outcomes": {
+    "2026/cfbd_postseason": {
+     "unchanged": 40,
+     "result": 1
+    }
+   },
+   "latency_seconds": 1.077,
+   "within_objective": true,
+   "ok": true,
+   "readback": [
+    {
+     "expected": {
+      "completed": true,
+      "home_score": 29,
+      "away_score": 17
+     },
+     "seen": {
+      "completed": true,
+      "home_score": 29,
+      "away_score": 17
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "event": 7,
+   "name": "rapid result 401874295",
+   "category": "rapid_result",
+   "accepted_change": true,
+   "acquired_at": "2026-12-08T04:53:26.530783+00:00",
+   "detected_at": "2026-12-08T04:53:26.546858+00:00",
+   "filed_at": "2026-12-08T04:53:27.599630+00:00",
+   "published_at": "2026-12-08T04:53:27.599646+00:00",
+   "readback_ok": true,
+   "readback_generation": [
+    8
+   ],
+   "cycles": 1,
+   "interrupted_first_cycle": false,
+   "outcomes": {
+    "2026/rapid_results": {
+     "unchanged": 16,
+     "result": 1
+    }
+   },
+   "latency_seconds": 1.123,
+   "within_objective": true,
+   "ok": true,
+   "readback": [
+    {
+     "expected": {
+      "completed": true,
+      "home_score": 31,
+      "away_score": 20
+     },
+     "seen": {
+      "completed": true,
+      "home_score": 31,
+      "away_score": 20
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "event": 8,
+   "name": "rapid result 401874296",
+   "category": "rapid_result",
+   "accepted_change": true,
+   "acquired_at": "2026-12-08T04:53:27.653624+00:00",
+   "detected_at": "2026-12-08T04:53:27.670122+00:00",
+   "filed_at": "2026-12-08T04:53:28.691407+00:00",
+   "published_at": "2026-12-08T04:53:28.691420+00:00",
+   "readback_ok": true,
+   "readback_generation": [
+    9
+   ],
+   "cycles": 1,
+   "interrupted_first_cycle": false,
+   "outcomes": {
+    "2026/rapid_results": {
+     "unchanged": 17,
+     "result": 1
+    }
+   },
+   "latency_seconds": 1.084,
+   "within_objective": true,
+   "ok": true,
+   "readback": [
+    {
+     "expected": {
+      "completed": true,
+      "home_score": 31,
+      "away_score": 21
+     },
+     "seen": {
+      "completed": true,
+      "home_score": 31,
+      "away_score": 21
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "event": 9,
+   "name": "rapid result 401874297",
+   "category": "rapid_result",
+   "accepted_change": true,
+   "acquired_at": "2026-12-08T04:53:28.737783+00:00",
+   "detected_at": "2026-12-08T04:53:28.752691+00:00",
+   "filed_at": "2026-12-08T04:53:29.769850+00:00",
+   "published_at": "2026-12-08T04:53:29.769864+00:00",
+   "readback_ok": true,
+   "readback_generation": [
+    10
+   ],
+   "cycles": 1,
+   "interrupted_first_cycle": false,
+   "outcomes": {
+    "2026/rapid_results": {
+     "unchanged": 18,
+     "result": 1
+    }
+   },
+   "latency_seconds": 1.079,
+   "within_objective": true,
+   "ok": true,
+   "readback": [
+    {
+     "expected": {
+      "completed": true,
+      "home_score": 31,
+      "away_score": 22
+     },
+     "seen": {
+      "completed": true,
+      "home_score": 31,
+      "away_score": 22
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "event": 10,
+   "name": "kickoff change 401874298",
+   "category": "kickoff_change",
+   "accepted_change": true,
+   "acquired_at": "2026-12-08T04:53:29.817305+00:00",
+   "detected_at": "2026-12-08T04:53:29.831305+00:00",
+   "filed_at": "2026-12-08T04:53:31.001129+00:00",
+   "published_at": "2026-12-08T04:53:31.001145+00:00",
+   "readback_ok": true,
+   "readback_generation": [
+    11
+   ],
+   "cycles": 1,
+   "interrupted_first_cycle": false,
+   "outcomes": {
+    "2026/cfbd_postseason": {
+     "unchanged": 37,
+     "held_for_review": 3,
+     "kickoff_change": 1
+    }
+   },
+   "latency_seconds": 1.238,
+   "within_objective": true,
+   "ok": true,
+   "readback": [
+    {
+     "expected": {
+      "start_date": "2026-12-20T19:30:00.000Z"
+     },
+     "seen": {
+      "start_date": "2026-12-20T19:30:00.000Z"
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "event": 11,
+   "name": "kickoff change 401874407",
+   "category": "kickoff_change",
+   "accepted_change": true,
+   "acquired_at": "2026-12-08T04:53:31.055164+00:00",
+   "detected_at": "2026-12-08T04:53:31.069085+00:00",
+   "filed_at": "2026-12-08T04:53:32.087904+00:00",
+   "published_at": "2026-12-08T04:53:32.087922+00:00",
+   "readback_ok": true,
+   "readback_generation": [
+    12
+   ],
+   "cycles": 1,
+   "interrupted_first_cycle": false,
+   "outcomes": {
+    "2026/cfbd_postseason": {
+     "unchanged": 37,
+     "held_for_review": 3,
+     "kickoff_change": 1
+    }
+   },
+   "latency_seconds": 1.091,
+   "within_objective": true,
+   "ok": true,
+   "readback": [
+    {
+     "expected": {
+      "start_date": "2026-12-21T19:30:00.000Z"
+     },
+     "seen": {
+      "start_date": "2026-12-21T19:30:00.000Z"
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "event": 12,
+   "name": "kickoff change 401874408",
+   "category": "kickoff_change",
+   "accepted_change": true,
+   "acquired_at": "2026-12-08T04:53:32.145876+00:00",
+   "detected_at": "2026-12-08T04:53:32.163698+00:00",
+   "filed_at": "2026-12-08T04:53:33.758066+00:00",
+   "published_at": "2026-12-08T04:53:33.758090+00:00",
+   "readback_ok": true,
+   "readback_generation": [
+    13
+   ],
+   "cycles": 1,
+   "interrupted_first_cycle": false,
+   "outcomes": {
+    "2026/cfbd_postseason": {
+     "unchanged": 37,
+     "held_for_review": 3,
+     "kickoff_change": 1
+    }
+   },
+   "latency_seconds": 1.665,
+   "within_objective": true,
+   "ok": true,
+   "readback": [
+    {
+     "expected": {
+      "start_date": "2026-12-22T19:30:00.000Z"
+     },
+     "seen": {
+      "start_date": "2026-12-22T19:30:00.000Z"
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "event": 13,
+   "name": "score correction 401856634",
+   "category": "correction",
+   "accepted_change": true,
+   "acquired_at": "2026-12-08T04:53:33.810674+00:00",
+   "detected_at": "2026-12-08T04:53:33.885936+00:00",
+   "filed_at": "2026-12-08T04:53:36.719053+00:00",
+   "published_at": "2026-12-08T04:53:36.719074+00:00",
+   "readback_ok": true,
+   "readback_generation": [
+    14
+   ],
+   "cycles": 1,
+   "interrupted_first_cycle": false,
+   "outcomes": {
+    "2026/cfbd_refresh": {
+     "correction": 1,
+     "unchanged": 3801,
+     "held_for_review": 1
+    }
+   },
+   "latency_seconds": 2.956,
+   "within_objective": true,
+   "ok": true,
+   "readback": [
+    {
+     "expected": {
+      "home_score": 51,
+      "away_score": 10
+     },
+     "seen": {
+      "home_score": 51,
+      "away_score": 10
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "event": 14,
+   "name": "score correction 401856635",
+   "category": "correction",
+   "accepted_change": true,
+   "acquired_at": "2026-12-08T04:53:36.766768+00:00",
+   "detected_at": "2026-12-08T04:53:36.810689+00:00",
+   "filed_at": "2026-12-08T04:53:39.367261+00:00",
+   "published_at": "2026-12-08T04:53:39.367283+00:00",
+   "readback_ok": true,
+   "readback_generation": [
+    15
+   ],
+   "cycles": 1,
+   "interrupted_first_cycle": false,
+   "outcomes": {
+    "2026/cfbd_refresh": {
+     "unchanged": 3801,
+     "correction": 1,
+     "held_for_review": 1
+    }
+   },
+   "latency_seconds": 2.655,
+   "within_objective": true,
+   "ok": true,
+   "readback": [
+    {
+     "expected": {
+      "home_score": 34,
+      "away_score": 14
+     },
+     "seen": {
+      "home_score": 34,
+      "away_score": 14
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "event": 15,
+   "name": "score correction 401856636",
+   "category": "correction",
+   "accepted_change": true,
+   "acquired_at": "2026-12-08T04:53:39.421555+00:00",
+   "detected_at": "2026-12-08T04:53:39.468597+00:00",
+   "filed_at": "2026-12-08T04:53:42.090891+00:00",
+   "published_at": "2026-12-08T04:53:42.090907+00:00",
+   "readback_ok": true,
+   "readback_generation": [
+    16
+   ],
+   "cycles": 1,
+   "interrupted_first_cycle": false,
+   "outcomes": {
+    "2026/cfbd_refresh": {
+     "unchanged": 3801,
+     "correction": 1,
+     "held_for_review": 1
+    }
+   },
+   "latency_seconds": 2.721,
+   "within_objective": true,
+   "ok": true,
+   "readback": [
+    {
+     "expected": {
+      "home_score": 20,
+      "away_score": 16
+     },
+     "seen": {
+      "home_score": 20,
+      "away_score": 16
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "event": 16,
+   "name": "stale snapshot 401856634",
+   "category": "stale",
+   "accepted_change": false,
+   "acquired_at": "2026-12-08T04:53:42.142920+00:00",
+   "detected_at": "2026-12-08T04:53:42.202659+00:00",
+   "filed_at": "2026-12-08T04:53:44.707802+00:00",
+   "published_at": "2026-12-08T04:53:44.707818+00:00",
+   "readback_ok": true,
+   "readback_generation": [
+    17
+   ],
+   "cycles": 1,
+   "interrupted_first_cycle": false,
+   "outcomes": {
+    "2026/cfbd_refresh": {
+     "stale_refused": 1,
+     "unchanged": 3801,
+     "held_for_review": 1
+    }
+   },
+   "latency_seconds": 2.619,
+   "within_objective": true,
+   "ok": true,
+   "readback": [
+    {
+     "expected": {
+      "home_score": 51
+     },
+     "seen": {
+      "home_score": 51
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "event": 17,
+   "name": "current snapshot again 401856634",
+   "category": "retry",
+   "accepted_change": true,
+   "acquired_at": "2026-12-08T04:53:44.762187+00:00",
+   "detected_at": "2026-12-08T04:53:44.812199+00:00",
+   "filed_at": "2026-12-08T04:53:47.500188+00:00",
+   "published_at": "2026-12-08T04:53:47.500207+00:00",
+   "readback_ok": true,
+   "readback_generation": [
+    18
+   ],
+   "cycles": 1,
+   "interrupted_first_cycle": false,
+   "outcomes": {
+    "2026/cfbd_refresh": {
+     "unchanged": 3802,
+     "held_for_review": 1
+    }
+   },
+   "latency_seconds": 2.797,
+   "within_objective": true,
+   "ok": true,
+   "readback": [
+    {
+     "expected": {
+      "home_score": 51
+     },
+     "seen": {
+      "home_score": 51
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "event": 18,
+   "name": "conflicting claim 401874421",
+   "category": "conflict",
+   "accepted_change": false,
+   "acquired_at": "2026-12-08T04:53:47.559003+00:00",
+   "detected_at": "2026-12-08T04:53:47.574857+00:00",
+   "filed_at": "2026-12-08T04:53:48.730294+00:00",
+   "published_at": "2026-12-08T04:53:48.730309+00:00",
+   "readback_ok": true,
+   "readback_generation": [
+    19
+   ],
+   "cycles": 1,
+   "interrupted_first_cycle": false,
+   "outcomes": {
+    "2026/rapid_results": {
+     "unchanged": 19,
+     "conflict": 1
+    }
+   },
+   "latency_seconds": 1.226,
+   "within_objective": true,
+   "ok": true,
+   "conflict_cases_open": 1,
+   "readback": [
+    {
+     "expected": {
+      "completed": true,
+      "home_score": 24,
+      "away_score": 17
+     },
+     "seen": {
+      "completed": true,
+      "home_score": 24,
+      "away_score": 17
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "event": 19,
+   "name": "AP and Coaches release",
+   "category": "poll_release",
+   "accepted_change": true,
+   "acquired_at": "2026-12-08T04:53:48.785922+00:00",
+   "detected_at": "2026-12-08T04:53:48.799955+00:00",
+   "filed_at": "2026-12-08T04:53:49.890777+00:00",
+   "published_at": "2026-12-08T04:53:49.890792+00:00",
+   "readback_ok": true,
+   "readback_generation": [
+    20
+   ],
+   "cycles": 1,
+   "interrupted_first_cycle": false,
+   "outcomes": {
+    "2026/poll_refresh": {
+     "new": 2,
+     "unchanged": 1
+    }
+   },
+   "latency_seconds": 1.16,
+   "within_objective": true,
+   "ok": true,
+   "readback": [
+    {
+     "expected": {
+      "week": 16,
+      "first": "Utah"
+     },
+     "seen": {
+      "week": 16,
+      "first": "Utah"
+     },
+     "ok": true
+    },
+    {
+     "expected": {
+      "week": 16,
+      "first": "Utah"
+     },
+     "seen": {
+      "week": 16,
+      "first": "Utah"
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "event": 20,
+   "name": "AP same-week revision",
+   "category": "poll_revision",
+   "accepted_change": true,
+   "acquired_at": "2026-12-08T04:53:49.946238+00:00",
+   "detected_at": "2026-12-08T04:53:49.963991+00:00",
+   "filed_at": "2026-12-08T04:53:51.030399+00:00",
+   "published_at": "2026-12-08T04:53:51.030417+00:00",
+   "readback_ok": true,
+   "readback_generation": [
+    21
+   ],
+   "cycles": 1,
+   "interrupted_first_cycle": false,
+   "outcomes": {
+    "2026/poll_refresh": {
+     "revised": 1,
+     "unchanged": 2
+    }
+   },
+   "latency_seconds": 1.135,
+   "within_objective": true,
+   "ok": true,
+   "readback": [
+    {
+     "expected": {
+      "week": 16,
+      "first": "Georgia"
+     },
+     "seen": {
+      "week": 16,
+      "first": "Georgia"
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "event": 21,
+   "name": "retried artifact",
+   "category": "retry",
+   "accepted_change": true,
+   "acquired_at": "2026-12-08T04:53:51.081078+00:00",
+   "detected_at": "2026-12-08T04:53:51.095396+00:00",
+   "filed_at": "2026-12-08T04:53:52.233599+00:00",
+   "published_at": "2026-12-08T04:53:52.233614+00:00",
+   "readback_ok": true,
+   "readback_generation": [
+    22
+   ],
+   "cycles": 1,
+   "interrupted_first_cycle": false,
+   "outcomes": {},
+   "latency_seconds": 1.203,
+   "within_objective": true,
+   "ok": true,
+   "readback": [
+    {
+     "expected": {
+      "completed": true,
+      "home_score": 25,
+      "away_score": 17
+     },
+     "seen": {
+      "completed": true,
+      "home_score": 25,
+      "away_score": 17
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "event": 22,
+   "name": "interrupted filing",
+   "category": "interruption",
+   "accepted_change": true,
+   "acquired_at": "2026-12-08T04:53:52.284002+00:00",
+   "detected_at": "2026-12-08T04:53:52.319921+00:00",
+   "filed_at": "2026-12-08T04:53:53.541592+00:00",
+   "published_at": "2026-12-08T04:53:53.541610+00:00",
+   "readback_ok": true,
+   "readback_generation": [
+    23
+   ],
+   "cycles": 2,
+   "interrupted_first_cycle": true,
+   "outcomes": {
+    "2026/cfbd_postseason": {
+     "unchanged": 36,
+     "held_for_review": 3,
+     "result": 2
+    }
+   },
+   "latency_seconds": 1.308,
+   "within_objective": true,
+   "ok": true,
+   "readback": [
+    {
+     "expected": {
+      "completed": true,
+      "home_score": 14,
+      "away_score": 10
+     },
+     "seen": {
+      "completed": true,
+      "home_score": 14,
+      "away_score": 10
+     },
+     "ok": true
+    },
+    {
+     "expected": {
+      "completed": true,
+      "home_score": 21,
+      "away_score": 7
+     },
+     "seen": {
+      "completed": true,
+      "home_score": 21,
+      "away_score": 7
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "event": 23,
+   "name": "missed run catch-up",
+   "category": "missed_run",
+   "accepted_change": true,
+   "acquired_at": "2026-12-08T04:53:53.591619+00:00",
+   "detected_at": "2026-12-08T04:53:53.658186+00:00",
+   "filed_at": "2026-12-08T04:53:54.910067+00:00",
+   "published_at": "2026-12-08T04:53:54.910089+00:00",
+   "readback_ok": true,
+   "readback_generation": [
+    24
+   ],
+   "cycles": 1,
+   "interrupted_first_cycle": false,
+   "outcomes": {
+    "2026/cfbd_postseason": {
+     "unchanged": 36,
+     "held_for_review": 3,
+     "result": 2
+    }
+   },
+   "latency_seconds": 1.366,
+   "within_objective": true,
+   "ok": true,
+   "readback": [
+    {
+     "expected": {
+      "completed": true,
+      "home_score": 10,
+      "away_score": 13
+     },
+     "seen": {
+      "completed": true,
+      "home_score": 10,
+      "away_score": 13
+     },
+     "ok": true
+    },
+    {
+     "expected": {
+      "completed": true,
+      "home_score": 28,
+      "away_score": 27
+     },
+     "seen": {
+      "completed": true,
+      "home_score": 28,
+      "away_score": 27
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "event": 24,
+   "name": "season transition",
+   "category": "season_transition",
+   "accepted_change": true,
+   "acquired_at": "2026-12-08T04:53:54.957842+00:00",
+   "detected_at": "2026-12-08T04:53:54.970930+00:00",
+   "filed_at": "2026-12-08T04:53:56.911610+00:00",
+   "published_at": "2026-12-08T04:53:56.911631+00:00",
+   "readback_ok": true,
+   "readback_generation": [
+    26
+   ],
+   "cycles": 1,
+   "interrupted_first_cycle": false,
+   "outcomes": {
+    "2027/cfbd_refresh": {
+     "new": 1
+    }
+   },
+   "latency_seconds": 2.002,
+   "within_objective": true,
+   "ok": true,
+   "readback": [
+    {
+     "expected": {
+      "completed": false,
+      "home": "Texas Tech"
+     },
+     "seen": {
+      "completed": false,
+      "home": "Texas Tech"
+     },
+     "ok": true
+    }
+   ]
+  }
+ ]
+}

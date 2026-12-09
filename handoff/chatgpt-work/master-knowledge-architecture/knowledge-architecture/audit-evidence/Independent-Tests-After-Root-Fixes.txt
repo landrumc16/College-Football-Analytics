@@ -1,0 +1,16 @@
+test_atomic_interruption_has_no_accepted_record_search_or_outbox (test_independent.IndependentContracts.test_atomic_interruption_has_no_accepted_record_search_or_outbox) ... ok
+test_completed_flag_is_a_boolean_not_truthy_text (test_independent.IndependentContracts.test_completed_flag_is_a_boolean_not_truthy_text) ... ok
+test_conflicting_verified_same_event_does_not_silently_replace_fact (test_independent.IndependentContracts.test_conflicting_verified_same_event_does_not_silently_replace_fact) ... ok
+test_explicit_version_cannot_bypass_known_at_cutoff (test_independent.IndependentContracts.test_explicit_version_cannot_bypass_known_at_cutoff) ... ok
+test_historical_text_search_uses_the_correct_version (test_independent.IndependentContracts.test_historical_text_search_uses_the_correct_version) ... ok
+test_new_fact_marks_existing_forecast_stale_without_reissuing_it (test_independent.IndependentContracts.test_new_fact_marks_existing_forecast_stale_without_reissuing_it) ... ok
+test_public_query_and_bundle_do_not_return_private_payload (test_independent.IndependentContracts.test_public_query_and_bundle_do_not_return_private_payload) ... ok
+test_relocation_changes_neither_public_identity_nor_payload (test_independent.IndependentContracts.test_relocation_changes_neither_public_identity_nor_payload) ... ok
+test_revocation_applies_to_pinned_versions_and_dependencies_without_mutating_forecast (test_independent.IndependentContracts.test_revocation_applies_to_pinned_versions_and_dependencies_without_mutating_forecast) ... ok
+test_unknown_or_canceled_kickoff_does_not_beat_next_known_game (test_independent.IndependentContracts.test_unknown_or_canceled_kickoff_does_not_beat_next_known_game) ... ok
+test_verified_game_cannot_rely_on_unresolved_school_identity (test_independent.IndependentContracts.test_verified_game_cannot_rely_on_unresolved_school_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.040s
+
+OK

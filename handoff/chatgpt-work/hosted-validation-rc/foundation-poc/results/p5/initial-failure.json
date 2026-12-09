@@ -1,0 +1,10 @@
+{
+  "attempt": 1,
+  "exit_code": 1,
+  "failed_assertion": "null contradiction unresolved and edge durable/searchable",
+  "cause": "R9 stores verdict 'not supported'; neither that verdict nor its prose contains the literal search term 'null'. The initial FTS query therefore missed a retained null finding.",
+  "correction": "Index the 'null' search synonym for the unchanged 'not supported' verdict, preserving the original finding and registered output.",
+  "scientific_result_changed": false,
+  "acceptance_criterion_weakened": false,
+  "initial_run_reached": "R5 reproduction, separate validation, bounded queue and essential-read tests completed before FTS assertion"
+}

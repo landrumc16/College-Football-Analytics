@@ -1,0 +1,167 @@
+{
+  "assertions": {
+    "all_local_slots_durable": true,
+    "late_provider_not_counted_fast": true,
+    "local_missed_slots_recovered": true,
+    "unknown_clock_not_counted_success": true,
+    "virtual_full_denominator": true
+  },
+  "clock_source": "UTC system clock and monotonic perf_counter; no externally certified actual-event clock",
+  "code_commit": "content-sha256:290649420ae667db64f53988255c17c14e55273bcc0f6bdc3305a21c0298dcd3",
+  "command": "python experiments/p2.py",
+  "costs": {
+    "additional_service_fee_usd": 0
+  },
+  "cpu_seconds": 0.096605278,
+  "evidence_artifacts": [
+    "results/p2"
+  ],
+  "exit_code": 0,
+  "experiment": "P2",
+  "failures": [
+    "Virtual baseline two skipped slots recovered in120.2s, exceeding120s; alternate simulated watchdog30.2s.",
+    "Real hosted/actual-event criteria unavailable, not substituted with simulation"
+  ],
+  "finished_at": "2026-12-06T16:12:51.944476+00:00",
+  "host": {
+    "clock": "UTC system clock and monotonic perf_counter; no externally certified actual-event clock",
+    "logical_cpus": 9,
+    "machine_count": 1,
+    "memory_limit": "not independently established; per-process peak RSS measured",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+  },
+  "input_hashes": {
+    "upstream/operations/official-feeds.json": "307c7c3b4a0f3924a1550e5d77bf78f24e3bb1fb4e2c21e5fe9854f692b33f45",
+    "upstream/src/cfb_analytics/official_feeds.py": "de0edb8b8f0fbdd98eaa185653beaf622b8e44eabd0855e35d55bad06d548950"
+  },
+  "limitations": [
+    "Fourteen-day hosted observation and independent actual-event timestamps absent; 95% real-event objective is Insufficient evidence."
+  ],
+  "local_measurements": {
+    "actual_event_slo": "Insufficient evidence",
+    "actual_local": {
+      "deliberately_skipped": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "durable_completed_share": 1.0,
+      "duration_seconds": 5.98069562400002,
+      "interval_seconds": 0.05,
+      "observed_slot_share": 0.9166666666666666,
+      "recovery_max_seconds": 0.5001015840000491,
+      "slot_start_lag_p95_seconds": 0.00030958800005009834,
+      "slots": 120
+    },
+    "alternative_virtual_watchdog": {
+      "all_slots_completed": true,
+      "limitation": "Independent watchdog availability/coordination not hosted or operationally tested",
+      "max_recovery_seconds": 30.20000000001164,
+      "meets_120_second_recovery": true,
+      "simulated": true,
+      "slots_recovered": 28,
+      "watchdog_interval_seconds": 30
+    },
+    "assertions": {
+      "all_local_slots_durable": true,
+      "late_provider_not_counted_fast": true,
+      "local_missed_slots_recovered": true,
+      "unknown_clock_not_counted_success": true,
+      "virtual_full_denominator": true
+    },
+    "cpu_seconds": 0.096605278,
+    "finished_at": "2026-12-06T16:12:51.944476+00:00",
+    "kind": "controlled_synthetic_and_short_actual_local_timer",
+    "latency_cases": [
+      {
+        "accepted": 166,
+        "activated": 180,
+        "detected": 150,
+        "detection_to_read_seconds": 60,
+        "event": 0,
+        "event_to_read_seconds": 210,
+        "id": "within-budget",
+        "proven_success": true,
+        "read": 210,
+        "source": 90,
+        "validated": 165
+      },
+      {
+        "accepted": 313,
+        "activated": 314,
+        "detected": 311,
+        "detection_to_read_seconds": 4,
+        "event": 0,
+        "event_to_read_seconds": 315,
+        "id": "late-provider",
+        "proven_success": false,
+        "read": 315,
+        "source": 310,
+        "validated": 312
+      },
+      {
+        "accepted": 4,
+        "activated": 5,
+        "detected": 2,
+        "detection_to_read_seconds": 4,
+        "event": null,
+        "event_to_read_seconds": null,
+        "id": "unknown-event",
+        "proven_success": false,
+        "read": 6,
+        "source": 1,
+        "validated": 3
+      }
+    ],
+    "measured_hosted_observation_days": 0,
+    "peak_ram_bytes": 22732800,
+    "service_cost_usd": 0,
+    "started_at": "2026-12-06T16:12:45.963923+00:00",
+    "status": "Partially demonstrated",
+    "virtual_14_days": {
+      "max_recovery_seconds": 120.20000000001164,
+      "meets_120_second_recovery": false,
+      "missed_slots": 28,
+      "observed_slot_share": 0.9986111111111111,
+      "recovered": 28,
+      "simulated": true,
+      "slots": 20160
+    }
+  },
+  "measurements": {
+    "actual_event_clock_independent": false,
+    "authorized_source_coverage_documented": false,
+    "observation_days": 0,
+    "observed_slot_share": null,
+    "scheduler_p95_lag_seconds": null,
+    "skipped_slot_recovery_seconds": null,
+    "source_latency_budget_compatible": false
+  },
+  "original_question": "Scheduling/source timeliness from actual event",
+  "outcome": "Partially demonstrated",
+  "peak_ram_bytes": 22732800,
+  "permission_allowlist": [
+    "retained local inputs",
+    "controlled fixtures",
+    "existing authorized official calendars and ordinary public application reads"
+  ],
+  "public_readbacks_if_applicable": "results/p2/live-initial.json; results/p2/live-followup.json",
+  "runtime_versions": {
+    "python": "3.12.16",
+    "sqlite": "3.53.1"
+  },
+  "schema_versions": {
+    "P2": "controlled-poc/1"
+  },
+  "started_at": "2026-12-06T16:12:45.963923+00:00",
+  "tested_hypothesis": "Durable catch-up and independent watchdog recover missed slots; external clocks/sources remain required",
+  "upstream_commit": "439da36db801434d832fc915dbe69f8a7468cbe2"
+}

@@ -1,0 +1,57 @@
+reference 0 {"wall_seconds": 7.332400441000004, "cpu_seconds": 7.312878004, "peak_ram_bytes": 38105088, "golden_numeric_exact": false, "retained_simulation_exact": true, "archive_overwrite_rejected": true, "counts": {"ratings": 138, "official_predictions": 15, "standard_momentum_games": 1, "model_teams": 138, "ledger_games": 966, "archive_files": 293, "accountability_games": 268}}
+ 
+portable 0 {"wall_seconds": 8.700475641000025, "cpu_seconds": 8.662324919, "peak_ram_bytes": 38256640, "golden_numeric_exact": false, "retained_simulation_exact": true, "archive_overwrite_rejected": true, "counts": {"ratings": 138, "official_predictions": 15, "standard_momentum_games": 1, "model_teams": 138, "ledger_games": 966, "archive_files": 293, "accountability_games": 268}}
+ 
+{
+  "case": "current",
+  "source_commit": "439da36db801434d832fc915dbe69f8a7468cbe2",
+  "implementation_sha256": {
+    "worker.py": "43664108a48b94c49922dd02a3c7597047cec90c7ebecb094879ef851b24ea03",
+    "run.py": "c553a10659d4f0c6563b586a17fbf8fc416c93421ac0e70898e7a44870b8f0e3"
+  },
+  "runs": [
+    {
+      "name": "reference",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/8ef5396949e3/foundation-poc/experiments/p4/worker.py",
+        "--root",
+        "/workspace/scratch/8ef5396949e3/foundation-poc/results/p4/final-current/reference/root",
+        "--output",
+        "/workspace/scratch/8ef5396949e3/foundation-poc/results/p4/final-current/reference/evidence"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "portable",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/8ef5396949e3/foundation-poc/experiments/p4/worker.py",
+        "--root",
+        "/workspace/scratch/8ef5396949e3/foundation-poc/results/p4/final-current/portable/root",
+        "--output",
+        "/workspace/scratch/8ef5396949e3/foundation-poc/results/p4/final-current/portable/evidence"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "wall_seconds": 16.954125917,
+  "same_machine_and_python": true,
+  "cost_incremental_service_usd": 0,
+  "exact_output_equality": true,
+  "input_hashes_equal": true,
+  "per_component_exact": {
+    "accountability": true,
+    "accuracy": true,
+    "dual": true,
+    "performance": true,
+    "report": true
+  },
+  "retained_simulation_exact_all": true,
+  "golden_numeric_exact_all": false,
+  "archives_unchanged_all": true,
+  "overwrite_rejected_all": true,
+  "runtime_network_attempts": 0,
+  "unexplained_differences": 1,
+  "status": "Failed"
+}

@@ -5,6 +5,7 @@ import { profileTakeaway } from './statTakeaways'
 import SchoolSearch from './SchoolSearch'
 import { MOMENTUM_GAMES, MOMENTUM_WEIGHT, rankedStrength } from './strengthScores'
 import ProgramContext from './ProgramContext'
+import ProgramFile from './ProgramFile'
 import ProgramReportCard, { useReportCards } from './ProgramReportCard'
 import HistoricalResults from './HistoricalResults'
 import { useEffect, useState, type ReactNode } from 'react'
@@ -175,7 +176,7 @@ export default function TeamProfile({ team, rankings, poll, cfp, schedule, predi
       <p>Model status: {modelMetadata?.model_status || 'Not published'}. Home-field setting: {modelMetadata?.home_field_advantage ?? 'Unavailable'} rating points. Rating scale: {modelMetadata?.prediction_scale ?? 'Unavailable'}.</p>
     </details>
 </>}
-    {section === 'history' && <><ProgramContext team={team} /><HistoricalResults team={team} onTeam={onChoose} /><div className="accuracy-summary"><h3>Program Development and Historical Expectations</h3>      <p><strong>Long-term trajectory:</strong> {verified?.trajectory ? `${verified.trajectory.direction} (${(100 * verified.trajectory.value).toFixed(2)} percentage points/year across 3/5/10-year windows; 2020 excluded)` : reportCards ? 'Insufficient verified historical coverage' : historical?.trajectory?.recent.classification ? label(historical.trajectory.recent.classification) : 'Not published with verified multi-season coverage'}.</p>
+    {section === 'history' && <><ProgramFile team={team} /><ProgramContext team={team} /><HistoricalResults team={team} onTeam={onChoose} /><div className="accuracy-summary"><h3>Program Development and Historical Expectations</h3>      <p><strong>Long-term trajectory:</strong> {verified?.trajectory ? `${verified.trajectory.direction} (${(100 * verified.trajectory.value).toFixed(2)} percentage points/year across 3/5/10-year windows; 2020 excluded)` : reportCards ? 'Insufficient verified historical coverage' : historical?.trajectory?.recent.classification ? label(historical.trajectory.recent.classification) : 'Not published with verified multi-season coverage'}.</p>
       <p>AP/Coaches historical expectations: {verified?.hype?.AP && verified?.hype?.Coaches ? 'Published for 10 independently reviewed completed seasons; see separate AP and Coaches records under Program Report Card' : reportCards ? 'Insufficient verified historical coverage' : historical?.hype.AP?.historical_tendency ? label(historical.hype.AP.historical_tendency) : 'Not yet verified'}; current poll positions are separate from preseason expectations.</p>
     {!reportCards && <details><summary>Historical Program Ranking Coverage and Sources</summary>
       <p role="status">{historyStatus === 'published' ? 'Independently reviewed historical research is published.' : historyStatus === 'loading' ? 'Checking historical publication status…' : 'Historical research has not passed the publication gate; rankings, trajectory, and hype remain unavailable.'}</p>

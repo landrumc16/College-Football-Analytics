@@ -9,6 +9,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { chromium, devices } from 'playwright'
 import { startAsDeclinedVisitor } from './consent-prompt.mjs'
 import { chooseSection, openDestination } from './section-navigation.mjs'
+import { knowledgeGeneration, legacyOnly, serveKnowledge, withGames } from './knowledge-fixture.mjs'
 
 const PORT = 4215, base = `http://127.0.0.1:${PORT}/`
 const report = JSON.parse(await readFile('web/dist/season-report.json', 'utf8'))
@@ -22,6 +23,13 @@ const POST = seeds && { season: report.season, retrieved_at: report.retrieved_at
     prediction: { home_margin: 3.1, home_win_probability: 0.64, predicted_winner: 'Arizona' } },
   game(5, 12), game(6, 11), game(7, 10, KICKOFF), game(8, 9)] }
 const outside = report.rankings.map(r => r.team).find(t => seeds && !seeds.some(s => s.team === t) && !POST.games.some(g => [g.home, g.away].includes(t)))
+
+// The same postseason files as a Records Room generation filed by the real importers, and one with no postseason games.
+const GEN = POST && knowledgeGeneration({ overlay: {
+  'data/cfbd-2026-postseason.json': withGames('data/cfbd-2026-postseason.json', POST.games.map(({ prediction, ...g }) => g)),
+  'data/postseason-announced-2026.json': withGames('data/postseason-announced-2026.json', []),
+  'web/public/postseason-2026.json': withGames('web/public/postseason-2026.json', POST.games) } })
+const EMPTY = POST && knowledgeGeneration({ withdraw: ['postseason_games'] })
 
 async function setFavorite(page, from, to) {
   await openDestination(page, 'Home')
@@ -41,8 +49,9 @@ let browser
 try {
   for (let i = 0; i < 40; i++) { try { if ((await fetch(base)).ok) break; } catch {} await delay(500) }
   browser = startAsDeclinedVisitor(await chromium.launch())
-  for (const [label, options] of [['Android Pixel 7', { ...devices['Pixel 7'] }], ['390px', { viewport: { width: 390, height: 844 } }], ['1536px', { viewport: { width: 1536, height: 900 } }]]) {
+  for (const mode of ['existing files', 'Records Room']) for (const [label, options] of [['Android Pixel 7', { ...devices['Pixel 7'] }], ['390px', { viewport: { width: 390, height: 844 } }], ['1536px', { viewport: { width: 1536, height: 900 } }]]) {
     const ctx = await browser.newContext(options)
+    if (mode === 'Records Room') await serveKnowledge(ctx, GEN); else await legacyOnly(ctx)
     const favorite = seeds ? team(10) : report.rankings[0].team
     await ctx.addInitScript(f => { if (localStorage.getItem('cfba-favorites-v1') === null) localStorage.setItem('cfba-favorites-v1', JSON.stringify([f, null, null])) }, favorite)
     if (POST) await ctx.route('**/postseason-2026.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(POST) }))
@@ -54,7 +63,7 @@ try {
       // Before selections: the favorite's row keeps naming its next regular-season game when it has one.
       const next = report.predictions.find(p => [p.home, p.away].includes(favorite) && report.schedule.some(g => g.game_id === p.game_id && !g.completed))
       if (next) assert.match(await row.innerText(), new RegExp(`W${next.week}`))
-      console.log(`${label}: no official field staged; regular-season Home row checked`)
+      console.log(`${label} (${mode}): no official field staged; regular-season Home row checked`)
       await ctx.close(); continue
     }
     // Home: the favorite's playoff game leads Featured Matchups with official seeds, kickoff, forecast and next opponent.
@@ -112,13 +121,14 @@ try {
       const offline = await browser.newContext(options)
       await offline.addInitScript(f => localStorage.setItem('cfba-favorites-v1', JSON.stringify([f, null, null])), team(10))
       await offline.route('**/postseason-2026.json', r => r.fulfill({ status: 404, body: '' }))
+      if (mode === 'Records Room') await serveKnowledge(offline, EMPTY); else await legacyOnly(offline)
       const p2 = await offline.newPage(); await p2.clock.setFixedTime(Date.parse(report.retrieved_at) + 60_000)
       await p2.goto(base, { waitUntil: 'networkidle' })
       await p2.locator('.editorial-team-row').first().getByText('No. 10 seed · CFP game not yet listed').waitFor()
       await offline.close()
     }
     assert.deepEqual(errors, [])
-    console.log(`Favorite next game passed at ${label}`)
+    console.log(`Favorite next game passed at ${label} (${mode})`)
     await ctx.close()
   }
 } finally {

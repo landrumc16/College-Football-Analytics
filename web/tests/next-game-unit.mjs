@@ -5,6 +5,8 @@ import { readFile } from 'node:fs/promises'
 import ts from 'typescript'
 
 const source = (await readFile('web/src/nextGame.ts', 'utf8')).replace(/^import \{ useEffect, useState \} from 'react'$/m, 'const useEffect = () => {}, useState = () => [null, () => {}]')
+  // No Records Room generation in this fixture: the published-file path (production today). knowledge-unit.mjs covers the catalog path.
+  .replace(/^import \{ loadKnowledge, postseasonFromFacts, selectedNextGame \} from '\.\/knowledge'$/m, 'const loadKnowledge = async () => null, postseasonFromFacts = () => null, selectedNextGame = () => undefined')
 const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText
 const n = await import('data:text/javascript,' + encodeURIComponent(js.replace(/import\.meta\.env\.BASE_URL/g, "'/'")))
 

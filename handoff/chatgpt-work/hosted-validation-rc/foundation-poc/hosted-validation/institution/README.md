@@ -1,0 +1,7 @@
+# Canonical Identity And Shared Research Continuation
+
+Run `python foundation-poc/hosted-validation/institution/test.py`:17 bounded contract assertions passed using fictional player records. Canonical team/player/game namespaces, provider identifiers with explicit scope, evidence permissions, aliases, immutable identity records and time-bounded university relationships are represented in a portable SQLite store. Duplicate names remain ambiguous. Missing dates remain NULL. A transfer preserves both universities. No player motivation is inferred. Retention and republication are separate strictly boolean permissions; a string “false” cannot authorize publication. Unknown references and implicit identity rewrites are rejected.
+
+The shared research test reuses the existing P5 schema and seven department constants unchanged. Seven study registrations coexist in one durable registry, registered protocols remain immutable, and the store remains separate from facts. Earlier P5 evidence supplies the actual statistical reproduction, contradiction and shared-resource demonstration. This continuation does not repeat or rebrand it as new original research.
+
+These contracts are reusable code, not a completed nationwide identity graph, a validated matching algorithm, a player-career dataset or independently discovered findings. Eligibility, coaching credits, transfers and real cross-source matching still require permitted evidence and reviewed mappings. No new athletic data, minor’s personal information, accounts or source calls were obtained.

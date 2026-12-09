@@ -1,0 +1,26 @@
+2026-12-06T14:34:43.4957281Z     state = transition(state, envelope['observation'], schedule, sources)
+2026-12-06T14:34:43.4957624Z             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-06T14:34:43.4958173Z   File "/home/runner/work/College-Football-Analytics/College-Football-Analytics/src/cfb_analytics/rapid_results.py", line 62, in transition
+2026-12-06T14:34:43.4977601Z ##[error]    raise ValueError('Refusing stale observation')
+2026-12-06T14:34:43.4982970Z ValueError: Refusing stale observation
+2026-12-06T14:34:43.5046385Z ##[error]Process completed with exit code 1.
+2026-12-06T14:34:43.5170161Z Post job cleanup.
+2026-12-06T14:34:43.5903821Z [command]/usr/bin/git version
+2026-12-06T14:34:43.5942538Z git version 2.56.1
+2026-12-06T14:34:43.5976743Z Temporarily overriding HOME='/home/runner/work/_temp/1d8f6f42-8d5e-4f15-83b1-c5f6b05127be' before making global git config changes
+2026-12-06T14:34:43.5977504Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T14:34:43.5981901Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/College-Football-Analytics/College-Football-Analytics
+2026-12-06T14:34:43.6021162Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T14:34:43.4957624Z             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-06T14:34:43.4958173Z   File "/home/runner/work/College-Football-Analytics/College-Football-Analytics/src/cfb_analytics/rapid_results.py", line 62, in transition
+2026-12-06T14:34:43.4977601Z ##[error]    raise ValueError('Refusing stale observation')
+2026-12-06T14:34:43.4982970Z ValueError: Refusing stale observation
+2026-12-06T14:34:43.5046385Z ##[error]Process completed with exit code 1.
+2026-12-06T14:34:43.5170161Z Post job cleanup.
+2026-12-06T14:34:43.5903821Z [command]/usr/bin/git version
+2026-12-06T14:34:43.5942538Z git version 2.56.1
+2026-12-06T14:34:43.5976743Z Temporarily overriding HOME='/home/runner/work/_temp/1d8f6f42-8d5e-4f15-83b1-c5f6b05127be' before making global git config changes
+2026-12-06T14:34:43.5977504Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T14:34:43.5981901Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/College-Football-Analytics/College-Football-Analytics
+2026-12-06T14:34:43.6021162Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T14:34:43.6054942Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"

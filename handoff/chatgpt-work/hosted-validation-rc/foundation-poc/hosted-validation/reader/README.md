@@ -1,0 +1,9 @@
+# Experimental Browser Reader
+
+`public/` supplies the third approved Worker’s static assets. No production UI is changed. `/config.json` must supply the exact approved facts origin and prospective stop_at. The browser obtains `/v1/manifest`, verifies raw facts SHA256 and canonical field/season/revision consistency, retains last verified facts with an explicit offline label, and refreshes on foreground, connectivity recovery and a thirty-second timer. Automatic refresh stops at expiration. Unknown kickoff remains unknown. Home/Teams views share one selector and favorite setting. No prediction calculations occur.
+
+The service worker caches only the experimental shell. Live facts, manifests and configuration bypass it. Local persistence retains the last verified facts and original readback timestamp, verifies their hash before reusing them, and does not present offline data as fresh. Local persisted data is synthetic/public proof material only; sensitive provider data is outside this reader.
+
+Run `node foundation-poc/hosted-validation/reader/test.mjs`:21 meaningful WebCrypto/cache-policy contract checks pass. Run `node foundation-poc/hosted-validation/reader/browser-test.mjs` on a functioning Chromium host; set CHROMIUM_EXECUTABLE if needed. This tests actual local shell/service-worker behavior at390px/1536px. It has NOT passed here: the existing Chromium executable is incomplete and official browser downloads were denied. That limitation and the exact failed attempt are preserved in Browser-Blocked.json. No alternate network route or permission bypass was attempted.
+
+The included icons and web manifest are installable-shell preparation, not evidence of Android installation. Installed Android/PWA pause/resume and ordinary public availability remain mandatory hosted acceptance. Core Worker CPU fit, fourteen-day scheduling and actual-event latency cannot be established by this reader’s local tests.

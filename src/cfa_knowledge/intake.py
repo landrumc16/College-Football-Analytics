@@ -1,0 +1,273 @@
+"""Universal intake: the existing acquisition mechanisms, connected to the filing service.
+
+The mechanisms keep their own acquisition code and write the artifacts they always write (CFBD refresh:
+data/cfbd-<season>-games.json and -postseason.json; poll_refresh: data/poll-<season>-snapshot.json; cfp_selections:
+data/cfp-selections-<season>.json; rapid results / event watcher: web/public/fast-results.json). Intake reads one
+artifact, classifies every row against the catalog, files what changed through FilingService, and records a run
+receipt. There is no page-specific processing: every destination reads the published generation.
+
+Classification (per row): new, unchanged, kickoff_change, result, correction, update, stale_refused, conflict,
+held_for_review, identity_case. The catalog's own rules decide stale and conflicting claims; intake records them.
+A whole artifact files atomically: an interruption leaves the catalog exactly as it was, and a rerun completes it.
+"""
+from __future__ import annotations
+
+import json
+import time
+from collections import Counter
+from pathlib import Path
+
+from .catalog import Catalog
+from .filing import FilingService
+from .identity import Identities, cfa_id, load_registry
+from .importers import cfp_round
+
+GAME_FIELDS = ("home", "away", "neutral_site", "start_date", "completed", "home_score", "away_score", "week")
+
+
+class Interrupted(RuntimeError):
+    """Raised by the fault-injection hook to simulate a crash part-way through an artifact."""
+
+
+class Intake:
+    def __init__(self, catalog: Catalog, identities: Identities | None = None, fail_after: int | None = None):
+        self.catalog = catalog
+        self.filing = FilingService(catalog)
+        self.ids = identities or Identities(load_registry())
+        self.fail_after = fail_after  # tests: raise after this many filings inside one artifact
+
+    # ------------------------------------------------------------------------------------------------ shared
+    def _file(self, envelope):
+        outcome = self.filing.file(envelope)
+        if outcome["outcome"] == "review_required":
+            return None, outcome["receipt"]["error"]
+        return outcome["result"], None
+
+    def _season(self, season):
+        """Season transition: a new season gets its season and FBS competition records on first sight."""
+        sid = cfa_id("season", f"football/{season}")
+        if not self.catalog.resolve(sid)["available"]:
+            self._file({"record_id": sid, "kind": "season", "title": f"{season} College Football Season",
+                        "payload": {"season": season, "football_season_spans_calendar_years": True, "phase": "opened by intake"},
+                        "source_ids": ["cfbd"], "facets": {"season": [str(season)], "subject": ["season"]}, "verification": "verified"})
+            self._file({"record_id": cfa_id("competition", f"fbs/{season}"), "kind": "competition", "title": f"{season} FBS Season",
+                        "payload": {"season": season, "division": "FBS"}, "source_ids": ["cfbd"],
+                        "facets": {"season": [str(season)], "competition": [f"fbs-{season}"]}, "verification": "verified",
+                        "links": [{"predicate": "belongs_to_season", "target": sid, "version": 1, "dependency": False}]})
+        return sid
+
+    def _receipt(self, mechanism, source, artifact, observed, outcomes, rows, seconds, extra=None):
+        rid = cfa_id("run_receipt", f"intake/{mechanism}/{observed}")
+        existing = self.catalog.resolve(rid)
+        if existing["available"]:
+            return rid  # the same artifact again (a retry): the first receipt stands
+        self._file({"record_id": rid, "kind": "run_receipt", "title": f"Intake: {mechanism}, observed {observed}",
+                    "payload": {"mechanism": mechanism, "source_id": source, "artifact": artifact, "observed_at": observed,
+                                "rows": rows, "outcomes": dict(outcomes), "seconds": seconds, **(extra or {})},
+                    "source_ids": [source], "facets": {"subject": ["acquisition", "run-receipt", mechanism]},
+                    "verification": "verified", "provenance": "observed"})  # the artifact's claimed time stays in the payload
+        return rid
+
+    def _tick(self, count):
+        if self.fail_after is not None and count >= self.fail_after:
+            raise Interrupted(f"simulated interruption after {count} filings")
+
+    # ------------------------------------------------------------------------------------------------ games
+    def _classify(self, old, new):
+        if old is None:
+            return "result" if new["completed"] else "new"
+        if all(old.get(k) == new.get(k) for k in GAME_FIELDS):
+            return "unchanged"
+        if old.get("completed") and new["completed"]:
+            return "correction"
+        if new["completed"] and not old.get("completed"):
+            return "result"
+        if old.get("start_date") != new.get("start_date"):
+            return "kickoff_change"
+        return "update"
+
+    def games(self, snapshot, mechanism="cfbd_refresh", source="cfbd", artifact=None):
+        """A CFBD games or postseason snapshot, or any artifact with the same row contract."""
+        started = time.monotonic()
+        observed, season = snapshot["retrieved_at"], snapshot["season"]
+        outcomes, filed, events = Counter(), 0, []
+        self.held = []
+        season_id = self._season(season)  # its own commit: reads inside the artifact transaction must see it
+        with self.catalog.transaction():
+            for g in snapshot["games"]:
+                outcome = self._game(g, season, observed, source, season_id, snapshot.get("season_type"))
+                outcomes[outcome] += 1
+                if outcome not in {"unchanged", "stale_refused", "conflict", "held_for_review", "identity_case"}:
+                    filed += 1
+                    events.append({"provider_game_id": g["game_id"], "outcome": outcome})
+                    self._tick(filed)
+            receipt = self._receipt(mechanism, source, artifact, observed, outcomes, len(snapshot["games"]),
+                                    round(time.monotonic() - started, 3), {"season": season, "changes": events[:200], "held": self.held[:200]})
+        return {"mechanism": mechanism, "observed_at": observed, "outcomes": dict(outcomes), "receipt": receipt}
+
+    def _game(self, g, season, observed, source, season_id, season_type):
+        home, away = self.ids.school(g["home"]), self.ids.school(g["away"])
+        if not home or not away:
+            return "identity_case"
+        rid = cfa_id("game", f"cfbd-game/{g['game_id']}")
+        current = self.catalog.resolve(rid)
+        old = current["payload"] if current["available"] else None
+        completed = bool(g.get("completed"))
+        core = {"provider_game_id": g["game_id"], "season": season, "week": g.get("week"), "home_id": home, "away_id": away,
+                "home": g["home"], "away": g["away"], "neutral_site": bool(g.get("neutral_site")), "start_date": g.get("start_date"),
+                "completed": completed, "home_score": g.get("home_score") if completed else None,
+                "away_score": g.get("away_score") if completed else None}
+        label = g.get("label") or None
+        payload = dict(old or {"season_type": season_type or ("regular" if (g.get("week") or 0) <= 16 else "postseason"),
+                               "label": label, "round": cfp_round(label), "venue": g.get("venue"),
+                               "competition": f"fbs-{season}" if (season_type or "regular") == "regular" else None}, **core)
+        outcome = self._classify(old, payload)
+        if outcome == "unchanged":
+            return outcome
+        if old and old.get("completed") and not completed:
+            # A snapshot that has not caught up (e.g. CFBD after a rapid result) never withdraws a filed final.
+            getattr(self, "held", []).append({"provider_game_id": g["game_id"], "reason": "filed final not withdrawn by a snapshot that lacks it"})
+            return "held_for_review"
+        facets = current["facets"] if old else {"school": sorted({home, away}), "game": [rid], "season": [str(season)]}
+        facets = {k: v for k, v in facets.items() if k not in {"information_type", "source"}}
+        title = current["title"] if old else f"{g['away']} {'vs.' if core['neutral_site'] else 'at'} {g['home']}"
+        result, error = self._file({"record_id": rid, "kind": "game", "title": title, "payload": payload, "source_ids": [source],
+                                    "facets": facets, "aliases": [] if old else [{"namespace": "cfbd-game", "key": str(g["game_id"])}],
+                                    "links": [] if old else [{"predicate": "belongs_to_season", "target": season_id,
+                                                              "version": self.catalog.resolve(season_id)["version"], "dependency": False}],
+                                    "verification": "verified" if completed else "provisional", "provenance": "observed",
+                                    "observed_at": observed, "event_at": core["start_date"],
+                                    "expected_version": current["version"] if old else 0})
+        if result:
+            return outcome
+        if "stale observation" in error:
+            return "stale_refused"
+        if "same-time conflicting" in error:
+            self._conflict(rid, g, observed, source, old)
+            return "conflict"
+        getattr(self, "held", []).append({"provider_game_id": g["game_id"], "reason": error})
+        return "held_for_review"
+
+    def _conflict(self, rid, g, observed, source, old):
+        cid = cfa_id("conflict_case", f"intake/{g['game_id']}/{observed}/{source}")
+        if self.catalog.resolve(cid)["available"]:
+            return
+        self._file({"record_id": cid, "kind": "conflict_case", "title": f"Conflicting result claim: {g['away']} at {g['home']}",
+                    "payload": {"game_id": rid, "observed_at": observed, "status": "open",
+                                "claims": [{"source": "catalog (current)", "home_score": old.get("home_score"), "away_score": old.get("away_score")},
+                                           {"source": source, "home_score": g.get("home_score"), "away_score": g.get("away_score")}],
+                                "disposition": "canonical state preserved until review"},
+                    "source_ids": [source], "facets": {"subject": ["conflict", "score"]}, "verification": "unresolved",
+                    "links": [{"predicate": "related_to", "target": rid, "version": self.catalog.resolve(rid)["version"], "dependency": False}]})
+
+    # ------------------------------------------------------------------------------------------------ fast results
+    def fast_results(self, doc, mechanism="rapid_results", season=2026):
+        """Confirmed events from the rapid-results / event-watcher artifact, filed as results on known games."""
+        rows = []
+        for e in doc.get("events", []):
+            if e.get("status") != "confirmed":
+                continue
+            rid = cfa_id("game", f"cfbd-game/{e['game_id']}")
+            current = self.catalog.resolve(rid)
+            if not current["available"]:
+                continue
+            p = current["payload"]
+            rows.append({**{k: p.get(k) for k in GAME_FIELDS}, "game_id": e["game_id"], "completed": True,
+                         "home_score": e["home_score"], "away_score": e["away_score"], "observed_at": e.get("observed_at")})
+        outcomes = Counter()
+        observed = doc.get("generated_at")
+        self.held = []
+        with self.catalog.transaction():
+            for row in rows:
+                outcomes[self._game(row, season, row["observed_at"] or observed, "cfbd", cfa_id("season", f"football/{season}"), None)] += 1
+            receipt = self._receipt(mechanism, "cfbd", "web/public/fast-results.json", observed, outcomes, len(rows), 0.0,
+                                    {"revision": doc.get("revision"), "held": self.held[:200]})
+        return {"mechanism": mechanism, "observed_at": observed, "outcomes": dict(outcomes), "receipt": receipt}
+
+    # ------------------------------------------------------------------------------------------------ rankings / selection
+    def polls(self, snap, mechanism="poll_refresh"):
+        season, outcomes = snap["season"], Counter()
+        releases = [("AP Top 25", snap["poll_weeks"]["ap_top25"], snap["ap_top25"], snap.get("ap_published_at"), snap.get("ap_retrieved_at")),
+                    ("Coaches Poll", snap["poll_weeks"]["coaches_top25"], snap["coaches_top25"], None, snap.get("retrieved_at")),
+                    ("CFP Rankings", snap.get("cfp_week"), snap.get("cfp_top25") or [], snap.get("cfp_published_at"), snap.get("retrieved_at"))]
+        self._season(season)
+        with self.catalog.transaction():
+            for poll, week, rows, published, observed in releases:
+                if not rows or week is None:
+                    outcomes["not_released"] += 1
+                    continue
+                outcomes[self._release(poll, season, week, rows, published, observed or snap["retrieved_at"])] += 1
+            receipt = self._receipt(mechanism, "poll-publishers", "data/poll-snapshot", snap["retrieved_at"], outcomes, len(releases), 0.0)
+        return {"mechanism": mechanism, "observed_at": snap["retrieved_at"], "outcomes": dict(outcomes), "receipt": receipt}
+
+    def _release(self, poll, season, week, rows, published, observed):
+        ordered = sorted(rows, key=lambda r: r["rank"])
+        ids = [self.ids.school(r["team"]) for r in ordered]
+        if not all(ids):
+            return "identity_case"
+        rid = cfa_id("ranking_release", f"{poll}/{season}/week-{week}")
+        current = self.catalog.resolve(rid)
+        if current["available"] and current["payload"]["ordered_teams"] == ids:
+            return "unchanged"
+        payload = {"poll": poll, "season": season, "week": week, "ordered_teams": ids, "expected_size": len(ids),
+                   "entries": [{"rank": r["rank"], "team_id": i, "team": r["team"], **{k: r[k] for k in ("points", "record") if k in r}}
+                               for r, i in zip(ordered, ids)], "published_at": published, "verification_note": "intake"}
+        result, error = self._file({"record_id": rid, "kind": "ranking_release", "title": f"{poll}, {season} Week {week}", "payload": payload,
+                                    "source_ids": ["official-cfp" if poll == "CFP Rankings" else "poll-publishers"],
+                                    "facets": {"season": [str(season)], "subject": ["rankings", poll], "school": list(dict.fromkeys(ids))},
+                                    "verification": "verified", "provenance": "official_reported", "observed_at": observed,
+                                    "event_at": f"{published}T00:00:00Z" if published and len(published) == 10 else published,
+                                    "expected_version": current["version"] if current["available"] else 0})
+        if result:
+            return "revised" if current["available"] else "new"
+        return "stale_refused" if "stale observation" in error else "held_for_review"
+
+    def selection(self, sel, mechanism="cfp_selections"):
+        season = sel["season"]
+        seeds = [{"seed": s["seed"], "team_id": self.ids.school(s["team"]), "team": s["team"], "cfp_rank": s.get("cfp_rank"),
+                  "bye": s.get("bye"), "bid": s.get("bid")} for s in sorted(sel["seeds"], key=lambda s: s["seed"])]
+        rid = cfa_id("selection", f"cfp/{season}/official-field")
+        current = self.catalog.resolve(rid)
+        outcome = "unchanged"
+        with self.catalog.transaction():
+            if not current["available"] or [s["team_id"] for s in current["payload"]["seeds"]] != [s["team_id"] for s in seeds]:
+                result, error = self._file({"record_id": rid, "kind": "selection", "title": f"{season} CFP Official Field and Seeds",
+                                            "payload": {"season": season, "seeds": seeds, "announced_at": sel["announced"], "status": sel.get("status"),
+                                                        "verification_note": sel.get("verification"), "first_round": sel.get("first_round", [])},
+                                            "source_ids": ["official-cfp"], "facets": {"season": [str(season)], "competition": [f"cfp-{season}"],
+                                                                                        "subject": ["cfp", "official-selection"],
+                                                                                        "school": [s["team_id"] for s in seeds if s["team_id"]]},
+                                            "verification": "verified", "provenance": "official_reported", "observed_at": sel.get("retrieved_at"),
+                                            "event_at": sel["announced"] if "T" in sel["announced"] else sel["announced"] + "T00:00:00Z",
+                                            "expected_version": current["version"] if current["available"] else 0})
+                outcome = ("revised" if current["available"] else "new") if result else (
+                    "stale_refused" if "stale observation" in error else "held_for_review")
+            receipt = self._receipt(mechanism, "official-cfp", "data/cfp-selections", sel.get("retrieved_at") or sel["announced"], {outcome: 1}, 1, 0.0)
+        return {"mechanism": mechanism, "outcomes": {outcome: 1}, "receipt": receipt}
+
+
+ARTIFACTS = {  # mechanism -> (artifact path template, intake method)
+    "cfbd_refresh": ("data/cfbd-{season}-games.json", "games"),
+    "cfbd_postseason": ("data/cfbd-{season}-postseason.json", "games"),
+    "poll_refresh": ("data/poll-{season}-snapshot.json", "polls"),
+    "cfp_selections": ("data/cfp-selections-{season}.json", "selection"),
+    "rapid_results": ("web/public/fast-results.json", "fast_results"),
+}
+
+
+def run(catalog: Catalog, root: Path, season=2026, publish_dir=None, programs=False):
+    """One intake cycle over every mechanism's current artifact, then one essential publication with readback."""
+    intake, receipts = Intake(catalog), []
+    for mechanism, (template, method) in ARTIFACTS.items():
+        path = Path(root) / template.format(season=season)
+        if not path.exists():
+            receipts.append({"mechanism": mechanism, "outcomes": {"artifact_missing": 1}})
+            continue
+        doc = json.loads(path.read_bytes())
+        receipts.append(getattr(intake, method)(doc, mechanism=mechanism) if method != "games"
+                        else intake.games(doc, mechanism=mechanism, artifact=str(path)))
+    publication = None
+    if publish_dir:
+        from .publish import publish
+        publication = publish(catalog, publish_dir, season=season, programs=programs)
+    return {"receipts": receipts, "publication": publication}

@@ -1,0 +1,57 @@
+{
+  "status": "proposal_only_not_deployed",
+  "retrieved_at_date_utc": "2026-12-07",
+  "measured_hosted_behavior": false,
+  "workers_free": {
+    "requests_per_account_per_day": 100000,
+    "cpu_ms_per_http_invocation": 10,
+    "cpu_ms_per_cron_invocation": 10,
+    "memory_mb": 128,
+    "external_subrequests_per_invocation": 50,
+    "simultaneous_connections_waiting_for_headers": 6,
+    "cron_triggers_per_account": 5,
+    "workers_per_account": 100,
+    "cron_wall_duration_seconds_max": 900,
+    "cron_timezone": "UTC",
+    "cron_configuration_propagation_seconds_up_to": 900,
+    "request_daily_reset": "00:00 UTC",
+    "excess_free_requests": "request failure/Error 1027 rather than automatic paid allowance",
+    "cpu_breach": "Error 1102; hosted fit must be measured",
+    "pricing_url": "https://developers.cloudflare.com/workers/platform/pricing/",
+    "limits_url": "https://developers.cloudflare.com/workers/platform/limits/",
+    "cron_url": "https://developers.cloudflare.com/workers/configuration/cron-triggers/"
+  },
+  "d1_free": {
+    "rows_read_per_account_day": 5000000,
+    "rows_written_per_account_day": 100000,
+    "storage_account_gb": 5,
+    "storage_per_database_mb": 500,
+    "databases_account": 10,
+    "time_travel_days": 7,
+    "binding_queries_per_invocation": 50,
+    "row_string_blob_bytes_max": 2000000,
+    "max_sql_query_duration_seconds": 30,
+    "free_limit_exhaustion": "queries fail or additional storage operations unavailable; no upgrade authorized",
+    "row_accounting_warning": "scanned rows and index writes count; statements or requests are not row totals",
+    "pricing_url": "https://developers.cloudflare.com/d1/platform/pricing/",
+    "limits_url": "https://developers.cloudflare.com/d1/platform/limits/"
+  },
+  "billing_decision": {
+    "workers_free_no_card_official_product_statement": true,
+    "statement_url": "https://www.cloudflare.com/products/workers/",
+    "actual_owner_account_plan_or_card_state_verified": false,
+    "required_account_state_before_deployment": "dedicated Free-only account; no payment method, paid subscription, R2, AI or other billable resources",
+    "if_card_or_paid_upgrade_required": "stop this portion and request a new owner decision",
+    "paid_plan_spending_limit_is_exact_hard_zero": false,
+    "spending_limit_url": "https://developers.cloudflare.com/workers/platform/spend-management/"
+  },
+  "local_development": {
+    "supported": true,
+    "tools": ["Wrangler", "Miniflare", "workerd"],
+    "remote_bindings_allowed_for_preapproval_test": false,
+    "limits_equivalent_to_hosted_measured": false,
+    "development_url": "https://developers.cloudflare.com/workers/local-development/",
+    "d1_url": "https://developers.cloudflare.com/d1/best-practices/local-development/",
+    "cron_test_url": "https://developers.cloudflare.com/workers/runtime-apis/handlers/scheduled/"
+  }
+}

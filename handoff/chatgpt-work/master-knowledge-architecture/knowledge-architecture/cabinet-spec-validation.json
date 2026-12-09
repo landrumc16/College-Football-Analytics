@@ -1,0 +1,17 @@
+{
+  "status": "Passed structural checks only; not operational/source availability validation",
+  "checks": {
+    "exact_15_codes": true,
+    "record_type_single_owner": true,
+    "every_cabinet_three_drawers": true,
+    "all_required_dimensions": true,
+    "baseline_104": true
+  },
+  "record_types": 162,
+  "drawers": 45,
+  "files": {
+    "cabinet-specs.json": "fb05c15a7c084579d678d8a801094449233edce18aa110711ccd555674d95cd5",
+    "CabinetInventory.md": "747de73440e0c158c9cafb119b46fa0f2bdea55fdf56dea2887712e3873c3a09",
+    "DetailedFolderRecordDirectory.md": "89b251fc7a4a2aa848ead0b6fd204814567b8a506da79ec0730671c8bc5cd1ba"
+  }
+}

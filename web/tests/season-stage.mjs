@@ -48,5 +48,9 @@ export async function serveStage(target, stage) {
   await target.route('**/season-report.json', json(stage.body.report))
   await target.route('**/prediction-explanations.json', json(stage.body.explanations))
   await target.route('**/v6-scenario-input.json', json(stage.body.scenario))
+  // A staged Records Room generation is built from the live publication, not the frozen stage (it may already hold the
+  // official selections), so the controlled stage withholds it and the app reads the stage's files, as it does whenever
+  // no verified generation is published.
+  await target.route('**/knowledge/manifest.json', route => route.fulfill({ status: 404, body: 'controlled stage' }))
   await target.clock.setFixedTime(stage.now)
 }

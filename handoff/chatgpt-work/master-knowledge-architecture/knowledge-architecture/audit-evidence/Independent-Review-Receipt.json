@@ -1,0 +1,21 @@
+{
+  "python": "3.12.16",
+  "command": "python -m unittest discover -s knowledge-architecture/proof -p test_independent.py -v",
+  "result": "12 passed",
+  "elapsed_test_seconds": 0.093,
+  "evidence_kind": "bounded local synthetic contract tests; no production or hosted operational acceptance",
+  "ranking_identity_probe": {
+    "accepted": true,
+    "public_available": true
+  },
+  "sha256": {
+    "proof/catalog.py": "1b0b4962d6276b545629ec084631fd6958eb7a087c88c4e06c75bce13da344f1",
+    "proof/test_independent.py": "9b27f52457cda9d85ad57648ff5e99611b659844b63ef2573b12e39f148b87b4",
+    "Application-Retrieval-Guide.md": "376fe58b6d159e8aa306cd863c3025a03e3d36e29180c36b56bb636bd79b661a",
+    "Research-Integration.md": "8ad9cf5ff494254a5ffa491c05269c19790488b86dea7d842a8e829341653de5",
+    "Knowledge-First-Roadmap.md": "e1ba70e7102e21caaa1dd361a7deff3382e47abbc58c919eb3d19f1c75bbf365",
+    "Requirements-Knowledge-Traceability.csv": "ee081747d383dc2e35f5fa8ddbfdcc3414a01155ff716d66d30f750ff4fe746b",
+    "Requirements-Preservation.json": "27bb0ca0dc2ff8c255e0fe0a073a606a5f44dfcd7e0fbe754d56184df32e8ee8"
+  },
+  "ranking_identity_probe_resolution": "Original failure preserved; corrected implementation rejects same unresolved person fixture; twelfth independent regression passes."
+}

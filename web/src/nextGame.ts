@@ -1,9 +1,12 @@
 // A team's next game across the regular season and the published postseason file (bowls and CFP), and its next
 // possible playoff opponent from the official bracket. Display only: forecasts are the published ones, never recomputed.
 import { useEffect, useState } from 'react'
+import { loadKnowledge, postseasonFromFacts, selectedNextGame } from './knowledge'
 
 export type PostseasonGame = { game_id: number | string; home: string; away: string; neutral_site: boolean; start_date: string | null; label: string
   completed: boolean; home_score: number | null; away_score: number | null
+  // Present when the game comes from the Records Room: the structured round and the official seeds filed with it.
+  round?: string | null; home_seed?: number | null; away_seed?: number | null; record?: string
   prediction?: { home_margin: number; home_win_probability: number; predicted_winner: string } }
 export type Postseason = { season: number; retrieved_at: string; games: PostseasonGame[] }
 export type Seed = { seed: number; team: string }
@@ -16,32 +19,36 @@ export type NextGame = {
   regular: RegularGame | null
 }
 
-/** The published postseason file, fetched once per page like the Bowls and CFP section; null until it lists games. */
+/** The postseason games: from the verified Records Room generation when one is published, otherwise the published
+ *  postseason file, fetched once per page like the Bowls and CFP section; null until it lists games. */
 export function usePostseason(): Postseason | null {
   const [data, setData] = useState<Postseason | null>(null)
   useEffect(() => {
     let on = true
-    fetch(import.meta.env.BASE_URL + 'postseason-2026.json', { cache: 'no-store' })
+    void loadKnowledge().then(k => k ? void (on && (p => p.games.length && setData(p))(postseasonFromFacts(k))) : fetch(import.meta.env.BASE_URL + 'postseason-2026.json', { cache: 'no-store' })
       .then(r => (r.ok && r.headers.get('content-type')?.includes('json') ? r.json() : null))
-      .then((d: Postseason | null) => { if (on && d?.games?.length) setData(d) })
+      .then((d: Postseason | null) => { if (on && d?.games?.length) setData(d) }))
       .catch(() => {})
     return () => { on = false }
   }, [])
   return data
 }
 
-// A playoff round in the label ("CFP First Round", "Rose Bowl - CFP Quarterfinal", or the provider's spelled-out
-// "College Football Playoff First Round Game"), not a ranking such as "#16 CFP".
-export const isCfp = (g: { label?: string | null }) => /\b(CFP|College Football Playoff) (First Round|Quarterfinal|Semifinal|National Championship)\b/i.test(g.label || '')
+// A playoff game: the round filed in the Records Room when present; otherwise (legacy files) a playoff round in the
+// label ("CFP First Round", "Rose Bowl - CFP Quarterfinal", or the provider's spelled-out "College Football Playoff
+// First Round Game"), not a ranking such as "#16 CFP".
+export const isCfp = (g: { label?: string | null; round?: string | null }) =>
+  g.round !== undefined ? !!g.round : /\b(CFP|College Football Playoff) (First Round|Quarterfinal|Semifinal|National Championship)\b/i.test(g.label || '')
 const seedOf = (seeds: Seed[] | null, team: string) => seeds?.find(s => s.team === team)?.seed ?? null
 // The app's short playoff wording for the provider's spelled-out label ("College Football Playoff First Round Game" →
 // "CFP First Round"), so a playoff card reads the same whichever source named the round.
 export const shortCfpLabel = (label: string) => label.replace(/\bCollege Football Playoff\b/i, 'CFP').replace(/^(CFP (?:First Round|Quarterfinal|Semifinal|National Championship)) Game\b/i, '$1')
 
 export function fromPostseason(g: PostseasonGame, seeds: Seed[] | null): NextGame {
+  const filed = g.round !== undefined
   const cfp = isCfp(g)
   return { key: `post-${g.game_id}`, home: g.home, away: g.away, neutral: g.neutral_site, label: cfp ? shortCfpLabel(g.label || '') : g.label || 'Postseason', start: g.start_date,
-    homeSeed: cfp ? seedOf(seeds, g.home) : null, awaySeed: cfp ? seedOf(seeds, g.away) : null, cfp,
+    homeSeed: cfp ? (filed ? g.home_seed ?? null : seedOf(seeds, g.home)) : null, awaySeed: cfp ? (filed ? g.away_seed ?? null : seedOf(seeds, g.away)) : null, cfp,
     forecast: g.prediction ? { homeWin: g.prediction.home_win_probability, homeMargin: g.prediction.home_margin, winner: g.prediction.predicted_winner } : null, regular: null }
 }
 
@@ -54,6 +61,15 @@ const time = (iso: string | null) => (iso ? Date.parse(iso) : Number.POSITIVE_IN
 
 /** The team's next game: its earliest remaining regular-season game, otherwise its earliest unplayed postseason game. */
 export function nextGameFor(team: string, regular: RegularGame[], postseason: Postseason | null, seeds: Seed[] | null): NextGame | null {
+  // The Records Room's shared selector decided this once at publication; every page shows the same game.
+  const chosen = selectedNextGame(team)
+  if (chosen === null) return null
+  if (chosen) {
+    const reg = chosen.season_type === 'regular' && regular.find(g => g.game_id === chosen.provider_game_id)
+    if (reg) return fromRegular(reg)
+    const post = (postseason?.games || []).find(g => g.record === chosen.ref)
+    if (post) return fromPostseason(post, seeds)
+  }
   const reg = regular.filter(g => g.home === team || g.away === team).sort((a, b) => a.week - b.week || a.game_id - b.game_id)[0]
   if (reg) return fromRegular(reg)
   const post = (postseason?.games || []).filter(g => !g.completed && (g.home === team || g.away === team)).sort((a, b) => time(a.start_date) - time(b.start_date))[0]

@@ -1,0 +1,28 @@
+{
+  "artifact": {
+    "path": "/v1/facts?season=2026&revision=4",
+    "sha256": "ad969313200b79150b0c5cb5d177364d2c0b0b141a50bf7831993f70cdd0b8ad"
+  },
+  "facts_revision": 4,
+  "facts_sha256": "ad969313200b79150b0c5cb5d177364d2c0b0b141a50bf7831993f70cdd0b8ad",
+  "methodology_version": "unchanged-models-not-executed",
+  "official_field": [
+    "team:ncaa:622246",
+    "team:ncaa:622264",
+    "team:ncaa:622265",
+    "team:ncaa:622266",
+    "team:ncaa:622268",
+    "team:ncaa:622267",
+    "team:ncaa:622270",
+    "team:ncaa:622269",
+    "team:ncaa:622247",
+    "team:ncaa:622271",
+    "team:ncaa:622277",
+    "team:ncaa:622272"
+  ],
+  "phase": "synthetic-proof",
+  "schema": "hosted-facts-manifest/1",
+  "season": 2026,
+  "source_snapshot": "439da36db801434d832fc915dbe69f8a7468cbe2",
+  "synthetic": true
+}

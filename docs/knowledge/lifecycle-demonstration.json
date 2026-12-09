@@ -1,0 +1,176 @@
+{
+ "schema": "cfa-lifecycle-demonstration/1",
+ "catalog_fingerprint_after": "5c0261ebfbd3e1cb7c4de534ef01a3d3293cc17fbe149a89003bfe5e92f528ed",
+ "verify": true,
+ "receipts": [
+  {
+   "event": "baseline",
+   "generation": 1,
+   "texas_tech_next_game": "urn:cfa:game:322654c4-6c06-5b63-b17d-d7338ff378dd"
+  },
+  {
+   "event": "new_game_announced",
+   "filed": {
+    "record_id": "urn:cfa:game:84b628e2-09cf-50bd-b47a-78809c56d19d",
+    "version": 1,
+    "duplicate": false
+   },
+   "generation": 2,
+   "filing_seconds": 0.008,
+   "filing_to_verified_publication_seconds": 1.485,
+   "analytics_run": false,
+   "observed": {
+    "game_published": true,
+    "synthetic_label": true,
+    "kansas_next_game": true,
+    "kansas_state_next_game": true
+   }
+  },
+  {
+   "event": "kickoff_changed",
+   "filed": {
+    "record_id": "urn:cfa:game:322654c4-6c06-5b63-b17d-d7338ff378dd",
+    "version": 2,
+    "duplicate": false
+   },
+   "generation": 3,
+   "filing_seconds": 0.004,
+   "filing_to_verified_publication_seconds": 1.264,
+   "analytics_run": false,
+   "observed": {
+    "old_kickoff": "2026-12-20T00:30:00.000Z",
+    "new_kickoff": "2026-12-20T17:00:00.000Z",
+    "texas_tech_next_game_unchanged": true,
+    "miami_next_game_unchanged": true,
+    "official_forecast_flagged_update_pending": true
+   }
+  },
+  {
+   "event": "game_completed",
+   "filed": {
+    "record_id": "urn:cfa:game:322654c4-6c06-5b63-b17d-d7338ff378dd",
+    "version": 3,
+    "duplicate": false
+   },
+   "generation": 4,
+   "filing_seconds": 0.004,
+   "filing_to_verified_publication_seconds": 0.99,
+   "analytics_run": false,
+   "observed": {
+    "completed": true,
+    "score": [
+     27,
+     24
+    ],
+    "forecast_withdrawn_from_live_card": true,
+    "texas_tech_next_game": "urn:cfa:game:c0e3e9c7-b21a-55d9-9719-7732dc8c48e7"
+   }
+  },
+  {
+   "event": "ranking_released",
+   "filed": {
+    "record_id": "urn:cfa:ranking_release:d75fafdb-65f5-5562-ab2e-324eeed1794b",
+    "version": 1,
+    "duplicate": false
+   },
+   "generation": 5,
+   "filing_seconds": 0.007,
+   "filing_to_verified_publication_seconds": 1.168,
+   "analytics_run": false,
+   "observed": {
+    "latest_cfp_week": 16,
+    "synthetic_label": true,
+    "history_weeks": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ]
+   }
+  },
+  {
+   "event": "playoff_selection",
+   "filed": {
+    "record_id": "urn:cfa:selection:d8f0c5bd-a0a2-5be1-a41f-a74a957bcaf7",
+    "version": 2,
+    "duplicate": false
+   },
+   "generation": 6,
+   "filing_seconds": 0.006,
+   "filing_to_verified_publication_seconds": 1.19,
+   "analytics_run": false,
+   "observed": {
+    "selection_version": "2",
+    "synthetic_label": true,
+    "seed_of_Iowa": 12,
+    "seed_of_Boise_State": 11
+   }
+  },
+  {
+   "event": "coaching_change",
+   "filed": {
+    "record_id": "urn:cfa:appointment:49db167b-4562-559a-a9b1-acbf85a48faf",
+    "version": 1,
+    "duplicate": false
+   },
+   "generation": 7,
+   "filing_seconds": 0.012,
+   "filing_to_verified_publication_seconds": 1.16,
+   "analytics_run": false,
+   "observed": {
+    "texas_tech_head_coach": {
+     "continuity": "continuing",
+     "name": "Demonstration Coach (synthetic)",
+     "person_id": "urn:cfa:person:3196b696-f412-525f-a342-835abdec5bb3",
+     "ref": "urn:cfa:appointment:49db167b-4562-559a-a9b1-acbf85a48faf@1"
+    }
+   }
+  },
+  {
+   "event": "player_transfer",
+   "filed": {
+    "record_id": "urn:cfa:transfer:72519ee3-a4ed-53a9-bdb1-1262b4fbef54",
+    "version": 1,
+    "duplicate": false
+   },
+   "generation": 8,
+   "filing_seconds": 0.009,
+   "filing_to_verified_publication_seconds": 1.011,
+   "analytics_run": false,
+   "observed": {
+    "transfers_published": [
+     {
+      "enrollment_confirmed": false,
+      "from_program": "urn:cfa:organization:5a4c8c3d-5d00-531e-a702-d63b7fd6329d",
+      "person": "Demonstration Player (synthetic)",
+      "person_id": "urn:cfa:person:571b778c-6852-59b8-ae10-36ef20ad8a30",
+      "reason": null,
+      "ref": "urn:cfa:transfer:72519ee3-a4ed-53a9-bdb1-1262b4fbef54@1",
+      "season": 2027,
+      "synthetic": true,
+      "to_program": "urn:cfa:organization:f8645e00-c4a7-547f-b45f-b84e1fbfc2d0",
+      "transaction_stage": "portal_entry"
+     }
+    ]
+   }
+  },
+  {
+   "event": "research_finding",
+   "filed": {
+    "record_id": "urn:cfa:finding:aa5d8c3c-58b5-55d5-94e4-5811b1a47842",
+    "version": 1,
+    "duplicate": false
+   },
+   "generation": 9,
+   "filing_seconds": 0.005,
+   "filing_to_verified_publication_seconds": 1.174,
+   "analytics_run": false,
+   "observed": {
+    "finding_published": true,
+    "essential_facts_unchanged_by_research": true
+   }
+  }
+ ]
+}

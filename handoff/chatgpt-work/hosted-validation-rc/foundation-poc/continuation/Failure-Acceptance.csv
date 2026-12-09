@@ -1,0 +1,12 @@
+Failure,Required Successor Behavior,Local Evidence,Remaining Acceptance
+Missed scheduled daily run outside game windows,Recover overdue baseline idempotently independent of game windows,core test and receipt,14-day hosted cron delays and misses
+Repeated dispatch of rejected stale batches,Terminal rejection and immutable batch identity prevent repeated work,core stale batch replay corpus,Hosted retry and restart observation
+Concurrent publication conflicts,Serialize database state and atomically switch complete manifest,core concurrent ranking corpus,Hosted D1 concurrency and crash tests
+Incorrect analytical dependency order,Official source revision must complete before Standard and Momentum publication,core dependency and mixed revision rejection,Port unchanged analytical outputs through hosted-to-batch boundary
+Regular-season and postseason transitions,Explicit season phase and historical configuration; no calendar-year guessing,core season manifests plus prior P6,Real next-season initialization and migration rehearsal
+Favorite next game missing on Home or Teams,Shared postseason-aware selector and consistent official membership,reader checks plus captured current browser specification,Real React integration and mobile/PWA acceptance
+Inconsistent official field across prediction models,All models bind same immutable facts revision and official field,core and independent reader checks,Current main synchronized production snapshot parity
+Workflow success without public availability,Independent reader verifies manifest and content checksums through ordinary URL,reader controlled HTTP integration,Public internet CDN and Android foreground/offline readback
+Browser or research failure blocks essential facts,Independent facts endpoint and previous coherent analytics retained,core and reader tests,Hosted failure injection and no shared deployment gate
+Unknown official release timestamp,Keep actual event source availability detection validation publication and readback clocks separate,hosting observation protocol,Independent real event timestamp and representative denominator
+No complete independent backup,Restore without primary access and verify hashes and analytical outputs,partial recovery mechanics; strengthened readback exercise failed,Approved external destination write export download restore and custody test

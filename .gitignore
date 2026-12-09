@@ -21,3 +21,5 @@ web/public/poll-snapshot.json
 # V7 private CFBD snapshot store checkouts (CI only; never commit)
 /private-store/
 /private-store-verify/
+build/knowledge/
+web/public/knowledge/

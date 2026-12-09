@@ -1,0 +1,83 @@
+{
+  "clock_source": "UTC wall clock plus time.perf_counter/process_time; no external clock certification",
+  "code_commit": "sha256:ef3e44f2313e51bd78dedb5bef35f04605d86483f4123fc13fe7ad21d8fb54e6",
+  "command": [
+    "foundation-poc/experiments/pass_b/harness.py",
+    "all"
+  ],
+  "costs": {
+    "additional_service_fees_usd": 0,
+    "existing_host_cost": "not metered; no new service purchase",
+    "network_data_acquisition_calls": 0,
+    "new_accounts": 0,
+    "recurring_automations": 0
+  },
+  "cpu_seconds": 0.073326348,
+  "evidence_artifacts": [
+    "results/pass_b/recovery/backup-manifest.json",
+    "results/pass_b/recovery/restore-results.json"
+  ],
+  "exit_code": 0,
+  "experiment": "P7",
+  "finished_at": "2026-12-06T16:15:28.321879+00:00",
+  "host": {
+    "cpu_count": 9,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "ram_total_bytes": 10451402752
+  },
+  "hypothesis": "Portable bounded local implementation can demonstrate the specified invariants; external deployment remains unproven.",
+  "input_hashes": {
+    "data/pregame-2026-history.json": "c4ac5f086f7c49f47566452363e4ffb541e1260d1dc99e68d551824f31a313bb",
+    "data/season-2026-report.json": "51739e186ddb3dce73188016b38f202d3e792c40c1a22aafd6fe323e7d8132eb",
+    "operations/data-contracts.json": "8c54734fc90c0f70804560bf3d16b9eaf8cc593fa113f592cdd9d70e8327179c",
+    "research/v10/studies/R9.json": "d013ecfc7a7f80773bf5695a9e6c0a3aed7397347813f36b751a8c8add313db9",
+    "research/v6/identities.json": "3a5c7303a6442c86dc9a150db5ab83a0c198a148e59aa91d85bb58342cd058db",
+    "research/v8/team-games/2025.json.gz": "9f3ad8b8469012a1109632dc3fad2cb7ce5b60c897d16bb28432d29008ce57da",
+    "src/cfb_analytics/model.py": "2b09c584e722a4f34cb7afe0436a5c7c717fecaff0f8db8ef807e54310bb6266"
+  },
+  "limitations": [
+    "A separate local backup directory survives deliberate deletion of primary, not host/device/account loss. No independent external private destination or key recovery exists. RPO values derive from controlled fixture timestamps, not a continuously observed backup schedule. One synthetic uncheckpointed research update is lost and disclosed. Player identity backup uses explicitly synthetic records; actual retained team IDs and real archive bytes restored."
+  ],
+  "measurements": {
+    "accepted_facts_equal": true,
+    "corruption_detected": true,
+    "facts_rpo_seconds": 30,
+    "forecast_hashes_unchanged": true,
+    "independent_destination": false,
+    "institution_rpo_seconds": 60,
+    "local_separate_directory": true,
+    "missing_evidence_disclosed": true,
+    "primary_access_denied_during_restore": true,
+    "rpo_is_controlled_scenario": true,
+    "rto_seconds": 0.03170451200003299
+  },
+  "outcome": "Partially demonstrated",
+  "output_hashes": {
+    "results/pass_b/recovery/backup-manifest.json": "906d753e1d9d8170c01f64cd2d7ff8c553d2b75e042d8855907d6e80fd74ed99",
+    "results/pass_b/recovery/restore-results.json": "d51084af77946c3f4559cac02f765b75ba3ea9b6a887506a91f2c81e4004308b"
+  },
+  "peak_ram_bytes": 22548480,
+  "permission_allowlist": [
+    "local retained public repository data",
+    "controlled synthetic season/identity/journal fixtures",
+    "local package installation only; no new services"
+  ],
+  "question": "Can representative institutional data be restored after controlled local component loss?",
+  "runtime_versions": {
+    "python": "3.12.16",
+    "sqlite": "3.53.1"
+  },
+  "schema_versions": [
+    "pass-b/1"
+  ],
+  "started_at": "2026-12-06T16:14:42.596287+00:00",
+  "upstream_revision": "439da36db801434d832fc915dbe69f8a7468cbe2",
+  "stdout_stderr_hash": "5e457ab6df0365da9eea2fc2076976bcd51dfb482d6d6608db40574c9c2f056c",
+  "execution_log": "results/pass_b-run-final.log",
+  "metadata_sealer_sha256": "6dc9bb2db0948fdee3b61a1e4d4ba4ee5b8a5290d519724ff4d797889ca5c419",
+  "implementation_revision_kind": "SHA-256 of exact harness source; not a Git commit",
+  "failures": [
+    "Independent external backup destination not demonstrated"
+  ],
+  "initial_harness_failure": "Initial run failed loading restored Python source without extension. Corrected loader, then complete pass rerun; thresholds and methodologies unchanged."
+}

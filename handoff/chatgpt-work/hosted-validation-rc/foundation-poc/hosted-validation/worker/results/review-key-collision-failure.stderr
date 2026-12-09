@@ -1,0 +1,11 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+file:///workspace/scratch/8ef5396949e3/foundation-poc/hosted-validation/worker/test.mjs:10
+const assertions={};function check(n,v){assertions[n]=!!v;if(!v)throw new Error(n);}
+                                                                      ^
+
+Error: concurrent_idempotency_collision_single_winner
+    at check (file:///workspace/scratch/8ef5396949e3/foundation-poc/hosted-validation/worker/test.mjs:10:71)
+    at file:///workspace/scratch/8ef5396949e3/foundation-poc/hosted-validation/worker/test.mjs:54:2
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+Node.js v24.22.3

@@ -1,0 +1,4113 @@
+{
+ "schema": "cfa-football-concepts/1",
+ "authored_at": "2026-12-08",
+ "authorship": "First-party reference written for this project. General football knowledge only: no team-specific tactical evaluation, no named people, no copied text.",
+ "evidence_statuses": {
+  "general_definition": "Standard terminology or a structural description. Accepted on reviewer agreement; no team or result is claimed.",
+  "pending_citation": "A dated or historical statement believed accurate but not yet tied to an authoritative citation (rulebook, official record book). Not labelled established until cited.",
+  "commonly_described_interaction": "A tactical interaction widely described in coaching literature. Unverified here; only charting or film evidence under a permitted source can support it for a team or a season.",
+  "hypothesis": "A testable statement. Filed as a hypothesis with the evidence that would test it; never shown as a finding until a registered study supports it."
+ },
+ "relation_types": {
+  "variant_of": "a narrower form of the target concept",
+  "evolved_from": "historically developed from the target (pending citation)",
+  "counters": "commonly described as a response to the target (interaction, unverified)",
+  "requires": "depends on the target position, skill or structure",
+  "uses": "is built from the target concept",
+  "contrasts_with": "a frequently compared alternative"
+ },
+ "entries": [
+  {
+   "id": "domain/offense",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "domain",
+   "title": "Offensive football",
+   "evidence_status": "general_definition",
+   "definition": "The side of the ball in possession, which advances by running or passing and scores by touchdown or field goal."
+  },
+  {
+   "id": "domain/defense",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "domain",
+   "title": "Defensive football",
+   "evidence_status": "general_definition",
+   "definition": "The side without possession, which prevents advancement and scoring and seeks turnovers."
+  },
+  {
+   "id": "domain/special-teams",
+   "kind": "concept",
+   "domain": "special_teams",
+   "category": "domain",
+   "title": "Special teams",
+   "evidence_status": "general_definition",
+   "definition": "Kicking plays: kickoffs, punts, field goals, extra points and their returns and coverage."
+  },
+  {
+   "id": "offense/spread",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "scheme family",
+   "title": "Spread offense",
+   "evidence_status": "general_definition",
+   "definition": "A family of offenses that align receivers wide, usually from shotgun, to stretch the defense horizontally and create space for runs and passes.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "structure/shotgun"
+    },
+    {
+     "type": "contrasts_with",
+     "target": "offense/pro-style"
+    }
+   ]
+  },
+  {
+   "id": "offense/air-raid",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "scheme family",
+   "title": "Air Raid offense",
+   "evidence_status": "general_definition",
+   "definition": "A pass-first spread system built on a small set of repeated concepts, quick reads and high tempo, typically with four or more receivers.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "offense/spread"
+    },
+    {
+     "type": "uses",
+     "target": "offense/tempo"
+    },
+    {
+     "type": "requires",
+     "target": "position/quarterback"
+    }
+   ]
+  },
+  {
+   "id": "offense/spread-option",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "scheme family",
+   "title": "Spread option offense",
+   "evidence_status": "general_definition",
+   "definition": "A spread offense whose run game reads an unblocked defender, so the quarterback is a running threat on designed option plays.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "offense/spread"
+    },
+    {
+     "type": "uses",
+     "target": "concept/zone-read"
+    },
+    {
+     "type": "evolved_from",
+     "target": "offense/triple-option"
+    }
+   ]
+  },
+  {
+   "id": "offense/pro-style",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "scheme family",
+   "title": "Pro-style offense",
+   "evidence_status": "general_definition",
+   "definition": "An offense resembling professional systems: frequent under-center snaps, tight ends and fullbacks, play-action and a balanced run game."
+  },
+  {
+   "id": "offense/west-coast",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "scheme family",
+   "title": "West Coast offense",
+   "evidence_status": "general_definition",
+   "definition": "A pass system that uses short, timed throws as an extension of the run game, emphasising completion rate and yards after catch.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "offense/pro-style"
+    }
+   ]
+  },
+  {
+   "id": "offense/run-and-shoot",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "scheme family",
+   "title": "Run and shoot",
+   "evidence_status": "general_definition",
+   "definition": "A four-receiver passing system in which receivers adjust their routes after the snap according to the coverage they see."
+  },
+  {
+   "id": "offense/triple-option",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "scheme family",
+   "title": "Triple option",
+   "evidence_status": "general_definition",
+   "definition": "A run system in which the quarterback reads two defenders on one play: handing to the fullback, keeping, or pitching to a trailing back.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/quarterback"
+    }
+   ]
+  },
+  {
+   "id": "offense/flexbone",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "formation family",
+   "title": "Flexbone",
+   "evidence_status": "general_definition",
+   "definition": "A triple-option formation with one fullback behind the quarterback and two slot backs just off the line.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "offense/triple-option"
+    },
+    {
+     "type": "evolved_from",
+     "target": "offense/wishbone"
+    }
+   ]
+  },
+  {
+   "id": "offense/wishbone",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "formation family",
+   "title": "Wishbone",
+   "evidence_status": "general_definition",
+   "definition": "A triple-option formation with a fullback directly behind the quarterback and two halfbacks behind and to either side.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "offense/triple-option"
+    }
+   ]
+  },
+  {
+   "id": "offense/wing-t",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "scheme family",
+   "title": "Wing-T",
+   "evidence_status": "general_definition",
+   "definition": "A run-based system built on misdirection, pulling linemen and a wingback, with play-action passes from the same looks."
+  },
+  {
+   "id": "offense/tempo",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "philosophy",
+   "title": "Tempo (no-huddle) offense",
+   "evidence_status": "general_definition",
+   "definition": "Snapping quickly without a huddle to run more plays and limit defensive substitution and disguise."
+  },
+  {
+   "id": "structure/shotgun",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "alignment",
+   "title": "Shotgun",
+   "evidence_status": "general_definition",
+   "definition": "The quarterback aligns several yards behind the center and receives a direct snap."
+  },
+  {
+   "id": "structure/pistol",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "alignment",
+   "title": "Pistol",
+   "evidence_status": "general_definition",
+   "definition": "A shorter shotgun alignment with the running back directly behind the quarterback, combining downhill runs with shotgun passing.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "structure/shotgun"
+    }
+   ]
+  },
+  {
+   "id": "concept/inside-zone",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "run concept",
+   "title": "Inside zone",
+   "evidence_status": "general_definition",
+   "definition": "A run in which linemen step to the playside and block an area; the back reads the blocks and cuts inside or back.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/offensive-line"
+    },
+    {
+     "type": "variant_of",
+     "target": "concept/zone-blocking"
+    }
+   ]
+  },
+  {
+   "id": "concept/outside-zone",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "run concept",
+   "title": "Outside zone",
+   "evidence_status": "general_definition",
+   "definition": "A wide zone run aiming to reach the edge; the back presses outside and cuts upfield where a crease appears.",
+   "relations": [
+    {
+     "type": "contrasts_with",
+     "target": "concept/inside-zone"
+    },
+    {
+     "type": "variant_of",
+     "target": "concept/zone-blocking"
+    }
+   ]
+  },
+  {
+   "id": "concept/power",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "run concept",
+   "title": "Power",
+   "evidence_status": "general_definition",
+   "definition": "A gap run with down blocks on the playside, a kick-out block on the end and a pulling guard leading through the hole.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "concept/gap-blocking"
+    }
+   ]
+  },
+  {
+   "id": "concept/counter",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "run concept",
+   "title": "Counter",
+   "evidence_status": "general_definition",
+   "definition": "A misdirection gap run: the back's first step goes one way while pulling blockers lead the run back the other way.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "concept/gap-blocking"
+    }
+   ]
+  },
+  {
+   "id": "concept/zone-read",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "run concept",
+   "title": "Zone read",
+   "evidence_status": "general_definition",
+   "definition": "An inside or outside zone run that leaves a backside defender unblocked; the quarterback reads him to hand off or keep.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "concept/inside-zone"
+    },
+    {
+     "type": "requires",
+     "target": "position/quarterback"
+    }
+   ]
+  },
+  {
+   "id": "concept/rpo",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "pass concept",
+   "title": "Run-pass option (RPO)",
+   "evidence_status": "general_definition",
+   "definition": "A play combining a blocked run with a pass option; after the snap the quarterback reads a defender to hand off or throw.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/quarterback"
+    }
+   ]
+  },
+  {
+   "id": "concept/play-action",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "pass concept",
+   "title": "Play-action pass",
+   "evidence_status": "general_definition",
+   "definition": "A pass after a faked handoff, meant to draw linebackers and safeties toward the line."
+  },
+  {
+   "id": "concept/screen",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "pass concept",
+   "title": "Screen pass",
+   "evidence_status": "general_definition",
+   "definition": "A short pass behind or near the line to a back or receiver with blockers set up in front, often against pressure."
+  },
+  {
+   "id": "concept/mesh",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "pass concept",
+   "title": "Mesh",
+   "evidence_status": "general_definition",
+   "definition": "Two shallow crossing routes passing close to each other, to free a receiver against man coverage and find space against zone.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/receiver"
+    }
+   ]
+  },
+  {
+   "id": "concept/four-verticals",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "pass concept",
+   "title": "Four verticals",
+   "evidence_status": "general_definition",
+   "definition": "Four receivers run deep routes to stretch the deep defenders, attacking a single-high or two-high shell."
+  },
+  {
+   "id": "defense/4-3",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "front",
+   "title": "4-3 defense",
+   "evidence_status": "general_definition",
+   "definition": "Four down linemen and three linebackers, with four defensive backs in the base package."
+  },
+  {
+   "id": "defense/3-4",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "front",
+   "title": "3-4 defense",
+   "evidence_status": "general_definition",
+   "definition": "Three down linemen (often with a nose tackle) and four linebackers, two of them usually on the edges.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/nose-tackle"
+    },
+    {
+     "type": "contrasts_with",
+     "target": "defense/4-3"
+    }
+   ]
+  },
+  {
+   "id": "defense/4-2-5",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "front",
+   "title": "4-2-5 defense",
+   "evidence_status": "general_definition",
+   "definition": "Four linemen, two linebackers and five defensive backs, with a hybrid safety-linebacker replacing a linebacker.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/nickel"
+    },
+    {
+     "type": "counters",
+     "target": "offense/spread"
+    }
+   ]
+  },
+  {
+   "id": "defense/3-3-5",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "front",
+   "title": "3-3-5 (odd stack) defense",
+   "evidence_status": "general_definition",
+   "definition": "Three linemen, three linebackers stacked behind them and five defensive backs, used to disguise pressure.",
+   "relations": [
+    {
+     "type": "counters",
+     "target": "offense/spread"
+    }
+   ]
+  },
+  {
+   "id": "coverage/man-vs-zone",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "coverage principle",
+   "title": "Man and zone coverage",
+   "evidence_status": "general_definition",
+   "definition": "In man coverage each defender covers a receiver; in zone coverage each defender covers an area and the receivers who enter it."
+  },
+  {
+   "id": "coverage/cover-0",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "coverage",
+   "title": "Cover 0",
+   "evidence_status": "general_definition",
+   "definition": "Man coverage with no deep safety, normally paired with an all-out blitz.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "coverage/man-vs-zone"
+    }
+   ]
+  },
+  {
+   "id": "coverage/cover-1",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "coverage",
+   "title": "Cover 1",
+   "evidence_status": "general_definition",
+   "definition": "Man coverage underneath with one deep free safety.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "coverage/man-vs-zone"
+    }
+   ]
+  },
+  {
+   "id": "coverage/cover-2",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "coverage",
+   "title": "Cover 2",
+   "evidence_status": "general_definition",
+   "definition": "Zone coverage with two deep safeties each responsible for half the field and five underneath zones.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "coverage/man-vs-zone"
+    }
+   ]
+  },
+  {
+   "id": "coverage/tampa-2",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "coverage",
+   "title": "Tampa 2",
+   "evidence_status": "general_definition",
+   "definition": "A Cover 2 variant in which the middle linebacker drops deep down the middle, closing the gap between the two safeties.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "coverage/cover-2"
+    }
+   ]
+  },
+  {
+   "id": "coverage/cover-3",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "coverage",
+   "title": "Cover 3",
+   "evidence_status": "general_definition",
+   "definition": "Zone coverage with three deep defenders (usually two cornerbacks and a safety) each covering a third of the field.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "coverage/man-vs-zone"
+    }
+   ]
+  },
+  {
+   "id": "coverage/cover-4",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "coverage",
+   "title": "Cover 4 (quarters)",
+   "evidence_status": "general_definition",
+   "definition": "Four deep defenders each covering a quarter of the field, with safeties reading receivers and able to support the run.",
+   "relations": [
+    {
+     "type": "counters",
+     "target": "concept/four-verticals"
+    },
+    {
+     "type": "counters",
+     "target": "offense/spread-option"
+    }
+   ]
+  },
+  {
+   "id": "coverage/cover-6",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "coverage",
+   "title": "Cover 6",
+   "evidence_status": "general_definition",
+   "definition": "A split-field coverage: quarters to one side of the field and Cover 2 to the other.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "coverage/cover-4"
+    },
+    {
+     "type": "uses",
+     "target": "coverage/cover-2"
+    }
+   ]
+  },
+  {
+   "id": "pressure/zone-blitz",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "pressure",
+   "title": "Zone blitz (fire zone)",
+   "evidence_status": "general_definition",
+   "definition": "A pressure that sends a linebacker or defensive back while a lineman drops into coverage, playing zone behind it.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "coverage/cover-3"
+    }
+   ]
+  },
+  {
+   "id": "pressure/simulated",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "pressure",
+   "title": "Simulated pressure",
+   "evidence_status": "general_definition",
+   "definition": "Rushing only four while showing a blitz look, with the rushers coming from unexpected positions to confuse protection.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "pressure/zone-blitz"
+    }
+   ]
+  },
+  {
+   "id": "defense/run-fits",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "principle",
+   "title": "Run fits and gap control",
+   "evidence_status": "general_definition",
+   "definition": "Assigning each run gap to a defender so every gap is filled; the basis of defending both gap and zone runs.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "term/gap-letters"
+    }
+   ]
+  },
+  {
+   "id": "special/spread-punt",
+   "kind": "concept",
+   "domain": "special_teams",
+   "category": "formation",
+   "title": "Spread punt formation",
+   "evidence_status": "general_definition",
+   "definition": "A punt formation with a shield of blockers in front of the punter and gunners split wide to cover first."
+  },
+  {
+   "id": "special/rugby-punt",
+   "kind": "concept",
+   "domain": "special_teams",
+   "category": "technique",
+   "title": "Rugby-style punt",
+   "evidence_status": "general_definition",
+   "definition": "The punter rolls out before kicking, which buys time for coverage and keeps the option to run.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "special/spread-punt"
+    }
+   ]
+  },
+  {
+   "id": "special/onside-kick",
+   "kind": "concept",
+   "domain": "special_teams",
+   "category": "play",
+   "title": "Onside kick",
+   "evidence_status": "general_definition",
+   "definition": "A short kickoff the kicking team tries to recover after it travels the required distance."
+  },
+  {
+   "id": "special/fake",
+   "kind": "concept",
+   "domain": "special_teams",
+   "category": "play",
+   "title": "Fake punt or field goal",
+   "evidence_status": "general_definition",
+   "definition": "A run or pass from a kicking formation, used when the defense is not set to stop it."
+  },
+  {
+   "id": "special/directional-punting",
+   "kind": "concept",
+   "domain": "special_teams",
+   "category": "technique",
+   "title": "Directional punting",
+   "evidence_status": "general_definition",
+   "definition": "Kicking toward a sideline to limit the returner's space, accepting less distance."
+  },
+  {
+   "id": "position/quarterback",
+   "kind": "position_dependency",
+   "domain": "offense",
+   "category": "position",
+   "title": "Quarterback",
+   "evidence_status": "general_definition",
+   "definition": "Receives the snap, distributes the ball and in option systems runs; responsible for reads, protections and play calls at the line."
+  },
+  {
+   "id": "position/running-back",
+   "kind": "position_dependency",
+   "domain": "offense",
+   "category": "position",
+   "title": "Running back",
+   "evidence_status": "general_definition",
+   "definition": "Carries the ball on runs, catches passes and pass-protects; the fullback variant leads as a blocker."
+  },
+  {
+   "id": "position/receiver",
+   "kind": "position_dependency",
+   "domain": "offense",
+   "category": "position",
+   "title": "Wide receivers (X, Z, slot)",
+   "evidence_status": "general_definition",
+   "definition": "Run routes and block; the X usually aligns on the line, the Z off the line, and the slot inside between them and the tackle."
+  },
+  {
+   "id": "position/tight-end",
+   "kind": "position_dependency",
+   "domain": "offense",
+   "category": "position",
+   "title": "Tight end (Y, H-back)",
+   "evidence_status": "general_definition",
+   "definition": "A blocker and receiver aligned next to a tackle (Y) or off the line as a movable H-back."
+  },
+  {
+   "id": "position/offensive-line",
+   "kind": "position_dependency",
+   "domain": "offense",
+   "category": "position",
+   "title": "Offensive line",
+   "evidence_status": "general_definition",
+   "definition": "Center, guards and tackles: run-block in zone or gap schemes and pass-protect; the center usually sets the protection."
+  },
+  {
+   "id": "position/nose-tackle",
+   "kind": "position_dependency",
+   "domain": "defense",
+   "category": "position",
+   "title": "Nose tackle",
+   "evidence_status": "general_definition",
+   "definition": "A lineman over the center, occupying blockers so linebackers can flow to the ball; central to the 3-4."
+  },
+  {
+   "id": "position/edge",
+   "kind": "position_dependency",
+   "domain": "defense",
+   "category": "position",
+   "title": "Edge defender",
+   "evidence_status": "general_definition",
+   "definition": "A defensive end or outside linebacker who sets the edge against runs and rushes the passer."
+  },
+  {
+   "id": "position/linebackers",
+   "kind": "position_dependency",
+   "domain": "defense",
+   "category": "position",
+   "title": "Linebackers (Mike, Will, Sam)",
+   "evidence_status": "general_definition",
+   "definition": "Fill run gaps, cover and blitz; Mike is the middle linebacker, Will the weak side and Sam the strong (tight end) side."
+  },
+  {
+   "id": "position/cornerback",
+   "kind": "position_dependency",
+   "domain": "defense",
+   "category": "position",
+   "title": "Cornerback",
+   "evidence_status": "general_definition",
+   "definition": "Covers outside receivers in man or zone and supports the run on the perimeter."
+  },
+  {
+   "id": "position/safety",
+   "kind": "position_dependency",
+   "domain": "defense",
+   "category": "position",
+   "title": "Safeties (free, strong)",
+   "evidence_status": "general_definition",
+   "definition": "The last line of the defense: deep coverage, run support and disguise of the coverage before the snap."
+  },
+  {
+   "id": "position/nickel",
+   "kind": "position_dependency",
+   "domain": "defense",
+   "category": "position",
+   "title": "Nickel and hybrid safety-linebacker",
+   "evidence_status": "general_definition",
+   "definition": "A fifth defensive back who covers the slot; hybrid versions also fit the run like a linebacker."
+  },
+  {
+   "id": "position/specialists",
+   "kind": "position_dependency",
+   "domain": "special_teams",
+   "category": "position",
+   "title": "Kicker, punter and long snapper",
+   "evidence_status": "general_definition",
+   "definition": "The kicking specialists; the long snapper delivers snaps on punts and placekicks."
+  },
+  {
+   "id": "term/gap-letters",
+   "kind": "terminology_alias",
+   "domain": "terminology",
+   "category": "terminology",
+   "title": "Gap letters (A, B, C, D)",
+   "evidence_status": "general_definition",
+   "definition": "Run gaps named outward from the center: A between center and guard, B between guard and tackle, C outside the tackle, D outside the tight end."
+  },
+  {
+   "id": "term/technique-numbers",
+   "kind": "terminology_alias",
+   "domain": "terminology",
+   "category": "terminology",
+   "title": "Defensive line technique numbers",
+   "evidence_status": "general_definition",
+   "definition": "Numbers describing where a defensive lineman aligns relative to offensive linemen (0 over the center, 1 and 3 around the guard, 5 on the tackle's outside shoulder, 9 outside the tight end). Numbering conventions vary by staff."
+  },
+  {
+   "id": "term/personnel-11",
+   "kind": "personnel_package",
+   "domain": "terminology",
+   "category": "personnel",
+   "title": "11 personnel",
+   "evidence_status": "general_definition",
+   "definition": "One running back and one tight end (so three wide receivers). The first digit counts backs, the second tight ends."
+  },
+  {
+   "id": "term/personnel-12",
+   "kind": "personnel_package",
+   "domain": "terminology",
+   "category": "personnel",
+   "title": "12 personnel",
+   "evidence_status": "general_definition",
+   "definition": "One running back and two tight ends."
+  },
+  {
+   "id": "term/personnel-21",
+   "kind": "personnel_package",
+   "domain": "terminology",
+   "category": "personnel",
+   "title": "21 personnel",
+   "evidence_status": "general_definition",
+   "definition": "Two running backs (usually a fullback) and one tight end."
+  },
+  {
+   "id": "term/personnel-10",
+   "kind": "personnel_package",
+   "domain": "terminology",
+   "category": "personnel",
+   "title": "10 personnel",
+   "evidence_status": "general_definition",
+   "definition": "One running back, no tight end, four wide receivers.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "offense/air-raid"
+    }
+   ]
+  },
+  {
+   "id": "term/box",
+   "kind": "terminology_alias",
+   "domain": "terminology",
+   "category": "terminology",
+   "title": "The box and box count",
+   "evidence_status": "general_definition",
+   "definition": "The area near the line between the offensive tackles, a few yards deep; the box count is how many defenders are in it at the snap."
+  },
+  {
+   "id": "term/shell",
+   "kind": "terminology_alias",
+   "domain": "terminology",
+   "category": "terminology",
+   "title": "Single-high and two-high shells",
+   "evidence_status": "general_definition",
+   "definition": "The safety look before the snap: one deep safety (single-high) or two (two-high), which signals but does not guarantee the coverage."
+  },
+  {
+   "id": "interaction/quarters-vs-spread-run",
+   "kind": "countermeasure",
+   "domain": "interaction",
+   "category": "tactical interaction",
+   "title": "Quarters safeties as extra run defenders against spread runs",
+   "evidence_status": "commonly_described_interaction",
+   "definition": "Quarters coverage is commonly described as letting safeties fit the run while keeping two deep, a response to spread run games. Unverified for any team or season.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "coverage/cover-4"
+    },
+    {
+     "type": "counters",
+     "target": "offense/spread-option"
+    }
+   ],
+   "evidence_required": "Charted plays with coverage and run-fit labels from a permitted film or charting source, with inter-rater agreement."
+  },
+  {
+   "id": "interaction/rpo-vs-conflict-defender",
+   "kind": "countermeasure",
+   "domain": "interaction",
+   "category": "tactical interaction",
+   "title": "RPOs and the conflict defender",
+   "evidence_status": "commonly_described_interaction",
+   "definition": "RPOs are commonly described as stressing a defender responsible for both a run gap and a pass zone; defenses answer with disguise and late rotation. Unverified for any team or season.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "concept/rpo"
+    },
+    {
+     "type": "counters",
+     "target": "defense/run-fits"
+    }
+   ],
+   "evidence_required": "Charted RPO plays with the read defender identified, from a permitted source."
+  },
+  {
+   "id": "interaction/tempo-vs-substitution",
+   "kind": "countermeasure",
+   "domain": "interaction",
+   "category": "tactical interaction",
+   "title": "Tempo limits defensive substitution",
+   "evidence_status": "hypothesis",
+   "definition": "Hypothesis: faster tempo increases plays per game and reduces defensive substitution. The plays-per-game part is testable with retained per-game statistics; substitution is not observable in retained data.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "offense/tempo"
+    }
+   ],
+   "evidence_required": "Plays per game and seconds per play by team-season (retained statistics); substitution counts need charting from a permitted source."
+  },
+  {
+   "id": "interaction/simulated-pressure-vs-protection",
+   "kind": "countermeasure",
+   "domain": "interaction",
+   "category": "tactical interaction",
+   "title": "Simulated pressure against protection rules",
+   "evidence_status": "commonly_described_interaction",
+   "definition": "Simulated pressures are commonly described as creating free rushers by bringing four from unexpected spots while dropping a lineman. Unverified for any team or season.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "pressure/simulated"
+    },
+    {
+     "type": "counters",
+     "target": "position/offensive-line"
+    }
+   ],
+   "evidence_required": "Charted protections and rushers from a permitted film source."
+  },
+  {
+   "id": "event/1906-forward-pass",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "rules",
+   "title": "Forward pass legalized (1906)",
+   "evidence_status": "pending_citation",
+   "year": 1906,
+   "definition": "Rules reforms for the 1906 season legalized the forward pass, with restrictions later relaxed.",
+   "evidence_required": "NCAA football rules history or official record book citation."
+  },
+  {
+   "id": "event/1912-scoring-and-downs",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "rules",
+   "title": "Six-point touchdown and four downs (1912)",
+   "evidence_status": "pending_citation",
+   "year": 1912,
+   "definition": "The 1912 rules set the touchdown at six points and gave the offense four downs to gain ten yards.",
+   "evidence_required": "NCAA football rules history citation."
+  },
+  {
+   "id": "event/1958-two-point-conversion",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "rules",
+   "title": "Two-point conversion adopted (1958)",
+   "evidence_status": "pending_citation",
+   "year": 1958,
+   "definition": "College football added the option of a two-point conversion after a touchdown in 1958.",
+   "evidence_required": "NCAA football rules history citation."
+  },
+  {
+   "id": "event/1965-free-substitution",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "rules",
+   "title": "Free substitution and two-platoon football (mid-1960s)",
+   "evidence_status": "pending_citation",
+   "year": 1965,
+   "definition": "After decades of changing substitution limits, unlimited substitution returned in the mid-1960s, making separate offensive and defensive units standard.",
+   "evidence_required": "NCAA football rules history citation, including the exact season."
+  },
+  {
+   "id": "event/1996-overtime",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "rules",
+   "title": "Overtime replaces ties in the top division (1996)",
+   "evidence_status": "pending_citation",
+   "year": 1996,
+   "definition": "Beginning in 1996, tied games in the top division were decided by an overtime procedure instead of ending tied.",
+   "evidence_required": "NCAA football rules history citation."
+  },
+  {
+   "id": "event/1998-bcs",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "postseason format",
+   "title": "Bowl Championship Series begins (1998 season)",
+   "evidence_status": "pending_citation",
+   "year": 1998,
+   "definition": "The Bowl Championship Series matched the top two teams in a championship game from the 1998 season through 2013.",
+   "evidence_required": "Official BCS or College Football Playoff history citation."
+  },
+  {
+   "id": "event/2014-cfp",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "postseason format",
+   "title": "Four-team College Football Playoff (2014 season)",
+   "evidence_status": "pending_citation",
+   "year": 2014,
+   "definition": "The College Football Playoff replaced the BCS with a four-team field chosen by a selection committee from the 2014 season.",
+   "evidence_required": "Official College Football Playoff history citation."
+  },
+  {
+   "id": "event/2018-transfer-portal",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "player movement",
+   "title": "Transfer portal and four-game redshirt rule (2018)",
+   "evidence_status": "pending_citation",
+   "year": 2018,
+   "definition": "In 2018 the NCAA introduced the transfer portal database and allowed players to appear in up to four games while keeping a redshirt season.",
+   "evidence_required": "NCAA announcement or bylaw citation."
+  },
+  {
+   "id": "event/2021-nil",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "player movement",
+   "title": "Name, image and likeness interim policy (2021)",
+   "evidence_status": "pending_citation",
+   "year": 2021,
+   "definition": "From July 2021 college athletes could be compensated for use of their name, image and likeness under an interim NCAA policy.",
+   "evidence_required": "NCAA interim policy citation."
+  },
+  {
+   "id": "event/2024-twelve-team-cfp",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "postseason format",
+   "title": "Twelve-team College Football Playoff (2024 season)",
+   "evidence_status": "pending_citation",
+   "year": 2024,
+   "definition": "The playoff expanded to twelve teams from the 2024 season, with first-round games on campus sites.",
+   "evidence_required": "Official College Football Playoff format citation. The 2026 format in this catalog is filed from the official release."
+  },
+  {
+   "id": "era/two-platoon",
+   "kind": "era",
+   "domain": "history",
+   "category": "era",
+   "title": "Two-platoon era",
+   "evidence_status": "pending_citation",
+   "start_year": 1965,
+   "end_year": null,
+   "definition": "The period since free substitution became permanent, in which offense and defense are played by separate units.",
+   "relations": [
+    {
+     "type": "evolved_from",
+     "target": "event/1965-free-substitution"
+    }
+   ]
+  },
+  {
+   "id": "era/playoff",
+   "kind": "era",
+   "domain": "history",
+   "category": "era",
+   "title": "Playoff era",
+   "evidence_status": "pending_citation",
+   "start_year": 2014,
+   "end_year": null,
+   "definition": "Seasons in which the national champion is decided by a playoff chosen by a selection committee.",
+   "relations": [
+    {
+     "type": "evolved_from",
+     "target": "event/2014-cfp"
+    }
+   ]
+  },
+  {
+   "id": "hypothesis/spread-era-scoring",
+   "kind": "scheme_fit_hypothesis",
+   "domain": "history",
+   "category": "hypothesis",
+   "title": "Scoring rose with the spread era",
+   "evidence_status": "hypothesis",
+   "definition": "Hypothesis: points per game rose as spread offenses spread. Testable for 2016-2025 with retained results (no scheme labels needed for the scoring trend); attributing it to schemes needs scheme labels that are not retained.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "offense/spread"
+    }
+   ],
+   "evidence_required": "Season scoring averages from retained results (trend only); scheme attribution needs permitted charting."
+  },
+  {
+   "id": "concept/zone-blocking",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "blocking family",
+   "title": "Zone blocking",
+   "evidence_status": "general_definition",
+   "definition": "Linemen step to a called side and block whoever enters their area, combining on double-teams and climbing to linebackers; the back reads the blocks to choose a running lane.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/offensive-line"
+    }
+   ]
+  },
+  {
+   "id": "concept/gap-blocking",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "blocking family",
+   "title": "Gap (man/power) blocking",
+   "evidence_status": "general_definition",
+   "definition": "Linemen block down or across specific defenders to create a designated hole, usually with a pulling lineman or lead blocker kicking out or wrapping through it.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/offensive-line"
+    },
+    {
+     "type": "contrasts_with",
+     "target": "concept/zone-blocking"
+    }
+   ]
+  },
+  {
+   "id": "concept/duo",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "run concept",
+   "title": "Duo",
+   "evidence_status": "general_definition",
+   "definition": "An inside run with two double-teams at the point of attack and no puller; the double-teams try to displace the defensive linemen while the back presses the hole and the linebackers are left to the combination blocks.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "concept/gap-blocking"
+    }
+   ]
+  },
+  {
+   "id": "concept/split-zone",
+   "kind": "concept_variant",
+   "domain": "offense",
+   "category": "run concept",
+   "title": "Split zone",
+   "evidence_status": "general_definition",
+   "definition": "Inside zone with a tight end or H-back crossing the formation to block the backside defensive end, who would otherwise be left unblocked.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "concept/inside-zone"
+    }
+   ]
+  },
+  {
+   "id": "concept/trap",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "run concept",
+   "title": "Trap",
+   "evidence_status": "general_definition",
+   "definition": "A run in which an interior defensive lineman is left unblocked at the snap, invited upfield, and then blocked from the side by a pulling lineman.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "concept/gap-blocking"
+    }
+   ]
+  },
+  {
+   "id": "concept/iso",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "run concept",
+   "title": "Isolation (iso)",
+   "evidence_status": "general_definition",
+   "definition": "A downhill run in which a lead blocker (fullback or H-back) goes through the hole to block a linebacker while the line blocks the defenders in front of it.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "concept/gap-blocking"
+    },
+    {
+     "type": "requires",
+     "target": "position/fullback"
+    }
+   ]
+  },
+  {
+   "id": "concept/toss-sweep",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "run concept",
+   "title": "Toss and sweep",
+   "evidence_status": "general_definition",
+   "definition": "A perimeter run in which the ball is pitched or handed to a back heading wide, often behind pulling linemen or a lead blocker.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "concept/gap-blocking"
+    }
+   ]
+  },
+  {
+   "id": "concept/draw",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "run concept",
+   "title": "Draw",
+   "evidence_status": "general_definition",
+   "definition": "A run that begins looking like a pass: linemen show pass protection to draw rushers upfield, then the ball is handed off into the vacated interior."
+  },
+  {
+   "id": "concept/jet-sweep",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "run concept",
+   "title": "Jet sweep and jet motion",
+   "evidence_status": "general_definition",
+   "definition": "A receiver in fast motion across the formation takes a handoff or shovel at the snap, or fakes it to hold defenders on the perimeter.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "concept/pre-snap-motion"
+    }
+   ]
+  },
+  {
+   "id": "concept/speed-option",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "option concept",
+   "title": "Speed option",
+   "evidence_status": "general_definition",
+   "definition": "A two-way option toward the edge: the quarterback attacks an unblocked defender and pitches or keeps depending on that defender's choice.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/quarterback"
+    }
+   ]
+  },
+  {
+   "id": "concept/midline-option",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "option concept",
+   "title": "Midline option",
+   "evidence_status": "general_definition",
+   "definition": "An inside option in which the quarterback reads an interior defensive lineman to hand off on a dive or keep the ball.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "offense/triple-option"
+    }
+   ]
+  },
+  {
+   "id": "concept/inverted-veer",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "option concept",
+   "title": "Inverted veer (power read)",
+   "evidence_status": "general_definition",
+   "definition": "The back runs a wide path while the quarterback reads an edge defender, keeping the ball inside if the defender widens; usually paired with gap blocking.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "concept/gap-blocking"
+    },
+    {
+     "type": "requires",
+     "target": "position/quarterback"
+    }
+   ]
+  },
+  {
+   "id": "concept/qb-power",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "run concept",
+   "title": "Quarterback power",
+   "evidence_status": "general_definition",
+   "definition": "A designed quarterback run behind gap blocking, with the back used as a lead or kick-out blocker; it adds a blocker compared with a handoff.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "concept/power"
+    },
+    {
+     "type": "requires",
+     "target": "position/quarterback"
+    }
+   ]
+  },
+  {
+   "id": "concept/read-option-arc",
+   "kind": "concept_variant",
+   "domain": "offense",
+   "category": "option concept",
+   "title": "Zone read with arc block",
+   "evidence_status": "general_definition",
+   "definition": "A zone read in which a tight end or H-back arcs around the read defender to block the next defender on the perimeter for the quarterback keep.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "concept/zone-read"
+    }
+   ]
+  },
+  {
+   "id": "concept/pre-snap-rpo",
+   "kind": "concept_variant",
+   "domain": "offense",
+   "category": "pass concept",
+   "title": "Pre-snap and post-snap RPOs",
+   "evidence_status": "general_definition",
+   "definition": "RPOs differ in when the decision is made: a pre-snap read uses alignment (for example a light box or soft corner), a post-snap read uses a defender's movement after the snap.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "concept/rpo"
+    }
+   ]
+  },
+  {
+   "id": "concept/smash",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "pass concept",
+   "title": "Smash",
+   "evidence_status": "general_definition",
+   "definition": "A two-receiver combination with the outside receiver on a short hitch and the inside receiver on a corner route, putting a cornerback in a high-low choice."
+  },
+  {
+   "id": "concept/flood",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "pass concept",
+   "title": "Flood",
+   "evidence_status": "general_definition",
+   "definition": "Three receivers at three depths on one side (typically flat, intermediate out and deep), overloading the zone defenders on that side."
+  },
+  {
+   "id": "concept/sail",
+   "kind": "concept_variant",
+   "domain": "offense",
+   "category": "pass concept",
+   "title": "Sail",
+   "evidence_status": "general_definition",
+   "definition": "A flood variation with the intermediate receiver running a deeper out (sail) route under a vertical clear-out.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "concept/flood"
+    }
+   ]
+  },
+  {
+   "id": "concept/levels",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "pass concept",
+   "title": "Levels",
+   "evidence_status": "general_definition",
+   "definition": "Two or more in-breaking routes at different depths to stretch underneath zone defenders vertically."
+  },
+  {
+   "id": "concept/stick",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "pass concept",
+   "title": "Stick",
+   "evidence_status": "general_definition",
+   "definition": "A quick concept with an inside receiver settling on a short route at the sticks, a flat route outside it and a vertical clear-out."
+  },
+  {
+   "id": "concept/drive",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "pass concept",
+   "title": "Drive",
+   "evidence_status": "general_definition",
+   "definition": "A shallow crossing route under an in-breaking dig, high-lowing the underneath defenders."
+  },
+  {
+   "id": "concept/deep-cross",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "pass concept",
+   "title": "Deep crossing route",
+   "evidence_status": "general_definition",
+   "definition": "An intermediate-to-deep route crossing the field behind the linebackers, often combined with play-action to pull them forward."
+  },
+  {
+   "id": "concept/curl-flat",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "pass concept",
+   "title": "Curl-flat",
+   "evidence_status": "general_definition",
+   "definition": "A curl and a flat route on the same side, high-lowing the flat defender."
+  },
+  {
+   "id": "concept/dagger",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "pass concept",
+   "title": "Dagger",
+   "evidence_status": "general_definition",
+   "definition": "An inside vertical route clears the middle while an outside receiver runs a deep in-breaking dig behind the linebackers."
+  },
+  {
+   "id": "concept/choice-route",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "pass concept",
+   "title": "Choice and option routes",
+   "evidence_status": "general_definition",
+   "definition": "A route whose break depends on the coverage (for example in or out against leverage); receiver and quarterback must make the same read."
+  },
+  {
+   "id": "concept/back-shoulder",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "technique",
+   "title": "Back-shoulder throw",
+   "evidence_status": "general_definition",
+   "definition": "A throw to the receiver's back shoulder against tight trail coverage, timed so the receiver turns back to the ball.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/receiver"
+    }
+   ]
+  },
+  {
+   "id": "concept/bubble-screen",
+   "kind": "concept_variant",
+   "domain": "offense",
+   "category": "pass concept",
+   "title": "Bubble and tunnel screens",
+   "evidence_status": "general_definition",
+   "definition": "Quick perimeter screens: a bubble is thrown to a receiver drifting back and outside behind blockers; a tunnel screen brings a receiver inside behind linemen releasing downfield.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "concept/screen"
+    }
+   ]
+  },
+  {
+   "id": "concept/bootleg",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "pass concept",
+   "title": "Bootleg and naked boot",
+   "evidence_status": "general_definition",
+   "definition": "After a run fake one way, the quarterback moves outside the other way with a flat and an intermediate option; a naked boot has no blocker in front of him.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "concept/play-action"
+    }
+   ]
+  },
+  {
+   "id": "concept/sprint-out",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "pass concept",
+   "title": "Sprint-out and half-roll",
+   "evidence_status": "general_definition",
+   "definition": "Moving the launch point outside the pocket by design, shortening throws to one side and changing the rush angles."
+  },
+  {
+   "id": "concept/progression-read",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "principle",
+   "title": "Progression reads",
+   "evidence_status": "general_definition",
+   "definition": "The quarterback checks receivers in a set order, moving on when one is covered; contrasts with reading a single defender (a read concept).",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/quarterback"
+    }
+   ]
+  },
+  {
+   "id": "concept/hot-route",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "principle",
+   "title": "Hot routes and sight adjustments",
+   "evidence_status": "general_definition",
+   "definition": "When more rushers come than blockers can handle, a receiver converts to a quick route and the quarterback throws before the free rusher arrives.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/receiver"
+    }
+   ]
+  },
+  {
+   "id": "concept/slide-protection",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "protection",
+   "title": "Slide protection",
+   "evidence_status": "general_definition",
+   "definition": "Linemen block areas in one direction rather than specific defenders, with the back or tight end responsible for the opposite edge.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/offensive-line"
+    }
+   ]
+  },
+  {
+   "id": "concept/man-protection",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "protection",
+   "title": "Man (BOB) protection",
+   "evidence_status": "general_definition",
+   "definition": "Each lineman is assigned a specific defender, with the back picking up a linebacker; it relies on identifying the rushers correctly before the snap.",
+   "relations": [
+    {
+     "type": "contrasts_with",
+     "target": "concept/slide-protection"
+    }
+   ]
+  },
+  {
+   "id": "concept/max-protection",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "protection",
+   "title": "Max protection and chip blocks",
+   "evidence_status": "general_definition",
+   "definition": "Extra tight ends or backs stay in to block (or chip an edge rusher before releasing), trading receivers for time to throw deep."
+  },
+  {
+   "id": "concept/pre-snap-motion",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "formation",
+   "title": "Pre-snap motion and shifts",
+   "evidence_status": "general_definition",
+   "definition": "Moving players before the snap to change the formation's strength, create leverage or reveal coverage (a defender following motion can indicate man coverage)."
+  },
+  {
+   "id": "concept/empty",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "formation",
+   "title": "Empty formation",
+   "evidence_status": "general_definition",
+   "definition": "No back in the backfield; five receivers spread the defense and simplify coverage reads at the cost of a protection player."
+  },
+  {
+   "id": "concept/trips",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "formation",
+   "title": "Trips (3x1)",
+   "evidence_status": "general_definition",
+   "definition": "Three receivers to one side and one to the other, forcing the defense to choose how to balance coverage."
+  },
+  {
+   "id": "concept/bunch",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "formation",
+   "title": "Bunch and stack",
+   "evidence_status": "general_definition",
+   "definition": "Receivers aligned tightly together, creating natural picks and release problems for press and man coverage."
+  },
+  {
+   "id": "concept/two-minute",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "situational",
+   "title": "Two-minute offense",
+   "evidence_status": "general_definition",
+   "definition": "Fast play-calling near the end of a half: sideline throws, clock stoppages and timeouts trade run game for possessions of time.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "offense/tempo"
+    }
+   ]
+  },
+  {
+   "id": "concept/four-minute",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "situational",
+   "title": "Four-minute offense",
+   "evidence_status": "general_definition",
+   "definition": "Protecting a late lead by running to keep the clock moving and avoid turnovers, sometimes at the cost of efficiency."
+  },
+  {
+   "id": "concept/red-zone",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "situational",
+   "title": "Red-zone offense",
+   "evidence_status": "general_definition",
+   "definition": "Inside the opponent's 20, the compressed field removes deep routes, so offenses rely on short-area timing, power runs and quarterback runs."
+  },
+  {
+   "id": "concept/check-at-line",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "principle",
+   "title": "Line-of-scrimmage checks",
+   "evidence_status": "general_definition",
+   "definition": "Calling two or more plays and choosing at the line after seeing the defense, from the quarterback or a sideline signal."
+  },
+  {
+   "id": "offense/veer",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "scheme family",
+   "title": "Veer (split-back option)",
+   "evidence_status": "general_definition",
+   "definition": "A two-back option offense in which the quarterback reads a defensive lineman to give the dive or keep, then may pitch.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "offense/triple-option"
+    }
+   ]
+  },
+  {
+   "id": "offense/i-formation",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "formation family",
+   "title": "I-formation",
+   "evidence_status": "general_definition",
+   "definition": "A fullback and tailback aligned directly behind the quarterback under center, supporting lead runs and play-action.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "offense/pro-style"
+    },
+    {
+     "type": "requires",
+     "target": "position/fullback"
+    }
+   ]
+  },
+  {
+   "id": "offense/single-wing",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "formation family",
+   "title": "Single wing",
+   "evidence_status": "general_definition",
+   "definition": "A historical formation with a direct snap to a deep back, an unbalanced line and a wingback, built for power runs."
+  },
+  {
+   "id": "offense/t-formation",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "formation family",
+   "title": "T-formation",
+   "evidence_status": "general_definition",
+   "definition": "The quarterback under center with three backs aligned behind him in a T; the base of many later two-back and option systems."
+  },
+  {
+   "id": "offense/power-spread",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "scheme family",
+   "title": "Power spread",
+   "evidence_status": "general_definition",
+   "definition": "Spread formations combined with gap-scheme runs and designed quarterback runs, using the quarterback as an extra runner.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "offense/spread"
+    },
+    {
+     "type": "uses",
+     "target": "concept/gap-blocking"
+    }
+   ]
+  },
+  {
+   "id": "offense/multiple",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "philosophy",
+   "title": "Multiple offense",
+   "evidence_status": "general_definition",
+   "definition": "An offense that changes personnel and formations widely from play to play to create matchup and alignment problems."
+  },
+  {
+   "id": "offense/condensed",
+   "kind": "concept",
+   "domain": "offense",
+   "category": "formation",
+   "title": "Condensed formations",
+   "evidence_status": "general_definition",
+   "definition": "Receivers aligned closer to the formation, giving them two-way leverage on routes and adding blockers for perimeter runs."
+  },
+  {
+   "id": "defense/even-odd-fronts",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "front",
+   "title": "Even and odd fronts",
+   "evidence_status": "general_definition",
+   "definition": "An even front has no defender head-up on the center; an odd front puts a nose tackle over the center. Most fronts are described from this starting point."
+  },
+  {
+   "id": "defense/over-under",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "front",
+   "title": "Over and under fronts",
+   "evidence_status": "general_definition",
+   "definition": "Four-down fronts that shift the defensive line toward (over) or away from (under) the offense's strength, changing which gaps the linebackers fill.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "defense/4-3"
+    }
+   ]
+  },
+  {
+   "id": "defense/tite",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "front",
+   "title": "Tite (mint) front",
+   "evidence_status": "general_definition",
+   "definition": "An odd front with a nose over the center and two defenders in 4i techniques just inside the tackles, clogging the interior gaps.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/nose-tackle"
+    },
+    {
+     "type": "uses",
+     "target": "term/technique-numbers"
+    }
+   ]
+  },
+  {
+   "id": "defense/46-bear",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "front",
+   "title": "Bear and 46 fronts",
+   "evidence_status": "general_definition",
+   "definition": "Fronts that cover the center and both guards, with an extra defender near the line, to prevent double-teams and stop inside runs."
+  },
+  {
+   "id": "defense/nickel-dime",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "personnel",
+   "title": "Nickel and dime personnel",
+   "evidence_status": "general_definition",
+   "definition": "Defensive personnel with a fifth (nickel) or sixth (dime) defensive back replacing a linebacker against spread formations.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/nickel"
+    }
+   ]
+  },
+  {
+   "id": "defense/two-gap",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "technique",
+   "title": "One-gap and two-gap play",
+   "evidence_status": "general_definition",
+   "definition": "A one-gap defender attacks a single gap; a two-gap defender controls the blocker and is responsible for the gaps on both sides of him.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "defense/run-fits"
+    }
+   ]
+  },
+  {
+   "id": "defense/spill-box",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "technique",
+   "title": "Spill and box",
+   "evidence_status": "general_definition",
+   "definition": "Two ways to play a pulling blocker: spill forces the runner wider toward pursuit; box (squeeze) keeps the runner inside toward help.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "defense/run-fits"
+    }
+   ]
+  },
+  {
+   "id": "defense/force-alley",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "technique",
+   "title": "Force and alley players",
+   "evidence_status": "general_definition",
+   "definition": "The force defender turns a perimeter run back inside; the alley defender fills the lane between the force and the inside defenders.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "defense/run-fits"
+    }
+   ]
+  },
+  {
+   "id": "defense/key-reads",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "technique",
+   "title": "Linebacker keys",
+   "evidence_status": "general_definition",
+   "definition": "Linebackers read assigned offensive players (often guards or backs) to diagnose run or pass and the run's direction before moving.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/linebackers"
+    }
+   ]
+  },
+  {
+   "id": "coverage/spot-drop-vs-pattern",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "coverage principle",
+   "title": "Spot-drop and pattern-match zone",
+   "evidence_status": "general_definition",
+   "definition": "Spot-drop zone defenders retreat to landmarks; pattern-match zone defenders take receivers in their area man-to-man based on the route combination.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "coverage/man-vs-zone"
+    }
+   ]
+  },
+  {
+   "id": "coverage/palms",
+   "kind": "concept_variant",
+   "domain": "defense",
+   "category": "coverage",
+   "title": "Palms (two-read)",
+   "evidence_status": "general_definition",
+   "definition": "A two-high coverage in which the cornerback and safety trade responsibilities depending on whether the inside receiver goes out or vertical.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "coverage/cover-4"
+    }
+   ]
+  },
+  {
+   "id": "coverage/robber",
+   "kind": "concept_variant",
+   "domain": "defense",
+   "category": "coverage",
+   "title": "Robber coverage",
+   "evidence_status": "general_definition",
+   "definition": "A single-high coverage with a defender dropping into the intermediate middle to undercut in-breaking routes.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "coverage/cover-1"
+    }
+   ]
+  },
+  {
+   "id": "coverage/split-field",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "coverage principle",
+   "title": "Split-field coverage",
+   "evidence_status": "general_definition",
+   "definition": "Playing different coverages to each side of the formation based on receiver distribution.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "coverage/man-vs-zone"
+    }
+   ]
+  },
+  {
+   "id": "coverage/press-off",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "technique",
+   "title": "Press and off coverage",
+   "evidence_status": "general_definition",
+   "definition": "Press puts the cornerback on the line to disrupt the release; off coverage gives cushion to see the route and protect deep.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/cornerback"
+    }
+   ]
+  },
+  {
+   "id": "coverage/disguise",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "principle",
+   "title": "Coverage disguise and rotation",
+   "evidence_status": "general_definition",
+   "definition": "Showing one shell before the snap and rotating to another at or after the snap, so the quarterback's pre-snap read is wrong.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "term/shell"
+    }
+   ]
+  },
+  {
+   "id": "pressure/man-blitz",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "pressure",
+   "title": "Man blitz",
+   "evidence_status": "general_definition",
+   "definition": "Sending more rushers than the protection can block with man coverage behind, often with no deep safety.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "coverage/cover-0"
+    }
+   ]
+  },
+  {
+   "id": "pressure/stunts",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "pressure",
+   "title": "Line stunts and games",
+   "evidence_status": "general_definition",
+   "definition": "Defensive linemen exchange rush lanes (twists, loops) to create free paths against protections that pass defenders off.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/edge"
+    }
+   ]
+  },
+  {
+   "id": "pressure/a-gap-mug",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "pressure",
+   "title": "A-gap mug",
+   "evidence_status": "general_definition",
+   "definition": "Linebackers align in the A gaps threatening to rush, forcing the protection to account for them before the snap; some drop at the snap.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/linebackers"
+    }
+   ]
+  },
+  {
+   "id": "pressure/creeper",
+   "kind": "terminology_alias",
+   "domain": "terminology",
+   "category": "terminology",
+   "title": "Creeper (term)",
+   "evidence_status": "general_definition",
+   "definition": "Another common name for simulated pressure: four rushers, one of them unexpected, with a seven-man coverage behind.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "pressure/simulated"
+    }
+   ]
+  },
+  {
+   "id": "defense/prevent",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "situational",
+   "title": "Prevent defense",
+   "evidence_status": "general_definition",
+   "definition": "Deep zone coverage with few rushers late in a half to stop long completions, conceding short gains and time."
+  },
+  {
+   "id": "defense/bend-dont-break",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "philosophy",
+   "title": "Bend but don't break",
+   "evidence_status": "general_definition",
+   "definition": "A defensive approach that limits explosive plays and accepts sustained drives, relying on the shortened field and red-zone stops."
+  },
+  {
+   "id": "defense/multiple",
+   "kind": "concept",
+   "domain": "defense",
+   "category": "philosophy",
+   "title": "Multiple defense",
+   "evidence_status": "general_definition",
+   "definition": "A defense that varies fronts and coverages widely. A frequently compared alternative is a simpler call sheet that lets players react faster."
+  },
+  {
+   "id": "defense/tackling",
+   "kind": "technique_rubric",
+   "domain": "defense",
+   "category": "technique",
+   "title": "Tackling technique",
+   "evidence_status": "general_definition",
+   "definition": "Common teaching points: near-foot leverage, shoulder contact with the head out of the tackle, wrapping and running the feet. Applying a rubric to a player requires permitted film.",
+   "evidence_required": "permitted game film, a written rubric and inter-rater agreement before any player is graded"
+  },
+  {
+   "id": "special/kickoff",
+   "kind": "concept",
+   "domain": "special_teams",
+   "category": "unit",
+   "title": "Kickoff and kickoff coverage",
+   "evidence_status": "general_definition",
+   "definition": "The kicking team covers in lanes to the returner; the return team blocks a planned return. Touchback and fair-catch rules change the incentives and are dated rule changes."
+  },
+  {
+   "id": "special/squib-pooch",
+   "kind": "concept_variant",
+   "domain": "special_teams",
+   "category": "play",
+   "title": "Squib and pooch kicks",
+   "evidence_status": "general_definition",
+   "definition": "Low or short kickoffs and punts designed to deny a clean return or pin the receiving team deep, trading distance for placement.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "special/kickoff"
+    }
+   ]
+  },
+  {
+   "id": "special/punt-return",
+   "kind": "concept",
+   "domain": "special_teams",
+   "category": "unit",
+   "title": "Punt return and block",
+   "evidence_status": "general_definition",
+   "definition": "Punt-return units choose between setting up a return and pressuring the punter; a block rush adds rushers and gives up the return."
+  },
+  {
+   "id": "special/field-goal",
+   "kind": "concept",
+   "domain": "special_teams",
+   "category": "unit",
+   "title": "Field goal and extra point unit",
+   "evidence_status": "general_definition",
+   "definition": "Snapper, holder and kicker with interior protection; the block unit attacks the edges or the middle.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/specialists"
+    }
+   ]
+  },
+  {
+   "id": "special/fair-catch",
+   "kind": "concept",
+   "domain": "special_teams",
+   "category": "rules",
+   "title": "Fair catch",
+   "evidence_status": "general_definition",
+   "definition": "A signal that gives up the return in exchange for an uncontested catch; ball placement after fair catches has been changed by rule and is a dated statement."
+  },
+  {
+   "id": "special/field-position",
+   "kind": "concept",
+   "domain": "special_teams",
+   "category": "principle",
+   "title": "Field position",
+   "evidence_status": "general_definition",
+   "definition": "Where drives start. Punting, kickoffs and returns change expected points before the offense or defense takes the field."
+  },
+  {
+   "id": "special/gunners",
+   "kind": "position_dependency",
+   "domain": "special_teams",
+   "category": "position",
+   "title": "Gunners and personal protector",
+   "evidence_status": "general_definition",
+   "definition": "Gunners release from the outside of the punt formation to reach the returner first; the personal protector sets the protection and is often the fake-punt trigger.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "special/spread-punt"
+    }
+   ]
+  },
+  {
+   "id": "special/returner",
+   "kind": "position_dependency",
+   "domain": "special_teams",
+   "category": "position",
+   "title": "Returners",
+   "evidence_status": "general_definition",
+   "definition": "Kick and punt returners decide whether to field, fair catch or let the ball go, then read blocks; ball security is the first requirement."
+  },
+  {
+   "id": "special/third-phase",
+   "kind": "concept",
+   "domain": "special_teams",
+   "category": "philosophy",
+   "title": "Special teams as the third phase",
+   "evidence_status": "general_definition",
+   "definition": "The view that special teams decide field position and a share of points comparable to offense and defense, and should be staffed and practiced accordingly."
+  },
+  {
+   "id": "position/fullback",
+   "kind": "position_dependency",
+   "domain": "offense",
+   "category": "position",
+   "title": "Fullback and H-back",
+   "evidence_status": "general_definition",
+   "definition": "A lead blocker and short-yardage runner aligned in the backfield (fullback) or off the line (H-back); also a pass protector and check-down receiver."
+  },
+  {
+   "id": "position/center",
+   "kind": "position_dependency",
+   "domain": "offense",
+   "category": "position",
+   "title": "Center",
+   "evidence_status": "general_definition",
+   "definition": "Snaps the ball, makes many of the line's protection and run-blocking calls, and blocks nose tackles or combines with the guards.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "position/offensive-line"
+    }
+   ]
+  },
+  {
+   "id": "position/tackles",
+   "kind": "position_dependency",
+   "domain": "offense",
+   "category": "position",
+   "title": "Offensive tackles",
+   "evidence_status": "general_definition",
+   "definition": "Block the edge rushers in pass protection; the tackle on the quarterback's blind side usually faces the best rusher.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "position/offensive-line"
+    }
+   ]
+  },
+  {
+   "id": "position/guards",
+   "kind": "position_dependency",
+   "domain": "offense",
+   "category": "position",
+   "title": "Guards",
+   "evidence_status": "general_definition",
+   "definition": "Interior blockers who pull on gap runs, combine on double-teams and protect against interior rush.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "position/offensive-line"
+    }
+   ]
+  },
+  {
+   "id": "position/three-technique",
+   "kind": "position_dependency",
+   "domain": "defense",
+   "category": "position",
+   "title": "Three-technique tackle",
+   "evidence_status": "general_definition",
+   "definition": "An interior defensive lineman on the outside shoulder of a guard, usually the most important interior pass rusher in four-down fronts.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "term/technique-numbers"
+    }
+   ]
+  },
+  {
+   "id": "position/boundary-field-corner",
+   "kind": "position_dependency",
+   "domain": "defense",
+   "category": "position",
+   "title": "Field and boundary cornerbacks",
+   "evidence_status": "general_definition",
+   "definition": "Cornerbacks may be assigned by side of the field rather than by receiver: the field corner defends more space, the boundary corner more run support.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "position/cornerback"
+    }
+   ]
+  },
+  {
+   "id": "position/holder",
+   "kind": "position_dependency",
+   "domain": "special_teams",
+   "category": "position",
+   "title": "Holder",
+   "evidence_status": "general_definition",
+   "definition": "Catches the snap and places the ball for the kicker; often a backup quarterback or punter because of hands and fake-play options.",
+   "relations": [
+    {
+     "type": "variant_of",
+     "target": "position/specialists"
+    }
+   ]
+  },
+  {
+   "id": "term/down-distance",
+   "kind": "terminology_alias",
+   "domain": "terminology",
+   "category": "terminology",
+   "title": "Down and distance",
+   "evidence_status": "general_definition",
+   "definition": "The current down and the yards needed for a first down; most play-calling and analytics are conditioned on it."
+  },
+  {
+   "id": "term/field-boundary",
+   "kind": "terminology_alias",
+   "domain": "terminology",
+   "category": "terminology",
+   "title": "Field and boundary",
+   "evidence_status": "general_definition",
+   "definition": "The wide side of the field from the hash (field) and the short side (boundary); many offenses and defenses assign players by it."
+  },
+  {
+   "id": "term/strong-weak",
+   "kind": "terminology_alias",
+   "domain": "terminology",
+   "category": "terminology",
+   "title": "Strong and weak side",
+   "evidence_status": "general_definition",
+   "definition": "The side of the formation with more blockers or receivers (strong) and the other side (weak); definitions vary by system."
+  },
+  {
+   "id": "term/receiver-numbering",
+   "kind": "terminology_alias",
+   "domain": "terminology",
+   "category": "terminology",
+   "title": "Receiver numbering",
+   "evidence_status": "general_definition",
+   "definition": "Receivers are counted from the outside in on each side (No. 1, No. 2, No. 3), so coverage rules can be written regardless of position."
+  },
+  {
+   "id": "term/leverage",
+   "kind": "terminology_alias",
+   "domain": "terminology",
+   "category": "terminology",
+   "title": "Leverage",
+   "evidence_status": "general_definition",
+   "definition": "A defender's position relative to a receiver or ball-carrier (inside, outside, head-up), which determines which way he can be attacked."
+  },
+  {
+   "id": "term/conflict-defender",
+   "kind": "terminology_alias",
+   "domain": "terminology",
+   "category": "terminology",
+   "title": "Conflict defender",
+   "evidence_status": "general_definition",
+   "definition": "A defender responsible for both run and pass on the same play; RPOs and play-action are built to put him in a bind."
+  },
+  {
+   "id": "term/hash-marks",
+   "kind": "terminology_alias",
+   "domain": "terminology",
+   "category": "terminology",
+   "title": "Hash marks",
+   "evidence_status": "general_definition",
+   "definition": "Inbound lines where the ball is spotted after a play ends near the sideline; college hashes are wider apart than professional ones (the exact distances are a dated rule)."
+  },
+  {
+   "id": "term/launch-point",
+   "kind": "terminology_alias",
+   "domain": "terminology",
+   "category": "terminology",
+   "title": "Launch point",
+   "evidence_status": "general_definition",
+   "definition": "Where the quarterback throws from; moving it changes rush angles and protection."
+  },
+  {
+   "id": "metric/success-rate",
+   "kind": "concept",
+   "domain": "analytics",
+   "category": "metric definition",
+   "title": "Success rate",
+   "evidence_status": "general_definition",
+   "definition": "A play-level efficiency measure. One widely used convention counts a play as successful if it gains half the needed yards on first down, 70% on second down and all of them on third or fourth down; conventions vary and must be stated."
+  },
+  {
+   "id": "metric/epa",
+   "kind": "concept",
+   "domain": "analytics",
+   "category": "metric definition",
+   "title": "Expected points added (EPA)",
+   "evidence_status": "general_definition",
+   "definition": "The change in expected points from before to after a play, using a model of expected points by down, distance and field position; values depend on the model used."
+  },
+  {
+   "id": "metric/explosive-play",
+   "kind": "concept",
+   "domain": "analytics",
+   "category": "metric definition",
+   "title": "Explosive play",
+   "evidence_status": "general_definition",
+   "definition": "A long gain; thresholds vary (for example 10+ or 12+ yards for runs and 15+ or 20+ for passes) and must be stated with any count."
+  },
+  {
+   "id": "metric/havoc",
+   "kind": "concept",
+   "domain": "analytics",
+   "category": "metric definition",
+   "title": "Havoc rate",
+   "evidence_status": "general_definition",
+   "definition": "The share of defensive plays with a tackle for loss, forced fumble, interception or pass breakup; component lists vary by author."
+  },
+  {
+   "id": "metric/garbage-time",
+   "kind": "concept",
+   "domain": "analytics",
+   "category": "metric definition",
+   "title": "Garbage time",
+   "evidence_status": "general_definition",
+   "definition": "Plays when the margin makes the outcome nearly certain; filters differ by quarter and score margin and change efficiency numbers."
+  },
+  {
+   "id": "metric/points-per-drive",
+   "kind": "concept",
+   "domain": "analytics",
+   "category": "metric definition",
+   "title": "Points per drive",
+   "evidence_status": "general_definition",
+   "definition": "Points scored divided by possessions; removes the effect of pace on per-game totals."
+  },
+  {
+   "id": "metric/yards-per-play",
+   "kind": "concept",
+   "domain": "analytics",
+   "category": "metric definition",
+   "title": "Yards per play",
+   "evidence_status": "general_definition",
+   "definition": "Total yards divided by plays; simple and pace-neutral but blind to down, distance and turnovers."
+  },
+  {
+   "id": "metric/turnover-margin",
+   "kind": "concept",
+   "domain": "analytics",
+   "category": "metric definition",
+   "title": "Turnover margin",
+   "evidence_status": "general_definition",
+   "definition": "Takeaways minus giveaways; known in the analytics literature to vary considerably from season to season."
+  },
+  {
+   "id": "metric/pace",
+   "kind": "concept",
+   "domain": "analytics",
+   "category": "metric definition",
+   "title": "Pace",
+   "evidence_status": "general_definition",
+   "definition": "Plays per game or seconds per play, separating how fast a team plays from how well."
+  },
+  {
+   "id": "metric/pressure-rate",
+   "kind": "concept",
+   "domain": "analytics",
+   "category": "metric definition",
+   "title": "Pressure rate",
+   "evidence_status": "general_definition",
+   "definition": "The share of dropbacks on which the quarterback is hurried, hit or sacked; requires charting and is not in box scores."
+  },
+  {
+   "id": "technique/qb-footwork",
+   "kind": "technique_rubric",
+   "domain": "player_development",
+   "category": "technique",
+   "title": "Quarterback footwork and drops",
+   "evidence_status": "general_definition",
+   "definition": "Drops from under center (three, five, seven steps) and shotgun timing tied to route depth; the feet set the timing of the throw. Applying it to a named player needs evidence the project does not hold.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/quarterback"
+    }
+   ],
+   "evidence_required": "permitted game film or charting, with a written rubric and inter-rater agreement"
+  },
+  {
+   "id": "technique/qb-reads",
+   "kind": "technique_rubric",
+   "domain": "player_development",
+   "category": "technique",
+   "title": "Quarterback reads",
+   "evidence_status": "general_definition",
+   "definition": "Pre-snap identification (shell, box count, leverage) and post-snap progression or key-defender reads. Applying it to a named player needs evidence the project does not hold.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/quarterback"
+    }
+   ],
+   "evidence_required": "permitted game film or charting, with a written rubric and inter-rater agreement"
+  },
+  {
+   "id": "technique/ol-pass-sets",
+   "kind": "technique_rubric",
+   "domain": "player_development",
+   "category": "technique",
+   "title": "Offensive line pass sets",
+   "evidence_status": "general_definition",
+   "definition": "Vertical, angle (45-degree) and jump sets, hand placement and anchor against power; sets are chosen by rusher alignment and down. Applying it to a named player needs evidence the project does not hold.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/offensive-line"
+    }
+   ],
+   "evidence_required": "permitted game film or charting, with a written rubric and inter-rater agreement"
+  },
+  {
+   "id": "technique/ol-run-blocks",
+   "kind": "technique_rubric",
+   "domain": "player_development",
+   "category": "technique",
+   "title": "Offensive line run blocks",
+   "evidence_status": "general_definition",
+   "definition": "Zone steps, drive blocks, reach blocks, down blocks, pulls and combination blocks climbing to the second level. Applying it to a named player needs evidence the project does not hold.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/offensive-line"
+    }
+   ],
+   "evidence_required": "permitted game film or charting, with a written rubric and inter-rater agreement"
+  },
+  {
+   "id": "technique/wr-release",
+   "kind": "technique_rubric",
+   "domain": "player_development",
+   "category": "technique",
+   "title": "Receiver release and route running",
+   "evidence_status": "general_definition",
+   "definition": "Releases against press, stem to set up the break, sharp breaks without wasted steps and catching away from the body. Applying it to a named player needs evidence the project does not hold.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/receiver"
+    }
+   ],
+   "evidence_required": "permitted game film or charting, with a written rubric and inter-rater agreement"
+  },
+  {
+   "id": "technique/rb-vision",
+   "kind": "technique_rubric",
+   "domain": "player_development",
+   "category": "technique",
+   "title": "Running back vision and protection",
+   "evidence_status": "general_definition",
+   "definition": "Reading blocks on zone and gap runs, ball security and blitz pickup. Applying it to a named player needs evidence the project does not hold.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/running-back"
+    }
+   ],
+   "evidence_required": "permitted game film or charting, with a written rubric and inter-rater agreement"
+  },
+  {
+   "id": "technique/dl-get-off",
+   "kind": "technique_rubric",
+   "domain": "player_development",
+   "category": "technique",
+   "title": "Defensive line get-off and hands",
+   "evidence_status": "general_definition",
+   "definition": "First-step quickness at the snap, hand placement and block destruction in the run game. Applying it to a named player needs evidence the project does not hold.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/edge"
+    }
+   ],
+   "evidence_required": "permitted game film or charting, with a written rubric and inter-rater agreement"
+  },
+  {
+   "id": "technique/pass-rush",
+   "kind": "technique_rubric",
+   "domain": "player_development",
+   "category": "technique",
+   "title": "Pass-rush moves",
+   "evidence_status": "general_definition",
+   "definition": "Speed rush, bull rush, long-arm, rip, swim, spin and counters, chosen against the blocker's set. Applying it to a named player needs evidence the project does not hold.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/edge"
+    }
+   ],
+   "evidence_required": "permitted game film or charting, with a written rubric and inter-rater agreement"
+  },
+  {
+   "id": "technique/lb-flow",
+   "kind": "technique_rubric",
+   "domain": "player_development",
+   "category": "technique",
+   "title": "Linebacker key, read and flow",
+   "evidence_status": "general_definition",
+   "definition": "Reading keys, flowing to the ball, taking on or avoiding blocks, and pass drops or matches. Applying it to a named player needs evidence the project does not hold.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/linebackers"
+    }
+   ],
+   "evidence_required": "permitted game film or charting, with a written rubric and inter-rater agreement"
+  },
+  {
+   "id": "technique/db-backpedal",
+   "kind": "technique_rubric",
+   "domain": "player_development",
+   "category": "technique",
+   "title": "Defensive back footwork",
+   "evidence_status": "general_definition",
+   "definition": "Backpedal, weave, transition and break on the ball; trail and bail techniques in man and zone. Applying it to a named player needs evidence the project does not hold.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/cornerback"
+    }
+   ],
+   "evidence_required": "permitted game film or charting, with a written rubric and inter-rater agreement"
+  },
+  {
+   "id": "technique/ball-skills",
+   "kind": "technique_rubric",
+   "domain": "player_development",
+   "category": "technique",
+   "title": "Ball skills",
+   "evidence_status": "general_definition",
+   "definition": "Tracking, high-pointing and finishing catches for receivers; playing the ball at the catch point for defensive backs. Applying it to a named player needs evidence the project does not hold.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/receiver"
+    }
+   ],
+   "evidence_required": "permitted game film or charting, with a written rubric and inter-rater agreement"
+  },
+  {
+   "id": "technique/kicking",
+   "kind": "technique_rubric",
+   "domain": "player_development",
+   "category": "technique",
+   "title": "Kicking and punting mechanics",
+   "evidence_status": "general_definition",
+   "definition": "Approach, plant, contact and follow-through for kickers; drop, contact and hang time for punters; snap speed and accuracy for snappers. Applying it to a named player needs evidence the project does not hold.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/specialists"
+    }
+   ],
+   "evidence_required": "permitted game film or charting, with a written rubric and inter-rater agreement"
+  },
+  {
+   "id": "development/redshirt",
+   "kind": "eligibility_policy",
+   "domain": "player_development",
+   "category": "development",
+   "title": "Redshirt",
+   "evidence_status": "pending_citation",
+   "definition": "A season in which a player practices but uses no season of competition. Current rules allow limited game appearances without using a season; the exact limit is a dated rule.",
+   "citation_needed": "NCAA Division I manual or official NCAA announcement"
+  },
+  {
+   "id": "development/five-year-clock",
+   "kind": "eligibility_policy",
+   "domain": "player_development",
+   "category": "development",
+   "title": "Eligibility clock",
+   "evidence_status": "pending_citation",
+   "definition": "Players have a limited number of seasons of competition within a limited window of years; the 2020 season did not count against eligibility. Both statements are dated policies.",
+   "citation_needed": "NCAA Division I manual or official NCAA announcement"
+  },
+  {
+   "id": "development/depth-chart",
+   "kind": "concept",
+   "domain": "player_development",
+   "category": "development",
+   "title": "Depth chart and two-deep",
+   "evidence_status": "general_definition",
+   "definition": "The ordered list of starters and backups at each position; published depth charts are team statements, not verified usage."
+  },
+  {
+   "id": "development/scout-team",
+   "kind": "concept",
+   "domain": "player_development",
+   "category": "development",
+   "title": "Scout team",
+   "evidence_status": "general_definition",
+   "definition": "Players who simulate the upcoming opponent in practice; often redshirting or younger players."
+  },
+  {
+   "id": "development/practice-calendar",
+   "kind": "eligibility_policy",
+   "domain": "player_development",
+   "category": "development",
+   "title": "Practice calendar",
+   "evidence_status": "pending_citation",
+   "definition": "Spring practice, preseason camp, in-season practice and bowl practices; the number of permitted days and hours is set by rule.",
+   "citation_needed": "NCAA Division I manual or official NCAA announcement"
+  },
+  {
+   "id": "development/strength-conditioning",
+   "kind": "concept",
+   "domain": "player_development",
+   "category": "development",
+   "title": "Strength and conditioning",
+   "evidence_status": "general_definition",
+   "definition": "Year-round training of strength, speed and conditioning, periodized around the season; it underlies most position development."
+  },
+  {
+   "id": "development/position-change",
+   "kind": "concept",
+   "domain": "player_development",
+   "category": "development",
+   "title": "Position changes",
+   "evidence_status": "general_definition",
+   "definition": "Moving a player to a position that fits his physical development or the roster's needs; common for players whose bodies change in college."
+  },
+  {
+   "id": "development/snap-share",
+   "kind": "concept",
+   "domain": "player_development",
+   "category": "development",
+   "title": "Snap share and playing time",
+   "evidence_status": "general_definition",
+   "definition": "How a player's or position group's snaps are distributed; requires participation data, which the project does not hold at player level.",
+   "evidence_gap": "player-level participation is not retained; PL cabinet is empty pending permission"
+  },
+  {
+   "id": "development/injury-availability",
+   "kind": "concept",
+   "domain": "player_development",
+   "category": "development",
+   "title": "Availability",
+   "evidence_status": "general_definition",
+   "definition": "Whether a player is available to play. Injury information is sensitive personal data; the project files none and needs explicit permission before doing so.",
+   "evidence_gap": "no injury data is acquired; restricted by privacy and permission"
+  },
+  {
+   "id": "recruiting/cycle",
+   "kind": "concept",
+   "domain": "recruiting_roster",
+   "category": "recruiting and roster",
+   "title": "Recruiting cycle",
+   "evidence_status": "general_definition",
+   "definition": "Evaluation, offers, visits, commitments and signing over a prospect's high-school years, governed by contact and visit calendars."
+  },
+  {
+   "id": "recruiting/visits",
+   "kind": "eligibility_policy",
+   "domain": "recruiting_roster",
+   "category": "recruiting and roster",
+   "title": "Official and unofficial visits",
+   "evidence_status": "pending_citation",
+   "definition": "Visits paid for by the school (official) or by the prospect (unofficial); limits and timing are set by rule.",
+   "citation_needed": "NCAA Division I manual or official NCAA announcement"
+  },
+  {
+   "id": "recruiting/commitment-vs-signing",
+   "kind": "eligibility_policy",
+   "domain": "recruiting_roster",
+   "category": "recruiting and roster",
+   "title": "Commitment and signing",
+   "evidence_status": "pending_citation",
+   "definition": "A verbal commitment is non-binding; signing a written agreement with the school is binding under the rules in force at the time. The written instrument has changed over time.",
+   "citation_needed": "NCAA Division I manual or official NCAA announcement"
+  },
+  {
+   "id": "recruiting/signing-periods",
+   "kind": "eligibility_policy",
+   "domain": "recruiting_roster",
+   "category": "recruiting and roster",
+   "title": "Signing periods",
+   "evidence_status": "pending_citation",
+   "definition": "The windows in which prospects may sign; an early signing period in December was added to the traditional February date (dated policy).",
+   "citation_needed": "NCAA Division I manual or official NCAA announcement",
+   "year": 2017
+  },
+  {
+   "id": "recruiting/star-ratings",
+   "kind": "concept",
+   "domain": "recruiting_roster",
+   "category": "recruiting and roster",
+   "title": "Recruiting ratings",
+   "evidence_status": "general_definition",
+   "definition": "Third-party evaluations of prospects (stars and numeric grades) and composites averaging several services; they are opinions published by those services, not outcomes."
+  },
+  {
+   "id": "recruiting/blue-chip-ratio",
+   "kind": "concept",
+   "domain": "recruiting_roster",
+   "category": "recruiting and roster",
+   "title": "Blue-chip ratio",
+   "evidence_status": "general_definition",
+   "definition": "The share of a roster signed as four- or five-star prospects; a commonly cited roster-talent measure whose relationship to results is a hypothesis."
+  },
+  {
+   "id": "recruiting/walk-ons",
+   "kind": "concept",
+   "domain": "recruiting_roster",
+   "category": "recruiting and roster",
+   "title": "Walk-ons and preferred walk-ons",
+   "evidence_status": "general_definition",
+   "definition": "Roster members who did not sign as scholarship recruits; preferred walk-ons are invited with a roster place."
+  },
+  {
+   "id": "recruiting/grayshirt-blueshirt",
+   "kind": "eligibility_policy",
+   "domain": "recruiting_roster",
+   "category": "recruiting and roster",
+   "title": "Grayshirt and blueshirt",
+   "evidence_status": "pending_citation",
+   "definition": "Arrangements that delay when a signee counts against limits (enrolling later, or being counted as a non-recruited player); rule details are dated.",
+   "citation_needed": "NCAA Division I manual or official NCAA announcement"
+  },
+  {
+   "id": "recruiting/junior-college",
+   "kind": "concept",
+   "domain": "recruiting_roster",
+   "category": "recruiting and roster",
+   "title": "Junior college route",
+   "evidence_status": "general_definition",
+   "definition": "Players who start at two-year colleges and transfer to four-year programs with remaining eligibility."
+  },
+  {
+   "id": "roster/transfer-portal",
+   "kind": "eligibility_policy",
+   "domain": "recruiting_roster",
+   "category": "recruiting and roster",
+   "title": "Transfer portal and windows",
+   "evidence_status": "pending_citation",
+   "definition": "The database through which players declare intent to transfer, with set windows; the one-time transfer without sitting out and the windows are dated policies.",
+   "citation_needed": "NCAA Division I manual or official NCAA announcement"
+  },
+  {
+   "id": "roster/scholarship-limits",
+   "kind": "eligibility_policy",
+   "domain": "recruiting_roster",
+   "category": "recruiting and roster",
+   "title": "Scholarship and roster limits",
+   "evidence_status": "pending_citation",
+   "definition": "Long-standing scholarship limits were replaced by roster limits with permitted scholarships up to the roster size under the 2025 settlement; both are dated policies.",
+   "citation_needed": "NCAA Division I manual or official NCAA announcement",
+   "year": 2025
+  },
+  {
+   "id": "roster/nil-collectives",
+   "kind": "eligibility_policy",
+   "domain": "recruiting_roster",
+   "category": "recruiting and roster",
+   "title": "NIL deals and collectives",
+   "evidence_status": "pending_citation",
+   "definition": "Players may be paid for use of their name, image and likeness; collectives pool money for such deals. Later direct revenue sharing by schools is a dated policy.",
+   "citation_needed": "NCAA Division I manual or official NCAA announcement"
+  },
+  {
+   "id": "roster/construction",
+   "kind": "concept",
+   "domain": "recruiting_roster",
+   "category": "recruiting and roster",
+   "title": "Roster construction",
+   "evidence_status": "general_definition",
+   "definition": "Balancing positions and class years through high-school recruiting, transfers and retention so that each position has developed depth."
+  },
+  {
+   "id": "roster/continuity",
+   "kind": "concept",
+   "domain": "recruiting_roster",
+   "category": "recruiting and roster",
+   "title": "Roster continuity and returning production",
+   "evidence_status": "general_definition",
+   "definition": "How much of last season's roster or production returns; measured several ways (players, starters, snaps, production share)."
+  },
+  {
+   "id": "pro/draft",
+   "kind": "eligibility_policy",
+   "domain": "professional_pathways",
+   "category": "professional pathway",
+   "title": "Professional draft",
+   "evidence_status": "pending_citation",
+   "definition": "Professional teams select eligible players in a multi-round draft; eligibility requires a set time since high school. Round count and eligibility are dated rules of the professional league.",
+   "citation_needed": "official professional league draft rules"
+  },
+  {
+   "id": "pro/early-entry",
+   "kind": "eligibility_policy",
+   "domain": "professional_pathways",
+   "category": "professional pathway",
+   "title": "Early entry",
+   "evidence_status": "pending_citation",
+   "definition": "Underclassmen who meet the eligibility requirement may declare for the draft; NCAA rules govern whether they can return to college.",
+   "citation_needed": "NCAA Division I manual or official NCAA announcement"
+  },
+  {
+   "id": "pro/combine-pro-day",
+   "kind": "concept",
+   "domain": "professional_pathways",
+   "category": "professional pathway",
+   "title": "Combine and pro days",
+   "evidence_status": "general_definition",
+   "definition": "Pre-draft testing and interviews: an invitational scouting combine and campus pro days run by schools."
+  },
+  {
+   "id": "pro/all-star-games",
+   "kind": "concept",
+   "domain": "professional_pathways",
+   "category": "professional pathway",
+   "title": "All-star games",
+   "evidence_status": "general_definition",
+   "definition": "Postseason exhibition games used by prospects to show skills to professional scouts."
+  },
+  {
+   "id": "pro/undrafted",
+   "kind": "concept",
+   "domain": "professional_pathways",
+   "category": "professional pathway",
+   "title": "Undrafted free agents",
+   "evidence_status": "general_definition",
+   "definition": "Eligible players not selected who sign with professional teams after the draft."
+  },
+  {
+   "id": "pro/other-leagues",
+   "kind": "concept",
+   "domain": "professional_pathways",
+   "category": "professional pathway",
+   "title": "Other professional leagues",
+   "evidence_status": "general_definition",
+   "definition": "Professional opportunities outside the largest league, in other domestic and international leagues."
+  },
+  {
+   "id": "pro/outcome-measures",
+   "kind": "concept",
+   "domain": "professional_pathways",
+   "category": "professional pathway",
+   "title": "Professional outcome measures",
+   "evidence_status": "general_definition",
+   "definition": "Draft selection, roster spells, starts and snaps; each needs a player identity link to the college record, which is pending permission.",
+   "evidence_gap": "PR cabinet is empty: no permitted source for player identities and professional records is held"
+  },
+  {
+   "id": "coaching/complementary-football",
+   "kind": "concept",
+   "domain": "coaching",
+   "category": "philosophy",
+   "title": "Complementary football",
+   "evidence_status": "general_definition",
+   "definition": "Planning offense, defense and special teams together, for example a ball-control offense paired with a defense that limits possessions."
+  },
+  {
+   "id": "coaching/possessions",
+   "kind": "concept",
+   "domain": "coaching",
+   "category": "philosophy",
+   "title": "Possessions and tempo",
+   "evidence_status": "general_definition",
+   "definition": "Choosing how many possessions a game should have: faster play adds possessions (more variance), slower play removes them (less variance)."
+  },
+  {
+   "id": "coaching/fourth-down",
+   "kind": "concept",
+   "domain": "coaching",
+   "category": "philosophy",
+   "title": "Fourth-down decision-making",
+   "evidence_status": "general_definition",
+   "definition": "Going for it, punting or kicking a field goal, increasingly informed by expected-points and win-probability models."
+  },
+  {
+   "id": "coaching/game-management",
+   "kind": "concept",
+   "domain": "coaching",
+   "category": "philosophy",
+   "title": "Game management",
+   "evidence_status": "general_definition",
+   "definition": "Clock, timeouts, challenges and two-point decisions, particularly late in halves."
+  },
+  {
+   "id": "coaching/situational-football",
+   "kind": "concept",
+   "domain": "coaching",
+   "category": "philosophy",
+   "title": "Situational football",
+   "evidence_status": "general_definition",
+   "definition": "Practicing and calling plays by situation (third down, red zone, two-minute, backed up) rather than by base down."
+  },
+  {
+   "id": "coaching/scripted-openers",
+   "kind": "concept",
+   "domain": "coaching",
+   "category": "philosophy",
+   "title": "Scripted opening plays",
+   "evidence_status": "general_definition",
+   "definition": "A planned sequence of first plays, used to test the opponent's adjustments and settle players."
+  },
+  {
+   "id": "coaching/self-scout",
+   "kind": "concept",
+   "domain": "coaching",
+   "category": "philosophy",
+   "title": "Self-scouting",
+   "evidence_status": "general_definition",
+   "definition": "Reviewing one's own tendencies (by formation, down and distance) to find what an opponent's scouting would see."
+  },
+  {
+   "id": "coaching/identity",
+   "kind": "concept",
+   "domain": "coaching",
+   "category": "philosophy",
+   "title": "Run-first and pass-first identities",
+   "evidence_status": "general_definition",
+   "definition": "A program's chosen emphasis; measured tendencies (run rate by down) are statistics, not scheme labels."
+  },
+  {
+   "id": "coaching/develop-vs-acquire",
+   "kind": "concept",
+   "domain": "coaching",
+   "category": "philosophy",
+   "title": "Developing versus acquiring talent",
+   "evidence_status": "general_definition",
+   "definition": "Roster strategies that lean on multi-year development of high-school signees or on immediate-impact transfers; the transfer era changed the balance."
+  },
+  {
+   "id": "coaching/simple-vs-multiple",
+   "kind": "concept",
+   "domain": "coaching",
+   "category": "philosophy",
+   "title": "Simplicity versus multiplicity",
+   "evidence_status": "general_definition",
+   "definition": "The trade-off between a small set of well-practiced calls and a large menu that is harder to scout but harder to execute."
+  },
+  {
+   "id": "coaching/staff-structure",
+   "kind": "concept",
+   "domain": "coaching",
+   "category": "philosophy",
+   "title": "Staff structure",
+   "evidence_status": "general_definition",
+   "definition": "Head coach, coordinators, position coaches, analysts and support staff; staff-size limits and roles are set by rule and have changed."
+  },
+  {
+   "id": "coaching/play-calling-communication",
+   "kind": "concept",
+   "domain": "coaching",
+   "category": "philosophy",
+   "title": "Play-call communication",
+   "evidence_status": "general_definition",
+   "definition": "Signals, wristbands, sideline boards and, where permitted, helmet communication; permitted methods are dated rules."
+  },
+  {
+   "id": "lineage/single-wing-to-t",
+   "kind": "concept_lineage",
+   "domain": "history",
+   "category": "lineage",
+   "title": "From the single wing to the T-formation",
+   "evidence_status": "pending_citation",
+   "definition": "The T-formation with the quarterback under center displaced the single wing as the common base offense.",
+   "relations": [
+    {
+     "type": "evolved_from",
+     "target": "offense/single-wing"
+    },
+    {
+     "type": "uses",
+     "target": "offense/t-formation"
+    }
+   ],
+   "citation_needed": "an authoritative football history or official record book (citation not yet obtained)"
+  },
+  {
+   "id": "lineage/t-to-option",
+   "kind": "concept_lineage",
+   "domain": "history",
+   "category": "lineage",
+   "title": "From the T to option football",
+   "evidence_status": "pending_citation",
+   "definition": "Option offenses (split-T, veer, wishbone, later flexbone) grew from T-formation backfields.",
+   "relations": [
+    {
+     "type": "evolved_from",
+     "target": "offense/t-formation"
+    },
+    {
+     "type": "uses",
+     "target": "offense/triple-option"
+    }
+   ],
+   "citation_needed": "an authoritative football history or official record book (citation not yet obtained)"
+  },
+  {
+   "id": "lineage/spread-passing",
+   "kind": "concept_lineage",
+   "domain": "history",
+   "category": "lineage",
+   "title": "Spread passing lineage",
+   "evidence_status": "pending_citation",
+   "definition": "Run and shoot and other four-receiver passing systems are described as predecessors of later spread and Air Raid passing.",
+   "relations": [
+    {
+     "type": "evolved_from",
+     "target": "offense/run-and-shoot"
+    },
+    {
+     "type": "uses",
+     "target": "offense/air-raid"
+    }
+   ],
+   "citation_needed": "an authoritative football history or official record book (citation not yet obtained)"
+  },
+  {
+   "id": "lineage/shotgun-to-rpo",
+   "kind": "concept_lineage",
+   "domain": "history",
+   "category": "lineage",
+   "title": "From shotgun option runs to RPOs",
+   "evidence_status": "pending_citation",
+   "definition": "Shotgun zone-read football is described as the setting in which run-pass options became widespread.",
+   "relations": [
+    {
+     "type": "evolved_from",
+     "target": "concept/zone-read"
+    },
+    {
+     "type": "uses",
+     "target": "concept/rpo"
+    }
+   ],
+   "citation_needed": "an authoritative football history or official record book (citation not yet obtained)"
+  },
+  {
+   "id": "lineage/defense-vs-spread",
+   "kind": "concept_lineage",
+   "domain": "history",
+   "category": "lineage",
+   "title": "Defensive responses to the spread",
+   "evidence_status": "pending_citation",
+   "definition": "Nickel-based fronts, quarters coverage, odd-stack and tite fronts are commonly described as responses to spread offenses.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "defense/4-2-5"
+    },
+    {
+     "type": "uses",
+     "target": "defense/tite"
+    },
+    {
+     "type": "uses",
+     "target": "coverage/cover-4"
+    }
+   ],
+   "citation_needed": "an authoritative football history or official record book (citation not yet obtained)"
+  },
+  {
+   "id": "lineage/pattern-matching",
+   "kind": "concept_lineage",
+   "domain": "history",
+   "category": "lineage",
+   "title": "From spot-drop zone to pattern matching",
+   "evidence_status": "pending_citation",
+   "definition": "Zone coverages that match routes are described as a response to route combinations that beat spot-drop zones.",
+   "relations": [
+    {
+     "type": "evolved_from",
+     "target": "coverage/spot-drop-vs-pattern"
+    }
+   ],
+   "citation_needed": "an authoritative football history or official record book (citation not yet obtained)"
+  },
+  {
+   "id": "lineage/rugby-punt",
+   "kind": "concept_lineage",
+   "domain": "history",
+   "category": "lineage",
+   "title": "Adoption of rugby-style punting",
+   "evidence_status": "pending_citation",
+   "definition": "Rolling-out punts from spread formations are described as spreading in college football to reduce returns.",
+   "relations": [
+    {
+     "type": "evolved_from",
+     "target": "special/spread-punt"
+    },
+    {
+     "type": "uses",
+     "target": "special/rugby-punt"
+    }
+   ],
+   "citation_needed": "an authoritative football history or official record book (citation not yet obtained)"
+  },
+  {
+   "id": "lineage/pistol",
+   "kind": "concept_lineage",
+   "domain": "history",
+   "category": "lineage",
+   "title": "Emergence of the pistol",
+   "evidence_status": "pending_citation",
+   "definition": "The pistol is described as a way to combine shotgun reads with a downhill running back.",
+   "relations": [
+    {
+     "type": "evolved_from",
+     "target": "structure/shotgun"
+    },
+    {
+     "type": "uses",
+     "target": "structure/pistol"
+    }
+   ],
+   "citation_needed": "an authoritative football history or official record book (citation not yet obtained)"
+  },
+  {
+   "id": "lineage/two-high-era",
+   "kind": "concept_lineage",
+   "domain": "history",
+   "category": "lineage",
+   "title": "Two-high defenses against explosive passing",
+   "evidence_status": "pending_citation",
+   "definition": "Two-high safety shells are described as becoming more common to limit explosive passes, inviting runs against lighter boxes.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "term/shell"
+    },
+    {
+     "type": "uses",
+     "target": "term/box"
+    }
+   ],
+   "citation_needed": "an authoritative football history or official record book (citation not yet obtained)"
+  },
+  {
+   "id": "era/pre-forward-pass",
+   "kind": "era",
+   "domain": "history",
+   "category": "era",
+   "title": "Pre-forward-pass era",
+   "evidence_status": "pending_citation",
+   "definition": "Football before the legal forward pass: mass-momentum play and frequent serious injuries prompted rule reform. Boundaries are approximate and pending citation.",
+   "citation_needed": "an authoritative football history or official record book (citation not yet obtained)",
+   "end_year": 1905
+  },
+  {
+   "id": "era/early-modern",
+   "kind": "era",
+   "domain": "history",
+   "category": "era",
+   "title": "Early modern era",
+   "evidence_status": "pending_citation",
+   "definition": "Forward pass legalized and scoring and downs standardized; single-wing and other direct-snap offenses dominate. Boundaries are approximate and pending citation.",
+   "citation_needed": "an authoritative football history or official record book (citation not yet obtained)",
+   "start_year": 1906,
+   "end_year": 1940
+  },
+  {
+   "id": "era/t-and-option",
+   "kind": "era",
+   "domain": "history",
+   "category": "era",
+   "title": "T-formation and option era",
+   "evidence_status": "pending_citation",
+   "definition": "T-formation backfields and option offenses become the common base. Boundaries are approximate and pending citation.",
+   "citation_needed": "an authoritative football history or official record book (citation not yet obtained)",
+   "start_year": 1940,
+   "end_year": 1990
+  },
+  {
+   "id": "era/bcs",
+   "kind": "era",
+   "domain": "history",
+   "category": "era",
+   "title": "BCS era",
+   "evidence_status": "pending_citation",
+   "definition": "The Bowl Championship Series paired the top two teams in a title game. Boundaries are approximate and pending citation.",
+   "citation_needed": "an authoritative football history or official record book (citation not yet obtained)",
+   "start_year": 1998,
+   "end_year": 2013
+  },
+  {
+   "id": "era/spread",
+   "kind": "era",
+   "domain": "history",
+   "category": "era",
+   "title": "Spread era",
+   "evidence_status": "pending_citation",
+   "definition": "Shotgun spread offenses become common across divisions. Boundaries are approximate and pending citation.",
+   "citation_needed": "an authoritative football history or official record book (citation not yet obtained)",
+   "start_year": 2000
+  },
+  {
+   "id": "era/four-team-cfp",
+   "kind": "era",
+   "domain": "history",
+   "category": "era",
+   "title": "Four-team College Football Playoff era",
+   "evidence_status": "pending_citation",
+   "definition": "Four teams selected by a committee play two semifinals and a final. Boundaries are approximate and pending citation.",
+   "citation_needed": "an authoritative football history or official record book (citation not yet obtained)",
+   "start_year": 2014,
+   "end_year": 2023
+  },
+  {
+   "id": "era/portal-nil-twelve",
+   "kind": "era",
+   "domain": "history",
+   "category": "era",
+   "title": "Transfer portal, NIL and twelve-team playoff era",
+   "evidence_status": "pending_citation",
+   "definition": "Immediate-eligibility transfers, name-image-likeness pay and a twelve-team playoff reshape rosters and the postseason. Boundaries are approximate and pending citation.",
+   "citation_needed": "an authoritative football history or official record book (citation not yet obtained)",
+   "start_year": 2024
+  },
+  {
+   "id": "event/1869-first-game",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "milestone",
+   "title": "First intercollegiate football game (1869)",
+   "evidence_status": "pending_citation",
+   "definition": "Rutgers and Princeton are widely recorded as playing the first intercollegiate game, under rules closer to soccer.",
+   "year": 1869,
+   "citation_needed": "an authoritative football history or official record book (citation not yet obtained)"
+  },
+  {
+   "id": "event/1880-line-of-scrimmage",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "rules",
+   "title": "Line of scrimmage and snap (1880s)",
+   "evidence_status": "pending_citation",
+   "definition": "Rule changes introduced the line of scrimmage and the snap, separating American football from rugby.",
+   "year": 1880,
+   "citation_needed": "an authoritative football history or official record book (citation not yet obtained)"
+  },
+  {
+   "id": "event/1906-governing-body",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "milestone",
+   "title": "National governing body formed (1906)",
+   "evidence_status": "pending_citation",
+   "definition": "A national association formed to reform football's rules; it was renamed the NCAA in 1910.",
+   "year": 1906,
+   "citation_needed": "NCAA football rules book or official NCAA rules history"
+  },
+  {
+   "id": "event/1936-ap-poll",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "milestone",
+   "title": "AP poll begins (1936)",
+   "evidence_status": "pending_citation",
+   "definition": "The Associated Press media poll began ranking college football teams.",
+   "year": 1936,
+   "citation_needed": "an authoritative football history or official record book (citation not yet obtained)"
+  },
+  {
+   "id": "event/1950-coaches-poll",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "milestone",
+   "title": "Coaches poll begins (1950)",
+   "evidence_status": "pending_citation",
+   "definition": "A poll of coaches began, later published under several sponsors.",
+   "year": 1950,
+   "citation_needed": "an authoritative football history or official record book (citation not yet obtained)"
+  },
+  {
+   "id": "event/1978-division-split",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "milestone",
+   "title": "Division I split (1978)",
+   "evidence_status": "pending_citation",
+   "definition": "Division I football split into I-A and I-AA, later renamed FBS and FCS.",
+   "year": 1978,
+   "citation_needed": "NCAA football rules book or official NCAA rules history"
+  },
+  {
+   "id": "event/2006-fbs-fcs-names",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "milestone",
+   "title": "FBS and FCS names adopted (2006)",
+   "evidence_status": "pending_citation",
+   "definition": "Division I-A and I-AA were renamed the Football Bowl Subdivision and Football Championship Subdivision.",
+   "relations": [
+    {
+     "type": "evolved_from",
+     "target": "event/1978-division-split"
+    }
+   ],
+   "year": 2006,
+   "citation_needed": "NCAA football rules book or official NCAA rules history"
+  },
+  {
+   "id": "event/1992-bowl-coalition",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "milestone",
+   "title": "Bowl Coalition and Bowl Alliance (1992, 1995)",
+   "evidence_status": "pending_citation",
+   "definition": "Bowl arrangements to pair top teams preceded the BCS.",
+   "year": 1992,
+   "citation_needed": "NCAA football rules book or official NCAA rules history"
+  },
+  {
+   "id": "event/2013-targeting-ejection",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "rules",
+   "title": "Targeting ejection (2013)",
+   "evidence_status": "pending_citation",
+   "definition": "Targeting fouls began to carry ejection, with replay review.",
+   "year": 2013,
+   "citation_needed": "NCAA football rules book or official NCAA rules history"
+  },
+  {
+   "id": "event/2019-overtime-change",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "rules",
+   "title": "Overtime shootout rules (2019, 2021)",
+   "evidence_status": "pending_citation",
+   "definition": "Later overtimes changed to alternating two-point attempts to shorten games.",
+   "relations": [
+    {
+     "type": "evolved_from",
+     "target": "event/1996-overtime"
+    }
+   ],
+   "year": 2019,
+   "citation_needed": "NCAA football rules book or official NCAA rules history"
+  },
+  {
+   "id": "event/2023-clock-rule",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "rules",
+   "title": "First-down clock rule (2023)",
+   "evidence_status": "pending_citation",
+   "definition": "The game clock no longer stops after a first down except late in halves, reducing plays per game.",
+   "year": 2023,
+   "citation_needed": "NCAA football rules book or official NCAA rules history"
+  },
+  {
+   "id": "event/2025-roster-limits",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "milestone",
+   "title": "Roster limits replace scholarship limits (2025)",
+   "evidence_status": "pending_citation",
+   "definition": "A legal settlement introduced roster limits and permitted direct payments to athletes.",
+   "relations": [
+    {
+     "type": "evolved_from",
+     "target": "event/2021-nil"
+    }
+   ],
+   "year": 2025,
+   "citation_needed": "NCAA football rules book or official NCAA rules history"
+  },
+  {
+   "id": "claim/forward-pass-adoption",
+   "kind": "innovation_claim",
+   "domain": "history",
+   "category": "innovation",
+   "title": "Early adoption of the forward pass",
+   "evidence_status": "pending_citation",
+   "definition": "Several programs are credited in different sources with the first effective use of the forward pass; the project files the claims as unresolved until each is cited.",
+   "relations": [
+    {
+     "type": "evolved_from",
+     "target": "event/1906-forward-pass"
+    }
+   ],
+   "citation_needed": "an authoritative football history or official record book (citation not yet obtained)"
+  },
+  {
+   "id": "claim/origin-spread",
+   "kind": "contested_origin",
+   "domain": "history",
+   "category": "disputed origin",
+   "title": "Origin of the spread offense",
+   "evidence_status": "pending_citation",
+   "definition": "Multiple origins are claimed for the modern spread offense; the project files no single origin and needs cited competing claims.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "offense/spread"
+    }
+   ],
+   "citation_needed": "an authoritative football history or official record book (citation not yet obtained)"
+  },
+  {
+   "id": "claim/origin-rpo",
+   "kind": "contested_origin",
+   "domain": "history",
+   "category": "disputed origin",
+   "title": "Origin of the run-pass option",
+   "evidence_status": "pending_citation",
+   "definition": "RPO-like plays are described in several eras and systems; no origin is filed.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "concept/rpo"
+    }
+   ],
+   "citation_needed": "an authoritative football history or official record book (citation not yet obtained)"
+  },
+  {
+   "id": "claim/origin-zone-blitz",
+   "kind": "contested_origin",
+   "domain": "history",
+   "category": "disputed origin",
+   "title": "Origin of the zone blitz",
+   "evidence_status": "pending_citation",
+   "definition": "Several coaches and periods are credited; named attributions wait on the decision about publishing names.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "pressure/zone-blitz"
+    }
+   ],
+   "citation_needed": "an authoritative football history or official record book (citation not yet obtained)"
+  },
+  {
+   "id": "interaction/play-action-vs-run-fit",
+   "kind": "countermeasure",
+   "domain": "interaction",
+   "category": "tactical interaction",
+   "title": "Play-action against aggressive run fits",
+   "evidence_status": "commonly_described_interaction",
+   "definition": "Run fakes pull linebackers and safeties forward, opening throws behind them. Unverified here; supporting a team or season needs permitted charting or film.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "concept/play-action"
+    },
+    {
+     "type": "counters",
+     "target": "defense/run-fits"
+    }
+   ]
+  },
+  {
+   "id": "interaction/screens-vs-pressure",
+   "kind": "countermeasure",
+   "domain": "interaction",
+   "category": "tactical interaction",
+   "title": "Screens against pressure",
+   "evidence_status": "commonly_described_interaction",
+   "definition": "Screens let rushers through and throw behind them. Unverified here; supporting a team or season needs permitted charting or film.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "concept/screen"
+    },
+    {
+     "type": "counters",
+     "target": "pressure/man-blitz"
+    }
+   ]
+  },
+  {
+   "id": "interaction/quick-game-vs-blitz",
+   "kind": "countermeasure",
+   "domain": "interaction",
+   "category": "tactical interaction",
+   "title": "Quick game against the blitz",
+   "evidence_status": "commonly_described_interaction",
+   "definition": "Short, fast throws beat extra rushers before they arrive. Unverified here; supporting a team or season needs permitted charting or film.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "concept/hot-route"
+    },
+    {
+     "type": "counters",
+     "target": "pressure/man-blitz"
+    }
+   ]
+  },
+  {
+   "id": "interaction/motion-reveals-coverage",
+   "kind": "countermeasure",
+   "domain": "interaction",
+   "category": "tactical interaction",
+   "title": "Motion to reveal coverage",
+   "evidence_status": "commonly_described_interaction",
+   "definition": "A defender travelling with motion suggests man coverage; zone defenders typically bump over. Unverified here; supporting a team or season needs permitted charting or film.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "concept/pre-snap-motion"
+    },
+    {
+     "type": "counters",
+     "target": "coverage/disguise"
+    }
+   ]
+  },
+  {
+   "id": "interaction/empty-vs-pressure",
+   "kind": "countermeasure",
+   "domain": "interaction",
+   "category": "tactical interaction",
+   "title": "Empty formations against pressure",
+   "evidence_status": "commonly_described_interaction",
+   "definition": "Spreading five receivers forces pressure to be declared and simplifies the quarterback's read. Unverified here; supporting a team or season needs permitted charting or film.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "concept/empty"
+    },
+    {
+     "type": "counters",
+     "target": "pressure/a-gap-mug"
+    }
+   ]
+  },
+  {
+   "id": "interaction/tite-vs-inside-run",
+   "kind": "countermeasure",
+   "domain": "interaction",
+   "category": "tactical interaction",
+   "title": "Tite fronts against inside runs",
+   "evidence_status": "commonly_described_interaction",
+   "definition": "Covering the interior gaps with 4i techniques and a nose is described as limiting inside zone and duo. Unverified here; supporting a team or season needs permitted charting or film.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "defense/tite"
+    },
+    {
+     "type": "counters",
+     "target": "concept/inside-zone"
+    }
+   ]
+  },
+  {
+   "id": "interaction/heavy-vs-nickel",
+   "kind": "countermeasure",
+   "domain": "interaction",
+   "category": "tactical interaction",
+   "title": "Heavy personnel against nickel defenses",
+   "evidence_status": "commonly_described_interaction",
+   "definition": "Two-tight-end personnel forces smaller defenses to choose between run strength and coverage. Unverified here; supporting a team or season needs permitted charting or film.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "term/personnel-12"
+    },
+    {
+     "type": "counters",
+     "target": "defense/nickel-dime"
+    }
+   ]
+  },
+  {
+   "id": "interaction/tempo-vs-disguise",
+   "kind": "countermeasure",
+   "domain": "interaction",
+   "category": "tactical interaction",
+   "title": "Tempo against disguise",
+   "evidence_status": "commonly_described_interaction",
+   "definition": "Snapping quickly leaves the defense little time to disguise or rotate. Unverified here; supporting a team or season needs permitted charting or film.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "offense/tempo"
+    },
+    {
+     "type": "counters",
+     "target": "coverage/disguise"
+    }
+   ]
+  },
+  {
+   "id": "interaction/scrape-vs-zone-read",
+   "kind": "countermeasure",
+   "domain": "interaction",
+   "category": "tactical interaction",
+   "title": "Scrape exchange against the zone read",
+   "evidence_status": "commonly_described_interaction",
+   "definition": "The end crashes on the back while a linebacker scrapes outside to take the quarterback keep. Unverified here; supporting a team or season needs permitted charting or film.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "defense/key-reads"
+    },
+    {
+     "type": "counters",
+     "target": "concept/zone-read"
+    }
+   ]
+  },
+  {
+   "id": "interaction/smash-vs-cover-2",
+   "kind": "countermeasure",
+   "domain": "interaction",
+   "category": "tactical interaction",
+   "title": "Smash against Cover 2",
+   "evidence_status": "commonly_described_interaction",
+   "definition": "The corner route attacks the hole between the cornerback and the deep half safety. Unverified here; supporting a team or season needs permitted charting or film.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "concept/smash"
+    },
+    {
+     "type": "counters",
+     "target": "coverage/cover-2"
+    }
+   ]
+  },
+  {
+   "id": "interaction/four-verts-vs-cover-3",
+   "kind": "countermeasure",
+   "domain": "interaction",
+   "category": "tactical interaction",
+   "title": "Four verticals against Cover 3",
+   "evidence_status": "commonly_described_interaction",
+   "definition": "Four vertical routes against three deep defenders stress the seams. Unverified here; supporting a team or season needs permitted charting or film.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "concept/four-verticals"
+    },
+    {
+     "type": "counters",
+     "target": "coverage/cover-3"
+    }
+   ]
+  },
+  {
+   "id": "interaction/mesh-vs-man",
+   "kind": "countermeasure",
+   "domain": "interaction",
+   "category": "tactical interaction",
+   "title": "Mesh against man coverage",
+   "evidence_status": "commonly_described_interaction",
+   "definition": "Crossing routes create natural picks and separation against man defenders. Unverified here; supporting a team or season needs permitted charting or film.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "concept/mesh"
+    },
+    {
+     "type": "counters",
+     "target": "coverage/cover-1"
+    }
+   ]
+  },
+  {
+   "id": "interaction/bunch-vs-press",
+   "kind": "countermeasure",
+   "domain": "interaction",
+   "category": "tactical interaction",
+   "title": "Bunch against press man",
+   "evidence_status": "commonly_described_interaction",
+   "definition": "Tight alignments make clean press jams and man releases difficult. Unverified here; supporting a team or season needs permitted charting or film.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "concept/bunch"
+    },
+    {
+     "type": "counters",
+     "target": "coverage/press-off"
+    }
+   ]
+  },
+  {
+   "id": "interaction/pattern-match-vs-combos",
+   "kind": "countermeasure",
+   "domain": "interaction",
+   "category": "tactical interaction",
+   "title": "Pattern matching against route combinations",
+   "evidence_status": "commonly_described_interaction",
+   "definition": "Matching receivers by route stem is described as answering flood and levels concepts that beat spot drops. Unverified here; supporting a team or season needs permitted charting or film.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "coverage/spot-drop-vs-pattern"
+    },
+    {
+     "type": "counters",
+     "target": "concept/flood"
+    }
+   ]
+  },
+  {
+   "id": "interaction/rugby-punt-vs-return",
+   "kind": "countermeasure",
+   "domain": "interaction",
+   "category": "tactical interaction",
+   "title": "Rugby punts against returns",
+   "evidence_status": "commonly_described_interaction",
+   "definition": "A rolling punter and spread coverage are described as reducing return yards and blocks. Unverified here; supporting a team or season needs permitted charting or film.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "special/rugby-punt"
+    },
+    {
+     "type": "counters",
+     "target": "special/punt-return"
+    }
+   ]
+  },
+  {
+   "id": "hypothesis/pace-and-totals",
+   "kind": "scheme_fit_hypothesis",
+   "domain": "research",
+   "category": "hypothesis",
+   "title": "Faster pace raises both teams' scoring",
+   "evidence_status": "hypothesis",
+   "definition": "Plays per game correlate with points scored and allowed.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "metric/pace"
+    }
+   ],
+   "evidence_required": "team game statistics by season",
+   "evidence_held": "retained (ST cabinet)",
+   "filed_result": "Filed investigation: plays per game vs combined points, r = 0.162 (0.104 to 0.221) after removing points per drive; replicated in 2016-2020 and 2021-2025"
+  },
+  {
+   "id": "hypothesis/turnover-margin-regression",
+   "kind": "scheme_fit_hypothesis",
+   "domain": "research",
+   "category": "hypothesis",
+   "title": "Turnover margin regresses toward zero",
+   "evidence_status": "hypothesis",
+   "definition": "A team's turnover margin in one season predicts little of the next.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "metric/turnover-margin"
+    }
+   ],
+   "evidence_required": "season turnover counts",
+   "evidence_held": "retained (ST cabinet)",
+   "filed_result": "Filed investigation: year-to-year r = 0.195 for turnover margin vs 0.518 for yards-per-play margin; difference 0.323 (0.257 to 0.387), replicated"
+  },
+  {
+   "id": "hypothesis/explosives-and-wins",
+   "kind": "scheme_fit_hypothesis",
+   "domain": "research",
+   "category": "hypothesis",
+   "title": "Explosive-play margin is associated with winning",
+   "evidence_status": "hypothesis",
+   "definition": "Games are won more often by the team with more explosive plays, beyond yards per play.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "metric/explosive-play"
+    }
+   ],
+   "evidence_required": "play-level data with stated thresholds",
+   "evidence_held": "retained for 2016-2025 FBS games (ST team-game statistics)",
+   "filed_result": "Filed investigation: explosive margin vs scoring margin beyond success rate, r = 0.216 (0.195 to 0.237); replicated"
+  },
+  {
+   "id": "hypothesis/fourth-down-aggression",
+   "kind": "scheme_fit_hypothesis",
+   "domain": "research",
+   "category": "hypothesis",
+   "title": "Going for it more on short fourth downs adds expected points",
+   "evidence_status": "hypothesis",
+   "definition": "Teams that go for it more often in short-yardage situations gain expected points relative to punting.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "coaching/fourth-down"
+    },
+    {
+     "type": "uses",
+     "target": "metric/epa"
+    }
+   ],
+   "evidence_required": "play-by-play with down, distance and field position",
+   "evidence_held": "partly retained"
+  },
+  {
+   "id": "hypothesis/returning-roster",
+   "kind": "scheme_fit_hypothesis",
+   "domain": "research",
+   "category": "hypothesis",
+   "title": "Returning roster share predicts improvement",
+   "evidence_status": "hypothesis",
+   "definition": "Programs returning more of last season's roster improve more.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "roster/continuity"
+    }
+   ],
+   "evidence_required": "roster continuity by team-season",
+   "evidence_held": "retained (PL continuity measures)",
+   "filed_result": "Filed investigation: r = 0.036 (95% interval -0.024 to 0.094), a null result"
+  },
+  {
+   "id": "hypothesis/recruiting-and-wins",
+   "kind": "scheme_fit_hypothesis",
+   "domain": "research",
+   "category": "hypothesis",
+   "title": "Recruiting grade is associated with winning",
+   "evidence_status": "hypothesis",
+   "definition": "Programs with higher average recruiting grades win more in the same season.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "recruiting/star-ratings"
+    }
+   ],
+   "evidence_required": "recruiting grades and results",
+   "evidence_held": "retained (RE, HI)",
+   "filed_result": "Filed investigation: r = 0.335 (0.283 to 0.384), association only"
+  },
+  {
+   "id": "hypothesis/coach-change",
+   "kind": "scheme_fit_hypothesis",
+   "domain": "research",
+   "category": "hypothesis",
+   "title": "Head-coach changes change results beyond regression",
+   "evidence_status": "hypothesis",
+   "definition": "After removing regression toward the mean, win percentage changes differently after a head-coach change.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "coaching/staff-structure"
+    }
+   ],
+   "evidence_required": "dominant head coach by season and results",
+   "evidence_held": "retained (CO, HI)",
+   "filed_result": "Filed investigation: residual -0.071 (-0.098 to -0.042)"
+  },
+  {
+   "id": "hypothesis/transfer-share",
+   "kind": "scheme_fit_hypothesis",
+   "domain": "research",
+   "category": "hypothesis",
+   "title": "Transfer-heavy rosters improve faster but less durably",
+   "evidence_status": "hypothesis",
+   "definition": "Programs adding a larger share of transfers improve more in the first season and less afterward.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "roster/transfer-portal"
+    },
+    {
+     "type": "uses",
+     "target": "coaching/develop-vs-acquire"
+    }
+   ],
+   "evidence_required": "player-level transfer records linked to rosters",
+   "evidence_held": "not held (person-level data awaits permission)"
+  },
+  {
+   "id": "hypothesis/qb-continuity",
+   "kind": "scheme_fit_hypothesis",
+   "domain": "research",
+   "category": "hypothesis",
+   "title": "Quarterback continuity predicts offensive efficiency",
+   "evidence_status": "hypothesis",
+   "definition": "Offenses with a returning starting quarterback are more efficient early in the season.",
+   "relations": [
+    {
+     "type": "requires",
+     "target": "position/quarterback"
+    },
+    {
+     "type": "uses",
+     "target": "metric/success-rate"
+    }
+   ],
+   "evidence_required": "player identities and starts",
+   "evidence_held": "not held (person-level data awaits permission)"
+  },
+  {
+   "id": "hypothesis/clock-rule-plays",
+   "kind": "scheme_fit_hypothesis",
+   "domain": "research",
+   "category": "hypothesis",
+   "title": "The 2023 clock rule reduced plays per game",
+   "evidence_status": "hypothesis",
+   "definition": "Plays per game fell after the first-down clock change.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "event/2023-clock-rule"
+    },
+    {
+     "type": "uses",
+     "target": "metric/pace"
+    }
+   ],
+   "evidence_required": "team plays per game by season",
+   "evidence_held": "retained (ST cabinet)",
+   "filed_result": "Filed investigation (null result): plays fell 2.72 per game after 2023, but a comparable 2.59 fall occurred between 2016-2017 and 2018-2019; the change beyond that trend is -0.13 (-2.42 to 2.36)"
+  },
+  {
+   "id": "hypothesis/recruiting-to-draft",
+   "kind": "scheme_fit_hypothesis",
+   "domain": "research",
+   "category": "hypothesis",
+   "title": "Recruiting ratings predict professional selection",
+   "evidence_status": "hypothesis",
+   "definition": "Higher-rated recruits are drafted more often.",
+   "relations": [
+    {
+     "type": "uses",
+     "target": "recruiting/star-ratings"
+    },
+    {
+     "type": "uses",
+     "target": "pro/draft"
+    }
+   ],
+   "evidence_required": "recruit identities linked to draft records",
+   "evidence_held": "not held (PR cabinet empty)"
+  },
+  {
+   "id": "film/angles",
+   "kind": "concept",
+   "domain": "film_study",
+   "category": "film and coaching education",
+   "title": "Film angles",
+   "evidence_status": "general_definition",
+   "definition": "Sideline and end-zone angles show all 22 players; broadcast angles often omit the secondary and are a weak basis for scheme charting."
+  },
+  {
+   "id": "film/cut-ups",
+   "kind": "concept",
+   "domain": "film_study",
+   "category": "film and coaching education",
+   "title": "Cut-ups",
+   "evidence_status": "general_definition",
+   "definition": "Film edited into groups of plays by situation, formation or concept for teaching and scouting."
+  },
+  {
+   "id": "film/charting",
+   "kind": "concept",
+   "domain": "film_study",
+   "category": "film and coaching education",
+   "title": "Charting",
+   "evidence_status": "general_definition",
+   "definition": "Recording each play's formation, personnel, concept, front and coverage by a written protocol; reliability needs two charters and an agreement measure."
+  },
+  {
+   "id": "film/scouting-report",
+   "kind": "concept",
+   "domain": "film_study",
+   "category": "film and coaching education",
+   "title": "Opponent scouting report",
+   "evidence_status": "general_definition",
+   "definition": "Tendencies by situation, personnel and formation, built from charting; a statement about a real opponent needs permitted film."
+  },
+  {
+   "id": "film/inter-rater",
+   "kind": "concept",
+   "domain": "film_study",
+   "category": "film and coaching education",
+   "title": "Inter-rater agreement",
+   "evidence_status": "general_definition",
+   "definition": "How often independent charters label the same play the same way (for example Cohen's kappa); required before charted labels are filed as observations."
+  },
+  {
+   "id": "film/coaching-education",
+   "kind": "concept",
+   "domain": "film_study",
+   "category": "film and coaching education",
+   "title": "Coaching education",
+   "evidence_status": "general_definition",
+   "definition": "Clinics, coaching-association materials, manuals and courses; their content is copyrighted and can be referenced only under permission or as a citation, not copied."
+  },
+  {
+   "id": "gap/team-scheme-labels",
+   "kind": "historical_gap",
+   "domain": "evidence",
+   "category": "missing evidence",
+   "title": "No team scheme classifications",
+   "evidence_status": "general_definition",
+   "definition": "The project files no statement that a named team runs a given scheme. That needs permitted film or charting and the inter-rater protocol."
+  },
+  {
+   "id": "gap/coaching-lineages",
+   "kind": "historical_gap",
+   "domain": "evidence",
+   "category": "missing evidence",
+   "title": "No coaching trees or named lineages",
+   "evidence_status": "general_definition",
+   "definition": "Coaching trees, mentorships and named origin stories wait on the owner's decision on publishing names and on a source that permits it."
+  },
+  {
+   "id": "gap/film-references",
+   "kind": "historical_gap",
+   "domain": "evidence",
+   "category": "missing evidence",
+   "title": "No authorized film or coaching-education references",
+   "evidence_status": "general_definition",
+   "definition": "No film library, broadcast archive or coaching-clinic material is licensed to the project; the ME cabinet stays empty."
+  },
+  {
+   "id": "gap/player-evaluations",
+   "kind": "historical_gap",
+   "domain": "evidence",
+   "category": "missing evidence",
+   "title": "No player evaluations",
+   "evidence_status": "general_definition",
+   "definition": "No player is graded or classified; technique rubrics are general definitions only."
+  },
+  {
+   "id": "gap/historical-citations",
+   "kind": "historical_gap",
+   "domain": "evidence",
+   "category": "missing evidence",
+   "title": "Dated statements await citations",
+   "evidence_status": "general_definition",
+   "definition": "Every dated rule, era boundary and historical claim in the library is pending citation until checked against an authoritative source."
+  },
+  {
+   "id": "gap/seasons-2014-2015",
+   "kind": "historical_gap",
+   "domain": "evidence",
+   "category": "missing evidence",
+   "title": "Seasons 2014 and 2015 are missing",
+   "evidence_status": "general_definition",
+   "definition": "The retained archive does not include the 2014 and 2015 seasons, so studies cover the remaining seasons only."
+  },
+  {
+   "id": "event/1882-downs",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "rules",
+   "title": "Downs and distance (1882)",
+   "evidence_status": "pending_citation",
+   "year": 1882,
+   "definition": "Rules required a team to gain a set distance within a set number of downs or give up the ball, ending unlimited possession.",
+   "evidence_required": "A rules text of the period or an authoritative rules chronology, with page reference."
+  },
+  {
+   "id": "event/1909-field-goal",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "rules",
+   "title": "Field goal worth three points (1909)",
+   "evidence_status": "pending_citation",
+   "year": 1909,
+   "definition": "The field goal was reduced to three points, the value it has kept since.",
+   "evidence_required": "A 1909 or 1910 rules guide or an authoritative chronology, with page reference."
+  },
+  {
+   "id": "event/1910-seven-on-line",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "rules",
+   "title": "Seven players on the line (1910)",
+   "evidence_status": "pending_citation",
+   "year": 1910,
+   "definition": "Rules required at least seven offensive players on the line of scrimmage at the snap, limiting mass-momentum formations.",
+   "evidence_required": "A 1910 rules guide or an authoritative chronology, with page reference."
+  },
+  {
+   "id": "event/1933-inbounds-lines",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "rules",
+   "title": "Inbounds lines (1933)",
+   "evidence_status": "pending_citation",
+   "year": 1933,
+   "definition": "Inbounds lines were added so that a play ending near the sideline restarts away from it (see term/hash-marks).",
+   "evidence_required": "A 1933 rules guide or an authoritative chronology, with page reference."
+  },
+  {
+   "id": "event/1939-helmets",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "equipment rules",
+   "title": "Helmets required (1939)",
+   "evidence_status": "pending_citation",
+   "year": 1939,
+   "definition": "College football rules made helmets mandatory equipment.",
+   "evidence_required": "A 1939 rules guide or an authoritative chronology, with page reference."
+  },
+  {
+   "id": "event/1945-pass-behind-line",
+   "kind": "historical_event",
+   "domain": "history",
+   "category": "rules",
+   "title": "Passing from anywhere behind the line (1945)",
+   "evidence_status": "pending_citation",
+   "year": 1945,
+   "definition": "A forward pass could be thrown from any point behind the line of scrimmage, removing the earlier minimum depth.",
+   "evidence_required": "A 1945 rules guide or an authoritative chronology, with page reference."
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+p3 completed
+p6 completed
+Traceback (most recent call last):
+  File "/workspace/scratch/8ef5396949e3/foundation-poc/experiments/pass_b/harness.py", line 186, in <module>
+    if a.command in ['all',name]:
+     ^^^^
+  File "/workspace/scratch/8ef5396949e3/foundation-poc/experiments/pass_b/harness.py", line 167, in p7
+    loader=importlib.machinery.SourceFileLoader('restored_method',str(restored/'methodology'))
+                                                                                               
+  File "<frozen importlib._bootstrap>", line 810, in module_from_spec
+AttributeError: 'NoneType' object has no attribute 'loader'

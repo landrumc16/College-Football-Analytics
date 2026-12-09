@@ -1,0 +1,3507 @@
+[
+  {
+    "path": "rankings[0].rank_score",
+    "actual": 2.2577147097292967,
+    "retained": 2.257714709729296
+  },
+  {
+    "path": "rankings[0].ranking_explanation.score",
+    "actual": 2.2577147097292967,
+    "retained": 2.257714709729296
+  },
+  {
+    "path": "rankings[0].ranking_explanation.wins_contribution",
+    "actual": 0.9904973031041977,
+    "retained": 0.9904973031041975
+  },
+  {
+    "path": "rankings[1].rank_score",
+    "actual": 2.0157244652622928,
+    "retained": 2.0157244652622923
+  },
+  {
+    "path": "rankings[1].ranking_explanation.rating",
+    "actual": 28.859034285869125,
+    "retained": 28.85903428586912
+  },
+  {
+    "path": "rankings[1].ranking_explanation.rating_contribution",
+    "actual": 1.1523169196480056,
+    "retained": 1.1523169196480052
+  },
+  {
+    "path": "rankings[1].ranking_explanation.score",
+    "actual": 2.0157244652622928,
+    "retained": 2.0157244652622923
+  },
+  {
+    "path": "rankings[1].ranking_explanation.wins_contribution",
+    "actual": 0.8634157456142871,
+    "retained": 0.863415745614287
+  },
+  {
+    "path": "rankings[1].rating",
+    "actual": 28.859034285869125,
+    "retained": 28.85903428586912
+  },
+  {
+    "path": "rankings[2].rank_score",
+    "actual": 1.9785491112625722,
+    "retained": 1.9785491112625717
+  },
+  {
+    "path": "rankings[2].ranking_explanation.rating",
+    "actual": 21.019863906263694,
+    "retained": 21.019863906263687
+  },
+  {
+    "path": "rankings[2].ranking_explanation.rating_contribution",
+    "actual": 0.8137110575150258,
+    "retained": 0.8137110575150255
+  },
+  {
+    "path": "rankings[2].ranking_explanation.score",
+    "actual": 1.9785491112625722,
+    "retained": 1.9785491112625717
+  },
+  {
+    "path": "rankings[2].ranking_explanation.wins_contribution",
+    "actual": 1.1648429537475464,
+    "retained": 1.1648429537475462
+  },
+  {
+    "path": "rankings[2].rating",
+    "actual": 21.019863906263694,
+    "retained": 21.019863906263687
+  },
+  {
+    "path": "rankings[3].projected_wins",
+    "actual": 11.624653792265768,
+    "retained": 11.624653792265766
+  },
+  {
+    "path": "rankings[3].rank_score",
+    "actual": 1.8951926325873956,
+    "retained": 1.8951926325873951
+  },
+  {
+    "path": "rankings[3].ranking_explanation.projected_wins",
+    "actual": 11.624653792265768,
+    "retained": 11.624653792265766
+  },
+  {
+    "path": "rankings[3].ranking_explanation.score",
+    "actual": 1.8951926325873956,
+    "retained": 1.8951926325873951
+  },
+  {
+    "path": "rankings[3].ranking_explanation.wins_contribution",
+    "actual": 0.9830754834477144,
+    "retained": 0.9830754834477139
+  },
+  {
+    "path": "rankings[4].rank_score",
+    "actual": 1.7744570556100558,
+    "retained": 1.7744570556100556
+  },
+  {
+    "path": "rankings[4].ranking_explanation.score",
+    "actual": 1.7744570556100558,
+    "retained": 1.7744570556100556
+  },
+  {
+    "path": "rankings[4].ranking_explanation.wins_contribution",
+    "actual": 0.7363341881243767,
+    "retained": 0.7363341881243766
+  },
+  {
+    "path": "rankings[5].projected_wins",
+    "actual": 11.375346207734232,
+    "retained": 11.375346207734234
+  },
+  {
+    "path": "rankings[5].rank_score",
+    "actual": 1.6754466316319312,
+    "retained": 1.6754466316319314
+  },
+  {
+    "path": "rankings[5].ranking_explanation.projected_wins",
+    "actual": 11.375346207734232,
+    "retained": 11.375346207734234
+  },
+  {
+    "path": "rankings[5].ranking_explanation.rating",
+    "actual": 19.31638735115549,
+    "retained": 19.316387351155495
+  },
+  {
+    "path": "rankings[5].ranking_explanation.rating_contribution",
+    "actual": 0.7401309310942037,
+    "retained": 0.7401309310942039
+  },
+  {
+    "path": "rankings[5].ranking_explanation.score",
+    "actual": 1.6754466316319312,
+    "retained": 1.6754466316319314
+  },
+  {
+    "path": "rankings[5].ranking_explanation.wins_contribution",
+    "actual": 0.9353177005377276,
+    "retained": 0.9353177005377277
+  },
+  {
+    "path": "rankings[5].rating",
+    "actual": 19.31638735115549,
+    "retained": 19.316387351155495
+  },
+  {
+    "path": "rankings[6].rank_score",
+    "actual": 1.6587862055140137,
+    "retained": 1.6587862055140132
+  },
+  {
+    "path": "rankings[6].ranking_explanation.rating_contribution",
+    "actual": 0.7136789825192504,
+    "retained": 0.7136789825192503
+  },
+  {
+    "path": "rankings[6].ranking_explanation.score",
+    "actual": 1.6587862055140137,
+    "retained": 1.6587862055140132
+  },
+  {
+    "path": "rankings[6].ranking_explanation.wins_contribution",
+    "actual": 0.9451119229947632,
+    "retained": 0.9451119229947631
+  },
+  {
+    "path": "rankings[7].rank_score",
+    "actual": 1.5934742402885909,
+    "retained": 1.5934742402885906
+  },
+  {
+    "path": "rankings[7].ranking_explanation.rating",
+    "actual": 20.19468855586103,
+    "retained": 20.194688555861028
+  },
+  {
+    "path": "rankings[7].ranking_explanation.rating_contribution",
+    "actual": 0.7780683558764833,
+    "retained": 0.778068355876483
+  },
+  {
+    "path": "rankings[7].ranking_explanation.score",
+    "actual": 1.5934742402885909,
+    "retained": 1.5934742402885906
+  },
+  {
+    "path": "rankings[7].ranking_explanation.wins_contribution",
+    "actual": 0.8154110844121076,
+    "retained": 0.8154110844121075
+  },
+  {
+    "path": "rankings[7].rating",
+    "actual": 20.19468855586103,
+    "retained": 20.194688555861028
+  },
+  {
+    "path": "rankings[8].rank_score",
+    "actual": 1.5302306626733777,
+    "retained": 1.5302306626733775
+  },
+  {
+    "path": "rankings[8].ranking_explanation.score",
+    "actual": 1.5302306626733777,
+    "retained": 1.5302306626733775
+  },
+  {
+    "path": "rankings[8].ranking_explanation.wins_contribution",
+    "actual": 0.6718540528574196,
+    "retained": 0.6718540528574195
+  },
+  {
+    "path": "rankings[9].rank_score",
+    "actual": 1.4513197470766515,
+    "retained": 1.4513197470766517
+  },
+  {
+    "path": "rankings[9].ranking_explanation.rating",
+    "actual": 24.66219819204554,
+    "retained": 24.662198192045548
+  },
+  {
+    "path": "rankings[9].ranking_explanation.rating_contribution",
+    "actual": 0.9710383869760995,
+    "retained": 0.9710383869760997
+  },
+  {
+    "path": "rankings[9].ranking_explanation.score",
+    "actual": 1.4513197470766515,
+    "retained": 1.4513197470766517
+  },
+  {
+    "path": "rankings[9].ranking_explanation.wins_contribution",
+    "actual": 0.480292360100552,
+    "retained": 0.48029236010055193
+  },
+  {
+    "path": "rankings[9].rating",
+    "actual": 24.66219819204554,
+    "retained": 24.662198192045548
+  },
+  {
+    "path": "rankings[10].ranking_explanation.wins_contribution",
+    "actual": 0.6718540528574196,
+    "retained": 0.6718540528574195
+  },
+  {
+    "path": "rankings[11].rank_score",
+    "actual": 1.3353225455734319,
+    "retained": 1.3353225455734317
+  },
+  {
+    "path": "rankings[11].ranking_explanation.score",
+    "actual": 1.3353225455734319,
+    "retained": 1.3353225455734317
+  },
+  {
+    "path": "rankings[11].ranking_explanation.wins_contribution",
+    "actual": 0.6718540528574196,
+    "retained": 0.6718540528574195
+  },
+  {
+    "path": "rankings[12].rank_score",
+    "actual": 1.2749449403765258,
+    "retained": 1.2749449403765256
+  },
+  {
+    "path": "rankings[12].ranking_explanation.rating",
+    "actual": 25.01367879173999,
+    "retained": 25.013678791739988
+  },
+  {
+    "path": "rankings[12].ranking_explanation.rating_contribution",
+    "actual": 0.9862202730328413,
+    "retained": 0.9862202730328412
+  },
+  {
+    "path": "rankings[12].ranking_explanation.score",
+    "actual": 1.2749449403765258,
+    "retained": 1.2749449403765256
+  },
+  {
+    "path": "rankings[12].ranking_explanation.wins_contribution",
+    "actual": 0.2887306673436844,
+    "retained": 0.28873066734368436
+  },
+  {
+    "path": "rankings[12].rating",
+    "actual": 25.01367879173999,
+    "retained": 25.013678791739988
+  },
+  {
+    "path": "rankings[13].rank_score",
+    "actual": 1.1439988375356818,
+    "retained": 1.1439988375356815
+  },
+  {
+    "path": "rankings[13].ranking_explanation.rating_contribution",
+    "actual": 0.6637130774351299,
+    "retained": 0.6637130774351298
+  },
+  {
+    "path": "rankings[13].ranking_explanation.score",
+    "actual": 1.1439988375356818,
+    "retained": 1.1439988375356815
+  },
+  {
+    "path": "rankings[13].ranking_explanation.wins_contribution",
+    "actual": 0.480292360100552,
+    "retained": 0.48029236010055193
+  },
+  {
+    "path": "rankings[14].rank_score",
+    "actual": 1.1428595338428102,
+    "retained": 1.14285953384281
+  },
+  {
+    "path": "rankings[14].ranking_explanation.rating_contribution",
+    "actual": 0.12915654680198013,
+    "retained": 0.12915654680198008
+  },
+  {
+    "path": "rankings[14].ranking_explanation.score",
+    "actual": 1.1428595338428102,
+    "retained": 1.14285953384281
+  },
+  {
+    "path": "rankings[14].ranking_explanation.wins_contribution",
+    "actual": 1.01371028704083,
+    "retained": 1.0137102870408299
+  },
+  {
+    "path": "rankings[15].rank_score",
+    "actual": 1.1280348964833424,
+    "retained": 1.1280348964833422
+  },
+  {
+    "path": "rankings[15].ranking_explanation.rating",
+    "actual": 11.631349466260819,
+    "retained": 11.631349466260817
+  },
+  {
+    "path": "rankings[15].ranking_explanation.rating_contribution",
+    "actual": 0.4081826824237434,
+    "retained": 0.4081826824237432
+  },
+  {
+    "path": "rankings[15].ranking_explanation.score",
+    "actual": 1.1280348964833424,
+    "retained": 1.1280348964833422
+  },
+  {
+    "path": "rankings[15].ranking_explanation.wins_contribution",
+    "actual": 0.7198587140595991,
+    "retained": 0.719858714059599
+  },
+  {
+    "path": "rankings[15].rating",
+    "actual": 11.631349466260819,
+    "retained": 11.631349466260817
+  },
+  {
+    "path": "rankings[16].rank_score",
+    "actual": 1.1026729239148245,
+    "retained": 1.102672923914824
+  },
+  {
+    "path": "rankings[16].ranking_explanation.rating",
+    "actual": 8.363832043694789,
+    "retained": 8.363832043694787
+  },
+  {
+    "path": "rankings[16].ranking_explanation.rating_contribution",
+    "actual": 0.26704522777918815,
+    "retained": 0.267045227779188
+  },
+  {
+    "path": "rankings[16].ranking_explanation.score",
+    "actual": 1.1026729239148245,
+    "retained": 1.102672923914824
+  },
+  {
+    "path": "rankings[16].ranking_explanation.wins_contribution",
+    "actual": 0.8356373961356361,
+    "retained": 0.835637396135636
+  },
+  {
+    "path": "rankings[16].rating",
+    "actual": 8.363832043694789,
+    "retained": 8.363832043694787
+  },
+  {
+    "path": "rankings[17].rank_score",
+    "actual": 1.0692111928979846,
+    "retained": 1.0692111928979842
+  },
+  {
+    "path": "rankings[17].ranking_explanation.rating",
+    "actual": 20.250674674674283,
+    "retained": 20.25067467467428
+  },
+  {
+    "path": "rankings[17].ranking_explanation.rating_contribution",
+    "actual": 0.7804866255543003,
+    "retained": 0.7804866255542999
+  },
+  {
+    "path": "rankings[17].ranking_explanation.score",
+    "actual": 1.0692111928979846,
+    "retained": 1.0692111928979842
+  },
+  {
+    "path": "rankings[17].ranking_explanation.wins_contribution",
+    "actual": 0.2887306673436844,
+    "retained": 0.28873066734368436
+  },
+  {
+    "path": "rankings[17].rating",
+    "actual": 20.250674674674283,
+    "retained": 20.25067467467428
+  },
+  {
+    "path": "rankings[18].rank_score",
+    "actual": 1.0439511938262602,
+    "retained": 1.04395119382626
+  },
+  {
+    "path": "rankings[18].ranking_explanation.rating",
+    "actual": 15.230907576211901,
+    "retained": 15.230907576211898
+  },
+  {
+    "path": "rankings[18].ranking_explanation.rating_contribution",
+    "actual": 0.5636623337257084,
+    "retained": 0.5636623337257082
+  },
+  {
+    "path": "rankings[18].ranking_explanation.score",
+    "actual": 1.0439511938262602,
+    "retained": 1.04395119382626
+  },
+  {
+    "path": "rankings[18].ranking_explanation.wins_contribution",
+    "actual": 0.480292360100552,
+    "retained": 0.48029236010055193
+  },
+  {
+    "path": "rankings[18].rating",
+    "actual": 15.230907576211901,
+    "retained": 15.230907576211898
+  },
+  {
+    "path": "rankings[19].ranking_explanation.rating",
+    "actual": 6.942817157860931,
+    "retained": 6.942817157860935
+  },
+  {
+    "path": "rankings[19].ranking_explanation.rating_contribution",
+    "actual": 0.20566577724786939,
+    "retained": 0.20566577724786947
+  },
+  {
+    "path": "rankings[19].ranking_explanation.wins_contribution",
+    "actual": 0.8209547932983337,
+    "retained": 0.8209547932983335
+  },
+  {
+    "path": "rankings[19].rating",
+    "actual": 6.942817157860931,
+    "retained": 6.942817157860935
+  },
+  {
+    "path": "rankings[20].rank_score",
+    "actual": 1.0180442078272829,
+    "retained": 1.0180442078272827
+  },
+  {
+    "path": "rankings[20].ranking_explanation.rating_contribution",
+    "actual": 0.7293255404835984,
+    "retained": 0.7293255404835983
+  },
+  {
+    "path": "rankings[20].ranking_explanation.score",
+    "actual": 1.0180442078272829,
+    "retained": 1.0180442078272827
+  },
+  {
+    "path": "rankings[20].ranking_explanation.wins_contribution",
+    "actual": 0.2887306673436844,
+    "retained": 0.28873066734368436
+  },
+  {
+    "path": "rankings[21].rank_score",
+    "actual": 0.9314429203707476,
+    "retained": 0.9314429203707474
+  },
+  {
+    "path": "rankings[21].ranking_explanation.rating",
+    "actual": 12.626207185985331,
+    "retained": 12.62620718598533
+  },
+  {
+    "path": "rankings[21].ranking_explanation.rating_contribution",
+    "actual": 0.4511546602701956,
+    "retained": 0.4511546602701954
+  },
+  {
+    "path": "rankings[21].ranking_explanation.score",
+    "actual": 0.9314429203707476,
+    "retained": 0.9314429203707474
+  },
+  {
+    "path": "rankings[21].ranking_explanation.wins_contribution",
+    "actual": 0.480292360100552,
+    "retained": 0.48029236010055193
+  },
+  {
+    "path": "rankings[21].rating",
+    "actual": 12.626207185985331,
+    "retained": 12.62620718598533
+  },
+  {
+    "path": "rankings[22].rank_score",
+    "actual": 0.9228815788997266,
+    "retained": 0.9228815788997264
+  },
+  {
+    "path": "rankings[22].ranking_explanation.rating",
+    "actual": 16.863086222128356,
+    "retained": 16.86308622212836
+  },
+  {
+    "path": "rankings[22].ranking_explanation.score",
+    "actual": 0.9228815788997266,
+    "retained": 0.9228815788997264
+  },
+  {
+    "path": "rankings[22].ranking_explanation.wins_contribution",
+    "actual": 0.2887306673436844,
+    "retained": 0.28873066734368436
+  },
+  {
+    "path": "rankings[22].rating",
+    "actual": 16.863086222128356,
+    "retained": 16.86308622212836
+  },
+  {
+    "path": "rankings[23].rank_score",
+    "actual": 0.912208295400828,
+    "retained": 0.9122082954008279
+  },
+  {
+    "path": "rankings[23].ranking_explanation.rating_contribution",
+    "actual": 0.8150509208140112,
+    "retained": 0.8150509208140111
+  },
+  {
+    "path": "rankings[23].ranking_explanation.score",
+    "actual": 0.912208295400828,
+    "retained": 0.9122082954008279
+  },
+  {
+    "path": "rankings[23].ranking_explanation.wins_contribution",
+    "actual": 0.09716897458681682,
+    "retained": 0.0971689745868168
+  },
+  {
+    "path": "rankings[24].rank_score",
+    "actual": 0.8746146739443085,
+    "retained": 0.8746146739443083
+  },
+  {
+    "path": "rankings[24].ranking_explanation.rating_contribution",
+    "actual": 0.585895306600624,
+    "retained": 0.5858953066006239
+  },
+  {
+    "path": "rankings[24].ranking_explanation.score",
+    "actual": 0.8746146739443085,
+    "retained": 0.8746146739443083
+  },
+  {
+    "path": "rankings[24].ranking_explanation.wins_contribution",
+    "actual": 0.2887306673436844,
+    "retained": 0.28873066734368436
+  },
+  {
+    "path": "rankings[25].rank_score",
+    "actual": 0.848094893990963,
+    "retained": 0.8480948939909629
+  },
+  {
+    "path": "rankings[25].ranking_explanation.rating",
+    "actual": 15.131423904207455,
+    "retained": 15.131423904207459
+  },
+  {
+    "path": "rankings[25].ranking_explanation.score",
+    "actual": 0.848094893990963,
+    "retained": 0.8480948939909629
+  },
+  {
+    "path": "rankings[25].ranking_explanation.wins_contribution",
+    "actual": 0.2887306673436844,
+    "retained": 0.28873066734368436
+  },
+  {
+    "path": "rankings[25].rating",
+    "actual": 15.131423904207455,
+    "retained": 15.131423904207459
+  },
+  {
+    "path": "rankings[26].projected_wins",
+    "actual": 10.54048844336423,
+    "retained": 10.540488443364232
+  },
+  {
+    "path": "rankings[26].rank_score",
+    "actual": 0.7883810437389875,
+    "retained": 0.7883810437389878
+  },
+  {
+    "path": "rankings[26].ranking_explanation.projected_wins",
+    "actual": 10.54048844336423,
+    "retained": 10.540488443364232
+  },
+  {
+    "path": "rankings[26].ranking_explanation.rating",
+    "actual": 2.4822011402125335,
+    "retained": 2.4822011402125344
+  },
+  {
+    "path": "rankings[26].ranking_explanation.rating_contribution",
+    "actual": 0.012993509755191588,
+    "retained": 0.01299350975519157
+  },
+  {
+    "path": "rankings[26].ranking_explanation.score",
+    "actual": 0.7883810437389875,
+    "retained": 0.7883810437389878
+  },
+  {
+    "path": "rankings[26].ranking_explanation.wins_contribution",
+    "actual": 0.775390933983796,
+    "retained": 0.7753909339837962
+  },
+  {
+    "path": "rankings[26].rating",
+    "actual": 2.4822011402125335,
+    "retained": 2.4822011402125344
+  },
+  {
+    "path": "rankings[27].rank_score",
+    "actual": 0.7823472524240087,
+    "retained": 0.7823472524240086
+  },
+  {
+    "path": "rankings[27].ranking_explanation.rating_contribution",
+    "actual": 0.4936277850803243,
+    "retained": 0.4936277850803242
+  },
+  {
+    "path": "rankings[27].ranking_explanation.score",
+    "actual": 0.7823472524240087,
+    "retained": 0.7823472524240086
+  },
+  {
+    "path": "rankings[27].ranking_explanation.wins_contribution",
+    "actual": 0.2887306673436844,
+    "retained": 0.28873066734368436
+  },
+  {
+    "path": "rankings[28].rank_score",
+    "actual": 0.7176941688438319,
+    "retained": 0.7176941688438316
+  },
+  {
+    "path": "rankings[28].ranking_explanation.rating",
+    "actual": 12.112610147040968,
+    "retained": 12.112610147040966
+  },
+  {
+    "path": "rankings[28].ranking_explanation.rating_contribution",
+    "actual": 0.4289703015001474,
+    "retained": 0.42897030150014726
+  },
+  {
+    "path": "rankings[28].ranking_explanation.score",
+    "actual": 0.7176941688438319,
+    "retained": 0.7176941688438316
+  },
+  {
+    "path": "rankings[28].ranking_explanation.wins_contribution",
+    "actual": 0.2887306673436844,
+    "retained": 0.28873066734368436
+  },
+  {
+    "path": "rankings[28].rating",
+    "actual": 12.112610147040968,
+    "retained": 12.112610147040966
+  },
+  {
+    "path": "rankings[29].rank_score",
+    "actual": 0.6775549266620388,
+    "retained": 0.6775549266620384
+  },
+  {
+    "path": "rankings[29].ranking_explanation.rating",
+    "actual": 11.18333166288766,
+    "retained": 11.183331662887657
+  },
+  {
+    "path": "rankings[29].ranking_explanation.rating_contribution",
+    "actual": 0.3888309593183543,
+    "retained": 0.3888309593183541
+  },
+  {
+    "path": "rankings[29].ranking_explanation.score",
+    "actual": 0.6775549266620388,
+    "retained": 0.6775549266620384
+  },
+  {
+    "path": "rankings[29].ranking_explanation.wins_contribution",
+    "actual": 0.2887306673436844,
+    "retained": 0.28873066734368436
+  },
+  {
+    "path": "rankings[29].rating",
+    "actual": 11.18333166288766,
+    "retained": 11.183331662887657
+  },
+  {
+    "path": "rankings[30].rank_score",
+    "actual": 0.6750614678163952,
+    "retained": 0.6750614678163951
+  },
+  {
+    "path": "rankings[30].ranking_explanation.rating",
+    "actual": 6.690848230440742,
+    "retained": 6.690848230440741
+  },
+  {
+    "path": "rankings[30].ranking_explanation.rating_contribution",
+    "actual": 0.19478220771584326,
+    "retained": 0.19478220771584315
+  },
+  {
+    "path": "rankings[30].ranking_explanation.score",
+    "actual": 0.6750614678163952,
+    "retained": 0.6750614678163951
+  },
+  {
+    "path": "rankings[30].ranking_explanation.wins_contribution",
+    "actual": 0.480292360100552,
+    "retained": 0.48029236010055193
+  },
+  {
+    "path": "rankings[30].rating",
+    "actual": 6.690848230440742,
+    "retained": 6.690848230440741
+  },
+  {
+    "path": "rankings[31].rank_score",
+    "actual": 0.6647805700891758,
+    "retained": 0.6647805700891759
+  },
+  {
+    "path": "rankings[31].ranking_explanation.rating",
+    "actual": 15.322611358171564,
+    "retained": 15.322611358171567
+  },
+  {
+    "path": "rankings[31].ranking_explanation.rating_contribution",
+    "actual": 0.567623395502359,
+    "retained": 0.5676233955023591
+  },
+  {
+    "path": "rankings[31].ranking_explanation.score",
+    "actual": 0.6647805700891758,
+    "retained": 0.6647805700891759
+  },
+  {
+    "path": "rankings[31].ranking_explanation.wins_contribution",
+    "actual": 0.09716897458681682,
+    "retained": 0.0971689745868168
+  },
+  {
+    "path": "rankings[31].rating",
+    "actual": 15.322611358171564,
+    "retained": 15.322611358171567
+  },
+  {
+    "path": "rankings[32].rank_score",
+    "actual": 0.6408444089002563,
+    "retained": 0.6408444089002561
+  },
+  {
+    "path": "rankings[32].ranking_explanation.rating",
+    "actual": -1.899873746748317,
+    "retained": -1.8998737467483178
+  },
+  {
+    "path": "rankings[32].ranking_explanation.rating_contribution",
+    "actual": -0.17628624475696153,
+    "retained": -0.17628624475696164
+  },
+  {
+    "path": "rankings[32].ranking_explanation.score",
+    "actual": 0.6408444089002563,
+    "retained": 0.6408444089002561
+  },
+  {
+    "path": "rankings[32].ranking_explanation.wins_contribution",
+    "actual": 0.8171399536572178,
+    "retained": 0.8171399536572177
+  },
+  {
+    "path": "rankings[32].rating",
+    "actual": -1.899873746748317,
+    "retained": -1.8998737467483178
+  },
+  {
+    "path": "rankings[33].ranking_explanation.rating",
+    "actual": 10.022557278392517,
+    "retained": 10.022557278392519
+  },
+  {
+    "path": "rankings[33].ranking_explanation.wins_contribution",
+    "actual": 0.2887306673436844,
+    "retained": 0.28873066734368436
+  },
+  {
+    "path": "rankings[33].rating",
+    "actual": 10.022557278392517,
+    "retained": 10.022557278392519
+  },
+  {
+    "path": "rankings[34].rank_score",
+    "actual": 0.6254339761574951,
+    "retained": 0.625433976157495
+  },
+  {
+    "path": "rankings[34].ranking_explanation.rating",
+    "actual": 0.12399590018858261,
+    "retained": 0.12399590018858471
+  },
+  {
+    "path": "rankings[34].ranking_explanation.rating_contribution",
+    "actual": -0.0888670290158781,
+    "retained": -0.08886702901587806
+  },
+  {
+    "path": "rankings[34].ranking_explanation.score",
+    "actual": 0.6254339761574951,
+    "retained": 0.625433976157495
+  },
+  {
+    "path": "rankings[34].ranking_explanation.wins_contribution",
+    "actual": 0.7143150051733731,
+    "retained": 0.714315005173373
+  },
+  {
+    "path": "rankings[34].rating",
+    "actual": 0.12399590018858261,
+    "retained": 0.12399590018858471
+  },
+  {
+    "path": "rankings[35].rank_score",
+    "actual": 0.6185308984689009,
+    "retained": 0.6185308984689007
+  },
+  {
+    "path": "rankings[35].ranking_explanation.rating",
+    "actual": 3.603857896851169,
+    "retained": 3.60385789685117
+  },
+  {
+    "path": "rankings[35].ranking_explanation.rating_contribution",
+    "actual": 0.061442457119188464,
+    "retained": 0.06144245711918845
+  },
+  {
+    "path": "rankings[35].ranking_explanation.score",
+    "actual": 0.6185308984689009,
+    "retained": 0.6185308984689007
+  },
+  {
+    "path": "rankings[35].ranking_explanation.wins_contribution",
+    "actual": 0.5570958413497124,
+    "retained": 0.5570958413497122
+  },
+  {
+    "path": "rankings[35].rating",
+    "actual": 3.603857896851169,
+    "retained": 3.60385789685117
+  },
+  {
+    "path": "rankings[36].rank_score",
+    "actual": 0.5834679904705844,
+    "retained": 0.5834679904705843
+  },
+  {
+    "path": "rankings[36].ranking_explanation.rating",
+    "actual": 9.005044598309192,
+    "retained": 9.00504459830919
+  },
+  {
+    "path": "rankings[36].ranking_explanation.rating_contribution",
+    "actual": 0.2947418231269,
+    "retained": 0.2947418231268999
+  },
+  {
+    "path": "rankings[36].ranking_explanation.score",
+    "actual": 0.5834679904705844,
+    "retained": 0.5834679904705843
+  },
+  {
+    "path": "rankings[36].ranking_explanation.wins_contribution",
+    "actual": 0.2887306673436844,
+    "retained": 0.28873066734368436
+  },
+  {
+    "path": "rankings[36].rating",
+    "actual": 9.005044598309192,
+    "retained": 9.00504459830919
+  },
+  {
+    "path": "rankings[37].rank_score",
+    "actual": 0.5695640563160067,
+    "retained": 0.5695640563160064
+  },
+  {
+    "path": "rankings[37].ranking_explanation.rating",
+    "actual": 13.118085114178067,
+    "retained": 13.11808511417806
+  },
+  {
+    "path": "rankings[37].ranking_explanation.rating_contribution",
+    "actual": 0.4724008817291898,
+    "retained": 0.4724008817291895
+  },
+  {
+    "path": "rankings[37].ranking_explanation.score",
+    "actual": 0.5695640563160067,
+    "retained": 0.5695640563160064
+  },
+  {
+    "path": "rankings[37].ranking_explanation.wins_contribution",
+    "actual": 0.09716897458681682,
+    "retained": 0.0971689745868168
+  },
+  {
+    "path": "rankings[37].rating",
+    "actual": 13.118085114178067,
+    "retained": 13.11808511417806
+  },
+  {
+    "path": "rankings[38].rank_score",
+    "actual": 0.5187188529755195,
+    "retained": 0.5187188529755193
+  },
+  {
+    "path": "rankings[38].ranking_explanation.rating",
+    "actual": 11.940954199952518,
+    "retained": 11.940954199952516
+  },
+  {
+    "path": "rankings[38].ranking_explanation.rating_contribution",
+    "actual": 0.4215557783887026,
+    "retained": 0.4215557783887025
+  },
+  {
+    "path": "rankings[38].ranking_explanation.score",
+    "actual": 0.5187188529755195,
+    "retained": 0.5187188529755193
+  },
+  {
+    "path": "rankings[38].ranking_explanation.wins_contribution",
+    "actual": 0.09716897458681682,
+    "retained": 0.0971689745868168
+  },
+  {
+    "path": "rankings[38].rating",
+    "actual": 11.940954199952518,
+    "retained": 11.940954199952516
+  },
+  {
+    "path": "rankings[39].ranking_explanation.rating",
+    "actual": 7.488740682493154,
+    "retained": 7.488740682493155
+  },
+  {
+    "path": "rankings[39].ranking_explanation.rating_contribution",
+    "actual": 0.22924644927889024,
+    "retained": 0.2292464492788902
+  },
+  {
+    "path": "rankings[39].ranking_explanation.wins_contribution",
+    "actual": 0.2887306673436844,
+    "retained": 0.28873066734368436
+  },
+  {
+    "path": "rankings[39].rating",
+    "actual": 7.488740682493154,
+    "retained": 7.488740682493155
+  },
+  {
+    "path": "rankings[40].rank_score",
+    "actual": 0.47093328182656274,
+    "retained": 0.4709332818265626
+  },
+  {
+    "path": "rankings[40].ranking_explanation.rating_contribution",
+    "actual": 0.06745730297517107,
+    "retained": 0.067457302975171
+  },
+  {
+    "path": "rankings[40].ranking_explanation.score",
+    "actual": 0.47093328182656274,
+    "retained": 0.4709332818265626
+  },
+  {
+    "path": "rankings[40].ranking_explanation.wins_contribution",
+    "actual": 0.4034888788513917,
+    "retained": 0.40348887885139156
+  },
+  {
+    "path": "rankings[41].rank_score",
+    "actual": 0.4684440371735871,
+    "retained": 0.468444037173587
+  },
+  {
+    "path": "rankings[41].ranking_explanation.rating_contribution",
+    "actual": 0.3712757625867703,
+    "retained": 0.37127576258677025
+  },
+  {
+    "path": "rankings[41].ranking_explanation.score",
+    "actual": 0.4684440371735871,
+    "retained": 0.468444037173587
+  },
+  {
+    "path": "rankings[41].ranking_explanation.wins_contribution",
+    "actual": 0.09716897458681682,
+    "retained": 0.0971689745868168
+  },
+  {
+    "path": "rankings[42].projected_wins",
+    "actual": 8.45951155663577,
+    "retained": 8.459511556635768
+  },
+  {
+    "path": "rankings[42].rank_score",
+    "actual": 0.464523060501585,
+    "retained": 0.4645230605015845
+  },
+  {
+    "path": "rankings[42].ranking_explanation.projected_wins",
+    "actual": 8.45951155663577,
+    "retained": 8.459511556635768
+  },
+  {
+    "path": "rankings[42].ranking_explanation.rating_contribution",
+    "actual": 0.08777028152740934,
+    "retained": 0.08777028152740929
+  },
+  {
+    "path": "rankings[42].ranking_explanation.score",
+    "actual": 0.464523060501585,
+    "retained": 0.4645230605015845
+  },
+  {
+    "path": "rankings[42].ranking_explanation.wins_contribution",
+    "actual": 0.37675547897417566,
+    "retained": 0.3767554789741752
+  },
+  {
+    "path": "rankings[43].rank_score",
+    "actual": 0.4635512901476564,
+    "retained": 0.46355129014765617
+  },
+  {
+    "path": "rankings[43].ranking_explanation.rating",
+    "actual": 10.663759617555563,
+    "retained": 10.663759617555561
+  },
+  {
+    "path": "rankings[43].ranking_explanation.rating_contribution",
+    "actual": 0.36638851556083957,
+    "retained": 0.3663885155608394
+  },
+  {
+    "path": "rankings[43].ranking_explanation.score",
+    "actual": 0.4635512901476564,
+    "retained": 0.46355129014765617
+  },
+  {
+    "path": "rankings[43].ranking_explanation.wins_contribution",
+    "actual": 0.09716897458681682,
+    "retained": 0.0971689745868168
+  },
+  {
+    "path": "rankings[43].rating",
+    "actual": 10.663759617555563,
+    "retained": 10.663759617555561
+  },
+  {
+    "path": "rankings[44].rank_score",
+    "actual": 0.3795944035768382,
+    "retained": 0.37959440357683816
+  },
+  {
+    "path": "rankings[44].ranking_explanation.rating",
+    "actual": -0.14960001114649907,
+    "retained": -0.14960001114649835
+  },
+  {
+    "path": "rankings[44].ranking_explanation.rating_contribution",
+    "actual": -0.10068475652371377,
+    "retained": -0.1006847565237138
+  },
+  {
+    "path": "rankings[44].ranking_explanation.score",
+    "actual": 0.3795944035768382,
+    "retained": 0.37959440357683816
+  },
+  {
+    "path": "rankings[44].ranking_explanation.wins_contribution",
+    "actual": 0.480292360100552,
+    "retained": 0.48029236010055193
+  },
+  {
+    "path": "rankings[44].rating",
+    "actual": -0.14960001114649907,
+    "retained": -0.14960001114649835
+  },
+  {
+    "path": "rankings[45].rank_score",
+    "actual": 0.37293282987067927,
+    "retained": 0.3729328298706791
+  },
+  {
+    "path": "rankings[45].ranking_explanation.rating_contribution",
+    "actual": 0.2757653552838624,
+    "retained": 0.2757653552838623
+  },
+  {
+    "path": "rankings[45].ranking_explanation.score",
+    "actual": 0.37293282987067927,
+    "retained": 0.3729328298706791
+  },
+  {
+    "path": "rankings[45].ranking_explanation.wins_contribution",
+    "actual": 0.09716897458681682,
+    "retained": 0.0971689745868168
+  },
+  {
+    "path": "rankings[46].ranking_explanation.rating_contribution",
+    "actual": 0.46691612934371163,
+    "retained": 0.4669161293437116
+  },
+  {
+    "path": "rankings[46].ranking_explanation.wins_contribution",
+    "actual": -0.09439271817005078,
+    "retained": -0.09439271817005077
+  },
+  {
+    "path": "rankings[47].rank_score",
+    "actual": 0.34385392874626997,
+    "retained": 0.3438539287462698
+  },
+  {
+    "path": "rankings[47].ranking_explanation.rating",
+    "actual": -1.9325689093825786,
+    "retained": -1.9325689093825782
+  },
+  {
+    "path": "rankings[47].ranking_explanation.rating_contribution",
+    "actual": -0.1776984826846068,
+    "retained": -0.17769848268460686
+  },
+  {
+    "path": "rankings[47].ranking_explanation.score",
+    "actual": 0.34385392874626997,
+    "retained": 0.3438539287462698
+  },
+  {
+    "path": "rankings[47].ranking_explanation.wins_contribution",
+    "actual": 0.5215595114308768,
+    "retained": 0.5215595114308766
+  },
+  {
+    "path": "rankings[47].rating",
+    "actual": -1.9325689093825786,
+    "retained": -1.9325689093825782
+  },
+  {
+    "path": "rankings[48].rank_score",
+    "actual": 0.34285088590324,
+    "retained": 0.34285088590324003
+  },
+  {
+    "path": "rankings[48].ranking_explanation.rating",
+    "actual": 12.30442809734268,
+    "retained": 12.304428097342681
+  },
+  {
+    "path": "rankings[48].ranking_explanation.score",
+    "actual": 0.34285088590324,
+    "retained": 0.34285088590324003
+  },
+  {
+    "path": "rankings[48].ranking_explanation.wins_contribution",
+    "actual": -0.09439271817005078,
+    "retained": -0.09439271817005077
+  },
+  {
+    "path": "rankings[48].rating",
+    "actual": 12.30442809734268,
+    "retained": 12.304428097342681
+  },
+  {
+    "path": "rankings[49].rank_score",
+    "actual": 0.33190314292257245,
+    "retained": 0.33190314292257234
+  },
+  {
+    "path": "rankings[49].ranking_explanation.rating_contribution",
+    "actual": 0.2347359683357556,
+    "retained": 0.23473596833575552
+  },
+  {
+    "path": "rankings[49].ranking_explanation.score",
+    "actual": 0.33190314292257245,
+    "retained": 0.33190314292257234
+  },
+  {
+    "path": "rankings[49].ranking_explanation.wins_contribution",
+    "actual": 0.09716897458681682,
+    "retained": 0.0971689745868168
+  },
+  {
+    "path": "rankings[50].rank_score",
+    "actual": 0.29539655970455775,
+    "retained": 0.29539655970455764
+  },
+  {
+    "path": "rankings[50].ranking_explanation.rating_contribution",
+    "actual": 0.006668392360873378,
+    "retained": 0.00666839236087332
+  },
+  {
+    "path": "rankings[50].ranking_explanation.score",
+    "actual": 0.29539655970455775,
+    "retained": 0.29539655970455764
+  },
+  {
+    "path": "rankings[50].ranking_explanation.wins_contribution",
+    "actual": 0.2887306673436844,
+    "retained": 0.28873066734368436
+  },
+  {
+    "path": "rankings[51].rank_score",
+    "actual": 0.2542080373830908,
+    "retained": 0.25420803738309067
+  },
+  {
+    "path": "rankings[51].ranking_explanation.rating",
+    "actual": -3.0525423958229916,
+    "retained": -3.0525423958229894
+  },
+  {
+    "path": "rankings[51].ranking_explanation.score",
+    "actual": 0.2542080373830908,
+    "retained": 0.25420803738309067
+  },
+  {
+    "path": "rankings[51].ranking_explanation.wins_contribution",
+    "actual": 0.480292360100552,
+    "retained": 0.48029236010055193
+  },
+  {
+    "path": "rankings[51].rating",
+    "actual": -3.0525423958229916,
+    "retained": -3.0525423958229894
+  },
+  {
+    "path": "rankings[52].rank_score",
+    "actual": 0.22570839343059007,
+    "retained": 0.22570839343059002
+  },
+  {
+    "path": "rankings[52].ranking_explanation.rating",
+    "actual": 5.157557848272785,
+    "retained": 5.157557848272786
+  },
+  {
+    "path": "rankings[52].ranking_explanation.score",
+    "actual": 0.22570839343059007,
+    "retained": 0.22570839343059002
+  },
+  {
+    "path": "rankings[52].ranking_explanation.wins_contribution",
+    "actual": 0.09716897458681682,
+    "retained": 0.0971689745868168
+  },
+  {
+    "path": "rankings[52].rating",
+    "actual": 5.157557848272785,
+    "retained": 5.157557848272786
+  },
+  {
+    "path": "rankings[53].rank_score",
+    "actual": 0.19019763011331386,
+    "retained": 0.19019763011331375
+  },
+  {
+    "path": "rankings[53].ranking_explanation.rating_contribution",
+    "actual": -0.09853063723037053,
+    "retained": -0.09853063723037059
+  },
+  {
+    "path": "rankings[53].ranking_explanation.score",
+    "actual": 0.19019763011331386,
+    "retained": 0.19019763011331375
+  },
+  {
+    "path": "rankings[53].ranking_explanation.wins_contribution",
+    "actual": 0.2887306673436844,
+    "retained": 0.28873066734368436
+  },
+  {
+    "path": "rankings[54].rank_score",
+    "actual": 0.17467285131670865,
+    "retained": 0.17467285131670857
+  },
+  {
+    "path": "rankings[54].ranking_explanation.rating_contribution",
+    "actual": 0.07751467672989183,
+    "retained": 0.07751467672989178
+  },
+  {
+    "path": "rankings[54].ranking_explanation.score",
+    "actual": 0.17467285131670865,
+    "retained": 0.17467285131670857
+  },
+  {
+    "path": "rankings[54].ranking_explanation.wins_contribution",
+    "actual": 0.09716897458681682,
+    "retained": 0.0971689745868168
+  },
+  {
+    "path": "rankings[55].rank_score",
+    "actual": 0.17015531346946658,
+    "retained": 0.17015531346946644
+  },
+  {
+    "path": "rankings[55].ranking_explanation.rating",
+    "actual": 8.306046455216014,
+    "retained": 8.306046455216013
+  },
+  {
+    "path": "rankings[55].ranking_explanation.rating_contribution",
+    "actual": 0.2645492316395174,
+    "retained": 0.2645492316395172
+  },
+  {
+    "path": "rankings[55].ranking_explanation.score",
+    "actual": 0.17015531346946658,
+    "retained": 0.17015531346946644
+  },
+  {
+    "path": "rankings[55].ranking_explanation.wins_contribution",
+    "actual": -0.09439271817005078,
+    "retained": -0.09439271817005077
+  },
+  {
+    "path": "rankings[55].rating",
+    "actual": 8.306046455216014,
+    "retained": 8.306046455216013
+  },
+  {
+    "path": "rankings[56].rank_score",
+    "actual": 0.1291388482660508,
+    "retained": 0.1291388482660506
+  },
+  {
+    "path": "rankings[56].ranking_explanation.rating",
+    "actual": 7.3565517113595424,
+    "retained": 7.35655171135954
+  },
+  {
+    "path": "rankings[56].ranking_explanation.rating_contribution",
+    "actual": 0.22353666643610157,
+    "retained": 0.22353666643610137
+  },
+  {
+    "path": "rankings[56].ranking_explanation.score",
+    "actual": 0.1291388482660508,
+    "retained": 0.1291388482660506
+  },
+  {
+    "path": "rankings[56].ranking_explanation.wins_contribution",
+    "actual": -0.09439271817005078,
+    "retained": -0.09439271817005077
+  },
+  {
+    "path": "rankings[56].rating",
+    "actual": 7.3565517113595424,
+    "retained": 7.35655171135954
+  },
+  {
+    "path": "rankings[57].rank_score",
+    "actual": 0.12430244000575599,
+    "retained": 0.12430244000575584
+  },
+  {
+    "path": "rankings[57].ranking_explanation.rating",
+    "actual": 7.244591769287595,
+    "retained": 7.244591769287593
+  },
+  {
+    "path": "rankings[57].ranking_explanation.rating_contribution",
+    "actual": 0.21870065817580678,
+    "retained": 0.2187006581758066
+  },
+  {
+    "path": "rankings[57].ranking_explanation.score",
+    "actual": 0.12430244000575599,
+    "retained": 0.12430244000575584
+  },
+  {
+    "path": "rankings[57].ranking_explanation.wins_contribution",
+    "actual": -0.09439271817005078,
+    "retained": -0.09439271817005077
+  },
+  {
+    "path": "rankings[57].rating",
+    "actual": 7.244591769287595,
+    "retained": 7.244591769287593
+  },
+  {
+    "path": "rankings[58].rank_score",
+    "actual": 0.1067211214334248,
+    "retained": 0.10672112143342488
+  },
+  {
+    "path": "rankings[58].ranking_explanation.rating",
+    "actual": -2.0321325957339917,
+    "retained": -2.032132595733988
+  },
+  {
+    "path": "rankings[58].ranking_explanation.rating_contribution",
+    "actual": -0.18199904591025962,
+    "retained": -0.18199904591025948
+  },
+  {
+    "path": "rankings[58].ranking_explanation.score",
+    "actual": 0.1067211214334248,
+    "retained": 0.10672112143342488
+  },
+  {
+    "path": "rankings[58].ranking_explanation.wins_contribution",
+    "actual": 0.2887306673436844,
+    "retained": 0.28873066734368436
+  },
+  {
+    "path": "rankings[58].rating",
+    "actual": -2.0321325957339917,
+    "retained": -2.032132595733988
+  },
+  {
+    "path": "rankings[59].rank_score",
+    "actual": 0.08649964416581615,
+    "retained": 0.08649964416581606
+  },
+  {
+    "path": "rankings[59].ranking_explanation.rating_contribution",
+    "actual": -0.01066613042100068,
+    "retained": -0.010666130421000739
+  },
+  {
+    "path": "rankings[59].ranking_explanation.score",
+    "actual": 0.08649964416581615,
+    "retained": 0.08649964416581606
+  },
+  {
+    "path": "rankings[59].ranking_explanation.wins_contribution",
+    "actual": 0.09716897458681682,
+    "retained": 0.0971689745868168
+  },
+  {
+    "path": "rankings[60].rank_score",
+    "actual": 0.08130919998378724,
+    "retained": 0.08130919998378708
+  },
+  {
+    "path": "rankings[60].ranking_explanation.rating",
+    "actual": -2.6204751005929325,
+    "retained": -2.6204751005929334
+  },
+  {
+    "path": "rankings[60].ranking_explanation.rating_contribution",
+    "actual": -0.20741196735989717,
+    "retained": -0.20741196735989728
+  },
+  {
+    "path": "rankings[60].ranking_explanation.score",
+    "actual": 0.08130919998378724,
+    "retained": 0.08130919998378708
+  },
+  {
+    "path": "rankings[60].ranking_explanation.wins_contribution",
+    "actual": 0.2887306673436844,
+    "retained": 0.28873066734368436
+  },
+  {
+    "path": "rankings[60].rating",
+    "actual": -2.6204751005929325,
+    "retained": -2.6204751005929334
+  },
+  {
+    "path": "rankings[61].rank_score",
+    "actual": 0.0627896176221269,
+    "retained": 0.06278961762212684
+  },
+  {
+    "path": "rankings[61].ranking_explanation.rating_contribution",
+    "actual": 0.5403181213059128,
+    "retained": 0.5403181213059127
+  },
+  {
+    "path": "rankings[61].ranking_explanation.score",
+    "actual": 0.0627896176221269,
+    "retained": 0.06278961762212684
+  },
+  {
+    "path": "rankings[61].ranking_explanation.wins_contribution",
+    "actual": -0.47751610368378594,
+    "retained": -0.4775161036837859
+  },
+  {
+    "path": "rankings[62].rank_score",
+    "actual": 0.06079886324755631,
+    "retained": 0.06079886324755623
+  },
+  {
+    "path": "rankings[62].ranking_explanation.rating_contribution",
+    "actual": -0.036362011339260515,
+    "retained": -0.03636201133926057
+  },
+  {
+    "path": "rankings[62].ranking_explanation.score",
+    "actual": 0.06079886324755631,
+    "retained": 0.06079886324755623
+  },
+  {
+    "path": "rankings[62].ranking_explanation.wins_contribution",
+    "actual": 0.09716897458681682,
+    "retained": 0.0971689745868168
+  },
+  {
+    "path": "rankings[63].rank_score",
+    "actual": 0.060309983517118214,
+    "retained": 0.060309983517118144
+  },
+  {
+    "path": "rankings[63].ranking_explanation.rating",
+    "actual": 5.763052267327061,
+    "retained": 5.76305226732706
+  },
+  {
+    "path": "rankings[63].ranking_explanation.rating_contribution",
+    "actual": 0.154706901687169,
+    "retained": 0.1547069016871689
+  },
+  {
+    "path": "rankings[63].ranking_explanation.score",
+    "actual": 0.060309983517118214,
+    "retained": 0.060309983517118144
+  },
+  {
+    "path": "rankings[63].ranking_explanation.wins_contribution",
+    "actual": -0.09439271817005078,
+    "retained": -0.09439271817005077
+  },
+  {
+    "path": "rankings[63].rating",
+    "actual": 5.763052267327061,
+    "retained": 5.76305226732706
+  },
+  {
+    "path": "rankings[64].rank_score",
+    "actual": 0.05855932685718627,
+    "retained": 0.05855932685718623
+  },
+  {
+    "path": "rankings[64].ranking_explanation.rating_contribution",
+    "actual": 0.15295564502723705,
+    "retained": 0.152955645027237
+  },
+  {
+    "path": "rankings[64].ranking_explanation.score",
+    "actual": 0.05855932685718627,
+    "retained": 0.05855932685718623
+  },
+  {
+    "path": "rankings[64].ranking_explanation.wins_contribution",
+    "actual": -0.09439271817005078,
+    "retained": -0.09439271817005077
+  },
+  {
+    "path": "rankings[65].rank_score",
+    "actual": 0.04371494414188608,
+    "retained": 0.043714944141886036
+  },
+  {
+    "path": "rankings[65].ranking_explanation.rating_contribution",
+    "actual": 0.13811246231193686,
+    "retained": 0.1381124623119368
+  },
+  {
+    "path": "rankings[65].ranking_explanation.score",
+    "actual": 0.04371494414188608,
+    "retained": 0.043714944141886036
+  },
+  {
+    "path": "rankings[65].ranking_explanation.wins_contribution",
+    "actual": -0.09439271817005078,
+    "retained": -0.09439271817005077
+  },
+  {
+    "path": "rankings[66].rank_score",
+    "actual": 0.033331518491522744,
+    "retained": 0.0333315184915227
+  },
+  {
+    "path": "rankings[66].ranking_explanation.rating_contribution",
+    "actual": 0.12772563666157352,
+    "retained": 0.12772563666157347
+  },
+  {
+    "path": "rankings[66].ranking_explanation.score",
+    "actual": 0.033331518491522744,
+    "retained": 0.0333315184915227
+  },
+  {
+    "path": "rankings[66].ranking_explanation.wins_contribution",
+    "actual": -0.09439271817005078,
+    "retained": -0.09439271817005077
+  },
+  {
+    "path": "rankings[67].rank_score",
+    "actual": 0.01324515076096984,
+    "retained": 0.01324515076096977
+  },
+  {
+    "path": "rankings[67].ranking_explanation.rating",
+    "actual": 0.2385047307677688,
+    "retained": 0.2385047307677692
+  },
+  {
+    "path": "rankings[67].ranking_explanation.rating_contribution",
+    "actual": -0.08392092382584698,
+    "retained": -0.08392092382584702
+  },
+  {
+    "path": "rankings[67].ranking_explanation.score",
+    "actual": 0.01324515076096984,
+    "retained": 0.01324515076096977
+  },
+  {
+    "path": "rankings[67].ranking_explanation.wins_contribution",
+    "actual": 0.09716897458681682,
+    "retained": 0.0971689745868168
+  },
+  {
+    "path": "rankings[67].rating",
+    "actual": 0.2385047307677688,
+    "retained": 0.2385047307677692
+  },
+  {
+    "path": "rankings[68].ranking_explanation.rating_contribution",
+    "actual": 0.2794305755985347,
+    "retained": 0.2794305755985346
+  },
+  {
+    "path": "rankings[68].ranking_explanation.wins_contribution",
+    "actual": -0.28595441092691837,
+    "retained": -0.2859544109269183
+  },
+  {
+    "path": "rankings[69].rank_score",
+    "actual": -0.031049040337352857,
+    "retained": -0.031049040337353038
+  },
+  {
+    "path": "rankings[69].ranking_explanation.rating",
+    "actual": 3.648005615616087,
+    "retained": 3.648005615616084
+  },
+  {
+    "path": "rankings[69].ranking_explanation.rating_contribution",
+    "actual": 0.06334937783269792,
+    "retained": 0.06334937783269773
+  },
+  {
+    "path": "rankings[69].ranking_explanation.score",
+    "actual": -0.031049040337352857,
+    "retained": -0.031049040337353038
+  },
+  {
+    "path": "rankings[69].ranking_explanation.wins_contribution",
+    "actual": -0.09439271817005078,
+    "retained": -0.09439271817005077
+  },
+  {
+    "path": "rankings[69].rating",
+    "actual": 3.648005615616087,
+    "retained": 3.648005615616084
+  },
+  {
+    "path": "rankings[70].rank_score",
+    "actual": -0.035563343246857164,
+    "retained": -0.03556334324685724
+  },
+  {
+    "path": "rankings[70].ranking_explanation.rating",
+    "actual": 3.5434519025278814,
+    "retained": 3.5434519025278806
+  },
+  {
+    "path": "rankings[70].ranking_explanation.rating_contribution",
+    "actual": 0.05883327492319362,
+    "retained": 0.058833274923193526
+  },
+  {
+    "path": "rankings[70].ranking_explanation.score",
+    "actual": -0.035563343246857164,
+    "retained": -0.03556334324685724
+  },
+  {
+    "path": "rankings[70].ranking_explanation.wins_contribution",
+    "actual": -0.09439271817005078,
+    "retained": -0.09439271817005077
+  },
+  {
+    "path": "rankings[70].rating",
+    "actual": 3.5434519025278814,
+    "retained": 3.5434519025278806
+  },
+  {
+    "path": "rankings[71].rank_score",
+    "actual": -0.03603968046935721,
+    "retained": -0.03603968046935754
+  },
+  {
+    "path": "rankings[71].ranking_explanation.rating",
+    "actual": -10.843526735822289,
+    "retained": -10.843526735822293
+  },
+  {
+    "path": "rankings[71].ranking_explanation.rating_contribution",
+    "actual": -0.5625992325269786,
+    "retained": -0.5625992325269789
+  },
+  {
+    "path": "rankings[71].ranking_explanation.score",
+    "actual": -0.03603968046935721,
+    "retained": -0.03603968046935754
+  },
+  {
+    "path": "rankings[71].ranking_explanation.wins_contribution",
+    "actual": 0.5265681520576214,
+    "retained": 0.5265681520576213
+  },
+  {
+    "path": "rankings[71].rating",
+    "actual": -10.843526735822289,
+    "retained": -10.843526735822293
+  },
+  {
+    "path": "rankings[72].rank_score",
+    "actual": -0.09746359038382248,
+    "retained": -0.09746359038382264
+  },
+  {
+    "path": "rankings[72].ranking_explanation.rating",
+    "actual": -6.7593115450842145,
+    "retained": -6.759311545084216
+  },
+  {
+    "path": "rankings[72].ranking_explanation.rating_contribution",
+    "actual": -0.3861852577275069,
+    "retained": -0.386185257727507
+  },
+  {
+    "path": "rankings[72].ranking_explanation.score",
+    "actual": -0.09746359038382248,
+    "retained": -0.09746359038382264
+  },
+  {
+    "path": "rankings[72].ranking_explanation.wins_contribution",
+    "actual": 0.2887306673436844,
+    "retained": 0.28873066734368436
+  },
+  {
+    "path": "rankings[72].rating",
+    "actual": -6.7593115450842145,
+    "retained": -6.759311545084216
+  },
+  {
+    "path": "rankings[73].rank_score",
+    "actual": -0.10669587009911113,
+    "retained": -0.10669587009911108
+  },
+  {
+    "path": "rankings[73].ranking_explanation.rating",
+    "actual": 6.3314734767116985,
+    "retained": 6.3314734767117
+  },
+  {
+    "path": "rankings[73].ranking_explanation.score",
+    "actual": -0.10669587009911113,
+    "retained": -0.10669587009911108
+  },
+  {
+    "path": "rankings[73].ranking_explanation.wins_contribution",
+    "actual": -0.28595441092691837,
+    "retained": -0.2859544109269183
+  },
+  {
+    "path": "rankings[73].rating",
+    "actual": 6.3314734767116985,
+    "retained": 6.3314734767117
+  },
+  {
+    "path": "rankings[74].rank_score",
+    "actual": -0.10843857663040804,
+    "retained": -0.1084385766304079
+  },
+  {
+    "path": "rankings[74].ranking_explanation.rating",
+    "actual": 6.29137988123219,
+    "retained": 6.291379881232193
+  },
+  {
+    "path": "rankings[74].ranking_explanation.rating_contribution",
+    "actual": 0.17752753429651033,
+    "retained": 0.17752753429651041
+  },
+  {
+    "path": "rankings[74].ranking_explanation.score",
+    "actual": -0.10843857663040804,
+    "retained": -0.1084385766304079
+  },
+  {
+    "path": "rankings[74].ranking_explanation.wins_contribution",
+    "actual": -0.28595441092691837,
+    "retained": -0.2859544109269183
+  },
+  {
+    "path": "rankings[74].rating",
+    "actual": 6.29137988123219,
+    "retained": 6.291379881232193
+  },
+  {
+    "path": "rankings[75].rank_score",
+    "actual": -0.11629270963453503,
+    "retained": -0.11629270963453506
+  },
+  {
+    "path": "rankings[75].ranking_explanation.rating",
+    "actual": 1.674414750882781,
+    "retained": 1.6744147508827814
+  },
+  {
+    "path": "rankings[75].ranking_explanation.rating_contribution",
+    "actual": -0.021898091464484258,
+    "retained": -0.021898091464484296
+  },
+  {
+    "path": "rankings[75].ranking_explanation.score",
+    "actual": -0.11629270963453503,
+    "retained": -0.11629270963453506
+  },
+  {
+    "path": "rankings[75].ranking_explanation.wins_contribution",
+    "actual": -0.09439271817005078,
+    "retained": -0.09439271817005077
+  },
+  {
+    "path": "rankings[75].rating",
+    "actual": 1.674414750882781,
+    "retained": 1.6744147508827814
+  },
+  {
+    "path": "rankings[76].rank_score",
+    "actual": -0.12794615921375552,
+    "retained": -0.12794615921375557
+  },
+  {
+    "path": "rankings[76].ranking_explanation.score",
+    "actual": -0.12794615921375552,
+    "retained": -0.12794615921375557
+  },
+  {
+    "path": "rankings[76].ranking_explanation.wins_contribution",
+    "actual": 0.2887306673436844,
+    "retained": 0.28873066734368436
+  },
+  {
+    "path": "rankings[77].rank_score",
+    "actual": -0.12809643988057667,
+    "retained": -0.12809643988057673
+  },
+  {
+    "path": "rankings[77].ranking_explanation.rating",
+    "actual": -3.0337688049156606,
+    "retained": -3.03376880491566
+  },
+  {
+    "path": "rankings[77].ranking_explanation.rating_contribution",
+    "actual": -0.22526381446739352,
+    "retained": -0.22526381446739355
+  },
+  {
+    "path": "rankings[77].ranking_explanation.score",
+    "actual": -0.12809643988057667,
+    "retained": -0.12809643988057673
+  },
+  {
+    "path": "rankings[77].ranking_explanation.wins_contribution",
+    "actual": 0.09716897458681682,
+    "retained": 0.0971689745868168
+  },
+  {
+    "path": "rankings[77].rating",
+    "actual": -3.0337688049156606,
+    "retained": -3.03376880491566
+  },
+  {
+    "path": "rankings[78].rank_score",
+    "actual": -0.15074127880974417,
+    "retained": -0.15074127880974422
+  },
+  {
+    "path": "rankings[78].ranking_explanation.rating",
+    "actual": -1.9092852598903431,
+    "retained": -1.909285259890343
+  },
+  {
+    "path": "rankings[78].ranking_explanation.rating_contribution",
+    "actual": -0.1766927665401495,
+    "retained": -0.17669276654014957
+  },
+  {
+    "path": "rankings[78].ranking_explanation.score",
+    "actual": -0.15074127880974417,
+    "retained": -0.15074127880974422
+  },
+  {
+    "path": "rankings[78].ranking_explanation.wins_contribution",
+    "actual": 0.025953587730405358,
+    "retained": 0.025953587730405354
+  },
+  {
+    "path": "rankings[78].rating",
+    "actual": -1.9092852598903431,
+    "retained": -1.909285259890343
+  },
+  {
+    "path": "rankings[79].rank_score",
+    "actual": -0.1768037478764895,
+    "retained": -0.17680374787648961
+  },
+  {
+    "path": "rankings[79].ranking_explanation.rating",
+    "actual": -4.161390743553752,
+    "retained": -4.161390743553751
+  },
+  {
+    "path": "rankings[79].ranking_explanation.rating_contribution",
+    "actual": -0.27397042246330633,
+    "retained": -0.2739704224633064
+  },
+  {
+    "path": "rankings[79].ranking_explanation.score",
+    "actual": -0.1768037478764895,
+    "retained": -0.17680374787648961
+  },
+  {
+    "path": "rankings[79].ranking_explanation.wins_contribution",
+    "actual": 0.09716897458681682,
+    "retained": 0.0971689745868168
+  },
+  {
+    "path": "rankings[79].rating",
+    "actual": -4.161390743553752,
+    "retained": -4.161390743553751
+  },
+  {
+    "path": "rankings[80].rank_score",
+    "actual": -0.17740336995841174,
+    "retained": -0.17740336995841177
+  },
+  {
+    "path": "rankings[80].ranking_explanation.rating",
+    "actual": 0.2598079218435592,
+    "retained": 0.2598079218435596
+  },
+  {
+    "path": "rankings[80].ranking_explanation.rating_contribution",
+    "actual": -0.08300075178836096,
+    "retained": -0.083000751788361
+  },
+  {
+    "path": "rankings[80].ranking_explanation.score",
+    "actual": -0.17740336995841174,
+    "retained": -0.17740336995841177
+  },
+  {
+    "path": "rankings[80].ranking_explanation.wins_contribution",
+    "actual": -0.09439271817005078,
+    "retained": -0.09439271817005077
+  },
+  {
+    "path": "rankings[80].rating",
+    "actual": 0.2598079218435592,
+    "retained": 0.2598079218435596
+  },
+  {
+    "path": "rankings[81].rank_score",
+    "actual": -0.19341011830434252,
+    "retained": -0.19341011830434257
+  },
+  {
+    "path": "rankings[81].ranking_explanation.rating_contribution",
+    "actual": 0.28411028537944344,
+    "retained": 0.28411028537944333
+  },
+  {
+    "path": "rankings[81].ranking_explanation.score",
+    "actual": -0.19341011830434252,
+    "retained": -0.19341011830434257
+  },
+  {
+    "path": "rankings[81].ranking_explanation.wins_contribution",
+    "actual": -0.47751610368378594,
+    "retained": -0.4775161036837859
+  },
+  {
+    "path": "rankings[82].rank_score",
+    "actual": -0.2196188452304566,
+    "retained": -0.21961884523045666
+  },
+  {
+    "path": "rankings[82].ranking_explanation.rating",
+    "actual": -5.1523571791469776,
+    "retained": -5.152357179146977
+  },
+  {
+    "path": "rankings[82].ranking_explanation.score",
+    "actual": -0.2196188452304566,
+    "retained": -0.21961884523045666
+  },
+  {
+    "path": "rankings[82].ranking_explanation.wins_contribution",
+    "actual": 0.09716897458681682,
+    "retained": 0.0971689745868168
+  },
+  {
+    "path": "rankings[82].rating",
+    "actual": -5.1523571791469776,
+    "retained": -5.152357179146977
+  },
+  {
+    "path": "rankings[83].ranking_explanation.rating_contribution",
+    "actual": 0.06000909638670951,
+    "retained": 0.060009096386709454
+  },
+  {
+    "path": "rankings[83].ranking_explanation.wins_contribution",
+    "actual": -0.28595441092691837,
+    "retained": -0.2859544109269183
+  },
+  {
+    "path": "rankings[84].ranking_explanation.rating",
+    "actual": 2.626250782326005,
+    "retained": 2.6262507823260055
+  },
+  {
+    "path": "rankings[84].ranking_explanation.rating_contribution",
+    "actual": 0.019215603534997183,
+    "retained": 0.019215603534997145
+  },
+  {
+    "path": "rankings[84].ranking_explanation.wins_contribution",
+    "actual": -0.28595441092691837,
+    "retained": -0.2859544109269183
+  },
+  {
+    "path": "rankings[84].rating",
+    "actual": 2.626250782326005,
+    "retained": 2.6262507823260055
+  },
+  {
+    "path": "rankings[85].rank_score",
+    "actual": -0.2691052595626437,
+    "retained": -0.26910525956264375
+  },
+  {
+    "path": "rankings[85].ranking_explanation.rating_contribution",
+    "actual": -0.20248059087124393,
+    "retained": -0.20248059087124398
+  },
+  {
+    "path": "rankings[85].ranking_explanation.score",
+    "actual": -0.2691052595626437,
+    "retained": -0.26910525956264375
+  },
+  {
+    "path": "rankings[85].ranking_explanation.wins_contribution",
+    "actual": -0.06661436869139976,
+    "retained": -0.06661436869139975
+  },
+  {
+    "path": "rankings[86].ranking_explanation.rating",
+    "actual": 2.367703833590411,
+    "retained": 2.3677038335904106
+  },
+  {
+    "path": "rankings[86].ranking_explanation.rating_contribution",
+    "actual": 0.008047902332044948,
+    "retained": 0.008047902332044872
+  },
+  {
+    "path": "rankings[86].ranking_explanation.wins_contribution",
+    "actual": -0.28595441092691837,
+    "retained": -0.2859544109269183
+  },
+  {
+    "path": "rankings[86].rating",
+    "actual": 2.367703833590411,
+    "retained": 2.3677038335904106
+  },
+  {
+    "path": "rankings[87].rank_score",
+    "actual": -0.295804638796771,
+    "retained": -0.29580463879677105
+  },
+  {
+    "path": "rankings[87].ranking_explanation.rating",
+    "actual": -6.9161791867251425,
+    "retained": -6.916179186725142
+  },
+  {
+    "path": "rankings[87].ranking_explanation.score",
+    "actual": -0.295804638796771,
+    "retained": -0.29580463879677105
+  },
+  {
+    "path": "rankings[87].ranking_explanation.wins_contribution",
+    "actual": 0.09716897458681682,
+    "retained": 0.0971689745868168
+  },
+  {
+    "path": "rankings[87].rating",
+    "actual": -6.9161791867251425,
+    "retained": -6.916179186725142
+  },
+  {
+    "path": "rankings[88].rank_score",
+    "actual": -0.30364696884948494,
+    "retained": -0.3036469688494849
+  },
+  {
+    "path": "rankings[88].ranking_explanation.rating",
+    "actual": 1.7718177324913245,
+    "retained": 1.7718177324913251
+  },
+  {
+    "path": "rankings[88].ranking_explanation.rating_contribution",
+    "actual": -0.017690857922566562,
+    "retained": -0.01769085792256659
+  },
+  {
+    "path": "rankings[88].ranking_explanation.score",
+    "actual": -0.30364696884948494,
+    "retained": -0.3036469688494849
+  },
+  {
+    "path": "rankings[88].ranking_explanation.wins_contribution",
+    "actual": -0.28595441092691837,
+    "retained": -0.2859544109269183
+  },
+  {
+    "path": "rankings[88].rating",
+    "actual": 1.7718177324913245,
+    "retained": 1.7718177324913251
+  },
+  {
+    "path": "rankings[89].rank_score",
+    "actual": -0.33852230465222927,
+    "retained": -0.3385223046522292
+  },
+  {
+    "path": "rankings[89].ranking_explanation.rating",
+    "actual": 5.399562697168663,
+    "retained": 5.3995626971686645
+  },
+  {
+    "path": "rankings[89].ranking_explanation.rating_contribution",
+    "actual": 0.13900629903155667,
+    "retained": 0.1390062990315567
+  },
+  {
+    "path": "rankings[89].ranking_explanation.score",
+    "actual": -0.33852230465222927,
+    "retained": -0.3385223046522292
+  },
+  {
+    "path": "rankings[89].ranking_explanation.wins_contribution",
+    "actual": -0.47751610368378594,
+    "retained": -0.4775161036837859
+  },
+  {
+    "path": "rankings[89].rating",
+    "actual": 5.399562697168663,
+    "retained": 5.3995626971686645
+  },
+  {
+    "path": "rankings[90].rank_score",
+    "actual": -0.35882580317528034,
+    "retained": -0.3588258031752803
+  },
+  {
+    "path": "rankings[90].ranking_explanation.rating",
+    "actual": 4.929477631127235,
+    "retained": 4.929477631127236
+  },
+  {
+    "path": "rankings[90].ranking_explanation.rating_contribution",
+    "actual": 0.11870140050850557,
+    "retained": 0.11870140050850556
+  },
+  {
+    "path": "rankings[90].ranking_explanation.score",
+    "actual": -0.35882580317528034,
+    "retained": -0.3588258031752803
+  },
+  {
+    "path": "rankings[90].ranking_explanation.wins_contribution",
+    "actual": -0.47751610368378594,
+    "retained": -0.4775161036837859
+  },
+  {
+    "path": "rankings[90].rating",
+    "actual": 4.929477631127235,
+    "retained": 4.929477631127236
+  },
+  {
+    "path": "rankings[91].rank_score",
+    "actual": -0.36992094715444,
+    "retained": -0.3699209471544399
+  },
+  {
+    "path": "rankings[91].ranking_explanation.rating",
+    "actual": -8.632113045302814,
+    "retained": -8.632113045302809
+  },
+  {
+    "path": "rankings[91].ranking_explanation.rating_contribution",
+    "actual": -0.4670792217412569,
+    "retained": -0.4670792217412567
+  },
+  {
+    "path": "rankings[91].ranking_explanation.score",
+    "actual": -0.36992094715444,
+    "retained": -0.3699209471544399
+  },
+  {
+    "path": "rankings[91].ranking_explanation.wins_contribution",
+    "actual": 0.09716897458681682,
+    "retained": 0.0971689745868168
+  },
+  {
+    "path": "rankings[91].rating",
+    "actual": -8.632113045302814,
+    "retained": -8.632113045302809
+  },
+  {
+    "path": "rankings[92].rank_score",
+    "actual": -0.41590983576534074,
+    "retained": -0.4159098357653408
+  },
+  {
+    "path": "rankings[92].ranking_explanation.score",
+    "actual": -0.41590983576534074,
+    "retained": -0.4159098357653408
+  },
+  {
+    "path": "rankings[92].ranking_explanation.wins_contribution",
+    "actual": 0.09716897458681682,
+    "retained": 0.0971689745868168
+  },
+  {
+    "path": "rankings[93].rank_score",
+    "actual": -0.4189313969317085,
+    "retained": -0.4189313969317086
+  },
+  {
+    "path": "rankings[93].ranking_explanation.rating_contribution",
+    "actual": -0.32453557876165773,
+    "retained": -0.32453557876165784
+  },
+  {
+    "path": "rankings[93].ranking_explanation.score",
+    "actual": -0.4189313969317085,
+    "retained": -0.4189313969317086
+  },
+  {
+    "path": "rankings[93].ranking_explanation.wins_contribution",
+    "actual": -0.09439271817005078,
+    "retained": -0.09439271817005077
+  },
+  {
+    "path": "rankings[94].ranking_explanation.rating_contribution",
+    "actual": 0.05421612072706639,
+    "retained": 0.05421612072706634
+  },
+  {
+    "path": "rankings[94].ranking_explanation.wins_contribution",
+    "actual": -0.47751610368378594,
+    "retained": -0.4775161036837859
+  },
+  {
+    "path": "rankings[95].rank_score",
+    "actual": -0.42428014800455627,
+    "retained": -0.42428014800455643
+  },
+  {
+    "path": "rankings[95].ranking_explanation.rating_contribution",
+    "actual": -0.5214358225913731,
+    "retained": -0.5214358225913732
+  },
+  {
+    "path": "rankings[95].ranking_explanation.score",
+    "actual": -0.42428014800455627,
+    "retained": -0.42428014800455643
+  },
+  {
+    "path": "rankings[95].ranking_explanation.wins_contribution",
+    "actual": 0.09716897458681682,
+    "retained": 0.0971689745868168
+  },
+  {
+    "path": "rankings[96].ranking_explanation.rating",
+    "actual": -5.655895828050685,
+    "retained": -5.655895828050684
+  },
+  {
+    "path": "rankings[96].ranking_explanation.wins_contribution",
+    "actual": -0.09439271817005078,
+    "retained": -0.09439271817005077
+  },
+  {
+    "path": "rankings[96].rating",
+    "actual": -5.655895828050685,
+    "retained": -5.655895828050684
+  },
+  {
+    "path": "rankings[97].ranking_explanation.rating_contribution",
+    "actual": -0.338547608055476,
+    "retained": -0.33854760805547607
+  },
+  {
+    "path": "rankings[97].ranking_explanation.wins_contribution",
+    "actual": -0.09439271817005078,
+    "retained": -0.09439271817005077
+  },
+  {
+    "path": "rankings[98].ranking_explanation.rating",
+    "actual": -5.943169130483041,
+    "retained": -5.9431691304830405
+  },
+  {
+    "path": "rankings[98].ranking_explanation.rating_contribution",
+    "actual": -0.3509327255669249,
+    "retained": -0.35093272556692495
+  },
+  {
+    "path": "rankings[98].ranking_explanation.wins_contribution",
+    "actual": -0.09439271817005078,
+    "retained": -0.09439271817005077
+  },
+  {
+    "path": "rankings[98].rating",
+    "actual": -5.943169130483041,
+    "retained": -5.9431691304830405
+  },
+  {
+    "path": "rankings[99].rank_score",
+    "actual": -0.4743649989098538,
+    "retained": -0.4743649989098539
+  },
+  {
+    "path": "rankings[99].ranking_explanation.rating",
+    "actual": 2.25446155653446,
+    "retained": 2.254461556534457
+  },
+  {
+    "path": "rankings[99].ranking_explanation.rating_contribution",
+    "actual": 0.0031565047739321632,
+    "retained": 0.0031565047739319715
+  },
+  {
+    "path": "rankings[99].ranking_explanation.score",
+    "actual": -0.4743649989098538,
+    "retained": -0.4743649989098539
+  },
+  {
+    "path": "rankings[99].ranking_explanation.wins_contribution",
+    "actual": -0.47751610368378594,
+    "retained": -0.4775161036837859
+  },
+  {
+    "path": "rankings[99].rating",
+    "actual": 2.25446155653446,
+    "retained": 2.254461556534457
+  },
+  {
+    "path": "rankings[100].ranking_explanation.rating_contribution",
+    "actual": -0.22625940488217686,
+    "retained": -0.22625940488217688
+  },
+  {
+    "path": "rankings[100].ranking_explanation.wins_contribution",
+    "actual": -0.28595441092691837,
+    "retained": -0.2859544109269183
+  },
+  {
+    "path": "rankings[101].ranking_explanation.rating",
+    "actual": -3.2035230310146163,
+    "retained": -3.2035230310146168
+  },
+  {
+    "path": "rankings[101].ranking_explanation.rating_contribution",
+    "actual": -0.2325961944636868,
+    "retained": -0.23259619446368687
+  },
+  {
+    "path": "rankings[101].ranking_explanation.wins_contribution",
+    "actual": -0.28595441092691837,
+    "retained": -0.2859544109269183
+  },
+  {
+    "path": "rankings[101].rating",
+    "actual": -3.2035230310146163,
+    "retained": -3.2035230310146168
+  },
+  {
+    "path": "rankings[102].rank_score",
+    "actual": -0.5357490535622468,
+    "retained": -0.5357490535622469
+  },
+  {
+    "path": "rankings[102].ranking_explanation.rating",
+    "actual": 0.8333447095140626,
+    "retained": 0.8333447095140597
+  },
+  {
+    "path": "rankings[102].ranking_explanation.rating_contribution",
+    "actual": -0.05822734987846074,
+    "retained": -0.058227349878460906
+  },
+  {
+    "path": "rankings[102].ranking_explanation.score",
+    "actual": -0.5357490535622468,
+    "retained": -0.5357490535622469
+  },
+  {
+    "path": "rankings[102].ranking_explanation.wins_contribution",
+    "actual": -0.47751610368378594,
+    "retained": -0.4775161036837859
+  },
+  {
+    "path": "rankings[102].rating",
+    "actual": 0.8333447095140626,
+    "retained": 0.8333447095140597
+  },
+  {
+    "path": "rankings[103].ranking_explanation.rating",
+    "actual": -6.010745929484976,
+    "retained": -6.010745929484975
+  },
+  {
+    "path": "rankings[103].ranking_explanation.wins_contribution",
+    "actual": -0.2147390240705069,
+    "retained": -0.21473902407050688
+  },
+  {
+    "path": "rankings[103].rating",
+    "actual": -6.010745929484976,
+    "retained": -6.010745929484975
+  },
+  {
+    "path": "rankings[104].ranking_explanation.rating_contribution",
+    "actual": -0.302776294412911,
+    "retained": -0.30277629441291104
+  },
+  {
+    "path": "rankings[104].ranking_explanation.wins_contribution",
+    "actual": -0.28595441092691837,
+    "retained": -0.2859544109269183
+  },
+  {
+    "path": "rankings[105].rank_score",
+    "actual": -0.6376626585837044,
+    "retained": -0.6376626585837045
+  },
+  {
+    "path": "rankings[105].ranking_explanation.rating_contribution",
+    "actual": -0.5432612404136536,
+    "retained": -0.5432612404136538
+  },
+  {
+    "path": "rankings[105].ranking_explanation.score",
+    "actual": -0.6376626585837044,
+    "retained": -0.6376626585837045
+  },
+  {
+    "path": "rankings[105].ranking_explanation.wins_contribution",
+    "actual": -0.09439271817005078,
+    "retained": -0.09439271817005077
+  },
+  {
+    "path": "rankings[106].rank_score",
+    "actual": -0.7203421838632327,
+    "retained": -0.7203421838632328
+  },
+  {
+    "path": "rankings[106].ranking_explanation.rating",
+    "actual": 0.9946922876915115,
+    "retained": 0.9946922876915089
+  },
+  {
+    "path": "rankings[106].ranking_explanation.rating_contribution",
+    "actual": -0.051258087422579104,
+    "retained": -0.05125808742257928
+  },
+  {
+    "path": "rankings[106].ranking_explanation.score",
+    "actual": -0.7203421838632327,
+    "retained": -0.7203421838632328
+  },
+  {
+    "path": "rankings[106].ranking_explanation.wins_contribution",
+    "actual": -0.6690777964406536,
+    "retained": -0.6690777964406535
+  },
+  {
+    "path": "rankings[106].rating",
+    "actual": 0.9946922876915115,
+    "retained": 0.9946922876915089
+  },
+  {
+    "path": "rankings[107].ranking_explanation.rating_contribution",
+    "actual": -0.44324470597591953,
+    "retained": -0.4432447059759196
+  },
+  {
+    "path": "rankings[107].ranking_explanation.wins_contribution",
+    "actual": -0.28595441092691837,
+    "retained": -0.2859544109269183
+  },
+  {
+    "path": "rankings[108].ranking_explanation.rating_contribution",
+    "actual": -0.4470160414253018,
+    "retained": -0.44701604142530194
+  },
+  {
+    "path": "rankings[108].ranking_explanation.wins_contribution",
+    "actual": -0.28595441092691837,
+    "retained": -0.2859544109269183
+  },
+  {
+    "path": "rankings[109].ranking_explanation.rating",
+    "actual": -4.290856312056757,
+    "retained": -4.290856312056755
+  },
+  {
+    "path": "rankings[109].ranking_explanation.wins_contribution",
+    "actual": -0.47751610368378594,
+    "retained": -0.4775161036837859
+  },
+  {
+    "path": "rankings[109].rating",
+    "actual": -4.290856312056757,
+    "retained": -4.290856312056755
+  },
+  {
+    "path": "rankings[110].rank_score",
+    "actual": -0.7617088229700467,
+    "retained": -0.7617088229700466
+  },
+  {
+    "path": "rankings[110].ranking_explanation.rating",
+    "actual": -8.832721265146214,
+    "retained": -8.832721265146212
+  },
+  {
+    "path": "rankings[110].ranking_explanation.score",
+    "actual": -0.7617088229700467,
+    "retained": -0.7617088229700466
+  },
+  {
+    "path": "rankings[110].ranking_explanation.wins_contribution",
+    "actual": -0.28595441092691837,
+    "retained": -0.2859544109269183
+  },
+  {
+    "path": "rankings[110].rating",
+    "actual": -8.832721265146214,
+    "retained": -8.832721265146212
+  },
+  {
+    "path": "rankings[111].rank_score",
+    "actual": -0.8175373372744194,
+    "retained": -0.8175373372744192
+  },
+  {
+    "path": "rankings[111].ranking_explanation.rating",
+    "actual": -1.2556281715655795,
+    "retained": -1.255628171565579
+  },
+  {
+    "path": "rankings[111].ranking_explanation.rating_contribution",
+    "actual": -0.14845864083376575,
+    "retained": -0.14845864083376578
+  },
+  {
+    "path": "rankings[111].ranking_explanation.score",
+    "actual": -0.8175373372744194,
+    "retained": -0.8175373372744192
+  },
+  {
+    "path": "rankings[111].ranking_explanation.wins_contribution",
+    "actual": -0.6690777964406536,
+    "retained": -0.6690777964406535
+  },
+  {
+    "path": "rankings[111].rating",
+    "actual": -1.2556281715655795,
+    "retained": -1.255628171565579
+  },
+  {
+    "path": "rankings[112].ranking_explanation.rating_contribution",
+    "actual": -0.535542851870395,
+    "retained": -0.5355428518703951
+  },
+  {
+    "path": "rankings[112].ranking_explanation.wins_contribution",
+    "actual": -0.28595441092691837,
+    "retained": -0.2859544109269183
+  },
+  {
+    "path": "rankings[113].rank_score",
+    "actual": -0.8338712772923095,
+    "retained": -0.8338712772923096
+  },
+  {
+    "path": "rankings[113].ranking_explanation.rating",
+    "actual": -1.633653001162708,
+    "retained": -1.6336530011627108
+  },
+  {
+    "path": "rankings[113].ranking_explanation.rating_contribution",
+    "actual": -0.16478708085165591,
+    "retained": -0.1647870808516561
+  },
+  {
+    "path": "rankings[113].ranking_explanation.score",
+    "actual": -0.8338712772923095,
+    "retained": -0.8338712772923096
+  },
+  {
+    "path": "rankings[113].ranking_explanation.wins_contribution",
+    "actual": -0.6690777964406536,
+    "retained": -0.6690777964406535
+  },
+  {
+    "path": "rankings[113].rating",
+    "actual": -1.633653001162708,
+    "retained": -1.6336530011627108
+  },
+  {
+    "path": "rankings[114].ranking_explanation.rating",
+    "actual": -2.557944825849146,
+    "retained": -2.5579448258491477
+  },
+  {
+    "path": "rankings[114].ranking_explanation.rating_contribution",
+    "actual": -0.20471102879577102,
+    "retained": -0.20471102879577113
+  },
+  {
+    "path": "rankings[114].ranking_explanation.wins_contribution",
+    "actual": -0.6690777964406536,
+    "retained": -0.6690777964406535
+  },
+  {
+    "path": "rankings[114].rating",
+    "actual": -2.557944825849146,
+    "retained": -2.5579448258491477
+  },
+  {
+    "path": "rankings[115].rank_score",
+    "actual": -0.9012736087526295,
+    "retained": -0.9012736087526296
+  },
+  {
+    "path": "rankings[115].ranking_explanation.rating",
+    "actual": -16.498750298244737,
+    "retained": -16.49875029824474
+  },
+  {
+    "path": "rankings[115].ranking_explanation.rating_contribution",
+    "actual": -0.8068714905825787,
+    "retained": -0.8068714905825788
+  },
+  {
+    "path": "rankings[115].ranking_explanation.score",
+    "actual": -0.9012736087526295,
+    "retained": -0.9012736087526296
+  },
+  {
+    "path": "rankings[115].ranking_explanation.wins_contribution",
+    "actual": -0.09439271817005078,
+    "retained": -0.09439271817005077
+  },
+  {
+    "path": "rankings[115].rating",
+    "actual": -16.498750298244737,
+    "retained": -16.49875029824474
+  },
+  {
+    "path": "rankings[116].rank_score",
+    "actual": -0.9357442262145735,
+    "retained": -0.9357442262145734
+  },
+  {
+    "path": "rankings[116].ranking_explanation.rating",
+    "actual": -8.426966961818366,
+    "retained": -8.426966961818364
+  },
+  {
+    "path": "rankings[116].ranking_explanation.score",
+    "actual": -0.9357442262145735,
+    "retained": -0.9357442262145734
+  },
+  {
+    "path": "rankings[116].ranking_explanation.wins_contribution",
+    "actual": -0.47751610368378594,
+    "retained": -0.4775161036837859
+  },
+  {
+    "path": "rankings[116].rating",
+    "actual": -8.426966961818366,
+    "retained": -8.426966961818364
+  },
+  {
+    "path": "rankings[117].ranking_explanation.rating_contribution",
+    "actual": -0.4723251838080219,
+    "retained": -0.47232518380802196
+  },
+  {
+    "path": "rankings[117].ranking_explanation.wins_contribution",
+    "actual": -0.47751610368378594,
+    "retained": -0.4775161036837859
+  },
+  {
+    "path": "rankings[118].rank_score",
+    "actual": -0.9968869331752528,
+    "retained": -0.9968869331752527
+  },
+  {
+    "path": "rankings[118].ranking_explanation.score",
+    "actual": -0.9968869331752528,
+    "retained": -0.9968869331752527
+  },
+  {
+    "path": "rankings[118].ranking_explanation.wins_contribution",
+    "actual": -0.28595441092691837,
+    "retained": -0.2859544109269183
+  },
+  {
+    "path": "rankings[119].rank_score",
+    "actual": -0.9994659335255963,
+    "retained": -0.9994659335255962
+  },
+  {
+    "path": "rankings[119].ranking_explanation.score",
+    "actual": -0.9994659335255963,
+    "retained": -0.9994659335255962
+  },
+  {
+    "path": "rankings[119].ranking_explanation.wins_contribution",
+    "actual": -0.47751610368378594,
+    "retained": -0.4775161036837859
+  },
+  {
+    "path": "rankings[120].ranking_explanation.rating_contribution",
+    "actual": -0.5455722439326841,
+    "retained": -0.5455722439326842
+  },
+  {
+    "path": "rankings[120].ranking_explanation.wins_contribution",
+    "actual": -0.47751610368378594,
+    "retained": -0.4775161036837859
+  },
+  {
+    "path": "rankings[121].ranking_explanation.rating_contribution",
+    "actual": -0.5551305642766438,
+    "retained": -0.5551305642766439
+  },
+  {
+    "path": "rankings[121].ranking_explanation.wins_contribution",
+    "actual": -0.47751610368378594,
+    "retained": -0.4775161036837859
+  },
+  {
+    "path": "rankings[122].ranking_explanation.wins_contribution",
+    "actual": -0.47751610368378594,
+    "retained": -0.4775161036837859
+  },
+  {
+    "path": "rankings[123].ranking_explanation.rating_contribution",
+    "actual": -0.4372365903393884,
+    "retained": -0.43723659033938844
+  },
+  {
+    "path": "rankings[123].ranking_explanation.wins_contribution",
+    "actual": -0.6690777964406536,
+    "retained": -0.6690777964406535
+  },
+  {
+    "path": "rankings[124].ranking_explanation.rating_contribution",
+    "actual": -0.5569743490625443,
+    "retained": -0.5569743490625444
+  },
+  {
+    "path": "rankings[124].ranking_explanation.wins_contribution",
+    "actual": -0.6690777964406536,
+    "retained": -0.6690777964406535
+  },
+  {
+    "path": "rankings[125].ranking_explanation.rating_contribution",
+    "actual": -0.6129866685599054,
+    "retained": -0.6129866685599055
+  },
+  {
+    "path": "rankings[125].ranking_explanation.wins_contribution",
+    "actual": -0.6690777964406536,
+    "retained": -0.6690777964406535
+  },
+  {
+    "path": "rankings[126].rank_score",
+    "actual": -1.3298482816440922,
+    "retained": -1.329848281644092
+  },
+  {
+    "path": "rankings[126].ranking_explanation.score",
+    "actual": -1.3298482816440922,
+    "retained": -1.329848281644092
+  },
+  {
+    "path": "rankings[126].ranking_explanation.wins_contribution",
+    "actual": -0.6690777964406536,
+    "retained": -0.6690777964406535
+  },
+  {
+    "path": "rankings[127].rank_score",
+    "actual": -1.4142154272950884,
+    "retained": -1.4142154272950882
+  },
+  {
+    "path": "rankings[127].ranking_explanation.score",
+    "actual": -1.4142154272950884,
+    "retained": -1.4142154272950882
+  },
+  {
+    "path": "rankings[127].ranking_explanation.wins_contribution",
+    "actual": -0.8606394891975212,
+    "retained": -0.860639489197521
+  },
+  {
+    "path": "rankings[128].ranking_explanation.rating_contribution",
+    "actual": -0.8427475562707173,
+    "retained": -0.8427475562707174
+  },
+  {
+    "path": "rankings[128].ranking_explanation.wins_contribution",
+    "actual": -0.6690777964406536,
+    "retained": -0.6690777964406535
+  },
+  {
+    "path": "rankings[129].ranking_explanation.wins_contribution",
+    "actual": -0.6690777964406536,
+    "retained": -0.6690777964406535
+  },
+  {
+    "path": "rankings[130].ranking_explanation.rating",
+    "actual": -18.517833213154876,
+    "retained": -18.51783321315488
+  },
+  {
+    "path": "rankings[130].ranking_explanation.rating_contribution",
+    "actual": -0.8940839477706221,
+    "retained": -0.8940839477706223
+  },
+  {
+    "path": "rankings[130].ranking_explanation.wins_contribution",
+    "actual": -0.6690777964406536,
+    "retained": -0.6690777964406535
+  },
+  {
+    "path": "rankings[130].rating",
+    "actual": -18.517833213154876,
+    "retained": -18.51783321315488
+  },
+  {
+    "path": "rankings[131].ranking_explanation.rating_contribution",
+    "actual": -0.8577189649984289,
+    "retained": -0.8577189649984291
+  },
+  {
+    "path": "rankings[131].ranking_explanation.wins_contribution",
+    "actual": -0.8606394891975212,
+    "retained": -0.860639489197521
+  },
+  {
+    "path": "rankings[132].rank_score",
+    "actual": -1.7200471245240736,
+    "retained": -1.7200471245240734
+  },
+  {
+    "path": "rankings[132].ranking_explanation.rating_contribution",
+    "actual": -0.8593935353265524,
+    "retained": -0.8593935353265525
+  },
+  {
+    "path": "rankings[132].ranking_explanation.score",
+    "actual": -1.7200471245240736,
+    "retained": -1.7200471245240734
+  },
+  {
+    "path": "rankings[132].ranking_explanation.wins_contribution",
+    "actual": -0.8606394891975212,
+    "retained": -0.860639489197521
+  },
+  {
+    "path": "rankings[133].rank_score",
+    "actual": -1.8299929482129653,
+    "retained": -1.829992948212965
+  },
+  {
+    "path": "rankings[133].ranking_explanation.score",
+    "actual": -1.8299929482129653,
+    "retained": -1.829992948212965
+  },
+  {
+    "path": "rankings[133].ranking_explanation.wins_contribution",
+    "actual": -1.0522011819543888,
+    "retained": -1.0522011819543886
+  },
+  {
+    "path": "rankings[134].ranking_explanation.rating",
+    "actual": -20.49619177208855,
+    "retained": -20.496191772088554
+  },
+  {
+    "path": "rankings[134].ranking_explanation.rating_contribution",
+    "actual": -0.9795373532991819,
+    "retained": -0.979537353299182
+  },
+  {
+    "path": "rankings[134].ranking_explanation.wins_contribution",
+    "actual": -0.8606394891975212,
+    "retained": -0.860639489197521
+  },
+  {
+    "path": "rankings[134].rating",
+    "actual": -20.49619177208855,
+    "retained": -20.496191772088554
+  },
+  {
+    "path": "rankings[135].ranking_explanation.rating_contribution",
+    "actual": -0.8163064633346165,
+    "retained": -0.8163064633346168
+  },
+  {
+    "path": "rankings[135].ranking_explanation.wins_contribution",
+    "actual": -1.0522011819543888,
+    "retained": -1.0522011819543886
+  },
+  {
+    "path": "rankings[136].rank_score",
+    "actual": -1.9590630100068673,
+    "retained": -1.9590630100068671
+  },
+  {
+    "path": "rankings[136].ranking_explanation.rating",
+    "actual": -18.81344724517039,
+    "retained": -18.813447245170387
+  },
+  {
+    "path": "rankings[136].ranking_explanation.score",
+    "actual": -1.9590630100068673,
+    "retained": -1.9590630100068671
+  },
+  {
+    "path": "rankings[136].ranking_explanation.wins_contribution",
+    "actual": -1.0522011819543888,
+    "retained": -1.0522011819543886
+  },
+  {
+    "path": "rankings[136].rating",
+    "actual": -18.81344724517039,
+    "retained": -18.813447245170387
+  },
+  {
+    "path": "rankings[137].ranking_explanation.wins_contribution",
+    "actual": -1.0522011819543888,
+    "retained": -1.0522011819543886
+  },
+  {
+    "path": "predictions[14].home_margin",
+    "actual": 3.9817322736143197,
+    "retained": 3.981732273614316
+  },
+  {
+    "path": "predictions[14].home_win_probability",
+    "actual": 0.6246537922657671,
+    "retained": 0.624653792265767
+  },
+  {
+    "path": "predictions[15].home_margin",
+    "actual": 1.2688195335228039,
+    "retained": 1.2688195335228047
+  },
+  {
+    "path": "predictions[15].home_win_probability",
+    "actual": 0.5404884433642313,
+    "retained": 0.5404884433642314
+  },
+  {
+    "path": "predictions[16].home_margin",
+    "actual": 2.3158739024116137,
+    "retained": 2.3158739024116066
+  },
+  {
+    "path": "predictions[16].home_win_probability",
+    "actual": 0.5735254987323285,
+    "retained": 0.5735254987323283
+  },
+  {
+    "path": "predictions[17].home_margin",
+    "actual": 8.563339089600213,
+    "retained": 8.56333908960021
+  },
+  {
+    "path": "predictions[19].home_margin",
+    "actual": -8.943652989073971,
+    "retained": -8.943652989073975
+  },
+  {
+    "path": "predictions[19].home_win_probability",
+    "actual": 0.2415712206918285,
+    "retained": 0.2415712206918284
+  },
+  {
+    "path": "predictions[22].home_margin",
+    "actual": 3.1392515805104213,
+    "retained": 3.1392515805104204
+  },
+  {
+    "path": "predictions[24].home_margin",
+    "actual": 9.818821257672349,
+    "retained": 9.81882125767235
+  },
+  {
+    "path": "predictions[47].home_margin",
+    "actual": 4.101460669594633,
+    "retained": 4.1014606695946325
+  },
+  {
+    "path": "conference_standings.ACC[0].projected_wins",
+    "actual": 11.624653792265768,
+    "retained": 11.624653792265766
+  },
+  {
+    "path": "conference_standings.ACC[1].projected_wins",
+    "actual": 11.375346207734232,
+    "retained": 11.375346207734234
+  },
+  {
+    "path": "conference_standings.ACC[1].rating",
+    "actual": 19.31638735115549,
+    "retained": 19.316387351155495
+  },
+  {
+    "path": "conference_standings.ACC[2].rating",
+    "actual": 15.131423904207455,
+    "retained": 15.131423904207459
+  },
+  {
+    "path": "conference_standings.ACC[3].rating",
+    "actual": 7.488740682493154,
+    "retained": 7.488740682493155
+  },
+  {
+    "path": "conference_standings.ACC[6].rating",
+    "actual": -3.0337688049156606,
+    "retained": -3.03376880491566
+  },
+  {
+    "path": "conference_standings.ACC[8].rating",
+    "actual": 8.306046455216014,
+    "retained": 8.306046455216013
+  },
+  {
+    "path": "conference_standings.ACC[9].rating",
+    "actual": 6.3314734767116985,
+    "retained": 6.3314734767117
+  },
+  {
+    "path": "conference_standings.ACC[12].rating",
+    "actual": 2.626250782326005,
+    "retained": 2.6262507823260055
+  },
+  {
+    "path": "conference_standings.ACC[13].rating",
+    "actual": 1.7718177324913245,
+    "retained": 1.7718177324913251
+  },
+  {
+    "path": "conference_standings.ACC[14].rating",
+    "actual": 1.674414750882781,
+    "retained": 1.6744147508827814
+  },
+  {
+    "path": "conference_standings.ACC[15].rating",
+    "actual": -4.290856312056757,
+    "retained": -4.290856312056755
+  },
+  {
+    "path": "conference_standings.ACC[16].rating",
+    "actual": -1.2556281715655795,
+    "retained": -1.255628171565579
+  },
+  {
+    "path": "conference_standings.American[0].projected_wins",
+    "actual": 10.54048844336423,
+    "retained": 10.540488443364232
+  },
+  {
+    "path": "conference_standings.American[0].rating",
+    "actual": 2.4822011402125335,
+    "retained": 2.4822011402125344
+  },
+  {
+    "path": "conference_standings.American[1].projected_wins",
+    "actual": 8.45951155663577,
+    "retained": 8.459511556635768
+  },
+  {
+    "path": "conference_standings.American[4].rating",
+    "actual": -1.9092852598903431,
+    "retained": -1.909285259890343
+  },
+  {
+    "path": "conference_standings.American[5].rating",
+    "actual": -4.161390743553752,
+    "retained": -4.161390743553751
+  },
+  {
+    "path": "conference_standings.American[9].rating",
+    "actual": -6.010745929484976,
+    "retained": -6.010745929484975
+  },
+  {
+    "path": "conference_standings.American[10].rating",
+    "actual": 0.2385047307677688,
+    "retained": 0.2385047307677692
+  },
+  {
+    "path": "conference_standings.Big 12[0].rating",
+    "actual": 21.019863906263694,
+    "retained": 21.019863906263687
+  },
+  {
+    "path": "conference_standings.Big 12[3].rating",
+    "actual": 15.230907576211901,
+    "retained": 15.230907576211898
+  },
+  {
+    "path": "conference_standings.Big 12[4].rating",
+    "actual": 12.626207185985331,
+    "retained": 12.62620718598533
+  },
+  {
+    "path": "conference_standings.Big 12[5].rating",
+    "actual": 9.005044598309192,
+    "retained": 9.00504459830919
+  },
+  {
+    "path": "conference_standings.Big 12[7].rating",
+    "actual": 5.763052267327061,
+    "retained": 5.76305226732706
+  },
+  {
+    "path": "conference_standings.Big 12[11].rating",
+    "actual": 3.5434519025278814,
+    "retained": 3.5434519025278806
+  },
+  {
+    "path": "conference_standings.Big 12[12].rating",
+    "actual": 2.367703833590411,
+    "retained": 2.3677038335904106
+  },
+  {
+    "path": "conference_standings.Big Ten[0].rating",
+    "actual": 20.19468855586103,
+    "retained": 20.194688555861028
+  },
+  {
+    "path": "conference_standings.Big Ten[2].rating",
+    "actual": 11.631349466260819,
+    "retained": 11.631349466260817
+  },
+  {
+    "path": "conference_standings.Big Ten[3].rating",
+    "actual": 25.01367879173999,
+    "retained": 25.013678791739988
+  },
+  {
+    "path": "conference_standings.Big Ten[4].rating",
+    "actual": 20.250674674674283,
+    "retained": 20.25067467467428
+  },
+  {
+    "path": "conference_standings.Big Ten[6].rating",
+    "actual": 12.112610147040968,
+    "retained": 12.112610147040966
+  },
+  {
+    "path": "conference_standings.Big Ten[7].rating",
+    "actual": 11.18333166288766,
+    "retained": 11.183331662887657
+  },
+  {
+    "path": "conference_standings.Big Ten[8].rating",
+    "actual": 13.118085114178067,
+    "retained": 13.11808511417806
+  },
+  {
+    "path": "conference_standings.Big Ten[9].rating",
+    "actual": 11.940954199952518,
+    "retained": 11.940954199952516
+  },
+  {
+    "path": "conference_standings.Big Ten[10].rating",
+    "actual": 10.663759617555563,
+    "retained": 10.663759617555561
+  },
+  {
+    "path": "conference_standings.Big Ten[11].rating",
+    "actual": 7.3565517113595424,
+    "retained": 7.35655171135954
+  },
+  {
+    "path": "conference_standings.Big Ten[12].rating",
+    "actual": 3.648005615616087,
+    "retained": 3.648005615616084
+  },
+  {
+    "path": "conference_standings.Big Ten[13].rating",
+    "actual": 7.244591769287595,
+    "retained": 7.244591769287593
+  },
+  {
+    "path": "conference_standings.Big Ten[14].rating",
+    "actual": 2.25446155653446,
+    "retained": 2.254461556534457
+  },
+  {
+    "path": "conference_standings.Big Ten[15].rating",
+    "actual": 0.9946922876915115,
+    "retained": 0.9946922876915089
+  },
+  {
+    "path": "conference_standings.Big Ten[16].rating",
+    "actual": 0.8333447095140626,
+    "retained": 0.8333447095140597
+  },
+  {
+    "path": "conference_standings.Big Ten[17].rating",
+    "actual": -1.633653001162708,
+    "retained": -1.6336530011627108
+  },
+  {
+    "path": "conference_standings.Conference USA[1].rating",
+    "actual": -1.9325689093825786,
+    "retained": -1.9325689093825782
+  },
+  {
+    "path": "conference_standings.Conference USA[2].rating",
+    "actual": -5.655895828050685,
+    "retained": -5.655895828050684
+  },
+  {
+    "path": "conference_standings.Conference USA[4].rating",
+    "actual": -5.943169130483041,
+    "retained": -5.9431691304830405
+  },
+  {
+    "path": "conference_standings.Independent[0].rating",
+    "actual": 28.859034285869125,
+    "retained": 28.85903428586912
+  },
+  {
+    "path": "conference_standings.MAC[0].rating",
+    "actual": -1.899873746748317,
+    "retained": -1.8998737467483178
+  },
+  {
+    "path": "conference_standings.MAC[1].rating",
+    "actual": -10.843526735822289,
+    "retained": -10.843526735822293
+  },
+  {
+    "path": "conference_standings.MAC[2].rating",
+    "actual": -2.6204751005929325,
+    "retained": -2.6204751005929334
+  },
+  {
+    "path": "conference_standings.MAC[3].rating",
+    "actual": -6.7593115450842145,
+    "retained": -6.759311545084216
+  },
+  {
+    "path": "conference_standings.MAC[7].rating",
+    "actual": -16.498750298244737,
+    "retained": -16.49875029824474
+  },
+  {
+    "path": "conference_standings.MAC[10].rating",
+    "actual": -18.517833213154876,
+    "retained": -18.51783321315488
+  },
+  {
+    "path": "conference_standings.MAC[12].rating",
+    "actual": -20.49619177208855,
+    "retained": -20.496191772088554
+  },
+  {
+    "path": "conference_standings.Mountain West[0].rating",
+    "actual": 6.942817157860931,
+    "retained": 6.942817157860935
+  },
+  {
+    "path": "conference_standings.Mountain West[1].rating",
+    "actual": 0.12399590018858261,
+    "retained": 0.12399590018858471
+  },
+  {
+    "path": "conference_standings.Mountain West[2].rating",
+    "actual": -2.0321325957339917,
+    "retained": -2.032132595733988
+  },
+  {
+    "path": "conference_standings.Mountain West[3].rating",
+    "actual": -8.632113045302814,
+    "retained": -8.632113045302809
+  },
+  {
+    "path": "conference_standings.Mountain West[4].rating",
+    "actual": -3.0525423958229916,
+    "retained": -3.0525423958229894
+  },
+  {
+    "path": "conference_standings.Mountain West[5].rating",
+    "actual": -8.832721265146214,
+    "retained": -8.832721265146212
+  },
+  {
+    "path": "conference_standings.Mountain West[7].rating",
+    "actual": -8.426966961818366,
+    "retained": -8.426966961818364
+  },
+  {
+    "path": "conference_standings.Mountain West[8].rating",
+    "actual": -18.81344724517039,
+    "retained": -18.813447245170387
+  },
+  {
+    "path": "conference_standings.Pac-12[0].rating",
+    "actual": 8.363832043694789,
+    "retained": 8.363832043694787
+  },
+  {
+    "path": "conference_standings.Pac-12[1].rating",
+    "actual": 5.157557848272785,
+    "retained": 5.157557848272786
+  },
+  {
+    "path": "conference_standings.Pac-12[4].rating",
+    "actual": -3.2035230310146163,
+    "retained": -3.2035230310146168
+  },
+  {
+    "path": "conference_standings.Pac-12[5].rating",
+    "actual": 0.2598079218435592,
+    "retained": 0.2598079218435596
+  },
+  {
+    "path": "conference_standings.Pac-12[6].rating",
+    "actual": -2.557944825849146,
+    "retained": -2.5579448258491477
+  },
+  {
+    "path": "conference_standings.SEC[3].rating",
+    "actual": 24.66219819204554,
+    "retained": 24.662198192045548
+  },
+  {
+    "path": "conference_standings.SEC[4].rating",
+    "actual": 16.863086222128356,
+    "retained": 16.86308622212836
+  },
+  {
+    "path": "conference_standings.SEC[8].rating",
+    "actual": 10.022557278392517,
+    "retained": 10.022557278392519
+  },
+  {
+    "path": "conference_standings.SEC[10].rating",
+    "actual": 15.322611358171564,
+    "retained": 15.322611358171567
+  },
+  {
+    "path": "conference_standings.SEC[11].rating",
+    "actual": 12.30442809734268,
+    "retained": 12.304428097342681
+  },
+  {
+    "path": "conference_standings.SEC[12].rating",
+    "actual": 6.29137988123219,
+    "retained": 6.291379881232193
+  },
+  {
+    "path": "conference_standings.SEC[13].rating",
+    "actual": 4.929477631127235,
+    "retained": 4.929477631127236
+  },
+  {
+    "path": "conference_standings.SEC[15].rating",
+    "actual": 5.399562697168663,
+    "retained": 5.3995626971686645
+  },
+  {
+    "path": "conference_standings.Sun Belt[1].rating",
+    "actual": 3.603857896851169,
+    "retained": 3.60385789685117
+  },
+  {
+    "path": "conference_standings.Sun Belt[2].rating",
+    "actual": 6.690848230440742,
+    "retained": 6.690848230440741
+  },
+  {
+    "path": "conference_standings.Sun Belt[3].rating",
+    "actual": -0.14960001114649907,
+    "retained": -0.14960001114649835
+  },
+  {
+    "path": "conference_standings.Sun Belt[4].rating",
+    "actual": -5.1523571791469776,
+    "retained": -5.152357179146977
+  },
+  {
+    "path": "conference_standings.Sun Belt[5].rating",
+    "actual": -6.9161791867251425,
+    "retained": -6.916179186725142
+  }
+]

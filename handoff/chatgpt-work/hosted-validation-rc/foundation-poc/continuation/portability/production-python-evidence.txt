@@ -1,0 +1,31 @@
+2026-12-06T13:57:46.5928381Z Image: ubuntu-24.04
+2026-12-06T13:57:47.2949935Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-06T13:57:51.5938950Z ##[group]Run actions/setup-python@v5
+2026-12-06T13:57:51.5939521Z   python-version: 3.11
+2026-12-06T13:57:51.7936844Z Successfully set up CPython (3.11.18)
+2026-12-06T13:57:51.8178421Z ##[group]Run python -m pip install -e '.[dev]'
+2026-12-06T13:57:51.8179105Z [36;1mpython -m pip install -e '.[dev]'[0m
+2026-12-06T13:57:51.8323586Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T14:00:11.3999131Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T14:00:11.5308582Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T14:00:12.9013528Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T14:00:12.9793214Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T14:00:14.3271013Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T14:00:18.4330396Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T14:00:23.9167163Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T14:00:37.7757053Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T14:00:37.7969081Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T14:00:37.8385068Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T14:00:37.8583986Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T14:00:37.8994337Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T14:00:37.9420284Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T14:00:40.5394158Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T14:00:40.6514521Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T14:00:40.8198297Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T14:00:41.0921368Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T14:00:43.6117576Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T14:00:44.7862820Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T14:00:46.1239260Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T14:00:47.5384711Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T14:01:06.1952455Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T14:01:08.1354790Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

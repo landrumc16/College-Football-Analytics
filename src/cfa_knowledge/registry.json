@@ -1,0 +1,825 @@
+{
+ "schema": "cfa-type-registry/1",
+ "derived_from": "handoff/chatgpt-work/master-knowledge-architecture/knowledge-architecture/cabinet-specs.json",
+ "derived_from_sha256": "fb05c15a7c084579d678d8a801094449233edce18aa110711ccd555674d95cd5",
+ "cabinets": {
+  "ID": "Identities & Organizations",
+  "SE": "Seasons, Competitions & Rules",
+  "GE": "Games & Events",
+  "ST": "Statistics & Performance",
+  "RA": "Rankings & Honors",
+  "PL": "Player Careers, Rosters & Development",
+  "RE": "Recruiting & Transfer Transactions",
+  "CO": "Coaches & Staff",
+  "PR": "Professional Outcomes",
+  "HI": "Football History & Evolution",
+  "SC": "Schemes, Tactics & Technique",
+  "ME": "Film, Media & Coaching Education",
+  "AN": "Models, Forecasts & Accountability",
+  "RS": "Research & Findings",
+  "EV": "Sources, Evidence, Rights & Operations"
+ },
+ "drawers": {
+  "ID": [
+   "people",
+   "organizations",
+   "resolution"
+  ],
+  "SE": [
+   "season_manifests",
+   "membership_and_format",
+   "rules_and_eligibility"
+  ],
+  "GE": [
+   "schedule_and_status",
+   "results_and_reconciliation",
+   "release_and_publication_events"
+  ],
+  "ST": [
+   "games_and_plays",
+   "season_and_units",
+   "definitions_and_adjustments"
+  ],
+  "RA": [
+   "polls_and_releases",
+   "awards_and_honors",
+   "historical_ranking_research"
+  ],
+  "PL": [
+   "rosters_and_roles",
+   "eligibility_and_departures",
+   "development_and_continuity"
+  ],
+  "RE": [
+   "recruiting",
+   "transfers_and_movement",
+   "class_and_acquisition_measures"
+  ],
+  "CO": [
+   "appointments_and_responsibilities",
+   "relationships_and_trees",
+   "evaluation_context"
+  ],
+  "PR": [
+   "entry_and_draft",
+   "careers_and_opportunities",
+   "longitudinal_outcomes"
+  ],
+  "HI": [
+   "eras_and_timelines",
+   "histories_and_lineages",
+   "historical_sources_and_disputes"
+  ],
+  "SC": [
+   "concept_library",
+   "team_and_play_observations",
+   "evaluation_and_fit"
+  ],
+  "ME": [
+   "catalog",
+   "rights_and_access_views",
+   "annotations_and_research_links"
+  ],
+  "AN": [
+   "methods_and_models",
+   "forecasts_and_simulations",
+   "evaluation_and_promotion"
+  ],
+  "RS": [
+   "study_registry",
+   "results_and_validation",
+   "knowledge_and_coordination"
+  ],
+  "EV": [
+   "sources_and_permissions",
+   "evidence_and_quality",
+   "operations_and_recovery"
+  ]
+ },
+ "registered_record_types": 162,
+ "types": {
+  "accepted_result": {
+   "cabinet": "GE",
+   "drawer": "results_and_reconciliation"
+  },
+  "access_check": {
+   "cabinet": "ME",
+   "drawer": "rights_and_access_views"
+  },
+  "access_decision": {
+   "cabinet": "EV",
+   "drawer": "operations_and_recovery"
+  },
+  "accountability_result": {
+   "cabinet": "AN",
+   "drawer": "evaluation_and_promotion"
+  },
+  "acquisition_cohort": {
+   "cabinet": "RE",
+   "drawer": "class_and_acquisition_measures"
+  },
+  "appointment": {
+   "cabinet": "CO",
+   "drawer": "appointments_and_responsibilities"
+  },
+  "attribution_allocation": {
+   "cabinet": "PR",
+   "drawer": "longitudinal_outcomes"
+  },
+  "authorization": {
+   "cabinet": "EV",
+   "drawer": "sources_and_permissions"
+  },
+  "availability_event": {
+   "cabinet": "ME",
+   "drawer": "rights_and_access_views"
+  },
+  "award_definition": {
+   "cabinet": "RA",
+   "drawer": "awards_and_honors"
+  },
+  "award_result": {
+   "cabinet": "RA",
+   "drawer": "awards_and_honors"
+  },
+  "backup_manifest": {
+   "cabinet": "EV",
+   "drawer": "operations_and_recovery"
+  },
+  "ballot_if_permitted": {
+   "cabinet": "RA",
+   "drawer": "polls_and_releases"
+  },
+  "budget_reservation": {
+   "cabinet": "EV",
+   "drawer": "operations_and_recovery"
+  },
+  "calendar_event": {
+   "cabinet": "SE",
+   "drawer": "season_manifests"
+  },
+  "calibration": {
+   "cabinet": "AN",
+   "drawer": "evaluation_and_promotion"
+  },
+  "career_window": {
+   "cabinet": "PR",
+   "drawer": "longitudinal_outcomes"
+  },
+  "cfp_simulation": {
+   "cabinet": "AN",
+   "drawer": "forecasts_and_simulations"
+  },
+  "championship": {
+   "cabinet": "RA",
+   "drawer": "awards_and_honors",
+   "legacy_proof_kind": true
+  },
+  "channel_reference": {
+   "cabinet": "ME",
+   "drawer": "catalog"
+  },
+  "class_membership": {
+   "cabinet": "RE",
+   "drawer": "recruiting"
+  },
+  "coach_appointment": {
+   "cabinet": "CO",
+   "drawer": "appointments_and_responsibilities",
+   "legacy_proof_kind": true
+  },
+  "coaching_lineage_narrative": {
+   "cabinet": "HI",
+   "drawer": "histories_and_lineages"
+  },
+  "coaching_measure": {
+   "cabinet": "CO",
+   "drawer": "evaluation_context"
+  },
+  "coaching_presentation": {
+   "cabinet": "ME",
+   "drawer": "catalog"
+  },
+  "coaching_relationship": {
+   "cabinet": "CO",
+   "drawer": "relationships_and_trees"
+  },
+  "commitment": {
+   "cabinet": "RE",
+   "drawer": "recruiting"
+  },
+  "comparison_population": {
+   "cabinet": "AN",
+   "drawer": "evaluation_and_promotion"
+  },
+  "competition": {
+   "cabinet": "SE",
+   "drawer": "season_manifests"
+  },
+  "concept": {
+   "cabinet": "SC",
+   "drawer": "concept_library"
+  },
+  "concept_lineage": {
+   "cabinet": "HI",
+   "drawer": "histories_and_lineages"
+  },
+  "concept_variant": {
+   "cabinet": "SC",
+   "drawer": "concept_library"
+  },
+  "conference_projection": {
+   "cabinet": "AN",
+   "drawer": "forecasts_and_simulations"
+  },
+  "configuration": {
+   "cabinet": "AN",
+   "drawer": "methods_and_models"
+  },
+  "conflict": {
+   "cabinet": "EV",
+   "drawer": "evidence_and_quality"
+  },
+  "conflict_case": {
+   "cabinet": "GE",
+   "drawer": "results_and_reconciliation"
+  },
+  "contested_origin": {
+   "cabinet": "HI",
+   "drawer": "historical_sources_and_disputes"
+  },
+  "continuity_measure": {
+   "cabinet": "PL",
+   "drawer": "development_and_continuity"
+  },
+  "contradiction": {
+   "cabinet": "RS",
+   "drawer": "results_and_validation"
+  },
+  "contribution_milestone": {
+   "cabinet": "PL",
+   "drawer": "development_and_continuity"
+  },
+  "correction": {
+   "cabinet": "ST",
+   "drawer": "definitions_and_adjustments"
+  },
+  "countermeasure": {
+   "cabinet": "SC",
+   "drawer": "concept_library"
+  },
+  "departure": {
+   "cabinet": "PL",
+   "drawer": "eligibility_and_departures"
+  },
+  "depth_observation": {
+   "cabinet": "PL",
+   "drawer": "rosters_and_roles"
+  },
+  "derived_metric": {
+   "cabinet": "ST",
+   "drawer": "definitions_and_adjustments"
+  },
+  "destination_event": {
+   "cabinet": "RE",
+   "drawer": "transfers_and_movement"
+  },
+  "development_measure": {
+   "cabinet": "PL",
+   "drawer": "development_and_continuity"
+  },
+  "draft_selection": {
+   "cabinet": "PR",
+   "drawer": "entry_and_draft"
+  },
+  "drive": {
+   "cabinet": "ST",
+   "drawer": "games_and_plays"
+  },
+  "eligibility_observation": {
+   "cabinet": "PL",
+   "drawer": "eligibility_and_departures"
+  },
+  "eligibility_policy": {
+   "cabinet": "SE",
+   "drawer": "rules_and_eligibility"
+  },
+  "era": {
+   "cabinet": "HI",
+   "drawer": "eras_and_timelines"
+  },
+  "evaluation": {
+   "cabinet": "AN",
+   "drawer": "evaluation_and_promotion",
+   "legacy_proof_kind": true
+  },
+  "evidence": {
+   "cabinet": "EV",
+   "drawer": "evidence_and_quality",
+   "legacy_proof_kind": true
+  },
+  "evidence_object": {
+   "cabinet": "EV",
+   "drawer": "evidence_and_quality"
+  },
+  "expected_outcome_residual": {
+   "cabinet": "PR",
+   "drawer": "longitudinal_outcomes"
+  },
+  "finding": {
+   "cabinet": "RS",
+   "drawer": "results_and_validation"
+  },
+  "followup": {
+   "cabinet": "RS",
+   "drawer": "knowledge_and_coordination"
+  },
+  "forecast": {
+   "cabinet": "AN",
+   "drawer": "forecasts_and_simulations"
+  },
+  "forecast_archive": {
+   "cabinet": "AN",
+   "drawer": "forecasts_and_simulations"
+  },
+  "format_version": {
+   "cabinet": "SE",
+   "drawer": "membership_and_format"
+  },
+  "game": {
+   "cabinet": "GE",
+   "drawer": "schedule_and_status"
+  },
+  "historical_event": {
+   "cabinet": "HI",
+   "drawer": "eras_and_timelines"
+  },
+  "historical_gap": {
+   "cabinet": "HI",
+   "drawer": "historical_sources_and_disputes"
+  },
+  "historical_ranking_snapshot": {
+   "cabinet": "RA",
+   "drawer": "historical_ranking_research"
+  },
+  "historical_record": {
+   "cabinet": "HI",
+   "drawer": "eras_and_timelines",
+   "legacy_proof_kind": true
+  },
+  "hypothesis": {
+   "cabinet": "RS",
+   "drawer": "study_registry"
+  },
+  "identity": {
+   "cabinet": "ID",
+   "drawer": "organizations",
+   "legacy_proof_kind": true
+  },
+  "identity_link": {
+   "cabinet": "ID",
+   "drawer": "people"
+  },
+  "identity_review": {
+   "cabinet": "ID",
+   "drawer": "people"
+  },
+  "incident": {
+   "cabinet": "EV",
+   "drawer": "operations_and_recovery"
+  },
+  "injury_availability_if_permitted": {
+   "cabinet": "PR",
+   "drawer": "careers_and_opportunities"
+  },
+  "innovation_claim": {
+   "cabinet": "HI",
+   "drawer": "eras_and_timelines"
+  },
+  "input_snapshot": {
+   "cabinet": "AN",
+   "drawer": "methods_and_models"
+  },
+  "interim_assignment": {
+   "cabinet": "CO",
+   "drawer": "appointments_and_responsibilities"
+  },
+  "knowledge_claim": {
+   "cabinet": "RS",
+   "drawer": "knowledge_and_coordination"
+  },
+  "match_candidate": {
+   "cabinet": "ID",
+   "drawer": "resolution"
+  },
+  "media_locator": {
+   "cabinet": "ME",
+   "drawer": "annotations_and_research_links"
+  },
+  "media_reference": {
+   "cabinet": "ME",
+   "drawer": "catalog"
+  },
+  "membership": {
+   "cabinet": "SE",
+   "drawer": "membership_and_format"
+  },
+  "mentorship_claim": {
+   "cabinet": "CO",
+   "drawer": "relationships_and_trees"
+  },
+  "merge_decision": {
+   "cabinet": "ID",
+   "drawer": "resolution"
+  },
+  "methodology": {
+   "cabinet": "AN",
+   "drawer": "methods_and_models",
+   "legacy_proof_kind": true
+  },
+  "methodology_version": {
+   "cabinet": "AN",
+   "drawer": "methods_and_models"
+  },
+  "model_version": {
+   "cabinet": "AN",
+   "drawer": "methods_and_models"
+  },
+  "null_result": {
+   "cabinet": "RS",
+   "drawer": "results_and_validation"
+  },
+  "observation_session": {
+   "cabinet": "ME",
+   "drawer": "annotations_and_research_links"
+  },
+  "organization": {
+   "cabinet": "ID",
+   "drawer": "organizations"
+  },
+  "organization_alias": {
+   "cabinet": "ID",
+   "drawer": "organizations"
+  },
+  "organization_relationship": {
+   "cabinet": "ID",
+   "drawer": "organizations"
+  },
+  "outcome_followup": {
+   "cabinet": "PR",
+   "drawer": "entry_and_draft"
+  },
+  "participation": {
+   "cabinet": "ST",
+   "drawer": "season_and_units"
+  },
+  "permission": {
+   "cabinet": "EV",
+   "drawer": "sources_and_permissions",
+   "legacy_proof_kind": true
+  },
+  "permission_reference": {
+   "cabinet": "ME",
+   "drawer": "rights_and_access_views"
+  },
+  "person": {
+   "cabinet": "ID",
+   "drawer": "people"
+  },
+  "person_alias": {
+   "cabinet": "ID",
+   "drawer": "people"
+  },
+  "personnel_package": {
+   "cabinet": "SC",
+   "drawer": "team_and_play_observations"
+  },
+  "phase": {
+   "cabinet": "SE",
+   "drawer": "season_manifests"
+  },
+  "play": {
+   "cabinet": "ST",
+   "drawer": "games_and_plays"
+  },
+  "player_game_stat": {
+   "cabinet": "ST",
+   "drawer": "games_and_plays"
+  },
+  "player_roster": {
+   "cabinet": "PL",
+   "drawer": "rosters_and_roles",
+   "legacy_proof_kind": true
+  },
+  "player_staff_exposure": {
+   "cabinet": "CO",
+   "drawer": "evaluation_context"
+  },
+  "policy_application": {
+   "cabinet": "SE",
+   "drawer": "rules_and_eligibility"
+  },
+  "poll": {
+   "cabinet": "RA",
+   "drawer": "polls_and_releases"
+  },
+  "position_assignment": {
+   "cabinet": "PL",
+   "drawer": "rosters_and_roles"
+  },
+  "position_dependency": {
+   "cabinet": "SC",
+   "drawer": "evaluation_and_fit"
+  },
+  "position_group": {
+   "cabinet": "PL",
+   "drawer": "rosters_and_roles"
+  },
+  "position_group_stat": {
+   "cabinet": "ST",
+   "drawer": "season_and_units"
+  },
+  "postseason_slot": {
+   "cabinet": "SE",
+   "drawer": "membership_and_format"
+  },
+  "prerequisite": {
+   "cabinet": "SC",
+   "drawer": "concept_library"
+  },
+  "pro_snap": {
+   "cabinet": "PR",
+   "drawer": "careers_and_opportunities"
+  },
+  "pro_start": {
+   "cabinet": "PR",
+   "drawer": "careers_and_opportunities"
+  },
+  "pro_stat": {
+   "cabinet": "PR",
+   "drawer": "careers_and_opportunities"
+  },
+  "professional_identity_link": {
+   "cabinet": "PR",
+   "drawer": "entry_and_draft"
+  },
+  "professional_outcome": {
+   "cabinet": "PR",
+   "drawer": "entry_and_draft",
+   "legacy_proof_kind": true
+  },
+  "professional_roster_spell": {
+   "cabinet": "PR",
+   "drawer": "careers_and_opportunities"
+  },
+  "program_history": {
+   "cabinet": "HI",
+   "drawer": "histories_and_lineages"
+  },
+  "promotion_decision": {
+   "cabinet": "AN",
+   "drawer": "evaluation_and_promotion"
+  },
+  "protocol": {
+   "cabinet": "RS",
+   "drawer": "study_registry"
+  },
+  "provenance_edge": {
+   "cabinet": "EV",
+   "drawer": "evidence_and_quality"
+  },
+  "provenance_gap": {
+   "cabinet": "RA",
+   "drawer": "historical_ranking_research"
+  },
+  "publication": {
+   "cabinet": "RS",
+   "drawer": "knowledge_and_coordination"
+  },
+  "publication_policy": {
+   "cabinet": "EV",
+   "drawer": "evidence_and_quality"
+  },
+  "publication_receipt": {
+   "cabinet": "GE",
+   "drawer": "release_and_publication_events"
+  },
+  "question": {
+   "cabinet": "RS",
+   "drawer": "study_registry"
+  },
+  "quota_policy": {
+   "cabinet": "EV",
+   "drawer": "sources_and_permissions"
+  },
+  "ranked_entry": {
+   "cabinet": "RA",
+   "drawer": "polls_and_releases"
+  },
+  "ranking_release": {
+   "cabinet": "RA",
+   "drawer": "polls_and_releases"
+  },
+  "reader_receipt": {
+   "cabinet": "GE",
+   "drawer": "release_and_publication_events"
+  },
+  "reason_claim_reference": {
+   "cabinet": "RE",
+   "drawer": "class_and_acquisition_measures"
+  },
+  "recruit_evaluation": {
+   "cabinet": "RE",
+   "drawer": "recruiting"
+  },
+  "recruiting": {
+   "cabinet": "RE",
+   "drawer": "recruiting",
+   "legacy_proof_kind": true
+  },
+  "recruiting_class_snapshot": {
+   "cabinet": "RE",
+   "drawer": "class_and_acquisition_measures"
+  },
+  "release_event": {
+   "cabinet": "GE",
+   "drawer": "release_and_publication_events"
+  },
+  "reproduction": {
+   "cabinet": "RS",
+   "drawer": "results_and_validation"
+  },
+  "research_attachment": {
+   "cabinet": "ME",
+   "drawer": "annotations_and_research_links"
+  },
+  "research_queue": {
+   "cabinet": "RS",
+   "drawer": "knowledge_and_coordination"
+  },
+  "resource_reservation": {
+   "cabinet": "RS",
+   "drawer": "knowledge_and_coordination"
+  },
+  "responsibility_interval": {
+   "cabinet": "CO",
+   "drawer": "appointments_and_responsibilities"
+  },
+  "restore_test": {
+   "cabinet": "EV",
+   "drawer": "operations_and_recovery"
+  },
+  "result_observation": {
+   "cabinet": "GE",
+   "drawer": "results_and_reconciliation"
+  },
+  "retention_cohort": {
+   "cabinet": "PL",
+   "drawer": "eligibility_and_departures"
+  },
+  "rights_record": {
+   "cabinet": "EV",
+   "drawer": "sources_and_permissions"
+  },
+  "roster_membership": {
+   "cabinet": "PL",
+   "drawer": "rosters_and_roles"
+  },
+  "rule_version": {
+   "cabinet": "SE",
+   "drawer": "rules_and_eligibility"
+  },
+  "run_receipt": {
+   "cabinet": "EV",
+   "drawer": "operations_and_recovery"
+  },
+  "schedule_revision": {
+   "cabinet": "GE",
+   "drawer": "schedule_and_status"
+  },
+  "scheme": {
+   "cabinet": "SC",
+   "drawer": "concept_library",
+   "legacy_proof_kind": true
+  },
+  "scheme_fit_hypothesis": {
+   "cabinet": "SC",
+   "drawer": "evaluation_and_fit"
+  },
+  "scheme_observation": {
+   "cabinet": "SC",
+   "drawer": "team_and_play_observations"
+  },
+  "season": {
+   "cabinet": "SE",
+   "drawer": "season_manifests"
+  },
+  "season_stat": {
+   "cabinet": "ST",
+   "drawer": "season_and_units"
+  },
+  "selection": {
+   "cabinet": "RA",
+   "drawer": "awards_and_honors"
+  },
+  "signing": {
+   "cabinet": "RE",
+   "drawer": "recruiting"
+  },
+  "source": {
+   "cabinet": "EV",
+   "drawer": "sources_and_permissions"
+  },
+  "special_teams_stat": {
+   "cabinet": "ST",
+   "drawer": "season_and_units"
+  },
+  "split_decision": {
+   "cabinet": "ID",
+   "drawer": "resolution"
+  },
+  "staff_context": {
+   "cabinet": "CO",
+   "drawer": "evaluation_context"
+  },
+  "staff_overlap": {
+   "cabinet": "CO",
+   "drawer": "relationships_and_trees"
+  },
+  "stat_definition": {
+   "cabinet": "ST",
+   "drawer": "definitions_and_adjustments"
+  },
+  "statistics": {
+   "cabinet": "ST",
+   "drawer": "season_and_units",
+   "legacy_proof_kind": true
+  },
+  "status_transition": {
+   "cabinet": "GE",
+   "drawer": "schedule_and_status"
+  },
+  "study": {
+   "cabinet": "RS",
+   "drawer": "study_registry",
+   "legacy_proof_kind": true
+  },
+  "study_run": {
+   "cabinet": "RS",
+   "drawer": "study_registry"
+  },
+  "survival_status": {
+   "cabinet": "PR",
+   "drawer": "longitudinal_outcomes"
+  },
+  "tactical_adjustment": {
+   "cabinet": "SC",
+   "drawer": "team_and_play_observations"
+  },
+  "team_game_stat": {
+   "cabinet": "ST",
+   "drawer": "games_and_plays"
+  },
+  "technique_rubric": {
+   "cabinet": "SC",
+   "drawer": "evaluation_and_fit"
+  },
+  "terminology_alias": {
+   "cabinet": "SC",
+   "drawer": "concept_library"
+  },
+  "transaction_reversal": {
+   "cabinet": "RE",
+   "drawer": "transfers_and_movement"
+  },
+  "transcription": {
+   "cabinet": "HI",
+   "drawer": "historical_sources_and_disputes"
+  },
+  "transfer": {
+   "cabinet": "RE",
+   "drawer": "transfers_and_movement",
+   "legacy_proof_kind": true
+  },
+  "transfer_event": {
+   "cabinet": "RE",
+   "drawer": "transfers_and_movement"
+  },
+  "undrafted_entry": {
+   "cabinet": "PR",
+   "drawer": "entry_and_draft"
+  },
+  "validation": {
+   "cabinet": "RS",
+   "drawer": "results_and_validation"
+  },
+  "venue": {
+   "cabinet": "ID",
+   "drawer": "organizations"
+  },
+  "verification": {
+   "cabinet": "EV",
+   "drawer": "evidence_and_quality"
+  }
+ }
+}

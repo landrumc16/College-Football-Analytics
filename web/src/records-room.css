@@ -1,0 +1,15 @@
+/* Research › Data Sources › Records Room. Tables follow sticky-tables.css; this only styles the explorer controls. */
+.records-room .link-button{background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(198,166,106,.6);text-underline-offset:3px}
+.records-room .records-search{display:flex;flex-direction:column;gap:6px;margin:16px 0 8px;font-weight:600}
+.records-room .records-search input,.records-room .records-search select{min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid #344963;background:#0d1828;color:inherit;font:inherit;max-width:100%}
+.records-room .records-results{list-style:none;padding:0;margin:8px 0;max-height:min(480px,70vh);overflow:auto}
+.records-room .records-results li{padding:8px 0;border-bottom:1px solid #22344c;overflow-wrap:anywhere}
+.records-room .records-results small{display:block;opacity:.75}
+.records-room .records-detail{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;padding:12px;border:1px solid #344963;border-radius:8px;overflow-wrap:anywhere}
+.records-room .records-detail dt{font-weight:600}
+.records-room code{overflow-wrap:anywhere}
+@media(max-width:480px){.records-room .records-detail{grid-template-columns:1fr}}
+.records-room .records-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 12px}
+.records-room .records-links{list-style:none;padding:0;margin:0;max-height:min(240px,40vh);overflow:auto}
+.records-room .records-links li{padding:2px 0}
+.records-room .records-fetched{display:block;opacity:.75;margin-bottom:8px}

@@ -1,0 +1,15 @@
+{
+ "approved_by": "owner",
+ "approved_on": "2026-12-09",
+ "approval_context": "Sixth-pass directive, Priority 2; owner selected 'Approve all four now' for a single run of about 54 calls on the foundation branch.",
+ "items": [
+  "2014-2015 historical backfill: games, FBS membership, season records, weekly polls, team season statistics",
+  "Team-level returning production 2014-2025",
+  "Team-level special-teams statistics 2014-2025",
+  "Transfer-portal counts per team 2021-2026 (counts only)"
+ ],
+ "limits": {"source": "CollegeFootballData API under the existing key", "max_calls": 60, "quota_reserve_kept": 300,
+            "shared_quota_ledger": true, "raw_responses": "private snapshot store only; repository is public",
+            "person_level_records_filed": false},
+ "run": 1
+}

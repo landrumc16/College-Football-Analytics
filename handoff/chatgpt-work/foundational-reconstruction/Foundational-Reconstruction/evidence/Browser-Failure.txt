@@ -1,0 +1,26 @@
+2026-12-06T14:00:56.5674212Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 104.3 MiB
+2026-12-06T14:00:58.6442334Z Chromium Headless Shell 141.0.7390.37 (playwright build v1194) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1194
+2026-12-06T14:01:06.1765826Z file:///home/runner/work/College-Football-Analytics/College-Football-Analytics/web/tests/mobile-smoke.mjs:253
+2026-12-06T14:01:06.1768872Z         if (!(await page.locator('.prediction-card').count()) || (await page.locator('.prediction-matchup').allTextContents()).some(name => !name.includes(school))) throw new Error('Prediction autocomplete failed');
+2026-12-06T14:01:06.1771104Z                                                                                                                                                                            ^
+2026-12-06T14:01:06.1771927Z 
+2026-12-06T14:01:06.1772558Z Error: Prediction autocomplete failed
+2026-12-06T14:01:06.1773658Z     at file:///home/runner/work/College-Football-Analytics/College-Football-Analytics/web/tests/mobile-smoke.mjs:253:172
+2026-12-06T14:01:06.1774178Z 
+2026-12-06T14:01:06.1774288Z Node.js v20.20.2
+2026-12-06T14:01:06.1880591Z ##[error]Process completed with exit code 1.
+2026-12-06T14:01:06.1948466Z ##[group]Run actions/upload-artifact@v4
+2026-12-06T14:01:06.1948797Z with:
+2026-12-06T14:01:06.1768872Z         if (!(await page.locator('.prediction-card').count()) || (await page.locator('.prediction-matchup').allTextContents()).some(name => !name.includes(school))) throw new Error('Prediction autocomplete failed');
+2026-12-06T14:01:06.1771104Z                                                                                                                                                                            ^
+2026-12-06T14:01:06.1771927Z 
+2026-12-06T14:01:06.1772558Z Error: Prediction autocomplete failed
+2026-12-06T14:01:06.1773658Z     at file:///home/runner/work/College-Football-Analytics/College-Football-Analytics/web/tests/mobile-smoke.mjs:253:172
+2026-12-06T14:01:06.1774178Z 
+2026-12-06T14:01:06.1774288Z Node.js v20.20.2
+2026-12-06T14:01:06.1880591Z ##[error]Process completed with exit code 1.
+2026-12-06T14:01:06.1948466Z ##[group]Run actions/upload-artifact@v4
+2026-12-06T14:01:06.1948797Z with:
+2026-12-06T14:01:06.1949222Z   name: mobile-release-evidence
+2026-12-06T14:01:06.1949563Z   path: web/mobile-evidence/*.png
+2026-12-06T14:01:06.1949850Z   if-no-files-found: warn

@@ -1,0 +1,65 @@
+{
+  "proposal_id": "CFA-FOUNDATION-HOSTED-PROOF-1",
+  "approval_state": "pending_consolidated_owner_approval",
+  "account_owner": "Andy Landrum",
+  "account_requirement": "One owner-controlled, dedicated Cloudflare Free-only account without production workloads or payment method. No account has been inspected, created or selected.",
+  "proposed_account_label": "CFA Foundational Proof",
+  "workers_dev_subdomain": "owner selects available subdomain during approved setup; no domain purchase or DNS change",
+  "resources": [
+    {"type": "worker", "name": "cfa-proof-scheduler", "public_http": false, "cron_count": 1, "planned_cron": "* * * * *", "bindings": ["PROOF_DB", "FACTS_SERVICE"], "runtime_secrets": ["PROOF_INGEST_SECRET"], "purpose": "finite synthetic due markers and explicitly allowed observation windows"},
+    {"type": "worker", "name": "cfa-proof-facts", "public_http": true, "cron_count": 0, "bindings": ["PROOF_DB"], "runtime_secrets": ["PROOF_INGEST_SECRET"], "purpose": "bounded validation, atomic versioned snapshots, read-only public fact and health endpoints; authenticated internal ingest"},
+    {"type": "worker_static_reader", "name": "cfa-proof-reader", "public_http": true, "cron_count": 0, "bindings": [], "runtime_secrets": [], "purpose": "separate-origin experimental reader/PWA; no production application change"},
+    {"type": "d1", "name": "cfa-proof-v1", "binding": "PROOF_DB", "created": false, "database_id": null, "target_bytes": 25000000, "absolute_pilot_storage_stop_bytes": 50000000}
+  ],
+  "not_requested": ["R2", "KV", "Queues", "Durable Objects", "Workers AI", "paid Workers", "domain purchase", "Cloudflare Pages project", "production DNS", "production secrets", "CFBD API key", "source-permission expansion"],
+  "access": {
+    "owner": "Andy retains dashboard ownership, billing and recovery. Sign-in/2FA occurs through owner-controlled flow; no passwords in chat.",
+    "setup_operator": "Only after approval, temporary account-scoped token limited to Workers script deployment and D1 edit/read for this dedicated account; no global API key, account membership, billing, DNS or unrelated account access. Exact supported token scopes reviewed at setup, stop if broader access is required.",
+    "observer": "Public read-only endpoints and exported receipt hashes; no API or ingestion secret.",
+    "runtime": "Only per-Worker ingestion secret and scoped bindings; no control-plane deployment token inside Worker.",
+    "token_expiry": "custom expiration no later than day 16, while preserving owner dashboard ability to remove cron and export final evidence"
+  },
+  "lifetime": {
+    "propagation_window_minutes": 15,
+    "measurement_days": 14,
+    "start_at_utc": null,
+    "stop_at_utc": null,
+    "native_cron_end_date": false,
+    "code_expiration_gate": "Every request/job checks signed immutable run configuration STOP_AT; after expiration, no acquisition or publication mutation.",
+    "control_plane_shutdown": "Authorized operator removes the one trigger and disables ingest at day 14, verifies removal and no new invocation evidence after propagation. If control plane is unavailable, handler expiration remains safe but invocations can continue until removal; disclose this instead of claiming automatic deletion.",
+    "extension_requires_owner_approval": true
+  },
+  "application_caps": {
+    "planned_workers_invocations_per_day_max": 20000,
+    "planned_d1_rows_read_per_day_max": 250000,
+    "planned_d1_rows_written_per_day_max": 25000,
+    "source_fetches_per_tick_max": 2,
+    "source_observation_window_hours_per_day_max": 4,
+    "source_interval_seconds_min": 60,
+    "required_crawl_delay_seconds_min": 30,
+    "source_response_bytes_max": 262144,
+    "fixture_ingest_bytes_max": 8192,
+    "snapshot_bytes_max": 131072,
+    "d1_binding_calls_per_invocation_target_max": 5,
+    "source_timeout_seconds": 10,
+    "retry_attempts_max": 2,
+    "note": "Application caps reduce exposure but cannot prevent hostile requests from counting toward provider request quota. Free-plan hard limits, dedicated account and no paid activation enforce no paid spillover. Index/read/write totals verified with D1 metadata, not assumed from request count."
+  },
+  "estimated_daily_envelope_not_measured_or_provider_reserved": {
+    "scheduler_invocations": 1440,
+    "synthetic_hourly_publications": 24,
+    "source_observation_invocations_max": 480,
+    "two_external_minute_observers": 2880,
+    "two_continuously_open_30second_readers": 5760,
+    "one_time_fault_phase_extra_invocations_max": 1000,
+    "reader_shell_load_allowance": 48,
+    "total_peak_day_conservative_invocations": 11632,
+    "notes": "Summed conservatively, including reads that may overlap and static requests that may not invoke code. Account usage is shared across the three resources. This is a design reservation, not purchased or guaranteed capacity. D1 writes/scans and actual CPU are admission gates based on measured metadata."
+  },
+  "independent_export": {
+    "format": ["D1 SQL export", "canonical JSON", "SHA-256 manifest", "encryption before external write"],
+    "encrypted_backup_cap_bytes": 100000000,
+    "destination": "existing owner-controlled private GitHub destination, subject to separate recovery proposal verification; no destination is presumed approved here",
+    "public_export_route": false
+  }
+}

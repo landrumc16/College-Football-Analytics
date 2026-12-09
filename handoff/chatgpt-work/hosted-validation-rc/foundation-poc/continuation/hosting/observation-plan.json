@@ -1,0 +1,42 @@
+{
+  "status": "pending_approval_not_scheduled",
+  "duration_days": 14,
+  "timestamp_basis": "UTC ISO timestamps with origin, uncertainty and clock-offset evidence; monotonic local durations retained separately",
+  "workload_classes": {
+    "synthetic_scheduler": {"minute_slots_per_provider": 20160, "real_elapsed_days_required": 14, "scheduled_field": "Cloudflare controller.scheduledTime", "start_field": "Worker handler Date.now()", "results": ["lag", "misses", "duplicates", "late starts", "recovery"], "live_slo_proof": false},
+    "synthetic_publication": {"regular_test_publications_max": 336, "regular_interval_minutes": 60, "fault_case_observations_max": 1000, "small_snapshot_target_bytes": 1024, "cases": ["research failure", "prediction failure", "browser-test failure", "historical failure", "crash/retry", "duplicate", "stale", "conflict", "poll atomicity", "concurrency"], "live_slo_proof": false},
+    "existing_source_observation": {"new_source_authorizations": 0, "cfbd_calls": 0, "source_allowlist_initially_disabled": true, "candidates_from_current_project_registry": ["https://texastech.com/calendar.ashx/calendar.ics?sport_id=3", "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"], "source_activation_requirement": "verify existing action-specific permission and robots/crawl policy at setup; no permission enlargement; otherwise leave disabled", "ranking_observation": "Only an already-authorized exact publisher URL/adapter after permission review. No CBS/ESPN/AFCA/new source activation. If no qualifying actual release occurs or rights/timestamps unavailable, retain insufficient evidence.", "polling_rule": "At most two endpoints per tick, >=60 seconds per endpoint and >=max(30 seconds, declared crawl delay) per publisher; no more than four predeclared observation hours/day. Outside windows, no source requests. Any robots/auth/crawl uncertainty fails closed.", "response_policy": "bounded response; parsed permitted facts + hash/timing only; no full copyrighted text or video archive"}
+  },
+  "observer_roles": {
+    "primary_external": "Read-only browser/Python observer on an existing authorized host, outside Cloudflare. Hosting this observer or keeping an ephemeral chat environment alive for 14 days is not presumed; establish actual host availability in the approval packet.",
+    "second_vantage": "A second existing authorized device/network for public-readback checks and active sessions, sampled at predefined event windows. No new paid monitor account. If unavailable, report one-vantage limitation.",
+    "actual_event_time": "Independent official release evidence or appropriately observed final event with bounds and provenance. Source/provider timestamps cannot silently substitute for final whistle/actual release. Unknown event times stay unknown."
+  },
+  "timestamps_required": ["event_earliest", "event_latest", "source_last_negative", "source_first_available", "detected_at", "validation_completed_at", "accepted_at", "manifest_active_at", "ordinary_public_read_at", "app_reader_seen_at"],
+  "public_reader": {
+    "same_origin_production_changed": false,
+    "test_reader": "cfa-proof-reader.<owner_subdomain>.workers.dev",
+    "facts_endpoint": "cfa-proof-facts.<owner_subdomain>.workers.dev",
+    "cors": "GET/HEAD/OPTIONS only, exact test-reader origin; Vary: Origin; no credential cookies or wildcard write CORS",
+    "ordinary_readback": "normal URL/cache headers; no cache-busting as the only proof; manifest Cache-Control no-store and hash-addressed snapshots with immutable caching",
+    "open_session": "keep test reader open, poll small manifest every 30 seconds and refetch on visibility/foreground; verify Android/PWA pause/resume and schema/hash mismatch retain coherent prior revision",
+    "integrity": "primary D1 reads, explicit snapshot revision/hash; do not assume replica/session consistency without test",
+    "workers_dev_note": "staging only; provider recommends custom routes for business-critical production. Honest identified user-agent may be needed for automated clients; record BIC failures and do not count blocked requests as successful reads."
+  },
+  "gates": {
+    "scheduler_p95_lag_seconds_max": 30,
+    "observed_minute_slot_fraction_min": 0.99,
+    "skipped_slot_recovery_seconds_max": 120,
+    "local_or_synthetic_ticks_count_as_14day_observation": false,
+    "accepted_to_ordinary_visible_p95_seconds_max": 60,
+    "worker_cpu_limit_ms": 10,
+    "hosted_cpu_fit_proven": false,
+    "unexplained_numeric_drift_allowed": 0,
+    "permanent_actual_event_target_fraction": 0.95,
+    "permanent_actual_event_target_seconds": 300,
+    "actual_sample_target": "at least 100 games across stated event types and six actual ranking/selection releases; each publisher category separately reported",
+    "if_calendar_or_timestamp_sample_insufficient": "Insufficient evidence for live SLO even if scheduler/publication experiments pass; no indefinite extension without owner approval",
+    "outages_missing_timestamps_and_misses": "retain full eligible-event denominator; unknowns are not proven successes"
+  },
+  "shutdown": "At STOP_AT disable acquisition/mutations; operator removes cron, exports evidence, confirms end after propagation, revokes token/secret, then deletes staged resources after restore/hash validation. No production cutover."
+}

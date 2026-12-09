@@ -1,0 +1,58 @@
+{
+  "actual_event_slo_demonstrated": false,
+  "added_service_fees_usd": 0,
+  "created_at": "2026-12-06T16:18:54.782359+00:00",
+  "experimental_implementation_content_revision": "2437fd3f2f22256c8ee3f0e6b8df94de2eefbb1f83855d1dfcc3aad6a9fb7b0f",
+  "experiments": {
+    "P1": {
+      "boundary": "Local loopback only; external staging, authenticated writers, CDN and existing frontend/open-session untested.",
+      "outcome": "Partially demonstrated"
+    },
+    "P2": {
+      "boundary": "Fourteen-day hosted observation and independent actual-event timestamps absent; 95% real-event objective is Insufficient evidence.",
+      "outcome": "Partially demonstrated"
+    },
+    "P3": {
+      "boundary": "Bounded retained team-game sample; expanded future institution, hosted storage and private retention not certified.",
+      "outcome": "Passed"
+    },
+    "P4": {
+      "boundary": "Unchanged roots equal, but retained golden Official float leaves differ; exact matching-runtime acceptance blocks migration.",
+      "outcome": "Failed"
+    },
+    "P5": {
+      "boundary": "Shared architecture and limited independent calculation, not seven expert departments, novel science or autonomous AI.",
+      "outcome": "Partially demonstrated"
+    },
+    "P6": {
+      "boundary": "Manifest/router boundary works; existing season-limited analytical application not fully integrated.",
+      "outcome": "Partially demonstrated"
+    },
+    "P7": {
+      "boundary": "Local component recovery only; independent account/device backup remains Blocked.",
+      "outcome": "Partially demonstrated"
+    },
+    "P8": {
+      "boundary": "Eight candidate references; twenty owner-approved entries and media grants absent; zero footage processing.",
+      "outcome": "Partially demonstrated"
+    }
+  },
+  "implementation_hashes": {
+    "experiments/p1/harness.py": "01a5dbc236aafbaaa3e7cab8a4a5c16cf55bb0b1765dd41c0ac9da1554b677bd",
+    "experiments/p1/reader.py": "678c1b835e55ed66ce5320eed37c8a54cc90e9684185dc835fa9b5df27c510d6",
+    "experiments/p2.py": "290649420ae667db64f53988255c17c14e55273bcc0f6bdc3305a21c0298dcd3",
+    "experiments/p4/run.py": "c553a10659d4f0c6563b586a17fbf8fc416c93421ac0e70898e7a44870b8f0e3",
+    "experiments/p4/run.v1.py": "b95d96a5dd25be78d3f2934a497b2be05ed2d4370bd582d0173c7046f497033a",
+    "experiments/p4/summarize.py": "508445813b72c55bff4925f3fca1b97358bce4a3ba77cc7331a1e0d0578a5c6c",
+    "experiments/p4/worker.py": "43664108a48b94c49922dd02a3c7597047cec90c7ebecb094879ef851b24ea03",
+    "experiments/p4/worker.v1.py": "ae4801cd321dc0334acf72542a50537c05f84e28700cb636324095db10a7d3d6",
+    "experiments/p5/independent_validate.py": "b3d388247fc7b8abb7b56b20c5e9eada4c34148da77c7a56f3bd459e1e9a0e6d",
+    "experiments/p5/reproduce.py": "9581ef1a83513bd8680e9fd0a32e9076234901873faddd6b2dcd91dfcaba1af4",
+    "experiments/p5/run.py": "95ec9d97e50171a738973270b629ca3c8ed9d9442315124b919ab73b535f383d",
+    "experiments/p8.py": "12163fa44a31e17a2ea2ed7e900b7dafec1511e483779b7a7caaeac5b96d8887",
+    "experiments/pass_b/harness.py": "ef3e44f2313e51bd78dedb5bef35f04605d86483f4123fc13fe7ad21d8fb54e6",
+    "experiments/pass_b/seal_evidence.py": "6dc9bb2db0948fdee3b61a1e4d4ba4ee5b8a5290d519724ff4d797889ca5c419"
+  },
+  "production_migration_accepted": false,
+  "upstream_commit": "439da36db801434d832fc915dbe69f8a7468cbe2"
+}

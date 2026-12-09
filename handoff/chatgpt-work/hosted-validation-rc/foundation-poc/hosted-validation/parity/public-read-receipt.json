@@ -1,0 +1,70 @@
+{
+  "started_at": 1796652332.499463,
+  "files": {
+    "deploy-version.json": {
+      "sha256": "931f6e89b18bf63748f461e5e7ac17dc1f483c2f60cec94b3e0abbfae04614f0",
+      "bytes": 188,
+      "url": "https://landrumc16.github.io/College-Football-Analytics/deploy-version.json",
+      "status": 200,
+      "cache_control": "max-age=600",
+      "etag": "\"6b16b6b2-bc\""
+    },
+    "season-report.json": {
+      "sha256": "8a2580bbc13276112acf48253714a7cf76867b3e9dac76271ae0312c0477a2e7",
+      "bytes": 451767,
+      "url": "https://landrumc16.github.io/College-Football-Analytics/season-report.json",
+      "status": 200,
+      "cache_control": "max-age=600",
+      "etag": "\"6b16b6b2-6e4b7\""
+    },
+    "dual-projections.json": {
+      "sha256": "f9db7604655c9eb17b9f08533901ccaff67db855f7907e0919c0528002e87f63",
+      "bytes": 86791,
+      "url": "https://landrumc16.github.io/College-Football-Analytics/dual-projections.json",
+      "status": 200,
+      "cache_control": "max-age=600",
+      "etag": "\"6b16b6b2-15307\""
+    },
+    "v10-model-accountability.json": {
+      "sha256": "576be1e3019fdd2043a01d03f87a8bfb5016a559170e683686312eb8dc466f74",
+      "bytes": 20015,
+      "url": "https://landrumc16.github.io/College-Football-Analytics/v10-model-accountability.json",
+      "status": 200,
+      "cache_control": "max-age=600",
+      "etag": "\"6b16b6b2-4e2f\""
+    },
+    "postseason-2026.json": {
+      "url": "https://landrumc16.github.io/College-Football-Analytics/postseason-2026.json",
+      "bytes": 13008,
+      "sha256": "b194c0385560fa08273f511f5d0719525fc533e4ae6bdc8677cb5562b229c4ec"
+    }
+  },
+  "before": {
+    "commit": "793f150bb2c9998db44df019641c97a1fe3e42bc",
+    "run_id": "47831702830",
+    "artifact": "github-pages",
+    "lane": "full",
+    "deployed_at": "2026-12-07T13:35:16.281453+00:00",
+    "files": []
+  },
+  "after": {
+    "commit": "793f150bb2c9998db44df019641c97a1fe3e42bc",
+    "run_id": "47831702830",
+    "artifact": "github-pages",
+    "lane": "full",
+    "deployed_at": "2026-12-07T13:35:16.281453+00:00",
+    "files": []
+  },
+  "deployment_marker_unchanged": true,
+  "finished_at": 1796652353.0867195,
+  "final_marker_including_postseason": {
+    "commit": "793f150bb2c9998db44df019641c97a1fe3e42bc",
+    "run_id": "47831702830",
+    "artifact": "github-pages",
+    "lane": "full",
+    "deployed_at": "2026-12-07T13:35:16.281453+00:00",
+    "files": []
+  },
+  "all_reads_same_deployment": true,
+  "final_marker_read_at": 1796652560.5157726
+}

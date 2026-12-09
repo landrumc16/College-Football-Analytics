@@ -1,0 +1,98 @@
+{
+  "kind": "controlled_synthetic_and_short_actual_local_timer",
+  "started_at": "2026-12-06T16:12:45.963923+00:00",
+  "finished_at": "2026-12-06T16:12:51.944476+00:00",
+  "actual_local": {
+    "slots": 120,
+    "interval_seconds": 0.05,
+    "deliberately_skipped": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "slot_start_lag_p95_seconds": 0.00030958800005009834,
+    "recovery_max_seconds": 0.5001015840000491,
+    "observed_slot_share": 0.9166666666666666,
+    "durable_completed_share": 1.0,
+    "duration_seconds": 5.98069562400002
+  },
+  "virtual_14_days": {
+    "simulated": true,
+    "slots": 20160,
+    "missed_slots": 28,
+    "recovered": 28,
+    "observed_slot_share": 0.9986111111111111,
+    "max_recovery_seconds": 120.20000000001164,
+    "meets_120_second_recovery": false
+  },
+  "alternative_virtual_watchdog": {
+    "simulated": true,
+    "watchdog_interval_seconds": 30,
+    "slots_recovered": 28,
+    "all_slots_completed": true,
+    "max_recovery_seconds": 30.20000000001164,
+    "meets_120_second_recovery": true,
+    "limitation": "Independent watchdog availability/coordination not hosted or operationally tested"
+  },
+  "latency_cases": [
+    {
+      "id": "within-budget",
+      "event": 0,
+      "source": 90,
+      "detected": 150,
+      "validated": 165,
+      "accepted": 166,
+      "activated": 180,
+      "read": 210,
+      "event_to_read_seconds": 210,
+      "detection_to_read_seconds": 60,
+      "proven_success": true
+    },
+    {
+      "id": "late-provider",
+      "event": 0,
+      "source": 310,
+      "detected": 311,
+      "validated": 312,
+      "accepted": 313,
+      "activated": 314,
+      "read": 315,
+      "event_to_read_seconds": 315,
+      "detection_to_read_seconds": 4,
+      "proven_success": false
+    },
+    {
+      "id": "unknown-event",
+      "event": null,
+      "source": 1,
+      "detected": 2,
+      "validated": 3,
+      "accepted": 4,
+      "activated": 5,
+      "read": 6,
+      "event_to_read_seconds": null,
+      "detection_to_read_seconds": 4,
+      "proven_success": false
+    }
+  ],
+  "assertions": {
+    "all_local_slots_durable": true,
+    "local_missed_slots_recovered": true,
+    "virtual_full_denominator": true,
+    "late_provider_not_counted_fast": true,
+    "unknown_clock_not_counted_success": true
+  },
+  "cpu_seconds": 0.096605278,
+  "peak_ram_bytes": 22732800,
+  "service_cost_usd": 0,
+  "measured_hosted_observation_days": 0,
+  "status": "Partially demonstrated",
+  "actual_event_slo": "Insufficient evidence"
+}

@@ -1,0 +1,39 @@
+2026-12-03T22:00:40.5295436Z ...................................................................sss.. [ 97%]
+2026-12-03T22:00:45.8140809Z .s.............................                                          [100%]
+2026-12-03T22:00:45.8141183Z =================================== FAILURES ===================================
+2026-12-03T22:00:45.8141662Z ___ test_incumbent_default_matches_the_retained_10000_draw_production_report ___
+2026-12-03T22:00:45.8141950Z 
+2026-12-03T22:00:45.8142155Z     def test_incumbent_default_matches_the_retained_10000_draw_production_report():
+2026-12-03T22:00:45.8142634Z         report=json.loads((ROOT/'data/season-2026-report.json').read_text())
+2026-12-03T22:00:45.8142985Z         data=inputs()
+2026-12-03T22:00:45.8143459Z >       assert simulate_cfp(data['teams'],data['games'],scale=data['scale'],home_edge=data['home_edge'],fcs_rating=data['fcs_rating'])==report['cfp']
+2026-12-03T22:00:45.8144082Z E       assert {'simulations...odeled.', ...} == {'simulations...odeled.', ...}
+2026-12-03T22:00:45.8144385Z E         
+2026-12-03T22:00:45.8144578Z E         Omitting 3 identical items, use -vv to show
+2026-12-03T22:00:45.8144814Z E         Differing items:
+2026-12-03T22:00:45.8141183Z =================================== FAILURES ===================================
+2026-12-03T22:00:45.8141662Z ___ test_incumbent_default_matches_the_retained_10000_draw_production_report ___
+2026-12-03T22:00:45.8141950Z 
+2026-12-03T22:00:45.8142155Z     def test_incumbent_default_matches_the_retained_10000_draw_production_report():
+2026-12-03T22:00:45.8142634Z         report=json.loads((ROOT/'data/season-2026-report.json').read_text())
+2026-12-03T22:00:45.8142985Z         data=inputs()
+2026-12-03T22:00:45.8143459Z >       assert simulate_cfp(data['teams'],data['games'],scale=data['scale'],home_edge=data['home_edge'],fcs_rating=data['fcs_rating'])==report['cfp']
+2026-12-03T22:00:45.8144082Z E       assert {'simulations...odeled.', ...} == {'simulations...odeled.', ...}
+2026-12-03T22:00:45.8144385Z E         
+2026-12-03T22:00:45.8144578Z E         Omitting 3 identical items, use -vv to show
+2026-12-03T22:00:45.8144814Z E         Differing items:
+2026-12-03T22:00:45.8146023Z E         {'conference_championships': [{'conference': 'ACC', 'most_common_matchup': ['Miami (FL)', 'Wake Forest'], 'matchup_pro...bability': 1.0}, {'conference': 'MAC', 'most_common_matchup': ['Buffalo', 'Toledo'], 'matchup_probability': 1.0}, ...]} != {'conference_championships': [{'conference': 'ACC', 'most_common_matchup': ['Miami (FL)', 'Wake Forest'], 'matchup_pro...bability': 1.0}, {'conference': 'MAC', 'most_common_matchup': ['Buffalo', 'Toledo'], 'matchup_probability': 1.0}, ...]}
+2026-12-03T22:00:45.8147975Z E         {'teams': [{'team': 'Georgia', 'conference': 'SEC', 'average_wins': 12.338, 'wins_p10': 11, ...}, {'team': 'Notre Dame... 9.0, 'wins_p10': 9, ...}, {'team': 'Utah', 'conference': 'Big 12', 'average_wins': 13.152, 'wins_p10': 12, ...}, ...]} != {'teams': [{'team': 'Georgia', 'conference': 'SEC', 'average_wins': 11.672, 'wins_p10': 11, ...}, {'team': 'Notre Dame... 12.572, 'wins_p10': 12, ...}, {'team': 'Alabama', 'conference': 'SEC', 'average_wins': 9.0, 'wins_p10': 9, ...}, ...]}
+2026-12-03T22:00:45.8746948Z 
+2026-12-03T22:00:45.8747058Z tests/test_v6_scenarios.py:50: AssertionError
+2026-12-03T22:00:45.8747175Z =========================== short test summary info ============================
+2026-12-03T22:00:45.8747654Z FAILED tests/test_v6_scenarios.py::test_incumbent_default_matches_the_retained_10000_draw_production_report - assert {'simulations...odeled.', ...} == {'simulations...odeled.', ...}
+2026-12-03T22:00:45.8747729Z   
+2026-12-03T22:00:45.8747818Z   Omitting 3 identical items, use -vv to show
+2026-12-03T22:00:45.8747930Z   Differing items:
+2026-12-03T22:00:45.8749099Z   {'conference_championships': [{'conference': 'ACC', 'most_common_matchup': ['Miami (FL)', 'Wake Forest'], 'matchup_pro...bability': 1.0}, {'conference': 'MAC', 'most_common_matchup': ['Buffalo', 'Toledo'], 'matchup_probability': 1.0}, ...]} != {'conference_championships': [{'conference': 'ACC', 'most_common_matchup': ['Miami (FL)', 'Wake Forest'], 'matchup_pro...bability': 1.0}, {'conference': 'MAC', 'most_common_matchup': ['Buffalo', 'Toledo'], 'matchup_probability': 1.0}, ...]}
+2026-12-03T22:00:45.8749903Z   {'teams': [{'team': 'Georgia', 'conference': 'SEC', 'average_wins': 12.338, 'wins_p10': 11, ...}, {'team': 'Notre Dame... 9.0, 'wins_p10': 9, ...}, {'team': 'Utah', 'conference': 'Big 12', 'average_wins': 13.152, 'wins_p10': 12, ...}, ...]} != {'teams': [{'team': 'Georgia', 'conference': 'SEC', 'average_wins': 11.672, 'wins_p10': 11, ...}, {'team': 'Notre Dame... 12.572, 'wins_p10': 12, ...}, {'team': 'Alabama', 'conference': 'SEC', 'average_wins': 9.0, 'wins_p10': 9, ...}, ...]}
+2026-12-03T22:00:45.8750928Z   {'methodology': "Neutral-site championship games between each conference's two leading conference-win teams; ties reso...ns plus seven at-large. Conference-specific qualification and tiebreak rules and CFP committee decisions not modeled."} != {'methodology': "Verified scheduled conference championship games decide those titles; otherwise neutral-site champion... projected-win/rating score, not the committee's ranking; committee decisions and conference tiebreakers not modeled."}
+2026-12-03T22:00:45.8751014Z   Right contains 4 more items:
+2026-12-03T22:00:45.8751109Z   {'game_impacts': {'games': [{'away': 'Wake Forest',
+2026-12-03T22:00:45.8751203Z                                'away_win_share': 0.3799,

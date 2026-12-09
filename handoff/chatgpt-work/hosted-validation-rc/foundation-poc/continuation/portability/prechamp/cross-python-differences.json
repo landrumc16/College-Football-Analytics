@@ -1,0 +1,3513 @@
+{
+  "accountability": [],
+  "accuracy": [],
+  "dual": [],
+  "performance": [],
+  "report": [
+    {
+      "path": "report.conference_standings.ACC[0].projected_wins",
+      "left": 11.624653792265766,
+      "right": 11.624653792265768
+    },
+    {
+      "path": "report.conference_standings.ACC[1].projected_wins",
+      "left": 11.375346207734234,
+      "right": 11.375346207734232
+    },
+    {
+      "path": "report.conference_standings.ACC[1].rating",
+      "left": 19.316387351155495,
+      "right": 19.31638735115549
+    },
+    {
+      "path": "report.conference_standings.ACC[2].rating",
+      "left": 15.131423904207459,
+      "right": 15.131423904207455
+    },
+    {
+      "path": "report.conference_standings.ACC[3].rating",
+      "left": 7.488740682493155,
+      "right": 7.488740682493154
+    },
+    {
+      "path": "report.conference_standings.ACC[6].rating",
+      "left": -3.03376880491566,
+      "right": -3.0337688049156606
+    },
+    {
+      "path": "report.conference_standings.ACC[8].rating",
+      "left": 8.306046455216013,
+      "right": 8.306046455216014
+    },
+    {
+      "path": "report.conference_standings.ACC[9].rating",
+      "left": 6.3314734767117,
+      "right": 6.3314734767116985
+    },
+    {
+      "path": "report.conference_standings.ACC[12].rating",
+      "left": 2.6262507823260055,
+      "right": 2.626250782326005
+    },
+    {
+      "path": "report.conference_standings.ACC[13].rating",
+      "left": 1.7718177324913251,
+      "right": 1.7718177324913245
+    },
+    {
+      "path": "report.conference_standings.ACC[14].rating",
+      "left": 1.6744147508827814,
+      "right": 1.674414750882781
+    },
+    {
+      "path": "report.conference_standings.ACC[15].rating",
+      "left": -4.290856312056755,
+      "right": -4.290856312056757
+    },
+    {
+      "path": "report.conference_standings.ACC[16].rating",
+      "left": -1.255628171565579,
+      "right": -1.2556281715655795
+    },
+    {
+      "path": "report.conference_standings.American[0].projected_wins",
+      "left": 10.540488443364232,
+      "right": 10.54048844336423
+    },
+    {
+      "path": "report.conference_standings.American[0].rating",
+      "left": 2.4822011402125344,
+      "right": 2.4822011402125335
+    },
+    {
+      "path": "report.conference_standings.American[1].projected_wins",
+      "left": 8.459511556635768,
+      "right": 8.45951155663577
+    },
+    {
+      "path": "report.conference_standings.American[4].rating",
+      "left": -1.909285259890343,
+      "right": -1.9092852598903431
+    },
+    {
+      "path": "report.conference_standings.American[5].rating",
+      "left": -4.161390743553751,
+      "right": -4.161390743553752
+    },
+    {
+      "path": "report.conference_standings.American[9].rating",
+      "left": -6.010745929484975,
+      "right": -6.010745929484976
+    },
+    {
+      "path": "report.conference_standings.American[10].rating",
+      "left": 0.2385047307677692,
+      "right": 0.2385047307677688
+    },
+    {
+      "path": "report.conference_standings.Big 12[0].rating",
+      "left": 21.019863906263687,
+      "right": 21.019863906263694
+    },
+    {
+      "path": "report.conference_standings.Big 12[3].rating",
+      "left": 15.230907576211898,
+      "right": 15.230907576211901
+    },
+    {
+      "path": "report.conference_standings.Big 12[4].rating",
+      "left": 12.62620718598533,
+      "right": 12.626207185985331
+    },
+    {
+      "path": "report.conference_standings.Big 12[5].rating",
+      "left": 9.00504459830919,
+      "right": 9.005044598309192
+    },
+    {
+      "path": "report.conference_standings.Big 12[7].rating",
+      "left": 5.76305226732706,
+      "right": 5.763052267327061
+    },
+    {
+      "path": "report.conference_standings.Big 12[11].rating",
+      "left": 3.5434519025278806,
+      "right": 3.5434519025278814
+    },
+    {
+      "path": "report.conference_standings.Big 12[12].rating",
+      "left": 2.3677038335904106,
+      "right": 2.367703833590411
+    },
+    {
+      "path": "report.conference_standings.Big Ten[0].rating",
+      "left": 20.194688555861028,
+      "right": 20.19468855586103
+    },
+    {
+      "path": "report.conference_standings.Big Ten[2].rating",
+      "left": 11.631349466260817,
+      "right": 11.631349466260819
+    },
+    {
+      "path": "report.conference_standings.Big Ten[3].rating",
+      "left": 25.013678791739988,
+      "right": 25.01367879173999
+    },
+    {
+      "path": "report.conference_standings.Big Ten[4].rating",
+      "left": 20.25067467467428,
+      "right": 20.250674674674283
+    },
+    {
+      "path": "report.conference_standings.Big Ten[6].rating",
+      "left": 12.112610147040966,
+      "right": 12.112610147040968
+    },
+    {
+      "path": "report.conference_standings.Big Ten[7].rating",
+      "left": 11.183331662887657,
+      "right": 11.18333166288766
+    },
+    {
+      "path": "report.conference_standings.Big Ten[8].rating",
+      "left": 13.11808511417806,
+      "right": 13.118085114178067
+    },
+    {
+      "path": "report.conference_standings.Big Ten[9].rating",
+      "left": 11.940954199952516,
+      "right": 11.940954199952518
+    },
+    {
+      "path": "report.conference_standings.Big Ten[10].rating",
+      "left": 10.663759617555561,
+      "right": 10.663759617555563
+    },
+    {
+      "path": "report.conference_standings.Big Ten[11].rating",
+      "left": 7.35655171135954,
+      "right": 7.3565517113595424
+    },
+    {
+      "path": "report.conference_standings.Big Ten[12].rating",
+      "left": 3.648005615616084,
+      "right": 3.648005615616087
+    },
+    {
+      "path": "report.conference_standings.Big Ten[13].rating",
+      "left": 7.244591769287593,
+      "right": 7.244591769287595
+    },
+    {
+      "path": "report.conference_standings.Big Ten[14].rating",
+      "left": 2.254461556534457,
+      "right": 2.25446155653446
+    },
+    {
+      "path": "report.conference_standings.Big Ten[15].rating",
+      "left": 0.9946922876915089,
+      "right": 0.9946922876915115
+    },
+    {
+      "path": "report.conference_standings.Big Ten[16].rating",
+      "left": 0.8333447095140597,
+      "right": 0.8333447095140626
+    },
+    {
+      "path": "report.conference_standings.Big Ten[17].rating",
+      "left": -1.6336530011627108,
+      "right": -1.633653001162708
+    },
+    {
+      "path": "report.conference_standings.Conference USA[1].rating",
+      "left": -1.9325689093825782,
+      "right": -1.9325689093825786
+    },
+    {
+      "path": "report.conference_standings.Conference USA[2].rating",
+      "left": -5.655895828050684,
+      "right": -5.655895828050685
+    },
+    {
+      "path": "report.conference_standings.Conference USA[4].rating",
+      "left": -5.9431691304830405,
+      "right": -5.943169130483041
+    },
+    {
+      "path": "report.conference_standings.Independent[0].rating",
+      "left": 28.85903428586912,
+      "right": 28.859034285869125
+    },
+    {
+      "path": "report.conference_standings.MAC[0].rating",
+      "left": -1.8998737467483178,
+      "right": -1.899873746748317
+    },
+    {
+      "path": "report.conference_standings.MAC[1].rating",
+      "left": -10.843526735822293,
+      "right": -10.843526735822289
+    },
+    {
+      "path": "report.conference_standings.MAC[2].rating",
+      "left": -2.6204751005929334,
+      "right": -2.6204751005929325
+    },
+    {
+      "path": "report.conference_standings.MAC[3].rating",
+      "left": -6.759311545084216,
+      "right": -6.7593115450842145
+    },
+    {
+      "path": "report.conference_standings.MAC[7].rating",
+      "left": -16.49875029824474,
+      "right": -16.498750298244737
+    },
+    {
+      "path": "report.conference_standings.MAC[10].rating",
+      "left": -18.51783321315488,
+      "right": -18.517833213154876
+    },
+    {
+      "path": "report.conference_standings.MAC[12].rating",
+      "left": -20.496191772088554,
+      "right": -20.49619177208855
+    },
+    {
+      "path": "report.conference_standings.Mountain West[0].rating",
+      "left": 6.942817157860935,
+      "right": 6.942817157860931
+    },
+    {
+      "path": "report.conference_standings.Mountain West[1].rating",
+      "left": 0.12399590018858471,
+      "right": 0.12399590018858261
+    },
+    {
+      "path": "report.conference_standings.Mountain West[2].rating",
+      "left": -2.032132595733988,
+      "right": -2.0321325957339917
+    },
+    {
+      "path": "report.conference_standings.Mountain West[3].rating",
+      "left": -8.632113045302809,
+      "right": -8.632113045302814
+    },
+    {
+      "path": "report.conference_standings.Mountain West[4].rating",
+      "left": -3.0525423958229894,
+      "right": -3.0525423958229916
+    },
+    {
+      "path": "report.conference_standings.Mountain West[5].rating",
+      "left": -8.832721265146212,
+      "right": -8.832721265146214
+    },
+    {
+      "path": "report.conference_standings.Mountain West[7].rating",
+      "left": -8.426966961818364,
+      "right": -8.426966961818366
+    },
+    {
+      "path": "report.conference_standings.Mountain West[8].rating",
+      "left": -18.813447245170387,
+      "right": -18.81344724517039
+    },
+    {
+      "path": "report.conference_standings.Pac-12[0].rating",
+      "left": 8.363832043694787,
+      "right": 8.363832043694789
+    },
+    {
+      "path": "report.conference_standings.Pac-12[1].rating",
+      "left": 5.157557848272786,
+      "right": 5.157557848272785
+    },
+    {
+      "path": "report.conference_standings.Pac-12[4].rating",
+      "left": -3.2035230310146168,
+      "right": -3.2035230310146163
+    },
+    {
+      "path": "report.conference_standings.Pac-12[5].rating",
+      "left": 0.2598079218435596,
+      "right": 0.2598079218435592
+    },
+    {
+      "path": "report.conference_standings.Pac-12[6].rating",
+      "left": -2.5579448258491477,
+      "right": -2.557944825849146
+    },
+    {
+      "path": "report.conference_standings.SEC[3].rating",
+      "left": 24.662198192045548,
+      "right": 24.66219819204554
+    },
+    {
+      "path": "report.conference_standings.SEC[4].rating",
+      "left": 16.86308622212836,
+      "right": 16.863086222128356
+    },
+    {
+      "path": "report.conference_standings.SEC[8].rating",
+      "left": 10.022557278392519,
+      "right": 10.022557278392517
+    },
+    {
+      "path": "report.conference_standings.SEC[10].rating",
+      "left": 15.322611358171567,
+      "right": 15.322611358171564
+    },
+    {
+      "path": "report.conference_standings.SEC[11].rating",
+      "left": 12.304428097342681,
+      "right": 12.30442809734268
+    },
+    {
+      "path": "report.conference_standings.SEC[12].rating",
+      "left": 6.291379881232193,
+      "right": 6.29137988123219
+    },
+    {
+      "path": "report.conference_standings.SEC[13].rating",
+      "left": 4.929477631127236,
+      "right": 4.929477631127235
+    },
+    {
+      "path": "report.conference_standings.SEC[15].rating",
+      "left": 5.3995626971686645,
+      "right": 5.399562697168663
+    },
+    {
+      "path": "report.conference_standings.Sun Belt[1].rating",
+      "left": 3.60385789685117,
+      "right": 3.603857896851169
+    },
+    {
+      "path": "report.conference_standings.Sun Belt[2].rating",
+      "left": 6.690848230440741,
+      "right": 6.690848230440742
+    },
+    {
+      "path": "report.conference_standings.Sun Belt[3].rating",
+      "left": -0.14960001114649835,
+      "right": -0.14960001114649907
+    },
+    {
+      "path": "report.conference_standings.Sun Belt[4].rating",
+      "left": -5.152357179146977,
+      "right": -5.1523571791469776
+    },
+    {
+      "path": "report.conference_standings.Sun Belt[5].rating",
+      "left": -6.916179186725142,
+      "right": -6.9161791867251425
+    },
+    {
+      "path": "report.predictions[14].home_margin",
+      "left": 3.981732273614316,
+      "right": 3.9817322736143197
+    },
+    {
+      "path": "report.predictions[14].home_win_probability",
+      "left": 0.624653792265767,
+      "right": 0.6246537922657671
+    },
+    {
+      "path": "report.predictions[15].home_margin",
+      "left": 1.2688195335228047,
+      "right": 1.2688195335228039
+    },
+    {
+      "path": "report.predictions[15].home_win_probability",
+      "left": 0.5404884433642314,
+      "right": 0.5404884433642313
+    },
+    {
+      "path": "report.predictions[16].home_margin",
+      "left": 2.3158739024116066,
+      "right": 2.3158739024116137
+    },
+    {
+      "path": "report.predictions[16].home_win_probability",
+      "left": 0.5735254987323283,
+      "right": 0.5735254987323285
+    },
+    {
+      "path": "report.predictions[17].home_margin",
+      "left": 8.56333908960021,
+      "right": 8.563339089600213
+    },
+    {
+      "path": "report.predictions[19].home_margin",
+      "left": -8.943652989073975,
+      "right": -8.943652989073971
+    },
+    {
+      "path": "report.predictions[19].home_win_probability",
+      "left": 0.2415712206918284,
+      "right": 0.2415712206918285
+    },
+    {
+      "path": "report.predictions[22].home_margin",
+      "left": 3.1392515805104204,
+      "right": 3.1392515805104213
+    },
+    {
+      "path": "report.predictions[24].home_margin",
+      "left": 9.81882125767235,
+      "right": 9.818821257672349
+    },
+    {
+      "path": "report.predictions[47].home_margin",
+      "left": 4.1014606695946325,
+      "right": 4.101460669594633
+    },
+    {
+      "path": "report.rankings[0].rank_score",
+      "left": 2.257714709729296,
+      "right": 2.2577147097292967
+    },
+    {
+      "path": "report.rankings[0].ranking_explanation.score",
+      "left": 2.257714709729296,
+      "right": 2.2577147097292967
+    },
+    {
+      "path": "report.rankings[0].ranking_explanation.wins_contribution",
+      "left": 0.9904973031041975,
+      "right": 0.9904973031041977
+    },
+    {
+      "path": "report.rankings[1].rank_score",
+      "left": 2.0157244652622923,
+      "right": 2.0157244652622928
+    },
+    {
+      "path": "report.rankings[1].ranking_explanation.rating",
+      "left": 28.85903428586912,
+      "right": 28.859034285869125
+    },
+    {
+      "path": "report.rankings[1].ranking_explanation.rating_contribution",
+      "left": 1.1523169196480052,
+      "right": 1.1523169196480056
+    },
+    {
+      "path": "report.rankings[1].ranking_explanation.score",
+      "left": 2.0157244652622923,
+      "right": 2.0157244652622928
+    },
+    {
+      "path": "report.rankings[1].ranking_explanation.wins_contribution",
+      "left": 0.863415745614287,
+      "right": 0.8634157456142871
+    },
+    {
+      "path": "report.rankings[1].rating",
+      "left": 28.85903428586912,
+      "right": 28.859034285869125
+    },
+    {
+      "path": "report.rankings[2].rank_score",
+      "left": 1.9785491112625717,
+      "right": 1.9785491112625722
+    },
+    {
+      "path": "report.rankings[2].ranking_explanation.rating",
+      "left": 21.019863906263687,
+      "right": 21.019863906263694
+    },
+    {
+      "path": "report.rankings[2].ranking_explanation.rating_contribution",
+      "left": 0.8137110575150255,
+      "right": 0.8137110575150258
+    },
+    {
+      "path": "report.rankings[2].ranking_explanation.score",
+      "left": 1.9785491112625717,
+      "right": 1.9785491112625722
+    },
+    {
+      "path": "report.rankings[2].ranking_explanation.wins_contribution",
+      "left": 1.1648429537475462,
+      "right": 1.1648429537475464
+    },
+    {
+      "path": "report.rankings[2].rating",
+      "left": 21.019863906263687,
+      "right": 21.019863906263694
+    },
+    {
+      "path": "report.rankings[3].projected_wins",
+      "left": 11.624653792265766,
+      "right": 11.624653792265768
+    },
+    {
+      "path": "report.rankings[3].rank_score",
+      "left": 1.8951926325873951,
+      "right": 1.8951926325873956
+    },
+    {
+      "path": "report.rankings[3].ranking_explanation.projected_wins",
+      "left": 11.624653792265766,
+      "right": 11.624653792265768
+    },
+    {
+      "path": "report.rankings[3].ranking_explanation.score",
+      "left": 1.8951926325873951,
+      "right": 1.8951926325873956
+    },
+    {
+      "path": "report.rankings[3].ranking_explanation.wins_contribution",
+      "left": 0.9830754834477139,
+      "right": 0.9830754834477144
+    },
+    {
+      "path": "report.rankings[4].rank_score",
+      "left": 1.7744570556100556,
+      "right": 1.7744570556100558
+    },
+    {
+      "path": "report.rankings[4].ranking_explanation.score",
+      "left": 1.7744570556100556,
+      "right": 1.7744570556100558
+    },
+    {
+      "path": "report.rankings[4].ranking_explanation.wins_contribution",
+      "left": 0.7363341881243766,
+      "right": 0.7363341881243767
+    },
+    {
+      "path": "report.rankings[5].projected_wins",
+      "left": 11.375346207734234,
+      "right": 11.375346207734232
+    },
+    {
+      "path": "report.rankings[5].rank_score",
+      "left": 1.6754466316319314,
+      "right": 1.6754466316319312
+    },
+    {
+      "path": "report.rankings[5].ranking_explanation.projected_wins",
+      "left": 11.375346207734234,
+      "right": 11.375346207734232
+    },
+    {
+      "path": "report.rankings[5].ranking_explanation.rating",
+      "left": 19.316387351155495,
+      "right": 19.31638735115549
+    },
+    {
+      "path": "report.rankings[5].ranking_explanation.rating_contribution",
+      "left": 0.7401309310942039,
+      "right": 0.7401309310942037
+    },
+    {
+      "path": "report.rankings[5].ranking_explanation.score",
+      "left": 1.6754466316319314,
+      "right": 1.6754466316319312
+    },
+    {
+      "path": "report.rankings[5].ranking_explanation.wins_contribution",
+      "left": 0.9353177005377277,
+      "right": 0.9353177005377276
+    },
+    {
+      "path": "report.rankings[5].rating",
+      "left": 19.316387351155495,
+      "right": 19.31638735115549
+    },
+    {
+      "path": "report.rankings[6].rank_score",
+      "left": 1.6587862055140132,
+      "right": 1.6587862055140137
+    },
+    {
+      "path": "report.rankings[6].ranking_explanation.rating_contribution",
+      "left": 0.7136789825192503,
+      "right": 0.7136789825192504
+    },
+    {
+      "path": "report.rankings[6].ranking_explanation.score",
+      "left": 1.6587862055140132,
+      "right": 1.6587862055140137
+    },
+    {
+      "path": "report.rankings[6].ranking_explanation.wins_contribution",
+      "left": 0.9451119229947631,
+      "right": 0.9451119229947632
+    },
+    {
+      "path": "report.rankings[7].rank_score",
+      "left": 1.5934742402885906,
+      "right": 1.5934742402885909
+    },
+    {
+      "path": "report.rankings[7].ranking_explanation.rating",
+      "left": 20.194688555861028,
+      "right": 20.19468855586103
+    },
+    {
+      "path": "report.rankings[7].ranking_explanation.rating_contribution",
+      "left": 0.778068355876483,
+      "right": 0.7780683558764833
+    },
+    {
+      "path": "report.rankings[7].ranking_explanation.score",
+      "left": 1.5934742402885906,
+      "right": 1.5934742402885909
+    },
+    {
+      "path": "report.rankings[7].ranking_explanation.wins_contribution",
+      "left": 0.8154110844121075,
+      "right": 0.8154110844121076
+    },
+    {
+      "path": "report.rankings[7].rating",
+      "left": 20.194688555861028,
+      "right": 20.19468855586103
+    },
+    {
+      "path": "report.rankings[8].rank_score",
+      "left": 1.5302306626733775,
+      "right": 1.5302306626733777
+    },
+    {
+      "path": "report.rankings[8].ranking_explanation.score",
+      "left": 1.5302306626733775,
+      "right": 1.5302306626733777
+    },
+    {
+      "path": "report.rankings[8].ranking_explanation.wins_contribution",
+      "left": 0.6718540528574195,
+      "right": 0.6718540528574196
+    },
+    {
+      "path": "report.rankings[9].rank_score",
+      "left": 1.4513197470766517,
+      "right": 1.4513197470766515
+    },
+    {
+      "path": "report.rankings[9].ranking_explanation.rating",
+      "left": 24.662198192045548,
+      "right": 24.66219819204554
+    },
+    {
+      "path": "report.rankings[9].ranking_explanation.rating_contribution",
+      "left": 0.9710383869760997,
+      "right": 0.9710383869760995
+    },
+    {
+      "path": "report.rankings[9].ranking_explanation.score",
+      "left": 1.4513197470766517,
+      "right": 1.4513197470766515
+    },
+    {
+      "path": "report.rankings[9].ranking_explanation.wins_contribution",
+      "left": 0.48029236010055193,
+      "right": 0.480292360100552
+    },
+    {
+      "path": "report.rankings[9].rating",
+      "left": 24.662198192045548,
+      "right": 24.66219819204554
+    },
+    {
+      "path": "report.rankings[10].ranking_explanation.wins_contribution",
+      "left": 0.6718540528574195,
+      "right": 0.6718540528574196
+    },
+    {
+      "path": "report.rankings[11].rank_score",
+      "left": 1.3353225455734317,
+      "right": 1.3353225455734319
+    },
+    {
+      "path": "report.rankings[11].ranking_explanation.score",
+      "left": 1.3353225455734317,
+      "right": 1.3353225455734319
+    },
+    {
+      "path": "report.rankings[11].ranking_explanation.wins_contribution",
+      "left": 0.6718540528574195,
+      "right": 0.6718540528574196
+    },
+    {
+      "path": "report.rankings[12].rank_score",
+      "left": 1.2749449403765256,
+      "right": 1.2749449403765258
+    },
+    {
+      "path": "report.rankings[12].ranking_explanation.rating",
+      "left": 25.013678791739988,
+      "right": 25.01367879173999
+    },
+    {
+      "path": "report.rankings[12].ranking_explanation.rating_contribution",
+      "left": 0.9862202730328412,
+      "right": 0.9862202730328413
+    },
+    {
+      "path": "report.rankings[12].ranking_explanation.score",
+      "left": 1.2749449403765256,
+      "right": 1.2749449403765258
+    },
+    {
+      "path": "report.rankings[12].ranking_explanation.wins_contribution",
+      "left": 0.28873066734368436,
+      "right": 0.2887306673436844
+    },
+    {
+      "path": "report.rankings[12].rating",
+      "left": 25.013678791739988,
+      "right": 25.01367879173999
+    },
+    {
+      "path": "report.rankings[13].rank_score",
+      "left": 1.1439988375356815,
+      "right": 1.1439988375356818
+    },
+    {
+      "path": "report.rankings[13].ranking_explanation.rating_contribution",
+      "left": 0.6637130774351298,
+      "right": 0.6637130774351299
+    },
+    {
+      "path": "report.rankings[13].ranking_explanation.score",
+      "left": 1.1439988375356815,
+      "right": 1.1439988375356818
+    },
+    {
+      "path": "report.rankings[13].ranking_explanation.wins_contribution",
+      "left": 0.48029236010055193,
+      "right": 0.480292360100552
+    },
+    {
+      "path": "report.rankings[14].rank_score",
+      "left": 1.14285953384281,
+      "right": 1.1428595338428102
+    },
+    {
+      "path": "report.rankings[14].ranking_explanation.rating_contribution",
+      "left": 0.12915654680198008,
+      "right": 0.12915654680198013
+    },
+    {
+      "path": "report.rankings[14].ranking_explanation.score",
+      "left": 1.14285953384281,
+      "right": 1.1428595338428102
+    },
+    {
+      "path": "report.rankings[14].ranking_explanation.wins_contribution",
+      "left": 1.0137102870408299,
+      "right": 1.01371028704083
+    },
+    {
+      "path": "report.rankings[15].rank_score",
+      "left": 1.1280348964833422,
+      "right": 1.1280348964833424
+    },
+    {
+      "path": "report.rankings[15].ranking_explanation.rating",
+      "left": 11.631349466260817,
+      "right": 11.631349466260819
+    },
+    {
+      "path": "report.rankings[15].ranking_explanation.rating_contribution",
+      "left": 0.4081826824237432,
+      "right": 0.4081826824237434
+    },
+    {
+      "path": "report.rankings[15].ranking_explanation.score",
+      "left": 1.1280348964833422,
+      "right": 1.1280348964833424
+    },
+    {
+      "path": "report.rankings[15].ranking_explanation.wins_contribution",
+      "left": 0.719858714059599,
+      "right": 0.7198587140595991
+    },
+    {
+      "path": "report.rankings[15].rating",
+      "left": 11.631349466260817,
+      "right": 11.631349466260819
+    },
+    {
+      "path": "report.rankings[16].rank_score",
+      "left": 1.102672923914824,
+      "right": 1.1026729239148245
+    },
+    {
+      "path": "report.rankings[16].ranking_explanation.rating",
+      "left": 8.363832043694787,
+      "right": 8.363832043694789
+    },
+    {
+      "path": "report.rankings[16].ranking_explanation.rating_contribution",
+      "left": 0.267045227779188,
+      "right": 0.26704522777918815
+    },
+    {
+      "path": "report.rankings[16].ranking_explanation.score",
+      "left": 1.102672923914824,
+      "right": 1.1026729239148245
+    },
+    {
+      "path": "report.rankings[16].ranking_explanation.wins_contribution",
+      "left": 0.835637396135636,
+      "right": 0.8356373961356361
+    },
+    {
+      "path": "report.rankings[16].rating",
+      "left": 8.363832043694787,
+      "right": 8.363832043694789
+    },
+    {
+      "path": "report.rankings[17].rank_score",
+      "left": 1.0692111928979842,
+      "right": 1.0692111928979846
+    },
+    {
+      "path": "report.rankings[17].ranking_explanation.rating",
+      "left": 20.25067467467428,
+      "right": 20.250674674674283
+    },
+    {
+      "path": "report.rankings[17].ranking_explanation.rating_contribution",
+      "left": 0.7804866255542999,
+      "right": 0.7804866255543003
+    },
+    {
+      "path": "report.rankings[17].ranking_explanation.score",
+      "left": 1.0692111928979842,
+      "right": 1.0692111928979846
+    },
+    {
+      "path": "report.rankings[17].ranking_explanation.wins_contribution",
+      "left": 0.28873066734368436,
+      "right": 0.2887306673436844
+    },
+    {
+      "path": "report.rankings[17].rating",
+      "left": 20.25067467467428,
+      "right": 20.250674674674283
+    },
+    {
+      "path": "report.rankings[18].rank_score",
+      "left": 1.04395119382626,
+      "right": 1.0439511938262602
+    },
+    {
+      "path": "report.rankings[18].ranking_explanation.rating",
+      "left": 15.230907576211898,
+      "right": 15.230907576211901
+    },
+    {
+      "path": "report.rankings[18].ranking_explanation.rating_contribution",
+      "left": 0.5636623337257082,
+      "right": 0.5636623337257084
+    },
+    {
+      "path": "report.rankings[18].ranking_explanation.score",
+      "left": 1.04395119382626,
+      "right": 1.0439511938262602
+    },
+    {
+      "path": "report.rankings[18].ranking_explanation.wins_contribution",
+      "left": 0.48029236010055193,
+      "right": 0.480292360100552
+    },
+    {
+      "path": "report.rankings[18].rating",
+      "left": 15.230907576211898,
+      "right": 15.230907576211901
+    },
+    {
+      "path": "report.rankings[19].ranking_explanation.rating",
+      "left": 6.942817157860935,
+      "right": 6.942817157860931
+    },
+    {
+      "path": "report.rankings[19].ranking_explanation.rating_contribution",
+      "left": 0.20566577724786947,
+      "right": 0.20566577724786939
+    },
+    {
+      "path": "report.rankings[19].ranking_explanation.wins_contribution",
+      "left": 0.8209547932983335,
+      "right": 0.8209547932983337
+    },
+    {
+      "path": "report.rankings[19].rating",
+      "left": 6.942817157860935,
+      "right": 6.942817157860931
+    },
+    {
+      "path": "report.rankings[20].rank_score",
+      "left": 1.0180442078272827,
+      "right": 1.0180442078272829
+    },
+    {
+      "path": "report.rankings[20].ranking_explanation.rating_contribution",
+      "left": 0.7293255404835983,
+      "right": 0.7293255404835984
+    },
+    {
+      "path": "report.rankings[20].ranking_explanation.score",
+      "left": 1.0180442078272827,
+      "right": 1.0180442078272829
+    },
+    {
+      "path": "report.rankings[20].ranking_explanation.wins_contribution",
+      "left": 0.28873066734368436,
+      "right": 0.2887306673436844
+    },
+    {
+      "path": "report.rankings[21].rank_score",
+      "left": 0.9314429203707474,
+      "right": 0.9314429203707476
+    },
+    {
+      "path": "report.rankings[21].ranking_explanation.rating",
+      "left": 12.62620718598533,
+      "right": 12.626207185985331
+    },
+    {
+      "path": "report.rankings[21].ranking_explanation.rating_contribution",
+      "left": 0.4511546602701954,
+      "right": 0.4511546602701956
+    },
+    {
+      "path": "report.rankings[21].ranking_explanation.score",
+      "left": 0.9314429203707474,
+      "right": 0.9314429203707476
+    },
+    {
+      "path": "report.rankings[21].ranking_explanation.wins_contribution",
+      "left": 0.48029236010055193,
+      "right": 0.480292360100552
+    },
+    {
+      "path": "report.rankings[21].rating",
+      "left": 12.62620718598533,
+      "right": 12.626207185985331
+    },
+    {
+      "path": "report.rankings[22].rank_score",
+      "left": 0.9228815788997264,
+      "right": 0.9228815788997266
+    },
+    {
+      "path": "report.rankings[22].ranking_explanation.rating",
+      "left": 16.86308622212836,
+      "right": 16.863086222128356
+    },
+    {
+      "path": "report.rankings[22].ranking_explanation.score",
+      "left": 0.9228815788997264,
+      "right": 0.9228815788997266
+    },
+    {
+      "path": "report.rankings[22].ranking_explanation.wins_contribution",
+      "left": 0.28873066734368436,
+      "right": 0.2887306673436844
+    },
+    {
+      "path": "report.rankings[22].rating",
+      "left": 16.86308622212836,
+      "right": 16.863086222128356
+    },
+    {
+      "path": "report.rankings[23].rank_score",
+      "left": 0.9122082954008279,
+      "right": 0.912208295400828
+    },
+    {
+      "path": "report.rankings[23].ranking_explanation.rating_contribution",
+      "left": 0.8150509208140111,
+      "right": 0.8150509208140112
+    },
+    {
+      "path": "report.rankings[23].ranking_explanation.score",
+      "left": 0.9122082954008279,
+      "right": 0.912208295400828
+    },
+    {
+      "path": "report.rankings[23].ranking_explanation.wins_contribution",
+      "left": 0.0971689745868168,
+      "right": 0.09716897458681682
+    },
+    {
+      "path": "report.rankings[24].rank_score",
+      "left": 0.8746146739443083,
+      "right": 0.8746146739443085
+    },
+    {
+      "path": "report.rankings[24].ranking_explanation.rating_contribution",
+      "left": 0.5858953066006239,
+      "right": 0.585895306600624
+    },
+    {
+      "path": "report.rankings[24].ranking_explanation.score",
+      "left": 0.8746146739443083,
+      "right": 0.8746146739443085
+    },
+    {
+      "path": "report.rankings[24].ranking_explanation.wins_contribution",
+      "left": 0.28873066734368436,
+      "right": 0.2887306673436844
+    },
+    {
+      "path": "report.rankings[25].rank_score",
+      "left": 0.8480948939909629,
+      "right": 0.848094893990963
+    },
+    {
+      "path": "report.rankings[25].ranking_explanation.rating",
+      "left": 15.131423904207459,
+      "right": 15.131423904207455
+    },
+    {
+      "path": "report.rankings[25].ranking_explanation.score",
+      "left": 0.8480948939909629,
+      "right": 0.848094893990963
+    },
+    {
+      "path": "report.rankings[25].ranking_explanation.wins_contribution",
+      "left": 0.28873066734368436,
+      "right": 0.2887306673436844
+    },
+    {
+      "path": "report.rankings[25].rating",
+      "left": 15.131423904207459,
+      "right": 15.131423904207455
+    },
+    {
+      "path": "report.rankings[26].projected_wins",
+      "left": 10.540488443364232,
+      "right": 10.54048844336423
+    },
+    {
+      "path": "report.rankings[26].rank_score",
+      "left": 0.7883810437389878,
+      "right": 0.7883810437389875
+    },
+    {
+      "path": "report.rankings[26].ranking_explanation.projected_wins",
+      "left": 10.540488443364232,
+      "right": 10.54048844336423
+    },
+    {
+      "path": "report.rankings[26].ranking_explanation.rating",
+      "left": 2.4822011402125344,
+      "right": 2.4822011402125335
+    },
+    {
+      "path": "report.rankings[26].ranking_explanation.rating_contribution",
+      "left": 0.01299350975519157,
+      "right": 0.012993509755191588
+    },
+    {
+      "path": "report.rankings[26].ranking_explanation.score",
+      "left": 0.7883810437389878,
+      "right": 0.7883810437389875
+    },
+    {
+      "path": "report.rankings[26].ranking_explanation.wins_contribution",
+      "left": 0.7753909339837962,
+      "right": 0.775390933983796
+    },
+    {
+      "path": "report.rankings[26].rating",
+      "left": 2.4822011402125344,
+      "right": 2.4822011402125335
+    },
+    {
+      "path": "report.rankings[27].rank_score",
+      "left": 0.7823472524240086,
+      "right": 0.7823472524240087
+    },
+    {
+      "path": "report.rankings[27].ranking_explanation.rating_contribution",
+      "left": 0.4936277850803242,
+      "right": 0.4936277850803243
+    },
+    {
+      "path": "report.rankings[27].ranking_explanation.score",
+      "left": 0.7823472524240086,
+      "right": 0.7823472524240087
+    },
+    {
+      "path": "report.rankings[27].ranking_explanation.wins_contribution",
+      "left": 0.28873066734368436,
+      "right": 0.2887306673436844
+    },
+    {
+      "path": "report.rankings[28].rank_score",
+      "left": 0.7176941688438316,
+      "right": 0.7176941688438319
+    },
+    {
+      "path": "report.rankings[28].ranking_explanation.rating",
+      "left": 12.112610147040966,
+      "right": 12.112610147040968
+    },
+    {
+      "path": "report.rankings[28].ranking_explanation.rating_contribution",
+      "left": 0.42897030150014726,
+      "right": 0.4289703015001474
+    },
+    {
+      "path": "report.rankings[28].ranking_explanation.score",
+      "left": 0.7176941688438316,
+      "right": 0.7176941688438319
+    },
+    {
+      "path": "report.rankings[28].ranking_explanation.wins_contribution",
+      "left": 0.28873066734368436,
+      "right": 0.2887306673436844
+    },
+    {
+      "path": "report.rankings[28].rating",
+      "left": 12.112610147040966,
+      "right": 12.112610147040968
+    },
+    {
+      "path": "report.rankings[29].rank_score",
+      "left": 0.6775549266620384,
+      "right": 0.6775549266620388
+    },
+    {
+      "path": "report.rankings[29].ranking_explanation.rating",
+      "left": 11.183331662887657,
+      "right": 11.18333166288766
+    },
+    {
+      "path": "report.rankings[29].ranking_explanation.rating_contribution",
+      "left": 0.3888309593183541,
+      "right": 0.3888309593183543
+    },
+    {
+      "path": "report.rankings[29].ranking_explanation.score",
+      "left": 0.6775549266620384,
+      "right": 0.6775549266620388
+    },
+    {
+      "path": "report.rankings[29].ranking_explanation.wins_contribution",
+      "left": 0.28873066734368436,
+      "right": 0.2887306673436844
+    },
+    {
+      "path": "report.rankings[29].rating",
+      "left": 11.183331662887657,
+      "right": 11.18333166288766
+    },
+    {
+      "path": "report.rankings[30].rank_score",
+      "left": 0.6750614678163951,
+      "right": 0.6750614678163952
+    },
+    {
+      "path": "report.rankings[30].ranking_explanation.rating",
+      "left": 6.690848230440741,
+      "right": 6.690848230440742
+    },
+    {
+      "path": "report.rankings[30].ranking_explanation.rating_contribution",
+      "left": 0.19478220771584315,
+      "right": 0.19478220771584326
+    },
+    {
+      "path": "report.rankings[30].ranking_explanation.score",
+      "left": 0.6750614678163951,
+      "right": 0.6750614678163952
+    },
+    {
+      "path": "report.rankings[30].ranking_explanation.wins_contribution",
+      "left": 0.48029236010055193,
+      "right": 0.480292360100552
+    },
+    {
+      "path": "report.rankings[30].rating",
+      "left": 6.690848230440741,
+      "right": 6.690848230440742
+    },
+    {
+      "path": "report.rankings[31].rank_score",
+      "left": 0.6647805700891759,
+      "right": 0.6647805700891758
+    },
+    {
+      "path": "report.rankings[31].ranking_explanation.rating",
+      "left": 15.322611358171567,
+      "right": 15.322611358171564
+    },
+    {
+      "path": "report.rankings[31].ranking_explanation.rating_contribution",
+      "left": 0.5676233955023591,
+      "right": 0.567623395502359
+    },
+    {
+      "path": "report.rankings[31].ranking_explanation.score",
+      "left": 0.6647805700891759,
+      "right": 0.6647805700891758
+    },
+    {
+      "path": "report.rankings[31].ranking_explanation.wins_contribution",
+      "left": 0.0971689745868168,
+      "right": 0.09716897458681682
+    },
+    {
+      "path": "report.rankings[31].rating",
+      "left": 15.322611358171567,
+      "right": 15.322611358171564
+    },
+    {
+      "path": "report.rankings[32].rank_score",
+      "left": 0.6408444089002561,
+      "right": 0.6408444089002563
+    },
+    {
+      "path": "report.rankings[32].ranking_explanation.rating",
+      "left": -1.8998737467483178,
+      "right": -1.899873746748317
+    },
+    {
+      "path": "report.rankings[32].ranking_explanation.rating_contribution",
+      "left": -0.17628624475696164,
+      "right": -0.17628624475696153
+    },
+    {
+      "path": "report.rankings[32].ranking_explanation.score",
+      "left": 0.6408444089002561,
+      "right": 0.6408444089002563
+    },
+    {
+      "path": "report.rankings[32].ranking_explanation.wins_contribution",
+      "left": 0.8171399536572177,
+      "right": 0.8171399536572178
+    },
+    {
+      "path": "report.rankings[32].rating",
+      "left": -1.8998737467483178,
+      "right": -1.899873746748317
+    },
+    {
+      "path": "report.rankings[33].ranking_explanation.rating",
+      "left": 10.022557278392519,
+      "right": 10.022557278392517
+    },
+    {
+      "path": "report.rankings[33].ranking_explanation.wins_contribution",
+      "left": 0.28873066734368436,
+      "right": 0.2887306673436844
+    },
+    {
+      "path": "report.rankings[33].rating",
+      "left": 10.022557278392519,
+      "right": 10.022557278392517
+    },
+    {
+      "path": "report.rankings[34].rank_score",
+      "left": 0.625433976157495,
+      "right": 0.6254339761574951
+    },
+    {
+      "path": "report.rankings[34].ranking_explanation.rating",
+      "left": 0.12399590018858471,
+      "right": 0.12399590018858261
+    },
+    {
+      "path": "report.rankings[34].ranking_explanation.rating_contribution",
+      "left": -0.08886702901587806,
+      "right": -0.0888670290158781
+    },
+    {
+      "path": "report.rankings[34].ranking_explanation.score",
+      "left": 0.625433976157495,
+      "right": 0.6254339761574951
+    },
+    {
+      "path": "report.rankings[34].ranking_explanation.wins_contribution",
+      "left": 0.714315005173373,
+      "right": 0.7143150051733731
+    },
+    {
+      "path": "report.rankings[34].rating",
+      "left": 0.12399590018858471,
+      "right": 0.12399590018858261
+    },
+    {
+      "path": "report.rankings[35].rank_score",
+      "left": 0.6185308984689007,
+      "right": 0.6185308984689009
+    },
+    {
+      "path": "report.rankings[35].ranking_explanation.rating",
+      "left": 3.60385789685117,
+      "right": 3.603857896851169
+    },
+    {
+      "path": "report.rankings[35].ranking_explanation.rating_contribution",
+      "left": 0.06144245711918845,
+      "right": 0.061442457119188464
+    },
+    {
+      "path": "report.rankings[35].ranking_explanation.score",
+      "left": 0.6185308984689007,
+      "right": 0.6185308984689009
+    },
+    {
+      "path": "report.rankings[35].ranking_explanation.wins_contribution",
+      "left": 0.5570958413497122,
+      "right": 0.5570958413497124
+    },
+    {
+      "path": "report.rankings[35].rating",
+      "left": 3.60385789685117,
+      "right": 3.603857896851169
+    },
+    {
+      "path": "report.rankings[36].rank_score",
+      "left": 0.5834679904705843,
+      "right": 0.5834679904705844
+    },
+    {
+      "path": "report.rankings[36].ranking_explanation.rating",
+      "left": 9.00504459830919,
+      "right": 9.005044598309192
+    },
+    {
+      "path": "report.rankings[36].ranking_explanation.rating_contribution",
+      "left": 0.2947418231268999,
+      "right": 0.2947418231269
+    },
+    {
+      "path": "report.rankings[36].ranking_explanation.score",
+      "left": 0.5834679904705843,
+      "right": 0.5834679904705844
+    },
+    {
+      "path": "report.rankings[36].ranking_explanation.wins_contribution",
+      "left": 0.28873066734368436,
+      "right": 0.2887306673436844
+    },
+    {
+      "path": "report.rankings[36].rating",
+      "left": 9.00504459830919,
+      "right": 9.005044598309192
+    },
+    {
+      "path": "report.rankings[37].rank_score",
+      "left": 0.5695640563160064,
+      "right": 0.5695640563160067
+    },
+    {
+      "path": "report.rankings[37].ranking_explanation.rating",
+      "left": 13.11808511417806,
+      "right": 13.118085114178067
+    },
+    {
+      "path": "report.rankings[37].ranking_explanation.rating_contribution",
+      "left": 0.4724008817291895,
+      "right": 0.4724008817291898
+    },
+    {
+      "path": "report.rankings[37].ranking_explanation.score",
+      "left": 0.5695640563160064,
+      "right": 0.5695640563160067
+    },
+    {
+      "path": "report.rankings[37].ranking_explanation.wins_contribution",
+      "left": 0.0971689745868168,
+      "right": 0.09716897458681682
+    },
+    {
+      "path": "report.rankings[37].rating",
+      "left": 13.11808511417806,
+      "right": 13.118085114178067
+    },
+    {
+      "path": "report.rankings[38].rank_score",
+      "left": 0.5187188529755193,
+      "right": 0.5187188529755195
+    },
+    {
+      "path": "report.rankings[38].ranking_explanation.rating",
+      "left": 11.940954199952516,
+      "right": 11.940954199952518
+    },
+    {
+      "path": "report.rankings[38].ranking_explanation.rating_contribution",
+      "left": 0.4215557783887025,
+      "right": 0.4215557783887026
+    },
+    {
+      "path": "report.rankings[38].ranking_explanation.score",
+      "left": 0.5187188529755193,
+      "right": 0.5187188529755195
+    },
+    {
+      "path": "report.rankings[38].ranking_explanation.wins_contribution",
+      "left": 0.0971689745868168,
+      "right": 0.09716897458681682
+    },
+    {
+      "path": "report.rankings[38].rating",
+      "left": 11.940954199952516,
+      "right": 11.940954199952518
+    },
+    {
+      "path": "report.rankings[39].ranking_explanation.rating",
+      "left": 7.488740682493155,
+      "right": 7.488740682493154
+    },
+    {
+      "path": "report.rankings[39].ranking_explanation.rating_contribution",
+      "left": 0.2292464492788902,
+      "right": 0.22924644927889024
+    },
+    {
+      "path": "report.rankings[39].ranking_explanation.wins_contribution",
+      "left": 0.28873066734368436,
+      "right": 0.2887306673436844
+    },
+    {
+      "path": "report.rankings[39].rating",
+      "left": 7.488740682493155,
+      "right": 7.488740682493154
+    },
+    {
+      "path": "report.rankings[40].rank_score",
+      "left": 0.4709332818265626,
+      "right": 0.47093328182656274
+    },
+    {
+      "path": "report.rankings[40].ranking_explanation.rating_contribution",
+      "left": 0.067457302975171,
+      "right": 0.06745730297517107
+    },
+    {
+      "path": "report.rankings[40].ranking_explanation.score",
+      "left": 0.4709332818265626,
+      "right": 0.47093328182656274
+    },
+    {
+      "path": "report.rankings[40].ranking_explanation.wins_contribution",
+      "left": 0.40348887885139156,
+      "right": 0.4034888788513917
+    },
+    {
+      "path": "report.rankings[41].rank_score",
+      "left": 0.468444037173587,
+      "right": 0.4684440371735871
+    },
+    {
+      "path": "report.rankings[41].ranking_explanation.rating_contribution",
+      "left": 0.37127576258677025,
+      "right": 0.3712757625867703
+    },
+    {
+      "path": "report.rankings[41].ranking_explanation.score",
+      "left": 0.468444037173587,
+      "right": 0.4684440371735871
+    },
+    {
+      "path": "report.rankings[41].ranking_explanation.wins_contribution",
+      "left": 0.0971689745868168,
+      "right": 0.09716897458681682
+    },
+    {
+      "path": "report.rankings[42].projected_wins",
+      "left": 8.459511556635768,
+      "right": 8.45951155663577
+    },
+    {
+      "path": "report.rankings[42].rank_score",
+      "left": 0.4645230605015845,
+      "right": 0.464523060501585
+    },
+    {
+      "path": "report.rankings[42].ranking_explanation.projected_wins",
+      "left": 8.459511556635768,
+      "right": 8.45951155663577
+    },
+    {
+      "path": "report.rankings[42].ranking_explanation.rating_contribution",
+      "left": 0.08777028152740929,
+      "right": 0.08777028152740934
+    },
+    {
+      "path": "report.rankings[42].ranking_explanation.score",
+      "left": 0.4645230605015845,
+      "right": 0.464523060501585
+    },
+    {
+      "path": "report.rankings[42].ranking_explanation.wins_contribution",
+      "left": 0.3767554789741752,
+      "right": 0.37675547897417566
+    },
+    {
+      "path": "report.rankings[43].rank_score",
+      "left": 0.46355129014765617,
+      "right": 0.4635512901476564
+    },
+    {
+      "path": "report.rankings[43].ranking_explanation.rating",
+      "left": 10.663759617555561,
+      "right": 10.663759617555563
+    },
+    {
+      "path": "report.rankings[43].ranking_explanation.rating_contribution",
+      "left": 0.3663885155608394,
+      "right": 0.36638851556083957
+    },
+    {
+      "path": "report.rankings[43].ranking_explanation.score",
+      "left": 0.46355129014765617,
+      "right": 0.4635512901476564
+    },
+    {
+      "path": "report.rankings[43].ranking_explanation.wins_contribution",
+      "left": 0.0971689745868168,
+      "right": 0.09716897458681682
+    },
+    {
+      "path": "report.rankings[43].rating",
+      "left": 10.663759617555561,
+      "right": 10.663759617555563
+    },
+    {
+      "path": "report.rankings[44].rank_score",
+      "left": 0.37959440357683816,
+      "right": 0.3795944035768382
+    },
+    {
+      "path": "report.rankings[44].ranking_explanation.rating",
+      "left": -0.14960001114649835,
+      "right": -0.14960001114649907
+    },
+    {
+      "path": "report.rankings[44].ranking_explanation.rating_contribution",
+      "left": -0.1006847565237138,
+      "right": -0.10068475652371377
+    },
+    {
+      "path": "report.rankings[44].ranking_explanation.score",
+      "left": 0.37959440357683816,
+      "right": 0.3795944035768382
+    },
+    {
+      "path": "report.rankings[44].ranking_explanation.wins_contribution",
+      "left": 0.48029236010055193,
+      "right": 0.480292360100552
+    },
+    {
+      "path": "report.rankings[44].rating",
+      "left": -0.14960001114649835,
+      "right": -0.14960001114649907
+    },
+    {
+      "path": "report.rankings[45].rank_score",
+      "left": 0.3729328298706791,
+      "right": 0.37293282987067927
+    },
+    {
+      "path": "report.rankings[45].ranking_explanation.rating_contribution",
+      "left": 0.2757653552838623,
+      "right": 0.2757653552838624
+    },
+    {
+      "path": "report.rankings[45].ranking_explanation.score",
+      "left": 0.3729328298706791,
+      "right": 0.37293282987067927
+    },
+    {
+      "path": "report.rankings[45].ranking_explanation.wins_contribution",
+      "left": 0.0971689745868168,
+      "right": 0.09716897458681682
+    },
+    {
+      "path": "report.rankings[46].ranking_explanation.rating_contribution",
+      "left": 0.4669161293437116,
+      "right": 0.46691612934371163
+    },
+    {
+      "path": "report.rankings[46].ranking_explanation.wins_contribution",
+      "left": -0.09439271817005077,
+      "right": -0.09439271817005078
+    },
+    {
+      "path": "report.rankings[47].rank_score",
+      "left": 0.3438539287462698,
+      "right": 0.34385392874626997
+    },
+    {
+      "path": "report.rankings[47].ranking_explanation.rating",
+      "left": -1.9325689093825782,
+      "right": -1.9325689093825786
+    },
+    {
+      "path": "report.rankings[47].ranking_explanation.rating_contribution",
+      "left": -0.17769848268460686,
+      "right": -0.1776984826846068
+    },
+    {
+      "path": "report.rankings[47].ranking_explanation.score",
+      "left": 0.3438539287462698,
+      "right": 0.34385392874626997
+    },
+    {
+      "path": "report.rankings[47].ranking_explanation.wins_contribution",
+      "left": 0.5215595114308766,
+      "right": 0.5215595114308768
+    },
+    {
+      "path": "report.rankings[47].rating",
+      "left": -1.9325689093825782,
+      "right": -1.9325689093825786
+    },
+    {
+      "path": "report.rankings[48].rank_score",
+      "left": 0.34285088590324003,
+      "right": 0.34285088590324
+    },
+    {
+      "path": "report.rankings[48].ranking_explanation.rating",
+      "left": 12.304428097342681,
+      "right": 12.30442809734268
+    },
+    {
+      "path": "report.rankings[48].ranking_explanation.score",
+      "left": 0.34285088590324003,
+      "right": 0.34285088590324
+    },
+    {
+      "path": "report.rankings[48].ranking_explanation.wins_contribution",
+      "left": -0.09439271817005077,
+      "right": -0.09439271817005078
+    },
+    {
+      "path": "report.rankings[48].rating",
+      "left": 12.304428097342681,
+      "right": 12.30442809734268
+    },
+    {
+      "path": "report.rankings[49].rank_score",
+      "left": 0.33190314292257234,
+      "right": 0.33190314292257245
+    },
+    {
+      "path": "report.rankings[49].ranking_explanation.rating_contribution",
+      "left": 0.23473596833575552,
+      "right": 0.2347359683357556
+    },
+    {
+      "path": "report.rankings[49].ranking_explanation.score",
+      "left": 0.33190314292257234,
+      "right": 0.33190314292257245
+    },
+    {
+      "path": "report.rankings[49].ranking_explanation.wins_contribution",
+      "left": 0.0971689745868168,
+      "right": 0.09716897458681682
+    },
+    {
+      "path": "report.rankings[50].rank_score",
+      "left": 0.29539655970455764,
+      "right": 0.29539655970455775
+    },
+    {
+      "path": "report.rankings[50].ranking_explanation.rating_contribution",
+      "left": 0.00666839236087332,
+      "right": 0.006668392360873378
+    },
+    {
+      "path": "report.rankings[50].ranking_explanation.score",
+      "left": 0.29539655970455764,
+      "right": 0.29539655970455775
+    },
+    {
+      "path": "report.rankings[50].ranking_explanation.wins_contribution",
+      "left": 0.28873066734368436,
+      "right": 0.2887306673436844
+    },
+    {
+      "path": "report.rankings[51].rank_score",
+      "left": 0.25420803738309067,
+      "right": 0.2542080373830908
+    },
+    {
+      "path": "report.rankings[51].ranking_explanation.rating",
+      "left": -3.0525423958229894,
+      "right": -3.0525423958229916
+    },
+    {
+      "path": "report.rankings[51].ranking_explanation.score",
+      "left": 0.25420803738309067,
+      "right": 0.2542080373830908
+    },
+    {
+      "path": "report.rankings[51].ranking_explanation.wins_contribution",
+      "left": 0.48029236010055193,
+      "right": 0.480292360100552
+    },
+    {
+      "path": "report.rankings[51].rating",
+      "left": -3.0525423958229894,
+      "right": -3.0525423958229916
+    },
+    {
+      "path": "report.rankings[52].rank_score",
+      "left": 0.22570839343059002,
+      "right": 0.22570839343059007
+    },
+    {
+      "path": "report.rankings[52].ranking_explanation.rating",
+      "left": 5.157557848272786,
+      "right": 5.157557848272785
+    },
+    {
+      "path": "report.rankings[52].ranking_explanation.score",
+      "left": 0.22570839343059002,
+      "right": 0.22570839343059007
+    },
+    {
+      "path": "report.rankings[52].ranking_explanation.wins_contribution",
+      "left": 0.0971689745868168,
+      "right": 0.09716897458681682
+    },
+    {
+      "path": "report.rankings[52].rating",
+      "left": 5.157557848272786,
+      "right": 5.157557848272785
+    },
+    {
+      "path": "report.rankings[53].rank_score",
+      "left": 0.19019763011331375,
+      "right": 0.19019763011331386
+    },
+    {
+      "path": "report.rankings[53].ranking_explanation.rating_contribution",
+      "left": -0.09853063723037059,
+      "right": -0.09853063723037053
+    },
+    {
+      "path": "report.rankings[53].ranking_explanation.score",
+      "left": 0.19019763011331375,
+      "right": 0.19019763011331386
+    },
+    {
+      "path": "report.rankings[53].ranking_explanation.wins_contribution",
+      "left": 0.28873066734368436,
+      "right": 0.2887306673436844
+    },
+    {
+      "path": "report.rankings[54].rank_score",
+      "left": 0.17467285131670857,
+      "right": 0.17467285131670865
+    },
+    {
+      "path": "report.rankings[54].ranking_explanation.rating_contribution",
+      "left": 0.07751467672989178,
+      "right": 0.07751467672989183
+    },
+    {
+      "path": "report.rankings[54].ranking_explanation.score",
+      "left": 0.17467285131670857,
+      "right": 0.17467285131670865
+    },
+    {
+      "path": "report.rankings[54].ranking_explanation.wins_contribution",
+      "left": 0.0971689745868168,
+      "right": 0.09716897458681682
+    },
+    {
+      "path": "report.rankings[55].rank_score",
+      "left": 0.17015531346946644,
+      "right": 0.17015531346946658
+    },
+    {
+      "path": "report.rankings[55].ranking_explanation.rating",
+      "left": 8.306046455216013,
+      "right": 8.306046455216014
+    },
+    {
+      "path": "report.rankings[55].ranking_explanation.rating_contribution",
+      "left": 0.2645492316395172,
+      "right": 0.2645492316395174
+    },
+    {
+      "path": "report.rankings[55].ranking_explanation.score",
+      "left": 0.17015531346946644,
+      "right": 0.17015531346946658
+    },
+    {
+      "path": "report.rankings[55].ranking_explanation.wins_contribution",
+      "left": -0.09439271817005077,
+      "right": -0.09439271817005078
+    },
+    {
+      "path": "report.rankings[55].rating",
+      "left": 8.306046455216013,
+      "right": 8.306046455216014
+    },
+    {
+      "path": "report.rankings[56].rank_score",
+      "left": 0.1291388482660506,
+      "right": 0.1291388482660508
+    },
+    {
+      "path": "report.rankings[56].ranking_explanation.rating",
+      "left": 7.35655171135954,
+      "right": 7.3565517113595424
+    },
+    {
+      "path": "report.rankings[56].ranking_explanation.rating_contribution",
+      "left": 0.22353666643610137,
+      "right": 0.22353666643610157
+    },
+    {
+      "path": "report.rankings[56].ranking_explanation.score",
+      "left": 0.1291388482660506,
+      "right": 0.1291388482660508
+    },
+    {
+      "path": "report.rankings[56].ranking_explanation.wins_contribution",
+      "left": -0.09439271817005077,
+      "right": -0.09439271817005078
+    },
+    {
+      "path": "report.rankings[56].rating",
+      "left": 7.35655171135954,
+      "right": 7.3565517113595424
+    },
+    {
+      "path": "report.rankings[57].rank_score",
+      "left": 0.12430244000575584,
+      "right": 0.12430244000575599
+    },
+    {
+      "path": "report.rankings[57].ranking_explanation.rating",
+      "left": 7.244591769287593,
+      "right": 7.244591769287595
+    },
+    {
+      "path": "report.rankings[57].ranking_explanation.rating_contribution",
+      "left": 0.2187006581758066,
+      "right": 0.21870065817580678
+    },
+    {
+      "path": "report.rankings[57].ranking_explanation.score",
+      "left": 0.12430244000575584,
+      "right": 0.12430244000575599
+    },
+    {
+      "path": "report.rankings[57].ranking_explanation.wins_contribution",
+      "left": -0.09439271817005077,
+      "right": -0.09439271817005078
+    },
+    {
+      "path": "report.rankings[57].rating",
+      "left": 7.244591769287593,
+      "right": 7.244591769287595
+    },
+    {
+      "path": "report.rankings[58].rank_score",
+      "left": 0.10672112143342488,
+      "right": 0.1067211214334248
+    },
+    {
+      "path": "report.rankings[58].ranking_explanation.rating",
+      "left": -2.032132595733988,
+      "right": -2.0321325957339917
+    },
+    {
+      "path": "report.rankings[58].ranking_explanation.rating_contribution",
+      "left": -0.18199904591025948,
+      "right": -0.18199904591025962
+    },
+    {
+      "path": "report.rankings[58].ranking_explanation.score",
+      "left": 0.10672112143342488,
+      "right": 0.1067211214334248
+    },
+    {
+      "path": "report.rankings[58].ranking_explanation.wins_contribution",
+      "left": 0.28873066734368436,
+      "right": 0.2887306673436844
+    },
+    {
+      "path": "report.rankings[58].rating",
+      "left": -2.032132595733988,
+      "right": -2.0321325957339917
+    },
+    {
+      "path": "report.rankings[59].rank_score",
+      "left": 0.08649964416581606,
+      "right": 0.08649964416581615
+    },
+    {
+      "path": "report.rankings[59].ranking_explanation.rating_contribution",
+      "left": -0.010666130421000739,
+      "right": -0.01066613042100068
+    },
+    {
+      "path": "report.rankings[59].ranking_explanation.score",
+      "left": 0.08649964416581606,
+      "right": 0.08649964416581615
+    },
+    {
+      "path": "report.rankings[59].ranking_explanation.wins_contribution",
+      "left": 0.0971689745868168,
+      "right": 0.09716897458681682
+    },
+    {
+      "path": "report.rankings[60].rank_score",
+      "left": 0.08130919998378708,
+      "right": 0.08130919998378724
+    },
+    {
+      "path": "report.rankings[60].ranking_explanation.rating",
+      "left": -2.6204751005929334,
+      "right": -2.6204751005929325
+    },
+    {
+      "path": "report.rankings[60].ranking_explanation.rating_contribution",
+      "left": -0.20741196735989728,
+      "right": -0.20741196735989717
+    },
+    {
+      "path": "report.rankings[60].ranking_explanation.score",
+      "left": 0.08130919998378708,
+      "right": 0.08130919998378724
+    },
+    {
+      "path": "report.rankings[60].ranking_explanation.wins_contribution",
+      "left": 0.28873066734368436,
+      "right": 0.2887306673436844
+    },
+    {
+      "path": "report.rankings[60].rating",
+      "left": -2.6204751005929334,
+      "right": -2.6204751005929325
+    },
+    {
+      "path": "report.rankings[61].rank_score",
+      "left": 0.06278961762212684,
+      "right": 0.0627896176221269
+    },
+    {
+      "path": "report.rankings[61].ranking_explanation.rating_contribution",
+      "left": 0.5403181213059127,
+      "right": 0.5403181213059128
+    },
+    {
+      "path": "report.rankings[61].ranking_explanation.score",
+      "left": 0.06278961762212684,
+      "right": 0.0627896176221269
+    },
+    {
+      "path": "report.rankings[61].ranking_explanation.wins_contribution",
+      "left": -0.4775161036837859,
+      "right": -0.47751610368378594
+    },
+    {
+      "path": "report.rankings[62].rank_score",
+      "left": 0.06079886324755623,
+      "right": 0.06079886324755631
+    },
+    {
+      "path": "report.rankings[62].ranking_explanation.rating_contribution",
+      "left": -0.03636201133926057,
+      "right": -0.036362011339260515
+    },
+    {
+      "path": "report.rankings[62].ranking_explanation.score",
+      "left": 0.06079886324755623,
+      "right": 0.06079886324755631
+    },
+    {
+      "path": "report.rankings[62].ranking_explanation.wins_contribution",
+      "left": 0.0971689745868168,
+      "right": 0.09716897458681682
+    },
+    {
+      "path": "report.rankings[63].rank_score",
+      "left": 0.060309983517118144,
+      "right": 0.060309983517118214
+    },
+    {
+      "path": "report.rankings[63].ranking_explanation.rating",
+      "left": 5.76305226732706,
+      "right": 5.763052267327061
+    },
+    {
+      "path": "report.rankings[63].ranking_explanation.rating_contribution",
+      "left": 0.1547069016871689,
+      "right": 0.154706901687169
+    },
+    {
+      "path": "report.rankings[63].ranking_explanation.score",
+      "left": 0.060309983517118144,
+      "right": 0.060309983517118214
+    },
+    {
+      "path": "report.rankings[63].ranking_explanation.wins_contribution",
+      "left": -0.09439271817005077,
+      "right": -0.09439271817005078
+    },
+    {
+      "path": "report.rankings[63].rating",
+      "left": 5.76305226732706,
+      "right": 5.763052267327061
+    },
+    {
+      "path": "report.rankings[64].rank_score",
+      "left": 0.05855932685718623,
+      "right": 0.05855932685718627
+    },
+    {
+      "path": "report.rankings[64].ranking_explanation.rating_contribution",
+      "left": 0.152955645027237,
+      "right": 0.15295564502723705
+    },
+    {
+      "path": "report.rankings[64].ranking_explanation.score",
+      "left": 0.05855932685718623,
+      "right": 0.05855932685718627
+    },
+    {
+      "path": "report.rankings[64].ranking_explanation.wins_contribution",
+      "left": -0.09439271817005077,
+      "right": -0.09439271817005078
+    },
+    {
+      "path": "report.rankings[65].rank_score",
+      "left": 0.043714944141886036,
+      "right": 0.04371494414188608
+    },
+    {
+      "path": "report.rankings[65].ranking_explanation.rating_contribution",
+      "left": 0.1381124623119368,
+      "right": 0.13811246231193686
+    },
+    {
+      "path": "report.rankings[65].ranking_explanation.score",
+      "left": 0.043714944141886036,
+      "right": 0.04371494414188608
+    },
+    {
+      "path": "report.rankings[65].ranking_explanation.wins_contribution",
+      "left": -0.09439271817005077,
+      "right": -0.09439271817005078
+    },
+    {
+      "path": "report.rankings[66].rank_score",
+      "left": 0.0333315184915227,
+      "right": 0.033331518491522744
+    },
+    {
+      "path": "report.rankings[66].ranking_explanation.rating_contribution",
+      "left": 0.12772563666157347,
+      "right": 0.12772563666157352
+    },
+    {
+      "path": "report.rankings[66].ranking_explanation.score",
+      "left": 0.0333315184915227,
+      "right": 0.033331518491522744
+    },
+    {
+      "path": "report.rankings[66].ranking_explanation.wins_contribution",
+      "left": -0.09439271817005077,
+      "right": -0.09439271817005078
+    },
+    {
+      "path": "report.rankings[67].rank_score",
+      "left": 0.01324515076096977,
+      "right": 0.01324515076096984
+    },
+    {
+      "path": "report.rankings[67].ranking_explanation.rating",
+      "left": 0.2385047307677692,
+      "right": 0.2385047307677688
+    },
+    {
+      "path": "report.rankings[67].ranking_explanation.rating_contribution",
+      "left": -0.08392092382584702,
+      "right": -0.08392092382584698
+    },
+    {
+      "path": "report.rankings[67].ranking_explanation.score",
+      "left": 0.01324515076096977,
+      "right": 0.01324515076096984
+    },
+    {
+      "path": "report.rankings[67].ranking_explanation.wins_contribution",
+      "left": 0.0971689745868168,
+      "right": 0.09716897458681682
+    },
+    {
+      "path": "report.rankings[67].rating",
+      "left": 0.2385047307677692,
+      "right": 0.2385047307677688
+    },
+    {
+      "path": "report.rankings[68].ranking_explanation.rating_contribution",
+      "left": 0.2794305755985346,
+      "right": 0.2794305755985347
+    },
+    {
+      "path": "report.rankings[68].ranking_explanation.wins_contribution",
+      "left": -0.2859544109269183,
+      "right": -0.28595441092691837
+    },
+    {
+      "path": "report.rankings[69].rank_score",
+      "left": -0.031049040337353038,
+      "right": -0.031049040337352857
+    },
+    {
+      "path": "report.rankings[69].ranking_explanation.rating",
+      "left": 3.648005615616084,
+      "right": 3.648005615616087
+    },
+    {
+      "path": "report.rankings[69].ranking_explanation.rating_contribution",
+      "left": 0.06334937783269773,
+      "right": 0.06334937783269792
+    },
+    {
+      "path": "report.rankings[69].ranking_explanation.score",
+      "left": -0.031049040337353038,
+      "right": -0.031049040337352857
+    },
+    {
+      "path": "report.rankings[69].ranking_explanation.wins_contribution",
+      "left": -0.09439271817005077,
+      "right": -0.09439271817005078
+    },
+    {
+      "path": "report.rankings[69].rating",
+      "left": 3.648005615616084,
+      "right": 3.648005615616087
+    },
+    {
+      "path": "report.rankings[70].rank_score",
+      "left": -0.03556334324685724,
+      "right": -0.035563343246857164
+    },
+    {
+      "path": "report.rankings[70].ranking_explanation.rating",
+      "left": 3.5434519025278806,
+      "right": 3.5434519025278814
+    },
+    {
+      "path": "report.rankings[70].ranking_explanation.rating_contribution",
+      "left": 0.058833274923193526,
+      "right": 0.05883327492319362
+    },
+    {
+      "path": "report.rankings[70].ranking_explanation.score",
+      "left": -0.03556334324685724,
+      "right": -0.035563343246857164
+    },
+    {
+      "path": "report.rankings[70].ranking_explanation.wins_contribution",
+      "left": -0.09439271817005077,
+      "right": -0.09439271817005078
+    },
+    {
+      "path": "report.rankings[70].rating",
+      "left": 3.5434519025278806,
+      "right": 3.5434519025278814
+    },
+    {
+      "path": "report.rankings[71].rank_score",
+      "left": -0.03603968046935754,
+      "right": -0.03603968046935721
+    },
+    {
+      "path": "report.rankings[71].ranking_explanation.rating",
+      "left": -10.843526735822293,
+      "right": -10.843526735822289
+    },
+    {
+      "path": "report.rankings[71].ranking_explanation.rating_contribution",
+      "left": -0.5625992325269789,
+      "right": -0.5625992325269786
+    },
+    {
+      "path": "report.rankings[71].ranking_explanation.score",
+      "left": -0.03603968046935754,
+      "right": -0.03603968046935721
+    },
+    {
+      "path": "report.rankings[71].ranking_explanation.wins_contribution",
+      "left": 0.5265681520576213,
+      "right": 0.5265681520576214
+    },
+    {
+      "path": "report.rankings[71].rating",
+      "left": -10.843526735822293,
+      "right": -10.843526735822289
+    },
+    {
+      "path": "report.rankings[72].rank_score",
+      "left": -0.09746359038382264,
+      "right": -0.09746359038382248
+    },
+    {
+      "path": "report.rankings[72].ranking_explanation.rating",
+      "left": -6.759311545084216,
+      "right": -6.7593115450842145
+    },
+    {
+      "path": "report.rankings[72].ranking_explanation.rating_contribution",
+      "left": -0.386185257727507,
+      "right": -0.3861852577275069
+    },
+    {
+      "path": "report.rankings[72].ranking_explanation.score",
+      "left": -0.09746359038382264,
+      "right": -0.09746359038382248
+    },
+    {
+      "path": "report.rankings[72].ranking_explanation.wins_contribution",
+      "left": 0.28873066734368436,
+      "right": 0.2887306673436844
+    },
+    {
+      "path": "report.rankings[72].rating",
+      "left": -6.759311545084216,
+      "right": -6.7593115450842145
+    },
+    {
+      "path": "report.rankings[73].rank_score",
+      "left": -0.10669587009911108,
+      "right": -0.10669587009911113
+    },
+    {
+      "path": "report.rankings[73].ranking_explanation.rating",
+      "left": 6.3314734767117,
+      "right": 6.3314734767116985
+    },
+    {
+      "path": "report.rankings[73].ranking_explanation.score",
+      "left": -0.10669587009911108,
+      "right": -0.10669587009911113
+    },
+    {
+      "path": "report.rankings[73].ranking_explanation.wins_contribution",
+      "left": -0.2859544109269183,
+      "right": -0.28595441092691837
+    },
+    {
+      "path": "report.rankings[73].rating",
+      "left": 6.3314734767117,
+      "right": 6.3314734767116985
+    },
+    {
+      "path": "report.rankings[74].rank_score",
+      "left": -0.1084385766304079,
+      "right": -0.10843857663040804
+    },
+    {
+      "path": "report.rankings[74].ranking_explanation.rating",
+      "left": 6.291379881232193,
+      "right": 6.29137988123219
+    },
+    {
+      "path": "report.rankings[74].ranking_explanation.rating_contribution",
+      "left": 0.17752753429651041,
+      "right": 0.17752753429651033
+    },
+    {
+      "path": "report.rankings[74].ranking_explanation.score",
+      "left": -0.1084385766304079,
+      "right": -0.10843857663040804
+    },
+    {
+      "path": "report.rankings[74].ranking_explanation.wins_contribution",
+      "left": -0.2859544109269183,
+      "right": -0.28595441092691837
+    },
+    {
+      "path": "report.rankings[74].rating",
+      "left": 6.291379881232193,
+      "right": 6.29137988123219
+    },
+    {
+      "path": "report.rankings[75].rank_score",
+      "left": -0.11629270963453506,
+      "right": -0.11629270963453503
+    },
+    {
+      "path": "report.rankings[75].ranking_explanation.rating",
+      "left": 1.6744147508827814,
+      "right": 1.674414750882781
+    },
+    {
+      "path": "report.rankings[75].ranking_explanation.rating_contribution",
+      "left": -0.021898091464484296,
+      "right": -0.021898091464484258
+    },
+    {
+      "path": "report.rankings[75].ranking_explanation.score",
+      "left": -0.11629270963453506,
+      "right": -0.11629270963453503
+    },
+    {
+      "path": "report.rankings[75].ranking_explanation.wins_contribution",
+      "left": -0.09439271817005077,
+      "right": -0.09439271817005078
+    },
+    {
+      "path": "report.rankings[75].rating",
+      "left": 1.6744147508827814,
+      "right": 1.674414750882781
+    },
+    {
+      "path": "report.rankings[76].rank_score",
+      "left": -0.12794615921375557,
+      "right": -0.12794615921375552
+    },
+    {
+      "path": "report.rankings[76].ranking_explanation.score",
+      "left": -0.12794615921375557,
+      "right": -0.12794615921375552
+    },
+    {
+      "path": "report.rankings[76].ranking_explanation.wins_contribution",
+      "left": 0.28873066734368436,
+      "right": 0.2887306673436844
+    },
+    {
+      "path": "report.rankings[77].rank_score",
+      "left": -0.12809643988057673,
+      "right": -0.12809643988057667
+    },
+    {
+      "path": "report.rankings[77].ranking_explanation.rating",
+      "left": -3.03376880491566,
+      "right": -3.0337688049156606
+    },
+    {
+      "path": "report.rankings[77].ranking_explanation.rating_contribution",
+      "left": -0.22526381446739355,
+      "right": -0.22526381446739352
+    },
+    {
+      "path": "report.rankings[77].ranking_explanation.score",
+      "left": -0.12809643988057673,
+      "right": -0.12809643988057667
+    },
+    {
+      "path": "report.rankings[77].ranking_explanation.wins_contribution",
+      "left": 0.0971689745868168,
+      "right": 0.09716897458681682
+    },
+    {
+      "path": "report.rankings[77].rating",
+      "left": -3.03376880491566,
+      "right": -3.0337688049156606
+    },
+    {
+      "path": "report.rankings[78].rank_score",
+      "left": -0.15074127880974422,
+      "right": -0.15074127880974417
+    },
+    {
+      "path": "report.rankings[78].ranking_explanation.rating",
+      "left": -1.909285259890343,
+      "right": -1.9092852598903431
+    },
+    {
+      "path": "report.rankings[78].ranking_explanation.rating_contribution",
+      "left": -0.17669276654014957,
+      "right": -0.1766927665401495
+    },
+    {
+      "path": "report.rankings[78].ranking_explanation.score",
+      "left": -0.15074127880974422,
+      "right": -0.15074127880974417
+    },
+    {
+      "path": "report.rankings[78].ranking_explanation.wins_contribution",
+      "left": 0.025953587730405354,
+      "right": 0.025953587730405358
+    },
+    {
+      "path": "report.rankings[78].rating",
+      "left": -1.909285259890343,
+      "right": -1.9092852598903431
+    },
+    {
+      "path": "report.rankings[79].rank_score",
+      "left": -0.17680374787648961,
+      "right": -0.1768037478764895
+    },
+    {
+      "path": "report.rankings[79].ranking_explanation.rating",
+      "left": -4.161390743553751,
+      "right": -4.161390743553752
+    },
+    {
+      "path": "report.rankings[79].ranking_explanation.rating_contribution",
+      "left": -0.2739704224633064,
+      "right": -0.27397042246330633
+    },
+    {
+      "path": "report.rankings[79].ranking_explanation.score",
+      "left": -0.17680374787648961,
+      "right": -0.1768037478764895
+    },
+    {
+      "path": "report.rankings[79].ranking_explanation.wins_contribution",
+      "left": 0.0971689745868168,
+      "right": 0.09716897458681682
+    },
+    {
+      "path": "report.rankings[79].rating",
+      "left": -4.161390743553751,
+      "right": -4.161390743553752
+    },
+    {
+      "path": "report.rankings[80].rank_score",
+      "left": -0.17740336995841177,
+      "right": -0.17740336995841174
+    },
+    {
+      "path": "report.rankings[80].ranking_explanation.rating",
+      "left": 0.2598079218435596,
+      "right": 0.2598079218435592
+    },
+    {
+      "path": "report.rankings[80].ranking_explanation.rating_contribution",
+      "left": -0.083000751788361,
+      "right": -0.08300075178836096
+    },
+    {
+      "path": "report.rankings[80].ranking_explanation.score",
+      "left": -0.17740336995841177,
+      "right": -0.17740336995841174
+    },
+    {
+      "path": "report.rankings[80].ranking_explanation.wins_contribution",
+      "left": -0.09439271817005077,
+      "right": -0.09439271817005078
+    },
+    {
+      "path": "report.rankings[80].rating",
+      "left": 0.2598079218435596,
+      "right": 0.2598079218435592
+    },
+    {
+      "path": "report.rankings[81].rank_score",
+      "left": -0.19341011830434257,
+      "right": -0.19341011830434252
+    },
+    {
+      "path": "report.rankings[81].ranking_explanation.rating_contribution",
+      "left": 0.28411028537944333,
+      "right": 0.28411028537944344
+    },
+    {
+      "path": "report.rankings[81].ranking_explanation.score",
+      "left": -0.19341011830434257,
+      "right": -0.19341011830434252
+    },
+    {
+      "path": "report.rankings[81].ranking_explanation.wins_contribution",
+      "left": -0.4775161036837859,
+      "right": -0.47751610368378594
+    },
+    {
+      "path": "report.rankings[82].rank_score",
+      "left": -0.21961884523045666,
+      "right": -0.2196188452304566
+    },
+    {
+      "path": "report.rankings[82].ranking_explanation.rating",
+      "left": -5.152357179146977,
+      "right": -5.1523571791469776
+    },
+    {
+      "path": "report.rankings[82].ranking_explanation.score",
+      "left": -0.21961884523045666,
+      "right": -0.2196188452304566
+    },
+    {
+      "path": "report.rankings[82].ranking_explanation.wins_contribution",
+      "left": 0.0971689745868168,
+      "right": 0.09716897458681682
+    },
+    {
+      "path": "report.rankings[82].rating",
+      "left": -5.152357179146977,
+      "right": -5.1523571791469776
+    },
+    {
+      "path": "report.rankings[83].ranking_explanation.rating_contribution",
+      "left": 0.060009096386709454,
+      "right": 0.06000909638670951
+    },
+    {
+      "path": "report.rankings[83].ranking_explanation.wins_contribution",
+      "left": -0.2859544109269183,
+      "right": -0.28595441092691837
+    },
+    {
+      "path": "report.rankings[84].ranking_explanation.rating",
+      "left": 2.6262507823260055,
+      "right": 2.626250782326005
+    },
+    {
+      "path": "report.rankings[84].ranking_explanation.rating_contribution",
+      "left": 0.019215603534997145,
+      "right": 0.019215603534997183
+    },
+    {
+      "path": "report.rankings[84].ranking_explanation.wins_contribution",
+      "left": -0.2859544109269183,
+      "right": -0.28595441092691837
+    },
+    {
+      "path": "report.rankings[84].rating",
+      "left": 2.6262507823260055,
+      "right": 2.626250782326005
+    },
+    {
+      "path": "report.rankings[85].rank_score",
+      "left": -0.26910525956264375,
+      "right": -0.2691052595626437
+    },
+    {
+      "path": "report.rankings[85].ranking_explanation.rating_contribution",
+      "left": -0.20248059087124398,
+      "right": -0.20248059087124393
+    },
+    {
+      "path": "report.rankings[85].ranking_explanation.score",
+      "left": -0.26910525956264375,
+      "right": -0.2691052595626437
+    },
+    {
+      "path": "report.rankings[85].ranking_explanation.wins_contribution",
+      "left": -0.06661436869139975,
+      "right": -0.06661436869139976
+    },
+    {
+      "path": "report.rankings[86].ranking_explanation.rating",
+      "left": 2.3677038335904106,
+      "right": 2.367703833590411
+    },
+    {
+      "path": "report.rankings[86].ranking_explanation.rating_contribution",
+      "left": 0.008047902332044872,
+      "right": 0.008047902332044948
+    },
+    {
+      "path": "report.rankings[86].ranking_explanation.wins_contribution",
+      "left": -0.2859544109269183,
+      "right": -0.28595441092691837
+    },
+    {
+      "path": "report.rankings[86].rating",
+      "left": 2.3677038335904106,
+      "right": 2.367703833590411
+    },
+    {
+      "path": "report.rankings[87].rank_score",
+      "left": -0.29580463879677105,
+      "right": -0.295804638796771
+    },
+    {
+      "path": "report.rankings[87].ranking_explanation.rating",
+      "left": -6.916179186725142,
+      "right": -6.9161791867251425
+    },
+    {
+      "path": "report.rankings[87].ranking_explanation.score",
+      "left": -0.29580463879677105,
+      "right": -0.295804638796771
+    },
+    {
+      "path": "report.rankings[87].ranking_explanation.wins_contribution",
+      "left": 0.0971689745868168,
+      "right": 0.09716897458681682
+    },
+    {
+      "path": "report.rankings[87].rating",
+      "left": -6.916179186725142,
+      "right": -6.9161791867251425
+    },
+    {
+      "path": "report.rankings[88].rank_score",
+      "left": -0.3036469688494849,
+      "right": -0.30364696884948494
+    },
+    {
+      "path": "report.rankings[88].ranking_explanation.rating",
+      "left": 1.7718177324913251,
+      "right": 1.7718177324913245
+    },
+    {
+      "path": "report.rankings[88].ranking_explanation.rating_contribution",
+      "left": -0.01769085792256659,
+      "right": -0.017690857922566562
+    },
+    {
+      "path": "report.rankings[88].ranking_explanation.score",
+      "left": -0.3036469688494849,
+      "right": -0.30364696884948494
+    },
+    {
+      "path": "report.rankings[88].ranking_explanation.wins_contribution",
+      "left": -0.2859544109269183,
+      "right": -0.28595441092691837
+    },
+    {
+      "path": "report.rankings[88].rating",
+      "left": 1.7718177324913251,
+      "right": 1.7718177324913245
+    },
+    {
+      "path": "report.rankings[89].rank_score",
+      "left": -0.3385223046522292,
+      "right": -0.33852230465222927
+    },
+    {
+      "path": "report.rankings[89].ranking_explanation.rating",
+      "left": 5.3995626971686645,
+      "right": 5.399562697168663
+    },
+    {
+      "path": "report.rankings[89].ranking_explanation.rating_contribution",
+      "left": 0.1390062990315567,
+      "right": 0.13900629903155667
+    },
+    {
+      "path": "report.rankings[89].ranking_explanation.score",
+      "left": -0.3385223046522292,
+      "right": -0.33852230465222927
+    },
+    {
+      "path": "report.rankings[89].ranking_explanation.wins_contribution",
+      "left": -0.4775161036837859,
+      "right": -0.47751610368378594
+    },
+    {
+      "path": "report.rankings[89].rating",
+      "left": 5.3995626971686645,
+      "right": 5.399562697168663
+    },
+    {
+      "path": "report.rankings[90].rank_score",
+      "left": -0.3588258031752803,
+      "right": -0.35882580317528034
+    },
+    {
+      "path": "report.rankings[90].ranking_explanation.rating",
+      "left": 4.929477631127236,
+      "right": 4.929477631127235
+    },
+    {
+      "path": "report.rankings[90].ranking_explanation.rating_contribution",
+      "left": 0.11870140050850556,
+      "right": 0.11870140050850557
+    },
+    {
+      "path": "report.rankings[90].ranking_explanation.score",
+      "left": -0.3588258031752803,
+      "right": -0.35882580317528034
+    },
+    {
+      "path": "report.rankings[90].ranking_explanation.wins_contribution",
+      "left": -0.4775161036837859,
+      "right": -0.47751610368378594
+    },
+    {
+      "path": "report.rankings[90].rating",
+      "left": 4.929477631127236,
+      "right": 4.929477631127235
+    },
+    {
+      "path": "report.rankings[91].rank_score",
+      "left": -0.3699209471544399,
+      "right": -0.36992094715444
+    },
+    {
+      "path": "report.rankings[91].ranking_explanation.rating",
+      "left": -8.632113045302809,
+      "right": -8.632113045302814
+    },
+    {
+      "path": "report.rankings[91].ranking_explanation.rating_contribution",
+      "left": -0.4670792217412567,
+      "right": -0.4670792217412569
+    },
+    {
+      "path": "report.rankings[91].ranking_explanation.score",
+      "left": -0.3699209471544399,
+      "right": -0.36992094715444
+    },
+    {
+      "path": "report.rankings[91].ranking_explanation.wins_contribution",
+      "left": 0.0971689745868168,
+      "right": 0.09716897458681682
+    },
+    {
+      "path": "report.rankings[91].rating",
+      "left": -8.632113045302809,
+      "right": -8.632113045302814
+    },
+    {
+      "path": "report.rankings[92].rank_score",
+      "left": -0.4159098357653408,
+      "right": -0.41590983576534074
+    },
+    {
+      "path": "report.rankings[92].ranking_explanation.score",
+      "left": -0.4159098357653408,
+      "right": -0.41590983576534074
+    },
+    {
+      "path": "report.rankings[92].ranking_explanation.wins_contribution",
+      "left": 0.0971689745868168,
+      "right": 0.09716897458681682
+    },
+    {
+      "path": "report.rankings[93].rank_score",
+      "left": -0.4189313969317086,
+      "right": -0.4189313969317085
+    },
+    {
+      "path": "report.rankings[93].ranking_explanation.rating_contribution",
+      "left": -0.32453557876165784,
+      "right": -0.32453557876165773
+    },
+    {
+      "path": "report.rankings[93].ranking_explanation.score",
+      "left": -0.4189313969317086,
+      "right": -0.4189313969317085
+    },
+    {
+      "path": "report.rankings[93].ranking_explanation.wins_contribution",
+      "left": -0.09439271817005077,
+      "right": -0.09439271817005078
+    },
+    {
+      "path": "report.rankings[94].ranking_explanation.rating_contribution",
+      "left": 0.05421612072706634,
+      "right": 0.05421612072706639
+    },
+    {
+      "path": "report.rankings[94].ranking_explanation.wins_contribution",
+      "left": -0.4775161036837859,
+      "right": -0.47751610368378594
+    },
+    {
+      "path": "report.rankings[95].rank_score",
+      "left": -0.42428014800455643,
+      "right": -0.42428014800455627
+    },
+    {
+      "path": "report.rankings[95].ranking_explanation.rating_contribution",
+      "left": -0.5214358225913732,
+      "right": -0.5214358225913731
+    },
+    {
+      "path": "report.rankings[95].ranking_explanation.score",
+      "left": -0.42428014800455643,
+      "right": -0.42428014800455627
+    },
+    {
+      "path": "report.rankings[95].ranking_explanation.wins_contribution",
+      "left": 0.0971689745868168,
+      "right": 0.09716897458681682
+    },
+    {
+      "path": "report.rankings[96].ranking_explanation.rating",
+      "left": -5.655895828050684,
+      "right": -5.655895828050685
+    },
+    {
+      "path": "report.rankings[96].ranking_explanation.wins_contribution",
+      "left": -0.09439271817005077,
+      "right": -0.09439271817005078
+    },
+    {
+      "path": "report.rankings[96].rating",
+      "left": -5.655895828050684,
+      "right": -5.655895828050685
+    },
+    {
+      "path": "report.rankings[97].ranking_explanation.rating_contribution",
+      "left": -0.33854760805547607,
+      "right": -0.338547608055476
+    },
+    {
+      "path": "report.rankings[97].ranking_explanation.wins_contribution",
+      "left": -0.09439271817005077,
+      "right": -0.09439271817005078
+    },
+    {
+      "path": "report.rankings[98].ranking_explanation.rating",
+      "left": -5.9431691304830405,
+      "right": -5.943169130483041
+    },
+    {
+      "path": "report.rankings[98].ranking_explanation.rating_contribution",
+      "left": -0.35093272556692495,
+      "right": -0.3509327255669249
+    },
+    {
+      "path": "report.rankings[98].ranking_explanation.wins_contribution",
+      "left": -0.09439271817005077,
+      "right": -0.09439271817005078
+    },
+    {
+      "path": "report.rankings[98].rating",
+      "left": -5.9431691304830405,
+      "right": -5.943169130483041
+    },
+    {
+      "path": "report.rankings[99].rank_score",
+      "left": -0.4743649989098539,
+      "right": -0.4743649989098538
+    },
+    {
+      "path": "report.rankings[99].ranking_explanation.rating",
+      "left": 2.254461556534457,
+      "right": 2.25446155653446
+    },
+    {
+      "path": "report.rankings[99].ranking_explanation.rating_contribution",
+      "left": 0.0031565047739319715,
+      "right": 0.0031565047739321632
+    },
+    {
+      "path": "report.rankings[99].ranking_explanation.score",
+      "left": -0.4743649989098539,
+      "right": -0.4743649989098538
+    },
+    {
+      "path": "report.rankings[99].ranking_explanation.wins_contribution",
+      "left": -0.4775161036837859,
+      "right": -0.47751610368378594
+    },
+    {
+      "path": "report.rankings[99].rating",
+      "left": 2.254461556534457,
+      "right": 2.25446155653446
+    },
+    {
+      "path": "report.rankings[100].ranking_explanation.rating_contribution",
+      "left": -0.22625940488217688,
+      "right": -0.22625940488217686
+    },
+    {
+      "path": "report.rankings[100].ranking_explanation.wins_contribution",
+      "left": -0.2859544109269183,
+      "right": -0.28595441092691837
+    },
+    {
+      "path": "report.rankings[101].ranking_explanation.rating",
+      "left": -3.2035230310146168,
+      "right": -3.2035230310146163
+    },
+    {
+      "path": "report.rankings[101].ranking_explanation.rating_contribution",
+      "left": -0.23259619446368687,
+      "right": -0.2325961944636868
+    },
+    {
+      "path": "report.rankings[101].ranking_explanation.wins_contribution",
+      "left": -0.2859544109269183,
+      "right": -0.28595441092691837
+    },
+    {
+      "path": "report.rankings[101].rating",
+      "left": -3.2035230310146168,
+      "right": -3.2035230310146163
+    },
+    {
+      "path": "report.rankings[102].rank_score",
+      "left": -0.5357490535622469,
+      "right": -0.5357490535622468
+    },
+    {
+      "path": "report.rankings[102].ranking_explanation.rating",
+      "left": 0.8333447095140597,
+      "right": 0.8333447095140626
+    },
+    {
+      "path": "report.rankings[102].ranking_explanation.rating_contribution",
+      "left": -0.058227349878460906,
+      "right": -0.05822734987846074
+    },
+    {
+      "path": "report.rankings[102].ranking_explanation.score",
+      "left": -0.5357490535622469,
+      "right": -0.5357490535622468
+    },
+    {
+      "path": "report.rankings[102].ranking_explanation.wins_contribution",
+      "left": -0.4775161036837859,
+      "right": -0.47751610368378594
+    },
+    {
+      "path": "report.rankings[102].rating",
+      "left": 0.8333447095140597,
+      "right": 0.8333447095140626
+    },
+    {
+      "path": "report.rankings[103].ranking_explanation.rating",
+      "left": -6.010745929484975,
+      "right": -6.010745929484976
+    },
+    {
+      "path": "report.rankings[103].ranking_explanation.wins_contribution",
+      "left": -0.21473902407050688,
+      "right": -0.2147390240705069
+    },
+    {
+      "path": "report.rankings[103].rating",
+      "left": -6.010745929484975,
+      "right": -6.010745929484976
+    },
+    {
+      "path": "report.rankings[104].ranking_explanation.rating_contribution",
+      "left": -0.30277629441291104,
+      "right": -0.302776294412911
+    },
+    {
+      "path": "report.rankings[104].ranking_explanation.wins_contribution",
+      "left": -0.2859544109269183,
+      "right": -0.28595441092691837
+    },
+    {
+      "path": "report.rankings[105].rank_score",
+      "left": -0.6376626585837045,
+      "right": -0.6376626585837044
+    },
+    {
+      "path": "report.rankings[105].ranking_explanation.rating_contribution",
+      "left": -0.5432612404136538,
+      "right": -0.5432612404136536
+    },
+    {
+      "path": "report.rankings[105].ranking_explanation.score",
+      "left": -0.6376626585837045,
+      "right": -0.6376626585837044
+    },
+    {
+      "path": "report.rankings[105].ranking_explanation.wins_contribution",
+      "left": -0.09439271817005077,
+      "right": -0.09439271817005078
+    },
+    {
+      "path": "report.rankings[106].rank_score",
+      "left": -0.7203421838632328,
+      "right": -0.7203421838632327
+    },
+    {
+      "path": "report.rankings[106].ranking_explanation.rating",
+      "left": 0.9946922876915089,
+      "right": 0.9946922876915115
+    },
+    {
+      "path": "report.rankings[106].ranking_explanation.rating_contribution",
+      "left": -0.05125808742257928,
+      "right": -0.051258087422579104
+    },
+    {
+      "path": "report.rankings[106].ranking_explanation.score",
+      "left": -0.7203421838632328,
+      "right": -0.7203421838632327
+    },
+    {
+      "path": "report.rankings[106].ranking_explanation.wins_contribution",
+      "left": -0.6690777964406535,
+      "right": -0.6690777964406536
+    },
+    {
+      "path": "report.rankings[106].rating",
+      "left": 0.9946922876915089,
+      "right": 0.9946922876915115
+    },
+    {
+      "path": "report.rankings[107].ranking_explanation.rating_contribution",
+      "left": -0.4432447059759196,
+      "right": -0.44324470597591953
+    },
+    {
+      "path": "report.rankings[107].ranking_explanation.wins_contribution",
+      "left": -0.2859544109269183,
+      "right": -0.28595441092691837
+    },
+    {
+      "path": "report.rankings[108].ranking_explanation.rating_contribution",
+      "left": -0.44701604142530194,
+      "right": -0.4470160414253018
+    },
+    {
+      "path": "report.rankings[108].ranking_explanation.wins_contribution",
+      "left": -0.2859544109269183,
+      "right": -0.28595441092691837
+    },
+    {
+      "path": "report.rankings[109].ranking_explanation.rating",
+      "left": -4.290856312056755,
+      "right": -4.290856312056757
+    },
+    {
+      "path": "report.rankings[109].ranking_explanation.wins_contribution",
+      "left": -0.4775161036837859,
+      "right": -0.47751610368378594
+    },
+    {
+      "path": "report.rankings[109].rating",
+      "left": -4.290856312056755,
+      "right": -4.290856312056757
+    },
+    {
+      "path": "report.rankings[110].rank_score",
+      "left": -0.7617088229700466,
+      "right": -0.7617088229700467
+    },
+    {
+      "path": "report.rankings[110].ranking_explanation.rating",
+      "left": -8.832721265146212,
+      "right": -8.832721265146214
+    },
+    {
+      "path": "report.rankings[110].ranking_explanation.score",
+      "left": -0.7617088229700466,
+      "right": -0.7617088229700467
+    },
+    {
+      "path": "report.rankings[110].ranking_explanation.wins_contribution",
+      "left": -0.2859544109269183,
+      "right": -0.28595441092691837
+    },
+    {
+      "path": "report.rankings[110].rating",
+      "left": -8.832721265146212,
+      "right": -8.832721265146214
+    },
+    {
+      "path": "report.rankings[111].rank_score",
+      "left": -0.8175373372744192,
+      "right": -0.8175373372744194
+    },
+    {
+      "path": "report.rankings[111].ranking_explanation.rating",
+      "left": -1.255628171565579,
+      "right": -1.2556281715655795
+    },
+    {
+      "path": "report.rankings[111].ranking_explanation.rating_contribution",
+      "left": -0.14845864083376578,
+      "right": -0.14845864083376575
+    },
+    {
+      "path": "report.rankings[111].ranking_explanation.score",
+      "left": -0.8175373372744192,
+      "right": -0.8175373372744194
+    },
+    {
+      "path": "report.rankings[111].ranking_explanation.wins_contribution",
+      "left": -0.6690777964406535,
+      "right": -0.6690777964406536
+    },
+    {
+      "path": "report.rankings[111].rating",
+      "left": -1.255628171565579,
+      "right": -1.2556281715655795
+    },
+    {
+      "path": "report.rankings[112].ranking_explanation.rating_contribution",
+      "left": -0.5355428518703951,
+      "right": -0.535542851870395
+    },
+    {
+      "path": "report.rankings[112].ranking_explanation.wins_contribution",
+      "left": -0.2859544109269183,
+      "right": -0.28595441092691837
+    },
+    {
+      "path": "report.rankings[113].rank_score",
+      "left": -0.8338712772923096,
+      "right": -0.8338712772923095
+    },
+    {
+      "path": "report.rankings[113].ranking_explanation.rating",
+      "left": -1.6336530011627108,
+      "right": -1.633653001162708
+    },
+    {
+      "path": "report.rankings[113].ranking_explanation.rating_contribution",
+      "left": -0.1647870808516561,
+      "right": -0.16478708085165591
+    },
+    {
+      "path": "report.rankings[113].ranking_explanation.score",
+      "left": -0.8338712772923096,
+      "right": -0.8338712772923095
+    },
+    {
+      "path": "report.rankings[113].ranking_explanation.wins_contribution",
+      "left": -0.6690777964406535,
+      "right": -0.6690777964406536
+    },
+    {
+      "path": "report.rankings[113].rating",
+      "left": -1.6336530011627108,
+      "right": -1.633653001162708
+    },
+    {
+      "path": "report.rankings[114].ranking_explanation.rating",
+      "left": -2.5579448258491477,
+      "right": -2.557944825849146
+    },
+    {
+      "path": "report.rankings[114].ranking_explanation.rating_contribution",
+      "left": -0.20471102879577113,
+      "right": -0.20471102879577102
+    },
+    {
+      "path": "report.rankings[114].ranking_explanation.wins_contribution",
+      "left": -0.6690777964406535,
+      "right": -0.6690777964406536
+    },
+    {
+      "path": "report.rankings[114].rating",
+      "left": -2.5579448258491477,
+      "right": -2.557944825849146
+    },
+    {
+      "path": "report.rankings[115].rank_score",
+      "left": -0.9012736087526296,
+      "right": -0.9012736087526295
+    },
+    {
+      "path": "report.rankings[115].ranking_explanation.rating",
+      "left": -16.49875029824474,
+      "right": -16.498750298244737
+    },
+    {
+      "path": "report.rankings[115].ranking_explanation.rating_contribution",
+      "left": -0.8068714905825788,
+      "right": -0.8068714905825787
+    },
+    {
+      "path": "report.rankings[115].ranking_explanation.score",
+      "left": -0.9012736087526296,
+      "right": -0.9012736087526295
+    },
+    {
+      "path": "report.rankings[115].ranking_explanation.wins_contribution",
+      "left": -0.09439271817005077,
+      "right": -0.09439271817005078
+    },
+    {
+      "path": "report.rankings[115].rating",
+      "left": -16.49875029824474,
+      "right": -16.498750298244737
+    },
+    {
+      "path": "report.rankings[116].rank_score",
+      "left": -0.9357442262145734,
+      "right": -0.9357442262145735
+    },
+    {
+      "path": "report.rankings[116].ranking_explanation.rating",
+      "left": -8.426966961818364,
+      "right": -8.426966961818366
+    },
+    {
+      "path": "report.rankings[116].ranking_explanation.score",
+      "left": -0.9357442262145734,
+      "right": -0.9357442262145735
+    },
+    {
+      "path": "report.rankings[116].ranking_explanation.wins_contribution",
+      "left": -0.4775161036837859,
+      "right": -0.47751610368378594
+    },
+    {
+      "path": "report.rankings[116].rating",
+      "left": -8.426966961818364,
+      "right": -8.426966961818366
+    },
+    {
+      "path": "report.rankings[117].ranking_explanation.rating_contribution",
+      "left": -0.47232518380802196,
+      "right": -0.4723251838080219
+    },
+    {
+      "path": "report.rankings[117].ranking_explanation.wins_contribution",
+      "left": -0.4775161036837859,
+      "right": -0.47751610368378594
+    },
+    {
+      "path": "report.rankings[118].rank_score",
+      "left": -0.9968869331752527,
+      "right": -0.9968869331752528
+    },
+    {
+      "path": "report.rankings[118].ranking_explanation.score",
+      "left": -0.9968869331752527,
+      "right": -0.9968869331752528
+    },
+    {
+      "path": "report.rankings[118].ranking_explanation.wins_contribution",
+      "left": -0.2859544109269183,
+      "right": -0.28595441092691837
+    },
+    {
+      "path": "report.rankings[119].rank_score",
+      "left": -0.9994659335255962,
+      "right": -0.9994659335255963
+    },
+    {
+      "path": "report.rankings[119].ranking_explanation.score",
+      "left": -0.9994659335255962,
+      "right": -0.9994659335255963
+    },
+    {
+      "path": "report.rankings[119].ranking_explanation.wins_contribution",
+      "left": -0.4775161036837859,
+      "right": -0.47751610368378594
+    },
+    {
+      "path": "report.rankings[120].ranking_explanation.rating_contribution",
+      "left": -0.5455722439326842,
+      "right": -0.5455722439326841
+    },
+    {
+      "path": "report.rankings[120].ranking_explanation.wins_contribution",
+      "left": -0.4775161036837859,
+      "right": -0.47751610368378594
+    },
+    {
+      "path": "report.rankings[121].ranking_explanation.rating_contribution",
+      "left": -0.5551305642766439,
+      "right": -0.5551305642766438
+    },
+    {
+      "path": "report.rankings[121].ranking_explanation.wins_contribution",
+      "left": -0.4775161036837859,
+      "right": -0.47751610368378594
+    },
+    {
+      "path": "report.rankings[122].ranking_explanation.wins_contribution",
+      "left": -0.4775161036837859,
+      "right": -0.47751610368378594
+    },
+    {
+      "path": "report.rankings[123].ranking_explanation.rating_contribution",
+      "left": -0.43723659033938844,
+      "right": -0.4372365903393884
+    },
+    {
+      "path": "report.rankings[123].ranking_explanation.wins_contribution",
+      "left": -0.6690777964406535,
+      "right": -0.6690777964406536
+    },
+    {
+      "path": "report.rankings[124].ranking_explanation.rating_contribution",
+      "left": -0.5569743490625444,
+      "right": -0.5569743490625443
+    },
+    {
+      "path": "report.rankings[124].ranking_explanation.wins_contribution",
+      "left": -0.6690777964406535,
+      "right": -0.6690777964406536
+    },
+    {
+      "path": "report.rankings[125].ranking_explanation.rating_contribution",
+      "left": -0.6129866685599055,
+      "right": -0.6129866685599054
+    },
+    {
+      "path": "report.rankings[125].ranking_explanation.wins_contribution",
+      "left": -0.6690777964406535,
+      "right": -0.6690777964406536
+    },
+    {
+      "path": "report.rankings[126].rank_score",
+      "left": -1.329848281644092,
+      "right": -1.3298482816440922
+    },
+    {
+      "path": "report.rankings[126].ranking_explanation.score",
+      "left": -1.329848281644092,
+      "right": -1.3298482816440922
+    },
+    {
+      "path": "report.rankings[126].ranking_explanation.wins_contribution",
+      "left": -0.6690777964406535,
+      "right": -0.6690777964406536
+    },
+    {
+      "path": "report.rankings[127].rank_score",
+      "left": -1.4142154272950882,
+      "right": -1.4142154272950884
+    },
+    {
+      "path": "report.rankings[127].ranking_explanation.score",
+      "left": -1.4142154272950882,
+      "right": -1.4142154272950884
+    },
+    {
+      "path": "report.rankings[127].ranking_explanation.wins_contribution",
+      "left": -0.860639489197521,
+      "right": -0.8606394891975212
+    },
+    {
+      "path": "report.rankings[128].ranking_explanation.rating_contribution",
+      "left": -0.8427475562707174,
+      "right": -0.8427475562707173
+    },
+    {
+      "path": "report.rankings[128].ranking_explanation.wins_contribution",
+      "left": -0.6690777964406535,
+      "right": -0.6690777964406536
+    },
+    {
+      "path": "report.rankings[129].ranking_explanation.wins_contribution",
+      "left": -0.6690777964406535,
+      "right": -0.6690777964406536
+    },
+    {
+      "path": "report.rankings[130].ranking_explanation.rating",
+      "left": -18.51783321315488,
+      "right": -18.517833213154876
+    },
+    {
+      "path": "report.rankings[130].ranking_explanation.rating_contribution",
+      "left": -0.8940839477706223,
+      "right": -0.8940839477706221
+    },
+    {
+      "path": "report.rankings[130].ranking_explanation.wins_contribution",
+      "left": -0.6690777964406535,
+      "right": -0.6690777964406536
+    },
+    {
+      "path": "report.rankings[130].rating",
+      "left": -18.51783321315488,
+      "right": -18.517833213154876
+    },
+    {
+      "path": "report.rankings[131].ranking_explanation.rating_contribution",
+      "left": -0.8577189649984291,
+      "right": -0.8577189649984289
+    },
+    {
+      "path": "report.rankings[131].ranking_explanation.wins_contribution",
+      "left": -0.860639489197521,
+      "right": -0.8606394891975212
+    },
+    {
+      "path": "report.rankings[132].rank_score",
+      "left": -1.7200471245240734,
+      "right": -1.7200471245240736
+    },
+    {
+      "path": "report.rankings[132].ranking_explanation.rating_contribution",
+      "left": -0.8593935353265525,
+      "right": -0.8593935353265524
+    },
+    {
+      "path": "report.rankings[132].ranking_explanation.score",
+      "left": -1.7200471245240734,
+      "right": -1.7200471245240736
+    },
+    {
+      "path": "report.rankings[132].ranking_explanation.wins_contribution",
+      "left": -0.860639489197521,
+      "right": -0.8606394891975212
+    },
+    {
+      "path": "report.rankings[133].rank_score",
+      "left": -1.829992948212965,
+      "right": -1.8299929482129653
+    },
+    {
+      "path": "report.rankings[133].ranking_explanation.score",
+      "left": -1.829992948212965,
+      "right": -1.8299929482129653
+    },
+    {
+      "path": "report.rankings[133].ranking_explanation.wins_contribution",
+      "left": -1.0522011819543886,
+      "right": -1.0522011819543888
+    },
+    {
+      "path": "report.rankings[134].ranking_explanation.rating",
+      "left": -20.496191772088554,
+      "right": -20.49619177208855
+    },
+    {
+      "path": "report.rankings[134].ranking_explanation.rating_contribution",
+      "left": -0.979537353299182,
+      "right": -0.9795373532991819
+    },
+    {
+      "path": "report.rankings[134].ranking_explanation.wins_contribution",
+      "left": -0.860639489197521,
+      "right": -0.8606394891975212
+    },
+    {
+      "path": "report.rankings[134].rating",
+      "left": -20.496191772088554,
+      "right": -20.49619177208855
+    },
+    {
+      "path": "report.rankings[135].ranking_explanation.rating_contribution",
+      "left": -0.8163064633346168,
+      "right": -0.8163064633346165
+    },
+    {
+      "path": "report.rankings[135].ranking_explanation.wins_contribution",
+      "left": -1.0522011819543886,
+      "right": -1.0522011819543888
+    },
+    {
+      "path": "report.rankings[136].rank_score",
+      "left": -1.9590630100068671,
+      "right": -1.9590630100068673
+    },
+    {
+      "path": "report.rankings[136].ranking_explanation.rating",
+      "left": -18.813447245170387,
+      "right": -18.81344724517039
+    },
+    {
+      "path": "report.rankings[136].ranking_explanation.score",
+      "left": -1.9590630100068671,
+      "right": -1.9590630100068673
+    },
+    {
+      "path": "report.rankings[136].ranking_explanation.wins_contribution",
+      "left": -1.0522011819543886,
+      "right": -1.0522011819543888
+    },
+    {
+      "path": "report.rankings[136].rating",
+      "left": -18.813447245170387,
+      "right": -18.81344724517039
+    },
+    {
+      "path": "report.rankings[137].ranking_explanation.wins_contribution",
+      "left": -1.0522011819543886,
+      "right": -1.0522011819543888
+    }
+  ]
+}

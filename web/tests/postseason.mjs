@@ -5,6 +5,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { chromium, devices } from 'playwright';
 import { startAsDeclinedVisitor } from './consent-prompt.mjs';
 import { openDestination } from './section-navigation.mjs';
+import { knowledgeGeneration, legacyOnly, serveKnowledge, withGames } from './knowledge-fixture.mjs';
 
 const PORT = 4210, base = `http://127.0.0.1:${PORT}/`;
 const DATA = { season: 2026, retrieved_at: '2026-12-20T03:00:00Z', games: [
@@ -12,6 +13,15 @@ const DATA = { season: 2026, retrieved_at: '2026-12-20T03:00:00Z', games: [
   { game_id: 1, home: 'Georgia', away: 'Miami (FL)', neutral_site: true, start_date: '2027-01-01T21:00:00Z', label: 'Rose Bowl - CFP Quarterfinal', completed: false, home_score: null, away_score: null,
     prediction: { home_margin: 2.5, home_win_probability: 0.5797, predicted_winner: 'Georgia' } },
   { game_id: 3, home: 'Army', away: 'Some FCS U', neutral_site: true, start_date: '2026-12-27T20:00:00Z', label: 'Independence Bowl', completed: false, home_score: null, away_score: null } ] };
+
+// The same fixture as a Records Room generation, filed by the real importers (catalog-format fixture), and one with no
+// postseason games listed yet.
+const listing = DATA.games.map(({ prediction, ...g }) => g);
+const GEN = knowledgeGeneration({ overlay: {
+  'data/cfbd-2026-postseason.json': withGames('data/cfbd-2026-postseason.json', listing),
+  'data/postseason-announced-2026.json': withGames('data/postseason-announced-2026.json', []),
+  'web/public/postseason-2026.json': withGames('web/public/postseason-2026.json', DATA.games) } });
+const EMPTY = knowledgeGeneration({ withdraw: ['postseason_games'] });
 
 async function open(page) {
   await page.goto(base, { waitUntil: 'networkidle' });
@@ -27,15 +37,17 @@ try {
   browser = startAsDeclinedVisitor(await chromium.launch());
   const contexts = [375, 390, 430, 768, 1536].map(w => ({ label: `${w}px`, options: { viewport: { width: w, height: 844 } } }));
   contexts.push({ label: 'Android Pixel 7', options: { ...devices['Pixel 7'] } });
-  for (const { label, options } of contexts) {
+  for (const mode of ['existing files', 'Records Room']) for (const { label, options } of contexts) {
     const ctx = await browser.newContext(options), page = await ctx.newPage();
     const errors = []; page.on('pageerror', e => errors.push(e.message));
     await page.route('**/postseason-2026.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(DATA) }));
+    if (mode === 'Records Room') await serveKnowledge(page, GEN); else await legacyOnly(page);
     await open(page);
     const section = page.getByRole('region', { name: 'Bowls and College Football Playoff' });
     await section.waitFor();
     const text = (await section.innerText()).replace(/\s+/g, ' ');
-    assert.match(text, /ROSE BOWL - CFP QUARTERFINAL/); assert.match(text, /Model Pick Georgia/); assert.match(text, /Win Probability 58%/);
+    // The Records Room names the round from the filed structured round (display_label), never by parsing the listing.
+    assert.match(text, mode === 'Records Room' ? /ROSE BOWL · CFP QUARTERFINAL/ : /ROSE BOWL - CFP QUARTERFINAL/); assert.match(text, /Model Pick Georgia/); assert.match(text, /Win Probability 58%/);
     assert.match(text, /CFP FIRST ROUND · FINAL/); assert.match(text, /Utah 24 @ Texas Tech 31/);
     assert.match(text, /No model pick: one team is outside the rated FBS field/);
     assert.match(text, /do not change the ratings/);
@@ -43,13 +55,18 @@ try {
     assert.ok(await page.locator('.prediction-card').count() > 3, 'regular-season predictions still listed');
     assert.deepEqual(errors, []);
     await ctx.close();
-    console.log(`Postseason section passed at ${label}`);
+    console.log(`Postseason section passed at ${label} (${mode})`);
   }
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-  await page.route('**/postseason-2026.json', r => r.fulfill({ status: 404, body: 'none' }));
-  await open(page);
-  assert.equal(await page.getByRole('region', { name: 'Bowls and College Football Playoff' }).count(), 0);
-  console.log('No postseason games: section hidden; postseason acceptance passed');
+  for (const mode of ['existing files', 'Records Room']) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.route('**/postseason-2026.json', r => r.fulfill({ status: 404, body: 'none' }));
+    if (mode === 'Records Room') await serveKnowledge(page, EMPTY); else await legacyOnly(page);
+    await open(page);
+    assert.equal(await page.getByRole('region', { name: 'Bowls and College Football Playoff' }).count(), 0);
+    await page.close();
+    console.log(`No postseason games: section hidden (${mode})`);
+  }
+  console.log('Postseason acceptance passed');
 } finally {
   await browser?.close();
   try { process.kill(-server.pid, 'SIGTERM'); } catch {}

@@ -1,0 +1,70 @@
+{
+  "interpreter": "3.11.18 (main, Oct 26 2026, 02:48:34) [GCC 13.3.0]",
+  "version_info": [
+    3,
+    11,
+    18,
+    "final",
+    0
+  ],
+  "executable": "/workspace/scratch/8ef5396949e3/foundation-poc/continuation/portability/python311/bin/python3.11",
+  "executable_sha256": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+  "libpython_path": "/workspace/scratch/8ef5396949e3/foundation-poc/continuation/portability/python311/lib/libpython3.11.so",
+  "libpython_sha256": "bb41a7ec12bb82772ffb9099b944d2d338a357318548a260a58385f7e802730f",
+  "libc": [
+    "glibc",
+    "2.41"
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "architecture": [
+    "64bit",
+    "ELF"
+  ],
+  "cpu_count": 9,
+  "cpu_model": [
+    "model name\t: AMD EPYC 9V74 80-Core Processor"
+  ],
+  "float_info": {
+    "max": 1.7976931348623157e+308,
+    "max_exp": 1024,
+    "min": 2.2250738585072014e-308,
+    "min_exp": -1021,
+    "dig": 15,
+    "mant_dig": 53,
+    "epsilon": 2.220446049250313e-16,
+    "radix": 2,
+    "rounds": 1
+  },
+  "build_config": {
+    "CONFIG_ARGS": "'--prefix=/opt/hostedtoolcache/Python/3.11.18/x64' '--enable-shared' '--enable-optimizations' '--enable-loadable-sqlite-extensions' 'LDFLAGS=-Wl,--rpath=/opt/hostedtoolcache/Python/3.11.18/x64/lib'",
+    "CC": "gcc",
+    "CFLAGS": "-Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall",
+    "SOABI": "cpython-311-x86_64-linux-gnu",
+    "MULTIARCH": "x86_64-linux-gnu",
+    "Py_DEBUG": 0,
+    "WITH_PYMALLOC": 1
+  },
+  "linked_libraries": "\tlinux-vdso.so.1 (0x00007f5238f62000)\n\tlibpython3.11.so.1.0 => /workspace/scratch/8ef5396949e3/foundation-poc/continuation/portability/python311/lib/libpython3.11.so.1.0 (0x00007f5238800000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f523860c000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f5238e42000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f5238f64000)\n",
+  "installed_distributions": [
+    {
+      "name": "pip",
+      "version": "24.0"
+    },
+    {
+      "name": "setuptools",
+      "version": "79.0.1"
+    }
+  ],
+  "environment": {
+    "PYTHONHASHSEED": "0",
+    "PYTHONHOME": "/workspace/scratch/8ef5396949e3/foundation-poc/continuation/portability/python311",
+    "LD_LIBRARY_PATH": "/workspace/scratch/8ef5396949e3/foundation-poc/continuation/portability/python311/lib",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OPENBLAS_NUM_THREADS": null,
+    "OMP_NUM_THREADS": null,
+    "LC_ALL": "C.UTF-8",
+    "LANG": "C.UTF-8"
+  },
+  "note": "Domain engines are loaded directly from unchanged source. No mandatory third-party numerical runtime dependency; optional pytest/PyArrow/AI packages are not used by this engine run."
+}

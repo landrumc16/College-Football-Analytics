@@ -1,0 +1,100 @@
+{
+  "package_version": 1,
+  "audit_commit": "439da36db801434d832fc915dbe69f8a7468cbe2",
+  "evidence_date": "2026-12-06",
+  "requirements": 104,
+  "workflows": 35,
+  "experiment_status": "design only; not executed",
+  "files": [
+    {
+      "path": "Executive-Decision-Brief.md",
+      "bytes": 3458,
+      "sha256": "7f9706fefe59f7aad4b152b887f4f8ddbc617af947c55b7df4039a2d86b42c6d"
+    },
+    {
+      "path": "Foundational-Reconstruction-Investigation.md",
+      "bytes": 98555,
+      "sha256": "14d6e49bfdf044f0c98bb88a5ce28b1d1f8a56b4a27bda0a8d72eae08e64a4fb"
+    },
+    {
+      "path": "Product-Requirements.csv",
+      "bytes": 66891,
+      "sha256": "0cdcf817ff73f8b2bfd38b6eb5634f59f2771c4f6abdc3616a4e5b115a1048a6"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1896,
+      "sha256": "3f24868796a4e0853f1d5bec2dbbb770dd0dfc91a70ecb40141196ee180c9cca"
+    },
+    {
+      "path": "Workflow-Inventory.csv",
+      "bytes": 3911,
+      "sha256": "8c0b686c11614dccc322fab0cdb9f983d4a26badba95133e0369554092d70e5f"
+    },
+    {
+      "path": "evidence/Browser-Failure.txt",
+      "bytes": 2673,
+      "sha256": "393d050b46319761956fa0e98a454870df363ad09fe3fa991a005482e228a5d3"
+    },
+    {
+      "path": "evidence/Original-Parity-Failure.txt",
+      "bytes": 5598,
+      "sha256": "c27c9e989e895bf4c945c398339fdbe328881052237a1e3e5c3ff789992cda23"
+    },
+    {
+      "path": "evidence/Rapid-Stale-Failure.txt",
+      "bytes": 2706,
+      "sha256": "639b9306f3aa853ce6f9315534ab889dc2b9dfa7884a4b70ea6fc20a370507a3"
+    },
+    {
+      "path": "evidence/Static-Audit-Measurements.json",
+      "bytes": 6421,
+      "sha256": "ab36c4a68631b4326f0e8c8aff1de748ff1d88fade928ed2048c890dee770879"
+    },
+    {
+      "path": "evidence/deploy-version.json",
+      "bytes": 193,
+      "sha256": "a92c6fdc7d611292b5f6ff1742f4e56ea09fc974d03f8319f67fa4ca68405912"
+    },
+    {
+      "path": "evidence/fast-results.json",
+      "bytes": 34118,
+      "sha256": "2b3022404f50db52e8bcd72c7cf115784949542c76ebc5bf5078b9c07c42871e"
+    },
+    {
+      "path": "evidence/investigation-evidence.json",
+      "bytes": 1868900,
+      "sha256": "d6cb47b939e429536d63ec643c18ba38afaa71ab05bcf425412de79210d5ddf8"
+    },
+    {
+      "path": "evidence/poll-snapshot.json",
+      "bytes": 5135,
+      "sha256": "e990707f8d737c07255dbad5d02c535c3756d61fc004241d78ab52cb85c94ee5"
+    },
+    {
+      "path": "evidence/postseason-2026.json",
+      "bytes": 573,
+      "sha256": "4ab21e900a33ee61639ead4df4227308137d512aa84db7ad69067f3a5993c76b"
+    },
+    {
+      "path": "evidence/repository-inventory.json",
+      "bytes": 354893,
+      "sha256": "d1b99e2594b27bd541bd5b1fae29d4b39b8d4b29fe0113d496d0fe115207bc39"
+    },
+    {
+      "path": "evidence/season-report.json",
+      "bytes": 454395,
+      "sha256": "92d61949290eebd29f036960f8c50e9e7fe0bb7629b9c813432b191619828331"
+    },
+    {
+      "path": "experiments/Protocols.json",
+      "bytes": 8742,
+      "sha256": "6792ecd4325da01d01d7b48adb1550c98af05b16a0b31af3cb5da440f8edbd5c"
+    },
+    {
+      "path": "experiments/evaluate_receipt.py",
+      "bytes": 3738,
+      "sha256": "8725690e1c1162f4068df14e94f640e089105f71aba2857a8379217cc79d49d3"
+    }
+  ]
+}

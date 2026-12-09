@@ -1,0 +1,112 @@
+// Teams › Team Profiles › Historical Intelligence shows the verified program file for any FBS program from the published
+// Records Room generation, at five widths, and shows nothing when no verified generation is available.
+// Requires a built app (npm run build) and a populated catalog: PYTHONPATH=src python -m cfa_knowledge build --root build/knowledge
+// The production catalog is never modified (published from a restored scratch copy); web/dist/knowledge is restored afterwards.
+import assert from 'node:assert/strict'
+import { execFileSync, spawn } from 'node:child_process'
+import { cp, mkdtemp, readFile, rm } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
+import { chromium } from 'playwright'
+import { startAsDeclinedVisitor } from './consent-prompt.mjs'
+import { openDestination, chooseSection, chooseSchool } from './section-navigation.mjs'
+
+const ROOT = process.env.KNOWLEDGE_ROOT || 'build/knowledge'
+const PORT = 4433, base = `http://127.0.0.1:${PORT}/`, DIST = 'web/dist/knowledge'
+const run = (...args) => execFileSync(process.env.PYTHON || 'python3', ['-m', 'cfa_knowledge', ...args], { env: { ...process.env, PYTHONPATH: 'src' }, encoding: 'utf8' })
+const clean = s => s.replace(/\s+/g, ' ').trim()
+const L = (title, sentence) => new RegExp(`^(${title}|${sentence})$`)
+
+assert.ok(existsSync(join(ROOT, 'catalog.sqlite')), `populated catalog required at ${ROOT}`)
+const work = await mkdtemp(join(tmpdir(), 'cfa-program-file-'))
+const saved = existsSync(DIST) ? join(work, 'dist-knowledge') : null
+if (saved) await cp(DIST, saved, { recursive: true })
+run('backup', '--root', ROOT, '--to', join(work, 'backup'))
+run('restore', '--from', join(work, 'backup'), '--to', join(work, 'scratch'))
+await rm(DIST, { recursive: true, force: true })
+run('publish', '--root', join(work, 'scratch'), '--publish', DIST)
+const manifest = JSON.parse(await readFile(join(DIST, 'manifest.json'), 'utf8'))
+const programFiles = Object.keys(manifest.files).filter(n => n.startsWith('programs-'))
+assert.ok(programFiles.length >= 130, `one program file per FBS member expected, found ${programFiles.length}`)
+
+const server = spawn('npm', ['run', 'preview', '--', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'], { cwd: 'web', stdio: 'ignore', detached: true })
+let browser
+try {
+  for (let i = 0; i < 60; i++) { try { if ((await fetch(base)).ok) break } catch {} await delay(500) }
+  browser = startAsDeclinedVisitor(await chromium.launch())
+  const profile = async (team, width) => {
+    const ctx = await browser.newContext({ viewport: { width, height: 844 }, timezoneId: 'UTC', locale: 'en-US' })
+    await ctx.addInitScript(() => localStorage.setItem('cfba-favorites-v1', JSON.stringify(['Texas Tech', null, null])))
+    const page = await ctx.newPage()
+    const errors = []; page.on('pageerror', e => errors.push(e.message))
+    await page.goto(base, { waitUntil: 'networkidle' })
+    await openDestination(page, 'Teams'); await chooseSection(page, 'Teams sections', 'Team Profiles')
+    await chooseSchool(page, L('Choose School', 'Choose school'), team)
+    await chooseSection(page, L('Team Profile Sections', 'Team Profile sections'), 'Historical Intelligence')
+    return { ctx, page, errors, region: page.getByRole('region', { name: `Program intelligence for ${team}`, exact: true }) }
+  }
+
+  for (const width of [375, 390, 430, 768, 1536]) {
+    const { ctx, page, errors, region } = await profile('Texas Tech', width)
+    await region.getByRole('heading', { name: 'Texas Tech by the Records' }).waitFor()
+    const seasons = region.getByRole('table', { name: 'Season by season, Texas Tech' })
+    const rows = await seasons.locator('tbody tr').allInnerTexts()
+    assert.ok(rows.length >= 10, `seasons shown: ${rows.length}`)
+    assert.match(clean(rows[rows.length - 1]), /^2014 /)  // the owner-approved 2014-2015 backfill
+    assert.ok(rows.some(r => /^2025\s+12-2\b/.test(clean(r))), 'filed 2025 record 12-2')
+    const trend = clean(await region.locator('.team-profile-tile').nth(1).innerText())
+    assert.match(trend, /95%: .* to .*within noise/, `trend tile states its interval: ${trend}`)
+    assert.match(trend, /^Strength Trend 2021–25 Steady\b/, `label follows the interval, not the fixed slope rule: ${trend}`)
+    // Sixth-pass sections: ranks-based strengths and weaknesses, and the expandable development, special-teams,
+    // comparison and research sections (lengthy material stays collapsed).
+    assert.match(clean(await region.innerText()), /Strengths: .*Net starting field position: 1 of \d+ \(2025\)/)
+    for (const name of [/^Offense and Defense Development, 2014–2025$/, /^Special Teams, Returning Production and Transfers$/,
+      /^Historical Comparisons and Recruiting Effectiveness$/]) {
+      const summary = region.locator('summary').filter({ hasText: name })
+      assert.equal(await summary.count(), 1, String(name))
+      await summary.click()
+    }
+    const dev = await region.getByRole('table', { name: 'Unit development, Texas Tech' }).locator('tbody tr').allInnerTexts()
+    assert.equal(dev.length, 12)
+    const st = await region.getByRole('table', { name: 'Special teams and roster, Texas Tech' }).locator('tbody tr').allInnerTexts()
+    assert.match(clean(st[0]), /^2026 .* 23\/20$/, 'portal counts only for the 2026 transfer year')
+    const units = region.getByRole('table', { name: 'Unit measures and FBS ranks' })
+    assert.equal(await units.count(), 1)
+    // Shared table standard: more than 12 rows are framed and scroll internally; 12 or fewer keep natural height.
+    const frame = await units.evaluate(t => ({ rows: t.tBodies[0].rows.length, inner: t.parentElement.clientHeight, full: t.parentElement.scrollHeight }))
+    if (frame.rows > 12) assert.ok(frame.inner < frame.full, `framed unit table ${JSON.stringify(frame)}`)
+    else assert.ok(frame.inner >= frame.full - 1, `natural height ${JSON.stringify(frame)}`)
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+    assert.ok(overflow <= 1, `page overflow ${overflow}px at ${width}`)
+    // Favorites and navigation are untouched by the new section.
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('cfba-favorites-v1'))[0]), 'Texas Tech')
+    assert.deepEqual(errors, [])
+    await ctx.close()
+  }
+  // The same interface serves any FBS program.
+  for (const team of ['Georgia', 'Alabama', 'Boise State']) {
+    const { ctx, region, errors } = await profile(team, 390)
+    await region.getByRole('heading', { name: `${team} by the Records` }).waitFor()
+    assert.ok(await region.getByRole('table', { name: `Season by season, ${team}` }).locator('tbody tr').count() >= 10)
+    assert.deepEqual(errors, [])
+    await ctx.close()
+  }
+  // Fails closed: with no verified generation the section shows nothing, and the rest of the profile still works.
+  await rm(DIST, { recursive: true, force: true })
+  {
+    const { ctx, page, region, errors } = await profile('Texas Tech', 390)
+    await page.getByRole('region', { name: 'Program context for Texas Tech', exact: true }).waitFor()
+    assert.equal(await region.count(), 0, 'no program file without a verified generation')
+    assert.deepEqual(errors, [])
+    await ctx.close()
+  }
+  console.log(JSON.stringify({ program_files: programFiles.length, widths: [375, 390, 430, 768, 1536], teams: 4, fail_closed: true }))
+} finally {
+  await browser?.close()
+  try { process.kill(-server.pid) } catch {}
+  await rm(DIST, { recursive: true, force: true })
+  if (saved) await cp(saved, DIST, { recursive: true })
+  await rm(work, { recursive: true, force: true })
+}

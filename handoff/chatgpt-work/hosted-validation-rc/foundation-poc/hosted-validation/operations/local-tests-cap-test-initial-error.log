@@ -1,0 +1,26 @@
+test_actual_loopback_public_read_bounded_process (__main__.Tests.test_actual_loopback_public_read_bounded_process) ... ok
+test_bundle_excludes_secret_and_has_caps (__main__.Tests.test_bundle_excludes_secret_and_has_caps) ... ERROR
+test_chain_append_and_tamper_detection (__main__.Tests.test_chain_append_and_tamper_detection) ... ok
+test_configuration_signature_and_duration (__main__.Tests.test_configuration_signature_and_duration) ... ok
+test_control_plane_cleanup_mock (__main__.Tests.test_control_plane_cleanup_mock) ... ok
+test_cross_origin_refused_before_second_fetch (__main__.Tests.test_cross_origin_refused_before_second_fetch) ... ok
+test_hash_mismatch_rejected (__main__.Tests.test_hash_mismatch_rejected) ... ok
+test_production_priority_is_read_only_and_fails_closed (__main__.Tests.test_production_priority_is_read_only_and_fails_closed) ... ok
+test_prospective_slots_include_real_time_gaps (__main__.Tests.test_prospective_slots_include_real_time_gaps) ... ok
+test_raw_hash_revision_and_unknown_event (__main__.Tests.test_raw_hash_revision_and_unknown_event) ... ok
+test_revision_and_season_rejected (__main__.Tests.test_revision_and_season_rejected) ... ok
+test_stop_deadline_no_new_read (__main__.Tests.test_stop_deadline_no_new_read) ... ok
+
+======================================================================
+ERROR: test_bundle_excludes_secret_and_has_caps (__main__.Tests.test_bundle_excludes_secret_and_has_caps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8ef5396949e3/foundation-poc/hosted-validation/operations/test_operations.py", line 109, in test_bundle_excludes_secret_and_has_caps
+    (p/'observations.ndjson').write_bytes(os.urandom(1_100_000))
+                                          ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.742s
+
+FAILED (errors=1)

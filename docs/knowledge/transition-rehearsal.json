@@ -1,0 +1,435 @@
+{
+ "gate": [
+  "objective unknown: 0 complete actual-event chains",
+  "evidence not representative: {'games': '0/100', 'ranking_releases': '0/6', 'game_days': '0/6', 'saturdays': '0/3', 'busiest_day_games': '0/40'}",
+  "physical Android PWA acceptance not recorded",
+  "no owner approval at a tested SHA"
+ ],
+ "items": [
+  {
+   "chain": {
+    "detected": {
+     "at": "2026-12-06T00:31:24.557156+00:00",
+     "origin": "production"
+    },
+    "event": {
+     "at": "2026-12-05T17:00:00.000Z",
+     "origin": "artifact"
+    },
+    "filed": {
+     "at": "2026-12-08T19:24:13.345427+00:00",
+     "origin": "local"
+    },
+    "published": {
+     "at": "2026-12-08T19:24:13.591129+00:00",
+     "origin": "local"
+    },
+    "readback": {
+     "at": "2026-12-08T19:24:13.591583+00:00",
+     "origin": "local"
+    },
+    "source_available": {
+     "at": null,
+     "origin": null
+    },
+    "validated": {
+     "at": "2026-12-08T19:24:13.339071+00:00",
+     "origin": "local"
+    }
+   },
+   "key": "game:401858318",
+   "outcome": "filed"
+  },
+  {
+   "chain": {
+    "detected": {
+     "at": "2026-12-06T05:09:29.649507+00:00",
+     "origin": "production"
+    },
+    "event": {
+     "at": "2026-12-06T01:00:00.000Z",
+     "origin": "artifact"
+    },
+    "filed": {
+     "at": "2026-12-08T19:24:13.637007+00:00",
+     "origin": "local"
+    },
+    "published": {
+     "at": "2026-12-08T19:24:13.894307+00:00",
+     "origin": "local"
+    },
+    "readback": {
+     "at": "2026-12-08T19:24:13.894786+00:00",
+     "origin": "local"
+    },
+    "source_available": {
+     "at": "2026-12-06T05:07:18.287384+00:00",
+     "origin": "production"
+    },
+    "validated": {
+     "at": "2026-12-08T19:24:13.630467+00:00",
+     "origin": "local"
+    }
+   },
+   "key": "game:401869532",
+   "outcome": "filed"
+  },
+  {
+   "chain": {
+    "detected": {
+     "at": "2026-12-05T07:01:41.121587+00:00",
+     "origin": "production"
+    },
+    "event": {
+     "at": "2026-12-05T01:00:00.000Z",
+     "origin": "artifact"
+    },
+    "filed": {
+     "at": "2026-12-08T19:24:13.943403+00:00",
+     "origin": "local"
+    },
+    "published": {
+     "at": "2026-12-08T19:24:14.189906+00:00",
+     "origin": "local"
+    },
+    "readback": {
+     "at": "2026-12-08T19:24:14.190349+00:00",
+     "origin": "local"
+    },
+    "source_available": {
+     "at": null,
+     "origin": null
+    },
+    "validated": {
+     "at": "2026-12-08T19:24:13.933828+00:00",
+     "origin": "local"
+    }
+   },
+   "key": "game:401869533",
+   "outcome": "filed"
+  },
+  {
+   "chain": {
+    "detected": {
+     "at": "2026-12-06T04:35:35.546699+00:00",
+     "origin": "production"
+    },
+    "event": {
+     "at": "2026-12-06T01:00:00.000Z",
+     "origin": "artifact"
+    },
+    "filed": {
+     "at": "2026-12-08T19:24:14.242493+00:00",
+     "origin": "local"
+    },
+    "published": {
+     "at": "2026-12-08T19:24:14.498174+00:00",
+     "origin": "local"
+    },
+    "readback": {
+     "at": "2026-12-08T19:24:14.498656+00:00",
+     "origin": "local"
+    },
+    "source_available": {
+     "at": "2026-12-06T04:33:31.599173+00:00",
+     "origin": "production"
+    },
+    "validated": {
+     "at": "2026-12-08T19:24:14.229559+00:00",
+     "origin": "local"
+    }
+   },
+   "key": "game:401869534",
+   "outcome": "filed"
+  },
+  {
+   "chain": {
+    "detected": {
+     "at": "2026-12-05T07:01:41.121619+00:00",
+     "origin": "production"
+    },
+    "event": {
+     "at": "2026-12-04T23:00:00.000Z",
+     "origin": "artifact"
+    },
+    "filed": {
+     "at": "2026-12-08T19:24:14.547987+00:00",
+     "origin": "local"
+    },
+    "published": {
+     "at": "2026-12-08T19:24:14.819595+00:00",
+     "origin": "local"
+    },
+    "readback": {
+     "at": "2026-12-08T19:24:14.820155+00:00",
+     "origin": "local"
+    },
+    "source_available": {
+     "at": null,
+     "origin": null
+    },
+    "validated": {
+     "at": "2026-12-08T19:24:14.540774+00:00",
+     "origin": "local"
+    }
+   },
+   "key": "game:401869535",
+   "outcome": "filed"
+  },
+  {
+   "chain": {
+    "detected": {
+     "at": "2026-12-06T00:31:24.557193+00:00",
+     "origin": "production"
+    },
+    "event": {
+     "at": "2026-12-05T17:00:00.000Z",
+     "origin": "artifact"
+    },
+    "filed": {
+     "at": "2026-12-08T19:24:14.872883+00:00",
+     "origin": "local"
+    },
+    "published": {
+     "at": "2026-12-08T19:24:15.144262+00:00",
+     "origin": "local"
+    },
+    "readback": {
+     "at": "2026-12-08T19:24:15.144718+00:00",
+     "origin": "local"
+    },
+    "source_available": {
+     "at": null,
+     "origin": null
+    },
+    "validated": {
+     "at": "2026-12-08T19:24:14.862972+00:00",
+     "origin": "local"
+    }
+   },
+   "key": "game:401869536",
+   "outcome": "filed"
+  },
+  {
+   "chain": {
+    "detected": {
+     "at": "2026-12-05T07:01:41.121626+00:00",
+     "origin": "production"
+    },
+    "event": {
+     "at": "2026-12-05T01:00:00.000Z",
+     "origin": "artifact"
+    },
+    "filed": {
+     "at": "2026-12-08T19:24:15.193955+00:00",
+     "origin": "local"
+    },
+    "published": {
+     "at": "2026-12-08T19:24:15.447161+00:00",
+     "origin": "local"
+    },
+    "readback": {
+     "at": "2026-12-08T19:24:15.447652+00:00",
+     "origin": "local"
+    },
+    "source_available": {
+     "at": null,
+     "origin": null
+    },
+    "validated": {
+     "at": "2026-12-08T19:24:15.185772+00:00",
+     "origin": "local"
+    }
+   },
+   "key": "game:401869542",
+   "outcome": "filed"
+  },
+  {
+   "chain": {
+    "detected": {
+     "at": "2026-12-06T00:50:40.610358+00:00",
+     "origin": "production"
+    },
+    "event": {
+     "at": "2026-12-05T21:00:00.000Z",
+     "origin": "artifact"
+    },
+    "filed": {
+     "at": "2026-12-08T19:24:15.492145+00:00",
+     "origin": "local"
+    },
+    "published": {
+     "at": "2026-12-08T19:24:15.756040+00:00",
+     "origin": "local"
+    },
+    "readback": {
+     "at": "2026-12-08T19:24:15.756502+00:00",
+     "origin": "local"
+    },
+    "source_available": {
+     "at": "2026-12-06T00:48:34.254468+00:00",
+     "origin": "production"
+    },
+    "validated": {
+     "at": "2026-12-08T19:24:15.485080+00:00",
+     "origin": "local"
+    }
+   },
+   "key": "game:401869545",
+   "outcome": "filed"
+  },
+  {
+   "chain": {
+    "detected": {
+     "at": "2026-12-05T07:01:41.121633+00:00",
+     "origin": "production"
+    },
+    "event": {
+     "at": "2026-12-05T00:00:00.000Z",
+     "origin": "artifact"
+    },
+    "filed": {
+     "at": "2026-12-08T19:24:15.802596+00:00",
+     "origin": "local"
+    },
+    "published": {
+     "at": "2026-12-08T19:24:16.055785+00:00",
+     "origin": "local"
+    },
+    "readback": {
+     "at": "2026-12-08T19:24:16.056314+00:00",
+     "origin": "local"
+    },
+    "source_available": {
+     "at": null,
+     "origin": null
+    },
+    "validated": {
+     "at": "2026-12-08T19:24:15.794753+00:00",
+     "origin": "local"
+    }
+   },
+   "key": "game:401869546",
+   "outcome": "filed"
+  },
+  {
+   "chain": {
+    "detected": {
+     "at": "2026-12-05T07:01:41.121639+00:00",
+     "origin": "production"
+    },
+    "event": {
+     "at": "2026-12-05T02:00:00.000Z",
+     "origin": "artifact"
+    },
+    "filed": {
+     "at": "2026-12-08T19:24:16.103742+00:00",
+     "origin": "local"
+    },
+    "published": {
+     "at": "2026-12-08T19:24:16.347992+00:00",
+     "origin": "local"
+    },
+    "readback": {
+     "at": "2026-12-08T19:24:16.348497+00:00",
+     "origin": "local"
+    },
+    "source_available": {
+     "at": null,
+     "origin": null
+    },
+    "validated": {
+     "at": "2026-12-08T19:24:16.096629+00:00",
+     "origin": "local"
+    }
+   },
+   "key": "game:401874049",
+   "outcome": "filed"
+  }
+ ],
+ "label": "Rehearsal of stages 2-3 on actual events from the production latency ledger. Production timestamps are labelled 'production'; validation, filing, publication and readback ran locally.",
+ "ledger": "operations/latency-ledger.json at main cbd85f37",
+ "ledger_items": 12,
+ "replayed": 10,
+ "report": {
+  "actual_event_chains_complete": 0,
+  "coverage": {
+   "busiest_day_games": 0,
+   "game_days": 0,
+   "games": 0,
+   "ranking_releases": 0,
+   "saturdays": 0
+  },
+  "items": 10,
+  "objective": {
+   "required_share": 0.95,
+   "share_within": null,
+   "status": "unknown",
+   "target_seconds": 300
+  },
+  "representative": false,
+  "representative_thresholds": {
+   "busiest_day_games": 40,
+   "game_days": 6,
+   "games": 100,
+   "ranking_releases": 6,
+   "saturdays": 3
+  },
+  "segments": {
+   "detected->validated": {
+    "excluded_mixed_origin": 10,
+    "items": 0,
+    "max_seconds": null,
+    "median_seconds": null,
+    "p95_seconds": null
+   },
+   "event->source_available": {
+    "excluded_mixed_origin": 0,
+    "items": 3,
+    "max_seconds": 14838.287,
+    "median_seconds": 13714.254,
+    "p95_seconds": 13714.254
+   },
+   "filed->published": {
+    "excluded_mixed_origin": 0,
+    "items": 10,
+    "max_seconds": 0.272,
+    "median_seconds": 0.254,
+    "p95_seconds": 0.271
+   },
+   "published->readback": {
+    "excluded_mixed_origin": 0,
+    "items": 10,
+    "max_seconds": 0.001,
+    "median_seconds": 0.0,
+    "p95_seconds": 0.001
+   },
+   "source_available->detected": {
+    "excluded_mixed_origin": 0,
+    "items": 3,
+    "max_seconds": 131.362,
+    "median_seconds": 126.356,
+    "p95_seconds": 126.356
+   },
+   "validated->filed": {
+    "excluded_mixed_origin": 0,
+    "items": 10,
+    "max_seconds": 0.013,
+    "median_seconds": 0.008,
+    "p95_seconds": 0.01
+   }
+  }
+ },
+ "seconds": 4.6,
+ "skipped": [
+  {
+   "key": "poll:ap_top25:15",
+   "reason": "ranking releases are replayed by the poll intake, not this games rehearsal"
+  },
+  {
+   "key": "poll:coaches_top25:15",
+   "reason": "ranking releases are replayed by the poll intake, not this games rehearsal"
+  }
+ ],
+ "stage_default": "dormant"
+}

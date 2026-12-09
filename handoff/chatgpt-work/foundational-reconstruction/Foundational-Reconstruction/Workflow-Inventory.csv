@@ -1,0 +1,36 @@
+Path,Name,Cron Expressions,Workflow Dispatch,Push Trigger,Pull Request Trigger,Workflow Run Trigger,Lines
+.github/workflows/adversarial-reliability.yml,Isolated production adversarial reliability,,False,True,False,False,96
+.github/workflows/beta-analytics.yml,Public beta analytics acceptance,,False,True,True,False,189
+.github/workflows/dashboard.yml,Build and publish analytics dashboard,,True,True,False,True,1007
+.github/workflows/device-profiles.yml,Cross-browser device profiles,,True,False,True,False,42
+.github/workflows/dynamic-team-strength-research.yml,Dynamic Team Strength Research Checks,,True,False,True,False,81
+.github/workflows/editorial-polish.yml,V6 editorial before-and-after acceptance,,False,True,True,False,73
+.github/workflows/event-watcher.yml,Event-driven game-day watcher,"7 * * 8-12 * | 7 * * 1 * | 37 * * 1,8-12 *",True,False,False,False,92
+.github/workflows/favorite-defaults.yml,Favorite-team default acceptance,,True,False,True,False,43
+.github/workflows/final-performance-comparison.yml,Final paired scenario performance verification,,False,True,False,False,88
+.github/workflows/latency-ledger.yml,Record publication latency,,False,False,False,True,52
+.github/workflows/multisource-acceptance.yml,Multiple-source lifecycle acceptance,,False,True,True,False,18
+.github/workflows/refresh-data.yml,Refresh college football data,23 11 * * *,True,True,False,False,325
+.github/workflows/refresh-polls.yml,Refresh official college football polls,"*/15 16-22 * 8-12 0 | */15 16-23 * 8-12 1 | */15 23 * 11-12 2 | */15 0-5 * 11-12 3 | 41 */2 * 1,8-12 * | 7,22,37,52 0-2 1 * *",True,False,False,False,138
+.github/workflows/shared-quota-acceptance.yml,Shared acquisition coordination acceptance,,True,False,True,False,31
+.github/workflows/tests.yml,Python model tests,,False,True,True,False,99
+.github/workflows/v10-research.yml,V10 research laboratory,23 10 * * 3,True,False,False,False,80
+.github/workflows/v2-historical-data.yml,V2 historical dataset audit,,True,True,False,False,68
+.github/workflows/v2-historical.yml,V2 historical evaluation checks,,True,True,True,False,65
+.github/workflows/v3-historical-research.yml,V3 historical model research,,True,True,True,False,82
+.github/workflows/v3-validation.yml,V3 research validation,,True,True,True,False,66
+.github/workflows/v34-historical-recruiting.yml,V3.4 historical recruiting research,,True,True,False,False,88
+.github/workflows/v342-validation.yml,V3.4.2 validation,,True,True,True,False,38
+.github/workflows/v4-historical-data.yml,V4 historical source coverage,,True,True,False,False,109
+.github/workflows/v4-validation.yml,V4 development validation,,True,True,False,False,109
+.github/workflows/v5-acceptance.yml,V5 development acceptance checks,,True,True,True,False,206
+.github/workflows/v5-archive-historical-polls.yml,V5 durable historical poll archive,,True,True,False,False,72
+.github/workflows/v5-historical-polls.yml,V5 historical poll source acquisition,,True,True,False,False,119
+.github/workflows/v5-ncaa-source-acquisition.yml,V5 NCAA historical source acquisition,,True,True,False,False,32
+.github/workflows/v5-publish-historical-results.yml,V5 publish descriptive historical results,,True,True,False,False,77
+.github/workflows/v6-acceptance.yml,V6 research and release acceptance,,True,True,True,False,59
+.github/workflows/v7-market-backfill.yml,V7 historical market archive backfill,,True,True,False,False,231
+.github/workflows/v8-acceptance.yml,V8 development acceptance,,False,True,False,False,78
+.github/workflows/v8-sources.yml,"V8 source acquisition (CFBD games, drives, plays)",,True,True,False,False,106
+.github/workflows/v8-stats-refresh.yml,Refresh V8 offense and defense statistics,"41 10 * 8-12 0,1,2 | 41 16 * 8-12 0,1 | 41 10 * 1 1,2",True,False,False,False,104
+.github/workflows/v9-foundation.yml,V9 isolated intelligence publication,,False,True,False,False,47

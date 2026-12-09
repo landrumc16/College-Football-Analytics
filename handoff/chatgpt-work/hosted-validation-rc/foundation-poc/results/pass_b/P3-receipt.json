@@ -1,0 +1,76 @@
+{
+  "clock_source": "UTC wall clock plus time.perf_counter/process_time; no external clock certification",
+  "code_commit": "sha256:ef3e44f2313e51bd78dedb5bef35f04605d86483f4123fc13fe7ad21d8fb54e6",
+  "command": [
+    "foundation-poc/experiments/pass_b/harness.py",
+    "all"
+  ],
+  "costs": {
+    "additional_service_fees_usd": 0,
+    "existing_host_cost": "not metered; no new service purchase",
+    "network_data_acquisition_calls": 0,
+    "new_accounts": 0,
+    "recurring_automations": 0
+  },
+  "cpu_seconds": 0.010958085999999992,
+  "evidence_artifacts": [
+    "results/pass_b/P3-measurements.json"
+  ],
+  "exit_code": 0,
+  "experiment": "P3",
+  "finished_at": "2026-12-06T16:15:28.258923+00:00",
+  "host": {
+    "cpu_count": 9,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "ram_total_bytes": 10451402752
+  },
+  "hypothesis": "Portable bounded local implementation can demonstrate the specified invariants; external deployment remains unproven.",
+  "input_hashes": {
+    "upstream/research/v8/team-games/2016.json.gz": "f2dd3c891d3ef378b8bcdd2de66323c01a7bdf60e59f792fef63cc8ce672fa84",
+    "upstream/research/v8/team-games/2017.json.gz": "fd01bb200bf8a345c99cd3f247b01d321320afed190fb3ccbf012d9085334cab",
+    "upstream/research/v8/team-games/2018.json.gz": "a995ce2630d1170c69835fb872be483308bc8cbc0dea9731994b8f4d5ae4e424",
+    "upstream/research/v8/team-games/2019.json.gz": "9b9a06ce8eb677abbe7e890caa44621e3942c32c129efd1e01ce8d625aebe093",
+    "upstream/research/v8/team-games/2020.json.gz": "663639b9d769260ed0543b55ac85627d147d049092c40e209ff5ea094675edf7",
+    "upstream/research/v8/team-games/2021.json.gz": "dfff79b19ef73d6838b75c459f97894b1184b0617b9f58af38c969958a7ed27e",
+    "upstream/research/v8/team-games/2022.json.gz": "574d471c1c1b435f63da3c2f95dbcda3be7af3e597ff5cce35680d2b2558b593",
+    "upstream/research/v8/team-games/2023.json.gz": "cf3cb3f7b0970027e50b748b18b38b53db081f761f950a9b473123486294a15e",
+    "upstream/research/v8/team-games/2024.json.gz": "38ae77023a06522a1b8e137fbfc094724393743c65b126abd9ccc531d5751771",
+    "upstream/research/v8/team-games/2025.json.gz": "9f3ad8b8469012a1109632dc3fad2cb7ce5b60c897d16bb28432d29008ce57da"
+  },
+  "limitations": [
+    "Local same-host benchmark only; OS cache not flushed, connection reopen included. Actual retained 2016\u20132025 seasons, not full future institution or synthetic tenfold expansion. All nested rows preserved as payload; schema normalization not comprehensively evaluated. No D1/R2/free-host benchmark. No external private raw data imported or public endpoint created."
+  ],
+  "measurements": {
+    "keys_and_aggregates_equal": true,
+    "peak_ram_bytes": 400986112,
+    "portable_export_verified": true,
+    "private_raw_not_public": true,
+    "ten_year_query_p95_seconds": 0.16694936099997904
+  },
+  "outcome": "Passed",
+  "output_hashes": {
+    "results/pass_b/P3-measurements.json": "4b2e6975b9ae5a46710aaf3b5f9519349286b40993364ef4ffaf19eeb365f029"
+  },
+  "peak_ram_bytes": 15073280,
+  "permission_allowlist": [
+    "local retained public repository data",
+    "controlled synthetic season/identity/journal fixtures",
+    "local package installation only; no new services"
+  ],
+  "question": "Can representative retained historical data retain exact rows and query efficiently in portable formats?",
+  "runtime_versions": {
+    "python": "3.12.16",
+    "sqlite": "3.53.1"
+  },
+  "schema_versions": [
+    "pass-b/1"
+  ],
+  "started_at": "2026-12-06T16:14:42.596287+00:00",
+  "upstream_revision": "439da36db801434d832fc915dbe69f8a7468cbe2",
+  "stdout_stderr_hash": "5e457ab6df0365da9eea2fc2076976bcd51dfb482d6d6608db40574c9c2f056c",
+  "execution_log": "results/pass_b-run-final.log",
+  "metadata_sealer_sha256": "6dc9bb2db0948fdee3b61a1e4d4ba4ee5b8a5290d519724ff4d797889ca5c419",
+  "implementation_revision_kind": "SHA-256 of exact harness source; not a Git commit",
+  "failures": [],
+  "initial_harness_failure": "Initial run failed loading restored Python source without extension. Corrected loader, then complete pass rerun; thresholds and methodologies unchanged."
+}

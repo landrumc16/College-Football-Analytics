@@ -1,0 +1,52 @@
+{
+  "status": "Passed bounded catalog demonstration",
+  "original_question": "Can one authoritative versioned catalog serve multiple classifications/pages while separating evidence, rights and storage?",
+  "source_commit": "c517803eea0242124cb61c89e1e2370f026bed99",
+  "retained_games_imported": 50,
+  "retained_sources": {
+    "data/season-2026-report.json": {
+      "sha256": "192b3446503aee79381eb9abb7d620b4db6e031684d822bc22a35360f87fd4d0",
+      "url": "https://github.com/landrumc16/College-Football-Analytics/blob/c517803eea0242124cb61c89e1e2370f026bed99/data/season-2026-report.json"
+    },
+    "data/poll-2026-snapshot.json": {
+      "sha256": "e8c743acadfd5a81341d511501cd2e74df5b65c1e7d2ab4752b86546aa70e64c",
+      "url": "https://github.com/landrumc16/College-Football-Analytics/blob/c517803eea0242124cb61c89e1e2370f026bed99/data/poll-2026-snapshot.json"
+    },
+    "data/cfp-selections-2026.json": {
+      "sha256": "2d500c2df00c6844e8c3361857f0f68f98e12b3422d854402f8317a291460808",
+      "url": "https://github.com/landrumc16/College-Football-Analytics/blob/c517803eea0242124cb61c89e1e2370f026bed99/data/cfp-selections-2026.json"
+    },
+    "research/v10/studies/R9.json": {
+      "sha256": "d013ecfc7a7f80773bf5695a9e6c0a3aed7397347813f36b751a8c8add313db9",
+      "url": "https://github.com/landrumc16/College-Football-Analytics/blob/c517803eea0242124cb61c89e1e2370f026bed99/research/v10/studies/R9.json"
+    }
+  },
+  "synthetic_scenarios": 7,
+  "records": 187,
+  "record_versions": 188,
+  "public_visible_records": 16,
+  "public_retained_records": 0,
+  "storage_relocation_identity_and_hash_preserved": true,
+  "forecast_sha256_unchanged": "34841d4231dab41aaadb1aaac2ac3edbf5ca2664efb5083da828f35ae783079a",
+  "wall_seconds": 1.0820936879999863,
+  "peak_rss_bytes": 25165824,
+  "prototype_storage_bytes": 5057212,
+  "external_source_calls": 0,
+  "service_fees_usd": 0,
+  "code_hashes": {
+    "filing.py": "65f5cfc00d966ae99a9c247779dbba008368895260082aa3e5045ad3a8bd4c9c",
+    "serve.py": "65bd155c0522d78d74ab02184c92fb31880e43e753a22058234ffe4baff57add",
+    "catalog.py": "1b0b4962d6276b545629ec084631fd6958eb7a087c88c4e06c75bce13da344f1",
+    "test_independent.py": "9b27f52457cda9d85ad57648ff5e99611b659844b63ef2573b12e39f148b87b4",
+    "demo.py": "af938f4e2947a43f1b68aecac67ad96c64acff84f546a34d19c85c2bf8541791",
+    "test_catalog.py": "b7fc5ebb27e3775d9fb0a164714e311b9177cef06642ad410d23087ed0b5e4fe",
+    "verify_http.py": "68f208ae62a3393e5f55c068820ec1e9e143b080ca2976a5e5430e316b5d4702",
+    "build_preview.py": "602c8124742f50c7f2d6deb146945493030b8256cecaa7a4a20dc469041cae14"
+  },
+  "limits": [
+    "Catalog code is a prototype; not all162 target record schemas implemented.",
+    "Retained data permissions are local review/analyze only; public reader hides it.",
+    "No actual film analysis, transfer data, new coaching fact or research finding asserted.",
+    "No model execution, methodology change, hosted deployment or real-event latency acceptance."
+  ]
+}
