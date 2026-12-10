@@ -258,11 +258,16 @@ def test_program_files_cover_every_fbs_program_with_sixth_pass_sections(built):
     data = build_all(built["catalog"])
     assert data["population"] >= 134
     labels = {p["trajectory"]["direction"] for p in data["programs"]}
-    assert labels <= {"rising", "falling", "steady", None}
+    assert labels <= {"rising", "falling", "steady", "inconclusive", None}
     for p in data["programs"]:
         t = p["trajectory"]
         if t["direction"] in ("rising", "falling"):
             assert t["distinguishable_from_flat"]  # a direction only when the interval excludes zero
+        if t["direction"] == "steady":           # steady only when the whole interval sits inside the margin
+            m = t["equivalence_margin_points_per_season"]
+            assert -m <= t["slope_95_interval"][0] and t["slope_95_interval"][1] <= m
+        if t["direction"] == "inconclusive":
+            assert not t["distinguishable_from_flat"]
     tech = next(p for p in data["programs"] if p["team"] == "Texas Tech")
     assert tech["seasons"][0]["season"] == 2014 and len(tech["development"]["by_season"]) == 12
     assert tech["coaching_association"]["controls"] and tech["implications"][0]["next_season_rating_range"]
