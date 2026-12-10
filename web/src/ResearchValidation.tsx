@@ -23,7 +23,9 @@ export default function ResearchValidation() {
       const r = JSON.parse(new TextDecoder().decode(raw)) as Research
       if (r.schema !== 'cfa-knowledge-research/1') return
       const found = VALIDATION.flatMap(v => {
-        const f = r.finding.find(x => x.ref.includes('/' + v.key + '@')), n = r.null_result.find(x => x.ref.includes('/' + v.key + '@'))
+        // Study records carry permanent UUID identifiers; the registered study name is in the title.
+        const name = v.key.replace(/-/g, ' ')
+        const f = r.finding.find(x => x.title === 'Finding: ' + name), n = r.null_result.find(x => x.title === 'Null result: ' + name)
         const row = f ?? n
         return row?.payload ? [{ ...v, row, supported: Boolean(f) }] : []
       })

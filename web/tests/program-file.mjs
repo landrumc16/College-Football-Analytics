@@ -102,6 +102,30 @@ try {
     assert.deepEqual(errors, [])
     await ctx.close()
   }
+  // Research › Historical Research: the validation panel reads research.json from the same verified generation.
+  const research = async (width) => {
+    const ctx = await browser.newContext({ viewport: { width, height: 844 }, timezoneId: 'UTC', locale: 'en-US' })
+    const page = await ctx.newPage()
+    const errors = []; page.on('pageerror', e => errors.push(e.message))
+    await page.goto(base, { waitUntil: 'networkidle' })
+    await openDestination(page, 'Research'); await chooseSection(page, 'Research sections', 'Historical Research')
+    await page.locator('summary').filter({ hasText: 'Research Laboratory' }).first().waitFor()
+    return { ctx, page, errors, panel: page.locator('summary').filter({ hasText: /^Research Validation · Records Room$/ }) }
+  }
+  for (const width of [390, 1536]) {
+    const { ctx, page, errors, panel } = await research(width)
+    await panel.waitFor()
+    await panel.click()
+    const region = page.getByRole('region', { name: 'Research validation', exact: true })
+    const text = clean(await region.innerText())
+    assert.match(text, /Outperforming Recruiting Versus Development: supported/)
+    assert.match(text, /Steady Versus Inconclusive Trajectories: not supported/)
+    assert.match(text, /Out-of-Sample Contributions: supported/)
+    assert.match(text, /The Blue-Chip Ratio Threshold: not supported/)
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 1)
+    assert.deepEqual(errors, [])
+    await ctx.close()
+  }
   // Fails closed: with no verified generation the section shows nothing, and the rest of the profile still works.
   await rm(DIST, { recursive: true, force: true })
   {
@@ -111,7 +135,14 @@ try {
     assert.deepEqual(errors, [])
     await ctx.close()
   }
-  console.log(JSON.stringify({ program_files: programFiles.length, widths: [375, 390, 430, 768, 1536], teams: 4, fail_closed: true }))
+  {
+    const { ctx, page, panel, errors } = await research(390)
+    await page.waitForTimeout(500)
+    assert.equal(await panel.count(), 0, 'no validation panel without a verified generation')
+    assert.deepEqual(errors, [])
+    await ctx.close()
+  }
+  console.log(JSON.stringify({ program_files: programFiles.length, widths: [375, 390, 430, 768, 1536], teams: 4, research_validation: [390, 1536], fail_closed: true }))
 } finally {
   await browser?.close()
   try { process.kill(-server.pid) } catch {}
