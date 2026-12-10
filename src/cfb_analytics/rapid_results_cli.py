@@ -9,6 +9,21 @@ from .rapid_results import transition, save_state, public_snapshot, export_confi
 from .ai_research import authorized_sources
 
 
+def _superseded(state, observation):
+    """True only for an observation older than the game's verified final with identical teams and score.
+
+    Anything else (newer, different score, unverified prior, unknown game) still goes through transition and its
+    safeguards, so a conflicting or stale-and-different observation is still refused."""
+    prior = next((e for e in (state or {}).get('events', []) if str(e['game_id']) == str(observation.get('game_id'))), None)
+    if not prior or not prior.get('model_ingestion_allowed') or prior.get('status') not in ('confirmed', 'corrected'):
+        return False
+    try:
+        older = _timestamp(observation['observed_at']) < _timestamp(prior['observed_at'])
+    except (KeyError, TypeError, ValueError):
+        return False
+    return older and all(observation.get(k) == prior.get(k) for k in ('home', 'away', 'home_score', 'away_score'))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ('inbox', 'schedule', 'sources', 'state', 'output', 'archive'):
@@ -39,7 +54,13 @@ def main():
     for envelope in envelopes:
         if envelope.get('authoritative'):
             raise ValueError('Rapid inbox cannot attest CFBD verification')
-        state = transition(state, envelope['observation'], schedule, sources)
+        observation = envelope['observation']
+        if _superseded(state, observation):
+            # Already published: an older secondary observation that agrees exactly with a verified final adds nothing.
+            # It is acknowledged so the batch is recorded as processed instead of being redispatched indefinitely.
+            print(f"Superseded observation acknowledged: game {observation.get('game_id')} already verified with the same score")
+            continue
+        state = transition(state, observation, schedule, sources)
     if a.cfbd_snapshot and state:
         snapshot = json.loads(a.cfbd_snapshot.read_text())
         games = snapshot.get('games', snapshot.get('schedule', [])) if isinstance(snapshot, dict) else snapshot
