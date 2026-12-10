@@ -1,0 +1,1416 @@
+{
+ "kind": "portal",
+ "scope": "derived aggregates; raw responses kept in the private snapshot store",
+ "season": 2024,
+ "source": "CollegeFootballData /player/portal",
+ "teams": {
+  "Abilene Christian": {
+   "transfers_in": 13,
+   "transfers_out": 2
+  },
+  "Air Force": {
+   "transfers_in": 0,
+   "transfers_out": 11
+  },
+  "Akron": {
+   "transfers_in": 15,
+   "transfers_out": 22
+  },
+  "Alabama": {
+   "transfers_in": 14,
+   "transfers_out": 38
+  },
+  "Alabama A&M": {
+   "transfers_in": 9,
+   "transfers_out": 0
+  },
+  "Alabama State": {
+   "transfers_in": 3,
+   "transfers_out": 5
+  },
+  "Albany State": {
+   "transfers_in": 3,
+   "transfers_out": 0
+  },
+  "Alcorn State": {
+   "transfers_in": 1,
+   "transfers_out": 1
+  },
+  "Anderson": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "Angelo State": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "App State": {
+   "transfers_in": 15,
+   "transfers_out": 21
+  },
+  "Arizona": {
+   "transfers_in": 24,
+   "transfers_out": 31
+  },
+  "Arizona State": {
+   "transfers_in": 28,
+   "transfers_out": 28
+  },
+  "Arkansas": {
+   "transfers_in": 22,
+   "transfers_out": 31
+  },
+  "Arkansas State": {
+   "transfers_in": 17,
+   "transfers_out": 21
+  },
+  "Arkansas-Pine Bluff": {
+   "transfers_in": 3,
+   "transfers_out": 3
+  },
+  "Army": {
+   "transfers_in": 0,
+   "transfers_out": 9
+  },
+  "Auburn": {
+   "transfers_in": 15,
+   "transfers_out": 23
+  },
+  "Augustana": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Aurora University": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Austin Peay": {
+   "transfers_in": 17,
+   "transfers_out": 19
+  },
+  "BYU": {
+   "transfers_in": 9,
+   "transfers_out": 17
+  },
+  "Ball State": {
+   "transfers_in": 11,
+   "transfers_out": 16
+  },
+  "Barton C.C.": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Baylor": {
+   "transfers_in": 16,
+   "transfers_out": 15
+  },
+  "Benedict": {
+   "transfers_in": 1,
+   "transfers_out": 1
+  },
+  "Bethune-Cookman": {
+   "transfers_in": 9,
+   "transfers_out": 1
+  },
+  "Boise State": {
+   "transfers_in": 8,
+   "transfers_out": 14
+  },
+  "Boston College": {
+   "transfers_in": 10,
+   "transfers_out": 17
+  },
+  "Bowie State": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Bowling Green": {
+   "transfers_in": 13,
+   "transfers_out": 15
+  },
+  "Brown": {
+   "transfers_in": 0,
+   "transfers_out": 3
+  },
+  "Bryant": {
+   "transfers_in": 7,
+   "transfers_out": 2
+  },
+  "Bucknell": {
+   "transfers_in": 2,
+   "transfers_out": 3
+  },
+  "Buffalo": {
+   "transfers_in": 17,
+   "transfers_out": 17
+  },
+  "Butler": {
+   "transfers_in": 2,
+   "transfers_out": 0
+  },
+  "Butler C.C.": {
+   "transfers_in": 2,
+   "transfers_out": 0
+  },
+  "CSU-Pueblo": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Cal Poly": {
+   "transfers_in": 2,
+   "transfers_out": 2
+  },
+  "California": {
+   "transfers_in": 23,
+   "transfers_out": 23
+  },
+  "Campbell": {
+   "transfers_in": 7,
+   "transfers_out": 7
+  },
+  "Carroll College": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Carson Newman": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Central Arkansas": {
+   "transfers_in": 1,
+   "transfers_out": 2
+  },
+  "Central Connecticut": {
+   "transfers_in": 2,
+   "transfers_out": 0
+  },
+  "Central Michigan": {
+   "transfers_in": 6,
+   "transfers_out": 16
+  },
+  "Central Missouri": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Central Oklahoma": {
+   "transfers_in": 2,
+   "transfers_out": 1
+  },
+  "Central Washington": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Charleston Southern": {
+   "transfers_in": 0,
+   "transfers_out": 2
+  },
+  "Charlotte": {
+   "transfers_in": 28,
+   "transfers_out": 30
+  },
+  "Chattanooga": {
+   "transfers_in": 4,
+   "transfers_out": 2
+  },
+  "Chowan": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "Cincinnati": {
+   "transfers_in": 24,
+   "transfers_out": 32
+  },
+  "Clemson": {
+   "transfers_in": 0,
+   "transfers_out": 11
+  },
+  "Coastal Carolina": {
+   "transfers_in": 18,
+   "transfers_out": 29
+  },
+  "Coffeyville C.C.": {
+   "transfers_in": 3,
+   "transfers_out": 0
+  },
+  "Colgate": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "Colorado": {
+   "transfers_in": 41,
+   "transfers_out": 41
+  },
+  "Colorado Mesa": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Colorado School of Mines": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Colorado State": {
+   "transfers_in": 11,
+   "transfers_out": 19
+  },
+  "Columbia": {
+   "transfers_in": 1,
+   "transfers_out": 2
+  },
+  "Concordia University": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Copiah-Lincoln C.C.": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Cornell": {
+   "transfers_in": 0,
+   "transfers_out": 5
+  },
+  "Dartmouth": {
+   "transfers_in": 0,
+   "transfers_out": 5
+  },
+  "Davenport": {
+   "transfers_in": 1,
+   "transfers_out": 1
+  },
+  "Delaware": {
+   "transfers_in": 7,
+   "transfers_out": 1
+  },
+  "Delaware State": {
+   "transfers_in": 4,
+   "transfers_out": 1
+  },
+  "Delta State": {
+   "transfers_in": 1,
+   "transfers_out": 1
+  },
+  "Des Moines": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Duke": {
+   "transfers_in": 18,
+   "transfers_out": 21
+  },
+  "Duquesne": {
+   "transfers_in": 3,
+   "transfers_out": 2
+  },
+  "East Carolina": {
+   "transfers_in": 17,
+   "transfers_out": 33
+  },
+  "East Central": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "East Mississippi C.C.": {
+   "transfers_in": 3,
+   "transfers_out": 0
+  },
+  "East Tennessee State": {
+   "transfers_in": 6,
+   "transfers_out": 3
+  },
+  "Eastern Illinois": {
+   "transfers_in": 3,
+   "transfers_out": 2
+  },
+  "Eastern Kentucky": {
+   "transfers_in": 3,
+   "transfers_out": 4
+  },
+  "Eastern Michigan": {
+   "transfers_in": 21,
+   "transfers_out": 24
+  },
+  "Eastern New Mexico": {
+   "transfers_in": 1,
+   "transfers_out": 1
+  },
+  "Eastern Washington": {
+   "transfers_in": 5,
+   "transfers_out": 3
+  },
+  "Edinboro University": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Edward Waters": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "El Camino College": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Elon": {
+   "transfers_in": 3,
+   "transfers_out": 5
+  },
+  "Exeter": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "Fairmont State": {
+   "transfers_in": 0,
+   "transfers_out": 2
+  },
+  "Ferris State": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Findlay": {
+   "transfers_in": 2,
+   "transfers_out": 0
+  },
+  "Florida": {
+   "transfers_in": 15,
+   "transfers_out": 23
+  },
+  "Florida A&M": {
+   "transfers_in": 24,
+   "transfers_out": 9
+  },
+  "Florida Atlantic": {
+   "transfers_in": 20,
+   "transfers_out": 34
+  },
+  "Florida International": {
+   "transfers_in": 10,
+   "transfers_out": 16
+  },
+  "Florida State": {
+   "transfers_in": 17,
+   "transfers_out": 19
+  },
+  "Fordham": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "Fort Hays": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "Franklin College": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "Fresno State": {
+   "transfers_in": 7,
+   "transfers_out": 11
+  },
+  "Furman": {
+   "transfers_in": 2,
+   "transfers_out": 6
+  },
+  "Gannon": {
+   "transfers_in": 0,
+   "transfers_out": 2
+  },
+  "Garden City C.C. ": {
+   "transfers_in": 6,
+   "transfers_out": 0
+  },
+  "Gardner-Webb": {
+   "transfers_in": 12,
+   "transfers_out": 7
+  },
+  "Georgetown": {
+   "transfers_in": 1,
+   "transfers_out": 3
+  },
+  "Georgia": {
+   "transfers_in": 11,
+   "transfers_out": 26
+  },
+  "Georgia Southern": {
+   "transfers_in": 12,
+   "transfers_out": 19
+  },
+  "Georgia State": {
+   "transfers_in": 31,
+   "transfers_out": 34
+  },
+  "Georgia Tech": {
+   "transfers_in": 12,
+   "transfers_out": 33
+  },
+  "Grambling": {
+   "transfers_in": 10,
+   "transfers_out": 12
+  },
+  "Grand Valley State": {
+   "transfers_in": 2,
+   "transfers_out": 3
+  },
+  "Hampton": {
+   "transfers_in": 6,
+   "transfers_out": 1
+  },
+  "Harvard": {
+   "transfers_in": 0,
+   "transfers_out": 9
+  },
+  "Hawai'i": {
+   "transfers_in": 6,
+   "transfers_out": 11
+  },
+  "Heidelberg": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "Highland C.C.": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Hillsdale College": {
+   "transfers_in": 1,
+   "transfers_out": 3
+  },
+  "Holy Cross": {
+   "transfers_in": 0,
+   "transfers_out": 8
+  },
+  "Hope ": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "Houston": {
+   "transfers_in": 27,
+   "transfers_out": 34
+  },
+  "Houston Christian": {
+   "transfers_in": 4,
+   "transfers_out": 4
+  },
+  "Howard": {
+   "transfers_in": 4,
+   "transfers_out": 1
+  },
+  "Idaho": {
+   "transfers_in": 2,
+   "transfers_out": 8
+  },
+  "Idaho State": {
+   "transfers_in": 5,
+   "transfers_out": 2
+  },
+  "Illinois": {
+   "transfers_in": 12,
+   "transfers_out": 24
+  },
+  "Illinois State": {
+   "transfers_in": 4,
+   "transfers_out": 1
+  },
+  "Incarnate Word": {
+   "transfers_in": 11,
+   "transfers_out": 1
+  },
+  "Independence C.C.": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Indiana": {
+   "transfers_in": 30,
+   "transfers_out": 42
+  },
+  "Indiana State": {
+   "transfers_in": 4,
+   "transfers_out": 5
+  },
+  "Indianapolis": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "Iowa": {
+   "transfers_in": 4,
+   "transfers_out": 12
+  },
+  "Iowa Central C.C.": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Iowa State": {
+   "transfers_in": 8,
+   "transfers_out": 21
+  },
+  "Iowa Western C.C.": {
+   "transfers_in": 2,
+   "transfers_out": 0
+  },
+  "Itawamba C.C.": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Jackson State": {
+   "transfers_in": 12,
+   "transfers_out": 4
+  },
+  "Jacksonville State": {
+   "transfers_in": 19,
+   "transfers_out": 14
+  },
+  "James Madison": {
+   "transfers_in": 26,
+   "transfers_out": 23
+  },
+  "Johns Hopkins": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "Johnson C. Smith University": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Kansas": {
+   "transfers_in": 11,
+   "transfers_out": 13
+  },
+  "Kansas State": {
+   "transfers_in": 10,
+   "transfers_out": 17
+  },
+  "Kennesaw State": {
+   "transfers_in": 10,
+   "transfers_out": 3
+  },
+  "Kent State": {
+   "transfers_in": 16,
+   "transfers_out": 17
+  },
+  "Kentucky": {
+   "transfers_in": 12,
+   "transfers_out": 23
+  },
+  "Kilgore J.C.": {
+   "transfers_in": 2,
+   "transfers_out": 0
+  },
+  "LIU Post": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "LSU": {
+   "transfers_in": 10,
+   "transfers_out": 27
+  },
+  "Lafayette": {
+   "transfers_in": 1,
+   "transfers_out": 2
+  },
+  "Lake Erie": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Lamar": {
+   "transfers_in": 5,
+   "transfers_out": 0
+  },
+  "Lehigh": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "Lenoir Rhyne": {
+   "transfers_in": 2,
+   "transfers_out": 1
+  },
+  "Liberty": {
+   "transfers_in": 18,
+   "transfers_out": 18
+  },
+  "Limestone College": {
+   "transfers_in": 0,
+   "transfers_out": 2
+  },
+  "Lindenwood": {
+   "transfers_in": 3,
+   "transfers_out": 0
+  },
+  "Long Beach City College": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Louisiana": {
+   "transfers_in": 7,
+   "transfers_out": 6
+  },
+  "Louisiana Tech": {
+   "transfers_in": 12,
+   "transfers_out": 22
+  },
+  "Louisville": {
+   "transfers_in": 28,
+   "transfers_out": 29
+  },
+  "Maine": {
+   "transfers_in": 3,
+   "transfers_out": 5
+  },
+  "Marist": {
+   "transfers_in": 1,
+   "transfers_out": 1
+  },
+  "Marshall": {
+   "transfers_in": 28,
+   "transfers_out": 33
+  },
+  "Maryland": {
+   "transfers_in": 8,
+   "transfers_out": 13
+  },
+  "Massachusetts": {
+   "transfers_in": 29,
+   "transfers_out": 23
+  },
+  "McNeese": {
+   "transfers_in": 12,
+   "transfers_out": 1
+  },
+  "Memphis": {
+   "transfers_in": 30,
+   "transfers_out": 24
+  },
+  "Mercer": {
+   "transfers_in": 7,
+   "transfers_out": 2
+  },
+  "Merrimack": {
+   "transfers_in": 0,
+   "transfers_out": 2
+  },
+  "Miami": {
+   "transfers_in": 14,
+   "transfers_out": 28
+  },
+  "Miami (OH)": {
+   "transfers_in": 5,
+   "transfers_out": 11
+  },
+  "Michigan": {
+   "transfers_in": 7,
+   "transfers_out": 17
+  },
+  "Michigan State": {
+   "transfers_in": 24,
+   "transfers_out": 46
+  },
+  "Middle Tennessee": {
+   "transfers_in": 12,
+   "transfers_out": 30
+  },
+  "Minnesota": {
+   "transfers_in": 12,
+   "transfers_out": 18
+  },
+  "Minnesota Duluth": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Mississippi State": {
+   "transfers_in": 18,
+   "transfers_out": 27
+  },
+  "Mississippi Valley State": {
+   "transfers_in": 0,
+   "transfers_out": 3
+  },
+  "Missouri": {
+   "transfers_in": 15,
+   "transfers_out": 19
+  },
+  "Missouri S&T": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Missouri Southern State": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Missouri State": {
+   "transfers_in": 7,
+   "transfers_out": 2
+  },
+  "Missouri Western State": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Monmouth": {
+   "transfers_in": 3,
+   "transfers_out": 4
+  },
+  "Montana": {
+   "transfers_in": 9,
+   "transfers_out": 3
+  },
+  "Montana State": {
+   "transfers_in": 3,
+   "transfers_out": 4
+  },
+  "Morehead State": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Morgan State": {
+   "transfers_in": 3,
+   "transfers_out": 0
+  },
+  "Muhlenberg": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "Murray State": {
+   "transfers_in": 14,
+   "transfers_out": 2
+  },
+  "NC State": {
+   "transfers_in": 15,
+   "transfers_out": 23
+  },
+  "Navarro College": {
+   "transfers_in": 2,
+   "transfers_out": 0
+  },
+  "Navy": {
+   "transfers_in": 0,
+   "transfers_out": 6
+  },
+  "Nebraska": {
+   "transfers_in": 8,
+   "transfers_out": 10
+  },
+  "Nebraska Kearney": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Nevada": {
+   "transfers_in": 22,
+   "transfers_out": 23
+  },
+  "New Hampshire": {
+   "transfers_in": 0,
+   "transfers_out": 2
+  },
+  "New Mexico": {
+   "transfers_in": 28,
+   "transfers_out": 26
+  },
+  "New Mexico State": {
+   "transfers_in": 13,
+   "transfers_out": 40
+  },
+  "Newberry": {
+   "transfers_in": 0,
+   "transfers_out": 2
+  },
+  "Nicholls": {
+   "transfers_in": 2,
+   "transfers_out": 1
+  },
+  "Norfolk State": {
+   "transfers_in": 2,
+   "transfers_out": 1
+  },
+  "North Alabama": {
+   "transfers_in": 8,
+   "transfers_out": 1
+  },
+  "North Carolina": {
+   "transfers_in": 10,
+   "transfers_out": 23
+  },
+  "North Carolina A&T": {
+   "transfers_in": 3,
+   "transfers_out": 1
+  },
+  "North Carolina Central": {
+   "transfers_in": 5,
+   "transfers_out": 4
+  },
+  "North Dakota": {
+   "transfers_in": 2,
+   "transfers_out": 6
+  },
+  "North Dakota State": {
+   "transfers_in": 2,
+   "transfers_out": 2
+  },
+  "North Texas": {
+   "transfers_in": 25,
+   "transfers_out": 36
+  },
+  "Northern Arizona": {
+   "transfers_in": 9,
+   "transfers_out": 9
+  },
+  "Northern Colorado": {
+   "transfers_in": 1,
+   "transfers_out": 5
+  },
+  "Northern Illinois": {
+   "transfers_in": 6,
+   "transfers_out": 19
+  },
+  "Northern Iowa": {
+   "transfers_in": 4,
+   "transfers_out": 3
+  },
+  "Northern State": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Northwest Missouri State": {
+   "transfers_in": 1,
+   "transfers_out": 2
+  },
+  "Northwestern": {
+   "transfers_in": 6,
+   "transfers_out": 12
+  },
+  "Northwestern State": {
+   "transfers_in": 3,
+   "transfers_out": 3
+  },
+  "Notre Dame": {
+   "transfers_in": 9,
+   "transfers_out": 18
+  },
+  "Notre Dame College": {
+   "transfers_in": 0,
+   "transfers_out": 4
+  },
+  "Ohio": {
+   "transfers_in": 21,
+   "transfers_out": 26
+  },
+  "Ohio Dominican": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "Ohio State": {
+   "transfers_in": 7,
+   "transfers_out": 26
+  },
+  "Oklahoma": {
+   "transfers_in": 16,
+   "transfers_out": 25
+  },
+  "Oklahoma State": {
+   "transfers_in": 8,
+   "transfers_out": 11
+  },
+  "Old Dominion": {
+   "transfers_in": 15,
+   "transfers_out": 32
+  },
+  "Ole Miss": {
+   "transfers_in": 25,
+   "transfers_out": 24
+  },
+  "Oregon": {
+   "transfers_in": 14,
+   "transfers_out": 20
+  },
+  "Oregon State": {
+   "transfers_in": 16,
+   "transfers_out": 25
+  },
+  "Penn State": {
+   "transfers_in": 6,
+   "transfers_out": 13
+  },
+  "Pennsylvania": {
+   "transfers_in": 1,
+   "transfers_out": 5
+  },
+  "Pikeville": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Pittsburg State": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Pittsburgh": {
+   "transfers_in": 14,
+   "transfers_out": 22
+  },
+  "Portland State": {
+   "transfers_in": 8,
+   "transfers_out": 4
+  },
+  "Prairie View A&M": {
+   "transfers_in": 4,
+   "transfers_out": 1
+  },
+  "Presbyterian": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Princeton": {
+   "transfers_in": 0,
+   "transfers_out": 3
+  },
+  "Purdue": {
+   "transfers_in": 18,
+   "transfers_out": 28
+  },
+  "Rhode Island": {
+   "transfers_in": 5,
+   "transfers_out": 2
+  },
+  "Rice": {
+   "transfers_in": 10,
+   "transfers_out": 3
+  },
+  "Richmond": {
+   "transfers_in": 0,
+   "transfers_out": 3
+  },
+  "Robert Morris": {
+   "transfers_in": 1,
+   "transfers_out": 2
+  },
+  "Rutgers": {
+   "transfers_in": 6,
+   "transfers_out": 15
+  },
+  "SE Louisiana": {
+   "transfers_in": 1,
+   "transfers_out": 4
+  },
+  "SMU": {
+   "transfers_in": 20,
+   "transfers_out": 16
+  },
+  "Sacramento State": {
+   "transfers_in": 8,
+   "transfers_out": 3
+  },
+  "Sacred Heart": {
+   "transfers_in": 2,
+   "transfers_out": 1
+  },
+  "Saginaw Valley State": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Saint Anselm": {
+   "transfers_in": 0,
+   "transfers_out": 2
+  },
+  "Saint Francis": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Saint Francis (PA)": {
+   "transfers_in": 1,
+   "transfers_out": 3
+  },
+  "Sam Houston": {
+   "transfers_in": 12,
+   "transfers_out": 5
+  },
+  "Samford": {
+   "transfers_in": 7,
+   "transfers_out": 3
+  },
+  "San Diego": {
+   "transfers_in": 3,
+   "transfers_out": 2
+  },
+  "San Diego State": {
+   "transfers_in": 24,
+   "transfers_out": 36
+  },
+  "San Jos\u00e9 State": {
+   "transfers_in": 14,
+   "transfers_out": 27
+  },
+  "Savannah State": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "Shaw": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "Shepherd": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "Shippensburg University": {
+   "transfers_in": 0,
+   "transfers_out": 2
+  },
+  "Shorter": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "Slippery Rock": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "South Alabama": {
+   "transfers_in": 15,
+   "transfers_out": 16
+  },
+  "South Carolina": {
+   "transfers_in": 22,
+   "transfers_out": 26
+  },
+  "South Carolina State": {
+   "transfers_in": 1,
+   "transfers_out": 2
+  },
+  "South Dakota": {
+   "transfers_in": 3,
+   "transfers_out": 0
+  },
+  "South Dakota State": {
+   "transfers_in": 2,
+   "transfers_out": 0
+  },
+  "South Florida": {
+   "transfers_in": 14,
+   "transfers_out": 21
+  },
+  "Southeast Missouri State": {
+   "transfers_in": 3,
+   "transfers_out": 2
+  },
+  "Southeast Oklahoma State": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Southern": {
+   "transfers_in": 4,
+   "transfers_out": 2
+  },
+  "Southern Illinois": {
+   "transfers_in": 6,
+   "transfers_out": 4
+  },
+  "Southern Miss": {
+   "transfers_in": 17,
+   "transfers_out": 7
+  },
+  "Southern Utah": {
+   "transfers_in": 4,
+   "transfers_out": 1
+  },
+  "Southwestern (KS)": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "St. Thomas": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "Stanford": {
+   "transfers_in": 4,
+   "transfers_out": 14
+  },
+  "Stephen F. Austin": {
+   "transfers_in": 15,
+   "transfers_out": 3
+  },
+  "Stetson": {
+   "transfers_in": 2,
+   "transfers_out": 1
+  },
+  "Stony Brook": {
+   "transfers_in": 1,
+   "transfers_out": 1
+  },
+  "Syracuse": {
+   "transfers_in": 19,
+   "transfers_out": 29
+  },
+  "TCU": {
+   "transfers_in": 23,
+   "transfers_out": 20
+  },
+  "Tarleton State": {
+   "transfers_in": 2,
+   "transfers_out": 2
+  },
+  "Taylor": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Temple": {
+   "transfers_in": 15,
+   "transfers_out": 31
+  },
+  "Tennessee": {
+   "transfers_in": 9,
+   "transfers_out": 16
+  },
+  "Tennessee State": {
+   "transfers_in": 11,
+   "transfers_out": 7
+  },
+  "Tennessee Tech": {
+   "transfers_in": 7,
+   "transfers_out": 4
+  },
+  "Texas": {
+   "transfers_in": 10,
+   "transfers_out": 25
+  },
+  "Texas A&M": {
+   "transfers_in": 26,
+   "transfers_out": 32
+  },
+  "Texas Southern": {
+   "transfers_in": 6,
+   "transfers_out": 2
+  },
+  "Texas State": {
+   "transfers_in": 30,
+   "transfers_out": 22
+  },
+  "Texas Tech": {
+   "transfers_in": 16,
+   "transfers_out": 24
+  },
+  "Texas-Permian Basin": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "The Citadel": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Tiffin University": {
+   "transfers_in": 2,
+   "transfers_out": 3
+  },
+  "Toledo": {
+   "transfers_in": 7,
+   "transfers_out": 11
+  },
+  "Towson": {
+   "transfers_in": 3,
+   "transfers_out": 2
+  },
+  "Trinity Valley C.C.": {
+   "transfers_in": 3,
+   "transfers_out": 0
+  },
+  "Troy": {
+   "transfers_in": 10,
+   "transfers_out": 23
+  },
+  "Tufts University": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "Tulane": {
+   "transfers_in": 22,
+   "transfers_out": 26
+  },
+  "Tulsa": {
+   "transfers_in": 12,
+   "transfers_out": 24
+  },
+  "Tusculum": {
+   "transfers_in": 0,
+   "transfers_out": 2
+  },
+  "Tuskegee": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "Tyler J.C. ": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "UAB": {
+   "transfers_in": 19,
+   "transfers_out": 21
+  },
+  "UAlbany": {
+   "transfers_in": 7,
+   "transfers_out": 4
+  },
+  "UC Davis": {
+   "transfers_in": 1,
+   "transfers_out": 2
+  },
+  "UCF": {
+   "transfers_in": 25,
+   "transfers_out": 26
+  },
+  "UCLA": {
+   "transfers_in": 21,
+   "transfers_out": 20
+  },
+  "UConn": {
+   "transfers_in": 24,
+   "transfers_out": 20
+  },
+  "UL Monroe": {
+   "transfers_in": 16,
+   "transfers_out": 25
+  },
+  "UNLV": {
+   "transfers_in": 19,
+   "transfers_out": 19
+  },
+  "USC": {
+   "transfers_in": 16,
+   "transfers_out": 29
+  },
+  "UT Martin": {
+   "transfers_in": 11,
+   "transfers_out": 5
+  },
+  "UTEP": {
+   "transfers_in": 27,
+   "transfers_out": 38
+  },
+  "UTSA": {
+   "transfers_in": 15,
+   "transfers_out": 12
+  },
+  "University of Guelph": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "Utah": {
+   "transfers_in": 11,
+   "transfers_out": 24
+  },
+  "Utah State": {
+   "transfers_in": 20,
+   "transfers_out": 26
+  },
+  "Utah Tech": {
+   "transfers_in": 8,
+   "transfers_out": 4
+  },
+  "VMI": {
+   "transfers_in": 0,
+   "transfers_out": 4
+  },
+  "Valdosta State": {
+   "transfers_in": 3,
+   "transfers_out": 2
+  },
+  "Valparaiso": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "Vanderbilt": {
+   "transfers_in": 22,
+   "transfers_out": 24
+  },
+  "Villanova": {
+   "transfers_in": 0,
+   "transfers_out": 4
+  },
+  "Virginia": {
+   "transfers_in": 13,
+   "transfers_out": 17
+  },
+  "Virginia Tech": {
+   "transfers_in": 7,
+   "transfers_out": 18
+  },
+  "Virginia Union": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "Wagner": {
+   "transfers_in": 2,
+   "transfers_out": 1
+  },
+  "Wake Forest": {
+   "transfers_in": 5,
+   "transfers_out": 15
+  },
+  "Washington": {
+   "transfers_in": 27,
+   "transfers_out": 36
+  },
+  "Washington State": {
+   "transfers_in": 12,
+   "transfers_out": 27
+  },
+  "Wayne State": {
+   "transfers_in": 1,
+   "transfers_out": 1
+  },
+  "Weber State": {
+   "transfers_in": 5,
+   "transfers_out": 7
+  },
+  "West Florida": {
+   "transfers_in": 1,
+   "transfers_out": 0
+  },
+  "West Georgia": {
+   "transfers_in": 3,
+   "transfers_out": 2
+  },
+  "West Liberty": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "West Virginia": {
+   "transfers_in": 13,
+   "transfers_out": 25
+  },
+  "West Virginia State": {
+   "transfers_in": 0,
+   "transfers_out": 1
+  },
+  "Western Carolina": {
+   "transfers_in": 0,
+   "transfers_out": 2
+  },
+  "Western Illinois": {
+   "transfers_in": 5,
+   "transfers_out": 1
+  },
+  "Western Kentucky": {
+   "transfers_in": 21,
+   "transfers_out": 30
+  },
+  "Western Michigan": {
+   "transfers_in": 11,
+   "transfers_out": 23
+  },
+  "William & Mary": {
+   "transfers_in": 2,
+   "transfers_out": 1
+  },
+  "Wisconsin": {
+   "transfers_in": 16,
+   "transfers_out": 24
+  },
+  "Wofford": {
+   "transfers_in": 3,
+   "transfers_out": 2
+  },
+  "Wyoming": {
+   "transfers_in": 3,
+   "transfers_out": 13
+  },
+  "Yale": {
+   "transfers_in": 0,
+   "transfers_out": 5
+  },
+  "Youngstown State": {
+   "transfers_in": 8,
+   "transfers_out": 8
+  }
+ }
+}

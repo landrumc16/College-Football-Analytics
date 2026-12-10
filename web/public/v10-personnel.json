@@ -94,15 +94,15 @@
     "scope": "observed roster membership; not snaps or returning production"
    },
    "returning_production": {
-    "status": "planned after Selection Sunday",
+    "status": "acquired",
     "source": "CollegeFootballData /player/returning"
    },
    "transfers": {
-    "status": "planned after Selection Sunday",
+    "status": "acquired",
     "source": "CollegeFootballData /player/portal (2021+)"
    },
    "coaching_changes_detail": {
-    "status": "planned after Selection Sunday",
+    "status": "acquired",
     "source": "CollegeFootballData /coaches"
    },
    "starting_quarterback": {
