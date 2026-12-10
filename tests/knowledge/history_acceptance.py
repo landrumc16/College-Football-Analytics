@@ -178,11 +178,19 @@ def test_cross_cabinet_investigations_are_filed_with_their_inputs(built):
 def test_the_concept_library_is_filed_with_evidence_status(built):
     concepts = built["catalog"].current(["concept", "countermeasure", "historical_event", "scheme_fit_hypothesis"])
     assert len(concepts) >= 50
+    from cfa_knowledge.discovery import load_all
+    from cfa_knowledge.importers import source
+    from cfa_knowledge.public_knowledge import LEDGER, reevaluate
+    public = load_all(source(LEDGER))  # the base ledger plus accepted discovery batches, as filed
     for r in concepts:
         status = r["payload"]["evidence_status"]
-        assert (r["epistemic"], r["verification"]) == {
+        expected = {
             "general_definition": ("fact", "provisional"), "pending_citation": ("fact", "unresolved"),
             "commonly_described_interaction": ("hypothesis", "unresolved"), "hypothesis": ("hypothesis", "registered")}[status]
+        # Only a reviewed public entry re-evaluates a library concept, exactly as the practical standard states.
+        revised = reevaluate(r["payload"], public)
+        assert (r["epistemic"], r["verification"]) == (revised[:2] if revised else expected)
+        assert ("public_knowledge" in r["payload"]) == bool(revised)  # every re-evaluation names its public entry
         assert "school" not in r["facets"]  # no team-specific tactical evaluation
 
 
@@ -206,7 +214,9 @@ def test_the_approved_backfill_reconciles_with_the_provider(built):
 def test_research_cycle_reruns_versions_and_answers_blocked_questions(built):
     cycle = built["importer"].research_cycle
     rows = {r["key"]: r for r in cycle["studies"]}
-    assert len(rows) == 26 and not [r for r in rows.values() if r["kind"] == "failed"]
+    from cfa_knowledge.seventh_studies import STUDIES as SEVENTH
+    assert len(rows) == 26 + len(SEVENTH) == 31  # 26 earlier studies plus the seventh pass's five
+    assert not [r for r in rows.values() if r["kind"] == "failed"]
     assert sum(1 for r in rows.values() if r["kind"] == "null_result") >= 5  # null results are kept
     assert set(cycle["answered_blocked_questions"]) == {"returning-production-vs-improvement", "special-teams-contribution"}
     catalog = built["catalog"]
