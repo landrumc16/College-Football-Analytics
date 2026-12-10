@@ -2,58 +2,29 @@
  "release": "Version 10 knowledge foundation, eighth pass (stacked on the seventh pass, PR #179): research validation studies, seven program questions, discovery cycle 3 and the Teams/Research surfacing. Additions to the dormant Records Room only; no knowledge generation is published and production behaviour is unchanged",
  "head_ref": "foundation/eighth-pass",
  "added_files": {
-  "data/knowledge/acquired/home_field.json": "Seventh-pass Records Room file (dormant knowledge foundation); not read by the production pipeline",
-  "data/knowledge/acquired/plays_per_game.json": "Seventh-pass Records Room file (dormant knowledge foundation); not read by the production pipeline",
-  "data/knowledge/acquired/special_teams_plays-2016.json": "Seventh-pass Records Room file (dormant knowledge foundation); not read by the production pipeline",
-  "data/knowledge/acquired/special_teams_plays-2017.json": "Seventh-pass Records Room file (dormant knowledge foundation); not read by the production pipeline",
-  "data/knowledge/acquired/special_teams_plays-2018.json": "Seventh-pass Records Room file (dormant knowledge foundation); not read by the production pipeline",
-  "data/knowledge/acquired/special_teams_plays-2019.json": "Seventh-pass Records Room file (dormant knowledge foundation); not read by the production pipeline",
-  "data/knowledge/acquired/special_teams_plays-2020.json": "Seventh-pass Records Room file (dormant knowledge foundation); not read by the production pipeline",
-  "data/knowledge/acquired/special_teams_plays-2021.json": "Seventh-pass Records Room file (dormant knowledge foundation); not read by the production pipeline",
-  "data/knowledge/acquired/special_teams_plays-2022.json": "Seventh-pass Records Room file (dormant knowledge foundation); not read by the production pipeline",
-  "data/knowledge/acquired/special_teams_plays-2023.json": "Seventh-pass Records Room file (dormant knowledge foundation); not read by the production pipeline",
-  "data/knowledge/acquired/special_teams_plays-2024.json": "Seventh-pass Records Room file (dormant knowledge foundation); not read by the production pipeline",
-  "data/knowledge/acquired/special_teams_plays-2025.json": "Seventh-pass Records Room file (dormant knowledge foundation); not read by the production pipeline",
-  "data/knowledge/acquired/special_teams_plays-receipt.json": "Seventh-pass Records Room file (dormant knowledge foundation); not read by the production pipeline",
-  "data/knowledge/public-knowledge.json": "Seventh-pass Records Room file (dormant knowledge foundation); not read by the production pipeline",
   "data/knowledge/public/batches/2026-12-09-c1.json": "Eighth-pass addition to the dormant knowledge package (validation studies, discovery batches); not read by the production pipeline",
   "data/knowledge/public/batches/2026-12-09-c2.json": "Eighth-pass addition to the dormant knowledge package (validation studies, discovery batches); not read by the production pipeline",
   "data/knowledge/public/batches/2026-12-10-c3.json": "Eighth-pass addition to the dormant knowledge package (validation studies, discovery batches); not read by the production pipeline",
-  "data/knowledge/public/discovery-runs.json": "Seventh-pass Records Room file (dormant knowledge foundation); not read by the production pipeline",
-  "src/cfa_knowledge/discovery.py": "Seventh-pass Records Room file (dormant knowledge foundation); not read by the production pipeline",
-  "src/cfa_knowledge/eighth_studies.py": "Eighth-pass addition to the dormant knowledge package (validation studies, discovery batches); not read by the production pipeline",
-  "src/cfa_knowledge/football_questions.py": "Seventh-pass Records Room file (dormant knowledge foundation); not read by the production pipeline",
-  "src/cfa_knowledge/play_types.py": "Seventh-pass Records Room file (dormant knowledge foundation); not read by the production pipeline",
-  "src/cfa_knowledge/public_knowledge.py": "Seventh-pass Records Room file (dormant knowledge foundation); not read by the production pipeline",
-  "src/cfa_knowledge/reconciliation.py": "Seventh-pass Records Room file (dormant knowledge foundation); not read by the production pipeline",
-  "src/cfa_knowledge/seventh_studies.py": "Seventh-pass Records Room file (dormant knowledge foundation); not read by the production pipeline"
+  "src/cfa_knowledge/eighth_studies.py": "Eighth-pass addition to the dormant knowledge package (validation studies, discovery batches); not read by the production pipeline"
  },
  "added_file_patterns": {},
  "modified_additive_only": {},
  "modified_exact": {
+  "data/knowledge/public/discovery-runs.json": {
+   "sha256": "2dbb9b11262ad92d55c82bd35b4672024d4e8f32ed0fa99c175b2012c0b173ee",
+   "reason": "Dormant knowledge package file added by the seventh pass (PR #179, on main) and edited in the eighth pass; pinned exactly here"
+  },
   "data/knowledge/requirement-assessments.json": {
    "sha256": "389e792a5ed59ece8347f1b133339746f4fa1768fc0e46a8fdbb0e36222b16a1",
-   "reason": "Records Room requirement assessments updated for the seventh pass (dormant knowledge data; not read by production); was an addition under the foundation manifest until PR #175 merged, pinned exactly here"
+   "reason": "Records Room requirement assessments updated for the eighth pass (dormant knowledge data; not read by production); pinned exactly here"
   },
-  "src/cfa_knowledge/acquisition.py": {
-   "sha256": "a86ed55ea93f4a6f616bdac442a99377c5d7d108654c5ad0329f3e5e76dd3903",
-   "reason": "Dormant knowledge package: acquisition standard accepts the seventh-pass public-knowledge tier (additive); was an addition under the foundation manifest until PR #175 merged, pinned exactly here"
+  "src/cfa_knowledge/discovery.py": {
+   "sha256": "2ad022a78512230a9d794a8b9af703f1de581d3a3947142c593fbd6b4c9ab1f4",
+   "reason": "Dormant knowledge package file added by the seventh pass (PR #179, on main) and edited in the eighth pass; pinned exactly here"
   },
-  "src/cfa_knowledge/backfill.py": {
-   "sha256": "fb2c9e91a065cfa13e3d91fea31f945f1c6c31118cc8788ec0f86269dd331e1f",
-   "reason": "Dormant knowledge package: files DR-3 (owner-approved) team-level special-teams play counts; was an addition under the foundation manifest until PR #175 merged, pinned exactly here"
-  },
-  "src/cfa_knowledge/citation_requests.py": {
-   "sha256": "c8f7b9976c5165eb52341dc46d5a88482180a0c1c9963dae214853b9b8799069",
-   "reason": "Dormant knowledge package: citation requests stay suspended per DR-7; was an addition under the foundation manifest until PR #175 merged, pinned exactly here"
-  },
-  "src/cfa_knowledge/importers.py": {
-   "sha256": "d6b8455c8432c069a1849598c714e3013c49865d313c3bd1b85b90e663daae6e",
-   "reason": "Dormant knowledge package: importer files the discovery cycle, principle studies and reconciliation (additive); was an addition under the foundation manifest until PR #175 merged, pinned exactly here"
-  },
-  "src/cfa_knowledge/learning_workflow.py": {
-   "sha256": "9f4332f6d1a1035f6104e2972b51a95c3cfb530afe182746232a9a04a84b6ffd",
-   "reason": "Dormant knowledge package: learning workflow counts the seventh-pass cycle; was an addition under the foundation manifest until PR #175 merged, pinned exactly here"
+  "src/cfa_knowledge/football_questions.py": {
+   "sha256": "aca9ef90e7641e2082e7b319d420a86783cca2b28ba35272851e4e95a0ffc6d6",
+   "reason": "Dormant knowledge package file added by the seventh pass (PR #179, on main) and edited in the eighth pass; pinned exactly here"
   },
   "src/cfa_knowledge/program_intelligence.py": {
    "sha256": "2e8bb52ce13de5496a62f1a1e1772e6c0f1d3b3db06e24ce70dc5a1ef26ab6f9",
@@ -65,7 +36,11 @@
   },
   "src/cfa_knowledge/research_cycle.py": {
    "sha256": "eb5f534f54350e078fdeb436bc7d1086bdef576c434ecffffd97700224a60585",
-   "reason": "Dormant knowledge package: research cycle registers the seventh-pass principle studies; was an addition under the foundation manifest until PR #175 merged, pinned exactly here"
+   "reason": "Dormant knowledge package: research cycle registers the eighth-pass validation studies (talent-adjusted vs development, trajectory steadiness, out-of-sample contributions); pinned exactly here"
+  },
+  "src/cfa_knowledge/seventh_studies.py": {
+   "sha256": "526bca3bc4028bf330504ae7d552e4b2754e004c94da7279aca6be77ed11018a",
+   "reason": "Dormant knowledge package file added by the seventh pass (PR #179, on main) and edited in the eighth pass; pinned exactly here"
   },
   "web/src/EditorialHome.tsx": {
    "sha256": "584d7d27579ae45236d99b4eeaa4b8b1dbb83bcb99be92e77dd3395c70fc1840",
