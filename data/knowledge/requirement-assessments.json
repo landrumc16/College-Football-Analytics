@@ -173,7 +173,7 @@
   },
   {
    "id": "E-06",
-   "current_implementation": "Detection (artifact digests), investigation (registered protocols), validation (replication halves) and learning (filed findings, null results, blocked questions) exist. Adapting the forecast is not built: the incumbent engine is protected. Seventh pass: the public-knowledge loop is automated except reading and writing (src/cfa_knowledge/discovery.py): agenda from gaps, unsupported concepts, untested principles and open V10 agenda items; batch validation; ledger merge; filing; concept and program connection; next gaps. Unsuccessful runs are filed as such. Eighth pass: discovery cycles 2 and 3 run as search-summary batches (69+10 sources, 32+4 entries); summary-only evidence is capped at moderate confidence and labelled; page reading stays blocked by the network policy (DISCOVERY-ACCESS.md). Tenth pass: findings are linked to a controlled preseason challenger experiment with identical information cutoffs (study preseason-challenger-experiment): adding recruiting talent and returning production to the prior-rating baseline lowers early-season margin error by about 0.37 points per game (95% interval excludes zero), but the first replication half (one test season) does not repeat it. Candidates are recorded for owner decision; nothing is promoted.",
+   "current_implementation": "Detection (artifact digests), investigation (registered protocols), validation (replication halves) and learning (filed findings, null results, blocked questions) exist. Adapting the forecast is not built: the incumbent engine is protected. Seventh pass: the public-knowledge loop is automated except reading and writing (src/cfa_knowledge/discovery.py): agenda from gaps, unsupported concepts, untested principles and open V10 agenda items; batch validation; ledger merge; filing; concept and program connection; next gaps. Unsuccessful runs are filed as such. Eighth pass: discovery cycles 2 and 3 run as search-summary batches (69+10 sources, 32+4 entries); summary-only evidence is capped at moderate confidence and labelled; page reading stays blocked by the network policy (DISCOVERY-ACCESS.md). Tenth pass: findings are linked to a controlled preseason challenger experiment with identical information cutoffs (study preseason-challenger-experiment): adding recruiting talent and returning production to the prior-rating baseline lowers early-season margin error by about 0.37 points per game (95% interval excludes zero), but the first replication half (one test season) does not repeat it. Candidates are recorded for owner decision; nothing is promoted. Closure (owner decision DR-11, 2026-12-10): one bounded learning cycle demonstrated end to end (gap, discovery, study, validation, independent summary, filing, connection, further learning) in src/cfa_knowledge/learning_cycle.py and data/knowledge/public/learning-cycles/; sources were read as search extracts because no approved host is reachable from the development environment, and that limitation is filed with the cycle.",
    "dependency": "Any change to prediction methodology needs explicit owner approval, which is not given.",
    "next_action": "Owner decides whether to register the two candidate features (talent, returning production) for a confirmatory challenger replication on the 2026 season; the incumbent is not changed.",
    "information_required": "Challenger evaluation results and owner decisions.",
@@ -223,13 +223,13 @@
   },
   {
    "id": "F-05",
-   "current_implementation": "Nothing filed.",
-   "dependency": "The names decision and the CFBD reply (player usage is person-level).",
-   "next_action": "None until the decision.",
+   "current_implementation": "Nothing filed. Owner decision (2026-12-10): restricted person-level acquisition is deferred; individual player and coaching intelligence remain permanent institutional objectives.",
+   "dependency": "A permitted person-level source (for example a written CFBD reply or an official publisher's terms that allow it); DR-1 deferral.",
+   "next_action": "Keep deferred. Revisit when a source that permits person-level use is identified; team totals continue to be filed.",
    "information_required": "Snaps, starts and usage by person with availability.",
    "acceptance_criteria": "Usage reconciles with team totals; unknown availability is recorded as unknown.",
-   "feasibility": "after_owner_decision",
-   "feasibility_note": ""
+   "feasibility": "after_external_permission",
+   "feasibility_note": "Deferred by owner decision, not declined."
   },
   {
    "id": "F-06",
@@ -253,13 +253,13 @@
   },
   {
    "id": "F-08",
-   "current_implementation": "Nothing filed; the policy is that reasons are unknown unless publicly attributed.",
-   "dependency": "The names decision, citation-only sources and a reviewer; this is privacy-sensitive.",
-   "next_action": "Recommend leaving it unknown by default; take no action until the names decision.",
+   "current_implementation": "Nothing filed. Owner decision (2026-12-10): unsupported data is declined; a departure reason is recorded only when publicly attributed by the person or school, and every other reason stays unknown.",
+   "dependency": "Person-level acquisition (deferred with F-05) and a source that permits it.",
+   "next_action": "No inferred reasons, ever. Attributed reasons can be filed only after person-level acquisition is permitted.",
    "information_required": "Reasons attributed by the person or the school, with source and date.",
    "acceptance_criteria": "Every reason is attributed and cited; everything else stays 'unknown'; no inferred reasons.",
-   "feasibility": "after_owner_decision",
-   "feasibility_note": "Low priority because of privacy risk."
+   "feasibility": "after_external_permission",
+   "feasibility_note": "Policy decided; filing waits on the F-05 deferral."
   },
   {
    "id": "F-09",
@@ -273,13 +273,13 @@
   },
   {
    "id": "F-10",
-   "current_implementation": "Nothing filed (topic 17 blocked).",
-   "dependency": "The names decision, the CFBD reply on draft data, and a cross-league person identifier.",
-   "next_action": "None until the decision.",
+   "current_implementation": "Nothing filed. Owner decision (2026-12-10): permitted aggregate counts are approved (draft selections per program and season, no person-level records).",
+   "dependency": "A source for per-program draft counts that is reachable and permits the use: the CFBD draft endpoint (written reply pending, DR-2) or Wikipedia draft-class pages through an approved retrieval path (not reachable from the development environment).",
+   "next_action": "Acquire per-program, per-season selection counts from a permitted source; file them as team aggregates with source and check date.",
    "information_required": "Draft picks with the college person identifier.",
-   "acceptance_criteria": "Each pick links to a college person with a stated match confidence; unmatched picks stay unmatched.",
-   "feasibility": "after_owner_decision",
-   "feasibility_note": ""
+   "acceptance_criteria": "Counts per program and season reconcile with the source total for each draft; no person is named or linked.",
+   "feasibility": "after_external_permission",
+   "feasibility_note": "Approved; waits on a reachable permitted source."
   },
   {
    "id": "F-11",
@@ -303,13 +303,13 @@
   },
   {
    "id": "G-01",
-   "current_implementation": "Nothing filed.",
-   "dependency": "Per-platform terms review on a network that reaches the platforms; an owner decision on metadata-only links.",
-   "next_action": "Owner reads the platform terms (unreachable from here) and decides.",
+   "current_implementation": "Nothing filed. Owner decision (2026-12-10): legitimate public information research, independently written knowledge and practical website references are approved; unauthorized reproduction or redistribution is prohibited. The pattern exists for research hosts (data/knowledge/public/discovery-sources.json records each host's terms, check date and permitted use).",
+   "dependency": "Per-publisher terms verification for official footage channels (hosts unreachable from the development environment).",
+   "next_action": "Record official publishers and channels as metadata-only references with a rights record and check date, using the same source-use record as the research hosts; never copy or rehost footage.",
    "information_required": "Approved official publishers, their channels and the date their terms were checked.",
    "acceptance_criteria": "Only approved publishers are catalogued, each with a rights record carrying a check date.",
-   "feasibility": "after_owner_decision",
-   "feasibility_note": ""
+   "feasibility": "after_external_permission",
+   "feasibility_note": "Approved; waits on per-publisher terms verification."
   },
   {
    "id": "G-02",

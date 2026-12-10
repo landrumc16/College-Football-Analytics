@@ -1,0 +1,79 @@
+{
+ "schema": "cfa-learning-cycle/1",
+ "cycle": "2026-12-10-two-high-coverage",
+ "decision": "DR-11 bounded nonproduction acquisition demonstration (owner, 2026-12-10)",
+ "conducted_at": "2026-12-10",
+ "access": {
+  "method": "search_extract",
+  "statement": "No approved host is reachable from the development environment (proxy and page-reader both refused every host). Study used the public search tool's extracts of the named pages, attributed per page. Full pages were not read; claims rest on those extracts and are marked accordingly.",
+  "workflow_run": false
+ },
+ "gap": {
+  "id": "corroborate/defense/two-high-coverage",
+  "question": "Do approved public coaching and reference sources corroborate our Quarters (Cover 4) and Tampa 2 entries, and what do they add or correct?",
+  "entries": ["def/coverage-quarters-rules", "def/coverage-tampa-2"],
+  "why": "Both entries were written from search summaries of hosts outside the approved list (Quarters) or a single reference (Tampa 2); neither had corroboration from an approved coaching-education host or any history."
+ },
+ "discovery": {
+  "queries": [
+   "Tampa 2 defense middle linebacker deep middle zone explained",
+   "quarters coverage Cover 4 pattern match explained",
+   "quarters coverage safety reads number 2 receiver run fit college defense origin",
+   "Tampa 2 history Tony Dungy Monte Kiffin Buccaneers Cover 2 weakness seam"
+  ],
+  "restricted_to_hosts": ["en.wikipedia.org", "www.usafootball.com", "blogs.usafootball.com", "www.footballstudyhall.com", "www.xandolabs.com", "www.afca.com"],
+  "results_considered": 40,
+  "selected": ["n11-wiki-zone", "n10-wiki-tampa2", "n11-wiki-dungy", "n11-wiki-lambert", "n11-usaf-quarters-1", "n11-usaf-quarters-2", "n11-usaf-scissors"],
+  "set_aside": [
+   {"host": "www.xandolabs.com", "reason": "terms not verified and most material is behind a paid membership"},
+   {"host": "www.footballstudyhall.com", "reason": "Vox Media terms not verified"}
+  ]
+ },
+ "study": [
+  {"source": "n11-usaf-quarters-1", "notes": ["The safety's read is the No. 2 receiver; a vertical release by No. 2 turns the safety's job into man coverage on him.", "Run support comes from the safeties, not the corners, which gives the defense an extra run defender to either side."]},
+  {"source": "n11-usaf-quarters-2", "notes": ["On a run read the safety fills inside of the outside linebacker; on a pass read he works to No. 2.", "When No. 2 runs an in-breaking route off play-action, the safety can drive on it (a robbing technique)."]},
+  {"source": "n11-usaf-scissors", "notes": ["Scissors pairs a slot corner route with an outside post.", "Many Cover 4 teams teach the safety to take No. 2 past about eight yards, so scissors leaves the corner and safety each alone; the hand-off depth varies by team."]},
+  {"source": "n11-wiki-zone", "notes": ["Cover 4 splits the deep field among four defenders.", "Its exposures are the quick game and play-action, with corners often isolated."]},
+  {"source": "n10-wiki-tampa2", "notes": ["Tampa 2 is usually played from a 4-3 front: a Cover 2 shell whose middle linebacker drops to the deep middle on a pass read.", "Its cost is a larger soft area in the short middle underneath the dropping linebacker, roughly 5 to 10 yards deep.", "Tony Dungy and Monte Kiffin developed it with the Buccaneers in the mid-1990s; it later spread through Dungy (Colts) and Lovie Smith (Bears).", "Dungy traced his ideas to the mid-1970s Steelers defense."]},
+  {"source": "n11-wiki-dungy", "notes": ["Corroborates Dungy's Buccaneers tenure from 1996 and the move to Indianapolis."]},
+  {"source": "n11-wiki-lambert", "notes": ["Credits Steelers coordinator Bud Carson with the underlying concept that Dungy later popularized."]}
+ ],
+ "validation": {
+  "rule": "A claim is corroborated when two or more distinct sources state it; a claim from one source is filed as single-source; differing accounts are recorded as differences, not resolved by choosing one.",
+  "claims": [
+   {"id": "q-read-no2", "claim": "In Quarters the safety reads the No. 2 receiver and carries him on a vertical release.", "sources": ["n11-usaf-quarters-1", "n11-usaf-quarters-2", "n11-usaf-scissors"], "status": "corroborated", "matches_entry": true},
+   {"id": "q-safety-run-fit", "claim": "Quarters safeties are run defenders, producing an extra run fit to either side.", "sources": ["n11-usaf-quarters-1", "n11-usaf-quarters-2"], "status": "corroborated", "matches_entry": true},
+   {"id": "q-weak-quick-pa", "claim": "Quick passes and play-action stress Quarters, and corners are often isolated.", "sources": ["n11-wiki-zone", "n11-usaf-quarters-2"], "status": "corroborated", "matches_entry": true},
+   {"id": "q-rob", "claim": "Off play-action, the safety can drive on an in-breaking No. 2 route (robbing).", "sources": ["n11-usaf-quarters-2"], "status": "single_source", "matches_entry": false},
+   {"id": "q-scissors", "claim": "Scissors (slot corner route, outside post) isolates the corner and safety against Quarters; the safety's hand-off depth on No. 2 varies by team.", "sources": ["n11-usaf-scissors"], "status": "single_source", "matches_entry": false},
+   {"id": "t2-mike-deep", "claim": "Tampa 2 is a Cover 2 shell in which the middle linebacker drops to the deep middle on a pass read, usually from a 4-3 front.", "sources": ["n10-wiki-tampa2", "n11-wiki-zone"], "status": "corroborated", "matches_entry": true},
+   {"id": "t2-short-middle", "claim": "The dropping linebacker leaves a larger short-middle soft spot, roughly 5 to 10 yards deep.", "sources": ["n10-wiki-tampa2", "n11-wiki-zone"], "status": "corroborated", "matches_entry": true},
+   {"id": "t2-origin", "claim": "Dungy and Kiffin developed Tampa 2 with the Buccaneers in the mid-1990s; it spread through Dungy's Colts and Lovie Smith's Bears.", "sources": ["n10-wiki-tampa2", "n11-wiki-dungy"], "status": "corroborated", "matches_entry": false},
+   {"id": "t2-roots", "claim": "Its roots lie in the 1970s Steelers defense.", "sources": ["n10-wiki-tampa2", "n11-wiki-lambert"], "status": "corroborated", "matches_entry": false}
+  ],
+  "differences": [
+   {"topic": "Who originated the underlying concept", "accounts": {"n10-wiki-tampa2": "Dungy drew on the 1975 Steelers defense", "n11-wiki-lambert": "Steelers coordinator Bud Carson originated the concept that Dungy later popularized"}, "handling": "Both are filed; the accounts are compatible (Carson coordinated those Steelers defenses) but no primary source was read, so attribution stays open."},
+   {"topic": "Depth at which the Quarters safety takes No. 2", "accounts": {"n11-usaf-scissors": "about eight yards in many schemes, varying by team"}, "handling": "Filed as a coach-specific rule, not a standard."}
+  ],
+  "corrections": []
+ },
+ "summary": {
+  "def/coverage-quarters-rules": "Approved coaching-education sources agree on the core of our entry: the safety reads the No. 2 receiver, carries a vertical release and fits the run, which is why Quarters can play nine-man run fits behind a two-deep look. Two techniques are added. Off play-action, a safety can drive on an in-breaking No. 2 route rather than wait (robbing). Scissors, a slot corner route paired with an outside post, attacks the hand-off: once the safety takes No. 2 past the team's chosen depth, often around eight yards, the corner and safety are each left alone.",
+  "def/coverage-tampa-2": "Tampa 2 grew out of Tony Dungy and Monte Kiffin's Buccaneers defenses of the mid-1990s and spread through Dungy's Colts and Lovie Smith's Bears; its roots go back to the 1970s Steelers, though sources credit the original idea differently. Usually played from a 4-3, it trades the deep-middle hole of Cover 2 for a soft spot in the short middle, roughly 5 to 10 yards deep, under the dropping middle linebacker."
+ },
+ "filing": [
+  {"entry": "def/coverage-quarters-rules", "add_sources": ["n11-usaf-quarters-1", "n11-usaf-quarters-2", "n11-usaf-scissors", "n11-wiki-zone"], "add_related": ["def/palms-and-trap", "def/split-field-concept"], "explanation_append": "q-rob,q-scissors"},
+  {"entry": "def/coverage-tampa-2", "add_sources": ["n11-wiki-zone", "n11-wiki-dungy", "n11-wiki-lambert"], "add_related": ["def/coverage-cover-3-structure", "def/front-over-under"], "explanation_append": "t2-origin,t2-roots,t2-short-middle"}
+ ],
+ "connections": {
+  "entries": ["def/coverage-quarters-rules", "def/coverage-tampa-2", "def/coverage-cover-2-structure", "def/palms-and-trap", "def/split-field-concept", "def/coverage-cover-3-structure", "off/pass-four-verticals", "off/play-action-mechanics"],
+  "indicators": ["def_explosiveness", "rush_ypc_allowed", "pass_ypa_allowed"],
+  "note": "No program is linked: a team's coverage cannot be inferred from statistics alone, so no program file gains a scheme claim from this cycle."
+ },
+ "further_learning": [
+  {"id": "full-page-study", "question": "Read the selected USA Football and Wikipedia pages in full once an approved retrieval path exists, and confirm or correct the search-extract claims."},
+  {"id": "scissors-entry", "question": "Write an offensive library entry for the scissors concept and link it to Quarters and Cover 2."},
+  {"id": "tampa2-origin", "question": "Find a primary or coach-authored account of the 1970s Steelers coverage that Tampa 2 descends from, to settle the attribution difference."},
+  {"id": "college-prevalence", "question": "How common are Quarters and Tampa 2 in college football by season? Needs charting data the catalog does not hold (decision required before acquisition)."}
+ ]
+}

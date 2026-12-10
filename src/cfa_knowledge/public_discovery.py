@@ -45,6 +45,9 @@ SAFEGUARDS = [
     "nothing becomes knowledge until a reviewer writes it in our own words and the batch passes discovery.check_batch",
 ]
 # Pages about individual people are outside the public-knowledge tier ("Do not acquire restricted person-level information").
+# Per-host source-use record (owner decision DR-11, 2026-12-10): approved hosts carry what their terms permit.
+USE_KEYS = {"automated_fetch", "manual_study", "citation", "reproduction"}
+VERIFICATION = {"terms_summarized", "pending"}
 PERSON_PATHS = re.compile(r"/(roster|rosters|player|players|recruit|recruits|recruiting/player|bio|bios|people|athlete)s?(/|$)",
                           re.IGNORECASE)
 
@@ -74,6 +77,16 @@ def check_sources(sources):
             problems.append(f"{host}: restriction must be one of {sorted(discovery.RESTRICTIONS)}")
         if s.get("status") == "approved" and not (s.get("terms_reviewed") and s.get("approved_by")):
             problems.append(f"{host}: approval needs terms_reviewed (date) and approved_by")
+        use = s.get("use")
+        if s.get("status") == "approved" and (not isinstance(use, dict) or set(use) != USE_KEYS
+                                              or not all(isinstance(v, bool) for v in use.values())):
+            problems.append(f"{host}: approval needs a use record with exactly {sorted(USE_KEYS)} (true or false)")
+        elif s.get("status") == "approved" and use["reproduction"]:
+            problems.append(f"{host}: reproduction or redistribution of source text is never permitted")
+        elif s.get("status") == "approved" and s.get("verification") not in VERIFICATION:
+            problems.append(f"{host}: verification must be one of {sorted(VERIFICATION)}")
+        elif s.get("status") == "approved" and s.get("verification") == "pending" and (use["automated_fetch"] or use["manual_study"]):
+            problems.append(f"{host}: no use is permitted until its terms are verified")
         if not s.get("paths"):
             problems.append(f"{host}: needs at least one permitted path prefix")
     return problems
@@ -101,6 +114,8 @@ def plan(request, sources):
             reason = "host is not in the source list"
         elif source["status"] != "approved":
             reason = f"host is {source['status']}, not approved"
+        elif not (source.get("use") or {}).get("automated_fetch"):
+            reason = "host's terms do not permit automated retrieval (manual study only, or terms not yet verified)"
         elif not any(parts.path.startswith(p) for p in source["paths"]):
             reason = "path is outside the host's permitted prefixes"
         elif PERSON_PATHS.search(parts.path):

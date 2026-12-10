@@ -16,11 +16,13 @@
   "data/knowledge/public/batches/2026-12-10-c4.json": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
   "data/knowledge/public/discovery-request.json": "Tenth-pass addition to the dormant knowledge package (approved public discovery DR-11 dormant, concept profiles, coaching intelligence evidence classes, tenth-pass studies, Stage 2 readiness); not read by the production pipeline",
   "data/knowledge/public/discovery-sources.json": "Tenth-pass addition to the dormant knowledge package (approved public discovery DR-11 dormant, concept profiles, coaching intelligence evidence classes, tenth-pass studies, Stage 2 readiness); not read by the production pipeline",
+  "data/knowledge/public/learning-cycles/2026-12-10-two-high-coverage.json": "Tenth-pass addition to the dormant knowledge package (approved public discovery DR-11 dormant, concept profiles, coaching intelligence evidence classes, tenth-pass studies, Stage 2 readiness); not read by the production pipeline",
   "data/knowledge/requirements-ledger.json": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
   "src/cfa_knowledge/coaching_intelligence.py": "Tenth-pass addition to the dormant knowledge package (approved public discovery DR-11 dormant, concept profiles, coaching intelligence evidence classes, tenth-pass studies, Stage 2 readiness); not read by the production pipeline",
   "src/cfa_knowledge/demonstrations.py": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
   "src/cfa_knowledge/eighth_studies.py": "Eighth-pass addition to the dormant knowledge package (validation studies, discovery batches); not read by the production pipeline",
   "src/cfa_knowledge/expertise.py": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "src/cfa_knowledge/learning_cycle.py": "Tenth-pass addition to the dormant knowledge package (approved public discovery DR-11 dormant, concept profiles, coaching intelligence evidence classes, tenth-pass studies, Stage 2 readiness); not read by the production pipeline",
   "src/cfa_knowledge/ninth_studies.py": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
   "src/cfa_knowledge/public_discovery.py": "Tenth-pass addition to the dormant knowledge package (approved public discovery DR-11 dormant, concept profiles, coaching intelligence evidence classes, tenth-pass studies, Stage 2 readiness); not read by the production pipeline",
   "src/cfa_knowledge/requirements_ledger.py": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
@@ -35,7 +37,7 @@
    "reason": "Dormant knowledge package file added by the seventh pass (PR #179, on main) and edited in the eighth pass; pinned exactly here"
   },
   "data/knowledge/requirement-assessments.json": {
-   "sha256": "766d4428442aa67e5754e65309f535ec89b94d61438419e1ec6cc6ee46874760",
+   "sha256": "878bbd914feec7b8c803c4c8dee9c3b2a70d7fd74c94353b24912edbe7523026",
    "reason": "Records Room requirement assessments updated for the eighth pass (dormant knowledge data; not read by production); pinned exactly here"
   },
   "src/cfa_knowledge/discovery.py": {
@@ -47,7 +49,7 @@
    "reason": "Dormant knowledge package file added by the seventh pass (PR #179, on main) and edited in the eighth pass; pinned exactly here"
   },
   "src/cfa_knowledge/importers.py": {
-   "sha256": "c4ada48cf129cd9cc934900309703fc5d0d6b80faeb89138fe22620e46226c8f",
+   "sha256": "fa2612f77adfbd8116e9048cd3417690108557c94ff223e4de3c8c7127e508c0",
    "reason": "Dormant knowledge package: importer files the discovery cycle, principle studies and reconciliation (additive); was an addition under the foundation manifest until PR #175 merged, pinned exactly here"
   },
   "src/cfa_knowledge/program_intelligence.py": {

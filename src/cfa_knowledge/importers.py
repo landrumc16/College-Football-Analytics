@@ -749,4 +749,7 @@ def populate(catalog: Catalog, history: bool = True, identities: Identities | No
         # Tenth pass: candidate references from approved public discovery runs (DR-11; none until the owner runs it).
         from . import public_discovery
         imp.discovery["approved_discovery_items"] = public_discovery.file_candidates(imp)
+        # Owner decision DR-11 (2026-12-10): learning cycles turn a gap into studied, validated, filed knowledge.
+        from . import learning_cycle
+        imp.discovery["learning_cycles"] = learning_cycle.file_cycles(imp)
     return imp

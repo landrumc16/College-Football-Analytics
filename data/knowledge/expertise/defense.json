@@ -503,11 +503,13 @@
    "topic": "coverages",
    "title": "Tampa 2: the middle linebacker carries the seam",
    "definition": "A Cover 2 variant in which the middle linebacker runs deep down the middle to close the hole between the two safeties.",
-   "explanation": "It requires a linebacker who can run with inside receivers. When the linebacker is late, the deep middle opens; when he is on time, the defense effectively has three deep defenders with a four-man rush.",
+   "explanation": "It requires a linebacker who can run with inside receivers. When the linebacker is late, the deep middle opens; when he is on time, the defense effectively has three deep defenders with a four-man rush. Tampa 2 grew out of Tony Dungy and Monte Kiffin's Buccaneers defenses of the mid-1990s and spread through Dungy's Colts and Lovie Smith's Bears; its roots go back to the 1970s Steelers, though sources credit the original idea differently. Usually played from a 4-3, it trades the deep-middle hole of Cover 2 for a soft spot in the short middle, roughly 5 to 10 yards deep, under the dropping middle linebacker.",
    "evidence_status": "general_definition",
    "deepens": "coverage/tampa-2",
    "related": [
-    "def/coverage-cover-2-structure"
+    "def/coverage-cover-2-structure",
+    "def/coverage-cover-3-structure",
+    "def/front-over-under"
    ],
    "profile": {
     "purpose": "Play two deep safeties with the middle linebacker running the deep middle to close the hole between them.",
@@ -531,7 +533,10 @@
     "predictive": "No predictive claim without charting."
    },
    "sources": [
-    "n10-wiki-tampa2"
+    "n10-wiki-tampa2",
+    "n11-wiki-dungy",
+    "n11-wiki-lambert",
+    "n11-wiki-zone"
    ]
   },
   {
@@ -580,7 +585,7 @@
    "topic": "coverages",
    "title": "Quarters (Cover 4): pattern-read coverage",
    "definition": "Four defenders take deep quarters, but safeties read the slot or tight end and become run defenders or match routes depending on what the receiver does.",
-   "explanation": "Quarters looks like a deep shell yet lets safeties fit the run quickly, which made it the standard answer to spread offenses. Safeties read the number two receiver: if he releases vertically, the safety carries him; if he runs short or blocks, the safety helps elsewhere or fills the run. Play-action and routes that hold the safety are the counter.",
+   "explanation": "Quarters looks like a deep shell yet lets safeties fit the run quickly, which made it the standard answer to spread offenses. Safeties read the number two receiver: if he releases vertically, the safety carries him; if he runs short or blocks, the safety helps elsewhere or fills the run. Play-action and routes that hold the safety are the counter. Approved coaching-education sources agree on the core of our entry: the safety reads the No. 2 receiver, carries a vertical release and fits the run, which is why Quarters can play nine-man run fits behind a two-deep look. Two techniques are added. Off play-action, a safety can drive on an in-breaking No. 2 route rather than wait (robbing). Scissors, a slot corner route paired with an outside post, attacks the hand-off: once the safety takes No. 2 past the team's chosen depth, often around eight yards, the corner and safety are each left alone.",
    "evidence_status": "general_definition",
    "indicators": [
     "def_explosiveness",
@@ -590,9 +595,15 @@
    "deepens": "coverage/cover-4",
    "related": [
     "interaction/quarters-vs-spread-run",
-    "off/pass-dagger"
+    "off/pass-dagger",
+    "def/palms-and-trap",
+    "def/split-field-concept"
    ],
    "sources": [
+    "n11-usaf-quarters-1",
+    "n11-usaf-quarters-2",
+    "n11-usaf-scissors",
+    "n11-wiki-zone",
     "n9-br-cover4",
     "n9-bullock-quarters",
     "n9-viqtory-quarters"

@@ -34,7 +34,8 @@ def page(url="https://en.wikipedia.org/wiki/Air_raid_offense", gap="corroborate/
 def test_committed_state_is_dormant():
     status = pd.status(env={})
     assert status["dormant"] and not status["enabled_variable"] and not status["request_approved"]
-    assert status["hosts"]["approved"] == 0 and status["source_list_problems"] == []
+    # DR-11 (2026-12-10) approved the seven hosts; the workflow stays dormant (no variable, no approved request).
+    assert status["hosts"] == {"proposed": 0, "approved": 7, "excluded": 3} and status["source_list_problems"] == []
     workflow = (ROOT / ".github/workflows/knowledge-public-discovery.yml").read_text()
     assert "\n  schedule:" not in workflow and "workflow_dispatch" not in workflow
     assert "if: vars.PUBLIC_DISCOVERY_ENABLED == 'true'" in workflow and "secrets." not in workflow
@@ -52,7 +53,8 @@ def test_unapproved_request_fetches_nothing():
     ("https://en.wikipedia.org/w/index.php?search=x", "no query strings"),
     ("https://www.gutenberg.org/ebooks/1", "owner decision"),
     ("https://example.com/wiki/X", "not in the source list"),
-    ("https://www.ncaa.org/sports/rules", "proposed, not approved"),
+    ("https://www.ncaa.org/sports/rules", "terms do not permit automated retrieval"),
+    ("https://www.footballstudyhall.com/2016/5/12/x", "terms do not permit automated retrieval"),
     ("https://www.espn.com/college-football/story/x", "excluded, not approved"),
     ("https://en.wikipedia.org/w/api.php", "outside the host's permitted prefixes"),
     ("https://en.wikipedia.org/wiki/players/", "person-level page"),
@@ -103,7 +105,7 @@ def test_validation_flags_error_pages():
 
 def test_source_list_rules():
     bad = copy.deepcopy(pd.load(pd.SOURCES))
-    bad["hosts"][0].update(status="approved")
+    bad["hosts"][0].update(terms_reviewed=None)
     bad["hosts"].append({"host": "www.gutenberg.org", "status": "proposed", "restriction": "WIKI", "paths": ["/"]})
     problems = pd.check_sources(bad)
     assert any("approval needs terms_reviewed" in p for p in problems) and any("owner decision" in p for p in problems)
@@ -113,3 +115,19 @@ def test_cli_refuses_without_variable(monkeypatch, capsys):
     monkeypatch.delenv(pd.ENABLE_VARIABLE, raising=False)
     assert pd.main(["run"]) == 1
     assert "dormant" in capsys.readouterr().out
+
+
+def test_host_use_records_follow_the_verified_terms():
+    sources = pd.load(pd.SOURCES)
+    use = {h["host"]: h.get("use") for h in sources["hosts"] if h["status"] == "approved"}
+    assert [h for h, u in use.items() if u["automated_fetch"]] == ["en.wikipedia.org"]
+    assert not any(u["reproduction"] for u in use.values())
+    pending = {h["host"] for h in sources["hosts"] if h.get("verification") == "pending"}
+    assert pending == {"www.footballstudyhall.com", "www.xandolabs.com"}
+    assert all(not use[h]["manual_study"] for h in pending)
+    for problem, change in (("reproduction", {"use": {**use["en.wikipedia.org"], "reproduction": True}}),
+                            ("no use is permitted until its terms are verified", {"verification": "pending"}),
+                            ("use record", {"use": {"automated_fetch": True}})):
+        bad = copy.deepcopy(sources)
+        next(h for h in bad["hosts"] if h["host"] == "en.wikipedia.org").update(change)
+        assert any(problem in p for p in pd.check_sources(bad)), problem

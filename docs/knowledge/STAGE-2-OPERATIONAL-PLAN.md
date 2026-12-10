@@ -1,0 +1,126 @@
+# Stage 2 operational readiness and activation plan
+
+**Prepared at foundational closure, 2026-12-10. Not activated.**
+- Activating Stage 2 needs a separate owner approval at a tested SHA (DR-13).
+- `python -m cfa_knowledge.stage2` returning ready means the tested code exists. It does **not** mean operations are ready. The real criteria are the ones listed below.
+
+This plan builds on `STAGE-2-READINESS.md` (the capabilities and the code behind each one) and `TRANSITION-PLAN.md` (the stages, the timestamp chain and the activation gate).
+
+## 1. Processes and where they run
+
+| Process | Runs in | Trigger | Writes | On the game-day path |
+|---|---|---|---|---|
+| Site refresh (unchanged) | `refresh-data.yml`, GitHub-hosted runner | event watcher, daily 11:23 UTC baseline, manual | site JSON, deploy | yes |
+| Poll refresh (unchanged) | `refresh-polls.yml` | release windows (Sun/Mon/Tue/Wed crons) and RSS discovery | ranking JSON | yes |
+| **Stage 2 intake** (new step) | same job as the site refresh, after the site artifacts are written, `continue-on-error: true` | each site refresh | a private generation, a backup and a receipt, kept as a 7-day workflow artifact | runs beside it, never blocks it |
+| **Stage 2 poll intake** (new step) | same job as the poll refresh, after its artifacts are written | each poll refresh | same | runs beside it |
+| Latency ledger (unchanged) | `latency-ledger.yml` | after each event-watcher run | `operations/latency-ledger.json` | no |
+| Research re-run | manual, or `v10-research.yml` weekly | a new season is filed | study results | no |
+| Public discovery (DR-11) | `knowledge-public-discovery.yml`, manual only | owner dispatch | a private run directory | no (stays dormant; no recurring schedule) |
+
+Stage 2 adds no source, schedule or acquisition. It files what the existing refreshes already fetched.
+
+## 2. Frequency and inputs
+
+- **Frequency:** once per site refresh and once per poll refresh, so it follows the existing event-driven cadence. That cadence is about 20–60 runs on a game Saturday and 1–3 runs on a quiet day.
+- **Inputs:** the artifacts the refresh just wrote: games, rankings, statistics and projections. The previous Stage 2 backup is restored from the last successful workflow artifact.
+- **If no backup exists** (the first run, or one that expired after 7 days), the step rebuilds from the repository. A full build took 11 min 29 s on this machine (tenth-pass RC), so it is expected only rarely.
+
+## 3. Storage
+
+- Private generation directory and catalog backup on the runner, uploaded as a workflow artifact with 7-day retention.
+- No change to `web/public`, the Pages deploy or the repository tree. No new service or secret.
+- A full generation is about 325 MB uncompressed. The partitioned backup is smaller. Both fit within GitHub artifact limits for a public repository at no charge.
+
+## 4. Independent publication
+
+- Stage 2 publishes each generation to the private directory with `cfa_knowledge.publish.publish`, then reads it back independently: a fresh read of the manifest and facts, verified by hash.
+- The site never reads this directory in Stage 2 or Stage 3. Only Stage 4 points the site at a verified generation, and that needs its own approval.
+- Essential results (scores, final status, rankings) are filed and published before any analytical product. An analytics failure therefore cannot hold back publication of the essential records. This is the ordering demonstrated in the third pass (`lifecycle-demonstration.json`).
+
+## 5. Errors and contradictions
+
+| Situation | Handling | Code |
+|---|---|---|
+| Artifact fails the contract | rejected before filing; receipt lists it; nothing published from it | `transition.validate_games` |
+| Source correction (a score changes) | filed as a new version linked by supersedes; the prior version stays readable | `reconciliation.file` |
+| Two sources disagree | both kept, linked with contradicts; marked unresolved until a review decides | `reconciliation`, catalog `contradictory_evidence` |
+| Stale observation (older than what is already filed) | refused, as the site's stale-data guard does; #184 keeps this guard while letting superseded rapid batches be skipped | `fast_publish`, `transition.cycle` |
+| Intake crashes | step fails, site refresh continues (`continue-on-error`); receipt or job log shows the failure | workflow |
+| Readback hash mismatch | generation discarded; previous generation restored | `recovery.restore` |
+
+## 6. Recovery
+
+- Each run starts from the last good backup. A failed readback restores the previous generation automatically.
+- The `restore-and-roll-back` CI job tests the restore on every knowledge-acceptance run. It passed on the tenth pass at f325163b: run 48642264286, with file-and-back-up, browser and restore-and-roll-back all succeeding.
+- If every backup has expired, the step rebuilds from the repository (see section 2).
+
+## 7. Metrics
+
+| Metric | Definition | Target | Status today |
+|---|---|---|---|
+| Filing reliability | refreshes whose artifacts were all filed ÷ refreshes | 100% across one full game day (Stage 3 entry) | **not measured in production** |
+| Site non-interference | site files byte-identical with and without the step | identical on the first two runs | not measured |
+| Added refresh time | job duration with step − without | ≤ 5 min; never blocks deploy | not measured |
+| **Essential game results** | items from source availability to independent readback | **≥ 95% within 5 minutes** | **unknown**: 0 complete production chains |
+| Official ranking releases (AP, Coaches) | release to readback of the full poll | ≥ 95% within 15 minutes; every release published the same day | unknown |
+| CFP committee rankings | Tuesday reveal to readback | within 15 minutes of the reveal | unknown |
+| Postseason selections (Selection Sunday bracket, bowl pairings) | announcement to readback of all 12 seeds and the pairings | within 30 minutes; zero missing seeds | unknown |
+| Mixed-clock exclusions | segments not timed because the two ends came from different clocks | reported, never timed | reported by `transition.report` |
+
+The 5-minute game-result target is kept as the objective. It counts as **met** only when computed over complete chains measured in production, and only once the evidence is representative: at least 100 games, 6 ranking releases, 6 game days, 3 Saturdays and one 40-game day. Rankings and selections are event-driven, so each is measured per release, not as a rate.
+
+## 8. Evidence: actual versus synthetic
+
+| Evidence | Kind | What it shows | What it does not show |
+|---|---|---|---|
+| Production latency ledger (`main`): 22 runs, 12 items, 0 outages | **actual** | Detection followed availability by about 126–131 s on the 3 games with both times; the publication step took about 1.3 s after detection on 7 games | No item records both availability and publication; no readback from the site; the 2 poll items have no publication time |
+| Transition rehearsal (10 real games replayed, 2026-12-08) | **synthetic timing on actual events** | Validate→file→publish→readback takes under 1 s on this machine | Production runner speed; deploy time; any segment across clocks |
+| knowledge-acceptance CI (tenth pass) | **actual CI** | Build, filing, backup, browser and restore run green on GitHub runners | Behaviour inside the production refresh |
+| Rapid-batch fix #184 | **actual code, replayed locally** | Merged as e23df42a. On main's own state, the blocking batch `ai-20261206T062112Z-97d72c667662` now exits 0 with both games acknowledged as superseded; the pre-merge code still raises "Refusing stale observation". The stale-observation tests pass | No production refresh has run on the merged code yet (the last one, 48652966204, ran pre-merge code); the next scheduled run is the daily 11:23 UTC baseline |
+
+## 9. Resources and cost
+
+- **Runner time:** about 2–4 added minutes per refresh, on GitHub-hosted runners. These are free for a public repository.
+- **Storage:** workflow artifacts kept for 7 days, at no charge.
+- **Cost:** no paid service, no paid AI and no new secret.
+- **People:** owner approval to add the steps, plus one watched first run. After that, no daily operator is needed; the receipts and the ledger are reviewed weekly.
+- **Known budget pressure:** main's Python model tests run about 304 s against a 300 s limit (run 48653033250). Merging #180 raises the limit to 360 s and parallelises the tests, and it should be merged before Stage 2 adds any test load.
+
+## 10. Production protection
+
+- The site build, the deploy job, the prediction engines (`model.py`, `pipeline.py`, `predictions.py`), the protected stylesheets and the published files do not change.
+- Every Stage 2 step uses `continue-on-error: true` and writes only to the runner and to workflow artifacts.
+- `RECORDS_ROOM_STAGE` fails closed: a missing or unknown value reads as dormant.
+- The protected-change guard and the knowledge-acceptance workflow stay required on every change.
+
+## 11. Stop and rollback
+
+1. **Stop:** set `RECORDS_ROOM_STAGE=dormant`, or remove the step. Filing stops at the next refresh.
+2. **Site impact:** none. The site never read the Records Room in Stage 2.
+3. **Clean-up:** none. Private generations expire with their workflow artifacts.
+4. **Stop triggers:**
+   - any change to a site file;
+   - a deploy delayed by the step;
+   - added time over 5 minutes on two consecutive runs;
+   - filing failures on two consecutive refreshes.
+
+## 12. Activation procedure
+
+1. Merge #180, #182 and the tenth pass (each with its own approval), and verify production after each merge.
+2. Verify #184 on a production refresh run: superseded rapid batches are skipped, and stale observations are still refused.
+3. Owner approves Stage 2 at a tested SHA of `main`.
+4. Add the two intake steps (see section 1) with `RECORDS_ROOM_STAGE=parallel`, in one reviewed PR that changes only the workflows. CI and the guard must pass, and the owner approves its merge.
+5. Watch the first refresh: the receipt shows filed items and no rejections, and the site files are byte-identical.
+6. Run through the bowl season and the playoff. Report filing reliability and segment timings weekly. Stage 3 needs a further approval.
+
+## 13. Recommendation
+
+**Not ready to activate today.** Stage 2 is ready for an approval decision once these four conditions are all met:
+
+1. #180, #182 and the tenth pass are merged and verified in production.
+2. #184 is confirmed on a production refresh run.
+3. The Python test budget is no longer at its limit.
+4. The workflow-only PR above has passed CI.
+
+Stage 2 is low-risk because it cannot change the site, so the bowl season is a reasonable window to measure filing reliability. That measurement is **not** evidence for the 5-minute objective. Representative timing evidence cannot exist before the 2027 season.

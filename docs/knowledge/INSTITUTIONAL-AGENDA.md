@@ -1,0 +1,26 @@
+# Permanent institutional development agenda
+
+Adopted at foundational closure, 2026-12-10. This is a standing agenda, not a development pass:
+- Work under it still needs the usual owner approvals for merges, sources, expenses and any methodology change.
+- Each responsibility is tracked through the requirement IDs in `REQUIREMENTS-LEDGER.md`.
+- Progress counts only when a ledger row's status or evidence changes.
+
+| Responsibility | Ledger IDs | Standing objective | Next permitted step | Held back by |
+|---|---|---|---|---|
+| Football expertise | D-01–D-05, D-08, D-09, H-02, H-04 | Deepen every concept to a validated in-depth profile with sources (35 of 201 now) | Further profiles from approved hosts; full-page study once a retrieval path is approved | Full-page access (DR-11 manual study only) |
+| Coaching and tactics | D-06, D-07, D-10, D-11, E-03, E-04, G-03 | Coaching philosophy and trees, and tactical change recognition, with evidence classes | Coaching-tree entries from public, independently written knowledge | Program scheme claims need approved tactical evidence; footage blocked (G-01) |
+| Recruiting and development | F-01, F-03, F-04, F-06, F-07, F-12, H-07 | Team-level talent acquisition, development and retention | Annual team-level aggregates through the bounded acquisition process | Person-level data deferred (F-05) |
+| Player career and pro outcomes | F-02, F-05, F-08, F-09, F-10, F-11, H-03 | Permanent objective; aggregate counts only (F-10 approved) | Identify a permitted source of aggregate draft counts | No permitted source yet; person-level acquisition deferred; unsupported data declined (F-08) |
+| History and statistics | A-10, B-01–B-10, D-08 | Permanent historical facts; original statistical research | Backfill seasons before 2014 when a permitted source exists | Source coverage |
+| Program intelligence | E-01–E-05 | An evolving file for every FBS program (138 now), with evidence classes and "None held" where unknown | Refresh after each season is filed | Tactical observations need approved evidence |
+| Controlled prediction research | C-07, C-08, C-11, E-06, H-06, H-09, H-12 | Challengers under identical cutoffs; null results kept; no promotion without approval | DR-12 replication on 2026 (`DR-12-CONFIRMATORY-PROTOCOL.md`) | 2026 inputs not yet in the research context |
+| Continuous public knowledge | G-02, H-08, H-11, E-06 | Gap, discover, study, validate, summarise, file, connect, learn (`learning_cycle.py`) | Owner-triggered cycles on approved hosts; follow-ups from the demonstration's `further_learning` list | No recurring discovery (decision); Vox and X&O Labs terms unverified |
+| Data quality and reliability | A-01–A-12, ENG-01–ENG-10 | 95% of essential results within 5 minutes; verified rankings and selections; recovery | Stage 2 after approval (`STAGE-2-OPERATIONAL-PLAN.md`) | DR-13; representative evidence not possible before 2027 |
+
+## Rules carried forward
+
+- Unknown information stays unknown.
+- No restricted person-level acquisition.
+- No reproduction or redistribution of outside content.
+- No promotion of a challenger without approval.
+- `style.css`, `editorial-polish.css` and the frozen engine files stay unchanged.

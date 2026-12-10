@@ -28,7 +28,8 @@ run('restore', '--from', join(work, 'backup'), '--to', join(work, 'scratch'))
 await rm(DIST, { recursive: true, force: true })
 run('publish', '--root', join(work, 'scratch'), '--publish', DIST)
 const manifest = JSON.parse(await readFile(join(DIST, 'manifest.json'), 'utf8'))
-const programFiles = Object.keys(manifest.files).filter(n => n.startsWith('programs-'))
+// One file per FBS program; each partition's index.json is a directory, not a program file.
+const programFiles = Object.keys(manifest.files).filter(n => n.startsWith('programs-') && !n.endsWith('/index.json'))
 assert.ok(programFiles.length >= 130, `one program file per FBS member expected, found ${programFiles.length}`)
 
 const server = spawn('npm', ['run', 'preview', '--', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'], { cwd: 'web', stdio: 'ignore', detached: true })
