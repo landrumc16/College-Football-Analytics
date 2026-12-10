@@ -1,0 +1,13 @@
+{
+  "release": "Issue #181 maintenance fix: acknowledge an older official-feed observation that matches an already verified final, so its batch is recorded instead of being redispatched indefinitely",
+  "head_ref": "fix/rapid-superseded-batch",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/rapid_results_cli.py": {
+      "sha256": "8ed228203a8b457d33d9ea8c91ccdfcc2743dab67ed6b4150b6d57127bdf9e03",
+      "reason": "Skip only observations older than the game's verified final with identical teams and score (Dec 6 batch ai-20261206T062112Z-97d72c667662 refused as stale on every dispatch); every other observation still passes through transition and its safeguards"
+    }
+  }
+}
