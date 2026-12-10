@@ -109,6 +109,35 @@
    "confidence_cap": "moderate (summary-only evidence)",
    "filed_as": "data/knowledge/public/batches/2026-12-10-c3.json",
    "agenda_source": "discovery agenda priority-1 items left unsupported by cycles 1-2"
+  },
+  {
+   "id": "2026-12-10-r6",
+   "date": "2026-12-10",
+   "outcome": "completed (search summaries only)",
+   "method": "public web search through the session's server-side search tool; result summaries reviewed, pages not opened (page fetches are blocked by the environment's network policy; a third allowlist request was rejected by the environments service). Work done manually by the assistant: choosing queries, reading summaries, writing the six expertise departments and this batch. Automated: batch validation, merge, catalog filing, department validation.",
+   "queries": 14,
+   "pages_read": 0,
+   "sources_recorded": 24,
+   "entries_written": 13,
+   "status_counts": {
+    "established": 10,
+    "partially_supported": 3
+   },
+   "revisits": [
+    "pk/2025-house",
+    "pk/c1/quarters-run-fit",
+    "pk/c1/roster-cap-105",
+    "pk/c2/shield-punt",
+    "pk/defense-vs-spread",
+    "pk/new/2018-kickoff-fair-catch"
+   ],
+   "not_resolved": [
+    "Simulated-pressure searches returned unrelated results; the defense department entry rests on general knowledge only.",
+    "College (rather than professional) pre-snap motion and coverage charting is not public in the summaries found."
+   ],
+   "confidence_cap": "moderate (summary-only evidence)",
+   "filed_as": "data/knowledge/public/batches/2026-12-10-c4.json",
+   "agenda_source": "ninth-pass expertise departments (claims checked against search summaries; 35 department sources in data/knowledge/expertise/sources.json)"
   }
  ]
 }

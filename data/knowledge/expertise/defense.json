@@ -1,0 +1,879 @@
+{
+ "schema": "cfa.expertise.department.v1",
+ "department": "defense",
+ "title": "Defensive Football",
+ "scope": "Fronts and personnel, coverages, pressures, run fits, pattern matching, disguise and rotation, adjustments and responses to offenses.",
+ "authored_at": "2026-12-10",
+ "authorship": "Written for this project in our own words from general football knowledge, checked against the public sources listed in sources.json where an entry names them. No team-specific scheme, coaching intention or individual player evaluation is claimed.",
+ "entries": [
+  {
+   "id": "def/two-high-philosophy",
+   "kind": "concept",
+   "topic": "philosophy and structure",
+   "title": "Two-high defense: take away the explosive play",
+   "definition": "Two-high defenses keep both safeties deep before the snap and rely on light boxes, rotation and efficient tackling to limit big plays.",
+   "explanation": "The bet is that offenses rarely sustain long drives without explosive plays, so the defense concedes some efficient runs and short passes. It works best with linebackers who can fit the run with fewer bodies and safeties who can tackle in space. Teams that cannot stop the run with six or seven in the box are forced out of it.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "def_explosiveness",
+    "def_success_rate",
+    "rush_ypc_allowed"
+   ],
+   "deepens": "term/shell",
+   "related": [
+    "def/coverage-quarters-rules",
+    "off/adj-vs-two-high"
+   ]
+  },
+  {
+   "id": "def/single-high-philosophy",
+   "kind": "concept",
+   "topic": "philosophy and structure",
+   "title": "Single-high defense: an extra defender for the run",
+   "definition": "Single-high defenses play one deep safety and bring the other safety down, adding a box defender or a man-coverage player.",
+   "explanation": "Cover 1 and Cover 3 families commit eight defenders to the front or underneath, so they stop the run with numbers and support pressure. The cost is isolated cornerbacks and a single deep defender, so offenses attack with crossers, floods and play-action.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc_allowed",
+    "def_explosiveness"
+   ],
+   "deepens": "term/shell",
+   "related": [
+    "def/coverage-cover-3-structure",
+    "off/adj-vs-single-high"
+   ]
+  },
+  {
+   "id": "def/bend-dont-break-economics",
+   "kind": "concept",
+   "topic": "philosophy and structure",
+   "title": "Bend-don't-break: trading yards for possessions",
+   "definition": "A defensive approach that concedes underneath yards to limit explosive plays and force long drives that offenses often fail to finish.",
+   "explanation": "Long drives give an offense more chances to make a mistake: a penalty, a sack, a turnover or a field goal instead of a touchdown. Bend-don't-break defenses often look poor in yards per play but good in points per opportunity. Over a season, red-zone defense regresses partly toward the mean, so the approach depends on actually limiting explosives.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "def_points_per_opportunity",
+    "def_explosiveness",
+    "def_success_rate"
+   ],
+   "deepens": "defense/bend-dont-break",
+   "related": [
+    "off/situ-red-zone"
+   ]
+  },
+  {
+   "id": "def/havoc-philosophy",
+   "kind": "concept",
+   "topic": "philosophy and structure",
+   "title": "Havoc as a defensive identity",
+   "definition": "Havoc-oriented defenses aim to create tackles for loss, sacks, forced fumbles and passes defended, accepting more variance to win possessions.",
+   "explanation": "Disruptive plays end drives directly or push offenses into passing downs. The cost is that aggressive slants, blitzes and jumps on routes give up explosives when they fail. Public research suggests havoc helps win games, but the components vary in stability: tackles for loss and pass breakups track talent more than recovered fumbles.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "def_havoc",
+    "def_havoc_front_seven",
+    "def_havoc_db",
+    "def_explosiveness"
+   ],
+   "deepens": "metric/havoc",
+   "related": [
+    "def/dl-get-off-vs-read"
+   ]
+  },
+  {
+   "id": "def/defensive-workload",
+   "kind": "concept",
+   "topic": "philosophy and structure",
+   "title": "Defensive workload and fatigue",
+   "definition": "The number of plays and possessions a defense faces depends on its own offense's pace and efficiency as well as on its own play.",
+   "explanation": "A defense paired with a fast-tempo or turnover-prone offense faces more snaps, which inflates its totals and may wear it down late in games and seasons. Rate statistics per play are therefore fairer than totals. Rotation depth along the line is a common response to high workloads.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "defensive_plays_per_game",
+    "possession_share",
+    "def_success_rate"
+   ],
+   "deepens": "coaching/complementary-football",
+   "related": [
+    "off/philosophy-tempo",
+    "def/vs-tempo"
+   ]
+  },
+  {
+   "id": "def/front-even-odd",
+   "kind": "concept",
+   "topic": "fronts and personnel",
+   "title": "Even and odd fronts",
+   "definition": "Even fronts put defensive linemen on each side of the center with no one over him; odd fronts put a nose tackle head-up or shaded on the center.",
+   "explanation": "An even four-down front typically aligns in gaps and attacks; an odd front uses a nose to occupy the center and two guards, freeing linebackers. Modern defenses mix both, often in the same game, and use stand-up edge players so personnel looks the same whichever front is called.",
+   "evidence_status": "general_definition",
+   "deepens": "defense/even-odd-fronts",
+   "related": [
+    "def/technique-numbers-applied"
+   ]
+  },
+  {
+   "id": "def/technique-numbers-applied",
+   "kind": "concept",
+   "topic": "fronts and personnel",
+   "title": "Alignment techniques in practice",
+   "definition": "Technique numbers describe where a defensive lineman aligns relative to the offensive linemen, such as a 1-technique on the center's shoulder or a 3-technique on the guard's outside shoulder.",
+   "explanation": "A 3-technique is usually the interior pass rusher because he has a one-on-one with the guard; a 1-technique or 0-technique absorbs double-teams. 4i, 5 and 7 techniques define edge alignments and run responsibilities. Alignment changes which blocks are easy for the offense and which gaps the linebackers must fill.",
+   "evidence_status": "general_definition",
+   "deepens": "term/technique-numbers",
+   "related": [
+    "def/front-even-odd",
+    "pos/dt-three-technique"
+   ]
+  },
+  {
+   "id": "def/tite-front-structure",
+   "kind": "concept",
+   "topic": "fronts and personnel",
+   "title": "Tite front: closing the interior",
+   "definition": "A front with a nose head-up on the center and two defensive tackles in 4i alignments inside the tackles, clogging the interior gaps.",
+   "explanation": "Tite fronts were popularised to stop inside zone and duo from spread sets: the interior defenders squeeze the A and B gaps so runs bounce outside to faster linebackers and safeties. The front pairs well with two-high coverage because it needs fewer box defenders. Outside zone and perimeter runs are the natural stress.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc_allowed",
+    "def_havoc_front_seven"
+   ],
+   "deepens": "defense/tite",
+   "related": [
+    "interaction/tite-vs-inside-run",
+    "off/run-outside-zone"
+   ],
+   "sources": [
+    "n9-usaf-tite",
+    "n9-fbsh-404"
+   ]
+  },
+  {
+   "id": "def/front-over-under",
+   "kind": "concept",
+   "topic": "fronts and personnel",
+   "title": "Over and under fronts",
+   "definition": "Four-down fronts that shift the defensive line toward (over) or away from (under) the offensive strength, with linebackers adjusting to balance gaps.",
+   "explanation": "In the under front the 3-technique aligns to the weak side and a stand-up player covers the tight end side; in the over front the 3-technique aligns to the strength. The choice changes which side has the one-on-one pass rush and which side is soft against the run.",
+   "evidence_status": "general_definition",
+   "deepens": "defense/over-under",
+   "related": [
+    "def/front-even-odd"
+   ]
+  },
+  {
+   "id": "def/eight-man-front",
+   "kind": "concept",
+   "topic": "fronts and personnel",
+   "title": "Eight-man boxes and their cost",
+   "definition": "Bringing a safety into the box gives the defense more run defenders than the offense has blockers.",
+   "explanation": "An eight-man box usually means single-high coverage behind it, so it trades run defense for pass vulnerability. Against RPOs the extra defender is often the conflict defender who must choose run or pass.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc_allowed",
+    "pass_ypa_allowed"
+   ],
+   "deepens": "term/box",
+   "related": [
+    "off/box-count-arithmetic",
+    "off/rpo-mechanics"
+   ]
+  },
+  {
+   "id": "def/sub-packages",
+   "kind": "concept",
+   "topic": "fronts and personnel",
+   "title": "Substitution packages: base, nickel and dime",
+   "definition": "Defenses replace linebackers with defensive backs as offenses add receivers: nickel uses five defensive backs, dime uses six.",
+   "explanation": "Nickel has become college football's base defense because most offenses play with three or more receivers. The fifth defensive back (the nickel or star) must defend the run like a linebacker and cover like a cornerback. Offenses respond by using bigger personnel to run at nickel groupings.",
+   "evidence_status": "general_definition",
+   "deepens": "defense/nickel-dime",
+   "related": [
+    "off/personnel-12",
+    "interaction/heavy-vs-nickel",
+    "pos/nickel"
+   ]
+  },
+  {
+   "id": "def/front-3-3-5",
+   "kind": "concept",
+   "topic": "fronts and personnel",
+   "title": "3-3-5 stack: speed and disguise",
+   "definition": "Three down linemen, three linebackers stacked behind them and five defensive backs, designed for speed and pressure from unpredictable angles.",
+   "explanation": "Stacked linebackers can blitz any gap and the extra defensive backs handle spread formations. The front is light against power running, so it relies on movement and slants. It is popular with programs that recruit smaller, faster players.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "def_havoc",
+    "rush_ypc_allowed"
+   ],
+   "deepens": "defense/3-3-5",
+   "related": [
+    "def/pressure-simulated"
+   ]
+  },
+  {
+   "id": "def/front-4-2-5",
+   "kind": "concept",
+   "topic": "fronts and personnel",
+   "title": "4-2-5: the spread-era base",
+   "definition": "Four linemen, two linebackers and five defensive backs, balancing a four-man rush with coverage flexibility.",
+   "explanation": "The two linebackers and a hybrid safety handle run fits while the fifth defensive back covers the slot. It adjusts easily to trips and empty sets.",
+   "evidence_status": "general_definition",
+   "deepens": "defense/4-2-5",
+   "related": [
+    "def/sub-packages"
+   ]
+  },
+  {
+   "id": "def/two-gap-vs-one-gap",
+   "kind": "concept",
+   "topic": "fronts and personnel",
+   "title": "One-gap versus two-gap linemen",
+   "definition": "One-gap linemen attack a single gap; two-gap linemen read the blocker and control the gaps on both sides of him.",
+   "explanation": "Two-gapping needs heavier, stronger linemen and keeps linebackers free; one-gapping is faster and better for pass rush but leaves the defense vulnerable if a lineman is washed out of his gap. Most college defenses are one-gap with occasional two-gap alignments for nose tackles.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc_allowed",
+    "def_havoc_front_seven"
+   ],
+   "deepens": "defense/two-gap",
+   "related": [
+    "def/dl-get-off-vs-read"
+   ]
+  },
+  {
+   "id": "def/dl-get-off-vs-read",
+   "kind": "concept",
+   "topic": "fronts and personnel",
+   "title": "Attack versus read: the lineman's first step",
+   "definition": "Some fronts teach linemen to get off the ball and penetrate; others teach them to read blocks and hold their gap.",
+   "explanation": "Penetration creates tackles for loss and disrupts pullers but can be trapped or run around. Reading keeps gap integrity but concedes small gains. The choice shows up statistically as havoc rates versus explosiveness allowed.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "def_havoc_front_seven",
+    "tfl_per_game",
+    "def_explosiveness"
+   ],
+   "deepens": "technique/dl-get-off",
+   "related": [
+    "off/run-trap",
+    "def/havoc-philosophy"
+   ]
+  },
+  {
+   "id": "def/coverage-cover-0",
+   "kind": "concept",
+   "topic": "coverages",
+   "title": "Cover 0: all-out man with no deep help",
+   "definition": "Every defensive back and some linebackers play man coverage with no deep safety, freeing the maximum number of rushers.",
+   "explanation": "Cover 0 forces the ball out immediately; if protection or a quick route beats it, the result is often a touchdown. It is used in short yardage, on the goal line or as a surprise. Offenses with good hot answers and receivers who win quickly punish it.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "sack_rate",
+    "def_explosiveness"
+   ],
+   "deepens": "coverage/cover-0",
+   "related": [
+    "off/qb-hot-and-sight-adjust"
+   ]
+  },
+  {
+   "id": "def/coverage-cover-1-structure",
+   "kind": "concept",
+   "topic": "coverages",
+   "title": "Cover 1: man coverage with a free safety",
+   "definition": "Man coverage underneath with one deep safety and often a robber or rusher, combining tight coverage with deep help.",
+   "explanation": "Cover 1 takes away quick throws and lets the defense add a rusher or a 'rat' in the middle. Crossing routes, rubs and receivers who beat press are the main threats. It demands cornerbacks who can win one-on-one.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "pass_ypa_allowed",
+    "def_havoc_db"
+   ],
+   "deepens": "coverage/cover-1",
+   "related": [
+    "off/pass-mesh-rules",
+    "interaction/mesh-vs-man"
+   ]
+  },
+  {
+   "id": "def/coverage-cover-2-structure",
+   "kind": "concept",
+   "topic": "coverages",
+   "title": "Cover 2: two deep halves and five underneath",
+   "definition": "Two safeties split the deep field in halves while five defenders play underneath zones, with cornerbacks jamming and sinking in the flats.",
+   "explanation": "Cover 2 is strong against short outside throws and keeps everything in front, but the deep middle and the hole behind the cornerback (the 'honey hole') are its weaknesses. Smash and four verticals with seam routes attack it.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "pass_ypa_allowed",
+    "def_explosiveness"
+   ],
+   "deepens": "coverage/cover-2",
+   "related": [
+    "off/pass-smash",
+    "interaction/smash-vs-cover-2",
+    "def/coverage-tampa-2"
+   ]
+  },
+  {
+   "id": "def/coverage-tampa-2",
+   "kind": "concept",
+   "topic": "coverages",
+   "title": "Tampa 2: the middle linebacker carries the seam",
+   "definition": "A Cover 2 variant in which the middle linebacker runs deep down the middle to close the hole between the two safeties.",
+   "explanation": "It requires a linebacker who can run with inside receivers. When the linebacker is late, the deep middle opens; when he is on time, the defense effectively has three deep defenders with a four-man rush.",
+   "evidence_status": "general_definition",
+   "deepens": "coverage/tampa-2",
+   "related": [
+    "def/coverage-cover-2-structure"
+   ]
+  },
+  {
+   "id": "def/coverage-cover-3-structure",
+   "kind": "concept",
+   "topic": "coverages",
+   "title": "Cover 3: three deep and four under",
+   "definition": "Two cornerbacks and a safety each take a deep third while four defenders cover underneath zones.",
+   "explanation": "Cover 3 lets the defense put a safety in the box against the run while keeping deep protection. Its weaknesses are the seams (four verticals put two receivers on one deep defender), the flats and the curl areas. Pattern-matching versions match vertical routes to reduce the seam weakness.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "pass_ypa_allowed",
+    "rush_ypc_allowed"
+   ],
+   "deepens": "coverage/cover-3",
+   "related": [
+    "off/pass-four-verticals",
+    "interaction/four-verts-vs-cover-3",
+    "def/pm-cover-3-match"
+   ]
+  },
+  {
+   "id": "def/coverage-quarters-rules",
+   "kind": "concept",
+   "topic": "coverages",
+   "title": "Quarters (Cover 4): pattern-read coverage",
+   "definition": "Four defenders take deep quarters, but safeties read the slot or tight end and become run defenders or match routes depending on what the receiver does.",
+   "explanation": "Quarters looks like a deep shell yet lets safeties fit the run quickly, which made it the standard answer to spread offenses. Safeties read the number two receiver: if he releases vertically, the safety carries him; if he runs short or blocks, the safety helps elsewhere or fills the run. Play-action and routes that hold the safety are the counter.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "def_explosiveness",
+    "rush_ypc_allowed",
+    "pass_ypa_allowed"
+   ],
+   "deepens": "coverage/cover-4",
+   "related": [
+    "interaction/quarters-vs-spread-run",
+    "off/pass-dagger"
+   ],
+   "sources": [
+    "n9-br-cover4",
+    "n9-viqtory-quarters",
+    "n9-bullock-quarters"
+   ]
+  },
+  {
+   "id": "def/coverage-cover-6",
+   "kind": "concept",
+   "topic": "coverages",
+   "title": "Cover 6: quarters to one side, Cover 2 to the other",
+   "definition": "A split-field coverage with quarters to the strength and Cover 2 to the weak side, often toward the boundary.",
+   "explanation": "Cover 6 tailors each half of the field to the threat: quarters against the multi-receiver side, Cover 2 to jam the single receiver into the boundary. It requires strong communication to handle motion that changes the strength.",
+   "evidence_status": "general_definition",
+   "deepens": "coverage/cover-6",
+   "related": [
+    "def/coverage-quarters-rules",
+    "def/split-field-concept"
+   ]
+  },
+  {
+   "id": "def/split-field-concept",
+   "kind": "concept",
+   "topic": "coverages",
+   "title": "Split-field coverage",
+   "definition": "Defenses call different coverages for each half of the field based on formation, so the strong and weak sides play different rules.",
+   "explanation": "Split-field coverage lets the defense put its best answer against each side's threats and makes the coverage harder to read pre-snap. Motion and formations that change the strength force late communication, which is when busts happen.",
+   "evidence_status": "general_definition",
+   "deepens": "coverage/split-field",
+   "related": [
+    "off/motion-purposes"
+   ]
+  },
+  {
+   "id": "def/press-vs-off",
+   "kind": "concept",
+   "topic": "coverages",
+   "title": "Press versus off coverage",
+   "definition": "Press puts the cornerback at the line to disrupt the release; off coverage gives a cushion to keep everything in front.",
+   "explanation": "Press disrupts timing and helps the pass rush but risks a receiver getting behind; off coverage prevents big plays but concedes quick hitches and screens. Bunch and stack formations are designed to defeat press.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "pass_ypa_allowed",
+    "def_havoc_db"
+   ],
+   "deepens": "coverage/press-off",
+   "related": [
+    "off/formation-bunch-stack",
+    "pos/cornerback-technique"
+   ]
+  },
+  {
+   "id": "def/robber-and-rat",
+   "kind": "concept",
+   "topic": "coverages",
+   "title": "Robber and rat defenders",
+   "definition": "A safety or linebacker who sits in the middle of the field reading the quarterback, taking away crossing routes and digs.",
+   "explanation": "The robber disrupts throws over the middle and adds a run defender. It is usually paired with Cover 1 or Cover 3 and is beaten by routes that hold him or attack the space he vacated.",
+   "evidence_status": "general_definition",
+   "deepens": "coverage/robber",
+   "related": [
+    "def/coverage-cover-1-structure"
+   ]
+  },
+  {
+   "id": "def/pressure-zone-blitz",
+   "kind": "concept",
+   "topic": "pressures",
+   "title": "Fire zone blitzes",
+   "definition": "A five-man pressure with zone coverage behind it, typically three deep and three underneath, often dropping a lineman into coverage.",
+   "explanation": "Fire zones bring a linebacker or defensive back while a lineman drops, confusing protection without leaving man coverage. Hot throws into the vacated area beat them, so the dropping lineman's job is to take away those throws.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "sack_rate",
+    "def_havoc"
+   ],
+   "deepens": "pressure/zone-blitz",
+   "related": [
+    "off/qb-hot-and-sight-adjust"
+   ]
+  },
+  {
+   "id": "def/pressure-simulated",
+   "kind": "concept",
+   "topic": "pressures",
+   "title": "Simulated pressure: four rushers from unexpected places",
+   "definition": "The defense shows a blitz look and rushes only four, but from unexpected positions, while dropping seven into coverage.",
+   "explanation": "Simulated pressure stresses protection identification without risking extra rushers: the offense may slide toward a threat that drops while an unblocked rusher comes from elsewhere. It keeps seven in coverage, so hot throws are covered. It is one of the main responses to quick passing games.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "sack_rate",
+    "off_havoc_allowed"
+   ],
+   "deepens": "pressure/simulated",
+   "related": [
+    "interaction/simulated-pressure-vs-protection",
+    "off/protection-identification"
+   ]
+  },
+  {
+   "id": "def/pressure-creeper",
+   "kind": "concept",
+   "topic": "pressures",
+   "title": "Creeper pressure",
+   "definition": "A four-man rush in which a second-level defender replaces a dropping lineman, often from a late-moving look.",
+   "explanation": "Creepers are a form of simulated pressure with an emphasis on stressing the protection's identification. They are popular against offenses that rely on reading the box count.",
+   "evidence_status": "general_definition",
+   "deepens": "pressure/creeper",
+   "related": [
+    "def/pressure-simulated"
+   ]
+  },
+  {
+   "id": "def/pressure-man-blitz",
+   "kind": "concept",
+   "topic": "pressures",
+   "title": "Man blitzes",
+   "definition": "Extra rushers with man coverage behind them, often Cover 1 or Cover 0.",
+   "explanation": "Man blitzes create more rushers than blockers but leave defensive backs one-on-one. They are effective against slow-developing protection and quarterbacks who hold the ball, and vulnerable to quick throws and receivers who beat press.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "sack_rate",
+    "def_explosiveness"
+   ],
+   "deepens": "pressure/man-blitz",
+   "related": [
+    "def/coverage-cover-0",
+    "interaction/quick-game-vs-blitz"
+   ]
+  },
+  {
+   "id": "def/pressure-stunts",
+   "kind": "concept",
+   "topic": "pressures",
+   "title": "Stunts and twists",
+   "definition": "Defensive linemen exchange gaps after the snap, such as an end looping inside behind a tackle who crashes outside.",
+   "explanation": "Stunts attack protection that blocks man-to-man and test communication between linemen. Slide protection handles them more easily. They add pressure without extra rushers but can create running lanes for the quarterback.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "sack_rate",
+    "def_havoc_front_seven"
+   ],
+   "deepens": "pressure/stunts",
+   "related": [
+    "off/protection-slide"
+   ]
+  },
+  {
+   "id": "def/pressure-a-gap",
+   "kind": "concept",
+   "topic": "pressures",
+   "title": "A-gap mug looks",
+   "definition": "Linebackers align in the gaps beside the center, threatening interior pressure that the protection must account for.",
+   "explanation": "Mugged linebackers force the center and guards to declare blocking responsibilities; whether they rush or drop determines who is free. It is a common way to set up simulated pressure.",
+   "evidence_status": "general_definition",
+   "deepens": "pressure/a-gap-mug",
+   "related": [
+    "off/protection-identification"
+   ]
+  },
+  {
+   "id": "def/pressure-and-coverage-tradeoff",
+   "kind": "concept",
+   "topic": "pressures",
+   "title": "The rush–coverage trade-off",
+   "definition": "Every extra rusher removes a coverage defender, so pressure only pays if it reaches the quarterback before receivers win.",
+   "explanation": "Public analysis generally finds that pressure generated by four rushers is more valuable than pressure from blitzing, because the coverage stays intact. Sack totals reflect coverage quality as well as the rush.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "sack_rate",
+    "pass_ypa_allowed",
+    "def_havoc"
+   ],
+   "deepens": "metric/pressure-rate",
+   "related": [
+    "def/pressure-simulated"
+   ]
+  },
+  {
+   "id": "def/run-fit-basics",
+   "kind": "concept",
+   "topic": "run fits",
+   "title": "Run fits: every gap has an owner",
+   "definition": "A run fit assigns each defender to a gap or role so that every gap is accounted for whatever the offense blocks.",
+   "explanation": "Fits change with the front, the call and the run scheme: a lineman may be responsible for one gap or two, and linebackers 'fill' the remaining gaps. A defender who leaves his gap to make a play opens a cutback lane. Missed fits show up as explosive runs.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc_allowed",
+    "def_explosiveness"
+   ],
+   "deepens": "defense/run-fits",
+   "related": [
+    "def/force-alley-spill"
+   ],
+   "sources": [
+    "n9-afca-runfits",
+    "n9-throwdeep-runfits"
+   ]
+  },
+  {
+   "id": "def/force-alley-spill",
+   "kind": "concept",
+   "topic": "run fits",
+   "title": "Force, alley and spill-versus-box",
+   "definition": "The force defender turns outside runs back inside; the alley defender fills between the force and the box; spill and box describe how the edge player attacks pullers.",
+   "explanation": "A box (squeeze) technique keeps the ball inside; a spill technique wrong-arms the kick-out block and bounces the run outside toward faster pursuit. The whole defense must know which is called, because spilling with no one outside creates an explosive run.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc_allowed",
+    "def_explosiveness"
+   ],
+   "deepens": "defense/force-alley",
+   "related": [
+    "def/spill-vs-box",
+    "off/run-power"
+   ]
+  },
+  {
+   "id": "def/spill-vs-box",
+   "kind": "concept",
+   "topic": "run fits",
+   "title": "Spill versus box: choosing where the run goes",
+   "definition": "Spill defenses force runs wide toward pursuing linebackers and safeties; box defenses squeeze runs back inside.",
+   "explanation": "Spilling suits fast teams with good perimeter tacklers; boxing suits physical teams with strong linebackers. The choice is often tied to the coverage, since the force player in boxing is often a safety or cornerback.",
+   "evidence_status": "general_definition",
+   "deepens": "defense/spill-box",
+   "related": [
+    "def/force-alley-spill"
+   ]
+  },
+  {
+   "id": "def/scrape-exchange",
+   "kind": "concept",
+   "topic": "run fits",
+   "title": "Scrape exchange against the read option",
+   "definition": "The defensive end crashes down on the running back while a linebacker scrapes outside to take the quarterback.",
+   "explanation": "The exchange reverses the read: the quarterback sees the end take the back and keeps, running into the scraping linebacker. Offenses counter by arc-blocking the scraper or using a different read defender.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc_allowed"
+   ],
+   "related": [
+    "off/run-zone-read-mechanics",
+    "interaction/scrape-vs-zone-read"
+   ]
+  },
+  {
+   "id": "def/lb-keys-and-flow",
+   "kind": "concept",
+   "topic": "run fits",
+   "title": "Linebacker keys and flow",
+   "definition": "Linebackers read guards, backs or the backfield triangle to diagnose run or pass and the direction of the play.",
+   "explanation": "Fast, accurate keys let linebackers fill before blockers climb; misreads open cutbacks or leave pass zones. Misdirection, counter and play-action are designed to exploit keys.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc_allowed",
+    "def_havoc_front_seven"
+   ],
+   "deepens": "technique/lb-flow",
+   "related": [
+    "off/run-counter",
+    "off/play-action-mechanics"
+   ]
+  },
+  {
+   "id": "def/tackling-and-pursuit",
+   "kind": "concept",
+   "topic": "run fits",
+   "title": "Tackling and pursuit angles",
+   "definition": "Pursuit angles and tackling in space determine whether a gained yard becomes an explosive play.",
+   "explanation": "Proper angles take away cutbacks; rugby-style shoulder tackling has spread as a safer technique. Missed tackles are mostly a film statistic; team explosiveness allowed reflects them indirectly.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "def_explosiveness"
+   ],
+   "deepens": "defense/tackling",
+   "related": [
+    "def/run-fit-basics"
+   ]
+  },
+  {
+   "id": "def/pm-concept",
+   "kind": "concept",
+   "topic": "pattern matching",
+   "title": "Pattern matching: zone that becomes man",
+   "definition": "Defenders start in zone landmarks but match receivers who enter their area according to route distribution rules.",
+   "explanation": "Pattern matching aims to combine zone's eyes on the quarterback with man coverage's tightness. Rules tell defenders when to carry vertical routes and when to pass crossers to the next defender. It requires extensive practice and communication.",
+   "evidence_status": "general_definition",
+   "deepens": "coverage/spot-drop-vs-pattern",
+   "related": [
+    "interaction/pattern-match-vs-combos"
+   ]
+  },
+  {
+   "id": "def/pm-cover-3-match",
+   "kind": "concept",
+   "topic": "pattern matching",
+   "title": "Cover 3 match: handling four verticals",
+   "definition": "In match Cover 3, underneath defenders carry inside vertical routes so the deep defenders are not outnumbered.",
+   "explanation": "The curl-flat defenders match vertical routes by the slot receiver, removing the classic seam weakness. Routes that switch receivers (switch, wheel) test the rules.",
+   "evidence_status": "general_definition",
+   "related": [
+    "def/coverage-cover-3-structure",
+    "off/pass-four-verticals"
+   ]
+  },
+  {
+   "id": "def/combo-coverage",
+   "kind": "concept",
+   "topic": "pattern matching",
+   "title": "Combination calls against stacks and bunches",
+   "definition": "Defenders take receivers by where they go (in/out, short/deep) rather than by alignment, avoiding picks.",
+   "explanation": "Banjo or 'switch' calls prevent rubs from bunch and stack formations. Defenders must communicate before the snap and recognise releases instantly.",
+   "evidence_status": "general_definition",
+   "related": [
+    "off/formation-bunch-stack",
+    "interaction/bunch-vs-press"
+   ]
+  },
+  {
+   "id": "def/trips-checks",
+   "kind": "concept",
+   "topic": "pattern matching",
+   "title": "Checks against trips",
+   "definition": "Special coverage rules such as 'solo', 'poach' or 'mable' let the defense handle three receivers on one side.",
+   "explanation": "A poach check lets the backside safety help on the trips side's third receiver while the backside cornerback plays alone. Offenses respond by attacking the isolated receiver.",
+   "evidence_status": "general_definition",
+   "related": [
+    "off/formation-trips",
+    "def/split-field-concept"
+   ]
+  },
+  {
+   "id": "def/disguise-rotation",
+   "kind": "concept",
+   "topic": "disguise and rotation",
+   "title": "Disguise and post-snap rotation",
+   "definition": "Defenses show one coverage shell before the snap and rotate into another as the ball is snapped.",
+   "explanation": "Rotating from two-high to single-high (or the reverse) invalidates the quarterback's pre-snap read and can make hot throws go into coverage. Rotation needs defensive backs who can cover ground; offenses respond with motion that forces early declaration and tempo that limits disguise.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "interception_rate_thrown",
+    "pass_ypa_allowed"
+   ],
+   "deepens": "coverage/disguise",
+   "related": [
+    "off/qb-pre-snap-process",
+    "interaction/tempo-vs-disguise",
+    "interaction/motion-reveals-coverage"
+   ]
+  },
+  {
+   "id": "def/palms-and-trap",
+   "kind": "concept",
+   "topic": "disguise and rotation",
+   "title": "Palms and trap coverage",
+   "definition": "The cornerback reads the number two receiver and jumps short routes while the safety takes the deep route, inviting throws into a trap.",
+   "explanation": "Palms (or 2-read) punishes quick out routes from the slot. It is part of the quarters family and requires corners who read accurately.",
+   "evidence_status": "general_definition",
+   "deepens": "coverage/palms",
+   "related": [
+    "def/coverage-quarters-rules"
+   ]
+  },
+  {
+   "id": "def/fronts-movement",
+   "kind": "concept",
+   "topic": "disguise and rotation",
+   "title": "Post-snap movement in the front",
+   "definition": "Linemen slant or angle at the snap so the front the offense saw is not the front it blocks.",
+   "explanation": "Movement defeats zone blocking rules and creates negative plays, but leaves gaps if the offense runs away from the slant. It ties to havoc philosophy.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "def_havoc_front_seven",
+    "tfl_per_game",
+    "rush_ypc_allowed"
+   ],
+   "related": [
+    "def/dl-get-off-vs-read"
+   ]
+  },
+  {
+   "id": "def/response-spread",
+   "kind": "concept",
+   "topic": "adjustments and responses to offenses",
+   "title": "Defending the spread",
+   "definition": "Defenses answer spread formations with nickel personnel, quarters coverage, hybrid safeties and fronts that close inside running lanes.",
+   "explanation": "The goal is to defend the whole field with fewer box defenders while still stopping the run. Tite fronts, safety run fits and simulated pressures are the common tools. Heavy personnel then becomes the offense's counter.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "def_success_rate",
+    "rush_ypc_allowed"
+   ],
+   "related": [
+    "off/philosophy-spread",
+    "def/tite-front-structure",
+    "def/coverage-quarters-rules"
+   ]
+  },
+  {
+   "id": "def/response-option",
+   "kind": "concept",
+   "topic": "adjustments and responses to offenses",
+   "title": "Defending option offenses",
+   "definition": "Option defense is assignment football: each defender is given the dive, quarterback or pitch and must stay disciplined.",
+   "explanation": "Defenses use scrape exchanges, slanting fronts and safety support to give the offense wrong reads. Preparing for an unusual offense in one week is hard, which is part of the option's advantage.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc_allowed"
+   ],
+   "related": [
+    "off/philosophy-option-triple",
+    "def/scrape-exchange"
+   ]
+  },
+  {
+   "id": "def/response-air-raid",
+   "kind": "concept",
+   "topic": "adjustments and responses to offenses",
+   "title": "Defending the Air Raid",
+   "definition": "Defenses answer pass-heavy spread offenses by dropping more defenders into coverage and rushing three or four.",
+   "explanation": "Rushing three and dropping eight clogs passing windows for concepts such as mesh and four verticals, at the cost of time for the quarterback. Disguise and pattern matching make reads harder.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "pass_ypa_allowed",
+    "sack_rate"
+   ],
+   "related": [
+    "off/philosophy-air-raid"
+   ]
+  },
+  {
+   "id": "def/response-rpo",
+   "kind": "concept",
+   "topic": "adjustments and responses to offenses",
+   "title": "Defending RPOs",
+   "definition": "Defenses answer RPOs by changing who the conflict defender is, playing man coverage, or giving the quarterback a misleading read.",
+   "explanation": "Because RPOs read one defender, defenses swap responsibilities after the snap, play tight man so the quick throw is covered, or use safeties to fill the run. Discipline against linemen downfield is another check.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "def_success_rate"
+   ],
+   "related": [
+    "off/rpo-mechanics",
+    "interaction/rpo-vs-conflict-defender"
+   ]
+  },
+  {
+   "id": "def/vs-tempo",
+   "kind": "concept",
+   "topic": "adjustments and responses to offenses",
+   "title": "Defending tempo",
+   "definition": "Against fast tempo, defenses simplify calls, use hand signals or wristbands and sometimes stay in one personnel group.",
+   "explanation": "Tempo limits substitution and disguise, so defenses rely on calls that are sound against many formations. Conditioning and rotation matter more. Tempo also increases total plays, inflating a defense's yardage totals.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "defensive_plays_per_game",
+    "def_success_rate"
+   ],
+   "deepens": "interaction/tempo-vs-substitution",
+   "related": [
+    "off/philosophy-tempo",
+    "def/defensive-workload"
+   ]
+  },
+  {
+   "id": "def/vs-play-action",
+   "kind": "concept",
+   "topic": "adjustments and responses to offenses",
+   "title": "Defending play-action",
+   "definition": "Defenses reduce play-action exposure by having second-level defenders read their keys and safeties stay disciplined in their deep responsibilities.",
+   "explanation": "Linebackers who read guards rather than the backfield are slower to bite on fakes. The trade-off is slower run fits, so offenses alternate run and play-action to punish either choice.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "def_explosiveness",
+    "pass_ypa_allowed"
+   ],
+   "related": [
+    "off/play-action-mechanics",
+    "def/lb-keys-and-flow"
+   ]
+  },
+  {
+   "id": "def/vs-heavy",
+   "kind": "concept",
+   "topic": "adjustments and responses to offenses",
+   "title": "Responding to heavy personnel",
+   "definition": "When offenses use two tight ends or a fullback, defenses can stay in nickel and risk the run or substitute and risk mismatches in coverage.",
+   "explanation": "Hybrid safeties and linebackers who can cover are the solution that avoids the trade-off. Offenses who can win both ways force the defense into a weakness.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc_allowed"
+   ],
+   "related": [
+    "off/personnel-12",
+    "interaction/heavy-vs-nickel",
+    "def/sub-packages"
+   ]
+  },
+  {
+   "id": "def/in-game-adjustments",
+   "kind": "concept",
+   "topic": "adjustments and responses to offenses",
+   "title": "Defensive in-game adjustments",
+   "definition": "Defensive staffs adjust by changing fronts, coverage rotation, pressure frequency or matchups after seeing how the offense attacks.",
+   "explanation": "Common adjustments include rotating coverage toward a dominant receiver, moving a strong lineman to attack a weak blocker or changing fits after a big run. Adjustments are rarely visible in season statistics.",
+   "evidence_status": "general_definition",
+   "related": [
+    "coaching/self-scout"
+   ]
+  }
+ ]
+}

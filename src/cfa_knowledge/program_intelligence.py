@@ -82,6 +82,8 @@ class League:
         from .sixth_studies import context
         ctx = context(self.catalog)
         self.ctx = ctx
+        from . import expertise
+        self.expertise_entries = {e["id"]: (d, e) for d, e in expertise.entries()}
         fbs_of = lambda s: {t for t, by in self.conference.items() if s in by}
         self.adv, self.special, self.returning, self.portal = (ctx.tables[k] for k in
                                                                 ("derived_metric", "special_teams_stat", "development_measure", "retention_cohort"))
@@ -504,6 +506,13 @@ def build_program(league: League, tid: str):
             "Coaching continuity is team-level; coaches are not named (name decision and CFBD answer pending).",
             "No scheme, technique or player evaluation: requires permitted charting or film and expert review. Unit measures "
             "are statistical proxies, not tactical descriptions."]
+    # Ninth pass: multi-department explanations of the latest complete season (indicators, evidence, football reading).
+    from .demonstrations import explain
+    exp_season = max((y for y in HISTORY if (tid, y) in league.adv), default=None)
+    explanations = None if exp_season is None else {
+        "season": exp_season,
+        "lenses": explain(league.catalog, league.ctx, tid, exp_season,
+                          {t for t, by in league.conference.items() if exp_season in by}, league.expertise_entries)}
     if any(x["record"] is None for x in seasons if not x["partial_season"]):
         gaps.append("Some 2014-2025 seasons have no FBS season record for this program (not FBS that season, or missing).")
     return {
@@ -534,7 +543,7 @@ def build_program(league: League, tid: str):
         "strengths_definition": "Measures ranked in the top or bottom fifth of FBS in the latest complete season. Ranks, not "
                                 "tactical judgments.",
         "implications": implications,
-        "findings": findings, "hypotheses": hypotheses, "evidence_gaps": gaps, "scope": SCOPE,
+        "findings": findings, "hypotheses": hypotheses, "evidence_gaps": gaps, "scope": SCOPE, "expertise": explanations,
         "sources": sorted(refs),
     }
 

@@ -87,6 +87,19 @@ try {
     const frame = await units.evaluate(t => ({ rows: t.tBodies[0].rows.length, inner: t.parentElement.clientHeight, full: t.parentElement.scrollHeight }))
     if (frame.rows > 12) assert.ok(frame.inner < frame.full, `framed unit table ${JSON.stringify(frame)}`)
     else assert.ok(frame.inner >= frame.full - 1, `natural height ${JSON.stringify(frame)}`)
+    // Ninth pass: football expertise lenses, collapsed by default; each combines departments and claims no observation.
+    const expertise = region.locator('.program-file-expertise')
+    assert.equal(await expertise.count(), 1)
+    assert.equal(await expertise.evaluate(d => d.open), false)
+    await expertise.locator(':scope > summary').click()
+    const lenses = expertise.locator(':scope > details')
+    assert.equal(await lenses.count(), 6)
+    await lenses.first().locator('summary').click()
+    const lensText = clean(await lenses.first().innerText())
+    assert.match(lensText, /Football reading \((Offense|Defense|Positions|Coaching|Recruiting|Special Teams), /)
+    assert.match(lensText, /Verified tactical observations for Texas Tech: 0\./)
+    assert.match(lensText, /National evidence · /)
+    assert.ok(await lenses.first().getByRole('table').locator('tbody tr').count() >= 3)
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
     assert.ok(overflow <= 1, `page overflow ${overflow}px at ${width}`)
     // Favorites and navigation are untouched by the new section.
@@ -122,6 +135,14 @@ try {
     assert.match(text, /Steady Versus Inconclusive Trajectories: not supported/)
     assert.match(text, /Out-of-Sample Contributions: supported/)
     assert.match(text, /The Blue-Chip Ratio Threshold: not supported/)
+    // Ninth pass: the Football Expertise library from expertise.json in the same verified generation.
+    const library = page.locator('summary').filter({ hasText: /^Football Expertise · \d+ Entries$/ })
+    await library.click()
+    const lib = page.getByRole('region', { name: 'Football expertise', exact: true })
+    const libText = clean(await lib.innerText())
+    for (const d of ['Offense', 'Defense', 'Positions', 'Special Teams', 'Coaching', 'Recruiting']) assert.match(libText, new RegExp(`${d} · \\d+`))
+    assert.match(libText, /Concepts and Statistics · \d+ Indicators/)
+    assert.match(libText, /Ninth-Pass Studies · 6/)
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 1)
     assert.deepEqual(errors, [])
     await ctx.close()
@@ -139,10 +160,11 @@ try {
     const { ctx, page, panel, errors } = await research(390)
     await page.waitForTimeout(500)
     assert.equal(await panel.count(), 0, 'no validation panel without a verified generation')
+    assert.equal(await page.locator('summary').filter({ hasText: /^Football Expertise · / }).count(), 0, 'no expertise library without a verified generation')
     assert.deepEqual(errors, [])
     await ctx.close()
   }
-  console.log(JSON.stringify({ program_files: programFiles.length, widths: [375, 390, 430, 768, 1536], teams: 4, research_validation: [390, 1536], fail_closed: true }))
+  console.log(JSON.stringify({ program_files: programFiles.length, widths: [375, 390, 430, 768, 1536], teams: 4, research_validation: [390, 1536], expertise_lenses: 6, expertise_library: [390, 1536], fail_closed: true }))
 } finally {
   await browser?.close()
   try { process.kill(-server.pid) } catch {}

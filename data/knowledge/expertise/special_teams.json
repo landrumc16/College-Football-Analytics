@@ -1,0 +1,317 @@
+{
+ "schema": "cfa.expertise.department.v1",
+ "department": "special_teams",
+ "title": "Special Teams",
+ "scope": "Kickoffs, punting, field goals and extra points, returns, strategy and the rules that shape them.",
+ "authored_at": "2026-12-10",
+ "authorship": "Written for this project in our own words from general football knowledge, checked against the public sources listed in sources.json where an entry names them. No team-specific scheme, coaching intention or individual player evaluation is claimed.",
+ "entries": [
+  {
+   "id": "st/kickoff-strategy",
+   "kind": "concept",
+   "topic": "kickoffs",
+   "title": "Kickoff strategy: touchback, sky or directional",
+   "definition": "Kicking teams choose between deep kicks for touchbacks, high directional kicks to pin returners, and squib or pooch kicks.",
+   "explanation": "College rules have shifted the trade-offs: the kickoff spot moved to the 35 and the touchback to the 25 in 2012, and from 2018 a fair catch inside the 25 is treated as a touchback at the 25. These rules reduced returns and made touchbacks attractive, but some teams still kick short to force a return they expect to stop short of the 25.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "kick_return_average_allowed",
+    "def_field_position"
+   ],
+   "deepens": "special/kickoff",
+   "related": [
+    "st/rule-fair-catch-touchback",
+    "st/squib-and-pooch"
+   ],
+   "sources": [
+    "n9-ncaa-faircatch",
+    "n9-bloomberg-kickoff"
+   ]
+  },
+  {
+   "id": "st/squib-and-pooch",
+   "kind": "concept",
+   "topic": "kickoffs",
+   "title": "Squib and pooch kicks",
+   "definition": "Low, bouncing (squib) or short, high (pooch) kickoffs that avoid the opponent's best returner or create a recovery chance.",
+   "explanation": "They give up field position compared with a touchback but reduce return risk late in halves. The rule allowing fair catches inside the 25 makes the pooch less attractive unless the ball lands short of the returners.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "kick_return_average_allowed"
+   ],
+   "deepens": "special/squib-pooch",
+   "related": [
+    "st/kickoff-strategy"
+   ]
+  },
+  {
+   "id": "st/onside-kicks",
+   "kind": "concept",
+   "topic": "kickoffs",
+   "title": "Onside kicks",
+   "definition": "Short kickoffs designed for the kicking team to recover, mainly used when trailing late.",
+   "explanation": "Recovery rates for expected onside kicks are low and fell further when rules restricted kicking-team formations. Surprise onside attempts recover more often but risk excellent field position for the opponent.",
+   "evidence_status": "general_definition",
+   "deepens": "special/onside-kick",
+   "related": [
+    "st/kickoff-strategy"
+   ]
+  },
+  {
+   "id": "st/kickoff-coverage-lanes",
+   "kind": "concept",
+   "topic": "kickoffs",
+   "title": "Kickoff coverage lanes",
+   "definition": "Coverage players stay in assigned lanes so the returner cannot find a seam, with designated contain players on each side.",
+   "explanation": "Over-pursuit creates cutback seams; contain players prevent the return from bouncing outside. Coverage players are often backups and young players, making it a development area.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "kick_return_average_allowed"
+   ],
+   "related": [
+    "st/kickoff-strategy"
+   ]
+  },
+  {
+   "id": "st/punt-formations",
+   "kind": "concept",
+   "topic": "punting",
+   "title": "Punt formations: spread shield and traditional",
+   "definition": "Most college teams use a spread shield punt, with a three-man wall in front of the punter and gunners split wide.",
+   "explanation": "The shield allows coverage players to release immediately, improving coverage while the wall protects the punter. Traditional formations with tight splits protect more but cover more slowly. The choice affects fake and return vulnerability.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "punt_return_average_allowed",
+    "def_field_position"
+   ],
+   "deepens": "special/spread-punt",
+   "related": [
+    "st/rugby-punt",
+    "pos/gunner"
+   ],
+   "sources": [
+    "n9-538-puntreturn",
+    "n9-wt-shield",
+    "n9-sa-shield"
+   ]
+  },
+  {
+   "id": "st/rugby-punt",
+   "kind": "concept",
+   "topic": "punting",
+   "title": "Rugby-style punting",
+   "definition": "The punter rolls out before kicking, buying time and producing low, rolling punts that are hard to return.",
+   "explanation": "Rugby punts trade some distance for unpredictability and fewer returns, and the roll-out creates a run-or-kick threat. Returners often let them bounce, so the punt's roll adds net yards.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "punt_return_average_allowed"
+   ],
+   "deepens": "special/rugby-punt",
+   "related": [
+    "interaction/rugby-punt-vs-return"
+   ]
+  },
+  {
+   "id": "st/directional-and-coffin",
+   "kind": "concept",
+   "topic": "punting",
+   "title": "Directional and coffin-corner punting",
+   "definition": "Punting toward the sideline or aiming to land inside the 10 to limit returns and pin opponents.",
+   "explanation": "Directional punting reduces return space; coffin-corner punts sacrifice distance for field position. Net yards and opponent starting field position measure success better than gross average.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "def_field_position",
+    "punt_return_average_allowed"
+   ],
+   "deepens": "special/directional-punting",
+   "related": [
+    "st/field-position-value"
+   ]
+  },
+  {
+   "id": "st/punt-fourth-down-link",
+   "kind": "concept",
+   "topic": "punting",
+   "title": "Punting and fourth-down decisions",
+   "definition": "A team's punting quality changes the value of going for it: a strong punter makes punting relatively more attractive near midfield.",
+   "explanation": "Analytic decision models weigh expected points after a punt against conversion probability. As fourth-down aggressiveness has grown, punts from opponent territory have fallen.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "fourth_down_rate",
+    "def_field_position"
+   ],
+   "related": [
+    "off/situ-fourth-down",
+    "coaching/fourth-down"
+   ]
+  },
+  {
+   "id": "st/field-goal-operation",
+   "kind": "concept",
+   "topic": "field goals and extra points",
+   "title": "Field-goal operation: snap, hold, kick",
+   "definition": "The field-goal unit needs a snap, hold and kick completed in roughly 1.3 seconds, with interior protection holding the edge.",
+   "explanation": "Timing failures cause more misses than leg weakness at short range. Blocks usually come from interior penetration or edge speed, so the protection's alignment matters.",
+   "evidence_status": "general_definition",
+   "deepens": "special/field-goal",
+   "related": [
+    "pos/kicker",
+    "pos/long-snapper",
+    "pos/holder"
+   ]
+  },
+  {
+   "id": "st/fg-range-and-decisions",
+   "kind": "concept",
+   "topic": "field goals and extra points",
+   "title": "Field-goal range and decision-making",
+   "definition": "Coaches decide between kicking, going for it or punting based on the kicker's range and accuracy.",
+   "explanation": "A reliable kicker extends the field where drives end in points; an unreliable one pushes teams toward fourth-down attempts. Season field-goal percentages are noisy because of small samples and distance mix; the catalog does not hold kicks by distance.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "off_points_per_opportunity",
+    "fourth_down_rate"
+   ],
+   "related": [
+    "off/situ-fourth-down"
+   ]
+  },
+  {
+   "id": "st/two-point-decisions",
+   "kind": "concept",
+   "topic": "field goals and extra points",
+   "title": "Two-point conversion decisions",
+   "definition": "Teams choose between the extra point and a two-point attempt, using score charts and their own conversion ability.",
+   "explanation": "Two-point attempts convert at a rate similar to the expected value of an extra point in many settings, so the choice depends on score and time. Overtime rules since 2021 force two-point attempts from the third overtime.",
+   "evidence_status": "general_definition",
+   "related": [
+    "st/rule-overtime"
+   ]
+  },
+  {
+   "id": "st/punt-return-schemes",
+   "kind": "concept",
+   "topic": "returns",
+   "title": "Punt return schemes",
+   "definition": "Return units choose between setting up a return wall, pressuring the punter for a block or holding up gunners.",
+   "explanation": "Holding gunners with two players (vices) gives returners time; rushing for a block risks roughing penalties and long returns. Fair catches avoid fumbles but give up yards.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "punt_return_average",
+    "off_field_position"
+   ],
+   "deepens": "special/punt-return",
+   "related": [
+    "pos/returner",
+    "pos/gunner"
+   ]
+  },
+  {
+   "id": "st/kick-return-schemes",
+   "kind": "concept",
+   "topic": "returns",
+   "title": "Kickoff return schemes",
+   "definition": "Return units block in wedges or wall structures to create lanes for the returner.",
+   "explanation": "Rules banning the wedge and allowing fair catches have limited returns, so teams return only when coverage is weak or the ball lands short.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "kick_return_average",
+    "off_field_position"
+   ],
+   "related": [
+    "st/kickoff-strategy"
+   ]
+  },
+  {
+   "id": "st/blocks-and-pressure",
+   "kind": "concept",
+   "topic": "returns",
+   "title": "Kick blocks and pressure",
+   "definition": "Return units design overload rushes to block punts and field goals.",
+   "explanation": "Blocks are rare but swing games; a pressure look also forces the punter to hurry. The catalog does not record blocked kicks separately.",
+   "evidence_status": "general_definition",
+   "related": [
+    "st/punt-formations"
+   ]
+  },
+  {
+   "id": "st/fakes",
+   "kind": "concept",
+   "topic": "strategy",
+   "title": "Fakes",
+   "definition": "Fake punts and field goals exploit alignments or tendencies to gain a first down.",
+   "explanation": "Fakes work best when the defense cannot match an unusual alignment or the formation gives a built-in numbers advantage. Success depends on scouting the opponent's return unit.",
+   "evidence_status": "general_definition",
+   "deepens": "special/fake",
+   "related": [
+    "pos/holder"
+   ]
+  },
+  {
+   "id": "st/field-position-value",
+   "kind": "concept",
+   "topic": "strategy",
+   "title": "The value of field position",
+   "definition": "Each yard of starting field position changes a drive's expected points, so special teams and turnovers influence scoring beyond yards gained.",
+   "explanation": "Average starting field position reflects special teams, turnovers and the opponent's offense. Public analysis treats field position as a hidden factor in close games.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "off_field_position",
+    "def_field_position"
+   ],
+   "deepens": "special/field-position",
+   "related": [
+    "st/directional-and-coffin"
+   ]
+  },
+  {
+   "id": "st/third-phase-coaching",
+   "kind": "concept",
+   "topic": "strategy",
+   "title": "Special teams as the third phase",
+   "definition": "Special teams cover roughly one in five plays and are often staffed with young players and backups.",
+   "explanation": "Teams that invest in a dedicated special teams coordinator and use starters gain field position. Special teams also serve as development snaps for players not yet starting.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "off_field_position",
+    "def_field_position"
+   ],
+   "deepens": "special/third-phase",
+   "related": [
+    "coaching/staff-structure"
+   ]
+  },
+  {
+   "id": "st/rule-fair-catch-touchback",
+   "kind": "concept",
+   "topic": "rules",
+   "title": "Fair catch inside the 25 on kickoffs (2018)",
+   "definition": "From 2018, a fair catch on a kickoff inside the 25 is treated as a touchback, placing the ball at the 25.",
+   "explanation": "The rule was introduced to reduce high-speed collisions. It reduced kickoff returns and encouraged kicking teams to aim for touchbacks or pin returners deep.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "kick_return_average",
+    "kick_return_average_allowed"
+   ],
+   "deepens": "special/fair-catch",
+   "related": [
+    "st/kickoff-strategy"
+   ],
+   "sources": [
+    "n9-ncaa-faircatch"
+   ]
+  },
+  {
+   "id": "st/rule-overtime",
+   "kind": "concept",
+   "topic": "rules",
+   "title": "Overtime rules",
+   "definition": "College overtime gives each team a possession from the 25; since 2021, teams must go for two from the second overtime and alternate two-point attempts from the third.",
+   "explanation": "The changes shortened marathon games. The rules change late-game strategy, including whether to kick a tying extra point.",
+   "evidence_status": "general_definition",
+   "related": [
+    "st/two-point-decisions"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1180 @@
+{
+ "schema": "cfa.expertise.department.v1",
+ "department": "offense",
+ "title": "Offensive Football",
+ "scope": "Offensive systems and philosophies, formations and personnel, running and passing concepts, blocking and protection, quarterback reads, motion, tempo, play action, situational football and adjustments.",
+ "authored_at": "2026-12-10",
+ "authorship": "Written for this project in our own words from general football knowledge, checked against the public sources listed in sources.json where an entry names them. No team-specific scheme, coaching intention or individual player evaluation is claimed.",
+ "entries": [
+  {
+   "id": "off/philosophy-spread",
+   "kind": "concept",
+   "topic": "systems and philosophy",
+   "title": "Spread philosophy: space as the first weapon",
+   "definition": "Spread offenses widen the formation so the defense must defend the whole field horizontally before the snap.",
+   "explanation": "Splitting receivers wide removes defenders from the box or leaves receivers in single coverage; either answer gives the offense an arithmetic or matchup edge. The quarterback is usually in the shotgun so he can see the whole field and become a run threat. The cost is fewer blockers at the point of attack, so spread run games depend on reads and angles rather than extra bodies.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "off_success_rate",
+    "offensive_plays_per_game"
+   ],
+   "deepens": "offense/spread",
+   "related": [
+    "off/box-count-arithmetic",
+    "def/response-spread"
+   ]
+  },
+  {
+   "id": "off/philosophy-air-raid",
+   "kind": "concept",
+   "topic": "systems and philosophy",
+   "title": "Air Raid: a small menu practiced to mastery",
+   "definition": "The Air Raid is a pass-first system built on a short list of concepts repeated until execution is automatic.",
+   "explanation": "Its premise is that execution beats variety: a handful of concepts such as mesh, Y-cross, four verticals and stick are each repeated thousands of times, with simple one-word calls and quick signals. Receivers adjust routes to coverage using shared rules, and the quarterback works a defined read rather than a full-field scan. Critics point to a thin run game; descendants have added zone runs and RPOs while keeping the passing core.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "pass_ypa",
+    "off_success_rate",
+    "interception_rate_thrown"
+   ],
+   "deepens": "offense/air-raid",
+   "related": [
+    "off/pass-mesh-rules",
+    "off/pass-y-cross"
+   ],
+   "sources": [
+    "n9-wiki-airraid",
+    "n9-csu-airraid"
+   ]
+  },
+  {
+   "id": "off/philosophy-pro-style",
+   "kind": "concept",
+   "topic": "systems and philosophy",
+   "title": "Pro-style: multiplicity under center and from the gun",
+   "definition": "Pro-style offenses use varied personnel, formations and both under-center and shotgun play to create matchups and keep the defense guessing.",
+   "explanation": "The emphasis falls on play-action off a credible downhill run game, full-field progression reads and protection schemes that keep a back or tight end in to block. The system asks more of the quarterback's pre-snap diagnosis and of tight ends and fullbacks who can both block and catch. It trades some simplicity for the ability to attack any defensive structure.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "off_explosiveness",
+    "pass_ypa",
+    "sack_rate_allowed"
+   ],
+   "deepens": "offense/pro-style",
+   "related": [
+    "off/personnel-12",
+    "off/play-action-mechanics"
+   ]
+  },
+  {
+   "id": "off/philosophy-west-coast",
+   "kind": "concept",
+   "topic": "systems and philosophy",
+   "title": "West Coast offense: the short pass as a run",
+   "definition": "A timing-based passing system in which quick, high-percentage throws do the job a run game would do.",
+   "explanation": "Routes are timed to the quarterback's drop so the ball comes out on the last step, often to receivers running horizontally where yards after the catch are available. Ball control, completion rate and staying on schedule matter more than deep shots. Its progressions and terminology influenced most modern passing games, including the Air Raid.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "off_success_rate",
+    "pass_ypa",
+    "third_down_rate"
+   ],
+   "deepens": "offense/west-coast",
+   "related": [
+    "off/qb-timing-and-drops"
+   ]
+  },
+  {
+   "id": "off/philosophy-spread-option",
+   "kind": "concept",
+   "topic": "systems and philosophy",
+   "title": "Spread option: making the quarterback an extra blocker",
+   "definition": "Spread option offenses read, rather than block, one or more defenders so the quarterback's run threat restores numbers in the box.",
+   "explanation": "Every defender who is read instead of blocked frees a blocker to work elsewhere. If the read defender plays the back, the quarterback keeps; if he plays the quarterback, the back gets the ball. The system needs a quarterback who is a genuine runner and accepts more hits on him; defenses answer with scrape exchanges and by forcing the ball to their best tackler.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc",
+    "off_success_rate"
+   ],
+   "deepens": "offense/spread-option",
+   "related": [
+    "off/run-zone-read-mechanics",
+    "def/scrape-exchange"
+   ]
+  },
+  {
+   "id": "off/philosophy-power-spread",
+   "kind": "concept",
+   "topic": "systems and philosophy",
+   "title": "Power spread: gap runs from spread sets",
+   "definition": "A spread offense whose run game is built on gap and pulling schemes (power, counter, quarterback power) rather than pure zone.",
+   "explanation": "Pullers create extra blockers at the point of attack while spread alignment keeps the box light. Quarterback runs with a back as lead blocker give a numbers advantage that a pure handoff cannot. These offenses often pair downhill runs with play-action and RPO tags off the same look.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc",
+    "off_success_rate",
+    "off_points_per_opportunity"
+   ],
+   "deepens": "offense/power-spread",
+   "related": [
+    "off/run-power",
+    "off/run-counter",
+    "off/run-qb-power"
+   ]
+  },
+  {
+   "id": "off/philosophy-option-triple",
+   "kind": "concept",
+   "topic": "systems and philosophy",
+   "title": "Triple option: assignment football for the defense",
+   "definition": "Triple-option offenses read two defenders on one play (dive read, then pitch read) so the defense must be assignment-perfect.",
+   "explanation": "The fullback dive, quarterback keep and pitch threaten three gaps on one snap; the offense blocks everyone except the defenders it reads. It shortens games by controlling the clock and limits opponents' practice preparation because the look is unusual. The weakness is passing-down recovery: behind schedule, the offense rarely has the personnel to throw efficiently.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "possession_share",
+    "rush_ypc",
+    "offensive_plays_per_game"
+   ],
+   "deepens": "offense/triple-option",
+   "related": [
+    "off/possession-and-variance"
+   ]
+  },
+  {
+   "id": "off/philosophy-tempo",
+   "kind": "concept",
+   "topic": "systems and philosophy",
+   "title": "Tempo as a strategy, not just speed",
+   "definition": "Tempo varies the time between snaps to limit defensive substitution, communication and disguise.",
+   "explanation": "Fast tempo can freeze a defense in a simple call and wear down linemen; slow 'check-with-me' tempo lets the offense see the defense and change the play. Tempo raises the total number of plays, which increases variance for an underdog but also exposes a thin defense to more snaps. The best tempo teams change speeds rather than always playing fast.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "offensive_plays_per_game",
+    "defensive_plays_per_game",
+    "possession_share"
+   ],
+   "deepens": "offense/tempo",
+   "related": [
+    "off/possession-and-variance",
+    "def/vs-tempo"
+   ]
+  },
+  {
+   "id": "off/possession-and-variance",
+   "kind": "concept",
+   "topic": "systems and philosophy",
+   "title": "Possessions, variance and the underdog",
+   "definition": "Fewer possessions reduce the number of chances for the better team's advantage to show; more possessions let it accumulate.",
+   "explanation": "An underdog that shortens the game with long drives limits how many times its weaker unit is exposed, while a favourite benefits from more plays. This is why ball-control offenses can keep games close against more talented opponents and why tempo is a choice with strategic cost. Play count is an outcome of both pace and efficiency, so it must be read carefully.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "offensive_plays_per_game",
+    "possession_share",
+    "defensive_plays_per_game"
+   ],
+   "deepens": "coaching/possessions",
+   "related": [
+    "off/philosophy-tempo"
+   ]
+  },
+  {
+   "id": "off/complementary-structure",
+   "kind": "concept",
+   "topic": "systems and philosophy",
+   "title": "Complementary play design: one look, several answers",
+   "definition": "Strong offenses pair plays that look identical at the snap but punish the defender who over-commits to the first one.",
+   "explanation": "A run and its play-action pass, a sweep and its counter, or a screen and the draw off it share the same start. Each 'series' turns a defender's correct reaction to one play into the wrong reaction to its partner. Good self-scouting checks whether a play's companion is actually used often enough to keep defenders honest.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "off_explosiveness",
+    "off_success_rate"
+   ],
+   "related": [
+    "off/play-action-mechanics",
+    "off/run-counter",
+    "coaching/self-scout"
+   ]
+  },
+  {
+   "id": "off/personnel-notation",
+   "kind": "concept",
+   "topic": "formations and personnel",
+   "title": "Reading personnel notation",
+   "definition": "Personnel is named by two digits: running backs then tight ends, with the remaining skill players being receivers.",
+   "explanation": "11 personnel is one back, one tight end and three receivers; 12 is one back and two tight ends; 21 is two backs and one tight end; 10 is one back and four receivers. Personnel tells the defense what substitutions to match, while formation tells it where players align. Offenses gain an advantage when one personnel group can align in both heavy and spread formations.",
+   "evidence_status": "general_definition",
+   "deepens": "term/personnel-11",
+   "related": [
+    "off/personnel-12",
+    "def/sub-packages"
+   ]
+  },
+  {
+   "id": "off/personnel-12",
+   "kind": "concept",
+   "topic": "formations and personnel",
+   "title": "12 personnel: two tight ends as a matchup problem",
+   "definition": "Two tight ends let one grouping play as a heavy run formation or spread out as a passing set without substitution.",
+   "explanation": "If the defense answers with base personnel, the offense can split a tight end out and throw against linebackers; if it answers with nickel personnel, the offense can run at smaller defenders. The value depends on tight ends who can both block and run routes. Defenses respond with hybrid safeties or linebackers who can cover.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc",
+    "pass_ypa"
+   ],
+   "deepens": "term/personnel-12",
+   "related": [
+    "pos/tight-end",
+    "def/sub-packages"
+   ]
+  },
+  {
+   "id": "off/formation-trips",
+   "kind": "concept",
+   "topic": "formations and personnel",
+   "title": "Trips formations and the overload",
+   "definition": "Three receivers to one side force the defense to declare how it will handle the three-receiver side and the isolated backside receiver.",
+   "explanation": "If the defense rotates coverage to the trips, the single receiver may get one-on-one; if it stays balanced, the trips side has a numbers edge. Trips also stresses run fits because a linebacker must often widen. Defenses use special checks such as 'solo' or 'poach' so a backside safety can help on the trips side.",
+   "evidence_status": "general_definition",
+   "deepens": "concept/trips",
+   "related": [
+    "def/trips-checks",
+    "off/pass-flood-sail"
+   ]
+  },
+  {
+   "id": "off/formation-empty",
+   "kind": "concept",
+   "topic": "formations and personnel",
+   "title": "Empty formations: information and its cost",
+   "definition": "Five receivers spread out reveal the coverage and leave only the line to protect.",
+   "explanation": "Empty forces defenders to declare man or zone and identifies blitzers, so the quarterback can throw quickly to the correct side. Without a back, protection is five-on-five at best, so any extra rusher must be beaten by a quick throw or a quarterback run. Empty is most effective with a quarterback who processes fast and a defense that cannot match five receivers.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "sack_rate_allowed",
+    "off_havoc_allowed"
+   ],
+   "deepens": "concept/empty",
+   "related": [
+    "interaction/empty-vs-pressure",
+    "off/qb-hot-and-sight-adjust"
+   ]
+  },
+  {
+   "id": "off/formation-bunch-stack",
+   "kind": "concept",
+   "topic": "formations and personnel",
+   "title": "Bunch and stack: built-in rubs and release freedom",
+   "definition": "Grouping receivers tightly makes press coverage difficult and creates natural picks against man coverage.",
+   "explanation": "Receivers in a bunch can release in different directions so man defenders collide or must pass them off, while zone defenders face routes that change levels and widths. Defenses answer with banjo or combo calls, where defenders take receivers by where they go rather than by alignment.",
+   "evidence_status": "general_definition",
+   "deepens": "concept/bunch",
+   "related": [
+    "interaction/bunch-vs-press",
+    "def/combo-coverage"
+   ]
+  },
+  {
+   "id": "off/formation-condensed",
+   "kind": "concept",
+   "topic": "formations and personnel",
+   "title": "Condensed sets: tight splits for crack blocks and space outside",
+   "definition": "Receivers aligned close to the formation create room outside for perimeter runs and give receivers inside release angles.",
+   "explanation": "Tight splits let receivers crack-block linebackers and safeties on outside runs and run breaking routes into open space toward the sideline. They also invite defenders to compress, which opens deep outside routes. The trade-off is less horizontal stretch against zone coverage.",
+   "evidence_status": "general_definition",
+   "deepens": "offense/condensed",
+   "related": [
+    "off/run-outside-zone"
+   ]
+  },
+  {
+   "id": "off/box-count-arithmetic",
+   "kind": "concept",
+   "topic": "formations and personnel",
+   "title": "Box count arithmetic",
+   "definition": "Offenses compare blockers to defenders in the box to decide whether to run or throw.",
+   "explanation": "If the defense has more defenders in the box than the offense has blockers, a run is outnumbered unless the quarterback reads one defender or a receiver punishes the extra defender in the passing game. A light box invites the run. RPOs and quarterback runs exist largely to fix bad box arithmetic after the snap.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc"
+   ],
+   "deepens": "term/box",
+   "related": [
+    "off/rpo-mechanics",
+    "def/eight-man-front"
+   ]
+  },
+  {
+   "id": "off/run-inside-zone",
+   "kind": "concept",
+   "topic": "running concepts",
+   "title": "Inside zone: the play with three possible holes",
+   "definition": "Linemen step in unison toward the play side and block an area; the back reads the first defensive lineman past the center to choose the bounce, bang or bend lane.",
+   "explanation": "Covered linemen block the man over them while uncovered linemen double-team toward a linebacker, climbing when the linebacker commits. The back's patience lets the defense declare before he cuts. It is usually the base run of zone offenses because it attacks between the tackles and pairs with backside reads or RPO tags.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc",
+    "off_success_rate",
+    "off_front_seven_havoc_allowed"
+   ],
+   "deepens": "concept/inside-zone",
+   "related": [
+    "off/run-outside-zone",
+    "off/run-zone-read-mechanics"
+   ],
+   "sources": [
+    "n9-wiki-zone",
+    "n9-coachkou-widezone"
+   ]
+  },
+  {
+   "id": "off/run-outside-zone",
+   "kind": "concept",
+   "topic": "running concepts",
+   "title": "Outside zone (wide zone): stretching the front",
+   "definition": "Linemen take wide lateral steps to reach the defenders outside them; the back aims outside the tackle and cuts back when the front over-runs.",
+   "explanation": "The play's power comes from horizontal displacement: if defenders flow fast to stop the edge, cutback lanes appear; if they stay home, the edge opens. It is paired naturally with bootleg play-action because linebackers flow hard. It needs athletic linemen able to reach-block and a back with one-cut vision.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc",
+    "off_explosiveness"
+   ],
+   "deepens": "concept/outside-zone",
+   "related": [
+    "off/play-action-bootleg",
+    "def/tite-front-structure"
+   ],
+   "sources": [
+    "n9-coachkou-widezone",
+    "n9-usaf-olscheme"
+   ]
+  },
+  {
+   "id": "off/run-power",
+   "kind": "concept",
+   "topic": "running concepts",
+   "title": "Power: the double-team and the puller",
+   "definition": "Play-side linemen block down while a backside guard pulls to lead through the hole and a back or tight end kicks out the edge defender.",
+   "explanation": "Power creates a numbers advantage at the point of attack by adding a puller. The kick-out block on the end-line defender and the double-team on the first down lineman are the keys. Defenses wrong-arm or spill the kick-out to bounce the run toward pursuit.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc",
+    "off_points_per_opportunity"
+   ],
+   "deepens": "concept/power",
+   "related": [
+    "def/spill-vs-box",
+    "off/run-counter"
+   ]
+  },
+  {
+   "id": "off/run-counter",
+   "kind": "concept",
+   "topic": "running concepts",
+   "title": "Counter: false step, then two pullers",
+   "definition": "The back takes a false step away from the play while a guard and a tackle (or tight end) pull to kick out and lead.",
+   "explanation": "Counter punishes linebackers who flow with backfield action and uses two pullers to win numbers on the backside. Its partner plays (zone or sweep the other way) make the misdirection credible. Penetration by a backside defender before the pullers clear is its main danger.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc",
+    "off_explosiveness"
+   ],
+   "deepens": "concept/counter",
+   "related": [
+    "off/run-power",
+    "off/complementary-structure"
+   ]
+  },
+  {
+   "id": "off/run-duo",
+   "kind": "concept",
+   "topic": "running concepts",
+   "title": "Duo: double-teams without a puller",
+   "definition": "A downhill run with two double-teams on interior defenders that climb to the two linebackers, leaving the back to read the linebacker.",
+   "explanation": "Duo looks like power to linebackers but uses no puller, so the line keeps its numbers at the line of scrimmage. The back reads the play-side linebacker and runs where he is not. It attacks two-high defenses that keep only six in the box.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc",
+    "off_success_rate"
+   ],
+   "deepens": "concept/duo",
+   "related": [
+    "off/run-inside-zone"
+   ]
+  },
+  {
+   "id": "off/run-split-zone",
+   "kind": "concept",
+   "topic": "running concepts",
+   "title": "Split zone: the backside cut-off",
+   "definition": "Inside zone with a tight end or H-back crossing the formation to block the backside edge defender.",
+   "explanation": "The crossing block secures the backside so the back can cut back safely, and it gives the look of a lead block that pulls linebackers the wrong way. It also builds a natural play-action and bootleg series off the same motion.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc"
+   ],
+   "deepens": "concept/split-zone",
+   "related": [
+    "off/run-inside-zone",
+    "off/play-action-bootleg"
+   ]
+  },
+  {
+   "id": "off/run-zone-read-mechanics",
+   "kind": "concept",
+   "topic": "running concepts",
+   "title": "Zone read mechanics",
+   "definition": "The quarterback leaves the backside edge defender unblocked and reads him: if he squeezes the back, the quarterback keeps; if he stays wide, the back gets the ball.",
+   "explanation": "Reading the end removes the need for a backside block, giving the offense an extra blocker. The read must be made at the mesh point without hesitation. Defenses answer with the scrape exchange, in which the end crashes on the back and a linebacker scrapes outside to take the quarterback.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc",
+    "off_success_rate"
+   ],
+   "deepens": "concept/zone-read",
+   "related": [
+    "def/scrape-exchange",
+    "interaction/scrape-vs-zone-read"
+   ]
+  },
+  {
+   "id": "off/run-qb-power",
+   "kind": "concept",
+   "topic": "running concepts",
+   "title": "Quarterback power: the back as a blocker",
+   "definition": "A gap run in which the quarterback carries and the back becomes an extra lead blocker.",
+   "explanation": "Using the quarterback as the runner adds one blocker compared with a handoff, which is the most direct way to win numbers in the box. It is a short-yardage and red-zone staple. The cost is hits on the quarterback, which affects availability over a season.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "off_points_per_opportunity",
+    "rush_ypc"
+   ],
+   "deepens": "concept/qb-power",
+   "related": [
+    "off/box-count-arithmetic"
+   ]
+  },
+  {
+   "id": "off/run-inverted-veer",
+   "kind": "concept",
+   "topic": "running concepts",
+   "title": "Inverted veer (power read)",
+   "definition": "The back runs a sweep outside while the quarterback reads the play-side end and either hands off or keeps inside behind a pulling guard.",
+   "explanation": "Reading the play-side defender rather than the backside one makes the end choose between a fast perimeter run and a downhill quarterback run behind a puller. It needs a quarterback who can run between the tackles.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc"
+   ],
+   "deepens": "concept/inverted-veer",
+   "related": [
+    "off/run-zone-read-mechanics"
+   ]
+  },
+  {
+   "id": "off/run-trap",
+   "kind": "concept",
+   "topic": "running concepts",
+   "title": "Trap: inviting penetration",
+   "definition": "The offense leaves an interior defender unblocked so he penetrates, then a pulling lineman blocks him from the side.",
+   "explanation": "Trap uses an aggressive defender's momentum against him and opens a quick inside hole. It is most effective against defenses that teach linemen to get upfield. Its weakness is a defender who reads the pull and closes the hole.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc"
+   ],
+   "deepens": "concept/trap",
+   "related": [
+    "def/dl-get-off-vs-read"
+   ]
+  },
+  {
+   "id": "off/run-gap-vs-zone",
+   "kind": "concept",
+   "topic": "running concepts",
+   "title": "Gap schemes versus zone schemes",
+   "definition": "Zone schemes block areas and let the back pick a lane; gap schemes assign specific defenders and a predetermined hole, often with pullers.",
+   "explanation": "Zone adapts better to movement and stunts and suits athletic linemen; gap schemes create numbers at a point and suit physical linemen and decisive backs. Most offenses carry both because each answers the other's weakness: gap runs beat over-pursuit, zone beats penetration that ruins pullers.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc",
+    "off_front_seven_havoc_allowed"
+   ],
+   "deepens": "concept/gap-blocking",
+   "related": [
+    "off/run-inside-zone",
+    "off/run-power"
+   ]
+  },
+  {
+   "id": "off/pass-stretch-principles",
+   "kind": "concept",
+   "topic": "passing concepts",
+   "title": "Vertical, horizontal and triangle stretches",
+   "definition": "Pass concepts put a defender in conflict by placing receivers above and below him (vertical), on both sides of him (horizontal) or in a triangle that combines both.",
+   "explanation": "A high-low read asks one flat or hook defender to cover two levels; a horizontal read spreads receivers across a zone defender's width. Triangle concepts such as stick or snag give the quarterback both options. Knowing which defender is stressed tells the quarterback where to look first.",
+   "evidence_status": "general_definition",
+   "deepens": "concept/progression-read",
+   "related": [
+    "off/pass-smash",
+    "off/pass-stick",
+    "off/qb-read-the-conflict"
+   ],
+   "sources": [
+    "n9-usaf-reads",
+    "n9-usaf-spacing"
+   ]
+  },
+  {
+   "id": "off/pass-smash",
+   "kind": "concept",
+   "topic": "passing concepts",
+   "title": "Smash: corner over hitch",
+   "definition": "An outside receiver runs a short hitch while an inside receiver runs a corner route behind him, putting the cornerback in a high-low bind.",
+   "explanation": "Against two-deep coverage the corner usually squats on the hitch, so the corner route opens behind him before the safety arrives. Against single-high coverage the hitch is often open. Defenses that rotate or sink the cornerback take the corner away at the cost of the short throw.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "pass_ypa"
+   ],
+   "deepens": "concept/smash",
+   "related": [
+    "interaction/smash-vs-cover-2",
+    "def/coverage-cover-2-structure"
+   ]
+  },
+  {
+   "id": "off/pass-four-verticals",
+   "kind": "concept",
+   "topic": "passing concepts",
+   "title": "Four verticals: overloading the deep zones",
+   "definition": "Four receivers run deep, testing whether the defense has enough deep defenders and how its safeties handle the inside receivers.",
+   "explanation": "Against three-deep zone, four vertical routes outnumber three deep defenders, so the quarterback reads the middle safety and throws away from him. Seam routes stress two-high safeties. Receivers often have conversion rules to sit down against deep coverage, making it a full-field concept.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "off_explosiveness",
+    "pass_ypa"
+   ],
+   "deepens": "concept/four-verticals",
+   "related": [
+    "interaction/four-verts-vs-cover-3",
+    "def/coverage-cover-3-structure"
+   ]
+  },
+  {
+   "id": "off/pass-mesh-rules",
+   "kind": "concept",
+   "topic": "passing concepts",
+   "title": "Mesh: crossing routes as a natural rub",
+   "definition": "Two shallow crossers pass close to each other underneath while a corner or sit route occupies the next level.",
+   "explanation": "Against man coverage the crossers create a pick-like collision; against zone they sit in the open window between linebackers. The quarterback reads underneath defenders and the corner route behind them. It is a signature concept of Air Raid offenses.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "off_success_rate",
+    "third_down_rate"
+   ],
+   "deepens": "concept/mesh",
+   "related": [
+    "interaction/mesh-vs-man",
+    "off/philosophy-air-raid"
+   ],
+   "sources": [
+    "n9-wiki-airraid"
+   ]
+  },
+  {
+   "id": "off/pass-y-cross",
+   "kind": "concept",
+   "topic": "passing concepts",
+   "title": "Y-cross: the deep crosser off play-action or dropback",
+   "definition": "The inside receiver runs a deep crossing route across the field while other routes clear and flood the landing area.",
+   "explanation": "The crosser attacks the space between a deep safety and underneath linebackers, often at 15-20 yards. Against single-high coverage it is hard to cover without help. The quarterback reads a progression from deep to the checkdown.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "off_explosiveness",
+    "pass_ypa"
+   ],
+   "deepens": "concept/deep-cross",
+   "related": [
+    "off/philosophy-air-raid",
+    "off/play-action-mechanics"
+   ],
+   "sources": [
+    "n9-wiki-airraid"
+   ]
+  },
+  {
+   "id": "off/pass-stick",
+   "kind": "concept",
+   "topic": "passing concepts",
+   "title": "Stick: a quick triangle",
+   "definition": "A quick concept in which an inside receiver runs to six yards and turns, a back or receiver runs to the flat, and an outside route clears.",
+   "explanation": "The stick route reads the defender over it; the flat route stretches the curl-flat defender horizontally. The ball comes out on rhythm, so it is effective against pressure and in third-and-medium.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "off_success_rate",
+    "third_down_rate"
+   ],
+   "deepens": "concept/stick",
+   "related": [
+    "off/pass-stretch-principles",
+    "off/qb-hot-and-sight-adjust"
+   ]
+  },
+  {
+   "id": "off/pass-flood-sail",
+   "kind": "concept",
+   "topic": "passing concepts",
+   "title": "Flood (sail): three levels to one side",
+   "definition": "A deep route, an intermediate out and a flat route to the same side create a vertical stretch on the flat defender and cornerback.",
+   "explanation": "Flood attacks single-high zone coverages by placing receivers deep, intermediate and short in the outside third. Often run off sprint-out or bootleg, it shortens the quarterback's read to one half of the field.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "pass_ypa"
+   ],
+   "deepens": "concept/flood",
+   "related": [
+    "off/play-action-bootleg",
+    "def/coverage-cover-3-structure"
+   ]
+  },
+  {
+   "id": "off/pass-drive-levels",
+   "kind": "concept",
+   "topic": "passing concepts",
+   "title": "Drive and levels: horizontal reads under the linebackers",
+   "definition": "Shallow and intermediate crossing routes at different depths put underneath zone defenders in a horizontal and vertical bind.",
+   "explanation": "A shallow crosser holds or pulls a linebacker, opening the dig or in-route behind him. These concepts beat zone coverage in the middle of the field and give the quarterback simple progressions.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "off_success_rate"
+   ],
+   "deepens": "concept/levels",
+   "related": [
+    "off/pass-stretch-principles"
+   ]
+  },
+  {
+   "id": "off/pass-dagger",
+   "kind": "concept",
+   "topic": "passing concepts",
+   "title": "Dagger: seam clears, dig lands behind",
+   "definition": "An inside receiver runs a vertical seam to pull a safety while an outside receiver runs a deep in-breaking dig underneath it.",
+   "explanation": "The seam occupies the deep safety or carries a linebacker, opening a window for the dig behind the underneath defenders. It attacks quarters and two-high coverage when safeties are aggressive.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "off_explosiveness"
+   ],
+   "deepens": "concept/dagger",
+   "related": [
+    "def/coverage-quarters-rules"
+   ]
+  },
+  {
+   "id": "off/pass-screens",
+   "kind": "concept",
+   "topic": "passing concepts",
+   "title": "Screens as pressure relief and numbers plays",
+   "definition": "Screens let the rush through and throw behind it to a back or receiver with blockers in front.",
+   "explanation": "Against aggressive pass rushes, screens punish defenders who rush upfield and slow future rushes. Receiver screens against soft or outnumbered alignment work like extended runs. Their value is partly deterrent, so their efficiency understates their effect.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "off_success_rate",
+    "off_havoc_allowed"
+   ],
+   "deepens": "concept/screen",
+   "related": [
+    "interaction/screens-vs-pressure"
+   ]
+  },
+  {
+   "id": "off/pass-route-conversion",
+   "kind": "concept",
+   "topic": "passing concepts",
+   "title": "Route conversions and option routes",
+   "definition": "Receivers change routes after the snap according to coverage, such as sitting in a zone hole or breaking away from a man defender.",
+   "explanation": "Conversions let one call beat several coverages, but they require the quarterback and receiver to see the same thing. Miscommunication on option routes is a common source of interceptions, so offenses limit conversions to experienced players.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "interception_rate_thrown"
+   ],
+   "deepens": "concept/choice-route",
+   "related": [
+    "off/qb-read-the-conflict"
+   ]
+  },
+  {
+   "id": "off/protection-slide",
+   "kind": "concept",
+   "topic": "blocking and protection",
+   "title": "Slide protection: blocking gaps, not men",
+   "definition": "Linemen on the slide side each take the gap to one side, handling stunts and line games well.",
+   "explanation": "Because each lineman owns a gap, twists and loops are passed off naturally. The back usually blocks the man side or checks a linebacker. Slide leaves the far edge to a back, so a fast edge rusher on that side is the main risk.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "sack_rate_allowed",
+    "off_havoc_allowed"
+   ],
+   "deepens": "concept/slide-protection",
+   "related": [
+    "off/protection-half-slide",
+    "def/pressure-stunts"
+   ],
+   "sources": [
+    "n9-qfb-halfslide",
+    "n9-viqtory-protection"
+   ]
+  },
+  {
+   "id": "off/protection-half-slide",
+   "kind": "concept",
+   "topic": "blocking and protection",
+   "title": "Half-slide: slide one side, man the other",
+   "definition": "A six-man protection where one side of the line slides by gap while the other side and the back block man-to-man (big on big, back on backer).",
+   "explanation": "It is the most common dropback protection because it balances stunt handling with man coverage of the edge. The center or quarterback sets the slide direction toward the most dangerous pressure. Blitzes from the man side force the back to identify the correct linebacker.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "sack_rate_allowed"
+   ],
+   "deepens": "concept/man-protection",
+   "related": [
+    "off/protection-slide",
+    "off/protection-identification"
+   ],
+   "sources": [
+    "n9-qfb-halfslide"
+   ]
+  },
+  {
+   "id": "off/protection-identification",
+   "kind": "concept",
+   "topic": "blocking and protection",
+   "title": "Identifying the Mike: who counts the box",
+   "definition": "Before the snap the center or quarterback names a linebacker (the 'Mike') so every blocker knows his assignment from that reference point.",
+   "explanation": "Protection rules are relative to the identified defender; a wrong identification leaves a rusher free. Defenses attack identification with late movement, simulated pressure and mugged linebackers in the A-gaps. Hot routes and sight adjustments cover the rusher protection cannot block.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "sack_rate_allowed",
+    "off_havoc_allowed"
+   ],
+   "related": [
+    "def/pressure-simulated",
+    "off/qb-hot-and-sight-adjust",
+    "pressure/a-gap-mug"
+   ]
+  },
+  {
+   "id": "off/protection-max",
+   "kind": "concept",
+   "topic": "blocking and protection",
+   "title": "Max protection: buying time for deep shots",
+   "definition": "Seven or eight blockers stay in so two or three receivers can run deep routes.",
+   "explanation": "Max protection trades route numbers for time, usually paired with play-action and two deep routes. Against coverage-heavy defenses it leaves too few receivers. It is a call for specific shots rather than a base protection.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "off_explosiveness",
+    "sack_rate_allowed"
+   ],
+   "deepens": "concept/max-protection",
+   "related": [
+    "off/play-action-mechanics"
+   ]
+  },
+  {
+   "id": "off/blocking-combo-and-climb",
+   "kind": "concept",
+   "topic": "blocking and protection",
+   "title": "Combination blocks: double then climb",
+   "definition": "Two linemen double-team a defensive lineman to move him, then one leaves to block a linebacker at the right moment.",
+   "explanation": "The double-team creates vertical push; the timing of the climb determines whether the linebacker is blocked. Leaving too early lets the lineman make the tackle; too late lets the linebacker run free. It is central to inside zone, duo and power.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc",
+    "off_success_rate"
+   ],
+   "deepens": "technique/ol-run-blocks",
+   "related": [
+    "off/run-inside-zone",
+    "off/run-duo"
+   ]
+  },
+  {
+   "id": "off/blocking-perimeter",
+   "kind": "concept",
+   "topic": "blocking and protection",
+   "title": "Perimeter blocking by receivers",
+   "definition": "Receivers stalk-block corners or crack inside on safeties and linebackers to turn short runs and screens into big gains.",
+   "explanation": "Explosive runs and screens are usually decided at the second and third levels, where receivers block. Crack blocks change the defense's force and alley assignments, so defenses use 'crack-replace' rules. Receiver blocking effort is visible on film but not in team statistics.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "off_explosiveness"
+   ],
+   "related": [
+    "def/force-alley-spill"
+   ]
+  },
+  {
+   "id": "off/protection-chips-and-releases",
+   "kind": "concept",
+   "topic": "blocking and protection",
+   "title": "Chips, check-releases and hot rules for backs",
+   "definition": "Backs and tight ends chip an edge rusher before releasing, or stay in if a blitzer comes and release if not.",
+   "explanation": "Chip blocks slow an elite edge rusher without fully committing a blocker. Check-release rules let the offense get a receiver out when no blitz comes. These assignments make backs' pass protection a major factor in playing time.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "sack_rate_allowed"
+   ],
+   "related": [
+    "pos/running-back",
+    "off/protection-half-slide"
+   ]
+  },
+  {
+   "id": "off/qb-pre-snap-process",
+   "kind": "concept",
+   "topic": "quarterback reads",
+   "title": "Quarterback pre-snap process",
+   "definition": "Before the snap the quarterback checks safety depth and number, defenders in the box, leverage of defenders over receivers and possible blitzers.",
+   "explanation": "One-high or two-high safeties suggest broad coverage families; box count suggests run or pass advantage; leverage tells which routes are favoured. The quarterback may change the play, the protection or the direction. Defenses disguise to make this information unreliable, which is why post-snap confirmation matters.",
+   "evidence_status": "general_definition",
+   "deepens": "technique/qb-reads",
+   "related": [
+    "off/qb-read-the-conflict",
+    "def/disguise-rotation"
+   ],
+   "sources": [
+    "n9-usaf-coverageid"
+   ]
+  },
+  {
+   "id": "off/qb-read-the-conflict",
+   "kind": "concept",
+   "topic": "quarterback reads",
+   "title": "Reading the conflict defender",
+   "definition": "Each concept has a defender who cannot cover both of its options; the quarterback reads that defender and throws opposite his choice.",
+   "explanation": "In smash, the cornerback; in stick, the curl-flat defender; in RPOs, the linebacker or safety responsible for both run and pass. Reading one defender is faster and more reliable than reading open receivers. It also makes concepts transferable across coverages.",
+   "evidence_status": "general_definition",
+   "deepens": "term/conflict-defender",
+   "related": [
+    "off/pass-stretch-principles",
+    "off/rpo-mechanics"
+   ]
+  },
+  {
+   "id": "off/qb-progression-vs-read",
+   "kind": "concept",
+   "topic": "quarterback reads",
+   "title": "Progression reads versus defender reads",
+   "definition": "Progression reads check receivers in a set order; defender reads key one defender to choose the throw.",
+   "explanation": "Progressions suit full-field concepts and slower-developing routes; defender reads suit quick game and RPOs. Most offenses blend them: a pre-snap read picks the side, then a progression on that side. Time to throw depends heavily on which approach a play uses.",
+   "evidence_status": "general_definition",
+   "deepens": "concept/progression-read",
+   "related": [
+    "off/qb-read-the-conflict"
+   ]
+  },
+  {
+   "id": "off/qb-hot-and-sight-adjust",
+   "kind": "concept",
+   "topic": "quarterback reads",
+   "title": "Hot throws and sight adjustments",
+   "definition": "When more rushers come than blockers, the quarterback throws immediately to a receiver who converts his route into the vacated area.",
+   "explanation": "The rule is to throw where the blitzer came from. Hot routes are built into protections that intentionally leave one rusher unblocked. Late identification by the quarterback turns a designed answer into a sack.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "sack_rate_allowed",
+    "off_havoc_allowed"
+   ],
+   "deepens": "concept/hot-route",
+   "related": [
+    "interaction/quick-game-vs-blitz"
+   ]
+  },
+  {
+   "id": "off/qb-timing-and-drops",
+   "kind": "concept",
+   "topic": "quarterback reads",
+   "title": "Drops and timing",
+   "definition": "The depth and number of steps in the quarterback's drop are matched to route depth so the ball comes out on time.",
+   "explanation": "Quick game uses one or three steps from the gun; intermediate concepts use five; play-action uses a fake and longer set. Throwing on rhythm gives receivers separation before the defender recovers. Holding the ball beyond the timing exposes protection, so timing is as much about sacks as completions.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "sack_rate_allowed",
+    "pass_ypa"
+   ],
+   "deepens": "technique/qb-footwork",
+   "related": [
+    "off/philosophy-west-coast"
+   ]
+  },
+  {
+   "id": "off/qb-decision-making",
+   "kind": "concept",
+   "topic": "quarterback reads",
+   "title": "Decision-making: accuracy, risk and the checkdown",
+   "definition": "Quarterback decisions balance the value of a downfield throw against the risk of an interception or sack.",
+   "explanation": "Good decision-makers take the open underneath throw when the deep read is covered and throw the ball away rather than take a drive-killing sack. Turnover-worthy decisions tend to be more stable from year to year than interception totals, which also reflect tipped balls and drops. The catalog holds team totals only, never individual quarterback evaluations.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "interception_rate_thrown",
+    "sack_rate_allowed",
+    "pass_ypa"
+   ],
+   "related": [
+    "off/qb-progression-vs-read"
+   ]
+  },
+  {
+   "id": "off/motion-purposes",
+   "kind": "concept",
+   "topic": "motion, tempo and play action",
+   "title": "Why offenses motion",
+   "definition": "Pre-snap motion changes the strength of the formation, gains leverage, creates running starts and tests the defense's coverage.",
+   "explanation": "A defender following motion across the formation suggests man coverage; defenders bumping over suggest zone. Jet motion threatens a sweep that moves linebackers, and short motion can create blocking angles or rubs. Motion also forces defensive communication at the worst moment.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "off_success_rate"
+   ],
+   "deepens": "concept/pre-snap-motion",
+   "related": [
+    "interaction/motion-reveals-coverage",
+    "def/disguise-rotation"
+   ],
+   "sources": [
+    "n9-arxiv-motion",
+    "n9-pff-motion"
+   ]
+  },
+  {
+   "id": "off/play-action-mechanics",
+   "kind": "concept",
+   "topic": "motion, tempo and play action",
+   "title": "Play-action: borrowing the run's reaction",
+   "definition": "The quarterback fakes a handoff so linebackers and safeties step toward the run, opening space behind them.",
+   "explanation": "Play-action works because defenders are taught to react to run keys. Research summaries in public analysis suggest it remains effective even without a strong rushing record, because the defensive reaction is to the action, not the statistic. Routes are usually designed into the space linebackers vacate.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "off_explosiveness",
+    "pass_ypa"
+   ],
+   "deepens": "concept/play-action",
+   "related": [
+    "interaction/play-action-vs-run-fit",
+    "off/play-action-bootleg"
+   ]
+  },
+  {
+   "id": "off/play-action-bootleg",
+   "kind": "concept",
+   "topic": "motion, tempo and play action",
+   "title": "Bootlegs and moving the launch point",
+   "definition": "After a run fake one way, the quarterback rolls the other way with a flood of receivers in front of him.",
+   "explanation": "Moving the launch point avoids interior pressure and simplifies the read to half the field. It punishes backside defenders who chase the run fake. An unblocked backside end who stays home is the built-in risk, so many bootlegs include a pulling lineman or tight end.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "pass_ypa"
+   ],
+   "deepens": "concept/bootleg",
+   "related": [
+    "off/run-outside-zone",
+    "off/pass-flood-sail"
+   ]
+  },
+  {
+   "id": "off/rpo-mechanics",
+   "kind": "concept",
+   "topic": "motion, tempo and play action",
+   "title": "RPO mechanics and the three-yard rule",
+   "definition": "On an RPO the line run-blocks while the quarterback reads one defender and either hands off or throws a quick pass.",
+   "explanation": "The read defender cannot defend both: if he fills against the run, the pass behind him is open; if he drops, the run has numbers. College rules allow ineligible linemen to be up to three yards downfield on a pass, compared with one yard in the NFL, which makes college RPOs easier to run; the ball must come out before linemen pass that limit.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "off_success_rate",
+    "rush_ypc"
+   ],
+   "deepens": "concept/rpo",
+   "related": [
+    "interaction/rpo-vs-conflict-defender",
+    "off/box-count-arithmetic"
+   ],
+   "sources": [
+    "n9-wiki-rpo"
+   ]
+  },
+  {
+   "id": "off/tempo-sugar-and-freeze",
+   "kind": "concept",
+   "topic": "motion, tempo and play action",
+   "title": "Freeze plays and hurry-up looks",
+   "definition": "Offenses line up quickly to force a defensive call, then check to a better play once the defense reveals itself.",
+   "explanation": "Fast alignment limits disguise; the defense must show its intended structure early. The offense then uses a sideline check or a quarterback audible. Defenses answer by having simple default calls for tempo situations.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "offensive_plays_per_game"
+   ],
+   "related": [
+    "off/philosophy-tempo",
+    "interaction/tempo-vs-disguise"
+   ]
+  },
+  {
+   "id": "off/situ-standard-passing-downs",
+   "kind": "concept",
+   "topic": "situational football",
+   "title": "Standard downs and passing downs",
+   "definition": "Standard downs are those where both run and pass are realistic; passing downs (second-and-long, third-and-medium or longer) favour the defense.",
+   "explanation": "Efficient offenses avoid passing downs by staying on schedule; defenses with strong pass rushes thrive on them. A team's success rate on standard downs is generally more stable than its passing-down results, which depend more on a few big plays.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "off_success_rate",
+    "third_down_rate"
+   ],
+   "deepens": "term/down-distance",
+   "related": [
+    "off/situ-third-down"
+   ]
+  },
+  {
+   "id": "off/situ-third-down",
+   "kind": "concept",
+   "topic": "situational football",
+   "title": "Third-down design",
+   "definition": "Third-down plays are designed around the distance needed, with man-beating routes on short yardage and protection-heavy concepts on long yardage.",
+   "explanation": "Third-and-short favours quarterback runs and quick man-beaters; third-and-long favours screens and deep crossers that convert only sometimes. Conversion rate depends heavily on the mix of distances faced, so first- and second-down efficiency drives it.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "third_down_rate",
+    "off_success_rate"
+   ],
+   "related": [
+    "off/situ-standard-passing-downs"
+   ]
+  },
+  {
+   "id": "off/situ-red-zone",
+   "kind": "concept",
+   "topic": "situational football",
+   "title": "Red-zone compression",
+   "definition": "Inside the 20 the field shortens, deep coverage collapses and windows tighten, so offenses lean on runs, quarterback runs, rubs and fades.",
+   "explanation": "Field goals instead of touchdowns are a major source of scoring differences between similar offenses. Quarterback runs add a blocker; back-shoulder and fade throws use the boundary. Finishing efficiency (points per opportunity) is only moderately stable year to year.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "off_points_per_opportunity",
+    "def_points_per_opportunity"
+   ],
+   "deepens": "concept/red-zone",
+   "related": [
+    "off/run-qb-power"
+   ]
+  },
+  {
+   "id": "off/situ-two-minute",
+   "kind": "concept",
+   "topic": "situational football",
+   "title": "Two-minute offense",
+   "definition": "Late in a half, offenses balance gaining yards with stopping the clock, using sideline routes, spikes and timeouts.",
+   "explanation": "The defense typically plays softer, so underneath completions are available, but a completion in bounds costs time. Clock management decisions (timeouts, spikes, runs) are a coaching skill visible in game outcomes more than in season statistics.",
+   "evidence_status": "general_definition",
+   "deepens": "concept/two-minute",
+   "related": [
+    "coaching/game-management"
+   ]
+  },
+  {
+   "id": "off/situ-four-minute",
+   "kind": "concept",
+   "topic": "situational football",
+   "title": "Four-minute offense: closing out a lead",
+   "definition": "Protecting a late lead, the offense runs the ball, keeps the clock moving and avoids incompletions and turnovers.",
+   "explanation": "First downs end the game, so conservative calls can be too conservative if they surrender possession. Running out the clock is easier with a reliable short-yardage run game.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "possession_share",
+    "rush_ypc"
+   ],
+   "deepens": "concept/four-minute",
+   "related": [
+    "off/situ-two-minute"
+   ]
+  },
+  {
+   "id": "off/situ-fourth-down",
+   "kind": "concept",
+   "topic": "situational football",
+   "title": "Fourth-down decisions",
+   "definition": "Going for it, punting or kicking a field goal depends on the distance, field position, score and relative strength of the teams.",
+   "explanation": "Public analysis of expected points has shown teams historically kicked too often in short-yardage situations, and aggression has increased. Conversion rate alone cannot judge decisions because teams choose which fourth downs to attempt.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "fourth_down_rate"
+   ],
+   "deepens": "coaching/fourth-down",
+   "related": [
+    "hypothesis/fourth-down-aggression"
+   ]
+  },
+  {
+   "id": "off/adj-vs-pressure",
+   "kind": "concept",
+   "topic": "adjustments and countermeasures",
+   "title": "Offensive answers to pressure",
+   "definition": "Offenses answer heavy pressure with quick game, screens, hot routes, extra protection and moving the launch point.",
+   "explanation": "Each answer has a cost: screens give up downfield plays, extra protection removes receivers. The choice depends on whether the pressure comes from the line winning one-on-one or from extra rushers. The catalog's sack and havoc figures show the result, not the cause.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "sack_rate_allowed",
+    "off_havoc_allowed"
+   ],
+   "related": [
+    "off/pass-screens",
+    "off/qb-hot-and-sight-adjust",
+    "off/protection-max"
+   ]
+  },
+  {
+   "id": "off/adj-vs-two-high",
+   "kind": "concept",
+   "topic": "adjustments and countermeasures",
+   "title": "Attacking two-high safety structures",
+   "definition": "Against two deep safeties, offenses run the ball into light boxes and attack the middle of the field and the seams.",
+   "explanation": "Two-high shells commit fewer defenders to the run, so efficient running and RPOs are the first answer; patient offenses accept modest gains. In the passing game, seams, digs and post routes split the safeties.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc",
+    "off_success_rate"
+   ],
+   "related": [
+    "def/two-high-philosophy",
+    "off/run-duo",
+    "off/pass-dagger"
+   ]
+  },
+  {
+   "id": "off/adj-vs-single-high",
+   "kind": "concept",
+   "topic": "adjustments and countermeasures",
+   "title": "Attacking single-high structures",
+   "definition": "Against one deep safety, offenses look for one-on-one matchups outside, flood the outside third and run crossing routes.",
+   "explanation": "Single-high defenses usually add a box defender, making runs harder and throws to isolated receivers easier. Crossers and floods attack the space the single safety cannot cover.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "pass_ypa",
+    "off_explosiveness"
+   ],
+   "related": [
+    "def/coverage-cover-3-structure",
+    "off/pass-y-cross",
+    "off/pass-flood-sail"
+   ]
+  },
+  {
+   "id": "off/adj-in-game",
+   "kind": "concept",
+   "topic": "adjustments and countermeasures",
+   "title": "In-game adjustment process",
+   "definition": "Between series and at halftime, staffs review what the defense showed and adjust calls, protections and tendencies.",
+   "explanation": "Booth coaches and tablets show alignments; adjustments usually mean changing which plays are used, not installing new ones. Offenses that script early plays partly use them to see how the opponent responds to specific formations.",
+   "evidence_status": "general_definition",
+   "related": [
+    "coaching/scripted-openers",
+    "coaching/self-scout"
+   ]
+  }
+ ]
+}

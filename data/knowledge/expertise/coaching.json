@@ -1,0 +1,314 @@
+{
+ "schema": "cfa.expertise.department.v1",
+ "department": "coaching",
+ "title": "Coaching Intelligence",
+ "scope": "Coaching philosophies, coaching trees, innovations, program construction, player development and game management.",
+ "authored_at": "2026-12-10",
+ "authorship": "Written for this project in our own words from general football knowledge, checked against the public sources listed in sources.json where an entry names them. No team-specific scheme, coaching intention or individual player evaluation is claimed.",
+ "entries": [
+  {
+   "id": "coach/philosophy-identity",
+   "kind": "concept",
+   "topic": "philosophy",
+   "title": "Program identity: an organising principle",
+   "definition": "Coaches often define an identity, such as physical running, defensive toughness or tempo, that shapes recruiting, practice and play-calling.",
+   "explanation": "A clear identity helps recruiting fit and simplifies teaching. The risk is rigidity when the roster or opponents change. Identity cannot be inferred from statistics alone; the catalog records outcomes, not intentions.",
+   "evidence_status": "general_definition",
+   "deepens": "coaching/identity",
+   "related": [
+    "coach/philosophy-simple-multiple"
+   ]
+  },
+  {
+   "id": "coach/philosophy-simple-multiple",
+   "kind": "concept",
+   "topic": "philosophy",
+   "title": "Simple versus multiple",
+   "definition": "Some staffs run a small set of concepts to perfection; others carry many to attack specific opponents.",
+   "explanation": "Simple systems reduce mistakes and help young players; multiple systems create matchup advantages for veteran rosters. The trade-off appears in turnover and penalty rates more than in yardage.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "penalty_yards_per_game",
+    "turnover_margin"
+   ],
+   "deepens": "coaching/simple-vs-multiple",
+   "related": [
+    "off/philosophy-air-raid"
+   ]
+  },
+  {
+   "id": "coach/philosophy-complementary",
+   "kind": "concept",
+   "topic": "philosophy",
+   "title": "Complementary football",
+   "definition": "Offense, defense and special teams make decisions with each other in mind: a strong defense might justify a conservative offense, a fast offense requires a deep defense.",
+   "explanation": "Complementary thinking connects pace, field position and turnovers across units. It explains why one unit's statistics depend partly on the others.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "possession_share",
+    "turnover_margin",
+    "off_field_position"
+   ],
+   "deepens": "coaching/complementary-football",
+   "related": [
+    "def/defensive-workload",
+    "off/possession-and-variance"
+   ]
+  },
+  {
+   "id": "coach/tree-concept",
+   "kind": "concept",
+   "topic": "coaching trees",
+   "title": "What a coaching tree is",
+   "definition": "A coaching tree maps coaches who worked under a head coach or coordinator and later led their own staffs.",
+   "explanation": "Trees spread schemes, practice methods and organisational ideas. Lineage is not destiny: assistants combine influences from several mentors, and a tree is a historical record, not a prediction of style.",
+   "evidence_status": "general_definition",
+   "deepens": "gap/coaching-lineages",
+   "related": [
+    "coach/tree-saban",
+    "coach/tree-walsh"
+   ]
+  },
+  {
+   "id": "coach/tree-saban",
+   "kind": "concept",
+   "topic": "coaching trees",
+   "title": "The Saban tree in college football",
+   "definition": "Many current head coaches worked on Nick Saban's staffs, including Kirby Smart, Lane Kiffin and Jimbo Fisher.",
+   "explanation": "Common threads publicly attributed to the tree include process-driven organisation, defensive structure and heavy recruiting investment. Individual coaches diverge, especially offensively.",
+   "evidence_status": "public_record",
+   "deepens": "coaching/staff-structure",
+   "related": [
+    "coach/tree-concept"
+   ],
+   "sources": [
+    "n9-cbs-sabantree"
+   ]
+  },
+  {
+   "id": "coach/tree-walsh",
+   "kind": "concept",
+   "topic": "coaching trees",
+   "title": "The Walsh tree and the West Coast offense",
+   "definition": "Bill Walsh's staffs produced head coaches such as Mike Holmgren, George Seifert, Dennis Green and Sam Wyche, spreading West Coast offensive principles.",
+   "explanation": "The tree's influence reached college football through assistants and through the passing concepts it popularised.",
+   "evidence_status": "public_record",
+   "related": [
+    "coach/tree-concept",
+    "off/philosophy-west-coast"
+   ],
+   "sources": [
+    "n9-espn-walshtree"
+   ]
+  },
+  {
+   "id": "coach/tree-air-raid",
+   "kind": "concept",
+   "topic": "coaching trees",
+   "title": "The Air Raid lineage",
+   "definition": "The Air Raid developed from Hal Mumme and Mike Leach's work in the late 1980s and 1990s, drawing on LaVell Edwards's BYU passing game.",
+   "explanation": "Its descendants spread the system across college and professional football, adapting it with zone runs and RPOs.",
+   "evidence_status": "public_record",
+   "related": [
+    "off/philosophy-air-raid",
+    "coach/tree-concept"
+   ],
+   "sources": [
+    "n9-wiki-airraid",
+    "n9-ringer-airraid"
+   ]
+  },
+  {
+   "id": "coach/innovation-rpo",
+   "kind": "concept",
+   "topic": "innovations",
+   "title": "The RPO innovation",
+   "definition": "Run-pass options grew in college football partly because college rules allow linemen further downfield on passes than the NFL.",
+   "explanation": "RPOs combined spread spacing, option reads and quick passes, and became a standard tool across levels.",
+   "evidence_status": "public_record",
+   "related": [
+    "off/rpo-mechanics"
+   ],
+   "sources": [
+    "n9-wiki-rpo"
+   ]
+  },
+  {
+   "id": "coach/innovation-spread-defense",
+   "kind": "concept",
+   "topic": "innovations",
+   "title": "Defensive innovation against the spread",
+   "definition": "Defenses responded to spread offenses with quarters coverage, tite fronts, hybrid safeties and simulated pressure.",
+   "explanation": "Each innovation addressed a specific spread advantage: quarters for run fits with two deep, tite to clog inside zone, hybrids for personnel flexibility.",
+   "evidence_status": "general_definition",
+   "related": [
+    "def/response-spread",
+    "def/tite-front-structure"
+   ]
+  },
+  {
+   "id": "coach/innovation-analytics",
+   "kind": "concept",
+   "topic": "innovations",
+   "title": "Analytics in coaching decisions",
+   "definition": "Staffs increasingly use expected points and win probability to guide fourth-down, two-point and timeout decisions.",
+   "explanation": "Adoption has grown but varies. The catalog can observe fourth-down rates but not the reasoning behind decisions.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "fourth_down_rate"
+   ],
+   "related": [
+    "off/situ-fourth-down"
+   ]
+  },
+  {
+   "id": "coach/staff-structure",
+   "kind": "concept",
+   "topic": "program construction",
+   "title": "Staff structure and analysts",
+   "definition": "College staffs combine on-field assistants, quality-control coaches, analysts, recruiting staff and strength coaches.",
+   "explanation": "NCAA rules limit the number of on-field assistants; analyst staffs expanded to support scouting and recruiting. Larger support staffs are associated with resource-rich programs.",
+   "evidence_status": "general_definition",
+   "deepens": "coaching/staff-structure",
+   "related": [
+    "coach/philosophy-identity"
+   ]
+  },
+  {
+   "id": "coach/roster-construction",
+   "kind": "concept",
+   "topic": "program construction",
+   "title": "Roster construction",
+   "definition": "Programs balance classes by position and age so no position empties at once, using high school recruits, transfers and walk-ons.",
+   "explanation": "Construction affects depth, experience and continuity. The House settlement's 105-player roster limits (replacing the 85-scholarship limit) change how many walk-ons programs can keep.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "four_class_talent",
+    "returning_production",
+    "portal_net"
+   ],
+   "deepens": "roster/construction",
+   "related": [
+    "rec/house-settlement",
+    "rec/portal-strategy"
+   ]
+  },
+  {
+   "id": "coach/continuity",
+   "kind": "concept",
+   "topic": "program construction",
+   "title": "Staff and roster continuity",
+   "definition": "Continuity of coaches and players reduces installation time and mental errors.",
+   "explanation": "Coordinator changes reset terminology; returning production measures roster continuity. Public research suggests returning production predicts some improvement, especially on defense.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "returning_production",
+    "penalty_yards_per_game"
+   ],
+   "deepens": "roster/continuity",
+   "related": [
+    "hypothesis/returning-roster"
+   ]
+  },
+  {
+   "id": "coach/coach-change",
+   "kind": "concept",
+   "topic": "program construction",
+   "title": "Coaching changes",
+   "definition": "A new head coach often changes scheme, staff and roster composition, with effects that take seasons to show.",
+   "explanation": "Early results are noisy; transfer movement typically spikes during transitions. Studies in this project treat coach-change effects as uncertain.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "portal_net",
+    "returning_production"
+   ],
+   "related": [
+    "hypothesis/coach-change"
+   ]
+  },
+  {
+   "id": "coach/develop-vs-acquire",
+   "kind": "concept",
+   "topic": "player development",
+   "title": "Developing versus acquiring talent",
+   "definition": "Programs can build through multi-year development of recruits or by acquiring experienced transfers.",
+   "explanation": "The portal era made acquisition faster but less stable. Development programs depend on retaining players through redshirt and backup years.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "four_class_talent",
+    "portal_net",
+    "returning_production"
+   ],
+   "deepens": "coaching/develop-vs-acquire",
+   "related": [
+    "rec/portal-strategy",
+    "rec/development-pipeline"
+   ]
+  },
+  {
+   "id": "coach/practice-design",
+   "kind": "concept",
+   "topic": "player development",
+   "title": "Practice design",
+   "definition": "Practice is organised into individual, group, team and situational periods, with limits on contact and hours set by NCAA rules.",
+   "explanation": "Efficient practices maximise repetitions; tempo practices aid conditioning. Practice design is invisible to statistics.",
+   "evidence_status": "general_definition",
+   "deepens": "development/practice-calendar",
+   "related": [
+    "coach/staff-structure"
+   ]
+  },
+  {
+   "id": "coach/strength-conditioning",
+   "kind": "concept",
+   "topic": "player development",
+   "title": "Strength and conditioning",
+   "definition": "Strength programs build size, speed and durability, especially for linemen who arrive needing years of development.",
+   "explanation": "Physical development is a main reason lines are older than skill positions on many depth charts.",
+   "evidence_status": "general_definition",
+   "deepens": "development/strength-conditioning",
+   "related": [
+    "rec/development-pipeline"
+   ]
+  },
+  {
+   "id": "coach/play-calling",
+   "kind": "concept",
+   "topic": "game management",
+   "title": "Play-calling and communication",
+   "definition": "Play-callers use scripts, call sheets, signals and booth information to choose plays.",
+   "explanation": "Communication methods, such as wristbands, signs and in-helmet communication, affect tempo and disguise. The catalog cannot observe play-calling intent.",
+   "evidence_status": "general_definition",
+   "deepens": "coaching/play-calling-communication",
+   "related": [
+    "off/adj-in-game"
+   ]
+  },
+  {
+   "id": "coach/game-management",
+   "kind": "concept",
+   "topic": "game management",
+   "title": "Game management",
+   "definition": "Timeouts, clock management, challenges and end-of-half decisions.",
+   "explanation": "Game management decides close games but leaves weak traces in season statistics.",
+   "evidence_status": "general_definition",
+   "deepens": "coaching/game-management",
+   "related": [
+    "off/situ-two-minute"
+   ]
+  },
+  {
+   "id": "coach/self-scouting",
+   "kind": "concept",
+   "topic": "game management",
+   "title": "Self-scouting",
+   "definition": "Staffs review their own tendencies to avoid becoming predictable.",
+   "explanation": "Self-scouting breaks tendencies by formation, down and field zone. It usually happens during bye weeks.",
+   "evidence_status": "general_definition",
+   "deepens": "coaching/self-scout",
+   "related": [
+    "off/complementary-structure"
+   ]
+  }
+ ]
+}

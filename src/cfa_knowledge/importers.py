@@ -643,6 +643,9 @@ class Importer:
         for key in entries:
             file_entry(key)
         self.public_knowledge = public_knowledge.file_all(self, ledger, data)
+        # Ninth pass: the six expertise departments deepen the library and name the indicators that bear on each entry.
+        from . import expertise as departments
+        self.expertise_departments = departments.file_all(self, concepts=data)
 
     def acquisition(self):
         """Run the committed source inventory and expertise review through the ten-stage acquisition process."""
