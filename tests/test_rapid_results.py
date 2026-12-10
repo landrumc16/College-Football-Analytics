@@ -186,3 +186,32 @@ def test_public_snapshot_publishes_presentation_strings_for_the_page():
     assert display(dict(event, status='corrected', model_ingestion_allowed=True), records)['label'] == 'Corrected — CFBD Verified'
     assert display(dict(event, status='disputed'), records)['label'] == 'Disputed — Pending'
     assert display(dict(event, status='disputed', model_ingestion_allowed=True), records)['label'] == 'Verified Final — Update Disputed'
+
+
+def test_older_observation_matching_a_verified_final_is_acknowledged_not_redispatched(tmp_path, monkeypatch):
+    """Production issue #181: an official-feed batch that missed its first publication became permanently stale once
+    CFBD re-verified the same final, so the publisher refused it on every dispatch and never recorded it."""
+    from cfb_analytics.rapid_results_cli import main
+    import sys
+    cfbd = {'retrieved_at': '2026-11-27T20:00:00Z', 'games': [dict(SCHEDULE[0], completed=True, home_score=48, away_score=27)]}
+    for name, value in [('schedule', {'schedule': SCHEDULE}), ('sources', {'enabled': True, 'sources': SOURCES}), ('cfbd', cfbd),
+                        ('inbox', {'batch_id': 'first', 'observations': [{'observation': row()}]})]:
+        (tmp_path / name).write_text(json.dumps(value))
+    args = ['rapid']
+    for k in ('inbox', 'schedule', 'sources', 'state', 'output', 'archive'):
+        args += ['--' + k, str(tmp_path / k)]
+    monkeypatch.setattr(sys, 'argv', args + ['--cfbd-snapshot', str(tmp_path / 'cfbd')]); main()
+    assert json.loads((tmp_path / 'output').read_text())['events'][0]['status'] == 'confirmed'
+    # A second batch re-observes the same final, observed before the verification time: identical score.
+    late = row(); late['observed_at'] = '2026-11-26T20:05:00Z'
+    (tmp_path / 'inbox').write_text(json.dumps({'batch_id': 'late', 'observations': [{'observation': late}]}))
+    before = json.loads((tmp_path / 'state').read_text())['events']
+    monkeypatch.setattr(sys, 'argv', args); main()
+    state = json.loads((tmp_path / 'state').read_text())
+    assert state['processed_batch_ids'] == ['first', 'late'] and state['events'] == before
+    # The safeguard is unchanged for anything that disagrees: an older observation with a different score is refused.
+    wrong = row(41); wrong['observed_at'] = '2026-11-26T20:06:00Z'
+    (tmp_path / 'inbox').write_text(json.dumps({'batch_id': 'wrong', 'observations': [{'observation': wrong}]}))
+    with pytest.raises(ValueError):
+        main()
+    assert 'wrong' not in json.loads((tmp_path / 'state').read_text())['processed_batch_ids']
