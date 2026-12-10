@@ -24,14 +24,17 @@ def _no_live_poll_requests(monkeypatch):
 
 
 # ---- execution-time safeguard -----------------------------------------------------------------------------------------
-# The suite normally takes ~35-50 s and its slowest test ~6 s. A test over 60 s, or a full run over 5 minutes, means an
-# unintended network call or sleep (the Nov 30 regression took ~20 minutes) and fails the run at pull-request time.
-# The deployment sets CFB_TIME_BUDGET=warn so slowness there is reported but never blocks publishing the site.
+# A test over 60 s, or a full run over 6 minutes, means an unintended network call or sleep (the Nov 30 regression took
+# ~20 minutes) and fails the run at pull-request time. The deployment sets CFB_TIME_BUDGET=warn so slowness there is
+# reported but never blocks publishing the site.
+# Budget history: 300 s until 2026-12-10, then 360 s (owner-approved). The suite grew from ~1,040 tests (~50 s) to
+# ~1,416 (~250 s uncontended) with the Records Room acceptance tests, and identical runs vary 182-321 s across CI
+# runners; no test's own runtime regressed. Evidence: docs/TEST-SUITE-RUNTIME.md.
 import os
 import time
 
 TEST_LIMIT = float(os.environ.get('CFB_TEST_LIMIT_SECONDS', 60))
-SUITE_LIMIT = float(os.environ.get('CFB_SUITE_LIMIT_SECONDS', 300))
+SUITE_LIMIT = float(os.environ.get('CFB_SUITE_LIMIT_SECONDS', 360))
 FULL_SUITE = 900                       # collected tests: only a full run is held to the suite budget
 _ENFORCE = os.environ.get('CFB_TIME_BUDGET', 'enforce') != 'warn'
 _started = time.monotonic()
@@ -52,7 +55,7 @@ def pytest_runtest_makereport(item, call):
 def pytest_sessionfinish(session, exitstatus):
     elapsed = time.monotonic() - _started
     if session.testscollected >= FULL_SUITE and elapsed > SUITE_LIMIT:
-        message = f'Full test suite took {elapsed:.0f}s (budget {SUITE_LIMIT:.0f}s; normally under a minute)'
+        message = f'Full test suite took {elapsed:.0f}s (budget {SUITE_LIMIT:.0f}s; normally about four minutes)'
         print(f'\n::{"error" if _ENFORCE else "warning"}::{message}')
         if _ENFORCE and session.exitstatus == 0:
             session.exitstatus = 1
