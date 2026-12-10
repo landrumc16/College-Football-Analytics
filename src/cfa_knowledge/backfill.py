@@ -64,7 +64,7 @@ class Backfill:
                                 "failed_items": [f"{c['kind']} {c['season']}" for c in receipt["calls"] if c["status"] != "ok"]}
         for season in BACKFILL:
             self.season(season)
-        for step in (self.season_stats, self.returning, self.portal):
+        for step in (self.season_stats, self.returning, self.portal, self.special_teams_plays):
             step()
         self.report["skipped_unresolved"] = dict(self.report["skipped_unresolved"].most_common(25))
         return self.report
@@ -246,6 +246,44 @@ class Backfill:
         self._team_season("portal-counts", "portal", "Transfer Portal Counts", "retention_cohort",
                           lambda r: {"portal_counts": r, "note": "counts only; no player identities are filed"}, range(2021, 2027),
                           ["transfers"])
+
+
+    def special_teams_plays(self):
+        """DR-3 (owner-approved 2026-12-09): team-season special-teams play counts derived from the permitted private play
+        snapshot. Filed as `statistics` with their own receipt; one record per team-season, beside (not replacing) the
+        provider's special_teams_stat."""
+        receipt = _load("special_teams_plays-receipt.json")
+        if not receipt:
+            return
+        rev = self.imp.evidence(ACQUIRED / "special_teams_plays-receipt.json", "DR-3 special-teams play extraction receipt")
+        rid = cfa_id("run_receipt", "special-teams-plays/" + receipt["extracted_at"])
+        self._file({"record_id": rid, "kind": "run_receipt", "title": "DR-3 special-teams play extraction (private snapshot)",
+                    "payload": {k: receipt[k] for k in ("approval", "source", "snapshot_commit", "extracted_at", "raw_retained",
+                                                        "person_level_records_filed")},
+                    "source_ids": ["cfbd"], "facets": {"subject": ["acquisition", "run-receipt", "special teams"]}, "verification": "verified",
+                    "provenance": "observed", "links": [self.imp.link("documents", rev)]})
+        filed = 0
+        for season in range(2016, 2026):
+            name = f"special_teams_plays-{season}.json"
+            doc = _load(name)
+            if not doc:
+                continue
+            ev = self._ev(name)
+            with self.catalog.transaction():
+                for team, row in doc["data"].items():
+                    tid = self.school(team)
+                    if not tid:
+                        self.report["skipped_unresolved"][team] += 1
+                        continue
+                    self._file({"record_id": cfa_id("statistics", f"special-teams-plays/{season}/{team}"), "kind": "statistics",
+                                "title": f"{team} {season}: Special-Teams Play Counts",
+                                "payload": {"season": season, "team": team, "program_id": tid, "scope": "team-level",
+                                            "special_teams_plays": row, "fields_note": doc["fields_note"]},
+                                "source_ids": ["cfbd"], "epistemic": "derived_statistic", "verification": "registered", "provenance": "derived",
+                                "facets": {"season": [str(season)], "school": [tid], "subject": ["special teams", "play counts"]},
+                                "links": [self.imp.link("documents", ev), self.imp.link("derived_from", rid)]})
+                    filed += 1
+        self.report["special-teams-plays"] = filed
 
 
 def file_acquired(imp):

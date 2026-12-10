@@ -20,8 +20,11 @@ that already owns that record type. There is no second knowledge store. The impo
 
 ## Graduated validation
 
+Established football knowledge follows the practical public-knowledge standard (`src/cfa_knowledge/public_knowledge.py`, `docs/knowledge/PUBLIC-KNOWLEDGE.md`): no academic citation, original publication, page number or individual expert approval is required. Disputed claims record every conflicting account. Player evaluations, team-specific tactical assertions and original statistical findings keep the stronger standards below.
+
 | Claim type | Needs | Human expert |
 |---|---|---|
+| **Established public knowledge** (rules, history, eligibility, widely described schemes) | One reliable public website reference: title, link, date accessed, restrictions; knowledge written independently (owner direction, 2026-12-09) | No |
 | Basic definition | First-party definition; no team or result claimed | No |
 | Established concept | One authoritative published description (coaching literature, rulebook) | No |
 | Historical fact | One primary source with a located passage, or two independent secondary ones | No |
@@ -64,3 +67,36 @@ One entry (spread formation, a basic definition) validates as verified. Historic
 
 - The library hosts checked (archive.org, openresearchlibrary.org, en.wikisource.org, iro.uiowa.edu, libguides.library.nd.edu, www.wikidata.org) are outside the network policy, and the request to allow www.gutenberg.org was declined. Either allow a named host list, or supply copies. The process then records the check, verifies the year and extracts passages. Sixth pass: each host's value and minimum permission is in `LIBRARY-HOSTS.md`, and every pending citation has a precise external research request in `CITATION-RESEARCH-REQUESTS.md`.
 - Re-evaluation dates are filed: blocked items are due 30 days after this check.
+
+## Continuous public discovery (seventh pass)
+
+Public football knowledge under the practical standard grows in batches through one loop
+(`src/cfa_knowledge/discovery.py`). The importer files the loop on every build.
+
+| Step | Automated or manual | Where |
+|---|---|---|
+| Build the agenda: public-knowledge gaps, library concepts still waiting for public support, principle studies with no public statement, open Version 10 research-agenda items (read only) | Automated | `discovery.agenda`; `python -m cfa_knowledge.discovery agenda` |
+| Read public pages and write each entry in our own words, with status, sources and contradictions | **Manual** | a batch file in `data/knowledge/public/batches/` |
+| Validate the batch: https, a known restriction category, no blocked host, 20-700 characters, no long quotation, sources present, disputed entries keep every position, no player evaluations, no duplicate titles | Automated | `discovery.check_batch`; `python -m cfa_knowledge.discovery check <batch>` |
+| Merge into the ledger, file claims, sources and concept links | Automated | `discovery.merge`, `public_knowledge.file` |
+| Connect each entry to library concepts and FBS programs | Automated | `discovery.connect` |
+| Test measurable claims against the record and file the evaluation beside the public statement (its status is never changed by our data) | Automated | `seventh_studies`, `public_knowledge` rule checks |
+| File the run receipt and the next agenda items | Automated | `discovery.file_cycle` |
+
+No paid model or service is used and nothing fetches pages automatically. Runs are logged in
+`data/knowledge/public/discovery-runs.json`. Run `2026-12-09-r1` added 75 sources and 83 entries. Run `2026-12-09-r2`
+was blocked: this environment's network policy refuses public reference and news hosts. It is filed as a blocked run
+with zero pages read. To unblock it, add the hosts in the environment's network settings (Allowed domains), then
+rerun the planned batches.
+
+## Principles tested against the record (seventh pass)
+
+| Public principle | Our 2014-2025 result | Verdict |
+|---|---|---|
+| Efficiency matters more than explosiveness | 8.3 points of margin per SD of success-rate differential against 2.6 for explosiveness (difference 95% 5.4 to 6.1, both halves) | Supported |
+| Disruptive defenses (havoc) allow less per play | r -0.29 (95% -0.33 to -0.24); havoc repeats year to year (r 0.58) | Supported |
+| A fast offense makes its defense look worse per game than per play | pace raises yards allowed per game more than per play (difference in r 0.22, 95% 0.19 to 0.25) | Supported |
+| Finishing drives matters beyond efficiency | 4.4 points of margin per point per opportunity at equal success rate (95% 4.0 to 4.8) | Supported |
+| Champions sign at least 50% blue-chip recruits | 5 of 7 champions met it; Michigan 2023 (37%) and Indiana 2025 (8.5%) did not. Teams at or above 50% finished top four 31% of the time against 1% below it | Not supported as a rule; a strong tendency |
+
+Each result is filed as `evaluation/principle/<study>` and linked to its verdict, the public entry and the library concept.

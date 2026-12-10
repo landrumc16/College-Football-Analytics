@@ -95,7 +95,7 @@ def test_reviewed_release_manifests_and_selection_are_per_branch():
     # Temporary v7-development event-driven release manifest (release preparation); remove after that merge.
     # The freshness-reliability manifest is the reviewed exception for that pull request (see the test below).
     manifests = guard.load_manifests(MANIFEST_DIR)
-    assert [m["head_ref"] for m in manifests] == ["feature/adaptive-poll-monitoring", "ai-research-adapter", "feature/authoritative-first-polls", "cfp-group-bid-disclosure", "hotfix/cfp-provider-round-labels", "data/restore-coaches-week14", "feature/compact-tables", "fix-conference-title-games", "fix/derived-analytics-freshness", "fix/essential-quota-floor", "fix/favorite-next-game", "fix/floor-publication-waves", "feature/free-poll-sources", "freshness-alert-flapping", "freshness-reliability", "fix/game-day-final-detection", "fix/sticky-tables-hype", "feature/hype-ranking-depth", "foundation/knowledge-architecture", "chore/retire-legacy-spreadsheet", "fix/missed-schedule-recovery", "fix/multisource-lifecycle", "fix/official-bracket-simulation", "feature/poll-publication-latency", "fix/poll-recovery-chain-safety", "fix/poll-site-team-names", "fix/poll-week-test-and-authoritative-polls", "feature/postseason-calendar-assignments", "feature/publication-independence", "fix/rapid-official-feed-dispatch", "feature/research-bot", "fix/shared-acquisition-control", "fix/timely-acquisition", "feature/universal-ranking-acquisition", "hotfix/v10-live-audit-build-stamp", "v10-development", "v10-pass-b-sync", "v10-pass-b", "v10-pass-c", "v10-pass-d", "v7-development", "v9-development", "fix/watcher-test-network-isolation"]
+    assert [m["head_ref"] for m in manifests] == ["feature/adaptive-poll-monitoring", "ai-research-adapter", "feature/authoritative-first-polls", "cfp-group-bid-disclosure", "hotfix/cfp-provider-round-labels", "data/restore-coaches-week14", "feature/compact-tables", "fix-conference-title-games", "fix/derived-analytics-freshness", "fix/essential-quota-floor", "fix/favorite-next-game", "fix/floor-publication-waves", "feature/free-poll-sources", "freshness-alert-flapping", "freshness-reliability", "fix/game-day-final-detection", "fix/sticky-tables-hype", "feature/hype-ranking-depth", "foundation/knowledge-architecture", "foundation/seventh-pass", "chore/retire-legacy-spreadsheet", "fix/missed-schedule-recovery", "fix/multisource-lifecycle", "fix/official-bracket-simulation", "feature/poll-publication-latency", "fix/poll-recovery-chain-safety", "fix/poll-site-team-names", "fix/poll-week-test-and-authoritative-polls", "feature/postseason-calendar-assignments", "feature/publication-independence", "fix/rapid-official-feed-dispatch", "feature/research-bot", "fix/shared-acquisition-control", "fix/timely-acquisition", "feature/universal-ranking-acquisition", "hotfix/v10-live-audit-build-stamp", "v10-development", "v10-pass-b-sync", "v10-pass-b", "v10-pass-c", "v10-pass-d", "v7-development", "v9-development", "fix/watcher-test-network-isolation"]
     release = next(m for m in manifests if m["head_ref"] == "v7-development")
     assert release["added_file_patterns"] == {} and release["modified_additive_only"] == {} and release["modified_exact"] == {}
     assert guard.select_manifest(manifests, "v7-development", True) is release
@@ -365,3 +365,16 @@ def test_cfp_seed_line_manifest_pins_only_the_reviewed_home(monkeypatch):
     assert len(rejected) == 2
     monkeypatch.setattr(guard, "file_sha256", lambda p: "0" * 64)          # any further edit after review
     assert guard.evaluate(rows, m, "hotfix/cfp-provider-round-labels", True, none_removed)[1]
+
+
+def test_seventh_pass_manifest_extends_the_foundation_without_new_protected_edits():
+    seventh, foundation = _manifest("foundation/seventh-pass"), _manifest("foundation/knowledge-architecture")
+    assert set(foundation["added_files"]) <= set(seventh["added_files"])
+    # The foundation's reviewed entries are carried unchanged; the only additional pins are knowledge-package files that the
+    # foundation (now on main) added and this pass edits. No protected engine, web or stylesheet file is newly pinned.
+    assert {p: seventh["modified_exact"][p] for p in foundation["modified_exact"]} == foundation["modified_exact"]
+    extra = set(seventh["modified_exact"]) - set(foundation["modified_exact"])
+    assert extra and all(p.startswith(("src/cfa_knowledge/", "data/knowledge/")) for p in extra)
+    assert extra <= set(foundation["added_files"])
+    assert seventh["added_file_patterns"] == seventh["modified_additive_only"] == {}
+    assert not any(p.startswith(("src/cfb_analytics/", "web/")) for p in set(seventh["added_files"]) - set(foundation["added_files"]))

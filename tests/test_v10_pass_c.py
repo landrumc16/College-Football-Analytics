@@ -113,7 +113,10 @@ def test_research_specialists_are_background_and_zero_cost():
     assert intelligence.validate_registry() == []
 
 
-def test_personnel_acquisition_waits_for_selection_sunday_and_budget():
+def test_personnel_acquisition_waits_for_selection_sunday_and_budget(monkeypatch, tmp_path):
+    # Plan against an empty derived directory: production files the acquired seasons in research/v10/personnel,
+    # so the live directory no longer has seasons left to grant once acquisition has run.
+    monkeypatch.setattr(personnel, 'DERIVED', tmp_path)
     before = datetime(2026, 12, 6, 20, tzinfo=timezone.utc)
     granted, reason = personnel.acquisition_plan(before, remaining=900, days_to_reset=20)
     assert granted == [] and 'after Selection Sunday' in reason

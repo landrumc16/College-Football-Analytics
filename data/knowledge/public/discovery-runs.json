@@ -1,0 +1,42 @@
+{
+ "schema": "cfa-discovery-runs/1",
+ "note": "Every discovery run is recorded, including runs that learned nothing; an unsuccessful run is never replaced by invented content.",
+ "runs": [
+  {
+   "id": "2026-12-09-r1",
+   "date": "2026-12-09",
+   "outcome": "completed",
+   "method": "public web search with page review (session tools)",
+   "queries": 26,
+   "sources_recorded": 75,
+   "entries_written": 83,
+   "filed_as": "data/knowledge/public-knowledge.json"
+  },
+  {
+   "id": "2026-12-09-r2",
+   "date": "2026-12-09",
+   "outcome": "blocked: public sites unreachable",
+   "method": "four parallel discovery passes (offense, defense, coaching/recruiting/development, programs/pro outcomes/predictive research)",
+   "pages_read": 0,
+   "sources_recorded": 0,
+   "entries_written": 0,
+   "cause": "The cloud environment's network policy allows only the project's data and conference hosts; public reference and news hosts did not resolve.",
+   "hosts_refused_examples": [
+    "en.wikipedia.org",
+    "www.ncaa.org",
+    "www.espn.com",
+    "www.cbssports.com",
+    "www.foxsports.com",
+    "www.nbcsports.com"
+   ],
+   "attempted_remedy": "A request to add public reference hosts to the environment allowlist was rejected by the environments service; nothing changed.",
+   "next_action": "When the owner allows public reference hosts (environment settings, Network access), rerun the agenda's priority items as batches in data/knowledge/public/batches/.",
+   "planned_scope": [
+    "offensive systems and position techniques",
+    "defensive systems, offense-defense interactions, special teams",
+    "coaching trees and philosophies, recruiting, player development, roster construction",
+    "program histories, conferences, championship structures, professional outcomes, predictive research"
+   ]
+  }
+ ]
+}

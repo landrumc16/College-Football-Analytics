@@ -28,9 +28,10 @@ TOPICS = {
         "question_key": "returning-production-vs-improvement", "source_key": "cfbd-api", "endpoint": "/player/returning",
         "approval_item": "returning production", "call_kinds": ["returning"], "file_prefix": "returning", "record_kind": "development_measure", "record_prefix": "returning-production",
         "value": lambda p: p["returning_production"].get("percentPPA"), "valid": lambda v: 0 <= v <= 1,
-        "anomaly_rule": ("A share outside 0-1 arises when the prior season's total predicted points added is near zero or negative, "
-                         "so the ratio is unstable. Such values stay filed as the provider gave them, are flagged here, and the "
-                         "study reports its result with and without them."),
+        "anomaly_rule": ("A share outside 0-1 arises when the departed players had net negative predicted points added (a share "
+                         "just above 1), when last season's team total was small (an unstable ratio), or when the returning players' "
+                         "total was negative. Such values stay filed as the provider gave them, are flagged here, reconciled in "
+                         "reconciliation.py, and the study reports its result with and without them."),
         "person_level": False, "study_key": "returning-production-vs-improvement",
         "follow_up": ["Re-run the study when the 2027 season is filed (research cycle, H-01).",
                       "Person-level returning production waits on DR-1 (names) and DR-2 (CFBD reply)."]},
