@@ -176,8 +176,16 @@ def test_cross_cabinet_investigations_are_filed_with_their_inputs(built):
 
 
 def test_the_concept_library_is_filed_with_evidence_status(built):
-    concepts = built["catalog"].current(["concept", "countermeasure", "historical_event", "scheme_fit_hypothesis"])
+    filed = built["catalog"].current(["concept", "countermeasure", "historical_event", "scheme_fit_hypothesis"])
+    # Ninth-pass expertise entries are concepts too; they follow their own department contract (checked below).
+    expertise = [r for r in filed if "expertise" in r["facets"].get("subject", [])]
+    concepts = [r for r in filed if r not in expertise]
     assert len(concepts) >= 50
+    from cfa_knowledge import expertise as departments
+    assert len(expertise) == sum(1 for _, e in departments.entries() if e["kind"] == "concept")
+    for r in expertise:
+        assert (r["epistemic"], r["verification"]) == departments.STATUS[r["payload"]["evidence_status"]]
+        assert "school" not in r["facets"]  # general football knowledge, never a team-specific evaluation
     from cfa_knowledge.discovery import load_all
     from cfa_knowledge.importers import source
     from cfa_knowledge.public_knowledge import LEDGER, reevaluate
