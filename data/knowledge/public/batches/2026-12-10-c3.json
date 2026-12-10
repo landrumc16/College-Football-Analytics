@@ -1,0 +1,74 @@
+{
+ "batch": "c3",
+ "accessed": "2026-12-10",
+ "cycle": 3,
+ "method": "public web search (session search tool); result summaries reviewed, linked pages not opened because this environment's network policy blocks page fetches. Agenda: the discovery agenda's priority-1 items left unsupported by cycles 1-2 (field position rules, recruiting rules, special teams, technique).",
+ "queries": [
+  "college football field goal percentage by distance FBS 40-49 yards 50+ yards make rate",
+  "NCAA football grayshirt blueshirt definition rule counter initial enrollment",
+  "NCAA football official visits unofficial visits rule change number of official visits",
+  "college football hash marks width 40 feet NCAA vs NFL 18 feet 6 inches inbounds lines history",
+  "mesh concept read rules versus man coverage zone coverage sit settle",
+  "college football early signing period national letter of intent eliminated commitment versus signing 2024"
+ ],
+ "sources": [
+  {"id": "c3-wiki-field", "title": "American football field", "url": "https://en.wikipedia.org/wiki/American_football_field", "publisher": "Wikipedia", "restriction": "WIKI", "review": "search summary"},
+  {"id": "c3-wiki-hash", "title": "Hash mark (sports)", "url": "https://en.wikipedia.org/wiki/Hash_mark_(sports)", "publisher": "Wikipedia", "restriction": "WIKI", "review": "search summary"},
+  {"id": "c3-ua-rules", "title": "College football rules vs NFL", "url": "https://www.underarmour.com/en-us/t/playbooks/football/college-football-rules-vs-nfl", "publisher": "Under Armour", "restriction": "BLOG", "review": "search summary"},
+  {"id": "c3-si-shirts", "title": "Mailbag: Why Shirt Color Matters in Recruiting", "url": "https://www.si.com/.amp/college/2019/01/30/signing-day-blueshirt-grayshirt-scholarship-rules-mailbag", "publisher": "Sports Illustrated", "restriction": "NEWS", "review": "search summary"},
+  {"id": "c3-espn-blueshirts", "title": "Rise of blueshirts", "url": "https://insider.espn.com/insider/story/_/id/10431213", "publisher": "ESPN", "restriction": "NEWS", "review": "search summary"},
+  {"id": "c3-cbs-visits", "title": "NCAA approves rule allowing prospects to take an unlimited number of official recruiting visits", "url": "https://www.cbssports.com/college-football/news/ncaa-approves-rule-allowing-prospects-to-take-an-unlimited-number-of-official-recruiting-visits", "publisher": "CBS Sports", "restriction": "NEWS", "review": "search summary"},
+  {"id": "c3-ncaa-visit-cap", "title": "DI football oversight committees adopt legislation for recruiting visits", "url": "https://www.ncaa.org/news/2023/11/30/media-center-di-football-oversight-committees-adopt-legislation-for-recruiting-visits-photo-shoots-during-unofficial-visits.aspx", "publisher": "NCAA", "restriction": "OFFICIAL", "review": "search summary"},
+  {"id": "c3-ncaa-visit-waiver", "title": "FBS blanket waiver suspends school limit on number of football official visits", "url": "https://www.ncaa.org/news/2024/11/8/media-center-fbs-blanket-waiver-suspends-school-limit-on-number-of-football-official-visits.aspx", "publisher": "NCAA", "restriction": "OFFICIAL", "review": "search summary"},
+  {"id": "c3-fox-esp", "title": "College football's early signing period moves up to before conference championship games", "url": "https://www.foxsports.com/articles/cfb/college-footballs-early-signing-period-moves-up-3-weeks-to-before-conference-championship-games", "publisher": "FOX Sports", "restriction": "NEWS", "review": "search summary"},
+  {"id": "c3-cbs-nsd-2024", "title": "National Signing Day 2024 tracker", "url": "https://www.cbssports.com/college-football/news/national-signing-day-2024-tracker-college-football-recruiting-rankings-key-commitments/live/", "publisher": "CBS Sports", "restriction": "NEWS", "review": "search summary"}
+ ],
+ "entries": [
+  {
+   "slug": "hash-marks-1993",
+   "domain": "rules",
+   "title": "College hash marks: 40 feet apart since 1993",
+   "knowledge": "College hash marks are 40 feet apart (60 feet from each sideline); the NFL's are 18 feet 6 inches apart, in line with the goalposts. College used the high-school spacing (one third of the field width, about 53 feet) until 1993. Wider college hashes leave a short and a wide side of the field on most snaps.",
+   "status": "partially_supported",
+   "sources": ["c3-wiki-field", "c3-wiki-hash", "c3-ua-rules"],
+   "confidence": "moderate",
+   "revisits": ["pk/1933-inbounds"],
+   "contradiction": "Sources disagree on when the NFL left the 40-foot spacing (one says the NFL used it 1945-1971, another dates the current NFL spacing to 1972). The 1933 origin of inbounds lines is still not confirmed by a second source.",
+   "testable": "Not testable from catalog records; a rules reference with dated editions would settle it."
+  },
+  {
+   "slug": "shirts-and-initial-counters",
+   "domain": "recruiting",
+   "title": "Grayshirts and blueshirts manage the initial-scholarship count",
+   "knowledge": "Neither term is an NCAA category. A grayshirt delays full-time enrollment a semester so the scholarship counts toward the next class; a blueshirt is a player not classified as recruited (for example a walk-on without an official visit or in-home contact) who receives aid and so need not count against the annual limit of 25 initial scholarships. Both arose under the 85-scholarship model; their role under the 105-player roster limit is not established here.",
+   "status": "partially_supported",
+   "sources": ["c3-si-shirts", "c3-espn-blueshirts"],
+   "confidence": "moderate",
+   "revisits": ["pk/grayshirt"],
+   "testable": "Not testable from catalog records (no enrollment-term or aid data)."
+  },
+  {
+   "slug": "official-visit-limits",
+   "domain": "recruiting",
+   "title": "Official-visit limits since 2023",
+   "knowledge": "From July 1, 2023 a prospect may take unlimited official visits but only one per school (a second only after a head-coach change); the previous total limit was five. Late in 2023 the football oversight committees raised a school's annual official-visit limit from 56 to 70, and in November 2024 an FBS blanket waiver suspended the school limit for the 2024-25 cycle, through March 31, 2025. The rule after that date was not found.",
+   "status": "established",
+   "sources": ["c3-cbs-visits", "c3-ncaa-visit-cap", "c3-ncaa-visit-waiver"],
+   "confidence": "moderate",
+   "revisits": ["pk/visits"],
+   "testable": "Not testable from catalog records."
+  },
+  {
+   "slug": "signing-instrument",
+   "domain": "recruiting",
+   "title": "What a recruit signs, and when",
+   "knowledge": "A verbal commitment is non-binding; signing makes it binding. The early signing period moved to the first week of December in 2024 (December 4-6) to avoid overlapping the transfer portal window. Whether the binding document is still the National Letter of Intent or an athletics financial aid agreement is reported both ways.",
+   "status": "disputed",
+   "sources": ["c3-fox-esp", "c3-cbs-nsd-2024"],
+   "confidence": "low",
+   "revisits": ["pk/commitment"],
+   "contradiction": "One 2024 preview says the NCAA eliminated the National Letter of Intent in favour of aid agreements; other coverage from the same period still describes recruits signing letters of intent.",
+   "testable": "Not testable from catalog records; an NCAA announcement read in full would resolve it."
+  }
+ ]
+}

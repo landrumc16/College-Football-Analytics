@@ -58,7 +58,16 @@ try {
     assert.ok(rows.some(r => /^2025\s+12-2\b/.test(clean(r))), 'filed 2025 record 12-2')
     const trend = clean(await region.locator('.team-profile-tile').nth(1).innerText())
     assert.match(trend, /95%: .* to .*within noise/, `trend tile states its interval: ${trend}`)
-    assert.match(trend, /^Strength Trend 2021–25 Steady\b/, `label follows the interval, not the fixed slope rule: ${trend}`)
+    // Eighth pass: an interval that includes zero but extends beyond +/-1.5 points a season is inconclusive, not steady.
+    assert.match(trend, /^Strength Trend 2021–25 Inconclusive\b/, `label follows the interval and the equivalence margin: ${trend}`)
+    // Eighth-pass football questions: seven answers, the first open, each stating that no tactical observation is used.
+    const questions = region.locator('.program-file-questions details')
+    assert.equal(await questions.count(), 7)
+    assert.equal(await questions.first().evaluate(d => d.open), true)
+    assert.match(clean(await questions.first().innerText()), /succeeding or struggling.*Best national ranks/)
+    assert.match(clean(await region.locator('.program-file-questions').innerText()), /0 verified tactical observations/)
+    await questions.nth(4).locator('summary').click()
+    assert.match(clean(await questions.nth(4).innerText()), /not a scouting report/)
     // Sixth-pass sections: ranks-based strengths and weaknesses, and the expandable development, special-teams,
     // comparison and research sections (lengthy material stays collapsed).
     assert.match(clean(await region.innerText()), /Strengths: .*Net starting field position: 1 of \d+ \(2025\)/)

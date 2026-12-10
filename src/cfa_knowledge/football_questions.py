@@ -674,6 +674,21 @@ class Analyst:
                 "or evaluated, no scheme is inferred, and the protected prediction engine is not used."}
 
 
+APP_KEYS = ["success-factors", "unit-interaction", "talent-outperformance", "multi-season-development",
+            "exploitable-weaknesses", "sustainable-measures", "future-changes"]
+
+
+def for_app(answers):
+    """The compact form published inside each program file: the readable answer, what it rests on and what stays unknown.
+    Evidence rows are counted rather than embedded; every figure the reader sees is in the answer text."""
+    return {"schema": "cfa-football-answers/1", "evidence_note": STATISTICAL_ONLY, "scope": answers["scope"],
+            "answers": [{"key": a["key"], "question": a["question"], "answer": a["answer"], "unknowns": a.get("unknowns", []),
+                         "national_findings": [{"study": f["study"], "supported": f["supported"]} for f in a.get("national_findings", [])],
+                         "public_knowledge": [{"title": p["title"], "status": p["status"]} for p in a.get("public_knowledge", [])],
+                         "statistical_indicators": (a.get("evidence_basis") or {}).get("statistical_indicators", 0),
+                         "records_cited": len(a.get("sources", []))} for a in answers["answers"]]}
+
+
 def to_markdown(result):
     """A readable rendering of one or more program answer sets (used for the committed demonstration)."""
     lines = []

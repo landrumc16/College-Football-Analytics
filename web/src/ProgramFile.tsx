@@ -33,7 +33,10 @@ export type ProgramIntel = { program_id: string; team: string; season: number; c
   roster?: { by_season: { season: number; returning_ppa_share: number | null; returning_rank: number | null; of: number; portal_in: number | null; portal_out: number | null; portal_net: number | null }[]; note: string }
   coaching_association?: { applies: boolean; change_seasons_since_2022: number[]; statement: string; controls: string } | null
   strengths?: Ranked[]; weaknesses?: Ranked[]; strengths_definition?: string
-  implications?: { statement: string; next_season_rating_range: [number, number]; provisional: boolean; from_season: number }[] }
+  implications?: { statement: string; next_season_rating_range: [number, number]; provisional: boolean; from_season: number }[]
+  questions?: { evidence_note: string; scope: string; answers: Answer[] } }
+type Answer = { key: string; question: string; answer: string[]; unknowns: string[]; national_findings: { study: string; supported: boolean }[]
+  public_knowledge: { title: string; status: string }[]; statistical_indicators: number; records_cited: number }
 
 const pct = (x: number | null | undefined) => x == null ? '—' : `${(100 * x).toFixed(1)}%`
 const signed = (x: number | null | undefined) => x == null ? '—' : `${x > 0 ? '+' : ''}${x.toFixed(1)}`
@@ -103,6 +106,17 @@ function ProgramFileBody({ team }: { team: string }) {
       <p><strong>Weaknesses:</strong> {p.weaknesses?.length ? p.weaknesses.map(ranked).join('; ') : 'none in the bottom fifth of FBS'}.</p>
       <p className="metric-note">{p.strengths_definition}</p></div> : null}
     {p.implications?.map(i => <p key={i.from_season} className="metric-note"><strong>Implication{i.provisional ? ' (provisional)' : ''}:</strong> {i.statement}</p>)}
+    {p.questions?.answers.length ? <div className="program-file-questions">
+      <h4>Football Questions</h4>
+      <p className="section-deck">Why {team} wins or struggles, how its units interact, what lasts and what may change, answered from filed statistics.</p>
+      {p.questions.answers.map((a, i) => <details key={a.key} open={i === 0}><summary>{a.question}</summary>
+        {a.answer.length ? <ul>{a.answer.map(t => <li key={t}>{t}</li>)}</ul> : <p>Not answerable from the filed records.</p>}
+        {a.national_findings.length > 0 && <p className="metric-note">National studies: {a.national_findings.map(f => `${f.study.replace(/-/g, ' ')} (${f.supported ? 'supported' : 'not supported'})`).join('; ')}.</p>}
+        {a.public_knowledge.length > 0 && <p className="metric-note">Football knowledge: {a.public_knowledge.map(k => `${k.title} [${k.status.replace(/_/g, ' ')}]`).join('; ')}.</p>}
+        {a.unknowns.map(u => <p key={u} className="metric-note">Unknown: {u}</p>)}
+        <p className="metric-note">{a.statistical_indicators} statistical indicators · {a.records_cited} catalog records · 0 verified tactical observations</p>
+      </details>)}
+      <p className="metric-note">{p.questions.evidence_note}</p></div> : null}
     {p.development && p.development.by_season.length > 0 && <details><summary>Offense and Defense Development, {p.development.by_season[0].season}–{p.development.by_season[p.development.by_season.length - 1].season}</summary>
       <div className="table-wrap"><table aria-label={`Unit development, ${team}`}>
         <thead><tr><th>Season</th><th>Off EPA/Play</th><th>Off Rank</th><th>Off Success</th><th>Def EPA/Play</th><th>Def Rank</th><th>Def Success</th></tr></thead>

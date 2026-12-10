@@ -209,9 +209,12 @@ def publish(catalog, out_dir, season=2026, channel="essential", programs=False):
         from .program_intelligence import build_all
         program_dir = f"programs-{generation:05d}"
         (staging / program_dir).mkdir()
+        from .football_questions import APP_KEYS, analyst, for_app
         built = build_all(catalog, season)
+        ask = analyst(catalog, season)
         index = []
         for p in built["programs"]:
+            p["questions"] = for_app(ask.answer(p["program_id"], APP_KEYS))
             name = f"{program_dir}/{p['program_id'].rsplit(':', 1)[-1]}.json"
             files[name] = _write(staging / name, p)
             index.append({"program_id": p["program_id"], "team": p["team"], "file": name})

@@ -81,6 +81,34 @@
    "confidence_cap": "moderate (summary-only evidence)",
    "filed_as": "data/knowledge/public/batches/2026-12-09-c2.json",
    "agenda_source": "cycle 1 open questions, the published blue-chip cross-check, and domains cycle 1 did not reach"
+  },
+  {
+   "id": "2026-12-10-r5",
+   "date": "2026-12-10",
+   "outcome": "completed (search summaries only)",
+   "method": "public web search through the session's server-side search tool; result summaries reviewed, pages not opened (page fetches are blocked by the environment's network policy). Work done manually by the assistant: choosing queries, reading summaries, writing entries. Automated: agenda, batch validation, merge, catalog filing, concept/program connection.",
+   "queries": 6,
+   "pages_read": 0,
+   "sources_recorded": 10,
+   "entries_written": 4,
+   "status_counts": {
+    "partially_supported": 2,
+    "established": 1,
+    "disputed": 1
+   },
+   "revisits": [
+    "pk/1933-inbounds",
+    "pk/grayshirt",
+    "pk/visits",
+    "pk/commitment"
+   ],
+   "not_resolved": [
+    "FBS field-goal make rates by distance: searches return per-team splits only (pk/c2/fg-distance-rates stays unsupported; computable from filed play-by-play once kick distance is reconciled).",
+    "Mesh read rules: the search returned unrelated (networking) results; pk/c2/mesh-reads stays unsupported."
+   ],
+   "confidence_cap": "moderate (summary-only evidence)",
+   "filed_as": "data/knowledge/public/batches/2026-12-10-c3.json",
+   "agenda_source": "discovery agenda priority-1 items left unsupported by cycles 1-2"
   }
  ]
 }
