@@ -1,0 +1,17 @@
+{
+ "schema": "cfa-public-discovery-request/1",
+ "decision": "DR-11",
+ "run": null,
+ "approved": false,
+ "approved_by": null,
+ "approved_at": null,
+ "max_pages": 10,
+ "note": "Owner approval record. To run: name the pages (each with the gap it serves), set approved=true with approved_by and approved_at, commit, and set the repository variable PUBLIC_DISCOVERY_ENABLED=true. Example page entry below is illustrative and not approved.",
+ "pages": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Air_raid_offense",
+   "gap": "corroborate/offense/air-raid",
+   "purpose": "Public reference for the library entry on the Air Raid"
+  }
+ ]
+}

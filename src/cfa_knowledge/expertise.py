@@ -17,6 +17,10 @@ DIR = ROOT / "data/knowledge/expertise"
 DEPARTMENTS = ("offense", "defense", "positions", "special_teams", "coaching", "recruiting")
 REQUIRED = ("id", "kind", "topic", "title", "definition", "explanation", "evidence_status")
 RUBRIC_FIELDS = ("responsibilities", "techniques", "physical_profile", "evaluation", "development", "interactions")
+# Tenth pass: a deep profile on a major concept covers nine aspects. `versus` names opposing-system entries and how they
+# interact; `statistics` says which indicators bear on the concept and what they cannot show.
+PROFILE_FIELDS = ("purpose", "responsibilities", "strengths", "weaknesses", "situations", "versus", "countermeasures",
+                  "statistics", "evaluation", "predictive")
 KINDS = {"concept": "concept", "position_rubric": "technique_rubric"}
 STATUS = {"general_definition": ("fact", "provisional"), "public_record": ("fact", "provisional")}
 INDICATOR_NOTE = ("Statistical indicator: a team-level season measure from the catalog. It can be consistent with a "
@@ -68,9 +72,15 @@ def validate(data=None, concepts=None):
         problems += [f"{where} unknown source {s}" for s in e.get("sources", []) if s not in sources]
         if len(e.get("explanation", "")) < 80:
             problems.append(f"{where} explanation too thin")
+        if "profile" in e:
+            prof = e["profile"]
+            problems += [f"{where} profile missing {f}" for f in PROFILE_FIELDS if not prof.get(f)]
+            problems += [f"{where} profile has unknown field {f}" for f in prof if f not in PROFILE_FIELDS]
     known = seen | library
     for dept, e in entries(data):
         problems += [f"{dept}:{e['id']} related unknown {r}" for r in e.get("related", []) if r not in known]
+        problems += [f"{dept}:{e['id']} profile versus unknown {v.get('entry')}" for v in e.get("profile", {}).get("versus", [])
+                     if v.get("entry") not in known or not v.get("dynamic")]
     return problems
 
 

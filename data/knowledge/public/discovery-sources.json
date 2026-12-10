@@ -1,0 +1,160 @@
+{
+ "schema": "cfa-public-discovery-sources/1",
+ "decision": "DR-11",
+ "note": "Proposed source list for the dormant approved-discovery workflow. A host becomes usable only when the owner reads its terms and sets status to approved with terms_reviewed and approved_by. Hosts marked excluded are not fetched by any workflow.",
+ "hosts": [
+  {
+   "host": "en.wikipedia.org",
+   "publisher": "Wikipedia",
+   "restriction": "WIKI",
+   "paths": [
+    "/wiki/"
+   ],
+   "offers": "Concept, scheme and program history articles",
+   "terms_url": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+   "robots": "Article pages allowed for identified agents; text CC BY-SA (facts restated, no text copied)",
+   "status": "proposed",
+   "terms_reviewed": null,
+   "approved_by": null,
+   "note": "Lowest-risk reference host; Wikimedia asks automated clients to identify themselves (the Fetcher user agent does)."
+  },
+  {
+   "host": "www.ncaa.org",
+   "publisher": "NCAA",
+   "restriction": "OFFICIAL",
+   "paths": [
+    "/sports/",
+    "/news/"
+   ],
+   "offers": "Playing-rules history, rule changes, official records context",
+   "terms_url": "https://www.ncaa.org/sports/2014/10/28/terms-of-service.aspx",
+   "robots": "Unread from this environment",
+   "status": "proposed",
+   "terms_reviewed": null,
+   "approved_by": null,
+   "note": "Needed for the pending rule-history citations. NCAA.com (a different site) restricts reuse; NCAA.org terms must be read separately."
+  },
+  {
+   "host": "www.usafootball.com",
+   "publisher": "USA Football",
+   "restriction": "BLOG",
+   "paths": [
+    "/blogs/",
+    "/development-model/"
+   ],
+   "offers": "Coaching education: position fundamentals, technique terminology",
+   "terms_url": "https://www.usafootball.com/terms-of-use",
+   "robots": "Unread from this environment",
+   "status": "proposed",
+   "terms_reviewed": null,
+   "approved_by": null,
+   "note": ""
+  },
+  {
+   "host": "blogs.usafootball.com",
+   "publisher": "USA Football",
+   "restriction": "BLOG",
+   "paths": [
+    "/blog/"
+   ],
+   "offers": "Coaching education articles",
+   "terms_url": "https://www.usafootball.com/terms-of-use",
+   "robots": "Unread from this environment",
+   "status": "proposed",
+   "terms_reviewed": null,
+   "approved_by": null,
+   "note": ""
+  },
+  {
+   "host": "www.afca.com",
+   "publisher": "American Football Coaches Association",
+   "restriction": "BLOG",
+   "paths": [
+    "/news/",
+    "/articles/"
+   ],
+   "offers": "Coaching-clinic summaries and published coaching statements",
+   "terms_url": "https://www.afca.com/terms-of-use",
+   "robots": "Unread from this environment",
+   "status": "proposed",
+   "terms_reviewed": null,
+   "approved_by": null,
+   "note": "Members-only material is excluded by the no-login safeguard."
+  },
+  {
+   "host": "www.footballstudyhall.com",
+   "publisher": "Football Study Hall (SB Nation)",
+   "restriction": "BLOG",
+   "paths": [
+    "/"
+   ],
+   "offers": "Public analytical and tactical essays",
+   "terms_url": "https://www.voxmedia.com/legal/terms-of-use",
+   "robots": "Unread from this environment",
+   "status": "proposed",
+   "terms_reviewed": null,
+   "approved_by": null,
+   "note": ""
+  },
+  {
+   "host": "www.xandolabs.com",
+   "publisher": "Xs and Os Labs",
+   "restriction": "BLOG",
+   "paths": [
+    "/"
+   ],
+   "offers": "Scheme explanations",
+   "terms_url": "https://www.xandolabs.com/",
+   "robots": "Unread from this environment",
+   "status": "proposed",
+   "terms_reviewed": null,
+   "approved_by": null,
+   "note": "Much material is paid; only free public pages, no login."
+  },
+  {
+   "host": "www.espn.com",
+   "publisher": "ESPN",
+   "restriction": "NEWS",
+   "paths": [
+    "/college-football/story/"
+   ],
+   "offers": "Coaching interviews and statements",
+   "terms_url": "https://disneytermsofuse.com/",
+   "robots": "Unread from this environment",
+   "status": "excluded",
+   "terms_reviewed": null,
+   "approved_by": null,
+   "note": "Not proposed for automated retrieval: owner-of-record terms commonly restrict automated access; person-paced reading in a session only (Route A)."
+  },
+  {
+   "host": "www.cbssports.com",
+   "publisher": "CBS Sports",
+   "restriction": "NEWS",
+   "paths": [
+    "/college-football/"
+   ],
+   "offers": "News and polls",
+   "terms_url": "https://www.cbssports.com/xid/terms-of-use/",
+   "robots": "robots.txt allows crawling",
+   "status": "excluded",
+   "terms_reviewed": null,
+   "approved_by": null,
+   "note": "Terms (reviewed Nov 30, 2026) limit use to noncommercial personal use and bar republishing without consent; same decision as CBS_POLLS_AUTHORIZED."
+  },
+  {
+   "host": "www.sports-reference.com",
+   "publisher": "Sports Reference",
+   "restriction": "NEWS",
+   "paths": [
+    "/cfb/"
+   ],
+   "offers": "Historical records",
+   "terms_url": "https://www.sports-reference.com/termsofuse.html",
+   "robots": "Historically restrictive automated-use terms",
+   "status": "excluded",
+   "terms_reviewed": null,
+   "approved_by": null,
+   "note": "Permission register: do not acquire."
+  }
+ ]
+}

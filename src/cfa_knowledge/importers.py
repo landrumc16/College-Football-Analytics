@@ -746,4 +746,7 @@ def populate(catalog: Catalog, history: bool = True, identities: Identities | No
         from . import discovery, reconciliation
         imp.reconciliation = reconciliation.file(imp) if imp.acquired.get("status") == "filed" else None
         imp.discovery = discovery.file_cycle(imp)
+        # Tenth pass: candidate references from approved public discovery runs (DR-11; none until the owner runs it).
+        from . import public_discovery
+        imp.discovery["approved_discovery_items"] = public_discovery.file_candidates(imp)
     return imp

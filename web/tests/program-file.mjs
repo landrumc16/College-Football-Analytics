@@ -100,6 +100,22 @@ try {
     assert.match(lensText, /Verified tactical observations for Texas Tech: 0\./)
     assert.match(lensText, /National evidence · /)
     assert.ok(await lenses.first().getByRole('table').locator('tbody tr').count() >= 3)
+    // Tenth pass: the program file sorted into five evidence classes, collapsed by default. Facts and indicators are filled;
+    // coaching statements and tactical observations are empty and say why; interpretations name their study.
+    const evidence = region.locator('.program-file-evidence')
+    assert.equal(await evidence.count(), 1)
+    assert.equal(await evidence.evaluate(d => d.open), false)
+    await evidence.locator(':scope > summary').click()
+    const classes = evidence.locator(':scope > details')
+    assert.deepEqual((await classes.locator(':scope > summary').allInnerTexts()).map(t => clean(t).replace(/ · \d+$/, '')),
+      ['Established public facts', 'Documented coaching statements', 'Statistical indicators', 'Direct tactical observations',
+       'Interpretations and hypotheses'])
+    assert.match(clean(await classes.nth(3).locator(':scope > summary').innerText()), / · 0$/)
+    await classes.nth(3).locator(':scope > summary').click()
+    assert.match(clean(await classes.nth(3).innerText()), /None held\. Requires authorized film or charting/)
+    await classes.nth(0).locator(':scope > summary').click()
+    assert.match(clean(await classes.nth(0).innerText()), /Texas Tech plays in the Big 12 conference in 2026\./)
+    assert.match(clean(await evidence.innerText()), /a scheme is never inferred from statistics alone/)
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
     assert.ok(overflow <= 1, `page overflow ${overflow}px at ${width}`)
     // Favorites and navigation are untouched by the new section.
@@ -143,7 +159,19 @@ try {
     // Departments in a fixed order: offense, defense, positions, special teams, coaching, recruiting.
     assert.match(libText, /Offensive Football · \d+ Defensive Football · \d+ Position Expertise · \d+ Special Teams · \d+ Coaching Intelligence · \d+ Recruiting and Talent Development · \d+/)
     assert.match(libText, /Concepts and Statistics · \d+ Indicators/)
-    assert.match(libText, /Ninth-Pass Studies · 6/)
+    assert.match(libText, /Concept Studies · 11/)
+    // Tenth pass: concepts explained in depth for fans, nine aspects each, including how other systems answer them.
+    const start = lib.locator('summary').filter({ hasText: /^Start Here: \d+ Concepts Explained In Depth$/ })
+    assert.equal(await start.count(), 1)
+    assert.ok(Number((await start.innerText()).match(/\d+/)[0]) >= 30)
+    await start.click()
+    const first = lib.locator('.concept-start > details').first()
+    await first.locator(':scope > summary').click()
+    await first.locator('.concept-profile > summary').click()
+    const deep = clean(await first.locator('.concept-profile').innerText())
+    for (const h of ["What It's For.", 'Who Does What.', 'Where It Wins.', 'Where It Struggles.', "When You'll See It.",
+      'Against Other Systems.', 'How Each Side Adjusts.', 'What the Numbers Can and Cannot Show.', 'How to Judge It.',
+      'What It Means for Predictions.']) assert.ok(deep.includes(h), `in-depth aspect ${h}`)
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 1)
     assert.deepEqual(errors, [])
     await ctx.close()
@@ -165,7 +193,7 @@ try {
     assert.deepEqual(errors, [])
     await ctx.close()
   }
-  console.log(JSON.stringify({ program_files: programFiles.length, widths: [375, 390, 430, 768, 1536], teams: 4, research_validation: [390, 1536], expertise_lenses: 6, expertise_library: [390, 1536], fail_closed: true }))
+  console.log(JSON.stringify({ program_files: programFiles.length, widths: [375, 390, 430, 768, 1536], teams: 4, research_validation: [390, 1536], expertise_lenses: 6, evidence_classes: 5, expertise_library: [390, 1536], in_depth: true, fail_closed: true }))
 } finally {
   await browser?.close()
   try { process.kill(-server.pid) } catch {}

@@ -38,8 +38,9 @@ capped at moderate confidence. This is person-paced reading during a session, no
 
 ## Route B (owner decision): reuse V10's Fetcher in a dormant, approval-triggered workflow
 
-This is the V10 pattern applied to expertise sources. It is designed but not built, because it is automated acquisition and
-needs an explicit owner decision (DR-11 in the decision register).
+This is the V10 pattern applied to expertise sources. **Tenth pass: the owner approved bounded nonproduction development;
+it is built and dormant** (`PUBLIC-DISCOVERY-WORKFLOW.md`). Acquisition still needs host approvals, the repository variable
+and an approved request.
 
 - Trigger: an owner-committed approval record listing exact URLs (as `acquisition-request.json` does); never a schedule.
 - Fetching: `poll_sources.Fetcher` unchanged (robots, crawl delay, user agent, caps); one request per listed page; no logins,

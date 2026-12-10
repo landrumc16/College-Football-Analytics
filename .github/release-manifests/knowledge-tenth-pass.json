@@ -1,0 +1,74 @@
+{
+ "release": "Version 10 knowledge foundation, tenth pass (stacked on the ninth pass, PR #182): dormant approved public discovery (DR-11), deep concept profiles, program and coaching evidence classes, five tenth-pass studies including a controlled preseason challenger experiment, the Stage 2 readiness package and the Teams/Research surfacing; earlier: concept-statistic indicators, multi-department lenses, six ninth-pass studies, the reconciled requirements ledger, discovery batch c4 and the Teams/Research expertise surfacing. Additions to the dormant Records Room only; no knowledge generation is published and production behaviour is unchanged",
+ "head_ref": "foundation/tenth-pass",
+ "added_files": {
+  "data/knowledge/expertise/coaching.json": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "data/knowledge/expertise/defense.json": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "data/knowledge/expertise/indicators.json": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "data/knowledge/expertise/offense.json": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "data/knowledge/expertise/positions.json": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "data/knowledge/expertise/recruiting.json": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "data/knowledge/expertise/sources.json": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "data/knowledge/expertise/special_teams.json": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "data/knowledge/public/batches/2026-12-09-c1.json": "Eighth-pass addition to the dormant knowledge package (validation studies, discovery batches); not read by the production pipeline",
+  "data/knowledge/public/batches/2026-12-09-c2.json": "Eighth-pass addition to the dormant knowledge package (validation studies, discovery batches); not read by the production pipeline",
+  "data/knowledge/public/batches/2026-12-10-c3.json": "Eighth-pass addition to the dormant knowledge package (validation studies, discovery batches); not read by the production pipeline",
+  "data/knowledge/public/batches/2026-12-10-c4.json": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "data/knowledge/public/discovery-request.json": "Tenth-pass addition to the dormant knowledge package (approved public discovery DR-11 dormant, concept profiles, coaching intelligence evidence classes, tenth-pass studies, Stage 2 readiness); not read by the production pipeline",
+  "data/knowledge/public/discovery-sources.json": "Tenth-pass addition to the dormant knowledge package (approved public discovery DR-11 dormant, concept profiles, coaching intelligence evidence classes, tenth-pass studies, Stage 2 readiness); not read by the production pipeline",
+  "data/knowledge/requirements-ledger.json": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "src/cfa_knowledge/coaching_intelligence.py": "Tenth-pass addition to the dormant knowledge package (approved public discovery DR-11 dormant, concept profiles, coaching intelligence evidence classes, tenth-pass studies, Stage 2 readiness); not read by the production pipeline",
+  "src/cfa_knowledge/demonstrations.py": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "src/cfa_knowledge/eighth_studies.py": "Eighth-pass addition to the dormant knowledge package (validation studies, discovery batches); not read by the production pipeline",
+  "src/cfa_knowledge/expertise.py": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "src/cfa_knowledge/ninth_studies.py": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "src/cfa_knowledge/public_discovery.py": "Tenth-pass addition to the dormant knowledge package (approved public discovery DR-11 dormant, concept profiles, coaching intelligence evidence classes, tenth-pass studies, Stage 2 readiness); not read by the production pipeline",
+  "src/cfa_knowledge/requirements_ledger.py": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "src/cfa_knowledge/stage2.py": "Tenth-pass addition to the dormant knowledge package (approved public discovery DR-11 dormant, concept profiles, coaching intelligence evidence classes, tenth-pass studies, Stage 2 readiness); not read by the production pipeline",
+  "src/cfa_knowledge/tenth_studies.py": "Tenth-pass addition to the dormant knowledge package (approved public discovery DR-11 dormant, concept profiles, coaching intelligence evidence classes, tenth-pass studies, Stage 2 readiness); not read by the production pipeline"
+ },
+ "added_file_patterns": {},
+ "modified_additive_only": {},
+ "modified_exact": {
+  "data/knowledge/public/discovery-runs.json": {
+   "sha256": "b4b716d55e672f4804b6512a59f79febc580253d66ef6a48a41ddb7631b32473",
+   "reason": "Dormant knowledge package file added by the seventh pass (PR #179, on main) and edited in the eighth pass; pinned exactly here"
+  },
+  "data/knowledge/requirement-assessments.json": {
+   "sha256": "766d4428442aa67e5754e65309f535ec89b94d61438419e1ec6cc6ee46874760",
+   "reason": "Records Room requirement assessments updated for the eighth pass (dormant knowledge data; not read by production); pinned exactly here"
+  },
+  "src/cfa_knowledge/discovery.py": {
+   "sha256": "2ad022a78512230a9d794a8b9af703f1de581d3a3947142c593fbd6b4c9ab1f4",
+   "reason": "Dormant knowledge package file added by the seventh pass (PR #179, on main) and edited in the eighth pass; pinned exactly here"
+  },
+  "src/cfa_knowledge/football_questions.py": {
+   "sha256": "aca9ef90e7641e2082e7b319d420a86783cca2b28ba35272851e4e95a0ffc6d6",
+   "reason": "Dormant knowledge package file added by the seventh pass (PR #179, on main) and edited in the eighth pass; pinned exactly here"
+  },
+  "src/cfa_knowledge/importers.py": {
+   "sha256": "c4ada48cf129cd9cc934900309703fc5d0d6b80faeb89138fe22620e46226c8f",
+   "reason": "Dormant knowledge package: importer files the discovery cycle, principle studies and reconciliation (additive); was an addition under the foundation manifest until PR #175 merged, pinned exactly here"
+  },
+  "src/cfa_knowledge/program_intelligence.py": {
+   "sha256": "11246d4b8b993855c07719f31826c51f7505860f3153b7cdc599abdf731a9da3",
+   "reason": "Dormant knowledge package file added by the foundation (PR #175, on main) and edited in the seventh/eighth passes; pinned exactly here"
+  },
+  "src/cfa_knowledge/publish.py": {
+   "sha256": "a14cd8dde9dca4630ae88990d18cc729fe1a44c092813df1a926e702c1f42749",
+   "reason": "Dormant knowledge package file added by the foundation (PR #175, on main) and edited in the seventh/eighth passes; pinned exactly here"
+  },
+  "src/cfa_knowledge/research_cycle.py": {
+   "sha256": "a12dc322c98c6d162bc431102215f45934a1172df6875344a10241b6d961627e",
+   "reason": "Dormant knowledge package: research cycle registers the eighth-pass validation studies (talent-adjusted vs development, trajectory steadiness, out-of-sample contributions); pinned exactly here"
+  },
+  "src/cfa_knowledge/seventh_studies.py": {
+   "sha256": "526bca3bc4028bf330504ae7d552e4b2754e004c94da7279aca6be77ed11018a",
+   "reason": "Dormant knowledge package file added by the seventh pass (PR #179, on main) and edited in the eighth pass; pinned exactly here"
+  },
+  "web/src/EditorialHome.tsx": {
+   "sha256": "584d7d27579ae45236d99b4eeaa4b8b1dbb83bcb99be92e77dd3395c70fc1840",
+   "reason": "Carried from PR #176 (owner-approved 2026-12-09, Option A); byte-identical to that pin, and no longer a change once #176 is on main"
+  }
+ }
+}

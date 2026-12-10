@@ -95,7 +95,7 @@ def test_reviewed_release_manifests_and_selection_are_per_branch():
     # Temporary v7-development event-driven release manifest (release preparation); remove after that merge.
     # The freshness-reliability manifest is the reviewed exception for that pull request (see the test below).
     manifests = guard.load_manifests(MANIFEST_DIR)
-    assert [m["head_ref"] for m in manifests] == ["feature/adaptive-poll-monitoring", "ai-research-adapter", "feature/authoritative-first-polls", "cfp-group-bid-disclosure", "hotfix/cfp-provider-round-labels", "data/restore-coaches-week14", "feature/compact-tables", "fix-conference-title-games", "fix/derived-analytics-freshness", "fix/essential-quota-floor", "fix/favorite-next-game", "fix/floor-publication-waves", "feature/free-poll-sources", "freshness-alert-flapping", "freshness-reliability", "fix/game-day-final-detection", "fix/sticky-tables-hype", "feature/hype-ranking-depth", "foundation/eighth-pass", "foundation/knowledge-architecture", "foundation/ninth-pass", "foundation/seventh-pass", "chore/retire-legacy-spreadsheet", "fix/missed-schedule-recovery", "fix/multisource-lifecycle", "fix/official-bracket-simulation", "feature/poll-publication-latency", "fix/poll-recovery-chain-safety", "fix/poll-site-team-names", "fix/poll-week-test-and-authoritative-polls", "feature/postseason-calendar-assignments", "feature/publication-independence", "fix/rapid-official-feed-dispatch", "feature/research-bot", "fix/shared-acquisition-control", "fix/timely-acquisition", "feature/universal-ranking-acquisition", "hotfix/v10-live-audit-build-stamp", "v10-development", "v10-pass-b-sync", "v10-pass-b", "v10-pass-c", "v10-pass-d", "v7-development", "v9-development", "fix/watcher-test-network-isolation"]
+    assert [m["head_ref"] for m in manifests] == ["feature/adaptive-poll-monitoring", "ai-research-adapter", "feature/authoritative-first-polls", "cfp-group-bid-disclosure", "hotfix/cfp-provider-round-labels", "data/restore-coaches-week14", "feature/compact-tables", "fix-conference-title-games", "fix/derived-analytics-freshness", "fix/essential-quota-floor", "fix/favorite-next-game", "fix/floor-publication-waves", "feature/free-poll-sources", "freshness-alert-flapping", "freshness-reliability", "fix/game-day-final-detection", "fix/sticky-tables-hype", "feature/hype-ranking-depth", "foundation/eighth-pass", "foundation/knowledge-architecture", "foundation/ninth-pass", "foundation/seventh-pass", "foundation/tenth-pass", "chore/retire-legacy-spreadsheet", "fix/missed-schedule-recovery", "fix/multisource-lifecycle", "fix/official-bracket-simulation", "feature/poll-publication-latency", "fix/poll-recovery-chain-safety", "fix/poll-site-team-names", "fix/poll-week-test-and-authoritative-polls", "feature/postseason-calendar-assignments", "feature/publication-independence", "fix/rapid-official-feed-dispatch", "feature/research-bot", "fix/shared-acquisition-control", "fix/timely-acquisition", "feature/universal-ranking-acquisition", "hotfix/v10-live-audit-build-stamp", "v10-development", "v10-pass-b-sync", "v10-pass-b", "v10-pass-c", "v10-pass-d", "v7-development", "v9-development", "fix/watcher-test-network-isolation"]
     release = next(m for m in manifests if m["head_ref"] == "v7-development")
     assert release["added_file_patterns"] == {} and release["modified_additive_only"] == {} and release["modified_exact"] == {}
     assert guard.select_manifest(manifests, "v7-development", True) is release
@@ -399,3 +399,16 @@ def test_ninth_pass_manifest_extends_the_eighth_without_new_protected_edits():
         assert path.startswith(("src/cfa_knowledge/", "data/knowledge/")), path
     assert all(p.startswith(("src/cfa_knowledge/", "data/knowledge/")) for p in ninth["added_files"])
     assert "src/cfa_knowledge/expertise.py" in ninth["added_files"] and "src/cfa_knowledge/ninth_studies.py" in ninth["added_files"]
+
+
+def test_tenth_pass_manifest_extends_the_ninth_without_new_protected_edits():
+    tenth, ninth = _manifest("foundation/tenth-pass"), _manifest("foundation/ninth-pass")
+    assert tenth["added_file_patterns"] == tenth["modified_additive_only"] == {}
+    assert tenth["modified_exact"]["web/src/EditorialHome.tsx"] == ninth["modified_exact"]["web/src/EditorialHome.tsx"]
+    for path in set(tenth["modified_exact"]) - {"web/src/EditorialHome.tsx"}:
+        assert path.startswith(("src/cfa_knowledge/", "data/knowledge/")), path
+    assert all(p.startswith(("src/cfa_knowledge/", "data/knowledge/")) for p in tenth["added_files"])
+    assert set(ninth["added_files"]) <= set(tenth["added_files"])
+    for new in ("src/cfa_knowledge/public_discovery.py", "src/cfa_knowledge/tenth_studies.py",
+                "src/cfa_knowledge/coaching_intelligence.py", "src/cfa_knowledge/stage2.py"):
+        assert new in tenth["added_files"]

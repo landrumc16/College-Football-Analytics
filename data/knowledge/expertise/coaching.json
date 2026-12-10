@@ -208,7 +208,28 @@
    "deepens": "roster/continuity",
    "related": [
     "hypothesis/returning-roster"
-   ]
+   ],
+   "profile": {
+    "purpose": "Keep schemes, terminology and relationships stable so players can build on prior seasons.",
+    "responsibilities": "The head coach retains coordinators and a consistent system; staff turnover is managed.",
+    "strengths": "Less installation time, more refinement, deeper roster development.",
+    "weaknesses": "Stale schemes and slow adaptation; continuity with a poor system preserves poor results.",
+    "situations": "Off-season and transitions.",
+    "versus": [
+     {
+      "entry": "coach/coach-change",
+      "dynamic": "A change resets terminology and roster fit."
+     },
+     {
+      "entry": "rec/portal-and-continuity",
+      "dynamic": "Roster turnover can break continuity even with the same staff."
+     }
+    ],
+    "countermeasures": "Programs with new staffs bring experienced transfers who know the system.",
+    "statistics": "Coaching tenure is a public fact; its effect on performance is a research question here, not an established finding.",
+    "evaluation": "Compare performance change after continuity and after change, controlling for prior strength and returning production.",
+    "predictive": "Tested in this pass's coaching continuity study; see the Research section."
+   }
   },
   {
    "id": "coach/coach-change",
@@ -224,6 +245,30 @@
    ],
    "related": [
     "hypothesis/coach-change"
+   ],
+   "profile": {
+    "purpose": "Reset a program's direction through a new head coach.",
+    "responsibilities": "Rebuilding the staff, roster retention, scheme installation and recruiting.",
+    "strengths": "New ideas and recruiting energy; removes a failing approach.",
+    "weaknesses": "Transition years often lose roster continuity; scheme fit takes time.",
+    "situations": "After losing seasons or departures to other jobs.",
+    "versus": [
+     {
+      "entry": "coach/continuity",
+      "dynamic": "The opposite path."
+     },
+     {
+      "entry": "rec/portal-strategy",
+      "dynamic": "The transfer portal speeds turnarounds."
+     }
+    ],
+    "countermeasures": "Retaining key staff and players; portal additions.",
+    "statistics": "First-year performance change is measurable after the fact; the cause is not shown by statistics.",
+    "evaluation": "Compare the change in opponent-adjusted performance with programs that kept their coach.",
+    "predictive": "Prior-season strength usually dominates; changes are small, noisy effects."
+   },
+   "sources": [
+    "n9-cbs-sabantree"
    ]
   },
   {
@@ -282,7 +327,28 @@
    "deepens": "coaching/play-calling-communication",
    "related": [
     "off/adj-in-game"
-   ]
+   ],
+   "profile": {
+    "purpose": "Choose plays in sequence to exploit tendencies, keep the offense on schedule and set up later calls.",
+    "responsibilities": "The coordinator reads the game state, uses self-scouting and adjusts to the opponent's calls.",
+    "strengths": "Sequencing makes similar-looking plays work together.",
+    "weaknesses": "Predictable tendencies are scouted; conservative choices cost expected points.",
+    "situations": "Every snap; especially fourth down and late game.",
+    "versus": [
+     {
+      "entry": "def/in-game-adjustments",
+      "dynamic": "Defensive coordinators adjust to the same tendencies."
+     },
+     {
+      "entry": "coach/self-scouting",
+      "dynamic": "Self-scouting removes exploitable tendencies."
+     }
+    ],
+    "countermeasures": "Tendency breakers and complementary plays.",
+    "statistics": "Fourth-down rate and success rate are outcomes; a coach's decisions are not visible in season totals.",
+    "evaluation": "Play-by-play expected points by situation.",
+    "predictive": "Fourth-down aggressiveness has measurable expected-points value."
+   }
   },
   {
    "id": "coach/game-management",

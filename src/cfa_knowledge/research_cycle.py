@@ -229,7 +229,8 @@ def rerun(imp, reason, cycle=2):
     from .seventh_studies import STUDIES as SEVENTH, link_principles
     from .eighth_studies import STUDIES as EIGHTH
     from .ninth_studies import STUDIES as NINTH
-    rows = run_studies(imp, BASE + PRIORITY + SIXTH + SEVENTH + EIGHTH + NINTH, cycle, reason)
+    from .tenth_studies import STUDIES as TENTH
+    rows = run_studies(imp, BASE + PRIORITY + SIXTH + SEVENTH + EIGHTH + NINTH + TENTH, cycle, reason)
     answered = answer_blocked(imp, rows, BLOCKED, cycle)
     principles = link_principles(imp, rows)
     accountability = accountability_study(imp, cycle)
@@ -258,10 +259,11 @@ def main(argv=None):
     from .seventh_studies import STUDIES as SEVENTH
     from .eighth_studies import STUDIES as EIGHTH
     from .ninth_studies import STUDIES as NINTH
+    from .tenth_studies import STUDIES as TENTH
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default="build/knowledge")
     catalog = open_catalog(ap.parse_args(argv).root)
-    for study in BASE + PRIORITY + SIXTH + SEVENTH + EIGHTH + NINTH:
+    for study in BASE + PRIORITY + SIXTH + SEVENTH + EIGHTH + NINTH + TENTH:
         r = study(catalog)
         print(json.dumps({"key": r["key"], "supported": r["supported"], "registration": _registration(r),
                           "result": {k: v for k, v in r["result"].items() if not isinstance(v, (dict, list)) or k == "interval_95"}},

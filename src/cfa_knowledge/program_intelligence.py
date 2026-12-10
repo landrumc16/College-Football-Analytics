@@ -515,7 +515,7 @@ def build_program(league: League, tid: str):
                           {t for t, by in league.conference.items() if exp_season in by}, league.expertise_entries)}
     if any(x["record"] is None for x in seasons if not x["partial_season"]):
         gaps.append("Some 2014-2025 seasons have no FBS season record for this program (not FBS that season, or missing).")
-    return {
+    out = {
         "program_id": tid, "team": name, "season": league.season,
         "conference": league.conference.get(tid, {}).get(league.season, (None,))[0],
         "conference_history": sorted({(s, c[0]) for s, c in league.conference.get(tid, {}).items()}),
@@ -546,6 +546,12 @@ def build_program(league: League, tid: str):
         "findings": findings, "hypotheses": hypotheses, "evidence_gaps": gaps, "scope": SCOPE, "expertise": explanations,
         "sources": sorted(refs),
     }
+    # Tenth pass: the same contents sorted into the five evidence classes (facts, coaching statements, indicators,
+    # tactical observations, interpretations), with the coaching-tenure association applied when the study is filed.
+    from .coaching_intelligence import dossier
+    tenure_study = verdict("coaching-tenure-dose")
+    out["evidence_classes"] = dossier(out, tenure_study["result"] if tenure_study else None)
+    return out
 
 
 def build_all(catalog, season=2026):
