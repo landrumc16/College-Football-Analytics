@@ -108,6 +108,9 @@ def test_trajectory_classification_separates_steady_from_inconclusive():
 def dev_league(monkeypatch):
     """A league where teams returning most of their production improve against their talent, plus portal moves."""
     import random
+    from cfa_knowledge import investigations
+    # Fewer bootstrap resamples on the synthetic league keep the suite inside its time budget; the filed studies keep 2,000.
+    monkeypatch.setattr(investigations, "RESAMPLES", 400)
     ctx = _league()
     rng = random.Random(3)
     talent = {(t, s): rng.gauss(0, 1) for s in ctx.ratings for t in ctx.ratings[s]}
