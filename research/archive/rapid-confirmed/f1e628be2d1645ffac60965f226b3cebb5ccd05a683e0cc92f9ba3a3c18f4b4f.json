@@ -1,0 +1,33 @@
+{
+  "authoritative": true,
+  "id": "f1e628be2d1645ffac60965f226b3cebb5ccd05a683e0cc92f9ba3a3c18f4b4f",
+  "observation": {
+    "away": "Arizona State",
+    "away_score": 21,
+    "game_id": 401856873,
+    "home": "Arizona",
+    "home_score": 42,
+    "kind": "game_final",
+    "observed_at": "2026-12-10T12:38:07.507134+00:00",
+    "published_at": "2026-12-10T12:38:07.507134+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "status": "final"
+  },
+  "result": {
+    "away": "Arizona State",
+    "away_score": 21,
+    "basic_stats": {},
+    "game_id": 401856873,
+    "home": "Arizona",
+    "home_score": 42,
+    "model_ingestion_allowed": true,
+    "observed_at": "2026-12-10T12:38:07.507134+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "statistics_pending": true,
+    "statistics_source": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3",
+    "statistics_verified": false,
+    "status": "confirmed",
+    "verified_at": "2026-12-10T12:38:07.507134+00:00"
+  },
+  "revision": 370
+}
