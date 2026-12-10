@@ -370,6 +370,11 @@ def test_cfp_seed_line_manifest_pins_only_the_reviewed_home(monkeypatch):
 def test_seventh_pass_manifest_extends_the_foundation_without_new_protected_edits():
     seventh, foundation = _manifest("foundation/seventh-pass"), _manifest("foundation/knowledge-architecture")
     assert set(foundation["added_files"]) <= set(seventh["added_files"])
-    assert seventh["modified_exact"] == foundation["modified_exact"]  # only the carried PR #176 seed line
+    # The foundation's reviewed entries are carried unchanged; the only additional pins are knowledge-package files that the
+    # foundation (now on main) added and this pass edits. No protected engine, web or stylesheet file is newly pinned.
+    assert {p: seventh["modified_exact"][p] for p in foundation["modified_exact"]} == foundation["modified_exact"]
+    extra = set(seventh["modified_exact"]) - set(foundation["modified_exact"])
+    assert extra and all(p.startswith(("src/cfa_knowledge/", "data/knowledge/")) for p in extra)
+    assert extra <= set(foundation["added_files"])
     assert seventh["added_file_patterns"] == seventh["modified_additive_only"] == {}
     assert not any(p.startswith(("src/cfb_analytics/", "web/")) for p in set(seventh["added_files"]) - set(foundation["added_files"]))
