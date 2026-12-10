@@ -13,6 +13,7 @@ type Expertise = { schema: 'cfa-knowledge-expertise/1'; departments: Record<stri
   indicators: Record<string, Indicator>; not_in_catalog: string[]; indicator_note: string; studies: Study[]
   lenses: { id: string; title: string; question: string; unknown: string }[]; sources: { id: string; title: string; url: string }[] }
 
+const ORDER = ['offense', 'defense', 'positions', 'special_teams', 'coaching', 'recruiting']
 const byTopic = (entries: Entry[]) => entries.reduce<Record<string, Entry[]>>((m, e) => ((m[e.topic] ??= []).push(e), m), {})
 const list = (label: string, xs?: string[]) => xs?.length ? <p className="metric-note"><strong>{label}:</strong> {xs.join('; ')}</p> : null
 
@@ -32,7 +33,7 @@ export default function ExpertiseLibrary() {
   return <details className="research-topic"><summary>Football Expertise · {total} Entries</summary>
     <section className="accuracy-summary" aria-label="Football expertise">
       <p className="section-deck">General football knowledge by department, independently written. Statistical indicators are measured from the catalog; expertise explains what they can and cannot show. Nothing here is an observation of a particular team's scheme.</p>
-      {Object.entries(x.departments).map(([key, d]) => <details key={key}><summary>{d.title} · {d.entries.length}</summary>
+      {Object.entries(x.departments).sort(([a], [b]) => ORDER.indexOf(a) - ORDER.indexOf(b)).map(([key, d]) => <details key={key}><summary>{d.title} · {d.entries.length}</summary>
         {Object.entries(byTopic(d.entries)).map(([topic, es]) => <details key={topic}><summary>{topic} · {es.length}</summary>
           {es.map(e => <details key={e.id}><summary>{e.title}</summary>
             <p><strong>{e.definition}</strong></p><p>{e.explanation}</p>

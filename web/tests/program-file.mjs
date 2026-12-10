@@ -140,7 +140,8 @@ try {
     await library.click()
     const lib = page.getByRole('region', { name: 'Football expertise', exact: true })
     const libText = clean(await lib.innerText())
-    for (const d of ['Offense', 'Defense', 'Positions', 'Special Teams', 'Coaching', 'Recruiting']) assert.match(libText, new RegExp(`${d} · \\d+`))
+    // Departments in a fixed order: offense, defense, positions, special teams, coaching, recruiting.
+    assert.match(libText, /Offensive Football · \d+ Defensive Football · \d+ Position Expertise · \d+ Special Teams · \d+ Coaching Intelligence · \d+ Recruiting and Talent Development · \d+/)
     assert.match(libText, /Concepts and Statistics · \d+ Indicators/)
     assert.match(libText, /Ninth-Pass Studies · 6/)
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 1)
