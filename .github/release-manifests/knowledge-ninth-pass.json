@@ -1,0 +1,68 @@
+{
+ "release": "Version 10 knowledge foundation, ninth pass (stacked on the eighth pass, PR #180): football expertise departments, concept-statistic indicators, multi-department lenses, six ninth-pass studies, the reconciled requirements ledger, discovery batch c4 and the Teams/Research expertise surfacing. Additions to the dormant Records Room only; no knowledge generation is published and production behaviour is unchanged",
+ "head_ref": "foundation/ninth-pass",
+ "added_files": {
+  "data/knowledge/expertise/coaching.json": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "data/knowledge/expertise/defense.json": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "data/knowledge/expertise/indicators.json": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "data/knowledge/expertise/offense.json": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "data/knowledge/expertise/positions.json": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "data/knowledge/expertise/recruiting.json": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "data/knowledge/expertise/sources.json": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "data/knowledge/expertise/special_teams.json": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "data/knowledge/public/batches/2026-12-09-c1.json": "Eighth-pass addition to the dormant knowledge package (validation studies, discovery batches); not read by the production pipeline",
+  "data/knowledge/public/batches/2026-12-09-c2.json": "Eighth-pass addition to the dormant knowledge package (validation studies, discovery batches); not read by the production pipeline",
+  "data/knowledge/public/batches/2026-12-10-c3.json": "Eighth-pass addition to the dormant knowledge package (validation studies, discovery batches); not read by the production pipeline",
+  "data/knowledge/public/batches/2026-12-10-c4.json": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "data/knowledge/requirements-ledger.json": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "src/cfa_knowledge/demonstrations.py": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "src/cfa_knowledge/eighth_studies.py": "Eighth-pass addition to the dormant knowledge package (validation studies, discovery batches); not read by the production pipeline",
+  "src/cfa_knowledge/expertise.py": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "src/cfa_knowledge/ninth_studies.py": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline",
+  "src/cfa_knowledge/requirements_ledger.py": "Ninth-pass addition to the dormant knowledge package (expertise departments, indicator registry, lenses, ninth-pass studies, requirements ledger, discovery batch); not read by the production pipeline"
+ },
+ "added_file_patterns": {},
+ "modified_additive_only": {},
+ "modified_exact": {
+  "data/knowledge/public/discovery-runs.json": {
+   "sha256": "b4b716d55e672f4804b6512a59f79febc580253d66ef6a48a41ddb7631b32473",
+   "reason": "Dormant knowledge package file added by the seventh pass (PR #179, on main) and edited in the eighth pass; pinned exactly here"
+  },
+  "data/knowledge/requirement-assessments.json": {
+   "sha256": "389e792a5ed59ece8347f1b133339746f4fa1768fc0e46a8fdbb0e36222b16a1",
+   "reason": "Records Room requirement assessments updated for the eighth pass (dormant knowledge data; not read by production); pinned exactly here"
+  },
+  "src/cfa_knowledge/discovery.py": {
+   "sha256": "2ad022a78512230a9d794a8b9af703f1de581d3a3947142c593fbd6b4c9ab1f4",
+   "reason": "Dormant knowledge package file added by the seventh pass (PR #179, on main) and edited in the eighth pass; pinned exactly here"
+  },
+  "src/cfa_knowledge/football_questions.py": {
+   "sha256": "aca9ef90e7641e2082e7b319d420a86783cca2b28ba35272851e4e95a0ffc6d6",
+   "reason": "Dormant knowledge package file added by the seventh pass (PR #179, on main) and edited in the eighth pass; pinned exactly here"
+  },
+  "src/cfa_knowledge/importers.py": {
+   "sha256": "ef180d9f8e660cbc5154aec8724a1fd0419ff25efe97e0452c8675c346967562",
+   "reason": "Dormant knowledge package: importer files the discovery cycle, principle studies and reconciliation (additive); was an addition under the foundation manifest until PR #175 merged, pinned exactly here"
+  },
+  "src/cfa_knowledge/program_intelligence.py": {
+   "sha256": "d13b5973353cf26c5fa1db37371449f4b62f97bc2a45fbdcf5342835f1f202fe",
+   "reason": "Dormant knowledge package file added by the foundation (PR #175, on main) and edited in the seventh/eighth passes; pinned exactly here"
+  },
+  "src/cfa_knowledge/publish.py": {
+   "sha256": "b142a63cf95c331511e8c4e8b639bb1659f7798638eb5a20bdcd4e8daa10a298",
+   "reason": "Dormant knowledge package file added by the foundation (PR #175, on main) and edited in the seventh/eighth passes; pinned exactly here"
+  },
+  "src/cfa_knowledge/research_cycle.py": {
+   "sha256": "24cfd239490740c7e29d76bc5c038099d25c0ab77d5f30c00a4849da65dd84ed",
+   "reason": "Dormant knowledge package: research cycle registers the eighth-pass validation studies (talent-adjusted vs development, trajectory steadiness, out-of-sample contributions); pinned exactly here"
+  },
+  "src/cfa_knowledge/seventh_studies.py": {
+   "sha256": "526bca3bc4028bf330504ae7d552e4b2754e004c94da7279aca6be77ed11018a",
+   "reason": "Dormant knowledge package file added by the seventh pass (PR #179, on main) and edited in the eighth pass; pinned exactly here"
+  },
+  "web/src/EditorialHome.tsx": {
+   "sha256": "584d7d27579ae45236d99b4eeaa4b8b1dbb83bcb99be92e77dd3395c70fc1840",
+   "reason": "Carried from PR #176 (owner-approved 2026-12-09, Option A); byte-identical to that pin, and no longer a change once #176 is on main"
+  }
+ }
+}
