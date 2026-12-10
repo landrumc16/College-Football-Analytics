@@ -214,8 +214,9 @@ def test_the_approved_backfill_reconciles_with_the_provider(built):
 def test_research_cycle_reruns_versions_and_answers_blocked_questions(built):
     cycle = built["importer"].research_cycle
     rows = {r["key"]: r for r in cycle["studies"]}
+    from cfa_knowledge.eighth_studies import STUDIES as EIGHTH
     from cfa_knowledge.seventh_studies import STUDIES as SEVENTH
-    assert len(rows) == 26 + len(SEVENTH) == 31  # 26 earlier studies plus the seventh pass's five
+    assert len(rows) == 26 + len(SEVENTH) + len(EIGHTH) == 34  # 26 earlier studies, five seventh-pass and three eighth-pass
     assert not [r for r in rows.values() if r["kind"] == "failed"]
     assert sum(1 for r in rows.values() if r["kind"] == "null_result") >= 5  # null results are kept
     assert set(cycle["answered_blocked_questions"]) == {"returning-production-vs-improvement", "special-teams-contribution"}
