@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-09T07:25:44.663932+00:00",
+ "retrieved_at": "2026-12-09T23:25:52.858972+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -48,6 +48,10 @@
     {
      "publisher": "https://tulsahurricane.com",
      "url": "https://tulsahurricane.com/calendar.ashx/calendar.ics?sport_id=1"
+    },
+    {
+     "publisher": "https://theamerican.org",
+     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
     },
     {
      "publisher": "https://conferenceusa.com",
@@ -117,6 +121,10 @@
     {
      "publisher": "https://uconnhuskies.com",
      "url": "https://uconnhuskies.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://theamerican.org",
+     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
     }
    ]
   },
@@ -163,7 +171,7 @@
    "away": "Tennessee",
    "neutral_site": true,
    "start_date": "2026-12-19T17:00:00Z",
-   "venue": "",
+   "venue": "Knoxville, Tenn., Neyland Stadium",
    "label": "",
    "status": "pending",
    "sources": [
@@ -386,6 +394,10 @@
      "url": "https://goairforcefalcons.com/calendar.ashx/calendar.ics?sport_id=4"
     },
     {
+     "publisher": "https://theamerican.org",
+     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
      "publisher": "https://themw.com",
      "url": "https://themw.com/calendar.ashx/calendar.ics?sport_id=4"
     }
@@ -453,6 +465,10 @@
     {
      "publisher": "https://gowyo.com",
      "url": "https://gowyo.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://theamerican.org",
+     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
     },
     {
      "publisher": "https://themw.com",
@@ -602,6 +618,10 @@
     {
      "publisher": "https://theacc.com",
      "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://theamerican.org",
+     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
     }
    ]
   },
@@ -639,11 +659,15 @@
    "start_date": "2026-12-29T19:00:00Z",
    "venue": "Birmingham, Ala., Protective Stadium",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://ecupirates.com",
      "url": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://theamerican.org",
+     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
     }
    ]
   },

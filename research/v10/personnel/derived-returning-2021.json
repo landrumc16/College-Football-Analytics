@@ -1,0 +1,776 @@
+{
+ "kind": "returning",
+ "scope": "derived aggregates; raw responses kept in the private snapshot store",
+ "season": 2021,
+ "source": "CollegeFootballData /player/returning",
+ "teams": {
+  "Air Force": {
+   "percentPPA": 0.77,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 0.777,
+   "usage": 0.724
+  },
+  "Akron": {
+   "percentPPA": 0.63,
+   "percentPassingPPA": 0.756,
+   "percentRushingPPA": 0.888,
+   "usage": 0.805
+  },
+  "Alabama": {
+   "percentPPA": 0.192,
+   "percentPassingPPA": 0.058,
+   "percentRushingPPA": 0.327,
+   "usage": 0.26
+  },
+  "App State": {
+   "percentPPA": 0.654,
+   "percentPassingPPA": 0.127,
+   "percentRushingPPA": 0.655,
+   "usage": 0.584
+  },
+  "Arizona": {
+   "percentPPA": 0.484,
+   "percentPassingPPA": -2.98,
+   "percentRushingPPA": 0.749,
+   "usage": 0.478
+  },
+  "Arizona State": {
+   "percentPPA": 0.976,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 1,
+   "usage": 0.966
+  },
+  "Arkansas": {
+   "percentPPA": 0.505,
+   "percentPassingPPA": -0.081,
+   "percentRushingPPA": 0.737,
+   "usage": 0.423
+  },
+  "Arkansas State": {
+   "percentPPA": 0.696,
+   "percentPassingPPA": 0.952,
+   "percentRushingPPA": 0.118,
+   "usage": 0.661
+  },
+  "Army": {
+   "percentPPA": 0.861,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 0.835,
+   "usage": 0.858
+  },
+  "Auburn": {
+   "percentPPA": 0.605,
+   "percentPassingPPA": 0.994,
+   "percentRushingPPA": 0.918,
+   "usage": 0.714
+  },
+  "BYU": {
+   "percentPPA": 0.48,
+   "percentPassingPPA": 0.101,
+   "percentRushingPPA": 0.682,
+   "usage": 0.557
+  },
+  "Ball State": {
+   "percentPPA": 0.799,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 0.547,
+   "usage": 0.838
+  },
+  "Baylor": {
+   "percentPPA": 0.619,
+   "percentPassingPPA": -0.093,
+   "percentRushingPPA": -2.333,
+   "usage": 0.45
+  },
+  "Boise State": {
+   "percentPPA": 0.964,
+   "percentPassingPPA": 0.908,
+   "percentRushingPPA": 1.44,
+   "usage": 0.917
+  },
+  "Boston College": {
+   "percentPPA": 0.876,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": -1.25,
+   "usage": 0.801
+  },
+  "Bowling Green": {
+   "percentPPA": 0.331,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 1.145,
+   "usage": 0.582
+  },
+  "Buffalo": {
+   "percentPPA": 0.479,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 0.405,
+   "usage": 0.602
+  },
+  "California": {
+   "percentPPA": 0.977,
+   "percentPassingPPA": 1.029,
+   "percentRushingPPA": 1.147,
+   "usage": 0.904
+  },
+  "Central Michigan": {
+   "percentPPA": 0.772,
+   "percentPassingPPA": 0.855,
+   "percentRushingPPA": 0.824,
+   "usage": 0.768
+  },
+  "Charlotte": {
+   "percentPPA": 0.856,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 0.347,
+   "usage": 0.815
+  },
+  "Cincinnati": {
+   "percentPPA": 0.855,
+   "percentPassingPPA": 0.955,
+   "percentRushingPPA": 0.754,
+   "usage": 0.735
+  },
+  "Clemson": {
+   "percentPPA": 0.261,
+   "percentPassingPPA": 0.206,
+   "percentRushingPPA": 0.234,
+   "usage": 0.351
+  },
+  "Coastal Carolina": {
+   "percentPPA": 0.842,
+   "percentPassingPPA": 0.964,
+   "percentRushingPPA": 0.707,
+   "usage": 0.72
+  },
+  "Colorado": {
+   "percentPPA": 0.758,
+   "percentPassingPPA": 0.189,
+   "percentRushingPPA": 0.716,
+   "usage": 0.547
+  },
+  "Colorado State": {
+   "percentPPA": 0.546,
+   "percentPassingPPA": -0.285,
+   "percentRushingPPA": 1.071,
+   "usage": 0.69
+  },
+  "Duke": {
+   "percentPPA": 0.682,
+   "percentPassingPPA": 0.078,
+   "percentRushingPPA": 0.99,
+   "usage": 0.379
+  },
+  "East Carolina": {
+   "percentPPA": 1.001,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 1,
+   "usage": 1
+  },
+  "Eastern Michigan": {
+   "percentPPA": 0.895,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 0.983,
+   "usage": 0.921
+  },
+  "Florida": {
+   "percentPPA": 0.27,
+   "percentPassingPPA": 0.044,
+   "percentRushingPPA": 0.651,
+   "usage": 0.41
+  },
+  "Florida Atlantic": {
+   "percentPPA": 0.977,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 0.895,
+   "usage": 0.94
+  },
+  "Florida International": {
+   "percentPPA": 1.6,
+   "percentPassingPPA": 0.684,
+   "percentRushingPPA": 1.293,
+   "usage": 0.699
+  },
+  "Florida State": {
+   "percentPPA": 0.85,
+   "percentPassingPPA": 0.318,
+   "percentRushingPPA": 0.862,
+   "usage": 0.735
+  },
+  "Fresno State": {
+   "percentPPA": 0.965,
+   "percentPassingPPA": 0.977,
+   "percentRushingPPA": 0.953,
+   "usage": 0.96
+  },
+  "Georgia": {
+   "percentPPA": 0.97,
+   "percentPassingPPA": 1.135,
+   "percentRushingPPA": 0.979,
+   "usage": 0.923
+  },
+  "Georgia Southern": {
+   "percentPPA": 0.48,
+   "percentPassingPPA": 0.137,
+   "percentRushingPPA": 0.552,
+   "usage": 0.535
+  },
+  "Georgia State": {
+   "percentPPA": 1.002,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 1.017,
+   "usage": 0.981
+  },
+  "Georgia Tech": {
+   "percentPPA": 0.829,
+   "percentPassingPPA": 0.846,
+   "percentRushingPPA": 0.992,
+   "usage": 0.901
+  },
+  "Hawai'i": {
+   "percentPPA": 0.759,
+   "percentPassingPPA": 1.023,
+   "percentRushingPPA": 0.836,
+   "usage": 0.685
+  },
+  "Houston": {
+   "percentPPA": 0.668,
+   "percentPassingPPA": 0.986,
+   "percentRushingPPA": 0.773,
+   "usage": 0.723
+  },
+  "Illinois": {
+   "percentPPA": 0.912,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 0.98,
+   "usage": 0.921
+  },
+  "Indiana": {
+   "percentPPA": 0.878,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 0.354,
+   "usage": 0.678
+  },
+  "Iowa": {
+   "percentPPA": 0.624,
+   "percentPassingPPA": 0.935,
+   "percentRushingPPA": 0.515,
+   "usage": 0.765
+  },
+  "Iowa State": {
+   "percentPPA": 0.935,
+   "percentPassingPPA": 0.975,
+   "percentRushingPPA": 0.988,
+   "usage": 0.904
+  },
+  "Kansas": {
+   "percentPPA": 0.817,
+   "percentPassingPPA": 0.707,
+   "percentRushingPPA": 2.556,
+   "usage": 0.909
+  },
+  "Kansas State": {
+   "percentPPA": 0.91,
+   "percentPassingPPA": 1.119,
+   "percentRushingPPA": 1.249,
+   "usage": 0.785
+  },
+  "Kent State": {
+   "percentPPA": 0.903,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 1,
+   "usage": 0.911
+  },
+  "Kentucky": {
+   "percentPPA": 0.386,
+   "percentPassingPPA": -7.316,
+   "percentRushingPPA": 0.302,
+   "usage": 0.423
+  },
+  "LSU": {
+   "percentPPA": 0.602,
+   "percentPassingPPA": 0.571,
+   "percentRushingPPA": 0.871,
+   "usage": 0.668
+  },
+  "Liberty": {
+   "percentPPA": 0.9,
+   "percentPassingPPA": 0.919,
+   "percentRushingPPA": 0.847,
+   "usage": 0.831
+  },
+  "Louisiana": {
+   "percentPPA": 0.707,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 0.356,
+   "usage": 0.65
+  },
+  "Louisiana Tech": {
+   "percentPPA": 0.699,
+   "percentPassingPPA": 0.959,
+   "percentRushingPPA": 0.574,
+   "usage": 0.619
+  },
+  "Louisville": {
+   "percentPPA": 0.726,
+   "percentPassingPPA": 1.033,
+   "percentRushingPPA": 1.017,
+   "usage": 0.847
+  },
+  "Marshall": {
+   "percentPPA": 0.698,
+   "percentPassingPPA": 0.952,
+   "percentRushingPPA": 0.515,
+   "usage": 0.728
+  },
+  "Maryland": {
+   "percentPPA": 0.654,
+   "percentPassingPPA": 0.921,
+   "percentRushingPPA": 0.057,
+   "usage": 0.675
+  },
+  "Massachusetts": {
+   "percentPPA": -3.1,
+   "percentPassingPPA": 0.048,
+   "percentRushingPPA": 0.824,
+   "usage": 0.547
+  },
+  "Memphis": {
+   "percentPPA": 0.362,
+   "percentPassingPPA": 0.002,
+   "percentRushingPPA": -0.528,
+   "usage": 0.494
+  },
+  "Miami": {
+   "percentPPA": 0.835,
+   "percentPassingPPA": 0.897,
+   "percentRushingPPA": 1.149,
+   "usage": 0.882
+  },
+  "Miami (OH)": {
+   "percentPPA": 0.935,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": -0.074,
+   "usage": 0.92
+  },
+  "Michigan": {
+   "percentPPA": 0.536,
+   "percentPassingPPA": 0.29,
+   "percentRushingPPA": 0.825,
+   "usage": 0.531
+  },
+  "Michigan State": {
+   "percentPPA": 0.571,
+   "percentPassingPPA": 0.429,
+   "percentRushingPPA": 1.192,
+   "usage": 0.671
+  },
+  "Middle Tennessee": {
+   "percentPPA": 0.576,
+   "percentPassingPPA": 0.078,
+   "percentRushingPPA": -0.33,
+   "usage": 0.435
+  },
+  "Minnesota": {
+   "percentPPA": 0.811,
+   "percentPassingPPA": 0.981,
+   "percentRushingPPA": 0.977,
+   "usage": 0.893
+  },
+  "Mississippi State": {
+   "percentPPA": 0.668,
+   "percentPassingPPA": 1.264,
+   "percentRushingPPA": 1.072,
+   "usage": 0.622
+  },
+  "Missouri": {
+   "percentPPA": 0.742,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 0.176,
+   "usage": 0.673
+  },
+  "NC State": {
+   "percentPPA": 0.656,
+   "percentPassingPPA": 0.374,
+   "percentRushingPPA": 0.75,
+   "usage": 0.689
+  },
+  "Navy": {
+   "percentPPA": 0.326,
+   "percentPassingPPA": -0.022,
+   "percentRushingPPA": 0.139,
+   "usage": 0.33
+  },
+  "Nebraska": {
+   "percentPPA": 0.611,
+   "percentPassingPPA": 0.842,
+   "percentRushingPPA": 0.657,
+   "usage": 0.499
+  },
+  "Nevada": {
+   "percentPPA": 0.982,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 1,
+   "usage": 0.995
+  },
+  "New Mexico": {
+   "percentPPA": 0.891,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 0.939,
+   "usage": 0.834
+  },
+  "New Mexico State": {
+   "percentPPA": 1.7,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 0.519,
+   "usage": 0.923
+  },
+  "North Carolina": {
+   "percentPPA": 0.505,
+   "percentPassingPPA": 0.985,
+   "percentRushingPPA": 0.199,
+   "usage": 0.541
+  },
+  "North Texas": {
+   "percentPPA": 0.499,
+   "percentPassingPPA": 0.568,
+   "percentRushingPPA": 0.611,
+   "usage": 0.517
+  },
+  "Northern Illinois": {
+   "percentPPA": 0.539,
+   "percentPassingPPA": 0,
+   "percentRushingPPA": 0.35,
+   "usage": 0.522
+  },
+  "Northwestern": {
+   "percentPPA": 0.14,
+   "percentPassingPPA": 0,
+   "percentRushingPPA": 2.385,
+   "usage": 0.179
+  },
+  "Notre Dame": {
+   "percentPPA": 0.369,
+   "percentPassingPPA": 0.032,
+   "percentRushingPPA": 0.631,
+   "usage": 0.46
+  },
+  "Ohio": {
+   "percentPPA": 0.931,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 1.133,
+   "usage": 0.906
+  },
+  "Ohio State": {
+   "percentPPA": 0.47,
+   "percentPassingPPA": 0.106,
+   "percentRushingPPA": 0.235,
+   "usage": 0.401
+  },
+  "Oklahoma": {
+   "percentPPA": 0.721,
+   "percentPassingPPA": 0.872,
+   "percentRushingPPA": 0.161,
+   "usage": 0.591
+  },
+  "Oklahoma State": {
+   "percentPPA": 0.511,
+   "percentPassingPPA": 0.725,
+   "percentRushingPPA": 0.418,
+   "usage": 0.679
+  },
+  "Ole Miss": {
+   "percentPPA": 0.831,
+   "percentPassingPPA": 1.001,
+   "percentRushingPPA": 1.019,
+   "usage": 0.892
+  },
+  "Oregon": {
+   "percentPPA": 0.522,
+   "percentPassingPPA": 0.173,
+   "percentRushingPPA": 0.471,
+   "usage": 0.54
+  },
+  "Oregon State": {
+   "percentPPA": 0.851,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 0.662,
+   "usage": 0.765
+  },
+  "Penn State": {
+   "percentPPA": 0.843,
+   "percentPassingPPA": 0.93,
+   "percentRushingPPA": 0.781,
+   "usage": 0.808
+  },
+  "Pittsburgh": {
+   "percentPPA": 0.854,
+   "percentPassingPPA": 0.942,
+   "percentRushingPPA": 0.833,
+   "usage": 0.935
+  },
+  "Purdue": {
+   "percentPPA": 0.904,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 0.068,
+   "usage": 0.895
+  },
+  "Rice": {
+   "percentPPA": 0.342,
+   "percentPassingPPA": 0.124,
+   "percentRushingPPA": 0.819,
+   "usage": 0.706
+  },
+  "Rutgers": {
+   "percentPPA": 0.933,
+   "percentPassingPPA": 0.604,
+   "percentRushingPPA": 1.595,
+   "usage": 0.848
+  },
+  "SMU": {
+   "percentPPA": 0.457,
+   "percentPassingPPA": -0.009,
+   "percentRushingPPA": 0.691,
+   "usage": 0.468
+  },
+  "San Diego State": {
+   "percentPPA": 0.858,
+   "percentPassingPPA": 0.604,
+   "percentRushingPPA": 1.1,
+   "usage": 0.798
+  },
+  "San Jos\u00e9 State": {
+   "percentPPA": 0.743,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 1,
+   "usage": 0.832
+  },
+  "South Alabama": {
+   "percentPPA": 0.776,
+   "percentPassingPPA": 0.859,
+   "percentRushingPPA": -1.467,
+   "usage": 0.655
+  },
+  "South Carolina": {
+   "percentPPA": 0.66,
+   "percentPassingPPA": 0.268,
+   "percentRushingPPA": 0.887,
+   "usage": 0.518
+  },
+  "South Florida": {
+   "percentPPA": 0.924,
+   "percentPassingPPA": 0.714,
+   "percentRushingPPA": 1.06,
+   "usage": 0.941
+  },
+  "Southern Miss": {
+   "percentPPA": 0.483,
+   "percentPassingPPA": 0.006,
+   "percentRushingPPA": 0.409,
+   "usage": 0.469
+  },
+  "Stanford": {
+   "percentPPA": 0.403,
+   "percentPassingPPA": 0.133,
+   "percentRushingPPA": 0.827,
+   "usage": 0.489
+  },
+  "Syracuse": {
+   "percentPPA": 0.852,
+   "percentPassingPPA": -0.097,
+   "percentRushingPPA": -0.041,
+   "usage": 0.644
+  },
+  "TCU": {
+   "percentPPA": 0.842,
+   "percentPassingPPA": 0.888,
+   "percentRushingPPA": 0.853,
+   "usage": 0.863
+  },
+  "Temple": {
+   "percentPPA": 0.453,
+   "percentPassingPPA": -0.016,
+   "percentRushingPPA": 1,
+   "usage": 0.499
+  },
+  "Tennessee": {
+   "percentPPA": 0.31,
+   "percentPassingPPA": 0.305,
+   "percentRushingPPA": 0.036,
+   "usage": 0.273
+  },
+  "Texas": {
+   "percentPPA": 0.441,
+   "percentPassingPPA": 0.136,
+   "percentRushingPPA": 0.668,
+   "usage": 0.395
+  },
+  "Texas A&M": {
+   "percentPPA": 0.629,
+   "percentPassingPPA": 0.05,
+   "percentRushingPPA": 0.875,
+   "usage": 0.599
+  },
+  "Texas State": {
+   "percentPPA": 0.882,
+   "percentPassingPPA": 1.002,
+   "percentRushingPPA": 1.005,
+   "usage": 0.905
+  },
+  "Texas Tech": {
+   "percentPPA": 0.629,
+   "percentPassingPPA": 0.459,
+   "percentRushingPPA": 0.986,
+   "usage": 0.679
+  },
+  "Toledo": {
+   "percentPPA": 0.708,
+   "percentPassingPPA": 0.397,
+   "percentRushingPPA": 0.898,
+   "usage": 0.715
+  },
+  "Troy": {
+   "percentPPA": 0.544,
+   "percentPassingPPA": 0.781,
+   "percentRushingPPA": 1.019,
+   "usage": 0.678
+  },
+  "Tulane": {
+   "percentPPA": 0.875,
+   "percentPassingPPA": 1.414,
+   "percentRushingPPA": 0.682,
+   "usage": 0.699
+  },
+  "Tulsa": {
+   "percentPPA": 0.735,
+   "percentPassingPPA": 0.229,
+   "percentRushingPPA": 0.574,
+   "usage": 0.471
+  },
+  "UAB": {
+   "percentPPA": 0.63,
+   "percentPassingPPA": 0.963,
+   "percentRushingPPA": 0.503,
+   "usage": 0.635
+  },
+  "UCF": {
+   "percentPPA": 0.626,
+   "percentPassingPPA": 0.948,
+   "percentRushingPPA": 0.439,
+   "usage": 0.589
+  },
+  "UCLA": {
+   "percentPPA": 0.853,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 0.678,
+   "usage": 0.757
+  },
+  "UL Monroe": {
+   "percentPPA": 0.913,
+   "percentPassingPPA": 1.035,
+   "percentRushingPPA": -1.053,
+   "usage": 0.778
+  },
+  "UNLV": {
+   "percentPPA": 0.604,
+   "percentPassingPPA": 0.397,
+   "percentRushingPPA": 0.136,
+   "usage": 0.584
+  },
+  "USC": {
+   "percentPPA": 0.709,
+   "percentPassingPPA": 0.794,
+   "percentRushingPPA": -8.333,
+   "usage": 0.653
+  },
+  "UTEP": {
+   "percentPPA": 1.051,
+   "percentPassingPPA": 1.032,
+   "percentRushingPPA": 2.6,
+   "usage": 0.873
+  },
+  "UTSA": {
+   "percentPPA": 0.949,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 0.963,
+   "usage": 0.958
+  },
+  "Utah": {
+   "percentPPA": 0.368,
+   "percentPassingPPA": -0.056,
+   "percentRushingPPA": 0.065,
+   "usage": 0.268
+  },
+  "Utah State": {
+   "percentPPA": 0.907,
+   "percentPassingPPA": -0.064,
+   "percentRushingPPA": 0.472,
+   "usage": 0.51
+  },
+  "Vanderbilt": {
+   "percentPPA": 1.056,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 0.54,
+   "usage": 0.934
+  },
+  "Virginia": {
+   "percentPPA": 0.892,
+   "percentPassingPPA": 0.973,
+   "percentRushingPPA": 1,
+   "usage": 0.942
+  },
+  "Virginia Tech": {
+   "percentPPA": 0.565,
+   "percentPassingPPA": 0.385,
+   "percentRushingPPA": 0.237,
+   "usage": 0.528
+  },
+  "Wake Forest": {
+   "percentPPA": 0.919,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 0.222,
+   "usage": 0.853
+  },
+  "Washington": {
+   "percentPPA": 0.83,
+   "percentPassingPPA": 0.964,
+   "percentRushingPPA": 1.014,
+   "usage": 0.916
+  },
+  "Washington State": {
+   "percentPPA": 0.784,
+   "percentPassingPPA": 0.179,
+   "percentRushingPPA": 0.983,
+   "usage": 0.855
+  },
+  "West Virginia": {
+   "percentPPA": 0.91,
+   "percentPassingPPA": 0.93,
+   "percentRushingPPA": 1.424,
+   "usage": 0.845
+  },
+  "Western Kentucky": {
+   "percentPPA": 0.506,
+   "percentPassingPPA": -0.198,
+   "percentRushingPPA": 0.155,
+   "usage": 0.319
+  },
+  "Western Michigan": {
+   "percentPPA": 0.821,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 0.981,
+   "usage": 0.894
+  },
+  "Wisconsin": {
+   "percentPPA": 0.808,
+   "percentPassingPPA": 0.854,
+   "percentRushingPPA": 0.869,
+   "usage": 0.665
+  },
+  "Wyoming": {
+   "percentPPA": 0.853,
+   "percentPassingPPA": 1,
+   "percentRushingPPA": 0.913,
+   "usage": 0.946
+  }
+ }
+}

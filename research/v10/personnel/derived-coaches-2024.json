@@ -1,0 +1,410 @@
+{
+ "kind": "coaches",
+ "scope": "derived aggregates; raw responses kept in the private snapshot store",
+ "season": 2024,
+ "source": "CollegeFootballData /coaches",
+ "teams": {
+  "Air Force": {
+   "head_coaches": 1
+  },
+  "Akron": {
+   "head_coaches": 1
+  },
+  "Alabama": {
+   "head_coaches": 1
+  },
+  "App State": {
+   "head_coaches": 1
+  },
+  "Arizona": {
+   "head_coaches": 1
+  },
+  "Arizona State": {
+   "head_coaches": 1
+  },
+  "Arkansas": {
+   "head_coaches": 1
+  },
+  "Arkansas State": {
+   "head_coaches": 1
+  },
+  "Army": {
+   "head_coaches": 1
+  },
+  "Auburn": {
+   "head_coaches": 1
+  },
+  "BYU": {
+   "head_coaches": 1
+  },
+  "Ball State": {
+   "head_coaches": 2
+  },
+  "Baylor": {
+   "head_coaches": 1
+  },
+  "Boise State": {
+   "head_coaches": 1
+  },
+  "Boston College": {
+   "head_coaches": 1
+  },
+  "Bowling Green": {
+   "head_coaches": 1
+  },
+  "Buffalo": {
+   "head_coaches": 2
+  },
+  "California": {
+   "head_coaches": 1
+  },
+  "Central Michigan": {
+   "head_coaches": 1
+  },
+  "Charlotte": {
+   "head_coaches": 2
+  },
+  "Cincinnati": {
+   "head_coaches": 1
+  },
+  "Clemson": {
+   "head_coaches": 1
+  },
+  "Coastal Carolina": {
+   "head_coaches": 1
+  },
+  "Colorado": {
+   "head_coaches": 1
+  },
+  "Colorado State": {
+   "head_coaches": 1
+  },
+  "Duke": {
+   "head_coaches": 1
+  },
+  "East Carolina": {
+   "head_coaches": 2
+  },
+  "Eastern Michigan": {
+   "head_coaches": 1
+  },
+  "Florida": {
+   "head_coaches": 1
+  },
+  "Florida Atlantic": {
+   "head_coaches": 2
+  },
+  "Florida International": {
+   "head_coaches": 1
+  },
+  "Florida State": {
+   "head_coaches": 1
+  },
+  "Fresno State": {
+   "head_coaches": 1
+  },
+  "Georgia": {
+   "head_coaches": 1
+  },
+  "Georgia Southern": {
+   "head_coaches": 1
+  },
+  "Georgia State": {
+   "head_coaches": 2
+  },
+  "Georgia Tech": {
+   "head_coaches": 1
+  },
+  "Hawai'i": {
+   "head_coaches": 1
+  },
+  "Houston": {
+   "head_coaches": 2
+  },
+  "Illinois": {
+   "head_coaches": 1
+  },
+  "Indiana": {
+   "head_coaches": 1
+  },
+  "Iowa": {
+   "head_coaches": 1
+  },
+  "Iowa State": {
+   "head_coaches": 1
+  },
+  "Jacksonville State": {
+   "head_coaches": 1
+  },
+  "James Madison": {
+   "head_coaches": 1
+  },
+  "Kansas": {
+   "head_coaches": 1
+  },
+  "Kansas State": {
+   "head_coaches": 1
+  },
+  "Kennesaw State": {
+   "head_coaches": 2
+  },
+  "Kent State": {
+   "head_coaches": 1
+  },
+  "Kentucky": {
+   "head_coaches": 1
+  },
+  "LSU": {
+   "head_coaches": 1
+  },
+  "Liberty": {
+   "head_coaches": 1
+  },
+  "Louisiana": {
+   "head_coaches": 1
+  },
+  "Louisiana Tech": {
+   "head_coaches": 1
+  },
+  "Louisville": {
+   "head_coaches": 1
+  },
+  "Marshall": {
+   "head_coaches": 1
+  },
+  "Maryland": {
+   "head_coaches": 1
+  },
+  "Massachusetts": {
+   "head_coaches": 2
+  },
+  "Memphis": {
+   "head_coaches": 1
+  },
+  "Miami": {
+   "head_coaches": 1
+  },
+  "Miami (OH)": {
+   "head_coaches": 1
+  },
+  "Michigan": {
+   "head_coaches": 1
+  },
+  "Michigan State": {
+   "head_coaches": 1
+  },
+  "Middle Tennessee": {
+   "head_coaches": 1
+  },
+  "Minnesota": {
+   "head_coaches": 1
+  },
+  "Mississippi State": {
+   "head_coaches": 1
+  },
+  "Missouri": {
+   "head_coaches": 1
+  },
+  "NC State": {
+   "head_coaches": 1
+  },
+  "Navy": {
+   "head_coaches": 1
+  },
+  "Nebraska": {
+   "head_coaches": 1
+  },
+  "Nevada": {
+   "head_coaches": 1
+  },
+  "New Mexico": {
+   "head_coaches": 1
+  },
+  "New Mexico State": {
+   "head_coaches": 1
+  },
+  "North Carolina": {
+   "head_coaches": 2
+  },
+  "North Texas": {
+   "head_coaches": 1
+  },
+  "Northern Illinois": {
+   "head_coaches": 1
+  },
+  "Northwestern": {
+   "head_coaches": 1
+  },
+  "Notre Dame": {
+   "head_coaches": 1
+  },
+  "Ohio": {
+   "head_coaches": 1
+  },
+  "Ohio State": {
+   "head_coaches": 1
+  },
+  "Oklahoma": {
+   "head_coaches": 1
+  },
+  "Oklahoma State": {
+   "head_coaches": 1
+  },
+  "Old Dominion": {
+   "head_coaches": 1
+  },
+  "Ole Miss": {
+   "head_coaches": 1
+  },
+  "Oregon": {
+   "head_coaches": 1
+  },
+  "Oregon State": {
+   "head_coaches": 1
+  },
+  "Penn State": {
+   "head_coaches": 1
+  },
+  "Pittsburgh": {
+   "head_coaches": 1
+  },
+  "Purdue": {
+   "head_coaches": 1
+  },
+  "Rice": {
+   "head_coaches": 2
+  },
+  "Rutgers": {
+   "head_coaches": 1
+  },
+  "SMU": {
+   "head_coaches": 1
+  },
+  "Sam Houston": {
+   "head_coaches": 2
+  },
+  "San Diego State": {
+   "head_coaches": 1
+  },
+  "San Jos\u00e9 State": {
+   "head_coaches": 1
+  },
+  "South Alabama": {
+   "head_coaches": 1
+  },
+  "South Carolina": {
+   "head_coaches": 1
+  },
+  "South Florida": {
+   "head_coaches": 1
+  },
+  "Southern Miss": {
+   "head_coaches": 2
+  },
+  "Stanford": {
+   "head_coaches": 1
+  },
+  "Syracuse": {
+   "head_coaches": 1
+  },
+  "TCU": {
+   "head_coaches": 1
+  },
+  "Temple": {
+   "head_coaches": 2
+  },
+  "Tennessee": {
+   "head_coaches": 1
+  },
+  "Texas": {
+   "head_coaches": 1
+  },
+  "Texas A&M": {
+   "head_coaches": 1
+  },
+  "Texas State": {
+   "head_coaches": 1
+  },
+  "Texas Tech": {
+   "head_coaches": 1
+  },
+  "Toledo": {
+   "head_coaches": 1
+  },
+  "Troy": {
+   "head_coaches": 1
+  },
+  "Tulane": {
+   "head_coaches": 1
+  },
+  "Tulsa": {
+   "head_coaches": 2
+  },
+  "UAB": {
+   "head_coaches": 1
+  },
+  "UCF": {
+   "head_coaches": 1
+  },
+  "UCLA": {
+   "head_coaches": 1
+  },
+  "UConn": {
+   "head_coaches": 1
+  },
+  "UL Monroe": {
+   "head_coaches": 1
+  },
+  "UNLV": {
+   "head_coaches": 1
+  },
+  "USC": {
+   "head_coaches": 1
+  },
+  "UTEP": {
+   "head_coaches": 1
+  },
+  "UTSA": {
+   "head_coaches": 1
+  },
+  "Utah": {
+   "head_coaches": 1
+  },
+  "Utah State": {
+   "head_coaches": 2
+  },
+  "Vanderbilt": {
+   "head_coaches": 1
+  },
+  "Virginia": {
+   "head_coaches": 1
+  },
+  "Virginia Tech": {
+   "head_coaches": 1
+  },
+  "Wake Forest": {
+   "head_coaches": 1
+  },
+  "Washington": {
+   "head_coaches": 1
+  },
+  "Washington State": {
+   "head_coaches": 2
+  },
+  "West Virginia": {
+   "head_coaches": 2
+  },
+  "Western Kentucky": {
+   "head_coaches": 1
+  },
+  "Western Michigan": {
+   "head_coaches": 1
+  },
+  "Wisconsin": {
+   "head_coaches": 1
+  },
+  "Wyoming": {
+   "head_coaches": 1
+  }
+ }
+}
