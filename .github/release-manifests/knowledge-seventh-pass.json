@@ -1,5 +1,5 @@
 {
- "release": "Version 10 knowledge foundation, seventh pass (stacked on PR #175): principle studies, returning-production reconciliation, the public discovery cycle and multi-department program answers. Additions to the dormant Records Room only; no knowledge generation is published and production behaviour is unchanged",
+ "release": "Version 10 knowledge foundation, seventh pass (follows PR #175, merged 2026-12-10): principle studies, returning-production reconciliation, the public discovery cycle and multi-department program answers. Additions to the dormant Records Room only; no knowledge generation is published and production behaviour is unchanged",
  "head_ref": "foundation/seventh-pass",
  "added_files": {
   "data/knowledge/acquired/advanced_stats-2014.json": "Owner-approved derived team-level file (team-level advanced season statistics), filed by the Records Room; not read by the production pipeline",
@@ -140,6 +140,34 @@
   "web/src/EditorialHome.tsx": {
    "sha256": "584d7d27579ae45236d99b4eeaa4b8b1dbb83bcb99be92e77dd3395c70fc1840",
    "reason": "Carried from PR #176 (owner-approved 2026-12-09, Option A); byte-identical to that pin, and no longer a change once #176 is on main"
+  },
+  "data/knowledge/requirement-assessments.json": {
+   "sha256": "9f7c82e160800a25632962ef2b6ed5e3de939b1b4e28e2d3dc7a2ccafbe34416",
+   "reason": "Records Room requirement assessments updated for the seventh pass (dormant knowledge data; not read by production); was an addition under the foundation manifest until PR #175 merged, pinned exactly here"
+  },
+  "src/cfa_knowledge/acquisition.py": {
+   "sha256": "a86ed55ea93f4a6f616bdac442a99377c5d7d108654c5ad0329f3e5e76dd3903",
+   "reason": "Dormant knowledge package: acquisition standard accepts the seventh-pass public-knowledge tier (additive); was an addition under the foundation manifest until PR #175 merged, pinned exactly here"
+  },
+  "src/cfa_knowledge/backfill.py": {
+   "sha256": "fb2c9e91a065cfa13e3d91fea31f945f1c6c31118cc8788ec0f86269dd331e1f",
+   "reason": "Dormant knowledge package: files DR-3 (owner-approved) team-level special-teams play counts; was an addition under the foundation manifest until PR #175 merged, pinned exactly here"
+  },
+  "src/cfa_knowledge/citation_requests.py": {
+   "sha256": "c8f7b9976c5165eb52341dc46d5a88482180a0c1c9963dae214853b9b8799069",
+   "reason": "Dormant knowledge package: citation requests stay suspended per DR-7; was an addition under the foundation manifest until PR #175 merged, pinned exactly here"
+  },
+  "src/cfa_knowledge/importers.py": {
+   "sha256": "d6b8455c8432c069a1849598c714e3013c49865d313c3bd1b85b90e663daae6e",
+   "reason": "Dormant knowledge package: importer files the discovery cycle, principle studies and reconciliation (additive); was an addition under the foundation manifest until PR #175 merged, pinned exactly here"
+  },
+  "src/cfa_knowledge/learning_workflow.py": {
+   "sha256": "9f4332f6d1a1035f6104e2972b51a95c3cfb530afe182746232a9a04a84b6ffd",
+   "reason": "Dormant knowledge package: learning workflow counts the seventh-pass cycle; was an addition under the foundation manifest until PR #175 merged, pinned exactly here"
+  },
+  "src/cfa_knowledge/research_cycle.py": {
+   "sha256": "2e1dc16235012d2fffd40476374f261d287ac42a391a7d1912c565271a0b2e55",
+   "reason": "Dormant knowledge package: research cycle registers the seventh-pass principle studies; was an addition under the foundation manifest until PR #175 merged, pinned exactly here"
   }
  }
 }
