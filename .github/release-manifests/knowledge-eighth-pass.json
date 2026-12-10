@@ -32,7 +32,7 @@
  "modified_additive_only": {},
  "modified_exact": {
   "data/knowledge/requirement-assessments.json": {
-   "sha256": "9f7c82e160800a25632962ef2b6ed5e3de939b1b4e28e2d3dc7a2ccafbe34416",
+   "sha256": "389e792a5ed59ece8347f1b133339746f4fa1768fc0e46a8fdbb0e36222b16a1",
    "reason": "Records Room requirement assessments updated for the seventh pass (dormant knowledge data; not read by production); was an addition under the foundation manifest until PR #175 merged, pinned exactly here"
   },
   "src/cfa_knowledge/acquisition.py": {
