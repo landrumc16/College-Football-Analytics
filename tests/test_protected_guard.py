@@ -432,10 +432,11 @@ def test_library_administration_manifest_stacks_on_stage2_and_adds_only_library_
     library, stage2, tenth = (_manifest(b) for b in ("foundation/library-administration", "foundation/stage2-operations",
                                                       "foundation/tenth-pass"))
     assert library["added_file_patterns"] == library["modified_additive_only"] == {}
-    # Stage 2 is not on main yet, so its two additions are additions here too, with the same reasons.
-    for path, reason in stage2["added_files"].items():
-        assert library["added_files"][path] == reason
-    new = set(library["added_files"]) - set(stage2["added_files"])
+    # Stage 2 (PR #188) is on main, so its additions are no longer additions here: the one this branch edits
+    # (parallel.py, backup fallback and post-publication audit) must be pinned exactly instead.
+    assert not set(stage2["added_files"]) & set(library["added_files"])
+    assert "sha256" in library["modified_exact"]["src/cfa_knowledge/parallel.py"]
+    new = set(library["added_files"])
     assert new and all(p.startswith(("src/cfa_knowledge/", "data/knowledge/")) for p in new)
     assert "src/cfa_knowledge/library_audit.py" in new and "src/cfa_knowledge/draft_acquisition.py" in new
     # Every pin is a dormant knowledge-package file already added or pinned by an earlier release: no production file.
