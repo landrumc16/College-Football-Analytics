@@ -1,0 +1,913 @@
+{
+ "auditor_defects": [
+  {
+   "check": "association_consistency",
+   "defect": "membership member_of target compared with program_id; it is the conference",
+   "effect": "138 false alerts in the first audit",
+   "fix": "compare with conference_id"
+  },
+  {
+   "check": "duplicate_identity",
+   "defect": "null natural keys grouped as equal",
+   "effect": "venue false alert",
+   "fix": "skip records with a missing key"
+  },
+  {
+   "check": "forecast_chronology",
+   "defect": "timestamps compared as strings",
+   "effect": "risk of wrong order across offsets",
+   "fix": "parse to aware UTC"
+  },
+  {
+   "check": "forecast_chronology",
+   "defect": "the corrected label ('recorded after kickoff (not a pregame forecast...)') matched the word 'pregame'",
+   "effect": "20 false criticals after the correction",
+   "fix": "a positive pregame claim is required; near-miss fixture N06 added"
+  },
+  {
+   "check": "outbox_delivery",
+   "defect": "fresh pending changes reported as undelivered",
+   "effect": "near-miss false alert",
+   "fix": "medium only after 24 hours"
+  },
+  {
+   "check": "operational (outbox coverage)",
+   "defect": "quadratic NOT EXISTS query",
+   "effect": "182 s of a 191 s audit",
+   "fix": "index outbox(record_id, version) and set comparison"
+  }
+ ],
+ "findings": [
+  {
+   "affected_count": 7,
+   "affected_records": [
+    "urn:cfa:source:c213a066-a939-56fd-8b67-09781f70d578",
+    "urn:cfa:source:4b6faa13-e710-557c-b74d-3415e1c391e5",
+    "urn:cfa:source:5485e576-dc2d-518e-b9c2-f7e3d2f5b67a",
+    "urn:cfa:source:8422e43e-7ad1-5bab-831a-0f431744a52d",
+    "urn:cfa:source:8246b3c3-edbe-5d86-be51-c8372a02df1b",
+    "urn:cfa:source:8e51f3c6-ef66-5af7-af3f-adf058290b47",
+    "urn:cfa:source:72e43d4c-0a4d-55a8-822e-bfcadcf60a64"
+   ],
+   "category": "source",
+   "check": "restricted_host_citation",
+   "correction_history": [
+    {
+     "action": "quarantine 31 records via the committed register (withdraw control events, re-applied on every rebuild)",
+     "at": "2026-12-11T06:02:25+00:00",
+     "authorized": true,
+     "by": "Collections Librarian",
+     "reversible": true,
+     "reviewed_by": "Chief Librarian (correction reviewed against the evidence before filing)"
+    }
+   ],
+   "detected_at": "2026-12-11T05:00:00+00:00",
+   "detection_method": "library_audit",
+   "deterministic": false,
+   "evidence": {
+    "host": "www.espn.com",
+    "status": "excluded"
+   },
+   "history": [
+    {
+     "at": "2026-12-11T05:00:00+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "detect"
+    },
+    {
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Research Librarian",
+     "note": "source records filed by earlier discovery passes cite excluded hosts (ESPN, CBS Sports) and hosts with pending terms (Football Study Hall, X&O Labs)",
+     "stage": "investigate"
+    },
+    {
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Research Librarian",
+     "stage": "classify"
+    },
+    {
+     "action": "quarantine 31 records via the committed register (withdraw control events, re-applied on every rebuild)",
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Collections Librarian",
+     "stage": "correct"
+    },
+    {
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Independent Library Auditor",
+     "method": "resolve.audience",
+     "stage": "verify"
+    },
+    {
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Chief Librarian",
+     "stage": "close"
+    },
+    {
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Chief Librarian",
+     "stage": "learn"
+    }
+   ],
+   "id": "LAF-7f6250ed7d",
+   "prevention": "library.inspect rejects restricted-host citations at intake",
+   "proposed_correction": "quarantine (withdraw from public retrieval) and route to the Research Librarian",
+   "responsible_function": "Research Librarian",
+   "root_cause": "discovery filings predate the host register exclusions; intake did not check the register",
+   "severity": "critical",
+   "status": "learn",
+   "summary": "7 record(s) cite www.espn.com, whose status is excluded",
+   "verification": {
+    "at": "2026-12-11T06:02:25+00:00",
+    "by": "Independent Library Auditor",
+    "evidence": {
+     "dependent_relationships": 44,
+     "hidden_from_retrieval": 31,
+     "history_kept": 31,
+     "quarantined": 31
+    },
+    "method": "resolve.audience"
+   }
+  },
+  {
+   "affected_count": 34,
+   "affected_records": [
+    "urn:cfa:forecast:05745a26-d4e4-5746-85ee-2c77d3bdafeb",
+    "urn:cfa:forecast:b93d79de-7d0b-5ecc-974d-a206a4559c92",
+    "urn:cfa:forecast:c93a9903-f388-5052-b22c-5e2539fd632a",
+    "urn:cfa:forecast:864cd557-e4da-5fa5-832d-80317f36bce3",
+    "urn:cfa:forecast:c550cfbd-8e97-5bc5-b6de-ba7bf578733a",
+    "urn:cfa:forecast:7d7c8901-c9da-5e2c-b3e6-8bbb4c07568c",
+    "urn:cfa:forecast:26c92b4f-e59e-5d4c-9197-964dc854028c",
+    "urn:cfa:forecast:8491d082-e0c5-5835-acf8-341f7d3d29e0"
+   ],
+   "category": "research",
+   "check": "forecast_chronology",
+   "correction_history": [
+    {
+     "action": "importer applies the production rule and labels late forecasts 'recorded after kickoff'; the accountability study skips them; original numbers and timestamps unchanged",
+     "at": "2026-12-11T06:02:25+00:00",
+     "authorized": true,
+     "by": "Collections Librarian",
+     "reversible": true,
+     "reviewed_by": "Chief Librarian (correction reviewed against the evidence before filing)"
+    }
+   ],
+   "detected_at": "2026-12-11T05:00:00+00:00",
+   "detection_method": "library_audit",
+   "deterministic": false,
+   "evidence": {},
+   "history": [
+    {
+     "at": "2026-12-11T05:00:00+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "detect"
+    },
+    {
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Research Librarian",
+     "note": "archived forecasts recorded after their game's kickoff carried the archived pregame label; production already excludes them, the Records Room accountability study scored them",
+     "stage": "investigate"
+    },
+    {
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Research Librarian",
+     "stage": "classify"
+    },
+    {
+     "action": "importer applies the production rule and labels late forecasts 'recorded after kickoff'; the accountability study skips them; original numbers and timestamps unchanged",
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Collections Librarian",
+     "stage": "correct"
+    },
+    {
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Independent Library Auditor",
+     "method": "production.rule",
+     "stage": "verify"
+    },
+    {
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Chief Librarian",
+     "stage": "close"
+    },
+    {
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Chief Librarian",
+     "stage": "learn"
+    }
+   ],
+   "id": "LAF-f8ae1ce8b4",
+   "prevention": "importer and production share the published-before-kickoff test",
+   "proposed_correction": null,
+   "responsible_function": "Independent Library Auditor",
+   "root_cause": "importer labelled every archive row as pregame without the production published-before-kickoff test",
+   "severity": "critical",
+   "status": "learn",
+   "summary": "34 forecast(s) labelled pregame were issued after kickoff (possible data leakage)",
+   "verification": {
+    "at": "2026-12-11T06:02:25+00:00",
+    "by": "Independent Library Auditor",
+    "evidence": {
+     "after": 20,
+     "archived_pregame_all_eligible": true,
+     "current_all_production_eligible": true,
+     "current_forecasts": 14,
+     "excluded": 20,
+     "excluded_equals_after_kickoff": true
+    },
+    "method": "production.rule"
+   }
+  },
+  {
+   "affected_count": 1704,
+   "affected_records": [
+    "urn:cfa:membership:fe90f46c-18af-5236-93e2-5a99026fb739",
+    "urn:cfa:membership:d85a4c7f-17e9-5400-a54e-4a9dd8d99f2e",
+    "urn:cfa:membership:18e4d958-2a1c-5b01-b65c-1ab03e8e5dba",
+    "urn:cfa:membership:f000c3c8-7aac-5d2e-b318-db560c28d43c",
+    "urn:cfa:membership:be8272b9-2df4-526d-8587-597d3318c5cd",
+    "urn:cfa:membership:0988a561-bd2c-5753-a535-72eb0625dfb1",
+    "urn:cfa:membership:e74fcfcf-d211-5619-b371-278481c5bae3",
+    "urn:cfa:membership:bdf43099-e8bf-5757-94fd-609002fcfe2c"
+   ],
+   "category": "relationship",
+   "check": "missing_required_relationship",
+   "correction_history": [
+    {
+     "action": "filing adds member_of to the conference already named in the payload",
+     "at": "2026-12-11T06:02:25+00:00",
+     "authorized": true,
+     "by": "Catalog Librarian",
+     "reversible": true,
+     "reviewed_by": "Chief Librarian (correction reviewed against the evidence before filing)"
+    }
+   ],
+   "detected_at": "2026-12-11T05:45:00+00:00",
+   "detection_method": "library_audit",
+   "deterministic": false,
+   "evidence": {
+    "required": "member_of:organization"
+   },
+   "history": [
+    {
+     "at": "2026-12-11T05:45:00+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "detect"
+    },
+    {
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Catalog Librarian",
+     "note": "historical memberships (2014-2025) carry conference_id in the payload but were filed without the member_of relationship",
+     "stage": "investigate"
+    },
+    {
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Catalog Librarian",
+     "stage": "classify"
+    },
+    {
+     "action": "filing adds member_of to the conference already named in the payload",
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Catalog Librarian",
+     "stage": "correct"
+    },
+    {
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Independent Library Auditor",
+     "method": "rebuild.fingerprint",
+     "stage": "verify"
+    },
+    {
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Chief Librarian",
+     "stage": "close"
+    },
+    {
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Chief Librarian",
+     "stage": "learn"
+    }
+   ],
+   "id": "LAF-6c7a4e8297",
+   "prevention": "required relationships are part of the filing standard; daily audit",
+   "proposed_correction": null,
+   "responsible_function": "Collections Librarian",
+   "root_cause": "documents.py row filing and backfill.py wrote only the evidence link",
+   "severity": "medium",
+   "status": "learn",
+   "summary": "1704 membership record(s) lack a required member_of relationship to a organization",
+   "verification": {
+    "at": "2026-12-11T06:02:25+00:00",
+    "by": "Independent Library Auditor",
+    "evidence": {
+     "memberships": 1842,
+     "rebuild_fingerprint": "be45f88dbd9c36a11fb50c7b77cbc8713c317680bbc801cab0f5d8f9362c0746",
+     "without_member_of": 0
+    },
+    "method": "rebuild.fingerprint"
+   }
+  },
+  {
+   "affected_count": 5,
+   "affected_records": [
+    "urn:cfa:forecast:89491ae9-fc50-59d8-8ce7-1196cfea6cef",
+    "urn:cfa:forecast:764864d5-cfa0-5a34-80f1-3f24121b7ea8",
+    "urn:cfa:forecast:1990f885-bfd7-58bb-8e63-48316166e0d4",
+    "urn:cfa:forecast:bec75500-db50-59dd-869a-7c256af5df14",
+    "urn:cfa:forecast:180e2d90-a592-5cd3-82af-8bf589444fba"
+   ],
+   "category": "relationship",
+   "check": "association_consistency",
+   "correction_history": [
+    {
+     "action": "accountability study skips and counts forecasts whose teams differ from the game (production rule); the forecasts and games are unchanged",
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Research Librarian",
+     "reviewed_by": "Research Librarian (rule copied from cfb_analytics.pipeline)"
+    }
+   ],
+   "detected_at": "2026-12-11T05:45:00+00:00",
+   "detection_method": "library_audit",
+   "deterministic": false,
+   "evidence": {
+    "pattern": [
+     "forecast",
+     "forecasts",
+     "game"
+    ]
+   },
+   "history": [
+    {
+     "at": "2026-12-11T05:45:00+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "detect"
+    },
+    {
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Research Librarian",
+     "note": "Division II playoff fixtures re-paired by the provider after the forecasts were issued (two forecasts per pair with swapped opponents, same issue time); forecasts kept unchanged",
+     "stage": "investigate"
+    },
+    {
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Research Librarian",
+     "stage": "classify"
+    },
+    {
+     "action": "accountability study skips and counts forecasts whose teams differ from the game (production rule); the forecasts and games are unchanged",
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Research Librarian",
+     "stage": "correct"
+    },
+    {
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Independent Library Auditor",
+     "method": "production.rule",
+     "stage": "verify"
+    },
+    {
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Chief Librarian",
+     "stage": "close"
+    },
+    {
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Chief Librarian",
+     "stage": "learn"
+    }
+   ],
+   "id": "LAF-3ae1681464",
+   "prevention": "the condition recurs in audits by design (forecasts are immutable); it is excluded from scoring in both production and the Records Room",
+   "proposed_correction": null,
+   "responsible_function": "Collections Librarian",
+   "root_cause": "the Records Room accountability study did not apply the production rule that forecast teams must match the game",
+   "severity": "high",
+   "status": "learn",
+   "summary": "5 relationship(s) forecast -forecasts-> game: forecast teams differ from the game it forecasts",
+   "verification": {
+    "at": "2026-12-11T06:02:25+00:00",
+    "by": "Independent Library Auditor",
+    "evidence": {
+     "audit_flagged_reassigned_opponents": 5,
+     "completed_mismatches_study": [
+      "401869534",
+      "401907545",
+      "401907630",
+      "401934098",
+      "401935700"
+     ],
+     "completed_skipped_by_production": [
+      "401869534",
+      "401907545",
+      "401907630",
+      "401934098",
+      "401935700"
+     ],
+     "note": "includes home/away swaps, which production also does not score",
+     "study_unscored_teams_differ_incl_not_completed": 7
+    },
+    "method": "production.rule"
+   }
+  },
+  {
+   "affected_count": 26,
+   "affected_records": [
+    "urn:cfa:concept:18c5543d-33f8-53f0-9f84-cc4b25db3b40",
+    "urn:cfa:concept:5f7da0aa-0feb-5036-a524-0d1624a07995",
+    "urn:cfa:concept:545a018b-965f-5856-89a6-e7fab4a7ced2",
+    "urn:cfa:concept:4603c5af-6d95-535e-b87a-e2c28f701fd6",
+    "urn:cfa:concept:0c46476a-bfe5-5603-8b50-de5c96058edd",
+    "urn:cfa:concept:f838a984-8662-5f42-a0e3-dbd51a8017e5",
+    "urn:cfa:concept:e1bb8fd3-6a7a-5ebc-b62e-9c59ed43b4cf",
+    "urn:cfa:concept:5417309e-92bb-55ff-bf9b-1cfaadc31167"
+   ],
+   "awaiting": "Chief Librarian / owner decision: (a) refine the concept natural key to exempt a deep profile linked to the concept it deepens, or (b) refile deep profiles under a distinct title or type. No change made.",
+   "category": "collection",
+   "check": "duplicate_identity",
+   "correction_history": [],
+   "detected_at": "2026-12-11T06:00:00+00:00",
+   "detection_method": "library_audit",
+   "deterministic": false,
+   "evidence": {
+    "example": [
+     [
+      "inverted veer power read"
+     ],
+     [
+      "two minute offense"
+     ],
+     [
+      "even and odd fronts"
+     ]
+    ],
+    "groups": [
+     {
+      "deep_profile": [
+       false,
+       true
+      ],
+      "ids": [
+       "concept/inverted-veer",
+       "off/run-inverted-veer"
+      ],
+      "linked": true,
+      "records": [
+       "urn:cfa:concept:18c5543d-33f8-53f0-9f84-cc4b25db3b40",
+       "urn:cfa:concept:5f7da0aa-0feb-5036-a524-0d1624a07995"
+      ],
+      "title": "inverted veer power read"
+     },
+     {
+      "deep_profile": [
+       false,
+       true
+      ],
+      "ids": [
+       "concept/two-minute",
+       "off/situ-two-minute"
+      ],
+      "linked": true,
+      "records": [
+       "urn:cfa:concept:545a018b-965f-5856-89a6-e7fab4a7ced2",
+       "urn:cfa:concept:4603c5af-6d95-535e-b87a-e2c28f701fd6"
+      ],
+      "title": "two minute offense"
+     },
+     {
+      "deep_profile": [
+       false,
+       true
+      ],
+      "ids": [
+       "defense/even-odd-fronts",
+       "def/front-even-odd"
+      ],
+      "linked": true,
+      "records": [
+       "urn:cfa:concept:0c46476a-bfe5-5603-8b50-de5c96058edd",
+       "urn:cfa:concept:f838a984-8662-5f42-a0e3-dbd51a8017e5"
+      ],
+      "title": "even and odd fronts"
+     },
+     {
+      "deep_profile": [
+       false,
+       true
+      ],
+      "ids": [
+       "defense/over-under",
+       "def/front-over-under"
+      ],
+      "linked": true,
+      "records": [
+       "urn:cfa:concept:e1bb8fd3-6a7a-5ebc-b62e-9c59ed43b4cf",
+       "urn:cfa:concept:5417309e-92bb-55ff-bf9b-1cfaadc31167"
+      ],
+      "title": "over and under fronts"
+     },
+     {
+      "deep_profile": [
+       false,
+       true
+      ],
+      "ids": [
+       "coverage/split-field",
+       "def/split-field-concept"
+      ],
+      "linked": true,
+      "records": [
+       "urn:cfa:concept:bc4a2b28-1559-5dd3-8b97-d1872ed0a8ea",
+       "urn:cfa:concept:54e23612-78a1-5ed1-9766-ec2111acde5b"
+      ],
+      "title": "split field coverage"
+     },
+     {
+      "deep_profile": [
+       false,
+       true
+      ],
+      "ids": [
+       "special/third-phase",
+       "st/third-phase-coaching"
+      ],
+      "linked": true,
+      "records": [
+       "urn:cfa:concept:8f43928b-6db8-54cd-9b47-8ebc88366fff",
+       "urn:cfa:concept:5f9f3192-5201-5cae-82c2-e1a8cf064ad3"
+      ],
+      "title": "special teams as the third phase"
+     },
+     {
+      "deep_profile": [
+       false,
+       true
+      ],
+      "ids": [
+       "development/strength-conditioning",
+       "coach/strength-conditioning"
+      ],
+      "linked": true,
+      "records": [
+       "urn:cfa:concept:f5a994f5-234b-50d8-872a-5c4450c17114",
+       "urn:cfa:concept:b4c70e88-6391-57ee-bd94-5d18a1de8a96"
+      ],
+      "title": "strength and conditioning"
+     },
+     {
+      "deep_profile": [
+       false,
+       true
+      ],
+      "ids": [
+       "development/position-change",
+       "rec/position-change"
+      ],
+      "linked": true,
+      "records": [
+       "urn:cfa:concept:b7346588-ced2-5e28-94e4-7c380c091503",
+       "urn:cfa:concept:753af615-0512-5160-ab64-9b43eea33d0c"
+      ],
+      "title": "position changes"
+     },
+     {
+      "deep_profile": [
+       false,
+       true
+      ],
+      "ids": [
+       "roster/construction",
+       "coach/roster-construction"
+      ],
+      "linked": true,
+      "records": [
+       "urn:cfa:concept:e8100792-8898-595d-b8da-3eaa2db0d6ad",
+       "urn:cfa:concept:26cf7559-a73e-5e7c-a89e-c17bd34d2b30"
+      ],
+      "title": "roster construction"
+     },
+     {
+      "deep_profile": [
+       false,
+       true
+      ],
+      "ids": [
+       "coaching/complementary-football",
+       "coach/philosophy-complementary"
+      ],
+      "linked": true,
+      "records": [
+       "urn:cfa:concept:3e70cb9c-d824-5055-bcc9-22b284711242",
+       "urn:cfa:concept:03f22570-b643-5b56-b52a-b0615ce621ad"
+      ],
+      "title": "complementary football"
+     },
+     {
+      "deep_profile": [
+       false,
+       true
+      ],
+      "ids": [
+       "coaching/game-management",
+       "coach/game-management"
+      ],
+      "linked": true,
+      "records": [
+       "urn:cfa:concept:bd89a237-8910-5045-961d-08db75c78c63",
+       "urn:cfa:concept:f2d502b9-eb61-50fb-a5a4-f214b6752dff"
+      ],
+      "title": "game management"
+     },
+     {
+      "deep_profile": [
+       false,
+       true
+      ],
+      "ids": [
+       "coaching/self-scout",
+       "coach/self-scouting"
+      ],
+      "linked": true,
+      "records": [
+       "urn:cfa:concept:f176f3e9-e57e-573f-8dc1-bd9230bb5cab",
+       "urn:cfa:concept:2895d83e-e49d-57a0-a523-ee600baa84be"
+      ],
+      "title": "self scouting"
+     },
+     {
+      "deep_profile": [
+       false,
+       true
+      ],
+      "ids": [
+       "coaching/develop-vs-acquire",
+       "coach/develop-vs-acquire"
+      ],
+      "linked": true,
+      "records": [
+       "urn:cfa:concept:5b30645e-d91a-5b69-948f-d0d17a9d10cf",
+       "urn:cfa:concept:dd72ffc8-53fc-5f46-a862-3dd047984916"
+      ],
+      "title": "developing versus acquiring talent"
+     }
+    ],
+    "key_fields": [
+     "title"
+    ]
+   },
+   "history": [
+    {
+     "at": "2026-12-11T06:00:00+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "detect"
+    },
+    {
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Catalog Librarian",
+     "note": "all 13 groups pair a library concept with a later deep profile (payload 'deepens') that links to it; none is an unlinked duplicate",
+     "stage": "investigate"
+    },
+    {
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Chief Librarian",
+     "stage": "classify"
+    }
+   ],
+   "id": "LAF-a30853f202",
+   "prevention": null,
+   "proposed_correction": null,
+   "responsible_function": "Catalog Librarian",
+   "root_cause": "deep profiles intentionally share the concept title; the concept natural key (title) does not distinguish a linked deepening profile",
+   "severity": "high",
+   "status": "classify",
+   "summary": "13 concept natural key(s) are held by more than one authoritative record",
+   "verification": null
+  },
+  {
+   "affected_count": 40,
+   "affected_records": [
+    "urn:cfa:historical_event:a699d777-b42e-5c52-830c-b3224da54cc3",
+    "urn:cfa:historical_event:89de186a-c2fa-5124-89b1-377200c9dde2",
+    "urn:cfa:historical_event:2b5a7745-318e-5eb5-8475-909aa31353b9",
+    "urn:cfa:historical_event:98340c1d-36b9-568a-9be2-df34cbce0057",
+    "urn:cfa:historical_event:fadd7695-25d1-51ca-82ed-3a23d48de2d2",
+    "urn:cfa:historical_event:39db4643-489b-53ff-b2d6-f8629da950bf",
+    "urn:cfa:historical_event:6eca39a2-bc85-5a13-bfca-270690f5be24",
+    "urn:cfa:historical_event:3f1d3719-4766-54c0-9cc3-6e6b2cb5f608"
+   ],
+   "awaiting": "librarian or external review (independent audit package); no automatic correction",
+   "category": "knowledge",
+   "check": "epistemic_consistency",
+   "correction_history": [],
+   "detected_at": "2026-12-11T06:00:00+00:00",
+   "detection_method": "library_audit",
+   "deterministic": false,
+   "evidence": {},
+   "history": [
+    {
+     "at": "2026-12-11T06:00:00+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "detect"
+    },
+    {
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Research Librarian",
+     "note": "records marked verified whose own evidence status says citation needed; each needs a citation or a lower verification level, a factual judgment",
+     "stage": "investigate"
+    }
+   ],
+   "id": "LAF-21eb7eafe0",
+   "prevention": null,
+   "proposed_correction": null,
+   "responsible_function": "Research Librarian",
+   "root_cause": null,
+   "severity": "medium",
+   "status": "investigate",
+   "summary": "40 record(s) are marked verified while their own evidence status says citation needed or unverified",
+   "verification": null
+  },
+  {
+   "affected_count": 12,
+   "affected_records": [
+    "urn:cfa:concept:1cec909f-5132-525b-a8d7-70d9b1388320",
+    "urn:cfa:concept:d81e9e94-cb5e-5730-b410-26f5427d01c9",
+    "urn:cfa:concept:c3dbc3a0-a4c5-5a9c-9f71-76429eb11fca",
+    "urn:cfa:knowledge_claim:ca27c182-1f5c-5dfa-85c9-6f20590c2e22",
+    "urn:cfa:knowledge_claim:e4a766ef-bae8-5633-9689-bbbd96df99f7",
+    "urn:cfa:knowledge_claim:db3dce9a-4162-5ecc-82e3-9933df365b23",
+    "urn:cfa:knowledge_claim:90414e26-f283-5bed-b023-54bda04d1a13",
+    "urn:cfa:knowledge_claim:9820ab68-8377-5a63-9e29-8e7ac6a35206"
+   ],
+   "awaiting": "librarian or external review (independent audit package); no automatic correction",
+   "category": "knowledge",
+   "check": "program_specific_claims",
+   "correction_history": [],
+   "detected_at": "2026-12-11T06:00:00+00:00",
+   "detection_method": "library_audit",
+   "deterministic": false,
+   "evidence": {},
+   "history": [
+    {
+     "at": "2026-12-11T06:00:00+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "detect"
+    },
+    {
+     "at": "2026-12-11T06:02:25+00:00",
+     "by": "Research Librarian",
+     "note": "program-specific tactical statements supported only by general references; need program-level evidence or rewording",
+     "stage": "investigate"
+    }
+   ],
+   "id": "LAF-3d3c2ec7f7",
+   "prevention": null,
+   "proposed_correction": null,
+   "responsible_function": "Research Librarian",
+   "root_cause": null,
+   "severity": "medium",
+   "status": "investigate",
+   "summary": "12 record(s) state program-specific tactical facts supported only by general references; route to the Research Librarian",
+   "verification": null
+  },
+  {
+   "affected_count": 5,
+   "affected_records": [
+    "urn:cfa:conflict_case:0e053565-c49b-5fa0-8efd-cb9390711861",
+    "urn:cfa:conflict_case:d0bcaa37-fcdd-5620-8e68-1cfa6d82a089",
+    "urn:cfa:conflict_case:eb7021b7-5cec-5400-ae14-8fc17ae29b9c",
+    "urn:cfa:conflict_case:4a317d7f-fb22-5046-b78c-9686d779f1d3",
+    "urn:cfa:conflict_case:84075f3d-3323-59f7-aace-7040f50f4b1b"
+   ],
+   "category": "operational",
+   "check": "open_conflicts",
+   "correction_history": [],
+   "detected_at": "2026-12-11T06:00:00+00:00",
+   "detection_method": "library_audit",
+   "deterministic": false,
+   "evidence": {},
+   "history": [
+    {
+     "at": "2026-12-11T06:00:00+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "detect"
+    },
+    {
+     "at": "2026-12-11T06:00:00+00:00",
+     "by": "Chief Librarian",
+     "note": "recorded condition, no correction required",
+     "stage": "close"
+    }
+   ],
+   "id": "LAF-9d5a1c2b62",
+   "prevention": null,
+   "proposed_correction": null,
+   "responsible_function": "Research Librarian",
+   "root_cause": null,
+   "severity": "info",
+   "status": "close",
+   "summary": "5 conflict case(s) remain unresolved (documented, held for review)",
+   "verification": null
+  },
+  {
+   "affected_count": 31,
+   "affected_records": [
+    "urn:cfa:source:08434bc1-7329-5843-b0b9-83837feaa61b",
+    "urn:cfa:source:0960810b-8abf-5e56-9c91-d4d6eb53f839",
+    "urn:cfa:source:10298975-d35c-597d-80d9-62902df673cf",
+    "urn:cfa:source:10c6a269-dc94-5df0-85e4-da0a05de93dc",
+    "urn:cfa:source:115d7097-4c09-5706-be1f-6b7ecdea9277",
+    "urn:cfa:source:116f87cc-9f18-5e48-a79f-e3dae6b94cfd",
+    "urn:cfa:source:12020efd-70a9-545f-88ce-56e9b2dbd1a5",
+    "urn:cfa:source:1eea1849-ca97-58d6-a931-352cd63adf0d"
+   ],
+   "category": "operational",
+   "check": "quarantine_register",
+   "correction_history": [],
+   "detected_at": "2026-12-11T06:00:00+00:00",
+   "detection_method": "library_audit",
+   "deterministic": false,
+   "evidence": {},
+   "history": [
+    {
+     "at": "2026-12-11T06:00:00+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "detect"
+    },
+    {
+     "at": "2026-12-11T06:00:00+00:00",
+     "by": "Chief Librarian",
+     "note": "recorded condition, no correction required",
+     "stage": "close"
+    }
+   ],
+   "id": "LAF-cacd09d2e3",
+   "prevention": null,
+   "proposed_correction": null,
+   "responsible_function": "Chief Librarian",
+   "root_cause": null,
+   "severity": "info",
+   "status": "close",
+   "summary": "31 record(s) are quarantined (withdrawn from public retrieval, history kept)",
+   "verification": null
+  },
+  {
+   "affected_count": 20,
+   "affected_records": [
+    "urn:cfa:contested_origin:c447ea0a-39b4-52d9-9dca-7c8076e8a7f1",
+    "urn:cfa:contested_origin:fcec5bb4-c56f-5135-a9cd-0093f6bb4c3c",
+    "urn:cfa:contested_origin:ddffcb78-c7f4-57ba-bd41-c7d5dcd02ec4",
+    "urn:cfa:contradiction:0673d255-84bb-5013-a9a0-ba93982e52ab",
+    "urn:cfa:contradiction:c3bbf497-c05a-5834-a81e-ce1e8d115c10",
+    "urn:cfa:contradiction:d7520543-c983-5c93-869b-8c7795b473c3",
+    "urn:cfa:contradiction:7cdf98bd-3a2d-5c42-8517-e30bc539e2c7",
+    "urn:cfa:contradiction:673f5767-e309-5c0d-b1b1-79ed3d81321b"
+   ],
+   "category": "knowledge",
+   "check": "contradiction_register",
+   "correction_history": [],
+   "detected_at": "2026-12-11T06:00:00+00:00",
+   "detection_method": "library_audit",
+   "deterministic": false,
+   "evidence": {},
+   "history": [
+    {
+     "at": "2026-12-11T06:00:00+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "detect"
+    },
+    {
+     "at": "2026-12-11T06:00:00+00:00",
+     "by": "Chief Librarian",
+     "note": "recorded condition, no correction required",
+     "stage": "close"
+    }
+   ],
+   "id": "LAF-4b4be3b5c9",
+   "prevention": null,
+   "proposed_correction": null,
+   "responsible_function": "Research Librarian",
+   "root_cause": null,
+   "severity": "info",
+   "status": "close",
+   "summary": "20 documented contradiction(s) remain open (recorded as contradictory evidence)",
+   "verification": null
+  }
+ ],
+ "generated_from": {
+  "after_corrections": "rebuilt catalog la-cat3",
+  "first_audit": "practice-cycle catalog (65,154 records)",
+  "initial_audit": "rebuilt catalog la-cat2"
+ },
+ "schema": "cfa-library-findings/1",
+ "summary": {
+  "by_status": {
+   "classify": 1,
+   "close": 3,
+   "correct": 0,
+   "detect": 0,
+   "investigate": 2,
+   "learn": 4,
+   "verify": 0
+  },
+  "findings": 10
+ }
+}

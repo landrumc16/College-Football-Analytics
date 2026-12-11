@@ -64,7 +64,7 @@ class Backfill:
                                 "failed_items": [f"{c['kind']} {c['season']}" for c in receipt["calls"] if c["status"] != "ok"]}
         for season in BACKFILL:
             self.season(season)
-        for step in (self.season_stats, self.returning, self.portal, self.special_teams_plays):
+        for step in (self.season_stats, self.returning, self.portal, self.special_teams_plays, self.draft):
             step()
         self.report["skipped_unresolved"] = dict(self.report["skipped_unresolved"].most_common(25))
         return self.report
@@ -104,7 +104,8 @@ class Backfill:
                             "payload": {"season": year, "team": row["team"], "team_id": tid, "conference": row["conference"],
                                         "conference_id": cid, "level": "FBS", "entry": row["conference"], "entry_key": row["team"]},
                             "source_ids": ["cfbd"], "facets": {"season": [str(year)], "school": [tid]}, "verification": "verified",
-                            "provenance": "observed", "links": self._common_links(mev)})
+                            "provenance": "observed",
+                            "links": self._common_links(mev) + ([self.imp.link("member_of", cid)] if cid else [])})
         gev = self._ev(f"games-{year}.json")
         derived = defaultdict(lambda: {"wins": 0, "losses": 0, "ties": 0, "fbs_wins": 0, "fbs_losses": 0, "fbs_ties": 0,
                                        "points_for": 0, "points_against": 0})
@@ -284,6 +285,44 @@ class Backfill:
                                 "links": [self.imp.link("documents", ev), self.imp.link("derived_from", rid)]})
                     filed += 1
         self.report["special-teams-plays"] = filed
+
+
+    def draft(self):
+        """Stage 2 item 24 (owner-approved 2026-12-11): program-level NFL draft counts per draft year. No individual
+        player record exists in these files or is filed; each record carries the interpretation limitation."""
+        folder = ACQUIRED / "draft"
+        if not (folder / "receipt.json").exists():
+            return
+        receipt = json.loads((folder / "receipt.json").read_text())
+        rev = self.imp.evidence(folder / "receipt.json", "Approved NFL draft acquisition receipt (program-level aggregates)")
+        rid = cfa_id("run_receipt", "draft-acquisition/" + receipt["started_at"])
+        self._file({"record_id": rid, "kind": "run_receipt", "title": "Approved NFL draft acquisition run (CollegeFootballData)",
+                    "payload": {k: receipt[k] for k in ("source", "terms", "approval", "started_at", "raw_retained", "calls",
+                                                        "ok_calls", "failed_calls")},
+                    "source_ids": ["cfbd"], "facets": {"subject": ["acquisition", "run-receipt", "nfl draft"]},
+                    "verification": "verified", "provenance": "observed", "links": [self.imp.link("documents", rev)]})
+        filed = 0
+        for path in sorted(folder.glob("draft-20*.json")):
+            doc = json.loads(path.read_text())
+            year = doc["draft_year"]
+            ev = self.imp.evidence(path, f"NFL draft {year}: program-level counts")
+            with self.catalog.transaction():
+                for team, row in doc["programs"].items():
+                    tid = self.school(team)
+                    if not tid:
+                        self.report["skipped_unresolved"][team] += 1
+                        continue
+                    self._file({"record_id": cfa_id("professional_outcome", f"draft/{year}/{team}"), "kind": "professional_outcome",
+                                "title": f"{team}: NFL draft selections, {year} draft",
+                                "payload": {"draft_year": year, "team": team, "program_id": tid, "scope": "program-level aggregate",
+                                            "selections": {k: row[k] for k in ("total", "round_1", "rounds_2_3", "rounds_4_7")},
+                                            "limitations": doc["limitation"]},
+                                "source_ids": ["cfbd"], "epistemic": "derived_statistic", "verification": "registered",
+                                "provenance": "derived",
+                                "facets": {"season": [str(year)], "school": [tid], "subject": ["nfl draft", "professional outcomes"]},
+                                "links": [self.imp.link("documents", ev), self.imp.link("derived_from", rid)]})
+                    filed += 1
+        self.report["draft"] = filed
 
 
 def file_acquired(imp):

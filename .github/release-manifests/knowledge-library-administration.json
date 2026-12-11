@@ -1,0 +1,54 @@
+{
+ "release": "Version 10 Library Administration (stacked on the Stage 2 operations branch, foundation/stage2-operations): the permanent library audit, filing standards, intake inspection, correction lifecycle, quarantine, deliberate-error suite, Stage 2 bounded backup retention and post-publication audit, and the approved bounded NFL draft acquisition (program-level aggregates only). Includes the Stage 2 operations release (parallel cycle runner, gated and not activated; research contributor intake). Additions to the dormant Records Room only; no knowledge generation is published and production behaviour is unchanged",
+ "head_ref": "foundation/library-administration",
+ "added_files": {
+  "data/knowledge/draft-request.json": "Library Administration addition (independent read-only library audit, filing standards, intake inspection, finding ledger, quarantine register, deliberate-error fixtures, bounded draft acquisition of program-level aggregates); dormant Records Room only, not read by the production pipeline",
+  "data/knowledge/library/administration-report.json": "Library Administration addition (independent read-only library audit, filing standards, intake inspection, finding ledger, quarantine register, deliberate-error fixtures, bounded draft acquisition of program-level aggregates); dormant Records Room only, not read by the production pipeline",
+  "data/knowledge/library/filing-standards.json": "Library Administration addition (independent read-only library audit, filing standards, intake inspection, finding ledger, quarantine register, deliberate-error fixtures, bounded draft acquisition of program-level aggregates); dormant Records Room only, not read by the production pipeline",
+  "data/knowledge/library/findings.json": "Library Administration addition (independent read-only library audit, filing standards, intake inspection, finding ledger, quarantine register, deliberate-error fixtures, bounded draft acquisition of program-level aggregates); dormant Records Room only, not read by the production pipeline",
+  "data/knowledge/library/quarantine.json": "Library Administration addition (independent read-only library audit, filing standards, intake inspection, finding ledger, quarantine register, deliberate-error fixtures, bounded draft acquisition of program-level aggregates); dormant Records Room only, not read by the production pipeline",
+  "data/knowledge/library/review-package.json": "Library Administration addition (independent read-only library audit, filing standards, intake inspection, finding ledger, quarantine register, deliberate-error fixtures, bounded draft acquisition of program-level aggregates); dormant Records Room only, not read by the production pipeline",
+  "src/cfa_knowledge/draft_acquisition.py": "Library Administration addition (independent read-only library audit, filing standards, intake inspection, finding ledger, quarantine register, deliberate-error fixtures, bounded draft acquisition of program-level aggregates); dormant Records Room only, not read by the production pipeline",
+  "src/cfa_knowledge/library.py": "Library Administration addition (independent read-only library audit, filing standards, intake inspection, finding ledger, quarantine register, deliberate-error fixtures, bounded draft acquisition of program-level aggregates); dormant Records Room only, not read by the production pipeline",
+  "src/cfa_knowledge/library_audit.py": "Library Administration addition (independent read-only library audit, filing standards, intake inspection, finding ledger, quarantine register, deliberate-error fixtures, bounded draft acquisition of program-level aggregates); dormant Records Room only, not read by the production pipeline",
+  "src/cfa_knowledge/library_fixtures.py": "Library Administration addition (independent read-only library audit, filing standards, intake inspection, finding ledger, quarantine register, deliberate-error fixtures, bounded draft acquisition of program-level aggregates); dormant Records Room only, not read by the production pipeline",
+  "src/cfa_knowledge/parallel.py": "Operational transition addition (Stage 2 parallel cycle runner, gated by RECORDS_ROOM_STAGE and not activated; research contributor intake); not read by the production pipeline",
+  "src/cfa_knowledge/research_intake.py": "Operational transition addition (Stage 2 parallel cycle runner, gated by RECORDS_ROOM_STAGE and not activated; research contributor intake); not read by the production pipeline"
+ },
+ "added_file_patterns": {},
+ "modified_additive_only": {},
+ "modified_exact": {
+  "src/cfa_knowledge/backfill.py": {
+   "sha256": "3a6956d49492656e356764671d3f5b45ffb661d437b663a2fbe79130ad4e763c",
+   "reason": "Dormant knowledge package file edited by Library Administration (library audit corrections: forecast chronology and team-match rules from the production pipeline, member_of relationships, quarantine re-application, outbox index, Stage 2 backup fallback and post-publication audit, draft aggregates filing); pinned exactly here"
+  },
+  "src/cfa_knowledge/catalog.py": {
+   "sha256": "82680f2b38b5ed74e170f26eff9340e8be2f5e429a574815c7fa8844c92c33b9",
+   "reason": "Dormant knowledge package file edited by Library Administration (library audit corrections: forecast chronology and team-match rules from the production pipeline, member_of relationships, quarantine re-application, outbox index, Stage 2 backup fallback and post-publication audit, draft aggregates filing); pinned exactly here"
+  },
+  "src/cfa_knowledge/documents.py": {
+   "sha256": "93252a9e95fc1ddcfbfc50f434e270905a5b9de02da999dfd2b0833c2e5372c5",
+   "reason": "Dormant knowledge package file edited by Library Administration (library audit corrections: forecast chronology and team-match rules from the production pipeline, member_of relationships, quarantine re-application, outbox index, Stage 2 backup fallback and post-publication audit, draft aggregates filing); pinned exactly here"
+  },
+  "src/cfa_knowledge/importers.py": {
+   "sha256": "0169a6e9ba546aa6817edc9026a360ef087c10424f2cf951d2e80d0ce0ef548c",
+   "reason": "Dormant knowledge package file edited by Library Administration (library audit corrections: forecast chronology and team-match rules from the production pipeline, member_of relationships, quarantine re-application, outbox index, Stage 2 backup fallback and post-publication audit, draft aggregates filing); pinned exactly here"
+  },
+  "src/cfa_knowledge/learning_cycle.py": {
+   "sha256": "bc52b3b8397c192b2eb6f2a42bad872aafe81eddbb640ea594bc25c7ce1ec549",
+   "reason": "Dormant knowledge package file edited by Library Administration (library audit corrections: forecast chronology and team-match rules from the production pipeline, member_of relationships, quarantine re-application, outbox index, Stage 2 backup fallback and post-publication audit, draft aggregates filing); pinned exactly here"
+  },
+  "src/cfa_knowledge/research_cycle.py": {
+   "sha256": "ac8ccc618449cd58ff6077659d6deb5e2d57f68d60e5794ccdb5eeb624022caf",
+   "reason": "Dormant knowledge package file edited by Library Administration (library audit corrections: forecast chronology and team-match rules from the production pipeline, member_of relationships, quarantine re-application, outbox index, Stage 2 backup fallback and post-publication audit, draft aggregates filing); pinned exactly here"
+  },
+  "src/cfa_knowledge/stage2.py": {
+   "sha256": "4b0adf0ba8e320f5d9d4e0a0a21dd9814cb0ab007a2eb15107ccadaba05d2d0b",
+   "reason": "Dormant knowledge package file edited by Library Administration (library audit corrections: forecast chronology and team-match rules from the production pipeline, member_of relationships, quarantine re-application, outbox index, Stage 2 backup fallback and post-publication audit, draft aggregates filing); pinned exactly here"
+  },
+  "web/src/EditorialHome.tsx": {
+   "sha256": "584d7d27579ae45236d99b4eeaa4b8b1dbb83bcb99be92e77dd3395c70fc1840",
+   "reason": "Carried from PR #176 (owner-approved 2026-12-09, Option A); byte-identical to that pin, and no longer a change once #176 is on main"
+  }
+ }
+}

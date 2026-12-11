@@ -1,0 +1,17 @@
+{
+ "approved_by": "owner",
+ "approved_on": "2026-12-11",
+ "approval_context": "Stage 2 Operational Acceptance and Permanent Library Administration directive, item 24: one bounded CFBD draft acquisition for 2014-2026 (about 15 calls).",
+ "items": ["NFL draft selections per college program, draft years 2014-2026 (program-level aggregate counts only)"],
+ "conditions_verified": {
+  "endpoint": "/draft/picks?year=Y and /draft/positions are documented in the CFBD API (api-docs.json, read 2026-12-11)",
+  "upstream_permission": "CFBD Terms of Use effective 2026-08-12, read 2026-12-11: section 4 permits private caching and retention and publishing Derived Outputs; section 5 prohibits redistribution of API Data; section 8 grants no rights to player names or likenesses",
+  "quota_preflight": "shared quota ledger at the supplemental level; refuses below 300 calls of reserve plus the plan",
+  "production": "nonproduction workflow on the library branch; production workflows, data and site untouched; no expense",
+  "raw_retention": "private snapshot store only (visibility checked), otherwise hashed and discarded",
+  "publication": "program-level aggregates only; per-year counts by round band; position groups only over the whole window; no individual player records"
+ },
+ "limits": {"source": "CollegeFootballData API under the existing key", "max_calls": 15, "quota_reserve_kept": 300,
+            "shared_quota_ledger": true, "person_level_records_filed": false},
+ "run": 1
+}

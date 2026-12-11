@@ -73,6 +73,7 @@ class Rows:
     verification: str = "verified"
     facets: Callable = None  # (context, entry_key, entry, identities) -> facets
     typed: Callable = None  # (context, entry_key, entry, identities) -> extra typed fields
+    links: Callable = None  # (payload) -> [(predicate, target record id)]; library audit: required relationships
 
 
 @dataclass
@@ -122,7 +123,8 @@ SPECS = [
         ("*",), "membership", _membership_key, lambda c, k, e: f"{k}: {e} ({c['season']})", "cfbd",
         facets=lambda c, k, e, ids: {"season": [c["season"]], **({"school": [s]} if (s := ids.school(k)) else {})},
         typed=lambda c, k, e, ids: {"season": int(c["season"]), "team": k, "team_id": ids.school(k), "conference": e,
-                                    "conference_id": ids.school(e), "level": "FBS"})]),
+                                    "conference_id": ids.school(e), "level": "FBS"},
+        links=lambda p: [("member_of", p.get("conference_id"))])]),
     Spec("research/archive/results/team-season-records-2016-2025.json", rows=[Rows(
         ("seasons", "*", "teams"), "historical_record", lambda c, k, e: f"team-season-record/{c['season']}/{e['team']}",
         lambda c, k, e: f"{e['team']} {c['season']}: {e['wins']}-{e['losses']}" + (f"-{e['ties']}" if e.get("ties") else ""),
@@ -262,7 +264,9 @@ class DocumentFiler:
         result = self.imp.file({"record_id": rid, "kind": rows.kind, "title": str(rows.title(ctx, key, entry))[:200], "payload": payload,
                                 "source_ids": [rows.source], "facets": facets, "epistemic": rows.epistemic,
                                 "verification": rows.verification, "provenance": rows.provenance, "expected_version": expected,
-                                "links": [self.imp.link("documents", ev)]})
+                                "links": [self.imp.link("documents", ev)] +
+                                         [self.imp.link(p, target) for p, target in (rows.links(payload) if rows.links else [])
+                                          if target]})
         if result is None:
             raise ValueError(f"row refused: {rid} ({self.imp.gaps[-1]['reason']})")
         return rid, result["version"]

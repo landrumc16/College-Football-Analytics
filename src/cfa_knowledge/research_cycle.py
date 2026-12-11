@@ -175,10 +175,17 @@ def accountability_study(imp, cycle):
         p = f["payload"]
         if not p.get("game_id"):
             continue
+        mode = p["archive_mode"]
+        if mode.startswith("recorded after kickoff"):
+            continue  # never scored as a pregame forecast (library audit: forecast chronology)
         game = imp.catalog.resolve(p["game_id"])
         g = game["payload"] if game["available"] else {}
-        mode = p["archive_mode"]
-        bucket = groups.setdefault((p["model"], mode), {"scored": [], "unscored": 0, "refs": []})
+        bucket = groups.setdefault((p["model"], mode), {"scored": [], "unscored": 0, "mismatched": 0, "refs": []})
+        if g and (p.get("home_id"), p.get("away_id")) != (g.get("home_id"), g.get("away_id")):
+            # Production rule (pipeline: forecast teams must match the game). The provider re-paired these fixtures after
+            # the forecast was issued; the forecast is kept unchanged and is not scored against a different matchup.
+            bucket["mismatched"] += 1
+            continue
         if not g.get("completed") or g.get("home_score") is None:
             bucket["unscored"] += 1
             continue
@@ -192,7 +199,7 @@ def accountability_study(imp, cycle):
     rows = []
     for (model, mode), b in sorted(groups.items()):
         authentic = mode.startswith("archived")
-        result = {"unscored_not_completed": b["unscored"],
+        result = {"unscored_not_completed": b["unscored"], "unscored_teams_differ_from_game": b["mismatched"],
                   **_score(b["scored"]),
                   "fbs_vs_fbs": _score([x for x in b["scored"] if x["fbs"]]),
                   "involving_non_fbs": _score([x for x in b["scored"] if not x["fbs"]]),

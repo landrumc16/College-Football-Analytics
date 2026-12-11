@@ -7,9 +7,26 @@ name: Records Room Stage 2 (parallel, nonproduction)
 #
 # Activation (owner approval required): set the repository variable RECORDS_ROOM_STAGE to `parallel`.
 # Rollback: delete the variable or set it to `dormant`; the next refresh triggers nothing.
+#
+# Backup retention (bounded): each Stage 2 cache holds the two newest verified backups (latest/ and previous/). A cycle
+# restores latest/, falls back to previous/ if latest/ is missing or fails its manifest, and rebuilds from the repository
+# only if neither verifies. After saving, caches with the prefix `stage2-catalog-` beyond the newest two are deleted;
+# caches with any other prefix (production pip and npm caches) are never listed or touched.
+#
+# Queue bound: one concurrency group, cancel-in-progress false = at most one running and one pending cycle; GitHub drops
+# older pending runs. A missed or dropped cycle needs no replay: the next cycle files the committed state on main.
+# Emergency stop: (1) future triggers: set RECORDS_ROOM_STAGE to `dormant` (every job's gate reads it at start), or
+# disable this workflow; (2) running and queued work: cancel the runs (Actions page, or
+# `gh api -X POST repos/OWNER/REPO/actions/runs/RUN_ID/cancel` for each run from
+# `gh api "repos/OWNER/REPO/actions/workflows/records-room-stage2.yml/runs?status=in_progress"` and `?status=queued`).
+# A cancelled cycle leaves the previous cache intact; nothing it wrote is published.
+#
+# Library audit: every cycle ends with a structural library audit after publication (it never delays publication) and
+# stores a history seal with the backup. mode=audit runs one full audit (structural + semantic rules) of the latest
+# Stage 2 backup on demand; there is no audit schedule.
 # Acceptance (no activation): a push to the Stage 2 branch, a pull request touching Stage 2 files, or a manual run with
-# mode=acceptance, runs four
-# forced cycles (rebuild, restore, rejected artifact, failed verification with recovery) and checks every receipt.
+# mode=acceptance, runs five forced cycles (rebuild, restore, rejected artifact, failed verification with recovery,
+# corrupted latest backup with fallback) plus the deliberate-error suite, and checks every receipt.
 on:
   workflow_run:
     workflows: ["Refresh college football data", "Refresh official college football polls"]
@@ -17,19 +34,22 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "acceptance (forced test cycles) or cycle (one cycle; still requires the stage variable to be parallel)"
+        description: "acceptance (forced test cycles), cycle (one cycle; requires the stage variable to be parallel) or audit (one full library audit of the latest Stage 2 backup)"
         required: true
         default: acceptance
         type: choice
-        options: [acceptance, cycle]
+        options: [acceptance, cycle, audit]
   push:
-    branches: [foundation/stage2-operations]
+    branches: [foundation/stage2-operations, foundation/library-administration]
   pull_request:
     paths:
       - .github/workflows/records-room-stage2.yml
       - src/cfa_knowledge/parallel.py
       - src/cfa_knowledge/intake.py
       - src/cfa_knowledge/recovery.py
+      - src/cfa_knowledge/library.py
+      - src/cfa_knowledge/library_audit.py
+      - src/cfa_knowledge/library_fixtures.py
 
 permissions:
   contents: read
@@ -48,6 +68,9 @@ jobs:
        (github.event_name == 'workflow_dispatch' && inputs.mode == 'cycle'))
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: write  # only to delete Stage 2 catalog caches beyond the newest two
     env:
       RECORDS_ROOM_STAGE: ${{ vars.RECORDS_ROOM_STAGE }}
     steps:
@@ -60,22 +83,42 @@ jobs:
           cache: pip
       - name: Install project
         run: python -m pip install -e .
-      - name: Restore the previous catalog backup
+      - name: Restore the retained catalog backups
         uses: actions/cache/restore@v4
         with:
-          path: build/stage2-backup
+          path: build/stage2-retained
           key: stage2-catalog-${{ github.run_id }}
           restore-keys: stage2-catalog-
       - name: Run one Stage 2 cycle
-        run: >-
-          python -m cfa_knowledge.parallel --work build/stage2 --backup-in build/stage2-backup
-          --trigger "${{ github.event.workflow_run.id || github.run_id }}" --to build/stage2/receipt.json
-      - name: Keep the new backup for the next cycle
+        run: |
+          rm -rf build/stage2-backup
+          if [ -d build/stage2-retained ]; then mv build/stage2-retained build/stage2-backup; fi
+          python -m cfa_knowledge.parallel --work build/stage2 \
+            --backup-in build/stage2-backup/latest --backup-in build/stage2-backup/previous \
+            --trigger "${{ github.event.workflow_run.id || github.run_id }}" --to build/stage2/receipt.json
+      - name: Retain the new backup and the one this cycle started from
+        id: retain
         if: success() && hashFiles('build/stage2/backup-next/backup-manifest.json') != ''
+        run: |
+          mkdir -p build/stage2-retained
+          mv build/stage2/backup-next build/stage2-retained/latest
+          used=$(python -c "import json;print(json.load(open('build/stage2/receipt.json'))['catalog_start'].get('backup') or '')")
+          if [ -n "$used" ] && [ -d "$used" ]; then mv "$used" build/stage2-retained/previous; fi
+          echo "save=true" >> "$GITHUB_OUTPUT"
+      - name: Keep the retained backups for the next cycle
+        if: steps.retain.outputs.save == 'true'
         uses: actions/cache/save@v4
         with:
-          path: build/stage2/backup-next
+          path: build/stage2-retained
           key: stage2-catalog-${{ github.run_id }}
+      - name: Delete Stage 2 caches beyond the newest two
+        if: steps.retain.outputs.save == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/actions/caches?key=stage2-catalog-&sort=created_at&direction=desc&per_page=100" \
+            --jq '.actions_caches[2:][] | select(.key | startswith("stage2-catalog-")) | .id' |
+          while read -r id; do gh api -X DELETE "repos/${{ github.repository }}/actions/caches/$id"; done
       - name: Confirm no tracked file changed
         if: always()
         run: git diff --exit-code && test -z "$(git status --porcelain --untracked-files=no)"
@@ -87,6 +130,45 @@ jobs:
             build/stage2/receipt.json
             build/stage2/generation
           retention-days: 7
+
+  audit:
+    # One on-demand full library audit of the latest retained Stage 2 backup. Read-only; no schedule exists.
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'audit'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install project
+        run: python -m pip install -e .
+      - name: Restore the retained catalog backups
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: build/stage2-retained
+          key: stage2-catalog-${{ github.run_id }}
+          restore-keys: stage2-catalog-
+      - name: Full library audit (structural and semantic rules)
+        run: |
+          if [ ! -f build/stage2-retained/latest/backup-manifest.json ]; then echo "no retained Stage 2 backup to audit"; exit 1; fi
+          python -c "from cfa_knowledge import recovery; recovery.restore('build/stage2-retained/latest', 'build/audit/catalog')"
+          python -m cfa_knowledge.library audit --catalog build/audit/catalog --to build/audit/library-audit.json \
+            --seal-in build/stage2-retained/latest/history-seal.json || test $? -eq 1
+          python -m cfa_knowledge.library package --catalog build/audit/catalog --audit build/audit/library-audit.json \
+            --to build/audit/review-package.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: library-audit-${{ github.run_id }}
+          path: |
+            build/audit/library-audit.json
+            build/audit/review-package.json
+          retention-days: 30
 
   acceptance:
     # Forced test cycles; RECORDS_ROOM_STAGE is not read and nothing is activated.
@@ -104,7 +186,11 @@ jobs:
       - name: Install project and tests
         run: python -m pip install -e '.[dev]'
       - name: Stage gate (fast tests)
-        run: python -m pytest -q tests/knowledge/test_parallel.py tests/knowledge/test_research_intake.py tests/knowledge/test_transition.py
+        run: python -m pytest -q tests/knowledge/test_parallel.py tests/knowledge/test_research_intake.py tests/knowledge/test_transition.py tests/knowledge/test_library.py
+      - name: Deliberate-error suite (synthetic fixtures only)
+        run: |
+          mkdir -p build/receipts
+          python -m cfa_knowledge.library_fixtures build/receipts/library-error-tests.json
       - name: Dormant by default (no variable, nothing runs)
         run: |
           python -m cfa_knowledge.parallel --work build/a0 --to build/receipts/0-dormant.json
@@ -121,6 +207,12 @@ jobs:
         run: >-
           python -m cfa_knowledge.parallel --force --work build/a4 --backup-in build/a2/backup-next
           --tamper-publication --to build/receipts/4-recovered.json || test $? -eq 1
+      - name: Cycle 5 - the latest backup is corrupted and the previous one is restored
+        run: |
+          cp -r build/a2/backup-next build/corrupt-latest
+          python -c "p='build/corrupt-latest/catalog.sqlite'; b=bytearray(open(p,'rb').read()); b[len(b)//2]^=1; open(p,'wb').write(b)"
+          python -m cfa_knowledge.parallel --force --work build/a5 --backup-in build/corrupt-latest \
+            --backup-in build/a1/backup-next --to build/receipts/5-fallback.json
       - name: Check every receipt
         run: python -m cfa_knowledge.parallel --check-receipts build/receipts > build/receipts/acceptance.json; s=$?; cat build/receipts/acceptance.json; exit $s
       - name: Confirm no tracked file or site file changed
