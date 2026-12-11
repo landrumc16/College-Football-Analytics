@@ -67,6 +67,24 @@ def build(cat, out, root=ROOT):
             rels.append({"predicate": pred, "target": tgt, "target_type": t[0] if t else None,
                          "target_title": t[1] if t else None,
                          "target_classification": f"{t[3]}/{t[4]}" if t else None})
+        # Incoming support (independent audit reconciliation 2026-12-11): a concept-library record is supported by the
+        # knowledge claims that point at it, and those claims carry the references. Reviewers see both.
+        for (claimant, pred) in c.execute(
+                "SELECT e.record_id, e.predicate FROM edges e JOIN records r ON r.id=e.record_id AND r.current_version=e.version "
+                "WHERE e.target=? AND e.predicate IN ('supports','qualifies') ORDER BY e.record_id", (rid,)):
+            t = current(claimant)
+            rels.append({"predicate": pred, "direction": "incoming", "source_record": claimant, "target_type": t[0] if t else None,
+                         "target_title": t[1] if t else None, "target_classification": f"{t[3]}/{t[4]}" if t else None})
+            cver = c.execute("SELECT current_version FROM records WHERE id=?", (claimant,)).fetchone()[0]
+            for (tgt,) in c.execute("SELECT target FROM edges WHERE record_id=? AND version=? AND predicate='derived_from'",
+                                    (claimant, cver)):
+                s = current(tgt)
+                if s and s[0] == "source":
+                    body = json.loads((cat / "objects" / f"{s[2]}.json").read_text())
+                    if body.get("url") and body.get("id") not in {x["key"] for x in srcs}:
+                        srcs.append({"key": body.get("id"), "title": body.get("title"), "url": body["url"],
+                                     "publisher": body.get("publisher"), "how_used": body.get("review"),
+                                     "host_status": host_status(body["url"]), "via": claimant})
         return rels, srcs
 
 
@@ -80,7 +98,10 @@ def build(cat, out, root=ROOT):
     items, kinds = [], set()
     for it in pkg["items"]:
         rels, srcs = relationships(it["record_id"])
-        payload_sources = it["payload"].get("sources") or it["payload"].get("source_ids") or []
+        payload_sources = list(it["payload"].get("sources") or it["payload"].get("source_ids") or [])
+        embedded = it["payload"].get("public_knowledge")
+        if isinstance(embedded, dict):  # keys embedded in the public-knowledge statement were not shown before 2026-12-11
+            payload_sources += [k for k in embedded.get("sources") or [] if k not in payload_sources]
         keyed = {s["key"] for s in srcs}
         for k in payload_sources if isinstance(payload_sources, list) else []:
             if isinstance(k, str) and k not in keyed and k in SOURCE_KEYS:

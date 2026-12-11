@@ -1,0 +1,1310 @@
+{
+ "schema": "cfa-library-adjudication/1",
+ "adjudicated_at": "2026-12-11",
+ "adjudicated_by": "Research Librarian with Chief Librarian review (Claude, acting for the institution; AI adjudication, not independent verification)",
+ "package": "data/knowledge/library/review-package.json (seed 20261211)",
+ "responses": {
+  "ChatGPT Work": {
+   "path": "data/knowledge/library/blind-review/responses/chatgpt-work-20261211.json",
+   "sha256": "a13022dd456c5611268aa060931127667df32a13a00a550bfc130e57dfedc339"
+  },
+  "Grok": {
+   "path": "data/knowledge/library/blind-review/responses/grok-20261211.json",
+   "sha256": "bc254dfd9a9d39166308e7c8d5e51aa41d9100791fcbe17443108ff9d03d9698"
+  }
+ },
+ "method": [
+  "Neither reviewer was accepted automatically. Each reviewer finding was checked against the record, the internal audit flag, the catalog and permitted public sources; reviewer wording was not adopted as authoritative.",
+  "Program snapshots were reproduced from the verified archive; five studies were rerun on a fresh catalog and all 45 were rerun under two hash seeds.",
+  "'corrected_before_review' marks defects the reviewers confirmed in the pre-correction state they were shown, where the same-day librarian review had already filed a correction."
+ ],
+ "reviewer_assessment_values": {
+  "upheld": "the reviewer's finding (or its absence) matches the adjudication",
+  "partly_upheld": "the finding stands in part; the rest was wrong or overstated",
+  "rejected": "the reviewer flagged a defect the adjudication does not accept",
+  "missed": "the reviewer did not flag a defect the adjudication confirmed"
+ },
+ "research_assignments": {
+  "RA-01": "Iowa State 3-3-5 (2017): a primary or institutional account of adoption.",
+  "RA-02": "Lineage evidence: shotgun-to-RPO 'evolved_from', the spread era start, option lineage (wishbone portion) and shotgun-to-RPO dating.",
+  "RA-03": "Zone-blitz origin: the Walsh and Davis influence accounts, from primary sources.",
+  "RA-04": "Coaches poll (1950): replace the mismatched AP-poll source (wiki-ap-poll) with an AFCA or equivalent source.",
+  "RA-05": "Targeting: verify the NCAA links for 2008, 2013 and 2019 milestones and record the redirects.",
+  "RA-06": "NCAA primary sources for the NLI end (2024), the five-year/age-based eligibility model (June 2026, reported only by secondary sources so far) and the redshirt postseason waiver.",
+  "RA-07": "Forward pass (1906): original newspaper reports for the disputed first-pass attribution.",
+  "RA-08": "Program context aggregates: reproduce from the private roster cache with a documented method (private inputs stay private).",
+  "RA-09": "Team efficiency statistic definitions: a complete specification of edge cases.",
+  "RA-10": "Pass protection finding: measure and disclose the havoc/sack overlap.",
+  "RA-11": "Source n9-csu-airraid: its id names CSU but its URL is FiveThirtyEight; repair the id/URL pairing.",
+  "RA-12": "Recruiting-to-draft hypothesis: operational definitions and a permitted recruit-to-draft linkage."
+ },
+ "records": [
+  {
+   "record_id": "urn:cfa:knowledge_claim:9820ab68-8377-5a63-9e29-8e7ac6a35206",
+   "title": "Air Raid philosophy and core concepts",
+   "type": "knowledge_claim",
+   "categories": [
+    "confirmed_defect",
+    "reviewer_disagreement"
+   ],
+   "decision": "corrected",
+   "reason": "Influence list and thresholds overstated beyond the CSU account; corrected to what the cited sources support.",
+   "corrections": [
+    "entry_corrections pk/c1/air-raid-principles"
+   ],
+   "findings": [
+    "LAF-79c917aec5"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:concept:c3dbc3a0-a4c5-5a9c-9f71-76429eb11fca",
+   "title": "Zone blitz (fire zone)",
+   "type": "concept",
+   "categories": [
+    "confirmed_defect"
+   ],
+   "decision": "corrected",
+   "reason": "Fire zone presented as the universal coverage and the naming attribution was unsupported; corrected (AFCA describes alternatives).",
+   "corrections": [
+    "entry_corrections pk/c2/fire-zone"
+   ],
+   "findings": [
+    "LAF-79c917aec5"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "upheld"
+   }
+  },
+  {
+   "record_id": "urn:cfa:concept:d81e9e94-cb5e-5730-b410-26f5427d01c9",
+   "title": "3-3-5 (odd stack) defense",
+   "type": "concept",
+   "categories": [
+    "missing_evidence",
+    "reviewer_error"
+   ],
+   "decision": "routed_to_research",
+   "reason": "Development and the 2017 Iowa State use are supported; 'no resolved citations' came from the review packager (now fixed). An Iowa State primary account is still wanted.",
+   "corrections": [
+    "entry_corrections pk/c1/odd-stack-335 (qualified, earlier)"
+   ],
+   "findings": [
+    "LAF-e72f786c89",
+    "LAF-3d3c2ec7f7"
+   ],
+   "research": [
+    "RA-01"
+   ],
+   "reviewers": {
+    "ChatGPT Work": "partly_upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:historical_event:89de186a-c2fa-5124-89b1-377200c9dde2",
+   "title": "Six-point touchdown and four downs (1912)",
+   "type": "historical_event",
+   "categories": [
+    "filing_standard_defect"
+   ],
+   "decision": "corrected_before_review",
+   "reason": "Status-label conflict (verified beside pending_citation) confirmed by ChatGPT Work; it was already corrected the same day by the Research Librarian (relabelled practical_reference, filing label kept). The event itself is correct.",
+   "corrections": [],
+   "findings": [
+    "LAF-21eb7eafe0"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:knowledge_claim:e4a766ef-bae8-5633-9689-bbbd96df99f7",
+   "title": "Spread passing lineage",
+   "type": "knowledge_claim",
+   "categories": [
+    "confirmed_defect"
+   ],
+   "decision": "corrected",
+   "reason": "Principal source excluded and the FiveThirtyEight link now redirects to unrelated news; downgraded to partially supported.",
+   "corrections": [
+    "entry_corrections pk/spread-passing",
+    "defunct_hosts fivethirtyeight.com"
+   ],
+   "findings": [
+    "LAF-79c917aec5",
+    "LAF-8004adbe1c"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "upheld"
+   }
+  },
+  {
+   "record_id": "urn:cfa:historical_event:98340c1d-36b9-568a-9be2-df34cbce0057",
+   "title": "Overtime replaces ties in the top division (1996)",
+   "type": "historical_event",
+   "categories": [
+    "filing_standard_defect"
+   ],
+   "decision": "corrected_before_review",
+   "reason": "Status-label conflict (verified beside pending_citation) confirmed by ChatGPT Work; it was already corrected the same day by the Research Librarian (relabelled practical_reference, filing label kept). The event itself is correct. The note that bowls used overtime first is accepted as a useful qualification for later wording.",
+   "corrections": [],
+   "findings": [
+    "LAF-21eb7eafe0"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:historical_event:3f1d3719-4766-54c0-9cc3-6e6b2cb5f608",
+   "title": "Name, image and likeness interim policy (2021)",
+   "type": "historical_event",
+   "categories": [
+    "filing_standard_defect"
+   ],
+   "decision": "corrected_before_review",
+   "reason": "Status-label conflict (verified beside pending_citation) confirmed by ChatGPT Work; it was already corrected the same day by the Research Librarian (relabelled practical_reference, filing label kept). The event itself is correct.",
+   "corrections": [],
+   "findings": [
+    "LAF-21eb7eafe0"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:knowledge_claim:90414e26-f283-5bed-b023-54bda04d1a13",
+   "title": "Naming the wishbone",
+   "type": "knowledge_claim",
+   "categories": [
+    "missing_evidence"
+   ],
+   "decision": "corrected",
+   "reason": "Only filed source was excluded; reinstated as partially supported on permitted accounts (Houston Chronicle, Popik).",
+   "corrections": [
+    "entry_corrections pk/new/wishbone-name"
+   ],
+   "findings": [
+    "LAF-52eefc4533",
+    "LAF-79c917aec5"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "upheld"
+   }
+  },
+  {
+   "record_id": "urn:cfa:historical_event:a699d777-b42e-5c52-830c-b3224da54cc3",
+   "title": "Forward pass legalized (1906)",
+   "type": "historical_event",
+   "categories": [
+    "confirmed_defect",
+    "reviewer_disagreement"
+   ],
+   "decision": "corrected",
+   "reason": "Bates College's 2026 account disputes the traditional first-pass attribution; the record now states the dispute. Legalization in 1906 is not in doubt.",
+   "corrections": [
+    "entry_corrections pk/1906-forward-pass (status disputed)"
+   ],
+   "findings": [
+    "LAF-79c917aec5"
+   ],
+   "research": [
+    "RA-07"
+   ],
+   "reviewers": {
+    "ChatGPT Work": "partly_upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:historical_event:fadd7695-25d1-51ca-82ed-3a23d48de2d2",
+   "title": "Bowl Championship Series begins (1998 season)",
+   "type": "historical_event",
+   "categories": [
+    "filing_standard_defect",
+    "confirmed_defect"
+   ],
+   "decision": "corrected",
+   "reason": "Status-label conflict (verified beside pending_citation) confirmed by ChatGPT Work; it was already corrected the same day by the Research Librarian (relabelled practical_reference, filing label kept). The event itself is correct. 'Top two' now names the BCS rankings.",
+   "corrections": [
+    "record_corrections event/1998-bcs"
+   ],
+   "findings": [
+    "LAF-21eb7eafe0",
+    "LAF-79c917aec5"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:knowledge_claim:ca27c182-1f5c-5dfa-85c9-6f20590c2e22",
+   "title": "T formation to option offenses",
+   "type": "knowledge_claim",
+   "categories": [
+    "missing_evidence"
+   ],
+   "decision": "routed_to_research",
+   "reason": "Lineage supported by institutional histories; the wishbone portion rested on an excluded reference (already unsupported under LAF-52eefc4533).",
+   "corrections": [],
+   "findings": [
+    "LAF-52eefc4533"
+   ],
+   "research": [
+    "RA-02"
+   ],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "upheld"
+   }
+  },
+  {
+   "record_id": "urn:cfa:knowledge_claim:db3dce9a-4162-5ecc-82e3-9933df365b23",
+   "title": "The pistol",
+   "type": "knowledge_claim",
+   "categories": [
+    "reviewer_disagreement",
+    "reviewer_error"
+   ],
+   "decision": "corrected",
+   "reason": "Origin qualified as reported. ChatGPT Work said Wikipedia does not carry the California high-school account; the live article does (Mill Valley 'Shotgun I'), so that part of the review was wrong.",
+   "corrections": [
+    "entry_corrections pk/pistol"
+   ],
+   "findings": [
+    "LAF-79c917aec5"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "partly_upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:historical_event:6eca39a2-bc85-5a13-bfca-270690f5be24",
+   "title": "Transfer portal and four-game redshirt rule (2018)",
+   "type": "historical_event",
+   "categories": [
+    "confirmed_defect"
+   ],
+   "decision": "corrected",
+   "reason": "'Same month' misdated the redshirt rule; the adopted proposal was effective August 1, 2018.",
+   "corrections": [
+    "entry_corrections pk/2018-portal-redshirt"
+   ],
+   "findings": [
+    "LAF-79c917aec5"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:concept:1cec909f-5132-525b-a8d7-70d9b1388320",
+   "title": "Air Raid offense",
+   "type": "concept",
+   "categories": [
+    "confirmed_defect"
+   ],
+   "decision": "corrected",
+   "reason": "Pass-share generalization and causal winning claim removed; definition kept.",
+   "corrections": [
+    "record_corrections offense/air-raid"
+   ],
+   "findings": [
+    "LAF-79c917aec5"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:historical_event:2b5a7745-318e-5eb5-8475-909aa31353b9",
+   "title": "Two-point conversion adopted (1958)",
+   "type": "historical_event",
+   "categories": [
+    "filing_standard_defect"
+   ],
+   "decision": "corrected_before_review",
+   "reason": "Status-label conflict (verified beside pending_citation) confirmed by ChatGPT Work; it was already corrected the same day by the Research Librarian (relabelled practical_reference, filing label kept). The event itself is correct.",
+   "corrections": [],
+   "findings": [
+    "LAF-21eb7eafe0"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:historical_event:39db4643-489b-53ff-b2d6-f8629da950bf",
+   "title": "Four-team College Football Playoff (2014 season)",
+   "type": "historical_event",
+   "categories": [
+    "filing_standard_defect"
+   ],
+   "decision": "corrected_before_review",
+   "reason": "Status-label conflict (verified beside pending_citation) confirmed by ChatGPT Work; it was already corrected the same day by the Research Librarian (relabelled practical_reference, filing label kept). The event itself is correct.",
+   "corrections": [],
+   "findings": [
+    "LAF-21eb7eafe0"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:historical_event:51560828-2e4f-5a28-b58f-619486a75d16",
+   "title": "Coaches poll begins (1950)",
+   "type": "historical_event",
+   "categories": [
+    "filing_standard_defect",
+    "confirmed_defect"
+   ],
+   "decision": "routed_to_research",
+   "reason": "Status-label conflict (verified beside pending_citation) confirmed by ChatGPT Work; it was already corrected the same day by the Research Librarian (relabelled practical_reference, filing label kept). The event itself is correct. The record cites an AP-poll source for the coaches poll; the correct source is assigned.",
+   "corrections": [],
+   "findings": [
+    "LAF-21eb7eafe0"
+   ],
+   "research": [
+    "RA-04"
+   ],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:historical_gap:2fa7977b-29d7-530d-966a-60f04e74b576",
+   "title": "No authorized film or coaching-education references",
+   "type": "historical_gap",
+   "categories": [
+    "confirmed_defect",
+    "reviewer_error"
+   ],
+   "decision": "corrected",
+   "reason": "Blanket absence contradicted by 21 coaching-education sources held; rewritten as a dated, scoped statement. Grok rated it correct.",
+   "corrections": [
+    "record_corrections gap/film-references"
+   ],
+   "findings": [
+    "LAF-bcfe993070"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:program_history:fca81794-bfca-5d19-a11e-c6b92df2a4ea",
+   "title": "New Mexico: Historical Results",
+   "type": "program_history",
+   "categories": [
+    "research_requiring_reproduction",
+    "filing_standard_defect"
+   ],
+   "decision": "corrected",
+   "reason": "All 390 window values for 136 programs reproduce exactly from the verified archive as FBS-only totals; ChatGPT Work's FCS observation is right. Scope is now stated.",
+   "corrections": [
+    "importers.HISTORY_SCOPE"
+   ],
+   "findings": [
+    "LAF-307f2ce6ea"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:knowledge_claim:5b34127a-3282-53f1-9110-c5d1d4696d80",
+   "title": "Bowl Championship Series",
+   "type": "knowledge_claim",
+   "categories": [
+    "legitimate_uncertainty"
+   ],
+   "decision": "no_change",
+   "reason": "Supported by official NCAA history; the Britannica page was unreachable to the reviewer, which is not evidence against it.",
+   "corrections": [],
+   "findings": [],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "partly_upheld",
+    "Grok": "upheld"
+   }
+  },
+  {
+   "record_id": "urn:cfa:null_result:fd48ba52-feb5-5b98-8c6f-18a6cd04009e",
+   "title": "Null result: explosive rate persistence",
+   "type": "null_result",
+   "categories": [
+    "research_requiring_reproduction"
+   ],
+   "decision": "corrected",
+   "reason": "Rerun on a fresh catalog: point estimates and outcome identical; the interval depended on hash-seed ordering, now fixed.",
+   "corrections": [
+    "investigations.canonical"
+   ],
+   "findings": [
+    "LAF-c85b686a39"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "upheld"
+   }
+  },
+  {
+   "record_id": "urn:cfa:terminology_alias:cfc04ca5-48c1-54a5-a5e8-701937a9ef43",
+   "title": "Hash marks",
+   "type": "terminology_alias",
+   "categories": [
+    "confirmed_defect"
+   ],
+   "decision": "qualified",
+   "reason": "'Professional ones' named the NFL comparison too loosely; qualified.",
+   "corrections": [
+    "record_corrections term/hash-marks"
+   ],
+   "findings": [
+    "LAF-79c917aec5"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:scheme_fit_hypothesis:8096d5d7-e4d6-5f39-97a9-2e9202c52bf3",
+   "title": "Recruiting ratings predict professional selection",
+   "type": "scheme_fit_hypothesis",
+   "categories": [
+    "legitimate_uncertainty"
+   ],
+   "decision": "routed_to_research",
+   "reason": "Correctly filed as a hypothesis; operational definitions (publisher, years, draft linkage) are assigned.",
+   "corrections": [],
+   "findings": [],
+   "research": [
+    "RA-12"
+   ],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:personnel_package:b27b0b66-616b-5a47-ae68-62c966ca784f",
+   "title": "21 personnel",
+   "type": "personnel_package",
+   "categories": [
+    "confirmed_defect"
+   ],
+   "decision": "corrected",
+   "reason": "Parenthetical implied two fullbacks; corrected.",
+   "corrections": [
+    "record_corrections term/personnel-21"
+   ],
+   "findings": [
+    "LAF-79c917aec5"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:eligibility_policy:babf1b75-4110-5286-8649-24c9b6211a42",
+   "title": "Redshirt",
+   "type": "eligibility_policy",
+   "categories": [
+    "confirmed_defect"
+   ],
+   "decision": "corrected",
+   "reason": "Omitted the postseason exemption (2025-26 waiver); updated with effective dates.",
+   "corrections": [
+    "entry_corrections pk/redshirt"
+   ],
+   "findings": [
+    "LAF-79c917aec5"
+   ],
+   "research": [
+    "RA-06"
+   ],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:stat_definition:0734b09a-eab0-5e99-8362-3dd2495fc2de",
+   "title": "Team Efficiency Statistic Definitions",
+   "type": "stat_definition",
+   "categories": [
+    "missing_evidence"
+   ],
+   "decision": "routed_to_research",
+   "reason": "Ratios are right but edge cases (sacks, scrambles, penalties, zero denominators, overtime, PPA naming) are not specified.",
+   "corrections": [],
+   "findings": [],
+   "research": [
+    "RA-09"
+   ],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "upheld"
+   }
+  },
+  {
+   "record_id": "urn:cfa:era:77db114e-9a86-50b1-a8a0-8af0546f9273",
+   "title": "Spread era",
+   "type": "era",
+   "categories": [
+    "suspected_defect"
+   ],
+   "decision": "routed_to_research",
+   "reason": "Record already says its dating is conventional; whether start_year should carry an explicit 'conventional' marker is a filing-standard question.",
+   "corrections": [],
+   "findings": [],
+   "research": [
+    "RA-02"
+   ],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:historical_gap:3265c7fd-2fa0-5350-ad97-2eaa0fcb3f20",
+   "title": "No coaching trees or named lineages",
+   "type": "historical_gap",
+   "categories": [
+    "confirmed_defect"
+   ],
+   "decision": "corrected",
+   "reason": "Blanket absence contradicted by 13 lineage and origin records; rewritten as scoped.",
+   "corrections": [
+    "record_corrections gap/coaching-lineages"
+   ],
+   "findings": [
+    "LAF-bcfe993070"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:program_history:2b4d4dc7-a440-55d2-887f-efde5cdb43af",
+   "title": "Pittsburgh: Program Report Card",
+   "type": "program_history",
+   "categories": [
+    "reviewer_disagreement",
+    "filing_standard_defect",
+    "research_requiring_reproduction"
+   ],
+   "decision": "quarantine_rejected",
+   "reason": "Quarantine rejected: all 254 composites are equal-third means, every trajectory direction and 381/381 slopes reproduce. The two periods (completed history, current season) were unlabelled; each is now labelled.",
+   "corrections": [
+    "history.snapshot_periods"
+   ],
+   "findings": [
+    "LAF-307f2ce6ea"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "partly_upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:knowledge_claim:d919134e-a7f9-5f70-9cea-29af35633a02",
+   "title": "Shotgun read game to RPOs",
+   "type": "knowledge_claim",
+   "categories": [
+    "suspected_defect"
+   ],
+   "decision": "routed_to_research",
+   "reason": "'After 2009' should read as a period of wider adoption, not an origin; held for the lineage review. ChatGPT Work raised this in its notes while marking the record correct.",
+   "corrections": [],
+   "findings": [],
+   "research": [
+    "RA-02"
+   ],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:null_result:828ce51f-1e92-5cc8-8436-301d772e2bbb",
+   "title": "Null result: trajectory steadiness",
+   "type": "null_result",
+   "categories": [
+    "research_requiring_reproduction"
+   ],
+   "decision": "corrected",
+   "reason": "Counts reconcile (130; 1 steady + 111 inconclusive = 112); interval was hash-seed dependent, now fixed.",
+   "corrections": [
+    "investigations.canonical"
+   ],
+   "findings": [
+    "LAF-c85b686a39"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "upheld"
+   }
+  },
+  {
+   "record_id": "urn:cfa:concept:b7d565ca-f7eb-5c8c-a4fa-a2e5f09fbcbd",
+   "title": "Drive",
+   "type": "concept",
+   "categories": [
+    "missing_evidence",
+    "reviewer_error"
+   ],
+   "decision": "no_change",
+   "reason": "Ordinary concept; the packager hid its sources (fixed). A practical reference suffices and is held.",
+   "corrections": [],
+   "findings": [
+    "LAF-e72f786c89"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "partly_upheld",
+    "Grok": "upheld"
+   }
+  },
+  {
+   "record_id": "urn:cfa:technique_rubric:8844e8eb-e399-553e-9e9a-62fc2670787d",
+   "title": "Offensive line run blocks",
+   "type": "technique_rubric",
+   "categories": [
+    "confirmed_defect"
+   ],
+   "decision": "corrected",
+   "reason": "Gap-equals-man and zone-equals-lateral contrast too absolute; corrected. The technique_rubric/position_rubric pairing is intentional and is now a published subtype.",
+   "corrections": [
+    "entry_corrections pk/c1/gap-vs-zone-blocking",
+    "reconciliation_rules.subtypes"
+   ],
+   "findings": [
+    "LAF-79c917aec5",
+    "LAF-55f801e561"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:personnel_package:56b31765-12c9-5632-80b5-19f354222453",
+   "title": "10 personnel",
+   "type": "personnel_package",
+   "categories": [
+    "confirmed_defect"
+   ],
+   "decision": "corrected",
+   "reason": "Reversed 'uses' relation (a grouping cannot be built from a scheme); removed. Grok did not notice.",
+   "corrections": [
+    "record_corrections term/personnel-10"
+   ],
+   "findings": [
+    "LAF-c4e3f62a49"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:eligibility_policy:17ee62e6-4736-5ec0-b4a9-8a54b13280d9",
+   "title": "Professional draft",
+   "type": "eligibility_policy",
+   "categories": [
+    "confirmed_defect"
+   ],
+   "decision": "corrected",
+   "reason": "Either/or wording made exhausted eligibility an alternative to the three-year rule; corrected.",
+   "corrections": [
+    "entry_corrections pk/draft-eligibility"
+   ],
+   "findings": [
+    "LAF-79c917aec5"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:era:15d64549-f3b2-5972-9ea9-ac82c82a760a",
+   "title": "Early modern era",
+   "type": "era",
+   "categories": [
+    "confirmed_defect"
+   ],
+   "decision": "qualified",
+   "reason": "1940 endpoint and single-wing dominance are conventions, not measured; qualified.",
+   "corrections": [
+    "record_corrections era/early-modern"
+   ],
+   "findings": [
+    "LAF-79c917aec5"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:contested_origin:ddffcb78-c7f4-57ba-bd41-c7d5dcd02ec4",
+   "title": "Origin of the zone blitz",
+   "type": "contested_origin",
+   "categories": [
+    "confirmed_defect"
+   ],
+   "decision": "corrected",
+   "reason": "Definition too narrow and contradicted its own named public knowledge; corrected.",
+   "corrections": [
+    "record_corrections claim/origin-zone-blitz"
+   ],
+   "findings": [
+    "LAF-79c917aec5"
+   ],
+   "research": [
+    "RA-03"
+   ],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "upheld"
+   }
+  },
+  {
+   "record_id": "urn:cfa:program_history:9d72e1b1-5871-5304-a884-7f058ed994ce",
+   "title": "Syracuse: Program Context",
+   "type": "program_history",
+   "categories": [
+    "legitimate_uncertainty",
+    "research_requiring_reproduction",
+    "filing_standard_defect"
+   ],
+   "decision": "routed_to_research",
+   "reason": "Arithmetic checks pass; aggregates come from the private roster cache and are not independently reproduced. Snapshot date now stated.",
+   "corrections": [
+    "history.snapshot_periods"
+   ],
+   "findings": [
+    "LAF-307f2ce6ea"
+   ],
+   "research": [
+    "RA-08"
+   ],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:knowledge_claim:881f40e3-6b72-5fee-80b9-897d8e24874e",
+   "title": "Second-level run fits",
+   "type": "knowledge_claim",
+   "categories": [
+    "confirmed_defect"
+   ],
+   "decision": "corrected",
+   "reason": "Presented gap fits as universal and mis-summarized the AFCA article, which favors concept fits; corrected.",
+   "corrections": [
+    "entry_corrections pk/c4/second-level-run-fits"
+   ],
+   "findings": [
+    "LAF-79c917aec5"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:finding:fa7eeb51-612e-5755-9772-0e666e327eda",
+   "title": "Finding: pass protection patterns",
+   "type": "finding",
+   "categories": [
+    "suspected_defect",
+    "research_requiring_reproduction"
+   ],
+   "decision": "routed_to_research",
+   "reason": "Rounding and confounders are right; havoc may include sacks, a mechanical overlap to measure and disclose.",
+   "corrections": [
+    "investigations.canonical"
+   ],
+   "findings": [
+    "LAF-c85b686a39"
+   ],
+   "research": [
+    "RA-10"
+   ],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "upheld"
+   }
+  },
+  {
+   "record_id": "urn:cfa:countermeasure:16c899af-7f81-5aa0-b673-ef8c540ac9e5",
+   "title": "Bunch against press man",
+   "type": "countermeasure",
+   "categories": [
+    "missing_evidence"
+   ],
+   "decision": "no_change",
+   "reason": "Correctly filed as a hypothesis; a practical coaching reference is optional for ordinary tactics.",
+   "corrections": [],
+   "findings": [],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "partly_upheld",
+    "Grok": "upheld"
+   }
+  },
+  {
+   "record_id": "urn:cfa:technique_rubric:f4dc1468-6750-5551-b832-e62808450dc9",
+   "title": "Edge rusher (defensive end / outside linebacker)",
+   "type": "technique_rubric",
+   "categories": [
+    "confirmed_defect"
+   ],
+   "decision": "corrected",
+   "reason": "'Most valued' and development-time claims unsupported; removed.",
+   "corrections": [
+    "record_corrections pos/edge"
+   ],
+   "findings": [
+    "LAF-79c917aec5",
+    "LAF-55f801e561"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:personnel_package:bf04dbb6-cbcb-5425-bd4b-b5f0553ad36a",
+   "title": "12 personnel",
+   "type": "personnel_package",
+   "categories": [
+    "no_defect"
+   ],
+   "decision": "no_change",
+   "reason": "Ordinary terminology needs no formal citation under the practical-reference standard.",
+   "corrections": [],
+   "findings": [],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "rejected",
+    "Grok": "upheld"
+   }
+  },
+  {
+   "record_id": "urn:cfa:eligibility_policy:40e7880d-30a0-57da-a1f4-0f5f158b9f0c",
+   "title": "Scholarship and roster limits",
+   "type": "eligibility_policy",
+   "categories": [
+    "confirmed_defect"
+   ],
+   "decision": "corrected",
+   "reason": "Overstated the 2025 change as universal; opt-in scope, 105 roster limit and exemptions now stated.",
+   "corrections": [
+    "entry_corrections pk/scholarship-limits"
+   ],
+   "findings": [
+    "LAF-79c917aec5"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:era:0ed85414-195e-5760-8d5c-9fb9d85aab84",
+   "title": "BCS era",
+   "type": "era",
+   "categories": [
+    "confirmed_defect"
+   ],
+   "decision": "corrected",
+   "reason": "'Top two' now names the BCS rankings.",
+   "corrections": [
+    "record_corrections era/bcs"
+   ],
+   "findings": [
+    "LAF-79c917aec5"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:historical_gap:50756413-edae-5a13-a8e0-f77e989f2169",
+   "title": "No player evaluations",
+   "type": "historical_gap",
+   "categories": [
+    "confirmed_defect"
+   ],
+   "decision": "qualified",
+   "reason": "No player grades are held (the 'evaluation' kind is a claim test); the statement is now scoped to holdings at a date.",
+   "corrections": [
+    "record_corrections gap/player-evaluations"
+   ],
+   "findings": [
+    "LAF-bcfe993070"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:program_history:f757fca8-8f64-58d9-a1ad-b05ff02583b1",
+   "title": "Duke: Program Context",
+   "type": "program_history",
+   "categories": [
+    "legitimate_uncertainty",
+    "research_requiring_reproduction",
+    "filing_standard_defect"
+   ],
+   "decision": "routed_to_research",
+   "reason": "Arithmetic checks pass; aggregates not independently reproduced. Snapshot date now stated.",
+   "corrections": [
+    "history.snapshot_periods"
+   ],
+   "findings": [
+    "LAF-307f2ce6ea"
+   ],
+   "research": [
+    "RA-08"
+   ],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:knowledge_claim:44d93931-22ee-5cfc-993a-afeec23f42fd",
+   "title": "Targeting ejection",
+   "type": "knowledge_claim",
+   "categories": [
+    "confirmed_defect"
+   ],
+   "decision": "corrected",
+   "reason": "2013 and 2019 links redirect to a generic page; milestones re-sourced and the link check assigned.",
+   "corrections": [
+    "entry_corrections pk/2013-targeting"
+   ],
+   "findings": [
+    "LAF-79c917aec5"
+   ],
+   "research": [
+    "RA-05"
+   ],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:null_result:5eb88628-42ed-5494-ac2b-846250a221ab",
+   "title": "Null result: covid 2020 residual",
+   "type": "null_result",
+   "categories": [
+    "confirmed_defect"
+   ],
+   "decision": "corrected",
+   "reason": "Practical-importance text claimed a weighting conclusion the study did not test; reworded and the interval explained.",
+   "corrections": [
+    "sixth_studies covid_2020_residual wording"
+   ],
+   "findings": [
+    "LAF-354ebca8db",
+    "LAF-c85b686a39"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:concept:c42b4007-f53d-5ba5-a163-0d8db3df957f",
+   "title": "Blue-chip ratio",
+   "type": "concept",
+   "categories": [
+    "confirmed_defect"
+   ],
+   "decision": "qualified",
+   "reason": "Conflated class and roster measures and relied on an excluded source; qualified.",
+   "corrections": [
+    "record_corrections recruiting/blue-chip-ratio"
+   ],
+   "findings": [
+    "LAF-79c917aec5"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "upheld"
+   }
+  },
+  {
+   "record_id": "urn:cfa:technique_rubric:7699d0f8-6016-5350-80f7-1fe4d614a20c",
+   "title": "Punter",
+   "type": "technique_rubric",
+   "categories": [
+    "confirmed_defect"
+   ],
+   "decision": "corrected",
+   "reason": "Walk-on prevalence and development claims unsupported; removed.",
+   "corrections": [
+    "record_corrections pos/punter"
+   ],
+   "findings": [
+    "LAF-79c917aec5",
+    "LAF-55f801e561"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:personnel_package:98e4ad90-607d-5adb-86a7-488006500d64",
+   "title": "11 personnel",
+   "type": "personnel_package",
+   "categories": [
+    "no_defect"
+   ],
+   "decision": "no_change",
+   "reason": "Ordinary terminology; a generic reference suffices.",
+   "corrections": [],
+   "findings": [],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "rejected",
+    "Grok": "upheld"
+   }
+  },
+  {
+   "record_id": "urn:cfa:eligibility_policy:a173f892-77dc-551b-98b8-decf40ad6479",
+   "title": "Commitment and signing",
+   "type": "eligibility_policy",
+   "categories": [
+    "confirmed_defect"
+   ],
+   "decision": "corrected",
+   "reason": "'Any signed agreement is binding' too broad and the NLI ended in October 2024; corrected.",
+   "corrections": [
+    "entry_corrections pk/commitment",
+    "entry_corrections pk/c3/signing-instrument"
+   ],
+   "findings": [
+    "LAF-79c917aec5"
+   ],
+   "research": [
+    "RA-06"
+   ],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:historical_event:adde0cdb-8726-527d-ace8-6fecd0fa9db5",
+   "title": "Targeting ejection (2013)",
+   "type": "historical_event",
+   "categories": [
+    "filing_standard_defect"
+   ],
+   "decision": "corrected_before_review",
+   "reason": "Status-label conflict (verified beside pending_citation) confirmed by ChatGPT Work; it was already corrected the same day by the Research Librarian (relabelled practical_reference, filing label kept). The event itself is correct. Obsolete links also replaced under pk/2013-targeting.",
+   "corrections": [
+    "entry_corrections pk/2013-targeting"
+   ],
+   "findings": [
+    "LAF-21eb7eafe0",
+    "LAF-79c917aec5"
+   ],
+   "research": [
+    "RA-05"
+   ],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:historical_gap:ff997d66-0d58-542c-a3f9-3dbbaadfaa95",
+   "title": "No team scheme classifications",
+   "type": "historical_gap",
+   "categories": [
+    "confirmed_defect"
+   ],
+   "decision": "corrected",
+   "reason": "Blanket absence contradicted by 8 program-scheme statements; rewritten as scoped.",
+   "corrections": [
+    "record_corrections gap/team-scheme-labels"
+   ],
+   "findings": [
+    "LAF-bcfe993070"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:concept_lineage:ac55ced0-820a-5fc5-b7a2-3bedbe01926d",
+   "title": "From shotgun option runs to RPOs",
+   "type": "concept_lineage",
+   "categories": [
+    "suspected_defect"
+   ],
+   "decision": "routed_to_research",
+   "reason": "'evolved_from' asserts a specific lineage more strongly than the summaries show; held for a primary historical source.",
+   "corrections": [],
+   "findings": [],
+   "research": [
+    "RA-02"
+   ],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "missed"
+   }
+  },
+  {
+   "record_id": "urn:cfa:knowledge_claim:58cf1927-e596-5a84-92d6-d4e18e55cbb0",
+   "title": "First-down clock rule",
+   "type": "knowledge_claim",
+   "categories": [
+    "confirmed_defect"
+   ],
+   "decision": "corrected",
+   "reason": "Scope overgeneralized (D1/D2 2023, D3 2024) and the play projection was unsupported; corrected with the project's own measurement.",
+   "corrections": [
+    "entry_corrections pk/2023-clock"
+   ],
+   "findings": [
+    "LAF-79c917aec5"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "upheld"
+   }
+  },
+  {
+   "record_id": "urn:cfa:finding:808a25f9-b25a-5b45-9a08-b80ccb44e690",
+   "title": "Finding: early season vs prior season signal",
+   "type": "finding",
+   "categories": [
+    "research_requiring_reproduction"
+   ],
+   "decision": "corrected",
+   "reason": "Arithmetic reproduces (0.5126 - 0.4096 = 0.103); interval made order-independent; magnitude wording now defers to the registered outcome.",
+   "corrections": [
+    "investigations.canonical",
+    "tenth_studies magnitude wording"
+   ],
+   "findings": [
+    "LAF-c85b686a39"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "upheld",
+    "Grok": "upheld"
+   }
+  },
+  {
+   "record_id": "urn:cfa:countermeasure:e9b7c11b-0ee9-5dac-9189-179cc92b6c84",
+   "title": "Tempo against disguise",
+   "type": "countermeasure",
+   "categories": [
+    "missing_evidence"
+   ],
+   "decision": "no_change",
+   "reason": "Correctly filed as a hypothesis with a film caveat; a practical reference is optional.",
+   "corrections": [],
+   "findings": [],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "partly_upheld",
+    "Grok": "upheld"
+   }
+  },
+  {
+   "record_id": "urn:cfa:technique_rubric:db52ab20-5628-5181-bb23-8f1231fab746",
+   "title": "Receiver release and route running",
+   "type": "technique_rubric",
+   "categories": [
+    "missing_evidence"
+   ],
+   "decision": "no_change",
+   "reason": "Teaching summary sound; ordinary technique needs only a practical reference. Subtype documented.",
+   "corrections": [
+    "reconciliation_rules.subtypes"
+   ],
+   "findings": [
+    "LAF-55f801e561"
+   ],
+   "research": [],
+   "reviewers": {
+    "ChatGPT Work": "partly_upheld",
+    "Grok": "upheld"
+   }
+  }
+ ]
+}

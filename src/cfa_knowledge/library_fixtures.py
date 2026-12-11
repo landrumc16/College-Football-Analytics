@@ -43,6 +43,8 @@ class Fixture:
             verification="verified", facets=None, scope="facts"):
         spec = self.std["types"][kind]
         full = {f: _default(f) for f in self.std["required_fields"].get(kind, [])}
+        if "kind" in full:  # an entry's own kind matches its record type unless a test says otherwise
+            full["kind"] = kind
         full.update(payload)
         record = rid(kind, key)
         out = self.cat.put(record, kind, spec["cabinet"], title, full, [source], facets or {"subject": ["fixture"]},

@@ -20,7 +20,7 @@ import random
 import statistics
 
 from . import expertise
-from .investigations import SEED, _corr
+from .investigations import SEED, _corr, canonical
 from .seventh_studies import _team_rows
 from .sixth_studies import _inputs, _magnitude, _ols, _protocol, _r2, context
 
@@ -31,6 +31,7 @@ TACTICAL_LIMIT = ("These are team-season statistical indicators. They are consis
 
 
 def _boot_r(pairs, n=BOOT):
+    pairs = canonical(pairs)
     rng = random.Random(SEED)
     m = len(pairs)
     draws = sorted(_corr([pairs[rng.randrange(m)] for _ in range(m)]) for _ in range(n))

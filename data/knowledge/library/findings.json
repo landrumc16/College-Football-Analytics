@@ -1049,6 +1049,924 @@
    "status": "correct",
    "summary": "9 public-knowledge entries were established or partially supported on references that are all on excluded hosts",
    "verification": null
+  },
+  {
+   "affected_count": 1,
+   "affected_records": [
+    "urn:cfa:personnel_package:56b31765-12c9-5632-80b5-19f354222453"
+   ],
+   "awaiting": "independent verification: a second external review of the corrected records or a person; the rebuilt-catalog audit is recorded as evidence but does not verify its own detections",
+   "category": "relationship",
+   "check": "relation_direction",
+   "correction_history": [
+    {
+     "action": "Removed the reversed edge in a corrected version (librarian-review record_corrections term/personnel-10); the 'uses' direction is now a published rule checked at intake.",
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Chief Librarian",
+     "reversible": true,
+     "reviewed_by": "Chief Librarian (AI acting; checked against permitted sources)"
+    }
+   ],
+   "detected_at": "2026-12-11T22:40:00+00:00",
+   "detection_method": "library_audit",
+   "deterministic": false,
+   "evidence": {},
+   "history": [
+    {
+     "at": "2026-12-11T22:40:00+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "detect"
+    },
+    {
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Chief Librarian",
+     "note": "reconciliation of the independent reviews (ChatGPT Work, Grok) of 2026-12-11",
+     "stage": "investigate"
+    },
+    {
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Chief Librarian",
+     "stage": "classify"
+    },
+    {
+     "action": "Removed the reversed edge in a corrected version (librarian-review record_corrections term/personnel-10); the 'uses' direction is now a published rule checked at intake.",
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Chief Librarian",
+     "stage": "correct"
+    }
+   ],
+   "id": "LAF-c4e3f62a49",
+   "prevention": null,
+   "proposed_correction": "remove or reverse the relation in a corrected version",
+   "responsible_function": "Chief Librarian",
+   "root_cause": "A personnel package was filed with a 'uses' edge to a scheme; the relation vocabulary had no direction rule.",
+   "severity": "high",
+   "status": "correct",
+   "summary": "1 record(s) state a relation in the wrong direction ('uses' means 'is built from the target concept': a scheme uses a grouping or term, never the reverse)",
+   "verification": null
+  },
+  {
+   "affected_count": 4,
+   "affected_records": [
+    "urn:cfa:historical_gap:1313931c-c7c4-5186-bfac-c7c753a8d168",
+    "urn:cfa:historical_gap:3265c7fd-2fa0-5350-ad97-2eaa0fcb3f20",
+    "urn:cfa:historical_gap:ff997d66-0d58-542c-a3f9-3dbbaadfaa95",
+    "urn:cfa:historical_gap:2fa7977b-29d7-530d-966a-60f04e74b576"
+   ],
+   "awaiting": "independent verification: a second external review of the corrected records or a person; the rebuilt-catalog audit is recorded as evidence but does not verify its own detections",
+   "category": "knowledge",
+   "check": "gap_inventory",
+   "correction_history": [
+    {
+     "action": "Corrected six gap records to dated, scoped statements of what is and is not held (record_corrections gap/*); gap probes now compare each gap with holdings weekly.",
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Collections Librarian",
+     "reversible": true,
+     "reviewed_by": "Chief Librarian (AI acting; checked against permitted sources)"
+    }
+   ],
+   "detected_at": "2026-12-11T22:40:00+00:00",
+   "detection_method": "library_audit",
+   "deterministic": false,
+   "evidence": {
+    "gap/coaching-lineages": {
+     "count": 13,
+     "holding": "named lineage, origin or innovation records"
+    },
+    "gap/film-references": {
+     "count": 21,
+     "holding": "coaching-education articles cited as public references"
+    },
+    "gap/seasons-2014-2015": {
+     "count": 3067,
+     "holding": "games filed for 2014 or 2015"
+    },
+    "gap/team-scheme-labels": {
+     "count": 8,
+     "holding": "knowledge statements naming a program and a scheme"
+    }
+   },
+   "history": [
+    {
+     "at": "2026-12-11T22:40:00+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "detect"
+    },
+    {
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Collections Librarian",
+     "note": "reconciliation of the independent reviews (ChatGPT Work, Grok) of 2026-12-11",
+     "stage": "investigate"
+    },
+    {
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Collections Librarian",
+     "stage": "classify"
+    },
+    {
+     "action": "Corrected six gap records to dated, scoped statements of what is and is not held (record_corrections gap/*); gap probes now compare each gap with holdings weekly.",
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Collections Librarian",
+     "stage": "correct"
+    }
+   ],
+   "id": "LAF-bcfe993070",
+   "prevention": null,
+   "proposed_correction": "replace the absence claim with the bounded, dated gap actually shown",
+   "responsible_function": "Collections Librarian",
+   "root_cause": "Gap records were written as blanket absences when filed and never reconciled with later holdings.",
+   "severity": "high",
+   "status": "correct",
+   "summary": "4 knowledge-gap record(s) assert an absence the library contradicts",
+   "verification": null
+  },
+  {
+   "affected_count": 1,
+   "affected_records": [
+    "urn:cfa:source:e713d6d2-095c-5d8b-a2ba-3b24ee91a1ed"
+   ],
+   "awaiting": "independent verification: a second external review of the corrected records or a person; the rebuilt-catalog audit is recorded as evidence but does not verify its own detections",
+   "category": "source",
+   "check": "source_link_validity",
+   "correction_history": [
+    {
+     "action": "Repaired the malformed Wikipedia URL (source_corrections) and registered fivethirtyeight.com as defunct so its links no longer count as support.",
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Research Librarian",
+     "reversible": true,
+     "reviewed_by": "Chief Librarian (AI acting; checked against permitted sources)"
+    }
+   ],
+   "detected_at": "2026-12-11T22:40:00+00:00",
+   "detection_method": "library_audit",
+   "deterministic": false,
+   "evidence": {},
+   "history": [
+    {
+     "at": "2026-12-11T22:40:00+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "detect"
+    },
+    {
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Research Librarian",
+     "note": "reconciliation of the independent reviews (ChatGPT Work, Grok) of 2026-12-11",
+     "stage": "investigate"
+    },
+    {
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Research Librarian",
+     "stage": "classify"
+    },
+    {
+     "action": "Repaired the malformed Wikipedia URL (source_corrections) and registered fivethirtyeight.com as defunct so its links no longer count as support.",
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Research Librarian",
+     "stage": "correct"
+    }
+   ],
+   "id": "LAF-949703e1d5",
+   "prevention": null,
+   "proposed_correction": "repair the link through a register source correction",
+   "responsible_function": "Research Librarian",
+   "root_cause": "Source URLs were registered without checking form or host status after filing.",
+   "severity": "high",
+   "status": "correct",
+   "summary": "1 source record(s) have a malformed link",
+   "verification": null
+  },
+  {
+   "affected_count": 6,
+   "affected_records": [
+    "urn:cfa:source:aa9bce18-df13-5f1b-842c-4462c2a93bb5",
+    "urn:cfa:source:2422ef51-a62f-544b-9243-a9a7a78663bf",
+    "urn:cfa:source:287c8a34-9ca9-5c29-bdd9-7d464f577c41",
+    "urn:cfa:source:d5b1b965-a343-527e-afd7-7972a218fed6",
+    "urn:cfa:source:1d3d8128-8853-566f-90fd-0740c4659254",
+    "urn:cfa:source:da6e746e-23ce-591f-8308-2d410dc83641"
+   ],
+   "awaiting": "independent verification: a second external review of the corrected records or a person; the rebuilt-catalog audit is recorded as evidence but does not verify its own detections",
+   "category": "source",
+   "check": "source_link_validity",
+   "correction_history": [
+    {
+     "action": "Repaired the malformed Wikipedia URL (source_corrections) and registered fivethirtyeight.com as defunct so its links no longer count as support.",
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Research Librarian",
+     "reversible": true,
+     "reviewed_by": "Chief Librarian (AI acting; checked against permitted sources)"
+    }
+   ],
+   "detected_at": "2026-12-11T22:40:00+00:00",
+   "detection_method": "library_audit",
+   "deterministic": false,
+   "evidence": {
+    "hosts": [
+     "fivethirtyeight.com"
+    ]
+   },
+   "history": [
+    {
+     "at": "2026-12-11T22:40:00+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "detect"
+    },
+    {
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Research Librarian",
+     "note": "reconciliation of the independent reviews (ChatGPT Work, Grok) of 2026-12-11",
+     "stage": "investigate"
+    },
+    {
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Research Librarian",
+     "stage": "classify"
+    },
+    {
+     "action": "Repaired the malformed Wikipedia URL (source_corrections) and registered fivethirtyeight.com as defunct so its links no longer count as support.",
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Research Librarian",
+     "stage": "correct"
+    }
+   ],
+   "id": "LAF-8004adbe1c",
+   "prevention": null,
+   "proposed_correction": "locate a citable replacement reference",
+   "responsible_function": "Research Librarian",
+   "root_cause": "Source URLs were registered without checking form or host status after filing.",
+   "severity": "medium",
+   "status": "correct",
+   "summary": "6 source record(s) are on a defunct host and cannot be checked by a reader; they do not count as support",
+   "verification": null
+  },
+  {
+   "affected_count": 274,
+   "affected_records": [
+    "urn:cfa:program_history:85c1ab53-b762-583b-845f-9513a28f5f92",
+    "urn:cfa:program_history:47034391-f011-59fe-9a95-c65bc7ac87fe",
+    "urn:cfa:program_history:09a100b4-2bd1-525d-b051-8946c54f6605",
+    "urn:cfa:program_history:9fcc5149-af40-5460-8545-73de336dced3",
+    "urn:cfa:program_history:39fe1aed-179b-5326-b07e-a71b13a0a2e7",
+    "urn:cfa:program_history:e7a12fbf-752b-510a-82df-a245b262a8ae",
+    "urn:cfa:program_history:b014280c-25c6-5c85-8ceb-200035842bc2",
+    "urn:cfa:program_history:ed517159-f7fa-51a1-9431-15f2a7d7a848",
+    "urn:cfa:program_history:3e47b97f-eb86-5b3e-8735-82b2d47c9e74",
+    "urn:cfa:program_history:7a631028-9817-58e4-b6fa-625bed4b384b",
+    "urn:cfa:program_history:e11f470e-dd0d-5a34-8818-03b71e96faeb",
+    "urn:cfa:program_history:34bfad6d-90fc-5e37-8da9-c04a7bd693c7",
+    "urn:cfa:program_history:2682c2af-3f52-58e2-b388-0597b0e590b9",
+    "urn:cfa:program_history:2cf6e3cb-7217-5f03-b7da-40326dfffe98",
+    "urn:cfa:program_history:d1d59bd8-b5aa-53a9-983f-f97eb7679659",
+    "urn:cfa:program_history:6e64d16d-b53e-5817-9dea-79a0dcc74bbe",
+    "urn:cfa:program_history:6b28be6b-1691-564a-bcee-0a2d191f9dc3",
+    "urn:cfa:program_history:c7c3d4f1-4549-5cbd-b75c-6b12afefbd44",
+    "urn:cfa:program_history:e88091c3-c532-5851-ba67-96d503c402fc",
+    "urn:cfa:program_history:b96c3a8e-cba8-5a19-abce-bc52972ff6ae",
+    "urn:cfa:program_history:7a980316-d9fb-555e-8724-4a13da297aa3",
+    "urn:cfa:program_history:5f0ab240-2541-5e6c-a6d6-7f46ce09de01",
+    "urn:cfa:program_history:ca04b4f3-51ce-51a4-8f9d-4f4afdf5763e",
+    "urn:cfa:program_history:512fb664-7910-5d25-a378-16aeff4a8cff",
+    "urn:cfa:program_history:3381469a-b3ef-5773-88ee-baf05872c1d8",
+    "urn:cfa:program_history:ee06004b-8cc4-5e37-af2f-ed35fda07276",
+    "urn:cfa:program_history:4fc4952f-8d40-5927-b662-99083b369b8a",
+    "urn:cfa:program_history:bf8024af-99ca-5b74-93b4-ad37170366e0",
+    "urn:cfa:program_history:691ded5b-6dc9-5cd9-80b2-4dde29cfd739",
+    "urn:cfa:program_history:a016348a-ea90-5e57-994f-b5466125f526",
+    "urn:cfa:program_history:2948db93-6b9a-52a6-9cbd-261b98efe412",
+    "urn:cfa:program_history:f8b2745b-60b2-537e-b5ca-bd50b6f4e651",
+    "urn:cfa:program_history:bd6da445-fabe-5cef-b340-741bcfc28f87",
+    "urn:cfa:program_history:8e63c77c-1f9a-523b-a429-5d304638b4e4",
+    "urn:cfa:program_history:76ad3bc0-809a-5d95-bc34-639b72fec31d",
+    "urn:cfa:program_history:fdd507b5-eea2-59c8-8181-5d8a611886c2",
+    "urn:cfa:program_history:e39919b8-a849-540e-a504-8705061dc5eb",
+    "urn:cfa:program_history:4addba5b-e902-5b37-98e0-72c71e63d7d9",
+    "urn:cfa:program_history:edc1692e-6087-55f9-a1af-62b8f8d5dd97",
+    "urn:cfa:program_history:d302ca43-b003-51a3-960b-1b8094a2eec5",
+    "urn:cfa:program_history:0ae32b61-2970-5d74-9585-edefc96e2a45",
+    "urn:cfa:program_history:bcf7b6aa-95e8-59dd-9c8c-b00e2a5031e7",
+    "urn:cfa:program_history:bb1904a6-d818-51f3-b838-0dd5e9e2fa9f",
+    "urn:cfa:program_history:0314d963-4208-57a6-93b6-f86c22e767e0",
+    "urn:cfa:program_history:9c37757f-4831-51bd-9264-f595fb507c51",
+    "urn:cfa:program_history:74e982d9-7926-50e5-bb1f-029c713f6a69",
+    "urn:cfa:program_history:89020d9b-86e2-53d4-b745-b79091606c51",
+    "urn:cfa:program_history:b31dd085-9949-5944-b43e-b800dd3229be",
+    "urn:cfa:program_history:ef50ae17-e04f-5da8-9cda-9e8a4104c74a",
+    "urn:cfa:program_history:7aad63da-a0c3-56f2-bc52-3eef8416c2c3",
+    "urn:cfa:program_history:25905920-bf39-5bd1-a27d-43ef6f2b0ea0",
+    "urn:cfa:program_history:dfaaf25f-753a-5951-81f0-b514235052f8",
+    "urn:cfa:program_history:c575f4b9-f6b9-59d2-a4e0-a0f01d39d3b1",
+    "urn:cfa:program_history:37305eee-bd96-5fdc-a327-3e31442dcf8b",
+    "urn:cfa:program_history:424059c0-a50b-53a0-8467-c3b75ca1ec2b",
+    "urn:cfa:program_history:1d8f232f-7ce5-542a-9088-f413de8a1668",
+    "urn:cfa:program_history:63dab996-74ee-5148-b844-b4eb7a4fad63",
+    "urn:cfa:program_history:275446ea-9c67-518f-8465-4e2be19c3e8d",
+    "urn:cfa:program_history:2f130fae-b9e3-5291-83f1-c842d21f5e8d",
+    "urn:cfa:program_history:fa197c1b-9fb1-5a0e-a7e5-2d6ef6fd0a6a",
+    "urn:cfa:program_history:f37286fe-9166-5916-9450-850c6cd84700",
+    "urn:cfa:program_history:d6d46343-e45a-51ea-a1bd-33a7dd5aca71",
+    "urn:cfa:program_history:929cb820-83cf-5024-b989-09ca73f90a4b",
+    "urn:cfa:program_history:97320d48-aa4d-5a58-b015-fb595948fe78",
+    "urn:cfa:program_history:5fd510b1-97ca-519b-a532-d32c5612e0c9",
+    "urn:cfa:program_history:9fd2f3b8-8d8e-5e93-b4d9-5de6231ef7c6",
+    "urn:cfa:program_history:0b57f7ed-9f7b-5d8d-bc37-32d24a6653f4",
+    "urn:cfa:program_history:c7a3aee6-2b44-58db-a68a-0a4586cdfe33",
+    "urn:cfa:program_history:0aa7a575-1f42-557b-bc9b-cac290b3f7ed",
+    "urn:cfa:program_history:aa16fc7e-344d-5113-b63f-473ce2b8c03e",
+    "urn:cfa:program_history:8cce6860-2ac2-5345-916d-01090ee73c83",
+    "urn:cfa:program_history:c8c7d0bb-8d57-51c7-9f61-d9d15f2c8cff",
+    "urn:cfa:program_history:18ce97d5-81bc-5c37-9ec1-54582ed73d93",
+    "urn:cfa:program_history:fca81794-bfca-5d19-a11e-c6b92df2a4ea",
+    "urn:cfa:program_history:71111904-74c9-5de7-b798-d17e47e07acc",
+    "urn:cfa:program_history:bbd2de29-5fee-5377-8e12-aac87434a121",
+    "urn:cfa:program_history:2748fcfd-7dc3-5a69-ba28-a360bc1b1e7d",
+    "urn:cfa:program_history:dce4aba0-f27d-5994-911f-d782ac94d200",
+    "urn:cfa:program_history:6ab8c2fb-7d93-5171-8351-7ff0c2083cfd",
+    "urn:cfa:program_history:d658f729-a139-5436-b853-fdfa770e29c8",
+    "urn:cfa:program_history:346245cc-46d3-59f0-b904-841995928872",
+    "urn:cfa:program_history:22a610d3-9974-5a04-bd0a-b14664af2db4",
+    "urn:cfa:program_history:5c6f0d99-f8c1-59cf-b5b3-9a1f9340a382",
+    "urn:cfa:program_history:d7ac8796-166a-5a9d-b32f-1e0aa96d6388",
+    "urn:cfa:program_history:f28dfa62-1838-50b2-86d3-60e8e1a336f2",
+    "urn:cfa:program_history:36442a06-822d-5d06-9251-93e5de6820ae",
+    "urn:cfa:program_history:4a918be4-bde6-5a02-a3ca-b4ecf37cb4ef",
+    "urn:cfa:program_history:8d05ef49-b967-5976-8707-e33f111c2d65",
+    "urn:cfa:program_history:65465a62-1fe4-5185-b832-3862582d0ded",
+    "urn:cfa:program_history:8723bb49-f1bb-50f0-97f4-0f0c2ea510aa",
+    "urn:cfa:program_history:f3418d1a-8d1f-516a-b7cf-c9bddf206138",
+    "urn:cfa:program_history:c37b9bc4-0c6e-5afe-bf6f-4b4eab331cee",
+    "urn:cfa:program_history:e1b7d978-bb59-5195-9440-ecdab98285ce",
+    "urn:cfa:program_history:a900b913-677d-53ad-957b-8d48d56a81f4",
+    "urn:cfa:program_history:395ad121-5e01-5558-965c-22c6ebe32829",
+    "urn:cfa:program_history:400a6c0c-8274-5e52-a822-d73f77b8bae8",
+    "urn:cfa:program_history:3dd8f1e9-56d5-57d9-b940-f6c48078e1ac",
+    "urn:cfa:program_history:8d266de1-5ca1-5f08-b2b8-574643c1431d",
+    "urn:cfa:program_history:f35b08ce-b631-5742-b9d7-668c5884d157",
+    "urn:cfa:program_history:caaaefdc-a986-553d-816a-a7226980e60a",
+    "urn:cfa:program_history:d665e048-e8cf-5f97-90ee-8797ea819e69",
+    "urn:cfa:program_history:e44356a0-edc5-5e02-b629-bd3b5655451f",
+    "urn:cfa:program_history:ac42db4a-8066-5bd7-8e4e-60e15afee477",
+    "urn:cfa:program_history:85701400-87ab-5d16-8932-ceefa70c964e",
+    "urn:cfa:program_history:1e6298a0-e244-536a-828f-570d8829165e",
+    "urn:cfa:program_history:74db7c2a-eaff-5653-a437-ad2c16059be6",
+    "urn:cfa:program_history:5b731d85-e01b-52ce-b6aa-0f84ef182674",
+    "urn:cfa:program_history:3d17ba99-5436-5116-8969-efc54ba3d043",
+    "urn:cfa:program_history:388a18ad-7b8a-5606-aaeb-33aca0072ade",
+    "urn:cfa:program_history:ae59b8ed-0cc5-5020-a76a-2279e19f8c28",
+    "urn:cfa:program_history:cb6456a3-402a-5a73-bc0c-570d15703910",
+    "urn:cfa:program_history:eb12e98b-a867-5f1a-8545-836b628e535d",
+    "urn:cfa:program_history:20d13edb-3a55-50d6-88a4-fd03e250865e",
+    "urn:cfa:program_history:08fe9517-e75e-5fbe-bb22-f4c439e5be09",
+    "urn:cfa:program_history:27d27c7f-197e-5e0e-a220-ba5fe7da64d2",
+    "urn:cfa:program_history:3dce981b-df99-581e-9093-207e7f7a3a7e",
+    "urn:cfa:program_history:264c9f82-b982-5c60-a5cd-ce7e1fef5d51",
+    "urn:cfa:program_history:860e8cb6-864e-535d-85c0-c9c00fc63fba",
+    "urn:cfa:program_history:fd035fd9-9ffa-54bb-9598-7aa3cac2f5bd",
+    "urn:cfa:program_history:13bb4011-8626-5eee-883b-217c2ea340d9",
+    "urn:cfa:program_history:6147322d-9f24-5a90-bb3a-9b34bb3bb0c0",
+    "urn:cfa:program_history:c0c4a90e-4ea5-5775-b96a-37d35a4fa079",
+    "urn:cfa:program_history:6d178e50-d155-5c5a-8408-094bfd870e55",
+    "urn:cfa:program_history:c84096d1-c2b3-56f1-a247-f0e64f9e5e1a",
+    "urn:cfa:program_history:ae8fcc04-ee3e-5778-8a28-ceae99a6242e",
+    "urn:cfa:program_history:b83c48ef-66e3-5b68-9d70-5834bd68b4df",
+    "urn:cfa:program_history:9d559a19-6d46-5e10-b5fc-6cc6a655d673",
+    "urn:cfa:program_history:3e08318b-1184-5b69-9de4-7bb6e250e037",
+    "urn:cfa:program_history:2f5a9c05-355d-59fd-877a-839ddc1d3173",
+    "urn:cfa:program_history:d8372743-91aa-5075-bdea-577041d1bc44",
+    "urn:cfa:program_history:61e12186-b141-5a8f-b8bc-b7188186dd28",
+    "urn:cfa:program_history:b8845cab-4e08-54e5-9cd4-c36493ce6810",
+    "urn:cfa:program_history:fbfb4892-a991-55f1-8a79-98322f71ac2f",
+    "urn:cfa:program_history:3743ba21-d862-504f-be6e-793a5a1c449f",
+    "urn:cfa:program_history:f1cb5802-848f-5d5a-830c-34faa8903068",
+    "urn:cfa:program_history:5268d4fe-3568-5eb6-9a56-8b37e03bd82c",
+    "urn:cfa:program_history:ff603957-ecbb-523e-a159-85614fe57400",
+    "urn:cfa:program_history:09e46134-de24-5452-936e-dd792264c8b7",
+    "urn:cfa:program_history:7b2f6f5b-bcfd-5cea-a232-cca89df04908",
+    "urn:cfa:program_history:bfdc5503-c486-57e4-a9ef-3a52596910bb",
+    "urn:cfa:program_history:201992e9-c291-5e97-b659-b33bcc4d1742",
+    "urn:cfa:program_history:67f3fdb1-91b6-5149-9788-8ef1206bd0ac",
+    "urn:cfa:program_history:18034f7c-5fba-5844-baac-782fff457cc4",
+    "urn:cfa:program_history:6d531a8d-9359-5a13-8280-d3d1bcda597a",
+    "urn:cfa:program_history:ab9eaf9a-701c-5d76-90c7-5a80f31f92bb",
+    "urn:cfa:program_history:9eb1a694-845f-552f-8c05-ed50658e26e4",
+    "urn:cfa:program_history:761ae730-de23-5005-89d9-0144dc1c49fd",
+    "urn:cfa:program_history:e3887cc2-8fda-5226-b2d1-608208cea460",
+    "urn:cfa:program_history:0a8e1352-1429-5aa7-bd47-7c199fa89778",
+    "urn:cfa:program_history:3486b83b-79c6-5281-b7b3-35cb8204365d",
+    "urn:cfa:program_history:34cb3dac-a30e-593d-8d4d-b7a6a01699ca",
+    "urn:cfa:program_history:ea2c1b14-31ab-5ce9-94df-9c07ae72f1ee",
+    "urn:cfa:program_history:1ce730a7-4677-5f51-aef1-e56f88d3f95a",
+    "urn:cfa:program_history:68d588c7-6f3b-5735-a80d-5253ea08ea07",
+    "urn:cfa:program_history:145c75d5-7416-5130-8ffe-59d0658bf9a0",
+    "urn:cfa:program_history:d0be0258-3157-562d-8ef3-df99e88fc8f1",
+    "urn:cfa:program_history:34540452-4408-5a32-b923-dea81db804aa",
+    "urn:cfa:program_history:01ade3f1-62d8-5a2d-a73c-b7643337ba1a",
+    "urn:cfa:program_history:8b50730b-feaf-5d79-a913-6ef00a040f61",
+    "urn:cfa:program_history:54b8607b-a890-5efa-8cea-164da7e2cb55",
+    "urn:cfa:program_history:80b6738b-ff76-50b2-af4a-817282a4d9f3",
+    "urn:cfa:program_history:006dcad9-ab35-5ab5-a29b-626583e93ea0",
+    "urn:cfa:program_history:acf7f01b-c364-5d1a-8f9b-84ad026d4f92",
+    "urn:cfa:program_history:da4131bb-5065-55d5-ae06-7e4c945bdb4f",
+    "urn:cfa:program_history:c19eee0b-6cdb-5c73-a390-f298f6fc15b9",
+    "urn:cfa:program_history:d365e17d-8ba5-56b4-bb8f-b4c44ad9fe83",
+    "urn:cfa:program_history:19f70e17-d408-5517-a56a-7a0998769c35",
+    "urn:cfa:program_history:aa12da96-b909-57db-92f4-420e9961f8d9",
+    "urn:cfa:program_history:60bb8caa-6e25-5d96-8ea6-45a992f21da3",
+    "urn:cfa:program_history:b56a77e0-74ed-5795-92f5-8141c42b53b8",
+    "urn:cfa:program_history:cc5f92f8-8fb1-5084-b3d1-ccaea8abe52e",
+    "urn:cfa:program_history:caf5f48c-d507-5e56-b784-7928987a740b",
+    "urn:cfa:program_history:45706a91-3647-53ae-b03d-3b1bfbf00178",
+    "urn:cfa:program_history:3d9d1279-4b1c-51ad-b1e2-e5b2cb552511",
+    "urn:cfa:program_history:8add74be-33f4-5476-a180-403c5f8e3155",
+    "urn:cfa:program_history:0411a549-d168-5b7d-b8ff-77cf866beec7",
+    "urn:cfa:program_history:7d5cf748-0e33-5e7e-af7b-1f2c07b95c3d",
+    "urn:cfa:program_history:a8463919-710d-5502-9d32-1bcdcfa05fb7",
+    "urn:cfa:program_history:22bd28e0-b904-5bd7-ac6f-3e793ffafd01",
+    "urn:cfa:program_history:b155063c-7a85-5302-aafa-65b23538d97d",
+    "urn:cfa:program_history:74cae04a-0dd0-5e8b-afad-f16ddd7a6fa5",
+    "urn:cfa:program_history:b64687ad-85bc-504d-a3d8-ac0a0d92255d",
+    "urn:cfa:program_history:2bffc270-a12f-5ea6-8e47-01628735473c",
+    "urn:cfa:program_history:f08b27d6-3110-58ef-b7ef-2422d10ab2d0",
+    "urn:cfa:program_history:083312e4-041b-5961-b0fc-8854bf141847",
+    "urn:cfa:program_history:0dd9127e-93d2-568c-b276-ae2cd196639b",
+    "urn:cfa:program_history:e0d22357-8f0d-5c73-b4c4-49f2eab841f6",
+    "urn:cfa:program_history:f15bc4af-5757-5a17-8700-a8fc242d4b1f",
+    "urn:cfa:program_history:32457732-cbc4-506f-b869-88c82102430f",
+    "urn:cfa:program_history:462be162-82c7-5e54-9b40-39878a10216c",
+    "urn:cfa:program_history:f1fd0955-f2fd-55e0-8ab1-714b4718d926",
+    "urn:cfa:program_history:67545059-8f6f-52c0-9cb7-afb83ef7f589",
+    "urn:cfa:program_history:2ed1544d-24e8-58bb-a412-2da62f12fa10",
+    "urn:cfa:program_history:aa78855c-5ebe-52b2-80ce-86f14712a9db",
+    "urn:cfa:program_history:4cdc5622-6f0a-5d8b-bf9b-8390ee52319c",
+    "urn:cfa:program_history:462e4114-4390-50d7-96cc-4fac383fff4f",
+    "urn:cfa:program_history:db89eaff-37ab-5c94-af99-9dc8c15e8681",
+    "urn:cfa:program_history:8f564ca9-5fb6-5054-87d1-f0f0aea9268f",
+    "urn:cfa:program_history:9264e2c9-8528-5a44-93d8-c10baf795362",
+    "urn:cfa:program_history:bd33f675-94d9-5e2d-aef6-27fd69ab8376",
+    "urn:cfa:program_history:9fb7a559-a59e-574a-9f0e-9f1a5621a055",
+    "urn:cfa:program_history:ddb7f417-cd7a-5e58-8114-d35c6cd66306",
+    "urn:cfa:program_history:a839f499-bc9a-510f-a638-776c3e211bf4",
+    "urn:cfa:program_history:855b28c8-7d21-5d15-b99f-a14e2f2aaed4",
+    "urn:cfa:program_history:2873b3b4-64a5-5331-80c4-a89e158035fc",
+    "urn:cfa:program_history:4c929c3b-876d-5303-bbae-f3bb0e2a118b",
+    "urn:cfa:program_history:c5a1c553-2893-589d-9ba7-145b53bf3f7f",
+    "urn:cfa:program_history:ad3e83df-2113-563c-95f8-8847f326f9cd",
+    "urn:cfa:program_history:7274137b-c910-51ea-902f-844477236c78",
+    "urn:cfa:program_history:4da1b162-fde6-5e56-a426-36e98338e2f4",
+    "urn:cfa:program_history:6c744420-c932-5676-8a8c-96eb8b3c9cab",
+    "urn:cfa:program_history:8abd0340-daa4-53ff-9833-4aaacafcb86c",
+    "urn:cfa:program_history:009f6b14-494e-568f-945b-669370115b9b",
+    "urn:cfa:program_history:ef731eaf-8bf4-5b6f-a261-72a880ac5ab6",
+    "urn:cfa:program_history:2f94a581-141f-5329-9718-6e0df8136818",
+    "urn:cfa:program_history:28472d54-2263-5fd0-ac8d-73f5567400ba",
+    "urn:cfa:program_history:8f716334-e962-5659-9bf1-d012fb1a7106",
+    "urn:cfa:program_history:fa2951b8-bec7-532a-b94b-fcfccb680525",
+    "urn:cfa:program_history:aac25a1a-ca1c-5508-a91f-2e92f48c3013",
+    "urn:cfa:program_history:7366e673-87e7-5148-b56e-4d3aa8d9ae39",
+    "urn:cfa:program_history:643bf130-88bd-5d1e-be02-7080ad65aecf",
+    "urn:cfa:program_history:471219eb-1341-5fd8-baf1-4079284fb177",
+    "urn:cfa:program_history:22d9ae80-74ed-5331-86ce-d1778fbac3e3",
+    "urn:cfa:program_history:abcf334d-b3fd-5b6f-85f5-4f3db463e5cc",
+    "urn:cfa:program_history:28989bdc-bbd6-58a7-89a3-2d06c7ff3768",
+    "urn:cfa:program_history:8d16bc1b-4a60-5dfe-8fdd-35a410fab48f",
+    "urn:cfa:program_history:2b4d4dc7-a440-55d2-887f-efde5cdb43af",
+    "urn:cfa:program_history:cc2f58d8-fbd0-53b6-a508-8adbd47c4b10",
+    "urn:cfa:program_history:b13e3542-2c8c-52a2-a827-0f82bdfd3a30",
+    "urn:cfa:program_history:ac29b843-53b1-5cdf-956b-bbb959258174",
+    "urn:cfa:program_history:f37a1e8d-1da7-5bd8-ae5c-78de1e3fecb1",
+    "urn:cfa:program_history:d23f5053-a5ba-5937-85b5-5e4b2c137e73",
+    "urn:cfa:program_history:09a7b754-cf40-5b3d-98cd-8fc77f1e2f49",
+    "urn:cfa:program_history:12958731-d3fa-5cac-a7d0-8ba840f72e38",
+    "urn:cfa:program_history:fcaf04e3-df3e-53d7-8b58-61600ad413fb",
+    "urn:cfa:program_history:bb7db245-e0d9-5002-9eae-06f7e43fdfec",
+    "urn:cfa:program_history:68dd1235-3c05-5639-ae8e-875c34145f80",
+    "urn:cfa:program_history:4e4ff7f7-1db3-5f6b-be70-2d6e962923a0",
+    "urn:cfa:program_history:49ec95c6-edfa-5b21-817e-5ef1f8fee551",
+    "urn:cfa:program_history:b3034ef9-80b4-5917-a089-f62a192f815e",
+    "urn:cfa:program_history:0ba4c978-5823-552e-9c2a-a4a720d3a163",
+    "urn:cfa:program_history:6e963cf3-9b3d-55a6-a510-e58514a5e5f2",
+    "urn:cfa:program_history:fd88c679-769e-512d-8047-bd4b81a1da08",
+    "urn:cfa:program_history:f98b2d4f-f484-521d-af93-194c9658cf78",
+    "urn:cfa:program_history:739cfba6-357d-5f17-9f62-e4b91b731a00",
+    "urn:cfa:program_history:511240b8-bf20-5d31-8750-9038d0e02f84",
+    "urn:cfa:program_history:fa1f56bf-d653-5166-af67-f133b6932a3f",
+    "urn:cfa:program_history:b6edd330-6632-5745-8cd5-7ed7b6f09dd7",
+    "urn:cfa:program_history:f32fdf7f-7e2f-5de2-aff4-7f8fb79c7b5e",
+    "urn:cfa:program_history:75b2bb8e-d598-5b23-b263-e736e9f48aac",
+    "urn:cfa:program_history:1caf714e-5b77-55fe-82ca-aa99520ed5e6",
+    "urn:cfa:program_history:42cc75ce-e24d-5959-b341-448f377769bd",
+    "urn:cfa:program_history:ec49c7b3-3e66-5a7e-90a2-f86646f2b9a5",
+    "urn:cfa:program_history:981ddf52-a14e-58d8-9f81-d6c5021db4f9",
+    "urn:cfa:program_history:995998dc-8d62-54ed-b3c4-db868726405a",
+    "urn:cfa:program_history:97c0b1dc-7e4c-5248-9c62-8326eea17ee2",
+    "urn:cfa:program_history:a823a854-6f18-5ad4-a681-3b2b5555aefe",
+    "urn:cfa:program_history:6bb3a193-050a-5b54-af26-67614fa4a858",
+    "urn:cfa:program_history:22aae45c-e6f4-5362-8f2c-40665abf11c9",
+    "urn:cfa:program_history:f8519bfc-8e8c-5b3f-b69f-771dcf319407",
+    "urn:cfa:program_history:00a025a3-6bff-5906-aa08-a4715d76ce82",
+    "urn:cfa:program_history:45dd506b-25f1-53a4-b068-2d67306aa63c",
+    "urn:cfa:program_history:e568cb78-c0aa-52f4-8b96-b1d702983b2c",
+    "urn:cfa:program_history:f5834fd2-76f9-5e94-9cc5-8221bed98d02",
+    "urn:cfa:program_history:327d9a6a-6c92-534d-bf32-072e0f0c1719",
+    "urn:cfa:program_history:21d08184-ac69-586c-9c4b-9dd2e3b3de39",
+    "urn:cfa:program_history:01da4ddb-b8bf-58dd-8d73-02fede19a4aa",
+    "urn:cfa:program_history:3f7d2aa6-9f94-55c9-8bc3-eeffec6b18cc",
+    "urn:cfa:program_history:c1d2cdb2-162c-5fb2-9532-51c255958cb0",
+    "urn:cfa:program_history:88346879-5382-5f2b-b9f9-e0c5ee1a9438",
+    "urn:cfa:program_history:d5e7acef-61b6-5bc9-a0e6-cad6233b1503",
+    "urn:cfa:program_history:c5582b58-2a33-57fc-8db8-9eb833414ba9",
+    "urn:cfa:program_history:825253c7-5636-56e4-a0df-015c06d3f304",
+    "urn:cfa:program_history:cda5f39a-7dc8-5a47-9e27-31ae0a182a81"
+   ],
+   "awaiting": "independent verification: a second external review of the corrected records or a person; the rebuilt-catalog audit is recorded as evidence but does not verify its own detections",
+   "category": "collection",
+   "check": "snapshot_periods",
+   "correction_history": [
+    {
+     "action": "Report cards and program context now state their measurement periods; historical results state FBS-only scope. The quarantine recommendation was rejected after reproducing all values.",
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Collections Librarian",
+     "reversible": true,
+     "reviewed_by": "Chief Librarian (AI acting; checked against permitted sources)"
+    }
+   ],
+   "detected_at": "2026-12-11T22:40:00+00:00",
+   "detection_method": "library_audit",
+   "deterministic": true,
+   "evidence": {},
+   "history": [
+    {
+     "at": "2026-12-11T22:40:00+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "detect"
+    },
+    {
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Collections Librarian",
+     "note": "reconciliation of the independent reviews (ChatGPT Work, Grok) of 2026-12-11",
+     "stage": "investigate"
+    },
+    {
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Collections Librarian",
+     "stage": "classify"
+    },
+    {
+     "action": "Report cards and program context now state their measurement periods; historical results state FBS-only scope. The quarantine recommendation was rejected after reproducing all values.",
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Collections Librarian",
+     "stage": "correct"
+    }
+   ],
+   "id": "LAF-307f2ce6ea",
+   "prevention": null,
+   "proposed_correction": "re-file with the published period labels and scope",
+   "responsible_function": "Collections Librarian",
+   "root_cause": "Program snapshots carried two periods (completed history and current season) and window totals without stating either scope.",
+   "severity": "high",
+   "status": "correct",
+   "summary": "274 program snapshot record(s) do not state their measurement period or scope",
+   "verification": null
+  },
+  {
+   "affected_count": 1,
+   "affected_records": [
+    "urn:cfa:null_result:5eb88628-42ed-5494-ac2b-846250a221ab"
+   ],
+   "awaiting": "independent verification: a second external review of the corrected records or a person; the rebuilt-catalog audit is recorded as evidence but does not verify its own detections",
+   "category": "research",
+   "check": "research_conclusion_wording",
+   "correction_history": [
+    {
+     "action": "Reworded the covid-2020 conclusion and the preseason-challenger magnitude text to follow the registered outcome.",
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Research Librarian",
+     "reversible": true,
+     "reviewed_by": "Chief Librarian (AI acting; checked against permitted sources)"
+    }
+   ],
+   "detected_at": "2026-12-11T22:40:00+00:00",
+   "detection_method": "library_audit",
+   "deterministic": false,
+   "evidence": {},
+   "history": [
+    {
+     "at": "2026-12-11T22:40:00+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "detect"
+    },
+    {
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Research Librarian",
+     "note": "reconciliation of the independent reviews (ChatGPT Work, Grok) of 2026-12-11",
+     "stage": "investigate"
+    },
+    {
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Research Librarian",
+     "stage": "classify"
+    },
+    {
+     "action": "Reworded the covid-2020 conclusion and the preseason-challenger magnitude text to follow the registered outcome.",
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Research Librarian",
+     "stage": "correct"
+    }
+   ],
+   "id": "LAF-354ebca8db",
+   "prevention": null,
+   "proposed_correction": "qualify the wording in the study and re-run the research cycle",
+   "responsible_function": "Research Librarian",
+   "root_cause": "Practical-importance text was written from the point estimate rather than the registered outcome.",
+   "severity": "medium",
+   "status": "correct",
+   "summary": "1 research record(s) state a practical conclusion stronger than their outcome",
+   "verification": null
+  },
+  {
+   "affected_count": 24,
+   "affected_records": [
+    "urn:cfa:knowledge_claim:9820ab68-8377-5a63-9e29-8e7ac6a35206",
+    "urn:cfa:concept:c3dbc3a0-a4c5-5a9c-9f71-76429eb11fca",
+    "urn:cfa:knowledge_claim:e4a766ef-bae8-5633-9689-bbbd96df99f7",
+    "urn:cfa:historical_event:a699d777-b42e-5c52-830c-b3224da54cc3",
+    "urn:cfa:historical_event:fadd7695-25d1-51ca-82ed-3a23d48de2d2",
+    "urn:cfa:knowledge_claim:db3dce9a-4162-5ecc-82e3-9933df365b23",
+    "urn:cfa:historical_event:6eca39a2-bc85-5a13-bfca-270690f5be24",
+    "urn:cfa:concept:1cec909f-5132-525b-a8d7-70d9b1388320",
+    "urn:cfa:terminology_alias:cfc04ca5-48c1-54a5-a5e8-701937a9ef43",
+    "urn:cfa:personnel_package:b27b0b66-616b-5a47-ae68-62c966ca784f",
+    "urn:cfa:eligibility_policy:babf1b75-4110-5286-8649-24c9b6211a42",
+    "urn:cfa:technique_rubric:8844e8eb-e399-553e-9e9a-62fc2670787d",
+    "urn:cfa:eligibility_policy:17ee62e6-4736-5ec0-b4a9-8a54b13280d9",
+    "urn:cfa:era:15d64549-f3b2-5972-9ea9-ac82c82a760a",
+    "urn:cfa:contested_origin:ddffcb78-c7f4-57ba-bd41-c7d5dcd02ec4",
+    "urn:cfa:knowledge_claim:881f40e3-6b72-5fee-80b9-897d8e24874e",
+    "urn:cfa:technique_rubric:f4dc1468-6750-5551-b832-e62808450dc9",
+    "urn:cfa:eligibility_policy:40e7880d-30a0-57da-a1f4-0f5f158b9f0c",
+    "urn:cfa:era:0ed85414-195e-5760-8d5c-9fb9d85aab84",
+    "urn:cfa:knowledge_claim:44d93931-22ee-5cfc-993a-afeec23f42fd",
+    "urn:cfa:concept:c42b4007-f53d-5ba5-a163-0d8db3df957f",
+    "urn:cfa:technique_rubric:7699d0f8-6016-5350-80f7-1fe4d614a20c",
+    "urn:cfa:eligibility_policy:a173f892-77dc-551b-98b8-decf40ad6479",
+    "urn:cfa:knowledge_claim:58cf1927-e596-5a84-92d6-d4e18e55cbb0"
+   ],
+   "awaiting": "independent verification: a second external review of the corrected records or a person; the rebuilt-catalog audit is recorded as evidence but does not verify its own detections",
+   "category": "knowledge",
+   "check": "external_review_claims",
+   "correction_history": [
+    {
+     "action": "Corrected or qualified 19 public-knowledge entries and 11 records against permitted sources (librarian-review entry_corrections and record_corrections).",
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Research Librarian",
+     "reversible": true,
+     "reviewed_by": "Chief Librarian (AI acting; checked against permitted sources)"
+    }
+   ],
+   "detected_at": "2026-12-11T22:40:00+00:00",
+   "detection_method": "external_review",
+   "deterministic": false,
+   "evidence": {
+    "adjudication": "data/knowledge/library/reconciliation-20261211.json",
+    "reviews": [
+     "data/knowledge/library/blind-review/responses/chatgpt-work-20261211.json",
+     "data/knowledge/library/blind-review/responses/grok-20261211.json"
+    ]
+   },
+   "history": [
+    {
+     "at": "2026-12-11T22:40:00+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "detect"
+    },
+    {
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Research Librarian",
+     "note": "reconciliation of the independent reviews (ChatGPT Work, Grok) of 2026-12-11",
+     "stage": "investigate"
+    },
+    {
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Research Librarian",
+     "stage": "classify"
+    },
+    {
+     "action": "Corrected or qualified 19 public-knowledge entries and 11 records against permitted sources (librarian-review entry_corrections and record_corrections).",
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Research Librarian",
+     "stage": "correct"
+    }
+   ],
+   "id": "LAF-79c917aec5",
+   "prevention": null,
+   "proposed_correction": "correct or qualify each claim against a permitted source; reviewer wording is not authoritative",
+   "responsible_function": "Research Librarian",
+   "root_cause": "Concept and policy entries were written from summaries and not re-dated when NCAA rules changed in 2024-2026.",
+   "severity": "high",
+   "status": "correct",
+   "summary": "24 reviewed record(s) carry overgeneralised, outdated or misattributed claims confirmed by the independent review",
+   "verification": null
+  },
+  {
+   "affected_count": 5,
+   "affected_records": [
+    "urn:cfa:null_result:fd48ba52-feb5-5b98-8c6f-18a6cd04009e",
+    "urn:cfa:null_result:828ce51f-1e92-5cc8-8436-301d772e2bbb",
+    "urn:cfa:finding:fa7eeb51-612e-5755-9772-0e666e327eda",
+    "urn:cfa:null_result:5eb88628-42ed-5494-ac2b-846250a221ab",
+    "urn:cfa:finding:808a25f9-b25a-5b45-9a08-b80ccb44e690"
+   ],
+   "awaiting": "independent verification: a second external review of the corrected records or a person; the rebuilt-catalog audit is recorded as evidence but does not verify its own detections",
+   "category": "research",
+   "check": "research_reproducibility",
+   "correction_history": [
+    {
+     "action": "Added investigations.canonical(); every bootstrap input is canonically ordered. All 45 studies give identical output under hash seeds 11 and 9999.",
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Research Librarian",
+     "reversible": true,
+     "reviewed_by": "Chief Librarian (AI acting; checked against permitted sources)"
+    }
+   ],
+   "detected_at": "2026-12-11T22:40:00+00:00",
+   "detection_method": "librarian_review",
+   "deterministic": true,
+   "evidence": {
+    "cause": "PYTHONHASHSEED-dependent ordering of set-derived inputs before seeded resampling",
+    "rerun": "five packaged studies rerun on a fresh catalog: point estimates and outcomes identical, intervals differed"
+   },
+   "history": [
+    {
+     "at": "2026-12-11T22:40:00+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "detect"
+    },
+    {
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Research Librarian",
+     "note": "reconciliation of the independent reviews (ChatGPT Work, Grok) of 2026-12-11",
+     "stage": "investigate"
+    },
+    {
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Research Librarian",
+     "stage": "classify"
+    },
+    {
+     "action": "Added investigations.canonical(); every bootstrap input is canonically ordered. All 45 studies give identical output under hash seeds 11 and 9999.",
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Research Librarian",
+     "stage": "correct"
+    }
+   ],
+   "id": "LAF-c85b686a39",
+   "prevention": null,
+   "proposed_correction": "canonical ordering of every resampled input",
+   "responsible_function": "Research Librarian",
+   "root_cause": "Set-derived inputs were resampled in hash-seed order.",
+   "severity": "medium",
+   "status": "correct",
+   "summary": "45 studies' bootstrap intervals depended on the process hash seed (set iteration order fed the resampler)",
+   "verification": null
+  },
+  {
+   "affected_count": 22,
+   "affected_records": [
+    "urn:cfa:concept:1cec909f-5132-525b-a8d7-70d9b1388320",
+    "urn:cfa:concept:c3dbc3a0-a4c5-5a9c-9f71-76429eb11fca",
+    "urn:cfa:concept:c42b4007-f53d-5ba5-a163-0d8db3df957f",
+    "urn:cfa:concept:d81e9e94-cb5e-5730-b410-26f5427d01c9",
+    "urn:cfa:concept_lineage:ac55ced0-820a-5fc5-b7a2-3bedbe01926d",
+    "urn:cfa:contested_origin:ddffcb78-c7f4-57ba-bd41-c7d5dcd02ec4",
+    "urn:cfa:eligibility_policy:17ee62e6-4736-5ec0-b4a9-8a54b13280d9",
+    "urn:cfa:eligibility_policy:40e7880d-30a0-57da-a1f4-0f5f158b9f0c",
+    "urn:cfa:eligibility_policy:babf1b75-4110-5286-8649-24c9b6211a42",
+    "urn:cfa:era:0ed85414-195e-5760-8d5c-9fb9d85aab84",
+    "urn:cfa:era:15d64549-f3b2-5972-9ea9-ac82c82a760a",
+    "urn:cfa:historical_event:2b5a7745-318e-5eb5-8475-909aa31353b9",
+    "urn:cfa:historical_event:39db4643-489b-53ff-b2d6-f8629da950bf",
+    "urn:cfa:historical_event:3f1d3719-4766-54c0-9cc3-6e6b2cb5f608",
+    "urn:cfa:historical_event:51560828-2e4f-5a28-b58f-619486a75d16",
+    "urn:cfa:historical_event:6eca39a2-bc85-5a13-bfca-270690f5be24",
+    "urn:cfa:historical_event:89de186a-c2fa-5124-89b1-377200c9dde2",
+    "urn:cfa:historical_event:98340c1d-36b9-568a-9be2-df34cbce0057",
+    "urn:cfa:historical_event:a699d777-b42e-5c52-830c-b3224da54cc3",
+    "urn:cfa:historical_event:adde0cdb-8726-527d-ace8-6fecd0fa9db5",
+    "urn:cfa:historical_event:fadd7695-25d1-51ca-82ed-3a23d48de2d2",
+    "urn:cfa:technique_rubric:8844e8eb-e399-553e-9e9a-62fc2670787d"
+   ],
+   "awaiting": "independent verification: a second external review of the corrected records or a person; the rebuilt-catalog audit is recorded as evidence but does not verify its own detections",
+   "category": "relationship",
+   "check": "review_package_relationships",
+   "correction_history": [
+    {
+     "action": "library_review.relationships() now includes incoming supporting claims and their sources; all 22 concept records show their 74 cited sources.",
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Independent Library Auditor",
+     "reversible": true,
+     "reviewed_by": "Chief Librarian (AI acting; checked against permitted sources)"
+    }
+   ],
+   "detected_at": "2026-12-11T22:40:00+00:00",
+   "detection_method": "external_review",
+   "deterministic": true,
+   "evidence": {
+    "defect": "relationships() listed outgoing edges only and ignored embedded public_knowledge.sources keys",
+    "effect": "ChatGPT Work reported 'no resolved citations' for records that have them"
+   },
+   "history": [
+    {
+     "at": "2026-12-11T22:40:00+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "detect"
+    },
+    {
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Independent Library Auditor",
+     "note": "reconciliation of the independent reviews (ChatGPT Work, Grok) of 2026-12-11",
+     "stage": "investigate"
+    },
+    {
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "classify"
+    },
+    {
+     "action": "library_review.relationships() now includes incoming supporting claims and their sources; all 22 concept records show their 74 cited sources.",
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "correct"
+    }
+   ],
+   "id": "LAF-e72f786c89",
+   "prevention": null,
+   "proposed_correction": "include incoming supports/qualifies claims and their sources",
+   "responsible_function": "Independent Library Auditor",
+   "root_cause": "The packager listed only outgoing relationships.",
+   "severity": "medium",
+   "status": "correct",
+   "summary": "22 packaged record(s) showed no cited sources because the review packager omitted incoming supporting claims",
+   "verification": null
+  },
+  {
+   "affected_count": 4,
+   "affected_records": [
+    "urn:cfa:technique_rubric:8844e8eb-e399-553e-9e9a-62fc2670787d",
+    "urn:cfa:technique_rubric:f4dc1468-6750-5551-b832-e62808450dc9",
+    "urn:cfa:technique_rubric:7699d0f8-6016-5350-80f7-1fe4d614a20c",
+    "urn:cfa:technique_rubric:db52ab20-5628-5181-bb23-8f1231fab746"
+   ],
+   "awaiting": "independent verification: a second external review of the corrected records or a person; the rebuilt-catalog audit is recorded as evidence but does not verify its own detections",
+   "category": "catalog",
+   "check": "subtype_consistency",
+   "correction_history": [
+    {
+     "action": "Published reconciliation_rules.subtypes {technique_rubric: [position_rubric]}; any other subtype is flagged at intake.",
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Catalog Librarian",
+     "reversible": true,
+     "reviewed_by": "Chief Librarian (AI acting; checked against permitted sources)"
+    }
+   ],
+   "detected_at": "2026-12-11T22:40:00+00:00",
+   "detection_method": "external_review",
+   "deterministic": true,
+   "evidence": {
+    "in_package": 4,
+    "library_wide": 23
+   },
+   "history": [
+    {
+     "at": "2026-12-11T22:40:00+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "detect"
+    },
+    {
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Catalog Librarian",
+     "note": "reconciliation of the independent reviews (ChatGPT Work, Grok) of 2026-12-11",
+     "stage": "investigate"
+    },
+    {
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Catalog Librarian",
+     "stage": "classify"
+    },
+    {
+     "action": "Published reconciliation_rules.subtypes {technique_rubric: [position_rubric]}; any other subtype is flagged at intake.",
+     "at": "2026-12-11T21:54:50+00:00",
+     "by": "Catalog Librarian",
+     "stage": "correct"
+    }
+   ],
+   "id": "LAF-55f801e561",
+   "prevention": null,
+   "proposed_correction": "publish the subtype in the filing standards and check it at intake",
+   "responsible_function": "Catalog Librarian",
+   "root_cause": "expertise.KINDS deliberately files position rubrics as technique_rubric, but the standard did not say so.",
+   "severity": "medium",
+   "status": "correct",
+   "summary": "4 packaged technique_rubric record(s) (23 library-wide) hold a position_rubric payload without a published subtype rule",
+   "verification": null
   }
  ],
  "generated_from": {
@@ -1059,14 +1977,14 @@
  "schema": "cfa-library-findings/1",
  "summary": {
   "by_status": {
-   "classify": 1,
+   "classify": 0,
    "close": 3,
-   "correct": 0,
+   "correct": 13,
    "detect": 0,
-   "investigate": 2,
-   "learn": 4,
+   "investigate": 0,
+   "learn": 5,
    "verify": 0
   },
-  "findings": 10
+  "findings": 21
  }
 }

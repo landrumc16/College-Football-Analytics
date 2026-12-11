@@ -53,6 +53,9 @@ SOURCES = {
 CONCEPT_EVIDENCE = {"general_definition": ("fact", "provisional"), "pending_citation": ("fact", "unresolved"),
                     "commonly_described_interaction": ("hypothesis", "unresolved"), "hypothesis": ("hypothesis", "registered")}
 
+HISTORY_SCOPE = ("Games against FBS opponents only (FCS games excluded). Window keys 3, 5 and 10 are calendar spans ending with "
+                 "{latest}; excluded seasons ({excluded}) are skipped, so a window can list fewer seasons than its key. Reproduced "
+                 "exactly from the verified team-season archive (independent audit reconciliation 2026-12-11).")
 PRACTICAL_REFERENCE = ("Verified under the practical public-knowledge standard: an established public entry with at least one "
                        "citable reference covers it. A formal record-book citation is optional for ordinary football knowledge.")
 
@@ -488,7 +491,9 @@ class Importer:
                 continue
             self.file({"record_id": cfa_id("program_history", f"results/{row['team']}"), "kind": "program_history",
                        "title": f"{row['team']}: Historical Results", "payload": {"program_id": program, "windows": row["windows"],
-                       "source": hist["source"], "latest_completed_season": hist["latest_completed_season"]},
+                       "source": hist["source"], "latest_completed_season": hist["latest_completed_season"],
+                       "scope": HISTORY_SCOPE.format(latest=hist["latest_completed_season"],
+                                                     excluded=", ".join(map(str, hist.get("excluded_seasons", []))) or "none")},
                        "source_ids": ["cfbd"], "facets": {"school": [program], "subject": ["history"], "period": ["2016-2025"]},
                        "epistemic": "derived_statistic", "verification": "registered", "provenance": "derived", "links": [self.link("documents", hev)]})
 
@@ -613,14 +618,15 @@ class Importer:
         """File the first-party concept library (data/knowledge/football-concepts.json) with its relationships."""
         data, path = read_json("data/knowledge/football-concepts.json")
         ev = self.evidence(path, "Football concept library (first-party reference)")
-        entries = {e["id"]: e for e in data["entries"]}
-        rid = {key: cfa_id(e["kind"], "football-concepts/" + key) for key, e in entries.items()}
         # Owner direction 2026-12-09: dated claims are re-evaluated against the practical public-knowledge ledger.
         from . import public_knowledge
         from .discovery import load_all
         ledger = load_all(source(public_knowledge.LEDGER))   # base ledger plus accepted discovery batches
         review_path = source(public_knowledge.REVIEW)
         review = json.loads(Path(review_path).read_bytes()) if Path(review_path).exists() else None
+        # Librarian corrections to concept-library entries (independent audit reconciliation 2026-12-11) keep their history.
+        entries = {e["id"]: e for e in public_knowledge.apply_record_corrections(data["entries"], review)}
+        rid = {key: cfa_id(e["kind"], "football-concepts/" + key) for key, e in entries.items()}
         ledger = public_knowledge.apply_review(ledger, review, public_knowledge.restricted_hosts(source(public_knowledge.HOST_REGISTER)))
         done = set()
 

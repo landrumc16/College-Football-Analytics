@@ -98,6 +98,11 @@
    "deterministic": false,
    "function": "auditor"
   },
+  "gap_inventory": {
+   "cadence": "weekly",
+   "deterministic": false,
+   "function": "collections"
+  },
   "history_seal": {
    "cadence": "daily",
    "deterministic": true,
@@ -178,10 +183,20 @@
    "deterministic": false,
    "function": "chief"
   },
+  "relation_direction": {
+   "cadence": "intake",
+   "deterministic": false,
+   "function": "chief"
+  },
   "required_fields": {
    "cadence": "intake",
    "deterministic": false,
    "function": "collections"
+  },
+  "research_conclusion_wording": {
+   "cadence": "weekly",
+   "deterministic": false,
+   "function": "research"
   },
   "research_epistemic_class": {
    "cadence": "monthly",
@@ -203,6 +218,16 @@
    "deterministic": true,
    "function": "catalog"
   },
+  "snapshot_periods": {
+   "cadence": "intake",
+   "deterministic": true,
+   "function": "collections"
+  },
+  "source_link_validity": {
+   "cadence": "weekly",
+   "deterministic": false,
+   "function": "research"
+  },
   "source_permission_expiry": {
    "cadence": "monthly",
    "deterministic": false,
@@ -217,6 +242,11 @@
    "cadence": "daily",
    "deterministic": true,
    "function": "collections"
+  },
+  "subtype_consistency": {
+   "cadence": "intake",
+   "deterministic": true,
+   "function": "catalog"
   },
   "superseded_statements": {
    "cadence": "weekly",
@@ -441,25 +471,6 @@
   "venue": [
    "normalized_name"
   ]
- },
- "shared_title_exemptions": {
-  "concept": {
-   "decision": "owner, 2026-12-11: linked concept and in-depth profile may share a title",
-   "library_key": "id",
-   "profile_field": "deepens",
-   "parent_relationship": "qualifies",
-   "parent_classification": "category",
-   "profile_classification": "department",
-   "content_field": "definition",
-   "conditions": [
-    "distinct authoritative record identities (universal ids) and distinct library keys",
-    "exactly one parent concept; every other record names it in 'deepens' and has a 'qualifies' relationship to it",
-    "the parent carries a category and each profile a department, all filed in the concept type's cabinet and drawer",
-    "distinct informational purposes: the profile deepens the parent and their definitions differ",
-    "unambiguous retrieval: no alias or library key resolves to more than one record",
-    "genuine duplicate content (identical payload or identical definition) is never exempt"
-   ]
-  }
  },
  "permitted_relationships": [
   [
@@ -1556,6 +1567,106 @@
   "membership",
   "accepted_result"
  ],
+ "reconciliation_rules": {
+  "conclusion_overreach": {
+   "applies_when": "the study conclusion is not 'supported'",
+   "kinds": [
+    "finding",
+    "null_result"
+   ],
+   "pattern": "\\b(deserves?|proves?|means that)\\b"
+  },
+  "gap_probes": [
+   {
+    "absence": "does not include the 2014 and 2015|are missing",
+    "gap": "gap/seasons-2014-2015",
+    "holding": "games filed for 2014 or 2015",
+    "probe": {
+     "facet": "season",
+     "kinds": [
+      "game"
+     ],
+     "type": "facet",
+     "values": [
+      "2014",
+      "2015"
+     ]
+    }
+   },
+   {
+    "absence": "^no coaching trees|named origin stories wait",
+    "gap": "gap/coaching-lineages",
+    "holding": "named lineage, origin or innovation records",
+    "probe": {
+     "kinds": [
+      "concept_lineage",
+      "contested_origin",
+      "innovation_claim"
+     ],
+     "type": "kinds"
+    }
+   },
+   {
+    "absence": "files no statement that a named team",
+    "gap": "gap/team-scheme-labels",
+    "holding": "knowledge statements naming a program and a scheme",
+    "probe": {
+     "type": "program_claims"
+    }
+   },
+   {
+    "absence": "coaching-clinic material is licensed|^no authorized film or coaching-education",
+    "gap": "gap/film-references",
+    "holding": "coaching-education articles cited as public references",
+    "probe": {
+     "hosts": [
+      "afca.com",
+      "usafootball.com"
+     ],
+     "type": "source_hosts"
+    }
+   },
+   {
+    "absence": "no player is graded",
+    "gap": "gap/player-evaluations",
+    "holding": "player-level grades",
+    "probe": {
+     "kinds": [
+      "player_evaluation",
+      "player_grade"
+     ],
+     "type": "kinds"
+    }
+   }
+  ],
+  "malformed_source_urls": [
+   "^https?://(www\\.)?wikipedia\\.org/wiki/"
+  ],
+  "relation_subjects": {
+   "uses": {
+    "not_allowed": [
+     "personnel_package",
+     "terminology_alias",
+     "historical_event",
+     "era",
+     "historical_gap",
+     "eligibility_policy"
+    ],
+    "why": "'uses' means 'is built from the target concept': a scheme uses a grouping or term, never the reverse"
+   }
+  },
+  "snapshot_fields": {
+   "program_history": {
+    "current": "measurement_periods",
+    "windows": "scope"
+   }
+  },
+  "subtypes": {
+   "technique_rubric": [
+    "position_rubric"
+   ]
+  }
+ },
  "required_fields": {
   "acquisition_cohort": [
    "average_wins_above_recruiting_baseline",
@@ -2411,6 +2522,25 @@
    "hypothesis",
    "unverified"
   ]
+ },
+ "shared_title_exemptions": {
+  "concept": {
+   "conditions": [
+    "distinct authoritative record identities (universal ids) and distinct library keys",
+    "exactly one parent concept; every other record names it in 'deepens' and has a 'qualifies' relationship to it",
+    "the parent carries a category and each profile a department, all filed in the concept type's cabinet and drawer",
+    "distinct informational purposes: the profile deepens the parent and their definitions differ",
+    "unambiguous retrieval: no alias or library key resolves to more than one record",
+    "genuine duplicate content (identical payload or identical definition) is never exempt"
+   ],
+   "content_field": "definition",
+   "decision": "owner, 2026-12-11: linked concept and in-depth profile may share a title",
+   "library_key": "id",
+   "parent_classification": "category",
+   "parent_relationship": "qualifies",
+   "profile_classification": "department",
+   "profile_field": "deepens"
+  }
  },
  "totals": {
   "cabinets": 15,

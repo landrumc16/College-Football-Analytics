@@ -16,7 +16,7 @@ import random
 import statistics
 from collections import defaultdict
 
-from .investigations import RESAMPLES, SEED, Inputs, _ci, _corr, _residual
+from .investigations import RESAMPLES, SEED, Inputs, _ci, _corr, _residual, canonical
 from .priority_studies import CAP, NOT_CAUSAL, fit_ratings
 
 SEASONS = range(2014, 2026)
@@ -568,7 +568,10 @@ def covid_2020_residual(catalog):
                    "deviation_vs_games_played_r": round(corr_games, 4), "deviation_vs_games_interval_95": ci_games,
                    "difference_2020_minus_typical": round(effect, 4), "interval_95": [round(boot[0] - statistics.fmean(typical), 4),
                                                                                        round(boot[1] - statistics.fmean(typical), 4)],
-                   **_magnitude("A lower persistence in 2020 means that season's ratings deserve less weight as history.")},
+                   "interval_95_note": "interval_95 is the 2019->2020 interval minus the mean of typical seasons; the registered test "
+                                       "compares the interval with the lowest typical season, which it overlaps.",
+                   **_magnitude("If lower 2020 persistence were confirmed it would argue for less historical weight on 2020 ratings; this "
+                                "study does not establish that, and no weighting change has been tested.")},
         "supported": boot[1] < min(typical),
         "contradictions": [],
         "limitations": ["2020 differed in many ways at once (schedules, opt-outs, crowds); the study cannot separate them.",
@@ -713,6 +716,7 @@ def special_teams_contribution(catalog):
     gain = _r2(full) - _r2(base)
     coef = lambda part: _ols([(r["rating"], [r["off"], r["def"], r["net_start"]]) for r in part])[3]
     effect = coef(rows)
+    rows = canonical(rows)
     rng = random.Random(SEED)
     draws = sorted(coef([rows[rng.randrange(len(rows))] for _ in rows]) for _ in range(400))
     ci = [round(draws[10], 4), round(draws[389], 4)]

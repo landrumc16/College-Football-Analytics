@@ -11,7 +11,7 @@ import random
 import statistics
 from collections import defaultdict
 
-from .investigations import SEED, _ci, _corr
+from .investigations import SEED, _ci, _corr, canonical
 from .sixth_studies import _halves, _inputs, _magnitude, _ols, _protocol, _r2, _supported, context
 
 PRINCIPLES = {
@@ -56,6 +56,7 @@ def _std(values):
 
 
 def _boot(rows, stat, n=400):
+    rows = canonical(rows)
     rng = random.Random(SEED)
     draws = sorted(stat([rows[rng.randrange(len(rows))] for _ in rows]) for _ in range(n))
     return [round(draws[int(0.025 * n)], 4), round(draws[int(0.975 * n) - 1], 4)]

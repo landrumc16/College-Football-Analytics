@@ -1,0 +1,916 @@
+{
+  "reviewer": "ChatGPT Work",
+  "package_seed": 20261211,
+  "package_id": "library-review-20261211-chatgpt-work",
+  "independently_written": true,
+  "completed_at": "2026-12-11T21:13:31.308283+00:00",
+  "method_statement": "Independently examined all 60 supplied records, including full nested content and all listed relationships, against the supplied six dimensions and filing rules. Browsed public sources using web search and targeted page reads, favoring NCAA archives, official institutions, NFL operations and public coach-authored material. Evaluated evidence as filed separately from additional references discovered during this audit: a new supporting URL does not retroactively repair a missing or excluded record citation. Excluded-host search results were not opened or relied on; Football Study Hall and X&O Labs were not opened or relied on, including incidental search hits. Used no paid content. No prior audit files, correction ledgers, reviewer conclusions or repository reports were consulted; no repository was cloned, read or modified. No subagents were used. Checked arithmetic and internal consistency locally. Exact original research, private-cache aggregates and institution-wide absence/permission claims were marked uncertain when the complete assignment package did not provide the underlying evidence; each such verdict identifies the evidence needed. Relationships were assessed for relevance and supplied predicate/type standards, not assumed to prove target authenticity or factual support. Classification judgments follow the supplied type-to-cabinet mapping; unprovided storage grants were not assumed. Sources lists contain public references supporting verdict reasoning or proposed bounded wording, not a claim that the project already has storage rights. No source prose is quoted in the response. Completion uses the execution clock in UTC.",
+  "verdicts": [
+    {
+      "record_id": "urn:cfa:personnel_package:b27b0b66-616b-5a47-ae68-62c966ca784f",
+      "factual": "correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "appropriate",
+      "qualification": "appropriate",
+      "proposed_action": "qualify",
+      "proposed_text": "21 personnel has two running backs and one tight end; a fullback commonly fills one of the back roles.",
+      "notes": "The conventional count is correct. The parenthetical should not imply that both backs are fullbacks. No independent public reference is attached as filed; reviewer agreement and the generic first-party evidence object do not supply that reference. Attach the public terminology reference. Classification and the provenance relationship fit the supplied standard.",
+      "sources": [
+        "https://api.pageplace.de/preview/DT0400.9781617494741_A26159534/preview-9781617494741_A26159534.pdf"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:null_result:828ce51f-1e92-5cc8-8436-301d772e2bbb",
+      "factual": "uncertain",
+      "classification": "correct",
+      "evidence_quality": "uncertain",
+      "relationships": "meaningful",
+      "uncertainty_stated": "appropriate",
+      "qualification": "appropriate",
+      "proposed_action": "qualify",
+      "proposed_text": "The reported analysis found only one of 112 previously steady-labelled programs demonstrably steady at the chosen margin; validation was inconclusive and this audit has not reproduced the estimates.",
+      "notes": "The margin counts each total 130, and 1 steady plus 111 inconclusive accounts for the 112 previously labelled steady. Five validation steady windows are below the stated minimum of 20 and the interval includes zero, supporting cautious wording, not proof of absence. The study-run link is appropriate, but its inputs, equivalence procedure, interval construction and dated confirmatory protocol are not supplied. Obtain those and independently rerun the digest-matched data to settle factual accuracy. No public source can independently establish these particular original results.",
+      "sources": []
+    },
+    {
+      "record_id": "urn:cfa:knowledge_claim:db3dce9a-4162-5ecc-82e3-9933df365b23",
+      "factual": "uncertain",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "overstated",
+      "proposed_action": "qualify",
+      "proposed_text": "Chris Ault popularized the named pistol system at Nevada in 2005. The quarterback aligns behind center with a back directly behind him. Earlier-alignment origin claims remain unresolved.",
+      "notes": "The alignment and Nevada popularization are supported, but the cited live Wikipedia page does not substantiate the California high-school attribution. An origin caveat is sensible, yet one encyclopedia entry is insufficient evidence for a disputed priority claim. Obtain a dated primary account of the alleged earlier alignment and distinguish alignment from the named offensive system before retaining that attribution.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pistol_offense",
+        "https://epubs.nsla.nv.gov/statepubs/epubs/671946-2013Spring.pdf"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:concept:1cec909f-5132-525b-a8d7-70d9b1388320",
+      "factual": "partly_correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "overstated",
+      "proposed_action": "qualify",
+      "proposed_text": "The Air Raid is a pass-oriented spread family built around repeated core passing concepts. Tempo, personnel, pass frequency and adaptations vary by staff and season.",
+      "notes": "The basic definition is sound, but the embedded account makes a broad pass-share generalization and presents specific borrowing and causal winning claims as established. CSU supports simplicity and the BYU influence, not every specific genealogy detail. No resolved public citations appear in cited_sources for this record. Attach claim-specific references and keep unverified influences separate; do not require high tempo or a numeric pass percentage in every implementation. The spread, tempo and quarterback links are relevant.",
+      "sources": [
+        "https://csurams.com/news/2022/3/15/ramwire-at-its-heart-the-air-raid-simplicity-makes-it-explosive",
+        "https://en.wikipedia.org/wiki/Air_raid_offense"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:historical_event:adde0cdb-8726-527d-ace8-6fecd0fa9db5",
+      "factual": "correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "appropriate",
+      "proposed_action": "correct",
+      "proposed_text": "The NCAA added disqualification to the targeting penalty in 2013. At games with replay, the 2013 process could reverse disqualification while retaining the 15-yard penalty; replay and sideline provisions changed in later seasons.",
+      "notes": "The dated event and embedded 2008/2019/2020 milestones are supported by official NCAA accounts. As filed, no usable URLs are attached and verified conflicts with pending_citation. Attach the official references, replace obsolete news URLs with the working archive, and reconcile evidence-status fields. The replay statement should retain its historical scope.",
+      "sources": [
+        "https://ncaanewsarchive.s3.amazonaws.com/2013/august/more-stringent-targeting-rules-go-into-effect.html",
+        "https://ncaanewsarchive.s3.amazonaws.com/2013/october/a-new-process-implemented-for-targeting-fouls-review.html",
+        "https://www.ncaa.org/news/2020/4/21/football-players-flagged-for-targeting-will-be-able-to-remain-in-bench-area"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:personnel_package:98e4ad90-607d-5adb-86a7-488006500d64",
+      "factual": "correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "appropriate",
+      "qualification": "appropriate",
+      "proposed_action": "qualify",
+      "proposed_text": "11 personnel means one running back, one tight end and three wide receivers; the quarterback is not included in the back digit.",
+      "notes": "The count and digit convention are correct. The generic editorial evidence object is provenance, not the required independent public reference. Attach a public terminology source; no team-specific evidence is needed for this ordinary definition.",
+      "sources": [
+        "https://api.pageplace.de/preview/DT0400.9781617494741_A26159534/preview-9781617494741_A26159534.pdf"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:knowledge_claim:ca27c182-1f5c-5dfa-85c9-6f20590c2e22",
+      "factual": "correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "appropriate",
+      "qualification": "appropriate",
+      "proposed_action": "correct",
+      "proposed_text": "Option football developed through multiple T-backfield systems, including Faurot’s 1941 split-T, Yeoman’s Houston veer in the 1960s, and Bellard’s 1968 Texas wishbone under Royal.",
+      "notes": "The lineage is supported by official institutional histories. As filed, Missouri supports its portion, but the wishbone portion relies on an excluded reference; Popik is a secondary attribution rather than the strongest source for Houston. Replace excluded support with Texas’s own account and attach a primary Houston history. The 1964 milestone is supported by the Texas Sports Hall of Fame. This is development across systems, not a single inventor claim.",
+      "sources": [
+        "https://mutigers.com/don-faurots-split-t-formation",
+        "https://uhcougars.com/news/2020/8/12/football-hall-of-famer-bill-yeoman-passes-away",
+        "https://tshof.org/inductee/bill-yeoman/",
+        "https://texaslonghorns.com/news/2008/8/27/082708aab_22"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:program_history:9d72e1b1-5871-5304-a884-7f058ed994ce",
+      "factual": "uncertain",
+      "classification": "correct",
+      "evidence_quality": "uncertain",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "appropriate",
+      "proposed_action": "qualify",
+      "proposed_text": "These are source-snapshot program indicators as of November 14, 2026. Coaching continuity describes dominant season attribution; recruiting and roster measures have not been independently reproduced.",
+      "notes": "The supplied rate changes and roster fractions are arithmetically consistent: 64/112 equals the reported current-roster returning share. Brown’s 2024 start makes three observed seasons in 2026 plausible; it does not establish the source-cache assignment or exact tenure coverage. Recruiting grades, identity joins, prior-roster denominator and experience need the dated authorized extracts and aggregation rules. Roster limitations are usefully stated, but parallel uncertainty for recruiting and coaching provenance is missing. The source evidence relationship is relevant, not independent corroboration.",
+      "sources": [
+        "https://cuse.com/staff-directory/fran-brown/3083",
+        "https://cuse.com/news/2023/11/19/wildhack-announces-coaching-change-for-syracuse-football"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:null_result:fd48ba52-feb5-5b98-8c6f-18a6cd04009e",
+      "factual": "uncertain",
+      "classification": "correct",
+      "evidence_quality": "uncertain",
+      "relationships": "meaningful",
+      "uncertainty_stated": "appropriate",
+      "qualification": "appropriate",
+      "proposed_action": "qualify",
+      "proposed_text": "The reported sample did not establish a difference in year-to-year persistence between offensive success and explosive-play rates; it does not establish that their persistence is equal.",
+      "notes": "The two correlations differ by 0.0324 and the reported interval crosses zero. Replication counts sum to 1,139. Sampling noise, threshold dependence and uncontrolled personnel changes are acknowledged appropriately. The study-run relationship is meaningful, but a digest and summary are insufficient for independent factual verification. Supply the success/explosive definitions, play exclusions, paired observations, dependence-aware interval method and runnable study output. Rerun before treating these exact coefficients as independently verified.",
+      "sources": []
+    },
+    {
+      "record_id": "urn:cfa:knowledge_claim:9820ab68-8377-5a63-9e29-8e7ac6a35206",
+      "factual": "partly_correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "overstated",
+      "proposed_action": "qualify",
+      "proposed_text": "Mumme and Leach developed the modern Air Raid through their college coaching work. It emphasizes repeated passing concepts and spacing; implementation and pass frequency vary, and detailed borrowing claims require specific evidence.",
+      "notes": "The opened CSU account supports a compact teaching system and BYU influence. Wikipedia supports much of the system description, but search-summary use in the record does not establish every influence, concept list or numeric threshold. Do not turn a typical high pass rate or projected plays-per-game association into a necessary property or an explanation of winning. Obtain a primary coaching account for Walsh and run-and-shoot borrowing, and inspect the full freely available source before retaining those specifics. The freely accessible QFB article was also inspected: its minimal-formation emphasis does not justify an unqualified many-formations description of the original system.",
+      "sources": [
+        "https://csurams.com/news/2022/3/15/ramwire-at-its-heart-the-air-raid-simplicity-makes-it-explosive",
+        "https://en.wikipedia.org/wiki/Air_raid_offense",
+        "https://queerfootballbreakdowns.substack.com/p/what-is-the-air-raid-in-honor-of"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:concept:c3dbc3a0-a4c5-5a9c-9f71-76429eb11fca",
+      "factual": "partly_correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "overstated",
+      "proposed_action": "qualify",
+      "proposed_text": "A zone blitz combines pressure with zone coverage and may exchange a lineman into coverage for another rusher. A common fire-zone version rushes five behind three-under, three-deep coverage; other fire-zone coverages exist. Historical development involved multiple coaches.",
+      "notes": "The core definition works, but the embedded account treats the familiar fire zone as universal and makes an insufficiently evidenced built-and-named attribution. AFCA describes alternative fire-zone coverages. The Cover 3 link is relevant to the common version, not a mandatory dependency for every zone blitz. No resolved sources are attached. Separate the technical definition from the disputed lineage and attach permitted public coaching evidence.",
+      "sources": [
+        "https://www.afca.com/finding-multiplicity-in-fire-zone-coverages/",
+        "https://www.steelers.com/news/labriola-on-finding-and-drafting-cbs"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:historical_gap:3265c7fd-2fa0-5350-ad97-2eaa0fcb3f20",
+      "factual": "partly_correct",
+      "classification": "correct",
+      "evidence_quality": "inadequate",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "overstated",
+      "proposed_action": "correct",
+      "proposed_text": "Named historical attributions already occur in this package. The extent of any remaining coaching-tree gap and any owner restriction on publishing names needs a dated policy and inventory check.",
+      "notes": "The blanket title is contradicted within the supplied package by named lineages and origin discussions, including the pistol, T-to-option and Air Raid records. No owner decision or current inventory is supplied to establish the remaining restriction. Request a dated scope statement and permissions record; public names and football roles are allowed by this assignment. Keep the historical_gap filing, but replace the unsupported absence claim. A generic editorial link does not demonstrate policy or absence.",
+      "sources": []
+    },
+    {
+      "record_id": "urn:cfa:technique_rubric:8844e8eb-e399-553e-9e9a-62fc2670787d",
+      "factual": "partly_correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "overstated",
+      "proposed_action": "qualify",
+      "proposed_text": "Run-blocking techniques include drive, reach, down, pull and combination blocks. Gap and zone schemes use different assignment rules; zone blocking can seek vertical movement as well as lateral movement. Player evaluations require permitted observations and a scoring protocol.",
+      "notes": "The technique inventory and player-evidence caveat are useful. The embedded gap-equals-man and zone-equals-lateral contrast is too absolute: inside zone can seek vertical displacement, not merely lateral line movement. The stated citation keys do not resolve to sources in this item. Attach the coaching reference and distinguish scheme rules from individual techniques; the offensive-line relationship is meaningful.",
+      "sources": [
+        "https://blogs.usafootball.com/blog/1428/building-an-offensive-line-coaching-the-inside-zone",
+        "https://blogs.usafootball.com/blog/1295/building-an-offensive-line-inside-zone-fundamentals"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:null_result:5eb88628-42ed-5494-ac2b-846250a221ab",
+      "factual": "uncertain",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "overstated",
+      "proposed_action": "qualify",
+      "proposed_text": "The reported study gives mixed evidence: persistence into and out of 2020 was lower, while the games-played/noise association was inconclusive. A predictive reweighting recommendation requires a separate validation study.",
+      "notes": "A blanket not-supported conclusion obscures two different questions: the reported persistence-difference interval excludes zero while the games-played interval does not. The assertion that 2020 ratings therefore deserve less historical weight is stronger than these associations establish; practical predictive benefit has not been tested here. Source data, rating construction, correlated-sample interval method and decision thresholds are needed to reproduce the estimates and determine the correct outcome label. The study-run link is appropriate. Do not infer a protected-engine change.",
+      "sources": []
+    },
+    {
+      "record_id": "urn:cfa:knowledge_claim:58cf1927-e596-5a84-92d6-d4e18e55cbb0",
+      "factual": "partly_correct",
+      "classification": "correct",
+      "evidence_quality": "inadequate",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "overstated",
+      "proposed_action": "qualify",
+      "proposed_text": "In 2023 NCAA Divisions I and II stopped pausing the clock solely to award most first downs, retaining the late-half exception. Division III adopted the change in 2024. Play-count estimates need separately dated, permitted evidence.",
+      "notes": "Both filed public citations are excluded. The official rule announcement supports the change but distinguishes divisions; the record overgeneralizes the 2023 scope and does not establish the seven/eight-play projection or five-play early-season comparison without excluded sources. Obtain an official measurement report with game sample, time window and treatment of overtime before retaining those estimates. Other reasons to stop the clock still apply.",
+      "sources": [
+        "https://www.ncaa.org/news/media-center-football-timing-rules-approved-for-divisions-i-ii/",
+        "https://www.ncaa.org/news/media-center-technology-rules-approved-in-football/"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:historical_event:3f1d3719-4766-54c0-9cc3-6e6b2cb5f608",
+      "factual": "correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "appropriate",
+      "proposed_action": "correct",
+      "proposed_text": "The NCAA adopted its interim NIL policy on June 30, 2021, effective July 1 across all three divisions. The policy then retained restrictions on pay-for-play and improper recruiting inducements.",
+      "notes": "The official announcement independently confirms the event. As filed, the public-source keys are not resolved into cited_sources, and verified conflicts with pending_citation. Attach the official adoption announcement and align the evidence fields. Keep the inducement statement expressly historical rather than silently presenting the 2021 policy as the complete current rules.",
+      "sources": [
+        "https://www.ncaa.com/news/ncaa/article/2021-06-30/ncaa-adopts-interim-name-image-and-likeness-policy"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:era:0ed85414-195e-5760-8d5c-9fb9d85aab84",
+      "factual": "correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "appropriate",
+      "proposed_action": "correct",
+      "proposed_text": "The BCS operated for the 1998 through 2013 seasons and paired the top two teams in its own rankings for the championship. Using those seasons as an era is this project’s organizing convention.",
+      "notes": "The dates have direct official support; approximate boundaries need not cast doubt on the actual BCS seasons. Top two should specify the BCS rankings rather than objective team quality. No resolved public citation is attached and the verified/pending evidence fields conflict. Attach the official history and separate factual competition dates from an editorial era label.",
+      "sources": [
+        "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/football_records/FBS.pdf"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:finding:808a25f9-b25a-5b45-9a08-b80ccb44e690",
+      "factual": "uncertain",
+      "classification": "correct",
+      "evidence_quality": "uncertain",
+      "relationships": "meaningful",
+      "uncertainty_stated": "appropriate",
+      "qualification": "appropriate",
+      "proposed_action": "qualify",
+      "proposed_text": "The reported exploratory sample associates first-six-week ratings more strongly with week-eight-and-later margins than prior-season ratings. These results have not been independently reproduced and do not validate a change to the production blend.",
+      "notes": "The difference 0.5126 minus 0.4096 equals 0.103; replication samples total 2,982, and the reported interval is positive. The conclusion is appropriately restricted to two simple research ratings with acknowledged early-season noise and turnover omissions. To verify it, supply exact rating fits, opponent data cutoff rules, target margins, season splits and clustered resampling procedure; demonstrate that late outcomes could not leak into early ratings. The linked study run is a meaningful provenance relationship.",
+      "sources": []
+    },
+    {
+      "record_id": "urn:cfa:countermeasure:16c899af-7f81-5aa0-b673-ef8c540ac9e5",
+      "factual": "correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "appropriate",
+      "qualification": "appropriate",
+      "proposed_action": "qualify",
+      "proposed_text": "Bunch alignments can complicate individual press assignments and create release traffic against man coverage. Defenses can answer with switches or banjo rules; effectiveness for a particular team remains unverified.",
+      "notes": "The tactical idea is sound and appropriately filed as a hypothesis rather than a measured team outcome. No independent reference is attached. The public USA Football example supplies a practical reference and also shows defensive checks, so this is a possible response rather than guaranteed success. Attach it; keep team application dependent on permitted charting. Both related concept links are relevant.",
+      "sources": [
+        "https://blogs.usafootball.com/blog/6085/see-how-last-year-s-top-ranked-high-school-football-team-ran-its-offense-and-how-your-team-could-make-it-work"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:knowledge_claim:44d93931-22ee-5cfc-993a-afeec23f42fd",
+      "factual": "correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "appropriate",
+      "qualification": "appropriate",
+      "proposed_action": "correct",
+      "proposed_text": "Targeting became a separate NCAA foul in 2008, gained disqualification in 2013, and had later replay changes. The 2013 process could reverse disqualification while retaining yardage; since 2020 disqualified players may remain in the team area.",
+      "notes": "Official accounts substantiate the milestones without using the excluded citation. However, the filed 2013 and 2019 URLs redirect to a generic news page in this audit; they should be repaired, and the 2008 claim needs a supporting reference. The retained-yardage statement must be explicitly bounded to the 2013 process, not read as continuing unchanged after 2019. Attach the working NCAA archive and keep the event link.",
+      "sources": [
+        "https://ncaanewsarchive.s3.amazonaws.com/2013/august/more-stringent-targeting-rules-go-into-effect.html",
+        "https://ncaanewsarchive.s3.amazonaws.com/2013/october/a-new-process-implemented-for-targeting-fouls-review.html",
+        "https://www.ncaa.org/news/2020/4/21/football-players-flagged-for-targeting-will-be-able-to-remain-in-bench-area"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:concept:b7d565ca-f7eb-5c8c-a4fa-a2e5f09fbcbd",
+      "factual": "correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "appropriate",
+      "qualification": "appropriate",
+      "proposed_action": "qualify",
+      "proposed_text": "Drive pairs a shallow crossing route with a deeper dig to put underneath coverage in a high-low conflict; exact progressions vary by offense.",
+      "notes": "The route structure is independently supported by a public coach-authored USA Football explanation. This item has no public citation and only a generic editorial evidence link. Attach the practical reference; the concept classification and provenance relationship are suitable.",
+      "sources": [
+        "https://blogs.usafootball.com/blog/7300/coaches-notes-preview-adding-the-shallow-concept-to-your-passing-game"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:countermeasure:e9b7c11b-0ee9-5dac-9189-179cc92b6c84",
+      "factual": "uncertain",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "appropriate",
+      "qualification": "appropriate",
+      "proposed_action": "qualify",
+      "proposed_text": "A genuinely rapid snap can reduce defensive communication and adjustment time. Its effect on disguise or post-snap rotation is a context-dependent tactical hypothesis, not an observed result for any team in this record.",
+      "notes": "The hypothesis label and team-film caveat are appropriate. However, the record does not supply a practical public coaching reference for the claimed disguise effect, and no-huddle or arriving quickly does not always mean snapping quickly. Obtain a permitted coach-authored account distinguishing rapid snaps from look-to-sideline tempo, then test team-specific effects using time-stamped observations. The tempo/disguise links are meaningful; they do not establish efficacy.",
+      "sources": []
+    },
+    {
+      "record_id": "urn:cfa:historical_event:39db4643-489b-53ff-b2d6-f8629da950bf",
+      "factual": "correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "appropriate",
+      "proposed_action": "correct",
+      "proposed_text": "The four-team College Football Playoff began with the 2014 season, with participants selected by a committee, replacing the BCS.",
+      "notes": "The official CFP chronology confirms the event. The item’s cited_sources is empty despite a source key in embedded knowledge, and verified conflicts with pending_citation. Attach the official reference and reconcile status fields. The event is historical; its wording need not imply that the four-team format remains current.",
+      "sources": [
+        "https://collegefootballplayoff.com/sports/2019/5/8/chronology"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:historical_event:a699d777-b42e-5c52-830c-b3224da54cc3",
+      "factual": "partly_correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "overstated",
+      "proposed_action": "qualify",
+      "proposed_text": "The forward pass became legal in 1906. Saint Louis has traditionally received credit for the first legal completion, but the exact date and priority are disputed; newer Bates research identifies a September 22 completion.",
+      "notes": "Legalization is secure. The embedded September 5 attribution needs reopening: Bates’s September 2026 institutional account cites contemporary reporting and identifies the traditional SLU date as a September 25 game, challenging priority. Do not simply substitute Bates as uncontested first. Compare original dated game reports and distinguish attempts, completions, and college-versus-college contests. No resolved sources are attached and the record does not acknowledge this live historical dispute.",
+      "sources": [
+        "https://fightingirish.com/news/2013/10/17/and-it-came-to-pass",
+        "https://gobatesbobcats.com/news/2026/9/22/football-the-revolution-began-here.aspx"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:finding:fa7eeb51-612e-5755-9772-0e666e327eda",
+      "factual": "uncertain",
+      "classification": "correct",
+      "evidence_quality": "uncertain",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "appropriate",
+      "proposed_action": "qualify",
+      "proposed_text": "The reported exploratory study finds team-level associations between sacks allowed, disruption and passing efficiency, with modest year-to-year sack-rate persistence. It does not identify individual blocking quality or causal scheme effects.",
+      "notes": "The numeric narrative rounds the reported correlations consistently and acknowledges quarterback, receiver and net-yardage confounding. Havoc may itself include sacks, creating additional mechanical overlap that should be disclosed. The study-run link is appropriate but does not independently verify these coefficients. Obtain the exact sack/dropback denominator, havoc definition, season pairs, missing-data handling, interval method and digest-matched run output; rerun before accepting the exact findings.",
+      "sources": []
+    },
+    {
+      "record_id": "urn:cfa:eligibility_policy:a173f892-77dc-551b-98b8-decf40ad6479",
+      "factual": "partly_correct",
+      "classification": "correct",
+      "evidence_quality": "inadequate",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "overstated",
+      "proposed_action": "qualify",
+      "proposed_text": "A verbal commitment does not itself bind the athlete to enroll. In October 2024 NCAA signing rules replaced the NLI with written athletics-aid offers; signing affects recruiting protections and obligations under the applicable rules and agreement.",
+      "notes": "The verbal distinction is sound, but any signed written agreement is binding is too broad without identifying the instrument, division, obligations and release conditions. The package admits it did not find the instrument change; the official October 2024 announcement does identify it. Attach that source and separately document applicable 2026 terms rather than implying all contracts or all schools follow an identical rule.",
+      "sources": [
+        "https://www.ncaa.org/news/media-center-di-council-approves-changes-to-notification-of-transfer-windows-in-basketball-football/"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:personnel_package:56b31765-12c9-5632-80b5-19f354222453",
+      "factual": "correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "questionable",
+      "uncertainty_stated": "appropriate",
+      "qualification": "appropriate",
+      "proposed_action": "correct",
+      "proposed_text": "10 personnel consists of one running back, no tight ends and four wide receivers. Air Raid offenses can use this grouping, but the grouping is independent of offensive system.",
+      "notes": "The personnel count is correct. The listed related_to Air Raid link is relevant, but the embedded uses relationship describes the grouping as built from Air Raid, reversing the logical dependence: a scheme uses personnel, not vice versa. Replace that internal relation with a neutral association or a correctly directed scheme-use relation. Attach the missing public reference.",
+      "sources": [
+        "https://api.pageplace.de/preview/DT0400.9781617494741_A26159534/preview-9781617494741_A26159534.pdf"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:technique_rubric:7699d0f8-6016-5350-80f7-1fe4d614a20c",
+      "factual": "uncertain",
+      "classification": "uncertain",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "overstated",
+      "proposed_action": "qualify",
+      "proposed_text": "A punter seeks useful field position through distance, placement and hang time. Net outcomes depend on coverage and returns as well as the kick. Team field-position and return averages are contextual indicators, not individual punter grades.",
+      "notes": "The football role is sound; the assertions about walk-ons and limited development volume lack supporting prevalence evidence, and the catalog field-position orientation cannot be checked from the package. The outer cabinet/drawer matches the supplied technique_rubric standard, but nested kind is position_rubric. The package does not define that subtype mapping; confirm and document whether it is intentional or normalize it before judging the type fully correct. The listed qualifies link is meaningful, but the two related_records are not represented in the relationship list. Supply source definitions and avoid categorical player-development claims.",
+      "sources": [
+        "https://www.pff.com/news/pro-how-pro-football-focus-grades-punters"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:historical_event:fadd7695-25d1-51ca-82ed-3a23d48de2d2",
+      "factual": "correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "appropriate",
+      "proposed_action": "correct",
+      "proposed_text": "The BCS began in the 1998 season and ended after 2013. It matched the top two teams in its rankings; a separate championship game was added for the 2006 season.",
+      "notes": "Official NCAA history supports the embedded dates. As filed, no resolved public references accompany the item and the verified/pending fields disagree. Attach the official source and specify BCS-ranked top two so the record does not assert objective superiority. Keep the historical-event filing.",
+      "sources": [
+        "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/football_records/FBS.pdf"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:concept:d81e9e94-cb5e-5730-b410-26f5427d01c9",
+      "factual": "correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "appropriate",
+      "qualification": "appropriate",
+      "proposed_action": "correct",
+      "proposed_text": "The odd-stack 3-3-5 uses three linemen, three stacked linebackers and five defensive backs. Dunn helped popularize it in the 1990s; Iowa State introduced an influential three-safety version in 2017. Structural possibilities do not guarantee defensive success.",
+      "notes": "Primary sources support both Dunn’s development and the 2017 Iowa State implementation and imitation; this program-specific claim need not be discarded as inherently unknowable. The item itself provides no resolved citations and includes an excluded source key, so evidence as filed remains weak. Attach the institutional accounts. Qualify keeping linebackers clean as an intended benefit, and describe Iowa State’s influence without claiming every Big 12 program copied an identical model. The spread relationship is relevant.",
+      "sources": [
+        "https://mcmurrysports.com/news/2010/9/16/FB_0916104902.aspx?path=football",
+        "https://cyclones.com/news/2025/12/23/football-jon-heacock-retires-from-coaching"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:knowledge_claim:881f40e3-6b72-5fee-80b9-897d8e24874e",
+      "factual": "partly_correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "overstated",
+      "proposed_action": "correct",
+      "proposed_text": "Second-level run fits coordinate defenders with the front and coverage to close running lanes. Some systems assign gaps; others teach leverage-based fit concepts that adapt without memorizing a different gap for every front call.",
+      "notes": "The record presents a gap-based approach as universal and inaccurately compresses the AFCA article into front-call simplification. The opened AFCA source expressly contrasts gap fits with concept fits and favors the latter. The opened Throw Deep article also emphasizes variation with front, coverage and philosophy, rather than a universal fixed-gap method. Correct the generalization and tie each teaching approach to its source. The generic ledger relationship is valid provenance; no specific concept target is required by this filing standard.",
+      "sources": [
+        "https://www.afca.com/simplifying-your-2nd-level-run-fits/",
+        "https://throwdeeppublishing.com/blogs/football-glossary/run-fits-in-football-the-complete-guide"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:era:15d64549-f3b2-5972-9ea9-ac82c82a760a",
+      "factual": "uncertain",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "overstated",
+      "proposed_action": "qualify",
+      "proposed_text": "For this project, early modern football spans 1906–1940. The starting reforms are historical events; the boundary and description of dominant offensive styles are editorial generalizations requiring supporting history.",
+      "notes": "The pass and scoring/down milestones are verifiable, but the supplied sources do not establish a consensus 1940 endpoint or quantify single-wing/direct-snap dominance across this period. The approximate-boundary caveat is helpful but verified and established overstate the entire era narrative. Attach the dated primary rules account and an independent history of formations; label the dates as a project convention, not a universally recognized period.",
+      "sources": [
+        "https://archive.dartmouthalumnimagazine.com/article/1912/3/1/changes-in-football-rules",
+        "https://www.profootballhof.com/football-history/football-history/1869-1939/1906"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:knowledge_claim:d919134e-a7f9-5f70-9cea-29af35633a02",
+      "factual": "correct",
+      "classification": "correct",
+      "evidence_quality": "adequate",
+      "relationships": "meaningful",
+      "uncertainty_stated": "appropriate",
+      "qualification": "appropriate",
+      "proposed_action": "none",
+      "proposed_text": "",
+      "notes": "The broad college-to-NFL diffusion statement is supported by the permitted encyclopedia reference and The Ringer’s reporting. Treat after 2009 as a period of wider adoption, not an invention date or proof that all RPOs descended from one zone-read lineage. The cited references are allowed under this assignment even where not yet in the project host register; internal storage approval still requires the project’s own grant. Both listed relationships are meaningful.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Run-pass_option",
+        "https://www.theringer.com/2018/08/14/nfl/run-pass-option-evolution-chiefs-eagles-college-offense"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:historical_event:6eca39a2-bc85-5a13-bfca-270690f5be24",
+      "factual": "partly_correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "appropriate",
+      "proposed_action": "correct",
+      "proposed_text": "In June 2018 Division I approved transfer-notification and football four-game season-preservation changes. The transfer database went live in October; the four-game exception applied from the 2018 season, not first from October.",
+      "notes": "The historical year and broad event are correct. The embedded phrase the same month follows the October launch and misleadingly dates the redshirt adoption/effect. The official adopted proposal gives August 1, 2018 effectiveness for FBS competition. Resolve actual public citations rather than source keys alone, reconcile verified/pending status and distinguish approval, implementation and database launch.",
+      "sources": [
+        "https://web3.ncaa.org/lsdbi/search/proposalView?id=101282",
+        "https://www.ncaa.org/story.aspx?file_date=4%2F18%2F2018&filename=division-i-council-adopts-recruiting-legislation&modpagespeed=noscript"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:historical_gap:ff997d66-0d58-542c-a3f9-3dbbaadfaa95",
+      "factual": "incorrect",
+      "classification": "correct",
+      "evidence_quality": "inadequate",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "overstated",
+      "proposed_action": "correct",
+      "proposed_text": "This package contains named program-scheme statements, including Nevada’s pistol, Texas’s wishbone and Iowa State’s 2017 defense. It does not establish a systematically charted, current team-scheme classification dataset.",
+      "notes": "The absolute no-statement claim is directly contradicted by other records in the package. Historical source-based descriptions should be distinguished from current film-coded classifications. A complete dated inventory and the classification protocol would settle how much formal coverage exists. Keep the historical_gap type under the supplied standard, but replace the categorical absence claim with the bounded gap actually demonstrated.",
+      "sources": []
+    },
+    {
+      "record_id": "urn:cfa:eligibility_policy:17ee62e6-4736-5ec0-b4a9-8a54b13280d9",
+      "factual": "partly_correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "overstated",
+      "proposed_action": "qualify",
+      "proposed_text": "NFL draft eligibility requires the league’s time-since-high-school threshold. Players who still have college eligibility need league approval for early entry; remaining eligibility and degree status affect the applicable process. These are NFL rules, not universal rules for every professional league.",
+      "notes": "The general multi-round description is sound. The embedded either/or wording incorrectly makes exhausted college eligibility an alternative to the high-school threshold; NFL eligibility applies that threshold as well. The filed nfl-draft-rules key has no resolved reference. Attach the NFL operations rules and explicitly name the league and rule date.",
+      "sources": [
+        "https://operations.nfl.com/calendar-events/nfl-draft/nfl-draft-rules",
+        "https://ncaaorg.s3.amazonaws.com/enforcement/ENF_NFLGeneralRulesofEligibility.pdf"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:program_history:f757fca8-8f64-58d9-a1ad-b05ff02583b1",
+      "factual": "uncertain",
+      "classification": "correct",
+      "evidence_quality": "uncertain",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "appropriate",
+      "proposed_action": "qualify",
+      "proposed_text": "These are dated source-snapshot indicators, not independently corroborated player eligibility or returning-production measures. Reproduce the recruiting, roster and dominant-coach aggregates before treating their exact values as verified.",
+      "notes": "The reported rate changes and 60/101 current-roster share are arithmetically coherent. Duke’s official history identifies Diaz from 2024, making a three-season 2026 observation plausible rather than an obvious coaching error. The package does not supply grade-provider definitions, rated-player selection, roster deduplication or source-cache coaching assignments. Obtain dated authorized aggregate inputs and joins; keep the useful roster caveats and add comparable qualifications for recruiting and coaching.",
+      "sources": [
+        "https://goduke.com/news/2023/12/7/duke-names-manny-diaz-head-football-coach",
+        "https://goduke.com/sports/football/coaches/overall"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:scheme_fit_hypothesis:8096d5d7-e4d6-5f39-97a9-2e9202c52bf3",
+      "factual": "uncertain",
+      "classification": "correct",
+      "evidence_quality": "inadequate",
+      "relationships": "meaningful",
+      "uncertainty_stated": "appropriate",
+      "qualification": "appropriate",
+      "proposed_action": "qualify",
+      "proposed_text": "Hypothesis: within a defined recruiting cohort and draft-eligible follow-up window, higher recruiting ratings are associated with a greater probability of being selected in the NFL draft. This institution has not tested it.",
+      "notes": "The item appropriately labels the claim as a hypothesis and states the missing recruit-to-draft linkage. It has no supporting dataset or citation, so it cannot yet be accepted as a factual relationship. Define rating publisher/year, cohort, eligibility and follow-up censoring, draft versus undrafted signings, and confounding before testing. The recruiting and draft links are relevant. Under the supplied filing table its registered hypothesis type maps to SC/evaluation_and_fit; this audit follows that mapping rather than inventing an unsupported alternate cabinet.",
+      "sources": []
+    },
+    {
+      "record_id": "urn:cfa:eligibility_policy:40e7880d-30a0-57da-a1f4-0f5f158b9f0c",
+      "factual": "partly_correct",
+      "classification": "correct",
+      "evidence_quality": "inadequate",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "overstated",
+      "proposed_action": "qualify",
+      "proposed_text": "For Division I schools participating in the House settlement, sport scholarship caps were removed and football generally has a 105-player roster limit. Designated student-athletes can be exempt from that count. This did not universally replace every school’s scholarship rules.",
+      "notes": "The record omits opt-in scope and roster exceptions and therefore overstates the 2025 change as universal. No permitted resolved source is attached; one embedded key is an excluded reference. The official NCAA adoption account and implementation Q&A support a narrower statement. Record effective academic year, participation status and exceptions, and distinguish permitted scholarships from funded scholarships.",
+      "sources": [
+        "https://www.ncaa.org/news/media-center-di-board-of-directors-formally-adopts-changes-to-roster-limits/",
+        "https://ncaaorg.s3.amazonaws.com/governance/d1/legislation/May2026D1Gov_PhaseEightSetQuestionandAnswer.pdf"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:technique_rubric:f4dc1468-6750-5551-b832-e62808450dc9",
+      "factual": "uncertain",
+      "classification": "uncertain",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "overstated",
+      "proposed_action": "qualify",
+      "proposed_text": "Edge defenders commonly rush the passer and handle run-edge responsibilities, with exact force, spill, option and coverage assignments set by the call. Team sacks and havoc provide context but do not grade an individual edge player.",
+      "notes": "The basic role and linked concepts are relevant. The most-valued positional assertion is an unsupported valuation generalization, and development time is not established by this package. The outer cabinet/drawer matches the supplied technique_rubric standard, but nested kind is position_rubric. Confirm the intended subtype mapping or normalize the kind; the supplied package does not establish whether that mismatch is an authorized specialization. Define indicator denominators; sacks per pass attempt is not automatically the same measure as sacks per dropback used elsewhere. Provide public coaching sources and empirical evidence for valuation claims.",
+      "sources": [
+        "https://www.afca.com/simplifying-your-2nd-level-run-fits/"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:historical_gap:2fa7977b-29d7-530d-966a-60f04e74b576",
+      "factual": "uncertain",
+      "classification": "correct",
+      "evidence_quality": "inadequate",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "overstated",
+      "proposed_action": "qualify",
+      "proposed_text": "The package supplies no inspectable film-license or coaching-material rights inventory. The availability of authorized holdings and the ME cabinet’s actual contents remain unverified.",
+      "notes": "A blanket statement about project licensing and an empty cabinet cannot be verified from public football research or a generic concept-library evidence object. It also combines film/broadcast rights with freely readable coaching education, which are different permissions questions. Obtain the dated cabinet inventory, source register, licenses and permitted-use decisions; distinguish no licensed film from no authorized coaching references. Do not assert nonexistence from absence in this 60-record sample.",
+      "sources": []
+    },
+    {
+      "record_id": "urn:cfa:concept:c42b4007-f53d-5ba5-a163-0d8db3df957f",
+      "factual": "uncertain",
+      "classification": "correct",
+      "evidence_quality": "inadequate",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "overstated",
+      "proposed_action": "qualify",
+      "proposed_text": "A blue-chip measure summarizes four- and five-star recruiting representation using an explicitly defined cohort and denominator. A four-class signing ratio is not automatically the share of the current roster. The claimed championship threshold has not been verified here.",
+      "notes": "The definition conflates a recruiting-class measure with a current-roster measure, and the embedded universal since-2011 championship claim relies solely on an unresolved excluded-source key. Attach an allowed public source defining the exact version, publisher ratings, transfers, attrition and class window, plus a reproducible champion-by-champion table before accepting the universal threshold. The filing is consistent with the supplied concept standard; any empirical predictive conclusion must remain separately qualified.",
+      "sources": []
+    },
+    {
+      "record_id": "urn:cfa:historical_event:2b5a7745-318e-5eb5-8475-909aa31353b9",
+      "factual": "correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "appropriate",
+      "proposed_action": "correct",
+      "proposed_text": "The NCAA adopted the two-point conversion in January 1958. In the top-level division, teams tried it after about half their touchdowns during its first season.",
+      "notes": "An official NCAA retrospective confirms both the adoption and first-season frequency. The record as filed contains only an unresolved encyclopedia source key and contradictory verified/pending labels. Attach the working official archive, make the top-division scope of the frequency explicit, and align the verification fields.",
+      "sources": [
+        "https://ncaanewsarchive.s3.amazonaws.com/2008/association-wide/two-point-conversion-turns-50---08-28-08---ncaa-news.html"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:terminology_alias:cfc04ca5-48c1-54a5-a5e8-701937a9ef43",
+      "factual": "correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "appropriate",
+      "qualification": "appropriate",
+      "proposed_action": "qualify",
+      "proposed_text": "Hash marks define the inbound spotting limits. College hash marks are farther apart than NFL hash marks; exact field dimensions depend on the dated rules for that competition.",
+      "notes": "The ordinary field-layout definition is correct. No independent public rules reference is attached. Professional ones is broader than NFL and should name the intended comparison. Attach NCAA and NFL field diagrams with edition dates rather than treating unspecified professional leagues as one rule set. The historical terminology classification matches the supplied filing standard.",
+      "sources": [
+        "https://www.ncaa.org/championships/playing-rules/football-playing-rules/",
+        "https://operations.nfl.com/the-rules/nfl-rulebook/"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:historical_event:51560828-2e4f-5a28-b58f-619486a75d16",
+      "factual": "correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "appropriate",
+      "proposed_action": "correct",
+      "proposed_text": "The coaches poll began under United Press in 1950; its publishing arrangements later changed, with USA Today and CNN taking over the coaches poll in 1991.",
+      "notes": "AFCA confirms the 1950 start, and LSU’s official poll history supports the publishing transition. The item instead points to an unresolved AP-poll source key and has no usable cited_sources. Attach the appropriate coaches-poll references and reconcile pending versus verified labels. Do not conflate the separate USA Today sportswriter poll begun in 1982 with the coaches-poll transition.",
+      "sources": [
+        "https://www.afca.com/polls/",
+        "https://lsusports.net/lsu-football-in-the-coaches-poll"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:historical_gap:50756413-edae-5a13-a8e0-f77e989f2169",
+      "factual": "uncertain",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "overstated",
+      "proposed_action": "qualify",
+      "proposed_text": "No individual player evaluation is supplied in this review package. Whether the full institution has any such evaluations requires a dated inventory; general technique descriptions do not themselves constitute player grades.",
+      "notes": "The sampled technique rubrics avoid named-player grades, which supports a sample-bounded statement. It cannot prove the universal no-player assertion across the entire institution. Request a dated player-evaluation inventory and scope definition. The historical_gap classification and editorial provenance relationship are allowed by the supplied standard, but neither independently establishes institution-wide absence.",
+      "sources": []
+    },
+    {
+      "record_id": "urn:cfa:knowledge_claim:e4a766ef-bae8-5633-9689-bbbd96df99f7",
+      "factual": "uncertain",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "overstated",
+      "proposed_action": "qualify",
+      "proposed_text": "The Air Raid’s development under Mumme and Leach drew on earlier passing systems, including Edwards’s BYU approach. The specific Walsh and Mouse Davis influences require directly supporting permitted evidence before being treated as established here.",
+      "notes": "The CSU account supports the BYU connection. In the filed citations, the principal narrative source is excluded, the FiveThirtyEight URL now redirects to unrelated news, and the live Air Raid encyclopedia page does not substantiate the whole detailed influence chain. Obtain a primary interview or two independent accessible accounts for the specific borrowings; repair the malformed Wikipedia host/path reference. The lineage support link is logically relevant but does not turn weak sourcing into proof.",
+      "sources": [
+        "https://csurams.com/news/2022/3/15/ramwire-at-its-heart-the-air-raid-simplicity-makes-it-explosive",
+        "https://en.wikipedia.org/wiki/Air_raid_offense"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:era:77db114e-9a86-50b1-a8a0-8af0546f9273",
+      "factual": "uncertain",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "appropriate",
+      "qualification": "appropriate",
+      "proposed_action": "qualify",
+      "proposed_text": "This project uses approximately 2000 onward as an organizing label for wider shotgun-spread adoption. It is an editorial boundary, not an independently established start date for spread football.",
+      "notes": "The record candidly says its dating is unsupported, which is appropriate. However, the start_year still needs to be explicitly marked as conventional rather than factual history. The provided definition does not establish adoption across divisions at a particular date. Obtain a documented adoption timeline or bounded survey of programs before claiming a common era boundary. No resolved reference is attached; the era filing and provenance link are reasonable.",
+      "sources": []
+    },
+    {
+      "record_id": "urn:cfa:knowledge_claim:5b34127a-3282-53f1-9110-c5d1d4696d80",
+      "factual": "correct",
+      "classification": "correct",
+      "evidence_quality": "uncertain",
+      "relationships": "meaningful",
+      "uncertainty_stated": "appropriate",
+      "qualification": "appropriate",
+      "proposed_action": "correct",
+      "proposed_text": "The BCS covered the 1998 through 2013 seasons, adding a separate championship game for the 2006 season before the CFP began with 2014.",
+      "notes": "The official NCAA history independently supports the claim. The filed Britannica URL could not be accessed through the research tool, so its exact support remains uncertain rather than assumed absent. Attach the directly supporting official history, make season-versus-game-year wording explicit, and retain the event relationship. A failed fetch is not evidence that Britannica or the historical claim is wrong.",
+      "sources": [
+        "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/football_records/FBS.pdf"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:eligibility_policy:babf1b75-4110-5286-8649-24c9b6211a42",
+      "factual": "partly_correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "overstated",
+      "proposed_action": "qualify",
+      "proposed_text": "The 2018 Division I football exception allowed up to four counted contests without using a season. Later postseason waivers can exclude additional appearances from that count; eligibility must be assessed under the rules and waivers for the relevant year and division.",
+      "notes": "The original four-game milestone is correct, but since-2018 wording presents an unqualified season-total rule that omits later postseason exclusions. The NCAA’s 2025-26 waiver expressly exempts postseason appearances. The broad definition should not imply that practice participation is a required condition for every non-used season. Attach the adopted bylaw and year-specific waiver; do not infer that a 2025-26 waiver automatically extends to every later season. Align pending/verified status.",
+      "sources": [
+        "https://web3.ncaa.org/lsdbi/search/proposalView?id=101282",
+        "https://www.ncaa.org/division-i/governance/legislation-and-policy/legislative-relief-blanket-waivers/"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:historical_event:89de186a-c2fa-5124-89b1-377200c9dde2",
+      "factual": "correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "appropriate",
+      "proposed_action": "correct",
+      "proposed_text": "In 1912 the rules increased a touchdown from five to six points, allowed four downs to gain ten yards, and reduced the field between goal lines to 100 yards while adding end-zone space.",
+      "notes": "The contemporaneous Dartmouth account directly confirms the embedded changes. As filed, the source keys have no resolved public URLs, and pending_citation conflicts with verified/established labels. Attach the dated primary account and align evidence fields. This ordinary historical claim does not require a more elaborate proof once the reliable reference is attached.",
+      "sources": [
+        "https://archive.dartmouthalumnimagazine.com/article/1912/3/1/changes-in-football-rules"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:technique_rubric:db52ab20-5628-5181-bb23-8f1231fab746",
+      "factual": "correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "appropriate",
+      "qualification": "appropriate",
+      "proposed_action": "qualify",
+      "proposed_text": "Receiver technique includes creating a release, shaping the route stem and making efficient breaks while adjusting to leverage. A general teaching checklist is not an individual player grade.",
+      "notes": "The teaching summary is sound and the named-player evidence boundary is appropriate. The package attaches no independent reference. Attach a public coaching account; catching technique and break shape should be contextual rather than requiring identical mechanics for every route. A complete scoring rubric would additionally need observable criteria and agreement rules, which are appropriately required before player application. The receiver relationship is meaningful.",
+      "sources": [
+        "https://blogs.usafootball.com/blog/7121/coaching-the-wide-receiver-the-press-release",
+        "https://blogs.usafootball.com/blog/7334/coaching-the-wide-receiver-separation-techniques"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:contested_origin:ddffcb78-c7f4-57ba-bd41-c7d5dcd02ec4",
+      "factual": "partly_correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "overstated",
+      "proposed_action": "qualify",
+      "proposed_text": "Zone-blitz development is attributed to multiple coaches, including Arnsparger and LeBeau. Keep invention priority unresolved. Five rushers with three-under, three-deep coverage is a common fire-zone form rather than the only one.",
+      "notes": "The unresolved-origin classification is appropriate, but the embedded tactical definition is too narrow and the definition’s claim that names are withheld conflicts with its own named public_knowledge. No resolved source is attached; two encyclopedia pages from the same publisher would not satisfy two independent references for a dispute. Obtain primary accounts from the coaches or contemporaneous records, distinguish development from popularization, and attach public coaching support for the technical variants.",
+      "sources": [
+        "https://www.afca.com/finding-multiplicity-in-fire-zone-coverages/",
+        "https://www.steelers.com/news/asked-and-answered-sept-19-x5415"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:stat_definition:0734b09a-eab0-5e99-8362-3dd2495fc2de",
+      "factual": "uncertain",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "appropriate",
+      "proposed_action": "qualify",
+      "proposed_text": "These are project-specific statistical definitions and adjustment conventions, not universal football standards. Exact play inclusion, success criteria, dropback treatment, close-game cutoff, priors and model-version details must accompany any reproducible use.",
+      "notes": "The numerator/denominator structure and filing are sensible, but symbols are not fully operational definitions. The package does not establish how sacks, scrambles, penalties, zero denominators, overtime and PPA-to-EPA naming are handled. Nor can it demonstrate that implemented ridge weights, home-field terms and uncertainty estimates match this description. Supply the versioned calculation specification, authorized aggregate fixtures and independently checked outputs. The statistics evidence-object link is relevant but cannot by itself verify implementation.",
+      "sources": []
+    },
+    {
+      "record_id": "urn:cfa:personnel_package:bf04dbb6-cbcb-5425-bd4b-b5f0553ad36a",
+      "factual": "correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "appropriate",
+      "qualification": "appropriate",
+      "proposed_action": "qualify",
+      "proposed_text": "12 personnel consists of one running back and two tight ends, normally leaving two wide receivers in the standard grouping convention.",
+      "notes": "The ordinary personnel definition is correct. No public reference is attached to the item. Attach the terminology reference rather than relying on editorial agreement; the prescribed personnel-package classification and documents relationship are appropriate.",
+      "sources": [
+        "https://api.pageplace.de/preview/DT0400.9781617494741_A26159534/preview-9781617494741_A26159534.pdf"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:program_history:2b4d4dc7-a440-55d2-887f-efde5cdb43af",
+      "factual": "uncertain",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "overstated",
+      "proposed_action": "quarantine",
+      "proposed_text": "",
+      "notes": "Preserve but withhold the composite report card from trusted conclusions until its snapshot semantics and grading are reproduced. The top level says rising and C-, while current says stable and D-; these can represent different windows, but the top-level baseline lacks its own cutoff and window labels. Both slope means are arithmetically consistent, so disagreement alone does not prove corrupt math. The grading formula, poll counts, source snapshots and treatment of incomplete 2026 are absent. Statistical stability is also not established by a point-estimate threshold. Require separately dated immutable baselines, labeled current values and a reproducible calculation before release. The linked evidence file is meaningful provenance, not independent verification.",
+      "sources": []
+    },
+    {
+      "record_id": "urn:cfa:knowledge_claim:90414e26-f283-5bed-b023-54bda04d1a13",
+      "factual": "correct",
+      "classification": "correct",
+      "evidence_quality": "inadequate",
+      "relationships": "meaningful",
+      "uncertainty_stated": "appropriate",
+      "qualification": "appropriate",
+      "proposed_action": "correct",
+      "proposed_text": "Texas’s historical account attributes the wishbone name to Royal’s response to a sportswriter comparing the formation with a chicken pulley bone in 1968.",
+      "notes": "The only filed source is excluded, so support as filed is inadequate even though the claim can be independently corroborated. Texas’s public media-relations history provides a firsthand retrospective account of the exchange. Replace the excluded citation with that official source, attribute the anecdote rather than overstating a documented sequence of formal names, and avoid unnecessary claims about the reporter’s publisher.",
+      "sources": [
+        "https://texaslonghorns.com/news/2008/8/27/082708aab_22"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:concept_lineage:ac55ced0-820a-5fc5-b7a2-3bedbe01926d",
+      "factual": "partly_correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "questionable",
+      "uncertainty_stated": "understated",
+      "qualification": "overstated",
+      "proposed_action": "qualify",
+      "proposed_text": "Run-pass options became widespread in college spread offenses and subsequently in the NFL. Their relationship to shotgun read-option systems is an important context, not proof of a single exclusive evolutionary path.",
+      "notes": "The broad diffusion history has public support, but the embedded evolved_from relation asserts a specific lineage more strongly than the brief summaries demonstrate. Keep a neutral related_to relationship unless a primary historical account supports direction and mechanism. The actual listed related_to links are valid; it is the stronger internal relation that needs qualification. Attach resolved sources and reconcile established with pending_citation.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Run-pass_option",
+        "https://www.theringer.com/2018/08/14/nfl/run-pass-option-evolution-chiefs-eagles-college-offense"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:historical_event:98340c1d-36b9-568a-9be2-df34cbce0057",
+      "factual": "correct",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "appropriate",
+      "proposed_action": "correct",
+      "proposed_text": "The top division adopted overtime for regular-season games in fall 1996; its first bowl overtime had already occurred in the 1995 postseason.",
+      "notes": "The 1996 milestone is independently confirmed by NCAA material. Mentioning the preceding bowl use prevents a reader from treating 1996 as the first overtime anywhere in top-level college football. No resolved public citation is attached and verified conflicts with pending_citation. Attach the official history and align evidence labels.",
+      "sources": [
+        "https://www.ncaa.com/news/football/2025-01-01/how-college-football-overtime-works",
+        "https://ncaanewsarchive.s3.amazonaws.com/1996/19960930/active/3334n03.html"
+      ]
+    },
+    {
+      "record_id": "urn:cfa:program_history:fca81794-bfca-5d19-a11e-c6b92df2a4ea",
+      "factual": "uncertain",
+      "classification": "correct",
+      "evidence_quality": "weak",
+      "relationships": "meaningful",
+      "uncertainty_stated": "understated",
+      "qualification": "overstated",
+      "proposed_action": "qualify",
+      "proposed_text": "These appear to be FBS-opponent-only results, with 2020 excluded. The 2016–2025 calendar window therefore contains nine included seasons. All totals remain subject to a dated game-list reconciliation.",
+      "notes": "The supplied fractions exactly equal wins divided by wins plus losses. Official schedules and season-ending/match reports for 2023–2025 reconcile the 16–18 short-window total only after excluding FCS games, including the 2024 Montana State loss; this essential scope is unstated in the record. The ten-window label is also ambiguous because only nine seasons are listed. Obtain the full opponent/classification list for 2016–2025, inclusion rules, bowl treatment and archive version to verify the remaining totals. Do not confuse internally correct arithmetic with complete historical results.",
+      "sources": [
+        "https://golobos.com/sports/football/schedule/season/2023-24",
+        "https://golobos.com/sports/football/schedule/season/2024-25",
+        "https://golobos.com/sports/football/schedule/season/2025-26",
+        "https://golobos.com/news/2024/12/01/lobos-fall-just-short-of-bowl-bid-with-38-30-loss-at-hawaii",
+        "https://msubobcats.com/news/2024/8/24/football-comeback-cats-msu-erases-fourth-quarter-deficit-to-down-new-mexico"
+      ]
+    }
+  ]
+}

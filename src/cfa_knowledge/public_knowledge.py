@@ -67,19 +67,27 @@ def permitted_sources(entry, sources, restricted):
 
 
 def apply_review(data, review=None, restricted=None):
-    """The ledger as the Research Librarian has reviewed it (2026-12-11). History stays in the input; this returns a copy.
+    """The ledger as the Research Librarian has reviewed it. History stays in the input; this returns a copy.
 
-    * An established or partially supported entry whose every reference is on a host the institution may not cite is
-      treated as unsupported: a statement learned only from an uncitable source is not working knowledge.
-    * Entry corrections in the committed librarian review register set a reviewed status and a qualification, and may
-      add references the librarian located (each with its own access date).
-    Every change is recorded on the entry (``librarian_review``) with the previous status, so nothing is silently replaced.
+    * Source corrections repair a reference's link (for example a malformed host); the previous link is kept on the source.
+    * Hosts the register marks defunct cannot be checked by a reader, so, like excluded hosts, they do not count as support.
+    * An established or partially supported entry whose every reference is on a host the institution may not cite (or a
+      defunct one) is treated as unsupported: a statement learned only from an uncitable source is not working knowledge.
+    * Entry corrections in the committed librarian review register set a reviewed status and a qualification, may replace
+      the statement (``knowledge``), and may add references the librarian located (each with its own access date).
+    Every change is recorded on the entry (``librarian_review``) with the previous status and, where replaced, the previous
+    statement, so nothing is silently overwritten.
     """
-    restricted = restricted_hosts() if restricted is None else restricted
+    restricted = dict(restricted_hosts() if restricted is None else restricted)
     review = review or {}
+    for host in review.get("defunct_hosts", {}):
+        restricted.setdefault(host.lower().removeprefix("www."), "defunct")
     corrections = {c["entry"]: c for c in review.get("entry_corrections", [])}
+    fixes = {f["id"]: f for f in review.get("source_corrections", [])}
     added = [s for c in corrections.values() for s in c.get("add_sources", [])]
-    sources = {s["id"]: s for s in data["sources"] + added}
+    base = [({**s, "url": fixes[s["id"]]["url"], "corrected_from": s["url"], "correction": fixes[s["id"]]["reason"]}
+             if s["id"] in fixes else s) for s in data["sources"]]
+    sources = {s["id"]: s for s in base + added}
     entries = []
     for original in data["entries"]:
         e = dict(original)
@@ -87,18 +95,50 @@ def apply_review(data, review=None, restricted=None):
             e["sources"] = list(e.get("sources", [])) + [s["id"] for s in corrections[e["id"]]["add_sources"]]
         if e["status"] in CITABLE and e.get("sources") and not permitted_sources(e, sources, restricted):
             e["librarian_review"] = {"previous_status": e["status"], "decision": "downgraded", "rule": "uncitable_references",
-                                     "reason": "every reference is on an excluded or terms-pending host; the statement "
+                                     "reason": "every reference is on an excluded, terms-pending or defunct host; the statement "
                                                "stays pending until a citable public reference is located"}
             e["status"] = "unsupported"
         c = corrections.get(e["id"])
         if c:
             e["librarian_review"] = {"previous_status": e["status"], "decision": c["decision"], "reason": c["reason"],
-                                     "reviewed_by": review.get("reviewed_by"), "reviewed_at": review.get("reviewed_at")}
+                                     "reviewed_by": c.get("reviewed_by") or review.get("reviewed_by"),
+                                     "reviewed_at": c.get("reviewed_at") or review.get("reviewed_at"),
+                                     **({"finding": c["finding"]} if c.get("finding") else {}),
+                                     **({"previous_knowledge": e["knowledge"]} if c.get("knowledge") else {})}
             e["status"] = c.get("status", e["status"])
+            if c.get("knowledge"):
+                e["knowledge"] = c["knowledge"]
             if c.get("qualification"):
                 e["qualification"] = c["qualification"]
         entries.append(e)
-    return {**data, "sources": list(data["sources"]) + added, "entries": entries}
+    return {**data, "sources": base + added, "entries": entries}
+
+
+def apply_record_corrections(entries, review=None):
+    """Concept-library and expertise entries as corrected in the librarian register (``record_corrections``).
+
+    Each correction names an entry id, the fields it sets and any relations it removes. The entry keeps the previous values
+    under ``librarian_review`` so the correction history travels with the record; the input list is not modified.
+    """
+    corrections = {c["id"]: c for c in (review or {}).get("record_corrections", [])}
+    out = []
+    for original in entries:
+        c = corrections.get(original["id"])
+        if not c:
+            out.append(original)
+            continue
+        e = dict(original)
+        previous = {k: original.get(k) for k in c.get("set", {})}
+        e.update(c.get("set", {}))
+        drop = {(r["type"], r["target"]) for r in c.get("remove_relations", [])}
+        if drop:
+            previous["relations"] = original.get("relations", [])
+            e["relations"] = [r for r in original.get("relations", []) if (r["type"], r["target"]) not in drop]
+        e["librarian_review"] = {"decision": c["decision"], "reason": c["reason"], "finding": c.get("finding"),
+                                 "previous": previous, "reviewed_by": c.get("reviewed_by") or (review or {}).get("reviewed_by"),
+                                 "reviewed_at": c.get("reviewed_at") or (review or {}).get("reviewed_at")}
+        out.append(e)
+    return out
 
 
 def load(path=None):

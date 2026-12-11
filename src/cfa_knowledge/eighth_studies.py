@@ -18,7 +18,7 @@ from __future__ import annotations
 import random
 import statistics
 
-from .investigations import SEED, _ci, _corr
+from .investigations import SEED, _ci, _corr, canonical
 from .seventh_studies import _team_rows
 from .sixth_studies import T95, _inputs, _magnitude, _ols, _protocol, _r2, _resid, context
 
@@ -29,6 +29,7 @@ MIN_GROUP = 20                    # a validation group smaller than this cannot 
 
 def _boot_diff(a, b, n=1000):
     """Bootstrap interval for mean(a) - mean(b)."""
+    a, b = canonical(a), canonical(b)
     rng = random.Random(SEED)
     draws = sorted(statistics.fmean([a[rng.randrange(len(a))] for _ in a]) - statistics.fmean([b[rng.randrange(len(b))] for _ in b])
                    for _ in range(n))
