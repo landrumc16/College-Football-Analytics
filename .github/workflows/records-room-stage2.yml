@@ -7,7 +7,8 @@ name: Records Room Stage 2 (parallel, nonproduction)
 #
 # Activation (owner approval required): set the repository variable RECORDS_ROOM_STAGE to `parallel`.
 # Rollback: delete the variable or set it to `dormant`; the next refresh triggers nothing.
-# Acceptance (no activation): a pull request touching Stage 2 files, or a manual run with mode=acceptance, runs four
+# Acceptance (no activation): a push to the Stage 2 branch, a pull request touching Stage 2 files, or a manual run with
+# mode=acceptance, runs four
 # forced cycles (rebuild, restore, rejected artifact, failed verification with recovery) and checks every receipt.
 on:
   workflow_run:
@@ -21,6 +22,8 @@ on:
         default: acceptance
         type: choice
         options: [acceptance, cycle]
+  push:
+    branches: [foundation/stage2-operations]
   pull_request:
     paths:
       - .github/workflows/records-room-stage2.yml
@@ -32,7 +35,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: records-room-stage2-${{ github.event_name == 'pull_request' && github.ref || 'cycle' }}
+  group: records-room-stage2-${{ github.event_name == 'workflow_run' && 'cycle' || github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -87,7 +90,9 @@ jobs:
 
   acceptance:
     # Forced test cycles; RECORDS_ROOM_STAGE is not read and nothing is activated.
-    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'acceptance')
+    if: >-
+      github.event_name == 'push' || github.event_name == 'pull_request' ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'acceptance')
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
