@@ -103,7 +103,8 @@ def test_stage2_package_is_backed_by_tested_code_and_not_activated(monkeypatch):
     monkeypatch.delenv("RECORDS_ROOM_STAGE", raising=False)
     r = stage2.readiness()
     assert set(r["capabilities"]) == {"intake", "filing", "independent_publication", "source_validation", "automated_recovery",
-                                      "research_execution", "knowledge_discovery", "data_correction", "monitoring", "accountability"}
+                                      "research_execution", "knowledge_discovery", "data_correction", "monitoring", "accountability",
+                                      "parallel_cycle", "contributor_intake"}
     assert r["ready"] and r["stage_now"] == "dormant" and not r["stage2_flags"]["publishes_site"]
     assert r["activation"] and r["rollback"] and r["acceptance"] and "not activated" in r["status"]
     root = Path(__file__).resolve().parents[2]

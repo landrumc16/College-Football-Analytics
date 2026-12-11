@@ -1,0 +1,28 @@
+{
+ "release": "Version 10 operational transition (on main after the tenth pass, PR #186): the Stage 2 parallel cycle runner and its separate gated workflow (not activated), and the research contributor intake. Includes the tenth pass: Version 10 knowledge foundation, tenth pass (stacked on the ninth pass, PR #182): dormant approved public discovery (DR-11), deep concept profiles, program and coaching evidence classes, five tenth-pass studies including a controlled preseason challenger experiment, the Stage 2 readiness package and the Teams/Research surfacing; earlier: concept-statistic indicators, multi-department lenses, six ninth-pass studies, the reconciled requirements ledger, discovery batch c4 and the Teams/Research expertise surfacing. Additions to the dormant Records Room only; no knowledge generation is published and production behaviour is unchanged",
+ "head_ref": "foundation/stage2-operations",
+ "added_files": {
+  "src/cfa_knowledge/parallel.py": "Operational transition addition (Stage 2 parallel cycle runner, gated by RECORDS_ROOM_STAGE and not activated; research contributor intake); not read by the production pipeline",
+  "src/cfa_knowledge/research_intake.py": "Operational transition addition (Stage 2 parallel cycle runner, gated by RECORDS_ROOM_STAGE and not activated; research contributor intake); not read by the production pipeline"
+ },
+ "added_file_patterns": {},
+ "modified_additive_only": {},
+ "modified_exact": {
+  "src/cfa_knowledge/importers.py": {
+   "sha256": "44a8b6b32c1e12b7cdf53329964b25eeebff97c513ef390b1ebc174ae920a7ef",
+   "reason": "Dormant knowledge package: importer files the discovery cycle, principle studies and reconciliation (additive); was an addition under the foundation manifest until PR #175 merged, pinned exactly here"
+  },
+  "src/cfa_knowledge/learning_cycle.py": {
+   "sha256": "bc52b3b8397c192b2eb6f2a42bad872aafe81eddbb640ea594bc25c7ce1ec549",
+   "reason": "Dormant knowledge package file on main since PR #186 (tenth pass), edited by the operational transition (contributor intake filing and Stage 2 workflow description); pinned exactly here"
+  },
+  "src/cfa_knowledge/stage2.py": {
+   "sha256": "4b0adf0ba8e320f5d9d4e0a0a21dd9814cb0ab007a2eb15107ccadaba05d2d0b",
+   "reason": "Dormant knowledge package file on main since PR #186 (tenth pass), edited by the operational transition (contributor intake filing and Stage 2 workflow description); pinned exactly here"
+  },
+  "web/src/EditorialHome.tsx": {
+   "sha256": "584d7d27579ae45236d99b4eeaa4b8b1dbb83bcb99be92e77dd3395c70fc1840",
+   "reason": "Carried from PR #176 (owner-approved 2026-12-09, Option A); byte-identical to that pin, and no longer a change once #176 is on main"
+  }
+ }
+}
