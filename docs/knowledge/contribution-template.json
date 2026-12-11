@@ -1,0 +1,63 @@
+{
+ "schema": "cfa-research-contribution/1",
+ "cycle": "example-cover-2-honey-hole",
+ "contributor": {
+  "name": "Example Assistant",
+  "kind": "ai_assistant",
+  "delivered_at": "2026-12-11",
+  "independently_written": true,
+  "statement": "Written in my own words from the sources listed; no passage is reproduced."
+ },
+ "decision": "Owner-authorized research contribution (replace with the authorizing decision)",
+ "conducted_at": "2026-12-11",
+ "access": {
+  "method": "contributor_report",
+  "statement": "The contributor read the sources; the Records Room read nothing and files the sources as references only."
+ },
+ "gap": {
+  "id": "contribution/defense/cover-2-honey-hole",
+  "question": "Where exactly is the Cover 2 'honey hole' and which routes attack it?",
+  "entries": ["def/coverage-cover-2-structure"],
+  "why": "The entry names the weakness but does not locate it or say how offenses reach it."
+ },
+ "discovery": {
+  "queries": ["cover 2 honey hole corner route between corner and safety"],
+  "results_considered": 6,
+  "selected": ["n11-wiki-zone", "example-cover-2-article"],
+  "set_aside": [{"host": "www.footballstudyhall.com", "reason": "terms pending verification; cannot be cited"}]
+ },
+ "new_sources": [
+  {"id": "example-cover-2-article", "title": "Example: attacking Cover 2 (replace with the real source)",
+   "url": "https://www.example.org/attacking-cover-2", "publisher": "Example Publisher", "restriction": "BLOG",
+   "review": "contributor report"}
+ ],
+ "study": [
+  {"source": "n11-wiki-zone", "notes": ["Cover 2 splits the deep field between two safeties with five underneath defenders."]},
+  {"source": "example-cover-2-article", "notes": ["The soft spot sits along the sideline between the sinking cornerback and the deep-half safety, about 15 to 20 yards deep."]}
+ ],
+ "validation": {
+  "rule": "Corroborated means two or more distinct sources; one source is single-source; differences are recorded, not resolved.",
+  "claims": [
+   {"id": "c2-halves", "claim": "Two safeties split the deep field in halves over five underneath defenders.", "sources": ["n11-wiki-zone", "example-cover-2-article"], "status": "corroborated", "evidence_quality": "strong", "matches_entry": true},
+   {"id": "c2-honey-hole", "claim": "The honey hole lies along the sideline between the cornerback and the safety, roughly 15 to 20 yards deep.", "sources": ["example-cover-2-article"], "status": "single_source", "evidence_quality": "limited", "matches_entry": false}
+  ],
+  "differences": [],
+  "uncertainty": ["The depth of the hole depends on how far the cornerback sinks; no source measured it."],
+  "corrections": []
+ },
+ "summary": {
+  "def/coverage-cover-2-structure": "The honey hole is the sideline window behind the squatting cornerback and in front of the deep-half safety, often 15 to 20 yards downfield; corner and wheel routes are aimed at it."
+ },
+ "filing": [
+  {"entry": "def/coverage-cover-2-structure", "add_sources": ["n11-wiki-zone", "example-cover-2-article"], "add_related": ["def/coverage-tampa-2"], "explanation_append": "c2-honey-hole"}
+ ],
+ "connections": {
+  "entries": ["def/coverage-cover-2-structure", "def/coverage-tampa-2", "off/pass-smash"],
+  "relationships": [{"from": "off/pass-smash", "to": "def/coverage-cover-2-structure", "kind": "attacks"}],
+  "indicators": ["pass_ypa_allowed"],
+  "note": "No program is linked; coverage cannot be inferred from team statistics alone."
+ },
+ "further_learning": [
+  {"id": "honey-hole-depth", "question": "Find charting or coaching material that measures the honey-hole depth against different cornerback techniques."}
+ ]
+}

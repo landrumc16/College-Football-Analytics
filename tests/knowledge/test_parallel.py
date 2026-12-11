@@ -1,0 +1,70 @@
+"""Stage 2 parallel operation (fast checks): dormant unless the stage is parallel; the independent reader catches tampering.
+
+The full cycle (restore, intake, publish, verify, recover, back up) runs in the Stage 2 acceptance workflow."""
+from __future__ import annotations
+
+import json
+
+from cfa_knowledge import parallel
+from cfa_knowledge.catalog import digest
+
+
+def test_nothing_runs_unless_the_stage_is_parallel(monkeypatch, tmp_path):
+    for value in (None, "dormant", "observation", "active", "publish-everything"):
+        if value is None:
+            monkeypatch.delenv("RECORDS_ROOM_STAGE", raising=False)
+        else:
+            monkeypatch.setenv("RECORDS_ROOM_STAGE", value)
+        receipt = parallel.run(work=tmp_path / "w")
+        assert receipt["ran"] is False and receipt["stage"] != "parallel"
+    assert not (tmp_path / "w").exists()
+    assert parallel.main(["--work", str(tmp_path / "w")]) == 0 and not (tmp_path / "w").exists()
+
+
+def test_independent_reader_detects_a_changed_or_missing_file(tmp_path):
+    files = {"facts.json": b'{"a":1}', "programs/x.json": b"[]"}
+    for rel, raw in files.items():
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / rel).write_bytes(raw)
+    manifest = {"generation": 3, "files": {rel: {"sha256": digest(raw)} for rel, raw in files.items()}}
+    (tmp_path / "manifest.json").write_text(json.dumps(manifest))
+    assert parallel.verify_generation(tmp_path) == {"ok": True, "files": 2, "mismatched": [], "generation": 3}
+    (tmp_path / "facts.json").write_bytes(b'{"a":2}')
+    (tmp_path / "programs/x.json").unlink()
+    assert parallel.verify_generation(tmp_path)["mismatched"] == ["facts.json", "programs/x.json"]
+
+
+def test_stage2_workflow_is_gated_read_only_and_separate_from_production():
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    text = (root / ".github/workflows/records-room-stage2.yml").read_text()
+    assert "vars.RECORDS_ROOM_STAGE == 'parallel'" in text
+    assert "contents: read" in text and "contents: write" not in text and "pages:" not in text
+    assert "git push" not in text and "deploy" not in text.lower()
+    for name in ("refresh-data.yml", "refresh-polls.yml", "dashboard.yml"):
+        p = root / ".github/workflows" / name
+        if p.exists():
+            assert "parallel" not in p.read_text() and "RECORDS_ROOM_STAGE" not in p.read_text()
+
+
+def test_acceptance_verdict_needs_every_forced_cycle_to_behave(tmp_path):
+    ok = {"ran": True, "seconds": 500, "filing_failures": 0, "publication": {"verified": True}, "recovered": None,
+          "knowledge": {"learning_cycles": {"a.json": {"ok": True}}, "contributions": {}}}
+    receipts = {
+        "0-dormant": {"ran": False},
+        "1-rebuild": {**ok, "seconds": 1500, "catalog_start": {"method": "rebuilt"}, "backup": {"fingerprint": "f1"}},
+        "2-restore": {**ok, "catalog_start": {"method": "restored", "fingerprint": "f1"}, "backup": {"fingerprint": "f1"}},
+        "3-rejected": {**ok, "rejected_artifacts": ["cfbd_refresh"], "mechanisms": {"cfbd_refresh": {"status": "rejected"}}},
+        "4-recovered": {**ok, "publication": {"verified": False}, "backup": None,
+                        "recovered": {"restored_previous": True, "republished": {"ok": True}}},
+    }
+    for name, r in receipts.items():
+        (tmp_path / f"{name}.json").write_text(json.dumps(r))
+    verdict = parallel.check_receipts(tmp_path)
+    assert verdict["passed"], verdict["checks"]
+    receipts["4-recovered"]["recovered"]["restored_previous"] = False
+    receipts["2-restore"]["catalog_start"]["fingerprint"] = "other"
+    for name, r in receipts.items():
+        (tmp_path / f"{name}.json").write_text(json.dumps(r))
+    failed = {k for k, v in parallel.check_receipts(tmp_path)["checks"].items() if not v}
+    assert failed == {"failed_verification_restores_previous", "restore_resumes_from_backup"}

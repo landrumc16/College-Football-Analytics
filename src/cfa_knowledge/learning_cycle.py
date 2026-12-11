@@ -23,7 +23,7 @@ from . import expertise, public_discovery
 ROOT = Path(__file__).resolve().parents[2]
 CYCLES = ROOT / "data/knowledge/public/learning-cycles"
 STAGES = ["gap", "discovery", "study", "validation", "summary", "filing", "connections", "further_learning"]
-ACCESS = {"full_page", "search_extract"}
+ACCESS = {"full_page", "search_extract", "contributor_report"}
 CLAIM_STATUS = {"corroborated", "single_source"}
 
 
@@ -31,8 +31,11 @@ def load_all(directory=CYCLES):
     return [json.loads(p.read_bytes()) for p in sorted(Path(directory).glob("*.json"))] if Path(directory).exists() else []
 
 
-def validate(cycle, data=None, sources_list=None):
-    """Problems that keep a cycle from being filed (an empty list means every stage is complete and consistent)."""
+def validate(cycle, data=None, sources_list=None, citation_only=False):
+    """Problems that keep a cycle from being filed (an empty list means every stage is complete and consistent).
+
+    citation_only (research contributions, research_intake): the institution reads nothing itself, so a source may be on
+    any host that is not excluded and not awaiting terms verification; reproduction is never permitted either way."""
     data = data or expertise.load()
     sources_list = sources_list if sources_list is not None else public_discovery.load(public_discovery.SOURCES)
     hosts = {h["host"]: h for h in sources_list.get("hosts", [])}
@@ -42,7 +45,7 @@ def validate(cycle, data=None, sources_list=None):
     if problems:
         return problems
     if cycle.get("access", {}).get("method") not in ACCESS or not cycle["access"].get("statement"):
-        problems.append("access must state its method (full_page or search_extract) and how the sources were read")
+        problems.append("access must state its method (full_page, search_extract or contributor_report) and how the sources were read")
     studied = {s["source"] for s in cycle["study"]}
     for sid in studied | set(cycle["discovery"].get("selected", [])):
         src = srcs.get(sid)
@@ -50,7 +53,11 @@ def validate(cycle, data=None, sources_list=None):
             problems.append(f"{sid}: not in the expertise source list")
             continue
         host = hosts.get(urlsplit(src["url"]).hostname or "")
-        if not host or host["status"] != "approved" or not host.get("use", {}).get("manual_study"):
+        if citation_only:
+            if host and (host["status"] != "approved" or host.get("verification") == "pending"):
+                problems.append(f"{sid}: host is {host['status']}"
+                                f"{' (terms pending)' if host.get('verification') == 'pending' else ''}; it cannot be cited")
+        elif not host or host["status"] != "approved" or not host.get("use", {}).get("manual_study"):
             problems.append(f"{sid}: host is not approved for manual study")
     for s in cycle["study"]:
         if not s.get("notes"):
@@ -113,18 +120,20 @@ def apply(cycle, data=None):
     return sorted(changed)
 
 
-def file_cycles(imp, directory=CYCLES):
-    """File each valid cycle as a study run with its claims, and its further-learning items as research-queue records."""
+def file_cycles(imp, directory=CYCLES, check=None, label="Learning cycle"):
+    """File each valid cycle as a study run with its claims, and its further-learning items as research-queue records.
+
+    check: the validator (research_intake.validate for contributions); the default is this module's validate."""
     from .identity import cfa_id
     from .research_cycle import _put
     filed = []
     data = expertise.load()
     for path in sorted(Path(directory).glob("*.json")) if Path(directory).exists() else []:
         cycle = json.loads(path.read_bytes())
-        problems = validate(cycle, data)
+        problems = (check or validate)(cycle, data)
         if problems:
             raise ValueError(f"{path.name}: {problems}")
-        ev = imp.evidence(path, f"Learning cycle {cycle['cycle']}")
+        ev = imp.evidence(path, f"{label} {cycle['cycle']}")
         links = [imp.link("documents", ev)]
         for f in cycle["filing"]:
             entry = next(e for _, e in expertise.entries(data) if e["id"] == f["entry"])
@@ -132,12 +141,13 @@ def file_cycles(imp, directory=CYCLES):
             if imp.catalog.resolve(rid)["available"] or rid in imp.versions:
                 links.append(imp.link("supports", rid))
         _put(imp, {"record_id": cfa_id("study_run", "learning-cycle/" + cycle["cycle"]), "kind": "study_run",
-                   "title": f"Learning cycle: {cycle['gap']['question'][:110]}", "source_ids": ["cfa-research"],
+                   "title": f"{label}: {cycle['gap']['question'][:110]}", "source_ids": ["cfa-research"],
                    "payload": {"cycle": cycle["cycle"], "decision": cycle["decision"], "access": cycle["access"],
                                "gap": cycle["gap"], "sources": [s["source"] for s in cycle["study"]],
                                "claims": cycle["validation"]["claims"], "differences": cycle["validation"]["differences"],
                                "summary": cycle["summary"], "entries": [f["entry"] for f in cycle["filing"]],
-                               "loop": " -> ".join(STAGES)},
+                               "loop": " -> ".join(STAGES),
+                               **({"contributor": cycle["contributor"]} if cycle.get("contributor") else {})},
                    "facets": {"subject": ["public knowledge", "learning cycle", "expertise"]},
                    "epistemic": "analytical_conclusion",
                    "verification": "provisional", "provenance": "derived", "links": links})

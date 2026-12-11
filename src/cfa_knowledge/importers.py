@@ -752,4 +752,8 @@ def populate(catalog: Catalog, history: bool = True, identities: Identities | No
         # Owner decision DR-11 (2026-12-10): learning cycles turn a gap into studied, validated, filed knowledge.
         from . import learning_cycle
         imp.discovery["learning_cycles"] = learning_cycle.file_cycles(imp)
+        # Research contributor intake (operational transition): accepted contributions file through the same path.
+        from . import research_intake
+        imp.discovery["contributions"] = learning_cycle.file_cycles(imp, research_intake.CONTRIBUTIONS, research_intake.validate,
+                                                                    "Research contribution")
     return imp

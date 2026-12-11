@@ -1,0 +1,128 @@
+name: Records Room Stage 2 (parallel, nonproduction)
+
+# Stage 2 runs one bounded Records Room cycle after each completed production refresh, beside production and never in
+# it: it reads the committed data on main, writes only to a private work directory, and keeps the receipt, the private
+# generation and the catalog backup as 7-day workflow artifacts (plus a catalog cache for the next cycle). It cannot
+# write to the repository or the site (contents: read; no site job). Production refresh workflows are not edited.
+#
+# Activation (owner approval required): set the repository variable RECORDS_ROOM_STAGE to `parallel`.
+# Rollback: delete the variable or set it to `dormant`; the next refresh triggers nothing.
+# Acceptance (no activation): a pull request touching Stage 2 files, or a manual run with mode=acceptance, runs four
+# forced cycles (rebuild, restore, rejected artifact, failed verification with recovery) and checks every receipt.
+on:
+  workflow_run:
+    workflows: ["Refresh college football data", "Refresh official college football polls"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "acceptance (forced test cycles) or cycle (one cycle; still requires the stage variable to be parallel)"
+        required: true
+        default: acceptance
+        type: choice
+        options: [acceptance, cycle]
+  pull_request:
+    paths:
+      - .github/workflows/records-room-stage2.yml
+      - src/cfa_knowledge/parallel.py
+      - src/cfa_knowledge/intake.py
+      - src/cfa_knowledge/recovery.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: records-room-stage2-${{ github.event_name == 'pull_request' && github.ref || 'cycle' }}
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    # One live cycle: only when the stage is parallel and the production run it follows succeeded.
+    if: >-
+      vars.RECORDS_ROOM_STAGE == 'parallel' &&
+      ((github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_branch == 'main') ||
+       (github.event_name == 'workflow_dispatch' && inputs.mode == 'cycle'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      RECORDS_ROOM_STAGE: ${{ vars.RECORDS_ROOM_STAGE }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install project
+        run: python -m pip install -e .
+      - name: Restore the previous catalog backup
+        uses: actions/cache/restore@v4
+        with:
+          path: build/stage2-backup
+          key: stage2-catalog-${{ github.run_id }}
+          restore-keys: stage2-catalog-
+      - name: Run one Stage 2 cycle
+        run: >-
+          python -m cfa_knowledge.parallel --work build/stage2 --backup-in build/stage2-backup
+          --trigger "${{ github.event.workflow_run.id || github.run_id }}" --to build/stage2/receipt.json
+      - name: Keep the new backup for the next cycle
+        if: success() && hashFiles('build/stage2/backup-next/backup-manifest.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: build/stage2/backup-next
+          key: stage2-catalog-${{ github.run_id }}
+      - name: Confirm no tracked file changed
+        if: always()
+        run: git diff --exit-code && test -z "$(git status --porcelain --untracked-files=no)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage2-cycle-${{ github.run_id }}
+          path: |
+            build/stage2/receipt.json
+            build/stage2/generation
+          retention-days: 7
+
+  acceptance:
+    # Forced test cycles; RECORDS_ROOM_STAGE is not read and nothing is activated.
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'acceptance')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install project and tests
+        run: python -m pip install -e '.[dev]'
+      - name: Stage gate (fast tests)
+        run: python -m pytest -q tests/knowledge/test_parallel.py tests/knowledge/test_research_intake.py tests/knowledge/test_transition.py
+      - name: Dormant by default (no variable, nothing runs)
+        run: |
+          python -m cfa_knowledge.parallel --work build/a0 --to build/receipts/0-dormant.json
+          test ! -e build/a0/catalog
+      - name: Cycle 1 - rebuild from the repository (no previous backup)
+        run: python -m cfa_knowledge.parallel --force --work build/a1 --to build/receipts/1-rebuild.json
+      - name: Cycle 2 - restore cycle 1's backup and run again
+        run: python -m cfa_knowledge.parallel --force --work build/a2 --backup-in build/a1/backup-next --to build/receipts/2-restore.json
+      - name: Cycle 3 - an invalid games artifact is rejected before filing
+        run: >-
+          python -m cfa_knowledge.parallel --force --work build/a3 --backup-in build/a2/backup-next
+          --tamper-artifact cfbd_refresh --to build/receipts/3-rejected.json
+      - name: Cycle 4 - a corrupted generation fails verification and the previous one is restored
+        run: >-
+          python -m cfa_knowledge.parallel --force --work build/a4 --backup-in build/a2/backup-next
+          --tamper-publication --to build/receipts/4-recovered.json || test $? -eq 1
+      - name: Check every receipt
+        run: python -m cfa_knowledge.parallel --check-receipts build/receipts > build/receipts/acceptance.json; s=$?; cat build/receipts/acceptance.json; exit $s
+      - name: Confirm no tracked file or site file changed
+        run: git diff --exit-code && test -z "$(git status --porcelain --untracked-files=no)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage2-acceptance-${{ github.run_id }}
+          path: build/receipts
+          retention-days: 14
