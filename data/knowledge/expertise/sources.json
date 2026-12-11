@@ -1,0 +1,287 @@
+{
+ "schema": "cfa.expertise.sources.v1",
+ "accessed": "2026-12-10",
+ "method": "Public web search result summaries (WebSearch); pages were not fetched in this environment. Entries are independently written; sources record where claims were checked.",
+ "sources": [
+  {
+   "id": "n9-wiki-zone",
+   "title": "Zone run",
+   "url": "https://en.wikipedia.org/wiki/Zone_run",
+   "publisher": "Wikipedia",
+   "restriction": "WIKI",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-coachkou-widezone",
+   "title": "A complete guide to wide zone",
+   "url": "https://coachkoufootball.substack.com/p/a-complete-guide-to-wide-zone",
+   "publisher": "Coach Kou Football",
+   "restriction": "BLOG",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-usaf-olscheme",
+   "title": "Fit your offensive linemen to the blocking scheme",
+   "url": "https://blogs.usafootball.com/blog/1066/fit-your-offensive-linemen-to-the-blocking-scheme",
+   "publisher": "USA Football",
+   "restriction": "OFFICIAL",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-wiki-rpo",
+   "title": "Run-pass option",
+   "url": "https://en.wikipedia.org/wiki/Run-pass_option",
+   "publisher": "Wikipedia",
+   "restriction": "WIKI",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-wiki-airraid",
+   "title": "Air raid offense",
+   "url": "https://en.wikipedia.org/wiki/Air_raid_offense",
+   "publisher": "Wikipedia",
+   "restriction": "WIKI",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-csu-airraid",
+   "title": "Mike Leach remade football in his pass-happy image",
+   "url": "https://fivethirtyeight.com/features/mike-leach-remade-football-in-his-pass-happy-image",
+   "publisher": "FiveThirtyEight",
+   "restriction": "NEWS",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-ringer-airraid",
+   "title": "The Air Raid offense, from Mike Leach to Lincoln Riley",
+   "url": "https://www.theringer.com/2018/8/14/17685080/air-raid-offense-mike-leach-lincoln-riley",
+   "publisher": "The Ringer",
+   "restriction": "NEWS",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-br-cover4",
+   "title": "NFL 101: introducing the basics of Cover 4",
+   "url": "https://bleacherreport.com/articles/2094989-nfl-101-introducing-the-basics-of-cover-4",
+   "publisher": "Bleacher Report",
+   "restriction": "NEWS",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-viqtory-quarters",
+   "title": "Cover 4 in football: coverage guide",
+   "url": "https://www.viqtorysports.com/cover-4-in-football-coverage-guide/",
+   "publisher": "Viqtory Sports",
+   "restriction": "BLOG",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-bullock-quarters",
+   "title": "Washington coverages part 2: quarters",
+   "url": "https://markbullock.substack.com/p/washington-coverages-part-2-quarters",
+   "publisher": "Mark Bullock",
+   "restriction": "BLOG",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-usaf-tite",
+   "title": "The tite front: why defenses are tightening down the interior",
+   "url": "https://blogs.usafootball.com/blog/7253/the-tite-front-why-defenses-are-tightening-down-the-interior-of-their-defense",
+   "publisher": "USA Football",
+   "restriction": "OFFICIAL",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-fbsh-404",
+   "title": "College football's new favorite defense: the 4i-0-4i",
+   "url": "https://www.footballstudyhall.com/2018/2/19/17021322/college-footballs-new-favorite-defense-4i-tech-4-0-4-georgia-texas",
+   "publisher": "Football Study Hall",
+   "restriction": "BLOG",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-viqtory-protection",
+   "title": "Pass protections",
+   "url": "https://www.viqtorysports.com/pass-protections/",
+   "publisher": "Viqtory Sports",
+   "restriction": "BLOG",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-qfb-halfslide",
+   "title": "More than just a pocket: inside look at NFL pass protections",
+   "url": "https://www.nfl.com/news/more-than-just-a-pocket-inside-look-at-nfl-pass-protections-0ap3000000796282",
+   "publisher": "NFL.com",
+   "restriction": "NEWS",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-usaf-reads",
+   "title": "Basic knowledge about reads",
+   "url": "https://blogs.usafootball.com/blog/7291/basic-knowledge-about-reads",
+   "publisher": "USA Football",
+   "restriction": "OFFICIAL",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-usaf-spacing",
+   "title": "The spacing pass concept",
+   "url": "https://blogs.usafootball.com/blog/7433/the-spacing-pass-concept",
+   "publisher": "USA Football",
+   "restriction": "OFFICIAL",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-usaf-coverageid",
+   "title": "Follow this formula to identify pass coverages",
+   "url": "https://blogs.usafootball.com/blog/697/follow-this-formula-to-identify-pass-coverages",
+   "publisher": "USA Football",
+   "restriction": "OFFICIAL",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-arxiv-motion",
+   "title": "Pre-snap motion research preprint (arXiv 2602.10784)",
+   "url": "https://arxiv.org/abs/2602.10784",
+   "publisher": "arXiv",
+   "restriction": "RESEARCH",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-pff-motion",
+   "title": "The NFL's rate of man coverage is declining",
+   "url": "https://www.pff.com/news/the-nfls-rate-of-man-coverage-is-declining-pff-data-explains-the-trend",
+   "publisher": "PFF",
+   "restriction": "NEWS",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-afca-runfits",
+   "title": "Simplifying your 2nd level run fits",
+   "url": "https://www.afca.com/simplifying-your-2nd-level-run-fits/",
+   "publisher": "AFCA",
+   "restriction": "OFFICIAL",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-throwdeep-runfits",
+   "title": "Run fits in football: the complete guide",
+   "url": "https://throwdeeppublishing.com/blogs/football-glossary/run-fits-in-football-the-complete-guide",
+   "publisher": "Throw Deep Publishing",
+   "restriction": "BLOG",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-wt-shield",
+   "title": "Just for kicks: shield punt is trendy again",
+   "url": "https://www.washingtontimes.com/news/2011/nov/1/just-for-kicks-shield-punt-is-trendy-again/",
+   "publisher": "Washington Times",
+   "restriction": "NEWS",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-sa-shield",
+   "title": "Glossary: shield punt formation",
+   "url": "https://scoutingacademy.com/itp-glossary-shield-punt-formation/",
+   "publisher": "Scouting Academy",
+   "restriction": "BLOG",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-538-puntreturn",
+   "title": "Is college football abandoning the punt return?",
+   "url": "https://fivethirtyeight.com/features/is-college-football-abandoning-the-punt-return/",
+   "publisher": "FiveThirtyEight",
+   "restriction": "NEWS",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-br-oleval",
+   "title": "A scout's guide to grading offensive linemen",
+   "url": "https://bleacherreport.com/articles/1076624-a-scouts-guide-to-grading-offensive-linemen",
+   "publisher": "Bleacher Report",
+   "restriction": "NEWS",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-nbc-armlength",
+   "title": "Arm length and offensive tackle evaluation",
+   "url": "https://www.nbcboston.com/news/sports/nfl/new-england-patriots/will-campbell-arm-length-dante-scarnecchia/3651504/",
+   "publisher": "NBC Boston",
+   "restriction": "NEWS",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-cbs-sabantree",
+   "title": "Nick Saban coaching tree",
+   "url": "https://www.cbssports.com/college-football/news/nick-saban-coaching-tree-kirby-smart-lane-kiffin-jimbo-fisher-among-many-who-worked-under-legend",
+   "publisher": "CBS Sports",
+   "restriction": "NEWS",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-espn-walshtree",
+   "title": "Even the NFL's newest coaches branch from Parcells, Walsh trees",
+   "url": "https://www.nfl.com/news/even-nfl-s-newest-coaches-branch-from-parcells-walsh-trees-0ap3000001009347",
+   "publisher": "NFL.com",
+   "restriction": "NEWS",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-texasfb-multisport",
+   "title": "Why football recruiters target multi-sport athletes",
+   "url": "https://www.texasfootball.com/article/2024/02/07/why-football-recruiters-target-multi-sport-athletes",
+   "publisher": "Dave Campbell's Texas Football",
+   "restriction": "NEWS",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-usaf-cbtech",
+   "title": "Training the eyes of a defensive back in press coverage",
+   "url": "https://blogs.usafootball.com/blog/952/training-the-eyes-of-a-defensive-back-in-press-coverage",
+   "publisher": "USA Football",
+   "restriction": "OFFICIAL",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-steelers-bail",
+   "title": "Football 101: bail technique",
+   "url": "https://steelersdepot.com/2016/02/football-101-bail-technique",
+   "publisher": "Steelers Depot",
+   "restriction": "BLOG",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-ncaa-faircatch",
+   "title": "Change to football's kickoff rule recommended",
+   "url": "https://www.ncaa.org/news/2018/3/2/change-to-football-s-kickoff-rule-recommended.aspx",
+   "publisher": "NCAA",
+   "restriction": "OFFICIAL",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-bloomberg-kickoff",
+   "title": "NCAA moves kickoffs to 35, touchbacks to 25-yard line",
+   "url": "https://www.bloomberg.com/news/articles/2012-02-24/ncaa-moves-kickoffs-to-35-touchbacks-to-25-yard-line-for-college-football",
+   "publisher": "Bloomberg",
+   "restriction": "NEWS",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-espn-redshirt",
+   "title": "What does the four-game redshirt rule mean?",
+   "url": "https://www.espn.com/college-football/story/_/id/23861759/what-does-four-game-redshirt-rule-mean-division-teams",
+   "publisher": "ESPN",
+   "restriction": "NEWS",
+   "review": "search summary"
+  },
+  {
+   "id": "n9-cbs-house",
+   "title": "House v. NCAA settlement approved",
+   "url": "https://www.cbssports.com/college-football/news/house-v-ncaa-settlement-approved-landmark-decision-opens-door-for-revenue-sharing-in-college-athletics",
+   "publisher": "CBS Sports",
+   "restriction": "NEWS",
+   "review": "search summary"
+  }
+ ]
+}

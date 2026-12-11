@@ -20,6 +20,7 @@ Status as of 2026-12-09. Requirement IDs refer to `REQUIREMENT-ASSESSMENTS.md`.
 | DR-8 | Study steward (H-08 `responsible`) | H-08 (structure done) | Name yourself or a delegate | None |
 | DR-9 | Prediction-methodology changes | E-06 | No change (keep the frozen engine) | — |
 | DR-10 | Paid AI | H-10 | Decline (current policy) | Would be a recurring expense |
+| DR-11 | Public page reading for expertise sources (ninth pass) | D-08 (partly), P2 access, page-read confidence | Route A: add ten named hosts to the session allowlist (owner setting); Route B (V10 Fetcher workflow) only if wanted | None |
 
 **Already decided this pass:** the bounded team-level acquisition (2014-2015 backfill, team returning production, team special
 teams, transfer-portal counts), approved by you on 2026-12-09 ("Approve all four now"), ran as workflow run 48212823350:
@@ -118,3 +119,14 @@ approval closed the acquisition part of E-01, the team-level part of E-02, and t
 
 - **Status.** Declined under the current policy; H-10 stays experimental.
 - **Effect.** The learning workflow (P8) runs without any AI service.
+
+## DR-11 Public page reading (ninth pass)
+
+- **Finding.** V10 reads public pages from GitHub Actions through `poll_sources.Fetcher` (robots.txt, crawl delay, user
+  agent). Sessions cannot: the environment allowlist omits reference and news hosts, and the environments service rejected
+  all three session requests to add them. Details and exact steps: `DISCOVERY-ACCESS.md`.
+- **Option A (recommended).** The owner adds ten named hosts in the environment's Network access settings. No code change.
+- **Option B.** A dormant workflow that reuses `Fetcher` for owner-listed URLs, triggered only by an approval record.
+  Designed, not built.
+- **Until decided.** Search summaries only, capped at moderate confidence.
+

@@ -176,8 +176,16 @@ def test_cross_cabinet_investigations_are_filed_with_their_inputs(built):
 
 
 def test_the_concept_library_is_filed_with_evidence_status(built):
-    concepts = built["catalog"].current(["concept", "countermeasure", "historical_event", "scheme_fit_hypothesis"])
+    filed = built["catalog"].current(["concept", "countermeasure", "historical_event", "scheme_fit_hypothesis"])
+    # Ninth-pass expertise entries are concepts too; they follow their own department contract (checked below).
+    expertise = [r for r in filed if "expertise" in r["facets"].get("subject", [])]
+    concepts = [r for r in filed if r not in expertise]
     assert len(concepts) >= 50
+    from cfa_knowledge import expertise as departments
+    assert len(expertise) == sum(1 for _, e in departments.entries() if e["kind"] == "concept")
+    for r in expertise:
+        assert (r["epistemic"], r["verification"]) == departments.STATUS[r["payload"]["evidence_status"]]
+        assert "school" not in r["facets"]  # general football knowledge, never a team-specific evaluation
     from cfa_knowledge.discovery import load_all
     from cfa_knowledge.importers import source
     from cfa_knowledge.public_knowledge import LEDGER, reevaluate
@@ -216,7 +224,9 @@ def test_research_cycle_reruns_versions_and_answers_blocked_questions(built):
     rows = {r["key"]: r for r in cycle["studies"]}
     from cfa_knowledge.eighth_studies import STUDIES as EIGHTH
     from cfa_knowledge.seventh_studies import STUDIES as SEVENTH
-    assert len(rows) == 26 + len(SEVENTH) + len(EIGHTH) == 34  # 26 earlier studies, five seventh-pass and three eighth-pass
+    from cfa_knowledge.ninth_studies import STUDIES as NINTH
+    # 26 earlier studies, five seventh-pass, three eighth-pass and six ninth-pass
+    assert len(rows) == 26 + len(SEVENTH) + len(EIGHTH) + len(NINTH) == 40
     assert not [r for r in rows.values() if r["kind"] == "failed"]
     assert sum(1 for r in rows.values() if r["kind"] == "null_result") >= 5  # null results are kept
     assert set(cycle["answered_blocked_questions"]) == {"returning-production-vs-improvement", "special-teams-contribution"}

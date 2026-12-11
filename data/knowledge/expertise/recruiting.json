@@ -1,0 +1,281 @@
+{
+ "schema": "cfa.expertise.department.v1",
+ "department": "recruiting",
+ "title": "Recruiting and Talent Development",
+ "scope": "Recruiting process, talent evaluation, the transfer portal, development and roster rules.",
+ "authored_at": "2026-12-10",
+ "authorship": "Written for this project in our own words from general football knowledge, checked against the public sources listed in sources.json where an entry names them. No team-specific scheme, coaching intention or individual player evaluation is claimed.",
+ "entries": [
+  {
+   "id": "rec/star-ratings-meaning",
+   "kind": "concept",
+   "topic": "talent evaluation",
+   "title": "What star ratings measure",
+   "definition": "Recruiting services assign star ratings and composite scores to high school prospects based on evaluations of film, camps and offers.",
+   "explanation": "Ratings predict outcomes in aggregate: higher-rated classes produce more drafted players and better teams. Individual ratings miss many late developers and overrate some early bloomers. The catalog uses team-level recruiting points, not individual ratings.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "four_class_talent"
+   ],
+   "deepens": "recruiting/star-ratings",
+   "related": [
+    "rec/blue-chip-ratio",
+    "hypothesis/recruiting-and-wins"
+   ]
+  },
+  {
+   "id": "rec/blue-chip-ratio",
+   "kind": "concept",
+   "topic": "talent evaluation",
+   "title": "The blue-chip ratio",
+   "definition": "The share of a roster's signees over four classes who were rated four or five stars; public analysis has argued that teams below about 50 percent rarely win national titles.",
+   "explanation": "The ratio measures the concentration of elite recruits rather than total talent. It is a threshold heuristic, not a prediction model; the project's four-class talent measure uses composite points instead. A ninth-pass study compares the two.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "four_class_talent"
+   ],
+   "deepens": "recruiting/blue-chip-ratio",
+   "related": [
+    "rec/star-ratings-meaning"
+   ]
+  },
+  {
+   "id": "rec/multi-sport",
+   "kind": "concept",
+   "topic": "talent evaluation",
+   "title": "Multi-sport athletes",
+   "definition": "Many college football recruits played other sports in high school; one Texas analysis found 404 of 607 FBS signees (about 67 percent) were multi-sport athletes.",
+   "explanation": "Recruiters often view other sports as evidence of athleticism and competitiveness. The claim that multi-sport athletes develop better is widely repeated but not established for this catalog.",
+   "evidence_status": "public_record",
+   "related": [
+    "rec/evaluation-traits"
+   ],
+   "sources": [
+    "n9-texasfb-multisport"
+   ]
+  },
+  {
+   "id": "rec/evaluation-traits",
+   "kind": "concept",
+   "topic": "talent evaluation",
+   "title": "Evaluating traits versus production",
+   "definition": "Evaluators weigh physical traits (size, speed, length) against high school production and competition level.",
+   "explanation": "Traits project growth; production shows current skill. Positions differ: linemen are projected heavily on frame, quarterbacks on processing and accuracy.",
+   "evidence_status": "general_definition",
+   "related": [
+    "pos/tackle",
+    "pos/quarterback"
+   ]
+  },
+  {
+   "id": "rec/geography",
+   "kind": "concept",
+   "topic": "recruiting process",
+   "title": "Recruiting geography",
+   "definition": "Talent is concentrated in a few states, notably Texas, Florida, California and Georgia, and programs build regional footprints.",
+   "explanation": "Proximity to talent-rich states is a structural advantage. The catalog records class rankings, not hometown data.",
+   "evidence_status": "general_definition",
+   "deepens": "recruiting/cycle",
+   "related": [
+    "rec/cycle-timing"
+   ]
+  },
+  {
+   "id": "rec/cycle-timing",
+   "kind": "concept",
+   "topic": "recruiting process",
+   "title": "The recruiting calendar",
+   "definition": "Recruiting runs on a calendar of evaluation periods, official visits, early signing in December and later signing.",
+   "explanation": "Early signing moved many commitments earlier. Coaching changes after the season can disrupt classes.",
+   "evidence_status": "general_definition",
+   "deepens": "recruiting/signing-periods",
+   "related": [
+    "rec/commitment-vs-signing"
+   ]
+  },
+  {
+   "id": "rec/commitment-vs-signing",
+   "kind": "concept",
+   "topic": "recruiting process",
+   "title": "Commitments versus signings",
+   "definition": "A verbal commitment is non-binding; a signed agreement binds the prospect to the school, subject to release rules.",
+   "explanation": "Flips between commitment and signing are common in competitive recruiting, especially after coaching changes. Class rankings reported before signing day include commitments that may not sign, so early rankings carry more uncertainty than final classes.",
+   "evidence_status": "general_definition",
+   "deepens": "recruiting/commitment-vs-signing",
+   "related": [
+    "rec/cycle-timing"
+   ]
+  },
+  {
+   "id": "rec/visits",
+   "kind": "concept",
+   "topic": "recruiting process",
+   "title": "Official and unofficial visits",
+   "definition": "Visits let prospects see the program; official visits are school-paid and limited.",
+   "explanation": "Visit timing has moved earlier with early signing, so many official visits now happen in the spring and summer before a prospect's senior season. Visits remain one of the main moments for programs to show facilities, staff and academic support.",
+   "evidence_status": "general_definition",
+   "deepens": "recruiting/visits"
+  },
+  {
+   "id": "rec/nil-and-recruiting",
+   "kind": "concept",
+   "topic": "recruiting process",
+   "title": "NIL and recruiting",
+   "definition": "Name, image and likeness compensation since 2021 has become part of recruiting and retention.",
+   "explanation": "Collectives and revenue sharing changed how talent moves. The catalog records no NIL amounts.",
+   "evidence_status": "general_definition",
+   "deepens": "roster/nil-collectives",
+   "related": [
+    "rec/house-settlement"
+   ]
+  },
+  {
+   "id": "rec/portal-strategy",
+   "kind": "concept",
+   "topic": "transfer portal",
+   "title": "Transfer portal strategy",
+   "definition": "Programs use the transfer portal to fill immediate needs with experienced players.",
+   "explanation": "The portal rewards programs that can identify fits quickly and offers rebuilding programs a faster path. Net portal movement is visible in the catalog's retention counts.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "portal_net",
+    "returning_production"
+   ],
+   "deepens": "roster/transfer-portal",
+   "related": [
+    "coach/develop-vs-acquire"
+   ]
+  },
+  {
+   "id": "rec/portal-windows",
+   "kind": "concept",
+   "topic": "transfer portal",
+   "title": "Portal windows",
+   "definition": "Transfer windows limit when players can enter the portal, generally after the regular season and in spring.",
+   "explanation": "Windows concentrate roster movement, creating planning cycles around them. Staff changes and bowl preparation overlap with the winter window, so roster decisions and game preparation compete for the same weeks.",
+   "evidence_status": "general_definition",
+   "related": [
+    "rec/portal-strategy"
+   ]
+  },
+  {
+   "id": "rec/portal-and-continuity",
+   "kind": "concept",
+   "topic": "transfer portal",
+   "title": "Portal movement and continuity",
+   "definition": "Heavy portal turnover reduces returning production and continuity, though transfers bring experience.",
+   "explanation": "Study results in this project test whether net portal movement predicts improvement; null findings are retained.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "portal_net",
+    "returning_production"
+   ],
+   "related": [
+    "coach/continuity",
+    "hypothesis/transfer-share"
+   ]
+  },
+  {
+   "id": "rec/development-pipeline",
+   "kind": "concept",
+   "topic": "development",
+   "title": "The development pipeline",
+   "definition": "Many players need two or three years of strength development and learning before they start.",
+   "explanation": "Redshirting preserves eligibility during development. The pipeline is longest for linemen.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "four_class_talent",
+    "returning_production"
+   ],
+   "deepens": "development/five-year-clock",
+   "related": [
+    "rec/redshirt-rule"
+   ]
+  },
+  {
+   "id": "rec/redshirt-rule",
+   "kind": "concept",
+   "topic": "development",
+   "title": "The redshirt rule",
+   "definition": "Players may appear in up to four games in a season without using a year of eligibility.",
+   "explanation": "The four-game rule since 2018 lets coaches evaluate freshmen in games without losing eligibility. It also helps teams cover injuries late in the season and gives young players bowl-game experience, which blurs the line between developing and contributing.",
+   "evidence_status": "public_record",
+   "deepens": "development/redshirt",
+   "related": [
+    "rec/development-pipeline"
+   ],
+   "sources": [
+    "n9-espn-redshirt"
+   ]
+  },
+  {
+   "id": "rec/position-change",
+   "kind": "concept",
+   "topic": "development",
+   "title": "Position changes",
+   "definition": "Players often move positions as their bodies develop, such as tight ends to tackles or safeties to linebackers.",
+   "explanation": "Position changes are common for players recruited as athletes. Growth often moves players inward: receivers to tight end, tight ends to tackle, safeties to linebacker. A change resets part of the development clock because technique at the new position starts over.",
+   "evidence_status": "general_definition",
+   "deepens": "development/position-change"
+  },
+  {
+   "id": "rec/development-measurement",
+   "kind": "concept",
+   "topic": "development",
+   "title": "Measuring development",
+   "definition": "Development can be approximated by comparing recruiting inputs with on-field outputs and NFL draft outcomes.",
+   "explanation": "Programs that outperform their recruiting rankings may be developing well, or may be benefiting from schedule or luck. The project's development signature study tests persistence.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "four_class_talent",
+    "off_success_rate",
+    "def_success_rate"
+   ],
+   "related": [
+    "hypothesis/recruiting-to-draft"
+   ]
+  },
+  {
+   "id": "rec/house-settlement",
+   "kind": "concept",
+   "topic": "roster rules",
+   "title": "The House settlement and roster limits",
+   "definition": "The settlement replaced the 85-scholarship limit with a 105-player roster limit and allowed schools to share revenue with athletes, starting at about $20.5 million per school and rising about 4 percent a year.",
+   "explanation": "It took effect July 1, 2025 with a College Sports Commission to oversee compliance and grandfathering for some players. It changes roster construction, walk-on opportunities and recruiting economics.",
+   "evidence_status": "public_record",
+   "deepens": "roster/scholarship-limits",
+   "related": [
+    "coach/roster-construction"
+   ],
+   "sources": [
+    "n9-cbs-house"
+   ]
+  },
+  {
+   "id": "rec/walk-ons",
+   "kind": "concept",
+   "topic": "roster rules",
+   "title": "Walk-ons",
+   "definition": "Players who join without athletic scholarships.",
+   "explanation": "Walk-ons provide depth and specialists. Roster limits under the settlement affect how many programs can keep.",
+   "evidence_status": "general_definition",
+   "deepens": "recruiting/walk-ons",
+   "related": [
+    "rec/house-settlement"
+   ]
+  },
+  {
+   "id": "rec/eligibility-clock",
+   "kind": "concept",
+   "topic": "roster rules",
+   "title": "Eligibility clock",
+   "definition": "Players generally have five years to play four seasons.",
+   "explanation": "COVID-era extra years temporarily extended rosters with older players. Redshirts, injuries and transfers all interact with the clock, so roster age and experience vary widely between programs; the catalog measures experience through returning production rather than class years.",
+   "evidence_status": "general_definition",
+   "deepens": "development/five-year-clock",
+   "related": [
+    "rec/redshirt-rule"
+   ]
+  }
+ ]
+}

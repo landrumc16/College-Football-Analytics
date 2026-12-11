@@ -1,0 +1,1018 @@
+{
+ "schema": "cfa.expertise.department.v1",
+ "department": "positions",
+ "title": "Position Expertise",
+ "scope": "Responsibilities, techniques, physical profile, evaluation, development and interactions for every offensive, defensive and special-teams position.",
+ "authored_at": "2026-12-10",
+ "authorship": "Written for this project in our own words from general football knowledge, checked against the public sources listed in sources.json where an entry names them. No team-specific scheme, coaching intention or individual player evaluation is claimed.",
+ "entries": [
+  {
+   "id": "pos/quarterback",
+   "kind": "position_rubric",
+   "topic": "offense",
+   "title": "Quarterback",
+   "definition": "The player who handles the ball on nearly every offensive snap, directs protection and decides where the ball goes.",
+   "explanation": "The quarterback is the position where decision quality has the largest effect on team efficiency. College offenses vary widely in what they ask: a pro-style passer, an option runner or a quick-game distributor need different traits.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "pass_ypa",
+    "interception_rate_thrown",
+    "sack_rate_allowed",
+    "off_success_rate"
+   ],
+   "deepens": "position/quarterback",
+   "related": [
+    "off/qb-pre-snap-process",
+    "off/qb-decision-making"
+   ],
+   "responsibilities": [
+    "Communicate the call and protection",
+    "Identify coverage and pressure before and after the snap",
+    "Execute the handoff, read or pass",
+    "Manage the clock and checks"
+   ],
+   "techniques": [
+    "Drop and gun footwork matched to route timing",
+    "Reading the conflict defender",
+    "Throwing with anticipation before receivers break",
+    "Pocket movement to avoid pressure while keeping eyes downfield",
+    "Ball security in traffic"
+   ],
+   "physical_profile": [
+    "Arm strength sufficient for outside throws",
+    "Accuracy and touch at all levels",
+    "Mobility to extend plays or run designed keeps",
+    "Durability to absorb hits, especially in option systems"
+   ],
+   "evaluation": [
+    "Decision speed and turnover-worthy decisions",
+    "Accuracy to the correct shoulder, not just completions",
+    "Performance under pressure versus clean pocket",
+    "Command of the offense and pre-snap adjustments"
+   ],
+   "development": [
+    "Mental reps and film study often outweigh physical development",
+    "Scout-team and practice reps for backups are scarce, so development is uneven",
+    "Transfers are common because only one plays"
+   ],
+   "interactions": [
+    "Depends on offensive line protection and receiver separation",
+    "Running quarterbacks change box arithmetic",
+    "Shares protection identification with the center"
+   ]
+  },
+  {
+   "id": "pos/running-back",
+   "kind": "position_rubric",
+   "topic": "offense",
+   "title": "Running back",
+   "definition": "The primary ball carrier who also protects the quarterback and catches passes out of the backfield.",
+   "explanation": "Modern backs must contribute in all three phases of the passing game: protection, routes and screens. Value is often more about vision and protection than raw speed.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc",
+    "off_success_rate",
+    "returning_rushing"
+   ],
+   "deepens": "position/running-back",
+   "related": [
+    "off/run-inside-zone",
+    "off/protection-chips-and-releases"
+   ],
+   "responsibilities": [
+    "Carry the ball through the designed or read lane",
+    "Identify and block blitzing linebackers",
+    "Run routes and catch screens",
+    "Carry out fakes on play-action and options"
+   ],
+   "techniques": [
+    "Pressing the hole before cutting",
+    "One-cut decisiveness in zone schemes, patience in gap schemes",
+    "Chip and cut blocks in protection",
+    "Ball security"
+   ],
+   "physical_profile": [
+    "Low centre of gravity and contact balance",
+    "Burst through the line more than long speed",
+    "Hands for receiving"
+   ],
+   "evaluation": [
+    "Yards created beyond blocking",
+    "Missed blocks in protection",
+    "Fumbles",
+    "Receiving usage and efficiency"
+   ],
+   "development": [
+    "Many backs arrive able to run but need years to master protection",
+    "Committees spread workload and reduce injury risk"
+   ],
+   "interactions": [
+    "Reads blocking of the line",
+    "Protection depends on knowing the Mike identification",
+    "Mesh timing with the quarterback in option and RPO plays"
+   ]
+  },
+  {
+   "id": "pos/fullback-h-back",
+   "kind": "position_rubric",
+   "topic": "offense",
+   "title": "Fullback and H-back",
+   "definition": "A blocking back who leads through holes, crosses the formation and occasionally carries or catches.",
+   "explanation": "The traditional fullback has become rarer, but H-backs who motion and block from varied alignments remain common in power and play-action offenses.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc",
+    "off_points_per_opportunity"
+   ],
+   "deepens": "position/fullback",
+   "related": [
+    "off/run-split-zone",
+    "off/run-power"
+   ],
+   "responsibilities": [
+    "Lead and kick-out blocks",
+    "Cross-formation 'slice' blocks",
+    "Pass protection",
+    "Short-yardage carries and play-action routes"
+   ],
+   "techniques": [
+    "Leverage and pad level in isolation blocks",
+    "Finding the correct defender at the hole",
+    "Leaking into the flat after a fake block"
+   ],
+   "physical_profile": [
+    "Strength and compact build",
+    "Enough agility to adjust to moving targets"
+   ],
+   "evaluation": [
+    "Block win rate",
+    "Versatility in alignment"
+   ],
+   "development": [
+    "Often converted linebackers or tight ends",
+    "Specialised role limits snaps"
+   ],
+   "interactions": [
+    "Works with pullers and the back on gap runs"
+   ]
+  },
+  {
+   "id": "pos/receiver-outside",
+   "kind": "position_rubric",
+   "topic": "offense",
+   "title": "Outside receiver (X and Z)",
+   "definition": "Receivers aligned on the outside, usually responsible for vertical routes, outside breaks and beating press coverage.",
+   "explanation": "The X is typically on the line of scrimmage and faces press; the Z is off the line and often motions. Both must win one-on-one when the defense brings a safety into the box.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "pass_ypa",
+    "off_explosiveness",
+    "returning_receiving"
+   ],
+   "deepens": "position/receiver",
+   "related": [
+    "off/adj-vs-single-high",
+    "def/press-vs-off"
+   ],
+   "responsibilities": [
+    "Release cleanly against press",
+    "Win vertically and on outside breaking routes",
+    "Block perimeter defenders on runs and screens"
+   ],
+   "techniques": [
+    "Release techniques against press",
+    "Stemming routes to set up breaks",
+    "Tracking deep balls and high-pointing",
+    "Stalk blocking"
+   ],
+   "physical_profile": [
+    "Length and catch radius",
+    "Speed to threaten deep",
+    "Strength to beat press"
+   ],
+   "evaluation": [
+    "Separation versus man coverage",
+    "Contested-catch ability",
+    "Drops",
+    "Blocking effort"
+   ],
+   "development": [
+    "Route-running nuance often lags behind athleticism early",
+    "Snap share grows as trust in assignments builds"
+   ],
+   "interactions": [
+    "Timing with the quarterback's drops",
+    "Conversions must match the quarterback's read"
+   ]
+  },
+  {
+   "id": "pos/receiver-slot",
+   "kind": "position_rubric",
+   "topic": "offense",
+   "title": "Slot receiver",
+   "definition": "An inside receiver aligned between the tackle and the outside receiver, working against nickels, linebackers and safeties.",
+   "explanation": "Slot receivers run option routes, crossers and seams, block in the run game and are often the conflict defender's target in RPOs.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "off_success_rate",
+    "third_down_rate"
+   ],
+   "deepens": "position/receiver",
+   "related": [
+    "off/pass-stick",
+    "off/rpo-mechanics"
+   ],
+   "responsibilities": [
+    "Run option and crossing routes",
+    "Read leverage and coverage after the snap",
+    "Block nickel and linebacker defenders on runs"
+   ],
+   "techniques": [
+    "Option-route reads",
+    "Change of direction",
+    "Finding windows in zone coverage",
+    "Crack and arc blocks"
+   ],
+   "physical_profile": [
+    "Quickness and short-area agility",
+    "Toughness for traffic over the middle"
+   ],
+   "evaluation": [
+    "Separation on short and intermediate routes",
+    "Third-down reliability",
+    "Yards after the catch"
+   ],
+   "development": [
+    "Conversions require shared reads with the quarterback, so trust develops over time"
+   ],
+   "interactions": [
+    "Key target in RPOs and stick concepts",
+    "Works against nickel and safety pattern-match rules"
+   ]
+  },
+  {
+   "id": "pos/tight-end",
+   "kind": "position_rubric",
+   "topic": "offense",
+   "title": "Tight end",
+   "definition": "A hybrid player who blocks like a lineman and catches like a receiver, aligned next to the tackle, in the slot or in the backfield.",
+   "explanation": "A tight end who can both block and catch lets one personnel group play heavy or spread, creating matchup problems for the defense.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc",
+    "pass_ypa"
+   ],
+   "deepens": "position/tight-end",
+   "related": [
+    "off/personnel-12",
+    "def/vs-heavy"
+   ],
+   "responsibilities": [
+    "Block edge defenders in the run game",
+    "Run seams, crossers and option routes",
+    "Pass protect or chip and release"
+   ],
+   "techniques": [
+    "Down blocks and reach blocks",
+    "Releasing against linebackers",
+    "Finding soft spots in zone coverage"
+   ],
+   "physical_profile": [
+    "Size to block edge defenders",
+    "Speed to threaten the seam",
+    "Hands"
+   ],
+   "evaluation": [
+    "Blocking versus receiving balance",
+    "Mismatch value against linebackers and safeties"
+   ],
+   "development": [
+    "Blocking technique typically takes longest to develop",
+    "Conversions from receivers or defensive ends are common"
+   ],
+   "interactions": [
+    "Central to 12 personnel strategy",
+    "Shares edge responsibilities with tackles"
+   ]
+  },
+  {
+   "id": "pos/center",
+   "kind": "position_rubric",
+   "topic": "offense",
+   "title": "Center",
+   "definition": "The lineman who snaps the ball, makes line calls and anchors the interior against nose tackles.",
+   "explanation": "The center is the line's communicator: he often identifies the Mike linebacker and sets protection direction.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "sack_rate_allowed",
+    "off_front_seven_havoc_allowed"
+   ],
+   "deepens": "position/center",
+   "related": [
+    "off/protection-identification"
+   ],
+   "responsibilities": [
+    "Snap accurately in shotgun and under center",
+    "Make protection and run calls",
+    "Block nose tackles and climb to linebackers"
+   ],
+   "techniques": [
+    "Snap-and-step coordination",
+    "Reach blocks on shaded noses",
+    "Combination blocks"
+   ],
+   "physical_profile": [
+    "Strength against heavy noses",
+    "Quickness to reach and climb",
+    "Intelligence"
+   ],
+   "evaluation": [
+    "Snap reliability",
+    "Protection identification accuracy",
+    "Interior pressure allowed"
+   ],
+   "development": [
+    "Often a converted guard who earns trust through mental mastery"
+   ],
+   "interactions": [
+    "Coordinates with quarterback on identification",
+    "Works double-teams with guards"
+   ]
+  },
+  {
+   "id": "pos/guard",
+   "kind": "position_rubric",
+   "topic": "offense",
+   "title": "Guard",
+   "definition": "Interior linemen beside the center who block defensive tackles and pull in gap schemes.",
+   "explanation": "Guards must handle the quickest interior pass rushers and, in gap schemes, pull to lead or kick out.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc",
+    "sack_rate_allowed"
+   ],
+   "deepens": "position/guards",
+   "related": [
+    "off/run-power",
+    "off/blocking-combo-and-climb"
+   ],
+   "responsibilities": [
+    "Block 3-technique and 2i defenders",
+    "Pull in power and counter",
+    "Double-team and climb"
+   ],
+   "techniques": [
+    "Pass sets against interior rushers",
+    "Pulling footwork and finding the target",
+    "Drive blocks"
+   ],
+   "physical_profile": [
+    "Strength and anchor",
+    "Agility for pulling"
+   ],
+   "evaluation": [
+    "Interior pressure allowed",
+    "Pulling efficiency",
+    "Penalties"
+   ],
+   "development": [
+    "Often the best place for a young lineman to begin"
+   ],
+   "interactions": [
+    "Combination blocks with center and tackle"
+   ]
+  },
+  {
+   "id": "pos/tackle",
+   "kind": "position_rubric",
+   "topic": "offense",
+   "title": "Offensive tackle",
+   "definition": "Edge linemen who protect against the best pass rushers, with the blind-side tackle usually the most valued.",
+   "explanation": "Tackles face speed and power rushers on islands and must also reach-block in outside zone.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "sack_rate_allowed",
+    "off_havoc_allowed"
+   ],
+   "deepens": "position/tackles",
+   "related": [
+    "off/protection-half-slide"
+   ],
+   "sources": [
+    "n9-br-oleval",
+    "n9-nbc-armlength"
+   ],
+   "responsibilities": [
+    "Pass protect against edge rushers",
+    "Reach and down blocks in the run game",
+    "Communicate with tight ends on edge assignments"
+   ],
+   "techniques": [
+    "Kick-slide and vertical sets",
+    "Hand placement and timing",
+    "Anchor against bull rushes"
+   ],
+   "physical_profile": [
+    "Length, often measured by arm length",
+    "Foot quickness",
+    "Size and anchor"
+   ],
+   "evaluation": [
+    "Pressures and sacks allowed",
+    "Penalties",
+    "Run-blocking effectiveness"
+   ],
+   "development": [
+    "Pass-set technique typically develops over several seasons"
+   ],
+   "interactions": [
+    "Coordinates with backs and tight ends on chips"
+   ]
+  },
+  {
+   "id": "pos/nose-tackle",
+   "kind": "position_rubric",
+   "topic": "defense",
+   "title": "Nose tackle",
+   "definition": "The interior defender over the center who absorbs double-teams and controls the A-gaps.",
+   "explanation": "A nose who holds up against double-teams frees linebackers to make tackles, even if his own statistics are modest.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc_allowed",
+    "def_havoc_front_seven"
+   ],
+   "deepens": "position/nose-tackle",
+   "related": [
+    "def/tite-front-structure"
+   ],
+   "responsibilities": [
+    "Control one or both A-gaps",
+    "Absorb double-teams",
+    "Collapse the pocket from the middle"
+   ],
+   "techniques": [
+    "Two-gap technique and block reading",
+    "Anchor and hand fighting",
+    "Bull rush"
+   ],
+   "physical_profile": [
+    "Mass and lower-body strength",
+    "Short-area quickness"
+   ],
+   "evaluation": [
+    "Double-team holding",
+    "Run stops",
+    "Interior pressure"
+   ],
+   "development": [
+    "Often limited by conditioning; rotation is common"
+   ],
+   "interactions": [
+    "Frees linebackers to fit cleanly",
+    "Central to tite and odd fronts"
+   ]
+  },
+  {
+   "id": "pos/dt-three-technique",
+   "kind": "position_rubric",
+   "topic": "defense",
+   "title": "Defensive tackle (3-technique)",
+   "definition": "The interior defender on the outside shoulder of a guard, usually the primary interior pass rusher.",
+   "explanation": "The 3-technique gets one-on-one matchups and is valued for penetration and pressure.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "def_havoc_front_seven",
+    "tfl_per_game",
+    "sack_rate"
+   ],
+   "deepens": "position/three-technique",
+   "related": [
+    "def/technique-numbers-applied",
+    "technique/pass-rush"
+   ],
+   "responsibilities": [
+    "Penetrate the B-gap",
+    "Rush the passer from the interior",
+    "Disrupt pullers"
+   ],
+   "techniques": [
+    "Get-off and first-step quickness",
+    "Pass-rush moves",
+    "Slanting and stunts"
+   ],
+   "physical_profile": [
+    "Explosiveness",
+    "Leverage and hand use"
+   ],
+   "evaluation": [
+    "Pressures",
+    "Tackles for loss",
+    "Run stops"
+   ],
+   "development": [
+    "Pass-rush plan matures with experience"
+   ],
+   "interactions": [
+    "Forces guards to block him alone",
+    "Stunts with edge players"
+   ]
+  },
+  {
+   "id": "pos/edge",
+   "kind": "position_rubric",
+   "topic": "defense",
+   "title": "Edge rusher (defensive end / outside linebacker)",
+   "definition": "The defender on the end of the line who rushes the passer and sets the edge against runs.",
+   "explanation": "The edge player is often the most valued defender after the quarterback on offense, because pass-rush wins are hard to replace.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "sack_rate",
+    "def_havoc_front_seven",
+    "tfl_per_game"
+   ],
+   "deepens": "position/edge",
+   "related": [
+    "def/scrape-exchange",
+    "def/force-alley-spill"
+   ],
+   "responsibilities": [
+    "Rush the passer",
+    "Set the edge on outside runs",
+    "Read and play option responsibilities",
+    "Occasionally drop into coverage"
+   ],
+   "techniques": [
+    "Speed rush and bend",
+    "Counter moves",
+    "Squeeze and spill techniques on runs"
+   ],
+   "physical_profile": [
+    "Length and flexibility",
+    "Speed to the corner",
+    "Strength to hold the edge"
+   ],
+   "evaluation": [
+    "Pressure rate and win rate",
+    "Sacks (noisy)",
+    "Run-defense discipline"
+   ],
+   "development": [
+    "Rush-move development and strength gains usually over several seasons"
+   ],
+   "interactions": [
+    "Coordinates with linebackers on scrape exchange",
+    "Rush lanes with interior linemen"
+   ]
+  },
+  {
+   "id": "pos/linebacker-mike",
+   "kind": "position_rubric",
+   "topic": "defense",
+   "title": "Middle linebacker (Mike)",
+   "definition": "The central linebacker who makes defensive calls, fills interior gaps and covers the middle zones.",
+   "explanation": "The Mike reads the offense and adjusts teammates, so mental quickness matters as much as physical skill.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "rush_ypc_allowed",
+    "def_success_rate"
+   ],
+   "deepens": "position/linebackers",
+   "related": [
+    "def/lb-keys-and-flow",
+    "def/coverage-tampa-2"
+   ],
+   "responsibilities": [
+    "Communicate calls and adjustments",
+    "Fill A and B gaps",
+    "Cover middle hook zones or carry seams in Tampa 2"
+   ],
+   "techniques": [
+    "Key reading",
+    "Taking on and shedding blocks",
+    "Zone drops and pattern matching"
+   ],
+   "physical_profile": [
+    "Size to take on guards",
+    "Speed to run sideline to sideline"
+   ],
+   "evaluation": [
+    "Run-fit accuracy",
+    "Tackling",
+    "Coverage awareness"
+   ],
+   "development": [
+    "Experience accumulates mental speed"
+   ],
+   "interactions": [
+    "Depends on the nose and tackles keeping blockers off him"
+   ]
+  },
+  {
+   "id": "pos/linebacker-will-sam",
+   "kind": "position_rubric",
+   "topic": "defense",
+   "title": "Weak-side and strong-side linebackers",
+   "definition": "Outside linebackers who pursue to the weak side (Will) or take on tight ends and the strong-side edge (Sam).",
+   "explanation": "The Will is usually faster and freer to pursue; the Sam is stronger and often replaced by a nickel against spread formations.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "def_havoc_front_seven",
+    "rush_ypc_allowed"
+   ],
+   "deepens": "position/linebackers",
+   "related": [
+    "def/sub-packages",
+    "def/pressure-simulated"
+   ],
+   "responsibilities": [
+    "Pursue and fill cutback lanes (Will)",
+    "Take on tight ends and set the edge (Sam)",
+    "Cover backs and flats"
+   ],
+   "techniques": [
+    "Scraping over the top",
+    "Shedding blocks",
+    "Blitz timing"
+   ],
+   "physical_profile": [
+    "Speed (Will)",
+    "Strength (Sam)"
+   ],
+   "evaluation": [
+    "Tackling",
+    "Coverage",
+    "Blitz effectiveness"
+   ],
+   "development": [
+    "Hybrid roles favour defensive backs converted to linebacker"
+   ],
+   "interactions": [
+    "Interacts with edge and nickel players on run fits"
+   ]
+  },
+  {
+   "id": "pos/nickel",
+   "kind": "position_rubric",
+   "topic": "defense",
+   "title": "Nickel (star) defender",
+   "definition": "The fifth defensive back who aligns over the slot, defending the run and covering inside receivers.",
+   "explanation": "The nickel has become a starting position because most offenses use three receivers; he must tackle like a linebacker and cover like a cornerback.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "def_havoc_db",
+    "def_success_rate"
+   ],
+   "deepens": "position/nickel",
+   "related": [
+    "def/sub-packages",
+    "off/rpo-mechanics"
+   ],
+   "responsibilities": [
+    "Cover slot receivers",
+    "Fit the run as an alley defender",
+    "Blitz from the slot"
+   ],
+   "techniques": [
+    "Leverage play against option routes",
+    "Fitting the run",
+    "Pattern-match rules"
+   ],
+   "physical_profile": [
+    "Quickness",
+    "Toughness for run support"
+   ],
+   "evaluation": [
+    "Coverage on slot receivers",
+    "Run-support tackles",
+    "Blitz production"
+   ],
+   "development": [
+    "Often converted from safety or cornerback"
+   ],
+   "interactions": [
+    "Conflict defender in many RPOs"
+   ]
+  },
+  {
+   "id": "pos/cornerback-technique",
+   "kind": "position_rubric",
+   "topic": "defense",
+   "title": "Cornerback",
+   "definition": "Defensive backs on the outside responsible for covering receivers in man or zone and supporting the run.",
+   "explanation": "Boundary cornerbacks face more runs and shorter fields; field cornerbacks need more space coverage ability.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "pass_ypa_allowed",
+    "def_havoc_db"
+   ],
+   "deepens": "position/cornerback",
+   "related": [
+    "def/press-vs-off",
+    "def/coverage-cover-3-structure"
+   ],
+   "sources": [
+    "n9-usaf-cbtech",
+    "n9-steelers-bail"
+   ],
+   "responsibilities": [
+    "Cover outside receivers in man and zone",
+    "Force or support outside runs",
+    "Jam and re-route in press"
+   ],
+   "techniques": [
+    "Press and bail techniques",
+    "Backpedal and turn",
+    "Mirror and match",
+    "Playing the ball in the air"
+   ],
+   "physical_profile": [
+    "Speed and change of direction",
+    "Length",
+    "Recovery ability"
+   ],
+   "evaluation": [
+    "Completion rate allowed",
+    "Passes defended",
+    "Tackling",
+    "Penalties"
+   ],
+   "development": [
+    "Technique often lags athleticism; young corners are frequently targeted"
+   ],
+   "interactions": [
+    "Coordinates with safeties on deep help and rotations"
+   ]
+  },
+  {
+   "id": "pos/safety",
+   "kind": "position_rubric",
+   "topic": "defense",
+   "title": "Safety",
+   "definition": "Deep defenders who prevent explosive plays, support the run and communicate coverage.",
+   "explanation": "Free safeties are usually the deep players; strong safeties play nearer the box. In quarters, safeties are key run defenders.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "def_explosiveness",
+    "def_havoc_db"
+   ],
+   "deepens": "position/safety",
+   "related": [
+    "def/coverage-quarters-rules",
+    "def/disguise-rotation"
+   ],
+   "responsibilities": [
+    "Provide deep help",
+    "Fit the run",
+    "Communicate coverage and rotations",
+    "Cover tight ends and slots"
+   ],
+   "techniques": [
+    "Reading the quarterback and receivers",
+    "Taking pursuit angles",
+    "Rotating post-snap"
+   ],
+   "physical_profile": [
+    "Range and speed",
+    "Tackling ability"
+   ],
+   "evaluation": [
+    "Explosives allowed in their zone",
+    "Tackling",
+    "Interceptions"
+   ],
+   "development": [
+    "Mental maturity in coverage calls improves with experience"
+   ],
+   "interactions": [
+    "Coordinates rotations with corners"
+   ]
+  },
+  {
+   "id": "pos/kicker",
+   "kind": "position_rubric",
+   "topic": "special teams",
+   "title": "Kicker",
+   "definition": "Kicks field goals, extra points and often kickoffs.",
+   "explanation": "Kicker reliability decides close games; distance and accuracy vary greatly between programs.",
+   "evidence_status": "general_definition",
+   "deepens": "position/specialists",
+   "related": [
+    "st/field-goal-operation",
+    "st/kickoff-strategy"
+   ],
+   "responsibilities": [
+    "Field goals and extra points",
+    "Kickoffs and directional kicks"
+   ],
+   "techniques": [
+    "Consistent approach and plant",
+    "Follow-through and trajectory"
+   ],
+   "physical_profile": [
+    "Leg strength",
+    "Repeatable mechanics"
+   ],
+   "evaluation": [
+    "Accuracy by distance",
+    "Kickoff touchback rate"
+   ],
+   "development": [
+    "Small sample sizes make evaluation noisy"
+   ],
+   "interactions": [
+    "Depends on long snapper and holder timing"
+   ]
+  },
+  {
+   "id": "pos/punter",
+   "kind": "position_rubric",
+   "topic": "special teams",
+   "title": "Punter",
+   "definition": "Punts for distance, hang time and direction to flip field position.",
+   "explanation": "Rugby-style and directional punting are common in college; net yards matter more than gross yards.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "punt_return_average_allowed",
+    "def_field_position"
+   ],
+   "deepens": "position/specialists",
+   "related": [
+    "st/punt-formations",
+    "st/rugby-punt"
+   ],
+   "responsibilities": [
+    "Punt for distance and hang time",
+    "Directional punting",
+    "Hold field goals in some programs"
+   ],
+   "techniques": [
+    "Drop and contact consistency",
+    "Rugby roll-out punts",
+    "Coffin-corner placement"
+   ],
+   "physical_profile": [
+    "Leg strength",
+    "Athleticism for rugby style"
+   ],
+   "evaluation": [
+    "Net average",
+    "Inside-20 punts",
+    "Return yards allowed"
+   ],
+   "development": [
+    "Volume limited; many are walk-ons"
+   ],
+   "interactions": [
+    "Coordinates with gunners and protection"
+   ]
+  },
+  {
+   "id": "pos/long-snapper",
+   "kind": "position_rubric",
+   "topic": "special teams",
+   "title": "Long snapper",
+   "definition": "Snaps on punts and field goals.",
+   "explanation": "An accurate long snapper is invisible; a bad snap can cost a game. Snaps travel about seven yards on field goals and fifteen on punts, and operation time depends on their speed and placement. Rules give snappers protection from direct contact, but they must still block or cover.",
+   "evidence_status": "general_definition",
+   "deepens": "position/specialists",
+   "related": [
+    "st/field-goal-operation"
+   ],
+   "responsibilities": [
+    "Accurate snaps at speed",
+    "Block or cover after the snap"
+   ],
+   "techniques": [
+    "Consistent spiral and velocity"
+   ],
+   "physical_profile": [
+    "Accuracy",
+    "Coverage speed"
+   ],
+   "evaluation": [
+    "Bad snap count"
+   ],
+   "development": [
+    "Specialised role often filled by walk-ons"
+   ],
+   "interactions": [
+    "Timing with holder and punter"
+   ]
+  },
+  {
+   "id": "pos/returner",
+   "kind": "position_rubric",
+   "topic": "special teams",
+   "title": "Returner",
+   "definition": "Fields and returns kickoffs and punts.",
+   "explanation": "Returners change field position; decisions on fair catches and touchbacks matter as much as long returns.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "kick_return_average",
+    "punt_return_average",
+    "off_field_position"
+   ],
+   "deepens": "special/returner",
+   "related": [
+    "st/kickoff-strategy",
+    "st/punt-return-schemes"
+   ],
+   "responsibilities": [
+    "Field the ball securely",
+    "Decide whether to return or fair catch",
+    "Follow blocking set-up"
+   ],
+   "techniques": [
+    "Catching in traffic",
+    "Reading blockers"
+   ],
+   "physical_profile": [
+    "Speed and vision"
+   ],
+   "evaluation": [
+    "Return average",
+    "Fumbles",
+    "Decision quality"
+   ],
+   "development": [
+    "Often skill-position players"
+   ],
+   "interactions": [
+    "Return blockers' timing"
+   ]
+  },
+  {
+   "id": "pos/gunner",
+   "kind": "position_rubric",
+   "topic": "special teams",
+   "title": "Gunner and coverage players",
+   "definition": "Outside players on the punt team who sprint downfield to tackle returners.",
+   "explanation": "Gunners beat double-teams from vices to reach returners before they can run. Their speed decides whether a returner can field the ball cleanly or must fair catch, so a good gunner changes net punting without appearing in the punter's statistics. Coverage players also keep lane discipline so returns cannot cut back.",
+   "evidence_status": "general_definition",
+   "indicators": [
+    "punt_return_average_allowed"
+   ],
+   "deepens": "special/gunners",
+   "related": [
+    "st/punt-formations"
+   ],
+   "responsibilities": [
+    "Release from the line against jams",
+    "Tackle returners",
+    "Down punts inside the 10"
+   ],
+   "techniques": [
+    "Release techniques",
+    "Breakdown and tackling"
+   ],
+   "physical_profile": [
+    "Speed",
+    "Agility"
+   ],
+   "evaluation": [
+    "Tackles",
+    "Inside-20 downs"
+   ],
+   "development": [
+    "Often backup defensive backs and receivers"
+   ],
+   "interactions": [
+    "Vice blockers try to hold them up"
+   ]
+  },
+  {
+   "id": "pos/holder",
+   "kind": "position_rubric",
+   "topic": "special teams",
+   "title": "Holder",
+   "definition": "Catches the snap and places the ball for the kicker.",
+   "explanation": "Often a backup quarterback or punter, the holder must be reliable and occasionally run fakes.",
+   "evidence_status": "general_definition",
+   "deepens": "position/holder",
+   "related": [
+    "st/field-goal-operation",
+    "st/fakes"
+   ],
+   "responsibilities": [
+    "Catch and place snaps",
+    "Spin laces",
+    "Execute fakes"
+   ],
+   "techniques": [
+    "Hand placement and timing"
+   ],
+   "physical_profile": [
+    "Soft hands"
+   ],
+   "evaluation": [
+    "Fumbled holds"
+   ],
+   "development": [
+    "Practice with kicker"
+   ],
+   "interactions": [
+    "Timing with snapper and kicker"
+   ]
+  }
+ ]
+}

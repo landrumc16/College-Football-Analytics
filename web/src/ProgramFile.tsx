@@ -34,7 +34,15 @@ export type ProgramIntel = { program_id: string; team: string; season: number; c
   coaching_association?: { applies: boolean; change_seasons_since_2022: number[]; statement: string; controls: string } | null
   strengths?: Ranked[]; weaknesses?: Ranked[]; strengths_definition?: string
   implications?: { statement: string; next_season_rating_range: [number, number]; provisional: boolean; from_season: number }[]
-  questions?: { evidence_note: string; scope: string; answers: Answer[] } }
+  questions?: { evidence_note: string; scope: string; answers: Answer[] }
+  expertise?: { season: number; lenses: Lens[] } | null }
+type Indicator = { label: string; value: number | null; percentile: number | null; teams: number; higher_is_better: boolean }
+export type Lens = { id: string; title: string; question: string; season: number
+  statistical_indicators: { values: Record<string, Indicator>; summary: string | null }
+  national_evidence: { studies: { study: string; label: string; statement: string | null; value: number | null }[] }
+  football_reading: { verified_for_program: false; departments: string[]; reading: string; caution: string
+    concepts: { department: string; id: string; title: string; definition: string }[] }
+  unknown: string }
 type Answer = { key: string; question: string; answer: string[]; unknowns: string[]; national_findings: { study: string; supported: boolean }[]
   public_knowledge: { title: string; status: string }[]; statistical_indicators: number; records_cited: number }
 
@@ -43,6 +51,29 @@ const signed = (x: number | null | undefined) => x == null ? '—' : `${x > 0 ? 
 const fmt = (m: Measure) => m.value == null ? '—' : /rate/i.test(m.measure) ? pct(m.value) : m.value.toFixed(2)
 const ordinal = (n: number | null) => n == null ? '—' : `#${n}`
 const of = (r: number | null | undefined, n: number) => r == null ? '—' : `${r}/${n}`
+const DEPT: Record<string, string> = { offense: 'Offense', defense: 'Defense', positions: 'Positions', special_teams: 'Special Teams', coaching: 'Coaching', recruiting: 'Recruiting' }
+const indicatorValue = (key: string, v: number | null) => v == null ? '—'
+  : /rate|share|returning|success|possession/.test(key) && Math.abs(v) <= 1 ? pct(v) : Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(2)
+
+export function ExpertiseLenses({ team, lenses, season }: { team: string; lenses: Lens[]; season: number }) {
+  return <details className="program-file-expertise"><summary>Football Expertise: {team}, {season}</summary>
+    <p className="section-deck">Each panel reads {team}'s numbers through several expertise departments. Numbers are measured; the football reading says what such numbers are consistent with in general and is not an observation of {team}'s scheme.</p>
+    {lenses.map(l => <details key={l.id}><summary>{l.title}{l.statistical_indicators.summary ? ` · ${l.statistical_indicators.summary.replace('Average national percentile', 'avg percentile')}` : ''}</summary>
+      <p>{l.question}</p>
+      <div className="table-wrap"><table aria-label={`${l.title} indicators, ${team} ${l.season}`}>
+        <thead><tr><th>Statistical Indicator</th><th>{l.season}</th><th>FBS Percentile</th></tr></thead>
+        <tbody>{Object.entries(l.statistical_indicators.values).map(([key, v]) => <tr key={key}><th scope="row">{v.label}</th>
+          <td>{indicatorValue(key, v.value)}</td><td>{v.percentile == null ? '—' : `${v.percentile}${v.higher_is_better ? '' : ' (lower is better)'}`}</td></tr>)}</tbody></table></div>
+      <p className="metric-note">Percentile: share of FBS teams this season that {team} was better than (100 is best).</p>
+      {l.national_evidence.studies.map(s => <p key={s.study + s.label} className="metric-note"><strong>National evidence · {s.label}:</strong> {s.statement ?? 'not yet run'}</p>)}
+      <p><strong>Football reading ({l.football_reading.departments.map(d => DEPT[d] ?? d).join(', ')}):</strong> {l.football_reading.reading}</p>
+      <ul>{l.football_reading.concepts.map(c => <li key={c.id}><strong>{c.title}</strong> <span className="metric-note">({DEPT[c.department] ?? c.department})</span>: {c.definition}</li>)}</ul>
+      <p className="metric-note">{l.football_reading.caution} Verified tactical observations for {team}: 0.</p>
+      <p className="metric-note">Unknown: {l.unknown}</p>
+    </details>)}
+  </details>
+}
+
 const ranked = (x: Ranked) => `${x.measure}: ${x.rank} of ${x.of} (${x.season})`
 
 export function programFileName(files: Record<string, unknown>, programId: string): string | undefined {
@@ -117,6 +148,7 @@ function ProgramFileBody({ team }: { team: string }) {
         <p className="metric-note">{a.statistical_indicators} statistical indicators · {a.records_cited} catalog records · 0 verified tactical observations</p>
       </details>)}
       <p className="metric-note">{p.questions.evidence_note}</p></div> : null}
+    {p.expertise?.lenses.length ? <ExpertiseLenses team={team} lenses={p.expertise.lenses} season={p.expertise.season} /> : null}
     {p.development && p.development.by_season.length > 0 && <details><summary>Offense and Defense Development, {p.development.by_season[0].season}–{p.development.by_season[p.development.by_season.length - 1].season}</summary>
       <div className="table-wrap"><table aria-label={`Unit development, ${team}`}>
         <thead><tr><th>Season</th><th>Off EPA/Play</th><th>Off Rank</th><th>Off Success</th><th>Def EPA/Play</th><th>Def Rank</th><th>Def Success</th></tr></thead>

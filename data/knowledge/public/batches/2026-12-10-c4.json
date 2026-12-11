@@ -1,0 +1,392 @@
+{
+ "batch": "c4",
+ "accessed": "2026-12-10",
+ "cycle": 4,
+ "method": "public web search (session search tool); result summaries reviewed, linked pages not opened because this environment's network policy blocks page fetches. Agenda: the ninth-pass expertise departments (offense, defense, positions, special teams, coaching, recruiting) - claims in those departments checked against search summaries; only topics not already in the ledger are filed here.",
+ "queries": [
+  "zone running schemes inside zone outside zone college football",
+  "RPO college rule three yards downfield linemen",
+  "quarters coverage cover 4 explained",
+  "tite front 4i defense college football",
+  "half slide protection BOB pass protection",
+  "quarterback reads progression coverage identification",
+  "pre-snap motion trend man coverage",
+  "linebacker run fits second level",
+  "shield punt formation college",
+  "offensive line evaluation arm length",
+  "cornerback press bail technique",
+  "college football kickoff rule change 2012 35 yard line touchback 25",
+  "multi-sport athletes recruiting FBS signees",
+  "House settlement roster limit revenue sharing cap"
+ ],
+ "sources": [
+  {
+   "id": "c4-bloomberg-kickoff",
+   "title": "NCAA moves kickoffs to 35, touchbacks to 25-yard line",
+   "url": "https://www.bloomberg.com/news/articles/2012-02-24/ncaa-moves-kickoffs-to-35-touchbacks-to-25-yard-line-for-college-football",
+   "publisher": "Bloomberg",
+   "restriction": "NEWS",
+   "review": "search summary"
+  },
+  {
+   "id": "c4-usaf-tite",
+   "title": "The tite front: why defenses are tightening down the interior",
+   "url": "https://blogs.usafootball.com/blog/7253/the-tite-front-why-defenses-are-tightening-down-the-interior-of-their-defense",
+   "publisher": "USA Football",
+   "restriction": "OFFICIAL",
+   "review": "search summary"
+  },
+  {
+   "id": "c4-fbsh-404",
+   "title": "College football's new favorite defense: the 4i-0-4i",
+   "url": "https://www.footballstudyhall.com/2018/2/19/17021322/college-footballs-new-favorite-defense-4i-tech-4-0-4-georgia-texas",
+   "publisher": "Football Study Hall",
+   "restriction": "BLOG",
+   "review": "search summary"
+  },
+  {
+   "id": "c4-texasfb-multisport",
+   "title": "Why football recruiters target multi-sport athletes",
+   "url": "https://www.texasfootball.com/article/2024/02/07/why-football-recruiters-target-multi-sport-athletes",
+   "publisher": "Dave Campbell's Texas Football",
+   "restriction": "NEWS",
+   "review": "search summary"
+  },
+  {
+   "id": "c4-538-puntreturn",
+   "title": "Is college football abandoning the punt return?",
+   "url": "https://fivethirtyeight.com/features/is-college-football-abandoning-the-punt-return/",
+   "publisher": "FiveThirtyEight",
+   "restriction": "NEWS",
+   "review": "search summary"
+  },
+  {
+   "id": "c4-pff-motion",
+   "title": "The NFL's rate of man coverage is declining",
+   "url": "https://www.pff.com/news/the-nfls-rate-of-man-coverage-is-declining-pff-data-explains-the-trend",
+   "publisher": "PFF",
+   "restriction": "NEWS",
+   "review": "search summary"
+  },
+  {
+   "id": "c4-arxiv-motion",
+   "title": "Pre-snap motion research preprint (arXiv 2602.10784)",
+   "url": "https://arxiv.org/abs/2602.10784",
+   "publisher": "arXiv",
+   "restriction": "RESEARCH",
+   "review": "search summary"
+  },
+  {
+   "id": "c4-cbs-house",
+   "title": "House v. NCAA settlement approved",
+   "url": "https://www.cbssports.com/college-football/news/house-v-ncaa-settlement-approved-landmark-decision-opens-door-for-revenue-sharing-in-college-athletics",
+   "publisher": "CBS Sports",
+   "restriction": "NEWS",
+   "review": "search summary"
+  },
+  {
+   "id": "c4-qfb-halfslide",
+   "title": "More than just a pocket: inside look at NFL pass protections",
+   "url": "https://www.nfl.com/news/more-than-just-a-pocket-inside-look-at-nfl-pass-protections-0ap3000000796282",
+   "publisher": "NFL.com",
+   "restriction": "NEWS",
+   "review": "search summary"
+  },
+  {
+   "id": "c4-viqtory-protection",
+   "title": "Pass protections",
+   "url": "https://www.viqtorysports.com/pass-protections/",
+   "publisher": "Viqtory Sports",
+   "restriction": "BLOG",
+   "review": "search summary"
+  },
+  {
+   "id": "c4-steelers-bail",
+   "title": "Football 101: bail technique",
+   "url": "https://steelersdepot.com/2016/02/football-101-bail-technique",
+   "publisher": "Steelers Depot",
+   "restriction": "BLOG",
+   "review": "search summary"
+  },
+  {
+   "id": "c4-usaf-cbtech",
+   "title": "Training the eyes of a defensive back in press coverage",
+   "url": "https://blogs.usafootball.com/blog/952/training-the-eyes-of-a-defensive-back-in-press-coverage",
+   "publisher": "USA Football",
+   "restriction": "OFFICIAL",
+   "review": "search summary"
+  },
+  {
+   "id": "c4-coachkou-widezone",
+   "title": "A complete guide to wide zone",
+   "url": "https://coachkoufootball.substack.com/p/a-complete-guide-to-wide-zone",
+   "publisher": "Coach Kou Football",
+   "restriction": "BLOG",
+   "review": "search summary"
+  },
+  {
+   "id": "c4-wiki-zone",
+   "title": "Zone run",
+   "url": "https://en.wikipedia.org/wiki/Zone_run",
+   "publisher": "Wikipedia",
+   "restriction": "WIKI",
+   "review": "search summary"
+  },
+  {
+   "id": "c4-afca-runfits",
+   "title": "Simplifying your 2nd level run fits",
+   "url": "https://www.afca.com/simplifying-your-2nd-level-run-fits/",
+   "publisher": "AFCA",
+   "restriction": "OFFICIAL",
+   "review": "search summary"
+  },
+  {
+   "id": "c4-throwdeep-runfits",
+   "title": "Run fits in football: the complete guide",
+   "url": "https://throwdeeppublishing.com/blogs/football-glossary/run-fits-in-football-the-complete-guide",
+   "publisher": "Throw Deep Publishing",
+   "restriction": "BLOG",
+   "review": "search summary"
+  },
+  {
+   "id": "c4-br-oleval",
+   "title": "A scout's guide to grading offensive linemen",
+   "url": "https://bleacherreport.com/articles/1076624-a-scouts-guide-to-grading-offensive-linemen",
+   "publisher": "Bleacher Report",
+   "restriction": "NEWS",
+   "review": "search summary"
+  },
+  {
+   "id": "c4-nbc-armlength",
+   "title": "Arm length and offensive tackle evaluation",
+   "url": "https://www.nbcboston.com/news/sports/nfl/new-england-patriots/will-campbell-arm-length-dante-scarnecchia/3651504/",
+   "publisher": "NBC Boston",
+   "restriction": "NEWS",
+   "review": "search summary"
+  },
+  {
+   "id": "c4-usaf-spacing",
+   "title": "The spacing pass concept",
+   "url": "https://blogs.usafootball.com/blog/7433/the-spacing-pass-concept",
+   "publisher": "USA Football",
+   "restriction": "OFFICIAL",
+   "review": "search summary"
+  },
+  {
+   "id": "c4-usaf-coverageid",
+   "title": "Follow this formula to identify pass coverages",
+   "url": "https://blogs.usafootball.com/blog/697/follow-this-formula-to-identify-pass-coverages",
+   "publisher": "USA Football",
+   "restriction": "OFFICIAL",
+   "review": "search summary"
+  },
+  {
+   "id": "c4-wt-kickoff2012",
+   "title": "New rules on kickoffs in bid to curtail injuries",
+   "url": "https://www.washingtontimes.com/news/2012/aug/30/new-rules-on-kickoffs-in-bid-to-curtail-injuries/",
+   "publisher": "Washington Times",
+   "restriction": "NEWS",
+   "review": "search summary"
+  },
+  {
+   "id": "c4-br-kickoff-year1",
+   "title": "How the rule change of kickoffs impacted college football in year 1",
+   "url": "https://bleacherreport.com/articles/1693404-how-rule-change-of-kickoffs-impacted-college-football-in-year-1",
+   "publisher": "Bleacher Report",
+   "restriction": "NEWS",
+   "review": "search summary"
+  },
+  {
+   "id": "c4-fbsh-tite-run",
+   "title": "Trying to run on the tite front",
+   "url": "https://www.footballstudyhall.com/2018/11/16/18097053/trying-to-run-on-the-tite-front-iowa-state-texas-longhorns-georgia-lsu",
+   "publisher": "Football Study Hall",
+   "restriction": "BLOG",
+   "review": "search summary"
+  },
+  {
+   "id": "c4-cbs-house-limits",
+   "title": "NCAA removes scholarship limits, aligns with House settlement",
+   "url": "https://www.cbssports.com/college-football/news/ncaa-removes-scholarship-limits-aligns-with-house-settlement-as-roster-sizes-evolve-in-new-college-sports-era",
+   "publisher": "CBS Sports",
+   "restriction": "NEWS",
+   "review": "search summary"
+  }
+ ],
+ "entries": [
+  {
+   "slug": "kickoff-35-touchback-25-2012",
+   "domain": "rules",
+   "title": "Kickoff moved to the 35 and touchbacks to the 25 (2012)",
+   "knowledge": "Before the 2012 season the NCAA moved college kickoffs from the 30 to the 35-yard line and placed touchbacks at the 25 instead of the 20, aiming to reduce high-speed collisions. Touchbacks rose and returns fell in the first season under the rule. The 2018 fair-catch rule built on the same idea.",
+   "status": "established",
+   "sources": [
+    "c4-bloomberg-kickoff",
+    "c4-wt-kickoff2012",
+    "c4-br-kickoff-year1"
+   ],
+   "confidence": "moderate",
+   "revisits": [
+    "pk/new/2018-kickoff-fair-catch"
+   ],
+   "testable": "Kick-return counts per game before and after 2012 could be checked if 2010-2013 team statistics were filed (the catalog starts in 2014)."
+  },
+  {
+   "slug": "tite-front-purpose",
+   "domain": "defense",
+   "title": "Tite front: closing the interior against spread runs",
+   "knowledge": "The tite front puts a nose on the center and two defensive tackles in 4i alignments, filling the A and B gaps so inside zone and duo have no clean lane. It spread through college football in the late 2010s as a two-high answer to spread offenses, pushing runs outside to faster defenders. Perimeter runs and outside zone are the usual response.",
+   "status": "established",
+   "sources": [
+    "c4-usaf-tite",
+    "c4-fbsh-404",
+    "c4-fbsh-tite-run"
+   ],
+   "confidence": "moderate",
+   "revisits": [
+    "pk/defense-vs-spread"
+   ]
+  },
+  {
+   "slug": "texas-multisport-signees",
+   "domain": "recruiting",
+   "title": "Most Texas FBS signees were multi-sport athletes",
+   "knowledge": "An analysis of Texas high school players who signed with FBS programs found 404 of 607 (about two thirds) had played another sport. Recruiters cite other sports as evidence of athleticism and competitiveness. The figure comes from one state and one publisher; whether multi-sport athletes develop better in college is not established.",
+   "status": "partially_supported",
+   "sources": [
+    "c4-texasfb-multisport"
+   ],
+   "confidence": "moderate",
+   "testable": "Not testable from catalog records: no person-level sport histories are held (by policy)."
+  },
+  {
+   "slug": "punt-returns-declining",
+   "domain": "special_teams",
+   "title": "College punt returns have been declining",
+   "knowledge": "Public analysis has found college teams return fewer punts than in earlier eras, with more fair catches and more punts left to bounce, partly because rugby-style and directional punting make returns riskier. Punt return yardage therefore reflects decisions about whether to return as well as return skill.",
+   "status": "partially_supported",
+   "sources": [
+    "c4-538-puntreturn"
+   ],
+   "confidence": "moderate",
+   "revisits": [
+    "pk/c2/shield-punt"
+   ],
+   "testable": "Partly testable: catalog season statistics hold punt returns per team from 2014; a trend in returns per game can be computed."
+  },
+  {
+   "slug": "motion-and-man-coverage",
+   "domain": "offense",
+   "title": "More pre-snap motion, less man coverage",
+   "knowledge": "Public charting shows professional offenses using pre-snap motion on a growing share of plays, and defenses playing less man coverage as motion makes man assignments harder and reveals them. Motion is used to identify coverage, gain leverage and create running starts. The cited figures are professional; comparable college charting is not public.",
+   "status": "partially_supported",
+   "sources": [
+    "c4-pff-motion",
+    "c4-arxiv-motion"
+   ],
+   "confidence": "moderate",
+   "testable": "Not testable: the catalog holds no formation or motion charting."
+  },
+  {
+   "slug": "house-revenue-cap",
+   "domain": "recruiting_roster",
+   "title": "House settlement revenue-sharing cap",
+   "knowledge": "The House settlement lets schools share revenue directly with athletes, with a cap of about $20.5 million per school in the first year rising about 4 percent a year, beginning July 1, 2025, under a new College Sports Commission. It also replaced scholarship limits with roster limits (105 in football).",
+   "status": "established",
+   "sources": [
+    "c4-cbs-house",
+    "c4-cbs-house-limits"
+   ],
+   "confidence": "moderate",
+   "revisits": [
+    "pk/2025-house",
+    "pk/c1/roster-cap-105"
+   ]
+  },
+  {
+   "slug": "half-slide-protection",
+   "domain": "technique",
+   "title": "Half-slide protection: slide one side, man the other",
+   "knowledge": "In half-slide protection one side of the line slides by gap while the other side and the running back block man-to-man. The center or quarterback points the slide toward the biggest threat. It handles stunts on the slide side and gives the back a clear blitz assignment on the man side; overload pressure to the man side is its stress point.",
+   "status": "established",
+   "sources": [
+    "c4-qfb-halfslide",
+    "c4-viqtory-protection"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "slug": "cb-bail-technique",
+   "domain": "technique",
+   "title": "Cornerback bail technique",
+   "knowledge": "In bail technique a cornerback shows press, then turns and runs to depth at the snap, usually to play a deep third or quarter. It disguises coverage and protects against vertical routes but cedes short throws. Training the eyes (reading the receiver's hips and the quarterback) is the core of press and bail play.",
+   "status": "established",
+   "sources": [
+    "c4-steelers-bail",
+    "c4-usaf-cbtech"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "slug": "wide-zone-stretch",
+   "domain": "offense",
+   "title": "Wide zone as a horizontal stretch",
+   "knowledge": "Wide (outside) zone has linemen step laterally to reach outside defenders while the back aims outside the tackle and cuts back when the front overflows. It is paired with bootleg play-action because pursuing linebackers leave the backside open, and it favours athletic linemen and one-cut backs.",
+   "status": "established",
+   "sources": [
+    "c4-coachkou-widezone",
+    "c4-wiki-zone"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "slug": "second-level-run-fits",
+   "domain": "defense",
+   "title": "Second-level run fits",
+   "knowledge": "Linebacker run fits assign each second-level defender a gap that the front leaves open, with the force and alley players defined on each side. Coaches simplify fits by tying them to the front call so defenders react rather than think; a defender who leaves his gap opens a cutback lane.",
+   "status": "established",
+   "sources": [
+    "c4-afca-runfits",
+    "c4-throwdeep-runfits"
+   ],
+   "confidence": "moderate",
+   "revisits": [
+    "pk/c1/quarters-run-fit"
+   ]
+  },
+  {
+   "slug": "ol-evaluation-length",
+   "domain": "player_development",
+   "title": "How offensive linemen are evaluated",
+   "knowledge": "Evaluators grade offensive linemen on footwork, hand placement, balance, anchor against power and recovery, with arm length treated as a key measurement for tackles because it helps keep edge rushers away. Some coaches discount length when technique is strong. These are general scouting practices; the catalog holds no player measurements or grades.",
+   "status": "established",
+   "sources": [
+    "c4-br-oleval",
+    "c4-nbc-armlength"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "slug": "spacing-concept",
+   "domain": "offense",
+   "title": "The spacing pass concept",
+   "knowledge": "Spacing puts several receivers at similar shallow depths spread across the field, creating horizontal stretches on underneath zone defenders and giving the quarterback a quick, high-percentage throw. It is common on short-yardage downs and against pressure.",
+   "status": "established",
+   "sources": [
+    "c4-usaf-spacing"
+   ],
+   "confidence": "moderate"
+  },
+  {
+   "slug": "coverage-identification",
+   "domain": "technique",
+   "title": "Identifying coverage before the snap",
+   "knowledge": "Quarterbacks and receivers identify coverage from safety depth and number (one-high or two-high), cornerback alignment and leverage, and linebacker positioning, then confirm after the snap because defenses disguise. Teaching programs reduce the read to a short formula of these cues.",
+   "status": "established",
+   "sources": [
+    "c4-usaf-coverageid"
+   ],
+   "confidence": "moderate"
+  }
+ ]
+}

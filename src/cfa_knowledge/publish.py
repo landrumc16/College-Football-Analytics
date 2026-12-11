@@ -177,6 +177,36 @@ def build_research(catalog, records=None):
     return {"schema": "cfa-knowledge-research/1", **out}
 
 
+def build_expertise(catalog, records=None):
+    """The expertise departments as filed (ninth pass), with the indicator registry and the lens definitions."""
+    from . import expertise
+    from .demonstrations import lens_catalog
+    from .ninth_studies import STUDIES
+    records = records if records is not None else catalog.current(["concept", "technique_rubric"], audience="public")
+    departments = {}
+    for r in records:
+        p = r["payload"]
+        if r["kind"] in ("concept", "technique_rubric") and p.get("department") and "expertise" in r["facets"].get("subject", []):
+            departments.setdefault(p["department"], {"title": p["department_title"], "entries": []})["entries"].append(
+                {"ref": ref(r), **{k: p[k] for k in ("id", "kind", "topic", "title", "definition", "explanation", "evidence_status",
+                                                     "indicators", "deepens", "related", "sources", *expertise.RUBRIC_FIELDS) if k in p}})
+    for d in departments.values():
+        d["entries"].sort(key=lambda e: (e["topic"], e["title"]))
+    # Study records carry permanent identifiers; the registered study name is in the title (research_cycle files them).
+    names = {f.__name__.replace("_", " ") for f in STUDIES}
+    studies = sorted(({"ref": ref(r), "study": r["title"].split(": ", 1)[1], "kind": r["kind"], "supported": r["kind"] == "finding",
+                       "question": r["payload"].get("question"), "conclusion": r["payload"].get("conclusion"),
+                       "practical_importance": (r["payload"].get("result") or {}).get("practical_importance"),
+                       "limitations": r["payload"].get("limitations", [])}
+                      for r in records if r["kind"] in ("finding", "null_result") and r["payload"]
+                      and r["title"].split(": ", 1)[-1] in names and r["payload"].get("status") != "superseded"), key=lambda x: x["study"])
+    data = expertise.load()
+    return {"schema": "cfa-knowledge-expertise/1", "departments": {k: departments[k] for k in expertise.DEPARTMENTS if k in departments},
+            "indicators": data["indicators"]["indicators"], "not_in_catalog": data["indicators"]["not_in_catalog"],
+            "indicator_note": expertise.INDICATOR_NOTE, "lenses": lens_catalog(), "studies": studies,
+            "sources": data["sources"]["sources"], "authorship": data["departments"]["offense"]["authorship"]}
+
+
 def publish(catalog, out_dir, season=2026, channel="essential", programs=False):
     """Publish one generation atomically and verify it by reading it back. Returns the receipt.
 
@@ -196,6 +226,7 @@ def publish(catalog, out_dir, season=2026, channel="essential", programs=False):
     files["facts.json"] = _write(staging / "facts.json", dict(build_facts(catalog, season, records), fingerprint=catalog.fingerprint()))
     files["catalog.json"] = _write(staging / "catalog.json", build_catalog_index(catalog, season, records))
     files["research.json"] = _write(staging / "research.json", build_research(catalog, records))
+    files["expertise.json"] = _write(staging / "expertise.json", build_expertise(catalog, records))
     generation = len(catalog.generations(channel)) + 1
     # The partitioned index lives in a generation-numbered folder, so a reader holding the previous manifest still finds
     # the partitions it names while this generation is moved into place.
