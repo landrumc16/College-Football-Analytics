@@ -24,7 +24,20 @@ In the restore cycle, backup and catalog start together took 450 s of the 496 s 
 | Backup (with verify) | not measured separately | 16.4 s |
 | Restore (with verify) | not measured separately | 12.2 s; fingerprint identical |
 
-The CI figures for the library branch will replace these local figures once its acceptance run completes. Local and CI timings are not interchangeable.
+**After the change, on CI.** Library branch acceptance at `905b0be8` (CI run 48778092125, same runner type, synthetic forced cycles; all 9 checks passed):
+
+| Cycle | Total | Catalog start | Intake | Publish | Backup | Library audit | Peak memory |
+|---|---|---|---|---|---|---|---|
+| 1 rebuild | 524.6 s | 473.4 s | 1.5 s | 36.0 s | 7.0 s | 6.7 s | 862 MB |
+| 2 restore | 60.6 s | 5.7 s | 1.4 s | 39.4 s | 6.6 s | 7.5 s | 1,039 MB |
+| 3 rejected artifact | 60.0 s | 5.7 s | 0.0 s | 40.2 s | 6.7 s | 7.4 s | 985 MB |
+| 4 recovered | 94.7 s | 5.7 s | 1.4 s | 38.6 s | 0.0 s | 6.7 s | 1,057 MB |
+| 5 corrupted latest backup | 61.3 s | 6.1 s | 1.4 s | 39.8 s | 6.7 s | 7.3 s | 1,042 MB |
+
+- **The normal (restore) cycle fell from 495.6 s to 60.6 s.** Of the 60.6 s, about 46.5 s leads to verified publication; the other 14.1 s is maintenance after publication (backup and audit).
+- **Publication is now the largest step,** at about 40 s for 144 files.
+- **A rebuild from the repository** (first cycle, or no usable backup) still takes about 8 minutes. That is the cost of re-filing 65,000 records, which is why backups are kept.
+- **Cycle 5** rejected the corrupted latest backup, restored the previous one, and verified publication within the time limit.
 
 ## 2. Publication latency separated from maintenance
 

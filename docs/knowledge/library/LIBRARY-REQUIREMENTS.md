@@ -21,6 +21,6 @@ These obligations come from the Stage 2 operational acceptance directive (2026-1
 | LA-15 | Queue bound and emergency stop | implemented | records-room-stage2.yml concurrency and dormant switch |
 | LA-16 | Independent publication path | deferred | Planned only; activation requires owner approval |
 | LA-17 | Research contributor package | implemented | RESEARCH-CONTRIBUTOR-INTAKE.md |
-| LA-18 | Aggregate draft outcomes from a permitted source | partial | Approved bounded CFBD acquisition; aggregates only; no individual player records |
+| LA-18 | Aggregate draft outcomes from a permitted source | partial | Approved bounded CFBD acquisition (aggregates only; no individual player records). Run 48778092273 on 2026-12-11 was **withheld by the quota preflight**: 205 calls remained until the 2027-01-01 reset, below the 300-call reserve plus 14 planned. No call was made. Rerun after the reset |
 
 Status meanings follow the requirements ledger. **Partial** means the remaining work is named in the last column, and it usually needs external review or owner approval.
