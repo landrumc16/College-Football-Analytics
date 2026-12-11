@@ -56,24 +56,35 @@ def _open(root):
     return Catalog(root / "catalog.sqlite", root / "objects")
 
 
+def _backups(backup_in):
+    if not backup_in:
+        return []
+    return [Path(b) for b in ([backup_in] if isinstance(backup_in, (str, Path)) else backup_in) if b]
+
+
 def _start_catalog(backup_in, work):
-    """Restore the last good backup; rebuild from the repository only when there is none (or it fails verification)."""
+    """Restore the newest backup that verifies; fall back to older retained backups, and rebuild from the repository only
+    when none verifies (bounded retention keeps the two newest verified backups)."""
     from . import recovery
     cat_dir = Path(work) / "catalog"
-    shutil.rmtree(cat_dir, ignore_errors=True)
-    if backup_in and (Path(backup_in) / "backup-manifest.json").exists():
+    rejected = []
+    for b in _backups(backup_in):
+        shutil.rmtree(cat_dir, ignore_errors=True)
+        if not (b / "backup-manifest.json").exists():
+            rejected.append({"backup": str(b), "reason": "no backup manifest"})
+            continue
         try:
-            restored = recovery.restore(backup_in, cat_dir)
-            return _open(cat_dir), {"method": "restored", "fingerprint": restored["fingerprint"]}
-        except (ValueError, OSError) as exc:
-            shutil.rmtree(cat_dir, ignore_errors=True)
-            reason = f"backup rejected: {exc}"
-    else:
-        reason = "no previous backup"
+            restored = recovery.restore(b, cat_dir)
+            return _open(cat_dir), {"method": "restored", "fingerprint": restored["fingerprint"], "backup": str(b),
+                                    "fallback": bool(rejected), "rejected_backups": rejected}
+        except (ValueError, OSError, KeyError) as exc:
+            rejected.append({"backup": str(b), "reason": f"{type(exc).__name__}: {exc}"[:200]})
+    shutil.rmtree(cat_dir, ignore_errors=True)
     from .importers import populate
     catalog = _open(cat_dir)
     populate(catalog, history=True)
-    return catalog, {"method": "rebuilt", "reason": reason, "fingerprint": catalog.fingerprint()}
+    return catalog, {"method": "rebuilt", "reason": "no previous backup" if not rejected else "every retained backup rejected",
+                     "rejected_backups": rejected, "fingerprint": catalog.fingerprint()}
 
 
 def _ledger_items(path):
@@ -104,7 +115,7 @@ def _chains(catalog, receipt_id, doc, production, t):
 
 
 def run(root=".", work="build/stage2", backup_in=None, ledger="operations/latency-ledger.json", season=2026,
-        trigger=None, force=False, tamper_artifact=None, tamper_publication=False, clock=time.time):
+        trigger=None, force=False, tamper_artifact=None, tamper_publication=False, clock=time.time, audit="structural"):
     """One Stage 2 cycle. `force` runs regardless of RECORDS_ROOM_STAGE (acceptance only); tamper_* inject faults (tests)."""
     from . import recovery
     from .intake import ARTIFACTS, Intake
@@ -178,10 +189,11 @@ def run(root=".", work="build/stage2", backup_in=None, ledger="operations/latenc
             item["chain"]["readback"] = {"at": _iso(readback), "origin": "local"}
     else:  # discard this cycle: the previous backup is the restore point, and its generation is republished
         recovered = {"reason": "independent verification failed", "mismatched": check["mismatched"]}
-        if backup_in and (Path(backup_in) / "backup-manifest.json").exists():
+        restore_point = start.get("backup") if start["method"] == "restored" else None
+        if restore_point:
             shutil.rmtree(work / "catalog", ignore_errors=True)
             shutil.rmtree(publish_dir, ignore_errors=True)
-            recovery.restore(backup_in, work / "catalog")
+            recovery.restore(restore_point, work / "catalog")
             catalog = _open(work / "catalog")
             publish(catalog, publish_dir, season=season, programs=True)
             recovered.update({"restored_previous": True, "republished": verify_generation(publish_dir)})
@@ -194,15 +206,24 @@ def run(root=".", work="build/stage2", backup_in=None, ledger="operations/latenc
     shutil.rmtree(backup_out, ignore_errors=True)
     backup = None if recovered else {k: v for k, v in recovery.backup(catalog, backup_out).items() if k != "objects"}
     steps["backup"] = round(clock() - t2, 3)
+    library = None
+    if audit:  # Library Administration: after publication, so audits never delay essential publication
+        t3 = clock()
+        library = _library_audit(work / "catalog", start, backup_out if backup else None, audit)
+        steps["library_audit"] = round(clock() - t3, 3)
     usage = resource.getrusage(resource.RUSAGE_SELF)
     receipt = {
         "schema": SCHEMA, "stage": stage, "ran": True, "forced": bool(force), "trigger_run": trigger,
         "started_at": _iso(started), "seconds": round(clock() - started, 3), "steps": steps,
+        "phases": {"to_verified_publication": round(readback - started, 3),
+                   "of_which_catalog_start": steps["start_catalog"],
+                   "maintenance_after_publication": round(steps["backup"] + steps.get("library_audit", 0), 3),
+                   "rule": "publication latency ends at independent read-back; backup and library audit run after it"},
         "catalog_start": start, "mechanisms": mechanisms, "filing_failures": filing_failures,
         "rejected_artifacts": sorted(m for m, v in mechanisms.items() if v["status"] == "rejected"),
         "publication": {"generation": publication.get("generation"), "files": check["files"],
                         "verified": check["ok"], "mismatched": check["mismatched"]},
-        "recovered": recovered, "backup": backup, "knowledge": knowledge,
+        "recovered": recovered, "backup": backup, "knowledge": knowledge, "library": library,
         "research": {"due": new_season, "note": "studies re-run off the game-day path when a new season is filed"},
         "measurement": {"items": len(items), "report": chain_report(items) if items else None,
                         "clock_rule": "segments are timed only when both ends share a clock; mixed segments are excluded"},
@@ -213,6 +234,22 @@ def run(root=".", work="build/stage2", backup_in=None, ledger="operations/latenc
     }
     receipt["items"] = items[:500]
     return receipt
+
+
+def _library_audit(cat_dir, start, backup_out, depth):
+    """Independent library audit of this cycle's catalog. The history seal travels with the backup: the audit checks the
+    previous seal, and the next backup carries a new one."""
+    from . import library_audit
+    seal = None
+    if start.get("method") == "restored" and (Path(start["backup"]) / "history-seal.json").exists():
+        seal = json.loads((Path(start["backup"]) / "history-seal.json").read_text())
+    result = library_audit.audit(cat_dir, history_seal=seal, semantic=(depth == "full"))
+    if backup_out:
+        (Path(backup_out) / "history-seal.json").write_text(json.dumps(library_audit.seal(cat_dir)))
+    (Path(cat_dir).parent / "library-audit.json").write_text(json.dumps(result, indent=1, sort_keys=True))
+    return {"depth": depth, "seal_checked": seal is not None, "summary": result["summary"],
+            "seconds": result["coverage"]["seconds"],
+            "critical": [f["summary"] for f in result["findings"] if f["severity"] == "critical"][:10]}
 
 
 def _knowledge_checks(root):
@@ -236,7 +273,7 @@ ACCEPTANCE_TIME_LIMIT = 900  # seconds per cycle that starts from a backup (a re
 def check_receipts(folder):
     """Acceptance verdicts for the four forced cycles and the dormant default (workflow acceptance job)."""
     r = {p.stem: json.loads(p.read_bytes()) for p in sorted(Path(folder).glob("*.json")) if p.stem != "acceptance"}
-    one, two, bad, rec = (r.get(k, {}) for k in ("1-rebuild", "2-restore", "3-rejected", "4-recovered"))
+    one, two, bad, rec, fb = (r.get(k, {}) for k in ("1-rebuild", "2-restore", "3-rejected", "4-recovered", "5-fallback"))
     checks = {
         "dormant_by_default": r.get("0-dormant", {}).get("ran") is False,
         "rebuild_files_and_verifies": one.get("catalog_start", {}).get("method") == "rebuilt"
@@ -251,7 +288,13 @@ def check_receipts(folder):
         and (rec.get("recovered") or {}).get("restored_previous") is True
         and ((rec.get("recovered") or {}).get("republished") or {}).get("ok") is True and rec.get("backup") is None,
         "knowledge_valid": all(v["ok"] for x in (one, two) for kind in (x.get("knowledge") or {}).values() for v in kind.values()),
-        "restored_cycles_within_time_limit": all(x.get("seconds", 1e9) <= ACCEPTANCE_TIME_LIMIT for x in (two, bad, rec)),
+        "corrupted_latest_backup_falls_back": fb.get("catalog_start", {}).get("method") == "restored"
+        and fb.get("catalog_start", {}).get("fallback") is True
+        and fb.get("catalog_start", {}).get("fingerprint") == (one.get("backup") or {}).get("fingerprint")
+        and fb.get("publication", {}).get("verified") is True,
+        "library_audit_ran": all((x.get("library") or {}).get("summary") is not None for x in (one, two, fb))
+        and (two.get("library") or {}).get("seal_checked") is True,
+        "restored_cycles_within_time_limit": all(x.get("seconds", 1e9) <= ACCEPTANCE_TIME_LIMIT for x in (two, bad, rec, fb)),
     }
     timings = {k: {"seconds": v.get("seconds"), "steps": v.get("steps"), "resources": v.get("resources")}
                for k, v in r.items() if v.get("ran")}
@@ -268,7 +311,8 @@ def main(argv=None):
         return 0 if verdict["passed"] else 1
     ap = argparse.ArgumentParser(prog="cfa_knowledge.parallel")
     ap.add_argument("--work", default="build/stage2")
-    ap.add_argument("--backup-in")
+    ap.add_argument("--backup-in", action="append", help="newest first; repeat for retained older backups")
+    ap.add_argument("--audit", choices=["none", "structural", "full"], default="structural")
     ap.add_argument("--ledger", default="operations/latency-ledger.json")
     ap.add_argument("--season", type=int, default=2026)
     ap.add_argument("--trigger")
@@ -277,7 +321,8 @@ def main(argv=None):
     ap.add_argument("--tamper-artifact")
     ap.add_argument("--tamper-publication", action="store_true")
     a = ap.parse_args(argv)
-    receipt = run(".", a.work, a.backup_in, a.ledger, a.season, a.trigger, a.force, a.tamper_artifact, a.tamper_publication)
+    receipt = run(".", a.work, a.backup_in, a.ledger, a.season, a.trigger, a.force, a.tamper_artifact, a.tamper_publication,
+                  audit=None if a.audit == "none" else a.audit)
     text = json.dumps(receipt, indent=1, sort_keys=True) + "\n"
     if a.to:
         Path(a.to).parent.mkdir(parents=True, exist_ok=True)

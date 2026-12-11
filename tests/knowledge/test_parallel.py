@@ -49,7 +49,8 @@ def test_stage2_workflow_is_gated_read_only_and_separate_from_production():
 
 def test_acceptance_verdict_needs_every_forced_cycle_to_behave(tmp_path):
     ok = {"ran": True, "seconds": 500, "filing_failures": 0, "publication": {"verified": True}, "recovered": None,
-          "knowledge": {"learning_cycles": {"a.json": {"ok": True}}, "contributions": {}}}
+          "knowledge": {"learning_cycles": {"a.json": {"ok": True}}, "contributions": {}},
+          "library": {"summary": {"by_severity": {}}, "seal_checked": True}}
     receipts = {
         "0-dormant": {"ran": False},
         "1-rebuild": {**ok, "seconds": 1500, "catalog_start": {"method": "rebuilt"}, "backup": {"fingerprint": "f1"}},
@@ -57,6 +58,8 @@ def test_acceptance_verdict_needs_every_forced_cycle_to_behave(tmp_path):
         "3-rejected": {**ok, "rejected_artifacts": ["cfbd_refresh"], "mechanisms": {"cfbd_refresh": {"status": "rejected"}}},
         "4-recovered": {**ok, "publication": {"verified": False}, "backup": None,
                         "recovered": {"restored_previous": True, "republished": {"ok": True}}},
+        "5-fallback": {**ok, "catalog_start": {"method": "restored", "fingerprint": "f1", "fallback": True,
+                                               "rejected_backups": [{"backup": "b0", "reason": "corrupt"}]}},
     }
     for name, r in receipts.items():
         (tmp_path / f"{name}.json").write_text(json.dumps(r))
@@ -68,3 +71,29 @@ def test_acceptance_verdict_needs_every_forced_cycle_to_behave(tmp_path):
         (tmp_path / f"{name}.json").write_text(json.dumps(r))
     failed = {k for k, v in parallel.check_receipts(tmp_path)["checks"].items() if not v}
     assert failed == {"failed_verification_restores_previous", "restore_resumes_from_backup"}
+    receipts["4-recovered"]["recovered"]["restored_previous"] = True
+    receipts["2-restore"]["catalog_start"]["fingerprint"] = "f1"
+    receipts["5-fallback"]["catalog_start"]["fallback"] = False
+    receipts["2-restore"]["library"] = None
+    for name, r in receipts.items():
+        (tmp_path / f"{name}.json").write_text(json.dumps(r))
+    failed = {k for k, v in parallel.check_receipts(tmp_path)["checks"].items() if not v}
+    assert failed == {"corrupted_latest_backup_falls_back", "library_audit_ran"}
+
+
+def test_a_corrupted_latest_backup_falls_back_to_the_previous_one(tmp_path):
+    from cfa_knowledge import recovery
+    from cfa_knowledge.library_fixtures import Fixture
+    fx = Fixture(tmp_path / "fx")
+    fx.build()
+    older, latest = tmp_path / "b-older", tmp_path / "b-latest"
+    recovery.backup(fx.cat, older)
+    recovery.backup(fx.cat, latest)
+    sqlite = latest / "catalog.sqlite"
+    raw = bytearray(sqlite.read_bytes())
+    raw[len(raw) // 2] ^= 0x01
+    sqlite.write_bytes(bytes(raw))
+    catalog, start = parallel._start_catalog([latest, tmp_path / "missing", older], tmp_path / "w")
+    assert start["method"] == "restored" and start["fallback"] is True and start["backup"] == str(older)
+    assert [r["backup"] for r in start["rejected_backups"]] == [str(latest), str(tmp_path / "missing")]
+    assert start["fingerprint"] == fx.cat.fingerprint() == catalog.fingerprint()

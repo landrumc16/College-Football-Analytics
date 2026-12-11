@@ -1,0 +1,313 @@
+{
+ "accuracy_statement": "No factual or classification accuracy percentage is reported: structural checks cover every record, but factual content was examined only for the sample stated above.",
+ "audit_seconds": 9.26,
+ "audit_timings": {
+  "catalog": 1.04,
+  "collection": 4.38,
+  "knowledge_and_research": 0.53,
+  "operational": 1.12,
+  "relationship": 0.53,
+  "source": 0.85
+ },
+ "auditor_defects_corrected": [
+  {
+   "check": "association_consistency",
+   "defect": "membership member_of target compared with program_id; it is the conference",
+   "effect": "138 false alerts in the first audit",
+   "fix": "compare with conference_id"
+  },
+  {
+   "check": "duplicate_identity",
+   "defect": "null natural keys grouped as equal",
+   "effect": "venue false alert",
+   "fix": "skip records with a missing key"
+  },
+  {
+   "check": "forecast_chronology",
+   "defect": "timestamps compared as strings",
+   "effect": "risk of wrong order across offsets",
+   "fix": "parse to aware UTC"
+  },
+  {
+   "check": "forecast_chronology",
+   "defect": "the corrected label ('recorded after kickoff (not a pregame forecast...)') matched the word 'pregame'",
+   "effect": "20 false criticals after the correction",
+   "fix": "a positive pregame claim is required; near-miss fixture N06 added"
+  },
+  {
+   "check": "outbox_delivery",
+   "defect": "fresh pending changes reported as undelivered",
+   "effect": "near-miss false alert",
+   "fix": "medium only after 24 hours"
+  },
+  {
+   "check": "operational (outbox coverage)",
+   "defect": "quadratic NOT EXISTS query",
+   "effect": "182 s of a 191 s audit",
+   "fix": "index outbox(record_id, version) and set comparison"
+  }
+ ],
+ "corrections_completed": 5,
+ "coverage": {
+  "by_cabinet": {
+   "AN": 3213,
+   "CO": 1588,
+   "EV": 995,
+   "GE": 15551,
+   "HI": 2035,
+   "ID": 785,
+   "PL": 4795,
+   "RA": 655,
+   "RE": 1582,
+   "RS": 582,
+   "SC": 452,
+   "SE": 1886,
+   "ST": 31032
+  },
+  "cabinets": 13,
+  "checks_run": 44,
+  "drawers": 32
+ },
+ "drill_down": [
+  {
+   "check": "restricted_host_citation",
+   "id": "LAF-7f6250ed7d",
+   "severity": "critical",
+   "status": "learn",
+   "summary": "7 record(s) cite www.espn.com, whose status is excluded"
+  },
+  {
+   "check": "forecast_chronology",
+   "id": "LAF-f8ae1ce8b4",
+   "severity": "critical",
+   "status": "learn",
+   "summary": "34 forecast(s) labelled pregame were issued after kickoff (possible data leakage)"
+  },
+  {
+   "check": "missing_required_relationship",
+   "id": "LAF-6c7a4e8297",
+   "severity": "medium",
+   "status": "learn",
+   "summary": "1704 membership record(s) lack a required member_of relationship to a organization"
+  },
+  {
+   "check": "association_consistency",
+   "id": "LAF-3ae1681464",
+   "severity": "high",
+   "status": "learn",
+   "summary": "5 relationship(s) forecast -forecasts-> game: forecast teams differ from the game it forecasts"
+  },
+  {
+   "check": "duplicate_identity",
+   "id": "LAF-a30853f202",
+   "severity": "high",
+   "status": "learn",
+   "summary": "13 concept natural key(s) are held by more than one authoritative record"
+  },
+  {
+   "check": "epistemic_consistency",
+   "id": "LAF-21eb7eafe0",
+   "severity": "medium",
+   "status": "investigate",
+   "summary": "40 record(s) are marked verified while their own evidence status says citation needed or unverified"
+  },
+  {
+   "check": "program_specific_claims",
+   "id": "LAF-3d3c2ec7f7",
+   "severity": "medium",
+   "status": "investigate",
+   "summary": "12 record(s) state program-specific tactical facts supported only by general references; route to the Research Librarian"
+  },
+  {
+   "check": "open_conflicts",
+   "id": "LAF-9d5a1c2b62",
+   "severity": "info",
+   "status": "close",
+   "summary": "5 conflict case(s) remain unresolved (documented, held for review)"
+  },
+  {
+   "check": "quarantine_register",
+   "id": "LAF-cacd09d2e3",
+   "severity": "info",
+   "status": "close",
+   "summary": "31 record(s) are quarantined (withdrawn from public retrieval, history kept)"
+  },
+  {
+   "check": "contradiction_register",
+   "id": "LAF-4b4be3b5c9",
+   "severity": "info",
+   "status": "close",
+   "summary": "20 documented contradiction(s) remain open (recorded as contradictory evidence)"
+  }
+ ],
+ "findings": {
+  "by_category": {
+   "collection": 1,
+   "knowledge": 3,
+   "operational": 2,
+   "relationship": 2,
+   "research": 1,
+   "source": 1
+  },
+  "by_severity": {
+   "critical": 2,
+   "high": 2,
+   "info": 3,
+   "medium": 3
+  },
+  "total": 10,
+  "unresolved": 2,
+  "unresolved_by_severity": {
+   "medium": 2
+  }
+ },
+ "generated_at": "2026-12-11T13:12:23+00:00",
+ "independently_verified": 5,
+ "inspected": {
+  "payloads_rehashed": 65176,
+  "records_independently_examined_for_facts": 0,
+  "records_semantically_checked_by_rules": 734,
+  "records_structurally_checked": 65151
+ },
+ "next_responsibilities": [
+  "external review of the 60-item package (ChatGPT Work and Grok, independently)",
+  "Research Librarian review of 40 verified-but-uncited and 12 program-specific records",
+  "CFBD draft acquisition after the 2027-01-01 quota reset, with the permission and quota preflight repeated"
+ ],
+ "quarantined": [
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:08434bc1-7329-5843-b0b9-83837feaa61b"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:0960810b-8abf-5e56-9c91-d4d6eb53f839"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:10298975-d35c-597d-80d9-62902df673cf"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:10c6a269-dc94-5df0-85e4-da0a05de93dc"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:115d7097-4c09-5706-be1f-6b7ecdea9277"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:116f87cc-9f18-5e48-a79f-e3dae6b94cfd"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:12020efd-70a9-545f-88ce-56e9b2dbd1a5"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:1eea1849-ca97-58d6-a931-352cd63adf0d"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:2cc97a49-6e7c-5fd9-ac4f-fe99e987bb56"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:30966594-1a41-5516-95e5-9e795b1b5e16"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:324386db-1361-5499-84b9-a47ebb184dc4"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:39f8e82a-c4ac-5d31-84ae-eb9bd9db9a63"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:4525cd87-5fd9-540d-aeb9-8b79e308b36d"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:4b6faa13-e710-557c-b74d-3415e1c391e5"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:5485e576-dc2d-518e-b9c2-f7e3d2f5b67a"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:5f82f8d0-e427-5ca0-a68d-0b703497ba27"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:6e7cd1ab-f2f5-599d-b87e-78687811adef"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:72e43d4c-0a4d-55a8-822e-bfcadcf60a64"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:7c6971b1-90dd-5b5a-b8db-0be6dece9586"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:8246b3c3-edbe-5d86-be51-c8372a02df1b"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:8422e43e-7ad1-5bab-831a-0f431744a52d"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:8e51f3c6-ef66-5af7-af3f-adf058290b47"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:9aee2406-4229-5d5f-aa99-b5e5d7343763"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:9c06300a-00cc-51ce-a5e9-38b8c462b520"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:a785f46e-b120-5736-88da-56367d67d1b6"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:c0119898-d5a8-5851-becb-892bdfc8bbee"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:c213a066-a939-56fd-8b67-09781f70d578"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:c67f1a2e-b2ce-5ae9-8881-37ff22a6ac9c"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:c902e4e4-4449-5089-b0bc-035b492b9f8e"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:e9704766-de25-5b14-bc37-32b6257c68df"
+  },
+  {
+   "finding": "initial-audit/restricted_host_citation",
+   "record_id": "urn:cfa:source:f3042ffe-4656-5982-88ea-dc866d5f3dc0"
+  }
+ ],
+ "recurring_systemic_problems": [],
+ "schema": "cfa-library-administration-report/1",
+ "source_permission_concerns": [
+  "LAF-7f6250ed7d"
+ ],
+ "totals": {
+  "records": 65151,
+  "relationships": 113060,
+  "versions": 65176
+ }
+}

@@ -101,6 +101,7 @@ CREATE INDEX IF NOT EXISTS alias_record ON aliases(record_id);
 CREATE TABLE IF NOT EXISTS observations(key TEXT PRIMARY KEY, input_hash TEXT, record_id TEXT, version INTEGER);
 CREATE TABLE IF NOT EXISTS outbox(seq INTEGER PRIMARY KEY AUTOINCREMENT, topic TEXT, record_id TEXT, version INTEGER,
   at TEXT, payload TEXT, delivered_generation INTEGER);
+CREATE INDEX IF NOT EXISTS outbox_record ON outbox(record_id, version);
 CREATE TABLE IF NOT EXISTS control(seq INTEGER PRIMARY KEY AUTOINCREMENT, record_id TEXT, action TEXT, at TEXT, reason TEXT);
 CREATE TABLE IF NOT EXISTS generations(generation INTEGER PRIMARY KEY AUTOINCREMENT, channel TEXT, at TEXT,
   outbox_through INTEGER, manifest_sha256 TEXT, records INTEGER);

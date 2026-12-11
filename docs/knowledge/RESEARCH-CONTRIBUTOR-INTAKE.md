@@ -38,3 +38,21 @@ Sources are references, not acquisitions. The host register is `data/knowledge/p
 ## Requesting a contribution
 
 Send the contributor the template, the gap (question and entries) and this page. Ask for one JSON file that passes `validate`. If it fails, return the listed problems; the validator states each one in plain words.
+
+## Research contributor package (Stage 2 operational acceptance, 2026-12-11)
+
+This package is for ChatGPT Work, Grok and Claude. Each contributor works independently. No contributor's output counts as verified merely because another AI system agrees with it.
+
+| Part | Where |
+|---|---|
+| Library inventory: cabinets, drawers, types and required fields | `library/FILING-STANDARDS.md`, `data/knowledge/library/filing-standards.json` |
+| Priorities | `INSTITUTIONAL-AGENDA.md` (one row per responsibility) |
+| Open questions | Findings at *investigate* or *classify* in `data/knowledge/library/findings.json`: 40 verified records that need citations, 12 program-specific claims that need program-level evidence, and 13 concept/deep-profile pairs |
+| Classification rules | `library/FILING-STANDARDS.md`; candidates are screened by `library.inspect` before filing |
+| Factual review work | `library/INDEPENDENT-AUDIT-PACKAGE.md` (60 items) |
+| How contributions are checked | `research_intake validate`, then librarian review, then the audit protocol (`library/AUDIT-PROTOCOL.md`) |
+| How corrections are made | `library/CORRECTION-PROCEDURES.md` |
+
+**Librarian review is required before any contribution changes an authoritative record.** An inspection that returns questions sends the contribution to the review queue. Nothing uncertain is promoted automatically.
+
+Contributors may not use paid services on the project's behalf. Football Study Hall and X&O Labs stay pending until their terms are verified.

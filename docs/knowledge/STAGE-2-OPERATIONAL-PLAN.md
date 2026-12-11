@@ -133,3 +133,15 @@ The 5-minute game-result target is kept as the objective. It counts as **met** o
 - each item has a timestamp chain, and mixed-clock segments are excluded, never timed.
 
 The 95%-within-5-minutes objective is judged only on representative regular-season coverage. Representative timing evidence cannot exist before the 2027 season.
+
+## 14. Library administration and sustainability additions (2026-12-11)
+
+Each cycle now does three more things:
+
+1. **Bounded retention and fallback.** It keeps the latest and previous backups, and falls back to the previous one when the latest is corrupt.
+2. **Separate phase timings.** The receipt reports publication latency separately from maintenance.
+3. **A structural library audit after publication.** It never delays publication, and a seal stored with the backup makes historical changes detectable.
+
+Acceptance adds Cycle 5 (corrupted latest backup) and the deliberate-error suite. See `library/SUSTAINABILITY-REPORT.md` and `library/AUDIT-PROTOCOL.md`.
+
+Activation is still governed by section 12 and needs owner approval.

@@ -11,6 +11,7 @@ import json
 import os
 import re
 from collections import Counter
+from datetime import datetime, timezone
 from pathlib import Path
 
 from .catalog import Catalog, digest
@@ -542,6 +543,10 @@ class Importer:
         if rid in self.versions:
             return
         links = [self.link("uses_methodology", model), self.link("documents", ev)]
+        if game and mode.startswith("archived") and not _before_kickoff(issued_at, self.catalog.resolve(game)):
+            # Library audit finding (forecast chronology): a forecast recorded at or after kickoff is never a pregame
+            # forecast. Production already excludes these (pipeline: published < kickoff); the catalog now says so too.
+            mode = AFTER_KICKOFF
         if game:
             # Upcoming-game forecasts depend on the exact game version they were computed for, so a later kickoff
             # or result marks them Update Pending; archived pregame forecasts only cite the game.
@@ -709,6 +714,22 @@ def organization_registry(write=True):
     return registry
 
 
+AFTER_KICKOFF = "recorded after kickoff (not a pregame forecast; excluded from pregame accountability)"
+
+
+def _before_kickoff(issued_at, game):
+    """The production rule (cfb_analytics.pipeline): a forecast counts as pregame only if recorded before kickoff."""
+    def aware(value):
+        try:
+            t = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        except (TypeError, ValueError):
+            return None
+        return t.astimezone(timezone.utc) if t.tzinfo else None
+    kickoff = aware((game.get("payload") or {}).get("start_date")) if game.get("available") else None
+    recorded = aware(issued_at)
+    return recorded is not None and kickoff is not None and recorded < kickoff
+
+
 def populate(catalog: Catalog, history: bool = True, identities: Identities | None = None):
     """Current-season knowledge, then (history=True) the retained 2016-2025 record and every engine input."""
     identities = identities or Identities(load_registry())
@@ -756,4 +777,8 @@ def populate(catalog: Catalog, history: bool = True, identities: Identities | No
         from . import research_intake
         imp.discovery["contributions"] = learning_cycle.file_cycles(imp, research_intake.CONTRIBUTIONS, research_intake.validate,
                                                                     "Research contribution")
+    # Library Administration: records the librarians quarantined stay withdrawn from public retrieval on every rebuild
+    # (reversible control events; history is kept).
+    from . import library
+    imp.quarantine = library.apply_quarantine(catalog)
     return imp
