@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-11T09:24:53.014163+00:00",
+ "retrieved_at": "2026-12-11T09:55:11.415720+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -8,8 +8,11 @@
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
  "unreadable": [
-  "Minnesota: HTTPError",
-  "TCU: HTTPError"
+  "Liberty: HTTPError",
+  "Maryland: HTTPError",
+  "Oklahoma: HTTPError",
+  "Wake Forest: HTTPError",
+  "Big Ten: RemoteDisconnected"
  ],
  "games": [
   {
@@ -434,14 +437,10 @@
    "away": "New Mexico",
    "neutral_site": true,
    "start_date": "2026-12-24T02:00:00Z",
-   "venue": "Frisco, Texas",
+   "venue": "Frisco, TX",
    "label": "",
    "status": "verified",
    "sources": [
-    {
-     "publisher": "https://libertyflames.com",
-     "url": "https://libertyflames.com/calendar.ashx/calendar.ics?sport_id=3"
-    },
     {
      "publisher": "https://conferenceusa.com",
      "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2"
@@ -591,10 +590,14 @@
    "away": "UCF",
    "neutral_site": true,
    "start_date": "2026-12-27T00:30:00Z",
-   "venue": "(Cactus Bowl) Tempe, Ariz. / Mountain America Stadium",
+   "venue": "Tempe, AZ",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
+    {
+     "publisher": "https://gophersports.com",
+     "url": "https://gophersports.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
     {
      "publisher": "https://big12sports.com",
      "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
@@ -823,33 +826,14 @@
    ]
   },
   {
-   "home": "Boise State",
-   "away": "Wake Forest",
-   "neutral_site": true,
-   "start_date": "2027-01-02T01:00:00Z",
-   "venue": "Pasadena, Calif.",
-   "label": "",
-   "status": "pending",
-   "sources": [
-    {
-     "publisher": "https://godeacs.com",
-     "url": "https://godeacs.com/calendar.ashx/calendar.ics?sport_id=4"
-    }
-   ]
-  },
-  {
    "home": "Oklahoma",
    "away": "Wisconsin",
    "neutral_site": true,
    "start_date": "2027-01-02T17:00:00Z",
-   "venue": "Camping World Stadium",
+   "venue": "Orlando, Fla.",
    "label": "",
-   "status": "verified",
+   "status": "pending",
    "sources": [
-    {
-     "publisher": "https://soonersports.com",
-     "url": "https://soonersports.com/calendar.ashx/calendar.ics?sport_id=2"
-    },
     {
      "publisher": "https://uwbadgers.com",
      "url": "https://uwbadgers.com/calendar.ashx/calendar.ics?sport_id=1"
