@@ -1,15 +1,13 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-11T18:16:29.377828+00:00",
+ "retrieved_at": "2026-12-11T18:46:32.403882+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [
-  "Tennessee: TimeoutError"
- ],
+ "unreadable": [],
  "games": [
   {
    "home": "Army",
@@ -165,6 +163,21 @@
     {
      "publisher": "https://big12sports.com",
      "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
+    }
+   ]
+  },
+  {
+   "home": "Iowa",
+   "away": "Tennessee",
+   "neutral_site": true,
+   "start_date": "2026-12-19T17:00:00Z",
+   "venue": "Knoxville, Tenn., Neyland Stadium",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://utsports.com",
+     "url": "https://utsports.com/calendar.ashx/calendar.ics?sport_id=2"
     }
    ]
   },
