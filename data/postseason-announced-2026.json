@@ -1,13 +1,16 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-11T05:35:48.954147+00:00",
+ "retrieved_at": "2026-12-11T09:24:53.014163+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "Minnesota: HTTPError",
+  "TCU: HTTPError"
+ ],
  "games": [
   {
    "home": "Army",
@@ -588,14 +591,10 @@
    "away": "UCF",
    "neutral_site": true,
    "start_date": "2026-12-27T00:30:00Z",
-   "venue": "Tempe, AZ",
+   "venue": "(Cactus Bowl) Tempe, Ariz. / Mountain America Stadium",
    "label": "",
-   "status": "verified",
+   "status": "pending",
    "sources": [
-    {
-     "publisher": "https://gophersports.com",
-     "url": "https://gophersports.com/calendar.ashx/calendar.ics?sport_id=2"
-    },
     {
      "publisher": "https://big12sports.com",
      "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
