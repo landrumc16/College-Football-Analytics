@@ -30,6 +30,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 REGISTRY = HERE / "registry.json"
 STANDARDS = ROOT / "data/knowledge/library/filing-standards.json"
+LIBRARIAN_REVIEW = ROOT / "data/knowledge/library/librarian-review.json"
 SEVERITIES = ("critical", "high", "medium", "info")
 CATEGORIES = ("catalog", "collection", "relationship", "knowledge", "research", "source", "operational")
 STALE_PUBLICATION_SECONDS = 86400  # an accepted change unpublished for longer than a day is incomplete publication
@@ -49,7 +50,7 @@ def load_standards(path=STANDARDS):
 class Audit:
     """One audit run. `findings` is the list of results; `coverage` says what was examined."""
 
-    def __init__(self, catalog_dir, standards=None, registry=None, generation_dir=None, history_seal=None):
+    def __init__(self, catalog_dir, standards=None, registry=None, generation_dir=None, history_seal=None, librarian_review=None):
         self.dir = Path(catalog_dir)
         self.db = self.dir / "catalog.sqlite"
         self.objects = self.dir / "objects"
@@ -62,6 +63,9 @@ class Audit:
                          "records_semantically_checked": 0, "by_cabinet": {}, "by_drawer": {}}
         self._payload_cache = {}
         self.shared_title_reviews = []
+        self.librarian_reviews = []
+        review = Path(librarian_review) if librarian_review else LIBRARIAN_REVIEW
+        self.librarian_review = json.loads(review.read_text()) if review.exists() else {}
 
     # ------------------------------------------------------------------ helpers
     def _connect(self):
@@ -167,6 +171,7 @@ class Audit:
         by_cat = Counter(f["category"] for f in self.findings)
         return {"schema": "cfa-library-audit/1", "catalog": str(self.dir), "counts": self.counts,
                 "coverage": self.coverage, "findings": self.findings, "shared_title_reviews": self.shared_title_reviews,
+                "librarian_reviews": self.librarian_reviews,
                 "summary": {"findings": len(self.findings), "by_severity": dict(by_sev), "by_category": dict(by_cat),
                             "affected_records": sum(f["count"] for f in self.findings if f["severity"] != "info")}}
 
@@ -653,9 +658,17 @@ class Audit:
         scheme = re.compile(sem["scheme_terms"])
         generic = set(sem["generic_sources"])
         flagged = []
+        # A record the Research Librarian reviewed for this check is not re-flagged while its statement is unchanged.
+        reviewed = {d["record_id"]: d for d in self.librarian_review.get("determinations", [])
+                    if d.get("check") == "program_specific_claims" and d.get("decision") in ("confirmed", "qualified")}
         for rid, v, p, text in self._texts({"knowledge_claim", "concept", "scheme_fit_hypothesis", "countermeasure"}):
             if scheme.search(text) and any(re.search(r"\b" + re.escape(s) + r"\b", text) for s in schools) and \
                     set(json.loads(v["sources"] or "[]")) <= generic and v["epistemic"] == "fact":
+                d = reviewed.get(rid)
+                if d and d.get("statement_sha256") == statement_sha256(p):
+                    self.librarian_reviews.append({"record_id": rid, "check": "program_specific_claims",
+                                                   "decision": d["decision"]})
+                    continue
                 flagged.append(rid)
         if flagged:
             self.find("knowledge", "program_specific_claims", "medium",
@@ -754,6 +767,13 @@ class Audit:
 
 
 # ---------------------------------------------------------------------------------------------------- helpers
+def statement_sha256(payload):
+    """Hash of what a record asserts (its definition or knowledge, plus any linked public-knowledge statement)."""
+    pk = payload.get("public_knowledge") if isinstance(payload.get("public_knowledge"), dict) else {}
+    text = "\n".join([str(payload.get("definition") or payload.get("knowledge") or ""), str(pk.get("knowledge") or "")])
+    return _sha(text.encode())
+
+
 def _norm(value):
     if isinstance(value, str):
         return re.sub(r"[^a-z0-9]+", " ", value.lower()).strip()

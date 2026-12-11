@@ -726,8 +726,10 @@ def validate_review(response, package, standards=None):
     """Check an external review response. Returns problems; an empty list means it may be filed for librarian review."""
     std = standards or library_audit.load_standards()
     problems = []
-    if response.get("package_seed") != package["seed"]:
+    if response.get("package_seed") != package.get("seed", package.get("package_seed")):
         problems.append("response does not answer this package")
+    if package.get("package_id") and response.get("package_id") != package["package_id"]:
+        problems.append("response names a different package_id")
     if response.get("independently_written") is not True:
         problems.append("the reviewer must state the review was written independently")
     if not response.get("reviewer"):
@@ -736,13 +738,19 @@ def validate_review(response, package, standards=None):
     allowed = {"factual": {"correct", "incorrect", "uncertain"}, "classification": {"correct", "incorrect", "uncertain"},
                "relationships": {"meaningful", "questionable", "uncertain"},
                "qualification": {"appropriate", "overstated", "uncertain"}}
+    if package.get("dimensions"):  # a blinded package states its own six dimensions
+        allowed = {k: set(v) for k, v in package["dimensions"].items()}
+        missing = ids - {v.get("record_id") for v in response.get("verdicts", [])}
+        if missing:
+            problems.append(f"{len(missing)} record(s) have no verdict; answer every item (use uncertain when unverified)")
+    positive = {"correct", "adequate", "meaningful", "appropriate", "uncertain"}
     for v in response.get("verdicts", []):
         if v.get("record_id") not in ids:
             problems.append(f"{v.get('record_id')}: not in the package")
         for field, values in allowed.items():
             if v.get(field) not in values:
                 problems.append(f"{v.get('record_id')}: {field} must be one of {sorted(values)}")
-        if any(x in ("incorrect", "questionable", "overstated") for x in (v.get(f) for f in allowed)) and not v.get("notes"):
+        if any(v.get(f) not in positive for f in allowed) and not v.get("notes"):
             problems.append(f"{v.get('record_id')}: a negative verdict needs notes")
         for url in v.get("sources", []):
             host = (library_audit.URL.findall(url) or [""])[0].lower()

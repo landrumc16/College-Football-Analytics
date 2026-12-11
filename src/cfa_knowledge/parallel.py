@@ -211,6 +211,8 @@ def run(root=".", work="build/stage2", backup_in=None, ledger="operations/latenc
         t3 = clock()
         library = _library_audit(work / "catalog", start, backup_out if backup else None, audit)
         steps["library_audit"] = round(clock() - t3, 3)
+        if _library_stop(library, backup_out):
+            backup = None
     usage = resource.getrusage(resource.RUSAGE_SELF)
     receipt = {
         "schema": SCHEMA, "stage": stage, "ran": True, "forced": bool(force), "trigger_run": trigger,
@@ -250,6 +252,19 @@ def _library_audit(cat_dir, start, backup_out, depth):
     return {"depth": depth, "seal_checked": seal is not None, "summary": result["summary"],
             "seconds": result["coverage"]["seconds"],
             "critical": [f["summary"] for f in result["findings"] if f["severity"] == "critical"][:10]}
+
+
+def _library_stop(library, backup_out):
+    """A critical library finding stops the cycle's retention: this cycle's backup is withheld (deleted), so the two
+    previously verified backups stay the restore points, and the cycle exits non-zero so nothing is retained or cached.
+    Essential publication has already completed and is unaffected. Returns True when the stop applied."""
+    if not library or not library.get("critical"):
+        return False
+    shutil.rmtree(backup_out, ignore_errors=True)
+    library["stop"] = {"action": "backup withheld; cycle failed; previous verified backups retained",
+                       "next": "Chief Librarian reviews library-audit.json; set RECORDS_ROOM_STAGE to dormant if the "
+                               "finding is not understood; quarantine affected records through the committed register"}
+    return True
 
 
 def _knowledge_checks(root):
@@ -329,9 +344,12 @@ def main(argv=None):
         Path(a.to).write_text(text)
     summary = {k: receipt.get(k) for k in ("stage", "ran", "seconds", "filing_failures", "rejected_artifacts", "recovered")}
     summary["verified"] = (receipt.get("publication") or {}).get("verified")
+    summary["library_stop"] = bool((receipt.get("library") or {}).get("stop"))
     print(json.dumps(summary, indent=1))
     if not receipt.get("ran"):
         return 0
+    if ((receipt.get("library") or {}).get("stop")):
+        return 1
     return 0 if receipt["filing_failures"] == 0 and receipt["publication"]["verified"] else 1
 
 

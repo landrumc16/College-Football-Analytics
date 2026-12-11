@@ -1,0 +1,39 @@
+{
+ "release": "Version 10 Research Librarian review and institutional opening: corrections to the 40 verified records lacking citations and the 12 program-specific claims, the uncitable-reference rule, blinded review packages for ChatGPT Work and Grok, the blind error-testing runner, and the Stage 2 stop on a critical library finding. Dormant Records Room only; production behaviour is unchanged",
+ "head_ref": "foundation/librarian-review",
+ "added_files": {
+  "data/knowledge/library/blind-review/library-review-chatgpt-work.json": "Research Librarian review addition (librarian review register, blinded external review packages and their generator, blind error-testing runner); dormant Records Room only, not read by the production pipeline",
+  "data/knowledge/library/blind-review/library-review-grok.json": "Research Librarian review addition (librarian review register, blinded external review packages and their generator, blind error-testing runner); dormant Records Room only, not read by the production pipeline",
+  "data/knowledge/library/librarian-review.json": "Research Librarian review addition (librarian review register, blinded external review packages and their generator, blind error-testing runner); dormant Records Room only, not read by the production pipeline",
+  "src/cfa_knowledge/library_blind.py": "Research Librarian review addition (librarian review register, blinded external review packages and their generator, blind error-testing runner); dormant Records Room only, not read by the production pipeline",
+  "src/cfa_knowledge/library_review.py": "Research Librarian review addition (librarian review register, blinded external review packages and their generator, blind error-testing runner); dormant Records Room only, not read by the production pipeline"
+ },
+ "added_file_patterns": {},
+ "modified_additive_only": {},
+ "modified_exact": {
+  "data/knowledge/library/findings.json": {
+   "sha256": "5adf441346d1d08b8a51ba21a7d27ed670c1d07cb9ee8febb1199b8e90d16c24",
+   "reason": "Dormant knowledge package file edited by the Research Librarian review: uncitable references do not verify, librarian corrections applied at rebuild, practical-reference relabel, reviewed program-specific claims, blinded review validation, and the Stage 2 stop on a critical library finding; pinned exactly here"
+  },
+  "src/cfa_knowledge/importers.py": {
+   "sha256": "8e22579b31d2f9267eaa1d0afc6801015f8624a383d60270fbf8a360fb54d493",
+   "reason": "Dormant knowledge package file edited by the Research Librarian review: uncitable references do not verify, librarian corrections applied at rebuild, practical-reference relabel, reviewed program-specific claims, blinded review validation, and the Stage 2 stop on a critical library finding; pinned exactly here"
+  },
+  "src/cfa_knowledge/library.py": {
+   "sha256": "450699687aa4109ecfaaf5e6417d8046075dadd6c86ce8d091e36239110842a6",
+   "reason": "Dormant knowledge package file edited by the Research Librarian review: uncitable references do not verify, librarian corrections applied at rebuild, practical-reference relabel, reviewed program-specific claims, blinded review validation, and the Stage 2 stop on a critical library finding; pinned exactly here"
+  },
+  "src/cfa_knowledge/library_audit.py": {
+   "sha256": "8071af917fd4118ed059ca52d99195ed231bc4b1a57157274cc7bb568daa4249",
+   "reason": "Dormant knowledge package file edited by the Research Librarian review: uncitable references do not verify, librarian corrections applied at rebuild, practical-reference relabel, reviewed program-specific claims, blinded review validation, and the Stage 2 stop on a critical library finding; pinned exactly here"
+  },
+  "src/cfa_knowledge/parallel.py": {
+   "sha256": "8908a3d63dd96796565f1baa29a4343671faffac107a3b2c7480f7fb57333c48",
+   "reason": "Dormant knowledge package file edited by the Research Librarian review: uncitable references do not verify, librarian corrections applied at rebuild, practical-reference relabel, reviewed program-specific claims, blinded review validation, and the Stage 2 stop on a critical library finding; pinned exactly here"
+  },
+  "src/cfa_knowledge/public_knowledge.py": {
+   "sha256": "8e0353aa96f4f9b60d75f886e41096002c2f31bee3ea0a4d3714e3ceb22e128e",
+   "reason": "Dormant knowledge package file edited by the Research Librarian review: uncitable references do not verify, librarian corrections applied at rebuild, practical-reference relabel, reviewed program-specific claims, blinded review validation, and the Stage 2 stop on a critical library finding; pinned exactly here"
+  }
+ }
+}

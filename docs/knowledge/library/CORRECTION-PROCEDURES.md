@@ -39,7 +39,7 @@ Every problem found in the Records Room follows one lifecycle:
 5. **Quarantine without destruction.**
    - Mechanism: `library.quarantine` appends a `withdraw` control event, so the record leaves public retrieval and its versions and history stay intact. `library.release` appends `restore`.
    - The committed register is `data/knowledge/library/quarantine.json`. It is re-applied on every rebuild (`importers.populate` calls `apply_quarantine`), so a quarantine survives a full rebuild.
-   - The register currently holds 31 source records: 27 on excluded hosts (CBS Sports 20, ESPN 7) and 4 on hosts whose terms are pending (Football Study Hall 3, X&O Labs 1). No record depends on them.
+   - The register currently holds 31 source records: 27 on excluded hosts (CBS Sports 20, ESPN 7) and 4 on hosts whose terms are pending (Football Study Hall 3, X&O Labs 1). No catalog dependency edge requires them. **Correction (2026-12-11, LAF-52eefc4533):** the statement above covered dependency edges, not evidential support. Nine public-knowledge entries had been established or partially supported only on these sources. A rebuild rule now treats such entries as unsupported until a citable reference is located (`public_knowledge.apply_review`).
 6. **Independent verification.** The method must differ from detection. The allowed methods are listed below. `library_audit.rerun` is refused as verification of a finding that `library_audit` detected.
 7. **Close only after verification. Learn needs a prevention recommendation**, for example an intake check, a daily structural audit or a date-qualified claim.
 

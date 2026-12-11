@@ -4,6 +4,7 @@ The full cycle (restore, intake, publish, verify, recover, back up) runs in the 
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 from cfa_knowledge import parallel
 from cfa_knowledge.catalog import digest
@@ -97,3 +98,24 @@ def test_a_corrupted_latest_backup_falls_back_to_the_previous_one(tmp_path):
     assert start["method"] == "restored" and start["fallback"] is True and start["backup"] == str(older)
     assert [r["backup"] for r in start["rejected_backups"]] == [str(latest), str(tmp_path / "missing")]
     assert start["fingerprint"] == fx.cat.fingerprint() == catalog.fingerprint()
+
+
+def test_a_critical_library_finding_withholds_the_backup_and_fails_the_cycle(tmp_path, monkeypatch):
+    backup = tmp_path / "backup-next"
+    backup.mkdir()
+    (backup / "backup-manifest.json").write_text("{}")
+    assert parallel._library_stop({"critical": []}, backup) is False and backup.exists()
+    library = {"critical": ["history seal mismatch"]}
+    assert parallel._library_stop(library, backup) is True
+    assert not backup.exists() and "previous verified backups retained" in library["stop"]["action"]
+    receipt = {"ran": True, "filing_failures": 0, "publication": {"verified": True}, "library": library}
+    monkeypatch.setattr(parallel, "run", lambda *a, **k: receipt)
+    assert parallel.main(["--work", str(tmp_path / "w")]) == 1
+    receipt["library"] = {"critical": []}
+    assert parallel.main(["--work", str(tmp_path / "w")]) == 0
+
+
+def test_emergency_stop_instructions_cover_every_waiting_run_state():
+    text = (Path(__file__).resolve().parents[2] / ".github/workflows/records-room-stage2.yml").read_text()
+    for state in ("in_progress", "queued", "pending", "waiting"):
+        assert f"status={state}" in text

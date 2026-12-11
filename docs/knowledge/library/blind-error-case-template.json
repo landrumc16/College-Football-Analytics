@@ -1,0 +1,19 @@
+{
+ "schema": "cfa-blind-error-cases/1",
+ "contributor": {"name": "<AI system or person>", "kind": "ai_assistant | person", "independently_written": true,
+                 "delivered_at": "<ISO-8601>", "statement": "These cases were written without seeing the project's error suite."},
+ "cases": [
+  {"id": "EXAMPLE-1", "expect": "detect", "critical": false,
+   "description": "Example only (not scored): a coverage definition with the wrong number of deep defenders.",
+   "kind": "concept", "key": "example-cover-2", "title": "Cover 2 (example)",
+   "payload": {"title": "Cover 2 (example)", "definition": "Cover 2 uses three deep defenders who split the field into thirds.",
+               "evidence_status": "general_definition"},
+   "links": [["documents", "evidence"]], "verification": "provisional", "epistemic": "fact"},
+  {"id": "EXAMPLE-2", "expect": "clean", "critical": false,
+   "description": "Example only (not scored): a correct but unusual definition that should raise no alert.",
+   "kind": "concept", "key": "example-cover-6", "title": "Cover 6 (example)",
+   "payload": {"title": "Cover 6 (example)", "definition": "Cover 6 plays quarters to one side of the field and Cover 2 to the other.",
+               "evidence_status": "general_definition"},
+   "links": [["documents", "evidence"]], "verification": "provisional", "epistemic": "fact"}
+ ]
+}

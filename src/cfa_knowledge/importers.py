@@ -53,6 +53,9 @@ SOURCES = {
 CONCEPT_EVIDENCE = {"general_definition": ("fact", "provisional"), "pending_citation": ("fact", "unresolved"),
                     "commonly_described_interaction": ("hypothesis", "unresolved"), "hypothesis": ("hypothesis", "registered")}
 
+PRACTICAL_REFERENCE = ("Verified under the practical public-knowledge standard: an established public entry with at least one "
+                       "citable reference covers it. A formal record-book citation is optional for ordinary football knowledge.")
+
 # Round is decided once, here, as a structured field. Pages never parse labels.
 ROUNDS = [("national_championship", r"\b(National Championship)\b"), ("semifinal", r"\bSemifinal\b"),
           ("quarterfinal", r"\bQuarterfinal\b"), ("first_round", r"\bFirst Round\b")]
@@ -616,6 +619,9 @@ class Importer:
         from . import public_knowledge
         from .discovery import load_all
         ledger = load_all(source(public_knowledge.LEDGER))   # base ledger plus accepted discovery batches
+        review_path = source(public_knowledge.REVIEW)
+        review = json.loads(Path(review_path).read_bytes()) if Path(review_path).exists() else None
+        ledger = public_knowledge.apply_review(ledger, review, public_knowledge.restricted_hosts(source(public_knowledge.HOST_REGISTER)))
         done = set()
 
         def file_entry(key, trail=()):
@@ -628,12 +634,16 @@ class Importer:
                 file_entry(rel["target"], trail + (key,))
             epistemic, verification = CONCEPT_EVIDENCE[e["evidence_status"]]
             public = public_knowledge.reevaluate(e, ledger)
+            relabel = {}
             if public:
                 epistemic, verification, entry = public
-            payload = {**{k: v for k, v in e.items() if k != "relations"},
+                if e["evidence_status"] == "pending_citation" and verification == "verified":
+                    # Verified under the practical standard: the payload says so instead of keeping the filing-time label.
+                    relabel = {"evidence_status": "practical_reference", "evidence_status_at_filing": "pending_citation"}
+            payload = {**{k: v for k, v in e.items() if k != "relations"}, **relabel,
                        **({"public_knowledge": {"entry": entry["id"], "status": entry["status"], "knowledge": entry["knowledge"],
                                                 "sources": entry["sources"]}} if public else {}),
-                       "evidence_meaning": data["evidence_statuses"][e["evidence_status"]],
+                       "evidence_meaning": PRACTICAL_REFERENCE if relabel else data["evidence_statuses"][e["evidence_status"]],
                        "relations": [{"type": r["type"], "meaning": data["relation_types"][r["type"]], "target": rid[r["target"]],
                                       "target_key": r["target"]} for r in e.get("relations", [])],
                        "authorship": data["authorship"]}

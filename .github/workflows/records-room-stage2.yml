@@ -18,8 +18,11 @@ name: Records Room Stage 2 (parallel, nonproduction)
 # Emergency stop: (1) future triggers: set RECORDS_ROOM_STAGE to `dormant` (every job's gate reads it at start), or
 # disable this workflow; (2) running and queued work: cancel the runs (Actions page, or
 # `gh api -X POST repos/OWNER/REPO/actions/runs/RUN_ID/cancel` for each run from
-# `gh api "repos/OWNER/REPO/actions/workflows/records-room-stage2.yml/runs?status=in_progress"` and `?status=queued`).
+# `gh api "repos/OWNER/REPO/actions/workflows/records-room-stage2.yml/runs?status=in_progress"`, `?status=queued`,
+# `?status=pending` and `?status=waiting`; a run waiting behind the concurrency group is listed as pending, not queued).
 # A cancelled cycle leaves the previous cache intact; nothing it wrote is published.
+# Critical library finding: the cycle withholds its own backup and fails, so the two previous verified backups stay the
+# restore points (parallel._library_stop).
 #
 # Library audit: every cycle ends with a structural library audit after publication (it never delays publication) and
 # stores a history seal with the backup. mode=audit runs one full audit (structural + semantic rules) of the latest

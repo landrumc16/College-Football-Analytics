@@ -740,10 +740,18 @@
     "urn:cfa:historical_event:6eca39a2-bc85-5a13-bfca-270690f5be24",
     "urn:cfa:historical_event:3f1d3719-4766-54c0-9cc3-6e6b2cb5f608"
    ],
-   "awaiting": "librarian or external review (independent audit package); no automatic correction",
+   "awaiting": "independent verification: the external blinded review (ChatGPT Work, Grok) or a person; until then the correction is filed but not verified",
    "category": "knowledge",
    "check": "epistemic_consistency",
-   "correction_history": [],
+   "correction_history": [
+    {
+     "action": "Recorded the librarian review (data/knowledge/library/librarian-review.json). 36 records were confirmed and relabelled 'practical_reference', keeping 'evidence_status_at_filing'. 4 records were qualified: signing periods and the 2023 clock rule were re-sourced to official NCAA references and are now partially supported; the pistol origin is partially supported; the five-year clock carries a qualification. A rebuild rule now stops references on excluded or terms-pending hosts from counting.",
+     "at": "2026-12-11T20:07:07+00:00",
+     "by": "Research Librarian",
+     "reversible": true,
+     "reviewed_by": "Chief Librarian (AI acting; correction reviewed against the evidence before filing)"
+    }
+   ],
    "detected_at": "2026-12-11T06:00:00+00:00",
    "detection_method": "library_audit",
    "deterministic": false,
@@ -759,15 +767,26 @@
      "by": "Research Librarian",
      "note": "records marked verified whose own evidence status says citation needed; each needs a citation or a lower verification level, a factual judgment",
      "stage": "investigate"
+    },
+    {
+     "at": "2026-12-11T20:07:07+00:00",
+     "by": "Research Librarian",
+     "stage": "classify"
+    },
+    {
+     "action": "Recorded the librarian review (data/knowledge/library/librarian-review.json). 36 records were confirmed and relabelled 'practical_reference', keeping 'evidence_status_at_filing'. 4 records were qualified: signing periods and the 2023 clock rule were re-sourced to official NCAA references and are now partially supported; the pistol origin is partially supported; the five-year clock carries a qualification. A rebuild rule now stops references on excluded or terms-pending hosts from counting.",
+     "at": "2026-12-11T20:07:07+00:00",
+     "by": "Research Librarian",
+     "stage": "correct"
     }
    ],
    "id": "LAF-21eb7eafe0",
    "prevention": null,
    "proposed_correction": null,
    "responsible_function": "Research Librarian",
-   "root_cause": null,
+   "root_cause": "The importer re-evaluated pending-citation concepts against the practical public-knowledge standard (owner direction 2026-12-09) and raised their verification. The payload kept the filing-time 'pending_citation' label. The re-evaluation also counted references on excluded hosts.",
    "severity": "medium",
-   "status": "investigate",
+   "status": "correct",
    "summary": "40 record(s) are marked verified while their own evidence status says citation needed or unverified",
    "verification": null
   },
@@ -783,10 +802,18 @@
     "urn:cfa:knowledge_claim:90414e26-f283-5bed-b023-54bda04d1a13",
     "urn:cfa:knowledge_claim:9820ab68-8377-5a63-9e29-8e7ac6a35206"
    ],
-   "awaiting": "librarian or external review (independent audit package); no automatic correction",
+   "awaiting": "independent verification: the external blinded review or a person",
    "category": "knowledge",
    "check": "program_specific_claims",
-   "correction_history": [],
+   "correction_history": [
+    {
+     "action": "Per-record librarian determinations, each with a statement hash so the check reopens if the statement changes: 8 confirmed; 3 qualified to partially supported (both 3-3-5 records on the Iowa State 2017 clause, and the pistol origin); 1 downgraded to unsupported (Naming the wishbone, which rested only on an excluded host).",
+     "at": "2026-12-11T20:07:07+00:00",
+     "by": "Research Librarian",
+     "reversible": true,
+     "reviewed_by": "Chief Librarian (AI acting; correction reviewed against the evidence before filing)"
+    }
+   ],
    "detected_at": "2026-12-11T06:00:00+00:00",
    "detection_method": "library_audit",
    "deterministic": false,
@@ -802,15 +829,26 @@
      "by": "Research Librarian",
      "note": "program-specific tactical statements supported only by general references; need program-level evidence or rewording",
      "stage": "investigate"
+    },
+    {
+     "at": "2026-12-11T20:07:07+00:00",
+     "by": "Research Librarian",
+     "stage": "classify"
+    },
+    {
+     "action": "Per-record librarian determinations, each with a statement hash so the check reopens if the statement changes: 8 confirmed; 3 qualified to partially supported (both 3-3-5 records on the Iowa State 2017 clause, and the pistol origin); 1 downgraded to unsupported (Naming the wishbone, which rested only on an excluded host).",
+     "at": "2026-12-11T20:07:07+00:00",
+     "by": "Research Librarian",
+     "stage": "correct"
     }
    ],
    "id": "LAF-3d3c2ec7f7",
    "prevention": null,
    "proposed_correction": null,
    "responsible_function": "Research Librarian",
-   "root_cause": null,
+   "root_cause": "The rule flags any claim that names a school and a scheme term and is supported only by general references. Most flagged records are established coaching or scheme history (attributions), not program tactical conclusions. One was a false positive: 'Pittsburgh' referred to the NFL Steelers.",
    "severity": "medium",
-   "status": "investigate",
+   "status": "correct",
    "summary": "12 record(s) state program-specific tactical facts supported only by general references; route to the Research Librarian",
    "verification": null
   },
@@ -935,6 +973,81 @@
    "severity": "info",
    "status": "close",
    "summary": "20 documented contradiction(s) remain open (recorded as contradictory evidence)",
+   "verification": null
+  },
+  {
+   "affected_count": 9,
+   "affected_records": [
+    "urn:cfa:knowledge_claim:af65e130-9cd1-5d99-a586-4a1fce2cbfd3",
+    "urn:cfa:knowledge_claim:90414e26-f283-5bed-b023-54bda04d1a13",
+    "urn:cfa:knowledge_claim:e80cceaa-c241-5390-8d0c-a5a8562d102a",
+    "urn:cfa:knowledge_claim:39cccc93-d115-557d-b345-f4d4cce939ee",
+    "urn:cfa:knowledge_claim:b5fafb0f-6119-519c-9be7-79d0d0fb8ec6",
+    "urn:cfa:knowledge_claim:2c6456ff-cb34-575f-9c4b-f01b3bafb7a1",
+    "urn:cfa:knowledge_claim:33738ca9-a424-5897-b8f7-42c8a0ee225d",
+    "urn:cfa:knowledge_claim:f78cf4c4-14c8-561b-b914-1c9c0a11776d"
+   ],
+   "awaiting": "independent verification: a full rebuild audit plus the external review",
+   "category": "source",
+   "check": "uncitable_references",
+   "correction_history": [
+    {
+     "action": "Rebuild rule public_knowledge.apply_review: an established or partially supported entry with no citable reference becomes unsupported and is recorded with its previous status. Two library-concept entries (signing periods, 2023 clock) were re-sourced to official NCAA pages instead; nine entries are now unsupported and in the research queue.",
+     "at": "2026-12-11T20:07:21+00:00",
+     "authorized": true,
+     "by": "Research Librarian",
+     "reversible": true,
+     "reviewed_by": "Chief Librarian (AI acting)"
+    }
+   ],
+   "detected_at": "2026-12-11T20:00:00+00:00",
+   "detection_method": "librarian_review",
+   "deterministic": true,
+   "evidence": {
+    "entries": [
+     "pk/nil-collectives",
+     "pk/new/wishbone-name",
+     "pk/new/house-cap-growth",
+     "pk/new/plays-per-game",
+     "pk/new/early-signing-share",
+     "pk/blue-chip-ratio",
+     "pk/c1/roster-cap-105",
+     "pk/c1/kickoff-fair-catch-effect",
+     "pk/c4/house-revenue-cap"
+    ]
+   },
+   "history": [
+    {
+     "at": "2026-12-11T20:00:00+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "detect"
+    },
+    {
+     "at": "2026-12-11T20:07:21+00:00",
+     "by": "Research Librarian",
+     "note": "Found while reviewing the 40 + 12 records. The quarantine of 31 excluded-host source records withdrew the sources but did not re-evaluate the claims learned only from them. The earlier statement 'no record depends on them' covered catalog dependency edges, not evidential support.",
+     "stage": "investigate"
+    },
+    {
+     "at": "2026-12-11T20:07:21+00:00",
+     "by": "Research Librarian",
+     "stage": "classify"
+    },
+    {
+     "action": "Rebuild rule public_knowledge.apply_review: an established or partially supported entry with no citable reference becomes unsupported and is recorded with its previous status. Two library-concept entries (signing periods, 2023 clock) were re-sourced to official NCAA pages instead; nine entries are now unsupported and in the research queue.",
+     "at": "2026-12-11T20:07:21+00:00",
+     "by": "Research Librarian",
+     "stage": "correct"
+    }
+   ],
+   "id": "LAF-52eefc4533",
+   "prevention": null,
+   "proposed_correction": "treat as unsupported until a citable reference is located; queue for research",
+   "responsible_function": "Research Librarian",
+   "root_cause": "Re-evaluation under the practical standard counted every reference, including those on hosts the institution may not cite.",
+   "severity": "high",
+   "status": "correct",
+   "summary": "9 public-knowledge entries were established or partially supported on references that are all on excluded hosts",
    "verification": null
   }
  ],
