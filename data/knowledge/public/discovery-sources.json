@@ -1,0 +1,241 @@
+{
+ "schema": "cfa-public-discovery-sources/1",
+ "decision": "DR-11",
+ "note": "Source list for the approved-discovery workflow. Owner decision DR-11 (2026-12-10) approved the seven research hosts together, subject to individual source-use verification. Each approved host records what its terms permit: automated_fetch (the dormant workflow may retrieve it), manual_study (a person or analyst may read it and write independent summaries), citation (cite the page URL) and reproduction (always false: no source text is reproduced or redistributed). Terms were summarized from public search results on 2026-12-10 because no host is reachable from the development environment; a host whose terms could not be summarized stays verification 'pending' with no permitted use. Hosts marked excluded are not used.",
+ "hosts": [
+  {
+   "host": "en.wikipedia.org",
+   "publisher": "Wikipedia",
+   "restriction": "WIKI",
+   "paths": [
+    "/wiki/"
+   ],
+   "offers": "Concept, scheme and program history articles",
+   "terms_url": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+   "robots": "Article pages allowed for identified agents; text CC BY-SA (facts restated, no text copied)",
+   "status": "approved",
+   "terms_reviewed": "2026-12-10 (search-derived summary; live page unread from the development environment)",
+   "approved_by": "owner (DR-11, 2026-12-10)",
+   "note": "Lowest-risk reference host; Wikimedia asks automated clients to identify themselves (the Fetcher user agent does).",
+   "use": {
+    "automated_fetch": true,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "verification": "terms_summarized",
+   "restrictions": [
+    "Text is CC BY-SA 4.0: restate facts in our own words and attribute by page URL; never copy article text",
+    "Automated access must be identified, rate limited and non-disruptive (Terms of Use prohibit abusive or burdensome automated use)",
+    "Robots.txt is read and obeyed by the Fetcher before any page"
+   ]
+  },
+  {
+   "host": "www.ncaa.org",
+   "publisher": "NCAA",
+   "restriction": "OFFICIAL",
+   "paths": [
+    "/sports/",
+    "/news/"
+   ],
+   "offers": "Playing-rules history, rule changes, official records context",
+   "terms_url": "https://www.ncaa.org/sports/2014/10/28/terms-of-service.aspx",
+   "robots": "Unread from this environment",
+   "status": "approved",
+   "terms_reviewed": "2026-12-10 (search-derived summary; live page unread from the development environment)",
+   "approved_by": "owner (DR-11, 2026-12-10)",
+   "note": "Needed for the pending rule-history citations. NCAA.com (a different site) restricts reuse; NCAA.org terms must be read separately.",
+   "use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "verification": "terms_summarized",
+   "restrictions": [
+    "Terms of Service prohibit unauthorized robots, spiders, scraping or harvesting, and access faster than normal human browsing",
+    "Content may not be framed, captured, harvested or reused without the NCAA's written permission",
+    "Manual reading for reference and citation only; the workflow refuses this host"
+   ]
+  },
+  {
+   "host": "www.usafootball.com",
+   "publisher": "USA Football",
+   "restriction": "BLOG",
+   "paths": [
+    "/blogs/",
+    "/development-model/"
+   ],
+   "offers": "Coaching education: position fundamentals, technique terminology",
+   "terms_url": "https://www.usafootball.com/terms-of-use",
+   "robots": "Unread from this environment",
+   "status": "approved",
+   "terms_reviewed": "2026-12-10 (search-derived summary; live page unread from the development environment)",
+   "approved_by": "owner (DR-11, 2026-12-10)",
+   "note": "",
+   "use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "verification": "terms_summarized",
+   "restrictions": [
+    "Legal Terms of Use grant a limited, revocable licence to view content for non-commercial purposes only",
+    "No public display, mirroring or commercial use of the materials",
+    "The terms grant no automated access, so the workflow refuses this host; manual study with citation only"
+   ]
+  },
+  {
+   "host": "blogs.usafootball.com",
+   "publisher": "USA Football",
+   "restriction": "BLOG",
+   "paths": [
+    "/blog/"
+   ],
+   "offers": "Coaching education articles",
+   "terms_url": "https://www.usafootball.com/terms-of-use",
+   "robots": "Unread from this environment",
+   "status": "approved",
+   "terms_reviewed": "2026-12-10 (search-derived summary; live page unread from the development environment)",
+   "approved_by": "owner (DR-11, 2026-12-10)",
+   "note": "",
+   "use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "verification": "terms_summarized",
+   "restrictions": [
+    "Governed by the USA Football Legal Terms of Use (non-commercial viewing licence)",
+    "No public display or mirroring; the workflow refuses this host; manual study with citation only"
+   ]
+  },
+  {
+   "host": "www.afca.com",
+   "publisher": "American Football Coaches Association",
+   "restriction": "BLOG",
+   "paths": [
+    "/news/",
+    "/articles/"
+   ],
+   "offers": "Coaching-clinic summaries and published coaching statements",
+   "terms_url": "https://www.afca.com/terms-of-use",
+   "robots": "Unread from this environment",
+   "status": "approved",
+   "terms_reviewed": "2026-12-10 (search-derived summary; live page unread from the development environment)",
+   "approved_by": "owner (DR-11, 2026-12-10)",
+   "note": "Members-only material is excluded by the no-login safeguard.",
+   "use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "verification": "terms_summarized",
+   "restrictions": [
+    "Terms of Use prohibit business, automated or high-volume use; one personal non-commercial download is permitted",
+    "Members-only material is excluded (no login)",
+    "The workflow refuses this host; manual study with citation only"
+   ]
+  },
+  {
+   "host": "www.footballstudyhall.com",
+   "publisher": "Football Study Hall (SB Nation)",
+   "restriction": "BLOG",
+   "paths": [
+    "/"
+   ],
+   "offers": "Public analytical and tactical essays",
+   "terms_url": "https://www.voxmedia.com/legal/terms-of-use",
+   "robots": "Unread from this environment",
+   "status": "approved",
+   "terms_reviewed": "2026-12-10 (search-derived summary; live page unread from the development environment)",
+   "approved_by": "owner (DR-11, 2026-12-10)",
+   "note": "",
+   "use": {
+    "automated_fetch": false,
+    "manual_study": false,
+    "citation": true,
+    "reproduction": false
+   },
+   "verification": "pending",
+   "restrictions": [
+    "Governed by the Vox Media Terms of Use, which could not be read or summarized (the search tool cannot access voxmedia.com)",
+    "No use until the terms are verified"
+   ]
+  },
+  {
+   "host": "www.xandolabs.com",
+   "publisher": "Xs and Os Labs",
+   "restriction": "BLOG",
+   "paths": [
+    "/"
+   ],
+   "offers": "Scheme explanations",
+   "terms_url": "https://www.xandolabs.com/",
+   "robots": "Unread from this environment",
+   "status": "approved",
+   "terms_reviewed": "2026-12-10 (search-derived summary; live page unread from the development environment)",
+   "approved_by": "owner (DR-11, 2026-12-10)",
+   "note": "Much material is paid; only free public pages, no login.",
+   "use": {
+    "automated_fetch": false,
+    "manual_study": false,
+    "citation": true,
+    "reproduction": false
+   },
+   "verification": "pending",
+   "restrictions": [
+    "Most material is behind a paid membership (excluded: no purchases, no login)",
+    "No terms-of-use page was found; no use until the terms are verified"
+   ]
+  },
+  {
+   "host": "www.espn.com",
+   "publisher": "ESPN",
+   "restriction": "NEWS",
+   "paths": [
+    "/college-football/story/"
+   ],
+   "offers": "Coaching interviews and statements",
+   "terms_url": "https://disneytermsofuse.com/",
+   "robots": "Unread from this environment",
+   "status": "excluded",
+   "terms_reviewed": null,
+   "approved_by": null,
+   "note": "Not proposed for automated retrieval: owner-of-record terms commonly restrict automated access; person-paced reading in a session only (Route A)."
+  },
+  {
+   "host": "www.cbssports.com",
+   "publisher": "CBS Sports",
+   "restriction": "NEWS",
+   "paths": [
+    "/college-football/"
+   ],
+   "offers": "News and polls",
+   "terms_url": "https://www.cbssports.com/xid/terms-of-use/",
+   "robots": "robots.txt allows crawling",
+   "status": "excluded",
+   "terms_reviewed": null,
+   "approved_by": null,
+   "note": "Terms (reviewed Nov 30, 2026) limit use to noncommercial personal use and bar republishing without consent; same decision as CBS_POLLS_AUTHORIZED."
+  },
+  {
+   "host": "www.sports-reference.com",
+   "publisher": "Sports Reference",
+   "restriction": "NEWS",
+   "paths": [
+    "/cfb/"
+   ],
+   "offers": "Historical records",
+   "terms_url": "https://www.sports-reference.com/termsofuse.html",
+   "robots": "Historically restrictive automated-use terms",
+   "status": "excluded",
+   "terms_reviewed": null,
+   "approved_by": null,
+   "note": "Permission register: do not acquire."
+  }
+ ]
+}

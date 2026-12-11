@@ -11,12 +11,12 @@
  "rules": "1. A per-requirement assessment is more specific and more recent than the family-level status, so it decides when present.\n     feasibility \"implemented\"                          -> implemented\n     \"feasible_now\"                                      -> partial (engineering remains, nothing blocks it)\n     after_owner_decision / after_external_permission /\n     after_reviewer, with work already filed             -> partial, remainder blocked_by the decision, permission or reviewer\n     the same, where the assessment says nothing is filed -> blocked\n     experimental / not_currently_viable                 -> not_started\n  2. Without an assessment, \"Implemented (nonproduction RC)\" -> implemented; \"Partially implemented\" -> partial;\n     \"Architecture only\" -> not_started.\n  3. \"implemented\" always means implemented and tested in the nonproduction release candidate. Production activation is a\n     separate owner approval and is recorded in `activation`, never folded into the status.",
  "counts": {
   "implemented": 66,
-  "partial": 26,
-  "blocked": 8,
+  "partial": 27,
+  "blocked": 7,
   "not_started": 4
  },
  "total": 104,
- "reconciled_disagreements": 20,
+ "reconciled_disagreements": 21,
  "requirements": [
   {
    "id": "A-01",
@@ -31,7 +31,9 @@
    "remaining": "Objective unknown: 0 complete production chains against 100 games and 6 releases required; no ledger item has both availability and publication times; production workflows do not yet file (stage 2 needs owner approval); production migration not approved",
    "acceptance": "Actual-event ledger, identity/status/conflict/reorder corpus and public readback",
    "activation": "Owner: approve stage 2 parallel filing; then actual events (representative evidence is not available before the 2027 season)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "A-02",
@@ -46,7 +48,9 @@
    "remaining": "Objective unknown: 0 complete production chains against 100 games and 6 releases required; no ledger item has both availability and publication times; production workflows do not yet file (stage 2 needs owner approval); production migration not approved",
    "acceptance": "Actual-event ledger, identity/status/conflict/reorder corpus and public readback",
    "activation": "Owner: approve stage 2 parallel filing; then actual events (representative evidence is not available before the 2027 season)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "A-03",
@@ -61,7 +65,9 @@
    "remaining": "Objective unknown: 0 complete production chains against 100 games and 6 releases required; no ledger item has both availability and publication times; production workflows do not yet file (stage 2 needs owner approval); production migration not approved",
    "acceptance": "Actual-event ledger, identity/status/conflict/reorder corpus and public readback",
    "activation": "Owner: approve stage 2 parallel filing; then actual events (representative evidence is not available before the 2027 season)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "A-04",
@@ -76,7 +82,9 @@
    "remaining": "Objective unknown: 0 complete production chains against 100 games and 6 releases required; no ledger item has both availability and publication times; production workflows do not yet file (stage 2 needs owner approval); production migration not approved",
    "acceptance": "Actual-event ledger, identity/status/conflict/reorder corpus and public readback",
    "activation": "Owner: approve stage 2 parallel filing; then actual events (representative evidence is not available before the 2027 season)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "A-05",
@@ -91,7 +99,9 @@
    "remaining": "Objective unknown: 0 complete production chains against 100 games and 6 releases required; no ledger item has both availability and publication times; production workflows do not yet file (stage 2 needs owner approval); production migration not approved",
    "acceptance": "Actual-event ledger, identity/status/conflict/reorder corpus and public readback",
    "activation": "Owner: approve stage 2 parallel filing; then actual events (representative evidence is not available before the 2027 season)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "A-06",
@@ -106,7 +116,9 @@
    "remaining": "Objective unknown: 0 complete production chains against 100 games and 6 releases required; no ledger item has both availability and publication times; production workflows do not yet file (stage 2 needs owner approval); production migration not approved",
    "acceptance": "Actual-event ledger, identity/status/conflict/reorder corpus and public readback",
    "activation": "Owner: approve stage 2 parallel filing; then actual events (representative evidence is not available before the 2027 season)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "A-07",
@@ -121,7 +133,9 @@
    "remaining": "Objective unknown: 0 complete production chains against 100 games and 6 releases required; no ledger item has both availability and publication times; production workflows do not yet file (stage 2 needs owner approval); production migration not approved",
    "acceptance": "Actual-event ledger, identity/status/conflict/reorder corpus and public readback",
    "activation": "Owner: approve stage 2 parallel filing; then actual events (representative evidence is not available before the 2027 season)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "A-08",
@@ -136,7 +150,9 @@
    "remaining": "Objective unknown: 0 complete production chains against 100 games and 6 releases required; no ledger item has both availability and publication times; production workflows do not yet file (stage 2 needs owner approval); production migration not approved",
    "acceptance": "Actual-event ledger, identity/status/conflict/reorder corpus and public readback",
    "activation": "Owner: approve stage 2 parallel filing; then actual events (representative evidence is not available before the 2027 season)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "A-09",
@@ -151,7 +167,9 @@
    "remaining": "Objective unknown: 0 complete production chains against 100 games and 6 releases required; no ledger item has both availability and publication times; production workflows do not yet file (stage 2 needs owner approval); production migration not approved",
    "acceptance": "Actual-event ledger, identity/status/conflict/reorder corpus and public readback",
    "activation": "Owner: approve stage 2 parallel filing; then actual events (representative evidence is not available before the 2027 season)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "A-10",
@@ -166,7 +184,9 @@
    "remaining": "Objective unknown: 0 complete production chains against 100 games and 6 releases required; no ledger item has both availability and publication times; production workflows do not yet file (stage 2 needs owner approval); production migration not approved",
    "acceptance": "Actual-event ledger, identity/status/conflict/reorder corpus and public readback",
    "activation": "Owner: approve stage 2 parallel filing; then actual events (representative evidence is not available before the 2027 season)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "A-11",
@@ -181,7 +201,9 @@
    "remaining": "Objective unknown: 0 complete production chains against 100 games and 6 releases required; no ledger item has both availability and publication times; production workflows do not yet file (stage 2 needs owner approval); production migration not approved",
    "acceptance": "Actual-event ledger, identity/status/conflict/reorder corpus and public readback",
    "activation": "Owner: approve stage 2 parallel filing; then actual events (representative evidence is not available before the 2027 season)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "A-12",
@@ -196,7 +218,9 @@
    "remaining": "Objective unknown: 0 complete production chains against 100 games and 6 releases required; no ledger item has both availability and publication times; production workflows do not yet file (stage 2 needs owner approval); production migration not approved",
    "acceptance": "Actual-event ledger, identity/status/conflict/reorder corpus and public readback",
    "activation": "Owner: approve stage 2 parallel filing; then actual events (representative evidence is not available before the 2027 season)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "B-01",
@@ -211,7 +235,9 @@
    "remaining": "No player statistics; play-level special teams not aggregated (DR-3)",
    "acceptance": "Same-input numerical equivalence, coverage/missingness, historical comparisons and prospective validation",
    "activation": "Done: 2014-2015 backfill approved and filed; person-level statistics wait on the person family (DR-1, DR-2)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "B-02",
@@ -226,7 +252,9 @@
    "remaining": "No player statistics; play-level special teams not aggregated (DR-3)",
    "acceptance": "Same-input numerical equivalence, coverage/missingness, historical comparisons and prospective validation",
    "activation": "Done: 2014-2015 backfill approved and filed; person-level statistics wait on the person family (DR-1, DR-2)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "B-03",
@@ -241,7 +269,9 @@
    "remaining": "No player statistics; play-level special teams not aggregated (DR-3)",
    "acceptance": "Same-input numerical equivalence, coverage/missingness, historical comparisons and prospective validation",
    "activation": "Done: 2014-2015 backfill approved and filed; person-level statistics wait on the person family (DR-1, DR-2)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "B-04",
@@ -256,7 +286,9 @@
    "remaining": "No player statistics; play-level special teams not aggregated (DR-3)",
    "acceptance": "Same-input numerical equivalence, coverage/missingness, historical comparisons and prospective validation",
    "activation": "Done: 2014-2015 backfill approved and filed; person-level statistics wait on the person family (DR-1, DR-2)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "B-05",
@@ -271,7 +303,9 @@
    "remaining": "No player statistics; play-level special teams not aggregated (DR-3)",
    "acceptance": "Same-input numerical equivalence, coverage/missingness, historical comparisons and prospective validation",
    "activation": "Done: 2014-2015 backfill approved and filed; person-level statistics wait on the person family (DR-1, DR-2)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "B-06",
@@ -286,7 +320,9 @@
    "remaining": "No player statistics; play-level special teams not aggregated (DR-3)",
    "acceptance": "Same-input numerical equivalence, coverage/missingness, historical comparisons and prospective validation",
    "activation": "Done: 2014-2015 backfill approved and filed; person-level statistics wait on the person family (DR-1, DR-2)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "B-07",
@@ -301,7 +337,9 @@
    "remaining": "No player statistics; play-level special teams not aggregated (DR-3)",
    "acceptance": "Same-input numerical equivalence, coverage/missingness, historical comparisons and prospective validation",
    "activation": "Done: 2014-2015 backfill approved and filed; person-level statistics wait on the person family (DR-1, DR-2)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "B-08",
@@ -316,7 +354,9 @@
    "remaining": "No player statistics; play-level special teams not aggregated (DR-3)",
    "acceptance": "Same-input numerical equivalence, coverage/missingness, historical comparisons and prospective validation",
    "activation": "Done: 2014-2015 backfill approved and filed; person-level statistics wait on the person family (DR-1, DR-2)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "B-09",
@@ -331,7 +371,9 @@
    "remaining": "No player statistics; play-level special teams not aggregated (DR-3)",
    "acceptance": "Same-input numerical equivalence, coverage/missingness, historical comparisons and prospective validation",
    "activation": "Done: 2014-2015 backfill approved and filed; person-level statistics wait on the person family (DR-1, DR-2)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "B-10",
@@ -346,7 +388,9 @@
    "remaining": "No player statistics; play-level special teams not aggregated (DR-3)",
    "acceptance": "Same-input numerical equivalence, coverage/missingness, historical comparisons and prospective validation",
    "activation": "Done: 2014-2015 backfill approved and filed; person-level statistics wait on the person family (DR-1, DR-2)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "C-01",
@@ -361,7 +405,9 @@
    "remaining": "Parity is at the recorded build fingerprint; re-run at the tested SHA before any migration; no promotion",
    "acceptance": "Exact incumbent same-input parity, leakage-free backtests, immutable issue hashes and locked prospective evaluation",
    "activation": "Owner: migration approval at a tested SHA",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "C-02",
@@ -376,7 +422,9 @@
    "remaining": "Parity is at the recorded build fingerprint; re-run at the tested SHA before any migration; no promotion",
    "acceptance": "Exact incumbent same-input parity, leakage-free backtests, immutable issue hashes and locked prospective evaluation",
    "activation": "Owner: migration approval at a tested SHA",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "C-03",
@@ -391,7 +439,9 @@
    "remaining": "Parity is at the recorded build fingerprint; re-run at the tested SHA before any migration; no promotion",
    "acceptance": "Exact incumbent same-input parity, leakage-free backtests, immutable issue hashes and locked prospective evaluation",
    "activation": "Owner: migration approval at a tested SHA",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "C-04",
@@ -406,7 +456,9 @@
    "remaining": "Parity is at the recorded build fingerprint; re-run at the tested SHA before any migration; no promotion",
    "acceptance": "Exact incumbent same-input parity, leakage-free backtests, immutable issue hashes and locked prospective evaluation",
    "activation": "Owner: migration approval at a tested SHA",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "C-05",
@@ -421,7 +473,9 @@
    "remaining": "Parity is at the recorded build fingerprint; re-run at the tested SHA before any migration; no promotion",
    "acceptance": "Exact incumbent same-input parity, leakage-free backtests, immutable issue hashes and locked prospective evaluation",
    "activation": "Owner: migration approval at a tested SHA",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "C-06",
@@ -436,7 +490,9 @@
    "remaining": "Parity is at the recorded build fingerprint; re-run at the tested SHA before any migration; no promotion",
    "acceptance": "Exact incumbent same-input parity, leakage-free backtests, immutable issue hashes and locked prospective evaluation",
    "activation": "Owner: migration approval at a tested SHA",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "C-07",
@@ -451,7 +507,9 @@
    "remaining": "Parity is at the recorded build fingerprint; re-run at the tested SHA before any migration; no promotion",
    "acceptance": "Exact incumbent same-input parity, leakage-free backtests, immutable issue hashes and locked prospective evaluation",
    "activation": "Owner: migration approval at a tested SHA",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "C-08",
@@ -466,7 +524,9 @@
    "remaining": "Parity is at the recorded build fingerprint; re-run at the tested SHA before any migration; no promotion",
    "acceptance": "Exact incumbent same-input parity, leakage-free backtests, immutable issue hashes and locked prospective evaluation",
    "activation": "Owner: migration approval at a tested SHA",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "C-09",
@@ -481,7 +541,9 @@
    "remaining": "Parity is at the recorded build fingerprint; re-run at the tested SHA before any migration; no promotion",
    "acceptance": "Exact incumbent same-input parity, leakage-free backtests, immutable issue hashes and locked prospective evaluation",
    "activation": "Owner: migration approval at a tested SHA",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "C-10",
@@ -496,7 +558,9 @@
    "remaining": "Parity is at the recorded build fingerprint; re-run at the tested SHA before any migration; no promotion",
    "acceptance": "Exact incumbent same-input parity, leakage-free backtests, immutable issue hashes and locked prospective evaluation",
    "activation": "Owner: migration approval at a tested SHA",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "C-11",
@@ -511,7 +575,9 @@
    "remaining": "Parity is at the recorded build fingerprint; re-run at the tested SHA before any migration; no promotion",
    "acceptance": "Exact incumbent same-input parity, leakage-free backtests, immutable issue hashes and locked prospective evaluation",
    "activation": "Owner: migration approval at a tested SHA",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "C-12",
@@ -526,7 +592,9 @@
    "remaining": "Parity is at the recorded build fingerprint; re-run at the tested SHA before any migration; no promotion",
    "acceptance": "Exact incumbent same-input parity, leakage-free backtests, immutable issue hashes and locked prospective evaluation",
    "activation": "Owner: migration approval at a tested SHA",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "D-01",
@@ -541,7 +609,9 @@
    "remaining": "None in engineering. Owner decides whether to pursue a charting licence; until then team pages keep stating that no scheme is known.",
    "acceptance": "Each team-season scheme description cites at least one permitted play-level source and a reviewer sign-off; a test proves no proxy statistic is published as a scheme label.",
    "activation": "Permitted charting or film source (none verified); human expert reviewer; citation sources blocked from this environment",
-   "ninth_pass": "Offense department: 67 entries in nine topics (systems, formations and personnel, run and pass concepts, protection, quarterback reads, motion/tempo/play action, situational football, adjustments), each linked to the catalog indicators that bear on it (data/knowledge/expertise/*.json; src/cfa_knowledge/expertise.py)."
+   "ninth_pass": "Offense department: 67 entries in nine topics (systems, formations and personnel, run and pass concepts, protection, quarterback reads, motion/tempo/play action, situational football, adjustments), each linked to the catalog indicators that bear on it (data/knowledge/expertise/*.json; src/cfa_knowledge/expertise.py).",
+   "tenth_pass": "35 deep concept profiles (nine aspects each: purpose, responsibilities, strengths, weaknesses, situations, opposing systems, countermeasures, statistical indicators, evaluation and predictive implications).",
+   "closure": null
   },
   {
    "id": "D-02",
@@ -556,7 +626,9 @@
    "remaining": "None in engineering. Include front and coverage fields in any charting licence the owner pursues for D-01.",
    "acceptance": "Each team-season front or coverage tendency is a measured frequency with sample size from a permitted source; definitions are reviewer-signed.",
    "activation": "Permitted charting or film source (none verified); human expert reviewer; citation sources blocked from this environment",
-   "ninth_pass": "Defense department: 53 entries in eight topics (fronts and personnel, coverages, pressures, run fits, pattern matching, disguise and rotation, philosophy, responses to offenses) with indicator links."
+   "ninth_pass": "Defense department: 53 entries in eight topics (fronts and personnel, coverages, pressures, run fits, pattern matching, disguise and rotation, philosophy, responses to offenses) with indicator links.",
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "D-03",
@@ -571,7 +643,9 @@
    "remaining": "Owner approves the acquisition; then add an importer for punt, kickoff, field-goal and return plays and run the registered special-teams study.",
    "acceptance": "Special-teams plays reconcile with team-game totals; the blocked study is run with its protocol and filed as a finding or a null result.",
    "activation": "Permitted charting or film source (none verified); human expert reviewer; citation sources blocked from this environment",
-   "ninth_pass": "Special teams department: 19 entries (kickoffs, punting, field goals, returns, strategy, rules with dates)."
+   "ninth_pass": "Special teams department: 19 entries (kickoffs, punting, field goals, returns, strategy, rules with dates).",
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "D-04",
@@ -582,11 +656,13 @@
    "decision": "DR-11",
    "rule": "assessment: after_external_permission; filed work exists, remainder blocked",
    "reconciled": null,
-   "done": "19 interaction entries and 19 countermeasures filed; 18 are marked 'commonly described, unresolved'. Seventh pass: one interaction is now measured at team-season level: offensive pace raises the same team's yards allowed per game more than per play (difference in r 0.22, 95% 0.19-0.25, replicated in both halves; study tempo-defense-interaction). Play-level interactions remain unresolved. Eighth pass: offense-defense interaction is answered per program (defensive plays faced vs offensive success, takeaways vs starting field position, possession time) from team-season statistics, with national correlations; every answer records 0 verified tactical observations.",
+   "done": "19 interaction entries and 19 countermeasures filed; 18 are marked 'commonly described, unresolved'. Seventh pass: one interaction is now measured at team-season level: offensive pace raises the same team's yards allowed per game more than per play (difference in r 0.22, 95% 0.19-0.25, replicated in both halves; study tempo-defense-interaction). Play-level interactions remain unresolved. Eighth pass: offense-defense interaction is answered per program (defensive plays faced vs offensive success, takeaways vs starting field position, possession time) from team-season statistics, with national correlations; every answer records 0 verified tactical observations. Tenth pass: one tactical-statistical interaction measured at game level: the havoc matchup (each defense's havoc against the opposing offense's havoc allowed) explains about 2.4 points of margin per standard deviation beyond both season ratings (95% interval excludes zero, replicated in both halves; study havoc-matchup-residual, descriptive). 35 deep concept profiles name opposing-system interactions and countermeasures.",
    "remaining": "None in engineering; the 18 unresolved interactions stay unresolved until charted plays exist.",
    "acceptance": "Each interaction has a measured association on charted plays with a 95% interval, or keeps the 'commonly described, unresolved' label.",
    "activation": "Permitted charting or film source (none verified); human expert reviewer; citation sources blocked from this environment",
-   "ninth_pass": "Offense and defense entries name their counters in both directions; run-defense, pass-protection and workload studies connect the interactions to team indicators (src/cfa_knowledge/ninth_studies.py)."
+   "ninth_pass": "Offense and defense entries name their counters in both directions; run-defense, pass-protection and workload studies connect the interactions to team indicators (src/cfa_knowledge/ninth_studies.py).",
+   "tenth_pass": "Havoc-matchup interaction measured at game level (study havoc-matchup-residual).",
+   "closure": null
   },
   {
    "id": "D-05",
@@ -601,7 +677,9 @@
    "remaining": "Owner names a reviewer; the reviewer signs off or corrects the 13 rubrics and 21 position definitions.",
    "acceptance": "Every rubric shows its reviewer and date; no player-level grade is published without both the reviewer and the names decision.",
    "activation": "Permitted charting or film source (none verified); human expert reviewer; citation sources blocked from this environment",
-   "ninth_pass": "Position rubrics for 23 positions across offense, defense and special teams: responsibilities, techniques, physical profile, evaluation, development and interactions."
+   "ninth_pass": "Position rubrics for 23 positions across offense, defense and special teams: responsibilities, techniques, physical profile, evaluation, development and interactions.",
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "D-06",
@@ -616,7 +694,9 @@
    "remaining": "Owner names decision. Then identify individual sources with locators; Nelson's book is citation-only but has no access location.",
    "acceptance": "Each philosophy claim is attributed with source, date and passage, quotations stay within 50 words, and stated philosophy is kept separate from observed tactics.",
    "activation": "Permitted charting or film source (none verified); human expert reviewer; citation sources blocked from this environment",
-   "ninth_pass": "Coaching department: philosophy, innovations, program construction, development and game management entries."
+   "ninth_pass": "Coaching department: philosophy, innovations, program construction, development and game management entries.",
+   "tenth_pass": "Coaching-statement evidence class with intake rules (src/cfa_knowledge/coaching_intelligence.py).",
+   "closure": null
   },
   {
    "id": "D-07",
@@ -631,7 +711,9 @@
    "remaining": "Owner decides on names; the drafted CFBD question on coach names is sent if the owner approves it.",
    "acceptance": "Each tree edge has overlapping employment dates from a permitted source; 'mentor' is used only when attributed, otherwise 'worked under'.",
    "activation": "Permitted charting or film source (none verified); human expert reviewer; citation sources blocked from this environment",
-   "ninth_pass": "Coaching trees filed as public-record entries with sources (Saban, Walsh, Air Raid lineage); individual lineages beyond public record remain DR-1."
+   "ninth_pass": "Coaching trees filed as public-record entries with sources (Saban, Walsh, Air Raid lineage); individual lineages beyond public record remain DR-1.",
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "D-08",
@@ -646,7 +728,9 @@
    "remaining": "Owner either allows a named list of library hosts or supplies the sources. The acquisition process then extracts passages from verified public-domain or permitted works.",
    "acceptance": "Each dated event cites a verified passage; rule dates are cross-checked against a second source; the 3 rejected claims stay rejected unless new evidence is filed.",
    "activation": "Permitted charting or film source (none verified); human expert reviewer; citation sources blocked from this environment",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "D-09",
@@ -661,7 +745,9 @@
    "remaining": "None for this scope; re-runs each new season through the research cycle (H-01).",
    "acceptance": "Each trend is reported with a 95% interval and replication and labelled 'proxy'; any tactical trend cites charted frequencies.",
    "activation": "Permitted charting or film source (none verified); human expert reviewer; citation sources blocked from this environment",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "D-10",
@@ -676,7 +762,9 @@
    "remaining": "None until both paths open; the hypotheses stay hypotheses.",
    "acceptance": "Each hypothesis is tested with role-level data, an interval and a filed result, including null results.",
    "activation": "Permitted charting or film source (none verified); human expert reviewer; citation sources blocked from this environment",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "D-11",
@@ -691,7 +779,9 @@
    "remaining": "None for this scope; re-runs each new season through the research cycle (H-01).",
    "acceptance": "A protocol with controls, a 95% interval and two-half replication; the result is stated as an association, never as a coach's effectiveness.",
    "activation": "Permitted charting or film source (none verified); human expert reviewer; citation sources blocked from this environment",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "E-01",
@@ -706,7 +796,9 @@
    "remaining": "Owner decision DR-4.",
    "acceptance": "Every FBS member has a verified file in each generation; season records reconcile with filed records; Teams passes browser checks at five widths.",
    "activation": "Personnel timelines wait on the person family (DR-1, DR-2); public display waits on migration approval (DR-4)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "E-02",
@@ -721,7 +813,9 @@
    "remaining": "Ask the owner for the bounded team-level acquisition; that unblocks topic 1 without publishing any person.",
    "acceptance": "The topic 1 study runs with its protocol; any person-level change record has a dated, permitted source.",
    "activation": "Personnel timelines wait on the person family (DR-1, DR-2); public display waits on migration approval (DR-4)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "E-03",
@@ -732,11 +826,13 @@
    "decision": "DR-1",
    "rule": "assessment: after_owner_decision; filed work exists, remainder blocked",
    "reconciled": null,
-   "done": "Head-coach change seasons are detected from coaching measures, with ambiguous seasons flagged. There are no names and no effective dates, so interim coaches are not distinguished.",
+   "done": "Head-coach change seasons are detected from coaching measures, with ambiguous seasons flagged. There are no names and no effective dates, so interim coaches are not distinguished. Tenth pass: tenure since the last change (1, 2, 3, 4+) is counted for every program season, and programs in a coach's first season change by about -2.8 rating points beyond prior rating and talent (study coaching-tenure-dose). Program files show the current tenure as a team-level fact; coaches are still not named.",
    "remaining": "Owner names decision; then identify dated sources (school announcements, citation only).",
    "acceptance": "Each change carries an effective date from a cited source; interim appointments are distinguished; ambiguous seasons stay flagged until resolved.",
    "activation": "Personnel timelines wait on the person family (DR-1, DR-2); public display waits on migration approval (DR-4)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": "Coaching tenure counted per program season; tenure dose-response study.",
+   "closure": null
   },
   {
    "id": "E-04",
@@ -751,7 +847,9 @@
    "remaining": "None in engineering; program files keep the statement that no scheme is known.",
    "acceptance": "A scheme change is claimed only with expert-supported charted evidence; proxies are always labelled 'style proxy'.",
    "activation": "Personnel timelines wait on the person family (DR-1, DR-2); public display waits on migration approval (DR-4)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "E-05",
@@ -766,7 +864,9 @@
    "remaining": "None for this scope; re-runs each new season through the research cycle (H-01).",
    "acceptance": "Every trajectory label carries an interval; a backtest shows that labels from 2016-2020 predict the direction in 2021-2025 better than a no-change baseline, or the result is filed as null.",
    "activation": "Personnel timelines wait on the person family (DR-1, DR-2); public display waits on migration approval (DR-4)",
-   "ninth_pass": "Indicator persistence study: year-to-year stability and next-season value of all 42 catalog indicators."
+   "ninth_pass": "Indicator persistence study: year-to-year stability and next-season value of all 42 catalog indicators.",
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "E-06",
@@ -777,11 +877,13 @@
    "decision": "DR-9",
    "rule": "assessment: after_owner_decision; filed work exists, remainder blocked",
    "reconciled": null,
-   "done": "Detection (artifact digests), investigation (registered protocols), validation (replication halves) and learning (filed findings, null results, blocked questions) exist. Adapting the forecast is not built: the incumbent engine is protected. Seventh pass: the public-knowledge loop is automated except reading and writing (src/cfa_knowledge/discovery.py): agenda from gaps, unsupported concepts, untested principles and open V10 agenda items; batch validation; ledger merge; filing; concept and program connection; next gaps. Unsuccessful runs are filed as such. Eighth pass: discovery cycles 2 and 3 run as search-summary batches (69+10 sources, 32+4 entries); summary-only evidence is capped at moderate confidence and labelled; page reading stays blocked by the network policy (DISCOVERY-ACCESS.md).",
-   "remaining": "Link findings to the existing challenger walk-forward framework as candidate features only, recorded as owner-decision records. The incumbent is not changed.",
+   "done": "Detection (artifact digests), investigation (registered protocols), validation (replication halves) and learning (filed findings, null results, blocked questions) exist. Adapting the forecast is not built: the incumbent engine is protected. Seventh pass: the public-knowledge loop is automated except reading and writing (src/cfa_knowledge/discovery.py): agenda from gaps, unsupported concepts, untested principles and open V10 agenda items; batch validation; ledger merge; filing; concept and program connection; next gaps. Unsuccessful runs are filed as such. Eighth pass: discovery cycles 2 and 3 run as search-summary batches (69+10 sources, 32+4 entries); summary-only evidence is capped at moderate confidence and labelled; page reading stays blocked by the network policy (DISCOVERY-ACCESS.md). Tenth pass: findings are linked to a controlled preseason challenger experiment with identical information cutoffs (study preseason-challenger-experiment): adding recruiting talent and returning production to the prior-rating baseline lowers early-season margin error by about 0.37 points per game (95% interval excludes zero), but the first replication half (one test season) does not repeat it. Candidates are recorded for owner decision; nothing is promoted. Closure (owner decision DR-11, 2026-12-10): one bounded learning cycle demonstrated end to end (gap, discovery, study, validation, independent summary, filing, connection, further learning) in src/cfa_knowledge/learning_cycle.py and data/knowledge/public/learning-cycles/; sources were read as search extracts because no approved host is reachable from the development environment, and that limitation is filed with the cycle.",
+   "remaining": "Owner decides whether to register the two candidate features (talent, returning production) for a confirmatory challenger replication on the 2026 season; the incumbent is not changed.",
    "acceptance": "Each candidate change has a chain of finding, candidate, walk-forward result and owner decision; the incumbent stays byte-identical until approval.",
    "activation": "Personnel timelines wait on the person family (DR-1, DR-2); public display waits on migration approval (DR-4)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": "Controlled preseason challenger experiment with identical information cutoffs; no promotion.",
+   "closure": "Owner decision DR-11: one bounded learning cycle demonstrated end to end and filed (learning_cycle.py); seven research hosts approved with per-host source-use records; recurring discovery stays disabled."
   },
   {
    "id": "F-01",
@@ -796,7 +898,9 @@
    "remaining": "Owner names decision, with a recommendation not to publish prospect names; send the CFBD request if approved.",
    "acceptance": "Prospect records stay pseudonymous unless the decision allows names; each rating carries its provider and evaluation date; no minor is named without an explicit decision.",
    "activation": "Owner decision on publishing names; CFBD written reply (request drafted, not sent)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "F-02",
@@ -811,7 +915,9 @@
    "remaining": "Identify a dated source after the names decision.",
    "acceptance": "Each event carries a date and source; missing dates stay unknown.",
    "activation": "Owner decision on publishing names; CFBD written reply (request drafted, not sent)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "F-03",
@@ -826,7 +932,9 @@
    "remaining": "None until both are available.",
    "acceptance": "Fit is measured against later role outcomes, never asserted.",
    "activation": "Owner decision on publishing names; CFBD written reply (request drafted, not sent)",
-   "ninth_pass": "Blue-chip ratio versus four-class talent reconciled (Spearman 0.92; four-class explains slightly more of ratings)."
+   "ninth_pass": "Blue-chip ratio versus four-class talent reconciled (Spearman 0.92; four-class explains slightly more of ratings).",
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "F-04",
@@ -841,22 +949,26 @@
    "remaining": "None for this scope; re-runs each new season through the research cycle (H-01).",
    "acceptance": "Team-level study with protocol, interval and replication; person development waits for longitudinal person records.",
    "activation": "Owner decision on publishing names; CFBD written reply (request drafted, not sent)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "F-05",
    "requirement": "Playing Time And Utilization",
    "classification": "Future Intelligence Capability",
    "status": "blocked",
-   "blocked_by": "owner decision",
+   "blocked_by": "external permission or source",
    "decision": "DR-1",
-   "rule": "assessment: after_owner_decision; nothing filed yet",
+   "rule": "assessment: after_external_permission; nothing filed yet",
    "reconciled": null,
-   "done": "Nothing filed.",
-   "remaining": "None until the decision.",
+   "done": "Nothing filed. Owner decision (2026-12-10): restricted person-level acquisition is deferred; individual player and coaching intelligence remain permanent institutional objectives.",
+   "remaining": "Keep deferred. Revisit when a source that permits person-level use is identified; team totals continue to be filed.",
    "acceptance": "Usage reconciles with team totals; unknown availability is recorded as unknown.",
    "activation": "Owner decision on publishing names; CFBD written reply (request drafted, not sent)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": "Owner decision: restricted person-level acquisition deferred; player and coaching intelligence remain permanent objectives."
   },
   {
    "id": "F-06",
@@ -871,7 +983,9 @@
    "remaining": "Team level is complete for 2016-2025; person level waits on the decision.",
    "acceptance": "Person episodes reconcile with the filed team shares within a stated tolerance.",
    "activation": "Owner decision on publishing names; CFBD written reply (request drafted, not sent)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "F-07",
@@ -886,22 +1000,26 @@
    "remaining": "Ask the owner whether counts-only use is acceptable; if so, add a bounded CFBD portal acquisition.",
    "acceptance": "Counts reconcile with the feed; withdrawals are distinguished; dates are recorded; no name is published without the decision.",
    "activation": "Owner decision on publishing names; CFBD written reply (request drafted, not sent)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "F-08",
    "requirement": "Documented Departure Reasons",
    "classification": "Future Intelligence Capability",
    "status": "blocked",
-   "blocked_by": "owner decision",
+   "blocked_by": "external permission or source",
    "decision": "DR-1",
-   "rule": "assessment: after_owner_decision; nothing filed yet",
+   "rule": "assessment: after_external_permission; nothing filed yet",
    "reconciled": null,
-   "done": "Nothing filed; the policy is that reasons are unknown unless publicly attributed.",
-   "remaining": "Recommend leaving it unknown by default; take no action until the names decision.",
+   "done": "Nothing filed. Owner decision (2026-12-10): unsupported data is declined; a departure reason is recorded only when publicly attributed by the person or school, and every other reason stays unknown.",
+   "remaining": "No inferred reasons, ever. Attributed reasons can be filed only after person-level acquisition is permitted.",
    "acceptance": "Every reason is attributed and cited; everything else stays 'unknown'; no inferred reasons.",
    "activation": "Owner decision on publishing names; CFBD written reply (request drafted, not sent)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": "Owner decision: unsupported data declined; unknown stays unknown."
   },
   {
    "id": "F-09",
@@ -916,22 +1034,26 @@
    "remaining": "None until the decision.",
    "acceptance": "Each statistic carries role, opponent and missing-data flags; it reconciles with team totals.",
    "activation": "Owner decision on publishing names; CFBD written reply (request drafted, not sent)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "F-10",
    "requirement": "NFL Draft Outcomes",
    "classification": "Future Intelligence Capability",
    "status": "blocked",
-   "blocked_by": "owner decision",
+   "blocked_by": "external permission or source",
    "decision": "DR-2",
-   "rule": "assessment: after_owner_decision; nothing filed yet",
+   "rule": "assessment: after_external_permission; nothing filed yet",
    "reconciled": null,
-   "done": "Nothing filed (topic 17 blocked).",
-   "remaining": "None until the decision.",
-   "acceptance": "Each pick links to a college person with a stated match confidence; unmatched picks stay unmatched.",
+   "done": "Nothing filed. Owner decision (2026-12-10): permitted aggregate counts are approved (draft selections per program and season, no person-level records).",
+   "remaining": "Acquire per-program, per-season selection counts from a permitted source; file them as team aggregates with source and check date.",
+   "acceptance": "Counts per program and season reconcile with the source total for each draft; no person is named or linked.",
    "activation": "Owner decision on publishing names; CFBD written reply (request drafted, not sent)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": "Owner decision: permitted aggregate counts approved; waits on a reachable permitted source."
   },
   {
    "id": "F-11",
@@ -946,7 +1068,9 @@
    "remaining": "None until F-10 exists.",
    "acceptance": "Right-censoring is stated at the cutoff; attribution meets CC BY; outcomes link through the F-10 bridge.",
    "activation": "Owner decision on publishing names; CFBD written reply (request drafted, not sent)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "F-12",
@@ -957,26 +1081,30 @@
    "decision": "DR-1",
    "rule": "assessment: after_owner_decision; filed work exists, remainder blocked",
    "reconciled": "family status 'Architecture only' superseded by the per-requirement assessment",
-   "done": "Team-level version available: recruiting effectiveness, returning production and portal counts per program with intervals from E-05; person-level version waits on the F family.",
-   "remaining": "After E-05, register a team-level talent-conversion study with schedule and coaching-change controls.",
+   "done": "Team-level version available: recruiting effectiveness, returning production and portal counts per program with intervals from E-05; person-level version waits on the F family. Tenth pass: team-level talent conversion with schedule (opponent-adjusted ratings) and coaching-continuity controls is registered as coaching-tenure-dose; results are associations with intervals and no school or coach is ranked.",
+   "remaining": "Person-level version waits on the F-family decisions; the team-level version is complete.",
    "acceptance": "Results stated as associations with intervals and controls; no school or coach is ranked as 'effective' without an interval.",
    "activation": "Owner decision on publishing names; CFBD written reply (request drafted, not sent)",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": "Team-level talent conversion with coaching-continuity controls (coaching-tenure-dose).",
+   "closure": null
   },
   {
    "id": "G-01",
    "requirement": "Official Footage Discovery",
    "classification": "Long-Term Architectural Accommodation",
    "status": "blocked",
-   "blocked_by": "owner decision",
+   "blocked_by": "external permission or source",
    "decision": "DR-5",
-   "rule": "assessment: after_owner_decision; nothing filed yet",
+   "rule": "assessment: after_external_permission; nothing filed yet",
    "reconciled": null,
-   "done": "Nothing filed.",
-   "remaining": "Owner reads the platform terms (unreachable from here) and decides.",
+   "done": "Nothing filed. Owner decision (2026-12-10): legitimate public information research, independently written knowledge and practical website references are approved; unauthorized reproduction or redistribution is prohibited. The pattern exists for research hosts (data/knowledge/public/discovery-sources.json records each host's terms, check date and permitted use).",
+   "remaining": "Record official publishers and channels as metadata-only references with a rights record and check date, using the same source-use record as the research hosts; never copy or rehost footage.",
    "acceptance": "Only approved publishers are catalogued, each with a rights record carrying a check date.",
    "activation": "Per-platform terms review (hosts unreachable here) and owner decision on metadata-only links",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": "Owner decision: public research, independent knowledge and practical references approved; reproduction and redistribution prohibited."
   },
   {
    "id": "G-02",
@@ -991,22 +1119,26 @@
    "remaining": "After G-01, file links through the acquisition process (rights_record per link).",
    "acceptance": "Each link has a rights record and re-evaluation date; dead links are flagged; no media is stored.",
    "activation": "Per-platform terms review (hosts unreachable here) and owner decision on metadata-only links",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "G-03",
    "requirement": "Coaching Presentation Research",
    "classification": "Long-Term Architectural Accommodation",
-   "status": "blocked",
+   "status": "partial",
    "blocked_by": "external permission or source",
    "decision": "DR-5",
-   "rule": "assessment: after_external_permission; nothing filed yet",
-   "reconciled": null,
-   "done": "Nothing filed. The acquisition process allows facts with 50-word quotations from citation-only works.",
-   "remaining": "Identify sources with locators; clinic notes are usually copyrighted, so citation only.",
+   "rule": "assessment: after_external_permission; filed work exists, remainder blocked",
+   "reconciled": "family status 'Architecture only' superseded by the per-requirement assessment",
+   "done": "Intake rules only (tenth pass); no statement filed yet. The acquisition process allows facts with 50-word quotations from citation-only works. Tenth pass: the coaching-statement evidence class and its intake rules are built (src/cfa_knowledge/coaching_intelligence.py): attributable https source, date, speaker role, setting, summary instead of long quotation. Candidate source types identified (conference media-day transcripts, official media guides, coaching-association articles); none filed, because each site's terms must be read first.",
+   "remaining": "Owner approves the candidate source types after their terms are read; statements are then filed through check_claim, citation only.",
    "acceptance": "Each claim is cited with a passage within quotation limits and reviewer-signed.",
    "activation": "Per-platform terms review (hosts unreachable here) and owner decision on metadata-only links",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": "Coaching-statement intake built; candidate source types identified; nothing filed pending terms review.",
+   "closure": null
   },
   {
    "id": "G-04",
@@ -1021,7 +1153,9 @@
    "remaining": "None until those sources exist.",
    "acceptance": "Each tactical claim links to the plays or people it rests on, with uncertainty.",
    "activation": "Per-platform terms review (hosts unreachable here) and owner decision on metadata-only links",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "G-05",
@@ -1036,7 +1170,9 @@
    "remaining": "None.",
    "acceptance": "Agreement between evaluations and the expert labels is measured on a held-out sample.",
    "activation": "Per-platform terms review (hosts unreachable here) and owner decision on metadata-only links",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "G-06",
@@ -1051,7 +1187,9 @@
    "remaining": "None.",
    "acceptance": "Tracking error is measured against ground truth.",
    "activation": "Per-platform terms review (hosts unreachable here) and owner decision on metadata-only links",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "G-07",
@@ -1066,7 +1204,9 @@
    "remaining": "None; reassess only if G-05 and G-06 succeed.",
    "acceptance": "Not defined while not viable.",
    "activation": "Per-platform terms review (hosts unreachable here) and owner decision on metadata-only links",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "H-01",
@@ -1081,7 +1221,9 @@
    "remaining": "None for this scope; re-runs each new season through the research cycle (H-01).",
    "acceptance": "Each study re-runs at each new season, with the result difference filed; null results are kept.",
    "activation": "Owner decision: no paid AI; a compute queue is buildable without AI but has no approved use yet; independent reviewer",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "H-02",
@@ -1096,7 +1238,9 @@
    "remaining": "None in engineering.",
    "acceptance": "Scheme findings cite charted evidence and reviewer sign-off.",
    "activation": "Owner decision: no paid AI; a compute queue is buildable without AI but has no approved use yet; independent reviewer",
-   "ninth_pass": "Scheme intelligence: six expertise departments with statistical indicators kept separate from unverified tactical readings; multi-department explanations on every program file (src/cfa_knowledge/demonstrations.py)."
+   "ninth_pass": "Scheme intelligence: six expertise departments with statistical indicators kept separate from unverified tactical readings; multi-department explanations on every program file (src/cfa_knowledge/demonstrations.py).",
+   "tenth_pass": "Five evidence classes on every program file; scheme claims from statistics alone are refused by check_claim.",
+   "closure": null
   },
   {
    "id": "H-03",
@@ -1111,7 +1255,9 @@
    "remaining": "None until both.",
    "acceptance": "No player evaluation is published without expert sign-off and the names decision.",
    "activation": "Owner decision: no paid AI; a compute queue is buildable without AI but has no approved use yet; independent reviewer",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "H-04",
@@ -1126,7 +1272,9 @@
    "remaining": "As D-08.",
    "acceptance": "As D-08.",
    "activation": "Owner decision: no paid AI; a compute queue is buildable without AI but has no approved use yet; independent reviewer",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "H-05",
@@ -1141,7 +1289,9 @@
    "remaining": "None for this scope; re-runs each new season through the research cycle (H-01).",
    "acceptance": "Program files carry intervals and the coaching-change association with its controls.",
    "activation": "Owner decision: no paid AI; a compute queue is buildable without AI but has no approved use yet; independent reviewer",
-   "ninth_pass": "Program files gain six multi-department explanations (run defense, protection, offensive identity, workload, roster, special teams)."
+   "ninth_pass": "Program files gain six multi-department explanations (run defense, protection, offensive identity, workload, roster, special teams).",
+   "tenth_pass": "Program files carry an evidence-class dossier (facts, statements, indicators, observations, interpretations).",
+   "closure": null
   },
   {
    "id": "H-06",
@@ -1156,7 +1306,9 @@
    "remaining": "None for this scope; re-runs each new season through the research cycle (H-01).",
    "acceptance": "Every model evaluation is reproducible from catalog records, with authentic and retrospective forecasts labelled.",
    "activation": "Owner decision: no paid AI; a compute queue is buildable without AI but has no approved use yet; independent reviewer",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "H-07",
@@ -1171,7 +1323,9 @@
    "remaining": "As F-01 and F-04.",
    "acceptance": "As F-01 and F-04.",
    "activation": "Owner decision: no paid AI; a compute queue is buildable without AI but has no approved use yet; independent reviewer",
-   "ninth_pass": "Recruiting and talent department (19 entries) and the blue-chip reconciliation study."
+   "ninth_pass": "Recruiting and talent department (19 entries) and the blue-chip reconciliation study.",
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "H-08",
@@ -1186,7 +1340,9 @@
    "remaining": "Owner names the study steward (DR-8).",
    "acceptance": "Each study names who is responsible, its dependencies and its status; blocked studies name their unblocking requirement.",
    "activation": "Owner decision: no paid AI; a compute queue is buildable without AI but has no approved use yet; independent reviewer",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "H-09",
@@ -1201,7 +1357,9 @@
    "remaining": "None for this scope; re-runs each new season through the research cycle (H-01).",
    "acceptance": "Exploratory and confirmatory work are labelled; each topic has a registered question before it runs; results are filed, including null results.",
    "activation": "Owner decision: no paid AI; a compute queue is buildable without AI but has no approved use yet; independent reviewer",
-   "ninth_pass": "Six ninth-pass studies registered and filed; weak or null results kept (workload association below the practical threshold)."
+   "ninth_pass": "Six ninth-pass studies registered and filed; weak or null results kept (workload association below the practical threshold).",
+   "tenth_pass": "Five tenth-pass studies registered (coaching tenure, balanced vs lopsided, opponent adjustment, havoc matchups, preseason challenger).",
+   "closure": "Owner decision DR-12: confirmatory challenger research approved; no model promotion."
   },
   {
    "id": "H-10",
@@ -1216,7 +1374,9 @@
    "remaining": "None unless the owner decides; a free-tier investigation was done earlier.",
    "acceptance": "AI output never becomes evidence; every AI-assisted statement cites filed records; the budget is zero unless approved.",
    "activation": "Owner decision: no paid AI; a compute queue is buildable without AI but has no approved use yet; independent reviewer",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "H-11",
@@ -1231,7 +1391,9 @@
    "remaining": "Owner migration decision; reviewer.",
    "acceptance": "Each claim's history, relations and re-evaluation date are retrievable; superseded versions stay readable.",
    "activation": "Owner decision: no paid AI; a compute queue is buildable without AI but has no approved use yet; independent reviewer",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": "Owner decision DR-13: Stage 2 activation deferred pending final readiness approval."
   },
   {
    "id": "H-12",
@@ -1246,7 +1408,9 @@
    "remaining": "None for this scope; re-runs each new season through the research cycle (H-01).",
    "acceptance": "Each verdict type (supported, null, contradictory, unresolved, failed, superseded) can be retrieved, with history.",
    "activation": "Owner decision: no paid AI; a compute queue is buildable without AI but has no approved use yet; independent reviewer",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "I-01",
@@ -1261,7 +1425,9 @@
    "remaining": "Partitioned index: a question opens 1-10 verified partitions, gzip-stored and shared across generations (187 MB to 29 MB per generation; docs/knowledge/STORAGE-EFFICIENCY.md, index-scale.json to 1M labelled synthetic records); production PWA acceptance not run; physical Android steps prepared (ANDROID-PWA-ACCEPTANCE.md), not executed",
    "acceptance": "Feature parity, 375/390/430/768/1536 px, keyboard/accessibility/PWA, favorite persistence and table tests",
    "activation": "Physical Android device run by a person; owner migration approval",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "I-02",
@@ -1276,7 +1442,9 @@
    "remaining": "Partitioned index: a question opens 1-10 verified partitions, gzip-stored and shared across generations (187 MB to 29 MB per generation; docs/knowledge/STORAGE-EFFICIENCY.md, index-scale.json to 1M labelled synthetic records); production PWA acceptance not run; physical Android steps prepared (ANDROID-PWA-ACCEPTANCE.md), not executed",
    "acceptance": "Feature parity, 375/390/430/768/1536 px, keyboard/accessibility/PWA, favorite persistence and table tests",
    "activation": "Physical Android device run by a person; owner migration approval",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "I-03",
@@ -1291,7 +1459,9 @@
    "remaining": "Partitioned index: a question opens 1-10 verified partitions, gzip-stored and shared across generations (187 MB to 29 MB per generation; docs/knowledge/STORAGE-EFFICIENCY.md, index-scale.json to 1M labelled synthetic records); production PWA acceptance not run; physical Android steps prepared (ANDROID-PWA-ACCEPTANCE.md), not executed",
    "acceptance": "Feature parity, 375/390/430/768/1536 px, keyboard/accessibility/PWA, favorite persistence and table tests",
    "activation": "Physical Android device run by a person; owner migration approval",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "I-04",
@@ -1306,7 +1476,9 @@
    "remaining": "Partitioned index: a question opens 1-10 verified partitions, gzip-stored and shared across generations (187 MB to 29 MB per generation; docs/knowledge/STORAGE-EFFICIENCY.md, index-scale.json to 1M labelled synthetic records); production PWA acceptance not run; physical Android steps prepared (ANDROID-PWA-ACCEPTANCE.md), not executed",
    "acceptance": "Feature parity, 375/390/430/768/1536 px, keyboard/accessibility/PWA, favorite persistence and table tests",
    "activation": "Physical Android device run by a person; owner migration approval",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "I-05",
@@ -1321,7 +1493,9 @@
    "remaining": "Partitioned index: a question opens 1-10 verified partitions, gzip-stored and shared across generations (187 MB to 29 MB per generation; docs/knowledge/STORAGE-EFFICIENCY.md, index-scale.json to 1M labelled synthetic records); production PWA acceptance not run; physical Android steps prepared (ANDROID-PWA-ACCEPTANCE.md), not executed",
    "acceptance": "Feature parity, 375/390/430/768/1536 px, keyboard/accessibility/PWA, favorite persistence and table tests",
    "activation": "Physical Android device run by a person; owner migration approval",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "I-06",
@@ -1336,7 +1510,9 @@
    "remaining": "Partitioned index: a question opens 1-10 verified partitions, gzip-stored and shared across generations (187 MB to 29 MB per generation; docs/knowledge/STORAGE-EFFICIENCY.md, index-scale.json to 1M labelled synthetic records); production PWA acceptance not run; physical Android steps prepared (ANDROID-PWA-ACCEPTANCE.md), not executed",
    "acceptance": "Feature parity, 375/390/430/768/1536 px, keyboard/accessibility/PWA, favorite persistence and table tests",
    "activation": "Physical Android device run by a person; owner migration approval",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "I-07",
@@ -1351,7 +1527,9 @@
    "remaining": "Partitioned index: a question opens 1-10 verified partitions, gzip-stored and shared across generations (187 MB to 29 MB per generation; docs/knowledge/STORAGE-EFFICIENCY.md, index-scale.json to 1M labelled synthetic records); production PWA acceptance not run; physical Android steps prepared (ANDROID-PWA-ACCEPTANCE.md), not executed",
    "acceptance": "Feature parity, 375/390/430/768/1536 px, keyboard/accessibility/PWA, favorite persistence and table tests",
    "activation": "Physical Android device run by a person; owner migration approval",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "I-08",
@@ -1366,7 +1544,9 @@
    "remaining": "Partitioned index: a question opens 1-10 verified partitions, gzip-stored and shared across generations (187 MB to 29 MB per generation; docs/knowledge/STORAGE-EFFICIENCY.md, index-scale.json to 1M labelled synthetic records); production PWA acceptance not run; physical Android steps prepared (ANDROID-PWA-ACCEPTANCE.md), not executed",
    "acceptance": "Feature parity, 375/390/430/768/1536 px, keyboard/accessibility/PWA, favorite persistence and table tests",
    "activation": "Physical Android device run by a person; owner migration approval",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "I-09",
@@ -1381,7 +1561,9 @@
    "remaining": "Partitioned index: a question opens 1-10 verified partitions, gzip-stored and shared across generations (187 MB to 29 MB per generation; docs/knowledge/STORAGE-EFFICIENCY.md, index-scale.json to 1M labelled synthetic records); production PWA acceptance not run; physical Android steps prepared (ANDROID-PWA-ACCEPTANCE.md), not executed",
    "acceptance": "Feature parity, 375/390/430/768/1536 px, keyboard/accessibility/PWA, favorite persistence and table tests",
    "activation": "Physical Android device run by a person; owner migration approval",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "I-10",
@@ -1396,7 +1578,9 @@
    "remaining": "Partitioned index: a question opens 1-10 verified partitions, gzip-stored and shared across generations (187 MB to 29 MB per generation; docs/knowledge/STORAGE-EFFICIENCY.md, index-scale.json to 1M labelled synthetic records); production PWA acceptance not run; physical Android steps prepared (ANDROID-PWA-ACCEPTANCE.md), not executed",
    "acceptance": "Feature parity, 375/390/430/768/1536 px, keyboard/accessibility/PWA, favorite persistence and table tests",
    "activation": "Physical Android device run by a person; owner migration approval",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "I-11",
@@ -1411,7 +1595,9 @@
    "remaining": "Partitioned index: a question opens 1-10 verified partitions, gzip-stored and shared across generations (187 MB to 29 MB per generation; docs/knowledge/STORAGE-EFFICIENCY.md, index-scale.json to 1M labelled synthetic records); production PWA acceptance not run; physical Android steps prepared (ANDROID-PWA-ACCEPTANCE.md), not executed",
    "acceptance": "Feature parity, 375/390/430/768/1536 px, keyboard/accessibility/PWA, favorite persistence and table tests",
    "activation": "Physical Android device run by a person; owner migration approval",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "I-12",
@@ -1426,7 +1612,9 @@
    "remaining": "Partitioned index: a question opens 1-10 verified partitions, gzip-stored and shared across generations (187 MB to 29 MB per generation; docs/knowledge/STORAGE-EFFICIENCY.md, index-scale.json to 1M labelled synthetic records); production PWA acceptance not run; physical Android steps prepared (ANDROID-PWA-ACCEPTANCE.md), not executed",
    "acceptance": "Feature parity, 375/390/430/768/1536 px, keyboard/accessibility/PWA, favorite persistence and table tests",
    "activation": "Physical Android device run by a person; owner migration approval",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "ENG-01",
@@ -1441,7 +1629,9 @@
    "remaining": "Hosted restore and rollback drill on a fresh CI runner from the retained backup artifact (src/cfa_knowledge/drill.py); production restore not exercised",
    "acceptance": "Fault injection, schema/season transitions, restore and public content tests",
    "activation": "Owner: production restore drill approval",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "ENG-02",
@@ -1456,7 +1646,9 @@
    "remaining": "Hosted restore and rollback drill on a fresh CI runner from the retained backup artifact (src/cfa_knowledge/drill.py); production restore not exercised",
    "acceptance": "Fault injection, schema/season transitions, restore and public content tests",
    "activation": "Owner: production restore drill approval",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "ENG-03",
@@ -1471,7 +1663,9 @@
    "remaining": "Hosted restore and rollback drill on a fresh CI runner from the retained backup artifact (src/cfa_knowledge/drill.py); production restore not exercised",
    "acceptance": "Fault injection, schema/season transitions, restore and public content tests",
    "activation": "Owner: production restore drill approval",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "ENG-04",
@@ -1486,7 +1680,9 @@
    "remaining": "Hosted restore and rollback drill on a fresh CI runner from the retained backup artifact (src/cfa_knowledge/drill.py); production restore not exercised",
    "acceptance": "Fault injection, schema/season transitions, restore and public content tests",
    "activation": "Owner: production restore drill approval",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "ENG-05",
@@ -1501,7 +1697,9 @@
    "remaining": "Hosted restore and rollback drill on a fresh CI runner from the retained backup artifact (src/cfa_knowledge/drill.py); production restore not exercised",
    "acceptance": "Fault injection, schema/season transitions, restore and public content tests",
    "activation": "Owner: production restore drill approval",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "ENG-06",
@@ -1516,7 +1714,9 @@
    "remaining": "Hosted restore and rollback drill on a fresh CI runner from the retained backup artifact (src/cfa_knowledge/drill.py); production restore not exercised",
    "acceptance": "Fault injection, schema/season transitions, restore and public content tests",
    "activation": "Owner: production restore drill approval",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "ENG-07",
@@ -1531,7 +1731,9 @@
    "remaining": "Hosted restore and rollback drill on a fresh CI runner from the retained backup artifact (src/cfa_knowledge/drill.py); production restore not exercised",
    "acceptance": "Fault injection, schema/season transitions, restore and public content tests",
    "activation": "Owner: production restore drill approval",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "ENG-08",
@@ -1546,7 +1748,9 @@
    "remaining": "Hosted restore and rollback drill on a fresh CI runner from the retained backup artifact (src/cfa_knowledge/drill.py); production restore not exercised",
    "acceptance": "Fault injection, schema/season transitions, restore and public content tests",
    "activation": "Owner: production restore drill approval",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "ENG-09",
@@ -1561,7 +1765,9 @@
    "remaining": "Hosted restore and rollback drill on a fresh CI runner from the retained backup artifact (src/cfa_knowledge/drill.py); production restore not exercised",
    "acceptance": "Fault injection, schema/season transitions, restore and public content tests",
    "activation": "Owner: production restore drill approval",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   },
   {
    "id": "ENG-10",
@@ -1576,7 +1782,9 @@
    "remaining": "Hosted restore and rollback drill on a fresh CI runner from the retained backup artifact (src/cfa_knowledge/drill.py); production restore not exercised",
    "acceptance": "Fault injection, schema/season transitions, restore and public content tests",
    "activation": "Owner: production restore drill approval",
-   "ninth_pass": null
+   "ninth_pass": null,
+   "tenth_pass": null,
+   "closure": null
   }
  ]
 }

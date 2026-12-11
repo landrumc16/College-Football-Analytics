@@ -225,8 +225,9 @@ def test_research_cycle_reruns_versions_and_answers_blocked_questions(built):
     from cfa_knowledge.eighth_studies import STUDIES as EIGHTH
     from cfa_knowledge.seventh_studies import STUDIES as SEVENTH
     from cfa_knowledge.ninth_studies import STUDIES as NINTH
-    # 26 earlier studies, five seventh-pass, three eighth-pass and six ninth-pass
-    assert len(rows) == 26 + len(SEVENTH) + len(EIGHTH) + len(NINTH) == 40
+    from cfa_knowledge.tenth_studies import STUDIES as TENTH
+    # 26 earlier studies, five seventh-pass, three eighth-pass, six ninth-pass and five tenth-pass
+    assert len(rows) == 26 + len(SEVENTH) + len(EIGHTH) + len(NINTH) + len(TENTH) == 45
     assert not [r for r in rows.values() if r["kind"] == "failed"]
     assert sum(1 for r in rows.values() if r["kind"] == "null_result") >= 5  # null results are kept
     assert set(cycle["answered_blocked_questions"]) == {"returning-production-vs-improvement", "special-teams-contribution"}

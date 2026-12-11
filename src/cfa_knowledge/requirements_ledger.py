@@ -64,6 +64,36 @@ NINTH = {
 }
 
 
+TENTH = {
+    "D-01": "35 deep concept profiles (nine aspects each: purpose, responsibilities, strengths, weaknesses, situations, opposing "
+            "systems, countermeasures, statistical indicators, evaluation and predictive implications).",
+    "D-04": "Havoc-matchup interaction measured at game level (study havoc-matchup-residual).",
+    "D-06": "Coaching-statement evidence class with intake rules (src/cfa_knowledge/coaching_intelligence.py).",
+    "E-03": "Coaching tenure counted per program season; tenure dose-response study.",
+    "E-06": "Controlled preseason challenger experiment with identical information cutoffs; no promotion.",
+    "F-12": "Team-level talent conversion with coaching-continuity controls (coaching-tenure-dose).",
+    "G-03": "Coaching-statement intake built; candidate source types identified; nothing filed pending terms review.",
+    "H-02": "Five evidence classes on every program file; scheme claims from statistics alone are refused by check_claim.",
+    "H-05": "Program files carry an evidence-class dossier (facts, statements, indicators, observations, interpretations).",
+    "H-09": "Five tenth-pass studies registered (coaching tenure, balanced vs lopsided, opponent adjustment, havoc matchups, "
+            "preseason challenger).",
+}
+
+
+CLOSURE = {
+    "E-06": "Owner decision DR-11: one bounded learning cycle demonstrated end to end and filed (learning_cycle.py); seven "
+            "research hosts approved with per-host source-use records; recurring discovery stays disabled.",
+    "F-05": "Owner decision: restricted person-level acquisition deferred; player and coaching intelligence remain permanent "
+            "objectives.",
+    "F-08": "Owner decision: unsupported data declined; unknown stays unknown.",
+    "F-10": "Owner decision: permitted aggregate counts approved; waits on a reachable permitted source.",
+    "G-01": "Owner decision: public research, independent knowledge and practical references approved; reproduction and "
+            "redistribution prohibited.",
+    "H-09": "Owner decision DR-12: confirmatory challenger research approved; no model promotion.",
+    "H-11": "Owner decision DR-13: Stage 2 activation deferred pending final readiness approval.",
+}
+
+
 def _assessments():
     return {a["id"]: a for a in json.loads(ASSESSMENTS.read_bytes())["assessments"]}
 
@@ -108,7 +138,8 @@ def build():
             "remaining": (a or {}).get("next_action") or r["Foundation Remaining Acceptance"],
             "acceptance": (a or {}).get("acceptance_criteria") or r["Acceptance Method"],
             "activation": r["Foundation Blocking Dependency"] or None,
-            "ninth_pass": NINTH.get(r["ID"])})
+            "ninth_pass": NINTH.get(r["ID"]), "tenth_pass": TENTH.get(r["ID"]),
+            "closure": CLOSURE.get(r["ID"])})
     counts = Counter(x["status"] for x in ledger)
     return {"schema": "cfa.requirements.ledger.v1", "assessed": "2026-12-10", "authoritative": True,
             "statuses": {"implemented": "Implemented and tested in the nonproduction release candidate (production activation "
@@ -133,10 +164,12 @@ def markdown(data):
         lines.append(f"| {s.replace('_', ' ')} | {data['counts'][s]} | {data['statuses'][s]} |")
     lines += ["", f"{data['reconciled_disagreements']} rows had a family-level status that disagreed with a later per-requirement "
               "assessment; the assessment decides and the row records it.", "",
-              "| ID | Requirement | Status | Blocked by | Decision | Ninth pass |", "|---|---|---|---|---|---|"]
+              "| ID | Requirement | Status | Blocked by | Decision | Changed in passes 9-10 / closure |", "|---|---|---|---|---|---|"]
     for r in data["requirements"]:
         lines.append(f"| {r['id']} | {r['requirement']} | {r['status'].replace('_', ' ')} | {r['blocked_by'] or ''} | "
-                     f"{r['decision'] or ''} | {'yes' if r['ninth_pass'] else ''} |")
+                     f"{r['decision'] or ''} | {', '.join(k for k, v in (('9', r['ninth_pass']), ('10', r['tenth_pass']), ('closure', r['closure'])) if v)} |")
+    lines += ["", "## Owner decisions recorded at foundational closure (2026-12-10)", ""]
+    lines += [f"- **{r['id']} {r['requirement']}**: {r['closure']}" for r in data["requirements"] if r["closure"]]
     return "\n".join(lines) + "\n"
 
 

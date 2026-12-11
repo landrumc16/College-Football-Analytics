@@ -174,7 +174,28 @@
    ],
    "related": [
     "off/situ-fourth-down"
-   ]
+   ],
+   "profile": {
+    "purpose": "Decide between a field goal, a fourth-down attempt or a punt based on kicker range, game state and expected points.",
+    "responsibilities": "The kicker, snapper and holder execute; the coach uses range and conversion probabilities.",
+    "strengths": "Points when drives stall; three points at the right moment change win probability.",
+    "weaknesses": "Long attempts miss often and give good field position back.",
+    "situations": "Fourth down between the opponent's 40 and goal line.",
+    "versus": [
+     {
+      "entry": "off/situ-fourth-down",
+      "dynamic": "The fourth-down attempt is the competing choice."
+     },
+     {
+      "entry": "st/blocks-and-pressure",
+      "dynamic": "Rush units try to block kicks."
+     }
+    ],
+    "countermeasures": "Defenses rush and ice kickers; coaches choose fourth-down attempts.",
+    "statistics": "Fourth-down rate and points per opportunity reflect choices; kicker accuracy is not in team indicators.",
+    "evaluation": "Expected-points comparison of the choices made.",
+    "predictive": "Kicker accuracy by distance matters in close games."
+   }
   },
   {
    "id": "st/two-point-decisions",
@@ -262,6 +283,30 @@
    "deepens": "special/field-position",
    "related": [
     "st/directional-and-coffin"
+   ],
+   "profile": {
+    "purpose": "Treat each yard of starting field position as expected points, the hidden yardage that shapes scoring.",
+    "responsibilities": "Punt and kickoff coverage, returns, and decisions to punt or kick away.",
+    "strengths": "Good field position lowers the yards needed to score and raises the value of every drive.",
+    "weaknesses": "Return game value has shrunk as kickoff rules changed and fair catches grew.",
+    "situations": "Every exchange of possession.",
+    "versus": [
+     {
+      "entry": "st/directional-and-coffin",
+      "dynamic": "Placement kicking pins returners."
+     },
+     {
+      "entry": "st/punt-return-schemes",
+      "dynamic": "Return schemes try to flip the field."
+     }
+    ],
+    "countermeasures": "Directional punting, rugby punts and touchbacks; return teams set walls or fair-catch.",
+    "statistics": "Average starting field position (offense and defense) and return averages.",
+    "evaluation": "Net field position margin per drive.",
+    "predictive": "Field position margin correlates with scoring margin; return averages are noisy."
+   },
+   "sources": [
+    "n9-538-puntreturn"
    ]
   },
   {

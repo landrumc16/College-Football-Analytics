@@ -23,6 +23,32 @@
    "related": [
     "def/coverage-quarters-rules",
     "off/adj-vs-two-high"
+   ],
+   "profile": {
+    "purpose": "Keep two deep safeties to take away explosive passes and make the offense earn yards in small pieces.",
+    "responsibilities": "Safeties read their keys and fit the run late; linebackers and the front must stop the run with fewer box defenders; corners play with outside leverage.",
+    "strengths": "Limits explosive plays; disguise is easy because rotation can come from two-high.",
+    "weaknesses": "Light boxes invite the run; a strong run offense gains steady yards and controls the clock.",
+    "situations": "Against pass-first spread offenses and on obvious passing downs.",
+    "versus": [
+     {
+      "entry": "off/philosophy-air-raid",
+      "dynamic": "Two-high takes away the deep shots that open the underneath game."
+     },
+     {
+      "entry": "off/run-inside-zone",
+      "dynamic": "A six-man box invites efficient inside runs."
+     }
+    ],
+    "countermeasures": "Offenses run against light boxes; defenses rotate a safety down late or use a robber.",
+    "statistics": "Explosiveness allowed and rushing yards per carry allowed describe outcomes; they don't identify the shell.",
+    "evaluation": "Judge by explosive plays allowed per play together with run success allowed.",
+    "predictive": "Explosiveness allowed is less stable than success rate allowed."
+   },
+   "sources": [
+    "n9-br-cover4",
+    "n9-bullock-quarters",
+    "n9-viqtory-quarters"
    ]
   },
   {
@@ -41,7 +67,28 @@
    "related": [
     "def/coverage-cover-3-structure",
     "off/adj-vs-single-high"
-   ]
+   ],
+   "profile": {
+    "purpose": "Put eight defenders near the line to stop the run and pressure, with one free safety protecting the deep middle.",
+    "responsibilities": "The free safety guards the middle third; corners often play man or deep thirds; the extra box defender fits the run.",
+    "strengths": "Strong against the run; easy to blitz from; clear rules.",
+    "weaknesses": "Corners are isolated; play action and seam routes stress the lone safety.",
+    "situations": "Against run-first offenses, on early downs and in short yardage.",
+    "versus": [
+     {
+      "entry": "off/play-action-mechanics",
+      "dynamic": "Committing the extra defender to the run opens throws behind him."
+     },
+     {
+      "entry": "off/pass-four-verticals",
+      "dynamic": "Four verticals put two receivers on the lone safety."
+     }
+    ],
+    "countermeasures": "Offenses throw seams and play action; defenses rotate to two-high late or play cover-3 match.",
+    "statistics": "Rushing yards per carry allowed and pass yards per attempt allowed are consistent outcomes.",
+    "evaluation": "Run success allowed against explosive passes allowed.",
+    "predictive": "Run defense efficiency is fairly stable season to season."
+   }
   },
   {
    "id": "def/bend-dont-break-economics",
@@ -59,7 +106,28 @@
    "deepens": "defense/bend-dont-break",
    "related": [
     "off/situ-red-zone"
-   ]
+   ],
+   "profile": {
+    "purpose": "Trade yardage for time and red-zone stops, forcing offenses to sustain long drives without mistakes.",
+    "responsibilities": "Deep defenders keep everything in front; tackling must be reliable; the red-zone defense tightens as space shrinks.",
+    "strengths": "Few explosive plays; long drives raise the chance of penalties, sacks and turnovers; field goals instead of touchdowns save points.",
+    "weaknesses": "Efficient offenses march down the field and possession time swings away.",
+    "situations": "Protecting a lead; against offenses dependent on explosives.",
+    "versus": [
+     {
+      "entry": "off/situ-red-zone",
+      "dynamic": "The economics depend on stopping finishing offenses."
+     },
+     {
+      "entry": "off/philosophy-tempo",
+      "dynamic": "Tempo makes long drives quicker and tires the defense."
+     }
+    ],
+    "countermeasures": "Offenses take the underneath yards patiently and use power in the red zone.",
+    "statistics": "Points per opportunity allowed, explosiveness allowed and success rate allowed together describe it.",
+    "evaluation": "Look for low points per opportunity allowed alongside average success rate allowed.",
+    "predictive": "Points per opportunity allowed can regress if driven by small red-zone samples."
+   }
   },
   {
    "id": "def/havoc-philosophy",
@@ -78,6 +146,30 @@
    "deepens": "metric/havoc",
    "related": [
     "def/dl-get-off-vs-read"
+   ],
+   "profile": {
+    "purpose": "Create negative plays (tackles for loss, sacks, forced fumbles, passes defended) that end drives.",
+    "responsibilities": "The front attacks gaps; linebackers and safeties play downhill; the secondary breaks on throws.",
+    "strengths": "Drive-ending plays disrupt offenses that rely on staying on schedule; turnovers follow disruption.",
+    "weaknesses": "Aggressive gap play can surrender explosive runs and missed fits.",
+    "situations": "Third down, against inexperienced quarterbacks and lines.",
+    "versus": [
+     {
+      "entry": "off/situ-third-down",
+      "dynamic": "Disruption on early downs creates long third downs."
+     },
+     {
+      "entry": "off/run-outside-zone",
+      "dynamic": "Penetration can blow up stretch runs, but missed gaps open cutbacks."
+     }
+    ],
+    "countermeasures": "Offenses use screens, draws and quick passing to punish aggression.",
+    "statistics": "Havoc rate (front seven and defensive backs), tackles for loss per game and sack rate are direct measures; havoc allowed is the offensive counterpart.",
+    "evaluation": "Havoc rate per play, adjusted for opponent and tempo; split front-seven and secondary havoc.",
+    "predictive": "Havoc correlates with defensive success and turnovers; claims that it predicts betting results are publisher statements, not validated here."
+   },
+   "sources": [
+    "n10-cfbtrack-havoc"
    ]
   },
   {
@@ -144,9 +236,30 @@
     "off/run-outside-zone"
    ],
    "sources": [
-    "n9-usaf-tite",
-    "n9-fbsh-404"
-   ]
+    "n9-fbsh-404",
+    "n9-usaf-tite"
+   ],
+   "profile": {
+    "purpose": "Clog the interior with a nose and two 4i defensive ends so inside runs bounce to linebackers and the edge.",
+    "responsibilities": "The nose two-gaps or plays the center's playside gap; the 4i players squeeze the guards; outside linebackers set the edge; linebackers fill cleanly.",
+    "strengths": "Strong against inside zone and power; keeps linebackers clean; fits a five-defensive-back spread world.",
+    "weaknesses": "Wide runs and quick perimeter throws attack the edges; it needs big interior players who are rare.",
+    "situations": "Against spread run games built on inside zone and quarterback power.",
+    "versus": [
+     {
+      "entry": "off/run-inside-zone",
+      "dynamic": "Interior defenders make combination blocks hard to climb."
+     },
+     {
+      "entry": "off/run-outside-zone",
+      "dynamic": "Stretch runs and quick screens test the edges."
+     }
+    ],
+    "countermeasures": "Offenses go wide and use quick game; defenses add an edge pressure.",
+    "statistics": "Rushing yards per carry allowed and front-seven havoc are consistent outcomes.",
+    "evaluation": "Inside-run efficiency allowed when charting is available; otherwise team rush defense.",
+    "predictive": "Interior run defense is persistent when the same linemen return."
+   }
   },
   {
    "id": "def/front-over-under",
@@ -209,6 +322,31 @@
    "deepens": "defense/3-3-5",
    "related": [
     "def/pressure-simulated"
+   ],
+   "profile": {
+    "purpose": "Match spread formations with five defensive backs while keeping six defenders around the box and many blitz options.",
+    "responsibilities": "Three linemen slant or two-gap; stacked linebackers fill or blitz; hybrid safeties cover and fit the run.",
+    "strengths": "Flexible alignment, many pressures from few calls, simple adjustments to spread sets.",
+    "weaknesses": "Three linemen can be overpowered; seams open if a safety fails to squeeze; it needs fast linemen and linebackers.",
+    "situations": "Against spread offenses and pass-heavy opponents.",
+    "versus": [
+     {
+      "entry": "off/philosophy-spread",
+      "dynamic": "The extra defensive back matches width without losing the box count."
+     },
+     {
+      "entry": "off/run-power",
+      "dynamic": "Gap schemes test the light front; public sources disagree on how well it holds up."
+     }
+    ],
+    "countermeasures": "Offenses run power at the light front and throw seams; defenses use gap exchanges and blitzes.",
+    "statistics": "Havoc and success rate allowed describe outcomes; the front is not visible in team statistics.",
+    "evaluation": "Run defense against heavy formations and seam passes allowed, from charting.",
+    "predictive": "No predictive claim beyond team efficiency."
+   },
+   "sources": [
+    "n10-throwdeep-335",
+    "n10-wiki-335"
    ]
   },
   {
@@ -222,7 +360,28 @@
    "deepens": "defense/4-2-5",
    "related": [
     "def/sub-packages"
-   ]
+   ],
+   "profile": {
+    "purpose": "Use a nickel defender as a permanent fifth defensive back who can play the slot and fit the run.",
+    "responsibilities": "Four linemen own gaps; two linebackers fit inside; the nickel plays overhang on the slot and spills or forces.",
+    "strengths": "Matches spread personnel naturally; versatile coverage.",
+    "weaknesses": "Only two linebackers; heavy personnel can create mismatches in the run game.",
+    "situations": "Base defense against spread teams.",
+    "versus": [
+     {
+      "entry": "off/philosophy-spread",
+      "dynamic": "The nickel matches the slot while fitting the run."
+     },
+     {
+      "entry": "off/personnel-12",
+      "dynamic": "Two tight ends pull the defense toward base personnel or test the nickel in the run."
+     }
+    ],
+    "countermeasures": "Offenses go heavy; defenses sub a third linebacker.",
+    "statistics": "Success rate allowed and explosiveness allowed.",
+    "evaluation": "Efficiency allowed against spread and heavy personnel separately, when charting exists.",
+    "predictive": "No predictive claim beyond team efficiency."
+   }
   },
   {
    "id": "def/two-gap-vs-one-gap",
@@ -293,6 +452,30 @@
    "related": [
     "off/pass-mesh-rules",
     "interaction/mesh-vs-man"
+   ],
+   "profile": {
+    "purpose": "Play man coverage with one free safety in the deep middle and a robber or extra rusher.",
+    "responsibilities": "Each defender has one receiver; the free safety helps deep; a linebacker can rob crossing routes or rush.",
+    "strengths": "Tight coverage, no conflict defender, extra box defender against the run.",
+    "weaknesses": "Rub and crossing routes, receivers who beat their man, and quarterback scrambles with defenders' backs turned.",
+    "situations": "Third down, red zone and against RPO offenses.",
+    "versus": [
+     {
+      "entry": "off/pass-mesh-rules",
+      "dynamic": "Mesh crossers and rubs create traffic for man defenders."
+     },
+     {
+      "entry": "off/rpo-mechanics",
+      "dynamic": "Man coverage removes the RPO's conflict defender."
+     }
+    ],
+    "countermeasures": "Offenses use bunches, rubs and quarterback runs; defenses use banjo and bracket techniques.",
+    "statistics": "Pass yards per attempt allowed and sack rate are outcomes; coverage choice is invisible in team stats.",
+    "evaluation": "Charted man-coverage success rate.",
+    "predictive": "No predictive claim without charting."
+   },
+   "sources": [
+    "n9-pff-motion"
    ]
   },
   {
@@ -320,11 +503,40 @@
    "topic": "coverages",
    "title": "Tampa 2: the middle linebacker carries the seam",
    "definition": "A Cover 2 variant in which the middle linebacker runs deep down the middle to close the hole between the two safeties.",
-   "explanation": "It requires a linebacker who can run with inside receivers. When the linebacker is late, the deep middle opens; when he is on time, the defense effectively has three deep defenders with a four-man rush.",
+   "explanation": "It requires a linebacker who can run with inside receivers. When the linebacker is late, the deep middle opens; when he is on time, the defense effectively has three deep defenders with a four-man rush. Tampa 2 grew out of Tony Dungy and Monte Kiffin's Buccaneers defenses of the mid-1990s and spread through Dungy's Colts and Lovie Smith's Bears; its roots go back to the 1970s Steelers, though sources credit the original idea differently. Usually played from a 4-3, it trades the deep-middle hole of Cover 2 for a soft spot in the short middle, roughly 5 to 10 yards deep, under the dropping middle linebacker.",
    "evidence_status": "general_definition",
    "deepens": "coverage/tampa-2",
    "related": [
-    "def/coverage-cover-2-structure"
+    "def/coverage-cover-2-structure",
+    "def/coverage-cover-3-structure",
+    "def/front-over-under"
+   ],
+   "profile": {
+    "purpose": "Play two deep safeties with the middle linebacker running the deep middle to close the hole between them.",
+    "responsibilities": "Corners squat in the flats; safeties split deep halves; the middle linebacker carries vertical routes up the seam.",
+    "strengths": "Limits deep passes, rallies to the ball, and can rush four.",
+    "weaknesses": "It depends on a fast middle linebacker; seams, tight ends splitting the safeties and the vacated short middle are soft spots; run defense loses a linebacker.",
+    "situations": "Obvious passing downs against pass-first offenses.",
+    "versus": [
+     {
+      "entry": "off/pass-four-verticals",
+      "dynamic": "Two seams stress the middle linebacker and the safeties."
+     },
+     {
+      "entry": "off/run-inside-zone",
+      "dynamic": "A dropping linebacker weakens the run fit."
+     }
+    ],
+    "countermeasures": "Offenses throw seams and to the tight end; defenses pattern-match the seam.",
+    "statistics": "Explosiveness allowed is an outcome; the coverage is not visible in team stats.",
+    "evaluation": "Seam and middle-of-field completions allowed, from charting.",
+    "predictive": "No predictive claim without charting."
+   },
+   "sources": [
+    "n10-wiki-tampa2",
+    "n11-wiki-dungy",
+    "n11-wiki-lambert",
+    "n11-wiki-zone"
    ]
   },
   {
@@ -344,7 +556,28 @@
     "off/pass-four-verticals",
     "interaction/four-verts-vs-cover-3",
     "def/pm-cover-3-match"
-   ]
+   ],
+   "profile": {
+    "purpose": "Divide the deep field into thirds with four underneath defenders, keeping a run defender in the box.",
+    "responsibilities": "Corners and the free safety cover deep thirds; a rotated safety and linebackers guard curl and flat zones.",
+    "strengths": "Sound against the run and deep balls; simple.",
+    "weaknesses": "Seam routes, flood concepts and the curl-flat area stress it.",
+    "situations": "Early downs against balanced offenses.",
+    "versus": [
+     {
+      "entry": "off/pass-flood-sail",
+      "dynamic": "Three levels to one side overload the deep-third and flat defenders."
+     },
+     {
+      "entry": "off/pass-four-verticals",
+      "dynamic": "Seams split the deep thirds."
+     }
+    ],
+    "countermeasures": "Defenses pattern-match (cover-3 match) to carry seams; offenses use floods and seams.",
+    "statistics": "Outcomes only; coverage is not visible in team stats.",
+    "evaluation": "Explosive pass rate against early-down run success.",
+    "predictive": "No predictive claim without charting."
+   }
   },
   {
    "id": "def/coverage-quarters-rules",
@@ -352,7 +585,7 @@
    "topic": "coverages",
    "title": "Quarters (Cover 4): pattern-read coverage",
    "definition": "Four defenders take deep quarters, but safeties read the slot or tight end and become run defenders or match routes depending on what the receiver does.",
-   "explanation": "Quarters looks like a deep shell yet lets safeties fit the run quickly, which made it the standard answer to spread offenses. Safeties read the number two receiver: if he releases vertically, the safety carries him; if he runs short or blocks, the safety helps elsewhere or fills the run. Play-action and routes that hold the safety are the counter.",
+   "explanation": "Quarters looks like a deep shell yet lets safeties fit the run quickly, which made it the standard answer to spread offenses. Safeties read the number two receiver: if he releases vertically, the safety carries him; if he runs short or blocks, the safety helps elsewhere or fills the run. Play-action and routes that hold the safety are the counter. Approved coaching-education sources agree on the core of our entry: the safety reads the No. 2 receiver, carries a vertical release and fits the run, which is why Quarters can play nine-man run fits behind a two-deep look. Two techniques are added. Off play-action, a safety can drive on an in-breaking No. 2 route rather than wait (robbing). Scissors, a slot corner route paired with an outside post, attacks the hand-off: once the safety takes No. 2 past the team's chosen depth, often around eight yards, the corner and safety are each left alone.",
    "evidence_status": "general_definition",
    "indicators": [
     "def_explosiveness",
@@ -362,13 +595,40 @@
    "deepens": "coverage/cover-4",
    "related": [
     "interaction/quarters-vs-spread-run",
-    "off/pass-dagger"
+    "off/pass-dagger",
+    "def/palms-and-trap",
+    "def/split-field-concept"
    ],
    "sources": [
+    "n11-usaf-quarters-1",
+    "n11-usaf-quarters-2",
+    "n11-usaf-scissors",
+    "n11-wiki-zone",
     "n9-br-cover4",
-    "n9-viqtory-quarters",
-    "n9-bullock-quarters"
-   ]
+    "n9-bullock-quarters",
+    "n9-viqtory-quarters"
+   ],
+   "profile": {
+    "purpose": "Play four deep defenders who read the receivers and convert to man coverage on vertical routes, while safeties fit the run.",
+    "responsibilities": "Safeties read the number-two receiver; corners play deep on number one; linebackers are run-first with pass responsibilities.",
+    "strengths": "Nine-man run fits with deep protection; strong against four verticals.",
+    "weaknesses": "Corners are often on islands; play action and fast flat throws stress the safeties.",
+    "situations": "Base defense against balanced and spread offenses.",
+    "versus": [
+     {
+      "entry": "off/pass-four-verticals",
+      "dynamic": "Rules carry verticals with four deep."
+     },
+     {
+      "entry": "off/play-action-mechanics",
+      "dynamic": "Safeties who fit the run can be beaten behind them."
+     }
+    ],
+    "countermeasures": "Offenses run play action and isolate corners; defenses play split-field calls.",
+    "statistics": "Outcomes only.",
+    "evaluation": "Run success allowed with explosive pass rate allowed.",
+    "predictive": "No predictive claim without charting."
+   }
   },
   {
    "id": "def/coverage-cover-6",
@@ -461,7 +721,28 @@
    "related": [
     "interaction/simulated-pressure-vs-protection",
     "off/protection-identification"
-   ]
+   ],
+   "profile": {
+    "purpose": "Rush four but bring them from unexpected places while dropping a lineman, creating free rushers without losing coverage.",
+    "responsibilities": "A linebacker or defensive back rushes; a lineman drops into a short zone; the rest play a coverage shell.",
+    "strengths": "Confuses protection rules; keeps seven in coverage.",
+    "weaknesses": "A dropping lineman covers poorly; quick throws to his area beat it.",
+    "situations": "Third down and obvious passing situations.",
+    "versus": [
+     {
+      "entry": "off/protection-identification",
+      "dynamic": "Protections that identify the extra threat neutralize it."
+     },
+     {
+      "entry": "off/situ-third-down",
+      "dynamic": "Third down is where it is most common."
+     }
+    ],
+    "countermeasures": "Offenses use hot routes and screens; defenses vary who drops.",
+    "statistics": "Sack rate and havoc are outcomes; the pressure type is not visible.",
+    "evaluation": "Pressure and sack rate on third down from charting.",
+    "predictive": "Sack rates are moderately stable."
+   }
   },
   {
    "id": "def/pressure-creeper",
@@ -492,7 +773,28 @@
    "related": [
     "def/coverage-cover-0",
     "interaction/quick-game-vs-blitz"
-   ]
+   ],
+   "profile": {
+    "purpose": "Send more rushers than the offense can block and play man coverage behind them.",
+    "responsibilities": "Rushers attack assigned gaps; defenders cover one receiver each, often with no deep help.",
+    "strengths": "Forces quick decisions; produces sacks and turnovers.",
+    "weaknesses": "One missed tackle or beaten defender can be a touchdown.",
+    "situations": "Red zone, short yardage, against inexperienced quarterbacks.",
+    "versus": [
+     {
+      "entry": "off/qb-hot-and-sight-adjust",
+      "dynamic": "Hot routes beat free rushers."
+     },
+     {
+      "entry": "off/pass-screens",
+      "dynamic": "Screens punish heavy rushes."
+     }
+    ],
+    "countermeasures": "Offenses use max protection and quick throws; defenses disguise man as zone.",
+    "statistics": "Sack rate and explosiveness allowed together show the trade.",
+    "evaluation": "Sacks and turnovers against explosive plays allowed.",
+    "predictive": "High-variance approach."
+   }
   },
   {
    "id": "def/pressure-stunts",

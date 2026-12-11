@@ -22,6 +22,30 @@
    "related": [
     "off/box-count-arithmetic",
     "def/response-spread"
+   ],
+   "profile": {
+    "purpose": "Force the defense to cover the full width of the field so the offense can count defenders and attack wherever it has the numbers or the matchup.",
+    "responsibilities": "The quarterback reads box counts and leverage before the snap; receivers hold width so defenders must follow them; linemen block with angles because fewer extra blockers are available; the back is often the read or the extra protector.",
+    "strengths": "It simplifies reads by getting defenders out of the box or into isolated coverage, it creates room for skill players to win after the catch, and it adapts easily to quarterback running.",
+    "weaknesses": "With fewer blockers at the point of attack, short-yardage and goal-line running get harder; a defense that defends the width with five defensive backs while keeping six in the box removes the arithmetic edge.",
+    "situations": "Best on standard downs and in the open field; least comfortable on third-and-short and inside the 5, where the field compresses.",
+    "versus": [
+     {
+      "entry": "def/front-4-2-5",
+      "dynamic": "The nickel overhang lets a defense honor the slot and still fit the run, neutralizing the box-count edge."
+     },
+     {
+      "entry": "def/two-high-philosophy",
+      "dynamic": "Two-high shells concede light boxes; a spread offense that runs well against six-man boxes punishes them."
+     }
+    ],
+    "countermeasures": "Offenses answer two-high light boxes with the run and quarterback run; they answer extra box defenders with RPOs and quick perimeter throws; defenses answer by disguising who is in the box after the snap.",
+    "statistics": "Offensive success rate and plays per game describe output and pace; neither shows that a team is a spread team. Formation and personnel data would be needed to identify the scheme.",
+    "evaluation": "Judge it by efficiency against defenses that played light boxes and by how often the offense avoids long third downs, not by yardage totals inflated by pace.",
+    "predictive": "Pace raises play counts and so widens the spread of possible scores; efficiency, not volume, carries predictive weight."
+   },
+   "sources": [
+    "n9-wiki-rpo"
    ]
   },
   {
@@ -43,9 +67,32 @@
     "off/pass-y-cross"
    ],
    "sources": [
-    "n9-wiki-airraid",
-    "n9-csu-airraid"
-   ]
+    "n9-csu-airraid",
+    "n9-ringer-airraid",
+    "n9-usaf-spacing",
+    "n9-wiki-airraid"
+   ],
+   "profile": {
+    "purpose": "Win with a small set of pass concepts repeated until players execute them against every coverage.",
+    "responsibilities": "The quarterback throws on rhythm from the gun and works a short progression; receivers convert routes by leverage and find grass in zones; linemen take wide splits that widen the rush lanes and shorten the edge rushers' path to an easy angle; the back checks protection and runs the draw.",
+    "strengths": "Repetition produces precise timing; spacing stretches zones horizontally and vertically; it can be installed quickly and suits quarterbacks who process fast.",
+    "weaknesses": "Run game and short-yardage identity can be thin; a defense that rushes four and drops seven with good tackling forces long drives that invite mistakes; turnovers rise with attempts.",
+    "situations": "Thrives when trailing, in two-minute and on third-and-medium; struggles in four-minute, when it must run clock.",
+    "versus": [
+     {
+      "entry": "def/response-air-raid",
+      "dynamic": "Drop-eight and pattern-matching coverage take away the first read and test patience."
+     },
+     {
+      "entry": "def/coverage-quarters-rules",
+      "dynamic": "Quarters matching can carry verticals while still fitting the run, removing four-verticals' easy seams."
+     }
+    ],
+    "countermeasures": "Defenses drop extra coverage and rally; Air Raid coaches answer with the draw, screens and the quarterback run, and with mesh and crossers against man.",
+    "statistics": "Pass yards per attempt, interception rate thrown and sack rate allowed are consistent with a pass-first system's execution; high attempts alone do not identify the Air Raid.",
+    "evaluation": "Separate efficiency per dropback from volume; look at sack and interception rates for the cost of the approach.",
+    "predictive": "High-volume passing teams show wider game-to-game scoring variance; turnover margin swings matter more for them."
+   }
   },
   {
    "id": "off/philosophy-pro-style",
@@ -64,7 +111,28 @@
    "related": [
     "off/personnel-12",
     "off/play-action-mechanics"
-   ]
+   ],
+   "profile": {
+    "purpose": "Control the game through a balanced run game from multiple personnel groups and play action built on it.",
+    "responsibilities": "Tight ends and fullbacks block and release; the quarterback operates under center and from the gun with full-field progressions; linemen handle both zone and gap schemes; backs pass-protect.",
+    "strengths": "Personnel groupings create matchup problems (base defenders against tight ends who can run routes); play action is credible; it holds up in short yardage and in bad weather.",
+    "weaknesses": "It is demanding to install and requires versatile tight ends and linemen; when behind on the scoreboard, its pace can be too slow.",
+    "situations": "Strong in four-minute offense, short yardage and the red zone; less suited to rapid comebacks.",
+    "versus": [
+     {
+      "entry": "def/sub-packages",
+      "dynamic": "Heavy personnel forces base defense; spreading the same personnel then exploits base defenders in coverage."
+     },
+     {
+      "entry": "def/vs-heavy",
+      "dynamic": "Defenses meet 12 and 21 personnel with an extra box defender, which opens play action."
+     }
+    ],
+    "countermeasures": "Defenses play base personnel and win at the line; the offense counters by spreading heavy personnel or using play action against eight-man boxes.",
+    "statistics": "Possession share and rushing yards per carry describe control and run efficiency; they do not show the scheme.",
+    "evaluation": "Look at success on early downs and in the red zone, and at sack rate when using play action.",
+    "predictive": "Ball-control offenses shorten games, compressing scoring variance and modestly favoring the underdog's chances of staying close."
+   }
   },
   {
    "id": "off/philosophy-west-coast",
@@ -100,6 +168,30 @@
    "related": [
     "off/run-zone-read-mechanics",
     "def/scrape-exchange"
+   ],
+   "profile": {
+    "purpose": "Make the quarterback a running threat so one defender is left unblocked and read, effectively adding a blocker.",
+    "responsibilities": "The quarterback reads the unblocked defender and gives or keeps; linemen zone block and ignore the read player; receivers block perimeter defenders or run complementary routes.",
+    "strengths": "It gains a numbers advantage without an extra blocker; it punishes defenders who chase the back; it pairs naturally with RPOs.",
+    "weaknesses": "The quarterback takes hits and injury risk rises; a defense that exchanges responsibilities after the snap (scrape exchange) gives wrong reads.",
+    "situations": "Strong on early downs and short yardage when the quarterback is a strong runner; less useful in obvious passing situations.",
+    "versus": [
+     {
+      "entry": "def/scrape-exchange",
+      "dynamic": "The end crashes and the linebacker scrapes to the quarterback, making the give read wrong."
+     },
+     {
+      "entry": "def/response-option",
+      "dynamic": "Defenses assign one defender to each option responsibility and spill the play to pursuit."
+     }
+    ],
+    "countermeasures": "Offenses counter scrape exchange with arc blocks, the inverted veer and pass options; defenses mix who takes the quarterback and who takes the back.",
+    "statistics": "Rushing yards per carry and offensive success rate describe output; quarterback carries would be needed even to suggest the scheme.",
+    "evaluation": "Judge efficiency on designed runs, explosive-run share and how often the offense stays on schedule.",
+    "predictive": "Dependence on one runner makes quarterback availability a large swing factor."
+   },
+   "sources": [
+    "n9-wiki-zone"
    ]
   },
   {
@@ -120,7 +212,28 @@
     "off/run-power",
     "off/run-counter",
     "off/run-qb-power"
-   ]
+   ],
+   "profile": {
+    "purpose": "Combine spread spacing with gap-scheme and quarterback power running to win physically while keeping the defense wide.",
+    "responsibilities": "Linemen pull and down-block; a tight end or H-back adds a gap blocker; the quarterback is a downhill runner and play-action passer.",
+    "strengths": "It keeps the arithmetic edge of the spread and the physical edge of gap schemes; it is strong in short yardage and the red zone.",
+    "weaknesses": "It needs a durable running quarterback and athletic pulling linemen; heavy run reliance can stall against fronts that penetrate and disrupt pullers.",
+    "situations": "Third-and-short, the red zone, four-minute offense.",
+    "versus": [
+     {
+      "entry": "def/tite-front-structure",
+      "dynamic": "Tite fronts clog interior gaps and bounce gap runs outside, toward pursuit."
+     },
+     {
+      "entry": "def/dl-get-off-vs-read",
+      "dynamic": "Penetrating linemen disrupt pullers before they reach the hole."
+     }
+    ],
+    "countermeasures": "Defenses spill pullers and penetrate; offenses answer with counter, play action and quarterback keeps.",
+    "statistics": "Rushing yards per carry, third-down rate and points per opportunity are consistent with execution, not proof of scheme.",
+    "evaluation": "Short-yardage conversion and red-zone touchdown rate are the clearest tests.",
+    "predictive": "Strong finishing (points per opportunity) tends to persist more than turnover luck."
+   }
   },
   {
    "id": "off/philosophy-option-triple",
@@ -138,7 +251,28 @@
    "deepens": "offense/triple-option",
    "related": [
     "off/possession-and-variance"
-   ]
+   ],
+   "profile": {
+    "purpose": "Leave two defenders unblocked and read them, gaining numbers on every snap with a disciplined option attack.",
+    "responsibilities": "The quarterback reads the dive key, then the pitch key; the fullback hits the dive hard; slotbacks arc or crack; linemen cut and reach.",
+    "strengths": "It is hard to prepare for in one week; it shortens games; it plays well with lesser-rated linemen.",
+    "weaknesses": "Throwing to come from behind is hard; recruiting and transfer fits narrow; defenses with very fast linebackers and safeties can play assignment football.",
+    "situations": "Possession offense in every down and distance except long yardage.",
+    "versus": [
+     {
+      "entry": "def/response-option",
+      "dynamic": "Assignment football, with one defender on each option, removes the numbers edge."
+     },
+     {
+      "entry": "def/eight-man-front",
+      "dynamic": "Extra box defenders and squeezed alignments test the pitch phase."
+     }
+    ],
+    "countermeasures": "Defenses change who takes the dive and quarterback after the snap; option teams answer with play action against crashing safeties.",
+    "statistics": "Possession share, rushing yards per carry and low pass attempts are consistent with it; academy and option programs are recorded publicly by name only.",
+    "evaluation": "Judge by success rate per carry and by explosive play-action passes.",
+    "predictive": "Fewer possessions per game shrink scoring variance; upsets need a few stops, so option teams often keep games close."
+   }
   },
   {
    "id": "off/philosophy-tempo",
@@ -157,7 +291,28 @@
    "related": [
     "off/possession-and-variance",
     "def/vs-tempo"
-   ]
+   ],
+   "profile": {
+    "purpose": "Snap before the defense can substitute, align or disguise, and raise the number of plays.",
+    "responsibilities": "Signals and wristbands carry calls; the quarterback checks at the line; conditioning and simple rules let players align quickly.",
+    "strengths": "Defenses are held to base calls; fatigue builds; pre-snap looks are honest.",
+    "weaknesses": "Three-and-outs come quickly and lengthen the defense's time on the field; more plays widen variance when the offense is the underdog's opponent.",
+    "situations": "Opening drives, after explosive plays, two-minute; slowed in four-minute.",
+    "versus": [
+     {
+      "entry": "def/vs-tempo",
+      "dynamic": "Defenses answer with simple calls and pre-planned rotations, sometimes with fake injuries or substitutions at legal moments."
+     },
+     {
+      "entry": "def/defensive-workload",
+      "dynamic": "Tempo raises the opponent's defensive snaps and the share of the game its defense spends on the field."
+     }
+    ],
+    "countermeasures": "Defenses simplify and disguise after the snap; offenses use 'sugar and freeze' looks to draw the defense into showing its call.",
+    "statistics": "Offensive and defensive plays per game describe pace; they reflect both the offense and the opponent.",
+    "evaluation": "Use per-play efficiency, never totals, when comparing tempo and slower teams.",
+    "predictive": "More plays mean more variance; a favorite benefits from more possessions and an underdog from fewer."
+   }
   },
   {
    "id": "off/possession-and-variance",
@@ -322,9 +477,30 @@
     "off/run-zone-read-mechanics"
    ],
    "sources": [
-    "n9-wiki-zone",
-    "n9-coachkou-widezone"
-   ]
+    "n9-coachkou-widezone",
+    "n9-wiki-zone"
+   ],
+   "profile": {
+    "purpose": "Move the defensive front with combination blocks and let the back read the first defender past the center to choose a lane.",
+    "responsibilities": "Linemen step playside and double-team to the second level; the back aims at the guard and reads front-side to back-side; the backside is cut off or read.",
+    "strengths": "It works against most fronts with one set of rules; it pairs with read and RPO tags.",
+    "weaknesses": "Penetration kills it; a slanting or stunting front can beat the combinations before they climb.",
+    "situations": "Every down and distance; especially second-and-medium.",
+    "versus": [
+     {
+      "entry": "def/pressure-stunts",
+      "dynamic": "Slants and stunts change gaps after the snap and test the combination blocks."
+     },
+     {
+      "entry": "def/tite-front-structure",
+      "dynamic": "Shaded interior defenders make doubles harder to climb from."
+     }
+    ],
+    "countermeasures": "Offenses add a split-zone or duo look; defenses slant away from the tight end.",
+    "statistics": "Rushing yards per carry and offensive success rate are consistent with run efficiency; they don't identify the run type.",
+    "evaluation": "Success rate on runs and stuff rate (runs for no gain or a loss) say more than average yards.",
+    "predictive": "Run efficiency is more stable than explosive-play counts, so it predicts better than yardage totals."
+   }
   },
   {
    "id": "off/run-outside-zone",
@@ -344,9 +520,32 @@
     "def/tite-front-structure"
    ],
    "sources": [
+    "n10-xol-widezone",
     "n9-coachkou-widezone",
-    "n9-usaf-olscheme"
-   ]
+    "n9-usaf-olscheme",
+    "n9-wiki-zone"
+   ],
+   "profile": {
+    "purpose": "Stretch the defense horizontally so the back can bend, cut back or bounce depending on which lane opens.",
+    "responsibilities": "Linemen take lateral reach steps; the back presses the edge and reads the outside defender; the backside cuts off pursuit.",
+    "strengths": "It creates cutback lanes against fast-flowing defenses; it sets up bootleg play action.",
+    "weaknesses": "A defense that holds its backside and forces the play to cut back into unblocked defenders can make it a short gain; a hard edge setter turns it inside early.",
+    "situations": "Early downs; open field.",
+    "versus": [
+     {
+      "entry": "def/force-alley-spill",
+      "dynamic": "A strong force player turns the play inside, where pursuit waits."
+     },
+     {
+      "entry": "def/lb-keys-and-flow",
+      "dynamic": "Overplaying linebackers open the cutback; patient ones take it away."
+     }
+    ],
+    "countermeasures": "Defenses crash the backside to remove the cutback; offenses tag a tight end arrow route or bootleg to punish the crash.",
+    "statistics": "Rushing yards per carry and explosive-run indicators bear on it; neither identifies wide zone.",
+    "evaluation": "Look at explosiveness and cutback success, and how often play action works off it.",
+    "predictive": "Explosive runs swing single games but are less stable than success rate."
+   }
   },
   {
    "id": "off/run-power",
@@ -364,7 +563,28 @@
    "related": [
     "def/spill-vs-box",
     "off/run-counter"
-   ]
+   ],
+   "profile": {
+    "purpose": "Create a numbers advantage at one gap with a pulling lineman and a kick-out block.",
+    "responsibilities": "Playside linemen down-block; the backside guard pulls and leads; a fullback or tight end kicks out the end; the back follows the puller.",
+    "strengths": "It is physical and predictable for its own players; it works in short yardage.",
+    "weaknesses": "A pulling lineman can be intercepted by penetration; defenses that spill the kick-out send the play outside.",
+    "situations": "Short yardage, goal line, four-minute.",
+    "versus": [
+     {
+      "entry": "def/spill-vs-box",
+      "dynamic": "Spilling the kick-out forces the play wide; boxing it squeezes it inside."
+     },
+     {
+      "entry": "def/two-gap-vs-one-gap",
+      "dynamic": "Two-gap linemen can stalemate down blocks and clog the hole."
+     }
+    ],
+    "countermeasures": "Offenses add counter and power-read; defenses alternate spill and box calls.",
+    "statistics": "Third-down and fourth-down rate and rushing yards per carry are consistent with execution.",
+    "evaluation": "Short-yardage success and stuff rate.",
+    "predictive": "Short-yardage efficiency feeds fourth-down decisions and drive finishing."
+   }
   },
   {
    "id": "off/run-counter",
@@ -957,7 +1177,28 @@
    "related": [
     "interaction/play-action-vs-run-fit",
     "off/play-action-bootleg"
-   ]
+   ],
+   "profile": {
+    "purpose": "Use the threat of the run to pull linebackers and safeties forward, opening throwing windows behind them.",
+    "responsibilities": "Linemen sell run blocking; the back sells the fake; the quarterback shows the ball and turns his back; receivers attack the vacated zone.",
+    "strengths": "Bigger windows and explosive throws; it works even when the run is not efficient, as long as defenders react to run action.",
+    "weaknesses": "Long developing plays risk sacks; disciplined defenders with pass keys don't bite.",
+    "situations": "Early downs and short yardage, when run is expected.",
+    "versus": [
+     {
+      "entry": "def/vs-play-action",
+      "dynamic": "Defenders read their pass keys (linemen's helmets, receivers) rather than the back."
+     },
+     {
+      "entry": "def/eight-man-front",
+      "dynamic": "Eight-man fronts that commit safeties to the run are vulnerable behind them."
+     }
+    ],
+    "countermeasures": "Defenses rush with linebackers or use keys that read guards; offenses answer with quick play action and boots.",
+    "statistics": "Pass yards per attempt and explosiveness are consistent; sack rate allowed shows the cost.",
+    "evaluation": "Compare efficiency on play action with standard dropbacks when play-level data exists.",
+    "predictive": "Explosive passing is volatile game to game."
+   }
   },
   {
    "id": "off/play-action-bootleg",
@@ -994,8 +1235,30 @@
     "off/box-count-arithmetic"
    ],
    "sources": [
+    "n10-usaf-rpo-defense",
     "n9-wiki-rpo"
-   ]
+   ],
+   "profile": {
+    "purpose": "Attach a pass to a run so one defender with both run and pass duties is wrong whatever he does.",
+    "responsibilities": "Linemen block the run within rules that keep them legal downfield; the quarterback reads the conflict defender after or before the snap; receivers run a route into the space that defender guards.",
+    "strengths": "It punishes zone defenders with dual duties; it keeps defenses honest without a long progression.",
+    "weaknesses": "Man coverage removes the conflict defender; disciplined fits with a rule for that defender take away the read; ineligible-receiver penalties are a risk.",
+    "situations": "Early downs against zone; less common on obvious passing downs.",
+    "versus": [
+     {
+      "entry": "def/response-rpo",
+      "dynamic": "Defenses pick which defender plays the run and which plays the pass, eliminating the conflict."
+     },
+     {
+      "entry": "def/coverage-cover-1-structure",
+      "dynamic": "Man-free has no conflict defender, at the cost of run numbers."
+     }
+    ],
+    "countermeasures": "Defenses play man, use brackets on perimeter options, or assign run and pass keys by alignment; offenses respond with play action and different conflict players.",
+    "statistics": "No team-level statistic identifies RPO use; success rate and pass yards per attempt are consistent with execution only.",
+    "evaluation": "Charting the read and result per play is needed; season totals cannot show it.",
+    "predictive": "No predictive claim is made without play-level data."
+   }
   },
   {
    "id": "off/tempo-sugar-and-freeze",
@@ -1044,7 +1307,28 @@
    ],
    "related": [
     "off/situ-standard-passing-downs"
-   ]
+   ],
+   "profile": {
+    "purpose": "Extend drives in the down where defenses know the distance and call their best pressure and coverage.",
+    "responsibilities": "Routes are built to the sticks; protections identify pressure; the quarterback gets the ball out before free rushers arrive.",
+    "strengths": "Teams that stay ahead of schedule face shorter third downs, where conversion rates are much higher.",
+    "weaknesses": "Third-and-long conversion rates are low for every team; relying on them signals early-down trouble.",
+    "situations": "Third down, split by distance.",
+    "versus": [
+     {
+      "entry": "def/pressure-simulated",
+      "dynamic": "Simulated pressure creates free rushers with only four rushing."
+     },
+     {
+      "entry": "def/coverage-cover-1-structure",
+      "dynamic": "Man coverage on third down tests the ability to separate."
+     }
+    ],
+    "countermeasures": "Offenses use rubs, option routes and screens; defenses disguise and pressure.",
+    "statistics": "Third-down conversion rate (offense and allowed); it depends heavily on average distance to go.",
+    "evaluation": "Rate by distance: early-down success is the main driver of third-down success.",
+    "predictive": "Third-down rate regresses toward what early-down efficiency predicts."
+   }
   },
   {
    "id": "off/situ-red-zone",
@@ -1061,7 +1345,28 @@
    "deepens": "concept/red-zone",
    "related": [
     "off/run-qb-power"
-   ]
+   ],
+   "profile": {
+    "purpose": "Convert scoring opportunities into touchdowns when the field compresses and vertical space disappears.",
+    "responsibilities": "Route depth is shortened; the quarterback throws on rhythm; the run game uses extra gaps; the play caller accounts for fewer coverage zones.",
+    "strengths": "Teams with physical runs and designed quarterback runs gain the extra blocker that the compressed field takes away.",
+    "weaknesses": "Less space means tighter windows and more sacks; field goals instead of touchdowns lose four points each time.",
+    "situations": "Inside the 20, especially inside the 10.",
+    "versus": [
+     {
+      "entry": "def/bend-dont-break-economics",
+      "dynamic": "Bend-don't-break defenses concede yards and tighten here."
+     },
+     {
+      "entry": "def/pressure-man-blitz",
+      "dynamic": "Red-zone man pressure tests timing throws."
+     }
+    ],
+    "countermeasures": "Offenses use bunch and stack releases, quarterback runs and fades; defenses use cover-0 and bracket the best receiver.",
+    "statistics": "Points per opportunity (drives that cross the opponent's 40) is the closest team-level measure.",
+    "evaluation": "Touchdown rate per red-zone trip and points per opportunity, adjusted for opponent.",
+    "predictive": "Finishing drives tends to persist more than turnover luck, but red-zone samples are small."
+   }
   },
   {
    "id": "off/situ-two-minute",

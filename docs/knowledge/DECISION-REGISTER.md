@@ -4,7 +4,19 @@ One place for every owner decision that blocks a requirement. Each row names the
 what it does not unblock, and what has already been done without it. Nothing here is decided by this document; an
 owner's approval of a decision is never a substitute for a source's own permission.
 
-Status as of 2026-12-09. Requirement IDs refer to `REQUIREMENT-ASSESSMENTS.md`.
+Status as of 2026-12-10, foundational closure: the owner decided F-05, F-08, F-10, G-01 (DR-1, DR-5 in part), DR-11, DR-12 and DR-13; see "Owner decisions at foundational closure" below. Requirement IDs refer to `REQUIREMENT-ASSESSMENTS.md`.
+
+## Owner decisions at foundational closure (2026-12-10)
+
+| Item | Decision | Effect |
+|---|---|---|
+| F-05 playing time | Restricted person-level acquisition deferred; player and coaching intelligence stay permanent objectives | Blocked on a permitted person-level source, not on the owner |
+| F-08 departure reasons | Unsupported data declined; unknown stays unknown | Policy settled; filing waits on the F-05 deferral |
+| F-10 draft outcomes | Permitted aggregate counts approved | Waits on a reachable permitted source (CFBD reply or an approved retrieval path) |
+| G-01 public information | Legitimate public research, independently written knowledge and practical references approved; reproduction and redistribution prohibited | Per-publisher terms verification next |
+| DR-11 research hosts | Seven hosts approved together, subject to source-use verification; one bounded demonstration authorized; no recurring discovery, no production publication | Host records with permitted use in `data/knowledge/public/discovery-sources.json`; demonstration in `data/knowledge/public/learning-cycles/` |
+| DR-12 challenger | Confirmatory research only; no promotion | Registered as research; engines unchanged |
+| DR-13 Stage 2 | Deferred pending final readiness approval | Activation plan in `STAGE-2-OPERATIONAL-PLAN.md` |
 
 ## Summary
 
@@ -20,6 +32,8 @@ Status as of 2026-12-09. Requirement IDs refer to `REQUIREMENT-ASSESSMENTS.md`.
 | DR-8 | Study steward (H-08 `responsible`) | H-08 (structure done) | Name yourself or a delegate | None |
 | DR-9 | Prediction-methodology changes | E-06 | No change (keep the frozen engine) | — |
 | DR-10 | Paid AI | H-10 | Decline (current policy) | Would be a recurring expense |
+| DR-12 | Register a confirmatory challenger replication (tenth pass) | E-06 | Approve (research only; no promotion) | None |
+| DR-13 | Stage 2 parallel operation (tenth pass) | Transition stage 2 | Defer until DR-4 is in production and verified | None (runner minutes on a public repository) |
 | DR-11 | Public page reading for expertise sources (ninth pass) | D-08 (partly), P2 access, page-read confidence | Route A: add ten named hosts to the session allowlist (owner setting); Route B (V10 Fetcher workflow) only if wanted | None |
 
 **Already decided this pass:** the bounded team-level acquisition (2014-2015 backfill, team returning production, team special
@@ -120,13 +134,41 @@ approval closed the acquisition part of E-01, the team-level part of E-02, and t
 - **Status.** Declined under the current policy; H-10 stays experimental.
 - **Effect.** The learning workflow (P8) runs without any AI service.
 
-## DR-11 Public page reading (ninth pass)
+## DR-11 Public page reading (ninth pass; development approved in the tenth pass)
 
-- **Finding.** V10 reads public pages from GitHub Actions through `poll_sources.Fetcher` (robots.txt, crawl delay, user
-  agent). Sessions cannot: the environment allowlist omits reference and news hosts, and the environments service rejected
-  all three session requests to add them. Details and exact steps: `DISCOVERY-ACCESS.md`.
-- **Option A (recommended).** The owner adds ten named hosts in the environment's Network access settings. No code change.
-- **Option B.** A dormant workflow that reuses `Fetcher` for owner-listed URLs, triggered only by an approval record.
-  Designed, not built.
-- **Until decided.** Search summaries only, capped at moderate confidence.
+- **Decided (tenth pass).** The owner approved bounded nonproduction development of the public discovery capability.
+- **Built, dormant.** `public_discovery.py` and `.github/workflows/knowledge-public-discovery.yml` reuse V10's
+  `poll_sources.Fetcher`. Three gates are closed today: the repository variable, an approved request record, and per-host
+  approval after a terms review. Proposed hosts, access requirements and safeguards: `PUBLIC-DISCOVERY-WORKFLOW.md`.
+- **Decided at closure (2026-12-10).** The seven hosts are approved together, subject to source-use verification. Each
+  host now records what its terms permit (`use`: automated_fetch, manual_study, citation, reproduction):
+  - en.wikipedia.org: automated retrieval, study and citation (CC BY-SA, identified and rate-limited access).
+  - www.ncaa.org, www.usafootball.com, blogs.usafootball.com, www.afca.com: manual study and citation only; their terms
+    prohibit or do not grant automated access, so the workflow refuses them.
+  - www.footballstudyhall.com (Vox Media terms) and www.xandolabs.com (membership site, no terms page found): verification
+    pending, no use permitted.
+  Terms were summarized from public search results because no host is reachable from the development environment.
+- **Demonstration.** One bounded learning cycle (`learning-cycles/2026-12-10-two-high-coverage.json`) corroborated and
+  extended the Quarters and Tampa 2 entries from approved hosts. Full pages could not be read; sources were studied as search
+  extracts and that is filed with the cycle. The workflow was not run and the repository variable was not set.
+- **Route A** (session allowlist) is unchanged and independent. The workflow does not bypass the session's restrictions.
 
+## DR-12 Challenger candidates from the tenth pass (E-06)
+
+- **Finding.** In a walk-forward experiment with identical information cutoffs, adding recruiting talent and returning
+  production to a prior-rating preseason baseline lowered early-season margin error by about 0.37 points per game. The
+  95% interval excludes zero, and the challenger beat the baseline in 4 of 5 test seasons. The first replication half,
+  which holds one season, does not repeat it.
+- **Options.**
+  1. Register a confirmatory replication on the 2026 season, research only.
+  2. Do nothing.
+- **Recommendation.** Option 1. It changes no production engine, and promotion stays a separate decision under DR-9.
+- **Decided at closure.** Option 1 approved: confirmatory research only, no promotion.
+
+## DR-13 Stage 2 parallel operation
+
+- **Package.** `STAGE-2-READINESS.md` and `src/cfa_knowledge/stage2.py`. All ten capabilities are backed by tested code.
+- **Decision.** Approve adding the non-blocking Stage 2 step to the production refresh at a tested SHA, or defer.
+- **Recommendation.** Defer until the dormant merge (DR-4) is in production and verified. Then run Stage 2 through the
+  bowl season to measure filing reliability.
+- **Decided at closure.** Deferred pending final readiness approval. The actionable plan is `STAGE-2-OPERATIONAL-PLAN.md`.

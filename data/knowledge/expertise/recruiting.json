@@ -37,7 +37,28 @@
    "deepens": "recruiting/blue-chip-ratio",
    "related": [
     "rec/star-ratings-meaning"
-   ]
+   ],
+   "profile": {
+    "purpose": "Measure the share of a roster's signees rated four or five stars, a proxy for talent depth.",
+    "responsibilities": "Recruiting staff target top-rated prospects across classes.",
+    "strengths": "Talent depth absorbs injuries and departures.",
+    "weaknesses": "Ratings measure projected talent, not development or fit; the transfer portal adds talent outside signing classes.",
+    "situations": "Roster planning and evaluation.",
+    "versus": [
+     {
+      "entry": "rec/development-pipeline",
+      "dynamic": "Development can outperform ratings."
+     },
+     {
+      "entry": "rec/portal-strategy",
+      "dynamic": "The portal changes how talent arrives."
+     }
+    ],
+    "countermeasures": "Programs with fewer blue chips develop and use the portal.",
+    "statistics": "Four-class talent composite and blue-chip share; this project's blue-chip study reconciles them.",
+    "evaluation": "Compare talent with opponent-adjusted performance.",
+    "predictive": "Talent is among the more persistent team indicators; see the ninth-pass persistence study."
+   }
   },
   {
    "id": "rec/multi-sport",
@@ -144,7 +165,28 @@
    "deepens": "roster/transfer-portal",
    "related": [
     "coach/develop-vs-acquire"
-   ]
+   ],
+   "profile": {
+    "purpose": "Use transfers to fill immediate needs with experienced players.",
+    "responsibilities": "Evaluation of available players, roster limits and fit.",
+    "strengths": "Quick upgrades and experience.",
+    "weaknesses": "Turnover reduces continuity; departures in the same windows.",
+    "situations": "Portal windows after the season and in spring.",
+    "versus": [
+     {
+      "entry": "rec/development-pipeline",
+      "dynamic": "Development builds over years; the portal buys now."
+     },
+     {
+      "entry": "coach/continuity",
+      "dynamic": "Heavy turnover erodes continuity."
+     }
+    ],
+    "countermeasures": "Retention efforts and roster planning.",
+    "statistics": "Net portal ratings per team are an indicator; individual transfers are not used.",
+    "evaluation": "Net portal effect on performance change, controlling for returning production.",
+    "predictive": "Studied in the returning-production-by-unit study this pass."
+   }
   },
   {
    "id": "rec/portal-windows",
@@ -190,7 +232,28 @@
    "deepens": "development/five-year-clock",
    "related": [
     "rec/redshirt-rule"
-   ]
+   ],
+   "profile": {
+    "purpose": "Turn signees into productive players over several seasons through coaching, strength work and redshirting.",
+    "responsibilities": "Position coaches, strength staff and the depth chart plan.",
+    "strengths": "Programs that develop well outperform their talent ratings.",
+    "weaknesses": "Slow; vulnerable to transfers before players mature.",
+    "situations": "Every off-season.",
+    "versus": [
+     {
+      "entry": "rec/blue-chip-ratio",
+      "dynamic": "Ratings are the starting point development builds on."
+     },
+     {
+      "entry": "rec/portal-strategy",
+      "dynamic": "The portal can remove developed players."
+     }
+    ],
+    "countermeasures": "Retention and NIL support.",
+    "statistics": "This project's development measure compares performance with talent.",
+    "evaluation": "Performance above talent expectation over multiple seasons.",
+    "predictive": "Development persistence is tested in earlier passes' studies."
+   }
   },
   {
    "id": "rec/redshirt-rule",

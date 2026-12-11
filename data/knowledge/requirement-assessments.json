@@ -1,6 +1,6 @@
 {
  "schema": "requirement-assessments/1",
- "assessed": "2026-12-10 (eighth pass; first assessed 2026-12-08)",
+ "assessed": "2026-12-10",
  "feasibility_scale": {
   "implemented": "Delivered in the sixth pass with implementation and test evidence (nonproduction RC)",
   "feasible_now": "Engineering in this environment; no decision or new source needed",
@@ -43,7 +43,7 @@
   },
   {
    "id": "D-04",
-   "current_implementation": "19 interaction entries and 19 countermeasures filed; 18 are marked 'commonly described, unresolved'. Seventh pass: one interaction is now measured at team-season level: offensive pace raises the same team's yards allowed per game more than per play (difference in r 0.22, 95% 0.19-0.25, replicated in both halves; study tempo-defense-interaction). Play-level interactions remain unresolved. Eighth pass: offense-defense interaction is answered per program (defensive plays faced vs offensive success, takeaways vs starting field position, possession time) from team-season statistics, with national correlations; every answer records 0 verified tactical observations.",
+   "current_implementation": "19 interaction entries and 19 countermeasures filed; 18 are marked 'commonly described, unresolved'. Seventh pass: one interaction is now measured at team-season level: offensive pace raises the same team's yards allowed per game more than per play (difference in r 0.22, 95% 0.19-0.25, replicated in both halves; study tempo-defense-interaction). Play-level interactions remain unresolved. Eighth pass: offense-defense interaction is answered per program (defensive plays faced vs offensive success, takeaways vs starting field position, possession time) from team-season statistics, with national correlations; every answer records 0 verified tactical observations. Tenth pass: one tactical-statistical interaction measured at game level: the havoc matchup (each defense's havoc against the opposing offense's havoc allowed) explains about 2.4 points of margin per standard deviation beyond both season ratings (95% interval excludes zero, replicated in both halves; study havoc-matchup-residual, descriptive). 35 deep concept profiles name opposing-system interactions and countermeasures.",
    "dependency": "Play-level linkage of an offensive look to the defensive response and the result, from the D-01 and D-02 charting source.",
    "next_action": "None in engineering; the 18 unresolved interactions stay unresolved until charted plays exist.",
    "information_required": "Charted plays that pair formation, response and outcome, with enough samples per pairing.",
@@ -143,7 +143,7 @@
   },
   {
    "id": "E-03",
-   "current_implementation": "Head-coach change seasons are detected from coaching measures, with ambiguous seasons flagged. There are no names and no effective dates, so interim coaches are not distinguished.",
+   "current_implementation": "Head-coach change seasons are detected from coaching measures, with ambiguous seasons flagged. There are no names and no effective dates, so interim coaches are not distinguished. Tenth pass: tenure since the last change (1, 2, 3, 4+) is counted for every program season, and programs in a coach's first season change by about -2.8 rating points beyond prior rating and talent (study coaching-tenure-dose). Program files show the current tenure as a team-level fact; coaches are still not named.",
    "dependency": "The names decision and a source with dated staff assignments.",
    "next_action": "Owner names decision; then identify dated sources (school announcements, citation only).",
    "information_required": "Effective dates of hires, departures and interim appointments.",
@@ -173,9 +173,9 @@
   },
   {
    "id": "E-06",
-   "current_implementation": "Detection (artifact digests), investigation (registered protocols), validation (replication halves) and learning (filed findings, null results, blocked questions) exist. Adapting the forecast is not built: the incumbent engine is protected. Seventh pass: the public-knowledge loop is automated except reading and writing (src/cfa_knowledge/discovery.py): agenda from gaps, unsupported concepts, untested principles and open V10 agenda items; batch validation; ledger merge; filing; concept and program connection; next gaps. Unsuccessful runs are filed as such. Eighth pass: discovery cycles 2 and 3 run as search-summary batches (69+10 sources, 32+4 entries); summary-only evidence is capped at moderate confidence and labelled; page reading stays blocked by the network policy (DISCOVERY-ACCESS.md).",
+   "current_implementation": "Detection (artifact digests), investigation (registered protocols), validation (replication halves) and learning (filed findings, null results, blocked questions) exist. Adapting the forecast is not built: the incumbent engine is protected. Seventh pass: the public-knowledge loop is automated except reading and writing (src/cfa_knowledge/discovery.py): agenda from gaps, unsupported concepts, untested principles and open V10 agenda items; batch validation; ledger merge; filing; concept and program connection; next gaps. Unsuccessful runs are filed as such. Eighth pass: discovery cycles 2 and 3 run as search-summary batches (69+10 sources, 32+4 entries); summary-only evidence is capped at moderate confidence and labelled; page reading stays blocked by the network policy (DISCOVERY-ACCESS.md). Tenth pass: findings are linked to a controlled preseason challenger experiment with identical information cutoffs (study preseason-challenger-experiment): adding recruiting talent and returning production to the prior-rating baseline lowers early-season margin error by about 0.37 points per game (95% interval excludes zero), but the first replication half (one test season) does not repeat it. Candidates are recorded for owner decision; nothing is promoted. Closure (owner decision DR-11, 2026-12-10): one bounded learning cycle demonstrated end to end (gap, discovery, study, validation, independent summary, filing, connection, further learning) in src/cfa_knowledge/learning_cycle.py and data/knowledge/public/learning-cycles/; sources were read as search extracts because no approved host is reachable from the development environment, and that limitation is filed with the cycle.",
    "dependency": "Any change to prediction methodology needs explicit owner approval, which is not given.",
-   "next_action": "Link findings to the existing challenger walk-forward framework as candidate features only, recorded as owner-decision records. The incumbent is not changed.",
+   "next_action": "Owner decides whether to register the two candidate features (talent, returning production) for a confirmatory challenger replication on the 2026 season; the incumbent is not changed.",
    "information_required": "Challenger evaluation results and owner decisions.",
    "acceptance_criteria": "Each candidate change has a chain of finding, candidate, walk-forward result and owner decision; the incumbent stays byte-identical until approval.",
    "feasibility": "after_owner_decision",
@@ -223,13 +223,13 @@
   },
   {
    "id": "F-05",
-   "current_implementation": "Nothing filed.",
-   "dependency": "The names decision and the CFBD reply (player usage is person-level).",
-   "next_action": "None until the decision.",
+   "current_implementation": "Nothing filed. Owner decision (2026-12-10): restricted person-level acquisition is deferred; individual player and coaching intelligence remain permanent institutional objectives.",
+   "dependency": "A permitted person-level source (for example a written CFBD reply or an official publisher's terms that allow it); DR-1 deferral.",
+   "next_action": "Keep deferred. Revisit when a source that permits person-level use is identified; team totals continue to be filed.",
    "information_required": "Snaps, starts and usage by person with availability.",
    "acceptance_criteria": "Usage reconciles with team totals; unknown availability is recorded as unknown.",
-   "feasibility": "after_owner_decision",
-   "feasibility_note": ""
+   "feasibility": "after_external_permission",
+   "feasibility_note": "Deferred by owner decision, not declined."
   },
   {
    "id": "F-06",
@@ -253,13 +253,13 @@
   },
   {
    "id": "F-08",
-   "current_implementation": "Nothing filed; the policy is that reasons are unknown unless publicly attributed.",
-   "dependency": "The names decision, citation-only sources and a reviewer; this is privacy-sensitive.",
-   "next_action": "Recommend leaving it unknown by default; take no action until the names decision.",
+   "current_implementation": "Nothing filed. Owner decision (2026-12-10): unsupported data is declined; a departure reason is recorded only when publicly attributed by the person or school, and every other reason stays unknown.",
+   "dependency": "Person-level acquisition (deferred with F-05) and a source that permits it.",
+   "next_action": "No inferred reasons, ever. Attributed reasons can be filed only after person-level acquisition is permitted.",
    "information_required": "Reasons attributed by the person or the school, with source and date.",
    "acceptance_criteria": "Every reason is attributed and cited; everything else stays 'unknown'; no inferred reasons.",
-   "feasibility": "after_owner_decision",
-   "feasibility_note": "Low priority because of privacy risk."
+   "feasibility": "after_external_permission",
+   "feasibility_note": "Policy decided; filing waits on the F-05 deferral."
   },
   {
    "id": "F-09",
@@ -273,13 +273,13 @@
   },
   {
    "id": "F-10",
-   "current_implementation": "Nothing filed (topic 17 blocked).",
-   "dependency": "The names decision, the CFBD reply on draft data, and a cross-league person identifier.",
-   "next_action": "None until the decision.",
+   "current_implementation": "Nothing filed. Owner decision (2026-12-10): permitted aggregate counts are approved (draft selections per program and season, no person-level records).",
+   "dependency": "A source for per-program draft counts that is reachable and permits the use: the CFBD draft endpoint (written reply pending, DR-2) or Wikipedia draft-class pages through an approved retrieval path (not reachable from the development environment).",
+   "next_action": "Acquire per-program, per-season selection counts from a permitted source; file them as team aggregates with source and check date.",
    "information_required": "Draft picks with the college person identifier.",
-   "acceptance_criteria": "Each pick links to a college person with a stated match confidence; unmatched picks stay unmatched.",
-   "feasibility": "after_owner_decision",
-   "feasibility_note": ""
+   "acceptance_criteria": "Counts per program and season reconcile with the source total for each draft; no person is named or linked.",
+   "feasibility": "after_external_permission",
+   "feasibility_note": "Approved; waits on a reachable permitted source."
   },
   {
    "id": "F-11",
@@ -293,9 +293,9 @@
   },
   {
    "id": "F-12",
-   "current_implementation": "Team-level version available: recruiting effectiveness, returning production and portal counts per program with intervals from E-05; person-level version waits on the F family.",
+   "current_implementation": "Team-level version available: recruiting effectiveness, returning production and portal counts per program with intervals from E-05; person-level version waits on the F family. Tenth pass: team-level talent conversion with schedule (opponent-adjusted ratings) and coaching-continuity controls is registered as coaching-tenure-dose; results are associations with intervals and no school or coach is ranked.",
    "dependency": "The F family for the full requirement; E-05 intervals for a team-level version.",
-   "next_action": "After E-05, register a team-level talent-conversion study with schedule and coaching-change controls.",
+   "next_action": "Person-level version waits on the F-family decisions; the team-level version is complete.",
    "information_required": "Filed team data; person data later.",
    "acceptance_criteria": "Results stated as associations with intervals and controls; no school or coach is ranked as 'effective' without an interval.",
    "feasibility": "after_owner_decision",
@@ -303,13 +303,13 @@
   },
   {
    "id": "G-01",
-   "current_implementation": "Nothing filed.",
-   "dependency": "Per-platform terms review on a network that reaches the platforms; an owner decision on metadata-only links.",
-   "next_action": "Owner reads the platform terms (unreachable from here) and decides.",
+   "current_implementation": "Nothing filed. Owner decision (2026-12-10): legitimate public information research, independently written knowledge and practical website references are approved; unauthorized reproduction or redistribution is prohibited. The pattern exists for research hosts (data/knowledge/public/discovery-sources.json records each host's terms, check date and permitted use).",
+   "dependency": "Per-publisher terms verification for official footage channels (hosts unreachable from the development environment).",
+   "next_action": "Record official publishers and channels as metadata-only references with a rights record and check date, using the same source-use record as the research hosts; never copy or rehost footage.",
    "information_required": "Approved official publishers, their channels and the date their terms were checked.",
    "acceptance_criteria": "Only approved publishers are catalogued, each with a rights record carrying a check date.",
-   "feasibility": "after_owner_decision",
-   "feasibility_note": ""
+   "feasibility": "after_external_permission",
+   "feasibility_note": "Approved; waits on per-publisher terms verification."
   },
   {
    "id": "G-02",
@@ -323,9 +323,9 @@
   },
   {
    "id": "G-03",
-   "current_implementation": "Nothing filed. The acquisition process allows facts with 50-word quotations from citation-only works.",
+   "current_implementation": "Intake rules only (tenth pass); no statement filed yet. The acquisition process allows facts with 50-word quotations from citation-only works. Tenth pass: the coaching-statement evidence class and its intake rules are built (src/cfa_knowledge/coaching_intelligence.py): attributable https source, date, speaker role, setting, summary instead of long quotation. Candidate source types identified (conference media-day transcripts, official media guides, coaching-association articles); none filed, because each site's terms must be read first.",
    "dependency": "Individually identified presentation sources and a reviewer.",
-   "next_action": "Identify sources with locators; clinic notes are usually copyrighted, so citation only.",
+   "next_action": "Owner approves the candidate source types after their terms are read; statements are then filed through check_claim, citation only.",
    "information_required": "Presentation notes with speaker, date and passage.",
    "acceptance_criteria": "Each claim is cited with a passage within quotation limits and reviewer-signed.",
    "feasibility": "after_external_permission",

@@ -35,7 +35,11 @@ export type ProgramIntel = { program_id: string; team: string; season: number; c
   strengths?: Ranked[]; weaknesses?: Ranked[]; strengths_definition?: string
   implications?: { statement: string; next_season_rating_range: [number, number]; provisional: boolean; from_season: number }[]
   questions?: { evidence_note: string; scope: string; answers: Answer[] }
-  expertise?: { season: number; lenses: Lens[] } | null }
+  expertise?: { season: number; lenses: Lens[] } | null
+  evidence_classes?: { classes: Record<string, EvidenceClass>; current_tenure: number | null; rule: string } }
+type EvidenceClass = { label: string; definition: string; status: string; sources: string[]
+  items: { statement: string; direction?: string; study?: string; test?: string }[] }
+const CLASS_ORDER = ['established_fact', 'coaching_statement', 'statistical_indicator', 'tactical_observation', 'interpretation']
 type Indicator = { label: string; value: number | null; percentile: number | null; teams: number; higher_is_better: boolean }
 export type Lens = { id: string; title: string; question: string; season: number
   statistical_indicators: { values: Record<string, Indicator>; summary: string | null }
@@ -75,6 +79,19 @@ export function ExpertiseLenses({ team, lenses, season }: { team: string; lenses
 }
 
 const ranked = (x: Ranked) => `${x.measure}: ${x.rank} of ${x.of} (${x.season})`
+
+// Tenth pass: the program file sorted into five kinds of evidence, so a fan can see what is fact, what a coach said,
+// what the numbers show, what was observed on film (nothing, today) and what is interpretation.
+export function EvidenceClasses({ team, ev }: { team: string; ev: NonNullable<ProgramIntel['evidence_classes']> }) {
+  return <details className="program-file-evidence"><summary>What We Know About {team}, and How We Know It</summary>
+    <p className="metric-note">{ev.rule}</p>
+    {CLASS_ORDER.filter(k => ev.classes[k]).map(k => { const c = ev.classes[k]
+      return <details key={k}><summary>{c.label} · {c.items.length}</summary>
+        <p className="metric-note">{c.definition}</p>
+        {c.items.length ? <ul>{c.items.map(i => <li key={i.statement}>{i.direction ? <strong>{i.direction === 'strength' ? 'Strength: ' : 'Weakness: '}</strong> : null}{i.statement}{i.study ? <span className="metric-note"> ({i.study.replace(/-/g, ' ')})</span> : null}</li>)}</ul> : <p>{c.status}</p>}
+      </details> })}
+  </details>
+}
 
 export function programFileName(files: Record<string, unknown>, programId: string): string | undefined {
   const tail = '/' + programId.split(':').pop() + '.json'
@@ -148,6 +165,7 @@ function ProgramFileBody({ team }: { team: string }) {
         <p className="metric-note">{a.statistical_indicators} statistical indicators · {a.records_cited} catalog records · 0 verified tactical observations</p>
       </details>)}
       <p className="metric-note">{p.questions.evidence_note}</p></div> : null}
+    {p.evidence_classes ? <EvidenceClasses team={team} ev={p.evidence_classes} /> : null}
     {p.expertise?.lenses.length ? <ExpertiseLenses team={team} lenses={p.expertise.lenses} season={p.expertise.season} /> : null}
     {p.development && p.development.by_season.length > 0 && <details><summary>Offense and Defense Development, {p.development.by_season[0].season}–{p.development.by_season[p.development.by_season.length - 1].season}</summary>
       <div className="table-wrap"><table aria-label={`Unit development, ${team}`}>

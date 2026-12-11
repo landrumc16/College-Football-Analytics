@@ -181,7 +181,9 @@ def build_expertise(catalog, records=None):
     """The expertise departments as filed (ninth pass), with the indicator registry and the lens definitions."""
     from . import expertise
     from .demonstrations import lens_catalog
-    from .ninth_studies import STUDIES
+    from .ninth_studies import STUDIES as NINTH
+    from .tenth_studies import STUDIES as TENTH
+    STUDIES = NINTH + TENTH
     records = records if records is not None else catalog.current(["concept", "technique_rubric"], audience="public")
     departments = {}
     for r in records:
@@ -189,7 +191,7 @@ def build_expertise(catalog, records=None):
         if r["kind"] in ("concept", "technique_rubric") and p.get("department") and "expertise" in r["facets"].get("subject", []):
             departments.setdefault(p["department"], {"title": p["department_title"], "entries": []})["entries"].append(
                 {"ref": ref(r), **{k: p[k] for k in ("id", "kind", "topic", "title", "definition", "explanation", "evidence_status",
-                                                     "indicators", "deepens", "related", "sources", *expertise.RUBRIC_FIELDS) if k in p}})
+                                                     "indicators", "deepens", "related", "sources", "profile", *expertise.RUBRIC_FIELDS) if k in p}})
     for d in departments.values():
         d["entries"].sort(key=lambda e: (e["topic"], e["title"]))
     # Study records carry permanent identifiers; the registered study name is in the title (research_cycle files them).
