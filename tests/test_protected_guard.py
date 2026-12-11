@@ -408,7 +408,10 @@ def test_tenth_pass_manifest_extends_the_ninth_without_new_protected_edits():
     for path in set(tenth["modified_exact"]) - {"web/src/EditorialHome.tsx"}:
         assert path.startswith(("src/cfa_knowledge/", "data/knowledge/")), path
     assert all(p.startswith(("src/cfa_knowledge/", "data/knowledge/")) for p in tenth["added_files"])
-    assert set(ninth["added_files"]) <= set(tenth["added_files"])
+    # The ninth pass (PR #182) is on main, so its additions are no longer additions here: each one the tenth pass edits
+    # must be pinned exactly, and every pin must be a ninth-pass addition or an earlier pin (no new protected edits).
+    for path in tenth["modified_exact"]:
+        assert path in ninth["added_files"] or path in ninth["modified_exact"], path
     for new in ("src/cfa_knowledge/public_discovery.py", "src/cfa_knowledge/tenth_studies.py",
                 "src/cfa_knowledge/coaching_intelligence.py", "src/cfa_knowledge/stage2.py"):
         assert new in tenth["added_files"]
