@@ -32,6 +32,9 @@ RESTRICTIONS = {
 }
 BLOCKED_HOSTS = {"gutenberg.org"}           # owner decision: not used
 DOMAIN_CODES = set().union(*pk.DOMAINS.values()) | {"history", "rules"}
+# How much of a source was examined: the page itself, or only a search service's summary of it (used when this
+# environment's network policy blocks page fetches). A summary-only source never supports more than moderate confidence.
+REVIEW_LEVELS = {"page read", "search summary"}
 STATUSES = {"established", "partially_supported", "disputed", "unsupported"}
 QUOTED = re.compile(r"[\"“]([^\"”]{60,})[\"”]")   # a long quotation suggests copied text
 AUTOMATED = ["agenda generation", "batch validation", "ledger merge", "catalog filing", "concept and program connection",
@@ -42,6 +45,14 @@ MANUAL = ["reading public pages", "writing entries in our own words", "choosing 
 # ---------------------------------------------------------------- batches
 def load_batches(directory=BATCHES):
     return [json.loads(p.read_bytes()) for p in sorted(Path(directory).glob("*.json"))] if Path(directory).exists() else []
+
+
+def prior_batches(batch_path, directory=BATCHES):
+    """The batches filed before this one (file names sort in filing order): what a batch is checked against, so a
+    later cycle may revisit an earlier one but a batch is never compared with itself or with later cycles."""
+    name = Path(batch_path).name
+    paths = sorted(Path(directory).glob("*.json")) if Path(directory).exists() else []
+    return [json.loads(p.read_bytes()) for p in paths if p.name < name]
 
 
 def check_batch(batch, existing=None):
@@ -62,12 +73,16 @@ def check_batch(batch, existing=None):
             problems.append(f"source {s.get('id')}: host {host} is not used (owner decision)")
         if s.get("restriction") not in RESTRICTIONS:
             problems.append(f"source {s.get('id')}: restriction must be one of {sorted(RESTRICTIONS)}")
+        if s.get("review", "page read") not in REVIEW_LEVELS:
+            problems.append(f"source {s.get('id')}: review must be one of {sorted(REVIEW_LEVELS)}")
         if not s.get("title") or not s.get("publisher"):
             problems.append(f"source {s.get('id')}: title and publisher are required")
         if s.get("id") in ids:
             problems.append(f"source {s.get('id')}: duplicate id")
         ids.add(s.get("id"))
+    by_id = {s["id"]: {"review": s.get("review", "page read")} for s in batch["sources"]}
     titles = {e["title"].lower() for e in existing["entries"]}
+    known_entries = {e.get("id") for e in existing["entries"]}
     slugs = set()
     for e in batch["entries"]:
         name = e.get("slug", "?")
@@ -90,6 +105,12 @@ def check_batch(batch, existing=None):
                 problems.append(f"entry {name}: unknown source {sid}")
         if e.get("status") == "disputed" and not e.get("contradiction"):
             problems.append(f"entry {name}: a disputed entry keeps every position in 'contradiction'")
+        if e.get("confidence") == "high" and e.get("sources") and all(
+                by_id.get(sid, {}).get("review") == "search summary" for sid in e["sources"]):
+            problems.append(f"entry {name}: summary-only sources support at most moderate confidence")
+        for prior in e.get("revisits", []):   # a later cycle confirming, narrowing or correcting an earlier entry
+            if prior not in known_entries:
+                problems.append(f"entry {name}: revisits unknown entry {prior}")
         if e.get("player_evaluation"):
             problems.append(f"entry {name}: player evaluations need the stronger evidence standard, not this tier")
         if e.get("title", "").lower() in titles:
@@ -107,14 +128,17 @@ def merge(base, batches):
         for s in b["sources"]:
             data["sources"].append({"id": s["id"], "title": s["title"], "url": s["url"], "publisher": s["publisher"],
                                     "source_type": s.get("source_type", "reference"), "accessed": b["accessed"],
-                                    "restrictions": RESTRICTIONS[s["restriction"]]})
+                                    "restrictions": RESTRICTIONS[s["restriction"]],
+                                    "review": s.get("review", "page read")})
         for e in b["entries"]:
             entry = {"id": f"pk/{b['batch']}/{e['slug']}", "concept": e.get("concept"), "domain": e["domain"], "title": e["title"],
                      "knowledge": e["knowledge"], "status": e["status"], "sources": e.get("sources", []),
                      "confidence": e.get("confidence", "moderate"), "batch": b["batch"]}
-            for key in ("open_questions", "contradiction", "testable", "teams"):
+            for key in ("open_questions", "contradiction", "testable", "teams", "revisits"):
                 if e.get(key):
                     entry[key] = e[key]
+            if isinstance(entry.get("contradiction"), str):   # batches may state the disagreement in plain words
+                entry["contradiction"] = {"finding": entry["contradiction"], "resolution": "unresolved"}
             data["entries"].append(entry)
         data["batches"].append({"batch": b["batch"], "accessed": b["accessed"], "sources": len(b["sources"]),
                                 "entries": len(b["entries"])})
@@ -236,7 +260,8 @@ def main(argv=None):
     c.add_argument("batch")
     args = ap.parse_args(argv)
     if args.cmd == "check":
-        problems = check_batch(json.loads(Path(args.batch).read_bytes()), load_all())
+        candidate = json.loads(Path(args.batch).read_bytes())
+        problems = check_batch(candidate, merge(pk.load(), prior_batches(args.batch)))
         print("\n".join(problems) or "batch is valid")
         return 1 if problems else 0
     report = cycle()

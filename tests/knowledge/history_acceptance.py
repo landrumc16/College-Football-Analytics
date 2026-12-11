@@ -214,8 +214,9 @@ def test_the_approved_backfill_reconciles_with_the_provider(built):
 def test_research_cycle_reruns_versions_and_answers_blocked_questions(built):
     cycle = built["importer"].research_cycle
     rows = {r["key"]: r for r in cycle["studies"]}
+    from cfa_knowledge.eighth_studies import STUDIES as EIGHTH
     from cfa_knowledge.seventh_studies import STUDIES as SEVENTH
-    assert len(rows) == 26 + len(SEVENTH) == 31  # 26 earlier studies plus the seventh pass's five
+    assert len(rows) == 26 + len(SEVENTH) + len(EIGHTH) == 34  # 26 earlier studies, five seventh-pass and three eighth-pass
     assert not [r for r in rows.values() if r["kind"] == "failed"]
     assert sum(1 for r in rows.values() if r["kind"] == "null_result") >= 5  # null results are kept
     assert set(cycle["answered_blocked_questions"]) == {"returning-production-vs-improvement", "special-teams-contribution"}
@@ -268,11 +269,16 @@ def test_program_files_cover_every_fbs_program_with_sixth_pass_sections(built):
     data = build_all(built["catalog"])
     assert data["population"] >= 134
     labels = {p["trajectory"]["direction"] for p in data["programs"]}
-    assert labels <= {"rising", "falling", "steady", None}
+    assert labels <= {"rising", "falling", "steady", "inconclusive", None}
     for p in data["programs"]:
         t = p["trajectory"]
         if t["direction"] in ("rising", "falling"):
             assert t["distinguishable_from_flat"]  # a direction only when the interval excludes zero
+        if t["direction"] == "steady":           # steady only when the whole interval sits inside the margin
+            m = t["equivalence_margin_points_per_season"]
+            assert -m <= t["slope_95_interval"][0] and t["slope_95_interval"][1] <= m
+        if t["direction"] == "inconclusive":
+            assert not t["distinguishable_from_flat"]
     tech = next(p for p in data["programs"] if p["team"] == "Texas Tech")
     assert tech["seasons"][0]["season"] == 2014 and len(tech["development"]["by_season"]) == 12
     assert tech["coaching_association"]["controls"] and tech["implications"][0]["next_season_rating_range"]

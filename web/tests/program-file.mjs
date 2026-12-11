@@ -58,7 +58,16 @@ try {
     assert.ok(rows.some(r => /^2025\s+12-2\b/.test(clean(r))), 'filed 2025 record 12-2')
     const trend = clean(await region.locator('.team-profile-tile').nth(1).innerText())
     assert.match(trend, /95%: .* to .*within noise/, `trend tile states its interval: ${trend}`)
-    assert.match(trend, /^Strength Trend 2021–25 Steady\b/, `label follows the interval, not the fixed slope rule: ${trend}`)
+    // Eighth pass: an interval that includes zero but extends beyond +/-1.5 points a season is inconclusive, not steady.
+    assert.match(trend, /^Strength Trend 2021–25 Inconclusive\b/, `label follows the interval and the equivalence margin: ${trend}`)
+    // Eighth-pass football questions: seven answers, the first open, each stating that no tactical observation is used.
+    const questions = region.locator('.program-file-questions details')
+    assert.equal(await questions.count(), 7)
+    assert.equal(await questions.first().evaluate(d => d.open), true)
+    assert.match(clean(await questions.first().innerText()), /succeeding or struggling.*Best national ranks/)
+    assert.match(clean(await region.locator('.program-file-questions').innerText()), /0 verified tactical observations/)
+    await questions.nth(4).locator('summary').click()
+    assert.match(clean(await questions.nth(4).innerText()), /not a scouting report/)
     // Sixth-pass sections: ranks-based strengths and weaknesses, and the expandable development, special-teams,
     // comparison and research sections (lengthy material stays collapsed).
     assert.match(clean(await region.innerText()), /Strengths: .*Net starting field position: 1 of \d+ \(2025\)/)
@@ -93,6 +102,30 @@ try {
     assert.deepEqual(errors, [])
     await ctx.close()
   }
+  // Research › Historical Research: the validation panel reads research.json from the same verified generation.
+  const research = async (width) => {
+    const ctx = await browser.newContext({ viewport: { width, height: 844 }, timezoneId: 'UTC', locale: 'en-US' })
+    const page = await ctx.newPage()
+    const errors = []; page.on('pageerror', e => errors.push(e.message))
+    await page.goto(base, { waitUntil: 'networkidle' })
+    await openDestination(page, 'Research'); await chooseSection(page, 'Research sections', 'Historical Research')
+    await page.locator('summary').filter({ hasText: 'Research Laboratory' }).first().waitFor()
+    return { ctx, page, errors, panel: page.locator('summary').filter({ hasText: /^Research Validation · Records Room$/ }) }
+  }
+  for (const width of [390, 1536]) {
+    const { ctx, page, errors, panel } = await research(width)
+    await panel.waitFor()
+    await panel.click()
+    const region = page.getByRole('region', { name: 'Research validation', exact: true })
+    const text = clean(await region.innerText())
+    assert.match(text, /Outperforming Recruiting Versus Development: supported/)
+    assert.match(text, /Steady Versus Inconclusive Trajectories: not supported/)
+    assert.match(text, /Out-of-Sample Contributions: supported/)
+    assert.match(text, /The Blue-Chip Ratio Threshold: not supported/)
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 1)
+    assert.deepEqual(errors, [])
+    await ctx.close()
+  }
   // Fails closed: with no verified generation the section shows nothing, and the rest of the profile still works.
   await rm(DIST, { recursive: true, force: true })
   {
@@ -102,7 +135,14 @@ try {
     assert.deepEqual(errors, [])
     await ctx.close()
   }
-  console.log(JSON.stringify({ program_files: programFiles.length, widths: [375, 390, 430, 768, 1536], teams: 4, fail_closed: true }))
+  {
+    const { ctx, page, panel, errors } = await research(390)
+    await page.waitForTimeout(500)
+    assert.equal(await panel.count(), 0, 'no validation panel without a verified generation')
+    assert.deepEqual(errors, [])
+    await ctx.close()
+  }
+  console.log(JSON.stringify({ program_files: programFiles.length, widths: [375, 390, 430, 768, 1536], teams: 4, research_validation: [390, 1536], fail_closed: true }))
 } finally {
   await browser?.close()
   try { process.kill(-server.pid) } catch {}

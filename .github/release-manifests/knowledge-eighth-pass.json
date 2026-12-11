@@ -1,0 +1,50 @@
+{
+ "release": "Version 10 knowledge foundation, eighth pass (stacked on the seventh pass, PR #179): research validation studies, seven program questions, discovery cycle 3 and the Teams/Research surfacing. Additions to the dormant Records Room only; no knowledge generation is published and production behaviour is unchanged",
+ "head_ref": "foundation/eighth-pass",
+ "added_files": {
+  "data/knowledge/public/batches/2026-12-09-c1.json": "Eighth-pass addition to the dormant knowledge package (validation studies, discovery batches); not read by the production pipeline",
+  "data/knowledge/public/batches/2026-12-09-c2.json": "Eighth-pass addition to the dormant knowledge package (validation studies, discovery batches); not read by the production pipeline",
+  "data/knowledge/public/batches/2026-12-10-c3.json": "Eighth-pass addition to the dormant knowledge package (validation studies, discovery batches); not read by the production pipeline",
+  "src/cfa_knowledge/eighth_studies.py": "Eighth-pass addition to the dormant knowledge package (validation studies, discovery batches); not read by the production pipeline"
+ },
+ "added_file_patterns": {},
+ "modified_additive_only": {},
+ "modified_exact": {
+  "data/knowledge/public/discovery-runs.json": {
+   "sha256": "2dbb9b11262ad92d55c82bd35b4672024d4e8f32ed0fa99c175b2012c0b173ee",
+   "reason": "Dormant knowledge package file added by the seventh pass (PR #179, on main) and edited in the eighth pass; pinned exactly here"
+  },
+  "data/knowledge/requirement-assessments.json": {
+   "sha256": "389e792a5ed59ece8347f1b133339746f4fa1768fc0e46a8fdbb0e36222b16a1",
+   "reason": "Records Room requirement assessments updated for the eighth pass (dormant knowledge data; not read by production); pinned exactly here"
+  },
+  "src/cfa_knowledge/discovery.py": {
+   "sha256": "2ad022a78512230a9d794a8b9af703f1de581d3a3947142c593fbd6b4c9ab1f4",
+   "reason": "Dormant knowledge package file added by the seventh pass (PR #179, on main) and edited in the eighth pass; pinned exactly here"
+  },
+  "src/cfa_knowledge/football_questions.py": {
+   "sha256": "aca9ef90e7641e2082e7b319d420a86783cca2b28ba35272851e4e95a0ffc6d6",
+   "reason": "Dormant knowledge package file added by the seventh pass (PR #179, on main) and edited in the eighth pass; pinned exactly here"
+  },
+  "src/cfa_knowledge/program_intelligence.py": {
+   "sha256": "2e8bb52ce13de5496a62f1a1e1772e6c0f1d3b3db06e24ce70dc5a1ef26ab6f9",
+   "reason": "Dormant knowledge package file added by the foundation (PR #175, on main) and edited in the seventh/eighth passes; pinned exactly here"
+  },
+  "src/cfa_knowledge/publish.py": {
+   "sha256": "fd8edb9f8373e89dbaa1bfe01bad9cccad2e267bf1f0d7e1751326035b3674d6",
+   "reason": "Dormant knowledge package file added by the foundation (PR #175, on main) and edited in the seventh/eighth passes; pinned exactly here"
+  },
+  "src/cfa_knowledge/research_cycle.py": {
+   "sha256": "eb5f534f54350e078fdeb436bc7d1086bdef576c434ecffffd97700224a60585",
+   "reason": "Dormant knowledge package: research cycle registers the eighth-pass validation studies (talent-adjusted vs development, trajectory steadiness, out-of-sample contributions); pinned exactly here"
+  },
+  "src/cfa_knowledge/seventh_studies.py": {
+   "sha256": "526bca3bc4028bf330504ae7d552e4b2754e004c94da7279aca6be77ed11018a",
+   "reason": "Dormant knowledge package file added by the seventh pass (PR #179, on main) and edited in the eighth pass; pinned exactly here"
+  },
+  "web/src/EditorialHome.tsx": {
+   "sha256": "584d7d27579ae45236d99b4eeaa4b8b1dbb83bcb99be92e77dd3395c70fc1840",
+   "reason": "Carried from PR #176 (owner-approved 2026-12-09, Option A); byte-identical to that pin, and no longer a change once #176 is on main"
+  }
+ }
+}

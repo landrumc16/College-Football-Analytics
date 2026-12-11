@@ -13,6 +13,7 @@ import json
 import statistics
 from collections import defaultdict
 
+from .eighth_studies import EQUIVALENCE_MARGIN, classify_trajectory
 from .identity import cfa_id
 from .priority_studies import CAP, fit_ratings
 
@@ -252,12 +253,15 @@ def build_program(league: League, tid: str):
         "change": round(statistics.fmean(recent) - statistics.fmean(prior), 2) if recent and prior else None,
         "slope_points_per_season_2021_2025": round(slope, 2) if slope is not None else None,
         "slope_95_interval": interval,
-        "direction": (None if interval is None else "rising" if interval[0] > 0 else "falling" if interval[1] < 0 else "steady"),
+        "direction": classify_trajectory(interval),
+        "equivalence_margin_points_per_season": EQUIVALENCE_MARGIN,
         "fixed_rule_direction": (None if slope is None else "rising" if slope > 1 else "falling" if slope < -1 else "steady"),
         "distinguishable_from_flat": None if interval is None else (interval[0] > 0 or interval[1] < 0),
         "definition": "Research rating = points better than an average FBS team on a neutral field (margins capped at "
-                      f"{CAP}). 'Rising' or 'falling' is used only when the 95% interval of the 2021-2025 slope excludes zero; "
-                      "otherwise the trend is 'steady' (not distinguishable from year-to-year noise). The earlier fixed rule "
+                      f"{CAP}). 'Rising' or 'falling' is used only when the 95% interval of the 2021-2025 slope excludes zero. "
+                      f"'Steady' means the whole interval lies within +/-{EQUIVALENCE_MARGIN} points per season (the program "
+                      "demonstrably did not move); 'inconclusive' means the interval includes zero but is too wide to show "
+                      "steadiness (five seasons are rarely enough). The earlier fixed rule "
                       "(a slope beyond one point per season) is kept for comparison. The trajectory backtest found that neither "
                       "label predicts the next three seasons better than no change, so the label describes the past only.",
     }

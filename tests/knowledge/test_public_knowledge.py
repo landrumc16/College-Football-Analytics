@@ -6,7 +6,7 @@ import json
 import tempfile
 from pathlib import Path
 
-from cfa_knowledge import public_knowledge as pk
+from cfa_knowledge import discovery, public_knowledge as pk
 from cfa_knowledge.acquisition import STANDARDS, validate as validate_claim
 from cfa_knowledge.catalog import Catalog
 from cfa_knowledge.identity import Identities, cfa_id, load_registry
@@ -88,7 +88,9 @@ def test_filing_links_claims_sources_and_concepts():
         imp.sources()
         imp.expertise()
         report = imp.public_knowledge
-        assert report["entries"] == len(LEDGER["entries"]) and report["research_queue"] > 0 and imp.report["rejected"] == 0
+        filed = len(discovery.load_all()["entries"])   # the base ledger plus every accepted discovery batch
+        assert filed >= len(LEDGER["entries"])
+        assert report["entries"] == filed and report["research_queue"] > 0 and imp.report["rejected"] == 0
         concept = catalog.resolve(cfa_id("historical_event", "football-concepts/event/1912-scoring-and-downs"))
         assert concept["verification"] == "verified" and concept["payload"]["public_knowledge"]["status"] == "established"
         claim = catalog.resolve(cfa_id("knowledge_claim", "public-knowledge/pk/1912-scoring"))

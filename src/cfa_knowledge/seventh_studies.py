@@ -230,6 +230,46 @@ def _champions(ctx_catalog):
     return out
 
 
+# Published roster-based Blue-Chip Ratio figures for champions (247 Composite four- and five-star share of the roster, as the
+# metric's author publishes it). Used only to check our class-based measure; a champion below 50% in our record counts as a
+# confirmed contradiction only when the published figure is also below 50%.
+PUBLIC_BLUE_CHIP = [
+    {"team": "Michigan", "season": 2023, "public_ratio": 0.54, "publisher": "CBS Sports",
+     "url": "https://www.cbssports.com/college-football/news/blue-chip-ratio-2024-these-16-college-football-teams-can-actually-win-the-national-championship",
+     "note": "On3 puts the 2019-23 signing classes at 67 of 119 (56.3%)."},
+    {"team": "Ohio State", "season": 2024, "public_ratio": 0.90, "publisher": "CBS Sports",
+     "url": "https://www.cbssports.com/college-football/news/blue-chip-ratio-2025-these-18-college-football-teams-can-actually-win-the-national-championship",
+     "note": "Described as the highest ratio in the metric's history."},
+    {"team": "Indiana", "season": 2025, "public_ratio": 0.08, "publisher": "CBS Sports",
+     "url": "https://picks-s1.cbssports.com/college-football/news/indiana-wins-national-championship-curt-cignetti-rule-college-football/",
+     "note": "Reported widely as about 8%; the first champion far below the line."},
+]
+
+
+def _crosscheck(champ_rows):
+    """Compare our class-based ratio with the published roster-based one and sort contradictions into confirmed,
+    withdrawn (a measurement difference: the published figure meets the line) and unverified (no published figure)."""
+    public = {(p["team"], p["season"]): p for p in PUBLIC_BLUE_CHIP}
+    checks, confirmed, withdrawn, unverified = [], [], [], []
+    for c in champ_rows:
+        p = public.get((c["team"], c["season"]))
+        if p:
+            checks.append({"champion": c["team"], "season": c["season"], "ours": c["ratio"], "public": p["public_ratio"],
+                           "gap": round(c["ratio"] - p["public_ratio"], 3), "source": p["url"]})
+        if c["ratio"] >= 0.5:
+            continue
+        row = {"champion": c["team"], "season": c["season"], "ratio": c["ratio"]}
+        if p is None:
+            unverified.append(row)
+        elif p["public_ratio"] < 0.5:
+            confirmed.append({**row, "public_ratio": p["public_ratio"], "source": p["url"]})
+        else:
+            withdrawn.append({**row, "public_ratio": p["public_ratio"], "source": p["url"],
+                              "reason": "The published roster ratio meets the line; our class-based figure is a measurement "
+                                        "difference, not evidence against the rule."})
+    return checks, confirmed, withdrawn, unverified
+
+
 def blue_chip_ratio_threshold(catalog):
     ctx = context(catalog)
     rec = ctx.tables["recruiting_class_snapshot"]
@@ -258,6 +298,8 @@ def blue_chip_ratio_threshold(catalog):
     below = [t for t in teams if t["ratio"] < 0.5]
     rate = lambda part: sum(t["top4"] for t in part) / len(part) if part else None
     meeting = sum(1 for c in champ_rows if c["ratio"] >= 0.5)
+    checks, confirmed, withdrawn, unverified = _crosscheck(champ_rows)
+    gaps = [c["gap"] for c in checks if c["public"] >= 0.5]
     return {
         "key": "blue-chip-ratio-threshold", "principle": PRINCIPLES["blue-chip-ratio-threshold"],
         "inputs": _inputs(catalog, ctx, [champs[s]["record"] for s in seasons]).summary(),
@@ -274,8 +316,16 @@ def blue_chip_ratio_threshold(catalog):
                    "top4_rate_below": round(rate(below), 4) if below else None,
                    **_magnitude(f"{meeting} of {len(champ_rows)} champions met the line; teams at or above it finished top four "
                                 f"{(rate(above) or 0) * 100:.0f}% of the time against {(rate(below) or 0) * 100:.1f}% below it.")},
-        "supported": bool(champ_rows) and meeting == len(champ_rows),
-        "contradictions": [{"champion": c["team"], "season": c["season"], "ratio": c["ratio"]} for c in champ_rows if c["ratio"] < 0.5],
+        "crosscheck": {"published": checks, "withdrawn": withdrawn, "unverified": unverified,
+                       "median_gap_where_public_meets_line": round(statistics.median(gaps), 3) if gaps else None},
+        "supported": bool(champ_rows) and not confirmed and not unverified,
+        "contradictions": confirmed + unverified,
+        "data_quality": ["Our class-based ratio runs below the published roster ratio for champions that meet the line ("
+                         + ", ".join(f"{c['champion']} {c['season']} by {abs(c['gap']) * 100:.0f} points" for c in checks
+                                     if c["public"] >= 0.5) + "): the retained recruiting records carry "
+                         "247Sports' in-house stars rather than the 247 Composite, exclude unrated signees, weight signed "
+                         "classes rather than players still on the roster, and omit transfers.",
+                         "Treat our ratio as a relative ranking of recruiting talent, not as the public 50% line itself."],
         "limitations": ["Our recruiting records are publisher star ratings for signed classes, not the public calculation's exact "
                         "roster-based ratio (transfers in and out are not counted).",
                         "A necessary-condition pattern over few seasons; meeting the line is common among non-champions."],
