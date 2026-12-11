@@ -421,10 +421,17 @@
     "urn:cfa:concept:e1bb8fd3-6a7a-5ebc-b62e-9c59ed43b4cf",
     "urn:cfa:concept:5417309e-92bb-55ff-bf9b-1cfaadc31167"
    ],
-   "awaiting": "Chief Librarian / owner decision: (a) refine the concept natural key to exempt a deep profile linked to the concept it deepens, or (b) refile deep profiles under a distinct title or type. No change made.",
+   "awaiting": null,
    "category": "collection",
    "check": "duplicate_identity",
-   "correction_history": [],
+   "correction_history": [
+    {
+     "action": "owner-approved narrow shared-title exemption recorded in the filing standards (SHARED_TITLE_EXEMPTIONS); no record changed",
+     "at": "2026-12-11T13:11:42+00:00",
+     "by": "Chief Librarian",
+     "reviewed_by": "owner (decision 2026-12-11)"
+    }
+   ],
    "detected_at": "2026-12-11T06:00:00+00:00",
    "detection_method": "library_audit",
    "deterministic": false,
@@ -670,17 +677,56 @@
      "at": "2026-12-11T06:02:25+00:00",
      "by": "Chief Librarian",
      "stage": "classify"
+    },
+    {
+     "action": "owner-approved narrow shared-title exemption recorded in the filing standards (SHARED_TITLE_EXEMPTIONS); no record changed",
+     "at": "2026-12-11T13:11:42+00:00",
+     "by": "Chief Librarian",
+     "stage": "correct"
+    },
+    {
+     "at": "2026-12-11T13:11:42+00:00",
+     "by": "Independent Library Auditor",
+     "method": "librarian_review",
+     "stage": "verify"
+    },
+    {
+     "at": "2026-12-11T13:11:42+00:00",
+     "by": "Chief Librarian",
+     "stage": "close"
+    },
+    {
+     "at": "2026-12-11T13:11:42+00:00",
+     "by": "Chief Librarian",
+     "stage": "learn"
     }
    ],
    "id": "LAF-a30853f202",
-   "prevention": null,
+   "prevention": "new in-depth profiles must name the concept they deepen and carry a 'qualifies' relationship to it; a shared title without both is still reported (fixtures V11, V12, N07)",
    "proposed_correction": null,
    "responsible_function": "Catalog Librarian",
    "root_cause": "deep profiles intentionally share the concept title; the concept natural key (title) does not distinguish a linked deepening profile",
    "severity": "high",
-   "status": "classify",
+   "status": "learn",
    "summary": "13 concept natural key(s) are held by more than one authoritative record",
-   "verification": null
+   "verification": {
+    "at": "2026-12-11T13:11:42+00:00",
+    "by": "Independent Library Auditor",
+    "evidence": {
+     "check": "independent SQLite and object scan (not the auditor)",
+     "conditions": [
+      "distinct authoritative record identities (universal ids) and distinct library keys",
+      "exactly one parent concept; every other record names it in 'deepens' and has a 'qualifies' relationship to it",
+      "the parent carries a category and each profile a department, all filed in the concept type's cabinet and drawer",
+      "distinct informational purposes: the profile deepens the parent and their definitions differ",
+      "unambiguous retrieval: no alias or library key resolves to more than one record",
+      "genuine duplicate content (identical payload or identical definition) is never exempt"
+     ],
+     "meet_all_conditions": 13,
+     "pairs": 13
+    },
+    "method": "librarian_review"
+   }
   },
   {
    "affected_count": 40,

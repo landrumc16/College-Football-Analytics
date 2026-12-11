@@ -1,24 +1,24 @@
 # Deliberate error detection: test results
 
-**Run on 2026-12-11.** Source: `python -m cfa_knowledge.library_fixtures` (also run in the Stage 2 acceptance job).
+**Run on 2026-12-11; V11, V12 and N07 were added the same day for the shared-title decision.** Source: `python -m cfa_knowledge.library_fixtures` (also run in the Stage 2 acceptance job).
 
 Every case runs against a synthetic fixture catalog in a temporary directory. A fresh fixture is used for each case, and the authoritative Records Room is never touched.
 
 - The **development set** (D01–D16) was written while the auditor was built.
-- The **variant set** (V01–V10) is held-out cases: different records, different damage and different routes to the same class of error. It was written after the development set passed and not tuned against.
+- The **variant set** (V01–V12) is held-out cases: different records, different damage and different routes to the same class of error. It was written after the development set passed and not tuned against.
 - The **near-miss set** consists of correct records that resemble errors, so any finding they raise is a false alert.
 
 ## Measures
 
 | Measure | Result | Denominator |
 |---|---|---|
-| Detected, all cases | 26 | 26 seeded cases |
+| Detected, all cases | 28 | 28 seeded cases |
 | Development set | 100% | 16 cases |
-| Variant (held-out) set | 100% | 10 cases |
-| Critical structural and permission cases detected | 16 | 16 critical cases |
+| Variant (held-out) set | 100% | 12 cases |
+| Critical structural and permission cases detected | 18 | 18 critical cases |
 | Missed | 0 | |
 | False alerts, clean fixture | 0 | 1 clean fixture |
-| False alerts, near misses | 0 | 6 near-miss cases |
+| False alerts, near misses | 0 | 7 near-miss cases |
 | Corrections closed with independent verification | 18 | 18 findings opened in the remediation demonstration |
 | Findings remaining after re-audit | 0 | |
 | Distinct checks exercised | 19 | 45 checks defined |
@@ -54,6 +54,8 @@ Every case runs against a synthetic fixture catalog in a temporary directory. A 
 | V08 | membership linked to a conference other than the one it names | no | association_consistency |
 | V09 | BCS described as current | no | superseded_statements |
 | V10 | forecast recorded after kickoff labelled pregame | no | forecast_chronology |
+| V11 | same-titled concept and profile with no relationship to each other | yes | duplicate_identity |
+| V12 | linked profile that duplicates its parent's content | yes | duplicate_identity |
 
 Near misses (none raised a finding):
 
@@ -63,6 +65,7 @@ Near misses (none raised a finding):
 - N04: second game between the same teams
 - N05: claim agreeing with an existing claim
 - N06: late forecast already labelled as recorded after kickoff
+- N07: concept and its linked in-depth profile sharing a title (the owner-approved exemption)
 
 ## Remediation demonstration
 
@@ -79,3 +82,5 @@ The combined damaged fixture opened findings in two audit rounds. The second rou
 - **No factual accuracy percentage is reported.** Factual review needs a person or an external reviewer (`INDEPENDENT-AUDIT-PACKAGE.md`).
 - **Real-catalog false alerts are reported separately.** The suite measures false alerts on fixtures. On the real catalog, the first audits produced auditor false alerts, which are listed in `INITIAL-AUDIT-REPORT.md`. One of them led to near-miss N06, so that class of mistake is now part of the suite.
 
+
+**V11, V12 and N07 came from the owner's shared-title decision, not from a detected miss.** V11 and V12 show that genuine duplicates are still reported under the exemption; N07 shows that the approved case raises no alert.

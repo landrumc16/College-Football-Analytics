@@ -72,6 +72,28 @@ Each entry under `types` has the following fields:
 | SE | Seasons, Competitions & Rules | season manifests, membership and format, rules and eligibility | 6 | 4 |
 | ST | Statistics & Performance | games and plays, season and units, definitions and adjustments | 6 | 5 |
 
+## Shared titles: concepts and their in-depth profiles (owner decision, 2026-12-11)
+
+Concept identity is determined by universal identity, record type, classification and relationships, not by title alone.
+
+A library concept and an in-depth profile may share a title **only when every condition holds**:
+
+1. **Distinct identities.** The two records have distinct authoritative identities (universal ids) and distinct library keys.
+2. **Linked to the parent.** There is exactly one parent concept. Each profile names it in `deepens` and has a `qualifies` relationship to it.
+3. **Correct classification.** The parent carries a `category` and each profile a `department`, all filed in the concept type's cabinet and drawer.
+4. **Distinct purposes.** The profile deepens the parent, and their definitions differ.
+5. **Unambiguous retrieval.** No alias or library key resolves to more than one record.
+6. **No duplicate content.** Identical payloads or identical definitions are never exempt.
+
+**Duplicate-title detection stays on.** The concept natural key is still the title, so any group that fails a condition is reported as `duplicate_identity`. That includes an unlinked pair, a copy of the parent's content, or a third record reusing the title. The rule is `shared_title_exemptions` in `data/knowledge/library/filing-standards.json`.
+
+**Review of the 13 pairs found in the initial audit:** all 13 meet every condition, checked independently with a direct scan of the catalog tables and objects (`data/knowledge/library/findings.json`, finding `duplicate_identity`). No record was changed.
+
+**Regression coverage:**
+
+- Tests in `tests/knowledge/test_library.py`.
+- Fixture cases V11 and V12 (genuine duplicates, still detected) and N07 (the approved case, no alert).
+
 ## Intake inspection tiers
 
 - **Rapid** (game, ranking_release, selection, championship, membership, accepted_result). Deterministic checks only: classification, identity, required fields, sources and permissions, chronology, relationships, score conflicts and natural-key duplicates. A pass is accepted immediately, so essential publication never waits on research review.

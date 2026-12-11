@@ -155,3 +155,65 @@ def test_deliberate_error_suite_detects_every_critical_case_without_false_alerts
     assert m["cases"] >= 26 and m["detected"] == m["cases"], m["missed"]
     assert m["false_alerts_clean_fixture"] == 0 and m["false_alerts_near_misses"] == 0
     assert m["reaudit_remaining"] == 0 and m["corrections_verified"] > 0
+
+
+# ---------------------------------------------------------------------------- shared-title exemption (owner, 2026-12-11)
+def _dup_audit(tmp_path, build):
+    fx = Fixture(tmp_path).build()
+    build(fx)
+    result = library_audit.Audit(fx.dir).run()
+    return [f for f in result["findings"] if f["check"] == "duplicate_identity"], result["shared_title_reviews"]
+
+
+def test_the_shared_title_exemption_is_recorded_in_the_authoritative_filing_standards():
+    rule = library_audit.load_standards()["shared_title_exemptions"]
+    assert set(rule) == {"concept"} and rule["concept"] == library.SHARED_TITLE_EXEMPTIONS["concept"]
+    assert len(rule["concept"]["conditions"]) == 6
+    # Duplicate-title detection itself stays on: the concept natural key is still the title.
+    assert library_audit.load_standards()["natural_keys"]["concept"] == ["title"]
+
+
+def test_a_linked_concept_and_profile_sharing_a_title_are_exempt(tmp_path):
+    found, reviews = _dup_audit(tmp_path, lambda fx: library_fixtures._concept_pair(fx, "ok", "A distinct deep explanation."))
+    assert found == [] and [r["exempt"] for r in reviews] == [True]
+
+
+@pytest.mark.parametrize("variant,reason", [
+    (dict(link=False), "relationship"),
+    (dict(link=False, deepens=False), "parent concepts"),
+    (dict(definition="A short library definition of the fixture concept."), "duplicate content"),
+])
+def test_shared_titles_that_fail_any_condition_are_still_reported(tmp_path, variant, reason):
+    definition = variant.pop("definition", "A distinct deep explanation.")
+    found, reviews = _dup_audit(tmp_path, lambda fx: library_fixtures._concept_pair(fx, "bad", definition, **variant))
+    assert len(found) == 1 and [r["exempt"] for r in reviews] == [False] and reason in reviews[0]["reason"]
+
+
+def test_a_profile_pointing_at_the_wrong_parent_or_missing_its_classification_is_reported(tmp_path):
+    def build(fx):
+        library_fixtures._concept_pair(fx, "p", "A distinct deep explanation.")
+        fx.put("p-profile", "concept", "Fixture p concept", {"id": "dept/p", "title": "Fixture p concept",
+               "deepens": "concept/other", "department": "fixture department",
+               "definition": "A distinct deep explanation.", "evidence_status": "general_definition"},
+               links=[("documents", fx.ev), ("qualifies", rid("concept", "p-concept"))], verification="provisional")
+        fx.put("q-x", "concept", "Fixture q", {"id": "concept/q", "title": "Fixture q",
+               "definition": "No category here.", "evidence_status": "general_definition"},
+               links=[("documents", fx.ev)], verification="provisional")
+        library_fixtures._concept_pair(fx, "q2", "Another distinct deep explanation.")
+        fx.put("q2-concept", "concept", "Fixture q2 concept", {"id": "concept/q2", "title": "Fixture q2 concept",
+               "definition": "A short library definition of the fixture concept.",
+               "evidence_status": "general_definition"}, links=[("documents", fx.ev)], verification="provisional")
+    found, reviews = _dup_audit(tmp_path, build)
+    reasons = sorted(r["reason"] for r in reviews if not r["exempt"])
+    assert len(reasons) == 2 and any("does not name the parent" in r for r in reasons) and \
+        any("no classification" in r for r in reasons)
+
+
+def test_a_third_record_reusing_the_title_is_still_a_duplicate(tmp_path):
+    def build(fx):
+        library_fixtures._concept_pair(fx, "three", "A distinct deep explanation.")
+        fx.put("three-again", "concept", "Fixture three concept", {"id": "concept/three-again",
+               "title": "Fixture three concept", "category": "fixture concept", "definition": "Something else.",
+               "evidence_status": "general_definition"}, links=[("documents", fx.ev)], verification="provisional")
+    found, reviews = _dup_audit(tmp_path, build)
+    assert len(found) == 1 and "parent concepts" in reviews[0]["reason"]

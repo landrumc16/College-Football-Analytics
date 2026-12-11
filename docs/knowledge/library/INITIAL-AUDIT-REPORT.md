@@ -51,7 +51,7 @@ A0 was the catalog from the 03:05 practice cycle. A1 and A2 differ from it only 
 
 ### Presented for review (not corrected)
 
-- **13 concept-title pairs.** Each pairs a library concept with a later deep profile that deepens and links to it. Decision needed: exempt linked deep profiles from the concept natural key, or refile them under distinct titles.
+- **13 concept-title pairs: decided 2026-12-11.** The owner approved a narrow exemption for a concept and its linked in-depth profile (`FILING-STANDARDS.md`). All 13 pairs meet every condition, checked independently; the finding is closed with no record changed. Genuine duplicates are still detected (fixtures V11 and V12).
 - **40 records marked verified whose evidence status says citation needed** (for example, the 1906 legalization of the forward pass). Each needs a citation or a lower verification level.
 - **12 program-specific tactical statements** supported only by general references. They need program-level evidence or rewording.
 - **5 conflict cases and 20 contradictions remain documented as open.** By design these are recorded as contradictory evidence, not resolved by choosing one account.

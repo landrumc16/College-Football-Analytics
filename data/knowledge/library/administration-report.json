@@ -47,7 +47,7 @@
    "fix": "index outbox(record_id, version) and set comparison"
   }
  ],
- "corrections_completed": 4,
+ "corrections_completed": 5,
  "coverage": {
   "by_cabinet": {
    "AN": 3213,
@@ -101,7 +101,7 @@
    "check": "duplicate_identity",
    "id": "LAF-a30853f202",
    "severity": "high",
-   "status": "classify",
+   "status": "learn",
    "summary": "13 concept natural key(s) are held by more than one authoritative record"
   },
   {
@@ -156,14 +156,13 @@
    "medium": 3
   },
   "total": 10,
-  "unresolved": 3,
+  "unresolved": 2,
   "unresolved_by_severity": {
-   "high": 1,
    "medium": 2
   }
  },
- "generated_at": "2026-12-11T06:02:40+00:00",
- "independently_verified": 4,
+ "generated_at": "2026-12-11T13:12:23+00:00",
+ "independently_verified": 5,
  "inspected": {
   "payloads_rehashed": 65176,
   "records_independently_examined_for_facts": 0,
@@ -172,10 +171,8 @@
  },
  "next_responsibilities": [
   "external review of the 60-item package (ChatGPT Work and Grok, independently)",
-  "Chief Librarian or owner decision on deep-profile concept titles (13 groups)",
   "Research Librarian review of 40 verified-but-uncited and 12 program-specific records",
-  "first CI run of the Stage 2 acceptance with fallback cycle 5 and the deliberate-error suite",
-  "draft acquisition run (owner-approved) once the branch is pushed"
+  "CFBD draft acquisition after the 2027-01-01 quota reset, with the permission and quota preflight repeated"
  ],
  "quarantined": [
   {

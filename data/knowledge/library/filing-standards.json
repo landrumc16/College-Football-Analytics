@@ -442,6 +442,25 @@
    "normalized_name"
   ]
  },
+ "shared_title_exemptions": {
+  "concept": {
+   "decision": "owner, 2026-12-11: linked concept and in-depth profile may share a title",
+   "library_key": "id",
+   "profile_field": "deepens",
+   "parent_relationship": "qualifies",
+   "parent_classification": "category",
+   "profile_classification": "department",
+   "content_field": "definition",
+   "conditions": [
+    "distinct authoritative record identities (universal ids) and distinct library keys",
+    "exactly one parent concept; every other record names it in 'deepens' and has a 'qualifies' relationship to it",
+    "the parent carries a category and each profile a department, all filed in the concept type's cabinet and drawer",
+    "distinct informational purposes: the profile deepens the parent and their definitions differ",
+    "unambiguous retrieval: no alias or library key resolves to more than one record",
+    "genuine duplicate content (identical payload or identical definition) is never exempt"
+   ]
+  }
+ },
  "permitted_relationships": [
   [
    "accountability_result",

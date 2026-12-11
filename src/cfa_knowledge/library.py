@@ -182,6 +182,24 @@ NATURAL_KEYS = {
     "concept": ["title"], "championship": ["conference_id", "season"], "venue": ["normalized_name"],
 }
 
+# Owner decision 2026-12-11 (shared-title classification): a concept and its in-depth profile may share a title when
+# identity is established by universal id, type, classification and relationships rather than by title. The exemption
+# is narrow; every condition must hold or the pair is still reported as a duplicate identity.
+SHARED_TITLE_EXEMPTIONS = {
+    "concept": {
+        "decision": "owner, 2026-12-11: linked concept and in-depth profile may share a title",
+        "library_key": "id", "profile_field": "deepens", "parent_relationship": "qualifies",
+        "parent_classification": "category", "profile_classification": "department", "content_field": "definition",
+        "conditions": [
+            "distinct authoritative record identities (universal ids) and distinct library keys",
+            "exactly one parent concept; every other record names it in 'deepens' and has a 'qualifies' relationship to it",
+            "the parent carries a category and each profile a department, all filed in the concept type's cabinet and drawer",
+            "distinct informational purposes: the profile deepens the parent and their definitions differ",
+            "unambiguous retrieval: no alias or library key resolves to more than one record",
+            "genuine duplicate content (identical payload or identical definition) is never exempt"],
+    },
+}
+
 CONTENT_SIGNATURES = {
     "a game result": {"keys": ["home_id", "away_id", "home_score", "away_score", "completed"], "kinds": ["game"]},
     "a ranking release": {"keys": ["ordered_teams", "expected_size"], "kinds": ["ranking_release"]},
@@ -394,7 +412,8 @@ def build_standards(catalog_dir, out=STANDARDS):
         "types": types,
         "checks": {k: {"function": f, "deterministic": d, "cadence": cad} for k, (f, d, cad) in CHECKS.items()},
         "required_fields": {k: v for k, v in required.items() if v},
-        "natural_keys": NATURAL_KEYS, "content_signatures": CONTENT_SIGNATURES, "person_level_keys": PERSON_LEVEL_KEYS,
+        "natural_keys": NATURAL_KEYS, "shared_title_exemptions": SHARED_TITLE_EXEMPTIONS,
+        "content_signatures": CONTENT_SIGNATURES, "person_level_keys": PERSON_LEVEL_KEYS,
         "predicate_rules": PREDICATE_RULES, "permitted_relationships": permitted,
         "required_relationships": REQUIRED_RELATIONSHIPS,
         "alias_kinds": {"cfbd-game": ["game"], "school-calendar": ["game"], "cfbd-team-name": ["organization"],

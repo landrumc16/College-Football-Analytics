@@ -61,6 +61,7 @@ class Audit:
         self.coverage = {"checks": [], "records_structurally_checked": 0, "payloads_rehashed": 0,
                          "records_semantically_checked": 0, "by_cabinet": {}, "by_drawer": {}}
         self._payload_cache = {}
+        self.shared_title_reviews = []
 
     # ------------------------------------------------------------------ helpers
     def _connect(self):
@@ -78,6 +79,56 @@ class Audit:
             "function": function or self.standards["checks"].get(check, {}).get("function", "chief"),
             "evidence": evidence or {}, "proposed_correction": correction,
             "deterministic": self.standards["checks"].get(check, {}).get("deterministic", False)})
+
+    def _shared_title_exempt(self, rids, rule):
+        """True only when every condition of the owner-approved shared-title exemption holds for this group."""
+        pay = {r: self.payload(self.active[r]["sha256"]) for r in rids}
+        if any(not isinstance(p, dict) for p in pay.values()):
+            return False, "a payload is unreadable"
+        key, deep = rule["library_key"], rule["profile_field"]
+        keys = [pay[r].get(key) for r in rids]
+        if len(set(rids)) != len(rids) or None in keys or len(set(keys)) != len(keys):
+            return False, "record identities or library keys are not distinct"
+        parents = [r for r in rids if not pay[r].get(deep)]
+        if len(parents) != 1:
+            return False, f"{len(parents)} parent concepts in the group (exactly one is required)"
+        parent = parents[0]
+        std_type = self.standards["types"].get(self.records[parent]["kind"], {})
+        for r in rids:
+            rec = self.records[r]
+            if std_type and (rec["cabinet"] != std_type.get("cabinet") or rec["drawer"] != std_type.get("drawer")):
+                return False, f"{r} is not filed in the type's cabinet and drawer"
+            if r == parent:
+                if not pay[r].get(rule["parent_classification"]):
+                    return False, "the parent concept has no classification"
+                continue
+            if pay[r].get(deep) != pay[parent].get(key):
+                return False, f"{r} does not name the parent concept it deepens"
+            version = self.records[r]["current_version"]
+            if not any(e["record_id"] == r and e["version"] == version and e["predicate"] == rule["parent_relationship"]
+                       and e["target"] == parent for e in self.edges):
+                return False, f"{r} has no '{rule['parent_relationship']}' relationship to the parent concept"
+            if not pay[r].get(rule["profile_classification"]):
+                return False, f"{r} has no classification"
+        shas = [self.active[r]["sha256"] for r in rids]
+        texts = [_norm(pay[r].get(rule["content_field"]) or "") for r in rids]
+        if len(set(shas)) != len(shas) or "" in texts or len(set(texts)) != len(texts):
+            return False, "duplicate content: identical payloads or definitions"
+        targets = defaultdict(set)
+        for a in self.aliases:
+            targets[(a["namespace"], a["key"])].add(a["record_id"])
+        if any(len(v) > 1 and v & set(rids) for v in targets.values()):
+            return False, "an alias resolves to more than one record"
+        kind = self.records[parent]["kind"]
+        holders = defaultdict(set)
+        for r, v in self.active.items():
+            if self.records[r]["kind"] == kind:
+                q = self.payload(v["sha256"])
+                if isinstance(q, dict) and q.get(key) in keys:
+                    holders[q.get(key)].add(r)
+        if any(len(v) > 1 for v in holders.values()):
+            return False, "a library key resolves to more than one record"
+        return True, "linked concept and in-depth profile (owner-approved shared-title exemption)"
 
     def ran(self, check):
         self.coverage["checks"].append(check)
@@ -115,7 +166,7 @@ class Audit:
         by_sev = Counter(f["severity"] for f in self.findings)
         by_cat = Counter(f["category"] for f in self.findings)
         return {"schema": "cfa-library-audit/1", "catalog": str(self.dir), "counts": self.counts,
-                "coverage": self.coverage, "findings": self.findings,
+                "coverage": self.coverage, "findings": self.findings, "shared_title_reviews": self.shared_title_reviews,
                 "summary": {"findings": len(self.findings), "by_severity": dict(by_sev), "by_category": dict(by_cat),
                             "affected_records": sum(f["count"] for f in self.findings if f["severity"] != "info")}}
 
@@ -130,6 +181,7 @@ class Audit:
             if v:
                 self.current[rid] = v
         self.edges = [dict(e) for e in c.execute("SELECT * FROM edges")]
+        self.aliases = [dict(a) for a in c.execute("SELECT * FROM aliases")]
         last = {}
         for row in c.execute("SELECT record_id, action FROM control WHERE action IN ('withdraw','restore') ORDER BY seq"):
             last[row[0]] = row[1]
@@ -316,6 +368,13 @@ class Audit:
                 key = tuple(_norm(p[f]) for f in fields)
                 seen[key].append(rid)
             dup = {k: v for k, v in seen.items() if len(v) > 1}
+            rule = self.standards.get("shared_title_exemptions", {}).get(kind)
+            if rule:
+                for k in list(dup):
+                    ok, reason = self._shared_title_exempt(dup[k], rule)
+                    self.shared_title_reviews.append({"key": list(k), "records": dup[k], "exempt": ok, "reason": reason})
+                    if ok:
+                        del dup[k]
             if dup:
                 recs = [r for v in dup.values() for r in v]
                 self.find("collection", "duplicate_identity", "high",

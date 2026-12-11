@@ -133,6 +133,21 @@ def _default(field):
 
 
 # ---------------------------------------------------------------------------------------------------- error cases
+def _concept_pair(fx, key, profile_definition, link=True, deepens=True):
+    """A library concept plus a same-titled in-depth profile (the owner-approved shared-title case when linked)."""
+    title = f"Fixture {key} concept"
+    parent = fx.put(f"{key}-concept", "concept", title, {
+        "id": f"concept/{key}", "title": title, "category": "fixture concept", "definition":
+        "A short library definition of the fixture concept.", "evidence_status": "general_definition"},
+        links=[("documents", fx.ev)], verification="provisional")
+    profile = {"id": f"dept/{key}", "title": title, "department": "fixture department",
+               "definition": profile_definition, "evidence_status": "general_definition"}
+    if deepens:
+        profile["deepens"] = f"concept/{key}"
+    fx.put(f"{key}-profile", "concept", title, profile,
+           links=[("documents", fx.ev)] + ([("qualifies", parent)] if link else []), verification="provisional")
+
+
 def development_cases(fx):
     """(id, description, expected checks, critical?, injector)."""
     o, g = fx.o, fx.g
@@ -232,6 +247,10 @@ def variant_cases(fx):
              "issued_at": "2025-09-05T12:00:00+00:00", "archive_mode": "archived pregame forecast",
              "home_win_probability": 0.7, "home_margin": 6.0, "predicted_winner": "b", "provider_game_id": "fx4"},
              links=[("forecasts", g[4]), ("uses_methodology", fx.model)], epistemic="prediction", verification="registered")),
+        ("V11", "same-titled concept and profile with no relationship to each other", {"duplicate_identity"}, True,
+         lambda: _concept_pair(fx, "unlinked", "A longer, distinct in-depth explanation.", link=False, deepens=False)),
+        ("V12", "linked profile that duplicates its parent's content", {"duplicate_identity"}, True,
+         lambda: _concept_pair(fx, "copied", "A short library definition of the fixture concept.")),
     ]
 
 
@@ -263,6 +282,8 @@ def near_misses(fx):
             "archive_mode": "recorded after kickoff (not a pregame forecast; excluded from pregame accountability)",
             "predicted_winner": "b", "provider_game_id": "fx4"},
             links=[("forecasts", fx.g[4]), ("uses_methodology", fx.model)], epistemic="prediction", verification="registered")),
+        ("N07", "concept and its linked in-depth profile sharing a title (owner-approved)",
+         lambda: _concept_pair(fx, "linked", "A longer, distinct in-depth explanation of the fixture concept.")),
     ]
 
 
