@@ -420,7 +420,9 @@ def test_tenth_pass_manifest_extends_the_ninth_without_new_protected_edits():
 def test_stage2_operations_manifest_adds_only_the_runner_and_contributor_intake():
     stage2, tenth = _manifest("foundation/stage2-operations"), _manifest("foundation/tenth-pass")
     assert stage2["added_file_patterns"] == stage2["modified_additive_only"] == {}
-    assert set(stage2["added_files"]) - set(tenth["added_files"]) == {"src/cfa_knowledge/parallel.py",
-                                                                       "src/cfa_knowledge/research_intake.py"}
-    assert set(stage2["modified_exact"]) == set(tenth["modified_exact"])  # no new protected file is edited
+    assert set(stage2["added_files"]) == {"src/cfa_knowledge/parallel.py", "src/cfa_knowledge/research_intake.py"}
+    # The tenth pass (PR #186) is on main, so its additions are no longer additions here: each one Stage 2 edits must be
+    # pinned exactly, and every pin must be a tenth-pass addition or an earlier pin (no new protected file is edited).
+    for path in stage2["modified_exact"]:
+        assert path in tenth["added_files"] or path in tenth["modified_exact"], path
     assert stage2["modified_exact"]["web/src/EditorialHome.tsx"] == tenth["modified_exact"]["web/src/EditorialHome.tsx"]
