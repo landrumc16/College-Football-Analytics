@@ -1,13 +1,15 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-11T13:28:13.580392+00:00",
+ "retrieved_at": "2026-12-11T14:44:49.383771+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "Liberty: TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
@@ -431,14 +433,10 @@
    "away": "New Mexico",
    "neutral_site": true,
    "start_date": "2026-12-24T02:00:00Z",
-   "venue": "Frisco, Texas",
+   "venue": "Frisco, TX",
    "label": "",
    "status": "verified",
    "sources": [
-    {
-     "publisher": "https://libertyflames.com",
-     "url": "https://libertyflames.com/calendar.ashx/calendar.ics?sport_id=3"
-    },
     {
      "publisher": "https://conferenceusa.com",
      "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2"
