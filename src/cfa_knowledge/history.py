@@ -43,14 +43,26 @@ def snapshot_periods(kind_key, data):
     """The measurement period of each snapshot in a program record, from the published file's own labels."""
     if kind_key == "report-card":
         current = data.get("current_season") or {}
+        period = data.get("historical_period")
+        # The top level is a composite (independent correction verification, 2026-12-12, LAF-307f2ce6ea): hype and
+        # trajectory are measured over the completed seasons, strength is the current incumbent rating (the assembly joins
+        # current V4 rankings). Each category states its own period; the season range is an interval, not proof that every
+        # program has data in every season (missing categories stay N/A).
         return {"measurement_periods": {
             "top_level": {"label": (current.get("labels") or {}).get("completed")
-                          or "Completed seasons {}-{}".format(*data.get("historical_period", ["?", "?"])),
-                          "seasons": data.get("historical_period"), "status": "completed seasons"},
+                          or "Completed seasons {}-{}".format(*(period or ["?", "?"])),
+                          "seasons": period, "status": "composite: completed seasons for hype and trajectory; current "
+                                                       "incumbent rating for strength",
+                          "categories": {"hype": {"period": "completed seasons", "seasons": period},
+                                         "trajectory": {"period": "completed seasons", "seasons": period},
+                                         "strength": {"period": "current incumbent rating", "as_of": data.get("as_of")}},
+                          "season_range": "interval bounds only; per-program coverage varies and a category without "
+                                          "verified coverage is N/A"},
             "current": {"label": (current.get("labels") or {}).get("current"), "season": current.get("season"),
                         "status": current.get("status"), "records_as_of": current.get("records_as_of")},
-            "note": "Two snapshots: the top level is the completed-season baseline; 'current' adds the season in progress. "
-                    "Trajectory direction is a descriptive threshold on the mean slope (+/-1 point a year), not a statistical test."}}
+            "note": "Two snapshots: the top level is the completed-season baseline for hype and trajectory, with strength "
+                    "from the current incumbent rating; 'current' adds the season in progress. Trajectory direction is a "
+                    "descriptive threshold on the mean slope (+/-1 point a year), not a statistical test."}}
     return {"measurement_periods": {"snapshot": {"as_of": data.get("knowledge_as_of") or data.get("as_of"),
                                                  "note": "Source-snapshot indicators; recruiting, roster and coaching aggregates "
                                                          "are not independently reproduced."}}}

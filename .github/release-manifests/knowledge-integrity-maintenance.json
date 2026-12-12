@@ -1,0 +1,47 @@
+{
+ "release": "Library integrity maintenance after the first independent correction verification (2026-12-12): shared source-eligibility policy, single-generation audit packages, period labels, librarian corrections and research progress. Targeted maintenance, not a development pass; dormant Records Room only",
+ "head_ref": "maintenance/library-integrity",
+ "added_files": {
+  "data/knowledge/library/correction-verification-responses/chatgpt-work-20261212.json": "Library integrity maintenance (2026-12-12): preserved ChatGPT Work correction-verification response; dormant Records Room only, not read by the production pipeline"
+ },
+ "added_file_patterns": {},
+ "modified_additive_only": {},
+ "modified_exact": {
+  "data/knowledge/library/filing-standards.json": {
+   "sha256": "3165afcb02ca805d793777ce3ed8c40aca121ce010f23ed6e71048c6d2354150",
+   "reason": "Dormant knowledge file edited by the 2026-12-12 library integrity maintenance (one source-eligibility policy on every support path, audit packages from one catalog generation, report-card period labels, librarian register corrections, verification outcomes, research progress); pinned exactly here"
+  },
+  "data/knowledge/library/findings.json": {
+   "sha256": "e6dd6f18adf91d2ed8647a48672c52179b1660396671bd2e7e864e1c5c06035e",
+   "reason": "Dormant knowledge file edited by the 2026-12-12 library integrity maintenance (one source-eligibility policy on every support path, audit packages from one catalog generation, report-card period labels, librarian register corrections, verification outcomes, research progress); pinned exactly here"
+  },
+  "data/knowledge/library/librarian-review.json": {
+   "sha256": "cf462449b693dbed9b4c4b64072036c18a88b47b17e129288c7e322945f89972",
+   "reason": "Dormant knowledge file edited by the 2026-12-12 library integrity maintenance (one source-eligibility policy on every support path, audit packages from one catalog generation, report-card period labels, librarian register corrections, verification outcomes, research progress); pinned exactly here"
+  },
+  "data/knowledge/library/research-assignments.json": {
+   "sha256": "581d18a75bfeff5310d0acc792f66f03ce7b22c24be4cbf76664e0023b18c929",
+   "reason": "Dormant knowledge file edited by the 2026-12-12 library integrity maintenance (one source-eligibility policy on every support path, audit packages from one catalog generation, report-card period labels, librarian register corrections, verification outcomes, research progress); pinned exactly here"
+  },
+  "src/cfa_knowledge/expertise.py": {
+   "sha256": "af90b80aff1102653f22577801f4bfcfdf9ce4e3edd471f40e5f3030fc8dcb7b",
+   "reason": "Dormant knowledge file edited by the 2026-12-12 library integrity maintenance (one source-eligibility policy on every support path, audit packages from one catalog generation, report-card period labels, librarian register corrections, verification outcomes, research progress); pinned exactly here"
+  },
+  "src/cfa_knowledge/history.py": {
+   "sha256": "c0fdd1f18712740cc0537a0e34bb7cc4f76d6df52423bc434b91c1e26b78ba67",
+   "reason": "Dormant knowledge file edited by the 2026-12-12 library integrity maintenance (one source-eligibility policy on every support path, audit packages from one catalog generation, report-card period labels, librarian register corrections, verification outcomes, research progress); pinned exactly here"
+  },
+  "src/cfa_knowledge/learning_cycle.py": {
+   "sha256": "b1840c98b09a82b3f770365ad65f18de8941f8baefe7ef4de0d69da29efcded9",
+   "reason": "Dormant knowledge file edited by the 2026-12-12 library integrity maintenance (one source-eligibility policy on every support path, audit packages from one catalog generation, report-card period labels, librarian register corrections, verification outcomes, research progress); pinned exactly here"
+  },
+  "src/cfa_knowledge/library_review.py": {
+   "sha256": "0784c8b91d6fa51839ef2d312e406c2ced4205a2176a80bf8cf4a9af819b4a49",
+   "reason": "Dormant knowledge file edited by the 2026-12-12 library integrity maintenance (one source-eligibility policy on every support path, audit packages from one catalog generation, report-card period labels, librarian register corrections, verification outcomes, research progress); pinned exactly here"
+  },
+  "src/cfa_knowledge/public_knowledge.py": {
+   "sha256": "8ad6858523c4b39811aa7a6f91d3e33a379215499cebde46120e4f6508e91566",
+   "reason": "Dormant knowledge file edited by the 2026-12-12 library integrity maintenance (one source-eligibility policy on every support path, audit packages from one catalog generation, report-card period labels, librarian register corrections, verification outcomes, research progress); pinned exactly here"
+  }
+ }
+}

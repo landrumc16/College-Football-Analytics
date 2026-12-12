@@ -59,6 +59,25 @@ def restricted_hosts(path=None):
     return hosts
 
 
+def ineligible_hosts(review=None, restricted=None):
+    """Every host whose references cannot count as supporting evidence, with the reason: excluded, terms pending (host
+    register) or defunct (librarian register). One policy for every collection and research path (finding LAF-8004adbe1c,
+    independent verification 2026-12-12). Source records themselves are kept; only their evidential role changes."""
+    hosts = dict(restricted_hosts() if restricted is None else restricted)
+    if review is None:
+        path = ROOT / REVIEW
+        review = json.loads(path.read_bytes()) if path.exists() else {}
+    for host in (review or {}).get("defunct_hosts", {}):
+        hosts.setdefault(host.lower().removeprefix("www."), "defunct")
+    return hosts
+
+
+def source_eligibility(url, ineligible):
+    """'eligible', or why a reference on this URL cannot count as support ('excluded', 'terms pending', 'defunct')."""
+    from urllib.parse import urlparse
+    return ineligible.get((urlparse(url or "").hostname or "").lower().removeprefix("www."), "eligible")
+
+
 def permitted_sources(entry, sources, restricted):
     """The entry's references that may be cited (not on an excluded or terms-pending host)."""
     from urllib.parse import urlparse
@@ -74,17 +93,17 @@ def apply_review(data, review=None, restricted=None):
     * An established or partially supported entry whose every reference is on a host the institution may not cite (or a
       defunct one) is treated as unsupported: a statement learned only from an uncitable source is not working knowledge.
     * Entry corrections in the committed librarian review register set a reviewed status and a qualification, may replace
-      the statement (``knowledge``), and may add references the librarian located (each with its own access date).
+      the statement (``knowledge``), and may add references the librarian located (each with its own access date) or
+      attach a reference already on file by its id.
     Every change is recorded on the entry (``librarian_review``) with the previous status and, where replaced, the previous
     statement, so nothing is silently overwritten.
     """
-    restricted = dict(restricted_hosts() if restricted is None else restricted)
     review = review or {}
-    for host in review.get("defunct_hosts", {}):
-        restricted.setdefault(host.lower().removeprefix("www."), "defunct")
+    restricted = ineligible_hosts(review, restricted)
     corrections = {c["entry"]: c for c in review.get("entry_corrections", [])}
     fixes = {f["id"]: f for f in review.get("source_corrections", [])}
-    added = [s for c in corrections.values() for s in c.get("add_sources", [])]
+    # A reference already on file is attached by id ({"id": ..., "existing": true}); it is not filed a second time.
+    added = [s for c in corrections.values() for s in c.get("add_sources", []) if not s.get("existing")]
     base = [({**s, "url": fixes[s["id"]]["url"], "corrected_from": s["url"], "correction": fixes[s["id"]]["reason"]}
              if s["id"] in fixes else s) for s in data["sources"]]
     sources = {s["id"]: s for s in base + added}
@@ -329,6 +348,12 @@ def summary(data, concepts):
             "corrections": sum(1 for e in data["entries"] if e.get("correction"))}
 
 
+def reference_links(imp, keys, src_rid, eligible):
+    """Links from a record to its references: derived_from (supporting evidence) for eligible sources, related_to (a
+    historical reference kept for provenance, not support) for excluded, terms-pending or defunct ones."""
+    return [imp.link("derived_from" if eligible.get(k) == "eligible" else "related_to", src_rid[k]) for k in keys]
+
+
 def file_all(imp, data=None, concepts=None):
     """File references, knowledge claims, contradictions, corrections and research-queue gaps. Returns a report."""
     data = data or load()
@@ -339,11 +364,13 @@ def file_all(imp, data=None, concepts=None):
         raise ValueError("public knowledge ledger invalid: " + "; ".join(problems[:5]))
     ledger_path = ROOT / LEDGER
     ev = imp.evidence(ledger_path, "Public knowledge ledger (practical standard)")
-    src_rid = {}
+    ineligible = ineligible_hosts()
+    src_rid, eligible = {}, {}
     for s in data["sources"]:
         src_rid[s["id"]] = cfa_id("source", "public-web/" + s["id"])
+        eligible[s["id"]] = source_eligibility(s["url"], ineligible)
         imp.file({"record_id": src_rid[s["id"]], "kind": "source", "title": s["title"][:140], "scope": "metadata",
-                  "payload": {**s, "independence_group": "public-web:" + s["publisher"]},
+                  "payload": {**s, "independence_group": "public-web:" + s["publisher"], "eligibility": eligible[s["id"]]},
                   "source_ids": ["public-web-references"], "facets": {"subject": ["sources", "public knowledge"]},
                   "verification": "verified", "provenance": "observed", "links": [imp.link("documents", ev)]})
     concept_rid = {c["id"]: cfa_id(c["kind"], "football-concepts/" + c["id"]) for c in concepts["entries"]}
@@ -353,7 +380,7 @@ def file_all(imp, data=None, concepts=None):
     for e in data["entries"]:
         epistemic, verification, predicate = claim_kind[e["status"]]
         rid = cfa_id("knowledge_claim", "public-knowledge/" + e["id"])
-        links = [imp.link("documents", ev)] + [imp.link("derived_from", src_rid[s]) for s in e["sources"]]
+        links = [imp.link("documents", ev)] + reference_links(imp, e["sources"], src_rid, eligible)
         if e.get("concept"):
             links.append(imp.link(predicate, concept_rid[e["concept"]]))
         imp.file({"record_id": rid, "kind": "knowledge_claim", "title": e["title"][:140],

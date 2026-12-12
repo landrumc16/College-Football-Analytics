@@ -1093,6 +1093,12 @@
      "at": "2026-12-11T21:54:50+00:00",
      "by": "Chief Librarian",
      "stage": "correct"
+    },
+    {
+     "at": "2026-12-12T12:50:21+00:00",
+     "by": "ChatGPT Work",
+     "method": "external_review",
+     "stage": "verify"
     }
    ],
    "id": "LAF-c4e3f62a49",
@@ -1101,9 +1107,18 @@
    "responsible_function": "Chief Librarian",
    "root_cause": "A personnel package was filed with a 'uses' edge to a scheme; the relation vocabulary had no direction rule.",
    "severity": "high",
-   "status": "correct",
+   "status": "verify",
    "summary": "1 record(s) state a relation in the wrong direction ('uses' means 'is built from the target concept': a scheme uses a grouping or term, never the reverse)",
-   "verification": null
+   "verification": {
+    "at": "2026-12-12T12:50:21+00:00",
+    "by": "ChatGPT Work",
+    "evidence": {
+     "response": "data/knowledge/library/correction-verification-responses/chatgpt-work-20261212.json",
+     "sha256": "2faca4364c3e031cd174b8b379f6efccdd679ba5d59261447a2e0dbb81703a58",
+     "summary": "Compared the one full sampled pair and executed the pinned apply_record_corrections function against the original relation and the committed review rule. The reversed uses edge is removed, the original input remains unchanged, and the previous relation is retained in correction history. The definition now states system-neutral personnel usage. This verifies removal of the wrong dependency, not addition of a new universal scheme dependency. Code: https://github.com/landrumc16/College-Football-Ana"
+    },
+    "method": "external_review"
+   }
   },
   {
    "affected_count": 4,
@@ -1178,7 +1193,15 @@
    "severity": "high",
    "status": "correct",
    "summary": "4 knowledge-gap record(s) assert an absence the library contradicts",
-   "verification": null
+   "verification": null,
+   "verification_reviews": [
+    {
+     "by": "ChatGPT Work",
+     "evidence": "All four supplied before/after pairs remove the original categorical absence claim and preserve previous wording in librarian_review. Existing sampled named lineages and program/scheme statements independently demonstrate why two original claims were false. Public AFCA/USA Football references confirm that coaching education and licensed film are distinct categories. I inspected backfill.py, source-inventory metadata and the acquisition integration: the code supports optional 2014\u20132015 backfill from data/knowledge/acquired, but that private/local acquired directory and a fresh complete catalog are not present in the pinned public tree or package. The package gives inventory counts but not an inspectable holdings/rights receipt establishing all negative assertions. I therefore verify the narrowing in language but cannot independently certify the institution-wide inventory and licensing clauses. Sources: https://github.com/landrumc16/College-Football-Analytics/blob/0b4b7a4c76644085f45b4e3c9b65ccf3ba9143fe/src/cfa_knowledge/backfill.py ; https://github.com/landrumc16/College-Football-Analytics/blob/0b4b7a4c76644085f45b4e3c9b65ccf3ba9143fe/data/knowledge/source-inventory.json ; https://www.afca.com/simplifying-your-2nd-level-run-fits/ . No private licenses or restricted data were sought.",
+     "response": "data/knowledge/library/correction-verification-responses/chatgpt-work-20261212.json",
+     "verdict": "partly_verified"
+    }
+   ]
   },
   {
    "affected_count": 1,
@@ -1223,6 +1246,12 @@
      "at": "2026-12-11T21:54:50+00:00",
      "by": "Research Librarian",
      "stage": "correct"
+    },
+    {
+     "at": "2026-12-12T12:50:21+00:00",
+     "by": "ChatGPT Work",
+     "method": "external_review",
+     "stage": "verify"
     }
    ],
    "id": "LAF-949703e1d5",
@@ -1231,9 +1260,18 @@
    "responsible_function": "Research Librarian",
    "root_cause": "Source URLs were registered without checking form or host status after filing.",
    "severity": "high",
-   "status": "correct",
+   "status": "verify",
    "summary": "1 source record(s) have a malformed link",
-   "verification": null
+   "verification": {
+    "at": "2026-12-12T12:50:21+00:00",
+    "by": "ChatGPT Work",
+    "evidence": {
+     "response": "data/knowledge/library/correction-verification-responses/chatgpt-work-20261212.json",
+     "sha256": "2faca4364c3e031cd174b8b379f6efccdd679ba5d59261447a2e0dbb81703a58",
+     "summary": "The full source-record pair changes the article URL from the non-language Wikipedia host to the English article host, keeps corrected_from and explains the repair. Opened https://en.wikipedia.org/wiki/Air_raid_offense and verified that it resolves to the intended article. Executing the committed review transform also reproduces that URL repair on the merged ledger. This verdict establishes the link repair, not the truth of every statement citing that page."
+    },
+    "method": "external_review"
+   }
   },
   {
    "affected_count": 6,
@@ -1297,7 +1335,15 @@
    "severity": "medium",
    "status": "correct",
    "summary": "6 source record(s) are on a defunct host and cannot be checked by a reader; they do not count as support",
-   "verification": null
+   "verification": null,
+   "verification_reviews": [
+    {
+     "by": "ChatGPT Work",
+     "evidence": "Opened all three distinct former-host article paths represented by the six samples; each redirected to unrelated general news, so none could be used as the named football article. Executed pinned discovery.load_all and public_knowledge.apply_review on the real base ledger plus four batches and the committed defunct-host register, then checked permitted_sources for every dependent public-knowledge entry. All four sampled IDs used in that path are excluded, including downgrade of the exclusively dependent punt-return entry to unsupported. The other two sampled IDs belong to expertise/sources.json: the expertise filing and coverage paths do not invoke the defunct-host filter. In particular st/field-position-value still has only n9-538-puntreturn as its source, is filed with that derived_from link, and counts as with_public_sources. Leaving source metadata unchanged is not itself a defect; incomplete policy application is. Read-only code evidence: https://github.com/landrumc16/College-Football-Analytics/blob/0b4b7a4c76644085f45b4e3c9b65ccf3ba9143fe/src/cfa_knowledge/public_knowledge.py ; https://github.com/landrumc16/College-Football-Analytics/blob/0b4b7a4c76644085f45b4e3c9b65ccf3ba9143fe/src/cfa_knowledge/expertise.py ; https://github.com/landrumc16/College-Football-Analytics/blob/0b4b7a4c76644085f45b4e3c9b65ccf3ba9143fe/data/knowledge/expertise/special_teams.json . Former URLs were examined only to verify unavailability, not used as football evidence.",
+     "response": "data/knowledge/library/correction-verification-responses/chatgpt-work-20261212.json",
+     "verdict": "partly_verified"
+    }
+   ]
   },
   {
    "affected_count": 274,
@@ -1625,7 +1671,15 @@
    "severity": "high",
    "status": "correct",
    "summary": "274 program snapshot record(s) do not state their measurement period or scope",
-   "verification": null
+   "verification": null,
+   "verification_reviews": [
+    {
+     "by": "ChatGPT Work",
+     "evidence": "For all six samples I recursively compared payloads after removing only scope or measurement_periods; all original values, grades, nulls and trajectories are exactly unchanged. I independently summed the pinned accepted-team-seasons archive for the two historical-result samples: Kentucky 3/5/10 windows = 13-21, 28-30, 56-50; Ohio = 27-10, 39-22, 68-42. All six win percentages reproduce, as do their listed season windows including 2020 exclusion. UTSA and Tulsa baseline/current mean slopes reproduce from the three stated slopes. I checked snapshot_periods in history.py and the report-card assembly pipeline. The new labels improve baseline/current distinction but call the entire top level completed-season data even though the pipeline takes strength from current incumbent rankings. Missing category-specific period qualifications remain. References: https://github.com/landrumc16/College-Football-Analytics/blob/0b4b7a4c76644085f45b4e3c9b65ccf3ba9143fe/research/archive/verified/accepted-team-seasons.json ; https://github.com/landrumc16/College-Football-Analytics/blob/0b4b7a4c76644085f45b4e3c9b65ccf3ba9143fe/src/cfa_knowledge/history.py ; https://github.com/landrumc16/College-Football-Analytics/blob/0b4b7a4c76644085f45b4e3c9b65ccf3ba9143fe/src/cfb_analytics/v5_program_report_card_pipeline.py . This verifies preservation and aggregation against the institutional archive, not an independent game-by-game re-verification of the archive or all 274 records.",
+     "response": "data/knowledge/library/correction-verification-responses/chatgpt-work-20261212.json",
+     "verdict": "partly_verified"
+    }
+   ]
   },
   {
    "affected_count": 1,
@@ -1670,6 +1724,12 @@
      "at": "2026-12-11T21:54:50+00:00",
      "by": "Research Librarian",
      "stage": "correct"
+    },
+    {
+     "at": "2026-12-12T12:50:21+00:00",
+     "by": "ChatGPT Work",
+     "method": "external_review",
+     "stage": "verify"
     }
    ],
    "id": "LAF-354ebca8db",
@@ -1678,9 +1738,18 @@
    "responsible_function": "Research Librarian",
    "root_cause": "Practical-importance text was written from the point estimate rather than the registered outcome.",
    "severity": "medium",
-   "status": "correct",
+   "status": "verify",
    "summary": "1 research record(s) state a practical conclusion stronger than their outcome",
-   "verification": null
+   "verification": {
+    "at": "2026-12-12T12:50:21+00:00",
+    "by": "ChatGPT Work",
+    "evidence": {
+     "response": "data/knowledge/library/correction-verification-responses/chatgpt-work-20261212.json",
+     "sha256": "2faca4364c3e031cd174b8b379f6efccdd679ba5d59261447a2e0dbb81703a58",
+     "summary": "Compared the entire corrected study payload with its original and inspected covid_2020_residual in the pinned sixth_studies.py. The practical interpretation now explicitly conditions any weighting idea on further confirmation and says no weighting change was tested. Recomputed the reported shifted interval: [0.4329, 0.6819] minus 0.7024 = [-0.2695, -0.0205] to four decimals; the unshifted interval overlaps the lowest reported typical-season correlation 0.6361. That explains why a negative shifte"
+    },
+    "method": "external_review"
+   }
   },
   {
    "affected_count": 24,
@@ -1764,7 +1833,15 @@
    "severity": "high",
    "status": "correct",
    "summary": "24 reviewed record(s) carry overgeneralised, outdated or misattributed claims confirmed by the independent review",
-   "verification": null
+   "verification": null,
+   "verification_reviews": [
+    {
+     "by": "ChatGPT Work",
+     "evidence": "Scope and method: read the attached package and CORRECTION-VERIFICATION.md; examined all ten findings and all 40 sampled entries (37 distinct record IDs). Compared every supplied original/corrected payload and read relevant code, standards and source metadata at corrected commit 0b4b7a4c76644085f45b4e3c9b65ccf3ba9143fe; read original bootstrap code at 7f63389a. Used targeted public-source browsing and isolated local execution; no repository clone, checkout, write, commit, external message, paid access or restricted-source use occurred. Copied only relevant public code/data into temporary verification files. No other reviewer response or previous adjudicator conclusion was used as proof. Package SHA-256: dbd3786597cf4ad82576f73231e4741fa638baf4cd94833c6ac0c0b3d1fcf92d. Finding verdicts are bounded by their evidence below, not a comprehensive re-audit or certification of every unsampled record. Compared all six sampled corrections, their verification status and their actual source keys. Opened the repaired encyclopedia page, CSU coaching account, Bates history, current NFL operations rules, NCAA October 2024 signing announcement, and public USA Football inside-zone teaching. The contested-priority qualification, Air Raid narrowing, NFL eligibility conjunction and vertical-zone clarification are sound in substance. The spread-lineage record still lacks a working cited reference for its retained BYU clause; the signing record retains the original broad binding-agreement definition despite a narrower embedded correction. The other eighteen affected records are listed but not supplied in full under this finding, so I do not certify all 24 claims. References: https://gobatesbobcats.com/news/2026/9/22/football-the-revolution-began-here.aspx; https://en.wikipedia.org/wiki/Air_raid_offense; https://csurams.com/news/2022/3/15/ramwire-at-its-heart-the-air-raid-simplicity-makes-it-explosive; https://operations.nfl.com/calendar-events/nfl-draft/nfl-draft-rules; https://www.ncaa.org/news/media-center-di-council-approves-changes-to-notification-of-transfer-windows-in-basketball-football/; https://blogs.usafootball.com/blog/1295/building-an-offensive-line-inside-zone-fundamentals. Public-source access failures were distinguished from false claims. Excluded and terms-pending publishers were not used as football evidence.",
+     "response": "data/knowledge/library/correction-verification-responses/chatgpt-work-20261212.json",
+     "verdict": "partly_verified"
+    }
+   ]
   },
   {
    "affected_count": 5,
@@ -1826,7 +1903,15 @@
    "severity": "medium",
    "status": "correct",
    "summary": "45 studies' bootstrap intervals depended on the process hash seed (set iteration order fed the resampler)",
-   "verification": null
+   "verification": null,
+   "verification_reviews": [
+    {
+     "by": "ChatGPT Work",
+     "evidence": "Read the old and corrected _ci/canonical implementations and the separate direct-resampling sites in investigations.py and sixth_studies.py. Executed the actual original and corrected function ASTs with the same 130-unit, text-key set-derived numerical fixture and the committed 2,000 resamples/seed 2026 under PYTHONHASHSEED 1, 2, 42 and 123. Original intervals were [-0.2103,0.1236], [-0.2034,0.118], [-0.222,0.123] and [-0.2135,0.124]; corrected output was [-0.201,0.126] in all four processes. Thus the identified ordering mechanism and fix are independently demonstrated. Compared all five supplied result pairs: point estimates, counts and outcomes are unchanged after excluding interval fields and the explicitly disclosed COVID wording change. I did not reproduce the five actual published intervals or all 45 studies: full catalog/acquired inputs and their fixed versions are not supplied in this public verification workspace. The package\u2019s correction_verification build/check module is also absent from the named corrected commit (confirmed by tree inventory and a file read returning 404). References: https://github.com/landrumc16/College-Football-Analytics/blob/0b4b7a4c76644085f45b4e3c9b65ccf3ba9143fe/src/cfa_knowledge/investigations.py ; https://github.com/landrumc16/College-Football-Analytics/blob/0b4b7a4c76644085f45b4e3c9b65ccf3ba9143fe/src/cfa_knowledge/sixth_studies.py .",
+     "response": "data/knowledge/library/correction-verification-responses/chatgpt-work-20261212.json",
+     "verdict": "partly_verified"
+    }
+   ]
   },
   {
    "affected_count": 22,
@@ -1905,7 +1990,15 @@
    "severity": "medium",
    "status": "correct",
    "summary": "22 packaged record(s) showed no cited sources because the review packager omitted incoming supporting claims",
-   "verification": null
+   "verification": null,
+   "verification_reviews": [
+    {
+     "by": "ChatGPT Work",
+     "evidence": "Executed pinned library_review.build in an isolated scratch SQLite reconstruction for all six sampled record IDs. Used their actual corrected payloads, actual merged/reviewed public-knowledge entries and source metadata, and the pinned review-package input. Reconstructed claim/source edges using the same cfa_id and status-to-predicate logic as public_knowledge.file_all; no fake football sources were used in this second probe. Each sample now exposes incoming claim-derived citations, including the newly added Bates and House references: source counts are 3,4,3,2,1,4. This demonstrates the source-visibility repair. However, the output takes record body/status from the older review-package.json while traversing current catalog edges, so all six output bodies differ from corrected payloads; four remain labelled verified despite corrected unresolved/provisional status. The output also describes itself as pre-correction. The lack of a regression safeguard was already disclosed. I did not claim a full 22-record/74-reference rerun. Code: https://github.com/landrumc16/College-Football-Analytics/blob/0b4b7a4c76644085f45b4e3c9b65ccf3ba9143fe/src/cfa_knowledge/library_review.py ; https://github.com/landrumc16/College-Football-Analytics/blob/0b4b7a4c76644085f45b4e3c9b65ccf3ba9143fe/src/cfa_knowledge/public_knowledge.py .",
+     "response": "data/knowledge/library/correction-verification-responses/chatgpt-work-20261212.json",
+     "verdict": "partly_verified"
+    }
+   ]
   },
   {
    "affected_count": 4,
@@ -1956,6 +2049,12 @@
      "at": "2026-12-11T21:54:50+00:00",
      "by": "Catalog Librarian",
      "stage": "correct"
+    },
+    {
+     "at": "2026-12-12T12:50:21+00:00",
+     "by": "ChatGPT Work",
+     "method": "external_review",
+     "stage": "verify"
     }
    ],
    "id": "LAF-55f801e561",
@@ -1964,9 +2063,18 @@
    "responsible_function": "Catalog Librarian",
    "root_cause": "expertise.KINDS deliberately files position rubrics as technique_rubric, but the standard did not say so.",
    "severity": "medium",
-   "status": "correct",
+   "status": "verify",
    "summary": "4 packaged technique_rubric record(s) (23 library-wide) hold a position_rubric payload without a published subtype rule",
-   "verification": null
+   "verification": {
+    "at": "2026-12-12T12:50:21+00:00",
+    "by": "ChatGPT Work",
+    "evidence": {
+     "response": "data/knowledge/library/correction-verification-responses/chatgpt-work-20261212.json",
+     "sha256": "2faca4364c3e031cd174b8b379f6efccdd679ba5d59261447a2e0dbb81703a58",
+     "summary": "Read the committed filing-standards reconciliation_rules.subtypes and expertise.KINDS mapping, and evaluated every sampled outer/payload kind against the published allowance. Punter and edge use position_rubric under technique_rubric; offensive-line and receiver rubrics use their own type. All four pass. Inspected the intake/audit condition that rejects any unequal kind not in the published subtype list, and checked a deliberately unlisted concept subtype against that condition. This verifies th"
+    },
+    "method": "external_review"
+   }
   }
  ],
  "generated_from": {

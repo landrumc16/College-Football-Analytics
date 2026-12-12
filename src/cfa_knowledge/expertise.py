@@ -192,17 +192,19 @@ def file_all(imp, data=None, concepts=None):
     concept_rid = {c["id"]: cfa_id(c["kind"], "football-concepts/" + c["id"]) for c in concepts["entries"]}
     rid = {e["id"]: record_id(e) for _, e in entries(data)}
     target = {**concept_rid, **rid}
-    src_rid = {}
+    from . import public_knowledge
+    ineligible = public_knowledge.ineligible_hosts()  # the one source-eligibility policy (also used by public knowledge)
+    src_rid, eligible = {}, {}
     src_ev = imp.evidence(DIR / "sources.json", "Expertise department sources (public search summaries)")
     for s in data["sources"]["sources"]:
         src_rid[s["id"]] = cfa_id("source", "public-web/" + s["id"])
+        eligible[s["id"]] = public_knowledge.source_eligibility(s["url"], ineligible)
         imp.file({"record_id": src_rid[s["id"]], "kind": "source", "title": s["title"][:140], "scope": "metadata",
                   "payload": {**s, "accessed": data["sources"]["accessed"], "method": data["sources"]["method"],
-                              "independence_group": "public-web:" + s["publisher"]},
+                              "independence_group": "public-web:" + s["publisher"], "eligibility": eligible[s["id"]]},
                   "source_ids": ["public-web-references"], "facets": {"subject": ["sources", "football expertise"]},
                   "verification": "verified", "provenance": "observed", "links": [imp.link("documents", src_ev)]})
     counts, filed = {}, set()
-    from . import public_knowledge
     review_path = ROOT / public_knowledge.REVIEW
     review = json.loads(review_path.read_bytes()) if review_path.exists() else None
     for dept, e in entries(data):
@@ -210,6 +212,11 @@ def file_all(imp, data=None, concepts=None):
         doc = data["departments"][dept]
         ev = imp.evidence(DIR / f"{dept}.json", f"Expertise department: {doc['title']}")
         epistemic, verification = STATUS[e["evidence_status"]]
+        support = supporting_sources(e, eligible)
+        if e.get("sources") and not support:  # learned only from references that cannot count as support
+            verification = "unresolved"
+            e = {**e, "source_eligibility": "no eligible supporting source: every reference is excluded, terms-pending "
+                                            "or defunct; the references are kept as historical references"}
         payload = {**e, "department": dept, "department_title": doc["title"], "authorship": doc["authorship"],
                    "related_records": [{"key": r, "record_id": target[r]} for r in e.get("related", [])],
                    "indicator_definitions": [{"key": k, **INDICATORS[k]} for k in e.get("indicators", [])],
@@ -219,7 +226,7 @@ def file_all(imp, data=None, concepts=None):
             links.append(imp.link("qualifies", concept_rid[e["deepens"]]))
         # Mutual relations are allowed; an entry links to the ones already filed and the payload names all of them.
         links += [imp.link("related_to", target[r]) for r in e.get("related", []) if r in concept_rid or r in filed]
-        links += [imp.link("derived_from", src_rid[s]) for s in e.get("sources", [])]
+        links += public_knowledge.reference_links(imp, e.get("sources", []), src_rid, eligible)
         imp.file({"record_id": rid[e["id"]], "kind": KINDS[e["kind"]], "title": e["title"][:140], "payload": payload,
                   "source_ids": ["cfa-editorial"],
                   "facets": {"subject": ["football knowledge", "expertise", dept], "discipline": ["Football Expertise"],
@@ -231,16 +238,32 @@ def file_all(imp, data=None, concepts=None):
             "indicators": len(INDICATORS), "not_in_catalog": data["indicators"]["not_in_catalog"]}
 
 
-def coverage(data=None):
-    """Department, topic and indicator coverage for the RC and the traceability matrix."""
+def supporting_sources(entry, eligible):
+    """The entry's references that count as supporting evidence under the shared source-eligibility policy."""
+    return [s for s in entry.get("sources", []) if eligible.get(s) == "eligible"]
+
+
+def source_eligibility(data=None):
+    """Eligibility of every expertise source key ('eligible' or the reason it cannot count as support)."""
+    from . import public_knowledge
     data = data or load()
+    ineligible = public_knowledge.ineligible_hosts()
+    return {s["id"]: public_knowledge.source_eligibility(s["url"], ineligible) for s in data["sources"]["sources"]}
+
+
+def coverage(data=None):
+    """Department, topic and indicator coverage for the RC and the traceability matrix. A public source counts only when
+    it is eligible as support; entries whose every reference is ineligible are counted separately."""
+    data = data or load()
+    eligible = source_eligibility(data)
     out = {}
     for d in DEPARTMENTS:
         es = data["departments"][d]["entries"]
         out[d] = {"entries": len(es), "topics": sorted({e["topic"] for e in es}),
                   "with_indicators": sum(1 for e in es if e.get("indicators")),
                   "deepening_library": sum(1 for e in es if e.get("deepens")),
-                  "with_public_sources": sum(1 for e in es if e.get("sources"))}
+                  "with_public_sources": sum(1 for e in es if supporting_sources(e, eligible)),
+                  "with_only_ineligible_sources": sum(1 for e in es if e.get("sources") and not supporting_sources(e, eligible))}
     used = {i for _, e in entries(data) for i in e.get("indicators", [])}
     return {"departments": out, "total": sum(v["entries"] for v in out.values()),
             "indicators_used": len(used), "indicators_defined": len(INDICATORS),
