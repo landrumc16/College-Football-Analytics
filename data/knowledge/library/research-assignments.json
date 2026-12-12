@@ -525,6 +525,147 @@
       ],
       "team_seasons": 1309
      }
+    },
+    {
+     "at": "2026-12-12",
+     "by": "Research Librarian (Claude; AI work, not independent verification)",
+     "effect_on_record": "None. The pass-protection finding keeps its label; nothing is upgraded until independent verification. No prediction methodology is changed.",
+     "finding": "Positive: in the same season, non-sack havoc is the larger correlate of offensive efficiency (r = -0.57; joint beta -0.48 vs -0.28 for sacks), so a pass-protection reading built on total havoc mostly reflects non-sack disruption (tackles for loss on runs, forced fumbles, passes defensed). Both parts persist modestly (sacks r = 0.34, non-sack r = 0.32). Null: once this season's PPA is known, neither part predicts next season's PPA (sack beta -0.00 [-0.06, 0.06]; non-sack beta -0.05 [-0.10, 0.01]). Implication: the split helps describe an offense, but adds no forward signal beyond efficiency already measured; it gives no reason to change any prediction method.",
+     "kind": "internal_measurement",
+     "limits": "Team-level associations, not causal. Same-season PPA includes the sack and havoc plays themselves, so part of that association is mechanical. Sacks per play assumes every provider sack is a tackle for loss inside havoc. Opponent strength is not adjusted. Pressure, time to throw and quarterback are not held.",
+     "method": "Same 1,309 FBS team seasons (2014-2025). Havoc allowed per play split into sacks per play and non-sack havoc. Year-to-year persistence over 1,169 consecutive team pairs; Pearson r and standardized OLS against offensive PPA (EPA per play) in the same season and the next season, the latter holding current PPA. 2,000-resample bootstrap, seed 2026. Script: scripts/ra10_implications.py.",
+     "outcome": "measured; awaiting independent verification",
+     "question": "Analytical implications of the sack / non-sack split of havoc allowed.",
+     "result": {
+      "consecutive_pairs": 1169,
+      "next_ppa_beta_given_current_ppa": {
+       "nonsack": {
+        "ci95": [
+         -0.103,
+         0.011
+        ],
+        "value": -0.047
+       },
+       "ppa": {
+        "ci95": [
+         0.357,
+         0.48
+        ],
+        "value": 0.421
+       },
+       "sack": {
+        "ci95": [
+         -0.062,
+         0.057
+        ],
+        "value": -0.003
+       }
+      },
+      "next_ppa_r": {
+       "havoc": {
+        "ci95": [
+         -0.356,
+         -0.254
+        ],
+        "value": -0.307
+       },
+       "nonsack": {
+        "ci95": [
+         -0.337,
+         -0.232
+        ],
+        "value": -0.286
+       },
+       "ppa": {
+        "ci95": [
+         0.399,
+         0.494
+        ],
+        "value": 0.448
+       },
+       "sack": {
+        "ci95": [
+         -0.253,
+         -0.144
+        ],
+        "value": -0.201
+       }
+      },
+      "persistence_r": {
+       "havoc": {
+        "ci95": [
+         0.327,
+         0.426
+        ],
+        "value": 0.378
+       },
+       "nonsack": {
+        "ci95": [
+         0.265,
+         0.369
+        ],
+        "value": 0.317
+       },
+       "ppa": {
+        "ci95": [
+         0.399,
+         0.494
+        ],
+        "value": 0.448
+       },
+       "sack": {
+        "ci95": [
+         0.28,
+         0.394
+        ],
+        "value": 0.336
+       }
+      },
+      "same_season_joint_beta": {
+       "nonsack": {
+        "ci95": [
+         -0.512,
+         -0.437
+        ],
+        "value": -0.475
+       },
+       "sack": {
+        "ci95": [
+         -0.317,
+         -0.232
+        ],
+        "value": -0.275
+       }
+      },
+      "same_season_r_with_ppa": {
+       "havoc": {
+        "ci95": [
+         -0.658,
+         -0.591
+        ],
+        "value": -0.624
+       },
+       "nonsack": {
+        "ci95": [
+         -0.603,
+         -0.533
+        ],
+        "value": -0.568
+       },
+       "sack": {
+        "ci95": [
+         -0.479,
+         -0.391
+        ],
+        "value": -0.436
+       }
+      },
+      "seasons": [
+       2014,
+       2025
+      ],
+      "team_seasons": 1309
+     }
     }
    ],
    "question": "Pass protection finding: measure and disclose the havoc/sack overlap.",
