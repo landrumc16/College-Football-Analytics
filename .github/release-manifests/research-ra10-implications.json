@@ -1,0 +1,10 @@
+{
+  "release": "RA-10 research progress (2026-12-12): analytical implications of the sack / non-sack split of havoc allowed, filed as a progress entry in the research-assignment register. Research record only; dormant Records Room; no prediction methodology change",
+  "head_ref": "research/ra10-implications",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {
+    "data/knowledge/library/research-assignments.json": "Appends one RA-10 progress entry (measured result, limits, null forward-value finding); no existing entry is changed"
+  },
+  "modified_exact": {}
+}
