@@ -1,15 +1,13 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-12T20:56:26.006318+00:00",
+ "retrieved_at": "2026-12-12T21:27:02.214860+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [
-  "Wisconsin: TimeoutError"
- ],
+ "unreadable": [],
  "games": [
   {
    "home": "Army",
@@ -847,11 +845,15 @@
    "start_date": "2027-01-02T17:00:00Z",
    "venue": "Camping World Stadium",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://soonersports.com",
      "url": "https://soonersports.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://uwbadgers.com",
+     "url": "https://uwbadgers.com/calendar.ashx/calendar.ics?sport_id=1"
     }
    ]
   },
