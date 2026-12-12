@@ -1,0 +1,570 @@
+{
+ "assignments": [
+  {
+   "closes_when": "an accepted contribution or internal study answers the question with cited evidence, or a documented null result is filed; the librarian who files it does not certify it",
+   "contributor_eligible": true,
+   "domain": "history",
+   "id": "RA-01",
+   "internal_owner": null,
+   "null_result": "A documented search that finds no qualifying source is filed as a null result (queries, hosts searched, date). It is an outcome, not a failure; the assignment then closes as 'unresolved - null result' and stays visible.",
+   "opened": "2026-12-11",
+   "origin": "data/knowledge/library/reconciliation-20261211.json",
+   "package": {
+    "check": "PYTHONPATH=src:. python -m cfa_knowledge.research_intake validate <your-file>.json",
+    "format": "docs/knowledge/contribution-template.json",
+    "gap": {
+     "entries": [
+      "urn:cfa:concept:d81e9e94-cb5e-5730-b410-26f5427d01c9"
+     ],
+     "id": "library/ra-01",
+     "question": "Iowa State 3-3-5 (2017): a primary or institutional account of adoption.",
+     "why": "Routed to research by the 2026-12-11 audit reconciliation; the records keep their current, qualified status until this is answered."
+    },
+    "instructions": "docs/knowledge/RESEARCH-CONTRIBUTOR-INTAKE.md",
+    "restricted_hosts": [
+     "www.cbssports.com",
+     "www.espn.com",
+     "www.footballstudyhall.com",
+     "www.sports-reference.com",
+     "www.xandolabs.com"
+    ],
+    "rules": [
+     "Write in your own words; quote nothing beyond a short title.",
+     "Cite only hosts the library can cite; restricted hosts are listed in restricted_hosts.",
+     "Corroborated means two distinct sources; one source is single-source; record differences.",
+     "Ordinary football knowledge needs one practical public reference, not an academic citation.",
+     "No restricted person-level information; aggregate or published facts only.",
+     "Report null results the same way as findings."
+    ],
+    "schema": "cfa-research-contribution/1"
+   },
+   "question": "Iowa State 3-3-5 (2017): a primary or institutional account of adoption.",
+   "records": [
+    {
+     "current_handling": "Development and the 2017 Iowa State use are supported; 'no resolved citations' came from the review packager (now fixed). An Iowa State primary account is still wanted.",
+     "decision": "routed_to_research",
+     "record_id": "urn:cfa:concept:d81e9e94-cb5e-5730-b410-26f5427d01c9",
+     "title": "3-3-5 (odd stack) defense",
+     "type": "concept"
+    }
+   ],
+   "status": "open",
+   "type": "primary_source_research",
+   "uncertainty_kept": "Until closed, each record keeps its present qualification, dispute or 'reported' label; nothing is upgraded to established in the meantime.",
+   "would_answer": "A primary or institutional account (Iowa State athletics, a dated contemporary report or the coaches' own account) dating Iowa State's adoption of the 3-3-5 and saying what was adopted."
+  },
+  {
+   "closes_when": "an accepted contribution or internal study answers the question with cited evidence, or a documented null result is filed; the librarian who files it does not certify it",
+   "contributor_eligible": true,
+   "domain": "history",
+   "id": "RA-02",
+   "internal_owner": null,
+   "null_result": "A documented search that finds no qualifying source is filed as a null result (queries, hosts searched, date). It is an outcome, not a failure; the assignment then closes as 'unresolved - null result' and stays visible.",
+   "opened": "2026-12-11",
+   "origin": "data/knowledge/library/reconciliation-20261211.json",
+   "package": {
+    "check": "PYTHONPATH=src:. python -m cfa_knowledge.research_intake validate <your-file>.json",
+    "format": "docs/knowledge/contribution-template.json",
+    "gap": {
+     "entries": [
+      "urn:cfa:knowledge_claim:ca27c182-1f5c-5dfa-85c9-6f20590c2e22",
+      "urn:cfa:era:77db114e-9a86-50b1-a8a0-8af0546f9273",
+      "urn:cfa:knowledge_claim:d919134e-a7f9-5f70-9cea-29af35633a02",
+      "urn:cfa:concept_lineage:ac55ced0-820a-5fc5-b7a2-3bedbe01926d"
+     ],
+     "id": "library/ra-02",
+     "question": "Lineage evidence: shotgun-to-RPO 'evolved_from', the spread era start, option lineage (wishbone portion) and shotgun-to-RPO dating.",
+     "why": "Routed to research by the 2026-12-11 audit reconciliation; the records keep their current, qualified status until this is answered."
+    },
+    "instructions": "docs/knowledge/RESEARCH-CONTRIBUTOR-INTAKE.md",
+    "restricted_hosts": [
+     "www.cbssports.com",
+     "www.espn.com",
+     "www.footballstudyhall.com",
+     "www.sports-reference.com",
+     "www.xandolabs.com"
+    ],
+    "rules": [
+     "Write in your own words; quote nothing beyond a short title.",
+     "Cite only hosts the library can cite; restricted hosts are listed in restricted_hosts.",
+     "Corroborated means two distinct sources; one source is single-source; record differences.",
+     "Ordinary football knowledge needs one practical public reference, not an academic citation.",
+     "No restricted person-level information; aggregate or published facts only.",
+     "Report null results the same way as findings."
+    ],
+    "schema": "cfa-research-contribution/1"
+   },
+   "question": "Lineage evidence: shotgun-to-RPO 'evolved_from', the spread era start, option lineage (wishbone portion) and shotgun-to-RPO dating.",
+   "records": [
+    {
+     "current_handling": "Lineage supported by institutional histories; the wishbone portion rested on an excluded reference (already unsupported under LAF-52eefc4533).",
+     "decision": "routed_to_research",
+     "record_id": "urn:cfa:knowledge_claim:ca27c182-1f5c-5dfa-85c9-6f20590c2e22",
+     "title": "T formation to option offenses",
+     "type": "knowledge_claim"
+    },
+    {
+     "current_handling": "Record already says its dating is conventional; whether start_year should carry an explicit 'conventional' marker is a filing-standard question.",
+     "decision": "routed_to_research",
+     "record_id": "urn:cfa:era:77db114e-9a86-50b1-a8a0-8af0546f9273",
+     "title": "Spread era",
+     "type": "era"
+    },
+    {
+     "current_handling": "'After 2009' should read as a period of wider adoption, not an origin; held for the lineage review. ChatGPT Work raised this in its notes while marking the record correct.",
+     "decision": "routed_to_research",
+     "record_id": "urn:cfa:knowledge_claim:d919134e-a7f9-5f70-9cea-29af35633a02",
+     "title": "Shotgun read game to RPOs",
+     "type": "knowledge_claim"
+    },
+    {
+     "current_handling": "'evolved_from' asserts a specific lineage more strongly than the summaries show; held for a primary historical source.",
+     "decision": "routed_to_research",
+     "record_id": "urn:cfa:concept_lineage:ac55ced0-820a-5fc5-b7a2-3bedbe01926d",
+     "title": "From shotgun option runs to RPOs",
+     "type": "concept_lineage"
+    }
+   ],
+   "status": "open",
+   "type": "primary_source_research",
+   "uncertainty_kept": "Until closed, each record keeps its present qualification, dispute or 'reported' label; nothing is upgraded to established in the meantime.",
+   "would_answer": "Dated, citable sources for each lineage step (T formation to option offenses, shotgun read game to RPOs) and for when the spread era is said to begin; disagreements recorded, not resolved."
+  },
+  {
+   "closes_when": "an accepted contribution or internal study answers the question with cited evidence, or a documented null result is filed; the librarian who files it does not certify it",
+   "contributor_eligible": true,
+   "domain": "history",
+   "id": "RA-03",
+   "internal_owner": null,
+   "null_result": "A documented search that finds no qualifying source is filed as a null result (queries, hosts searched, date). It is an outcome, not a failure; the assignment then closes as 'unresolved - null result' and stays visible.",
+   "opened": "2026-12-11",
+   "origin": "data/knowledge/library/reconciliation-20261211.json",
+   "package": {
+    "check": "PYTHONPATH=src:. python -m cfa_knowledge.research_intake validate <your-file>.json",
+    "format": "docs/knowledge/contribution-template.json",
+    "gap": {
+     "entries": [
+      "urn:cfa:contested_origin:ddffcb78-c7f4-57ba-bd41-c7d5dcd02ec4"
+     ],
+     "id": "library/ra-03",
+     "question": "Zone-blitz origin: the Walsh and Davis influence accounts, from primary sources.",
+     "why": "Routed to research by the 2026-12-11 audit reconciliation; the records keep their current, qualified status until this is answered."
+    },
+    "instructions": "docs/knowledge/RESEARCH-CONTRIBUTOR-INTAKE.md",
+    "restricted_hosts": [
+     "www.cbssports.com",
+     "www.espn.com",
+     "www.footballstudyhall.com",
+     "www.sports-reference.com",
+     "www.xandolabs.com"
+    ],
+    "rules": [
+     "Write in your own words; quote nothing beyond a short title.",
+     "Cite only hosts the library can cite; restricted hosts are listed in restricted_hosts.",
+     "Corroborated means two distinct sources; one source is single-source; record differences.",
+     "Ordinary football knowledge needs one practical public reference, not an academic citation.",
+     "No restricted person-level information; aggregate or published facts only.",
+     "Report null results the same way as findings."
+    ],
+    "schema": "cfa-research-contribution/1"
+   },
+   "question": "Zone-blitz origin: the Walsh and Davis influence accounts, from primary sources.",
+   "records": [
+    {
+     "current_handling": "Definition too narrow and contradicted its own named public knowledge; corrected.",
+     "decision": "corrected",
+     "record_id": "urn:cfa:contested_origin:ddffcb78-c7f4-57ba-bd41-c7d5dcd02ec4",
+     "title": "Origin of the zone blitz",
+     "type": "contested_origin"
+    }
+   ],
+   "status": "open",
+   "type": "primary_source_research",
+   "uncertainty_kept": "Until closed, each record keeps its present qualification, dispute or 'reported' label; nothing is upgraded to established in the meantime.",
+   "would_answer": "Primary accounts (coach interviews, contemporary reporting, coaching clinics in public print) of Bill Walsh's and Dick LeBeau / Davis influence claims on the zone blitz."
+  },
+  {
+   "closes_when": "an accepted contribution or internal study answers the question with cited evidence, or a documented null result is filed; the librarian who files it does not certify it",
+   "contributor_eligible": true,
+   "domain": "history",
+   "id": "RA-04",
+   "internal_owner": null,
+   "null_result": "A documented search that finds no qualifying source is filed as a null result (queries, hosts searched, date). It is an outcome, not a failure; the assignment then closes as 'unresolved - null result' and stays visible.",
+   "opened": "2026-12-11",
+   "origin": "data/knowledge/library/reconciliation-20261211.json",
+   "package": {
+    "check": "PYTHONPATH=src:. python -m cfa_knowledge.research_intake validate <your-file>.json",
+    "format": "docs/knowledge/contribution-template.json",
+    "gap": {
+     "entries": [
+      "urn:cfa:historical_event:51560828-2e4f-5a28-b58f-619486a75d16"
+     ],
+     "id": "library/ra-04",
+     "question": "Coaches poll (1950): replace the mismatched AP-poll source (wiki-ap-poll) with an AFCA or equivalent source.",
+     "why": "Routed to research by the 2026-12-11 audit reconciliation; the records keep their current, qualified status until this is answered."
+    },
+    "instructions": "docs/knowledge/RESEARCH-CONTRIBUTOR-INTAKE.md",
+    "restricted_hosts": [
+     "www.cbssports.com",
+     "www.espn.com",
+     "www.footballstudyhall.com",
+     "www.sports-reference.com",
+     "www.xandolabs.com"
+    ],
+    "rules": [
+     "Write in your own words; quote nothing beyond a short title.",
+     "Cite only hosts the library can cite; restricted hosts are listed in restricted_hosts.",
+     "Corroborated means two distinct sources; one source is single-source; record differences.",
+     "Ordinary football knowledge needs one practical public reference, not an academic citation.",
+     "No restricted person-level information; aggregate or published facts only.",
+     "Report null results the same way as findings."
+    ],
+    "schema": "cfa-research-contribution/1"
+   },
+   "question": "Coaches poll (1950): replace the mismatched AP-poll source (wiki-ap-poll) with an AFCA or equivalent source.",
+   "records": [
+    {
+     "current_handling": "Status-label conflict (verified beside pending_citation) confirmed by ChatGPT Work; it was already corrected the same day by the Research Librarian (relabelled practical_reference, filing label kept). The event itself is correct. The record cites an AP-poll source for the coaches poll; the correct source is assigned.",
+     "decision": "routed_to_research",
+     "record_id": "urn:cfa:historical_event:51560828-2e4f-5a28-b58f-619486a75d16",
+     "title": "Coaches poll begins (1950)",
+     "type": "historical_event"
+    }
+   ],
+   "status": "open",
+   "type": "source_repair",
+   "uncertainty_kept": "Until closed, each record keeps its present qualification, dispute or 'reported' label; nothing is upgraded to established in the meantime.",
+   "would_answer": "An AFCA, USA Today/coaches' poll history page or equivalent citable source for the coaches poll beginning in 1950, replacing the AP-poll source now attached."
+  },
+  {
+   "closes_when": "an accepted contribution or internal study answers the question with cited evidence, or a documented null result is filed; the librarian who files it does not certify it",
+   "contributor_eligible": true,
+   "domain": "rules",
+   "id": "RA-05",
+   "internal_owner": null,
+   "null_result": "A documented search that finds no qualifying source is filed as a null result (queries, hosts searched, date). It is an outcome, not a failure; the assignment then closes as 'unresolved - null result' and stays visible.",
+   "opened": "2026-12-11",
+   "origin": "data/knowledge/library/reconciliation-20261211.json",
+   "package": {
+    "check": "PYTHONPATH=src:. python -m cfa_knowledge.research_intake validate <your-file>.json",
+    "format": "docs/knowledge/contribution-template.json",
+    "gap": {
+     "entries": [
+      "urn:cfa:knowledge_claim:44d93931-22ee-5cfc-993a-afeec23f42fd",
+      "urn:cfa:historical_event:adde0cdb-8726-527d-ace8-6fecd0fa9db5"
+     ],
+     "id": "library/ra-05",
+     "question": "Targeting: verify the NCAA links for 2008, 2013 and 2019 milestones and record the redirects.",
+     "why": "Routed to research by the 2026-12-11 audit reconciliation; the records keep their current, qualified status until this is answered."
+    },
+    "instructions": "docs/knowledge/RESEARCH-CONTRIBUTOR-INTAKE.md",
+    "restricted_hosts": [
+     "www.cbssports.com",
+     "www.espn.com",
+     "www.footballstudyhall.com",
+     "www.sports-reference.com",
+     "www.xandolabs.com"
+    ],
+    "rules": [
+     "Write in your own words; quote nothing beyond a short title.",
+     "Cite only hosts the library can cite; restricted hosts are listed in restricted_hosts.",
+     "Corroborated means two distinct sources; one source is single-source; record differences.",
+     "Ordinary football knowledge needs one practical public reference, not an academic citation.",
+     "No restricted person-level information; aggregate or published facts only.",
+     "Report null results the same way as findings."
+    ],
+    "schema": "cfa-research-contribution/1"
+   },
+   "question": "Targeting: verify the NCAA links for 2008, 2013 and 2019 milestones and record the redirects.",
+   "records": [
+    {
+     "current_handling": "2013 and 2019 links redirect to a generic page; milestones re-sourced and the link check assigned.",
+     "decision": "corrected",
+     "record_id": "urn:cfa:knowledge_claim:44d93931-22ee-5cfc-993a-afeec23f42fd",
+     "title": "Targeting ejection",
+     "type": "knowledge_claim"
+    },
+    {
+     "current_handling": "Status-label conflict (verified beside pending_citation) confirmed by ChatGPT Work; it was already corrected the same day by the Research Librarian (relabelled practical_reference, filing label kept). The event itself is correct. Obsolete links also replaced under pk/2013-targeting.",
+     "decision": "corrected_before_review",
+     "record_id": "urn:cfa:historical_event:adde0cdb-8726-527d-ace8-6fecd0fa9db5",
+     "title": "Targeting ejection (2013)",
+     "type": "historical_event"
+    }
+   ],
+   "status": "open",
+   "type": "source_verification",
+   "uncertainty_kept": "Until closed, each record keeps its present qualification, dispute or 'reported' label; nothing is upgraded to established in the meantime.",
+   "would_answer": "Working NCAA links (or official rule-book citations) for the 2008 targeting foul, the 2013 ejection rule and the 2019 review change, with each redirect recorded."
+  },
+  {
+   "closes_when": "an accepted contribution or internal study answers the question with cited evidence, or a documented null result is filed; the librarian who files it does not certify it",
+   "contributor_eligible": true,
+   "domain": "eligibility",
+   "id": "RA-06",
+   "internal_owner": null,
+   "null_result": "A documented search that finds no qualifying source is filed as a null result (queries, hosts searched, date). It is an outcome, not a failure; the assignment then closes as 'unresolved - null result' and stays visible.",
+   "opened": "2026-12-11",
+   "origin": "data/knowledge/library/reconciliation-20261211.json",
+   "package": {
+    "check": "PYTHONPATH=src:. python -m cfa_knowledge.research_intake validate <your-file>.json",
+    "format": "docs/knowledge/contribution-template.json",
+    "gap": {
+     "entries": [
+      "urn:cfa:eligibility_policy:babf1b75-4110-5286-8649-24c9b6211a42",
+      "urn:cfa:eligibility_policy:a173f892-77dc-551b-98b8-decf40ad6479"
+     ],
+     "id": "library/ra-06",
+     "question": "NCAA primary sources for the NLI end (2024), the five-year/age-based eligibility model (June 2026, reported only by secondary sources so far) and the redshirt postseason waiver.",
+     "why": "Routed to research by the 2026-12-11 audit reconciliation; the records keep their current, qualified status until this is answered."
+    },
+    "instructions": "docs/knowledge/RESEARCH-CONTRIBUTOR-INTAKE.md",
+    "restricted_hosts": [
+     "www.cbssports.com",
+     "www.espn.com",
+     "www.footballstudyhall.com",
+     "www.sports-reference.com",
+     "www.xandolabs.com"
+    ],
+    "rules": [
+     "Write in your own words; quote nothing beyond a short title.",
+     "Cite only hosts the library can cite; restricted hosts are listed in restricted_hosts.",
+     "Corroborated means two distinct sources; one source is single-source; record differences.",
+     "Ordinary football knowledge needs one practical public reference, not an academic citation.",
+     "No restricted person-level information; aggregate or published facts only.",
+     "Report null results the same way as findings."
+    ],
+    "schema": "cfa-research-contribution/1"
+   },
+   "question": "NCAA primary sources for the NLI end (2024), the five-year/age-based eligibility model (June 2026, reported only by secondary sources so far) and the redshirt postseason waiver.",
+   "records": [
+    {
+     "current_handling": "Omitted the postseason exemption (2025-26 waiver); updated with effective dates.",
+     "decision": "corrected",
+     "record_id": "urn:cfa:eligibility_policy:babf1b75-4110-5286-8649-24c9b6211a42",
+     "title": "Redshirt",
+     "type": "eligibility_policy"
+    },
+    {
+     "current_handling": "'Any signed agreement is binding' too broad and the NLI ended in October 2024; corrected.",
+     "decision": "corrected",
+     "record_id": "urn:cfa:eligibility_policy:a173f892-77dc-551b-98b8-decf40ad6479",
+     "title": "Commitment and signing",
+     "type": "eligibility_policy"
+    }
+   ],
+   "status": "open",
+   "type": "primary_source_research",
+   "uncertainty_kept": "Until closed, each record keeps its present qualification, dispute or 'reported' label; nothing is upgraded to established in the meantime.",
+   "would_answer": "NCAA primary sources for the end of the National Letter of Intent (2024), the five-year or age-based eligibility model reported in June 2026, and the redshirt postseason waiver. Reported-only items stay labelled reported."
+  },
+  {
+   "closes_when": "an accepted contribution or internal study answers the question with cited evidence, or a documented null result is filed; the librarian who files it does not certify it",
+   "contributor_eligible": true,
+   "domain": "history",
+   "id": "RA-07",
+   "internal_owner": null,
+   "null_result": "A documented search that finds no qualifying source is filed as a null result (queries, hosts searched, date). It is an outcome, not a failure; the assignment then closes as 'unresolved - null result' and stays visible.",
+   "opened": "2026-12-11",
+   "origin": "data/knowledge/library/reconciliation-20261211.json",
+   "package": {
+    "check": "PYTHONPATH=src:. python -m cfa_knowledge.research_intake validate <your-file>.json",
+    "format": "docs/knowledge/contribution-template.json",
+    "gap": {
+     "entries": [
+      "urn:cfa:historical_event:a699d777-b42e-5c52-830c-b3224da54cc3"
+     ],
+     "id": "library/ra-07",
+     "question": "Forward pass (1906): original newspaper reports for the disputed first-pass attribution.",
+     "why": "Routed to research by the 2026-12-11 audit reconciliation; the records keep their current, qualified status until this is answered."
+    },
+    "instructions": "docs/knowledge/RESEARCH-CONTRIBUTOR-INTAKE.md",
+    "restricted_hosts": [
+     "www.cbssports.com",
+     "www.espn.com",
+     "www.footballstudyhall.com",
+     "www.sports-reference.com",
+     "www.xandolabs.com"
+    ],
+    "rules": [
+     "Write in your own words; quote nothing beyond a short title.",
+     "Cite only hosts the library can cite; restricted hosts are listed in restricted_hosts.",
+     "Corroborated means two distinct sources; one source is single-source; record differences.",
+     "Ordinary football knowledge needs one practical public reference, not an academic citation.",
+     "No restricted person-level information; aggregate or published facts only.",
+     "Report null results the same way as findings."
+    ],
+    "schema": "cfa-research-contribution/1"
+   },
+   "question": "Forward pass (1906): original newspaper reports for the disputed first-pass attribution.",
+   "records": [
+    {
+     "current_handling": "Bates College's 2026 account disputes the traditional first-pass attribution; the record now states the dispute. Legalization in 1906 is not in doubt.",
+     "decision": "corrected",
+     "record_id": "urn:cfa:historical_event:a699d777-b42e-5c52-830c-b3224da54cc3",
+     "title": "Forward pass legalized (1906)",
+     "type": "historical_event"
+    }
+   ],
+   "status": "open",
+   "type": "primary_source_research",
+   "uncertainty_kept": "Until closed, each record keeps its present qualification, dispute or 'reported' label; nothing is upgraded to established in the meantime.",
+   "would_answer": "Original 1906 newspaper reports bearing on the first legal forward pass (Saint Louis University and Bates accounts); the attribution stays disputed unless the reports settle it."
+  },
+  {
+   "closes_when": "an accepted contribution or internal study answers the question with cited evidence, or a documented null result is filed; the librarian who files it does not certify it",
+   "contributor_eligible": false,
+   "domain": "program_history",
+   "id": "RA-08",
+   "internal_owner": "Research Librarian (work), Independent Library Auditor (verification)",
+   "null_result": "A documented search that finds no qualifying source is filed as a null result (queries, hosts searched, date). It is an outcome, not a failure; the assignment then closes as 'unresolved - null result' and stays visible.",
+   "opened": "2026-12-11",
+   "origin": "data/knowledge/library/reconciliation-20261211.json",
+   "package": null,
+   "question": "Program context aggregates: reproduce from the private roster cache with a documented method (private inputs stay private).",
+   "records": [
+    {
+     "current_handling": "Arithmetic checks pass; aggregates come from the private roster cache and are not independently reproduced. Snapshot date now stated.",
+     "decision": "routed_to_research",
+     "record_id": "urn:cfa:program_history:9d72e1b1-5871-5304-a884-7f058ed994ce",
+     "title": "Syracuse: Program Context",
+     "type": "program_history"
+    },
+    {
+     "current_handling": "Arithmetic checks pass; aggregates not independently reproduced. Snapshot date now stated.",
+     "decision": "routed_to_research",
+     "record_id": "urn:cfa:program_history:f757fca8-8f64-58d9-a1ad-b05ff02583b1",
+     "title": "Duke: Program Context",
+     "type": "program_history"
+    }
+   ],
+   "status": "open",
+   "type": "internal_reproduction",
+   "uncertainty_kept": "Until closed, each record keeps its present qualification, dispute or 'reported' label; nothing is upgraded to established in the meantime.",
+   "would_answer": "A documented method that reproduces the program context aggregates from the private roster cache; only aggregate values and the method are published."
+  },
+  {
+   "closes_when": "an accepted contribution or internal study answers the question with cited evidence, or a documented null result is filed; the librarian who files it does not certify it",
+   "contributor_eligible": false,
+   "domain": "statistics",
+   "id": "RA-09",
+   "internal_owner": "Research Librarian (work), Independent Library Auditor (verification)",
+   "null_result": "A documented search that finds no qualifying source is filed as a null result (queries, hosts searched, date). It is an outcome, not a failure; the assignment then closes as 'unresolved - null result' and stays visible.",
+   "opened": "2026-12-11",
+   "origin": "data/knowledge/library/reconciliation-20261211.json",
+   "package": null,
+   "question": "Team efficiency statistic definitions: a complete specification of edge cases.",
+   "records": [
+    {
+     "current_handling": "Ratios are right but edge cases (sacks, scrambles, penalties, zero denominators, overtime, PPA naming) are not specified.",
+     "decision": "routed_to_research",
+     "record_id": "urn:cfa:stat_definition:0734b09a-eab0-5e99-8362-3dd2495fc2de",
+     "title": "Team Efficiency Statistic Definitions",
+     "type": "stat_definition"
+    }
+   ],
+   "status": "open",
+   "type": "definition_specification",
+   "uncertainty_kept": "Until closed, each record keeps its present qualification, dispute or 'reported' label; nothing is upgraded to established in the meantime.",
+   "would_answer": "A complete edge-case specification for each team efficiency statistic (garbage time, overtime, kneel-downs, penalties, neutral sites), checked against the computing code."
+  },
+  {
+   "closes_when": "an accepted contribution or internal study answers the question with cited evidence, or a documented null result is filed; the librarian who files it does not certify it",
+   "contributor_eligible": false,
+   "domain": "research",
+   "id": "RA-10",
+   "internal_owner": "Research Librarian (work), Independent Library Auditor (verification)",
+   "null_result": "A documented search that finds no qualifying source is filed as a null result (queries, hosts searched, date). It is an outcome, not a failure; the assignment then closes as 'unresolved - null result' and stays visible.",
+   "opened": "2026-12-11",
+   "origin": "data/knowledge/library/reconciliation-20261211.json",
+   "package": null,
+   "question": "Pass protection finding: measure and disclose the havoc/sack overlap.",
+   "records": [
+    {
+     "current_handling": "Rounding and confounders are right; havoc may include sacks, a mechanical overlap to measure and disclose.",
+     "decision": "routed_to_research",
+     "record_id": "urn:cfa:finding:fa7eeb51-612e-5755-9772-0e666e327eda",
+     "title": "Finding: pass protection patterns",
+     "type": "finding"
+    }
+   ],
+   "status": "open",
+   "type": "measurement",
+   "uncertainty_kept": "Until closed, each record keeps its present qualification, dispute or 'reported' label; nothing is upgraded to established in the meantime.",
+   "would_answer": "A measured overlap between havoc and sack counts in the pass-protection finding, with the finding's wording adjusted to what the overlap allows."
+  },
+  {
+   "closes_when": "an accepted contribution or internal study answers the question with cited evidence, or a documented null result is filed; the librarian who files it does not certify it",
+   "contributor_eligible": false,
+   "domain": "sources",
+   "id": "RA-11",
+   "internal_owner": "Research Librarian (work), Independent Library Auditor (verification)",
+   "null_result": "A documented search that finds no qualifying source is filed as a null result (queries, hosts searched, date). It is an outcome, not a failure; the assignment then closes as 'unresolved - null result' and stays visible.",
+   "opened": "2026-12-11",
+   "origin": "data/knowledge/library/reconciliation-20261211.json",
+   "package": null,
+   "question": "Source n9-csu-airraid: its id names CSU but its URL is FiveThirtyEight; repair the id/URL pairing.",
+   "records": [],
+   "status": "open",
+   "type": "source_repair",
+   "uncertainty_kept": "Until closed, each record keeps its present qualification, dispute or 'reported' label; nothing is upgraded to established in the meantime.",
+   "would_answer": "One source record whose id names CSU while its URL is FiveThirtyEight: either the CSU account it was meant to cite, or a renamed record, with history kept."
+  },
+  {
+   "closes_when": "an accepted contribution or internal study answers the question with cited evidence, or a documented null result is filed; the librarian who files it does not certify it",
+   "contributor_eligible": true,
+   "domain": "research",
+   "id": "RA-12",
+   "internal_owner": null,
+   "null_result": "A documented search that finds no qualifying source is filed as a null result (queries, hosts searched, date). It is an outcome, not a failure; the assignment then closes as 'unresolved - null result' and stays visible.",
+   "opened": "2026-12-11",
+   "origin": "data/knowledge/library/reconciliation-20261211.json",
+   "package": {
+    "check": "PYTHONPATH=src:. python -m cfa_knowledge.research_intake validate <your-file>.json",
+    "format": "docs/knowledge/contribution-template.json",
+    "gap": {
+     "entries": [
+      "urn:cfa:scheme_fit_hypothesis:8096d5d7-e4d6-5f39-97a9-2e9202c52bf3"
+     ],
+     "id": "library/ra-12",
+     "question": "Recruiting-to-draft hypothesis: operational definitions and a permitted recruit-to-draft linkage.",
+     "why": "Routed to research by the 2026-12-11 audit reconciliation; the records keep their current, qualified status until this is answered."
+    },
+    "instructions": "docs/knowledge/RESEARCH-CONTRIBUTOR-INTAKE.md",
+    "restricted_hosts": [
+     "www.cbssports.com",
+     "www.espn.com",
+     "www.footballstudyhall.com",
+     "www.sports-reference.com",
+     "www.xandolabs.com"
+    ],
+    "rules": [
+     "Write in your own words; quote nothing beyond a short title.",
+     "Cite only hosts the library can cite; restricted hosts are listed in restricted_hosts.",
+     "Corroborated means two distinct sources; one source is single-source; record differences.",
+     "Ordinary football knowledge needs one practical public reference, not an academic citation.",
+     "No restricted person-level information; aggregate or published facts only.",
+     "Report null results the same way as findings."
+    ],
+    "schema": "cfa-research-contribution/1"
+   },
+   "question": "Recruiting-to-draft hypothesis: operational definitions and a permitted recruit-to-draft linkage.",
+   "records": [
+    {
+     "current_handling": "Correctly filed as a hypothesis; operational definitions (publisher, years, draft linkage) are assigned.",
+     "decision": "routed_to_research",
+     "record_id": "urn:cfa:scheme_fit_hypothesis:8096d5d7-e4d6-5f39-97a9-2e9202c52bf3",
+     "title": "Recruiting ratings predict professional selection",
+     "type": "scheme_fit_hypothesis"
+    }
+   ],
+   "status": "open",
+   "type": "research_design",
+   "uncertainty_kept": "Until closed, each record keeps its present qualification, dispute or 'reported' label; nothing is upgraded to established in the meantime.",
+   "would_answer": "Operational definitions (rating, draft selection, cohort window) and a permitted, aggregate-only way to link recruits to the draft; no person-level acquisition."
+  }
+ ],
+ "register": "permanent institutional research agenda",
+ "schema": "cfa-research-assignments/1",
+ "updated": "2026-12-12"
+}

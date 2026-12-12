@@ -1,0 +1,316 @@
+{
+ "baseline_build_seconds": 13.5,
+ "catalog_verify": true,
+ "chronology": {
+  "every_new_observed_time_is_an_artifact_retrieved_at": true,
+  "games_changed_in_window": [
+   {
+    "record": "Endicott at SUNY Cortland",
+    "record_id": "urn:cfa:game:9a596802-9418-5622-bb8f-f4074b992fab",
+    "versions": [
+     {
+      "event_at": "2026-12-12T05:00:00.000000+00:00",
+      "observed_at": "2026-12-06T19:22:08.946757+00:00",
+      "sha256": "3a3ec6394b4c49936046d4e8bda608a694f420f878e235f50fada6e160dd3ef7",
+      "version": 1
+     },
+     {
+      "event_at": "2026-12-12T17:00:00.000000+00:00",
+      "observed_at": "2026-12-07T13:30:37.147618+00:00",
+      "sha256": "c8f4456499bfdcd05f164895b33beea1f30ad42859f01d105faa4d0f049df87a",
+      "version": 2
+     }
+    ]
+   },
+   {
+    "record": "Harding at Ferris State",
+    "record_id": "urn:cfa:game:7b753202-3b6e-5971-adfd-d2c74c486557",
+    "versions": [
+     {
+      "event_at": "2026-12-12T05:00:00.000000+00:00",
+      "observed_at": "2026-12-06T19:22:08.946757+00:00",
+      "sha256": "a0416d53d7b1160af41f9176ca93b5ec9aac72de25d35d7d122af3e710ea7c91",
+      "version": 1
+     },
+     {
+      "event_at": "2026-12-12T17:00:00.000000+00:00",
+      "observed_at": "2026-12-07T13:30:37.147618+00:00",
+      "sha256": "dba1f839fcc71316f0e05a06c3a914e41f9d4011eaa6db34b6994d39313ec922",
+      "version": 2
+     }
+    ]
+   },
+   {
+    "record": "Linfield at Wheaton (IL)",
+    "record_id": "urn:cfa:game:0348313c-8671-59c3-9b7e-ffc477536aa1",
+    "versions": [
+     {
+      "event_at": "2026-12-12T05:00:00.000000+00:00",
+      "observed_at": "2026-12-06T19:22:08.946757+00:00",
+      "sha256": "9cf153c0d396af34aeaca5b4e0ecbb707dc15961fc77f42c004896f4a036ff50",
+      "version": 1
+     },
+     {
+      "event_at": "2026-12-12T18:00:00.000000+00:00",
+      "observed_at": "2026-12-07T13:30:37.147618+00:00",
+      "sha256": "44fbfcdae4308d8c7ad6c2b80b6599ec996e98daf077dc45d8b85d596a419ae6",
+      "version": 2
+     }
+    ]
+   },
+   {
+    "record": "North Texas at UTSA",
+    "record_id": "urn:cfa:game:1fbe65b5-5403-525c-8513-9f4431a71d49",
+    "versions": [
+     {
+      "event_at": "2026-12-06T01:00:00.000000+00:00",
+      "observed_at": "2026-12-06T01:11:35.931752+00:00",
+      "sha256": "1c30e97abafcbf9f4b0a8a34b6bde6a6e95cc9ba4bdcdf972a7ba137937c0329",
+      "version": 1
+     },
+     {
+      "event_at": "2026-12-06T01:00:00.000000+00:00",
+      "observed_at": "2026-12-06T05:09:48.745840+00:00",
+      "sha256": "d66cf2a0d4cb898bea825a4e82a8f0df06939c811a0dfd4a9dc6bf4f00a985a1",
+      "version": 2
+     }
+    ]
+   },
+   {
+    "record": "North Texas vs. Buffalo",
+    "record_id": "urn:cfa:game:d8bd0f55-7b25-5b79-b60a-ac767cb3e56e",
+    "versions": [
+     {
+      "event_at": "2026-12-16T02:00:00.000000+00:00",
+      "observed_at": "2026-12-07T13:30:54.521352+00:00",
+      "sha256": "dda087d8b3139b9c89cc2975a5ad6498813f9518fd10f0606f58a28b17300575",
+      "version": 1
+     },
+     {
+      "event_at": "2026-12-16T02:00:00.000000+00:00",
+      "observed_at": "2026-12-09T12:48:12.145840+00:00",
+      "sha256": "5e9136b0c5d4888cfa005ffcba88e36c688b2bddece7986b2fffc38819c131c2",
+      "version": 2
+     }
+    ]
+   },
+   {
+    "record": "Northern Arizona at South Dakota",
+    "record_id": "urn:cfa:game:5d16c515-837f-570e-84f4-4e4b95030434",
+    "versions": [
+     {
+      "event_at": "2026-12-06T03:00:00.000000+00:00",
+      "observed_at": "2026-12-06T01:11:35.931752+00:00",
+      "sha256": "664856aa9adf04db833f3c7ef7e088f45809ff9644a179380676d7489a59059f",
+      "version": 1
+     },
+     {
+      "event_at": "2026-12-06T03:00:00.000000+00:00",
+      "observed_at": "2026-12-06T06:42:34.290207+00:00",
+      "sha256": "a11dc92fb0bc388269b3b68b6dcb0538f82525a0d8e828b08b174beaaab7718e",
+      "version": 2
+     }
+    ]
+   },
+   {
+    "record": "Saint John's (MN) at Wisconsin Whitewater",
+    "record_id": "urn:cfa:game:44943505-0d97-5098-a343-89086d3d66cb",
+    "versions": [
+     {
+      "event_at": "2026-12-12T05:00:00.000000+00:00",
+      "observed_at": "2026-12-06T19:22:08.946757+00:00",
+      "sha256": "04ca868438f56e293a2be847f289724fac12d923a3dbe6a86cc32508a688b537",
+      "version": 1
+     },
+     {
+      "event_at": "2026-12-12T18:00:00.000000+00:00",
+      "observed_at": "2026-12-07T13:30:37.147618+00:00",
+      "sha256": "2d136f3abc4e2ad146ca54453f0d59002f2792962789861d10a0009248b7ea36",
+      "version": 2
+     }
+    ]
+   },
+   {
+    "record": "UCLA vs. Indiana",
+    "record_id": "urn:cfa:game:ddcc848c-0d92-5f35-b4c6-5d27ede060ce",
+    "versions": [
+     {
+      "event_at": "2026-12-06T01:00:00.000000+00:00",
+      "observed_at": "2026-12-06T01:11:35.931752+00:00",
+      "sha256": "3688b6341e41414c7c8aac6914f0b2f3c2ccb324496db119d7d4c312d23a6b21",
+      "version": 1
+     },
+     {
+      "event_at": "2026-12-06T01:00:00.000000+00:00",
+      "observed_at": "2026-12-06T04:36:00.080272+00:00",
+      "sha256": "cb46e386212e75e7ca7c4012b3a6a43ecfd1499507a066434cddda47a305767b",
+      "version": 2
+     }
+    ]
+   },
+   {
+    "record": "UNC Pembroke at Slippery Rock",
+    "record_id": "urn:cfa:game:2bcc9f52-7301-538c-bf2a-c9664de894cc",
+    "versions": [
+     {
+      "event_at": "2026-12-12T05:00:00.000000+00:00",
+      "observed_at": "2026-12-06T19:22:08.946757+00:00",
+      "sha256": "9b27064c400c25246c225a3c4ca072347ddbaeb9849ba0ea7811f14fa1d816a1",
+      "version": 1
+     },
+     {
+      "event_at": "2026-12-12T20:30:00.000000+00:00",
+      "observed_at": "2026-12-07T13:30:37.147618+00:00",
+      "sha256": "b6d406f69933c426f2fdf6ac84151b110644ef1c585da7289368f7fee83bb41d",
+      "version": 2
+     }
+    ]
+   },
+   {
+    "record": "Wisconsin Platteville at Baldwin Wallace",
+    "record_id": "urn:cfa:game:b29825ac-b9de-5822-b3af-e34cb0aa4ec6",
+    "versions": [
+     {
+      "event_at": "2026-12-12T05:00:00.000000+00:00",
+      "observed_at": "2026-12-06T19:22:08.946757+00:00",
+      "sha256": "c701cc9614e8010a9518f1a16322cb095e4dc325d331b7328c5a6e98303bad6c",
+      "version": 1
+     },
+     {
+      "event_at": "2026-12-12T17:00:00.000000+00:00",
+      "observed_at": "2026-12-07T13:30:37.147618+00:00",
+      "sha256": "3cb01b6d6d13d648e6911c3396f4e6844a0624ef92507deaf6ac44f3279b2a9e",
+      "version": 2
+     }
+    ]
+   }
+  ],
+  "observed_times_strictly_increasing": true
+ },
+ "commits": {
+  "0bb0ff07": "0bb0ff071b3c41e45a0a36dd291dbf5d8d696330",
+  "3bba5d0e": "3bba5d0ee6171020a82dee7ce7ff46e714412b31",
+  "6c3b683e": "6c3b683e1ac64b544570063ae6be37c7063c4fcc",
+  "a466b9b2": "a466b9b2fe37e2584aae051c1d5e80614828480b",
+  "f88e94b4": "f88e94b409e3152c1becdae04cfb85d2cf938028"
+ },
+ "forecasts": {
+  "filed": 1041,
+  "revised": 0,
+  "rewrite_conflict_cases": 0
+ },
+ "limitation": "The baseline catalog is today's repository with the six intake artifacts replaced by their state at the baseline commit. Other repository files already carried later results, so most result changes in the window file as 'unchanged'; the ten games above changed only through the intake artifacts.",
+ "receipt_times_are_git_commit_times": true,
+ "reconciled_commits": 29,
+ "repository": "landrumc16/College-Football-Analytics main, first-parent history",
+ "steps": [
+  {
+   "base": "",
+   "baseline": true,
+   "dispatch": "f88e94b4",
+   "duplicate": false,
+   "filed_commits": [],
+   "outcomes": {},
+   "step": "first cycle at the baseline commit (catalog already holds that state)"
+  },
+  {
+   "dispatch": "0bb0ff07",
+   "error": "simulated interruption before commit 4 of 15",
+   "pending_after_interruption": 12,
+   "step": "cycle for the Dec 6 poll refresh, interrupted after 3 commits"
+  },
+  {
+   "base": "5225bca3b586",
+   "baseline": false,
+   "dispatch": "0bb0ff07",
+   "duplicate": false,
+   "filed_commits": [
+    "a7d32731af01",
+    "8a2c0d79e88e",
+    "1bc71c13eea1",
+    "83d11ac761be",
+    "8e82e0a08e2f",
+    "20d636d041c5",
+    "9bf88349533e",
+    "94131921d062",
+    "d3b3e3e31906",
+    "f365e751afe4",
+    "0f3a5665cc66",
+    "0bb0ff071b3c"
+   ],
+   "outcomes": {
+    "cfbd_refresh:held_for_review": 4,
+    "cfbd_refresh:result": 2,
+    "cfbd_refresh:unchanged": 15166,
+    "poll_refresh:new": 1,
+    "poll_refresh:unchanged": 8,
+    "rapid_results:unchanged": 141
+   },
+   "step": "next cycle for the same commit resumes where the interrupted one stopped"
+  },
+  {
+   "base": "0bb0ff071b3c",
+   "baseline": false,
+   "dispatch": "a466b9b2",
+   "duplicate": false,
+   "filed_commits": [
+    "3bba5d0ee617",
+    "ef2a064a7a2b",
+    "c76c92009345",
+    "793f150bb2c9",
+    "b83632c66830",
+    "d26498b47316",
+    "6d540867f53f",
+    "dc3ec154e359",
+    "de4eb9e40ac6",
+    "13112f4f635e",
+    "9dab595dff40",
+    "a466b9b2fe37"
+   ],
+   "outcomes": {
+    "cfbd_postseason:new": 41,
+    "cfbd_postseason:unchanged": 287,
+    "cfbd_postseason:update": 1,
+    "cfbd_refresh:held_for_review": 9,
+    "cfbd_refresh:kickoff_change": 6,
+    "cfbd_refresh:new": 10,
+    "cfbd_refresh:unchanged": 34202,
+    "cfp_selections:unchanged": 1,
+    "poll_refresh:unchanged": 6,
+    "pregame_archive:new": 10,
+    "pregame_archive:unchanged": 966,
+    "rapid_results:unchanged": 160
+   },
+   "step": "cycles missed for 12 artifact commits; one cycle for the Dec 11 refresh files them all, in order"
+  },
+  {
+   "base": "3bba5d0ee617",
+   "baseline": false,
+   "catalog_unchanged": true,
+   "dispatch": "3bba5d0e",
+   "duplicate": true,
+   "filed_commits": [],
+   "outcomes": {},
+   "step": "a superseded, older dispatch arrives late"
+  },
+  {
+   "base": "a466b9b2fe37",
+   "baseline": false,
+   "catalog_unchanged": true,
+   "dispatch": "a466b9b2",
+   "duplicate": true,
+   "filed_commits": [],
+   "outcomes": {},
+   "step": "the same dispatch is delivered twice"
+  },
+  {
+   "base": "a466b9b2fe37",
+   "baseline": false,
+   "dispatch": "6c3b683e",
+   "duplicate": false,
+   "filed_commits": [],
+   "outcomes": {},
+   "step": "cycle at main (#192)"
+  }
+ ]
+}

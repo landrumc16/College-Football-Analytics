@@ -647,6 +647,10 @@ def advance(finding, stage, by, **data):
             raise ValueError("re-running the detecting audit is not independent verification")
         if data.get("passed") is not True:
             raise ValueError("verification did not pass; return to correction")
+        correctors = {str(c.get(k) or "").strip().lower() for c in finding.get("correction_history", [])
+                      for k in ("by", "reviewed_by")} - {""}
+        if str(by).strip().lower() in correctors or any(str(by).strip().lower() in c for c in correctors):
+            raise ValueError("the correcting librarian cannot verify its own correction")
         finding["verification"] = {"method": method, "at": _now(), "by": by, "evidence": data.get("evidence")}
     if stage == "close" and not finding.get("verification"):
         raise ValueError("a finding closes only after independent verification")

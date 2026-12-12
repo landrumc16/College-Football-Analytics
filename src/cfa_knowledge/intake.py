@@ -12,6 +12,7 @@ A whole artifact files atomically: an interruption leaves the catalog exactly as
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import time
 from collections import Counter
@@ -246,12 +247,84 @@ class Intake:
         return {"mechanism": mechanism, "outcomes": {outcome: 1}, "receipt": receipt}
 
 
+    # ------------------------------------------------------------------------------------------------ forecasts
+    def forecasts(self, history, mechanism="pregame_archive", season=2026):
+        """The immutable pregame forecast ledger (data/pregame-<season>-history.json). A forecast is identified by its game
+        and recording time, exactly as the importer files it; a filed forecast is never revised. A ledger row that differs
+        from the filed original is held for review and the original stands."""
+        from .importers import AFTER_KICKOFF, _before_kickoff
+        outcomes, held = Counter(), []
+        keys = ("predicted_winner", "home_margin", "home_win_probability")
+        with self.catalog.transaction():
+            for _, f in sorted(history.items()):
+                issued = f.get("forecast_recorded_at")
+                rid = cfa_id("forecast", f"official/{f['game_id']}/{issued}")
+                current = self.catalog.resolve(rid)
+                if current["available"]:
+                    same = all(current["payload"].get(k) == f.get(k) for k in keys)
+                    outcomes["unchanged" if same else "held_for_review"] += 1
+                    if not same:
+                        held.append({"record_id": rid, "reason": "ledger row differs from the filed original; original kept"})
+                        self._forecast_rewrite(rid, current, f, keys, mechanism)
+                    continue
+                game = cfa_id("game", f"cfbd-game/{f['game_id']}")
+                game_rec = self.catalog.resolve(game)
+                home, away = self.ids.school(f["home"]), self.ids.school(f["away"])
+                if not game_rec["available"] or not home or not away:
+                    outcomes["identity_case"] += 1
+                    continue
+                game_season = game_rec["payload"].get("season") or season  # the model of the game's own season
+                model = cfa_id("model_version", f"official/{game_season}")
+                if not self.catalog.resolve(model)["available"]:
+                    outcomes["model_missing"] += 1
+                    continue
+                mode = "archived pregame forecast" if _before_kickoff(issued, game_rec) else AFTER_KICKOFF
+                result, error = self._file({
+                    "record_id": rid, "kind": "forecast", "title": f"Official Forecast: {f['away']} at {f['home']}",
+                    "payload": {"model": "official", "provider_game_id": f["game_id"], "game_id": game, "home_id": home,
+                                "away_id": away, "home": f["home"], "away": f["away"],
+                                "predicted_winner": f["predicted_winner"], "home_margin": f["home_margin"],
+                                "home_win_probability": f["home_win_probability"], "confidence": f.get("confidence"),
+                                "issued_at": issued, "archive_mode": mode},
+                    "source_ids": ["cfa-models"], "facets": {"school": [home, away], "season": [str(game_season)],
+                                                             "subject": ["forecasts", "official"], "game": [game]},
+                    "epistemic": "prediction", "verification": "registered", "provenance": "imported_archive",
+                    "event_at": issued,
+                    "links": [{"predicate": "uses_methodology", "target": model,
+                               "version": self.catalog.resolve(model)["version"], "dependency": False},
+                              {"predicate": "forecasts", "target": game, "version": game_rec["version"], "dependency": False}]})
+                outcomes["new" if result else "held_for_review"] += 1
+                if error:
+                    held.append({"record_id": rid, "reason": error})
+            observed = max((f.get("forecast_recorded_at") or "" for f in history.values()), default="") or None
+            receipt = self._receipt(mechanism, "cfa-models", "data/pregame-history", observed, outcomes, len(history), 0.0,
+                                    {"held": held[:200]}) if observed else None
+        return {"mechanism": mechanism, "observed_at": observed, "outcomes": dict(outcomes), "receipt": receipt}
+
+
+    def _forecast_rewrite(self, rid, current, row, keys, mechanism):
+        """A rewritten ledger row never revises an issued forecast: it opens one conflict case per distinct rewrite."""
+        claimed = {k: row.get(k) for k in keys}
+        digest = hashlib.sha256(json.dumps(claimed, sort_keys=True).encode()).hexdigest()[:16]
+        cid = cfa_id("conflict_case", f"forecast-rewrite/{rid}/{digest}")
+        if self.catalog.resolve(cid)["available"]:
+            return
+        self._file({"record_id": cid, "kind": "conflict_case", "title": f"Rewritten forecast ledger row: {row.get('away')} at {row.get('home')}",
+                    "payload": {"forecast_id": rid, "status": "open", "mechanism": mechanism,
+                                "claims": [{"source": "catalog (issued original)", **{k: current["payload"].get(k) for k in keys}},
+                                           {"source": "ledger (rewritten)", **claimed}],
+                                "disposition": "issued forecast preserved; a forecast is never revised after issue"},
+                    "source_ids": ["cfa-models"], "facets": {"subject": ["conflict", "forecasts"]}, "verification": "unresolved",
+                    "links": [{"predicate": "related_to", "target": rid, "version": current["version"], "dependency": False}]})
+
+
 ARTIFACTS = {  # mechanism -> (artifact path template, intake method)
     "cfbd_refresh": ("data/cfbd-{season}-games.json", "games"),
     "cfbd_postseason": ("data/cfbd-{season}-postseason.json", "games"),
     "poll_refresh": ("data/poll-{season}-snapshot.json", "polls"),
     "cfp_selections": ("data/cfp-selections-{season}.json", "selection"),
     "rapid_results": ("web/public/fast-results.json", "fast_results"),
+    "pregame_archive": ("data/pregame-{season}-history.json", "forecasts"),
 }
 
 

@@ -42,10 +42,29 @@ def test_stage2_workflow_is_gated_read_only_and_separate_from_production():
     assert "vars.RECORDS_ROOM_STAGE == 'parallel'" in text
     assert "contents: read" in text and "contents: write" not in text and "pages:" not in text
     assert "git push" not in text and "deploy" not in text.lower()
+    # Option B (owner-approved 2026-12-12): production may mention Stage 2 only in the gated, non-failing dispatch step
+    # that runs after its deploy; nothing else in a production workflow may read the stage or run Stage 2 code.
+    import yaml
+    dispatch_steps = 0
     for name in ("refresh-data.yml", "refresh-polls.yml", "dashboard.yml"):
         p = root / ".github/workflows" / name
-        if p.exists():
-            assert "parallel" not in p.read_text() and "RECORDS_ROOM_STAGE" not in p.read_text()
+        if not p.exists():
+            continue
+        wf = yaml.safe_load(p.read_text())
+        for job in wf["jobs"].values():
+            steps = job.get("steps", [])
+            for i, step in enumerate(steps):
+                blob = json.dumps(step)
+                if "parallel" not in blob and "RECORDS_ROOM_STAGE" not in blob and "dispatch_stage2" not in blob:
+                    continue
+                assert name != "dashboard.yml"
+                assert step["run"].strip() == "bash scripts/dispatch_stage2.sh", step
+                assert "vars.RECORDS_ROOM_STAGE == 'parallel'" in step["if"] and "refs/heads/main" in step["if"]
+                assert step["continue-on-error"] is True and step["timeout-minutes"] <= 2
+                assert step["env"] == {"GH_TOKEN": "${{ github.token }}", "RECORDS_ROOM_STAGE": "${{ vars.RECORDS_ROOM_STAGE }}"}
+                assert any("deploy" in s.get("name", "").lower() for s in steps[:i]), "dispatch must follow the deploy"
+                dispatch_steps += 1
+    assert dispatch_steps == 3
 
 
 def test_acceptance_verdict_needs_every_forced_cycle_to_behave(tmp_path):
@@ -61,7 +80,11 @@ def test_acceptance_verdict_needs_every_forced_cycle_to_behave(tmp_path):
                         "recovered": {"restored_previous": True, "republished": {"ok": True}}},
         "5-fallback": {**ok, "catalog_start": {"method": "restored", "fingerprint": "f1", "fallback": True,
                                                "rejected_backups": [{"backup": "b0", "reason": "corrupt"}]}},
+        "6-duplicate": {"ran": True, "duplicate": True, "backup": None, "history": {"status": "reconciled"}},
     }
+    ok["history"] = {"status": "reconciled"}
+    for k in ("1-rebuild", "2-restore"):
+        receipts[k]["history"] = {"status": "reconciled"}
     for name, r in receipts.items():
         (tmp_path / f"{name}.json").write_text(json.dumps(r))
     verdict = parallel.check_receipts(tmp_path)
@@ -80,6 +103,14 @@ def test_acceptance_verdict_needs_every_forced_cycle_to_behave(tmp_path):
         (tmp_path / f"{name}.json").write_text(json.dumps(r))
     failed = {k for k, v in parallel.check_receipts(tmp_path)["checks"].items() if not v}
     assert failed == {"corrupted_latest_backup_falls_back", "library_audit_ran"}
+    receipts["5-fallback"]["catalog_start"]["fallback"] = True
+    receipts["2-restore"]["library"] = {"summary": {}, "seal_checked": True}
+    receipts["6-duplicate"]["publication"] = {"verified": True}
+    receipts["1-rebuild"]["history"] = None
+    for name, r in receipts.items():
+        (tmp_path / f"{name}.json").write_text(json.dumps(r))
+    failed = {k for k, v in parallel.check_receipts(tmp_path)["checks"].items() if not v}
+    assert failed == {"duplicate_trigger_does_nothing", "history_recorded"}
 
 
 def test_a_corrupted_latest_backup_falls_back_to_the_previous_one(tmp_path):

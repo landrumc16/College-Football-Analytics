@@ -1,0 +1,27 @@
+{
+ "release": "Version 10 operational release: owner-approved Option B (Stage 2 started by workflow_dispatch with the built-in GITHUB_TOKEN after each production publish; gated on RECORDS_ROOM_STAGE and not activated), historical event preservation across missed, superseded, duplicated and interrupted cycles, the second independent correction-verification package for the ten corrected findings, the RA-01..RA-12 research register and permanent audit quality control. Dormant Records Room only; production behaviour is unchanged while Stage 2 is dormant",
+ "head_ref": "foundation/operational-release",
+ "added_files": {
+  "data/knowledge/library/audit-quality-control.json": "Operational release addition (Option B event-driven Stage 2 dispatch support, historical event preservation (chronicle), second independent correction-verification package, research-assignment and audit quality-control registers); dormant Records Room only, not read by the production pipeline",
+  "data/knowledge/library/correction-verification-20261212.json": "Operational release addition (Option B event-driven Stage 2 dispatch support, historical event preservation (chronicle), second independent correction-verification package, research-assignment and audit quality-control registers); dormant Records Room only, not read by the production pipeline",
+  "data/knowledge/library/research-assignments.json": "Operational release addition (Option B event-driven Stage 2 dispatch support, historical event preservation (chronicle), second independent correction-verification package, research-assignment and audit quality-control registers); dormant Records Room only, not read by the production pipeline",
+  "src/cfa_knowledge/chronicle.py": "Operational release addition (Option B event-driven Stage 2 dispatch support, historical event preservation (chronicle), second independent correction-verification package, research-assignment and audit quality-control registers); dormant Records Room only, not read by the production pipeline",
+  "src/cfa_knowledge/correction_verification.py": "Operational release addition (Option B event-driven Stage 2 dispatch support, historical event preservation (chronicle), second independent correction-verification package, research-assignment and audit quality-control registers); dormant Records Room only, not read by the production pipeline"
+ },
+ "added_file_patterns": {},
+ "modified_additive_only": {},
+ "modified_exact": {
+  "src/cfa_knowledge/intake.py": {
+   "sha256": "3d6aee6d61df49c7a488b22dff8fa4c181a812b9c2559f7a42802c9cbc4db7d6",
+   "reason": "Dormant knowledge package file edited by the operational release (forecast-ledger intake with rewrite conflict cases, history reconciliation and duplicate-trigger protection in the Stage 2 cycle, no self-certification of corrections); pinned exactly here"
+  },
+  "src/cfa_knowledge/library.py": {
+   "sha256": "f8dec0696f32888bebfdd347d6375e3bd3097fa1e7c45a564143296272477b15",
+   "reason": "Dormant knowledge package file edited by the operational release (forecast-ledger intake with rewrite conflict cases, history reconciliation and duplicate-trigger protection in the Stage 2 cycle, no self-certification of corrections); pinned exactly here"
+  },
+  "src/cfa_knowledge/parallel.py": {
+   "sha256": "8c98051b2cb744490ce7e862e872328a51b810ea9f4095320f8e593b4d0a5312",
+   "reason": "Dormant knowledge package file edited by the operational release (forecast-ledger intake with rewrite conflict cases, history reconciliation and duplicate-trigger protection in the Stage 2 cycle, no self-certification of corrections); pinned exactly here"
+  }
+ }
+}
