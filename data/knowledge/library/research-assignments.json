@@ -336,6 +336,15 @@
     ],
     "schema": "cfa-research-contribution/1"
    },
+   "progress": [
+    {
+     "at": "2026-12-12",
+     "by": "Research Librarian (Claude; AI work, not independent verification)",
+     "finding": "The independent verification (ChatGPT Work, 2026-12-12) reports an NCAA announcement on the age-based eligibility model, with a transition rule for current students and a fall 2027 start: https://www.ncaa.org/news/division-i-adopts-age-based-eligibility-model/ . NCAA.org is approved for manual study and citation only; it has not been read from this environment, so the redshirt record keeps its 'unknown' wording until a reader confirms the rule and academic year.",
+     "kind": "lead",
+     "outcome": "lead recorded; not yet read by the institution"
+    }
+   ],
    "question": "NCAA primary sources for the NLI end (2024), the five-year/age-based eligibility model (June 2026, reported only by secondary sources so far) and the redshirt postseason waiver.",
    "records": [
     {
@@ -478,6 +487,46 @@
    "opened": "2026-12-11",
    "origin": "data/knowledge/library/reconciliation-20261211.json",
    "package": null,
+   "progress": [
+    {
+     "at": "2026-12-12",
+     "by": "Research Librarian (Claude; AI work, not independent verification)",
+     "effect_on_record": "The pass-protection finding keeps its label; the overlap is now measured and disclosed here for the verifier. Nothing is upgraded until independent verification.",
+     "finding": "Sacks are on average about 19% of the havoc an offense allows (median 18.6%; 10th-90th percentile 11.7%-25.8%). Sack rate correlates r = 0.46 with havoc allowed but only r = 0.16 with havoc allowed after sacks are removed, so most of the reported association is the mechanical overlap (a sack is a tackle for loss, which havoc counts). A weak positive association with non-sack disruption remains.",
+     "kind": "internal_measurement",
+     "limits": "Assumes the provider counts every sack as a tackle for loss inside havoc; the advanced play count and the season sack total come from different provider tables. Team-level only; pressure and time to throw are not held.",
+     "method": "Committed provider season statistics and advanced unit measures, FBS team seasons 2014-2025 (data/knowledge/acquired/season_stats-*.json, advanced_stats-*.json). Sacks allowed per offensive play (sacksOpponent / advanced offense plays) compared with havoc allowed (advanced offense havoc total, the same per-play denominator); sack rate = sacksOpponent / passAttempts as in the filed study. Pearson r with a 2,000-resample bootstrap (seed 2026). Script: scripts/ra10_havoc_sack_overlap.py.",
+     "outcome": "measured; awaiting independent verification",
+     "result": {
+      "negative_nonsack_havoc_rows": 0,
+      "r_sack_rate_vs_havoc": {
+       "ci95": [
+        0.389,
+        0.52
+       ],
+       "r": 0.455
+      },
+      "r_sack_rate_vs_nonsack_havoc": {
+       "ci95": [
+        0.093,
+        0.224
+       ],
+       "r": 0.156
+      },
+      "sack_fraction_of_havoc": {
+       "mean": 0.188,
+       "median": 0.186,
+       "p10": 0.117,
+       "p90": 0.258
+      },
+      "seasons": [
+       2014,
+       2025
+      ],
+      "team_seasons": 1309
+     }
+    }
+   ],
    "question": "Pass protection finding: measure and disclose the havoc/sack overlap.",
    "records": [
     {
@@ -503,6 +552,16 @@
    "opened": "2026-12-11",
    "origin": "data/knowledge/library/reconciliation-20261211.json",
    "package": null,
+   "progress": [
+    {
+     "at": "2026-12-12",
+     "by": "Research Librarian (Claude; AI work, not independent verification)",
+     "effect_on_record": "off/philosophy-air-raid keeps support from its eligible references only.",
+     "finding": "n9-csu-airraid points at a FiveThirtyEight article (defunct host), not the Colorado State account its id names. Under the shared source-eligibility policy (2026-12-12) it no longer counts as support on any path; the record is kept unchanged as a historical reference. The Colorado State account the id names is already filed as c1-csu-air-raid. Renaming the id would break citations in the expertise files, so the id is kept and the mismatch is recorded here.",
+     "kind": "source_repair_review",
+     "outcome": "resolved in handling; awaiting independent verification"
+    }
+   ],
    "question": "Source n9-csu-airraid: its id names CSU but its URL is FiveThirtyEight; repair the id/URL pairing.",
    "records": [],
    "status": "open",

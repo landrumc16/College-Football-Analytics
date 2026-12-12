@@ -49,3 +49,37 @@ Check your file with `python -m cfa_knowledge.correction_verification check <fil
 - **Timestamps:** for the findings opened from the external reviews, `detected_at` is later than the correction entries. The ledger entry was written after the corrections were filed; no time was altered.
 - **LAF-8004adbe1c** changes no record text. Its six FiveThirtyEight sources simply stop counting as support.
 - **LAF-e72f786c89** corrected the review packager, not the records.
+
+## First independent response: ChatGPT Work (2026-12-12)
+
+The response is kept byte for byte at `data/knowledge/library/correction-verification-responses/chatgpt-work-20261212.json` (sha256 `2faca436…3a58`). It reviewed this package exactly (package sha256 `dbd37865…f1fcf92d`) and passed the validator.
+
+| Finding | Verdict | Ledger now |
+|---|---|---|
+| LAF-c4e3f62a49 (10-personnel relation) | verified | **Verify** (external_review) |
+| LAF-949703e1d5 (Air Raid link repair) | verified | **Verify** |
+| LAF-354ebca8db (2020 weighting wording) | verified | **Verify** |
+| LAF-55f801e561 (position-rubric subtype) | verified | **Verify** |
+| LAF-79c917aec5, LAF-307f2ce6ea, LAF-bcfe993070, LAF-8004adbe1c, LAF-c85b686a39, LAF-e72f786c89 | partly verified | **Correct**, with the review attached |
+
+No finding is closed: closing needs the closing requirements and the owner's approval. Partly verified is not verified.
+
+**What the reviewer's new issues led to (2026-12-12):**
+- **Source eligibility (LAF-8004adbe1c):**
+  - One policy now governs public knowledge, expertise filing and coverage, and the learning cycle and contributions (`public_knowledge.ineligible_hosts` / `source_eligibility`).
+  - Excluded, terms-pending and defunct references stay on file, but as `related_to` historical references, not `derived_from` support.
+  - An entry whose every reference is ineligible is filed `unresolved`. Five expertise entries were affected, including `st/field-position-value`.
+- **Audit package consistency (LAF-e72f786c89):**
+  - Review packages now take bodies, labels, relationships and sources from one catalog snapshot named in `catalog_state`.
+  - `library_review.consistent` detects a package that no longer matches its catalog.
+  - The 2026-12-11 packages stay on file as historical packages.
+- **Period labels (LAF-307f2ce6ea):** the report-card top level is a composite. Hype and trajectory cover the completed seasons; strength is the current incumbent rating. The season range is stated as interval bounds only.
+- **Qualifications and source attachments (LAF-79c917aec5, LAF-bcfe993070):**
+  - The BYU clause now carries the Colorado State coaching account, with a single-account qualification.
+  - The signing definition names the instrument by period.
+  - The professional-draft rules link is repaired to the location the reviewer found. The earlier link is kept, and the librarian has not read the new page.
+  - The 2014–2015 gap statement is bounded to the dated inventory.
+- **Redshirt rule:** the reviewer's NCAA lead is recorded under RA-06. The record stays "unknown" until a reader confirms the rule.
+- **Reproducibility (LAF-c85b686a39):** the package's data states are catalogs at `7f63389a` and `0b4b7a4c`. The tooling that builds and checks it is at `fc04ac11` (main, 2026-12-12) or later. The five published intervals need digest-matched study runs before this finding can be verified.
+
+Grok's revised response, if any, is checked with the same validator. These corrections are the librarian's own and must be verified independently.
