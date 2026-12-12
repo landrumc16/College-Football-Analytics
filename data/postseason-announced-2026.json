@@ -1,15 +1,13 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-12T22:28:04.218631+00:00",
+ "retrieved_at": "2026-12-12T22:58:05.387771+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [
-  "Toledo: TimeoutError"
- ],
+ "unreadable": [],
  "games": [
   {
    "home": "Army",
@@ -329,6 +327,10 @@
     {
      "publisher": "https://gseagles.com",
      "url": "https://gseagles.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://utrockets.com",
+     "url": "https://utrockets.com/calendar.ashx/calendar.ics?sport_id=2"
     },
     {
      "publisher": "https://getsomemaction.com",
