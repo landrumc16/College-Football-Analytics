@@ -115,8 +115,12 @@ def _chains(catalog, receipt_id, doc, production, t):
 
 
 def run(root=".", work="build/stage2", backup_in=None, ledger="operations/latency-ledger.json", season=2026,
-        trigger=None, force=False, tamper_artifact=None, tamper_publication=False, clock=time.time, audit="structural"):
-    """One Stage 2 cycle. `force` runs regardless of RECORDS_ROOM_STAGE (acceptance only); tamper_* inject faults (tests)."""
+        trigger=None, force=False, tamper_artifact=None, tamper_publication=False, clock=time.time, audit="structural",
+        requested_source=None, history=True, interrupt_history_after=None, dedupe=None):
+    """One Stage 2 cycle. `force` runs regardless of RECORDS_ROOM_STAGE (acceptance only); tamper_* inject faults (tests).
+
+    `requested_source` is the commit the dispatching refresh published; the cycle always files the checked-out commit
+    (which contains it, or is newer when a pending dispatch was superseded) and every unreconciled commit before it."""
     from . import recovery
     from .intake import ARTIFACTS, Intake
     stage = current_stage()
@@ -128,6 +132,14 @@ def run(root=".", work="build/stage2", backup_in=None, ledger="operations/latenc
     catalog, start = _start_catalog(backup_in, work)
     steps["start_catalog"] = round(clock() - started, 3)
     production = _ledger_items(Path(root) / ledger if ledger else None)
+    chronicle_out = _history(catalog, root, season, requested_source, history, interrupt_history_after)
+    steps["history"] = round(clock() - started - steps["start_catalog"], 3)
+    if chronicle_out.get("duplicate") and (not force if dedupe is None else dedupe):  # this exact commit is already reconciled: nothing to file, publish or retain
+        return {"schema": SCHEMA, "stage": stage, "ran": True, "forced": bool(force), "trigger_run": trigger,
+                "duplicate": True, "history": chronicle_out, "catalog_start": start, "started_at": _iso(started),
+                "seconds": round(clock() - started, 3), "steps": steps, "backup": None,
+                "note": "duplicate trigger: the source commit was already filed by an earlier cycle; the retained "
+                        "backups stay the restore points"}
 
     from .identity import cfa_id
     season_id = cfa_id("season", f"football/{season}")
@@ -221,7 +233,7 @@ def run(root=".", work="build/stage2", backup_in=None, ledger="operations/latenc
                    "of_which_catalog_start": steps["start_catalog"],
                    "maintenance_after_publication": round(steps["backup"] + steps.get("library_audit", 0), 3),
                    "rule": "publication latency ends at independent read-back; backup and library audit run after it"},
-        "catalog_start": start, "mechanisms": mechanisms, "filing_failures": filing_failures,
+        "catalog_start": start, "history": chronicle_out, "mechanisms": mechanisms, "filing_failures": filing_failures,
         "rejected_artifacts": sorted(m for m, v in mechanisms.items() if v["status"] == "rejected"),
         "publication": {"generation": publication.get("generation"), "files": check["files"],
                         "verified": check["ok"], "mismatched": check["mismatched"]},
@@ -236,6 +248,29 @@ def run(root=".", work="build/stage2", backup_in=None, ledger="operations/latenc
     }
     receipt["items"] = items[:500]
     return receipt
+
+
+def _history(catalog, root, season, requested, enabled, interrupt_after):
+    """Reconcile intermediate committed states (cfa_knowledge.chronicle). Outside a Git checkout the cycle files the
+    working tree only and says so."""
+    from . import chronicle
+    if not enabled:
+        return {"status": "disabled"}
+    try:
+        head = chronicle._git(root, "rev-parse", "HEAD").strip()
+    except (OSError, chronicle.subprocess.CalledProcessError):
+        return {"status": "unavailable", "reason": "not a Git checkout; only the working tree is filed"}
+    out = chronicle.reconcile(catalog, root, head, season, interrupt_after=interrupt_after)
+    if requested:
+        try:
+            chronicle._git(root, "merge-base", "--is-ancestor", requested, head)
+            out["requested_source"] = {"commit": requested, "included": True}
+        except chronicle.subprocess.CalledProcessError:
+            out["requested_source"] = {"commit": requested, "included": False,
+                                       "note": "the requested commit is not in the checked-out history (shallow or rewritten)"}
+    out["status"] = "reconciled"
+    out["filed_commits"] = len(out.get("commits", []))
+    return out
 
 
 def _library_audit(cat_dir, start, backup_out, depth):
@@ -310,6 +345,11 @@ def check_receipts(folder):
         "library_audit_ran": all((x.get("library") or {}).get("summary") is not None for x in (one, two, fb))
         and (two.get("library") or {}).get("seal_checked") is True,
         "restored_cycles_within_time_limit": all(x.get("seconds", 1e9) <= ACCEPTANCE_TIME_LIMIT for x in (two, bad, rec, fb)),
+        "history_recorded": (one.get("history") or {}).get("status") in ("reconciled", "unavailable")
+        and (two.get("history") or {}).get("status") in ("reconciled", "unavailable"),
+        "duplicate_trigger_does_nothing": "6-duplicate" in r and (r["6-duplicate"].get("duplicate") is True
+                                                                     and r["6-duplicate"].get("backup") is None
+                                                                     and "publication" not in r["6-duplicate"]),
     }
     timings = {k: {"seconds": v.get("seconds"), "steps": v.get("steps"), "resources": v.get("resources")}
                for k, v in r.items() if v.get("ran")}
@@ -331,22 +371,28 @@ def main(argv=None):
     ap.add_argument("--ledger", default="operations/latency-ledger.json")
     ap.add_argument("--season", type=int, default=2026)
     ap.add_argument("--trigger")
+    ap.add_argument("--source-sha", help="the commit the dispatching refresh published (recorded and checked)")
+    ap.add_argument("--no-history", action="store_true", help="file the working tree only (no commit reconciliation)")
+    ap.add_argument("--dedupe", action="store_true", help="acceptance: apply duplicate-trigger protection to a forced cycle")
     ap.add_argument("--to")
     ap.add_argument("--force", action="store_true", help="acceptance only: run even when the stage is not parallel")
     ap.add_argument("--tamper-artifact")
     ap.add_argument("--tamper-publication", action="store_true")
     a = ap.parse_args(argv)
     receipt = run(".", a.work, a.backup_in, a.ledger, a.season, a.trigger, a.force, a.tamper_artifact, a.tamper_publication,
-                  audit=None if a.audit == "none" else a.audit)
+                  audit=None if a.audit == "none" else a.audit, requested_source=a.source_sha, history=not a.no_history,
+                  dedupe=True if a.dedupe else None)
     text = json.dumps(receipt, indent=1, sort_keys=True) + "\n"
     if a.to:
         Path(a.to).parent.mkdir(parents=True, exist_ok=True)
         Path(a.to).write_text(text)
-    summary = {k: receipt.get(k) for k in ("stage", "ran", "seconds", "filing_failures", "rejected_artifacts", "recovered")}
+    summary = {k: receipt.get(k) for k in ("stage", "ran", "duplicate", "seconds", "filing_failures", "rejected_artifacts",
+                                           "recovered")}
+    summary["history"] = {k: (receipt.get("history") or {}).get(k) for k in ("status", "base", "filed_commits", "baseline")}
     summary["verified"] = (receipt.get("publication") or {}).get("verified")
     summary["library_stop"] = bool((receipt.get("library") or {}).get("stop"))
     print(json.dumps(summary, indent=1))
-    if not receipt.get("ran"):
+    if not receipt.get("ran") or receipt.get("duplicate"):
         return 0
     if ((receipt.get("library") or {}).get("stop")):
         return 1

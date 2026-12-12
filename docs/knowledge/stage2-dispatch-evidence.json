@@ -1,0 +1,191 @@
+{
+ "background": "Before Option B, 14 watcher-started poll refreshes (GITHUB_TOKEN) produced no workflow_run-started Stage 2 run.",
+ "bounded_concurrency": {
+  "dispatched": "three probe runs with hold=100 s, 2026-12-12T04:05:33Z-04:05:35Z, one concurrency group",
+  "runs": [
+   {
+    "actor": "landrumc16",
+    "conclusion": "success",
+    "created_at": "2026-12-12T04:05:33Z",
+    "event": "workflow_dispatch",
+    "head_branch": "foundation/operational-release",
+    "head_sha": "676c2fc80d41d2957a3cddc02e0b59fb1af4b1f3",
+    "jobs": {
+     "acceptance": {
+      "completed_at": "2026-12-12T04:05:34Z",
+      "conclusion": "skipped",
+      "started_at": "2026-12-12T04:05:35Z",
+      "steps": []
+     },
+     "audit": {
+      "completed_at": "2026-12-12T04:05:34Z",
+      "conclusion": "skipped",
+      "started_at": "2026-12-12T04:05:35Z",
+      "steps": []
+     },
+     "cycle": {
+      "completed_at": "2026-12-12T04:05:34Z",
+      "conclusion": "skipped",
+      "started_at": "2026-12-12T04:05:35Z",
+      "steps": []
+     },
+     "dispatch_demo": {
+      "completed_at": "2026-12-12T04:05:34Z",
+      "conclusion": "skipped",
+      "started_at": "2026-12-12T04:05:35Z",
+      "steps": []
+     },
+     "probe": {
+      "completed_at": "2026-12-12T04:07:35Z",
+      "conclusion": "success",
+      "started_at": "2026-12-12T04:05:37Z",
+      "steps": []
+     }
+    },
+    "run": 48928767756,
+    "triggering_actor": "landrumc16"
+   },
+   {
+    "actor": "landrumc16",
+    "conclusion": "cancelled",
+    "created_at": "2026-12-12T04:05:34Z",
+    "event": "workflow_dispatch",
+    "head_branch": "foundation/operational-release",
+    "head_sha": "676c2fc80d41d2957a3cddc02e0b59fb1af4b1f3",
+    "jobs": {},
+    "run": 48928769506,
+    "triggering_actor": "landrumc16"
+   },
+   {
+    "actor": "landrumc16",
+    "conclusion": "cancelled",
+    "created_at": "2026-12-12T04:05:35Z",
+    "event": "workflow_dispatch",
+    "head_branch": "foundation/operational-release",
+    "head_sha": "676c2fc80d41d2957a3cddc02e0b59fb1af4b1f3",
+    "jobs": {
+     "acceptance": {
+      "completed_at": "2026-12-12T04:07:36Z",
+      "conclusion": "skipped",
+      "started_at": "2026-12-12T04:07:36Z",
+      "steps": []
+     },
+     "audit": {
+      "completed_at": "2026-12-12T04:07:36Z",
+      "conclusion": "skipped",
+      "started_at": "2026-12-12T04:07:36Z",
+      "steps": []
+     },
+     "cycle": {
+      "completed_at": "2026-12-12T04:07:36Z",
+      "conclusion": "skipped",
+      "started_at": "2026-12-12T04:07:36Z",
+      "steps": []
+     },
+     "dispatch_demo": {
+      "completed_at": "2026-12-12T04:07:36Z",
+      "conclusion": "skipped",
+      "started_at": "2026-12-12T04:07:36Z",
+      "steps": []
+     },
+     "probe": {
+      "completed_at": "2026-12-12T04:09:02Z",
+      "conclusion": "cancelled",
+      "started_at": "2026-12-12T04:07:39Z",
+      "steps": []
+     }
+    },
+    "run": 48928771333,
+    "triggering_actor": "landrumc16"
+   }
+  ],
+  "shows": "one ran; the second waited and was cancelled when the third arrived (superseded pending run); the third started only after the first finished (04:07:35 -> 04:07:39). At most one running and one pending."
+ },
+ "branch": "foundation/operational-release",
+ "commit_under_test": "676c2fc80d41d2957a3cddc02e0b59fb1af4b1f3",
+ "dispatch_demo_job": {
+  "completed_at": "2026-12-12T04:04:49Z",
+  "conclusion": "success",
+  "started_at": "2026-12-12T04:04:29Z",
+  "steps": [
+   {
+    "conclusion": "success",
+    "name": "Dormant stage sends no cycle dispatch"
+   },
+   {
+    "conclusion": "success",
+    "name": "GITHUB_TOKEN dispatch starts a probe run for this commit"
+   },
+   {
+    "conclusion": "success",
+    "name": "A failed dispatch is detected, reported and does not fail the run"
+   }
+  ]
+ },
+ "dormant_enforcement": "dispatch_demo step 1 (no dispatch while dormant); tests/knowledge/test_stage2_dispatch.py; the production step's if: condition; the probe reports stage=dormant and cycle_would_run=false",
+ "emergency_cancellation": {
+  "cancel_requested_at": "2026-12-12T04:08:47Z",
+  "completed_at": "2026-12-12T04:09:02Z",
+  "conclusion": "cancelled",
+  "run": 48928771333,
+  "shows": "a running Stage 2 run stopped mid-hold within seconds of POST /actions/runs/{id}/cancel"
+ },
+ "event_driven_dispatch": {
+  "actor": "github-actions[bot]",
+  "conclusion": "success",
+  "created_at": "2026-12-12T04:04:43Z",
+  "event": "workflow_dispatch",
+  "head_branch": "foundation/operational-release",
+  "head_sha": "676c2fc80d41d2957a3cddc02e0b59fb1af4b1f3",
+  "jobs": {
+   "acceptance": {
+    "completed_at": "2026-12-12T04:04:44Z",
+    "conclusion": "skipped",
+    "started_at": "2026-12-12T04:04:51Z",
+    "steps": []
+   },
+   "audit": {
+    "completed_at": "2026-12-12T04:04:44Z",
+    "conclusion": "skipped",
+    "started_at": "2026-12-12T04:04:45Z",
+    "steps": []
+   },
+   "cycle": {
+    "completed_at": "2026-12-12T04:04:44Z",
+    "conclusion": "skipped",
+    "started_at": "2026-12-12T04:04:45Z",
+    "steps": []
+   },
+   "dispatch_demo": {
+    "completed_at": "2026-12-12T04:04:44Z",
+    "conclusion": "skipped",
+    "started_at": "2026-12-12T04:04:45Z",
+    "steps": []
+   },
+   "probe": {
+    "completed_at": "2026-12-12T04:05:02Z",
+    "conclusion": "success",
+    "started_at": "2026-12-12T04:04:50Z",
+    "steps": []
+   }
+  },
+  "probe_record": {
+   "cycle_would_run": false,
+   "event": "workflow_dispatch",
+   "run": "48928687792",
+   "schema": "cfa-stage2-probe/1",
+   "source_known": true,
+   "source_sha": "676c2fc80d41d2957a3cddc02e0b59fb1af4b1f3",
+   "stage": "dormant",
+   "trigger_run": "48928661970",
+   "triggering_actor": "github-actions[bot]"
+  },
+  "run": 48928687792,
+  "shows": "a run started by GITHUB_TOKEN (github-actions[bot]) through workflow_dispatch, carrying the exact source commit and the dispatching run, while the stage is dormant (no cycle would run)",
+  "triggering_actor": "github-actions[bot]"
+ },
+ "failed_dispatch_detection": "dispatch_demo step 3: a dispatch to a missing workflow failed three times, wrote stage2_dispatch=failed and a warning, and the step still succeeded",
+ "production_interference": "none: the production workflows were not changed on main; the step is gated and continue-on-error; production refresh and deploy runs on main are unaffected by these runs",
+ "recorded_at": "2026-12-12",
+ "schema": "cfa-stage2-dispatch-evidence/1"
+}

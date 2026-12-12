@@ -145,3 +145,50 @@ Each cycle now does three more things:
 Acceptance adds Cycle 5 (corrupted latest backup) and the deliberate-error suite. See `library/SUSTAINABILITY-REPORT.md` and `library/AUDIT-PROTOCOL.md`.
 
 Activation is still governed by section 12 and needs owner approval.
+
+## 15. Event-driven dispatch and history preservation (Option B, owner-approved 2026-12-12)
+
+**Why.** GitHub starts no workflow for a `push` or `workflow_run` event caused by `GITHUB_TOKEN`. Most production refreshes are started by the event watcher with that token. Their `workflow_run` events therefore never reached Stage 2: 14 watcher-started poll refreshes produced no Stage 2 run. `workflow_dispatch` is the documented exception.
+
+**What changed.** The changes are small:
+- After each deploy step, `refresh-data.yml` (both publishing jobs) and `refresh-polls.yml` (only when polls were published) run one step: `scripts/dispatch_stage2.sh`.
+- The step runs only on `main` and only when `vars.RECORDS_ROOM_STAGE == 'parallel'`. It has `continue-on-error: true` and a 2-minute limit.
+- It uses the built-in `GITHUB_TOKEN`; the workflows already hold `actions: write`. No new secret or token is used.
+- It dispatches `records-room-stage2.yml` with `mode=cycle`, the published commit (`source_sha`) and the refresh run id.
+- It tries three times, then writes `stage2_dispatch=failed`, a warning and a job-summary line. It never fails or delays the refresh.
+
+**Safeguards.**
+
+| Concern | Safeguard |
+|---|---|
+| Dormant | The production step is skipped unless the variable is `parallel`. The script checks the variable again. The Stage 2 cycle job checks it a third time. |
+| Source identification | The cycle records `history.requested_source = {commit, included}` and checks it is an ancestor of the commit it filed. |
+| Duplicates | Each reconciled commit gets one run receipt (`history/<sha>`). A dispatch for a commit already filed is a no-op: nothing is filed, published or retained. The same applies when `workflow_run` and a dispatch both fire. |
+| Bounded concurrency | Every live cycle shares one group (`records-room-stage2-cycle`, no cancel-in-progress). At most one cycle runs and one waits. A newer dispatch replaces the waiting one, and its cycle files the superseded commits (below). |
+| Failed or dropped dispatch | The next cycle files every commit since the last one it reconciled. A failure is visible in the refresh's job summary. |
+| Emergency stop | Set `RECORDS_ROOM_STAGE` to `dormant`: no new dispatch is sent. Cancel any queued or running Stage 2 run from the Actions page, or with `POST /repos/{owner}/{repo}/actions/runs/{id}/cancel`. A cancelled cycle retains no backup, and the next cycle starts from the last retained one. |
+| Production | The step is the last one before the freshness checks and only reads. It has `continue-on-error: true`. The `test_stage2_workflow_is_gated_read_only_and_separate_from_production` test allows no other mention of Stage 2 in a production workflow. |
+
+**History preservation (`cfa_knowledge.chronicle`).** Before filing the checked-out state, each cycle walks the first-parent history back to the last commit it reconciled, up to 300 commits. It then files each intermediate commit that changed an artifact, oldest first:
+- the games, postseason, poll, selection and rapid-results artifacts;
+- the pregame forecast ledger, through the new `Intake.forecasts`.
+
+Rules for this filing:
+- Every version keeps its artifact's own observation time. The catalog's stale rule refuses an older observation, so history cannot be reordered.
+- Git committer times appear only in run receipts, labelled as commit times.
+- An issued forecast is never revised. A rewritten ledger row opens a conflict case, and the original stands.
+- An interrupted reconciliation resumes after the last receipted commit.
+- With no reconciled commit within reach (for example, a rebuilt catalog), the cycle records a baseline. Earlier states stay in Git; nothing is backfilled or invented.
+
+Tests are in `tests/knowledge/test_chronicle.py`. The real-data replay evidence is in `docs/knowledge/history-preservation-demo.json`. Hosted dispatch, concurrency and cancellation evidence is in `docs/knowledge/stage2-dispatch-evidence.json`.
+
+**Activation (after the owner approves activation at a merged SHA):**
+1. Merge the operational release with its own approval. Merging activates nothing: the production step is skipped while the variable is unset.
+2. Check that the last production refresh shows the step as *skipped*.
+3. Set the repository variable `RECORDS_ROOM_STAGE` to `parallel`: Settings → Secrets and variables → Actions → Variables.
+4. On the next refresh, confirm three things:
+   - the refresh job summary says "Records Room Stage 2 cycle dispatched";
+   - a `Records Room Stage 2` run starts with event `workflow_dispatch`;
+   - its receipt shows `history.status = reconciled`, `requested_source.included = true`, zero filing failures and a verified generation.
+5. The first cycle after activation records a baseline. Each later cycle files the commits since the previous one.
+6. To stop, see the emergency stop above.

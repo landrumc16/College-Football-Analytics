@@ -1,0 +1,116 @@
+{
+ "baseline_2026_12_11": {
+  "confirmed_defects": 30,
+  "filing_standard_defects": 12,
+  "legitimate_uncertainty": 4,
+  "missed_by_internal_audit": {
+   "findings": [
+    "LAF-79c917aec5",
+    "LAF-55f801e561"
+   ],
+   "records": 25,
+   "tooling_defects_found_by_reviewers": {
+    "LAF-e72f786c89": 22
+   }
+  },
+  "missing_evidence": 8,
+  "no_defect": 2,
+  "records_reviewed": 60,
+  "reviewer_errors": 4,
+  "reviewers": {
+   "ChatGPT Work": {
+    "missed": 0,
+    "partly_upheld": 9,
+    "rejected_as_false_alert": 2,
+    "upheld": 49
+   },
+   "Grok": {
+    "missed": 41,
+    "partly_upheld": 0,
+    "rejected_as_false_alert": 0,
+    "upheld": 19
+   }
+  },
+  "suspected_not_confirmed": 4
+ },
+ "correction_effectiveness": {
+  "findings_corrected": 10,
+  "independently_verified": 0,
+  "measured_by": "data/knowledge/library/correction-verification-20261212.json responses",
+  "status": "pending second independent review"
+ },
+ "inspection_types": {
+  "evidence_assessment": {
+   "cannot_conclude": "the underlying fact",
+   "concludes": "whether the evidence class and status label fit",
+   "who": "librarian or reviewer"
+  },
+  "factual_verification": {
+   "cannot_conclude": "that no better source exists",
+   "concludes": "a statement matches its cited source",
+   "who": "an external reviewer or person with permitted sources"
+  },
+  "independent_correction_verification": {
+   "cannot_conclude": "anything about records outside the sample",
+   "concludes": "a correction fixed the finding without new error",
+   "who": "a reviewer who did not make, direct or review the correction"
+  },
+  "research_reproduction": {
+   "cannot_conclude": "that the method is right",
+   "concludes": "a published number reproduces",
+   "who": "anyone with the repository"
+  },
+  "structural_inspection": {
+   "cannot_conclude": "that a statement is true",
+   "concludes": "a record breaks a filing standard",
+   "who": "library_audit (automated)"
+  }
+ },
+ "metrics": [
+  "confirmed defects",
+  "defects missed by each inspection type",
+  "false alerts",
+  "correction effectiveness (verified / corrected; reopened)",
+  "recurring root-cause classes"
+ ],
+ "open_safeguards": [
+  {
+   "finding": "LAF-e72f786c89",
+   "gap": "no regression test asserts the review packager includes incoming supporting relationships"
+  }
+ ],
+ "principle": "Agreement between AI reviewers is evidence, not truth. Every verdict carries its own evidence.",
+ "recurring_root_causes": {
+  "filing_model_ambiguity": 2,
+  "registration_without_validation": 2,
+  "scope_not_stated": 1,
+  "tooling_defect": 2,
+  "written_from_summaries": 3
+ },
+ "root_cause_of": {
+  "LAF-307f2ce6ea": "scope_not_stated",
+  "LAF-354ebca8db": "written_from_summaries",
+  "LAF-55f801e561": "filing_model_ambiguity",
+  "LAF-79c917aec5": "written_from_summaries",
+  "LAF-8004adbe1c": "registration_without_validation",
+  "LAF-949703e1d5": "registration_without_validation",
+  "LAF-bcfe993070": "written_from_summaries",
+  "LAF-c4e3f62a49": "filing_model_ambiguity",
+  "LAF-c85b686a39": "tooling_defect",
+  "LAF-e72f786c89": "tooling_defect"
+ },
+ "sampling": {
+  "package_size": "60 records per external review package; correction-verification samples up to 6 records per finding",
+  "random": "a seeded uniform draw across cabinets each review (seed recorded), at least one third of each package",
+  "risk_based": [
+   "high-severity findings",
+   "records corrected in the last cycle",
+   "single-source or disputed records",
+   "dated policy and eligibility records",
+   "records routed to research",
+   "new kinds or new sources"
+  ]
+ },
+ "schema": "cfa-audit-quality-control/1",
+ "updated": "2026-12-12"
+}
