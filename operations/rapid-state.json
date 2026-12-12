@@ -15,7 +15,8 @@
     "ai-20261206T011332Z-dc02fa94ff2b": "641c667741e989cf5eac030362a6bdfed51972cd90f7f5bea2403d421fec9a8b",
     "ai-20261206T045123Z-6335166a2578": "4b66f713e9eb4098ea525057547cec340a0c2a575006844cbc7230e34b5cc0b4",
     "ai-20261206T061826Z-57ec8e96b7ea": "aa9451c5b13713ef7e7e1dc25442e660981472a2a0366f5d7792f25f22417c05",
-    "ai-20261206T062112Z-97d72c667662": "c10dd518b31bef7ef7cf7aaf8f85a1024dde79a765df07f6720e38496844a98b"
+    "ai-20261206T062112Z-97d72c667662": "c10dd518b31bef7ef7cf7aaf8f85a1024dde79a765df07f6720e38496844a98b",
+    "ai-20261212T233652Z-d1d6d621b78a": "57d49b5df90bdeb0d65d600d320b7e783d022c3a97735f9374ad7b6c67011477"
   },
   "events": [
     {
@@ -273,9 +274,25 @@
       "statistics_verified": false,
       "status": "confirmed",
       "verified_at": "2026-12-12T12:47:34.551776+00:00"
+    },
+    {
+      "away": "Navy",
+      "away_score": 24,
+      "basic_stats": {},
+      "game_id": 401862844,
+      "home": "Army",
+      "home_score": 27,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-12T23:36:52.865842+00:00",
+      "source": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2026-12-12T12:47:34.551776+00:00",
+  "generated_at": "2026-12-12T23:36:52.865842+00:00",
   "history": [
     {
       "authoritative": false,
@@ -15988,6 +16005,65 @@
         "verified_at": "2026-12-12T12:47:34.551776+00:00"
       },
       "revision": 465
+    },
+    {
+      "authoritative": false,
+      "id": "038ca82bad5341324579b5cb6b4944da09eb2e7f07fd9ab1519430c35312a5c4",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Navy",
+        "away_score": 24,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "goarmywestpoint.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://goarmywestpoint.com",
+            "url": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "theamerican.org",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theamerican.org",
+            "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401862844,
+        "home": "Army",
+        "home_score": 27,
+        "independent_families": [
+          "goarmywestpoint.com",
+          "theamerican.org"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-12T23:36:52.865842+00:00",
+        "overtime": false,
+        "published_at": "2026-12-12T23:36:52.865842+00:00",
+        "source": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      },
+      "result": {
+        "away": "Navy",
+        "away_score": 24,
+        "basic_stats": {},
+        "game_id": 401862844,
+        "home": "Army",
+        "home_score": 27,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-12T23:36:52.865842+00:00",
+        "source": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_pending": true,
+        "statistics_source": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 466
     }
   ],
   "processed_batch_ids": [
@@ -16006,8 +16082,9 @@
     "ai-20261206T011332Z-dc02fa94ff2b",
     "ai-20261206T045123Z-6335166a2578",
     "ai-20261206T061826Z-57ec8e96b7ea",
-    "ai-20261206T062112Z-97d72c667662"
+    "ai-20261206T062112Z-97d72c667662",
+    "ai-20261212T233652Z-d1d6d621b78a"
   ],
-  "revision": 465,
+  "revision": 466,
   "schema_version": 1
 }
