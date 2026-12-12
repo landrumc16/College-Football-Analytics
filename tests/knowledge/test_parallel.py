@@ -44,26 +44,25 @@ def test_stage2_workflow_is_gated_read_only_and_separate_from_production():
     assert "git push" not in text and "deploy" not in text.lower()
     # Option B (owner-approved 2026-12-12): production may mention Stage 2 only in the gated, non-failing dispatch step
     # that runs after its deploy; nothing else in a production workflow may read the stage or run Stage 2 code.
-    import yaml
+    import re
     dispatch_steps = 0
     for name in ("refresh-data.yml", "refresh-polls.yml", "dashboard.yml"):
         p = root / ".github/workflows" / name
         if not p.exists():
             continue
-        wf = yaml.safe_load(p.read_text())
-        for job in wf["jobs"].values():
-            steps = job.get("steps", [])
-            for i, step in enumerate(steps):
-                blob = json.dumps(step)
-                if "parallel" not in blob and "RECORDS_ROOM_STAGE" not in blob and "dispatch_stage2" not in blob:
-                    continue
-                assert name != "dashboard.yml"
-                assert step["run"].strip() == "bash scripts/dispatch_stage2.sh", step
-                assert "vars.RECORDS_ROOM_STAGE == 'parallel'" in step["if"] and "refs/heads/main" in step["if"]
-                assert step["continue-on-error"] is True and step["timeout-minutes"] <= 2
-                assert step["env"] == {"GH_TOKEN": "${{ github.token }}", "RECORDS_ROOM_STAGE": "${{ vars.RECORDS_ROOM_STAGE }}"}
-                assert any("deploy" in s.get("name", "").lower() for s in steps[:i]), "dispatch must follow the deploy"
-                dispatch_steps += 1
+        steps = re.split(r"\n(?=      - (?:name|uses):)", p.read_text())  # one block per job step
+        for i, step in enumerate(steps):
+            if not any(k in step for k in ("parallel", "RECORDS_ROOM_STAGE", "dispatch_stage2")):
+                continue
+            assert name != "dashboard.yml"
+            assert step.rstrip().endswith("run: bash scripts/dispatch_stage2.sh"), step
+            assert re.search(r"if: .*refs/heads/main.*vars\.RECORDS_ROOM_STAGE == 'parallel'", step), step
+            assert "continue-on-error: true" in step and "timeout-minutes: 2\n" in step
+            assert "GH_TOKEN: ${{ github.token }}" in step and "secrets." not in step
+            env = [ln.strip() for ln in step.split("env:", 1)[1].splitlines()[1:] if ":" in ln and not ln.strip().startswith("run:")]
+            assert env == ["GH_TOKEN: ${{ github.token }}", "RECORDS_ROOM_STAGE: ${{ vars.RECORDS_ROOM_STAGE }}"], env
+            assert any("deploy" in s.split("\n", 1)[0].lower() for s in steps[:i]), "dispatch must follow the deploy"
+            dispatch_steps += 1
     assert dispatch_steps == 3
 
 
