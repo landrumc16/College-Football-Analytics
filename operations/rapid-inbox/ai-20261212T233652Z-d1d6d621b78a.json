@@ -1,0 +1,45 @@
+{
+  "batch_id": "ai-20261212T233652Z-d1d6d621b78a",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Navy",
+        "away_score": 24,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "goarmywestpoint.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://goarmywestpoint.com",
+            "url": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "theamerican.org",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theamerican.org",
+            "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401862844,
+        "home": "Army",
+        "home_score": 27,
+        "independent_families": [
+          "goarmywestpoint.com",
+          "theamerican.org"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-12T23:36:52.865842+00:00",
+        "overtime": false,
+        "published_at": "2026-12-12T23:36:52.865842+00:00",
+        "source": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      }
+    }
+  ]
+}
