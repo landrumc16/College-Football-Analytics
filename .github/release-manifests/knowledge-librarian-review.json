@@ -1,0 +1,83 @@
+{
+ "release": "Version 10 Research Librarian review and institutional opening: corrections to the 40 verified records lacking citations and the 12 program-specific claims, the uncitable-reference rule, blinded review packages for ChatGPT Work and Grok, the blind error-testing runner, and the Stage 2 stop on a critical library finding; reconciliation of the independent ChatGPT Work and Grok audits with permanent quality controls. Dormant Records Room only; production behaviour is unchanged",
+ "head_ref": "foundation/librarian-review",
+ "added_files": {
+  "data/knowledge/library/blind-review/library-review-chatgpt-work.json": "Research Librarian review addition (librarian review register, blinded external review packages and their generator, blind error-testing runner); dormant Records Room only, not read by the production pipeline",
+  "data/knowledge/library/blind-review/library-review-grok.json": "Research Librarian review addition (librarian review register, blinded external review packages and their generator, blind error-testing runner); dormant Records Room only, not read by the production pipeline",
+  "data/knowledge/library/librarian-review.json": "Research Librarian review addition (librarian review register, blinded external review packages and their generator, blind error-testing runner); dormant Records Room only, not read by the production pipeline",
+  "src/cfa_knowledge/library_blind.py": "Research Librarian review addition (librarian review register, blinded external review packages and their generator, blind error-testing runner); dormant Records Room only, not read by the production pipeline",
+  "src/cfa_knowledge/library_review.py": "Research Librarian review addition (librarian review register, blinded external review packages and their generator, blind error-testing runner); dormant Records Room only, not read by the production pipeline",
+  "data/knowledge/library/blind-review/responses/chatgpt-work-20261211.json": "Research Librarian review and audit reconciliation addition (review register, preserved external review responses, adjudication, reconciliation module); dormant Records Room only, not read by the production pipeline",
+  "data/knowledge/library/blind-review/responses/grok-20261211.json": "Research Librarian review and audit reconciliation addition (review register, preserved external review responses, adjudication, reconciliation module); dormant Records Room only, not read by the production pipeline",
+  "data/knowledge/library/reconciliation-20261211.json": "Research Librarian review and audit reconciliation addition (review register, preserved external review responses, adjudication, reconciliation module); dormant Records Room only, not read by the production pipeline",
+  "src/cfa_knowledge/library_reconcile.py": "Research Librarian review and audit reconciliation addition (review register, preserved external review responses, adjudication, reconciliation module); dormant Records Room only, not read by the production pipeline"
+ },
+ "added_file_patterns": {},
+ "modified_additive_only": {},
+ "modified_exact": {
+  "data/knowledge/library/findings.json": {
+   "sha256": "6671adcdb7a5d48ab42947f575c363263f06780d68e75c02fe3e3cf12225db94",
+   "reason": "Dormant knowledge package file edited by the Research Librarian review and the 2026-12-11 independent audit reconciliation (adjudication, permanent reconciliation checks, register corrections, snapshot period labels, canonical bootstrap ordering); pinned exactly here"
+  },
+  "src/cfa_knowledge/importers.py": {
+   "sha256": "cee913eae84c09ca4d5ca023ad0622108091b7d57714ebe1c4802b67144d38f6",
+   "reason": "Dormant knowledge package file edited by the Research Librarian review and the 2026-12-11 independent audit reconciliation (adjudication, permanent reconciliation checks, register corrections, snapshot period labels, canonical bootstrap ordering); pinned exactly here"
+  },
+  "src/cfa_knowledge/library.py": {
+   "sha256": "2e9c99aba5e4d95dd7cc40682fc8ba285439d127e9fda2b7af463eecba9cf9e4",
+   "reason": "Dormant knowledge package file edited by the Research Librarian review and the 2026-12-11 independent audit reconciliation (adjudication, permanent reconciliation checks, register corrections, snapshot period labels, canonical bootstrap ordering); pinned exactly here"
+  },
+  "src/cfa_knowledge/library_audit.py": {
+   "sha256": "6b3fcac999749408fb5298165db44e62b3e9ce67b051a51abe13bef5c8d20609",
+   "reason": "Dormant knowledge package file edited by the Research Librarian review and the 2026-12-11 independent audit reconciliation (adjudication, permanent reconciliation checks, register corrections, snapshot period labels, canonical bootstrap ordering); pinned exactly here"
+  },
+  "src/cfa_knowledge/parallel.py": {
+   "sha256": "8908a3d63dd96796565f1baa29a4343671faffac107a3b2c7480f7fb57333c48",
+   "reason": "Dormant knowledge package file edited by the Research Librarian review and the 2026-12-11 independent audit reconciliation (adjudication, permanent reconciliation checks, register corrections, snapshot period labels, canonical bootstrap ordering); pinned exactly here"
+  },
+  "src/cfa_knowledge/public_knowledge.py": {
+   "sha256": "e28408cb9e163a0c9f765264d49f6c6c531428cb8de10eceac8553f2739026ea",
+   "reason": "Dormant knowledge package file edited by the Research Librarian review and the 2026-12-11 independent audit reconciliation (adjudication, permanent reconciliation checks, register corrections, snapshot period labels, canonical bootstrap ordering); pinned exactly here"
+  },
+  "data/knowledge/library/filing-standards.json": {
+   "sha256": "948f1c5016f571304466ed5de837d02f1675b341b28ddbae7bea50bfd76982b0",
+   "reason": "Dormant knowledge package file edited by the Research Librarian review and the 2026-12-11 independent audit reconciliation (adjudication, permanent reconciliation checks, register corrections, snapshot period labels, canonical bootstrap ordering); pinned exactly here"
+  },
+  "src/cfa_knowledge/eighth_studies.py": {
+   "sha256": "f299f527dc3791d0d79abfb3504ae8c3140a21f24a9f92acc8a1423269616b1f",
+   "reason": "Dormant knowledge package file edited by the Research Librarian review and the 2026-12-11 independent audit reconciliation (adjudication, permanent reconciliation checks, register corrections, snapshot period labels, canonical bootstrap ordering); pinned exactly here"
+  },
+  "src/cfa_knowledge/expertise.py": {
+   "sha256": "c7bad1fb0d9f56b081cd5bc267c0f76ec1c2886cec794081ff7c2fae6dda2e0f",
+   "reason": "Dormant knowledge package file edited by the Research Librarian review and the 2026-12-11 independent audit reconciliation (adjudication, permanent reconciliation checks, register corrections, snapshot period labels, canonical bootstrap ordering); pinned exactly here"
+  },
+  "src/cfa_knowledge/history.py": {
+   "sha256": "e289ec36a67a68fb4427a8bb53e4e1b05c41b3628de0875116db6c1b5524baf2",
+   "reason": "Dormant knowledge package file edited by the Research Librarian review and the 2026-12-11 independent audit reconciliation (adjudication, permanent reconciliation checks, register corrections, snapshot period labels, canonical bootstrap ordering); pinned exactly here"
+  },
+  "src/cfa_knowledge/investigations.py": {
+   "sha256": "f42dc69f9bf89808611ddf0523f7ce9010919f9aefbf23c6c4a53fce701d26c0",
+   "reason": "Dormant knowledge package file edited by the Research Librarian review and the 2026-12-11 independent audit reconciliation (adjudication, permanent reconciliation checks, register corrections, snapshot period labels, canonical bootstrap ordering); pinned exactly here"
+  },
+  "src/cfa_knowledge/library_fixtures.py": {
+   "sha256": "ffbb6c2c4258ef14a74e6156d8ac27e47932eab158688419adcf77af157a0091",
+   "reason": "Dormant knowledge package file edited by the Research Librarian review and the 2026-12-11 independent audit reconciliation (adjudication, permanent reconciliation checks, register corrections, snapshot period labels, canonical bootstrap ordering); pinned exactly here"
+  },
+  "src/cfa_knowledge/ninth_studies.py": {
+   "sha256": "55ac32fb312610f488d11421effe9bd1a4ddcc44d1c22b592070d5c0d8f96782",
+   "reason": "Dormant knowledge package file edited by the Research Librarian review and the 2026-12-11 independent audit reconciliation (adjudication, permanent reconciliation checks, register corrections, snapshot period labels, canonical bootstrap ordering); pinned exactly here"
+  },
+  "src/cfa_knowledge/seventh_studies.py": {
+   "sha256": "b0b9a3c0c9d411c41cfaff0aae0d9b3f340aaeb14231598a6f2ce34a6d844f46",
+   "reason": "Dormant knowledge package file edited by the Research Librarian review and the 2026-12-11 independent audit reconciliation (adjudication, permanent reconciliation checks, register corrections, snapshot period labels, canonical bootstrap ordering); pinned exactly here"
+  },
+  "src/cfa_knowledge/sixth_studies.py": {
+   "sha256": "b7f4f8f1ac8f0116974794164caf7d7f92d2a4bf01b2ece60b2b86b1504bc5ce",
+   "reason": "Dormant knowledge package file edited by the Research Librarian review and the 2026-12-11 independent audit reconciliation (adjudication, permanent reconciliation checks, register corrections, snapshot period labels, canonical bootstrap ordering); pinned exactly here"
+  },
+  "src/cfa_knowledge/tenth_studies.py": {
+   "sha256": "29fa87269b846f4817cf4db944a067c8b11ec055b28496a46355d616156cd918",
+   "reason": "Dormant knowledge package file edited by the Research Librarian review and the 2026-12-11 independent audit reconciliation (adjudication, permanent reconciliation checks, register corrections, snapshot period labels, canonical bootstrap ordering); pinned exactly here"
+  }
+ }
+}

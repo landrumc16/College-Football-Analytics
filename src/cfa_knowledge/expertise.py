@@ -202,7 +202,11 @@ def file_all(imp, data=None, concepts=None):
                   "source_ids": ["public-web-references"], "facets": {"subject": ["sources", "football expertise"]},
                   "verification": "verified", "provenance": "observed", "links": [imp.link("documents", src_ev)]})
     counts, filed = {}, set()
+    from . import public_knowledge
+    review_path = ROOT / public_knowledge.REVIEW
+    review = json.loads(review_path.read_bytes()) if review_path.exists() else None
     for dept, e in entries(data):
+        e = public_knowledge.apply_record_corrections([e], review)[0]  # librarian corrections keep their history
         doc = data["departments"][dept]
         ev = imp.evidence(DIR / f"{dept}.json", f"Expertise department: {doc['title']}")
         epistemic, verification = STATUS[e["evidence_status"]]

@@ -30,6 +30,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 REGISTRY = HERE / "registry.json"
 STANDARDS = ROOT / "data/knowledge/library/filing-standards.json"
+LIBRARIAN_REVIEW = ROOT / "data/knowledge/library/librarian-review.json"
 SEVERITIES = ("critical", "high", "medium", "info")
 CATEGORIES = ("catalog", "collection", "relationship", "knowledge", "research", "source", "operational")
 STALE_PUBLICATION_SECONDS = 86400  # an accepted change unpublished for longer than a day is incomplete publication
@@ -49,7 +50,7 @@ def load_standards(path=STANDARDS):
 class Audit:
     """One audit run. `findings` is the list of results; `coverage` says what was examined."""
 
-    def __init__(self, catalog_dir, standards=None, registry=None, generation_dir=None, history_seal=None):
+    def __init__(self, catalog_dir, standards=None, registry=None, generation_dir=None, history_seal=None, librarian_review=None):
         self.dir = Path(catalog_dir)
         self.db = self.dir / "catalog.sqlite"
         self.objects = self.dir / "objects"
@@ -62,6 +63,9 @@ class Audit:
                          "records_semantically_checked": 0, "by_cabinet": {}, "by_drawer": {}}
         self._payload_cache = {}
         self.shared_title_reviews = []
+        self.librarian_reviews = []
+        review = Path(librarian_review) if librarian_review else LIBRARIAN_REVIEW
+        self.librarian_review = json.loads(review.read_text()) if review.exists() else {}
 
     # ------------------------------------------------------------------ helpers
     def _connect(self):
@@ -157,6 +161,7 @@ class Audit:
                 t = time.time()
                 self._knowledge(c)
                 self._research(c)
+                self._reconciliation(c)
                 timings["knowledge_and_research"] = round(time.time() - t, 2)
         self.coverage["seconds"] = round(time.time() - started, 2)
         self.coverage["timings"] = timings
@@ -167,6 +172,7 @@ class Audit:
         by_cat = Counter(f["category"] for f in self.findings)
         return {"schema": "cfa-library-audit/1", "catalog": str(self.dir), "counts": self.counts,
                 "coverage": self.coverage, "findings": self.findings, "shared_title_reviews": self.shared_title_reviews,
+                "librarian_reviews": self.librarian_reviews,
                 "summary": {"findings": len(self.findings), "by_severity": dict(by_sev), "by_category": dict(by_cat),
                             "affected_records": sum(f["count"] for f in self.findings if f["severity"] != "info")}}
 
@@ -653,14 +659,153 @@ class Audit:
         scheme = re.compile(sem["scheme_terms"])
         generic = set(sem["generic_sources"])
         flagged = []
+        # A record the Research Librarian reviewed for this check is not re-flagged while its statement is unchanged.
+        reviewed = {d["record_id"]: d for d in self.librarian_review.get("determinations", [])
+                    if d.get("check") == "program_specific_claims" and d.get("decision") in ("confirmed", "qualified")}
         for rid, v, p, text in self._texts({"knowledge_claim", "concept", "scheme_fit_hypothesis", "countermeasure"}):
             if scheme.search(text) and any(re.search(r"\b" + re.escape(s) + r"\b", text) for s in schools) and \
                     set(json.loads(v["sources"] or "[]")) <= generic and v["epistemic"] == "fact":
+                d = reviewed.get(rid)
+                if d and d.get("statement_sha256") == statement_sha256(p):
+                    self.librarian_reviews.append({"record_id": rid, "check": "program_specific_claims",
+                                                   "decision": d["decision"]})
+                    continue
                 flagged.append(rid)
         if flagged:
             self.find("knowledge", "program_specific_claims", "medium",
                       f"{len(flagged)} record(s) state program-specific tactical facts supported only by general "
                       "references; route to the Research Librarian", flagged)
+
+    def _reconciliation(self, c):
+        """Permanent controls added after the independent audit reconciliation of 2026-12-11.
+
+        Deterministic: subtype consistency, relation direction, malformed or defunct source links, snapshot period labels.
+        Judgment (routed to a librarian): knowledge-gap records contradicted by holdings, and research conclusions whose
+        wording claims more than their outcome."""
+        rules = self.standards.get("reconciliation_rules")
+        if not rules:
+            return
+        kinds = {rid: r["kind"] for rid, r in self.records.items()}
+        # 1. Subtype consistency: a library entry's own kind is its record type or a published subtype of it.
+        self.ran("subtype_consistency")
+        bad = []
+        for rid, v in self.active.items():
+            p = self.payload(v["sha256"])
+            if isinstance(p, dict) and isinstance(p.get("id"), str) and p.get("kind") and p["kind"] != kinds[rid] \
+                    and p["kind"] not in rules["subtypes"].get(kinds[rid], []) and kinds[rid] not in ("finding", "null_result",
+                                                                                                    "question"):
+                bad.append(rid)
+        if bad:
+            self.find("catalog", "subtype_consistency", "medium",
+                      f"{len(bad)} record(s) carry an entry kind that is neither their record type nor a published subtype",
+                      bad, correction="normalise the entry kind or publish the subtype in the filing standards")
+        # 2. Relation direction: 'uses' runs from a scheme to what it is built from, never from a grouping or event.
+        self.ran("relation_direction")
+        wrong = []
+        for rid, v in self.active.items():
+            p = self.payload(v["sha256"])
+            if not isinstance(p, dict):
+                continue
+            for r in p.get("relations") or []:
+                rule = rules["relation_subjects"].get(r.get("type")) if isinstance(r, dict) else None
+                if rule and kinds[rid] in rule["not_allowed"]:
+                    wrong.append(rid)
+        if wrong:
+            self.find("relationship", "relation_direction", "high",
+                      f"{len(wrong)} record(s) state a relation in the wrong direction ({rules['relation_subjects']['uses']['why']})",
+                      sorted(set(wrong)), correction="remove or reverse the relation in a corrected version")
+        # 3. Knowledge-gap inventory: a gap that asserts an absence the library contradicts.
+        self.ran("gap_inventory")
+        gaps = {}
+        for rid, v in self.active.items():
+            if kinds[rid] == "historical_gap":
+                p = self.payload(v["sha256"])
+                if isinstance(p, dict):
+                    gaps[p.get("id")] = (rid, ((p.get("title") or "") + " " + (p.get("definition") or "")).lower())
+        contradicted, evidence = [], {}
+        for g in rules["gap_probes"]:
+            if g["gap"] not in gaps or not re.search(g["absence"], gaps[g["gap"]][1]):
+                continue
+            held = self._probe(c, g["probe"])
+            if held:
+                contradicted.append(gaps[g["gap"]][0])
+                evidence[g["gap"]] = {"holding": g["holding"], "count": held}
+        if contradicted:
+            self.find("knowledge", "gap_inventory", "high",
+                      f"{len(contradicted)} knowledge-gap record(s) assert an absence the library contradicts", contradicted,
+                      evidence=evidence, correction="replace the absence claim with the bounded, dated gap actually shown")
+        # 4. Source links: malformed hosts and hosts the librarian register marks defunct.
+        self.ran("source_link_validity")
+        defunct = {h.lower().removeprefix("www.") for h in self.librarian_review.get("defunct_hosts", {})}
+        malformed = [re.compile(x) for x in rules["malformed_source_urls"]]
+        broken, dead = [], []
+        for rid, v in self.active.items():
+            if kinds[rid] != "source":
+                continue
+            p = self.payload(v["sha256"])
+            url = p.get("url") if isinstance(p, dict) else None
+            if not url:
+                continue
+            host = ((URL.findall(url) or [""])[0]).lower().removeprefix("www.")
+            if any(m.search(url) for m in malformed):
+                broken.append(rid)
+            elif host in defunct:
+                dead.append(rid)
+        if broken:
+            self.find("source", "source_link_validity", "high", f"{len(broken)} source record(s) have a malformed link",
+                      broken, correction="repair the link through a register source correction")
+        if dead:
+            self.find("source", "source_link_validity", "medium",
+                      f"{len(dead)} source record(s) are on a defunct host and cannot be checked by a reader; they do not "
+                      "count as support", dead, evidence={"hosts": sorted(defunct)},
+                      correction="locate a citable replacement reference")
+        # 5. Snapshot periods: program snapshots name their own measurement period and scope.
+        self.ran("snapshot_periods")
+        unlabeled = []
+        for kind, fields in rules["snapshot_fields"].items():
+            for rid, v, p, _ in self._texts({kind}):
+                if any(k in p and need not in p for k, need in fields.items()):
+                    unlabeled.append(rid)
+        if unlabeled:
+            self.find("collection", "snapshot_periods", "high",
+                      f"{len(unlabeled)} program snapshot record(s) do not state their measurement period or scope",
+                      unlabeled, correction="re-file with the published period labels and scope")
+        # 6. Research conclusions that claim more than their outcome (judgment: routed to the Research Librarian).
+        self.ran("research_conclusion_wording")
+        rule = rules["conclusion_overreach"]
+        pattern = re.compile(rule["pattern"], re.I)
+        over = [rid for rid, v, p, _ in self._texts(set(rule["kinds"]))
+                if p.get("conclusion") != "supported" and pattern.search(str((p.get("result") or {}).get("practical_importance", "")))]
+        if over:
+            self.find("research", "research_conclusion_wording", "medium",
+                      f"{len(over)} research record(s) state a practical conclusion stronger than their outcome", over,
+                      correction="qualify the wording in the study and re-run the research cycle")
+
+    def _probe(self, c, probe):
+        """How many active records hold what a knowledge-gap record says is absent."""
+        if probe["type"] == "kinds":
+            return sum(1 for rid in self.active if self.records[rid]["kind"] in probe["kinds"])
+        if probe["type"] == "facet":
+            marks = ",".join("?" * len(probe["values"]))
+            rows = c.execute(f"SELECT f.record_id FROM facets f JOIN records r ON r.id=f.record_id AND "
+                             f"r.current_version=f.version WHERE f.facet=? AND f.value IN ({marks})",
+                             (probe["facet"], *probe["values"])).fetchall()
+            return sum(1 for (rid,) in rows if rid in self.active and (not probe.get("kinds") or
+                                                                       self.records[rid]["kind"] in probe["kinds"]))
+        if probe["type"] == "source_hosts":
+            n = 0
+            for rid, v in self.active.items():
+                if self.records[rid]["kind"] == "source":
+                    p = self.payload(v["sha256"])
+                    url = (p.get("url") or "") if isinstance(p, dict) else ""
+                    n += any(h in url for h in probe["hosts"])
+            return n
+        if probe["type"] == "program_claims":
+            schools = [s.lower() for s in self.standards.get("school_names", [])]
+            scheme = re.compile(self.standards["semantic_rules"]["scheme_terms"])
+            return sum(1 for _, _, _, text in self._texts({"knowledge_claim"})
+                       if scheme.search(text) and any(re.search(r"\b" + re.escape(s) + r"\b", text) for s in schools))
+        return 0
 
     def _contradictions(self):
         claims = defaultdict(list)
@@ -754,6 +899,13 @@ class Audit:
 
 
 # ---------------------------------------------------------------------------------------------------- helpers
+def statement_sha256(payload):
+    """Hash of what a record asserts (its definition or knowledge, plus any linked public-knowledge statement)."""
+    pk = payload.get("public_knowledge") if isinstance(payload.get("public_knowledge"), dict) else {}
+    text = "\n".join([str(payload.get("definition") or payload.get("knowledge") or ""), str(pk.get("knowledge") or "")])
+    return _sha(text.encode())
+
+
 def _norm(value):
     if isinstance(value, str):
         return re.sub(r"[^a-z0-9]+", " ", value.lower()).strip()

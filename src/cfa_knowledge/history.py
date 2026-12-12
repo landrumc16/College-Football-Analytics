@@ -38,6 +38,23 @@ def load(rel):
     return json.loads(gzip.decompress(raw) if rel.endswith(".gz") else raw)
 
 
+
+def snapshot_periods(kind_key, data):
+    """The measurement period of each snapshot in a program record, from the published file's own labels."""
+    if kind_key == "report-card":
+        current = data.get("current_season") or {}
+        return {"measurement_periods": {
+            "top_level": {"label": (current.get("labels") or {}).get("completed")
+                          or "Completed seasons {}-{}".format(*data.get("historical_period", ["?", "?"])),
+                          "seasons": data.get("historical_period"), "status": "completed seasons"},
+            "current": {"label": (current.get("labels") or {}).get("current"), "season": current.get("season"),
+                        "status": current.get("status"), "records_as_of": current.get("records_as_of")},
+            "note": "Two snapshots: the top level is the completed-season baseline; 'current' adds the season in progress. "
+                    "Trajectory direction is a descriptive threshold on the mean slope (+/-1 point a year), not a statistical test."}}
+    return {"measurement_periods": {"snapshot": {"as_of": data.get("knowledge_as_of") or data.get("as_of"),
+                                                 "note": "Source-snapshot indicators; recruiting, roster and coaching aggregates "
+                                                         "are not independently reproduced."}}}
+
 class History:
     def __init__(self, importer):
         self.imp = importer
@@ -437,6 +454,8 @@ class History:
         self.reconciliation["conference_projections"] = {"filed": count, "generated_at": data["generated_at"]}
 
     def program_context(self):
+        """Program context and report cards. Each snapshot is filed with its own measurement period, so a completed-season
+        baseline is never read as the current value (independent audit 2026-12-11)."""
         counts = Counter()
         for rel, kind_key, title in (("web/public/v6-program-context.json", "program-context", "Program Context"),
                                      ("web/public/v5-program-report-cards.json", "report-card", "Program Report Card")):
@@ -448,7 +467,8 @@ class History:
                     counts["unresolved"] += 1
                     continue
                 self._file({"record_id": cfa_id("program_history", f"{kind_key}/{p['team']}"), "kind": "program_history",
-                            "title": f"{p['team']}: {title}", "payload": {"program_id": program, **p, "as_of": data.get("knowledge_as_of") or data.get("as_of")},
+                            "title": f"{p['team']}: {title}", "payload": {"program_id": program, **p, "as_of": data.get("knowledge_as_of") or data.get("as_of"),
+                                                                           **snapshot_periods(kind_key, data)},
                             "source_ids": ["cfa-research"], "epistemic": "derived_statistic", "verification": "registered", "provenance": "derived",
                             "facets": {"school": [program], "subject": ["history", kind_key]}, "links": [self.imp.link("documents", ev)]})
                 counts[kind_key] += 1

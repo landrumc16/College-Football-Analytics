@@ -23,7 +23,7 @@ import statistics
 
 from . import expertise
 from .eighth_studies import _boot_diff, _returning
-from .investigations import SEED, _ci, _corr
+from .investigations import SEED, _ci, _corr, canonical
 from .ninth_studies import MIN_ROWS, TACTICAL_LIMIT, _fbs_seasons, _r, _values
 from .sixth_studies import _halves, _inputs, _magnitude, _ols, _protocol, _resid, _supported, context
 
@@ -127,6 +127,7 @@ def balanced_vs_lopsided_sustainability(catalog):
     off_p, def_p = (_r([(v[k], vals[(t, s + 1)][k]) for (t, s), v in vals.items() if (t, s + 1) in vals]) for k in ("off_ppa", "def_ppa"))
     pairs = [(v["off_ppa"], vals[(t, s + 1)]["off_ppa"], v["def_ppa"], vals[(t, s + 1)]["def_ppa"])
              for (t, s), v in vals.items() if (t, s + 1) in vals]
+    pairs = canonical(pairs)
     rng = random.Random(SEED)
     diffs = sorted(_corr([(a, b) for a, b, _, _ in d]) - _corr([(c, e) for _, _, c, e in d])
                    for d in ([pairs[rng.randrange(len(pairs))] for _ in pairs] for _ in range(400)))
@@ -173,6 +174,7 @@ def opponent_adjusted_success_rate(catalog):
                          "next": nxt})
     r_raw = _corr([(r["raw"], r["next"]) for r in rows])
     r_adj = _corr([(r["adj"], r["next"]) for r in rows])
+    rows = canonical(rows)
     rng = random.Random(SEED)
     diffs = sorted(_corr([(r["adj"], r["next"]) for r in d]) - _corr([(r["raw"], r["next"]) for r in d])
                    for d in ([rows[rng.randrange(len(rows))] for _ in rows] for _ in range(400)))
@@ -318,8 +320,9 @@ def preseason_challenger_experiment(catalog):
               "game_mae_gain_challenger_a": round(statistics.fmean(gain_a), 3), "interval_95_challenger_a": ci_a,
               "game_mae_gain_challenger_b": round(effect, 3), "interval_95": ci_b, "replication": halves,
               "seasons_challenger_b_better": seasons_better, "promotion": "none (not authorized)",
-              **_magnitude(f"Challenger B lowers early-season absolute margin error by {effect:+.2f} points per game on average "
-                           f"(positive is better) and beats the baseline in {seasons_better} of {len(per_season)} test seasons.")}
+              **_magnitude(f"Point estimate: Challenger B's early-season absolute margin error is {effect:+.2f} points per game "
+                           f"better on average (positive is better), ahead in {seasons_better} of {len(per_season)} test seasons. "
+                           f"Whether this meets the registered test is stated by the study outcome, not by this estimate.")}
     return _base("preseason-challenger-experiment",
                  "Before a season starts, do recruiting talent and returning production improve a prior-rating forecast of "
                  "team strength and of early-season game margins, under an identical information cutoff?",

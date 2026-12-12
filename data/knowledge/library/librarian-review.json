@@ -1,0 +1,1045 @@
+{
+ "schema": "cfa-librarian-review/1",
+ "reviewed_at": "2026-12-11",
+ "reviewed_by": "Research Librarian (Claude, acting for the institution; AI review, not independent verification)",
+ "scope": "Audit findings LAF-21eb7eafe0 (40 records marked verified with a pending-citation label) and LAF-3d3c2ec7f7 (12 program-specific claims supported only by general references).",
+ "standards": [
+  "Ordinary, established football knowledge needs one citable practical public reference; a formal academic citation is not required.",
+  "Disputed historical claims, program-specific tactical conclusions and original research need stronger evidence: official or primary sources, or two independent citable references.",
+  "References on excluded hosts (ESPN, CBS Sports, Sports-Reference) or terms-pending hosts (Football Study Hall, X&O Labs) do not count toward verification.",
+  "Nothing is overwritten: each change is a new catalog version that records the previous status; earlier versions stay in the catalog and in Git history."
+ ],
+ "limitations": [
+  "This review was performed by an AI system acting as Research Librarian. It is librarian review, not independent factual verification; the blinded external review package remains outstanding.",
+  "Source pages were not fetched by the institution; added references were located through web search results on 2026-12-11."
+ ],
+ "entry_corrections": [
+  {
+   "entry": "pk/signing-periods",
+   "status": "partially_supported",
+   "decision": "qualified",
+   "reason": "The only earlier references were on excluded hosts (ESPN, CBS Sports). An official NCAA.com report now supports the core: the Division I Council adopted a December early signing period in April 2017.",
+   "qualification": "The May 2017 Commissioners Association approval and the first dates (December 20-22, 2017) are not yet confirmed by a citable reference. The early period's dates have changed since 2017; this is a dated policy.",
+   "add_sources": [
+    {
+     "id": "ncaa-early-signing-2017",
+     "title": "DI Council adopts new recruiting model",
+     "url": "https://www.ncaa.com/news/football/article/2017-04-14/college-football-di-council-adopts-new-recruiting-model",
+     "publisher": "NCAA.com",
+     "source_type": "official",
+     "accessed": "2026-12-11",
+     "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "search summary"
+    }
+   ]
+  },
+  {
+   "entry": "pk/2023-clock",
+   "status": "partially_supported",
+   "decision": "corrected",
+   "reason": "Division scope was overgeneralised (ChatGPT Work), confirmed against official NCAA releases on the 2023 delay and the 2024 Division III adoption. The play-count figures came only from excluded hosts; the institution's own evaluation record measured a smaller fall.",
+   "qualification": "The committee projection remains unconfirmed; the 2.5-play figure is the institution's own measurement with its stated play-definition caveats.",
+   "add_sources": [
+    {
+     "id": "ncaa-clock-2023",
+     "title": "Football timing rules approved for Divisions I, II",
+     "url": "https://www.ncaa.org/news/2023/4/21/media-center-football-timing-rules-approved-for-divisions-i-ii.aspx",
+     "publisher": "NCAA",
+     "source_type": "official",
+     "accessed": "2026-12-11",
+     "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "search summary"
+    },
+    {
+     "id": "ncaa-d3-clock-delay-2023",
+     "title": "Football first-down timing rules delayed for next season in Division III",
+     "url": "https://www.ncaa.org/news/2023/6/8/media-center-football-first-down-timing-rules-delayed-for-next-season-in-division-iii.aspx",
+     "publisher": "NCAA",
+     "source_type": "official",
+     "accessed": "2026-12-11",
+     "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "search summary, reconciliation 2026-12-11"
+    },
+    {
+     "id": "ncaa-tech-rules-2024",
+     "title": "Technology rules approved in football",
+     "url": "https://www.ncaa.org/news/2024/4/19/media-center-technology-rules-approved-in-football.aspx",
+     "publisher": "NCAA",
+     "source_type": "official",
+     "accessed": "2026-12-11",
+     "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "search summary, reconciliation 2026-12-11"
+    }
+   ],
+   "knowledge": "In 2023 NCAA Divisions I and II stopped stopping the clock after a first down, except in the last two minutes of each half; Division III, delayed for an impact study, adopted the change for 2024. The rules committee's projection of seven or eight fewer plays per game is not confirmed by a citable reference, and the institution's own measurement found scrimmage plays per FBS game fell about 2.5 from 2022 to 2023.",
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11",
+   "finding": "LAF-79c917aec5"
+  },
+  {
+   "entry": "pk/c1/odd-stack-335",
+   "status": "partially_supported",
+   "decision": "qualified",
+   "reason": "This is a program-specific tactical conclusion, which needs stronger evidence. The alignment and Joe Lee Dunn's popularization are ordinary football knowledge with a citable reference (Wikipedia). The claim that Iowa State's 2017 version became the Big 12's model and was copied rests on one citable reference plus an excluded host (CBS Sports).",
+   "qualification": "Iowa State's 2017 3-3-5 as the Big 12 model is unconfirmed: it needs program-level evidence such as official program material, coaching clinic material, or two independent citable references."
+  },
+  {
+   "entry": "pk/pistol",
+   "status": "partially_supported",
+   "decision": "corrected",
+   "reason": "ChatGPT Work said the cited reference does not substantiate the California attribution; the public encyclopedia entry does carry it (reviewer partly in error), but it is a single, unconfirmed account. Grok's 'adequate' evidence rating is not accepted for a contested origin with one reference.",
+   "qualification": "The earlier-origin account is recorded, not resolved; a dated primary account is needed.",
+   "knowledge": "Chris Ault named and popularized the pistol at Nevada in 2005: the quarterback aligns about four yards behind center with the running back directly behind him. One public account credits an earlier 'Shotgun I' alignment (1999) to a Mill Valley, California coach; no primary source confirming that account has been located.",
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11",
+   "finding": "LAF-79c917aec5"
+  },
+  {
+   "entry": "pk/five-year-clock",
+   "decision": "corrected",
+   "reason": "The librarian's earlier determination that adoption was unknown is outdated: secondary reports located during reconciliation describe a June 2026 adoption and subsequent litigation.",
+   "qualification": "Effective dates and court status must be confirmed from the NCAA before any eligibility statement relies on the new model.",
+   "status": "partially_supported",
+   "knowledge": "Division I athletes traditionally had five years to play four seasons, and the 2020 fall season did not count against eligibility. Public reports say the Division I Cabinet adopted an age-based eligibility model (often called five-in-five) in June 2026; its effective dates, transition rules and litigation status are reported inconsistently and are not yet confirmed from an NCAA release.",
+   "add_sources": [
+    {
+     "id": "morganlewis-5in5-2026",
+     "title": "NCAA 5-in-5 rule faces legal challenges as college football season nears",
+     "url": "https://www.morganlewis.com/pubs/2026/08/ncaa-5-in-5-rule-faces-legal-challenges-as-college-football-season-nears",
+     "publisher": "Morgan Lewis",
+     "source_type": "law firm analysis",
+     "accessed": "2026-12-11",
+     "restrictions": "Public news or reference page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "search summary, reconciliation 2026-12-11"
+    },
+    {
+     "id": "denvergazette-5in5-2026",
+     "title": "The NCAA's new 5-in-5 rule is here",
+     "url": "https://www.denvergazette.com/2026/08/14/the-ncaas-new-5-in-5-rule-is-here-and-it-should-make-things-simpler-college-football-insider/",
+     "publisher": "Denver Gazette",
+     "source_type": "news",
+     "accessed": "2026-12-11",
+     "restrictions": "Public news or reference page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "search summary, reconciliation 2026-12-11"
+    }
+   ],
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11",
+   "finding": "LAF-79c917aec5"
+  },
+  {
+   "entry": "pk/c1/air-raid-principles",
+   "status": "partially_supported",
+   "decision": "corrected",
+   "knowledge": "The Air Raid, developed by Hal Mumme and Mike Leach at Iowa Wesleyan, Valdosta State and Kentucky, is a pass-oriented system built on repeating a small set of passing concepts (such as mesh, four verticals, Y-stick and shallow) with simple teaching and wide line splits. Pass frequency, tempo and formation variety differ by staff and season. It drew on LaVell Edwards' BYU passing game; specific borrowings from other coaches need direct evidence.",
+   "reason": "ChatGPT Work: a typical pass share, 'many formations' and 'wins by' were presented as defining or causal properties, and specific borrowings exceeded the references. Accepted: the narrower statement is what the citable references support.",
+   "qualification": "No numeric pass share is part of the definition; borrowing claims beyond BYU await a direct coaching account.",
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11",
+   "finding": "LAF-79c917aec5"
+  },
+  {
+   "entry": "pk/spread-passing",
+   "status": "partially_supported",
+   "decision": "corrected",
+   "knowledge": "Hal Mumme built the Air Raid after studying LaVell Edwards' BYU passing game, and Mike Leach carried and extended it. Influences credited to Bill Walsh and Mouse Davis's run-and-shoot are commonly reported but are not established by a citable reference held here.",
+   "reason": "Both reviewers flagged this claim; the librarian's earlier 'confirmed' determination is withdrawn. Its references were an excluded host, a malformed Wikipedia link (now repaired) and a FiveThirtyEight article on a defunct host.",
+   "qualification": "The Walsh and run-and-shoot influences need a primary interview or two independent citable accounts.",
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11",
+   "finding": "LAF-79c917aec5"
+  },
+  {
+   "entry": "pk/c2/fire-zone",
+   "status": "partially_supported",
+   "decision": "corrected",
+   "knowledge": "A zone blitz pairs pressure with zone coverage, often dropping a lineman into coverage while a linebacker or defensive back rushes. The common fire-zone form rushes five with three deep and three underneath defenders; other fire-zone coverages exist. Its development is credited to several coaches, including Bill Arnsparger in the 1970s and Dick LeBeau, who popularized it; invention priority is unresolved.",
+   "reason": "Internal contradiction confirmed: this entry said Dick LeBeau 'built and named' the zone blitz while the library's origin record credits Arnsparger's 1970s defenses and keeps priority unresolved. Both reviewers flagged it.",
+   "qualification": "Origin is recorded as disputed in the contested-origin record.",
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11",
+   "finding": "LAF-79c917aec5"
+  },
+  {
+   "entry": "pk/c1/gap-vs-zone-blocking",
+   "decision": "corrected",
+   "knowledge": "Gap (or man) run schemes block down on the defender inside each lineman and often pull a backside lineman to lead through the hole; power typically pulls the backside guard, and counter shows flow one way before attacking the other. Zone schemes assign areas rather than men and use the same rules against any front; inside zone can seek vertical displacement as well as lateral movement.",
+   "reason": "ChatGPT Work: the zone description as purely lateral was too absolute. Accepted.",
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11",
+   "finding": "LAF-79c917aec5"
+  },
+  {
+   "entry": "pk/2013-targeting",
+   "decision": "corrected",
+   "knowledge": "Targeting became a separate 15-yard foul in 2008 and from 2013 also carried disqualification. Under the 2013 replay process an ejection could be reversed while the yardage stood; replay and penalty handling changed in later seasons, from 2019 replay must confirm every element, and from 2020 a disqualified player may remain in the team area.",
+   "reason": "The 2013 statement that replay could overturn the ejection but not the yardage was not bounded to 2013 (ChatGPT Work); accepted.",
+   "qualification": "The filed NCAA links were reported redirecting to a generic news page; a link check is assigned.",
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11",
+   "finding": "LAF-79c917aec5"
+  },
+  {
+   "entry": "pk/1906-forward-pass",
+   "status": "disputed",
+   "decision": "corrected",
+   "knowledge": "The forward pass became legal for the 1906 season with heavy restrictions. The first legal completion has traditionally been credited to Saint Louis University's Bradbury Robinson (accounts give different September 1906 dates); a September 2026 Bates College account, drawing on contemporary reports, credits a Bates completion on September 22, 1906. Priority is disputed.",
+   "reason": "ChatGPT Work identified the new Bates claim; confirmed by the Bates athletics account located during reconciliation. Grok's 'standard historical fact' did not address the first-completion attribution.",
+   "qualification": "Resolving priority needs dated original game reports distinguishing attempts, completions and college-versus-college games.",
+   "add_sources": [
+    {
+     "id": "bates-forward-pass-2026",
+     "title": "The revolution began on Garcelon Field",
+     "url": "https://gobatesbobcats.com/news/2026/9/22/football-the-revolution-began-here.aspx",
+     "publisher": "Bates College Athletics",
+     "source_type": "official institution",
+     "accessed": "2026-12-11",
+     "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "search summary, reconciliation 2026-12-11"
+    }
+   ],
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11",
+   "finding": "LAF-79c917aec5"
+  },
+  {
+   "entry": "pk/2018-portal-redshirt",
+   "decision": "corrected",
+   "knowledge": "In June 2018 the Division I Council replaced permission-to-contact with a notification rule (schools enter a requesting athlete in a national database within two business days), and approved letting football players appear in up to four games a season without using a season of competition, from the 2018 season. The transfer database launched in October 2018.",
+   "reason": "'The same month' wrongly tied the four-game rule to the October database launch (ChatGPT Work); accepted.",
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11",
+   "finding": "LAF-79c917aec5"
+  },
+  {
+   "entry": "pk/scholarship-limits",
+   "status": "partially_supported",
+   "decision": "corrected",
+   "knowledge": "For decades FBS programs could hold 85 full football scholarships at a time. Under the 2025 House settlement, Division I schools that opt in replace scholarship limits with roster limits; football's roster limit is 105, within which every player may receive a scholarship, and designated student-athletes are exempt from the count. Schools that do not opt in are not under these limits.",
+   "reason": "Opt-in scope and the designated student-athlete exemption were missing (ChatGPT Work); confirmed against the NCAA implementation Q&A.",
+   "qualification": "Exemption details and later amendments must be read from the controlling NCAA document for the year in question.",
+   "add_sources": [
+    {
+     "id": "ncaa-house-implementation-qa",
+     "title": "Question and Answer: Implementation of the House Settlement",
+     "url": "https://ncaaorg.s3.amazonaws.com/governance/d1/legislation/2024-25/July2025D1Gov_PhaseFourSetQuestionandAnswer.pdf",
+     "publisher": "NCAA",
+     "source_type": "official",
+     "accessed": "2026-12-11",
+     "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "search summary, reconciliation 2026-12-11"
+    }
+   ],
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11",
+   "finding": "LAF-79c917aec5"
+  },
+  {
+   "entry": "pk/redshirt",
+   "status": "partially_supported",
+   "decision": "corrected",
+   "knowledge": "Since 2018-19 a Division I football player may appear in up to four games in a season and keep that season of competition. A later NCAA blanket waiver excluded postseason games (conference championships, bowls and playoff games) from that count; how the June 2026 age-based eligibility model interacts with the rule is not yet confirmed.",
+   "reason": "The statement presented the 2018 rule as complete and current (ChatGPT Work); a postseason blanket waiver and the 2026 eligibility model are confirmed by public reports.",
+   "qualification": "Season-specific waivers must be read for each year; the waiver's effective seasons need an NCAA release.",
+   "add_sources": [
+    {
+     "id": "on3-redshirt-postseason-waiver",
+     "title": "NCAA approves blanket waiver excluding postseason competition from 4-game redshirt rule",
+     "url": "https://www.on3.com/news/ncaa-approves-blanket-waiver-excluding-postseason-competition-from-4-game-redshirt-rule/",
+     "publisher": "On3",
+     "source_type": "news",
+     "accessed": "2026-12-11",
+     "restrictions": "Public news or reference page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "search summary, reconciliation 2026-12-11"
+    }
+   ],
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11",
+   "finding": "LAF-79c917aec5"
+  },
+  {
+   "entry": "pk/draft-eligibility",
+   "status": "partially_supported",
+   "decision": "corrected",
+   "knowledge": "NFL draft eligibility requires that a player be at least three years removed from high school. Players with college eligibility remaining must apply to the league for early entry; players who have used their eligibility enter without a petition.",
+   "reason": "The either/or wording made exhausting college eligibility an alternative to the three-year threshold (ChatGPT Work); accepted.",
+   "qualification": "NFL rules only; the round count and procedures are dated league rules.",
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11",
+   "finding": "LAF-79c917aec5"
+  },
+  {
+   "entry": "pk/commitment",
+   "status": "partially_supported",
+   "decision": "corrected",
+   "knowledge": "A verbal commitment does not bind a recruit. In October 2024 the Division I Council ended the National Letter of Intent program and moved its protections into NCAA recruiting rules; signing the school's written athletics aid agreement now provides the binding recruiting protections.",
+   "reason": "The entry's open question is answered: public reports confirm the October 2024 change (ChatGPT Work cited the official announcement).",
+   "qualification": "An NCAA primary reference should replace the news references.",
+   "add_sources": [
+    {
+     "id": "yahoo-nli-2024",
+     "title": "NCAA votes to eliminate national letters of intent",
+     "url": "https://sports.yahoo.com/ncaa-votes-eliminate-national-letters-220230178.html",
+     "publisher": "Yahoo Sports",
+     "source_type": "news",
+     "accessed": "2026-12-11",
+     "restrictions": "Public news or reference page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "search summary, reconciliation 2026-12-11"
+    },
+    {
+     "id": "247-nli-2024",
+     "title": "National Letter of Intent program nixed by NCAA council for new sign-aid agreements",
+     "url": "https://247sports.com/article/national-letter-of-intent-program-in-recruiting-nixed-by-ncaa-council-for-new-sign-aid-agreements-237693614/",
+     "publisher": "247Sports",
+     "source_type": "news",
+     "accessed": "2026-12-11",
+     "restrictions": "Public news or reference page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "search summary, reconciliation 2026-12-11"
+    }
+   ],
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11",
+   "finding": "LAF-79c917aec5"
+  },
+  {
+   "entry": "pk/c3/signing-instrument",
+   "status": "partially_supported",
+   "decision": "corrected",
+   "knowledge": "A verbal commitment is non-binding; signing makes it binding. The early signing period moved to the first week of December in 2024. Since October 2024 the binding document is the school's athletics aid agreement; the National Letter of Intent program has ended.",
+   "reason": "The 'reported both ways' uncertainty is resolved by the October 2024 Division I Council action (see pk/commitment).",
+   "add_sources": [
+    {
+     "id": "yahoo-nli-2024b",
+     "title": "NCAA votes to eliminate national letters of intent",
+     "url": "https://sports.yahoo.com/ncaa-votes-eliminate-national-letters-220230178.html",
+     "publisher": "Yahoo Sports",
+     "source_type": "news",
+     "accessed": "2026-12-11",
+     "restrictions": "Public news or reference page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "search summary, reconciliation 2026-12-11"
+    }
+   ],
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11",
+   "finding": "LAF-79c917aec5"
+  },
+  {
+   "entry": "pk/new/wishbone-name",
+   "status": "partially_supported",
+   "decision": "corrected",
+   "knowledge": "Accounts attribute the wishbone's name to a 1968 exchange in which a sportswriter, usually identified as Mickey Herskowitz, likened Texas's new backfield to a pulley bone and Darrell Royal settled on 'wishbone'. The timing and exact wording differ between accounts.",
+   "reason": "The librarian's downgrade (the only reference was on an excluded host) is superseded: two citable public accounts were located. ChatGPT Work pointed to a Texas retrospective; Grok rated the claim correct without new evidence.",
+   "qualification": "An attributed anecdote, not a documented naming sequence.",
+   "add_sources": [
+    {
+     "id": "houstonchronicle-wishbone-50",
+     "title": "50 years later: Texas vs. Houston, the wishbone, integration and a tie that binds",
+     "url": "https://www.houstonchronicle.com/texas-sports-nation/college/article/50-years-later-Texas-vs-Houston-the-wishbone-13241335.php",
+     "publisher": "Houston Chronicle",
+     "source_type": "news",
+     "accessed": "2026-12-11",
+     "restrictions": "Public news or reference page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "search summary, reconciliation 2026-12-11"
+    },
+    {
+     "id": "popik-wishbone",
+     "title": "Wishbone offense (football formation)",
+     "url": "https://barrypopik.com/blog/wishbone_offense_football_formation",
+     "publisher": "The Big Apple (Barry Popik)",
+     "source_type": "reference",
+     "accessed": "2026-12-11",
+     "restrictions": "Public news or reference page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "search summary, reconciliation 2026-12-11"
+    }
+   ],
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11",
+   "finding": "LAF-79c917aec5"
+  },
+  {
+   "entry": "pk/c4/second-level-run-fits",
+   "status": "partially_supported",
+   "decision": "corrected",
+   "knowledge": "Second-level run fits coordinate linebackers and safeties with the front and coverage to close running lanes, with force and alley players defined on each side. Some systems assign gaps by front call; others teach leverage-based fit concepts that adapt without memorizing a gap for every front. A defender who leaves his responsibility can open a cutback lane.",
+   "reason": "The gap-based approach was presented as universal while one of its own references contrasts gap fits with concept fits (ChatGPT Work, which read the AFCA article); accepted as the narrower statement.",
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11",
+   "finding": "LAF-79c917aec5"
+  }
+ ],
+ "determinations": [
+  {
+   "record_id": "urn:cfa:historical_event:a699d777-b42e-5c52-830c-b3224da54cc3",
+   "title": "Forward pass legalized (1906)",
+   "check": "epistemic_consistency",
+   "entry": "pk/1906-forward-pass",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:historical_event:89de186a-c2fa-5124-89b1-377200c9dde2",
+   "title": "Six-point touchdown and four downs (1912)",
+   "check": "epistemic_consistency",
+   "entry": "pk/1912-scoring",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:historical_event:2b5a7745-318e-5eb5-8475-909aa31353b9",
+   "title": "Two-point conversion adopted (1958)",
+   "check": "epistemic_consistency",
+   "entry": "pk/1958-two-point",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:historical_event:98340c1d-36b9-568a-9be2-df34cbce0057",
+   "title": "Overtime replaces ties in the top division (1996)",
+   "check": "epistemic_consistency",
+   "entry": "pk/1996-overtime",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:historical_event:fadd7695-25d1-51ca-82ed-3a23d48de2d2",
+   "title": "Bowl Championship Series begins (1998 season)",
+   "check": "epistemic_consistency",
+   "entry": "pk/bcs",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:historical_event:39db4643-489b-53ff-b2d6-f8629da950bf",
+   "title": "Four-team College Football Playoff (2014 season)",
+   "check": "epistemic_consistency",
+   "entry": "pk/2014-cfp",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:historical_event:6eca39a2-bc85-5a13-bfca-270690f5be24",
+   "title": "Transfer portal and four-game redshirt rule (2018)",
+   "check": "epistemic_consistency",
+   "entry": "pk/2018-portal-redshirt",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:historical_event:3f1d3719-4766-54c0-9cc3-6e6b2cb5f608",
+   "title": "Name, image and likeness interim policy (2021)",
+   "check": "epistemic_consistency",
+   "entry": "pk/2021-nil",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:historical_event:096456e2-497d-517d-8b9e-1ae7d7022d28",
+   "title": "Twelve-team College Football Playoff (2024 season)",
+   "check": "epistemic_consistency",
+   "entry": "pk/2024-twelve-team",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:era:96471451-0114-526c-ac5d-1e0074eacc05",
+   "title": "Playoff era",
+   "check": "epistemic_consistency",
+   "entry": "pk/era/playoff",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference",
+   "note": "Era boundaries are a project convention anchored to cited events; the record text already says so."
+  },
+  {
+   "record_id": "urn:cfa:eligibility_policy:babf1b75-4110-5286-8649-24c9b6211a42",
+   "title": "Redshirt",
+   "check": "epistemic_consistency",
+   "entry": "pk/redshirt",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:eligibility_policy:524eda34-668e-5e16-865c-501c403cbfe6",
+   "title": "Eligibility clock",
+   "check": "epistemic_consistency",
+   "entry": "pk/five-year-clock",
+   "decision": "qualified",
+   "outcome": "verified core; qualification added on the five-in-five change"
+  },
+  {
+   "record_id": "urn:cfa:eligibility_policy:faad1dc9-f77f-509e-994c-55c45f6e9c25",
+   "title": "Signing periods",
+   "check": "epistemic_consistency",
+   "entry": "pk/signing-periods",
+   "decision": "qualified",
+   "outcome": "provisional (core supported by a citable reference; details open)"
+  },
+  {
+   "record_id": "urn:cfa:eligibility_policy:24dc4251-ac5f-5d47-b8bf-8725f57fbb10",
+   "title": "Transfer portal and windows",
+   "check": "epistemic_consistency",
+   "entry": "pk/transfer-portal",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:eligibility_policy:40e7880d-30a0-57da-a1f4-0f5f158b9f0c",
+   "title": "Scholarship and roster limits",
+   "check": "epistemic_consistency",
+   "entry": "pk/scholarship-limits",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:eligibility_policy:38cc4016-c539-5674-9ef9-e499839ea536",
+   "title": "Early entry",
+   "check": "epistemic_consistency",
+   "entry": "pk/early-entry",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:concept_lineage:caf98faa-dd62-5445-af35-fa1182c7efa6",
+   "title": "From the T to option football",
+   "check": "epistemic_consistency",
+   "entry": "pk/option-lineage",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:concept_lineage:a37b7e9c-e09d-5289-846d-a4e944e3d07b",
+   "title": "Spread passing lineage",
+   "check": "epistemic_consistency",
+   "entry": "pk/spread-passing",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:concept_lineage:ac55ced0-820a-5fc5-b7a2-3bedbe01926d",
+   "title": "From shotgun option runs to RPOs",
+   "check": "epistemic_consistency",
+   "entry": "pk/shotgun-to-rpo",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:concept_lineage:bacfdc5c-4fe7-5c91-bd25-79895f02585d",
+   "title": "From spot-drop zone to pattern matching",
+   "check": "epistemic_consistency",
+   "entry": "pk/pattern-matching",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:concept_lineage:4dd8788f-903c-52d2-b0e3-5cc7b1299b9b",
+   "title": "Emergence of the pistol",
+   "check": "epistemic_consistency",
+   "entry": "pk/pistol",
+   "decision": "qualified",
+   "outcome": "provisional (core supported by a citable reference; details open)"
+  },
+  {
+   "record_id": "urn:cfa:era:57cc2bb9-6d86-56bc-86da-2bdd6206528b",
+   "title": "Pre-forward-pass era",
+   "check": "epistemic_consistency",
+   "entry": "pk/era/pre-forward-pass",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference",
+   "note": "Era boundaries are a project convention anchored to cited events; the record text already says so."
+  },
+  {
+   "record_id": "urn:cfa:era:15d64549-f3b2-5972-9ea9-ac82c82a760a",
+   "title": "Early modern era",
+   "check": "epistemic_consistency",
+   "entry": "pk/era/early-modern",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference",
+   "note": "Era boundaries are a project convention anchored to cited events; the record text already says so."
+  },
+  {
+   "record_id": "urn:cfa:era:3a227fed-6793-571b-9063-f9ef8a50c6dc",
+   "title": "T-formation and option era",
+   "check": "epistemic_consistency",
+   "entry": "pk/era/t-and-option",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference",
+   "note": "Era boundaries are a project convention anchored to cited events; the record text already says so."
+  },
+  {
+   "record_id": "urn:cfa:era:0ed85414-195e-5760-8d5c-9fb9d85aab84",
+   "title": "BCS era",
+   "check": "epistemic_consistency",
+   "entry": "pk/era/bcs",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference",
+   "note": "Era boundaries are a project convention anchored to cited events; the record text already says so."
+  },
+  {
+   "record_id": "urn:cfa:era:df63022b-477a-54c8-9484-839c78d538e6",
+   "title": "Four-team College Football Playoff era",
+   "check": "epistemic_consistency",
+   "entry": "pk/era/four-team-cfp",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference",
+   "note": "Era boundaries are a project convention anchored to cited events; the record text already says so."
+  },
+  {
+   "record_id": "urn:cfa:era:5f81bce6-1018-5394-acb9-39796e0aaf36",
+   "title": "Transfer portal, NIL and twelve-team playoff era",
+   "check": "epistemic_consistency",
+   "entry": "pk/era/portal-nil-twelve",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference",
+   "note": "Era boundaries are a project convention anchored to cited events; the record text already says so."
+  },
+  {
+   "record_id": "urn:cfa:historical_event:edc8b9d2-eea5-5794-a922-95aa1c469076",
+   "title": "First intercollegiate football game (1869)",
+   "check": "epistemic_consistency",
+   "entry": "pk/1869-first-game",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:historical_event:0c6b79a3-acb1-5fbf-90fe-9967bda86fe1",
+   "title": "National governing body formed (1906)",
+   "check": "epistemic_consistency",
+   "entry": "pk/ncaa-origin",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:historical_event:e2e99977-ca76-5776-8da0-b1ba4bda303b",
+   "title": "AP poll begins (1936)",
+   "check": "epistemic_consistency",
+   "entry": "pk/1936-ap-poll",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:historical_event:51560828-2e4f-5a28-b58f-619486a75d16",
+   "title": "Coaches poll begins (1950)",
+   "check": "epistemic_consistency",
+   "entry": "pk/1950-coaches-poll",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:historical_event:47a765cd-4a38-57e6-81f2-ac8a22d7af6c",
+   "title": "Division I split (1978)",
+   "check": "epistemic_consistency",
+   "entry": "pk/1978-split",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:historical_event:e599fb50-9d99-5217-b6a5-937e9243abde",
+   "title": "FBS and FCS names adopted (2006)",
+   "check": "epistemic_consistency",
+   "entry": "pk/2006-names",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:historical_event:d6f94f52-aef2-5a74-aebf-0867f814181a",
+   "title": "Bowl Coalition and Bowl Alliance (1992, 1995)",
+   "check": "epistemic_consistency",
+   "entry": "pk/bowl-arrangements",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:historical_event:adde0cdb-8726-527d-ace8-6fecd0fa9db5",
+   "title": "Targeting ejection (2013)",
+   "check": "epistemic_consistency",
+   "entry": "pk/2013-targeting",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:historical_event:bf4e3ae9-b710-5027-84d6-7d8c16a8773f",
+   "title": "First-down clock rule (2023)",
+   "check": "epistemic_consistency",
+   "entry": "pk/2023-clock",
+   "decision": "qualified",
+   "outcome": "provisional (core supported by a citable reference; details open)"
+  },
+  {
+   "record_id": "urn:cfa:historical_event:5676f93b-79f3-5231-adfb-2f5ae855fd85",
+   "title": "Roster limits replace scholarship limits (2025)",
+   "check": "epistemic_consistency",
+   "entry": "pk/2025-house",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:historical_event:3d6facde-8f75-529d-ae3d-5d8ceb22c780",
+   "title": "Field goal worth three points (1909)",
+   "check": "epistemic_consistency",
+   "entry": "pk/1909-field-goal",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:historical_event:f2507712-a304-5c97-bfa3-cb61e4b437f0",
+   "title": "Seven players on the line (1910)",
+   "check": "epistemic_consistency",
+   "entry": "pk/1910-seven-on-line",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:historical_event:b506fac9-a6b4-50bc-b64e-89f612db420f",
+   "title": "Helmets required (1939)",
+   "check": "epistemic_consistency",
+   "entry": "pk/1939-helmets",
+   "decision": "confirmed",
+   "outcome": "verified under the practical standard; evidence label corrected to practical_reference"
+  },
+  {
+   "record_id": "urn:cfa:concept:1cec909f-5132-525b-a8d7-70d9b1388320",
+   "title": "Air Raid offense",
+   "check": "program_specific_claims",
+   "entry": "pk/c1/air-raid-principles",
+   "decision": "qualified",
+   "reason": "Re-reviewed in the audit reconciliation (LAF-79c917aec5): corrected to the influences and teaching principles the cited sources support.",
+   "statement_sha256": "7204fd4f199e3790c23e7dae2c67731c8946251ff9fb9e720bdd81969b7101d8",
+   "previous": {
+    "decision": "confirmed",
+    "statement_sha256": "56a0c6d74b9824059b78421dd92afc2d53328492acf5ddd3d526d008781c3135"
+   },
+   "reviewed_at": "2026-12-11"
+  },
+  {
+   "record_id": "urn:cfa:concept:d81e9e94-cb5e-5730-b410-26f5427d01c9",
+   "title": "3-3-5 (odd stack) defense",
+   "check": "program_specific_claims",
+   "entry": "pk/c1/odd-stack-335",
+   "decision": "qualified",
+   "reason": "The Iowa State 2017 clause is qualified (see entry correction pk/c1/odd-stack-335).",
+   "statement_sha256": "9c9ef1e891e7768bce84e0d59d928210db587f087ce6c1522b46770d427c4cbf"
+  },
+  {
+   "record_id": "urn:cfa:concept:c3dbc3a0-a4c5-5a9c-9f71-76429eb11fca",
+   "title": "Zone blitz (fire zone)",
+   "check": "program_specific_claims",
+   "entry": "pk/c2/fire-zone",
+   "decision": "confirmed",
+   "reason": "False positive: the matched school name is \"Pittsburgh\", meaning the NFL Steelers in Dick LeBeau's history, not a college program. The record has three citable references.",
+   "statement_sha256": "5b4cec0361b7d0e1df2f2c5c7d9edc6a930d962804a8205ce10da79efa67fa41"
+  },
+  {
+   "record_id": "urn:cfa:knowledge_claim:ca27c182-1f5c-5dfa-85c9-6f20590c2e22",
+   "title": "T formation to option offenses",
+   "check": "program_specific_claims",
+   "entry": "pk/option-lineage",
+   "decision": "confirmed",
+   "reason": "The split-T, veer and wishbone attributions are established history with two citable references; credit is worded as attribution.",
+   "statement_sha256": "1c5cf9042e738cc3b8d937ba074f3bc20432f8f5257cf44a4bc33d37f5b22d19"
+  },
+  {
+   "record_id": "urn:cfa:knowledge_claim:e4a766ef-bae8-5633-9689-bbbd96df99f7",
+   "title": "Spread passing lineage",
+   "check": "program_specific_claims",
+   "entry": "pk/spread-passing",
+   "decision": "qualified",
+   "reason": "Re-reviewed in the audit reconciliation (LAF-79c917aec5): the FiveThirtyEight reference is on a defunct host, so the entry is partially supported; the BYU and Air Raid lineage is ordinary football history.",
+   "statement_sha256": "cb92a2a73152e20e463d312784fcc25a29c8e206def42de6d7774562da8f1b8f",
+   "previous": {
+    "decision": "confirmed",
+    "statement_sha256": "5cfaee2b294edca0a2d4100a66f93bb74cfa8babba67aabad2c17f65e44c4640"
+   },
+   "reviewed_at": "2026-12-11"
+  },
+  {
+   "record_id": "urn:cfa:knowledge_claim:db3dce9a-4162-5ecc-82e3-9933df365b23",
+   "title": "The pistol",
+   "check": "program_specific_claims",
+   "entry": "pk/pistol",
+   "decision": "qualified",
+   "reason": "Re-reviewed in the audit reconciliation (LAF-79c917aec5): Nevada popularization is established; the high-school origin is stated as reported.",
+   "statement_sha256": "35494ef3e93d71150252e1a1f541449e68bbe8cc93f03dbe4e2caa031a42045e",
+   "previous": {
+    "decision": "qualified",
+    "statement_sha256": "c87938fb9d478bcb08783b70ed2b84b5b0eea8da4f83ca0c22ac02c3a1dcdc07"
+   },
+   "reviewed_at": "2026-12-11"
+  },
+  {
+   "record_id": "urn:cfa:knowledge_claim:90414e26-f283-5bed-b023-54bda04d1a13",
+   "title": "Naming the wishbone",
+   "check": "program_specific_claims",
+   "entry": "pk/new/wishbone-name",
+   "decision": "qualified",
+   "reason": "Re-reviewed in the audit reconciliation (LAF-79c917aec5): reinstated as partially supported on permitted accounts of the naming; it remains an anecdote as reported.",
+   "statement_sha256": "e8f361e17f209ede8e8b2dae56ed3b66ed7baeb20cc8c09484bdac753be62db6",
+   "previous": {
+    "decision": "downgraded",
+    "statement_sha256": "7ae815cbcb63a999bef64288a2008385f2f82c18d8309405287229dfa1458b33"
+   },
+   "reviewed_at": "2026-12-11"
+  },
+  {
+   "record_id": "urn:cfa:knowledge_claim:9820ab68-8377-5a63-9e29-8e7ac6a35206",
+   "title": "Air Raid philosophy and core concepts",
+   "check": "program_specific_claims",
+   "entry": "pk/c1/air-raid-principles",
+   "decision": "qualified",
+   "reason": "Re-reviewed in the audit reconciliation (LAF-79c917aec5): corrected to the influences and teaching principles the cited sources support.",
+   "statement_sha256": "7b63819b80b1235c0d860ff2aea576c96acfb446d9ed8011689429cea3c5ad15",
+   "previous": {
+    "decision": "confirmed",
+    "statement_sha256": "3e8bc70e409d1d74309aae2709b23370aaa6b23c8f72f43268b9a13835b27856"
+   },
+   "reviewed_at": "2026-12-11"
+  },
+  {
+   "record_id": "urn:cfa:knowledge_claim:45a07ccf-1479-554d-ba81-0a5fd7d2a6bd",
+   "title": "Zone read origin and spread to Meyer",
+   "check": "program_specific_claims",
+   "entry": "pk/c1/zone-read-origin",
+   "decision": "confirmed",
+   "reason": "Two independent publishers (PFF, Sports Illustrated) agree on the Glenville State origin and its path to Urban Meyer.",
+   "statement_sha256": "79f3f3653f942f76d95ce407686960ba1a632e4ec78fd440bf6d0909bba34a62"
+  },
+  {
+   "record_id": "urn:cfa:knowledge_claim:c258ec6c-eb4c-5c0f-ac10-e9394317a41c",
+   "title": "3-3-5 odd stack as an answer to the spread",
+   "check": "program_specific_claims",
+   "entry": "pk/c1/odd-stack-335",
+   "decision": "qualified",
+   "reason": "Qualified (see entry correction pk/c1/odd-stack-335).",
+   "statement_sha256": "ee80bfe5586a93a31fb4e1c50d07d9b0d0dd614291d673431ee56e603ee50cf1"
+  },
+  {
+   "record_id": "urn:cfa:knowledge_claim:d459d838-3fd6-5946-bd30-7a362cf79abd",
+   "title": "Quarters coverage and safety run support",
+   "check": "program_specific_claims",
+   "entry": "pk/c1/quarters-run-fit",
+   "decision": "confirmed",
+   "reason": "Two citable references. TCU is named as the common reference point, not as a program-specific measured conclusion.",
+   "statement_sha256": "d3ee867f3492553eb2e5ab0821a2013915304950c13ea201cf7a146eefaef50c"
+  },
+  {
+   "record_id": "urn:cfa:concept:c65d782a-5c23-5a39-ac15-f2dcc98301a8",
+   "title": "The Air Raid lineage",
+   "check": "program_specific_claims",
+   "entry": "coach/tree-air-raid",
+   "decision": "confirmed",
+   "reason": "Two citable references for a widely documented coaching lineage.",
+   "statement_sha256": "5874d54a7768f38bc59b22ef5a03d64644d504fdcf48516dc7da91f4652fd913"
+  }
+ ],
+ "defunct_hosts": {
+  "fivethirtyeight.com": "FiveThirtyEight was closed in 2025; reviewer ChatGPT Work observed its article links redirecting to unrelated news on 2026-12-11. A reader cannot check a reference there, so it does not count as support."
+ },
+ "source_corrections": [
+  {
+   "id": "wiki-air-raid",
+   "url": "https://en.wikipedia.org/wiki/Air_raid_offense",
+   "reason": "Malformed host (www.wikipedia.org has no article paths); the language subdomain was missing. Found by ChatGPT Work, confirmed by the source-link check."
+  }
+ ],
+ "record_corrections": [
+  {
+   "id": "gap/coaching-lineages",
+   "decision": "corrected",
+   "reason": "The absolute absence claim is contradicted by the library: named origin and lineage records (pistol, option, Air Raid, zone blitz) exist. ChatGPT Work flagged it; the library-wide gap check confirmed it.",
+   "finding": "LAF-bcfe993070",
+   "set": {
+    "title": "Coaching trees are not systematically recorded",
+    "definition": "The library holds named historical origins and lineages taken from public references (for example the pistol, option football, the Air Raid and the zone blitz), but no systematic coaching-tree or mentorship inventory. Building one waits on a dated scope decision and permitted sources."
+   },
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11"
+  },
+  {
+   "id": "gap/team-scheme-labels",
+   "decision": "corrected",
+   "reason": "Contradicted by named program-scheme statements already in the library (Nevada's pistol, Texas's wishbone, Iowa State's 2017 defense). ChatGPT Work rated it incorrect; Grok rated it correct.",
+   "finding": "LAF-bcfe993070",
+   "set": {
+    "title": "No charted current team-scheme classifications",
+    "definition": "The library records historical, source-based statements that named programs used a scheme, but no current team-scheme classification built from charting or film. That needs permitted film or charting and the inter-rater protocol."
+   },
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11"
+  },
+  {
+   "id": "gap/film-references",
+   "decision": "corrected",
+   "reason": "Overstated: freely readable coaching-education articles (for example AFCA and USA Football) are cited as public references, while no film or broadcast archive is licensed and the ME cabinet holds no records (checked 2026-12-11).",
+   "finding": "LAF-bcfe993070",
+   "set": {
+    "title": "No licensed film or broadcast archive",
+    "definition": "No film library or broadcast archive is licensed to the project and the ME cabinet holds no records (inventory checked 2026-12-11). Freely readable coaching-education articles are cited only as public references."
+   },
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11"
+  },
+  {
+   "id": "gap/player-evaluations",
+   "decision": "qualified",
+   "reason": "True within the inventory but stated as a universal; bounded to a dated inventory (ChatGPT Work).",
+   "finding": "LAF-bcfe993070",
+   "set": {
+    "definition": "As of the 2026-12-11 inventory the library holds no individual player grades or classifications; technique and position rubrics are general definitions only."
+   },
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11"
+  },
+  {
+   "id": "gap/seasons-2014-2015",
+   "decision": "corrected",
+   "reason": "False: the catalog holds 1,550 games for 2014 and 1,517 for 2015, with team tables, from the approved backfill, and studies use 2014-2025. Found by the library-wide gap inventory check; neither reviewer saw this record.",
+   "finding": "LAF-bcfe993070",
+   "set": {
+    "title": "Seasons 2014 and 2015 come from the approved backfill",
+    "definition": "Seasons 2014 and 2015 are held from the approved backfill rather than the original retained archive; studies state which seasons they use. Earlier seasons are not held."
+   },
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11"
+  },
+  {
+   "id": "gap/historical-citations",
+   "decision": "qualified",
+   "reason": "Outdated: under the owner-approved practical standard (2026-12-09) many dated statements are verified with practical public references; the remaining ones are tracked individually.",
+   "finding": "LAF-bcfe993070",
+   "set": {
+    "title": "Some dated statements still await citations",
+    "definition": "Dated rules, era boundaries and historical claims are verified only where a citable practical public reference covers them; the rest stay pending individually and are listed in the research queue."
+   },
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11"
+  },
+  {
+   "id": "term/personnel-10",
+   "decision": "corrected",
+   "reason": "The 'uses' relation made the grouping 'built from' the Air Raid, reversing the dependence: a scheme uses a personnel grouping, not the other way round. Found by ChatGPT Work; the relation-direction check found no other instance.",
+   "finding": "LAF-c4e3f62a49",
+   "set": {
+    "definition": "One running back, no tight end, four wide receivers. Many offenses, including Air Raid teams, use this grouping; it is not tied to one system."
+   },
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11",
+   "remove_relations": [
+    {
+     "type": "uses",
+     "target": "offense/air-raid"
+    }
+   ]
+  },
+  {
+   "id": "term/personnel-21",
+   "decision": "corrected",
+   "reason": "'usually a fullback' implied that the backs are fullbacks; a fullback commonly fills one of the two back roles (ChatGPT Work).",
+   "finding": "LAF-79c917aec5",
+   "set": {
+    "definition": "Two running backs (one is often a fullback) and one tight end."
+   },
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11"
+  },
+  {
+   "id": "offense/air-raid",
+   "decision": "corrected",
+   "reason": "High tempo and four or more receivers were presented as defining properties (ChatGPT Work).",
+   "finding": "LAF-79c917aec5",
+   "set": {
+    "definition": "A pass-oriented spread system built on a small set of repeated passing concepts and quick reads; tempo, personnel and pass frequency vary by staff and season."
+   },
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11"
+  },
+  {
+   "id": "era/bcs",
+   "decision": "corrected",
+   "reason": "'Top two teams' should be the top two in the BCS's own rankings; the era boundary is a project convention (ChatGPT Work).",
+   "finding": "LAF-79c917aec5",
+   "set": {
+    "definition": "The Bowl Championship Series matched the top two teams in its own rankings in a title game, for the 1998 through 2013 seasons. Treating those seasons as an era is this project's organizing convention."
+   },
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11"
+  },
+  {
+   "id": "event/1998-bcs",
+   "decision": "corrected",
+   "reason": "'Top two teams' should be the top two in the BCS rankings (ChatGPT Work).",
+   "finding": "LAF-79c917aec5",
+   "set": {
+    "definition": "The Bowl Championship Series matched the top two teams in its rankings in a championship game, from the 1998 season through 2013."
+   },
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11"
+  },
+  {
+   "id": "era/early-modern",
+   "decision": "qualified",
+   "reason": "Single-wing dominance and the 1940 end are editorial generalisations, not established history (ChatGPT Work).",
+   "finding": "LAF-79c917aec5",
+   "set": {
+    "definition": "Starts with the legal forward pass (1906) and the 1909-1912 scoring and downs rules. Direct-snap formations such as the single wing were widely used; the end boundary and the description of dominant styles are this project's editorial convention."
+   },
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11"
+  },
+  {
+   "id": "claim/origin-zone-blitz",
+   "decision": "corrected",
+   "reason": "The definition said named attributions wait on a decision about names while its own public-knowledge statement names coaches (ChatGPT Work).",
+   "finding": "LAF-79c917aec5",
+   "set": {
+    "definition": "Several coaches and periods are credited, most often Bill Arnsparger's 1970s defenses and Dick LeBeau's later popularization; invention priority is unresolved."
+   },
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11"
+  },
+  {
+   "id": "term/hash-marks",
+   "decision": "qualified",
+   "reason": "'Professional ones' should name the league compared (ChatGPT Work).",
+   "finding": "LAF-79c917aec5",
+   "set": {
+    "definition": "Inbound lines where the ball is spotted after a play ends near the sideline; college hash marks are farther apart than NFL hash marks (the exact distances are a dated rule)."
+   },
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11"
+  },
+  {
+   "id": "recruiting/blue-chip-ratio",
+   "decision": "qualified",
+   "reason": "The definition read as a share of the current roster; the measure counts four- or five-star signees over the last four recruiting classes, and transfers are left out (ChatGPT Work).",
+   "finding": "LAF-79c917aec5",
+   "set": {
+    "definition": "The share of a program's last four recruiting classes rated four or five stars; it leaves out transfers and attrition, so it is not the share of the current roster. Its relationship to results is a hypothesis."
+   },
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11"
+  },
+  {
+   "id": "pos/edge",
+   "decision": "corrected",
+   "reason": "'Most valued defender after the quarterback on offense' is an unsupported valuation claim (ChatGPT Work).",
+   "finding": "LAF-79c917aec5",
+   "set": {
+    "explanation": "Edge defenders commonly rush the passer and set the edge on runs; force, spill, option and coverage duties are set by the call. Team sacks and havoc give context but do not grade an individual player."
+   },
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11"
+  },
+  {
+   "id": "pos/punter",
+   "decision": "corrected",
+   "reason": "'Many are walk-ons' is an unsupported prevalence claim (ChatGPT Work).",
+   "finding": "LAF-79c917aec5",
+   "set": {
+    "explanation": "Rugby-style and directional punting are common in college; net results depend on coverage and returns as well as the kick, so net yards matter more than gross yards.",
+    "development": [
+     "Few game repetitions; consistency of drop and contact is the usual focus"
+    ]
+   },
+   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+   "reviewed_at": "2026-12-11"
+  }
+ ]
+}

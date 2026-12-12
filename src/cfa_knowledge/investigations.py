@@ -28,7 +28,14 @@ def _win_pct(entry):
     return entry["wins"] / games if games else None
 
 
+def canonical(items):
+    """A fixed order for resampled units. Inputs often come from set or dict iteration, whose order for text keys changes
+    from one Python process to the next; a seeded bootstrap is reproducible only over a canonical order (audit 2026-12-11)."""
+    return sorted(items, key=lambda x: json.dumps(x, sort_keys=True, default=str))
+
+
 def _ci(values, stat, seed=SEED):
+    values = canonical(values)
     rng = random.Random(seed)
     n = len(values)
     draws = sorted(stat([values[rng.randrange(n)] for _ in range(n)]) for _ in range(RESAMPLES))
@@ -380,6 +387,7 @@ def clock_rule_plays(catalog):
     after_2023 = [(p, s == 2023) for s, p in per_game if s in (2022, 2023)]
     first_year = diff(after_2023)
     # Primary estimate: the change beyond the background trend (difference in differences), resampling both periods.
+    data, placebo = canonical(data), canonical(placebo)
     rng = random.Random(SEED)
     draws = sorted(diff([data[rng.randrange(len(data))] for _ in data]) - diff([placebo[rng.randrange(len(placebo))] for _ in placebo])
                    for _ in range(RESAMPLES))
