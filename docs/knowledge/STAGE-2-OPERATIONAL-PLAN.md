@@ -180,7 +180,7 @@ Rules for this filing:
 - An interrupted reconciliation resumes after the last receipted commit.
 - With no reconciled commit within reach (for example, a rebuilt catalog), the cycle records a baseline. Earlier states stay in Git; nothing is backfilled or invented.
 
-Tests are in `tests/knowledge/test_chronicle.py`. The real-data replay evidence is in `docs/knowledge/history-preservation-demo.json`.
+Tests are in `tests/knowledge/test_chronicle.py`. The real-data replay evidence is in `docs/knowledge/history-preservation-demo.json`. Hosted dispatch, concurrency and cancellation evidence is in `docs/knowledge/stage2-dispatch-evidence.json`.
 
 **Activation (after the owner approves activation at a merged SHA):**
 1. Merge the operational release with its own approval. Merging activates nothing: the production step is skipped while the variable is unset.
