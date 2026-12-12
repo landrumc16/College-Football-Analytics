@@ -1,15 +1,13 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-12T17:09:16.927870+00:00",
+ "retrieved_at": "2026-12-12T17:40:10.058201+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [
-  "Ohio: TimeoutError"
- ],
+ "unreadable": [],
  "games": [
   {
    "home": "Army",
@@ -886,6 +884,10 @@
     {
      "publisher": "https://gobison.com",
      "url": "https://gobison.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://ohiobobcats.com",
+     "url": "https://ohiobobcats.com/calendar.ashx/calendar.ics?sport_id=3"
     },
     {
      "publisher": "https://getsomemaction.com",
