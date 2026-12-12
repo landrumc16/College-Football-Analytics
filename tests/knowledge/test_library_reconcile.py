@@ -79,7 +79,14 @@ def test_ledger_records_the_reconciliation_findings_without_claiming_verificatio
     assert used <= set(ledger)
     for fid in ("LAF-c4e3f62a49", "LAF-bcfe993070", "LAF-307f2ce6ea", "LAF-79c917aec5", "LAF-c85b686a39"):
         f = ledger[fid]
-        assert f["status"] == "correct" and f["verification"] is None and f["root_cause"] and f["correction_history"]
+        assert f["root_cause"] and f["correction_history"]
+        if f["status"] == "correct":
+            assert f["verification"] is None
+        else:  # verified since: only by an independent external review that cites its preserved response, never closed
+            from cfa_knowledge import correction_verification as cv
+            v = f["verification"]
+            assert f["status"] == "verify" and v["method"] == "external_review" and not cv._is_corrector(v["by"])
+            assert (Path(v["evidence"]["response"])).is_file() and len(v["evidence"]["sha256"]) == 64
     register = json.loads((LIB / "librarian-review.json").read_text())
     for c in register["record_corrections"] + register["entry_corrections"]:
         assert not c.get("finding") or c["finding"] in ledger

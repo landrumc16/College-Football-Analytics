@@ -18,7 +18,7 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from . import expertise, public_discovery
+from . import expertise, public_discovery, public_knowledge
 
 ROOT = Path(__file__).resolve().parents[2]
 CYCLES = ROOT / "data/knowledge/public/learning-cycles"
@@ -41,6 +41,7 @@ def validate(cycle, data=None, sources_list=None, citation_only=False):
     hosts = {h["host"]: h for h in sources_list.get("hosts", [])}
     library = {e["id"]: e for _, e in expertise.entries(data)}
     srcs = {s["id"]: s for s in data["sources"]["sources"]}
+    ineligible = public_knowledge.ineligible_hosts()
     problems = [f"missing stage: {s}" for s in STAGES if not cycle.get(s)]
     if problems:
         return problems
@@ -59,6 +60,9 @@ def validate(cycle, data=None, sources_list=None, citation_only=False):
                                 f"{' (terms pending)' if host.get('verification') == 'pending' else ''}; it cannot be cited")
         elif not host or host["status"] != "approved" or not host.get("use", {}).get("manual_study"):
             problems.append(f"{sid}: host is not approved for manual study")
+        reason = public_knowledge.source_eligibility(src["url"], ineligible)
+        if reason == "defunct":  # the shared policy; excluded and terms-pending hosts are reported above
+            problems.append(f"{sid}: host is defunct; it cannot count as support")
     for s in cycle["study"]:
         if not s.get("notes"):
             problems.append(f"{s['source']}: study has no notes")

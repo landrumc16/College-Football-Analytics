@@ -143,11 +143,30 @@
    "status": "partially_supported",
    "decision": "corrected",
    "knowledge": "Hal Mumme built the Air Raid after studying LaVell Edwards' BYU passing game, and Mike Leach carried and extended it. Influences credited to Bill Walsh and Mouse Davis's run-and-shoot are commonly reported but are not established by a citable reference held here.",
-   "reason": "Both reviewers flagged this claim; the librarian's earlier 'confirmed' determination is withdrawn. Its references were an excluded host, a malformed Wikipedia link (now repaired) and a FiveThirtyEight article on a defunct host.",
-   "qualification": "The Walsh and run-and-shoot influences need a primary interview or two independent citable accounts.",
-   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
-   "reviewed_at": "2026-12-11",
-   "finding": "LAF-79c917aec5"
+   "reason": "Independent verification (ChatGPT Work, 2026-12-12) found the retained BYU clause had no usable cited reference: the ESPN feature is on an excluded host, the FiveThirtyEight article is on a defunct host, and the repaired encyclopedia article does not establish it. The Colorado State coaching account already filed for the Air Raid entry (c1-csu-air-raid) supports the BYU connection according to that reviewer; it is attached here. The librarian could not reopen the page from this environment.",
+   "qualification": "The BYU connection rests on one practical coaching account (c1-csu-air-raid); a second independent or primary account is still wanted. The Walsh and run-and-shoot influences need a primary interview or two independent citable accounts.",
+   "reviewed_by": "Research Librarian (Claude, acting for the institution; AI review, not independent verification)",
+   "reviewed_at": "2026-12-12",
+   "finding": "LAF-79c917aec5",
+   "earlier": [
+    {
+     "entry": "pk/spread-passing",
+     "status": "partially_supported",
+     "decision": "corrected",
+     "knowledge": "Hal Mumme built the Air Raid after studying LaVell Edwards' BYU passing game, and Mike Leach carried and extended it. Influences credited to Bill Walsh and Mouse Davis's run-and-shoot are commonly reported but are not established by a citable reference held here.",
+     "reason": "Both reviewers flagged this claim; the librarian's earlier 'confirmed' determination is withdrawn. Its references were an excluded host, a malformed Wikipedia link (now repaired) and a FiveThirtyEight article on a defunct host.",
+     "qualification": "The Walsh and run-and-shoot influences need a primary interview or two independent citable accounts.",
+     "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+     "reviewed_at": "2026-12-11",
+     "finding": "LAF-79c917aec5"
+    }
+   ],
+   "add_sources": [
+    {
+     "id": "c1-csu-air-raid",
+     "existing": true
+    }
+   ]
   },
   {
    "entry": "pk/c2/fire-zone",
@@ -837,6 +856,14 @@
    "id": "wiki-air-raid",
    "url": "https://en.wikipedia.org/wiki/Air_raid_offense",
    "reason": "Malformed host (www.wikipedia.org has no article paths); the language subdomain was missing. Found by ChatGPT Work, confirmed by the source-link check."
+  },
+  {
+   "id": "nfl-draft-rules",
+   "url": "https://operations.nfl.com/calendar-events/nfl-draft/nfl-draft-rules",
+   "reason": "Independent verification (ChatGPT Work, 2026-12-12) found the recorded path no longer resolves and located the league's current draft-rules page on the same official host. The librarian could not open either path from this environment; the earlier URL is kept as corrected_from.",
+   "finding": "LAF-79c917aec5",
+   "reviewed_by": "Research Librarian (Claude, acting for the institution; AI review, not independent verification)",
+   "reviewed_at": "2026-12-12"
   }
  ],
  "record_corrections": [
@@ -889,15 +916,28 @@
   },
   {
    "id": "gap/seasons-2014-2015",
-   "decision": "corrected",
-   "reason": "False: the catalog holds 1,550 games for 2014 and 1,517 for 2015, with team tables, from the approved backfill, and studies use 2014-2025. Found by the library-wide gap inventory check; neither reviewer saw this record.",
+   "decision": "qualified",
+   "reason": "Independent verification (2026-12-12): the corrected text added a fresh absolute statement ('Earlier seasons are not held'). It is now bounded to what the committed source inventory and catalog coverage show.",
    "finding": "LAF-bcfe993070",
    "set": {
-    "title": "Seasons 2014 and 2015 come from the approved backfill",
-    "definition": "Seasons 2014 and 2015 are held from the approved backfill rather than the original retained archive; studies state which seasons they use. Earlier seasons are not held."
+    "definition": "Seasons 2014 and 2015 are held from the approved backfill rather than the original retained archive; studies state which seasons they use. The committed source inventory (reviewed 2026-12-10) and the catalog's game coverage list no season before 2014; that is the extent of this statement, not a census of every private or local file."
    },
-   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
-   "reviewed_at": "2026-12-11"
+   "reviewed_by": "Research Librarian (Claude, acting for the institution; AI review, not independent verification)",
+   "reviewed_at": "2026-12-12",
+   "earlier": [
+    {
+     "id": "gap/seasons-2014-2015",
+     "decision": "corrected",
+     "reason": "False: the catalog holds 1,550 games for 2014 and 1,517 for 2015, with team tables, from the approved backfill, and studies use 2014-2025. Found by the library-wide gap inventory check; neither reviewer saw this record.",
+     "finding": "LAF-bcfe993070",
+     "set": {
+      "title": "Seasons 2014 and 2015 come from the approved backfill",
+      "definition": "Seasons 2014 and 2015 are held from the approved backfill rather than the original retained archive; studies state which seasons they use. Earlier seasons are not held."
+     },
+     "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+     "reviewed_at": "2026-12-11"
+    }
+   ]
   },
   {
    "id": "gap/historical-citations",
@@ -1040,6 +1080,17 @@
    },
    "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
    "reviewed_at": "2026-12-11"
+  },
+  {
+   "id": "recruiting/commitment-vs-signing",
+   "decision": "corrected",
+   "finding": "LAF-79c917aec5",
+   "reason": "Independent verification (ChatGPT Work, 2026-12-12): the outer definition still said signing 'a written agreement' is binding without naming the instrument or the period. It now names the instruments by period, as the embedded public-knowledge statement does.",
+   "set": {
+    "definition": "A verbal commitment is non-binding. Which signed document binds a recruit, and what it binds, is set by the NCAA rules in force at the time: the National Letter of Intent until the Division I change of October 2024, and since then the school's written athletics aid offer, with the recruiting protections moved into NCAA rules. A general description of the rules, not advice on any individual agreement."
+   },
+   "reviewed_by": "Research Librarian (Claude, acting for the institution; AI review, not independent verification)",
+   "reviewed_at": "2026-12-12"
   }
  ]
 }

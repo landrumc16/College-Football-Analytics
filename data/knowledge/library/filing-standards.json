@@ -591,6 +591,11 @@
   [
    "concept",
    "related_to",
+   "source"
+  ],
+  [
+   "concept",
+   "related_to",
    "technique_rubric"
   ],
   [
@@ -1045,6 +1050,11 @@
   ],
   [
    "knowledge_claim",
+   "related_to",
+   "source"
+  ],
+  [
+   "knowledge_claim",
    "supports",
    "concept"
   ],
@@ -1397,6 +1407,11 @@
    "technique_rubric",
    "related_to",
    "position_dependency"
+  ],
+  [
+   "technique_rubric",
+   "related_to",
+   "source"
   ],
   [
    "technique_rubric",
@@ -2309,7 +2324,7 @@
   "Sacramento State",
   "Sam Houston State",
   "San Diego State",
-  "San Jos\u00e9 State",
+  "San José State",
   "South Alabama",
   "South Carolina",
   "South Florida",
@@ -3905,6 +3920,7 @@
     "related_to->countermeasure",
     "related_to->position_dependency",
     "related_to->scheme_fit_hypothesis",
+    "related_to->source",
     "related_to->technique_rubric",
     "related_to->terminology_alias"
    ],
@@ -6449,6 +6465,7 @@
     "related_to->eligibility_policy",
     "related_to->era",
     "related_to->historical_event",
+    "related_to->source",
     "supports->concept",
     "supports->concept_lineage",
     "supports->countermeasure",
@@ -10831,6 +10848,7 @@
     "qualifies->position_dependency",
     "related_to->concept",
     "related_to->position_dependency",
+    "related_to->source",
     "related_to->technique_rubric"
    ],
    "required_fields": [
