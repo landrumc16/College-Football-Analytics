@@ -1,0 +1,33 @@
+{
+  "authoritative": true,
+  "id": "da4986dfbb40a643dda55c79d36bc923a4f79039995c4bb8e82750140da4b42b",
+  "observation": {
+    "away": "Oregon State",
+    "away_score": 38,
+    "game_id": 401860927,
+    "home": "Fresno State",
+    "home_score": 10,
+    "kind": "game_final",
+    "observed_at": "2026-12-12T04:18:39.739018+00:00",
+    "published_at": "2026-12-12T04:18:39.739018+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "status": "final"
+  },
+  "result": {
+    "away": "Oregon State",
+    "away_score": 38,
+    "basic_stats": {},
+    "game_id": 401860927,
+    "home": "Fresno State",
+    "home_score": 10,
+    "model_ingestion_allowed": true,
+    "observed_at": "2026-12-12T04:18:39.739018+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "statistics_pending": true,
+    "statistics_source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+    "statistics_verified": false,
+    "status": "confirmed",
+    "verified_at": "2026-12-12T04:18:39.739018+00:00"
+  },
+  "revision": 420
+}

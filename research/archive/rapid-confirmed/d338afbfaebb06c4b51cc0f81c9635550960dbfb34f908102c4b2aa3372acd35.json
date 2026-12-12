@@ -1,0 +1,33 @@
+{
+  "authoritative": true,
+  "id": "d338afbfaebb06c4b51cc0f81c9635550960dbfb34f908102c4b2aa3372acd35",
+  "observation": {
+    "away": "Texas",
+    "away_score": 17,
+    "game_id": 401869545,
+    "home": "Georgia",
+    "home_score": 34,
+    "kind": "game_final",
+    "observed_at": "2026-12-12T04:18:39.739018+00:00",
+    "published_at": "2026-12-12T04:18:39.739018+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "status": "final"
+  },
+  "result": {
+    "away": "Texas",
+    "away_score": 17,
+    "basic_stats": {},
+    "game_id": 401869545,
+    "home": "Georgia",
+    "home_score": 34,
+    "model_ingestion_allowed": true,
+    "observed_at": "2026-12-12T04:18:39.739018+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "statistics_pending": true,
+    "statistics_source": "https://georgiadogs.com/calendar.ashx/calendar.ics?sport_id=4",
+    "statistics_verified": false,
+    "status": "confirmed",
+    "verified_at": "2026-12-12T04:18:39.739018+00:00"
+  },
+  "revision": 431
+}
