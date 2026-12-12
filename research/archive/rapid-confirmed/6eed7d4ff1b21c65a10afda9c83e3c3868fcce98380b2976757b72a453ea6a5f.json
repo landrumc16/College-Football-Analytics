@@ -1,0 +1,33 @@
+{
+  "authoritative": true,
+  "id": "6eed7d4ff1b21c65a10afda9c83e3c3868fcce98380b2976757b72a453ea6a5f",
+  "observation": {
+    "away": "Toledo",
+    "away_score": 17,
+    "game_id": 401869536,
+    "home": "Buffalo",
+    "home_score": 16,
+    "kind": "game_final",
+    "observed_at": "2026-12-12T05:04:35.450504+00:00",
+    "published_at": "2026-12-12T05:04:35.450504+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "status": "final"
+  },
+  "result": {
+    "away": "Toledo",
+    "away_score": 17,
+    "basic_stats": {},
+    "game_id": 401869536,
+    "home": "Buffalo",
+    "home_score": 16,
+    "model_ingestion_allowed": true,
+    "observed_at": "2026-12-12T05:04:35.450504+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "statistics_pending": true,
+    "statistics_source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+    "statistics_verified": false,
+    "status": "confirmed",
+    "verified_at": "2026-12-12T05:04:35.450504+00:00"
+  },
+  "revision": 445
+}
