@@ -98,3 +98,21 @@ The first commit of this file said "visitors from below 1,000 m" while also sayi
 
 - No production methodology, prediction or archived assessment is changed.
 - No numerical adjustment is introduced by any result.
+
+## Registered after the exploratory 2016–2020 weather analysis, before any 2025–2026 weather was acquired
+
+These hypotheses come from the exploratory weather-extremes section. They will be tested **only** on 2025–2026 home
+games with GHCNh observations. Those observations have not yet been acquired or examined for extremes. The definitions
+and residuals are those of this study.
+
+| Test | Prediction | Practical threshold |
+|---|---|---|
+| **X1. Heavy precipitation** (≥ 5 mm in the four-hour window vs none) | Lowers total points | 3 points |
+| | Lowers dropback success | 0.03 |
+| **X2. Strong wind** (≥ 8 m/s vs below 8) | Lowers total points | 3 points |
+| | Lowers dropback success | 0.015 |
+| **X3. Style under heavy precipitation** | Pass-oriented offenses (bottom run-share tercile) lose more points per drive than run-oriented offenses (top tercile) | 0.2 |
+
+- Extreme cold (minimum at or below −5 °C) had only 14 development games, so no hypothesis is registered for it.
+- Benjamini–Hochberg at q = 0.05 applies across X1–X3, with 95% bootstrap intervals.
+- With about 40 heavy-precipitation games expected in two seasons, X3 is direction-only.
