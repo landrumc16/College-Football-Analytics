@@ -1,0 +1,127 @@
+{
+ "kind": "cfp_first_round_pregame_environment",
+ "written_before_kickoff": "2026-12-19T01:00:00Z",
+ "note": "Pregame-knowable context only. Climatology is not a forecast; no archived forecast is held. Nothing here adjusts any forecast.",
+ "games": [
+  {
+   "game": "Indiana at BYU",
+   "kickoff_utc": "2026-12-19T01:00:00Z",
+   "local_kickoff": "Fri 18:00 MST",
+   "visitor_body_clock": "20:00 EST",
+   "distance_km": 2145,
+   "time_zone_shift_h_for_visitor": -2.0,
+   "venue_elevation_m": 1417,
+   "venue_elevation_source": "LaVell Edwards Stadium, about 4,649 ft (Wikipedia, via search summary)",
+   "visitor_home_elevation_m": 253.3,
+   "roof": "open air",
+   "rest_days": {
+    "Indiana": 13.0,
+    "BYU": 20.2
+   },
+   "december_climatology_kickoff_window": {
+    "windows": 135,
+    "wind_ms_median": 1.775,
+    "wind_ms_p90": 6.425,
+    "share_wind_ge_6_7": 0.09,
+    "min_temp_c_median": -1.7,
+    "min_temp_c_p10": -6.7,
+    "share_precip_ge_2_5mm": 0.0
+   },
+   "altitude_watch_applies": true,
+   "host_history_vs_low_elevation_visitors_2016_2025": {
+    "games": 23,
+    "mean_visitor_residual": -0.0
+   }
+  },
+  {
+   "game": "Iowa at Tennessee",
+   "kickoff_utc": "2026-12-19T17:00:00Z",
+   "local_kickoff": "Sat 12:00 EST",
+   "visitor_body_clock": "11:00 CST",
+   "distance_km": 921,
+   "time_zone_shift_h_for_visitor": 1.0,
+   "venue_elevation_m": 295.8,
+   "venue_elevation_source": "proxy station MC GHEE TYSON AIRPORT",
+   "visitor_home_elevation_m": 198.7,
+   "roof": "open air",
+   "rest_days": {
+    "Iowa": 22.0,
+    "Tennessee": 20.7
+   },
+   "december_climatology_kickoff_window": {
+    "windows": 135,
+    "wind_ms_median": 2.675,
+    "wind_ms_p90": 6.825,
+    "share_wind_ge_6_7": 0.11,
+    "min_temp_c_median": 7.2,
+    "min_temp_c_p10": 1.1,
+    "share_precip_ge_2_5mm": 0.04
+   },
+   "altitude_watch_applies": false,
+   "host_history_vs_low_elevation_visitors_2016_2025": {
+    "games": 43,
+    "mean_visitor_residual": 0.9
+   }
+  },
+  {
+   "game": "Boise State at Texas",
+   "kickoff_utc": "2026-12-19T20:30:00Z",
+   "local_kickoff": "Sat 14:30 CST",
+   "visitor_body_clock": "13:30 MST",
+   "distance_km": 2213,
+   "time_zone_shift_h_for_visitor": 1.0,
+   "venue_elevation_m": 146.3,
+   "venue_elevation_source": "proxy station AUSTIN-BERGSTROM INTL AIRPORT",
+   "visitor_home_elevation_m": 860.5,
+   "roof": "open air",
+   "rest_days": {
+    "Boise State": 14.8,
+    "Texas": 14.0
+   },
+   "december_climatology_kickoff_window": {
+    "windows": 135,
+    "wind_ms_median": 4.1,
+    "wind_ms_p90": 7.35,
+    "share_wind_ge_6_7": 0.15,
+    "min_temp_c_median": 17.2,
+    "min_temp_c_p10": 9.4,
+    "share_precip_ge_2_5mm": 0.01
+   },
+   "altitude_watch_applies": false,
+   "host_history_vs_low_elevation_visitors_2016_2025": {
+    "games": 32,
+    "mean_visitor_residual": 3.5
+   }
+  },
+  {
+   "game": "Texas Tech at Miami",
+   "kickoff_utc": "2026-12-20T00:30:00Z",
+   "local_kickoff": "Sat 19:30 EST",
+   "visitor_body_clock": "18:30 CST",
+   "distance_km": 2248,
+   "time_zone_shift_h_for_visitor": 1.0,
+   "venue_elevation_m": 1.4,
+   "venue_elevation_source": "proxy station MIAMI INTERNATIONAL AIRPORT",
+   "visitor_home_elevation_m": 993.2,
+   "roof": "open air",
+   "rest_days": {
+    "Texas Tech": 15.0,
+    "Miami": 14.3
+   },
+   "december_climatology_kickoff_window": {
+    "windows": 135,
+    "wind_ms_median": 2.975,
+    "wind_ms_p90": 5.525,
+    "share_wind_ge_6_7": 0.04,
+    "min_temp_c_median": 22.8,
+    "min_temp_c_p10": 16.7,
+    "share_precip_ge_2_5mm": 0.02
+   },
+   "altitude_watch_applies": false,
+   "host_history_vs_low_elevation_visitors_2016_2025": {
+    "games": 37,
+    "mean_visitor_residual": 4.0
+   }
+  }
+ ]
+}
