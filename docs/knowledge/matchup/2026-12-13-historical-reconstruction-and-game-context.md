@@ -129,7 +129,7 @@ post-reveal analysis.
 
 | Measure | Result |
 |---|---|
-| Winner correct | 31 of 40 (77.5%). The mean stated favorite probability was 74.4%, so this is consistent with calibration. |
+| Winner correct | 31 of 40 (77.5%) against a mean stated favorite probability of 74.4%. *Corrected (see section 6, K2):* 40 games cannot establish calibration; this is only not in conflict with it. |
 | Inside the 80% range | 34 of 40 (85%) |
 | Mean absolute margin error | 10.9 points |
 | Mean absolute error of total points | 14.2. Games averaged 3.0 points more than expected. |
@@ -166,7 +166,7 @@ Each is classified under the Game Context directive:
   - USF scored four touchdowns in about 3½ minutes in the third quarter
     ([American Athletic Conference](https://theamerican.org/news/2025/10/11/football-browns-5-tds-help-no-24-south-florida-to-63-36-win-at-north-texas.aspx)).
   - USF QB Byrum Brown accounted for five touchdowns, completing 22 of 28 passes.
-  - North Texas's QB threw three interceptions ([theScore](https://www.thescore.com/ncaaf/news/3365640/south-florida-hands-north-texas-1st-loss-of-season-in-rout)).
+  - North Texas's QB threw three interceptions. *Reported, not verified from an official source; the original citation was withdrawn (section 6, K1).*
 - *Pregame circumstances found:* none. No quarterback injury was reported.
 - *Classification:* **incomplete football understanding plus an in-game development.**
   - USF's season-to-date passing numbers (28th percentile) understated a quarterback who played at a different level
@@ -185,7 +185,7 @@ Each is classified under the Game Context directive:
 
 **3. California at Stanford, week 13 — expected Cal by 3; Stanford won 31–10 (+24.0).**
 - *What happened:* Cal lost three fumbles, after losing two in its previous ten games. Two were returned for
-  Stanford touchdowns ([Fox Sports/AP](https://www.foxsports.com/articles/cfb/stanford-beats-cal-3110-ends-fourgame-losing-streak-in-the-big-game)).
+  Stanford touchdowns ([Cal official box score](https://calbears.com/boxscore.aspx?id=37417); citation replaced, section 6, K1).
   Cal also allowed five sacks.
 - *Classification:* **unexpected in-game development (turnovers)**. Two defensive touchdowns account for about 14
   points of the 24-point error.
@@ -195,7 +195,9 @@ Each is classified under the Game Context directive:
 - *Pregame read:* the reconstruction favoured 4-6 Texas State over 7-3 Southern Miss. The rating gap disagreed with
   the records, and it was right about the winner.
 - *What happened:* Texas State led 27–0 at half, with a 100-yard interception return
-  ([CBS Sports](https://www.cbssports.com/college-football/gametracker/recap/NCAAF_20251115_TXSTSM@USM/)).
+  ([Texas State official recap](https://txst.com/news/2025/11/15/football-game-recap-bobcats-dominate-at-southern-miss-41-14.aspx);
+  [Southern Miss official release](https://southernmiss.com/news/2025/11/15/football-texas-state-ends-five-game-golden-eagle-win-streak-with-41-14-win);
+  citation replaced, section 6, K1).
   Southern Miss lost three turnovers.
 - *Classification:* **correct understanding of strength, plus a turnover-driven margin.** This is a useful case
   against reading won-lost records over efficiency.
@@ -241,7 +243,7 @@ availability was checked through public game accounts. Injury reports before kic
 
 **Established on this evidence:**
 - The reconstruction method works and is honest: blind, hashed, rule-selected, with commit order in git.
-- Its probabilities matched results in this sample (77.5% correct against 74.4% stated).
+- Its probabilities were not in conflict with results in this sample (77.5% correct against 74.4% stated); 40 games cannot establish calibration (section 6, K2).
 - The home edge beyond team strength averages about 3 points. Raw home margins overstate it.
 
 **Inconclusive (not proof of no effect):**
@@ -271,3 +273,34 @@ availability was checked through public game accounts. Injury reports before kic
 4. **Weather.** Observed weather is printed in many school box scores, so spot checks are possible in case studies.
    A systematic weather source would need owner approval; the CFBD weather endpoint is not in the authorized free
    tier.
+
+## 6. Corrections log (Priority 5 integrity review, 2026-12-13)
+
+Corrections are added here; findings and negative results above are otherwise unchanged.
+
+**K1. Source eligibility of case-study citations.**
+- The library host register (`data/knowledge/public/discovery-sources.json`, `restricted_hosts` in
+  `data/knowledge/library/filing-standards.json`) lists **www.cbssports.com as excluded**: its terms limit use to
+  noncommercial personal use and bar republishing without consent. Citing it was an error; the same host is already
+  quarantined in the library for this reason.
+- **www.thescore.com and www.foxsports.com are not in the register**, so their terms are unreviewed and they carry
+  no permitted use. Citing them was also an error.
+- Action:
+  - Texas State at Southern Miss: the CBS citation is replaced by the two schools' official releases.
+  - Cal at Stanford: the Fox Sports/AP citation is replaced by Cal's official box score.
+  - USF at North Texas: the theScore citation is withdrawn. No official page confirming the three interceptions was
+    retrieved, so that detail is now labelled *reported, unverified*. The case classification does not depend on it.
+- Remaining citations are official conference or school athletics pages (theamerican.org, appstatesports.com,
+  calbears.com, txst.com, southernmiss.com). They are not yet in the host register either. They are cited as
+  URL references with independently written facts, no text reproduced; their terms were not reviewed from this
+  environment, because these hosts are not reachable here. They are flagged for Research Librarian review.
+- None of these pages was fetched; facts come from public search-result summaries and are restated, not copied.
+
+**K2. Calibration wording.**
+- The original wording "consistent with calibration" overstated a 40-game result. 31 of 40 correct against 74.4%
+  stated is only *not in conflict* with calibration: if the 40 stated probabilities were exactly right, 90% of
+  outcomes would fall between 25 and 34 correct (100,000 simulations), so the test has almost no power. The stratified draw (10 per probability tier) also over-represents close games relative to the
+  population, so the pilot's raw rates are not population rates (see the expanded study for weighted figures).
+
+**K3. Inconclusive results.** Inconclusive context tests (byes, rest, road streaks, previous-game load) remain
+inconclusive. They do not establish absence of an effect.
