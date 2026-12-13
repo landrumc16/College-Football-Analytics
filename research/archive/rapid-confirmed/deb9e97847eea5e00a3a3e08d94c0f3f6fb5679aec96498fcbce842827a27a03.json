@@ -1,0 +1,33 @@
+{
+  "authoritative": true,
+  "id": "deb9e97847eea5e00a3a3e08d94c0f3f6fb5679aec96498fcbce842827a27a03",
+  "observation": {
+    "away": "Navy",
+    "away_score": 24,
+    "game_id": 401862844,
+    "home": "Army",
+    "home_score": 27,
+    "kind": "game_final",
+    "observed_at": "2026-12-13T13:26:47.568366+00:00",
+    "published_at": "2026-12-13T13:26:47.568366+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "status": "final"
+  },
+  "result": {
+    "away": "Navy",
+    "away_score": 24,
+    "basic_stats": {},
+    "game_id": 401862844,
+    "home": "Army",
+    "home_score": 27,
+    "model_ingestion_allowed": true,
+    "observed_at": "2026-12-13T13:26:47.568366+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "statistics_pending": true,
+    "statistics_source": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
+    "statistics_verified": false,
+    "status": "confirmed",
+    "verified_at": "2026-12-13T13:26:47.568366+00:00"
+  },
+  "revision": 500
+}
