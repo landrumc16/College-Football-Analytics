@@ -1,0 +1,141 @@
+{
+  "schema": "cfa-research-contribution/1",
+  "cycle": "ra-04-coaches-poll-1950",
+  "contributor": {
+    "name": "Grok",
+    "kind": "ai_assistant",
+    "delivered_at": "2026-12-12",
+    "independently_written": true,
+    "statement": "Written in my own words from the sources listed; no passage is reproduced."
+  },
+  "decision": "Owner-authorized research contribution for RA-04",
+  "conducted_at": "2026-12-12",
+  "access": {
+    "method": "contributor_report",
+    "statement": "The contributor read the sources; the Records Room read nothing and files the sources as references only."
+  },
+  "gap": {
+    "id": "library/ra-04",
+    "question": "Coaches poll (1950): replace the mismatched AP-poll source (wiki-ap-poll) with an AFCA or equivalent source.",
+    "entries": [
+      "urn:cfa:historical_event:51560828-2e4f-5a28-b58f-619486a75d16"
+    ],
+    "why": "Routed to research by the 2026-12-11 audit reconciliation; the records keep their current, qualified status until this is answered."
+  },
+  "discovery": {
+    "queries": [
+      "AFCA coaches poll 1950 origin",
+      "United Press coaches poll 1950",
+      "AFCA poll history"
+    ],
+    "results_considered": 10,
+    "selected": [
+      "afca-polls-page",
+      "deseret-1991-upi-to-usa-today",
+      "oregonnews-1950-09-20"
+    ],
+    "set_aside": [
+      {
+        "host": "www.espn.com",
+        "reason": "excluded host"
+      }
+    ]
+  },
+  "new_sources": [
+    {
+      "id": "afca-polls-page",
+      "title": "AFCA Coaches Poll overview and historical champions",
+      "url": "https://www.afca.com/polls/past-polls/2019-preseason-coaches-poll-archive/",
+      "publisher": "American Football Coaches Association",
+      "restriction": "OFFICIAL",
+      "review": "contributor report"
+    },
+    {
+      "id": "deseret-1991-upi-to-usa-today",
+      "title": "The college football coaches' poll, carried by United Press International since 1950, will now be distributed by USA Today",
+      "url": "https://www.deseret.com/1991/6/3/18924036/the-college-football-coaches-poll-carried-by-united-press-international-since-1950-will-now-be-distr/",
+      "publisher": "Deseret News",
+      "restriction": "NEWS",
+      "review": "contributor report"
+    },
+    {
+      "id": "oregonnews-1950-09-20",
+      "title": "Nation's Top Coaches Say Notre Dame Is No. 1 Team (United Press, Sept. 20, 1950)",
+      "url": "https://oregonnews.uoregon.edu/lccn/sn90066132/1950-09-20/ed-1/seq-12/ocr/",
+      "publisher": "Capital Journal (via Historic Oregon Newspapers)",
+      "restriction": "NEWS",
+      "review": "contributor report"
+    }
+  ],
+  "study": [
+    {
+      "source": "afca-polls-page",
+      "notes": [
+        "AFCA official page states the association has conducted a weekly Top 20/Top 25 poll since 1950, initially under United Press and later other sponsors."
+      ]
+    },
+    {
+      "source": "deseret-1991-upi-to-usa-today",
+      "notes": [
+        "1991 announcement confirms the poll was carried by UPI since 1950 and was moving to USA Today distribution under AFCA."
+      ]
+    },
+    {
+      "source": "oregonnews-1950-09-20",
+      "notes": [
+        "Contemporary 1950 newspaper report of the United Press rating board of coaches selecting Notre Dame as preseason No. 1, confirming the poll's existence that season."
+      ]
+    }
+  ],
+  "validation": {
+    "rule": "Corroborated means two or more distinct sources; one source is single-source; differences are recorded, not resolved.",
+    "claims": [
+      {
+        "id": "coaches-poll-1950-afca-upi",
+        "claim": "A coaches poll began in 1950 under United Press / UPI sponsorship in association with the AFCA and has continued under successive sponsors.",
+        "sources": [
+          "afca-polls-page",
+          "deseret-1991-upi-to-usa-today",
+          "oregonnews-1950-09-20"
+        ],
+        "status": "corroborated",
+        "evidence_quality": "strong",
+        "matches_entry": true
+      }
+    ],
+    "differences": [],
+    "uncertainty": [
+      "Exact founding meeting minutes of the AFCA board that authorized the poll are not located in open web sources; the 1950 start and UPI sponsorship are corroborated by AFCA statements and contemporary reporting."
+    ],
+    "corrections": []
+  },
+  "summary": {
+    "urn:cfa:historical_event:51560828-2e4f-5a28-b58f-619486a75d16": "The AFCA coaches poll began in 1950 under United Press sponsorship and has continued under successive sponsors; contemporary 1950 reporting and later AFCA and news accounts confirm the origin."
+  },
+  "filing": [
+    {
+      "entry": "urn:cfa:historical_event:51560828-2e4f-5a28-b58f-619486a75d16",
+      "add_sources": [
+        "afca-polls-page",
+        "deseret-1991-upi-to-usa-today",
+        "oregonnews-1950-09-20"
+      ],
+      "add_related": [],
+      "explanation_append": "coaches-poll-1950-afca-upi"
+    }
+  ],
+  "connections": {
+    "entries": [
+      "urn:cfa:historical_event:51560828-2e4f-5a28-b58f-619486a75d16"
+    ],
+    "relationships": [],
+    "indicators": [],
+    "note": "Replaces mismatched AP-poll citation with AFCA and contemporary UPI-era sources."
+  },
+  "further_learning": [
+    {
+      "id": "coaches-poll-1950-minutes",
+      "question": "Locate any surviving AFCA meeting records or UPI internal documents from 1950 detailing the poll's creation."
+    }
+  ]
+}

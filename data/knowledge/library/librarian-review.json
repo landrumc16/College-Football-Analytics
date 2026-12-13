@@ -80,8 +80,51 @@
    "entry": "pk/c1/odd-stack-335",
    "status": "partially_supported",
    "decision": "qualified",
-   "reason": "This is a program-specific tactical conclusion, which needs stronger evidence. The alignment and Joe Lee Dunn's popularization are ordinary football knowledge with a citable reference (Wikipedia). The claim that Iowa State's 2017 version became the Big 12's model and was copied rests on one citable reference plus an excluded host (CBS Sports).",
-   "qualification": "Iowa State's 2017 3-3-5 as the Big 12 model is unconfirmed: it needs program-level evidence such as official program material, coaching clinic material, or two independent citable references."
+   "reason": "RA-01 contribution (Grok): three October 2017 local newspaper reports describe Iowa State's move to a three-man 3-3-5 front during the 2017 season. The transition is kept with its qualifications; the Big 12 model claim is not supported by them.",
+   "qualification": "Contemporary local reports (Ames Tribune, 3 and 18 October 2017; Des Moines Register, 16 October 2017) describe Iowa State, under Matt Campbell and defensive coordinator Jon Heacock, starting in a three-man front against Texas after earlier four-man looks and then alternating three- and four-man fronts. No institutional or coaching-clinic account has been located. That Iowa State's 2017 version became the Big 12's model remains unconfirmed. Contributor-reported references are filed as references only; the librarian did not certify them, and independent verification is pending.",
+   "add_sources": [
+    {
+     "id": "amestrib-2017-10-03",
+     "title": "Football: Iowa State focused on 'multiplicity' with defense",
+     "url": "https://www.amestrib.com/story/sports/college/football/2017/10/03/football-iowa-state-focused-on/18673297007/",
+     "publisher": "Ames Tribune",
+     "source_type": "news",
+     "accessed": "2026-12-12",
+     "restrictions": "Public news or reference page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "contributor report (Grok, 2026-12-12); not opened by the librarian"
+    },
+    {
+     "id": "amestrib-2017-10-18",
+     "title": "Football: Three-man front proves useful for ISU",
+     "url": "https://www.amestrib.com/story/sports/college/football/2017/10/18/football-three-man-front-proves/18271160007/",
+     "publisher": "Ames Tribune",
+     "source_type": "news",
+     "accessed": "2026-12-12",
+     "restrictions": "Public news or reference page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "contributor report (Grok, 2026-12-12); not opened by the librarian"
+    },
+    {
+     "id": "desmoinesregister-2017-10-16",
+     "title": "ISU takeaways: Cyclones showing different looks on defense",
+     "url": "https://www.desmoinesregister.com/story/sports/college/iowa-state/football/2017/10/16/iowa-state-football-defense-cyclones/767490001/",
+     "publisher": "Des Moines Register",
+     "source_type": "news",
+     "accessed": "2026-12-12",
+     "restrictions": "Public news or reference page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "contributor report (Grok, 2026-12-12); not opened by the librarian"
+    }
+   ],
+   "earlier": [
+    {
+     "entry": "pk/c1/odd-stack-335",
+     "status": "partially_supported",
+     "decision": "qualified",
+     "reason": "This is a program-specific tactical conclusion, which needs stronger evidence. The alignment and Joe Lee Dunn's popularization are ordinary football knowledge with a citable reference (Wikipedia). The claim that Iowa State's 2017 version became the Big 12's model and was copied rests on one citable reference plus an excluded host (CBS Sports).",
+     "qualification": "Iowa State's 2017 3-3-5 as the Big 12 model is unconfirmed: it needs program-level evidence such as official program material, coaching clinic material, or two independent citable references."
+    }
+   ],
+   "reviewed_by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+   "reviewed_at": "2026-12-13"
   },
   {
    "entry": "pk/pistol",
@@ -96,11 +139,11 @@
   },
   {
    "entry": "pk/five-year-clock",
-   "decision": "corrected",
-   "reason": "The librarian's earlier determination that adoption was unknown is outdated: secondary reports located during reconciliation describe a June 2026 adoption and subsequent litigation.",
-   "qualification": "Effective dates and court status must be confirmed from the NCAA before any eligibility statement relies on the new model.",
    "status": "partially_supported",
-   "knowledge": "Division I athletes traditionally had five years to play four seasons, and the 2020 fall season did not count against eligibility. Public reports say the Division I Cabinet adopted an age-based eligibility model (often called five-in-five) in June 2026; its effective dates, transition rules and litigation status are reported inconsistently and are not yet confirmed from an NCAA release.",
+   "decision": "corrected",
+   "knowledge": "Division I athletes traditionally had five years to play four seasons, and the 2020 fall season did not count against eligibility. In June 2026 the Division I Cabinet adopted Proposal 2026-44 as emergency legislation: a five-year eligibility period beginning at the earlier of full-time collegiate enrollment or the academic year after the 19th birthday, effective August 1, 2026, optional for players who enrolled before or during 2026-27 and applicable to those who first enroll in 2027-28 or later.",
+   "reason": "RA-06 contribution (ChatGPT Work): the adoption, effective date and transition were unconfirmed from an NCAA source. The librarian opened the June 23-24, 2026 Cabinet report and found them stated.",
+   "qualification": "The litigation reported in August 2026 has not been confirmed from a court record, so the entry stays partially supported.",
    "add_sources": [
     {
      "id": "morganlewis-5in5-2026",
@@ -121,11 +164,49 @@
      "accessed": "2026-12-11",
      "restrictions": "Public news or reference page (copyrighted); facts restated independently, no text reproduced.",
      "review": "search summary, reconciliation 2026-12-11"
+    },
+    {
+     "id": "ra06-ncaa-cabinet-final",
+     "existing": true
     }
    ],
-   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
-   "reviewed_at": "2026-12-11",
-   "finding": "LAF-79c917aec5"
+   "earlier": [
+    {
+     "entry": "pk/five-year-clock",
+     "decision": "corrected",
+     "reason": "The librarian's earlier determination that adoption was unknown is outdated: secondary reports located during reconciliation describe a June 2026 adoption and subsequent litigation.",
+     "qualification": "Effective dates and court status must be confirmed from the NCAA before any eligibility statement relies on the new model.",
+     "status": "partially_supported",
+     "knowledge": "Division I athletes traditionally had five years to play four seasons, and the 2020 fall season did not count against eligibility. Public reports say the Division I Cabinet adopted an age-based eligibility model (often called five-in-five) in June 2026; its effective dates, transition rules and litigation status are reported inconsistently and are not yet confirmed from an NCAA release.",
+     "add_sources": [
+      {
+       "id": "morganlewis-5in5-2026",
+       "title": "NCAA 5-in-5 rule faces legal challenges as college football season nears",
+       "url": "https://www.morganlewis.com/pubs/2026/08/ncaa-5-in-5-rule-faces-legal-challenges-as-college-football-season-nears",
+       "publisher": "Morgan Lewis",
+       "source_type": "law firm analysis",
+       "accessed": "2026-12-11",
+       "restrictions": "Public news or reference page (copyrighted); facts restated independently, no text reproduced.",
+       "review": "search summary, reconciliation 2026-12-11"
+      },
+      {
+       "id": "denvergazette-5in5-2026",
+       "title": "The NCAA's new 5-in-5 rule is here",
+       "url": "https://www.denvergazette.com/2026/08/14/the-ncaas-new-5-in-5-rule-is-here-and-it-should-make-things-simpler-college-football-insider/",
+       "publisher": "Denver Gazette",
+       "source_type": "news",
+       "accessed": "2026-12-11",
+       "restrictions": "Public news or reference page (copyrighted); facts restated independently, no text reproduced.",
+       "review": "search summary, reconciliation 2026-12-11"
+      }
+     ],
+     "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+     "reviewed_at": "2026-12-11",
+     "finding": "LAF-79c917aec5"
+    }
+   ],
+   "reviewed_by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+   "reviewed_at": "2026-12-13"
   },
   {
    "entry": "pk/c1/air-raid-principles",
@@ -190,21 +271,75 @@
   },
   {
    "entry": "pk/2013-targeting",
+   "status": "established",
    "decision": "corrected",
-   "knowledge": "Targeting became a separate 15-yard foul in 2008 and from 2013 also carried disqualification. Under the 2013 replay process an ejection could be reversed while the yardage stood; replay and penalty handling changed in later seasons, from 2019 replay must confirm every element, and from 2020 a disqualified player may remain in the team area.",
-   "reason": "The 2013 statement that replay could overturn the ejection but not the yardage was not bounded to 2013 (ChatGPT Work); accepted.",
-   "qualification": "The filed NCAA links were reported redirecting to a generic news page; a link check is assigned.",
-   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
-   "reviewed_at": "2026-12-11",
-   "finding": "LAF-79c917aec5"
+   "knowledge": "Targeting was first approved as a separate 15-yard foul in 2008. From 2013 it also carried automatic disqualification; under that season's replay procedure a reversed disqualification left the 15 yards in force. From 2014 an overturned targeting call also removed the yardage unless another personal foul applied. From 2019 replay must confirm every element of targeting or overturn the foul, and from 2020 a player disqualified for targeting may remain in the team area.",
+   "reason": "RA-05 contribution (ChatGPT Work): the retained-yardage procedure belonged to 2013 only, 'ejected' was imprecise for 2020, and the filed ncaa.org links led to a news index. The librarian opened the NCAA archive articles and the 2019 and 2020 rules memoranda and found them consistent.",
+   "qualification": "The 2014 change rests on a National Football Foundation explanation the librarian could not open (contributor-reported). The 2008 date comes from NCAA's 2013 account; the original 2008 enactment document has not been located. The ncaa.org article links for 2019 and 2020 stay on file as history; the official memoranda now carry the evidence. This is a dated history, not a current rules guide.",
+   "add_sources": [
+    {
+     "id": "ra05-ncaa-2013-aug",
+     "title": "More stringent targeting rules go into effect",
+     "url": "https://ncaanewsarchive.s3.amazonaws.com/2013/august/more-stringent-targeting-rules-go-into-effect.html",
+     "publisher": "NCAA",
+     "source_type": "official",
+     "accessed": "2026-12-12",
+     "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "opened by the librarian 2026-12-13: states targeting was first approved as a separate foul in 2008 and that 2013 adds disqualification"
+    },
+    {
+     "id": "ra05-nff-2014",
+     "title": "Need-to-Know Rules Changes for 2014 Season",
+     "url": "https://footballfoundation.org/news/2014/8/6/_54853.aspx",
+     "publisher": "National Football Foundation with national coordinator Rogers Redding",
+     "source_type": "official",
+     "accessed": "2026-12-12",
+     "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "contributor report (ChatGPT Work, 2026-12-12); not opened by the librarian"
+    },
+    {
+     "id": "ra05-ncaa-2019-final",
+     "title": "2019-20 NCAA Football Rules Changes",
+     "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/football/rules/2019-20PRMFB_2019FootballRulesChanges.pdf",
+     "publisher": "NCAA",
+     "source_type": "official",
+     "accessed": "2026-12-12",
+     "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "opened by the librarian 2026-12-13: states every element must be confirmed by replay or the targeting foul is overturned (Rule 12-3-5)"
+    },
+    {
+     "id": "ra05-ncaa-2020-final",
+     "title": "2020 NCAA Football Rules Changes",
+     "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/football/rules/2020PRMFB_FootballRulesChanges.pdf",
+     "publisher": "NCAA",
+     "source_type": "official",
+     "accessed": "2026-12-12",
+     "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "opened by the librarian 2026-12-13: states a player disqualified for targeting may remain in the team area (Rule 2-27-12)"
+    }
+   ],
+   "earlier": [
+    {
+     "entry": "pk/2013-targeting",
+     "decision": "corrected",
+     "knowledge": "Targeting became a separate 15-yard foul in 2008 and from 2013 also carried disqualification. Under the 2013 replay process an ejection could be reversed while the yardage stood; replay and penalty handling changed in later seasons, from 2019 replay must confirm every element, and from 2020 a disqualified player may remain in the team area.",
+     "reason": "The 2013 statement that replay could overturn the ejection but not the yardage was not bounded to 2013 (ChatGPT Work); accepted.",
+     "qualification": "The filed NCAA links were reported redirecting to a generic news page; a link check is assigned.",
+     "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+     "reviewed_at": "2026-12-11",
+     "finding": "LAF-79c917aec5"
+    }
+   ],
+   "reviewed_by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+   "reviewed_at": "2026-12-13"
   },
   {
    "entry": "pk/1906-forward-pass",
    "status": "disputed",
-   "decision": "corrected",
-   "knowledge": "The forward pass became legal for the 1906 season with heavy restrictions. The first legal completion has traditionally been credited to Saint Louis University's Bradbury Robinson (accounts give different September 1906 dates); a September 2026 Bates College account, drawing on contemporary reports, credits a Bates completion on September 22, 1906. Priority is disputed.",
-   "reason": "ChatGPT Work identified the new Bates claim; confirmed by the Bates athletics account located during reconciliation. Grok's 'standard historical fact' did not address the first-completion attribution.",
-   "qualification": "Resolving priority needs dated original game reports distinguishing attempts, completions and college-versus-college games.",
+   "decision": "qualified",
+   "knowledge": "The forward pass became legal for the 1906 season with heavy restrictions. The first legal completion is disputed. Saint Louis University's Bradbury Robinson, passing against Carroll College, is the traditional credit, long dated September 5, 1906; a historian's archival work places that game on September 25. Bates College credits a completion on September 22, 1906. Priority is unresolved.",
+   "reason": "RA-07 contribution (Grok): the competing accounts are preserved without resolving them. The traditional September 5 date is reported to be an error.",
+   "qualification": "No original 1906 newspaper report has been examined (bounded null result). The Saint Louis and Bates accounts are institutional and each favours its own claim; the date correction rests on one historian's summary. Contributor-reported references are filed as references only; the librarian did not certify them, and independent verification is pending.",
    "add_sources": [
     {
      "id": "bates-forward-pass-2026",
@@ -215,11 +350,55 @@
      "accessed": "2026-12-11",
      "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced.",
      "review": "search summary, reconciliation 2026-12-11"
+    },
+    {
+     "id": "newswise-slu-2006",
+     "title": "Happy Birthday: Football’s Forward Pass Turns 100 Years Old",
+     "url": "https://www.newswise.com/articles/happy-birthday-footballs-forward-pass-turns-100-years-old",
+     "publisher": "Newswise / Saint Louis University",
+     "source_type": "news",
+     "accessed": "2026-12-12",
+     "restrictions": "Public news or reference page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "contributor report (Grok, 2026-12-12); not opened by the librarian"
+    },
+    {
+     "id": "footballarchaeology-bates",
+     "title": "Bates College Bobcast: College Football’s First Completed Forward Pass",
+     "url": "https://www.footballarchaeology.com/p/bates-college-bobcast-college-footballs",
+     "publisher": "Football Archaeology",
+     "source_type": "reference",
+     "accessed": "2026-12-12",
+     "restrictions": "Public news or reference page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "contributor report (Grok, 2026-12-12); not opened by the librarian"
     }
    ],
-   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
-   "reviewed_at": "2026-12-11",
-   "finding": "LAF-79c917aec5"
+   "earlier": [
+    {
+     "entry": "pk/1906-forward-pass",
+     "status": "disputed",
+     "decision": "corrected",
+     "knowledge": "The forward pass became legal for the 1906 season with heavy restrictions. The first legal completion has traditionally been credited to Saint Louis University's Bradbury Robinson (accounts give different September 1906 dates); a September 2026 Bates College account, drawing on contemporary reports, credits a Bates completion on September 22, 1906. Priority is disputed.",
+     "reason": "ChatGPT Work identified the new Bates claim; confirmed by the Bates athletics account located during reconciliation. Grok's 'standard historical fact' did not address the first-completion attribution.",
+     "qualification": "Resolving priority needs dated original game reports distinguishing attempts, completions and college-versus-college games.",
+     "add_sources": [
+      {
+       "id": "bates-forward-pass-2026",
+       "title": "The revolution began on Garcelon Field",
+       "url": "https://gobatesbobcats.com/news/2026/9/22/football-the-revolution-began-here.aspx",
+       "publisher": "Bates College Athletics",
+       "source_type": "official institution",
+       "accessed": "2026-12-11",
+       "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced.",
+       "review": "search summary, reconciliation 2026-12-11"
+      }
+     ],
+     "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+     "reviewed_at": "2026-12-11",
+     "finding": "LAF-79c917aec5"
+    }
+   ],
+   "reviewed_by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+   "reviewed_at": "2026-12-13"
   },
   {
    "entry": "pk/2018-portal-redshirt",
@@ -255,11 +434,11 @@
   },
   {
    "entry": "pk/redshirt",
-   "status": "partially_supported",
+   "status": "established",
    "decision": "corrected",
-   "knowledge": "Since 2018-19 a Division I football player may appear in up to four games in a season and keep that season of competition. A later NCAA blanket waiver excluded postseason games (conference championships, bowls and playoff games) from that count; how the June 2026 age-based eligibility model interacts with the rule is not yet confirmed.",
-   "reason": "The statement presented the 2018 rule as complete and current (ChatGPT Work); a postseason blanket waiver and the 2026 eligibility model are confirmed by public reports.",
-   "qualification": "Season-specific waivers must be read for each year; the waiver's effective seasons need an NCAA release.",
+   "knowledge": "From August 1, 2018 (not retroactively), an FBS or FCS football player may compete in up to four contests in a season without using that season of competition. A July 2025 blanket waiver excluded specified postseason contests (conference championships, bowls and playoff games) from the four-contest count for 2025-26 only. Division I's age-based model (Proposal 2026-44, adopted June 2026, effective August 1, 2026) replaces season counts with a five-year eligibility period for the players it governs; it is optional for earlier and 2026-27 enrollees and applies to players who first enroll in 2027-28 or later, so the older rules still govern some players during the transition.",
+   "reason": "RA-06 contribution (ChatGPT Work): the 2018 rule, the season-limited postseason waiver and the 2026 model have distinct effective periods. The librarian opened the 2019 reinstatement report and the June 2026 Cabinet report and found the 2018 effective date and the 2026 adoption, dates and transition consistent.",
+   "qualification": "The 2025-26 waiver and the removal of season limits are contributor-reported from ncaa.org pages the librarian could not open. Individual eligibility depends on the governing bylaw, the player's transition election and later legislation; this is not eligibility advice.",
    "add_sources": [
     {
      "id": "on3-redshirt-postseason-waiver",
@@ -270,11 +449,75 @@
      "accessed": "2026-12-11",
      "restrictions": "Public news or reference page (copyrighted); facts restated independently, no text reproduced.",
      "review": "search summary, reconciliation 2026-12-11"
+    },
+    {
+     "id": "ra06-ncaa-redshirt-report",
+     "title": "Report of the NCAA Division I Committee on Student-Athlete Reinstatement, June 11-12, 2019",
+     "url": "https://ncaaorg.s3.amazonaws.com/committees/d1/reinstate/Jun2019D1SAR_Report.pdf",
+     "publisher": "NCAA",
+     "source_type": "official",
+     "accessed": "2026-12-12",
+     "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "opened by the librarian 2026-12-13: states Proposal 2017-17 (up to four contests) was effective August 1, 2018 and not retroactive"
+    },
+    {
+     "id": "ra06-ncaa-postseason-waiver",
+     "title": "Division I Legislative Relief Blanket Waivers",
+     "url": "https://www.ncaa.org/division-i/governance/legislation-and-policy/legislative-relief-blanket-waivers/",
+     "publisher": "NCAA",
+     "source_type": "official",
+     "accessed": "2026-12-12",
+     "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "contributor report (ChatGPT Work, 2026-12-12); not opened by the librarian"
+    },
+    {
+     "id": "ra06-ncaa-age-announcement",
+     "title": "Division I adopts age-based eligibility model",
+     "url": "https://www.ncaa.org/news/division-i-adopts-age-based-eligibility-model/",
+     "publisher": "NCAA",
+     "source_type": "official",
+     "accessed": "2026-12-12",
+     "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "contributor report (ChatGPT Work, 2026-12-12); not opened by the librarian"
+    },
+    {
+     "id": "ra06-ncaa-cabinet-final",
+     "title": "Report of the NCAA Division I Cabinet, June 23-24, 2026",
+     "url": "https://ncaaorg.s3.amazonaws.com/committees/d1/cabinet/Jun2026D1Cabinet_Jun23Report.pdf",
+     "publisher": "NCAA",
+     "source_type": "official",
+     "accessed": "2026-12-12",
+     "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "opened by the librarian 2026-12-13: states adoption of Proposal 2026-44: five-year period from the earlier of full-time enrollment or the academic year after the 19th birthday; effective August 1, 2026; optional for earlier and 2026-27 enrollees, applicable from 2027-28; no waivers for the previous rules"
     }
    ],
-   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
-   "reviewed_at": "2026-12-11",
-   "finding": "LAF-79c917aec5"
+   "earlier": [
+    {
+     "entry": "pk/redshirt",
+     "status": "partially_supported",
+     "decision": "corrected",
+     "knowledge": "Since 2018-19 a Division I football player may appear in up to four games in a season and keep that season of competition. A later NCAA blanket waiver excluded postseason games (conference championships, bowls and playoff games) from that count; how the June 2026 age-based eligibility model interacts with the rule is not yet confirmed.",
+     "reason": "The statement presented the 2018 rule as complete and current (ChatGPT Work); a postseason blanket waiver and the 2026 eligibility model are confirmed by public reports.",
+     "qualification": "Season-specific waivers must be read for each year; the waiver's effective seasons need an NCAA release.",
+     "add_sources": [
+      {
+       "id": "on3-redshirt-postseason-waiver",
+       "title": "NCAA approves blanket waiver excluding postseason competition from 4-game redshirt rule",
+       "url": "https://www.on3.com/news/ncaa-approves-blanket-waiver-excluding-postseason-competition-from-4-game-redshirt-rule/",
+       "publisher": "On3",
+       "source_type": "news",
+       "accessed": "2026-12-11",
+       "restrictions": "Public news or reference page (copyrighted); facts restated independently, no text reproduced.",
+       "review": "search summary, reconciliation 2026-12-11"
+      }
+     ],
+     "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+     "reviewed_at": "2026-12-11",
+     "finding": "LAF-79c917aec5"
+    }
+   ],
+   "reviewed_by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+   "reviewed_at": "2026-12-13"
   },
   {
    "entry": "pk/draft-eligibility",
@@ -291,9 +534,9 @@
    "entry": "pk/commitment",
    "status": "partially_supported",
    "decision": "corrected",
-   "knowledge": "A verbal commitment does not bind a recruit. In October 2024 the Division I Council ended the National Letter of Intent program and moved its protections into NCAA recruiting rules; signing the school's written athletics aid agreement now provides the binding recruiting protections.",
-   "reason": "The entry's open question is answered: public reports confirm the October 2024 change (ChatGPT Work cited the official announcement).",
-   "qualification": "An NCAA primary reference should replace the news references.",
+   "knowledge": "A verbal commitment does not bind a recruit. On October 9, 2024 Division I replaced the National Letter of Intent with written offers of athletics aid, effective immediately; once a recruit signs, other schools offering athletics aid may no longer recruit that player. What a signed offer obliges, and how a release works, depend on its terms and the rules in force; signing does not settle unrelated agreements such as NIL contracts.",
+   "reason": "RA-06 contribution (ChatGPT Work) supplies the NCAA announcement that the entry's qualification asked for.",
+   "qualification": "The NCAA announcement is contributor-reported (ncaa.org could not be opened from the filing environment). Contributor-reported references are filed as references only; the librarian did not certify them, and independent verification is pending.",
    "add_sources": [
     {
      "id": "yahoo-nli-2024",
@@ -314,11 +557,55 @@
      "accessed": "2026-12-11",
      "restrictions": "Public news or reference page (copyrighted); facts restated independently, no text reproduced.",
      "review": "search summary, reconciliation 2026-12-11"
+    },
+    {
+     "id": "ra06-ncaa-signing-2024",
+     "title": "DI Council approves changes to notification-of-transfer windows in basketball, football",
+     "url": "https://www.ncaa.org/news/media-center-di-council-approves-changes-to-notification-of-transfer-windows-in-basketball-football/",
+     "publisher": "NCAA",
+     "source_type": "official",
+     "accessed": "2026-12-12",
+     "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "contributor report (ChatGPT Work, 2026-12-12); not opened by the librarian"
     }
    ],
-   "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
-   "reviewed_at": "2026-12-11",
-   "finding": "LAF-79c917aec5"
+   "earlier": [
+    {
+     "entry": "pk/commitment",
+     "status": "partially_supported",
+     "decision": "corrected",
+     "knowledge": "A verbal commitment does not bind a recruit. In October 2024 the Division I Council ended the National Letter of Intent program and moved its protections into NCAA recruiting rules; signing the school's written athletics aid agreement now provides the binding recruiting protections.",
+     "reason": "The entry's open question is answered: public reports confirm the October 2024 change (ChatGPT Work cited the official announcement).",
+     "qualification": "An NCAA primary reference should replace the news references.",
+     "add_sources": [
+      {
+       "id": "yahoo-nli-2024",
+       "title": "NCAA votes to eliminate national letters of intent",
+       "url": "https://sports.yahoo.com/ncaa-votes-eliminate-national-letters-220230178.html",
+       "publisher": "Yahoo Sports",
+       "source_type": "news",
+       "accessed": "2026-12-11",
+       "restrictions": "Public news or reference page (copyrighted); facts restated independently, no text reproduced.",
+       "review": "search summary, reconciliation 2026-12-11"
+      },
+      {
+       "id": "247-nli-2024",
+       "title": "National Letter of Intent program nixed by NCAA council for new sign-aid agreements",
+       "url": "https://247sports.com/article/national-letter-of-intent-program-in-recruiting-nixed-by-ncaa-council-for-new-sign-aid-agreements-237693614/",
+       "publisher": "247Sports",
+       "source_type": "news",
+       "accessed": "2026-12-11",
+       "restrictions": "Public news or reference page (copyrighted); facts restated independently, no text reproduced.",
+       "review": "search summary, reconciliation 2026-12-11"
+      }
+     ],
+     "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
+     "reviewed_at": "2026-12-11",
+     "finding": "LAF-79c917aec5"
+    }
+   ],
+   "reviewed_by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+   "reviewed_at": "2026-12-13"
   },
   {
    "entry": "pk/c3/signing-instrument",
@@ -384,6 +671,203 @@
    "reviewed_by": "Research Librarian (Claude) reconciling the independent audits by ChatGPT Work and Grok; AI review, not independent verification",
    "reviewed_at": "2026-12-11",
    "finding": "LAF-79c917aec5"
+  },
+  {
+   "entry": "pk/option-lineage",
+   "decision": "corrected",
+   "knowledge": "Option football developed through several documented T-formation milestones: Don Faurot's split-T at Missouri (1941); Bill Yeoman's veer at Houston (dated to 1964 by a single museum account); and the Texas wishbone of 1968, designed by Emory Bellard for Darrell Royal, whose development drew on Houston's veer. These are milestones and named influences, not a single complete genealogy of option football.",
+   "reason": "RA-02 contribution (ChatGPT Work): the statement read as one uninterrupted lineage and its wishbone reference was on an excluded host. Official Missouri, National Football Foundation, Texas and Texas Sports Hall of Fame accounts support the milestones; the veer date has one source.",
+   "qualification": "Institutional origin accounts emphasize individual innovators and are not exhaustive searches of earlier option play. Contributor-reported references are filed as references only; the librarian did not certify them, and independent verification is pending.",
+   "add_sources": [
+    {
+     "id": "ra02-nff-faurot",
+     "title": "Don Faurot (1961)",
+     "url": "https://footballfoundation.org/honors/college-football-hall-of-fame/don-faurot/1635",
+     "publisher": "National Football Foundation",
+     "source_type": "official",
+     "accessed": "2026-12-12",
+     "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "contributor report (ChatGPT Work, 2026-12-12); not opened by the librarian"
+    },
+    {
+     "id": "ra02-texas-wishbone",
+     "title": "Bill Little commentary: Down to the bone",
+     "url": "https://texaslonghorns.com/news/2008/8/27/082708aab_22",
+     "publisher": "University of Texas Athletics",
+     "source_type": "official",
+     "accessed": "2026-12-12",
+     "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "contributor report (ChatGPT Work, 2026-12-12); not opened by the librarian"
+    },
+    {
+     "id": "ra02-tshof-bellard",
+     "title": "Emory Bellard",
+     "url": "https://tshof.org/inductee/emory-bellard/",
+     "publisher": "Texas Sports Hall of Fame",
+     "source_type": "official",
+     "accessed": "2026-12-12",
+     "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "contributor report (ChatGPT Work, 2026-12-12); not opened by the librarian"
+    },
+    {
+     "id": "ra02-houston-yeoman",
+     "title": "Hall of Famer Bill Yeoman Passes Away",
+     "url": "https://uhcougars.com/news/2020/8/12/football-hall-of-famer-bill-yeoman-passes-away",
+     "publisher": "University of Houston Athletics",
+     "source_type": "official",
+     "accessed": "2026-12-12",
+     "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "contributor report (ChatGPT Work, 2026-12-12); not opened by the librarian"
+    },
+    {
+     "id": "ra02-tshof-yeoman",
+     "title": "Bill Yeoman",
+     "url": "https://tshof.org/inductee/bill-yeoman/",
+     "publisher": "Texas Sports Hall of Fame",
+     "source_type": "official",
+     "accessed": "2026-12-12",
+     "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "contributor report (ChatGPT Work, 2026-12-12); not opened by the librarian"
+    }
+   ],
+   "reviewed_by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+   "reviewed_at": "2026-12-13"
+  },
+  {
+   "entry": "pk/shotgun-to-rpo",
+   "status": "partially_supported",
+   "decision": "corrected",
+   "knowledge": "Run-pass options, which pair a run with a pass option read after the snap, became widespread through shotgun spread offenses in college football and were prominent in NFL offenses by 2017-18. No single coach or year is documented as their origin, and 2009 is not an origin date. The 2009-10 NCAA rulebook lets ineligible linemen be up to three yards downfield before a pass; a contemporary explanation described that year's change as simplifying an existing allowance, not creating it.",
+   "reason": "RA-02 contribution (ChatGPT Work): 'after 2009' implied a dated beginning that no qualifying source supports (bounded null result). The three-yard limit was confirmed in the 2009-10 rulebook by the librarian.",
+   "qualification": "One documented coaching pathway (Fordham) shows a particular route to an RPO system; it is not a universal lineage. A dated clinic or playbook record and a reproducible usage series are needed to date invention and diffusion. Contributor-reported references are filed as references only; the librarian did not certify them, and independent verification is pending.",
+   "add_sources": [
+    {
+     "id": "ra02-si-moorhead",
+     "title": "The Oral History of How Joe Moorhead Created Penn State’s Cutting-Edge Offense",
+     "url": "https://www.si.com/college/2017/09/20/joe-moorhead-penn-state-offense-fordham",
+     "publisher": "Sports Illustrated",
+     "source_type": "news",
+     "accessed": "2026-12-12",
+     "restrictions": "Public news or reference page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "contributor report (ChatGPT Work, 2026-12-12); not opened by the librarian"
+    },
+    {
+     "id": "ra02-oklahoma-2009",
+     "title": "Football Rules Changes for 2009",
+     "url": "https://soonersports.com/news/2009/7/30/208370479",
+     "publisher": "University of Oklahoma Athletics",
+     "source_type": "official",
+     "accessed": "2026-12-12",
+     "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "contributor report (ChatGPT Work, 2026-12-12); not opened by the librarian"
+    },
+    {
+     "id": "ra02-ncaa-2009-book",
+     "title": "2009-10 NCAA Football Rules and Interpretations",
+     "url": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/nicholls.sidearmsports.com/documents/2010/7/12/Football%20Rules%20Book.pdf",
+     "publisher": "NCAA; public copy hosted by Nicholls Athletics",
+     "source_type": "official",
+     "accessed": "2026-12-12",
+     "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "opened by the librarian 2026-12-13: the 2009-10 rulebook limits ineligible receivers to three yards beyond the neutral zone before a forward pass"
+    }
+   ],
+   "reviewed_by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+   "reviewed_at": "2026-12-13"
+  },
+  {
+   "entry": "pk/era/spread",
+   "status": "partially_supported",
+   "decision": "corrected",
+   "knowledge": "The library starts the spread era in 2000 as a project convention for grouping seasons, not as a documented historical milestone. Spread offenses existed earlier: Rich Rodriguez's spread developed during the 1990s, before his 2001 move to West Virginia.",
+   "reason": "RA-02 contribution (ChatGPT Work): a bounded search found no source that dates the spread era to 2000. The boundary is kept and labelled as a convention.",
+   "qualification": "The pre-2000 development is single-source. Contributor-reported references are filed as references only; the librarian did not certify them, and independent verification is pending.",
+   "add_sources": [
+    {
+     "id": "ra02-wvu-spread",
+     "title": "WVU Football Innovators – Rich Rodriguez and Jeff Casteel",
+     "url": "https://wvusports.com/news/2020/8/30/wvu-football-innovators-rich-rodriguez-and-jeff-casteel",
+     "publisher": "West Virginia University Athletics",
+     "source_type": "official",
+     "accessed": "2026-12-12",
+     "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "contributor report (ChatGPT Work, 2026-12-12); not opened by the librarian"
+    }
+   ],
+   "reviewed_by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+   "reviewed_at": "2026-12-13"
+  },
+  {
+   "entry": "pk/zone-blitz-origin",
+   "decision": "qualified",
+   "reason": "RA-03 contribution (Grok): press accounts describe the zone blitz's later refinement under Dick LeBeau as a response to precise short-passing offenses such as Bill Walsh's. No account was located crediting Walsh or Mouse Davis with influencing its design (bounded null result). The attribution dispute is unchanged.",
+   "qualification": "Sports Illustrated (2011) and Grantland (2012) describe Walsh's offense as the problem the scheme addressed, not an influence on it. The 'Walsh and Davis influence' wording of RA-03 came from the Air Raid record and was routed here in error; that question is reassigned as RA-13. Contributor-reported references are filed as references only; the librarian did not certify them, and independent verification is pending.",
+   "add_sources": [
+    {
+     "id": "si-2011-zone-blitz",
+     "title": "Inside the zone blitz: LeBeau and Capers help modernize NFL defense",
+     "url": "https://www.si.com/more-sports/2011/01/31/zone-blitz",
+     "publisher": "Sports Illustrated",
+     "source_type": "news",
+     "accessed": "2026-12-12",
+     "restrictions": "Public news or reference page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "contributor report (Grok, 2026-12-12); not opened by the librarian"
+    },
+    {
+     "id": "grantland-2012-lebeau",
+     "title": "Controlled Chaos",
+     "url": "https://grantland.com/features/dick-lebeau-evolution-coverage-tactics-zone-blitz/",
+     "publisher": "Grantland",
+     "source_type": "news",
+     "accessed": "2026-12-12",
+     "restrictions": "Public news or reference page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "contributor report (Grok, 2026-12-12); not opened by the librarian"
+    }
+   ],
+   "reviewed_by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+   "reviewed_at": "2026-12-13"
+  },
+  {
+   "entry": "pk/1950-coaches-poll",
+   "status": "partially_supported",
+   "decision": "corrected",
+   "knowledge": "A poll of college football coaches began in 1950 under United Press, whose board of coaches ranked Notre Dame first in its September 1950 preseason poll. The poll was later carried by UPI and from 1991 by USA Today, under the American Football Coaches Association.",
+   "reason": "RA-04 contribution (Grok): the only reference was an AP poll article (mismatched). A 1950 United Press report and a 1991 report of the move to USA Today now support the entry.",
+   "qualification": "wiki-ap-poll concerns the AP poll and does not support this entry; it stays listed as history only. The AFCA reference is a 2019 poll-archive page; that it states the 1950 origin is contributor-reported. Contributor-reported references are filed as references only; the librarian did not certify them, and independent verification is pending.",
+   "add_sources": [
+    {
+     "id": "oregonnews-1950-09-20",
+     "title": "Nation's Top Coaches Say Notre Dame Is No. 1 Team (United Press, Sept. 20, 1950)",
+     "url": "https://oregonnews.uoregon.edu/lccn/sn90066132/1950-09-20/ed-1/seq-12/ocr/",
+     "publisher": "Capital Journal (via Historic Oregon Newspapers)",
+     "source_type": "historical newspaper (library digitization)",
+     "accessed": "2026-12-12",
+     "restrictions": "Public news or reference page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "contributor report (Grok, 2026-12-12); not opened by the librarian"
+    },
+    {
+     "id": "deseret-1991-upi-to-usa-today",
+     "title": "The college football coaches' poll, carried by United Press International since 1950, will now be distributed by USA Today",
+     "url": "https://www.deseret.com/1991/6/3/18924036/the-college-football-coaches-poll-carried-by-united-press-international-since-1950-will-now-be-distr/",
+     "publisher": "Deseret News",
+     "source_type": "news",
+     "accessed": "2026-12-12",
+     "restrictions": "Public news or reference page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "contributor report (Grok, 2026-12-12); not opened by the librarian"
+    },
+    {
+     "id": "afca-polls-page",
+     "title": "AFCA Coaches Poll overview and historical champions",
+     "url": "https://www.afca.com/polls/past-polls/2019-preseason-coaches-poll-archive/",
+     "publisher": "American Football Coaches Association",
+     "source_type": "official",
+     "accessed": "2026-12-12",
+     "restrictions": "Official organization page (copyrighted); facts restated independently, no text reproduced.",
+     "review": "contributor report (Grok, 2026-12-12); not opened by the librarian"
+    }
+   ],
+   "reviewed_by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+   "reviewed_at": "2026-12-13"
   }
  ],
  "determinations": [
@@ -864,6 +1348,12 @@
    "finding": "LAF-79c917aec5",
    "reviewed_by": "Research Librarian (Claude, acting for the institution; AI review, not independent verification)",
    "reviewed_at": "2026-12-12"
+  },
+  {
+   "id": "ncaa-targeting-2013",
+   "url": "https://ncaanewsarchive.s3.amazonaws.com/2013/october/a-new-process-implemented-for-targeting-fouls-review.html",
+   "reason": "The ncaa.org link led to a news index (RA-05, ChatGPT Work). The same NCAA article is in NCAA's news archive; opened and checked by the librarian 2026-12-13.",
+   "reviewed_at": "2026-12-13"
   }
  ],
  "record_corrections": [
@@ -1091,6 +1581,72 @@
    },
    "reviewed_by": "Research Librarian (Claude, acting for the institution; AI review, not independent verification)",
    "reviewed_at": "2026-12-12"
+  },
+  {
+   "id": "era/spread",
+   "decision": "corrected",
+   "reason": "RA-02: the 2000 start is a project convention, not a documented milestone.",
+   "set": {
+    "definition": "Shotgun spread offenses become common across divisions. The 2000 start is a project convention for grouping seasons, not a documented historical milestone; spread offenses existed in the 1990s."
+   },
+   "reviewed_by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+   "reviewed_at": "2026-12-13"
+  },
+  {
+   "id": "lineage/shotgun-to-rpo",
+   "decision": "corrected",
+   "reason": "RA-02: no source supports a universal descent of RPOs from zone-read football; the evolved_from edge is not certified.",
+   "set": {
+    "definition": "Shotgun spread and zone-read football is one documented setting in which run-pass options became widespread. One coaching pathway is documented; no single lineage is."
+   },
+   "remove_relations": [
+    {
+     "type": "evolved_from",
+     "target": "concept/zone-read"
+    }
+   ],
+   "reviewed_by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+   "reviewed_at": "2026-12-13"
+  },
+  {
+   "id": "event/1950-coaches-poll",
+   "decision": "corrected",
+   "reason": "RA-04: sponsor and timeline named from the filed references.",
+   "set": {
+    "definition": "A poll of coaches began in 1950 under United Press, later carried by UPI and from 1991 by USA Today with the American Football Coaches Association."
+   },
+   "reviewed_by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+   "reviewed_at": "2026-12-13"
+  },
+  {
+   "id": "event/2013-targeting-ejection",
+   "decision": "corrected",
+   "reason": "RA-05: the 2013 procedure is bounded to that season.",
+   "set": {
+    "definition": "Targeting fouls began to carry automatic disqualification in 2013, with replay review that could reverse the disqualification while the 15-yard penalty stood that season; later seasons changed replay and penalty handling."
+   },
+   "reviewed_by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+   "reviewed_at": "2026-12-13"
+  },
+  {
+   "id": "development/redshirt",
+   "decision": "corrected",
+   "reason": "RA-06: the rules are dated and differ by period and cohort.",
+   "set": {
+    "definition": "A season in which a player practices without using a season of competition. The rules are dated: from 2018 a football player could appear in up to four contests without using a season, a 2025-26 waiver excluded postseason contests, and the 2026 age-based model replaces season counts with a five-year period for the players it governs."
+   },
+   "reviewed_by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+   "reviewed_at": "2026-12-13"
+  },
+  {
+   "id": "hypothesis/recruiting-to-draft",
+   "decision": "qualified",
+   "reason": "RA-12 (ChatGPT Work): published aggregates describe the association; they are descriptive, use different rating publishers and units, and have not been reproduced by the institution.",
+   "set": {
+    "definition": "Higher-rated recruits are drafted more often. Published aggregates describe this association, but they use different rating publishers, units and denominators; none is a reproduced cohort estimate or a causal effect, and the institution has not tested it."
+   },
+   "reviewed_by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+   "reviewed_at": "2026-12-13"
   }
  ]
 }

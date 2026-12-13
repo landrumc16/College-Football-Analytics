@@ -1,0 +1,145 @@
+{
+  "schema": "cfa-research-contribution/1",
+  "cycle": "ra-01-iowa-state-335",
+  "contributor": {
+    "name": "Grok",
+    "kind": "ai_assistant",
+    "delivered_at": "2026-12-12",
+    "independently_written": true,
+    "statement": "Written in my own words from the sources listed; no passage is reproduced."
+  },
+  "decision": "Owner-authorized research contribution for RA-01",
+  "conducted_at": "2026-12-12",
+  "access": {
+    "method": "contributor_report",
+    "statement": "The contributor read the sources; the Records Room read nothing and files the sources as references only."
+  },
+  "gap": {
+    "id": "library/ra-01",
+    "question": "Iowa State 3-3-5 (2017): a primary or institutional account of adoption.",
+    "entries": [
+      "urn:cfa:concept:d81e9e94-cb5e-5730-b410-26f5427d01c9"
+    ],
+    "why": "Routed to research by the 2026-12-11 audit reconciliation; the records keep their current, qualified status until this is answered."
+  },
+  "discovery": {
+    "queries": [
+      "Iowa State 3-3-5 defense 2017 adoption",
+      "Jon Heacock Matt Campbell three man front",
+      "Iowa State defense switch 2017 Texas"
+    ],
+    "results_considered": 12,
+    "selected": [
+      "amestrib-2017-10-03",
+      "amestrib-2017-10-18",
+      "desmoinesregister-2017-10-16"
+    ],
+    "set_aside": [
+      {
+        "host": "www.espn.com",
+        "reason": "excluded host"
+      },
+      {
+        "host": "www.cbssports.com",
+        "reason": "excluded host"
+      }
+    ]
+  },
+  "new_sources": [
+    {
+      "id": "amestrib-2017-10-03",
+      "title": "Football: Iowa State focused on 'multiplicity' with defense",
+      "url": "https://www.amestrib.com/story/sports/college/football/2017/10/03/football-iowa-state-focused-on/18673297007/",
+      "publisher": "Ames Tribune",
+      "restriction": "NEWS",
+      "review": "contributor report"
+    },
+    {
+      "id": "amestrib-2017-10-18",
+      "title": "Football: Three-man front proves useful for ISU",
+      "url": "https://www.amestrib.com/story/sports/college/football/2017/10/18/football-three-man-front-proves/18271160007/",
+      "publisher": "Ames Tribune",
+      "restriction": "NEWS",
+      "review": "contributor report"
+    },
+    {
+      "id": "desmoinesregister-2017-10-16",
+      "title": "ISU takeaways: Cyclones showing different looks on defense",
+      "url": "https://www.desmoinesregister.com/story/sports/college/iowa-state/football/2017/10/16/iowa-state-football-defense-cyclones/767490001/",
+      "publisher": "Des Moines Register",
+      "restriction": "NEWS",
+      "review": "contributor report"
+    }
+  ],
+  "study": [
+    {
+      "source": "amestrib-2017-10-03",
+      "notes": [
+        "Contemporary local reporting quotes coach Matt Campbell on adding multiplicity and starting in a 3-3-5 against Texas after a bye week, following earlier 4-3 looks."
+      ]
+    },
+    {
+      "source": "amestrib-2017-10-18",
+      "notes": [
+        "Follow-up notes the three-man front as the primary look in recent games and quotes Campbell on gap responsibility across fronts."
+      ]
+    },
+    {
+      "source": "desmoinesregister-2017-10-16",
+      "notes": [
+        "Reports Campbell's decision to use both four- and three-man fronts rather than remaining in one look, with the three-man front used against Kansas."
+      ]
+    }
+  ],
+  "validation": {
+    "rule": "Corroborated means two or more distinct sources; one source is single-source; differences are recorded, not resolved.",
+    "claims": [
+      {
+        "id": "isu-335-adoption-2017",
+        "claim": "Iowa State shifted toward a 3-3-5 / three-man front during the 2017 season, first prominently against Texas after the bye, under Matt Campbell and Jon Heacock, as a response to Big 12 spread offenses.",
+        "sources": [
+          "amestrib-2017-10-03",
+          "amestrib-2017-10-18",
+          "desmoinesregister-2017-10-16"
+        ],
+        "status": "corroborated",
+        "evidence_quality": "moderate",
+        "matches_entry": true
+      }
+    ],
+    "differences": [],
+    "uncertainty": [
+      "No formal institutional press release or coaching-clinic primary document located; accounts come from contemporary newspaper interviews with Campbell and staff. Exact installation date and playbook changes remain described rather than documented in a single official statement."
+    ],
+    "corrections": []
+  },
+  "summary": {
+    "urn:cfa:concept:d81e9e94-cb5e-5730-b410-26f5427d01c9": "Contemporary 2017 local reporting documents Iowa State's mid-season move to a three-man front / 3-3-5 look under Campbell and Heacock, beginning prominently against Texas, as a multiplicity adjustment against spread offenses."
+  },
+  "filing": [
+    {
+      "entry": "urn:cfa:concept:d81e9e94-cb5e-5730-b410-26f5427d01c9",
+      "add_sources": [
+        "amestrib-2017-10-03",
+        "amestrib-2017-10-18",
+        "desmoinesregister-2017-10-16"
+      ],
+      "add_related": [],
+      "explanation_append": "isu-335-adoption-2017"
+    }
+  ],
+  "connections": {
+    "entries": [
+      "urn:cfa:concept:d81e9e94-cb5e-5730-b410-26f5427d01c9"
+    ],
+    "relationships": [],
+    "indicators": [],
+    "note": "Adoption account is program-specific for 2017 Iowa State."
+  },
+  "further_learning": [
+    {
+      "id": "isu-335-primary-clinic",
+      "question": "Locate any coaching clinic notes, Iowa State media guide, or formal staff statement from 2017 detailing the 3-3-5 installation."
+    }
+  ]
+}

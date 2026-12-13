@@ -1,0 +1,154 @@
+{
+  "schema": "cfa-research-contribution/1",
+  "cycle": "ra-07-forward-pass-1906",
+  "contributor": {
+    "name": "Grok",
+    "kind": "ai_assistant",
+    "delivered_at": "2026-12-12",
+    "independently_written": true,
+    "statement": "Written in my own words from the sources listed; no passage is reproduced."
+  },
+  "decision": "Owner-authorized research contribution for RA-07",
+  "conducted_at": "2026-12-12",
+  "access": {
+    "method": "contributor_report",
+    "statement": "The contributor read the sources; the Records Room read nothing and files the sources as references only."
+  },
+  "gap": {
+    "id": "library/ra-07",
+    "question": "Forward pass (1906): original newspaper reports for the disputed first-pass attribution.",
+    "entries": [
+      "urn:cfa:historical_event:a699d777-b42e-5c52-830c-b3224da54cc3"
+    ],
+    "why": "Routed to research by the 2026-12-11 audit reconciliation; the records keep their current, qualified status until this is answered."
+  },
+  "discovery": {
+    "queries": [
+      "Bradbury Robinson first forward pass 1906 newspaper",
+      "Bates College first completed forward pass September 22 1906",
+      "Saint Louis Carroll College forward pass 1906"
+    ],
+    "results_considered": 14,
+    "selected": [
+      "bates-2026-revolution",
+      "newswise-slu-2006",
+      "footballarchaeology-bates"
+    ],
+    "set_aside": [
+      {
+        "host": "www.espn.com",
+        "reason": "excluded host"
+      }
+    ]
+  },
+  "new_sources": [
+    {
+      "id": "bates-2026-revolution",
+      "title": "The revolution began on Garcelon Field",
+      "url": "https://gobatesbobcats.com/news/2026/9/22/football-the-revolution-began-here.aspx",
+      "publisher": "Bates College Athletics",
+      "restriction": "OFFICIAL",
+      "review": "contributor report"
+    },
+    {
+      "id": "newswise-slu-2006",
+      "title": "Happy Birthday: Football\u2019s Forward Pass Turns 100 Years Old",
+      "url": "https://www.newswise.com/articles/happy-birthday-footballs-forward-pass-turns-100-years-old",
+      "publisher": "Newswise / Saint Louis University",
+      "restriction": "NEWS",
+      "review": "contributor report"
+    },
+    {
+      "id": "footballarchaeology-bates",
+      "title": "Bates College Bobcast: College Football\u2019s First Completed Forward Pass",
+      "url": "https://www.footballarchaeology.com/p/bates-college-bobcast-college-footballs",
+      "publisher": "Football Archaeology",
+      "restriction": "BLOG",
+      "review": "contributor report"
+    }
+  ],
+  "study": [
+    {
+      "source": "bates-2026-revolution",
+      "notes": [
+        "Institutional Bates account, citing historian Timothy P. Brown\u2019s archival research, claims a completed forward pass by Bates against a Portland military team on September 22, 1906, earlier than the traditional Saint Louis date; notes the traditional September 5 date is a long-standing error."
+      ]
+    },
+    {
+      "source": "newswise-slu-2006",
+      "notes": [
+        "Saint Louis University institutional account from 2006 asserts Bradbury Robinson\u2019s pass to Jack Schneider against Carroll College as the first, citing the September 5 date then in common use."
+      ]
+    },
+    {
+      "source": "footballarchaeology-bates",
+      "notes": [
+        "Historian Brown details that the Saint Louis\u2013Carroll game occurred on September 25, not September 5; Robinson had not yet arrived at camp by the earlier date; earlier incomplete or completed passes are documented in other games on September 22."
+      ]
+    }
+  ],
+  "validation": {
+    "rule": "Corroborated means two or more distinct sources; one source is single-source; differences are recorded, not resolved.",
+    "claims": [
+      {
+        "id": "forward-pass-legalized-1906",
+        "claim": "The forward pass was legalized for the 1906 season with restrictions.",
+        "sources": [
+          "newswise-slu-2006",
+          "bates-2026-revolution"
+        ],
+        "status": "corroborated",
+        "evidence_quality": "strong",
+        "matches_entry": true
+      },
+      {
+        "id": "first-pass-disputed",
+        "claim": "Attribution of the first legal completed forward pass is disputed: traditional accounts credit Saint Louis University\u2019s Bradbury Robinson, while recent archival research supports an earlier Bates College completion on September 22, 1906.",
+        "sources": [
+          "bates-2026-revolution",
+          "footballarchaeology-bates",
+          "newswise-slu-2006"
+        ],
+        "status": "corroborated",
+        "evidence_quality": "moderate",
+        "matches_entry": true
+      }
+    ],
+    "differences": [
+      "Traditional Saint Louis University accounts use a September 5 date that recent archival work identifies as erroneous (actual game September 25). Bates institutional and historian accounts place a completed pass on September 22. No single contemporary newspaper scan is freely available in the sources examined; the dispute rests on secondary compilations of period reporting."
+    ],
+    "uncertainty": [
+      "Full original newspaper facsimiles of the September 22 and September 25 games are not freely accessible in the sources reviewed; the dispute is documented through institutional summaries and a historian\u2019s archival findings rather than direct quotation of 1906 newsprint. The exact first completed pass remains contested."
+    ],
+    "corrections": []
+  },
+  "summary": {
+    "urn:cfa:historical_event:a699d777-b42e-5c52-830c-b3224da54cc3": "Legalization of the forward pass for 1906 is undisputed. Attribution of the first legal completed pass is contested between the traditional Saint Louis University claim (now dated to September 25) and a more recent Bates College claim for September 22 based on archival newspaper research."
+  },
+  "filing": [
+    {
+      "entry": "urn:cfa:historical_event:a699d777-b42e-5c52-830c-b3224da54cc3",
+      "add_sources": [
+        "bates-2026-revolution",
+        "newswise-slu-2006",
+        "footballarchaeology-bates"
+      ],
+      "add_related": [],
+      "explanation_append": "first-pass-disputed"
+    }
+  ],
+  "connections": {
+    "entries": [
+      "urn:cfa:historical_event:a699d777-b42e-5c52-830c-b3224da54cc3"
+    ],
+    "relationships": [],
+    "indicators": [],
+    "note": "Dispute documented; original full newspaper facsimiles not directly accessed."
+  },
+  "further_learning": [
+    {
+      "id": "forward-pass-1906-newspapers",
+      "question": "Obtain and examine original September 1906 newspaper reports (Portland, Waukesha, St. Louis) for the Bates and Saint Louis games to resolve the first-pass attribution."
+    }
+  ]
+}

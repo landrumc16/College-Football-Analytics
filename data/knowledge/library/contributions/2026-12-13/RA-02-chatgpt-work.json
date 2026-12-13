@@ -1,0 +1,427 @@
+{
+  "schema": "cfa-research-contribution/1",
+  "cycle": "ra-02-chatgpt-work-independent-20261212",
+  "contributor": {
+    "name": "ChatGPT Work",
+    "kind": "ai_assistant",
+    "delivered_at": "2026-12-12",
+    "independently_written": true,
+    "statement": "Independently researched and written in my own words for this assignment. No other contributor conclusions were consulted. No passages are reproduced; source titles identify references only."
+  },
+  "decision": "Owner authorized completion of RA-02, RA-05, RA-06 and RA-12 from the attached contributor package; research and delivery only.",
+  "conducted_at": "2026-12-12",
+  "access": {
+    "method": "contributor_report",
+    "statement": "I read public pages and documents through public web retrieval. Checks occurred December 12, 2026 America/Chicago (December 13 UTC). Search-only leads and failed reads are identified. The Records Room did not fetch these references. No repository changes, purchases, authenticated data requests or restricted player records were made."
+  },
+  "gap": {
+    "entries": [
+      "urn:cfa:knowledge_claim:ca27c182-1f5c-5dfa-85c9-6f20590c2e22",
+      "urn:cfa:era:77db114e-9a86-50b1-a8a0-8af0546f9273",
+      "urn:cfa:knowledge_claim:d919134e-a7f9-5f70-9cea-29af35633a02",
+      "urn:cfa:concept_lineage:ac55ced0-820a-5fc5-b7a2-3bedbe01926d"
+    ],
+    "id": "library/ra-02",
+    "question": "Lineage evidence: shotgun-to-RPO 'evolved_from', the spread era start, option lineage (wishbone portion) and shotgun-to-RPO dating.",
+    "why": "Routed to research by the 2026-12-11 audit reconciliation; the records keep their current, qualified status until this is answered."
+  },
+  "discovery": {
+    "queries": [
+      "site.mutigers.com Don Faurot split T 1941",
+      "site.texaslonghorns.com 2008 Down to the bone Bellard wishbone",
+      "RPO origin Rich Rodriguez packaged plays Surace 2009 history",
+      "RPO origins Rich Rodriguez 1990 2000 packaged plays coach interview run pass option history -site:espn.com -site:cbssports.com -site:footballstudyhall.com",
+      "spread offense history 2000 Rusty Russell Dutch Meyer Rich Rodriguez official",
+      "site.uhcougars.com Bill Yeoman veer 1964",
+      "site.footballfoundation.org Bellard wishbone 1968",
+      "\"RPO\" \"2009\" \"rule\" \"three yards\" -site:espn.com -site:cbssports.com -site:footballstudyhall.com -site:xandolabs.com",
+      "\"spread era\" \"2000\" football history -site:espn.com -site:cbssports.com",
+      "\"2008\" \"NCAA\" \"Ineligible Receiver Downfield\" \"three\"",
+      "\"2009\" \"NCAA\" \"ineligible\" \"three yards\" rules changes"
+    ],
+    "results_considered": 18,
+    "selected": [
+      "ra02-missouri-split-t",
+      "ra02-nff-faurot",
+      "ra02-texas-wishbone",
+      "ra02-tshof-bellard",
+      "ra02-houston-yeoman",
+      "ra02-tshof-yeoman",
+      "ra02-wvu-spread",
+      "ra02-si-moorhead",
+      "ra02-ringer-rpo",
+      "n10-usaf-rpo-defense",
+      "ra02-oklahoma-2009",
+      "ra02-ncaa-2009-book"
+    ],
+    "set_aside": [
+      {
+        "host": "www.washingtonpost.com",
+        "reason": "Search lead only; access-limited article was not used as support or to establish first invention. Checked December 12, 2026 America/Chicago."
+      },
+      {
+        "host": "www.stateoftheu.com",
+        "reason": "Search lead’s 2009 origin assertion lacked the stronger contemporary evidence needed; not selected. Checked December 12, 2026 America/Chicago."
+      },
+      {
+        "host": "www.sportscasting.com",
+        "reason": "Search lead repeated a simplified 2009 rule-origin account; not selected. Checked December 12, 2026 America/Chicago."
+      },
+      {
+        "host": "www.pff.com",
+        "reason": "Historical search lead was not used as primary proof of invention or a national adoption date. Checked December 12, 2026 America/Chicago."
+      },
+      {
+        "host": "flc.theoffside.com",
+        "reason": "General spread-history search lead not needed after direct university histories and coaching testimony were obtained. Checked December 12, 2026 America/Chicago."
+      },
+      {
+        "host": "en.wikipedia.org",
+        "reason": "Triple-option search lead is not primary support for the disputed 2009 chronology. Checked December 12, 2026 America/Chicago."
+      }
+    ]
+  },
+  "new_sources": [
+    {
+      "id": "ra02-missouri-split-t",
+      "title": "Don Faurot's Split-T Formation",
+      "url": "https://mutigers.com/don-faurots-split-t-formation",
+      "publisher": "University of Missouri Athletics",
+      "restriction": "OFFICIAL",
+      "review": "contributor report"
+    },
+    {
+      "id": "ra02-nff-faurot",
+      "title": "Don Faurot (1961)",
+      "url": "https://footballfoundation.org/honors/college-football-hall-of-fame/don-faurot/1635",
+      "publisher": "National Football Foundation",
+      "restriction": "OFFICIAL",
+      "review": "contributor report"
+    },
+    {
+      "id": "ra02-texas-wishbone",
+      "title": "Bill Little commentary: Down to the bone",
+      "url": "https://texaslonghorns.com/news/2008/8/27/082708aab_22",
+      "publisher": "University of Texas Athletics",
+      "restriction": "OFFICIAL",
+      "review": "contributor report"
+    },
+    {
+      "id": "ra02-tshof-bellard",
+      "title": "Emory Bellard",
+      "url": "https://tshof.org/inductee/emory-bellard/",
+      "publisher": "Texas Sports Hall of Fame",
+      "restriction": "OFFICIAL",
+      "review": "contributor report"
+    },
+    {
+      "id": "ra02-houston-yeoman",
+      "title": "Hall of Famer Bill Yeoman Passes Away",
+      "url": "https://uhcougars.com/news/2020/8/12/football-hall-of-famer-bill-yeoman-passes-away",
+      "publisher": "University of Houston Athletics",
+      "restriction": "OFFICIAL",
+      "review": "contributor report"
+    },
+    {
+      "id": "ra02-tshof-yeoman",
+      "title": "Bill Yeoman",
+      "url": "https://tshof.org/inductee/bill-yeoman/",
+      "publisher": "Texas Sports Hall of Fame",
+      "restriction": "OFFICIAL",
+      "review": "contributor report"
+    },
+    {
+      "id": "ra02-wvu-spread",
+      "title": "WVU Football Innovators – Rich Rodriguez and Jeff Casteel",
+      "url": "https://wvusports.com/news/2020/8/30/wvu-football-innovators-rich-rodriguez-and-jeff-casteel",
+      "publisher": "West Virginia University Athletics",
+      "restriction": "OFFICIAL",
+      "review": "contributor report"
+    },
+    {
+      "id": "ra02-si-moorhead",
+      "title": "The Oral History of How Joe Moorhead Created Penn State’s Cutting-Edge Offense",
+      "url": "https://www.si.com/college/2017/09/20/joe-moorhead-penn-state-offense-fordham",
+      "publisher": "Sports Illustrated",
+      "restriction": "NEWS",
+      "review": "contributor report"
+    },
+    {
+      "id": "ra02-ringer-rpo",
+      "title": "The RPO Takeover Isn’t Complete Just Yet",
+      "url": "https://www.theringer.com/2018/08/14/nfl/run-pass-option-evolution-chiefs-eagles-college-offense",
+      "publisher": "The Ringer",
+      "restriction": "NEWS",
+      "review": "contributor report"
+    },
+    {
+      "id": "ra02-oklahoma-2009",
+      "title": "Football Rules Changes for 2009",
+      "url": "https://soonersports.com/news/2009/7/30/208370479",
+      "publisher": "University of Oklahoma Athletics",
+      "restriction": "OFFICIAL",
+      "review": "contributor report"
+    },
+    {
+      "id": "ra02-ncaa-2009-book",
+      "title": "2009-10 NCAA Football Rules and Interpretations",
+      "url": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/nicholls.sidearmsports.com/documents/2010/7/12/Football%20Rules%20Book.pdf",
+      "publisher": "NCAA; public copy hosted by Nicholls Athletics",
+      "restriction": "OFFICIAL",
+      "review": "contributor report"
+    }
+  ],
+  "study": [
+    {
+      "source": "ra02-missouri-split-t",
+      "notes": [
+        "Institutional retrospective attributes the split-T to Faurot in 1941 and recounts his option ideas. Its expansive origin language is a commemorative attribution, not an exhaustive search of earlier option football."
+      ]
+    },
+    {
+      "source": "ra02-nff-faurot",
+      "notes": [
+        "Hall biography dates the split-T to 1941, explains widened line spacing, and identifies Wilkinson and Tatum as assistants who learned it at Iowa Preflight."
+      ]
+    },
+    {
+      "source": "ra02-texas-wishbone",
+      "notes": [
+        "Texas media-relations retrospective describes Royal assigning Bellard a new attack in summer 1968. It specifically connects Bellard’s consideration of Houston’s veer with his three-back alignment and reports the debut against Houston."
+      ]
+    },
+    {
+      "source": "ra02-tshof-bellard",
+      "notes": [
+        "Museum biography independently credits Bellard with developing the Texas wishbone in 1968. It is retrospective, not a surviving 1968 playbook."
+      ]
+    },
+    {
+      "source": "ra02-houston-yeoman",
+      "notes": [
+        "Houston credits Yeoman with the veer. The article’s 1964 reference concerns integration, not the installation date; it must not be misread as dating the offense."
+      ]
+    },
+    {
+      "source": "ra02-tshof-yeoman",
+      "notes": [
+        "Museum biography explicitly dates Yeoman’s veer innovation to 1964. This supplies the date absent from the Houston obituary."
+      ]
+    },
+    {
+      "source": "ra02-wvu-spread",
+      "notes": [
+        "Institutional history traces Rodriguez’s spread from Run and Shoot influences at Glenville in the 1990s through Tulane in 1997 and Clemson, then West Virginia in 2001. It establishes development before 2000, not a universal era boundary."
+      ]
+    },
+    {
+      "source": "ra02-si-moorhead",
+      "notes": [
+        "Participants describe Fordham combining earlier spread-option material with pre-snap access throws and post-snap defender reads, and learning a safety-read idea from Eastern Illinois film. This is direct coaching testimony for one pathway, not proof of a sole inventor."
+      ]
+    },
+    {
+      "source": "ra02-ringer-rpo",
+      "notes": [
+        "The 2018 article interviews college and NFL coaches about varied RPO reads and describes established college use preceding the prominent 2017 Eagles/Chiefs implementations. It supplies no measured 2009 diffusion threshold."
+      ]
+    },
+    {
+      "source": "n10-usaf-rpo-defense",
+      "notes": [
+        "The August 2017 coaching article explains combined run blocking and receiver routes with a quarterback reading a conflicted defender. College examples demonstrate use by then, not first invention."
+      ]
+    },
+    {
+      "source": "ra02-oklahoma-2009",
+      "notes": [
+        "The contemporary explanation of Rule 7-3-10 describes simplification of an existing three-yard neutral-zone expansion and consistency with officiating practice. It does not describe an unconditional new allowance replacing a one-yard NCAA standard."
+      ]
+    },
+    {
+      "source": "ra02-ncaa-2009-book",
+      "notes": [
+        "Rule 7-3-10, printed FR-107 (PDF page 110), bars an originally ineligible receiver from having exceeded three yards before the relevant forward pass is thrown. It verifies the 2009 wording, not a causal date for RPO invention."
+      ]
+    }
+  ],
+  "validation": {
+    "rule": "Corroborated means at least two distinct documents directly support the same claim; it does not imply independent publishers or experimental proof. One document is single_source even when authoritative. Strong means primary official evidence or well-supported historical attribution; moderate means bounded retrospective or original descriptive evidence; limited means incomplete methods or indirect support. Proposed protocols and negative search outcomes remain explicitly qualified, not verified empirical results.",
+    "claims": [
+      {
+        "id": "ra02-split-t",
+        "claim": "Faurot’s Missouri split-T dates to 1941; it is a documented milestone in T-based option development.",
+        "sources": [
+          "ra02-missouri-split-t",
+          "ra02-nff-faurot"
+        ],
+        "status": "corroborated",
+        "evidence_quality": "strong",
+        "matches_entry": true
+      },
+      {
+        "id": "ra02-wishbone",
+        "claim": "Texas introduced Bellard’s wishbone under Royal in 1968; the Texas account explicitly describes Houston veer influence.",
+        "sources": [
+          "ra02-texas-wishbone",
+          "ra02-tshof-bellard"
+        ],
+        "status": "corroborated",
+        "evidence_quality": "strong",
+        "matches_entry": true
+      },
+      {
+        "id": "ra02-veer",
+        "claim": "Yeoman is credited with Houston’s veer; the museum dates it to 1964, while the Houston obituary supports the attribution without dating installation.",
+        "sources": [
+          "ra02-tshof-yeoman"
+        ],
+        "status": "single_source",
+        "evidence_quality": "moderate",
+        "matches_entry": true
+      },
+      {
+        "id": "ra02-pre2000-spread",
+        "claim": "Rodriguez’s spread developed during the 1990s before his 2001 West Virginia appointment; this rules out treating 2000 as its invention date.",
+        "sources": [
+          "ra02-wvu-spread"
+        ],
+        "status": "single_source",
+        "evidence_quality": "strong",
+        "matches_entry": true
+      },
+      {
+        "id": "ra02-rpo-mechanism",
+        "claim": "A modern RPO combines a run and a pass option, letting the quarterback exploit a defender’s response; this differs from a handoff/quarterback-keep run-only read.",
+        "sources": [
+          "n10-usaf-rpo-defense",
+          "ra02-ringer-rpo"
+        ],
+        "status": "corroborated",
+        "evidence_quality": "moderate",
+        "matches_entry": true
+      },
+      {
+        "id": "ra02-specific-path",
+        "claim": "Fordham participants describe adapting spread-option material and film-derived pass tags into an RPO system. This supports a particular coaching pathway, not a universal, exclusive shotgun-to-RPO genealogy.",
+        "sources": [
+          "ra02-si-moorhead"
+        ],
+        "status": "single_source",
+        "evidence_quality": "moderate",
+        "matches_entry": false
+      },
+      {
+        "id": "ra02-diffusion",
+        "claim": "Public coaching material documents college RPO use by 2017; the 2018 NFL account documents later prominent professional adoption. Neither establishes 2009 as a precise beginning of widespread use.",
+        "sources": [
+          "n10-usaf-rpo-defense",
+          "ra02-ringer-rpo"
+        ],
+        "status": "corroborated",
+        "evidence_quality": "moderate",
+        "matches_entry": false
+      },
+      {
+        "id": "ra02-2009-rule",
+        "claim": "The 2009 NCAA rule used a three-yard limit; Oklahoma’s contemporary explanation characterized the change as simplifying existing expansion rules. A new one-to-three-yard permission should not be assumed from this evidence.",
+        "sources": [
+          "ra02-ncaa-2009-book",
+          "ra02-oklahoma-2009"
+        ],
+        "status": "corroborated",
+        "evidence_quality": "strong",
+        "matches_entry": false
+      }
+    ],
+    "differences": [
+      "Institutional origin stories emphasize individual innovators. The evidence supports specific milestones and influences, not the proposition that all option football followed one uninterrupted T-to-split-T-to-veer-to-wishbone chain.",
+      "Several search leads describe a 2009 move from one to three yards as the origin of RPOs. The contemporary Oklahoma explanation is narrower and describes simplification of an existing three-yard expansion; those accounts cannot be treated as equivalent."
+    ],
+    "uncertainty": [
+      "Bounded null result: the listed December 12 searches across university histories, SI, USA Football, The Ringer and public NCAA material found no primary national usage series or consensus declaration establishing 2000 as the exact spread-era start. Preserve it only as an explicit project convention.",
+      "Bounded null result: no qualifying source located establishes 2009 as either the first RPO or a measured national adoption threshold. A dated definition-consistent playbook/clinic record and a reproducible usage series would resolve separate invention and diffusion questions.",
+      "A universal evolved_from relationship remains unresolved. The Fordham oral history supports one nonexclusive influence path. Contemporaneous playbooks and dated testimony across other coaching lines are needed before generalizing it.",
+      "The SI video caption assigns an Eastern Illinois/Towson playoff clip to 2014; this incidental caption was not independently verified and is not used to date the borrowed concept."
+    ],
+    "corrections": [
+      "Use the permitted Texas and museum histories for the wishbone attribution. Retain 1964 as a museum-supported veer date rather than claiming two sources independently date it.",
+      "Describe the spread-era boundary as approximate/project-conventional. Do not silently turn a numerical start_year into an externally verified historical event.",
+      "Replace the precise after-2009 diffusion claim with documented 2010s examples and prominent NFL use by 2017; do not imply the concept was invented in that interval.",
+      "Do not certify a universal evolved_from edge. A proposed explanation may name specific nonexclusive influences while retaining unresolved lineage status."
+    ]
+  },
+  "summary": {
+    "urn:cfa:knowledge_claim:ca27c182-1f5c-5dfa-85c9-6f20590c2e22": "Documented T-based option milestones include Faurot’s 1941 split-T, Yeoman’s Houston veer dated 1964 by the Texas Sports Hall of Fame, and Bellard’s Texas wishbone under Royal in 1968. The Texas retrospective specifically describes veer influence. These milestones do not demonstrate one exclusive ancestry for every option offense.",
+    "urn:cfa:era:77db114e-9a86-50b1-a8a0-8af0546f9273": "A spread-era start around 2000 is a project periodization, not a verified origin date. WVU’s history documents 1990s development and its arrival there in 2001. No exact national boundary was established by this search.",
+    "urn:cfa:knowledge_claim:d919134e-a7f9-5f70-9cea-29af35633a02": "RPOs were an established college coaching topic by 2017 and prominent in the 2017 NFL season. The evidence does not establish a first-use date or a quantified diffusion break in 2009. The 2009 downfield rule should not be simplified into an unsupported invention story.",
+    "urn:cfa:concept_lineage:ac55ced0-820a-5fc5-b7a2-3bedbe01926d": "Fordham coaching testimony documents one pathway combining spread-option runs, pass tags and ideas learned from other teams’ film. This supports nonexclusive influence, while a universal shotgun-option-to-RPO evolved_from assertion remains unproven."
+  },
+  "filing": [
+    {
+      "entry": "urn:cfa:knowledge_claim:ca27c182-1f5c-5dfa-85c9-6f20590c2e22",
+      "add_sources": [
+        "ra02-missouri-split-t",
+        "ra02-nff-faurot",
+        "ra02-texas-wishbone",
+        "ra02-tshof-bellard",
+        "ra02-houston-yeoman",
+        "ra02-tshof-yeoman"
+      ],
+      "add_related": [],
+      "explanation_append": "ra02-wishbone"
+    },
+    {
+      "entry": "urn:cfa:era:77db114e-9a86-50b1-a8a0-8af0546f9273",
+      "add_sources": [
+        "ra02-wvu-spread"
+      ],
+      "add_related": [],
+      "explanation_append": "ra02-pre2000-spread"
+    },
+    {
+      "entry": "urn:cfa:knowledge_claim:d919134e-a7f9-5f70-9cea-29af35633a02",
+      "add_sources": [
+        "n10-usaf-rpo-defense",
+        "ra02-ringer-rpo",
+        "ra02-oklahoma-2009",
+        "ra02-ncaa-2009-book"
+      ],
+      "add_related": [],
+      "explanation_append": "ra02-diffusion"
+    },
+    {
+      "entry": "urn:cfa:concept_lineage:ac55ced0-820a-5fc5-b7a2-3bedbe01926d",
+      "add_sources": [
+        "ra02-si-moorhead",
+        "n10-usaf-rpo-defense"
+      ],
+      "add_related": [],
+      "explanation_append": "ra02-specific-path"
+    }
+  ],
+  "connections": {
+    "entries": [
+      "urn:cfa:knowledge_claim:ca27c182-1f5c-5dfa-85c9-6f20590c2e22",
+      "urn:cfa:era:77db114e-9a86-50b1-a8a0-8af0546f9273",
+      "urn:cfa:knowledge_claim:d919134e-a7f9-5f70-9cea-29af35633a02",
+      "urn:cfa:concept_lineage:ac55ced0-820a-5fc5-b7a2-3bedbe01926d"
+    ],
+    "indicators": [],
+    "note": "References and proposed filing only; librarian review is required. No authoritative record or prediction method is changed."
+  },
+  "further_learning": [
+    {
+      "id": "ra02-rpo-first-use",
+      "question": "Can dated public clinic notes or original playbooks establish early post-snap run/pass reads, distinctly from pre-snap access throws and run-only options, across multiple coaching lines?"
+    },
+    {
+      "id": "ra02-diffusion-measure",
+      "question": "Can a permitted, definition-consistent public charting series measure college RPO adoption without using excluded sources?"
+    },
+    {
+      "id": "ra02-2008-rule-compare",
+      "question": "Can the preceding NCAA rulebook and the 2009 change memorandum be compared directly to distinguish changes in wording, permitted blocking and enforcement practice?"
+    }
+  ]
+}

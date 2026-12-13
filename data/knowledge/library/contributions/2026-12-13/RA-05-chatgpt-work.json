@@ -1,0 +1,252 @@
+{
+  "schema": "cfa-research-contribution/1",
+  "cycle": "ra-05-chatgpt-work-independent-20261212",
+  "contributor": {
+    "name": "ChatGPT Work",
+    "kind": "ai_assistant",
+    "delivered_at": "2026-12-12",
+    "independently_written": true,
+    "statement": "Independently researched and written in my own words for this assignment. No other contributor conclusions were consulted. No passages are reproduced; source titles identify references only."
+  },
+  "decision": "Owner authorized completion of RA-02, RA-05, RA-06 and RA-12 from the attached contributor package; research and delivery only.",
+  "conducted_at": "2026-12-12",
+  "access": {
+    "method": "contributor_report",
+    "statement": "I read public pages and documents through public web retrieval. Checks occurred December 12, 2026 America/Chicago (December 13 UTC). Search-only leads and failed reads are identified. The Records Room did not fetch these references. No repository changes, purchases, authenticated data requests or restricted player records were made."
+  },
+  "gap": {
+    "entries": [
+      "urn:cfa:knowledge_claim:44d93931-22ee-5cfc-993a-afeec23f42fd",
+      "urn:cfa:historical_event:adde0cdb-8726-527d-ace8-6fecd0fa9db5"
+    ],
+    "id": "library/ra-05",
+    "question": "Targeting: verify the NCAA links for 2008, 2013 and 2019 milestones and record the redirects.",
+    "why": "Routed to research by the 2026-12-11 audit reconciliation; the records keep their current, qualified status until this is answered."
+  },
+  "discovery": {
+    "queries": [
+      "site.ncaa.org targeting protocols approved 2019 confirm overturn 2008 2013",
+      "site.ncaa.org \"Targeting protocols approved for football\"",
+      "site.ncaa.org \"Targeting protocols\" \"2019\"",
+      "site.ncaa.org 2014 targeting overturned 15 yard penalty removed",
+      "site.ncaanewsarchive.s3.amazonaws.com 2008 targeting separate foul helmet",
+      "site.ncaa.org \"targeting-protocols-approved-for-football\""
+    ],
+    "results_considered": 10,
+    "selected": [
+      "ra05-ncaa-2013-aug",
+      "ra05-ncaa-2013-oct",
+      "ra05-nff-2014",
+      "ra05-ncaa-2019-final",
+      "ra05-ncaa-2020-final"
+    ],
+    "set_aside": [
+      {
+        "host": "www.ncaa.org",
+        "reason": "Observed December 12, 2026 America/Chicago: https://www.ncaa.org/news/2013/10/4/a-new-process-implemented-for-targeting-fouls-review.aspx redirected in public retrieval to https://www.ncaa.org/news/ rather than the requested article. Generic landing page is not evidence. HTTP status and intermediate hops were not exposed."
+      },
+      {
+        "host": "www.ncaa.org",
+        "reason": "Observed December 12, 2026 America/Chicago: https://www.ncaa.org/news/2019/4/23/targeting-protocols-approved-for-football.aspx redirected in public retrieval to https://www.ncaa.org/news/ rather than the requested article. Generic landing page is not evidence. HTTP status and intermediate hops were not exposed."
+      },
+      {
+        "host": "www.ncaa.org",
+        "reason": "Observed December 12, 2026 America/Chicago: https://www.ncaa.org/news/2020/4/21/football-players-flagged-for-targeting-will-be-able-to-remain-in-bench-area redirected in public retrieval to https://www.ncaa.org/news/ rather than the requested article. Generic landing page is not evidence. HTTP status and intermediate hops were not exposed."
+      },
+      {
+        "host": "www.ncaa.org",
+        "reason": "Attempted replacement https://www.ncaa.org/news/media-center-targeting-protocols-approved-for-football/ was inaccessible through the retrieval tool. The official rules directory instead supplied the working 2019 final-rules PDF."
+      },
+      {
+        "host": "www.secsports.com",
+        "reason": "Search extract contained historical material, but direct opening returned only a short referral to a newspaper account. Not selected as full-page corroboration."
+      }
+    ]
+  },
+  "new_sources": [
+    {
+      "id": "ra05-ncaa-2013-aug",
+      "title": "More stringent targeting rules go into effect",
+      "url": "https://ncaanewsarchive.s3.amazonaws.com/2013/august/more-stringent-targeting-rules-go-into-effect.html",
+      "publisher": "NCAA",
+      "restriction": "OFFICIAL",
+      "review": "contributor report"
+    },
+    {
+      "id": "ra05-ncaa-2013-oct",
+      "title": "A new process implemented for targeting fouls review",
+      "url": "https://ncaanewsarchive.s3.amazonaws.com/2013/october/a-new-process-implemented-for-targeting-fouls-review.html",
+      "publisher": "NCAA",
+      "restriction": "OFFICIAL",
+      "review": "contributor report"
+    },
+    {
+      "id": "ra05-nff-2014",
+      "title": "Need-to-Know Rules Changes for 2014 Season",
+      "url": "https://footballfoundation.org/news/2014/8/6/_54853.aspx",
+      "publisher": "National Football Foundation with national coordinator Rogers Redding",
+      "restriction": "OFFICIAL",
+      "review": "contributor report"
+    },
+    {
+      "id": "ra05-ncaa-2019-final",
+      "title": "2019-20 NCAA Football Rules Changes",
+      "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/football/rules/2019-20PRMFB_2019FootballRulesChanges.pdf",
+      "publisher": "NCAA",
+      "restriction": "OFFICIAL",
+      "review": "contributor report"
+    },
+    {
+      "id": "ra05-ncaa-2020-final",
+      "title": "2020 NCAA Football Rules Changes",
+      "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/football/rules/2020PRMFB_FootballRulesChanges.pdf",
+      "publisher": "NCAA",
+      "restriction": "OFFICIAL",
+      "review": "contributor report"
+    }
+  ],
+  "study": [
+    {
+      "source": "ra05-ncaa-2013-aug",
+      "notes": [
+        "August 27, 2013: NCAA retrospectively dates separate targeting-foul adoption to 2008 and explains 2013 automatic removal plus the existing 15 yards. It is an official historical account, not the original 2008 enactment."
+      ]
+    },
+    {
+      "source": "ra05-ncaa-2013-oct",
+      "notes": [
+        "October 4, 2013: immediate review in replay-equipped games could undo disqualification while retaining yardage. This describes the 2013 procedure, not an indefinite rule."
+      ]
+    },
+    {
+      "source": "ra05-nff-2014",
+      "notes": [
+        "The August 2014 officiating explanation says an overturned targeting disqualification also removes its yardage unless a separate accompanying personal foul still requires enforcement."
+      ]
+    },
+    {
+      "source": "ra05-ncaa-2019-final",
+      "notes": [
+        "April 26 memorandum, page 2: final changes approved April 22 require confirmation of all targeting elements or reversal, without an inconclusive-call category. The change applies where an instant replay official works, not halftime-only review."
+      ]
+    },
+    {
+      "source": "ra05-ncaa-2020-final",
+      "notes": [
+        "Page 1, Rule 2-27-12: targeting disqualification prevents further participation but permits remaining with the team. The document distinguishes this from ejection for other fouls."
+      ]
+    }
+  ],
+  "validation": {
+    "rule": "Corroborated means at least two distinct documents directly support the same claim; it does not imply independent publishers or experimental proof. One document is single_source even when authoritative. Strong means primary official evidence or well-supported historical attribution; moderate means bounded retrospective or original descriptive evidence; limited means incomplete methods or indirect support. Proposed protocols and negative search outcomes remain explicitly qualified, not verified empirical results.",
+    "claims": [
+      {
+        "id": "ra05-2008",
+        "claim": "NCAA’s 2013 historical account dates targeting as a separate foul to 2008; it describes 2013 as adding automatic disqualification to an existing 15-yard sanction.",
+        "sources": [
+          "ra05-ncaa-2013-aug"
+        ],
+        "status": "single_source",
+        "evidence_quality": "strong",
+        "matches_entry": true
+      },
+      {
+        "id": "ra05-2013",
+        "claim": "Automatic disqualification was added in 2013. Under that season’s replay procedure, reversing it did not remove the 15 yards.",
+        "sources": [
+          "ra05-ncaa-2013-aug",
+          "ra05-ncaa-2013-oct"
+        ],
+        "status": "corroborated",
+        "evidence_quality": "strong",
+        "matches_entry": true
+      },
+      {
+        "id": "ra05-2014",
+        "claim": "In 2014, an overturned targeting call also lost its yardage unless another accompanying personal foul justified that penalty.",
+        "sources": [
+          "ra05-nff-2014"
+        ],
+        "status": "single_source",
+        "evidence_quality": "strong",
+        "matches_entry": false
+      },
+      {
+        "id": "ra05-2019",
+        "claim": "For games with an instant replay official, the 2019 change required every element to be confirmed or targeting overturned; halftime-only review was outside this change.",
+        "sources": [
+          "ra05-ncaa-2019-final"
+        ],
+        "status": "single_source",
+        "evidence_quality": "strong",
+        "matches_entry": true
+      },
+      {
+        "id": "ra05-2020",
+        "claim": "The 2020 change allowed a player disqualified for targeting to stay in the team area while remaining ineligible to participate.",
+        "sources": [
+          "ra05-ncaa-2020-final"
+        ],
+        "status": "single_source",
+        "evidence_quality": "strong",
+        "matches_entry": true
+      }
+    ],
+    "differences": [
+      "The packaged wording can imply that retained yardage persisted from 2013 onward. The 2014 officiating explanation establishes that this must be confined to the 2013 rule.",
+      "The 2020 terminology distinguishes disqualification from ejection; saying an ejected player may remain is imprecise.",
+      "The obsolete 2019 article URL carries April 23 in its path. The replacement final-rules memorandum is dated April 26 and identifies April 22 approval; these are different publication and decision dates, not contradictory enactments."
+    ],
+    "uncertainty": [
+      "The original 2008 enactment document was not located in the bounded NCAA/archive search. The 2008 milestone is supported by the official 2013 retrospective; obtain the original 2008 rule-change memorandum if contemporaneous enactment text is required.",
+      "Link checks report the public retrieval service’s observed destination, not raw HTTP status codes or every intermediate redirect. No 301/302 code is inferred.",
+      "This is historical verification of specified milestones, not a complete current-season targeting rule guide; subsequent changes must be checked separately before giving current eligibility or sanction advice."
+    ],
+    "corrections": [
+      "Bound retained-yardage wording to 2013 and insert the 2014 change.",
+      "Use the working NCAA archive articles for 2008/2013 history and the linked official final-rules PDFs for 2019/2020. Do not cite a generic news-index landing page as article evidence.",
+      "Use disqualified for the 2020 team-area permission."
+    ]
+  },
+  "summary": {
+    "urn:cfa:knowledge_claim:44d93931-22ee-5cfc-993a-afeec23f42fd": "NCAA places separate targeting-foul adoption in 2008 and automatic disqualification in 2013. Retained yardage after reversal belongs to the 2013 procedure; the 2014 change removed it absent another personal foul. The 2019 replay standard required full confirmation or reversal. In 2020 a disqualified player could remain with the team. These are dated milestones.",
+    "urn:cfa:historical_event:adde0cdb-8726-527d-ace8-6fecd0fa9db5": "The 2013 event is supported by two contemporary NCAA reports. Its description should separate that year’s automatic disqualification and replay procedure from later 2014, 2019 and 2020 amendments. The three obsolete article links checked here lead to a news index; working replacements are supplied."
+  },
+  "filing": [
+    {
+      "entry": "urn:cfa:knowledge_claim:44d93931-22ee-5cfc-993a-afeec23f42fd",
+      "add_sources": [
+        "ra05-ncaa-2013-aug",
+        "ra05-ncaa-2013-oct",
+        "ra05-nff-2014",
+        "ra05-ncaa-2019-final",
+        "ra05-ncaa-2020-final"
+      ],
+      "add_related": [],
+      "explanation_append": "ra05-2014"
+    },
+    {
+      "entry": "urn:cfa:historical_event:adde0cdb-8726-527d-ace8-6fecd0fa9db5",
+      "add_sources": [
+        "ra05-ncaa-2013-aug",
+        "ra05-ncaa-2013-oct"
+      ],
+      "add_related": [],
+      "explanation_append": "ra05-2013"
+    }
+  ],
+  "connections": {
+    "entries": [
+      "urn:cfa:knowledge_claim:44d93931-22ee-5cfc-993a-afeec23f42fd",
+      "urn:cfa:historical_event:adde0cdb-8726-527d-ace8-6fecd0fa9db5"
+    ],
+    "indicators": [],
+    "note": "References and proposed filing only; librarian review is required. No authoritative record or prediction method is changed."
+  },
+  "further_learning": [
+    {
+      "id": "ra05-original-2008",
+      "question": "Locate the public original 2008 NCAA change memorandum to supplement the official retrospective on separate-foul adoption."
+    }
+  ]
+}

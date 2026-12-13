@@ -1,0 +1,932 @@
+{
+ "schema": "cfa-contribution-intake/1",
+ "intake": "contributor-intake-20261213",
+ "received": "2026-12-13",
+ "processed_by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+ "authorization": "Owner directive 'Institutional Research - Contributor Intake' (2026-12-13)",
+ "rules": [
+  "Originals are preserved byte-identical and hashed; nothing in them is edited.",
+  "Contributor-reported research stays distinct from verified knowledge: a 'corroborated' label is not accepted automatically, and a source the librarian did not open is marked contributor-reported.",
+  "Corrections go through the librarian register (librarian-review.json); each superseded correction is kept under 'earlier'.",
+  "An assignment closes only when its closes_when condition is met; the librarian who files an answer does not certify it."
+ ],
+ "originals": [
+  {
+   "assignment": "RA-01",
+   "contributor": "Grok",
+   "file": "data/knowledge/library/contributions/2026-12-13/RA-01-grok.json",
+   "received_as": "RA-01-contribution.json",
+   "sha256": "1a9afb70233af41c339228eeb871e3b8d5353969d6f94c34e71a5a2568111b28",
+   "bytes": 5463,
+   "schema": "cfa-research-contribution/1",
+   "conducted_at": "2026-12-12",
+   "access": "contributor_report"
+  },
+  {
+   "assignment": "RA-02",
+   "contributor": "ChatGPT Work",
+   "file": "data/knowledge/library/contributions/2026-12-13/RA-02-chatgpt-work.json",
+   "received_as": "RA-02-chatgpt-work-contribution.json",
+   "sha256": "43cfc5d22ce3ccf1e28f82bf0d1b73dd5b013098bf1781109e1c956eec238a09",
+   "bytes": 21243,
+   "schema": "cfa-research-contribution/1",
+   "conducted_at": "2026-12-12",
+   "access": "contributor_report"
+  },
+  {
+   "assignment": "RA-03",
+   "contributor": "Grok",
+   "file": "data/knowledge/library/contributions/2026-12-13/RA-03-grok.json",
+   "received_as": "RA-03-contribution.json",
+   "sha256": "ed0fa3cf00bbbff7002c917560bec9b0ee3a45c3ded6a9acaaf47616ffb895f7",
+   "bytes": 6081,
+   "schema": "cfa-research-contribution/1",
+   "conducted_at": "2026-12-12",
+   "access": "contributor_report"
+  },
+  {
+   "assignment": "RA-04",
+   "contributor": "Grok",
+   "file": "data/knowledge/library/contributions/2026-12-13/RA-04-grok.json",
+   "received_as": "RA-04-contribution.json",
+   "sha256": "52f4036ad64bf63c8480be49260c5fa29247d55ce03182841eeb8b3f780e48df",
+   "bytes": 5339,
+   "schema": "cfa-research-contribution/1",
+   "conducted_at": "2026-12-12",
+   "access": "contributor_report"
+  },
+  {
+   "assignment": "RA-05",
+   "contributor": "ChatGPT Work",
+   "file": "data/knowledge/library/contributions/2026-12-13/RA-05-chatgpt-work.json",
+   "received_as": "RA-05-chatgpt-work-contribution.json",
+   "sha256": "f7b686d996865f36bdf9a29ec2dfaae892642032a1ae6a8ecee03693a540cd11",
+   "bytes": 13126,
+   "schema": "cfa-research-contribution/1",
+   "conducted_at": "2026-12-12",
+   "access": "contributor_report"
+  },
+  {
+   "assignment": "RA-06",
+   "contributor": "ChatGPT Work",
+   "file": "data/knowledge/library/contributions/2026-12-13/RA-06-chatgpt-work.json",
+   "received_as": "RA-06-chatgpt-work-contribution.json",
+   "sha256": "4bfdb9cab7b4b48444ce7bad0d800b1e85aac843e3fb54cc51bb482166b5b59e",
+   "bytes": 13442,
+   "schema": "cfa-research-contribution/1",
+   "conducted_at": "2026-12-12",
+   "access": "contributor_report"
+  },
+  {
+   "assignment": "RA-07",
+   "contributor": "Grok",
+   "file": "data/knowledge/library/contributions/2026-12-13/RA-07-grok.json",
+   "received_as": "RA-07-contribution.json",
+   "sha256": "87c5ef2fd9e9486bda7bec05fea5d613a5946defc8b3b7832777fab9dcabd506",
+   "bytes": 6663,
+   "schema": "cfa-research-contribution/1",
+   "conducted_at": "2026-12-12",
+   "access": "contributor_report"
+  },
+  {
+   "assignment": "RA-12",
+   "contributor": "ChatGPT Work",
+   "file": "data/knowledge/library/contributions/2026-12-13/RA-12-chatgpt-work.json",
+   "received_as": "RA-12-chatgpt-work-contribution.json",
+   "sha256": "454c364558345253988e4f7500a459ca42dfe0b462847b78e2cb3e597b000d4a",
+   "bytes": 20075,
+   "schema": "cfa-research-contribution/1",
+   "conducted_at": "2026-12-12",
+   "access": "contributor_report"
+  }
+ ],
+ "validation": {
+  "command": "PYTHONPATH=src:. python -m cfa_knowledge.research_intake validate <file>",
+  "result": "All eight are well-formed cfa-research-contribution/1 files. The only problems reported are 'filing targets an unknown library entry' and 'connection to unknown entry' for every catalog URN target.",
+  "cause": "Package defect, not a contributor defect: the packages named catalog URNs, while the validator checks expertise-library ids. The intake maps each URN to its register record below.",
+  "urn_map": {
+   "urn:cfa:concept:d81e9e94-cb5e-5730-b410-26f5427d01c9": "defense/3-3-5 (pk/c1/odd-stack-335)",
+   "urn:cfa:knowledge_claim:ca27c182-1f5c-5dfa-85c9-6f20590c2e22": "pk/option-lineage",
+   "urn:cfa:era:77db114e-9a86-50b1-a8a0-8af0546f9273": "era/spread (pk/era/spread)",
+   "urn:cfa:knowledge_claim:d919134e-a7f9-5f70-9cea-29af35633a02": "pk/shotgun-to-rpo",
+   "urn:cfa:concept_lineage:ac55ced0-820a-5fc5-b7a2-3bedbe01926d": "lineage/shotgun-to-rpo",
+   "urn:cfa:contested_origin:ddffcb78-c7f4-57ba-bd41-c7d5dcd02ec4": "claim/origin-zone-blitz (pk/zone-blitz-origin)",
+   "urn:cfa:historical_event:51560828-2e4f-5a28-b58f-619486a75d16": "event/1950-coaches-poll (pk/1950-coaches-poll)",
+   "urn:cfa:knowledge_claim:44d93931-22ee-5cfc-993a-afeec23f42fd": "pk/2013-targeting",
+   "urn:cfa:historical_event:adde0cdb-8726-527d-ace8-6fecd0fa9db5": "event/2013-targeting-ejection",
+   "urn:cfa:eligibility_policy:babf1b75-4110-5286-8649-24c9b6211a42": "development/redshirt (pk/redshirt)",
+   "urn:cfa:eligibility_policy:a173f892-77dc-551b-98b8-decf40ad6479": "recruiting/commitment-vs-signing (pk/commitment)",
+   "urn:cfa:historical_event:a699d777-b42e-5c52-830c-b3224da54cc3": "event/1906-forward-pass (pk/1906-forward-pass)",
+   "urn:cfa:scheme_fit_hypothesis:8096d5d7-e4d6-5f39-97a9-2e9202c52bf3": "hypothesis/recruiting-to-draft"
+  },
+  "backlog": "Future packages should name the register record next to the URN, or the validator should accept catalog URNs (noncritical)."
+ },
+ "link_check": {
+  "at": "2026-12-13",
+  "method": "HTTPS GET following redirects from the filing environment",
+  "limitation": "Only 11 of 42 references were reachable; the rest are on hosts this environment's network does not allow. 'Not opened' says nothing about whether a page works."
+ },
+ "adjudications": [
+  {
+   "assignment": "RA-01",
+   "contributor": "Grok",
+   "claims": [
+    {
+     "id": "isu-335-adoption-2017",
+     "contributor_status": "corroborated",
+     "contributor_quality": "moderate",
+     "sources": [
+      "amestrib-2017-10-03",
+      "amestrib-2017-10-18",
+      "desmoinesregister-2017-10-16"
+     ],
+     "decision": "accepted_qualified",
+     "note": "News reports of the head coach's own statements; no institutional account"
+    }
+   ],
+   "sources": [
+    {
+     "id": "amestrib-2017-10-03",
+     "host": "www.amestrib.com",
+     "contributor_restriction": "NEWS",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    },
+    {
+     "id": "amestrib-2017-10-18",
+     "host": "www.amestrib.com",
+     "contributor_restriction": "NEWS",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    },
+    {
+     "id": "desmoinesregister-2017-10-16",
+     "host": "www.desmoinesregister.com",
+     "contributor_restriction": "NEWS",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    }
+   ],
+   "contributor_corrections": [],
+   "further_learning": [
+    {
+     "id": "isu-335-primary-clinic",
+     "question": "Locate any coaching clinic notes, Iowa State media guide, or formal staff statement from 2017 detailing the 3-3-5 installation."
+    }
+   ],
+   "assignment_outcome": "open (progress filed)"
+  },
+  {
+   "assignment": "RA-02",
+   "contributor": "ChatGPT Work",
+   "claims": [
+    {
+     "id": "ra02-split-t",
+     "contributor_status": "corroborated",
+     "contributor_quality": "strong",
+     "sources": [
+      "ra02-missouri-split-t",
+      "ra02-nff-faurot"
+     ],
+     "decision": "accepted"
+    },
+    {
+     "id": "ra02-wishbone",
+     "contributor_status": "corroborated",
+     "contributor_quality": "strong",
+     "sources": [
+      "ra02-texas-wishbone",
+      "ra02-tshof-bellard"
+     ],
+     "decision": "accepted"
+    },
+    {
+     "id": "ra02-veer",
+     "contributor_status": "single_source",
+     "contributor_quality": "moderate",
+     "sources": [
+      "ra02-tshof-yeoman"
+     ],
+     "decision": "accepted_qualified",
+     "note": "single source; date kept as museum-supported"
+    },
+    {
+     "id": "ra02-pre2000-spread",
+     "contributor_status": "single_source",
+     "contributor_quality": "strong",
+     "sources": [
+      "ra02-wvu-spread"
+     ],
+     "decision": "accepted"
+    },
+    {
+     "id": "ra02-rpo-mechanism",
+     "contributor_status": "corroborated",
+     "contributor_quality": "moderate",
+     "sources": [
+      "n10-usaf-rpo-defense",
+      "ra02-ringer-rpo"
+     ],
+     "decision": "accepted"
+    },
+    {
+     "id": "ra02-specific-path",
+     "contributor_status": "single_source",
+     "contributor_quality": "moderate",
+     "sources": [
+      "ra02-si-moorhead"
+     ],
+     "decision": "accepted"
+    },
+    {
+     "id": "ra02-diffusion",
+     "contributor_status": "corroborated",
+     "contributor_quality": "moderate",
+     "sources": [
+      "n10-usaf-rpo-defense",
+      "ra02-ringer-rpo"
+     ],
+     "decision": "accepted_qualified",
+     "note": "bounded to 2010s examples and NFL use by 2017-18"
+    },
+    {
+     "id": "ra02-2009-rule",
+     "contributor_status": "corroborated",
+     "contributor_quality": "strong",
+     "sources": [
+      "ra02-ncaa-2009-book",
+      "ra02-oklahoma-2009"
+     ],
+     "decision": "accepted",
+     "note": "three-yard limit confirmed in the 2009-10 rulebook by the librarian"
+    }
+   ],
+   "sources": [
+    {
+     "id": "ra02-missouri-split-t",
+     "host": "mutigers.com",
+     "contributor_restriction": "OFFICIAL",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    },
+    {
+     "id": "ra02-nff-faurot",
+     "host": "footballfoundation.org",
+     "contributor_restriction": "OFFICIAL",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    },
+    {
+     "id": "ra02-texas-wishbone",
+     "host": "texaslonghorns.com",
+     "contributor_restriction": "OFFICIAL",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    },
+    {
+     "id": "ra02-tshof-bellard",
+     "host": "tshof.org",
+     "contributor_restriction": "OFFICIAL",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    },
+    {
+     "id": "ra02-houston-yeoman",
+     "host": "uhcougars.com",
+     "contributor_restriction": "OFFICIAL",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    },
+    {
+     "id": "ra02-tshof-yeoman",
+     "host": "tshof.org",
+     "contributor_restriction": "OFFICIAL",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    },
+    {
+     "id": "ra02-wvu-spread",
+     "host": "wvusports.com",
+     "contributor_restriction": "OFFICIAL",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    },
+    {
+     "id": "ra02-si-moorhead",
+     "host": "www.si.com",
+     "contributor_restriction": "NEWS",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    },
+    {
+     "id": "ra02-ringer-rpo",
+     "host": "www.theringer.com",
+     "contributor_restriction": "NEWS",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    },
+    {
+     "id": "ra02-oklahoma-2009",
+     "host": "soonersports.com",
+     "contributor_restriction": "OFFICIAL",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    },
+    {
+     "id": "ra02-ncaa-2009-book",
+     "host": "s3.us-east-2.amazonaws.com",
+     "contributor_restriction": "OFFICIAL",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "opened (HTTP 200)",
+     "librarian_reading": "the 2009-10 rulebook limits ineligible receivers to three yards beyond the neutral zone before a forward pass"
+    }
+   ],
+   "contributor_corrections": [
+    "Use the permitted Texas and museum histories for the wishbone attribution. Retain 1964 as a museum-supported veer date rather than claiming two sources independently date it.",
+    "Describe the spread-era boundary as approximate/project-conventional. Do not silently turn a numerical start_year into an externally verified historical event.",
+    "Replace the precise after-2009 diffusion claim with documented 2010s examples and prominent NFL use by 2017; do not imply the concept was invented in that interval.",
+    "Do not certify a universal evolved_from edge. A proposed explanation may name specific nonexclusive influences while retaining unresolved lineage status."
+   ],
+   "further_learning": [
+    {
+     "id": "ra02-rpo-first-use",
+     "question": "Can dated public clinic notes or original playbooks establish early post-snap run/pass reads, distinctly from pre-snap access throws and run-only options, across multiple coaching lines?"
+    },
+    {
+     "id": "ra02-diffusion-measure",
+     "question": "Can a permitted, definition-consistent public charting series measure college RPO adoption without using excluded sources?"
+    },
+    {
+     "id": "ra02-2008-rule-compare",
+     "question": "Can the preceding NCAA rulebook and the 2009 change memorandum be compared directly to distinguish changes in wording, permitted blocking and enforcement practice?"
+    }
+   ],
+   "assignment_outcome": "answered"
+  },
+  {
+   "assignment": "RA-03",
+   "contributor": "Grok",
+   "claims": [
+    {
+     "id": "zone-blitz-walsh-counter",
+     "contributor_status": "corroborated",
+     "contributor_quality": "moderate",
+     "sources": [
+      "si-2011-zone-blitz",
+      "grantland-2012-lebeau"
+     ],
+     "decision": "accepted_qualified",
+     "note": "two press accounts; added to a disputed record"
+    },
+    {
+     "id": "no-davis-influence",
+     "contributor_status": "single_source",
+     "contributor_quality": "limited",
+     "sources": [],
+     "decision": "recorded_as_bounded_null",
+     "note": "filed with no sources by the contributor; recorded as a null result, not as a supported claim"
+    }
+   ],
+   "sources": [
+    {
+     "id": "si-2011-zone-blitz",
+     "host": "www.si.com",
+     "contributor_restriction": "NEWS",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    },
+    {
+     "id": "grantland-2012-lebeau",
+     "host": "grantland.com",
+     "contributor_restriction": "NEWS",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    },
+    {
+     "id": "wiki-zone-blitz",
+     "host": "en.wikipedia.org",
+     "contributor_restriction": "WIKI",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    }
+   ],
+   "contributor_corrections": [
+    "The gap question may require clarification; documented accounts do not support the presumed Walsh/Davis influence on origin."
+   ],
+   "further_learning": [
+    {
+     "id": "zone-blitz-primary-lebeau",
+     "question": "Locate primary interviews or clinic material from LeBeau or Arnsparger that specifically address any influence from Walsh or Davis (expected null)."
+    }
+   ],
+   "assignment_outcome": "unresolved - null result"
+  },
+  {
+   "assignment": "RA-04",
+   "contributor": "Grok",
+   "claims": [
+    {
+     "id": "coaches-poll-1950-afca-upi",
+     "contributor_status": "corroborated",
+     "contributor_quality": "strong",
+     "sources": [
+      "afca-polls-page",
+      "deseret-1991-upi-to-usa-today",
+      "oregonnews-1950-09-20"
+     ],
+     "decision": "accepted_qualified",
+     "note": "contemporary 1950 report plus 1991 report; AFCA page relevance contributor-reported"
+    }
+   ],
+   "sources": [
+    {
+     "id": "afca-polls-page",
+     "host": "www.afca.com",
+     "contributor_restriction": "OFFICIAL",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    },
+    {
+     "id": "deseret-1991-upi-to-usa-today",
+     "host": "www.deseret.com",
+     "contributor_restriction": "NEWS",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    },
+    {
+     "id": "oregonnews-1950-09-20",
+     "host": "oregonnews.uoregon.edu",
+     "contributor_restriction": "NEWS",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    }
+   ],
+   "contributor_corrections": [],
+   "further_learning": [
+    {
+     "id": "coaches-poll-1950-minutes",
+     "question": "Locate any surviving AFCA meeting records or UPI internal documents from 1950 detailing the poll's creation."
+    }
+   ],
+   "assignment_outcome": "answered"
+  },
+  {
+   "assignment": "RA-05",
+   "contributor": "ChatGPT Work",
+   "claims": [
+    {
+     "id": "ra05-2008",
+     "contributor_status": "single_source",
+     "contributor_quality": "strong",
+     "sources": [
+      "ra05-ncaa-2013-aug"
+     ],
+     "decision": "accepted_qualified",
+     "note": "NCAA retrospective, opened; the original 2008 document is not located"
+    },
+    {
+     "id": "ra05-2013",
+     "contributor_status": "corroborated",
+     "contributor_quality": "strong",
+     "sources": [
+      "ra05-ncaa-2013-aug",
+      "ra05-ncaa-2013-oct"
+     ],
+     "decision": "accepted"
+    },
+    {
+     "id": "ra05-2014",
+     "contributor_status": "single_source",
+     "contributor_quality": "strong",
+     "sources": [
+      "ra05-nff-2014"
+     ],
+     "decision": "accepted_qualified",
+     "note": "single source the librarian could not open"
+    },
+    {
+     "id": "ra05-2019",
+     "contributor_status": "single_source",
+     "contributor_quality": "strong",
+     "sources": [
+      "ra05-ncaa-2019-final"
+     ],
+     "decision": "accepted"
+    },
+    {
+     "id": "ra05-2020",
+     "contributor_status": "single_source",
+     "contributor_quality": "strong",
+     "sources": [
+      "ra05-ncaa-2020-final"
+     ],
+     "decision": "accepted"
+    }
+   ],
+   "sources": [
+    {
+     "id": "ra05-ncaa-2013-aug",
+     "host": "ncaanewsarchive.s3.amazonaws.com",
+     "contributor_restriction": "OFFICIAL",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "opened (HTTP 200)",
+     "librarian_reading": "states targeting was first approved as a separate foul in 2008 and that 2013 adds disqualification"
+    },
+    {
+     "id": "ra05-ncaa-2013-oct",
+     "host": "ncaanewsarchive.s3.amazonaws.com",
+     "contributor_restriction": "OFFICIAL",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "opened (HTTP 200)",
+     "librarian_reading": "states the 2013 review could reverse a disqualification while the 15-yard penalty is enforced"
+    },
+    {
+     "id": "ra05-nff-2014",
+     "host": "footballfoundation.org",
+     "contributor_restriction": "OFFICIAL",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    },
+    {
+     "id": "ra05-ncaa-2019-final",
+     "host": "ncaaorg.s3.amazonaws.com",
+     "contributor_restriction": "OFFICIAL",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "opened (HTTP 200)",
+     "librarian_reading": "states every element must be confirmed by replay or the targeting foul is overturned (Rule 12-3-5)"
+    },
+    {
+     "id": "ra05-ncaa-2020-final",
+     "host": "ncaaorg.s3.amazonaws.com",
+     "contributor_restriction": "OFFICIAL",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "opened (HTTP 200)",
+     "librarian_reading": "states a player disqualified for targeting may remain in the team area (Rule 2-27-12)"
+    }
+   ],
+   "contributor_corrections": [
+    "Bound retained-yardage wording to 2013 and insert the 2014 change.",
+    "Use the working NCAA archive articles for 2008/2013 history and the linked official final-rules PDFs for 2019/2020. Do not cite a generic news-index landing page as article evidence.",
+    "Use disqualified for the 2020 team-area permission."
+   ],
+   "further_learning": [
+    {
+     "id": "ra05-original-2008",
+     "question": "Locate the public original 2008 NCAA change memorandum to supplement the official retrospective on separate-foul adoption."
+    }
+   ],
+   "assignment_outcome": "answered"
+  },
+  {
+   "assignment": "RA-06",
+   "contributor": "ChatGPT Work",
+   "claims": [
+    {
+     "id": "ra06-signing",
+     "contributor_status": "single_source",
+     "contributor_quality": "strong",
+     "sources": [
+      "ra06-ncaa-signing-2024"
+     ],
+     "decision": "accepted_qualified",
+     "note": "ncaa.org announcement not opened by the librarian"
+    },
+    {
+     "id": "ra06-four-contests",
+     "contributor_status": "single_source",
+     "contributor_quality": "strong",
+     "sources": [
+      "ra06-ncaa-redshirt-report"
+     ],
+     "decision": "accepted"
+    },
+    {
+     "id": "ra06-postseason",
+     "contributor_status": "single_source",
+     "contributor_quality": "strong",
+     "sources": [
+      "ra06-ncaa-postseason-waiver"
+     ],
+     "decision": "accepted_qualified",
+     "note": "ncaa.org page not opened by the librarian"
+    },
+    {
+     "id": "ra06-age-final",
+     "contributor_status": "single_source",
+     "contributor_quality": "strong",
+     "sources": [
+      "ra06-ncaa-cabinet-final"
+     ],
+     "decision": "accepted"
+    },
+    {
+     "id": "ra06-age-transition",
+     "contributor_status": "corroborated",
+     "contributor_quality": "strong",
+     "sources": [
+      "ra06-ncaa-cabinet-final",
+      "ra06-ncaa-age-announcement"
+     ],
+     "decision": "accepted"
+    },
+    {
+     "id": "ra06-age-limits",
+     "contributor_status": "single_source",
+     "contributor_quality": "strong",
+     "sources": [
+      "ra06-ncaa-age-announcement"
+     ],
+     "decision": "accepted_qualified",
+     "note": "ncaa.org announcement not opened by the librarian"
+    }
+   ],
+   "sources": [
+    {
+     "id": "ra06-ncaa-signing-2024",
+     "host": "www.ncaa.org",
+     "contributor_restriction": "OFFICIAL",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    },
+    {
+     "id": "ra06-ncaa-redshirt-report",
+     "host": "ncaaorg.s3.amazonaws.com",
+     "contributor_restriction": "OFFICIAL",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "opened (HTTP 200)",
+     "librarian_reading": "states Proposal 2017-17 (up to four contests) was effective August 1, 2018 and not retroactive"
+    },
+    {
+     "id": "ra06-ncaa-postseason-waiver",
+     "host": "www.ncaa.org",
+     "contributor_restriction": "OFFICIAL",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    },
+    {
+     "id": "ra06-ncaa-age-announcement",
+     "host": "www.ncaa.org",
+     "contributor_restriction": "OFFICIAL",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    },
+    {
+     "id": "ra06-ncaa-cabinet-final",
+     "host": "ncaaorg.s3.amazonaws.com",
+     "contributor_restriction": "OFFICIAL",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "opened (HTTP 200)",
+     "librarian_reading": "states adoption of Proposal 2026-44: five-year period from the earlier of full-time enrollment or the academic year after the 19th birthday; effective August 1, 2026; optional for earlier and 2026-27 enrollees, applicable from 2027-28; no waivers for the previous rules"
+    }
+   ],
+   "contributor_corrections": [
+    "Replace no public source found for the signing change with the NCAA October 9, 2024 announcement; identify the instrument precisely.",
+    "Retain the 2018 baseline with its effective date, append the academic-year-limited postseason waiver, and describe the 2026/2027 eligibility transition separately.",
+    "Replace unknown June-2026 adoption status with final-adoption evidence, while preserving cohort and waiver qualifications."
+   ],
+   "further_learning": [
+    {
+     "id": "ra06-transition-football",
+     "question": "Which final current bylaws and later amendments govern postseason appearances for each 2026-27 transition cohort, including the treatment of prior season exceptions?"
+    },
+    {
+     "id": "ra06-signing-release",
+     "question": "Locate public NCAA signing/release provisions and a public specimen athletics-aid offer to describe obligations and exceptions without generalizing to unrelated contracts."
+    }
+   ],
+   "assignment_outcome": "answered"
+  },
+  {
+   "assignment": "RA-07",
+   "contributor": "Grok",
+   "claims": [
+    {
+     "id": "forward-pass-legalized-1906",
+     "contributor_status": "corroborated",
+     "contributor_quality": "strong",
+     "sources": [
+      "newswise-slu-2006",
+      "bates-2026-revolution"
+     ],
+     "decision": "accepted_qualified",
+     "note": "accounts preserved without resolving priority"
+    },
+    {
+     "id": "first-pass-disputed",
+     "contributor_status": "corroborated",
+     "contributor_quality": "moderate",
+     "sources": [
+      "bates-2026-revolution",
+      "footballarchaeology-bates",
+      "newswise-slu-2006"
+     ],
+     "decision": "accepted_qualified",
+     "note": "accounts preserved without resolving priority"
+    }
+   ],
+   "sources": [
+    {
+     "id": "bates-2026-revolution",
+     "host": "gobatesbobcats.com",
+     "contributor_restriction": "OFFICIAL",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    },
+    {
+     "id": "newswise-slu-2006",
+     "host": "www.newswise.com",
+     "contributor_restriction": "NEWS",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    },
+    {
+     "id": "footballarchaeology-bates",
+     "host": "www.footballarchaeology.com",
+     "contributor_restriction": "BLOG",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    }
+   ],
+   "contributor_corrections": [],
+   "further_learning": [
+    {
+     "id": "forward-pass-1906-newspapers",
+     "question": "Obtain and examine original September 1906 newspaper reports (Portland, Waukesha, St. Louis) for the Bates and Saint Louis games to resolve the first-pass attribution."
+    }
+   ],
+   "assignment_outcome": "unresolved - null result"
+  },
+  {
+   "assignment": "RA-12",
+   "contributor": "ChatGPT Work",
+   "claims": [
+    {
+     "id": "ra12-published-association",
+     "contributor_status": "single_source",
+     "contributor_quality": "moderate",
+     "sources": [
+      "ra12-on3-aggregate"
+     ],
+     "decision": "accepted"
+    },
+    {
+     "id": "ra12-aggregate-arithmetic",
+     "contributor_status": "single_source",
+     "contributor_quality": "limited",
+     "sources": [
+      "ra12-on3-aggregate"
+     ],
+     "decision": "recorded_not_filed",
+     "note": "arithmetic on rounded published figures; not a cohort estimate"
+    },
+    {
+     "id": "ra12-study-boundary",
+     "contributor_status": "single_source",
+     "contributor_quality": "moderate",
+     "sources": [
+      "ra12-wharton-study"
+     ],
+     "decision": "accepted"
+    },
+    {
+     "id": "ra12-existing-methods",
+     "contributor_status": "single_source",
+     "contributor_quality": "limited",
+     "sources": [
+      "ra12-tice-abstract"
+     ],
+     "decision": "recorded_not_filed",
+     "note": "abstract only; full text unread"
+    },
+    {
+     "id": "ra12-link-fields",
+     "contributor_status": "corroborated",
+     "contributor_quality": "strong",
+     "sources": [
+      "ra12-cfbd-recruit-doc",
+      "ra12-cfbd-draft-doc"
+     ],
+     "decision": "accepted"
+    },
+    {
+     "id": "ra12-permission",
+     "contributor_status": "single_source",
+     "contributor_quality": "strong",
+     "sources": [
+      "ra12-cfbd-terms"
+     ],
+     "decision": "accepted"
+    },
+    {
+     "id": "ra12-coverage",
+     "contributor_status": "single_source",
+     "contributor_quality": "strong",
+     "sources": [
+      "ra12-cfbd-coverage"
+     ],
+     "decision": "accepted"
+    }
+   ],
+   "sources": [
+    {
+     "id": "ra12-on3-aggregate",
+     "host": "www.on3.com",
+     "contributor_restriction": "NEWS",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    },
+    {
+     "id": "ra12-wharton-study",
+     "host": "wsb.wharton.upenn.edu",
+     "contributor_restriction": "RESEARCH",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    },
+    {
+     "id": "ra12-tice-abstract",
+     "host": "scholarcommons.sc.edu",
+     "contributor_restriction": "RESEARCH",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "not opened: host not reachable from the filing environment"
+    },
+    {
+     "id": "ra12-cfbd-terms",
+     "host": "collegefootballdata.com",
+     "contributor_restriction": "OFFICIAL",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "opened (HTTP 200)"
+    },
+    {
+     "id": "ra12-cfbd-recruit-doc",
+     "host": "api.collegefootballdata.com",
+     "contributor_restriction": "OFFICIAL",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "opened (HTTP 200)",
+     "librarian_reading": "documents an athleteId field on recruiting records"
+    },
+    {
+     "id": "ra12-cfbd-draft-doc",
+     "host": "api.collegefootballdata.com",
+     "contributor_restriction": "OFFICIAL",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "opened (HTTP 200)",
+     "librarian_reading": "documents collegeAthleteId on draft picks"
+    },
+    {
+     "id": "ra12-cfbd-coverage",
+     "host": "api.collegefootballdata.com",
+     "contributor_restriction": "OFFICIAL",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "opened (HTTP 200)"
+    },
+    {
+     "id": "ra12-cfbd-start",
+     "host": "api.collegefootballdata.com",
+     "contributor_restriction": "OFFICIAL",
+     "eligibility": "eligible (not an excluded, terms-pending or defunct host)",
+     "link_check": "opened (HTTP 200)"
+    }
+   ],
+   "contributor_corrections": [
+    "Retain the record as a qualified hypothesis with descriptive published support. Do not label it institutionally replicated, causally established or a validated prediction rule.",
+    "Append publisher/cohort/outcome/linkage definitions and the conditional source route; distinguish an approved public reference from permission to acquire or redistribute its underlying records.",
+    "Do not infer an exact recruit denominator by dividing 119 by a rounded 63%, and do not turn absence of an ID match into an undrafted outcome."
+   ],
+   "further_learning": [
+    {
+     "id": "ra12-provenance-and-rights",
+     "question": "Can CFBD and the rating publisher confirm original rating provenance, signing-time snapshots, permissible private identifier linkage and aggregate publication under a no-cost access arrangement?"
+    },
+    {
+     "id": "ra12-linkage-quality",
+     "question": "After authorization, what proportion of each 2010-2015 rating stratum has unique validated IDs and known draft outcome through 2026, and how wide are missing-outcome bounds?"
+    },
+    {
+     "id": "ra12-preregistered-test",
+     "question": "Can the defined cohort test be preregistered and reproduced from a permitted snapshot, including transfer retention, censoring and held-out prediction performance?"
+    }
+   ],
+   "assignment_outcome": "open (progress filed)"
+  }
+ ],
+ "recruiting_development_draft": {
+  "question": "Does information the institution is already authorized to use support recruiting, development and draft research?",
+  "held_or_authorized": [
+   "Team-level recruiting class ratings (CFBD recruiting/teams; v34 recruiting history modules), dormant, with a retrieval-time caveat: they support descriptive research, not as-of forecasts.",
+   "Program-level NFL draft counts 2014-2026 (owner-approved bounded CFBD draft acquisition, 2026-12-11; raw kept private, program aggregates only).",
+   "Returning production, transfer portal team totals and team season statistics (acquired)."
+  ],
+  "supported_now": "A program-level study: recruiting class strength against the same program's draft selections four to six years later, with development measured as draft output relative to recruited talent. It is ecological (program, not player) and cannot give individual probabilities.",
+  "not_supported": "RA-12's individual cohort test. It needs a person-level recruit-to-draft linkage, which falls under the deferred F-05 boundary and the CFBD terms' exclusion of player-name rights. Running it would need an owner decision allowing private person-level processing with aggregate-only publication, and provider confirmation of rating provenance (an unsent CFBD question, DR-2).",
+  "status": "assessment only; no acquisition or study run under this intake"
+ },
+ "unresolved_questions": [
+  "RA-01: an Iowa State institutional or clinic account of the 2017 three-man front.",
+  "RA-02: dated clinic or playbook evidence for early RPO use; a reproducible RPO usage series.",
+  "RA-05: the original 2008 NCAA targeting enactment document.",
+  "RA-06: which bylaws govern postseason appearances for each 2026-27 transition cohort; a public specimen athletics-aid offer.",
+  "RA-07: original September 1906 newspaper reports of the Bates and Saint Louis games.",
+  "RA-12: rating provenance, signing-time snapshots and permission for a private person-level linkage.",
+  "RA-13: a primary account of the Air Raid's borrowing from Walsh and the run-and-shoot."
+ ]
+}

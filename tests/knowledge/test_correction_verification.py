@@ -3,6 +3,7 @@ certify its own corrections, and a verified response moves a finding to Verify w
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import shutil
 
@@ -10,6 +11,8 @@ import pytest
 
 from cfa_knowledge import correction_verification as cv
 from cfa_knowledge import library
+
+ROOT = cv.LIBRARY.parents[2]
 
 PACKAGE = json.loads(cv.PACKAGE.read_bytes())
 
@@ -84,10 +87,22 @@ def test_research_assignments_are_registered_open_with_packages_and_kept_uncerta
     reg = json.loads((cv.LIBRARY / "research-assignments.json").read_bytes())
     recon = json.loads((cv.LIBRARY / "reconciliation-20261211.json").read_bytes())
     items = {a["id"]: a for a in reg["assignments"]}
-    assert sorted(items) == sorted(recon["research_assignments"]) == [f"RA-{n:02d}" for n in range(1, 13)]
+    assert sorted(recon["research_assignments"]) == [f"RA-{n:02d}" for n in range(1, 13)]
+    assert set(recon["research_assignments"]) <= set(items)
     for ra, a in items.items():
-        assert a["status"] == "open" and a["question"] == recon["research_assignments"][ra]
         assert "null result" in a["null_result"] and "nothing is upgraded" in a["uncertainty_kept"]
+        assert a["status"] in ("open", "closed")
+        if a["status"] == "closed":  # closed only on a filed, uncertified answer or null result, with its evidence preserved
+            c = a["closure"]
+            assert c["outcome"] in ("answered", "unresolved - null result") and c["certified"] is False
+            assert a["progress"] and a["progress"][-1]["at"] == c["at"]
+        for p in a.get("progress", []):
+            if p.get("kind") == "contribution":  # the original submission is kept byte-identical
+                assert hashlib.sha256((ROOT / p["contribution"]).read_bytes()).hexdigest() == p["sha256"]
+        if ra not in recon["research_assignments"]:  # opened later, from a filed origin
+            assert (ROOT / a["origin"]).is_file() and a["status"] == "open"
+            continue
+        assert a["question"] == recon["research_assignments"][ra]
         routed = {r["record_id"] for r in recon["records"] if ra in r.get("research", [])}
         assert {r["record_id"] for r in a["records"]} == routed
         if a["contributor_eligible"]:
