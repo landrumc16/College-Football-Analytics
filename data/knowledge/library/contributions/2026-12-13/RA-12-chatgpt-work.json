@@ -1,0 +1,314 @@
+{
+  "schema": "cfa-research-contribution/1",
+  "cycle": "ra-12-chatgpt-work-independent-20261212",
+  "contributor": {
+    "name": "ChatGPT Work",
+    "kind": "ai_assistant",
+    "delivered_at": "2026-12-12",
+    "independently_written": true,
+    "statement": "Independently researched and written in my own words for this assignment. No other contributor conclusions were consulted. No passages are reproduced; source titles identify references only."
+  },
+  "decision": "Owner authorized completion of RA-02, RA-05, RA-06 and RA-12 from the attached contributor package; research and delivery only.",
+  "conducted_at": "2026-12-12",
+  "access": {
+    "method": "contributor_report",
+    "statement": "I read public pages and documents through public web retrieval. Checks occurred December 12, 2026 America/Chicago (December 13 UTC). Search-only leads and failed reads are identified. The Records Room did not fetch these references. No repository changes, purchases, authenticated data requests or restricted player records were made."
+  },
+  "gap": {
+    "entries": [
+      "urn:cfa:scheme_fit_hypothesis:8096d5d7-e4d6-5f39-97a9-2e9202c52bf3"
+    ],
+    "id": "library/ra-12",
+    "question": "Recruiting-to-draft hypothesis: operational definitions and a permitted recruit-to-draft linkage.",
+    "why": "Routed to research by the 2026-12-11 audit reconciliation; the records keep their current, qualified status until this is answered."
+  },
+  "discovery": {
+    "queries": [
+      "recruiting stars NFL draft probability study cohort academic",
+      "CollegeFootballData terms data recruiting draft license",
+      "site.collegefootballdata.com recruiting draft athleteId id linkage draft picks",
+      "site.api.collegefootballdata.com \"Recruiting\" \"Composite\""
+    ],
+    "results_considered": 10,
+    "selected": [
+      "ra12-on3-aggregate",
+      "ra12-wharton-study",
+      "ra12-tice-abstract",
+      "ra12-cfbd-terms",
+      "ra12-cfbd-recruit-doc",
+      "ra12-cfbd-draft-doc",
+      "ra12-cfbd-coverage",
+      "ra12-cfbd-start"
+    ],
+    "set_aside": [
+      {
+        "host": "scholarcommons.sc.edu",
+        "reason": "December 12, 2026 America/Chicago: public abstract read successfully, but https://scholarcommons.sc.edu/cgi/viewcontent.cgi?article=1341&context=senior_theses failed to open. No full-thesis results or data license inferred."
+      },
+      {
+        "host": "github.com",
+        "reason": "Public recruitExpectedValue_v1 search lead describes ID merging and manual cleaning, but its record-level files were not acquired and no underlying recruiting-data rights chain was established. A public repository or code license is insufficient proof of third-party data rights."
+      },
+      {
+        "host": "joeeisenmann.substack.com",
+        "reason": "Search lead described an AI-assisted analysis involving an excluded data publisher; not selected as independent cohort evidence."
+      }
+    ]
+  },
+  "new_sources": [
+    {
+      "id": "ra12-on3-aggregate",
+      "title": "Stars Matter: Takeaways from On3 Draft by Stars data",
+      "url": "https://www.on3.com/news/stars-matter-on3-draft-by-stars-data-nfl-recruiting-rankings/",
+      "publisher": "On3 / Charles Power",
+      "restriction": "NEWS",
+      "review": "contributor report"
+    },
+    {
+      "id": "ra12-wharton-study",
+      "title": "Stars Matter: An Analysis of College Football Recruiting and Development",
+      "url": "https://wsb.wharton.upenn.edu/wp-content/uploads/2022/09/2022_Football_Kessman_Development.pdf",
+      "publisher": "Wharton Moneyball Academy student research, Kessman, Axel, Snoddy and Hoey",
+      "restriction": "RESEARCH",
+      "review": "contributor report"
+    },
+    {
+      "id": "ra12-tice-abstract",
+      "title": "Boom or Bust: Examining the Relationship Between High School Recruiting Rankings and the NFL Draft",
+      "url": "https://scholarcommons.sc.edu/senior_theses/332/",
+      "publisher": "University of South Carolina Scholar Commons / Nicholas E. Tice",
+      "restriction": "RESEARCH",
+      "review": "contributor report"
+    },
+    {
+      "id": "ra12-cfbd-terms",
+      "title": "Terms of Use",
+      "url": "https://collegefootballdata.com/terms",
+      "publisher": "Rad Sports Analytics LLC / CollegeFootballData",
+      "restriction": "OFFICIAL",
+      "review": "contributor report"
+    },
+    {
+      "id": "ra12-cfbd-recruit-doc",
+      "title": "Recruiting API reference",
+      "url": "https://api.collegefootballdata.com/api/recruiting",
+      "publisher": "CollegeFootballData",
+      "restriction": "OFFICIAL",
+      "review": "contributor report"
+    },
+    {
+      "id": "ra12-cfbd-draft-doc",
+      "title": "Draft API reference",
+      "url": "https://api.collegefootballdata.com/api/draft",
+      "publisher": "CollegeFootballData",
+      "restriction": "OFFICIAL",
+      "review": "contributor report"
+    },
+    {
+      "id": "ra12-cfbd-coverage",
+      "title": "Data availability",
+      "url": "https://api.collegefootballdata.com/data-availability",
+      "publisher": "CollegeFootballData",
+      "restriction": "OFFICIAL",
+      "review": "contributor report"
+    },
+    {
+      "id": "ra12-cfbd-start",
+      "title": "Getting started",
+      "url": "https://api.collegefootballdata.com/getting-started",
+      "publisher": "CollegeFootballData",
+      "restriction": "OFFICIAL",
+      "review": "contributor report"
+    }
+  ],
+  "study": [
+    {
+      "source": "ra12-on3-aggregate",
+      "notes": [
+        "March 31, 2022 analysis reports 2017-2021 draft-window rates of 63% for former five-stars and 22.1% for four-stars, with 119 five-stars drafted. Ratings are described as On3 Consensus. It acknowledges draft years mix recruiting classes. Exact denominator construction is not supplied in this article."
+      ]
+    },
+    {
+      "source": "ra12-wharton-study",
+      "notes": [
+        "The 18-page 2022 study combines 247Sports class ratings and CFBD draft value at institutional level. It excludes JUCO and players drafted from a different school than their commitment. Those exclusions and ecological design limit its use for individual recruit probability or causal development claims."
+      ]
+    },
+    {
+      "source": "ra12-tice-abstract",
+      "notes": [
+        "The public 2020 thesis abstract defines drafted versus undrafted and reports logistic and tree models, with its best models using 247Sports data in public-school samples. The PDF failed to open. No sample size, coefficient or independent replication is inferred from the abstract. Its use of an excluded publisher is not authorization to acquire that publisher’s data."
+      ]
+    },
+    {
+      "source": "ra12-cfbd-terms",
+      "notes": [
+        "August 12, 2026 terms permit private retention and analysis and publication of derived outputs subject to access limits. They prohibit raw dataset redistribution, do not guarantee completeness or stable IDs, and do not grant third-party names/likeness or other intellectual-property rights."
+      ]
+    },
+    {
+      "source": "ra12-cfbd-recruit-doc",
+      "notes": [
+        "Public schema distinguishes recruiting record id from nullable string athleteId, labels year as recruiting class, separates HighSchool/JUCO/PrepSchool, and exposes nullable rating and stars. Documentation was read, not actual player responses."
+      ]
+    },
+    {
+      "source": "ra12-cfbd-draft-doc",
+      "notes": [
+        "Public schema exposes nullable integer collegeAthleteId with draft year, round and overall selection. Those fields provide a candidate match to recruiting athleteId, subject to type and identity validation. No player rows were requested."
+      ]
+    },
+    {
+      "source": "ra12-cfbd-coverage",
+      "notes": [
+        "Coverage page lists high-school recruiting from 2000 and draft picks from 1967, with 1988 and 1996 missing. It warns that supported years do not establish complete fields or records, and empty responses are not automatically zero."
+      ]
+    },
+    {
+      "source": "ra12-cfbd-start",
+      "notes": [
+        "Provider advertises a free API-key request and authenticated access. This is an available access route, not a verified key, endpoint entitlement or authorization to execute a new individual-level study in this assignment."
+      ]
+    }
+  ],
+  "validation": {
+    "rule": "Corroborated means at least two distinct documents directly support the same claim; it does not imply independent publishers or experimental proof. One document is single_source even when authoritative. Strong means primary official evidence or well-supported historical attribution; moderate means bounded retrospective or original descriptive evidence; limited means incomplete methods or indirect support. Proposed protocols and negative search outcomes remain explicitly qualified, not verified empirical results.",
+    "claims": [
+      {
+        "id": "ra12-published-association",
+        "claim": "On3’s published 2017-2021 draft-window aggregates show higher reported draft rates for five-stars than four-stars. This is descriptive evidence, not a reproduced closed recruiting-cohort estimate or a causal effect.",
+        "sources": [
+          "ra12-on3-aggregate"
+        ],
+        "status": "single_source",
+        "evidence_quality": "moderate",
+        "matches_entry": true
+      },
+      {
+        "id": "ra12-aggregate-arithmetic",
+        "claim": "Contributor calculation on the reported percentages: 63 / 22.1 = 2.8507 and 63 - 22.1 = 40.9 percentage points. These compare published rounded summaries only; no confidence interval or newly measured cohort risk ratio is claimed.",
+        "sources": [
+          "ra12-on3-aggregate"
+        ],
+        "status": "single_source",
+        "evidence_quality": "limited",
+        "matches_entry": false
+      },
+      {
+        "id": "ra12-study-boundary",
+        "claim": "The Wharton study analyzes school-level recruitment and draft value and excludes transfers drafted elsewhere; it cannot by itself establish individual recruit probabilities for all recruits.",
+        "sources": [
+          "ra12-wharton-study"
+        ],
+        "status": "single_source",
+        "evidence_quality": "moderate",
+        "matches_entry": false
+      },
+      {
+        "id": "ra12-existing-methods",
+        "claim": "The Tice abstract demonstrates that a drafted/undrafted outcome has been studied with recruiting-profile predictors, but its unread full text prevents checking its cohort and effect estimates here.",
+        "sources": [
+          "ra12-tice-abstract"
+        ],
+        "status": "single_source",
+        "evidence_quality": "limited",
+        "matches_entry": true
+      },
+      {
+        "id": "ra12-link-fields",
+        "claim": "CFBD documents recruiting athleteId and draft collegeAthleteId, both nullable and with different serialized types. They support a candidate identifier join, not proof that all recruits can be linked or that unmatched means undrafted.",
+        "sources": [
+          "ra12-cfbd-recruit-doc",
+          "ra12-cfbd-draft-doc"
+        ],
+        "status": "corroborated",
+        "evidence_quality": "strong",
+        "matches_entry": false
+      },
+      {
+        "id": "ra12-permission",
+        "claim": "CFBD’s public API terms permit private analytical use and derived outputs within access rules while limiting raw redistribution and withholding third-party rights. Public documentation therefore identifies a conditional analytical route, not unconditional clearance for every linked dataset.",
+        "sources": [
+          "ra12-cfbd-terms"
+        ],
+        "status": "single_source",
+        "evidence_quality": "strong",
+        "matches_entry": false
+      },
+      {
+        "id": "ra12-coverage",
+        "claim": "The provider lists recruiting and draft ranges that include proposed 2010-2015 recruiting cohorts and follow-up through 2026, but expressly does not guarantee completeness.",
+        "sources": [
+          "ra12-cfbd-coverage"
+        ],
+        "status": "single_source",
+        "evidence_quality": "strong",
+        "matches_entry": false
+      }
+    ],
+    "differences": [
+      "On3’s Consensus aggregates and Wharton’s 247Sports class ratings are different exposures and units. Their percentages and draft-value results must not be pooled as if measuring the same outcome.",
+      "Published draft-year summaries mix recruiting classes; they are not equivalent to following every member of one recruiting class forward.",
+      "Wharton excludes some transfers and evaluates institutions; the proposed study below retains transferred recruits in their original exposure cohort and studies individual selection.",
+      "The hypothesis says predict, but a historical gradient alone establishes association. Out-of-time validation is needed to support a predictive-performance claim; causal attribution requires a different design."
+    ],
+    "uncertainty": [
+      "Proposed operational definition, not an executed study: choose all unique HighSchool recruiting records in classes 2010-2015 with a nonmissing publisher-specific pre-enrollment rating, whether or not the recruit later reaches an FBS roster. Target population is provider-listed recruits, not all high-school players. Keep unrated records as a separate descriptive stratum, never as zero-star observations.",
+      "Proposed exposure: 247Sports Composite rating and stars, kept separate from 247’s own rating or On3 Consensus. The current public CFBD schema labels rating/stars but does not itself certify the historical publisher/version or a signing-day snapshot. Obtain provider provenance and timestamped pre-enrollment snapshots before labeling this a prospective-prediction test; otherwise call it retrospective association.",
+      "Proposed outcome: selection in the regular NFL Draft through the 2026 draft, using first selection per athlete and retaining year/round/overall. Exclude undrafted free-agent signings, supplemental-draft selections and later NFL roster appearance from the primary outcome; report those separately only if independently authorized. Do not count a future event as observed.",
+      "Proposed linkage: preserve original recruit id, normalize a valid nonnull athleteId to the documented college-ID representation, and match to collegeAthleteId. Confirm ID semantics with provider before execution. Deduplicate reclassifications and repeated records under a preregistered rule retaining the actual final high-school class and corresponding pre-enrollment exposure. Retain transfers under original recruit exposure. Conflicting or missing IDs remain unresolved, not matched by name alone.",
+      "Proposed denominator and missingness rule: retain every qualifying recruit, not only draft picks, roster survivors or linked successes. Separate confirmed selected, outcome-observed not selected, and linkage/outcome unknown. A missing draft match is zero only after identity coverage and completed follow-up are established. Publish unknown counts by rating and cohort, complete-case results plus worst/best-case bounds; do not present linkage failure as evidence of failure to be drafted.",
+      "Proposed time rule: classes 2010-2015 have at least eleven calendar years to the 2026 cutoff, but elapsed time alone does not prove every outcome is closed. Identify delayed entry or outstanding eligibility if available from permitted records; otherwise label the endpoint drafted by cutoff, not lifetime draft probability. Report follow-up length and sensitivity to a fixed ten-year window.",
+      "Proposed analysis: publish per-star and continuous-rating cohort counts, successes, proportions and binomial uncertainty; report unadjusted risk differences and ratios. Model year and original position, use earlier classes for training and later classes for testing, assess calibration and discrimination against a base-rate model, and report small groups. College destination, playing time, injury and development may confound or mediate observed relationships; no causal star effect or universal player probability follows.",
+      "Permission outcome: a documented conditional CFBD route was found, not an acquired cleared linkage. No API key, quota, endpoint access, publisher-specific snapshot provenance, record coverage or necessary third-party rights were independently verified for the institution. Obtain provider confirmation of intended private linkage and aggregate publication, any required publisher permissions, and a permitted reproducible snapshot before executing. This remains unresolved rather than permission being inferred from visibility.",
+      "Unsuccessful search/read: the South Carolina thesis PDF download was inaccessible. Only its public abstract was studied. Search discovery also found public third-party datasets, but no complete, independently checked source-rights chain for a ready-to-file recruit-to-draft dataset was established. This bounded null result does not assert that none exists.",
+      "No original cohort calculation was possible under this assignment’s no-restricted-person-record boundary. The arithmetic claim reproduces only the published rounded aggregates; all proposed testing remains future work."
+    ],
+    "corrections": [
+      "Retain the record as a qualified hypothesis with descriptive published support. Do not label it institutionally replicated, causally established or a validated prediction rule.",
+      "Append publisher/cohort/outcome/linkage definitions and the conditional source route; distinguish an approved public reference from permission to acquire or redistribute its underlying records.",
+      "Do not infer an exact recruit denominator by dividing 119 by a rounded 63%, and do not turn absence of an ID match into an undrafted outcome."
+    ]
+  },
+  "summary": {
+    "urn:cfa:scheme_fit_hypothesis:8096d5d7-e4d6-5f39-97a9-2e9202c52bf3": "Published aggregates support a recruiting-rating/draft-selection association, while study designs and denominators differ. The proposed test uses publisher-fixed pre-enrollment high-school ratings, 2010-2015 cohorts, and regular NFL Draft selection through 2026, retaining all eligible recruit records and explicit unknown outcomes. CFBD documents candidate match IDs and conditional analytical permissions, but historical snapshot provenance, access, completeness and third-party rights remain unresolved. No recruit dataset was collected and no hypothesis was promoted to a replicated finding."
+  },
+  "filing": [
+    {
+      "entry": "urn:cfa:scheme_fit_hypothesis:8096d5d7-e4d6-5f39-97a9-2e9202c52bf3",
+      "add_sources": [
+        "ra12-on3-aggregate",
+        "ra12-wharton-study",
+        "ra12-tice-abstract",
+        "ra12-cfbd-terms",
+        "ra12-cfbd-recruit-doc",
+        "ra12-cfbd-draft-doc",
+        "ra12-cfbd-coverage",
+        "ra12-cfbd-start"
+      ],
+      "add_related": [],
+      "explanation_append": "ra12-published-association"
+    }
+  ],
+  "connections": {
+    "entries": [
+      "urn:cfa:scheme_fit_hypothesis:8096d5d7-e4d6-5f39-97a9-2e9202c52bf3"
+    ],
+    "indicators": [],
+    "note": "References and proposed filing only; librarian review is required. No authoritative record or prediction method is changed."
+  },
+  "further_learning": [
+    {
+      "id": "ra12-provenance-and-rights",
+      "question": "Can CFBD and the rating publisher confirm original rating provenance, signing-time snapshots, permissible private identifier linkage and aggregate publication under a no-cost access arrangement?"
+    },
+    {
+      "id": "ra12-linkage-quality",
+      "question": "After authorization, what proportion of each 2010-2015 rating stratum has unique validated IDs and known draft outcome through 2026, and how wide are missing-outcome bounds?"
+    },
+    {
+      "id": "ra12-preregistered-test",
+      "question": "Can the defined cohort test be preregistered and reproduced from a permitted snapshot, including transfer retention, censoring and held-out prediction performance?"
+    }
+  ]
+}

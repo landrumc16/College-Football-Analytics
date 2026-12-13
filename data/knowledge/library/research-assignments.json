@@ -51,7 +51,21 @@
    "status": "open",
    "type": "primary_source_research",
    "uncertainty_kept": "Until closed, each record keeps its present qualification, dispute or 'reported' label; nothing is upgraded to established in the meantime.",
-   "would_answer": "A primary or institutional account (Iowa State athletics, a dated contemporary report or the coaches' own account) dating Iowa State's adoption of the 3-3-5 and saying what was adopted."
+   "would_answer": "A primary or institutional account (Iowa State athletics, a dated contemporary report or the coaches' own account) dating Iowa State's adoption of the 3-3-5 and saying what was adopted.",
+   "progress": [
+    {
+     "at": "2026-12-13",
+     "by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+     "kind": "contribution",
+     "contribution": "data/knowledge/library/contributions/2026-12-13/RA-01-grok.json",
+     "sha256": "1a9afb70233af41c339228eeb871e3b8d5353969d6f94c34e71a5a2568111b28",
+     "contributor": "Grok",
+     "finding": "Three October 2017 local newspaper reports describe the move to a three-man front, starting against Texas; no institutional or clinic account was found, and the searches did not target institutional sources.",
+     "effect_on_record": "pk/c1/odd-stack-335 keeps partially_supported; the transition is recorded with its qualifications.",
+     "outcome": "partly answered; open for an institutional account",
+     "intake": "data/knowledge/library/contributions/2026-12-13/intake-20261213.json"
+    }
+   ]
   },
   {
    "closes_when": "an accepted contribution or internal study answers the question with cited evidence, or a documented null result is filed; the librarian who files it does not certify it",
@@ -125,10 +139,32 @@
      "type": "concept_lineage"
     }
    ],
-   "status": "open",
+   "status": "closed",
    "type": "primary_source_research",
    "uncertainty_kept": "Until closed, each record keeps its present qualification, dispute or 'reported' label; nothing is upgraded to established in the meantime.",
-   "would_answer": "Dated, citable sources for each lineage step (T formation to option offenses, shotgun read game to RPOs) and for when the spread era is said to begin; disagreements recorded, not resolved."
+   "would_answer": "Dated, citable sources for each lineage step (T formation to option offenses, shotgun read game to RPOs) and for when the spread era is said to begin; disagreements recorded, not resolved.",
+   "progress": [
+    {
+     "at": "2026-12-13",
+     "by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+     "kind": "contribution",
+     "contribution": "data/knowledge/library/contributions/2026-12-13/RA-02-chatgpt-work.json",
+     "sha256": "43cfc5d22ce3ccf1e28f82bf0d1b73dd5b013098bf1781109e1c956eec238a09",
+     "contributor": "ChatGPT Work",
+     "finding": "Official accounts support the split-T (1941) and wishbone (1968, with veer influence) milestones; the veer date is single-source. Bounded null results: no source dates the spread era to 2000 or RPOs to 2009; no universal evolved_from lineage is supported.",
+     "effect_on_record": "pk/option-lineage, pk/shotgun-to-rpo and pk/era/spread corrected; era/spread and lineage/shotgun-to-rpo definitions corrected and the evolved_from edge removed.",
+     "outcome": "answered with bounded null results",
+     "intake": "data/knowledge/library/contributions/2026-12-13/intake-20261213.json"
+    }
+   ],
+   "closure": {
+    "at": "2026-12-13",
+    "outcome": "answered",
+    "basis": "accepted contribution with cited evidence plus documented bounded null results (queries and date filed)",
+    "filed_by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+    "certified": false,
+    "note": "Filed, not certified: the librarian who files an answer does not certify it."
+   }
   },
   {
    "closes_when": "an accepted contribution or internal study answers the question with cited evidence, or a documented null result is filed; the librarian who files it does not certify it",
@@ -178,10 +214,38 @@
      "type": "contested_origin"
     }
    ],
-   "status": "open",
+   "status": "closed",
    "type": "primary_source_research",
    "uncertainty_kept": "Until closed, each record keeps its present qualification, dispute or 'reported' label; nothing is upgraded to established in the meantime.",
-   "would_answer": "Primary accounts (coach interviews, contemporary reporting, coaching clinics in public print) of Bill Walsh's and Dick LeBeau / Davis influence claims on the zone blitz."
+   "would_answer": "Primary accounts (coach interviews, contemporary reporting, coaching clinics in public print) of Bill Walsh's and Dick LeBeau / Davis influence claims on the zone blitz.",
+   "progress": [
+    {
+     "at": "2026-12-13",
+     "by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+     "kind": "contribution",
+     "contribution": "data/knowledge/library/contributions/2026-12-13/RA-03-grok.json",
+     "sha256": "ed0fa3cf00bbbff7002c917560bec9b0ee3a45c3ded6a9acaaf47616ffb895f7",
+     "contributor": "Grok",
+     "finding": "No account credits Walsh or Mouse Davis with influencing the zone blitz; press accounts describe Walsh's offense as the problem it answered. The assignment wording came from the Air Raid record and was routed here in error.",
+     "effect_on_record": "pk/zone-blitz-origin keeps disputed status with the press accounts added; the Air Raid question moves to RA-13.",
+     "outcome": "unresolved - null result",
+     "intake": "data/knowledge/library/contributions/2026-12-13/intake-20261213.json"
+    }
+   ],
+   "closure": {
+    "at": "2026-12-13",
+    "outcome": "unresolved - null result",
+    "basis": "documented search (queries, hosts set aside, date) found no account of the presumed influence; the misrouted question is reassigned to RA-13",
+    "filed_by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+    "certified": false,
+    "note": "Filed, not certified: the librarian who files an answer does not certify it."
+   },
+   "question_correction": {
+    "at": "2026-12-13",
+    "by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+    "earlier": "Zone-blitz origin: the Walsh and Davis influence accounts, from primary sources.",
+    "note": "The Walsh and run-and-shoot (Mouse Davis) borrowing concern was raised for the Air Raid record (pk/c1/air-raid-principles) and attached to the zone-blitz origin record by the 2026-12-11 routing. The question is kept as written for history; the zone-blitz finding is a null result and the Air Raid question is RA-13."
+   }
   },
   {
    "closes_when": "an accepted contribution or internal study answers the question with cited evidence, or a documented null result is filed; the librarian who files it does not certify it",
@@ -231,10 +295,32 @@
      "type": "historical_event"
     }
    ],
-   "status": "open",
+   "status": "closed",
    "type": "source_repair",
    "uncertainty_kept": "Until closed, each record keeps its present qualification, dispute or 'reported' label; nothing is upgraded to established in the meantime.",
-   "would_answer": "An AFCA, USA Today/coaches' poll history page or equivalent citable source for the coaches poll beginning in 1950, replacing the AP-poll source now attached."
+   "would_answer": "An AFCA, USA Today/coaches' poll history page or equivalent citable source for the coaches poll beginning in 1950, replacing the AP-poll source now attached.",
+   "progress": [
+    {
+     "at": "2026-12-13",
+     "by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+     "kind": "contribution",
+     "contribution": "data/knowledge/library/contributions/2026-12-13/RA-04-grok.json",
+     "sha256": "52f4036ad64bf63c8480be49260c5fa29247d55ce03182841eeb8b3f780e48df",
+     "contributor": "Grok",
+     "finding": "A September 1950 United Press report of the coaches' board and a 1991 report of the move to USA Today replace the mismatched AP poll reference.",
+     "effect_on_record": "pk/1950-coaches-poll corrected (partially_supported); event definition named.",
+     "outcome": "answered",
+     "intake": "data/knowledge/library/contributions/2026-12-13/intake-20261213.json"
+    }
+   ],
+   "closure": {
+    "at": "2026-12-13",
+    "outcome": "answered",
+    "basis": "accepted contribution with cited evidence, including a contemporary 1950 report",
+    "filed_by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+    "certified": false,
+    "note": "Filed, not certified: the librarian who files an answer does not certify it."
+   }
   },
   {
    "closes_when": "an accepted contribution or internal study answers the question with cited evidence, or a documented null result is filed; the librarian who files it does not certify it",
@@ -292,10 +378,32 @@
      "type": "historical_event"
     }
    ],
-   "status": "open",
+   "status": "closed",
    "type": "source_verification",
    "uncertainty_kept": "Until closed, each record keeps its present qualification, dispute or 'reported' label; nothing is upgraded to established in the meantime.",
-   "would_answer": "Working NCAA links (or official rule-book citations) for the 2008 targeting foul, the 2013 ejection rule and the 2019 review change, with each redirect recorded."
+   "would_answer": "Working NCAA links (or official rule-book citations) for the 2008 targeting foul, the 2013 ejection rule and the 2019 review change, with each redirect recorded.",
+   "progress": [
+    {
+     "at": "2026-12-13",
+     "by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+     "kind": "contribution",
+     "contribution": "data/knowledge/library/contributions/2026-12-13/RA-05-chatgpt-work.json",
+     "sha256": "f7b686d996865f36bdf9a29ec2dfaae892642032a1ae6a8ecee03693a540cd11",
+     "contributor": "ChatGPT Work",
+     "finding": "Working NCAA archive articles (2013) and official rules memoranda (2019, 2020) replace links that led to a news index; the 2014 yardage change is added. The original 2008 enactment document was not located.",
+     "effect_on_record": "pk/2013-targeting corrected; source ncaa-targeting-2013 relinked; event definition bounded to 2013.",
+     "outcome": "answered",
+     "intake": "data/knowledge/library/contributions/2026-12-13/intake-20261213.json"
+    }
+   ],
+   "closure": {
+    "at": "2026-12-13",
+    "outcome": "answered",
+    "basis": "accepted contribution; the official documents were opened by the librarian and found consistent",
+    "filed_by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+    "certified": false,
+    "note": "Filed, not certified: the librarian who files an answer does not certify it."
+   }
   },
   {
    "closes_when": "an accepted contribution or internal study answers the question with cited evidence, or a documented null result is filed; the librarian who files it does not certify it",
@@ -343,6 +451,18 @@
      "finding": "The independent verification (ChatGPT Work, 2026-12-12) reports an NCAA announcement on the age-based eligibility model, with a transition rule for current students and a fall 2027 start: https://www.ncaa.org/news/division-i-adopts-age-based-eligibility-model/ . NCAA.org is approved for manual study and citation only; it has not been read from this environment, so the redshirt record keeps its 'unknown' wording until a reader confirms the rule and academic year.",
      "kind": "lead",
      "outcome": "lead recorded; not yet read by the institution"
+    },
+    {
+     "at": "2026-12-13",
+     "by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+     "kind": "contribution",
+     "contribution": "data/knowledge/library/contributions/2026-12-13/RA-06-chatgpt-work.json",
+     "sha256": "4bfdb9cab7b4b48444ce7bad0d800b1e85aac843e3fb54cc51bb482166b5b59e",
+     "contributor": "ChatGPT Work",
+     "finding": "NCAA sources for the October 2024 replacement of the NLI, the 2018 four-contest rule (effective August 1, 2018), the 2025-26 postseason waiver and the June 2026 age-based model with its transition cohorts.",
+     "effect_on_record": "pk/redshirt, pk/five-year-clock and pk/commitment corrected; development/redshirt definition dated.",
+     "outcome": "answered",
+     "intake": "data/knowledge/library/contributions/2026-12-13/intake-20261213.json"
     }
    ],
    "question": "NCAA primary sources for the NLI end (2024), the five-year/age-based eligibility model (June 2026, reported only by secondary sources so far) and the redshirt postseason waiver.",
@@ -362,10 +482,18 @@
      "type": "eligibility_policy"
     }
    ],
-   "status": "open",
+   "status": "closed",
    "type": "primary_source_research",
    "uncertainty_kept": "Until closed, each record keeps its present qualification, dispute or 'reported' label; nothing is upgraded to established in the meantime.",
-   "would_answer": "NCAA primary sources for the end of the National Letter of Intent (2024), the five-year or age-based eligibility model reported in June 2026, and the redshirt postseason waiver. Reported-only items stay labelled reported."
+   "would_answer": "NCAA primary sources for the end of the National Letter of Intent (2024), the five-year or age-based eligibility model reported in June 2026, and the redshirt postseason waiver. Reported-only items stay labelled reported.",
+   "closure": {
+    "at": "2026-12-13",
+    "outcome": "answered",
+    "basis": "accepted contribution; the reinstatement and Cabinet reports were opened by the librarian and found consistent; the ncaa.org pages are contributor-reported",
+    "filed_by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+    "certified": false,
+    "note": "Filed, not certified: the librarian who files an answer does not certify it."
+   }
   },
   {
    "closes_when": "an accepted contribution or internal study answers the question with cited evidence, or a documented null result is filed; the librarian who files it does not certify it",
@@ -415,10 +543,32 @@
      "type": "historical_event"
     }
    ],
-   "status": "open",
+   "status": "closed",
    "type": "primary_source_research",
    "uncertainty_kept": "Until closed, each record keeps its present qualification, dispute or 'reported' label; nothing is upgraded to established in the meantime.",
-   "would_answer": "Original 1906 newspaper reports bearing on the first legal forward pass (Saint Louis University and Bates accounts); the attribution stays disputed unless the reports settle it."
+   "would_answer": "Original 1906 newspaper reports bearing on the first legal forward pass (Saint Louis University and Bates accounts); the attribution stays disputed unless the reports settle it.",
+   "progress": [
+    {
+     "at": "2026-12-13",
+     "by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+     "kind": "contribution",
+     "contribution": "data/knowledge/library/contributions/2026-12-13/RA-07-grok.json",
+     "sha256": "87c5ef2fd9e9486bda7bec05fea5d613a5946defc8b3b7832777fab9dcabd506",
+     "contributor": "Grok",
+     "finding": "Legalization in 1906 is undisputed; the first completion stays disputed between Saint Louis (traditional date reported as an error) and Bates (September 22, 1906). No original 1906 newspaper report was found freely available.",
+     "effect_on_record": "pk/1906-forward-pass keeps disputed status with both accounts and the date question recorded.",
+     "outcome": "unresolved - null result",
+     "intake": "data/knowledge/library/contributions/2026-12-13/intake-20261213.json"
+    }
+   ],
+   "closure": {
+    "at": "2026-12-13",
+    "outcome": "unresolved - null result",
+    "basis": "documented search (queries, results considered, hosts set aside, date) found no original 1906 newspaper report; competing accounts preserved",
+    "filed_by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+    "certified": false,
+    "note": "Filed, not certified: the librarian who files an answer does not certify it."
+   }
   },
   {
    "closes_when": "an accepted contribution or internal study answers the question with cited evidence, or a documented null result is filed; the librarian who files it does not certify it",
@@ -761,10 +911,48 @@
    "status": "open",
    "type": "research_design",
    "uncertainty_kept": "Until closed, each record keeps its present qualification, dispute or 'reported' label; nothing is upgraded to established in the meantime.",
-   "would_answer": "Operational definitions (rating, draft selection, cohort window) and a permitted, aggregate-only way to link recruits to the draft; no person-level acquisition."
+   "would_answer": "Operational definitions (rating, draft selection, cohort window) and a permitted, aggregate-only way to link recruits to the draft; no person-level acquisition.",
+   "progress": [
+    {
+     "at": "2026-12-13",
+     "by": "Research Librarian (Claude) processing contributor submissions; AI review, not independent verification",
+     "kind": "contribution",
+     "contribution": "data/knowledge/library/contributions/2026-12-13/RA-12-chatgpt-work.json",
+     "sha256": "454c364558345253988e4f7500a459ca42dfe0b462847b78e2cb3e597b000d4a",
+     "contributor": "ChatGPT Work",
+     "finding": "Operational definitions (publisher-fixed exposure, 2010-2015 cohorts, regular-draft outcome through 2026, explicit unknowns) and a conditional CFBD identifier route; provenance, rights and person-level linkage unresolved. No cohort was built.",
+     "effect_on_record": "hypothesis/recruiting-to-draft definition qualified; still a hypothesis.",
+     "outcome": "partly answered; open pending an owner decision on person-level linkage",
+     "intake": "data/knowledge/library/contributions/2026-12-13/intake-20261213.json"
+    }
+   ]
+  },
+  {
+   "closes_when": "an accepted contribution or internal study answers the question with cited evidence, or a documented null result is filed; the librarian who files it does not certify it",
+   "contributor_eligible": true,
+   "domain": "history",
+   "id": "RA-13",
+   "internal_owner": null,
+   "null_result": "A documented search that finds no qualifying source is filed as a null result (queries, hosts searched, date). It is an outcome, not a failure; the assignment then closes as 'unresolved - null result' and stays visible.",
+   "opened": "2026-12-13",
+   "origin": "data/knowledge/library/contributions/2026-12-13/intake-20261213.json",
+   "package": null,
+   "question": "Air Raid: a primary coaching account for what it borrowed from Bill Walsh's offense and from the run-and-shoot.",
+   "records": [
+    {
+     "current_handling": "The influences stay qualified as search-summary statements until a primary account is located.",
+     "decision": "routed_to_research",
+     "entry": "pk/c1/air-raid-principles",
+     "title": "Air Raid principles"
+    }
+   ],
+   "status": "open",
+   "type": "primary_source_research",
+   "uncertainty_kept": "Until closed, each record keeps its present qualification, dispute or 'reported' label; nothing is upgraded to established in the meantime.",
+   "would_answer": "a dated interview, clinic or book by an Air Raid originator describing the borrowed elements"
   }
  ],
  "register": "permanent institutional research agenda",
  "schema": "cfa-research-assignments/1",
- "updated": "2026-12-12"
+ "updated": "2026-12-13"
 }

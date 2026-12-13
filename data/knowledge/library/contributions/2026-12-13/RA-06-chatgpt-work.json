@@ -1,0 +1,250 @@
+{
+  "schema": "cfa-research-contribution/1",
+  "cycle": "ra-06-chatgpt-work-independent-20261212",
+  "contributor": {
+    "name": "ChatGPT Work",
+    "kind": "ai_assistant",
+    "delivered_at": "2026-12-12",
+    "independently_written": true,
+    "statement": "Independently researched and written in my own words for this assignment. No other contributor conclusions were consulted. No passages are reproduced; source titles identify references only."
+  },
+  "decision": "Owner authorized completion of RA-02, RA-05, RA-06 and RA-12 from the attached contributor package; research and delivery only.",
+  "conducted_at": "2026-12-12",
+  "access": {
+    "method": "contributor_report",
+    "statement": "I read public pages and documents through public web retrieval. Checks occurred December 12, 2026 America/Chicago (December 13 UTC). Search-only leads and failed reads are identified. The Records Room did not fetch these references. No repository changes, purchases, authenticated data requests or restricted player records were made."
+  },
+  "gap": {
+    "entries": [
+      "urn:cfa:eligibility_policy:babf1b75-4110-5286-8649-24c9b6211a42",
+      "urn:cfa:eligibility_policy:a173f892-77dc-551b-98b8-decf40ad6479"
+    ],
+    "id": "library/ra-06",
+    "question": "NCAA primary sources for the NLI end (2024), the five-year/age-based eligibility model (June 2026, reported only by secondary sources so far) and the redshirt postseason waiver.",
+    "why": "Routed to research by the 2026-12-11 audit reconciliation; the records keep their current, qualified status until this is answered."
+  },
+  "discovery": {
+    "queries": [
+      "site.ncaa.org June 24 2026 age based eligibility model Cabinet final",
+      "site.ncaa.org 2024 National Letter Intent written offers athletics aid October 9",
+      "site.ncaa.org blanket waiver football 2025-26 postseason four contests",
+      "site.ncaa.org 2018 football four games redshirt June 13",
+      "site.web3.ncaa.org/lsdbi \"2017-17-FBS\" \"August 1, 2018\"",
+      "site.ncaa.org \"2018\" \"redshirt\" \"four\"",
+      "site.ncaa.org \"2018\" \"Football\" \"four games\" \"Council\""
+    ],
+    "results_considered": 7,
+    "selected": [
+      "ra06-ncaa-signing-2024",
+      "ra06-ncaa-redshirt-report",
+      "ra06-ncaa-postseason-waiver",
+      "ra06-ncaa-age-announcement",
+      "ra06-ncaa-cabinet-final"
+    ],
+    "set_aside": [
+      {
+        "host": "web3.ncaa.org",
+        "reason": "Direct reads of https://web3.ncaa.org/lsdbi/search/proposalView?id=109394 and https://web3.ncaa.org/lsdbi/search/proposalView?id=101282 failed on December 12, 2026 America/Chicago. Search extracts supplied leads; no full-page reading is claimed. Official committee reports resolve the core questions."
+      }
+    ]
+  },
+  "new_sources": [
+    {
+      "id": "ra06-ncaa-signing-2024",
+      "title": "DI Council approves changes to notification-of-transfer windows in basketball, football",
+      "url": "https://www.ncaa.org/news/media-center-di-council-approves-changes-to-notification-of-transfer-windows-in-basketball-football/",
+      "publisher": "NCAA",
+      "restriction": "OFFICIAL",
+      "review": "contributor report"
+    },
+    {
+      "id": "ra06-ncaa-redshirt-report",
+      "title": "Report of the NCAA Division I Committee on Student-Athlete Reinstatement, June 11-12, 2019",
+      "url": "https://ncaaorg.s3.amazonaws.com/committees/d1/reinstate/Jun2019D1SAR_Report.pdf",
+      "publisher": "NCAA",
+      "restriction": "OFFICIAL",
+      "review": "contributor report"
+    },
+    {
+      "id": "ra06-ncaa-postseason-waiver",
+      "title": "Division I Legislative Relief Blanket Waivers",
+      "url": "https://www.ncaa.org/division-i/governance/legislation-and-policy/legislative-relief-blanket-waivers/",
+      "publisher": "NCAA",
+      "restriction": "OFFICIAL",
+      "review": "contributor report"
+    },
+    {
+      "id": "ra06-ncaa-age-announcement",
+      "title": "Division I adopts age-based eligibility model",
+      "url": "https://www.ncaa.org/news/division-i-adopts-age-based-eligibility-model/",
+      "publisher": "NCAA",
+      "restriction": "OFFICIAL",
+      "review": "contributor report"
+    },
+    {
+      "id": "ra06-ncaa-cabinet-final",
+      "title": "Report of the NCAA Division I Cabinet, June 23-24, 2026",
+      "url": "https://ncaaorg.s3.amazonaws.com/committees/d1/cabinet/Jun2026D1Cabinet_Jun23Report.pdf",
+      "publisher": "NCAA",
+      "restriction": "OFFICIAL",
+      "review": "contributor report"
+    }
+  ],
+  "study": [
+    {
+      "source": "ra06-ncaa-signing-2024",
+      "notes": [
+        "October 9, 2024 announcement reports immediate transition from NLI to written athletics-aid offers, on CCA recommendation, retaining signing-date rules and prohibiting recruiting communications by other athletics-aid schools after signing."
+      ]
+    },
+    {
+      "source": "ra06-ncaa-redshirt-report",
+      "notes": [
+        "Page 2, item 3 identifies the FBS/FCS four-contest exception, effective August 1, 2018, and expressly rejects retroactive application."
+      ]
+    },
+    {
+      "source": "ra06-ncaa-postseason-waiver",
+      "notes": [
+        "The football item approved July 30, 2025 excludes conference championships, bowls, CFP and FCS championship participation from the four-contest limit for 2025-26. Its academic-year limit matters."
+      ]
+    },
+    {
+      "source": "ra06-ncaa-age-announcement",
+      "notes": [
+        "The announcement was provisional pending meeting completion. It explains transition cohorts and exceptions; the later Cabinet report establishes final adoption."
+      ]
+    },
+    {
+      "source": "ra06-ncaa-cabinet-final",
+      "notes": [
+        "Page 1 and Attachment A confirm final adoption and specify clock triggers, birthday treatment, effective date and transition cohorts."
+      ]
+    }
+  ],
+  "validation": {
+    "rule": "Corroborated means at least two distinct documents directly support the same claim; it does not imply independent publishers or experimental proof. One document is single_source even when authoritative. Strong means primary official evidence or well-supported historical attribution; moderate means bounded retrospective or original descriptive evidence; limited means incomplete methods or indirect support. Proposed protocols and negative search outcomes remain explicitly qualified, not verified empirical results.",
+    "claims": [
+      {
+        "id": "ra06-signing",
+        "claim": "The October 2024 Division I change replaced NLI with written athletics-aid offers, effective immediately; signing bars recruiting communications from other schools offering athletics-related aid. This is not proof that any signed document compels enrollment.",
+        "sources": [
+          "ra06-ncaa-signing-2024"
+        ],
+        "status": "single_source",
+        "evidence_quality": "strong",
+        "matches_entry": false
+      },
+      {
+        "id": "ra06-four-contests",
+        "claim": "The FBS/FCS exception allowing up to four contests without using a season took effect August 1, 2018, without retroactive application.",
+        "sources": [
+          "ra06-ncaa-redshirt-report"
+        ],
+        "status": "single_source",
+        "evidence_quality": "strong",
+        "matches_entry": true
+      },
+      {
+        "id": "ra06-postseason",
+        "claim": "The July 30, 2025 blanket waiver exempts specified FBS/FCS postseason contests from the four-game count during 2025-26; it does not establish an indefinite exemption.",
+        "sources": [
+          "ra06-ncaa-postseason-waiver"
+        ],
+        "status": "single_source",
+        "evidence_quality": "strong",
+        "matches_entry": false
+      },
+      {
+        "id": "ra06-age-final",
+        "claim": "The June 23-24 Cabinet report confirms final adoption of Proposal 2026-44: a five-year period triggered by full-time college enrollment with attendance or the academic year following age 19, whichever comes first.",
+        "sources": [
+          "ra06-ncaa-cabinet-final"
+        ],
+        "status": "single_source",
+        "evidence_quality": "strong",
+        "matches_entry": false
+      },
+      {
+        "id": "ra06-age-transition",
+        "claim": "The model is effective August 1, 2026, optional for eligible continuing students and 2026-27 initial enrollees, and applicable to 2027-28 initial enrollees onward; it is not a universal instant redshirt abolition.",
+        "sources": [
+          "ra06-ncaa-cabinet-final",
+          "ra06-ncaa-age-announcement"
+        ],
+        "status": "corroborated",
+        "evidence_quality": "strong",
+        "matches_entry": false
+      },
+      {
+        "id": "ra06-age-limits",
+        "claim": "NCAA’s announcement removes season/redshirt limits under the new model, identifies pregnancy, military and religious-mission exceptions without organized competition, and gives no extra eligibility to those who exhausted it in 2025-26. Old-rule waiver submissions were due July 31, 2026.",
+        "sources": [
+          "ra06-ncaa-age-announcement"
+        ],
+        "status": "single_source",
+        "evidence_quality": "strong",
+        "matches_entry": false
+      }
+    ],
+    "differences": [
+      "The June 23 announcement alone says the changes are not final. The June 23-24 meeting report and its final-adoption attachment resolve that procedural qualification.",
+      "The final report clarifies that a nineteenth birthday on or after September 1 starts the age-triggered period in the following academic year unless college enrollment triggers it sooner.",
+      "The original four-game summary is a historical baseline, not a sufficient description of either the 2025-26 postseason exception or the new-model transition."
+    ],
+    "uncertainty": [
+      "Do not extrapolate the 2025-26 waiver to 2026-27 or apply it to a student already governed by the new model. An individual current-season determination requires the governing bylaw, transition election and any applicable later legislation.",
+      "Final report permits previous rules for transition cohorts but says waivers will not be available. This contribution does not independently assess individual grandfathered waivers, court orders or case-specific eligibility.",
+      "The NLI announcement establishes NCAA recruiting/signing consequences. It does not determine the legal enforceability, release conditions or terms of every financial-aid, NIL or other agreement; no such blanket claim is verified.",
+      "Direct LSDBi proposal pages failed to open; search-index extracts were available, but the successfully read final Cabinet and reinstatement reports are the selected primary evidence."
+    ],
+    "corrections": [
+      "Replace no public source found for the signing change with the NCAA October 9, 2024 announcement; identify the instrument precisely.",
+      "Retain the 2018 baseline with its effective date, append the academic-year-limited postseason waiver, and describe the 2026/2027 eligibility transition separately.",
+      "Replace unknown June-2026 adoption status with final-adoption evidence, while preserving cohort and waiver qualifications."
+    ]
+  },
+  "summary": {
+    "urn:cfa:eligibility_policy:babf1b75-4110-5286-8649-24c9b6211a42": "The 2018 four-contest exception and 2025-26 postseason waiver are historical rules with distinct effective periods. Final Cabinet evidence confirms the new five-year age-based model and its transition cohorts. Avoid applying either old redshirt rules or new-model rules universally during transition.",
+    "urn:cfa:eligibility_policy:a173f892-77dc-551b-98b8-decf40ad6479": "NCAA’s October 2024 action replaced NLI with written offers of athletics aid and specified recruiting protections after signing. A verbal commitment, a written aid offer and an unrelated signed contract cannot be treated as equivalent instruments. Enforceability and release depend on the governing terms and rules."
+  },
+  "filing": [
+    {
+      "entry": "urn:cfa:eligibility_policy:babf1b75-4110-5286-8649-24c9b6211a42",
+      "add_sources": [
+        "ra06-ncaa-redshirt-report",
+        "ra06-ncaa-postseason-waiver",
+        "ra06-ncaa-age-announcement",
+        "ra06-ncaa-cabinet-final"
+      ],
+      "add_related": [],
+      "explanation_append": "ra06-age-transition"
+    },
+    {
+      "entry": "urn:cfa:eligibility_policy:a173f892-77dc-551b-98b8-decf40ad6479",
+      "add_sources": [
+        "ra06-ncaa-signing-2024"
+      ],
+      "add_related": [],
+      "explanation_append": "ra06-signing"
+    }
+  ],
+  "connections": {
+    "entries": [
+      "urn:cfa:eligibility_policy:babf1b75-4110-5286-8649-24c9b6211a42",
+      "urn:cfa:eligibility_policy:a173f892-77dc-551b-98b8-decf40ad6479"
+    ],
+    "indicators": [],
+    "note": "References and proposed filing only; librarian review is required. No authoritative record or prediction method is changed."
+  },
+  "further_learning": [
+    {
+      "id": "ra06-transition-football",
+      "question": "Which final current bylaws and later amendments govern postseason appearances for each 2026-27 transition cohort, including the treatment of prior season exceptions?"
+    },
+    {
+      "id": "ra06-signing-release",
+      "question": "Locate public NCAA signing/release provisions and a public specimen athletics-aid offer to describe obligations and exceptions without generalizing to unrelated contracts."
+    }
+  ]
+}

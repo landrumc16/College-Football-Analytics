@@ -1,0 +1,156 @@
+{
+  "schema": "cfa-research-contribution/1",
+  "cycle": "ra-03-zone-blitz-walsh-davis",
+  "contributor": {
+    "name": "Grok",
+    "kind": "ai_assistant",
+    "delivered_at": "2026-12-12",
+    "independently_written": true,
+    "statement": "Written in my own words from the sources listed; no passage is reproduced."
+  },
+  "decision": "Owner-authorized research contribution for RA-03",
+  "conducted_at": "2026-12-12",
+  "access": {
+    "method": "contributor_report",
+    "statement": "The contributor read the sources; the Records Room read nothing and files the sources as references only."
+  },
+  "gap": {
+    "id": "library/ra-03",
+    "question": "Zone-blitz origin: the Walsh and Davis influence accounts, from primary sources.",
+    "entries": [
+      "urn:cfa:contested_origin:ddffcb78-c7f4-57ba-bd41-c7d5dcd02ec4"
+    ],
+    "why": "Routed to research by the 2026-12-11 audit reconciliation; the records keep their current, qualified status until this is answered."
+  },
+  "discovery": {
+    "queries": [
+      "zone blitz Bill Walsh influence",
+      "zone blitz Mouse Davis",
+      "Dick LeBeau zone blitz origin Arnsparger"
+    ],
+    "results_considered": 15,
+    "selected": [
+      "si-2011-zone-blitz",
+      "grantland-2012-lebeau",
+      "wiki-zone-blitz"
+    ],
+    "set_aside": [
+      {
+        "host": "www.espn.com",
+        "reason": "excluded host"
+      },
+      {
+        "host": "www.cbssports.com",
+        "reason": "excluded host"
+      }
+    ]
+  },
+  "new_sources": [
+    {
+      "id": "si-2011-zone-blitz",
+      "title": "Inside the zone blitz: LeBeau and Capers help modernize NFL defense",
+      "url": "https://www.si.com/more-sports/2011/01/31/zone-blitz",
+      "publisher": "Sports Illustrated",
+      "restriction": "NEWS",
+      "review": "contributor report"
+    },
+    {
+      "id": "grantland-2012-lebeau",
+      "title": "Controlled Chaos",
+      "url": "https://grantland.com/features/dick-lebeau-evolution-coverage-tactics-zone-blitz/",
+      "publisher": "Grantland",
+      "restriction": "NEWS",
+      "review": "contributor report"
+    },
+    {
+      "id": "wiki-zone-blitz",
+      "title": "Zone blitz",
+      "url": "https://en.wikipedia.org/wiki/Zone_blitz",
+      "publisher": "Wikipedia",
+      "restriction": "WIKI",
+      "review": "contributor report"
+    }
+  ],
+  "study": [
+    {
+      "source": "si-2011-zone-blitz",
+      "notes": [
+        "Describes LeBeau refining zone blitz concepts in the 1980s with the Bengals specifically as a response to Walsh's West Coast offense timing and short passes; Arnsparger earlier used hybrid drop techniques with the Dolphins."
+      ]
+    },
+    {
+      "source": "grantland-2012-lebeau",
+      "notes": [
+        "Links the need for zone blitz innovation to the precision of Walsh's passing game; notes LeBeau consulting Arnsparger and developing safe pressure."
+      ]
+    },
+    {
+      "source": "wiki-zone-blitz",
+      "notes": [
+        "Summarizes standard attribution to Arnsparger (early 1970s Dolphins) and popularization by LeBeau; no mention of Mouse Davis or direct Walsh invention influence on the defensive concept itself."
+      ]
+    }
+  ],
+  "validation": {
+    "rule": "Corroborated means two or more distinct sources; one source is single-source; differences are recorded, not resolved.",
+    "claims": [
+      {
+        "id": "zone-blitz-walsh-counter",
+        "claim": "Secondary accounts describe the zone blitz's refinement under LeBeau as a defensive response to Bill Walsh's West Coast offense, but do not claim Walsh or Mouse Davis influenced the invention of the zone blitz itself.",
+        "sources": [
+          "si-2011-zone-blitz",
+          "grantland-2012-lebeau"
+        ],
+        "status": "corroborated",
+        "evidence_quality": "moderate",
+        "matches_entry": false
+      },
+      {
+        "id": "no-davis-influence",
+        "claim": "No primary or secondary sources located that attribute any role in zone-blitz origin to Mouse Davis.",
+        "sources": [],
+        "status": "single_source",
+        "evidence_quality": "limited",
+        "matches_entry": false
+      }
+    ],
+    "differences": [
+      "Standard historical accounts credit Arnsparger and LeBeau; the assignment question presupposes Walsh and Davis influence accounts that are not supported by available sources."
+    ],
+    "uncertainty": [
+      "The research question appears inconsistent with documented history: no primary sources support Walsh or Davis as originators or direct influences on the zone blitz concept. Walsh's offense is described as the problem the scheme addressed. No primary coaching accounts of a Walsh/Davis influence on zone-blitz invention were found."
+    ],
+    "corrections": [
+      "The gap question may require clarification; documented accounts do not support the presumed Walsh/Davis influence on origin."
+    ]
+  },
+  "summary": {
+    "urn:cfa:contested_origin:ddffcb78-c7f4-57ba-bd41-c7d5dcd02ec4": "Available accounts credit Arnsparger's early-1970s Dolphins work and LeBeau's later popularization. Walsh's West Coast offense is described as the passing system the zone blitz was refined to counter, not as an influence on its invention. No sources support a Mouse Davis role."
+  },
+  "filing": [
+    {
+      "entry": "urn:cfa:contested_origin:ddffcb78-c7f4-57ba-bd41-c7d5dcd02ec4",
+      "add_sources": [
+        "si-2011-zone-blitz",
+        "grantland-2012-lebeau",
+        "wiki-zone-blitz"
+      ],
+      "add_related": [],
+      "explanation_append": "zone-blitz-walsh-counter"
+    }
+  ],
+  "connections": {
+    "entries": [
+      "urn:cfa:contested_origin:ddffcb78-c7f4-57ba-bd41-c7d5dcd02ec4"
+    ],
+    "relationships": [],
+    "indicators": [],
+    "note": "Question inconsistency noted; null result on the specific Walsh/Davis influence claim."
+  },
+  "further_learning": [
+    {
+      "id": "zone-blitz-primary-lebeau",
+      "question": "Locate primary interviews or clinic material from LeBeau or Arnsparger that specifically address any influence from Walsh or Davis (expected null)."
+    }
+  ]
+}

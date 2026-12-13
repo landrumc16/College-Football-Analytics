@@ -1,0 +1,27 @@
+{
+  "release": "Contributor intake (2026-12-13): eight research contributions preserved unchanged, adjudicated and filed; librarian corrections with earlier versions kept; six assignments closed (four answered, two null results); RA-13 opened. Records only; dormant Records Room; no prediction methodology change",
+  "head_ref": "maintenance/contributor-intake-20261213",
+  "added_files": {
+    "data/knowledge/library/contributions/2026-12-13/RA-01-grok.json": "Contributor original preserved byte-identical (sha256 in the intake register)",
+    "data/knowledge/library/contributions/2026-12-13/RA-02-chatgpt-work.json": "Contributor original preserved byte-identical (sha256 in the intake register)",
+    "data/knowledge/library/contributions/2026-12-13/RA-03-grok.json": "Contributor original preserved byte-identical (sha256 in the intake register)",
+    "data/knowledge/library/contributions/2026-12-13/RA-04-grok.json": "Contributor original preserved byte-identical (sha256 in the intake register)",
+    "data/knowledge/library/contributions/2026-12-13/RA-05-chatgpt-work.json": "Contributor original preserved byte-identical (sha256 in the intake register)",
+    "data/knowledge/library/contributions/2026-12-13/RA-06-chatgpt-work.json": "Contributor original preserved byte-identical (sha256 in the intake register)",
+    "data/knowledge/library/contributions/2026-12-13/RA-07-grok.json": "Contributor original preserved byte-identical (sha256 in the intake register)",
+    "data/knowledge/library/contributions/2026-12-13/RA-12-chatgpt-work.json": "Contributor original preserved byte-identical (sha256 in the intake register)",
+    "data/knowledge/library/contributions/2026-12-13/intake-20261213.json": "Intake register: validation, link check, per-claim decisions, assignment outcomes"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "data/knowledge/library/librarian-review.json": {
+      "sha256": "213af92ade3fb29ac205f516d9cbf189aa99e5b2930e3c040909a565d5834043",
+      "reason": "Intake corrections; each superseded correction kept under 'earlier' with its references carried forward; one source relinked; pinned exactly here"
+    },
+    "data/knowledge/library/research-assignments.json": {
+      "sha256": "b69321a87e17761237061c03b7d4a9c2ea495c9aa7c794667ca666cacdce7b01",
+      "reason": "Progress for eight assignments, six closures (filed, not certified), RA-03 wording note with its earlier question, RA-13 opened; pinned exactly here"
+    }
+  }
+}
