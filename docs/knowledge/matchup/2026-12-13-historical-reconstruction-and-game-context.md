@@ -304,3 +304,206 @@ Corrections are added here; findings and negative results above are otherwise un
 
 **K3. Inconclusive results.** Inconclusive context tests (byes, rest, road streaks, previous-game load) remain
 inconclusive. They do not establish absence of an effect.
+
+**K4. The pilot's interaction finding was a measurement artefact** (found by the expanded study, section 7).
+- **Original statement (preserved above):** "52.5%: essentially a coin flip … aggregate mismatches carry little
+  information about a single game."
+- **Why it was wrong:** the measure asked whether a game's unit rate landed nearer the offense's norm or the
+  defense's allowed norm.
+  - When both norms are extreme, the game's rate regresses toward the league norm.
+  - That pulls it past the midpoint whatever the football.
+  - At census scale, both the original measure and a midpoint variant sit at or *below* 50%: 45–51%.
+- **What a sound measure shows:** the advantaged side lands on its good side of the league norm 55–69% of the time
+  in validation, rising with the size of the edge (section 7).
+  - So aggregate unit edges *do* carry real information about who wins that unit.
+  - They still add nothing to the margin beyond the rating gap.
+- **The pilot's other conclusion stands.** Naming the decisive unit by largest gap often picks the wrong unit, and
+  why a unit wins still needs personnel and scheme detail.
+
+**K5. Pilot figures weighted to the population.** The pilot drew 10 games per probability tier. The 2025 weeks 6–14
+population is spread 24.9% / 41.9% / 24.3% / 8.9% across those tiers. Weighted to it:
+
+| Pilot measure | Raw | Population-weighted |
+|---|---|---|
+| Winner accuracy | 77.5% | 72.6% |
+| Mean stated probability | 74.4% | 69.7% |
+| Inside the 80% range | 85% | 85.0% |
+
+These are still 40 games: descriptive only.
+
+## 7. Expanded reconstruction: 3,114 games (development and validation)
+
+**Protocol**
+- A census, not a sample: every FBS-vs-FBS game in weeks 6–14 in which both teams had at least 3 prior FBS games.
+  No sampling weights are needed.
+- **Development:** 2017–2020, 1,672 games. These seasons are in-sample for the gap model.
+- **Validation:** 2022–2024, 1,438 games, out of sample.
+- 2021 is excluded because it lies inside the 2016–2021 fit window. The 40 pilot games are not re-scored.
+- The blind assessments were hashed and pushed at `ed40fd28` (17:53Z). The analysis plan was committed at `ff13ca28`
+  before its first run, and each season's hash is verified before outcomes are read.
+- One measure (M3) was added after the first run. It is labelled post-hoc in the code and the results, together
+  with the reason it was added.
+
+**Forecast quality** (`research/v10/reconstruction/expanded/reveal-evaluation.json`)
+
+| | Development 2017–2020 | Validation 2022–2024 |
+|---|---|---|
+| Winner accuracy (95% CI) | 73.0% (70.9–75.2) | 69.5% (67.2–71.9) |
+| Mean stated probability | 71.8% | 70.1% |
+| Brier | 0.176 | 0.192 |
+| Inside the 80% range | 81.2% | 83.7% |
+| Margin MAE / bias | 12.8 / +0.1 | 12.6 / −0.1 |
+| Total-points MAE / bias | 14.2 / −0.4 | 13.1 / −0.1 |
+
+**Calibration by stated probability, validation 2022–2024**
+
+| Stated | Games | Observed (95% CI) |
+|---|---|---|
+| 55% | 400 | 51.5% (46.6–56.4) |
+| 65% | 368 | 64.9% (60.1–69.8) |
+| 75% | 305 | 76.1% (71.3–80.9) |
+| 85% | 237 | 86.5% (82.1–90.8) |
+| 94% | 126 | 92.9% (88.4–97.4) |
+
+- Every validation bin contains its stated probability within the 95% interval.
+- That is evidence of calibration for this reconstruction method over 2022–2024 weeks 6–14.
+- It is not evidence for postseason games, early weeks, or the production incumbent.
+
+**Interaction measures** (validation; advantaged side's share by |percentile edge|)
+
+| Measure | Edge 20–39 | Edge 40–59 | Edge 60–100 |
+|---|---|---|---|
+| M0 original: nearer own norm | 48.4% | 50.9% | 49.7% |
+| M1 midpoint | 46.7% | 45.1% | 45.4% |
+| **M3 league norm (post-hoc)** | **55.3%** | **60.1%** | **68.7%** (n = 3,492) |
+
+- **M2, additive expectation:** the offense norm plus the defense allowed norm minus the league norm.
+  - It correlates with the game's unit rate at r = 0.32–0.55 for every unit except turnovers.
+  - It matches or beats both offense-only and defense-only predictors in 6 of 8 units in validation; the exceptions
+    are dropback success and run stuffs.
+- **Turnovers per drive are nearly unpredictable from season rates:** r = 0.07 (validation) and 0.10 (development).
+- **Unit edges add nothing to the margin beyond the rating gap:** the additive points-per-drive edge against the
+  margin residual is r = −0.01 in validation.
+
+**Postgame decomposition: why big misses happen**
+- Actual-minus-expected unit differences were fitted on development and applied unchanged to validation.
+- Together they explain **50% of the margin miss out of sample** (R² = 0.50).
+- Single units, validation R²: dropback success 0.24, turnovers per drive 0.19, third downs 0.17, explosive plays
+  0.16, rushing success 0.06, sacks 0.06.
+- Games outside the 80% range had a turnover swing of 3 or more in **22% of cases, against 10% of other games**, in
+  both samples. In 86–90% of those misses the turnover swing pointed the same way as the miss.
+- These are box-score contributing events. They identify *what* went wrong, not *why*.
+
+## 8. Combined game conditions (preregistered at `985ab94f`)
+
+**Data acquired for this study (all zero-cost, permission checked)**
+- **NOAA ISD-Lite hourly observations** for the 129 home-stadium proxy stations, 2016–2025, from AWS Open Data.
+  - U.S. Government data, public domain. Raw files are not committed; only derived per-game values are.
+- **The AWS ISD-Lite copy ends on 2025-08-27.** All 2025 weather is therefore unknown in this run, and the weather
+  validation effectively covers 2022–2024.
+  - NOAA's successor product, GHCNh (`noaa-ghcnh-pds`), holds complete 2025 data. It was used only for the case
+    studies below.
+- **Weather is also unknown** for 168 games outside 2025 because of gaps in the hourly reports. 144 of them are at
+  the stations for Stanford, Army, Oklahoma, Maryland and FAU.
+- **Attendance:** from the NCAA-origin archive already in the repository. 4,598 games have a usable ratio.
+- **Locations:** `research/v10/context/venue-proxies.json`.
+  - Home-stadium cities and time zones are analyst-compiled and unverified.
+  - Coordinates and elevation are those of the nearest NOAA station. Travel is the distance between home cities,
+    not verified actual travel.
+
+**Results** (`combined-conditions-results.json`; 4,889 home-venue games; residual of the affected team in points)
+
+| Hypothesis | Development 2016–21 | Validation 2022–25 (95% CI) | Smallest cell (val) | Verdict |
+|---|---|---|---|---|
+| H1 travel ≥ 1,500 km × rest ≤ 6 d | −2.5 | +0.2 (−8.3, 11.2) | 5 | inconclusive (underpowered) |
+| H2a 2+ zones east × kickoff before 1 pm | +0.6 | −2.2 (−10.6, 7.0) | 26 | inconclusive (underpowered) |
+| H2b 2+ zones west × night kickoff | −17.5 | +0.2 (−7.7, 8.1) | 15 | inconclusive (dev n = 2) |
+| **H3a altitude (≥ 1,200 m venue, visitor < 600 m)** | **−3.1** | **−3.8 (−7.3, −0.3), p = 0.038** | 88 | inconclusive: fails BH |
+| H3b altitude × fast visitor | +2.4 | −5.1 (−13.3, 3.1) | 29 | inconclusive |
+| H4 adverse weather × pass-oriented team | +0.3 | +1.3 (−1.9, 5.1) | 90 | inconclusive |
+| H5 surface × weather | — | — | — | untestable: surface not held |
+| H6 bye × option opponent | +1.4 | +0.4 (−6.8, 8.5) | 19 | inconclusive (underpowered) |
+| C7 crowd (top vs bottom third of own attendance) | −0.3 | −0.1 (−1.7, 1.5) | 692 | inconclusive (well powered, near zero) |
+
+**Reading these honestly**
+- **Altitude is the one condition that replicated in sign and size.**
+  - Low-elevation visitors lost about 3–4 points beyond the rating gap at the 11 high-elevation venues, in both
+    periods.
+  - It does not survive the multiple-testing rule, so it is **not established**.
+  - A post-hoc split (not preregistered) points the same way. At those venues:
+    - visitors from below 600 m: −3.3 (n = 194);
+    - acclimatized visitors from ≥ 1,200 m: +1.0 (n = 128);
+    - low-elevation visitors elsewhere: +0.1 (n = 4,008).
+  - **Next step:** confirm on games the study has not seen (2026 and later), stated in advance. No forecast change.
+- **Travel × short rest, time zone × kickoff, and preparation × option** have cells of 5–29 games in validation.
+  These are **unanswered, not negative**.
+- **Crowd size relative to a program's norm** shows essentially no effect with large samples, within ±1.7 points.
+  - This measures attendance variation, not noise, and is confounded by schedule and weather.
+
+## 9. Postgame understanding: revised classification of the nine case studies
+
+Each case is now graded by the strength of evidence, replacing the single first-pass label.
+
+| Grade | Meaning |
+|---|---|
+| **Documented cause** | Sourced, specific, and sufficient to account for most of the miss |
+| **Contributing events** | Box-score or sourced events that account for part of it |
+| **Plausible explanation** | Consistent with the evidence, but not shown |
+| **Unresolved** | What remains |
+
+**Observed game-window weather** (NOAA GHCNh; kickoff to kickoff + 3 h):
+- App State at JMU: 16–19 °C, wind 4.4 m/s.
+- Cal at Stanford: 12–16 °C, wind 1.1 m/s; precipitation not reported by that station.
+- Texas State at Southern Miss: 17–24 °C, calm, no precipitation.
+- UTEP at Delaware: 5–6 °C, wind 4.0 m/s, dry.
+- Rice at USF: 20–22 °C, light wind, dry.
+- Arizona at Cincinnati: 19–21 °C, wind 7.2 m/s, gusts to 12.4.
+- FSU at Clemson: 14–17 °C, calm, dry.
+- WMU at UMass: 23–26 °C, wind 3.7 m/s.
+- USF at North Texas: **no station reports in the window: unknown.**
+
+Weather is not implicated in any case.
+
+**Other context:**
+- Rest was normal or equal in every case.
+- Two cases involved a 2-hour eastward trip: UTEP at Delaware, at 1 pm local (just outside the preregistered "before 1 pm" window), and Arizona at Cincinnati, at noon
+  local. Both visitors under-performed, which matches the direction of H2a. H2a itself is untested at the required
+  power, so this is **plausible, not shown**.
+- Attendance at North Texas was 1.6× its season norm, and at Stanford's Big Game 1.6×. Crowd effects are not
+  supported generally (C7).
+
+| Case | Documented cause | Contributing events | Plausible explanation | Unresolved |
+|---|---|---|---|---|
+| USF at North Texas (−28.5) | — | Three North Texas interceptions (reported, not officially verified); a 4-TD third-quarter burst | USF's quarterback outplayed his season-to-date passing | Why the passing level changed: personnel and scheme detail not held |
+| App State at JMU (+27.2) | — | 12% success rate; 1 of 12 on third down | A dominant JMU defense against a weak offense, in the expected direction | Whether App State had availability problems: no injury data |
+| Cal at Stanford (+24.0) | Three Cal lost fumbles, two returned for touchdowns (official box score) | 5 sacks allowed; 13 penalties | — | Why Cal fumbled three times after two in ten games: not explained by any source held |
+| Texas State at Southern Miss (−23.9) | — | 100-yard interception return; 3 Southern Miss turnovers | The efficiency rating was right and records misled | — |
+| UTEP at Delaware (+23.8) | — | Six UTEP turnovers; 4 sacks | A weak dropback offense (1st percentile), plus an early eastward kickoff (untested) | Why six turnovers: personnel not held |
+| Rice at USF (+23.6) | — | 0.30 points per drive | Tail of a correctly expected mismatch | — |
+| Arizona at Cincinnati (−9.8) | — | 28% Cincinnati passing success; 3 of 12 third downs | Arizona's pass defense, the unit not named; a noon kickoff for a west-coast visitor that won anyway | — |
+| FSU at Clemson (+9.9) | — | 6 sacks allowed; 27% dropback success | A protection weakness absent from FSU's season-to-date data | Cause of the protection failure: personnel, injuries or scheme, none held |
+| WMU at UMass (−6.7) | — | 0 of 3 in the red zone; 5 sacks allowed | Ordinary variability with a correct read | — |
+
+**Status:** one documented cause (Cal's fumbles). None of the misses can be put down to a pregame circumstance on
+the evidence held. Three remain partly unresolved, because availability, protection personnel and scheme detail are
+not held for 2025.
+
+## 10. Source acquisition (Priority 1): what is available, permitted and blocked
+
+| Need | Source checked | Status |
+|---|---|---|
+| Stadium coordinates and elevation | NOAA ISD station history on AWS (public domain) | **Acquired** as city-level proxies |
+| | AWS terrain tiles (`elevation-tiles-prod`) | Reachable, but redundant until stadium coordinates are held |
+| | USGS EPQS, Wikidata, Wikipedia | Not reachable from this environment |
+| | CFBD `/venues` | One call after the 2027-01-01 reset, within the reserve (no call made now) |
+| Historical weather observations | NOAA ISD-Lite (AWS) | **Acquired** 2016 to Aug 2025 |
+| | NOAA GHCNh (AWS) | Complete 2025, used for case studies; available for a full refresh |
+| | NCEI direct | Blocked (not on the allowlist) |
+| Archived weather forecasts | None found that is zero-cost and reachable | **Unknown**: forecasts are not held, only observations |
+| Time zones and travel distances | Derived from the compiled home cities and NOAA coordinates | **Acquired**, unverified, flagged for reconciliation |
+| Attendance | NCAA-origin archive already in the repository | **Acquired**: 7,867 of 8,017 home games matched |
+| Indoor/outdoor | Compiled closed-roof list (Syracuse, UTSA, UNLV from 2020) | Acquired, unverified |
+| Surface (historical) | No permitted source found | **Unknown**; H5 untestable |
+| Coaching histories | CFBD `/coaches` (quota-blocked until January); official sites not reachable | Unknown |
+| Personnel and availability | Restricted or person-level | **Not acquired**, by rule |
+| cfbfastR-data team and venue files | A CC-BY repository, but its content is ESPN- and CFBD-derived | **Not used**: ESPN-origin data is excluded, and mirroring CFBD would sidestep the quota |

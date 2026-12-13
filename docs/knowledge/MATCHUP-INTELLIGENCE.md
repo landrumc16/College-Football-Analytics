@@ -102,3 +102,20 @@ Historical games are a permanent laboratory. These rules apply to all matchup re
   - Scheduling and rest effects: inconclusive.
   - Average home edge: about 3 points beyond team strength.
   - Venue, travel, altitude, surface and weather: not yet held.
+
+### Continued reconstruction research (2026-12-13)
+
+Full results are in `docs/knowledge/matchup/2026-12-13-historical-reconstruction-and-game-context.md`, sections 6–10.
+
+- **Calibration.** The blind reconstruction method is calibrated out of sample over 3,114 games: 69.5% of winners
+  correct against 70.1% stated in 2022–2024 weeks 6–14.
+  - Every stated-probability bin contains its stated value within the 95% interval.
+  - This does not cover the postseason or early weeks.
+- **Unit edges.** Aggregate unit edges predict which side wins a unit (55–69%, rising with the edge). They add no
+  information about the margin beyond the rating gap.
+  - The pilot's "coin flip" reading was a measurement artefact; correction K4 in that document explains it.
+- **Turnovers.** Turnovers are essentially unpredictable from season rates. They account for a large share of big
+  misses: a swing of 3 or more in 22% of misses, against 10% of other games.
+- **Altitude: watch item, not established.** Low-elevation visitors at venues of 1,200 m or more under-performed by
+  3–4 points in both periods. It fails the multiple-testing rule and needs confirmation on unseen games.
+- **No forecast or methodology change.**
