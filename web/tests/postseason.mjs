@@ -1,11 +1,16 @@
 // Browser acceptance: the Bowls and College Football Playoff section on Game Predictions (five widths + Android).
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium, devices } from 'playwright';
 import { startAsDeclinedVisitor } from './consent-prompt.mjs';
 import { openDestination } from './section-navigation.mjs';
 import { knowledgeGeneration, legacyOnly, serveKnowledge, withGames } from './knowledge-fixture.mjs';
+import { pendingSchools } from './schedule-data.mjs';
+
+// The staged publication decides whether regular-season forecasts remain (none after the last regular-season game).
+const regularPending = pendingSchools(JSON.parse(await readFile('web/public/season-report.json', 'utf8'))).length > 0;
 
 const PORT = 4210, base = `http://127.0.0.1:${PORT}/`;
 const DATA = { season: 2026, retrieved_at: '2026-12-20T03:00:00Z', games: [
@@ -52,7 +57,8 @@ try {
     assert.match(text, /No model pick: one team is outside the rated FBS field/);
     assert.match(text, /do not change the ratings/);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 1, `overflow at ${label}`);
-    assert.ok(await page.locator('.prediction-card').count() > 3, 'regular-season predictions still listed');
+    if (regularPending) assert.ok(await page.locator('.prediction-card').count() > 3, 'regular-season predictions still listed');
+    else assert.equal(await page.locator('.prediction-card:not(section.postseason .prediction-card)').count(), 0, 'no regular-season forecasts remain');
     assert.deepEqual(errors, []);
     await ctx.close();
     console.log(`Postseason section passed at ${label} (${mode})`);
