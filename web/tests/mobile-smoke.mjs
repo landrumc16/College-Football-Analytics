@@ -251,6 +251,13 @@ try {
         // The school search filters regular-season forecasts only. Postseason cards (bowls and CFP, listed from Dec 6) share
         // the card styling but are a separate, unfiltered section (covered by postseason.mjs), so they are excluded here.
         const regularCards = page.locator('.prediction-card:not(section.postseason .prediction-card)');
+        // After the last regular-season game no school has a pending forecast: the page must then show no regular-season
+        // cards, and the school-search and card-to-Compare journeys have nothing to act on until next season.
+        if (!school) {
+          if (await regularCards.count()) throw new Error('Regular-season prediction cards shown with no pending games');
+          if (errors.length) throw new Error(`Browser error in ${section}: ${errors.join('; ')}`);
+          continue;
+        }
         await page.getByLabel('Search teams').fill(school.slice(0, 5));
         await page.getByRole('listbox', { name: 'Suggested schools' }).getByRole('option', { name: school, exact: true }).click();
         if (!(await regularCards.count()) || (await regularCards.locator('.prediction-matchup').allTextContents()).some(name => !name.includes(school))) throw new Error('Prediction autocomplete failed');
@@ -513,14 +520,18 @@ try {
       // may have finished its schedule (Nov 28), so use the highest-ranked school that still has a game.
       const hasBoth = team => fixture.schedule.some(g => g.completed && [g.home, g.away].includes(team)) &&
         fixture.schedule.some(g => !g.completed && [g.home, g.away].includes(team) && fixture.predictions.some(p => p.game_id === g.game_id));
-      const guardTeam = hasBoth(firstTeam) ? firstTeam : fixture.rankings.map(t => t.team).find(hasBoth);
+      // After the last regular-season game no school has an upcoming forecast; the missing-final half still runs.
+      const seasonOver = !fixture.schedule.some(g => !g.completed && fixture.predictions.some(p => p.game_id === g.game_id));
+      const guardTeam = hasBoth(firstTeam) ? firstTeam : seasonOver ? firstTeam : fixture.rankings.map(t => t.team).find(hasBoth);
       const completed = fixture.schedule.find(game => game.completed && [game.home, game.away].includes(guardTeam));
-      const pending = fixture.schedule.find(game => !game.completed && [game.home, game.away].includes(guardTeam));
-      if (!completed || !pending) throw new Error('Need real completed/upcoming games for schedule guard regression');
+      const pending = seasonOver ? null : fixture.schedule.find(game => !game.completed && [game.home, game.away].includes(guardTeam));
+      if (!completed || (!pending && !seasonOver)) throw new Error('Need real completed/upcoming games for schedule guard regression');
       completed.home_score = null;
-      const forecast = fixture.predictions.find(prediction => prediction.game_id === pending.game_id);
-      if (!forecast) throw new Error('Need real upcoming forecast for schedule guard regression');
-      forecast.home = 'Browser-only mismatched opponent fixture';
+      if (pending) {
+        const forecast = fixture.predictions.find(prediction => prediction.game_id === pending.game_id);
+        if (!forecast) throw new Error('Need real upcoming forecast for schedule guard regression');
+        forecast.home = 'Browser-only mismatched opponent fixture';
+      }
       const guardPage = await browser.newPage({ viewport: { width, height: 844 } });
       await guardPage.route('**/season-report.json', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fixture) }));
       try {
@@ -530,9 +541,11 @@ try {
         await profileTab(guardPage, 'Schedule & Predictions');
         const scheduleRows = guardPage.locator('.matchup-panel tbody tr');
         const completedOpponent = completed.home === guardTeam ? completed.away : completed.home;
-        const pendingOpponent = pending.home === guardTeam ? pending.away : pending.home;
         await scheduleRows.filter({ has: guardPage.getByRole('cell', { name: completedOpponent, exact: true }) }).getByText('Final score unavailable', { exact: true }).waitFor();
-        await scheduleRows.filter({ has: guardPage.getByRole('cell', { name: pendingOpponent, exact: true }) }).getByText('Prediction unavailable', { exact: true }).waitFor();
+        if (pending) {
+          const pendingOpponent = pending.home === guardTeam ? pending.away : pending.home;
+          await scheduleRows.filter({ has: guardPage.getByRole('cell', { name: pendingOpponent, exact: true }) }).getByText('Prediction unavailable', { exact: true }).waitFor();
+        }
       } finally { await guardPage.close(); }
     }
     // A correctly dated official CFP snapshot must render, rather than being
