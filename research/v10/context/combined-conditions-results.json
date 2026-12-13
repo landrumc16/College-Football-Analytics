@@ -1,0 +1,333 @@
+{
+ "kind": "combined_conditions_results",
+ "preregistration_commit": "985ab94f",
+ "practical_threshold_points": 1.5,
+ "coverage": {
+  "games": 4889,
+  "weather_known": 4104,
+  "weather_unknown_open_air": 686,
+  "closed_roof": 99,
+  "attendance_ratio_known": 4598
+ },
+ "H5": "untestable: playing surface is not held for any game",
+ "hypotheses": {
+  "H1": {
+   "kind": "did",
+   "predicted_sign": -1,
+   "development": {
+    "estimate": -2.53,
+    "cells_n": {
+     "00": 1562,
+     "01": 106,
+     "10": 220,
+     "11": 8
+    },
+    "ci95_game_bootstrap": [
+     -13.94,
+     10.71
+    ],
+    "ci95_season_cluster": [
+     -14.3,
+     2.85
+    ],
+    "p": 0.6868
+   },
+   "validation": {
+    "estimate": 0.16,
+    "cells_n": {
+     "00": 1104,
+     "01": 72,
+     "10": 250,
+     "11": 5
+    },
+    "ci95_game_bootstrap": [
+     -8.25,
+     11.21
+    ],
+    "ci95_season_cluster": [
+     -4.86,
+     4.33
+    ],
+    "p": 0.9748
+   },
+   "bh_pass_validation": false,
+   "verdict": "inconclusive"
+  },
+  "H2a": {
+   "kind": "did",
+   "predicted_sign": -1,
+   "development": {
+    "estimate": 0.61,
+    "cells_n": {
+     "00": 1056,
+     "01": 40,
+     "10": 491,
+     "11": 9
+    },
+    "ci95_game_bootstrap": [
+     -15.73,
+     14.71
+    ],
+    "ci95_season_cluster": [
+     -13.87,
+     10.83
+    ],
+    "p": 0.9361
+   },
+   "validation": {
+    "estimate": -2.2,
+    "cells_n": {
+     "00": 741,
+     "01": 46,
+     "10": 271,
+     "11": 26
+    },
+    "ci95_game_bootstrap": [
+     -10.56,
+     7.04
+    ],
+    "ci95_season_cluster": [
+     -6.87,
+     10.57
+    ],
+    "p": 0.6161
+   },
+   "bh_pass_validation": false,
+   "verdict": "inconclusive"
+  },
+  "H2b": {
+   "kind": "did",
+   "predicted_sign": -1,
+   "development": {
+    "estimate": -17.5,
+    "cells_n": {
+     "00": 981,
+     "01": 20,
+     "10": 442,
+     "11": 2
+    },
+    "ci95_game_bootstrap": null,
+    "ci95_season_cluster": null,
+    "p": null
+   },
+   "validation": {
+    "estimate": 0.18,
+    "cells_n": {
+     "00": 695,
+     "01": 37,
+     "10": 289,
+     "11": 15
+    },
+    "ci95_game_bootstrap": [
+     -7.66,
+     8.08
+    ],
+    "ci95_season_cluster": [
+     -2.92,
+     3.19
+    ],
+    "p": 0.9646
+   },
+   "bh_pass_validation": false,
+   "verdict": "inconclusive"
+  },
+  "H3a": {
+   "kind": "diff",
+   "predicted_sign": -1,
+   "development": {
+    "estimate": -3.05,
+    "cells_n": {
+     "0": 2308,
+     "1": 106
+    },
+    "ci95_game_bootstrap": [
+     -6.21,
+     0.04
+    ],
+    "ci95_season_cluster": [
+     -4.85,
+     -1.21
+    ],
+    "p": 0.0577
+   },
+   "validation": {
+    "estimate": -3.76,
+    "cells_n": {
+     "0": 1700,
+     "1": 88
+    },
+    "ci95_game_bootstrap": [
+     -7.29,
+     -0.29
+    ],
+    "ci95_season_cluster": [
+     -5.67,
+     -1.5
+    ],
+    "p": 0.0376
+   },
+   "bh_pass_validation": false,
+   "verdict": "inconclusive"
+  },
+  "H3b": {
+   "kind": "did",
+   "predicted_sign": -1,
+   "development": {
+    "estimate": 2.38,
+    "cells_n": {
+     "00": 1522,
+     "01": 68,
+     "10": 786,
+     "11": 38
+    },
+    "ci95_game_bootstrap": [
+     -4.8,
+     9.79
+    ],
+    "ci95_season_cluster": [
+     -1.37,
+     5.31
+    ],
+    "p": 0.5178
+   },
+   "validation": {
+    "estimate": -5.06,
+    "cells_n": {
+     "00": 1131,
+     "01": 59,
+     "10": 569,
+     "11": 29
+    },
+    "ci95_game_bootstrap": [
+     -13.33,
+     3.05
+    ],
+    "ci95_season_cluster": [
+     -6.72,
+     -2.97
+    ],
+    "p": 0.226
+   },
+   "bh_pass_validation": false,
+   "verdict": "inconclusive"
+  },
+  "H4": {
+   "kind": "diff",
+   "predicted_sign": -1,
+   "development": {
+    "estimate": 0.31,
+    "cells_n": {
+     "0": 1109,
+     "1": 195
+    },
+    "ci95_game_bootstrap": [
+     -2.52,
+     2.83
+    ],
+    "ci95_season_cluster": [
+     -1.3,
+     2.35
+    ],
+    "p": 0.818
+   },
+   "validation": {
+    "estimate": 1.34,
+    "cells_n": {
+     "0": 569,
+     "1": 90
+    },
+    "ci95_game_bootstrap": [
+     -1.85,
+     5.12
+    ],
+    "ci95_season_cluster": [
+     -0.06,
+     4.78
+    ],
+    "p": 0.4624
+   },
+   "bh_pass_validation": false,
+   "verdict": "inconclusive"
+  },
+  "H6": {
+   "kind": "did",
+   "predicted_sign": 1,
+   "development": {
+    "estimate": 1.43,
+    "cells_n": {
+     "00": 4216,
+     "01": 154,
+     "10": 729,
+     "11": 33
+    },
+    "ci95_game_bootstrap": [
+     -5.33,
+     8.05
+    ],
+    "ci95_season_cluster": [
+     -3.05,
+     5.69
+    ],
+    "p": 0.6748
+   },
+   "validation": {
+    "estimate": 0.39,
+    "cells_n": {
+     "00": 3039,
+     "01": 69,
+     "10": 627,
+     "11": 19
+    },
+    "ci95_game_bootstrap": [
+     -6.75,
+     8.47
+    ],
+    "ci95_season_cluster": [
+     -8.99,
+     10.86
+    ],
+    "p": 0.9205
+   },
+   "bh_pass_validation": false,
+   "verdict": "inconclusive"
+  },
+  "C7": {
+   "kind": "diff",
+   "predicted_sign": 1,
+   "development": {
+    "estimate": -0.25,
+    "cells_n": {
+     "0": 833,
+     "1": 850
+    },
+    "ci95_game_bootstrap": [
+     -1.95,
+     1.41
+    ],
+    "ci95_season_cluster": [
+     -1.74,
+     1.19
+    ],
+    "p": 0.7671
+   },
+   "validation": {
+    "estimate": -0.09,
+    "cells_n": {
+     "0": 692,
+     "1": 694
+    },
+    "ci95_game_bootstrap": [
+     -1.74,
+     1.48
+    ],
+    "ci95_season_cluster": [
+     -1.09,
+     0.92
+    ],
+    "p": 0.9127
+   },
+   "bh_pass_validation": false,
+   "verdict": "inconclusive"
+  }
+ }
+}

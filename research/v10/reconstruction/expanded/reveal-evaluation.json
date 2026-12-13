@@ -1,0 +1,588 @@
+{
+ "kind": "census_reveal_evaluation",
+ "pregame_manifest": {
+  "2017": {
+   "assessments_sha256": "f6d87814edd3bf6a230ce38109eaefb826eda7c4db593eb265f0b4879af42006",
+   "games": 480,
+   "sample": "development"
+  },
+  "2018": {
+   "assessments_sha256": "749d3e1a48948713e0a6972e1f388e9512e4c51d50fd15a6bb69ce20979ac9d1",
+   "games": 478,
+   "sample": "development"
+  },
+  "2019": {
+   "assessments_sha256": "8cb59a58084aafca8bcd7a1451b3f2e7482ca5f2de97b921bdf08839cf01f94f",
+   "games": 482,
+   "sample": "development"
+  },
+  "2020": {
+   "assessments_sha256": "733b443fb5e5ad1328c8cfee4d938338adcec9590d2792101223f4bae3148aab",
+   "games": 236,
+   "sample": "development"
+  },
+  "2022": {
+   "assessments_sha256": "716e5f1dc9b45b449220b34da3f7d6ddbf1aff6dad459e50cb23e47353ff06ba",
+   "games": 466,
+   "sample": "validation"
+  },
+  "2023": {
+   "assessments_sha256": "f1db8e148f65dc4fb39cca4b6bfb443b66fdfdcbfd8486b6107139bdf98859b4",
+   "games": 477,
+   "sample": "validation"
+  },
+  "2024": {
+   "assessments_sha256": "282a03c707bc6185b485294546251b5006d59a703d2ad0c3cb802bff9ad7903d",
+   "games": 495,
+   "sample": "validation"
+  }
+ },
+ "samples": {
+  "development": {
+   "games": 1672,
+   "decided": 1672,
+   "winner_accuracy": 0.73,
+   "winner_accuracy_95ci": [
+    0.709,
+    0.752
+   ],
+   "mean_stated_probability": 0.718,
+   "brier": 0.1756,
+   "calibration": [
+    {
+     "bin": "50%-60%",
+     "games": 419,
+     "stated": 0.551,
+     "observed": 0.542,
+     "observed_95ci": [
+      0.494,
+      0.589
+     ]
+    },
+    {
+     "bin": "60%-70%",
+     "games": 375,
+     "stated": 0.648,
+     "observed": 0.651,
+     "observed_95ci": [
+      0.602,
+      0.699
+     ]
+    },
+    {
+     "bin": "70%-80%",
+     "games": 358,
+     "stated": 0.748,
+     "observed": 0.782,
+     "observed_95ci": [
+      0.739,
+      0.825
+     ]
+    },
+    {
+     "bin": "80%-90%",
+     "games": 319,
+     "stated": 0.848,
+     "observed": 0.875,
+     "observed_95ci": [
+      0.838,
+      0.911
+     ]
+    },
+    {
+     "bin": "90%-100%",
+     "games": 200,
+     "stated": 0.942,
+     "observed": 0.955,
+     "observed_95ci": [
+      0.926,
+      0.984
+     ]
+    }
+   ],
+   "inside_80": 0.812,
+   "margin_mae": 12.84,
+   "margin_bias": 0.1,
+   "total_mae": 14.24,
+   "total_bias": -0.44,
+   "tempo_bias_plays_per_team": 0.0,
+   "M0_nearer_own_norm": [
+    {
+     "abs_edge": "0-19",
+     "n": 2,
+     "advantaged_side": 1.0,
+     "95ci": [
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "abs_edge": "20-39",
+     "n": 335,
+     "advantaged_side": 0.549,
+     "95ci": [
+      0.496,
+      0.603
+     ]
+    },
+    {
+     "abs_edge": "40-59",
+     "n": 2273,
+     "advantaged_side": 0.515,
+     "95ci": [
+      0.494,
+      0.535
+     ]
+    },
+    {
+     "abs_edge": "60-100",
+     "n": 4077,
+     "advantaged_side": 0.513,
+     "95ci": [
+      0.498,
+      0.529
+     ]
+    }
+   ],
+   "M1_midpoint": [
+    {
+     "abs_edge": "0-19",
+     "n": 2,
+     "advantaged_side": 1.0,
+     "95ci": [
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "abs_edge": "20-39",
+     "n": 333,
+     "advantaged_side": 0.48,
+     "95ci": [
+      0.427,
+      0.534
+     ]
+    },
+    {
+     "abs_edge": "40-59",
+     "n": 2253,
+     "advantaged_side": 0.47,
+     "95ci": [
+      0.45,
+      0.491
+     ]
+    },
+    {
+     "abs_edge": "60-100",
+     "n": 4022,
+     "advantaged_side": 0.46,
+     "95ci": [
+      0.445,
+      0.475
+     ]
+    }
+   ],
+   "M3_league_norm_POST_HOC": [
+    {
+     "abs_edge": "0-19",
+     "n": 2,
+     "advantaged_side": 1.0,
+     "95ci": [
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "abs_edge": "20-39",
+     "n": 335,
+     "advantaged_side": 0.591,
+     "95ci": [
+      0.538,
+      0.644
+     ]
+    },
+    {
+     "abs_edge": "40-59",
+     "n": 2273,
+     "advantaged_side": 0.626,
+     "95ci": [
+      0.606,
+      0.646
+     ]
+    },
+    {
+     "abs_edge": "60-100",
+     "n": 4077,
+     "advantaged_side": 0.704,
+     "95ci": [
+      0.69,
+      0.718
+     ]
+    }
+   ],
+   "M2_additive_by_unit": {
+    "expl": {
+     "n": 781,
+     "r_additive": 0.497,
+     "r_offense_only": 0.469,
+     "r_defense_only": 0.423,
+     "mean_abs_error_additive": 0.048
+    },
+    "pass_expl": {
+     "n": 765,
+     "r_additive": 0.311,
+     "r_offense_only": 0.303,
+     "r_defense_only": 0.251,
+     "mean_abs_error_additive": 0.067
+    },
+    "pass_sr": {
+     "n": 725,
+     "r_additive": 0.512,
+     "r_offense_only": 0.491,
+     "r_defense_only": 0.427,
+     "mean_abs_error_additive": 0.108
+    },
+    "ppd": {
+     "n": 613,
+     "r_additive": 0.619,
+     "r_offense_only": 0.569,
+     "r_defense_only": 0.564,
+     "mean_abs_error_additive": 0.877
+    },
+    "rush_sr": {
+     "n": 694,
+     "r_additive": 0.512,
+     "r_offense_only": 0.465,
+     "r_defense_only": 0.467,
+     "mean_abs_error_additive": 0.104
+    },
+    "sack": {
+     "n": 785,
+     "r_additive": 0.392,
+     "r_offense_only": 0.372,
+     "r_defense_only": 0.328,
+     "mean_abs_error_additive": 0.048
+    },
+    "stuff": {
+     "n": 777,
+     "r_additive": 0.433,
+     "r_offense_only": 0.402,
+     "r_defense_only": 0.384,
+     "mean_abs_error_additive": 0.08
+    },
+    "third": {
+     "n": 728,
+     "r_additive": 0.349,
+     "r_offense_only": 0.294,
+     "r_defense_only": 0.343,
+     "mean_abs_error_additive": 0.136
+    },
+    "to_drive": {
+     "n": 819,
+     "r_additive": 0.103,
+     "r_offense_only": 0.092,
+     "r_defense_only": 0.095,
+     "mean_abs_error_additive": 0.095
+    }
+   },
+   "additive_ppd_edge_vs_residual_r": 0.048,
+   "large_misses": {
+    "games": 314,
+    "turnover_swing_3plus_share": 0.217,
+    "turnover_swing_3plus_share_other_games": 0.099,
+    "turnover_direction_agrees_share": 0.858,
+    "note": "Box-score evident contributing events only; causes need sourced case study."
+   }
+  },
+  "validation": {
+   "games": 1438,
+   "decided": 1438,
+   "winner_accuracy": 0.695,
+   "winner_accuracy_95ci": [
+    0.672,
+    0.719
+   ],
+   "mean_stated_probability": 0.701,
+   "brier": 0.1921,
+   "calibration": [
+    {
+     "bin": "50%-60%",
+     "games": 400,
+     "stated": 0.55,
+     "observed": 0.515,
+     "observed_95ci": [
+      0.466,
+      0.564
+     ]
+    },
+    {
+     "bin": "60%-70%",
+     "games": 368,
+     "stated": 0.648,
+     "observed": 0.649,
+     "observed_95ci": [
+      0.601,
+      0.698
+     ]
+    },
+    {
+     "bin": "70%-80%",
+     "games": 305,
+     "stated": 0.751,
+     "observed": 0.761,
+     "observed_95ci": [
+      0.713,
+      0.809
+     ]
+    },
+    {
+     "bin": "80%-90%",
+     "games": 237,
+     "stated": 0.85,
+     "observed": 0.865,
+     "observed_95ci": [
+      0.821,
+      0.908
+     ]
+    },
+    {
+     "bin": "90%-100%",
+     "games": 126,
+     "stated": 0.936,
+     "observed": 0.929,
+     "observed_95ci": [
+      0.884,
+      0.974
+     ]
+    }
+   ],
+   "inside_80": 0.837,
+   "margin_mae": 12.63,
+   "margin_bias": -0.14,
+   "total_mae": 13.09,
+   "total_bias": -0.09,
+   "tempo_bias_plays_per_team": 0.87,
+   "M0_nearer_own_norm": [
+    {
+     "abs_edge": "0-19",
+     "n": 2,
+     "advantaged_side": 0.5,
+     "95ci": [
+      -0.193,
+      1.193
+     ]
+    },
+    {
+     "abs_edge": "20-39",
+     "n": 273,
+     "advantaged_side": 0.484,
+     "95ci": [
+      0.424,
+      0.543
+     ]
+    },
+    {
+     "abs_edge": "40-59",
+     "n": 1985,
+     "advantaged_side": 0.509,
+     "95ci": [
+      0.487,
+      0.531
+     ]
+    },
+    {
+     "abs_edge": "60-100",
+     "n": 3492,
+     "advantaged_side": 0.497,
+     "95ci": [
+      0.48,
+      0.513
+     ]
+    }
+   ],
+   "M1_midpoint": [
+    {
+     "abs_edge": "0-19",
+     "n": 2,
+     "advantaged_side": 0.5,
+     "95ci": [
+      -0.193,
+      1.193
+     ]
+    },
+    {
+     "abs_edge": "20-39",
+     "n": 272,
+     "advantaged_side": 0.467,
+     "95ci": [
+      0.408,
+      0.526
+     ]
+    },
+    {
+     "abs_edge": "40-59",
+     "n": 1967,
+     "advantaged_side": 0.451,
+     "95ci": [
+      0.429,
+      0.473
+     ]
+    },
+    {
+     "abs_edge": "60-100",
+     "n": 3448,
+     "advantaged_side": 0.454,
+     "95ci": [
+      0.438,
+      0.471
+     ]
+    }
+   ],
+   "M3_league_norm_POST_HOC": [
+    {
+     "abs_edge": "0-19",
+     "n": 2,
+     "advantaged_side": 0.5,
+     "95ci": [
+      -0.193,
+      1.193
+     ]
+    },
+    {
+     "abs_edge": "20-39",
+     "n": 273,
+     "advantaged_side": 0.553,
+     "95ci": [
+      0.494,
+      0.612
+     ]
+    },
+    {
+     "abs_edge": "40-59",
+     "n": 1985,
+     "advantaged_side": 0.601,
+     "95ci": [
+      0.579,
+      0.623
+     ]
+    },
+    {
+     "abs_edge": "60-100",
+     "n": 3492,
+     "advantaged_side": 0.687,
+     "95ci": [
+      0.671,
+      0.702
+     ]
+    }
+   ],
+   "M2_additive_by_unit": {
+    "expl": {
+     "n": 638,
+     "r_additive": 0.472,
+     "r_offense_only": 0.445,
+     "r_defense_only": 0.417,
+     "mean_abs_error_additive": 0.045
+    },
+    "pass_expl": {
+     "n": 619,
+     "r_additive": 0.327,
+     "r_offense_only": 0.285,
+     "r_defense_only": 0.31,
+     "mean_abs_error_additive": 0.063
+    },
+    "pass_sr": {
+     "n": 598,
+     "r_additive": 0.51,
+     "r_offense_only": 0.522,
+     "r_defense_only": 0.393,
+     "mean_abs_error_additive": 0.104
+    },
+    "ppd": {
+     "n": 520,
+     "r_additive": 0.554,
+     "r_offense_only": 0.502,
+     "r_defense_only": 0.51,
+     "mean_abs_error_additive": 0.961
+    },
+    "rush_sr": {
+     "n": 661,
+     "r_additive": 0.463,
+     "r_offense_only": 0.427,
+     "r_defense_only": 0.41,
+     "mean_abs_error_additive": 0.109
+    },
+    "sack": {
+     "n": 687,
+     "r_additive": 0.429,
+     "r_offense_only": 0.428,
+     "r_defense_only": 0.35,
+     "mean_abs_error_additive": 0.048
+    },
+    "stuff": {
+     "n": 676,
+     "r_additive": 0.324,
+     "r_offense_only": 0.239,
+     "r_defense_only": 0.345,
+     "mean_abs_error_additive": 0.088
+    },
+    "third": {
+     "n": 609,
+     "r_additive": 0.358,
+     "r_offense_only": 0.356,
+     "r_defense_only": 0.293,
+     "mean_abs_error_additive": 0.14
+    },
+    "to_drive": {
+     "n": 744,
+     "r_additive": 0.066,
+     "r_offense_only": 0.082,
+     "r_defense_only": 0.038,
+     "mean_abs_error_additive": 0.096
+    }
+   },
+   "additive_ppd_edge_vs_residual_r": -0.01,
+   "large_misses": {
+    "games": 235,
+    "turnover_swing_3plus_share": 0.221,
+    "turnover_swing_3plus_share_other_games": 0.099,
+    "turnover_direction_agrees_share": 0.897,
+    "note": "Box-score evident contributing events only; causes need sourced case study."
+   }
+  }
+ },
+ "postgame_decomposition": {
+  "what": "margin residual explained by actual-minus-expected unit differences (home minus away)",
+  "units": [
+   "rush_sr",
+   "pass_sr",
+   "expl",
+   "sack",
+   "third",
+   "to_drive"
+  ],
+  "coefficients_development": [
+   -1.73,
+   11.24,
+   22.68,
+   56.27,
+   -17.54,
+   18.79,
+   -38.37
+  ],
+  "r2_development": 0.515,
+  "r2_validation_out_of_sample": 0.501,
+  "games": {
+   "development": 1671,
+   "validation": 1438
+  },
+  "single_unit_r2_validation": {
+   "rush_sr": 0.063,
+   "pass_sr": 0.236,
+   "expl": 0.161,
+   "sack": 0.056,
+   "third": 0.165,
+   "to_drive": 0.194
+  }
+ }
+}

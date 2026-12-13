@@ -65,3 +65,57 @@ approval. Each would also need evidence from items 1–3 that the added content 
 - Descriptive diagnostics are never presented as forecast adjustments or betting edges.
 - No restricted person-level acquisition, no paid sources, no footage or tactical sources without approval.
 - The incumbent prediction methodology and frozen engine files stay unchanged; challengers need owner approval.
+
+## Historical reconstruction and game context (owner directives, 2026-12-13)
+
+Historical games are a permanent laboratory. These rules apply to all matchup research, historical and current:
+
+- **Reconstruct blind, preserve first.**
+  - A reconstructed pregame assessment uses only information dated before kickoff.
+  - It is generated and committed, with a hash, before any outcome is read.
+  - It is never rewritten afterwards. Post-game analysis quotes it and goes in a separate file.
+- **Label provenance.**
+  - Original archived forecasts (2026 onward, `data/pregame-2026-history.json`) are kept distinct from 2026-made
+    reconstructions of earlier games.
+  - Neither is presented as the other.
+- **Select by rule.**
+  - Samples come from seeded rules that use pregame information only.
+  - Outcome-selected cases (large errors, upsets) are labelled as such and investigated alongside representative
+    games, not instead of them.
+  - Games are never excluded because they contradict a theory.
+- **Use each validation set once.** New batches use new seeds and seasons, not the same games re-scored.
+- **Classify discrepancies** as one of:
+  1. incomplete football understanding;
+  2. overlooked pregame circumstance;
+  3. unexpected in-game development;
+  4. incorrect assumption;
+  5. ordinary variability.
+- **Context is investigated, not assumed.**
+  - Weather, venue, surface, travel, rest, injuries and crowd are each tested before they are treated as knowledge.
+  - Their interaction with a team's personnel and scheme is not assumed equal across teams.
+  - Missing context is recorded as unknown, never as normal conditions.
+  - Scheduled travel is distinguished from verified travel, and forecast weather from observed weather.
+- **Guard against bias:** survivorship, hindsight, selection, confirmation, outcome, recency, omitted-variable bias,
+  and leakage. Where the analyst may already know a historical result, the pregame phase must be mechanical, and
+  the post-reveal analysis is labelled as such.
+- **Current state of the evidence and coverage:** `matchup/2026-12-13-historical-reconstruction-and-game-context.md`.
+  - Scheduling and rest effects: inconclusive.
+  - Average home edge: about 3 points beyond team strength.
+  - Venue, travel, altitude, surface and weather: not yet held.
+
+### Continued reconstruction research (2026-12-13)
+
+Full results are in `docs/knowledge/matchup/2026-12-13-historical-reconstruction-and-game-context.md`, sections 6–10.
+
+- **Calibration.** The blind reconstruction method is calibrated out of sample over 3,114 games: 69.5% of winners
+  correct against 70.1% stated in 2022–2024 weeks 6–14.
+  - Every stated-probability bin contains its stated value within the 95% interval.
+  - This does not cover the postseason or early weeks.
+- **Unit edges.** Aggregate unit edges predict which side wins a unit (55–69%, rising with the edge). They add no
+  information about the margin beyond the rating gap.
+  - The pilot's "coin flip" reading was a measurement artefact; correction K4 in that document explains it.
+- **Turnovers.** Turnovers are essentially unpredictable from season rates. They account for a large share of big
+  misses: a swing of 3 or more in 22% of misses, against 10% of other games.
+- **Altitude: watch item, not established.** Low-elevation visitors at venues of 1,200 m or more under-performed by
+  3–4 points in both periods. It fails the multiple-testing rule and needs confirmation on unseen games.
+- **No forecast or methodology change.**

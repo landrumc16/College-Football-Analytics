@@ -1,0 +1,3255 @@
+{
+ "kind": "reveal_evaluation",
+ "pregame_sha256": "4285ece9d7f4875956d089129e4eea1186bffa8e6c5c4a0a2ec62cbd740a713b",
+ "summary": {
+  "games": 40,
+  "winner_accuracy": 0.775,
+  "inside_80": 0.85,
+  "margin_mae": 10.88,
+  "total_mae": 14.22,
+  "mean_total_error": 2.96,
+  "expected_win_probability_mean": 0.744
+ },
+ "games": [
+  {
+   "game_id": "401756915",
+   "home": "UCF",
+   "away": "Kansas",
+   "actual_score": {
+    "UCF": 20,
+    "Kansas": 27
+   },
+   "actual_home_margin": -7,
+   "expected_home_margin": -1.5,
+   "residual": -5.5,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "Kansas": 1.4,
+    "UCF": -4.2
+   },
+   "total_error": -2.8,
+   "plays_per_team_actual": 66.5,
+   "plays_per_team_expected": 57.1,
+   "home_turnover_margin": 0,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "UCF",
+      "defense_allowed_rate": 0.333,
+      "defense_pct": 79,
+      "edge": -69,
+      "offense": "Kansas",
+      "offense_pct": 10,
+      "offense_rate": 0.31,
+      "unit": "third"
+     },
+     "actual_rate_in_game": 0.273,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "UCF",
+      "defense_allowed_rate": 0.13,
+      "defense_pct": 33,
+      "edge": 60,
+      "offense": "Kansas",
+      "offense_pct": 93,
+      "offense_rate": 0.173,
+      "unit": "expl"
+     },
+     "actual_rate_in_game": 0.138,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Kansas",
+      "defense_allowed_rate": 0.204,
+      "defense_pct": 68,
+      "edge": -48,
+      "offense": "UCF",
+      "offense_pct": 20,
+      "offense_rate": 0.22,
+      "unit": "stuff"
+     },
+     "actual_rate_in_game": 0.324,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "UCF",
+      "defense_allowed_rate": 0.462,
+      "defense_pct": 29,
+      "edge": 47,
+      "offense": "Kansas",
+      "offense_pct": 76,
+      "offense_rate": 0.479,
+      "unit": "rush_sr"
+     },
+     "actual_rate_in_game": 0.419,
+     "game_nearer_to": "defense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401760384",
+   "home": "San Jos\u00e9 State",
+   "away": "New Mexico",
+   "actual_score": {
+    "San Jos\u00e9 State": 35,
+    "New Mexico": 28
+   },
+   "actual_home_margin": 7,
+   "expected_home_margin": 1.0,
+   "residual": 6.0,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "New Mexico": 4.5,
+    "San Jos\u00e9 State": 10.5
+   },
+   "total_error": 15.0,
+   "plays_per_team_actual": 66.0,
+   "plays_per_team_expected": 66.2,
+   "home_turnover_margin": 3,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "New Mexico",
+      "defense_allowed_rate": 1.676,
+      "defense_pct": 75,
+      "edge": -63,
+      "offense": "San Jos\u00e9 State",
+      "offense_pct": 12,
+      "offense_rate": 1.25,
+      "unit": "ppd"
+     },
+     "actual_rate_in_game": 3.889,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "San Jos\u00e9 State",
+      "defense_allowed_rate": 0.153,
+      "defense_pct": 7,
+      "edge": 61,
+      "offense": "New Mexico",
+      "offense_pct": 68,
+      "offense_rate": 0.124,
+      "unit": "pass_expl"
+     },
+     "actual_rate_in_game": 0.136,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "San Jos\u00e9 State",
+      "defense_allowed_rate": 0.16,
+      "defense_pct": 29,
+      "edge": 61,
+      "offense": "New Mexico",
+      "offense_pct": 90,
+      "offense_rate": 0.124,
+      "unit": "stuff"
+     },
+     "actual_rate_in_game": 0.043,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "New Mexico",
+      "defense_allowed_rate": 0.11,
+      "defense_pct": 62,
+      "edge": -50,
+      "offense": "San Jos\u00e9 State",
+      "offense_pct": 12,
+      "offense_rate": 0.088,
+      "unit": "expl"
+     },
+     "actual_rate_in_game": 0.138,
+     "game_nearer_to": "defense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401761619",
+   "home": "Old Dominion",
+   "away": "Coastal Carolina",
+   "actual_score": {
+    "Old Dominion": 47,
+    "Coastal Carolina": 7
+   },
+   "actual_home_margin": 40,
+   "expected_home_margin": 18.9,
+   "residual": 21.1,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "Coastal Carolina": -7.8,
+    "Old Dominion": 13.3
+   },
+   "total_error": 5.5,
+   "plays_per_team_actual": 36.0,
+   "plays_per_team_expected": 49.2,
+   "home_turnover_margin": 1,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Old Dominion",
+      "defense_allowed_rate": 0.139,
+      "defense_pct": 90,
+      "edge": -86,
+      "offense": "Coastal Carolina",
+      "offense_pct": 4,
+      "offense_rate": 0.171,
+      "unit": "to_drive"
+     },
+     "actual_rate_in_game": 0.071,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Old Dominion",
+      "defense_allowed_rate": 0.349,
+      "defense_pct": 84,
+      "edge": -84,
+      "offense": "Coastal Carolina",
+      "offense_pct": 0,
+      "offense_rate": 0.243,
+      "unit": "pass_sr"
+     },
+     "actual_rate_in_game": 0.267,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Old Dominion",
+      "defense_allowed_rate": 1.472,
+      "defense_pct": 82,
+      "edge": -78,
+      "offense": "Coastal Carolina",
+      "offense_pct": 4,
+      "offense_rate": 0.927,
+      "unit": "ppd"
+     },
+     "actual_rate_in_game": 0.5,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Old Dominion",
+      "defense_allowed_rate": 0.063,
+      "defense_pct": 92,
+      "edge": -76,
+      "offense": "Coastal Carolina",
+      "offense_pct": 16,
+      "offense_rate": 0.068,
+      "unit": "pass_expl"
+     },
+     "actual_rate_in_game": 0.0,
+     "game_nearer_to": "defense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401761620",
+   "home": "Arkansas State",
+   "away": "Texas State",
+   "actual_score": {
+    "Arkansas State": 31,
+    "Texas State": 30
+   },
+   "actual_home_margin": 1,
+   "expected_home_margin": -12.6,
+   "residual": 13.6,
+   "winner_correct": false,
+   "inside_80": true,
+   "score_error": {
+    "Arkansas State": 7.4,
+    "Texas State": -6.3
+   },
+   "total_error": 1.1,
+   "plays_per_team_actual": 68.5,
+   "plays_per_team_expected": 65.3,
+   "home_turnover_margin": 1,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Arkansas State",
+      "defense_allowed_rate": 0.537,
+      "defense_pct": 5,
+      "edge": 87,
+      "offense": "Texas State",
+      "offense_pct": 92,
+      "offense_rate": 0.519,
+      "unit": "rush_sr"
+     },
+     "actual_rate_in_game": 0.442,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Arkansas State",
+      "defense_allowed_rate": 0.165,
+      "defense_pct": 5,
+      "edge": 78,
+      "offense": "Texas State",
+      "offense_pct": 83,
+      "offense_rate": 0.144,
+      "unit": "expl"
+     },
+     "actual_rate_in_game": 0.136,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Arkansas State",
+      "defense_allowed_rate": 0.539,
+      "defense_pct": 1,
+      "edge": 69,
+      "offense": "Texas State",
+      "offense_pct": 70,
+      "offense_rate": 0.459,
+      "unit": "pass_sr"
+     },
+     "actual_rate_in_game": 0.318,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Arkansas State",
+      "defense_allowed_rate": 3.13,
+      "defense_pct": 12,
+      "edge": 68,
+      "offense": "Texas State",
+      "offense_pct": 80,
+      "offense_rate": 3.057,
+      "unit": "ppd"
+     },
+     "actual_rate_in_game": 2.091,
+     "game_nearer_to": "offense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401762475",
+   "home": "South Florida",
+   "away": "Charlotte",
+   "actual_score": {
+    "South Florida": 54,
+    "Charlotte": 26
+   },
+   "actual_home_margin": 28,
+   "expected_home_margin": 26.1,
+   "residual": 1.9,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "Charlotte": 18.3,
+    "South Florida": 20.2
+   },
+   "total_error": 38.5,
+   "plays_per_team_actual": 72.5,
+   "plays_per_team_expected": 58.5,
+   "home_turnover_margin": 0,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Charlotte",
+      "defense_allowed_rate": 0.031,
+      "defense_pct": 14,
+      "edge": 60,
+      "offense": "South Florida",
+      "offense_pct": 74,
+      "offense_rate": 0.056,
+      "unit": "to_drive"
+     },
+     "actual_rate_in_game": 0.25,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "South Florida",
+      "defense_allowed_rate": 0.171,
+      "defense_pct": 93,
+      "edge": -53,
+      "offense": "Charlotte",
+      "offense_pct": 40,
+      "offense_rate": 0.088,
+      "unit": "to_drive"
+     },
+     "actual_rate_in_game": 0.235,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "South Florida",
+      "defense_allowed_rate": 0.228,
+      "defense_pct": 81,
+      "edge": -49,
+      "offense": "Charlotte",
+      "offense_pct": 32,
+      "offense_rate": 0.2,
+      "unit": "stuff"
+     },
+     "actual_rate_in_game": 0.24,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "South Florida",
+      "defense_allowed_rate": 2.057,
+      "defense_pct": 57,
+      "edge": -47,
+      "offense": "Charlotte",
+      "offense_pct": 10,
+      "offense_rate": 1.147,
+      "unit": "ppd"
+     },
+     "actual_rate_in_game": 1.529,
+     "game_nearer_to": "offense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401762477",
+   "home": "Rice",
+   "away": "Florida Atlantic",
+   "actual_score": {
+    "Rice": 21,
+    "Florida Atlantic": 27
+   },
+   "actual_home_margin": -6,
+   "expected_home_margin": 6.9,
+   "residual": -12.9,
+   "winner_correct": false,
+   "inside_80": true,
+   "score_error": {
+    "Florida Atlantic": 5.0,
+    "Rice": -7.8
+   },
+   "total_error": -2.8,
+   "plays_per_team_actual": 52.0,
+   "plays_per_team_expected": 62.4,
+   "home_turnover_margin": 1,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Florida Atlantic",
+      "defense_allowed_rate": 0.024,
+      "defense_pct": 7,
+      "edge": 83,
+      "offense": "Rice",
+      "offense_pct": 90,
+      "offense_rate": 0.026,
+      "unit": "to_drive"
+     },
+     "actual_rate_in_game": 0.0,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Rice",
+      "defense_allowed_rate": 0.331,
+      "defense_pct": 88,
+      "edge": -65,
+      "offense": "Florida Atlantic",
+      "offense_pct": 23,
+      "offense_rate": 0.371,
+      "unit": "pass_sr"
+     },
+     "actual_rate_in_game": 0.483,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Florida Atlantic",
+      "defense_allowed_rate": 0.333,
+      "defense_pct": 79,
+      "edge": -64,
+      "offense": "Rice",
+      "offense_pct": 15,
+      "offense_rate": 0.327,
+      "unit": "third"
+     },
+     "actual_rate_in_game": 0.545,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Rice",
+      "defense_allowed_rate": 0.397,
+      "defense_pct": 68,
+      "edge": -58,
+      "offense": "Florida Atlantic",
+      "offense_pct": 10,
+      "offense_rate": 0.343,
+      "unit": "rush_sr"
+     },
+     "actual_rate_in_game": 0.357,
+     "game_nearer_to": "offense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401762832",
+   "home": "Massachusetts",
+   "away": "Western Michigan",
+   "actual_score": {
+    "Massachusetts": 3,
+    "Western Michigan": 21
+   },
+   "actual_home_margin": -18,
+   "expected_home_margin": -11.3,
+   "residual": -6.7,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "Massachusetts": -14.0,
+    "Western Michigan": -7.3
+   },
+   "total_error": -21.3,
+   "plays_per_team_actual": 65.0,
+   "plays_per_team_expected": 50.4,
+   "home_turnover_margin": 0,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Massachusetts",
+      "defense_allowed_rate": 3.647,
+      "defense_pct": 4,
+      "edge": 92,
+      "offense": "Western Michigan",
+      "offense_pct": 96,
+      "offense_rate": 3.778,
+      "unit": "ppd"
+     },
+     "actual_rate_in_game": 1.909,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Western Michigan",
+      "defense_allowed_rate": 0.066,
+      "defense_pct": 89,
+      "edge": -89,
+      "offense": "Massachusetts",
+      "offense_pct": 0,
+      "offense_rate": 0.015,
+      "unit": "pass_expl"
+     },
+     "actual_rate_in_game": 0.025,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Massachusetts",
+      "defense_allowed_rate": 0.029,
+      "defense_pct": 11,
+      "edge": 69,
+      "offense": "Western Michigan",
+      "offense_pct": 80,
+      "offense_rate": 0.044,
+      "unit": "to_drive"
+     },
+     "actual_rate_in_game": 0.091,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Western Michigan",
+      "defense_allowed_rate": 0.066,
+      "defense_pct": 72,
+      "edge": -65,
+      "offense": "Massachusetts",
+      "offense_pct": 7,
+      "offense_rate": 0.103,
+      "unit": "sack"
+     },
+     "actual_rate_in_game": 0.125,
+     "game_nearer_to": "offense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401756916",
+   "home": "Arizona",
+   "away": "BYU",
+   "actual_score": {
+    "Arizona": 27,
+    "BYU": 33
+   },
+   "actual_home_margin": -6,
+   "expected_home_margin": -6.8,
+   "residual": 0.8,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "Arizona": 6.8,
+    "BYU": 6.0
+   },
+   "total_error": 12.9,
+   "plays_per_team_actual": 79.5,
+   "plays_per_team_expected": 60.9,
+   "home_turnover_margin": 1,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "BYU",
+      "defense_allowed_rate": 0.156,
+      "defense_pct": 93,
+      "edge": -69,
+      "offense": "Arizona",
+      "offense_pct": 24,
+      "offense_rate": 0.113,
+      "unit": "to_drive"
+     },
+     "actual_rate_in_game": 0.071,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "BYU",
+      "defense_allowed_rate": 1.2,
+      "defense_pct": 94,
+      "edge": -56,
+      "offense": "Arizona",
+      "offense_pct": 38,
+      "offense_rate": 1.962,
+      "unit": "ppd"
+     },
+     "actual_rate_in_game": 3.643,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "BYU",
+      "defense_allowed_rate": 0.346,
+      "defense_pct": 76,
+      "edge": -44,
+      "offense": "Arizona",
+      "offense_pct": 32,
+      "offense_rate": 0.373,
+      "unit": "third"
+     },
+     "actual_rate_in_game": 0.235,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Arizona",
+      "defense_allowed_rate": 0.304,
+      "defense_pct": 90,
+      "edge": -41,
+      "offense": "BYU",
+      "offense_pct": 49,
+      "offense_rate": 0.404,
+      "unit": "third"
+     },
+     "actual_rate_in_game": 0.5,
+     "game_nearer_to": "offense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401762481",
+   "home": "North Texas",
+   "away": "South Florida",
+   "actual_score": {
+    "North Texas": 36,
+    "South Florida": 63
+   },
+   "actual_home_margin": -27,
+   "expected_home_margin": 1.5,
+   "residual": -28.5,
+   "winner_correct": false,
+   "inside_80": false,
+   "score_error": {
+    "North Texas": 4.7,
+    "South Florida": 33.2
+   },
+   "total_error": 37.9,
+   "plays_per_team_actual": 68.0,
+   "plays_per_team_expected": 62.2,
+   "home_turnover_margin": -2,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "North Texas",
+      "defense_allowed_rate": 0.119,
+      "defense_pct": 4,
+      "edge": 80,
+      "offense": "South Florida",
+      "offense_pct": 84,
+      "offense_rate": 0.138,
+      "unit": "stuff"
+     },
+     "actual_rate_in_game": 0.073,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "North Texas",
+      "defense_allowed_rate": 0.214,
+      "defense_pct": 99,
+      "edge": -75,
+      "offense": "South Florida",
+      "offense_pct": 24,
+      "offense_rate": 0.115,
+      "unit": "to_drive"
+     },
+     "actual_rate_in_game": 0.133,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "North Texas",
+      "defense_allowed_rate": 0.311,
+      "defense_pct": 95,
+      "edge": -67,
+      "offense": "South Florida",
+      "offense_pct": 28,
+      "offense_rate": 0.379,
+      "unit": "pass_sr"
+     },
+     "actual_rate_in_game": 0.581,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "South Florida",
+      "defense_allowed_rate": 0.026,
+      "defense_pct": 12,
+      "edge": 53,
+      "offense": "North Texas",
+      "offense_pct": 65,
+      "offense_rate": 0.041,
+      "unit": "sack"
+     },
+     "actual_rate_in_game": 0.025,
+     "game_nearer_to": "defense"
+    }
+   ],
+   "first_pass_classification": "large miss: investigate"
+  },
+  {
+   "game_id": "401752744",
+   "home": "South Carolina",
+   "away": "Oklahoma",
+   "actual_score": {
+    "South Carolina": 7,
+    "Oklahoma": 26
+   },
+   "actual_home_margin": -19,
+   "expected_home_margin": -1.6,
+   "residual": -17.4,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "Oklahoma": 5.4,
+    "South Carolina": -12.0
+   },
+   "total_error": -6.6,
+   "plays_per_team_actual": 65.5,
+   "plays_per_team_expected": 58.9,
+   "home_turnover_margin": -2,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Oklahoma",
+      "defense_allowed_rate": 0.115,
+      "defense_pct": 99,
+      "edge": -95,
+      "offense": "South Carolina",
+      "offense_pct": 4,
+      "offense_rate": 0.105,
+      "unit": "sack"
+     },
+     "actual_rate_in_game": 0.158,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Oklahoma",
+      "defense_allowed_rate": 0.282,
+      "defense_pct": 99,
+      "edge": -86,
+      "offense": "South Carolina",
+      "offense_pct": 13,
+      "offense_rate": 0.367,
+      "unit": "rush_sr"
+     },
+     "actual_rate_in_game": 0.296,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Oklahoma",
+      "defense_allowed_rate": 0.033,
+      "defense_pct": 10,
+      "edge": 80,
+      "offense": "South Carolina",
+      "offense_pct": 90,
+      "offense_rate": 0.039,
+      "unit": "to_drive"
+     },
+     "actual_rate_in_game": 0.167,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Oklahoma",
+      "defense_allowed_rate": 0.817,
+      "defense_pct": 99,
+      "edge": -78,
+      "offense": "South Carolina",
+      "offense_pct": 21,
+      "offense_rate": 1.608,
+      "unit": "ppd"
+     },
+     "actual_rate_in_game": 0.583,
+     "game_nearer_to": "defense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401752878",
+   "home": "Indiana",
+   "away": "Michigan State",
+   "actual_score": {
+    "Indiana": 38,
+    "Michigan State": 13
+   },
+   "actual_home_margin": 25,
+   "expected_home_margin": 29.7,
+   "residual": -4.7,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "Indiana": -5.2,
+    "Michigan State": -0.5
+   },
+   "total_error": -5.7,
+   "plays_per_team_actual": 43.5,
+   "plays_per_team_expected": 58.0,
+   "home_turnover_margin": 0,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Indiana",
+      "defense_allowed_rate": 0.274,
+      "defense_pct": 97,
+      "edge": -92,
+      "offense": "Michigan State",
+      "offense_pct": 5,
+      "offense_rate": 0.245,
+      "unit": "stuff"
+     },
+     "actual_rate_in_game": 0.389,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Indiana",
+      "defense_allowed_rate": 0.058,
+      "defense_pct": 94,
+      "edge": -84,
+      "offense": "Michigan State",
+      "offense_pct": 10,
+      "offense_rate": 0.066,
+      "unit": "pass_expl"
+     },
+     "actual_rate_in_game": 0.067,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Michigan State",
+      "defense_allowed_rate": 3.236,
+      "defense_pct": 5,
+      "edge": 77,
+      "offense": "Indiana",
+      "offense_pct": 82,
+      "offense_rate": 2.917,
+      "unit": "ppd"
+     },
+     "actual_rate_in_game": 4.75,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Michigan State",
+      "defense_allowed_rate": 0.448,
+      "defense_pct": 29,
+      "edge": 68,
+      "offense": "Indiana",
+      "offense_pct": 97,
+      "offense_rate": 0.543,
+      "unit": "pass_sr"
+     },
+     "actual_rate_in_game": 0.783,
+     "game_nearer_to": "offense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401762842",
+   "home": "Toledo",
+   "away": "Kent State",
+   "actual_score": {
+    "Toledo": 45,
+    "Kent State": 10
+   },
+   "actual_home_margin": 35,
+   "expected_home_margin": 30.3,
+   "residual": 4.7,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "Kent State": -1.6,
+    "Toledo": 3.1
+   },
+   "total_error": 1.5,
+   "plays_per_team_actual": 46.5,
+   "plays_per_team_expected": 47.4,
+   "home_turnover_margin": 1,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Toledo",
+      "defense_allowed_rate": 0.055,
+      "defense_pct": 99,
+      "edge": -96,
+      "offense": "Kent State",
+      "offense_pct": 3,
+      "offense_rate": 0.077,
+      "unit": "expl"
+     },
+     "actual_rate_in_game": 0.065,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Toledo",
+      "defense_allowed_rate": 0.295,
+      "defense_pct": 99,
+      "edge": -89,
+      "offense": "Kent State",
+      "offense_pct": 10,
+      "offense_rate": 0.34,
+      "unit": "pass_sr"
+     },
+     "actual_rate_in_game": 0.25,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Toledo",
+      "defense_allowed_rate": 1.258,
+      "defense_pct": 93,
+      "edge": -84,
+      "offense": "Kent State",
+      "offense_pct": 9,
+      "offense_rate": 1.27,
+      "unit": "ppd"
+     },
+     "actual_rate_in_game": 0.833,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Toledo",
+      "defense_allowed_rate": 0.245,
+      "defense_pct": 93,
+      "edge": -82,
+      "offense": "Kent State",
+      "offense_pct": 11,
+      "offense_rate": 0.232,
+      "unit": "stuff"
+     },
+     "actual_rate_in_game": 0.091,
+     "game_nearer_to": "offense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401762843",
+   "home": "Ohio",
+   "away": "Northern Illinois",
+   "actual_score": {
+    "Ohio": 48,
+    "Northern Illinois": 21
+   },
+   "actual_home_margin": 27,
+   "expected_home_margin": 12.2,
+   "residual": 14.8,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "Northern Illinois": 8.2,
+    "Ohio": 23.0
+   },
+   "total_error": 31.2,
+   "plays_per_team_actual": 56.5,
+   "plays_per_team_expected": 62.0,
+   "home_turnover_margin": 0,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Ohio",
+      "defense_allowed_rate": 0.319,
+      "defense_pct": 86,
+      "edge": -81,
+      "offense": "Northern Illinois",
+      "offense_pct": 5,
+      "offense_rate": 0.274,
+      "unit": "third"
+     },
+     "actual_rate_in_game": 0.462,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Northern Illinois",
+      "defense_allowed_rate": 0.057,
+      "defense_pct": 95,
+      "edge": -58,
+      "offense": "Ohio",
+      "offense_pct": 37,
+      "offense_rate": 0.09,
+      "unit": "pass_expl"
+     },
+     "actual_rate_in_game": 0.13,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Ohio",
+      "defense_allowed_rate": 2.066,
+      "defense_pct": 55,
+      "edge": -54,
+      "offense": "Northern Illinois",
+      "offense_pct": 1,
+      "offense_rate": 0.821,
+      "unit": "ppd"
+     },
+     "actual_rate_in_game": 1.909,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Northern Illinois",
+      "defense_allowed_rate": 0.158,
+      "defense_pct": 26,
+      "edge": 50,
+      "offense": "Ohio",
+      "offense_pct": 76,
+      "offense_rate": 0.16,
+      "unit": "stuff"
+     },
+     "actual_rate_in_game": 0.068,
+     "game_nearer_to": "defense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401752749",
+   "home": "Mississippi State",
+   "away": "Texas",
+   "actual_score": {
+    "Mississippi State": 38,
+    "Texas": 45
+   },
+   "actual_home_margin": -7,
+   "expected_home_margin": -12.4,
+   "residual": 5.4,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "Mississippi State": 22.1,
+    "Texas": 16.7
+   },
+   "total_error": 38.8,
+   "plays_per_team_actual": 83.0,
+   "plays_per_team_expected": 61.8,
+   "home_turnover_margin": 1,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Texas",
+      "defense_allowed_rate": 0.072,
+      "defense_pct": 84,
+      "edge": -74,
+      "offense": "Mississippi State",
+      "offense_pct": 10,
+      "offense_rate": 0.088,
+      "unit": "sack"
+     },
+     "actual_rate_in_game": 0.122,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Texas",
+      "defense_allowed_rate": 0.043,
+      "defense_pct": 99,
+      "edge": -64,
+      "offense": "Mississippi State",
+      "offense_pct": 35,
+      "offense_rate": 0.088,
+      "unit": "pass_expl"
+     },
+     "actual_rate_in_game": 0.143,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Mississippi State",
+      "defense_allowed_rate": 0.389,
+      "defense_pct": 73,
+      "edge": -63,
+      "offense": "Texas",
+      "offense_pct": 10,
+      "offense_rate": 0.346,
+      "unit": "pass_sr"
+     },
+     "actual_rate_in_game": 0.377,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Mississippi State",
+      "defense_allowed_rate": 0.12,
+      "defense_pct": 22,
+      "edge": 54,
+      "offense": "Texas",
+      "offense_pct": 76,
+      "offense_rate": 0.12,
+      "unit": "pass_expl"
+     },
+     "actual_rate_in_game": 0.094,
+     "game_nearer_to": "defense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401752751",
+   "home": "South Carolina",
+   "away": "Alabama",
+   "actual_score": {
+    "South Carolina": 22,
+    "Alabama": 29
+   },
+   "actual_home_margin": -7,
+   "expected_home_margin": -10.7,
+   "residual": 3.7,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "Alabama": 0.7,
+    "South Carolina": 4.4
+   },
+   "total_error": 5.2,
+   "plays_per_team_actual": 68.0,
+   "plays_per_team_expected": 60.1,
+   "home_turnover_margin": -2,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Alabama",
+      "defense_allowed_rate": 1.603,
+      "defense_pct": 84,
+      "edge": -72,
+      "offense": "South Carolina",
+      "offense_pct": 12,
+      "offense_rate": 1.413,
+      "unit": "ppd"
+     },
+     "actual_rate_in_game": 1.692,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Alabama",
+      "defense_allowed_rate": 0.064,
+      "defense_pct": 70,
+      "edge": -69,
+      "offense": "South Carolina",
+      "offense_pct": 1,
+      "offense_rate": 0.117,
+      "unit": "sack"
+     },
+     "actual_rate_in_game": 0.059,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "South Carolina",
+      "defense_allowed_rate": 0.445,
+      "defense_pct": 30,
+      "edge": 66,
+      "offense": "Alabama",
+      "offense_pct": 96,
+      "offense_rate": 0.524,
+      "unit": "pass_sr"
+     },
+     "actual_rate_in_game": 0.444,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "South Carolina",
+      "defense_allowed_rate": 0.439,
+      "defense_pct": 29,
+      "edge": 64,
+      "offense": "Alabama",
+      "offense_pct": 93,
+      "offense_rate": 0.505,
+      "unit": "third"
+     },
+     "actual_rate_in_game": 0.5,
+     "game_nearer_to": "offense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401752886",
+   "home": "Oregon",
+   "away": "Wisconsin",
+   "actual_score": {
+    "Oregon": 21,
+    "Wisconsin": 7
+   },
+   "actual_home_margin": 14,
+   "expected_home_margin": 27.1,
+   "residual": -13.1,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "Oregon": -16.0,
+    "Wisconsin": -2.9
+   },
+   "total_error": -19.0,
+   "plays_per_team_actual": 53.0,
+   "plays_per_team_expected": 48.9,
+   "home_turnover_margin": 1,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Oregon",
+      "defense_allowed_rate": 0.076,
+      "defense_pct": 96,
+      "edge": -94,
+      "offense": "Wisconsin",
+      "offense_pct": 2,
+      "offense_rate": 0.083,
+      "unit": "expl"
+     },
+     "actual_rate_in_game": 0.085,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Wisconsin",
+      "defense_allowed_rate": 0.512,
+      "defense_pct": 4,
+      "edge": 78,
+      "offense": "Oregon",
+      "offense_pct": 82,
+      "offense_rate": 0.468,
+      "unit": "pass_sr"
+     },
+     "actual_rate_in_game": 0.318,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Oregon",
+      "defense_allowed_rate": 0.08,
+      "defense_pct": 82,
+      "edge": -76,
+      "offense": "Wisconsin",
+      "offense_pct": 6,
+      "offense_rate": 0.064,
+      "unit": "pass_expl"
+     },
+     "actual_rate_in_game": 0.045,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Oregon",
+      "defense_allowed_rate": 0.314,
+      "defense_pct": 89,
+      "edge": -76,
+      "offense": "Wisconsin",
+      "offense_pct": 13,
+      "offense_rate": 0.341,
+      "unit": "third"
+     },
+     "actual_rate_in_game": 0.3,
+     "game_nearer_to": "defense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401762844",
+   "home": "Buffalo",
+   "away": "Akron",
+   "actual_score": {
+    "Buffalo": 16,
+    "Akron": 24
+   },
+   "actual_home_margin": -8,
+   "expected_home_margin": 11.8,
+   "residual": -19.8,
+   "winner_correct": false,
+   "inside_80": true,
+   "score_error": {
+    "Akron": 6.5,
+    "Buffalo": -13.3
+   },
+   "total_error": -6.8,
+   "plays_per_team_actual": 71.0,
+   "plays_per_team_expected": 62.8,
+   "home_turnover_margin": -3,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Buffalo",
+      "defense_allowed_rate": 0.084,
+      "defense_pct": 92,
+      "edge": -90,
+      "offense": "Akron",
+      "offense_pct": 2,
+      "offense_rate": 0.081,
+      "unit": "expl"
+     },
+     "actual_rate_in_game": 0.153,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Akron",
+      "defense_allowed_rate": 0.048,
+      "defense_pct": 14,
+      "edge": 82,
+      "offense": "Buffalo",
+      "offense_pct": 96,
+      "offense_rate": 0.027,
+      "unit": "to_drive"
+     },
+     "actual_rate_in_game": 0.312,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Buffalo",
+      "defense_allowed_rate": 1.707,
+      "defense_pct": 81,
+      "edge": -78,
+      "offense": "Akron",
+      "offense_pct": 3,
+      "offense_rate": 1.093,
+      "unit": "ppd"
+     },
+     "actual_rate_in_game": 1.412,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Buffalo",
+      "defense_allowed_rate": 0.079,
+      "defense_pct": 91,
+      "edge": -76,
+      "offense": "Akron",
+      "offense_pct": 15,
+      "offense_rate": 0.081,
+      "unit": "sack"
+     },
+     "actual_rate_in_game": 0.086,
+     "game_nearer_to": "offense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401752754",
+   "home": "Auburn",
+   "away": "Kentucky",
+   "actual_score": {
+    "Auburn": 3,
+    "Kentucky": 10
+   },
+   "actual_home_margin": -7,
+   "expected_home_margin": 9.7,
+   "residual": -16.7,
+   "winner_correct": false,
+   "inside_80": true,
+   "score_error": {
+    "Auburn": -26.3,
+    "Kentucky": -9.5
+   },
+   "total_error": -35.8,
+   "plays_per_team_actual": 66.0,
+   "plays_per_team_expected": 63.4,
+   "home_turnover_margin": 1,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Auburn",
+      "defense_allowed_rate": 0.072,
+      "defense_pct": 88,
+      "edge": -59,
+      "offense": "Kentucky",
+      "offense_pct": 29,
+      "offense_rate": 0.061,
+      "unit": "sack"
+     },
+     "actual_rate_in_game": 0.067,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Kentucky",
+      "defense_allowed_rate": 0.073,
+      "defense_pct": 38,
+      "edge": 58,
+      "offense": "Auburn",
+      "offense_pct": 96,
+      "offense_rate": 0.034,
+      "unit": "to_drive"
+     },
+     "actual_rate_in_game": 0.1,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Auburn",
+      "defense_allowed_rate": 0.296,
+      "defense_pct": 99,
+      "edge": -56,
+      "offense": "Kentucky",
+      "offense_pct": 43,
+      "offense_rate": 0.19,
+      "unit": "stuff"
+     },
+     "actual_rate_in_game": 0.2,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Auburn",
+      "defense_allowed_rate": 0.096,
+      "defense_pct": 79,
+      "edge": -53,
+      "offense": "Kentucky",
+      "offense_pct": 26,
+      "offense_rate": 0.103,
+      "unit": "expl"
+     },
+     "actual_rate_in_game": 0.082,
+     "game_nearer_to": "defense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401752890",
+   "home": "Michigan",
+   "away": "Purdue",
+   "actual_score": {
+    "Michigan": 21,
+    "Purdue": 16
+   },
+   "actual_home_margin": 5,
+   "expected_home_margin": 23.5,
+   "residual": -18.5,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "Michigan": -15.0,
+    "Purdue": 3.5
+   },
+   "total_error": -11.5,
+   "plays_per_team_actual": 63.0,
+   "plays_per_team_expected": 58.8,
+   "home_turnover_margin": -2,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Michigan",
+      "defense_allowed_rate": 0.14,
+      "defense_pct": 89,
+      "edge": -78,
+      "offense": "Purdue",
+      "offense_pct": 11,
+      "offense_rate": 0.128,
+      "unit": "to_drive"
+     },
+     "actual_rate_in_game": 0.0,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Purdue",
+      "defense_allowed_rate": 0.051,
+      "defense_pct": 16,
+      "edge": 72,
+      "offense": "Michigan",
+      "offense_pct": 88,
+      "offense_rate": 0.053,
+      "unit": "to_drive"
+     },
+     "actual_rate_in_game": 0.2,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Purdue",
+      "defense_allowed_rate": 0.148,
+      "defense_pct": 11,
+      "edge": 63,
+      "offense": "Michigan",
+      "offense_pct": 74,
+      "offense_rate": 0.131,
+      "unit": "expl"
+     },
+     "actual_rate_in_game": 0.148,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Michigan",
+      "defense_allowed_rate": 1.495,
+      "defense_pct": 88,
+      "edge": -57,
+      "offense": "Purdue",
+      "offense_pct": 31,
+      "offense_rate": 1.91,
+      "unit": "ppd"
+     },
+     "actual_rate_in_game": 1.6,
+     "game_nearer_to": "defense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401757173",
+   "home": "UConn",
+   "away": "UAB",
+   "actual_score": {
+    "UConn": 38,
+    "UAB": 19
+   },
+   "actual_home_margin": 19,
+   "expected_home_margin": 13.7,
+   "residual": 5.3,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "UAB": -5.1,
+    "UConn": 0.1
+   },
+   "total_error": -5.0,
+   "plays_per_team_actual": 51.0,
+   "plays_per_team_expected": 59.1,
+   "home_turnover_margin": 3,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "UAB",
+      "defense_allowed_rate": 0.063,
+      "defense_pct": 30,
+      "edge": 69,
+      "offense": "UConn",
+      "offense_pct": 99,
+      "offense_rate": 0.0,
+      "unit": "to_drive"
+     },
+     "actual_rate_in_game": 0.0,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "UAB",
+      "defense_allowed_rate": 3.302,
+      "defense_pct": 3,
+      "edge": 66,
+      "offense": "UConn",
+      "offense_pct": 69,
+      "offense_rate": 2.528,
+      "unit": "ppd"
+     },
+     "actual_rate_in_game": 10.7,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "UConn",
+      "defense_allowed_rate": 0.093,
+      "defense_pct": 95,
+      "edge": -62,
+      "offense": "UAB",
+      "offense_pct": 33,
+      "offense_rate": 0.06,
+      "unit": "sack"
+     },
+     "actual_rate_in_game": 0.097,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "UAB",
+      "defense_allowed_rate": 0.047,
+      "defense_pct": 43,
+      "edge": 50,
+      "offense": "UConn",
+      "offense_pct": 93,
+      "offense_rate": 0.021,
+      "unit": "sack"
+     },
+     "actual_rate_in_game": 0.08,
+     "game_nearer_to": "defense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401757291",
+   "home": "Missouri State",
+   "away": "Florida International",
+   "actual_score": {
+    "Missouri State": 28,
+    "Florida International": 21
+   },
+   "actual_home_margin": 7,
+   "expected_home_margin": 8.0,
+   "residual": -1.0,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "Florida International": -0.6,
+    "Missouri State": -1.6
+   },
+   "total_error": -2.2,
+   "plays_per_team_actual": 68.0,
+   "plays_per_team_expected": 60.8,
+   "home_turnover_margin": -2,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Florida International",
+      "defense_allowed_rate": 0.156,
+      "defense_pct": 4,
+      "edge": 86,
+      "offense": "Missouri State",
+      "offense_pct": 90,
+      "offense_rate": 0.148,
+      "unit": "expl"
+     },
+     "actual_rate_in_game": 0.123,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Missouri State",
+      "defense_allowed_rate": 0.089,
+      "defense_pct": 65,
+      "edge": -62,
+      "offense": "Florida International",
+      "offense_pct": 3,
+      "offense_rate": 0.061,
+      "unit": "pass_expl"
+     },
+     "actual_rate_in_game": 0.081,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Florida International",
+      "defense_allowed_rate": 0.111,
+      "defense_pct": 34,
+      "edge": 57,
+      "offense": "Missouri State",
+      "offense_pct": 91,
+      "offense_rate": 0.141,
+      "unit": "pass_expl"
+     },
+     "actual_rate_in_game": 0.067,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Missouri State",
+      "defense_allowed_rate": 0.179,
+      "defense_pct": 50,
+      "edge": -37,
+      "offense": "Florida International",
+      "offense_pct": 13,
+      "offense_rate": 0.223,
+      "unit": "stuff"
+     },
+     "actual_rate_in_game": 0.182,
+     "game_nearer_to": "defense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401752895",
+   "home": "UCLA",
+   "away": "Nebraska",
+   "actual_score": {
+    "UCLA": 21,
+    "Nebraska": 28
+   },
+   "actual_home_margin": -7,
+   "expected_home_margin": -6.0,
+   "residual": -1.0,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "Nebraska": -0.6,
+    "UCLA": -1.6
+   },
+   "total_error": -2.2,
+   "plays_per_team_actual": 59.0,
+   "plays_per_team_expected": 58.4,
+   "home_turnover_margin": 0,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Nebraska",
+      "defense_allowed_rate": 0.062,
+      "defense_pct": 98,
+      "edge": -94,
+      "offense": "UCLA",
+      "offense_pct": 4,
+      "offense_rate": 0.065,
+      "unit": "pass_expl"
+     },
+     "actual_rate_in_game": 0.067,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "UCLA",
+      "defense_allowed_rate": 0.128,
+      "defense_pct": 4,
+      "edge": 81,
+      "offense": "Nebraska",
+      "offense_pct": 85,
+      "offense_rate": 0.149,
+      "unit": "stuff"
+     },
+     "actual_rate_in_game": 0.128,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "UCLA",
+      "defense_allowed_rate": 0.514,
+      "defense_pct": 0,
+      "edge": 75,
+      "offense": "Nebraska",
+      "offense_pct": 75,
+      "offense_rate": 0.466,
+      "unit": "rush_sr"
+     },
+     "actual_rate_in_game": 0.538,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Nebraska",
+      "defense_allowed_rate": 0.337,
+      "defense_pct": 86,
+      "edge": -74,
+      "offense": "UCLA",
+      "offense_pct": 12,
+      "offense_rate": 0.337,
+      "unit": "third"
+     },
+     "actual_rate_in_game": 0.571,
+     "game_nearer_to": "defense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401754586",
+   "home": "Clemson",
+   "away": "Florida State",
+   "actual_score": {
+    "Clemson": 24,
+    "Florida State": 10
+   },
+   "actual_home_margin": 14,
+   "expected_home_margin": 4.1,
+   "residual": 9.9,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "Clemson": -5.6,
+    "Florida State": -15.5
+   },
+   "total_error": -21.1,
+   "plays_per_team_actual": 66.0,
+   "plays_per_team_expected": 62.3,
+   "home_turnover_margin": 2,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Florida State",
+      "defense_allowed_rate": 0.108,
+      "defense_pct": 72,
+      "edge": -57,
+      "offense": "Clemson",
+      "offense_pct": 15,
+      "offense_rate": 0.121,
+      "unit": "to_drive"
+     },
+     "actual_rate_in_game": 0.0,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Florida State",
+      "defense_allowed_rate": 0.087,
+      "defense_pct": 90,
+      "edge": -41,
+      "offense": "Clemson",
+      "offense_pct": 49,
+      "offense_rate": 0.114,
+      "unit": "expl"
+     },
+     "actual_rate_in_game": 0.095,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Florida State",
+      "defense_allowed_rate": 0.426,
+      "defense_pct": 46,
+      "edge": 30,
+      "offense": "Clemson",
+      "offense_pct": 76,
+      "offense_rate": 0.456,
+      "unit": "pass_sr"
+     },
+     "actual_rate_in_game": 0.379,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Florida State",
+      "defense_allowed_rate": 0.365,
+      "defense_pct": 74,
+      "edge": -30,
+      "offense": "Clemson",
+      "offense_pct": 44,
+      "offense_rate": 0.388,
+      "unit": "third"
+     },
+     "actual_rate_in_game": 0.267,
+     "game_nearer_to": "defense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401762504",
+   "home": "East Carolina",
+   "away": "Charlotte",
+   "actual_score": {
+    "East Carolina": 48,
+    "Charlotte": 22
+   },
+   "actual_home_margin": 26,
+   "expected_home_margin": 29.7,
+   "residual": -3.7,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "Charlotte": 12.1,
+    "East Carolina": 8.4
+   },
+   "total_error": 20.5,
+   "plays_per_team_actual": 59.5,
+   "plays_per_team_expected": 63.9,
+   "home_turnover_margin": 1,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "East Carolina",
+      "defense_allowed_rate": 1.444,
+      "defense_pct": 90,
+      "edge": -85,
+      "offense": "Charlotte",
+      "offense_pct": 5,
+      "offense_rate": 1.193,
+      "unit": "ppd"
+     },
+     "actual_rate_in_game": 1.467,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Charlotte",
+      "defense_allowed_rate": 0.508,
+      "defense_pct": 4,
+      "edge": 84,
+      "offense": "East Carolina",
+      "offense_pct": 88,
+      "offense_rate": 0.477,
+      "unit": "pass_sr"
+     },
+     "actual_rate_in_game": 0.476,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "East Carolina",
+      "defense_allowed_rate": 0.27,
+      "defense_pct": 96,
+      "edge": -84,
+      "offense": "Charlotte",
+      "offense_pct": 12,
+      "offense_rate": 0.226,
+      "unit": "stuff"
+     },
+     "actual_rate_in_game": 0.625,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "East Carolina",
+      "defense_allowed_rate": 0.377,
+      "defense_pct": 87,
+      "edge": -83,
+      "offense": "Charlotte",
+      "offense_pct": 4,
+      "offense_rate": 0.34,
+      "unit": "rush_sr"
+     },
+     "actual_rate_in_game": 0.062,
+     "game_nearer_to": "offense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401762853",
+   "home": "Ball State",
+   "away": "Kent State",
+   "actual_score": {
+    "Ball State": 17,
+    "Kent State": 13
+   },
+   "actual_home_margin": 4,
+   "expected_home_margin": 7.7,
+   "residual": -3.7,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "Ball State": -12.2,
+    "Kent State": -8.5
+   },
+   "total_error": -20.6,
+   "plays_per_team_actual": 61.5,
+   "plays_per_team_expected": 49.0,
+   "home_turnover_margin": 1,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Kent State",
+      "defense_allowed_rate": 0.048,
+      "defense_pct": 11,
+      "edge": 55,
+      "offense": "Ball State",
+      "offense_pct": 66,
+      "offense_rate": 0.074,
+      "unit": "to_drive"
+     },
+     "actual_rate_in_game": 0.0,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Ball State",
+      "defense_allowed_rate": 0.065,
+      "defense_pct": 73,
+      "edge": -55,
+      "offense": "Kent State",
+      "offense_pct": 18,
+      "offense_rate": 0.07,
+      "unit": "sack"
+     },
+     "actual_rate_in_game": 0.034,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Ball State",
+      "defense_allowed_rate": 0.114,
+      "defense_pct": 29,
+      "edge": 39,
+      "offense": "Kent State",
+      "offense_pct": 68,
+      "offense_rate": 0.113,
+      "unit": "pass_expl"
+     },
+     "actual_rate_in_game": 0.138,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Ball State",
+      "defense_allowed_rate": 0.179,
+      "defense_pct": 53,
+      "edge": -36,
+      "offense": "Kent State",
+      "offense_pct": 17,
+      "offense_rate": 0.216,
+      "unit": "stuff"
+     },
+     "actual_rate_in_game": 0.281,
+     "game_nearer_to": "offense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401752771",
+   "home": "Tennessee",
+   "away": "New Mexico State",
+   "actual_score": {
+    "Tennessee": 42,
+    "New Mexico State": 9
+   },
+   "actual_home_margin": 33,
+   "expected_home_margin": 37.4,
+   "residual": -4.4,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "New Mexico State": -2.9,
+    "Tennessee": -7.3
+   },
+   "total_error": -10.2,
+   "plays_per_team_actual": 53.5,
+   "plays_per_team_expected": 65.8,
+   "home_turnover_margin": 0,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "New Mexico State",
+      "defense_allowed_rate": 0.486,
+      "defense_pct": 10,
+      "edge": 83,
+      "offense": "Tennessee",
+      "offense_pct": 93,
+      "offense_rate": 0.493,
+      "unit": "pass_sr"
+     },
+     "actual_rate_in_game": 0.455,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Tennessee",
+      "defense_allowed_rate": 0.139,
+      "defense_pct": 89,
+      "edge": -76,
+      "offense": "New Mexico State",
+      "offense_pct": 13,
+      "offense_rate": 0.122,
+      "unit": "to_drive"
+     },
+     "actual_rate_in_game": 0.154,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Tennessee",
+      "defense_allowed_rate": 0.073,
+      "defense_pct": 89,
+      "edge": -65,
+      "offense": "New Mexico State",
+      "offense_pct": 24,
+      "offense_rate": 0.068,
+      "unit": "sack"
+     },
+     "actual_rate_in_game": 0.0,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "New Mexico State",
+      "defense_allowed_rate": 0.036,
+      "defense_pct": 16,
+      "edge": 60,
+      "offense": "Tennessee",
+      "offense_pct": 76,
+      "offense_rate": 0.037,
+      "unit": "sack"
+     },
+     "actual_rate_in_game": 0.0,
+     "game_nearer_to": "defense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401752772",
+   "home": "Texas A&M",
+   "away": "South Carolina",
+   "actual_score": {
+    "Texas A&M": 31,
+    "South Carolina": 30
+   },
+   "actual_home_margin": 1,
+   "expected_home_margin": 14.0,
+   "residual": -13.0,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "South Carolina": 11.6,
+    "Texas A&M": -1.4
+   },
+   "total_error": 10.2,
+   "plays_per_team_actual": 66.0,
+   "plays_per_team_expected": 62.4,
+   "home_turnover_margin": -3,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Texas A&M",
+      "defense_allowed_rate": 0.089,
+      "defense_pct": 96,
+      "edge": -95,
+      "offense": "South Carolina",
+      "offense_pct": 1,
+      "offense_rate": 0.116,
+      "unit": "sack"
+     },
+     "actual_rate_in_game": 0.114,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Texas A&M",
+      "defense_allowed_rate": 0.276,
+      "defense_pct": 98,
+      "edge": -83,
+      "offense": "South Carolina",
+      "offense_pct": 15,
+      "offense_rate": 0.339,
+      "unit": "third"
+     },
+     "actual_rate_in_game": 0.267,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Texas A&M",
+      "defense_allowed_rate": 0.349,
+      "defense_pct": 92,
+      "edge": -74,
+      "offense": "South Carolina",
+      "offense_pct": 18,
+      "offense_rate": 0.366,
+      "unit": "pass_sr"
+     },
+     "actual_rate_in_game": 0.257,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Texas A&M",
+      "defense_allowed_rate": 1.743,
+      "defense_pct": 80,
+      "edge": -68,
+      "offense": "South Carolina",
+      "offense_pct": 12,
+      "offense_rate": 1.42,
+      "unit": "ppd"
+     },
+     "actual_rate_in_game": 1.067,
+     "game_nearer_to": "offense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401756951",
+   "home": "Cincinnati",
+   "away": "Arizona",
+   "actual_score": {
+    "Cincinnati": 24,
+    "Arizona": 30
+   },
+   "actual_home_margin": -6,
+   "expected_home_margin": 3.8,
+   "residual": -9.8,
+   "winner_correct": false,
+   "inside_80": true,
+   "score_error": {
+    "Arizona": 4.6,
+    "Cincinnati": -5.1
+   },
+   "total_error": -0.5,
+   "plays_per_team_actual": 65.0,
+   "plays_per_team_expected": 58.2,
+   "home_turnover_margin": -2,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Arizona",
+      "defense_allowed_rate": 0.462,
+      "defense_pct": 22,
+      "edge": 74,
+      "offense": "Cincinnati",
+      "offense_pct": 96,
+      "offense_rate": 0.527,
+      "unit": "rush_sr"
+     },
+     "actual_rate_in_game": 0.464,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Arizona",
+      "defense_allowed_rate": 0.041,
+      "defense_pct": 25,
+      "edge": 73,
+      "offense": "Cincinnati",
+      "offense_pct": 98,
+      "offense_rate": 0.009,
+      "unit": "sack"
+     },
+     "actual_rate_in_game": 0.034,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Cincinnati",
+      "defense_allowed_rate": 0.123,
+      "defense_pct": 1,
+      "edge": 64,
+      "offense": "Arizona",
+      "offense_pct": 65,
+      "offense_rate": 0.171,
+      "unit": "stuff"
+     },
+     "actual_rate_in_game": 0.256,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Cincinnati",
+      "defense_allowed_rate": 0.466,
+      "defense_pct": 17,
+      "edge": 51,
+      "offense": "Arizona",
+      "offense_pct": 68,
+      "offense_rate": 0.451,
+      "unit": "rush_sr"
+     },
+     "actual_rate_in_game": 0.385,
+     "game_nearer_to": "offense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401761652",
+   "home": "James Madison",
+   "away": "App State",
+   "actual_score": {
+    "James Madison": 58,
+    "App State": 10
+   },
+   "actual_home_margin": 48,
+   "expected_home_margin": 20.8,
+   "residual": 27.2,
+   "winner_correct": true,
+   "inside_80": false,
+   "score_error": {
+    "App State": -6.5,
+    "James Madison": 20.7
+   },
+   "total_error": 14.1,
+   "plays_per_team_actual": 38.5,
+   "plays_per_team_expected": 65.0,
+   "home_turnover_margin": 0,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "App State",
+      "defense_allowed_rate": 0.441,
+      "defense_pct": 23,
+      "edge": 73,
+      "offense": "James Madison",
+      "offense_pct": 96,
+      "offense_rate": 0.514,
+      "unit": "third"
+     },
+     "actual_rate_in_game": 0.571,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "James Madison",
+      "defense_allowed_rate": 0.336,
+      "defense_pct": 85,
+      "edge": -68,
+      "offense": "App State",
+      "offense_pct": 17,
+      "offense_rate": 0.342,
+      "unit": "third"
+     },
+     "actual_rate_in_game": 0.083,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "James Madison",
+      "defense_allowed_rate": 0.087,
+      "defense_pct": 90,
+      "edge": -61,
+      "offense": "App State",
+      "offense_pct": 29,
+      "offense_rate": 0.106,
+      "unit": "expl"
+     },
+     "actual_rate_in_game": 0.042,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "App State",
+      "defense_allowed_rate": 0.458,
+      "defense_pct": 20,
+      "edge": 51,
+      "offense": "James Madison",
+      "offense_pct": 71,
+      "offense_rate": 0.449,
+      "unit": "pass_sr"
+     },
+     "actual_rate_in_game": 0.481,
+     "game_nearer_to": "defense"
+    }
+   ],
+   "first_pass_classification": "large miss: investigate"
+  },
+  {
+   "game_id": "401761654",
+   "home": "Southern Miss",
+   "away": "Texas State",
+   "actual_score": {
+    "Southern Miss": 14,
+    "Texas State": 41
+   },
+   "actual_home_margin": -27,
+   "expected_home_margin": -3.1,
+   "residual": -23.9,
+   "winner_correct": true,
+   "inside_80": false,
+   "score_error": {
+    "Southern Miss": -16.9,
+    "Texas State": 7.0
+   },
+   "total_error": -9.9,
+   "plays_per_team_actual": 56.5,
+   "plays_per_team_expected": 66.1,
+   "home_turnover_margin": -3,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Texas State",
+      "defense_allowed_rate": 0.042,
+      "defense_pct": 4,
+      "edge": 85,
+      "offense": "Southern Miss",
+      "offense_pct": 89,
+      "offense_rate": 0.061,
+      "unit": "to_drive"
+     },
+     "actual_rate_in_game": 0.273,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Southern Miss",
+      "defense_allowed_rate": 0.19,
+      "defense_pct": 99,
+      "edge": -73,
+      "offense": "Texas State",
+      "offense_pct": 26,
+      "offense_rate": 0.105,
+      "unit": "to_drive"
+     },
+     "actual_rate_in_game": 0.0,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Texas State",
+      "defense_allowed_rate": 0.143,
+      "defense_pct": 10,
+      "edge": 69,
+      "offense": "Southern Miss",
+      "offense_pct": 79,
+      "offense_rate": 0.132,
+      "unit": "expl"
+     },
+     "actual_rate_in_game": 0.118,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Texas State",
+      "defense_allowed_rate": 4.198,
+      "defense_pct": 0,
+      "edge": 56,
+      "offense": "Southern Miss",
+      "offense_pct": 56,
+      "offense_rate": 2.263,
+      "unit": "ppd"
+     },
+     "actual_rate_in_game": 1.273,
+     "game_nearer_to": "offense"
+    }
+   ],
+   "first_pass_classification": "large miss with turnover swing >= 3: in-game development candidate"
+  },
+  {
+   "game_id": "401762508",
+   "home": "East Carolina",
+   "away": "Memphis",
+   "actual_score": {
+    "East Carolina": 31,
+    "Memphis": 27
+   },
+   "actual_home_margin": 4,
+   "expected_home_margin": -0.4,
+   "residual": 4.4,
+   "winner_correct": false,
+   "inside_80": true,
+   "score_error": {
+    "East Carolina": 4.0,
+    "Memphis": -0.4
+   },
+   "total_error": 3.6,
+   "plays_per_team_actual": 74.5,
+   "plays_per_team_expected": 69.0,
+   "home_turnover_margin": 1,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "East Carolina",
+      "defense_allowed_rate": 0.294,
+      "defense_pct": 99,
+      "edge": -67,
+      "offense": "Memphis",
+      "offense_pct": 32,
+      "offense_rate": 0.201,
+      "unit": "stuff"
+     },
+     "actual_rate_in_game": 0.194,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Memphis",
+      "defense_allowed_rate": 0.039,
+      "defense_pct": 20,
+      "edge": 60,
+      "offense": "East Carolina",
+      "offense_pct": 80,
+      "offense_rate": 0.035,
+      "unit": "sack"
+     },
+     "actual_rate_in_game": 0.029,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Memphis",
+      "defense_allowed_rate": 0.443,
+      "defense_pct": 30,
+      "edge": 58,
+      "offense": "East Carolina",
+      "offense_pct": 88,
+      "offense_rate": 0.477,
+      "unit": "pass_sr"
+     },
+     "actual_rate_in_game": 0.588,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Memphis",
+      "defense_allowed_rate": 0.421,
+      "defense_pct": 38,
+      "edge": 51,
+      "offense": "East Carolina",
+      "offense_pct": 89,
+      "offense_rate": 0.476,
+      "unit": "third"
+     },
+     "actual_rate_in_game": 0.5,
+     "game_nearer_to": "offense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401762860",
+   "home": "Miami (OH)",
+   "away": "Toledo",
+   "actual_score": {
+    "Miami (OH)": 3,
+    "Toledo": 24
+   },
+   "actual_home_margin": -21,
+   "expected_home_margin": -3.0,
+   "residual": -18.0,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "Miami (OH)": -19.0,
+    "Toledo": -1.0
+   },
+   "total_error": -20.0,
+   "plays_per_team_actual": 66.5,
+   "plays_per_team_expected": 55.2,
+   "home_turnover_margin": 0,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Toledo",
+      "defense_allowed_rate": 0.281,
+      "defense_pct": 99,
+      "edge": -57,
+      "offense": "Miami (OH)",
+      "offense_pct": 42,
+      "offense_rate": 0.405,
+      "unit": "pass_sr"
+     },
+     "actual_rate_in_game": 0.227,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Toledo",
+      "defense_allowed_rate": 1.192,
+      "defense_pct": 95,
+      "edge": -57,
+      "offense": "Miami (OH)",
+      "offense_pct": 38,
+      "offense_rate": 2.0,
+      "unit": "ppd"
+     },
+     "actual_rate_in_game": 0.231,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Toledo",
+      "defense_allowed_rate": 0.336,
+      "defense_pct": 86,
+      "edge": -54,
+      "offense": "Miami (OH)",
+      "offense_pct": 32,
+      "offense_rate": 0.367,
+      "unit": "third"
+     },
+     "actual_rate_in_game": 0.312,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Miami (OH)",
+      "defense_allowed_rate": 0.5,
+      "defense_pct": 4,
+      "edge": 47,
+      "offense": "Toledo",
+      "offense_pct": 51,
+      "offense_rate": 0.404,
+      "unit": "third"
+     },
+     "actual_rate_in_game": 0.5,
+     "game_nearer_to": "defense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401754599",
+   "home": "Stanford",
+   "away": "California",
+   "actual_score": {
+    "Stanford": 31,
+    "California": 10
+   },
+   "actual_home_margin": 21,
+   "expected_home_margin": -3.0,
+   "residual": 24.0,
+   "winner_correct": false,
+   "inside_80": false,
+   "score_error": {
+    "California": -16.1,
+    "Stanford": 8.0
+   },
+   "total_error": -8.1,
+   "plays_per_team_actual": 66.0,
+   "plays_per_team_expected": 63.4,
+   "home_turnover_margin": 3,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "California",
+      "defense_allowed_rate": 0.368,
+      "defense_pct": 85,
+      "edge": -69,
+      "offense": "Stanford",
+      "offense_pct": 16,
+      "offense_rate": 0.364,
+      "unit": "pass_sr"
+     },
+     "actual_rate_in_game": 0.35,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Stanford",
+      "defense_allowed_rate": 0.122,
+      "defense_pct": 16,
+      "edge": 66,
+      "offense": "California",
+      "offense_pct": 82,
+      "offense_rate": 0.127,
+      "unit": "pass_expl"
+     },
+     "actual_rate_in_game": 0.055,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "California",
+      "defense_allowed_rate": 0.118,
+      "defense_pct": 52,
+      "edge": -42,
+      "offense": "Stanford",
+      "offense_pct": 10,
+      "offense_rate": 0.094,
+      "unit": "expl"
+     },
+     "actual_rate_in_game": 0.107,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "California",
+      "defense_allowed_rate": 0.052,
+      "defense_pct": 40,
+      "edge": -38,
+      "offense": "Stanford",
+      "offense_pct": 2,
+      "offense_rate": 0.108,
+      "unit": "sack"
+     },
+     "actual_rate_in_game": 0.05,
+     "game_nearer_to": "defense"
+    }
+   ],
+   "first_pass_classification": "large miss with turnover swing >= 3: in-game development candidate"
+  },
+  {
+   "game_id": "401762867",
+   "home": "Toledo",
+   "away": "Ball State",
+   "actual_score": {
+    "Toledo": 38,
+    "Ball State": 9
+   },
+   "actual_home_margin": 29,
+   "expected_home_margin": 26.7,
+   "residual": 2.3,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "Ball State": 1.1,
+    "Toledo": 3.5
+   },
+   "total_error": 4.6,
+   "plays_per_team_actual": 51.5,
+   "plays_per_team_expected": 55.9,
+   "home_turnover_margin": 1,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Toledo",
+      "defense_allowed_rate": 0.063,
+      "defense_pct": 99,
+      "edge": -97,
+      "offense": "Ball State",
+      "offense_pct": 2,
+      "offense_rate": 0.085,
+      "unit": "expl"
+     },
+     "actual_rate_in_game": 0.085,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Toledo",
+      "defense_allowed_rate": 0.09,
+      "defense_pct": 97,
+      "edge": -97,
+      "offense": "Ball State",
+      "offense_pct": 0,
+      "offense_rate": 0.136,
+      "unit": "sack"
+     },
+     "actual_rate_in_game": 0.214,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Toledo",
+      "defense_allowed_rate": 0.27,
+      "defense_pct": 99,
+      "edge": -96,
+      "offense": "Ball State",
+      "offense_pct": 3,
+      "offense_rate": 0.308,
+      "unit": "pass_sr"
+     },
+     "actual_rate_in_game": 0.143,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Toledo",
+      "defense_allowed_rate": 1.085,
+      "defense_pct": 96,
+      "edge": -93,
+      "offense": "Ball State",
+      "offense_pct": 3,
+      "offense_rate": 1.078,
+      "unit": "ppd"
+     },
+     "actual_rate_in_game": 0.643,
+     "game_nearer_to": "offense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401752921",
+   "home": "Michigan",
+   "away": "Ohio State",
+   "actual_score": {
+    "Michigan": 9,
+    "Ohio State": 27
+   },
+   "actual_home_margin": -18,
+   "expected_home_margin": -13.2,
+   "residual": -4.8,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "Michigan": -7.0,
+    "Ohio State": -2.2
+   },
+   "total_error": -9.1,
+   "plays_per_team_actual": 57.0,
+   "plays_per_team_expected": 57.2,
+   "home_turnover_margin": 1,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Michigan",
+      "defense_allowed_rate": 0.429,
+      "defense_pct": 38,
+      "edge": 61,
+      "offense": "Ohio State",
+      "offense_pct": 99,
+      "offense_rate": 0.588,
+      "unit": "pass_sr"
+     },
+     "actual_rate_in_game": 0.577,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Ohio State",
+      "defense_allowed_rate": 0.095,
+      "defense_pct": 99,
+      "edge": -56,
+      "offense": "Michigan",
+      "offense_pct": 43,
+      "offense_rate": 0.055,
+      "unit": "sack"
+     },
+     "actual_rate_in_game": 0.056,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Michigan",
+      "defense_allowed_rate": 0.079,
+      "defense_pct": 85,
+      "edge": -44,
+      "offense": "Ohio State",
+      "offense_pct": 41,
+      "offense_rate": 0.096,
+      "unit": "pass_expl"
+     },
+     "actual_rate_in_game": 0.154,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Michigan",
+      "defense_allowed_rate": 0.086,
+      "defense_pct": 93,
+      "edge": -35,
+      "offense": "Ohio State",
+      "offense_pct": 58,
+      "offense_rate": 0.122,
+      "unit": "expl"
+     },
+     "actual_rate_in_game": 0.11,
+     "game_nearer_to": "offense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401754614",
+   "home": "Stanford",
+   "away": "Notre Dame",
+   "actual_score": {
+    "Stanford": 20,
+    "Notre Dame": 49
+   },
+   "actual_home_margin": -29,
+   "expected_home_margin": -32.0,
+   "residual": 3.0,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "Notre Dame": 6.8,
+    "Stanford": 9.8
+   },
+   "total_error": 16.6,
+   "plays_per_team_actual": 38.0,
+   "plays_per_team_expected": 55.9,
+   "home_turnover_margin": -1,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Notre Dame",
+      "defense_allowed_rate": 0.071,
+      "defense_pct": 87,
+      "edge": -85,
+      "offense": "Stanford",
+      "offense_pct": 2,
+      "offense_rate": 0.105,
+      "unit": "sack"
+     },
+     "actual_rate_in_game": 0.0,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Notre Dame",
+      "defense_allowed_rate": 1.48,
+      "defense_pct": 91,
+      "edge": -83,
+      "offense": "Stanford",
+      "offense_pct": 8,
+      "offense_rate": 1.449,
+      "unit": "ppd"
+     },
+     "actual_rate_in_game": 1.818,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Notre Dame",
+      "defense_allowed_rate": 0.357,
+      "defense_pct": 87,
+      "edge": -73,
+      "offense": "Stanford",
+      "offense_pct": 14,
+      "offense_rate": 0.364,
+      "unit": "pass_sr"
+     },
+     "actual_rate_in_game": 0.25,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Stanford",
+      "defense_allowed_rate": 0.113,
+      "defense_pct": 27,
+      "edge": 72,
+      "offense": "Notre Dame",
+      "offense_pct": 99,
+      "offense_rate": 0.171,
+      "unit": "pass_expl"
+     },
+     "actual_rate_in_game": 0.095,
+     "game_nearer_to": "defense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401757310",
+   "home": "Delaware",
+   "away": "UTEP",
+   "actual_score": {
+    "Delaware": 61,
+    "UTEP": 31
+   },
+   "actual_home_margin": 30,
+   "expected_home_margin": 6.2,
+   "residual": 23.8,
+   "winner_correct": true,
+   "inside_80": false,
+   "score_error": {
+    "Delaware": 30.5,
+    "UTEP": 6.7
+   },
+   "total_error": 37.1,
+   "plays_per_team_actual": 67.5,
+   "plays_per_team_expected": 64.6,
+   "home_turnover_margin": 6,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "UTEP",
+      "defense_allowed_rate": 0.213,
+      "defense_pct": 86,
+      "edge": -59,
+      "offense": "Delaware",
+      "offense_pct": 27,
+      "offense_rate": 0.202,
+      "unit": "stuff"
+     },
+     "actual_rate_in_game": 0.188,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Delaware",
+      "defense_allowed_rate": 0.404,
+      "defense_pct": 71,
+      "edge": -56,
+      "offense": "UTEP",
+      "offense_pct": 15,
+      "offense_rate": 0.375,
+      "unit": "rush_sr"
+     },
+     "actual_rate_in_game": 0.24,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Delaware",
+      "defense_allowed_rate": 0.189,
+      "defense_pct": 62,
+      "edge": -52,
+      "offense": "UTEP",
+      "offense_pct": 10,
+      "offense_rate": 0.223,
+      "unit": "stuff"
+     },
+     "actual_rate_in_game": 0.36,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "UTEP",
+      "defense_allowed_rate": 0.387,
+      "defense_pct": 85,
+      "edge": -36,
+      "offense": "Delaware",
+      "offense_pct": 49,
+      "offense_rate": 0.431,
+      "unit": "rush_sr"
+     },
+     "actual_rate_in_game": 0.344,
+     "game_nearer_to": "defense"
+    }
+   ],
+   "first_pass_classification": "large miss with turnover swing >= 3: in-game development candidate"
+  },
+  {
+   "game_id": "401757313",
+   "home": "Liberty",
+   "away": "Kennesaw State",
+   "actual_score": {
+    "Liberty": 42,
+    "Kennesaw State": 48
+   },
+   "actual_home_margin": -6,
+   "expected_home_margin": 4.3,
+   "residual": -10.3,
+   "winner_correct": false,
+   "inside_80": true,
+   "score_error": {
+    "Kennesaw State": 24.6,
+    "Liberty": 14.4
+   },
+   "total_error": 39.0,
+   "plays_per_team_actual": 73.0,
+   "plays_per_team_expected": 66.0,
+   "home_turnover_margin": -1,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Liberty",
+      "defense_allowed_rate": 0.135,
+      "defense_pct": 18,
+      "edge": 69,
+      "offense": "Kennesaw State",
+      "offense_pct": 87,
+      "offense_rate": 0.14,
+      "unit": "expl"
+     },
+     "actual_rate_in_game": 0.194,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Liberty",
+      "defense_allowed_rate": 0.117,
+      "defense_pct": 24,
+      "edge": 64,
+      "offense": "Kennesaw State",
+      "offense_pct": 88,
+      "offense_rate": 0.133,
+      "unit": "pass_expl"
+     },
+     "actual_rate_in_game": 0.25,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Liberty",
+      "defense_allowed_rate": 0.041,
+      "defense_pct": 19,
+      "edge": 48,
+      "offense": "Kennesaw State",
+      "offense_pct": 67,
+      "offense_rate": 0.042,
+      "unit": "sack"
+     },
+     "actual_rate_in_game": 0.042,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Kennesaw State",
+      "defense_allowed_rate": 0.089,
+      "defense_pct": 49,
+      "edge": -46,
+      "offense": "Liberty",
+      "offense_pct": 3,
+      "offense_rate": 0.157,
+      "unit": "to_drive"
+     },
+     "actual_rate_in_game": 0.077,
+     "game_nearer_to": "defense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  },
+  {
+   "game_id": "401762520",
+   "home": "South Florida",
+   "away": "Rice",
+   "actual_score": {
+    "South Florida": 52,
+    "Rice": 3
+   },
+   "actual_home_margin": 49,
+   "expected_home_margin": 25.4,
+   "residual": 23.6,
+   "winner_correct": true,
+   "inside_80": false,
+   "score_error": {
+    "Rice": -13.8,
+    "South Florida": 9.8
+   },
+   "total_error": -4.0,
+   "plays_per_team_actual": 39.5,
+   "plays_per_team_expected": 57.5,
+   "home_turnover_margin": 1,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Rice",
+      "defense_allowed_rate": 0.439,
+      "defense_pct": 25,
+      "edge": 65,
+      "offense": "South Florida",
+      "offense_pct": 90,
+      "offense_rate": 0.483,
+      "unit": "third"
+     },
+     "actual_rate_in_game": 0.583,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "South Florida",
+      "defense_allowed_rate": 0.384,
+      "defense_pct": 74,
+      "edge": -64,
+      "offense": "Rice",
+      "offense_pct": 10,
+      "offense_rate": 0.344,
+      "unit": "pass_sr"
+     },
+     "actual_rate_in_game": 0.214,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "South Florida",
+      "defense_allowed_rate": 0.391,
+      "defense_pct": 81,
+      "edge": -61,
+      "offense": "Rice",
+      "offense_pct": 20,
+      "offense_rate": 0.384,
+      "unit": "rush_sr"
+     },
+     "actual_rate_in_game": 0.25,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Rice",
+      "defense_allowed_rate": 0.123,
+      "defense_pct": 18,
+      "edge": 59,
+      "offense": "South Florida",
+      "offense_pct": 77,
+      "offense_rate": 0.118,
+      "unit": "pass_expl"
+     },
+     "actual_rate_in_game": 0.167,
+     "game_nearer_to": "defense"
+    }
+   ],
+   "first_pass_classification": "large miss: investigate"
+  },
+  {
+   "game_id": "401762870",
+   "home": "Buffalo",
+   "away": "Ohio",
+   "actual_score": {
+    "Buffalo": 26,
+    "Ohio": 31
+   },
+   "actual_home_margin": -5,
+   "expected_home_margin": -7.1,
+   "residual": 2.1,
+   "winner_correct": true,
+   "inside_80": true,
+   "score_error": {
+    "Buffalo": 6.1,
+    "Ohio": 4.0
+   },
+   "total_error": 10.2,
+   "plays_per_team_actual": 69.0,
+   "plays_per_team_expected": 65.0,
+   "home_turnover_margin": 2,
+   "interaction_checks": [
+    {
+     "interaction": {
+      "defense": "Ohio",
+      "defense_allowed_rate": 0.328,
+      "defense_pct": 90,
+      "edge": -83,
+      "offense": "Buffalo",
+      "offense_pct": 7,
+      "offense_rate": 0.32,
+      "unit": "third"
+     },
+     "actual_rate_in_game": 0.417,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Buffalo",
+      "defense_allowed_rate": 0.087,
+      "defense_pct": 96,
+      "edge": -73,
+      "offense": "Ohio",
+      "offense_pct": 23,
+      "offense_rate": 0.069,
+      "unit": "sack"
+     },
+     "actual_rate_in_game": 0.077,
+     "game_nearer_to": "offense"
+    },
+    {
+     "interaction": {
+      "defense": "Ohio",
+      "defense_allowed_rate": 0.087,
+      "defense_pct": 70,
+      "edge": -53,
+      "offense": "Buffalo",
+      "offense_pct": 17,
+      "offense_rate": 0.08,
+      "unit": "pass_expl"
+     },
+     "actual_rate_in_game": 0.2,
+     "game_nearer_to": "defense"
+    },
+    {
+     "interaction": {
+      "defense": "Buffalo",
+      "defense_allowed_rate": 0.37,
+      "defense_pct": 93,
+      "edge": -53,
+      "offense": "Ohio",
+      "offense_pct": 40,
+      "offense_rate": 0.42,
+      "unit": "rush_sr"
+     },
+     "actual_rate_in_game": 0.54,
+     "game_nearer_to": "offense"
+    }
+   ],
+   "first_pass_classification": "within ordinary variability"
+  }
+ ]
+}
