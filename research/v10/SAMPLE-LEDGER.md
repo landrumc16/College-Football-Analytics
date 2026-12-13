@@ -25,6 +25,11 @@ question. Reserved samples are used only for the confirmation they are reserved 
 | 2026 rematches and style clashes | Descriptive only (same study) | No claim | Used descriptively for M and S; not available for confirmation |
 | 2016–2026 altitude games, pooled | Altitude mechanisms, descriptive only (same study) | Patterns that suggest AM1 (visitor defensive fade) and AM2 (tempo) | Pooled description; **AM1 and AM2 are testable only on 2027** |
 | 2016–2020 weather | Weather extremes, exploratory (same study) | Patterns that suggest X1–X3 | Used for weather extremes; X1–X3 confirmable only on weather not yet examined (2025–2026, via GHCNh) |
+| 2025–2026 weather (GHCNh, 1,447 game windows) | Confirmation of X1–X3 (2026-12-13; one defective run on mis-parsed data, disclosed, then the corrected run) | All five consistent in sign; none confirmed | **Used for weather extremes**: X1–X3 cannot be confirmed again on 2016–2026 weather |
+| 2016–2026 weather, pooled | Dose-response and style-by-condition description (same date) | Threshold-shaped wind and rain effects; heat signal | Description only; any new weather hypothesis needs 2027+ weather |
+| 2016–2026 altitude games, pooled | Drive length, snap load and tempo description (same date) | No support for drive-length or snap-load mechanisms | Description only; AM1 and AM2 still reserved for 2027 |
+| Program-seasons 2016–2019→next (development) and 2021–2024→next (validation) | Coaching persistence C1–C2 (coaching preregistration, 2026-12-13) | C1 consistent, below threshold; C2 inconclusive | **Used for program-persistence questions** |
+| 2025→2026 program-seasons; CFP coaches' tenures 2016–2026 | Descriptive coach profiles (same study) | No claim | Description only |
 
 ## Reserved for independent confirmation
 
@@ -32,7 +37,8 @@ question. Reserved samples are used only for the confirmation they are reserved 
 |---|---|---|
 | ~~2026 home-venue games~~ | ~~Altitude replication~~ | Consumed by A1 on 2026-12-13 (see above) |
 | 2027 season and later | Altitude confirmation at adequate power, including mechanisms AM1 and AM2; any condition flagged as a watch item | Hypotheses must be stated before the season |
-| 2025–2026 weather, once acquired from GHCNh | Weather-extreme hypotheses X1–X3 | Not yet acquired; no 2025–2026 weather has been examined for extremes |
+| ~~2025–2026 weather~~ | ~~Weather-extreme hypotheses X1–X3~~ | Consumed by the X1–X3 confirmation on 2026-12-13 (see above) |
+| 2027 season weather | Any weather hypothesis registered before then | Hypotheses must be stated before the season |
 | 2025 weeks 6–14 games not in the pilot (about 466) | Next reconstruction validation, after any method change | Untouched by reconstruction |
 | 2026 CFP and bowl games | Evaluation of archived pregame assessments only | No method tuning on these games |
 
