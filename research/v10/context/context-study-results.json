@@ -1,0 +1,255 @@
+{
+ "gap_model": {
+  "a": -0.484,
+  "b": 1.018,
+  "note": "gap includes the incumbent constant 3-point home term"
+ },
+ "C1": {
+  "label": "bye edge (>=12 days vs <=8), toward rested team",
+  "holdout": {
+   "n": 356,
+   "mean": 1.11,
+   "ci95": [
+    -1.09,
+    2.96
+   ],
+   "p": 0.1792
+  },
+  "train": {
+   "n": 508,
+   "mean": 0.93
+  },
+  "pooled_2016_2025": {
+   "n": 864,
+   "mean": 1.0
+  },
+  "fresh_2026": {
+   "n": 69,
+   "mean": 2.95
+  },
+  "verdict": "inconclusive at this power"
+ },
+ "C2": {
+  "label": "short week (<=5 vs >=6 days), toward short-week team",
+  "holdout": {
+   "n": 1,
+   "mean": 3.38
+  },
+  "train": {
+   "n": 3,
+   "mean": -6.85
+  },
+  "pooled_2016_2025": {
+   "n": 4,
+   "mean": -4.29
+  },
+  "fresh_2026": {
+   "n": 1,
+   "mean": 17.76
+  },
+  "verdict": "inconclusive at this power"
+ },
+ "C5": {
+  "label": "previous game top-10% plays, toward high-load team",
+  "holdout": {
+   "n": 478,
+   "mean": -1.28,
+   "ci95": [
+    -2.03,
+    -0.14
+   ],
+   "p": 0.0705
+  },
+  "train": {
+   "n": 589,
+   "mean": -1.35
+  },
+  "pooled_2016_2025": {
+   "n": 1067,
+   "mean": -1.32
+  },
+  "fresh_2026": {
+   "n": 92,
+   "mean": 0.84
+  },
+  "verdict": "inconclusive at this power"
+ },
+ "C4": {
+  "label": "visitor on 2nd+ straight game away minus visitor coming off a home game (toward visitor)",
+  "holdout": {
+   "n_streak": 592,
+   "n_fresh": 1484,
+   "mean": 0.72,
+   "ci95": [
+    -0.87,
+    1.82
+   ],
+   "p": 0.3479
+  },
+  "train": {
+   "n_streak": 793,
+   "n_fresh": 2020,
+   "mean": -0.53
+  },
+  "pooled_2016_2025": {
+   "n_streak": 1385,
+   "n_fresh": 3504,
+   "mean": -0.0
+  },
+  "fresh_2026": {
+   "n_streak": 87,
+   "n_fresh": 319,
+   "mean": 0.88
+  },
+  "verdict": "inconclusive at this power"
+ },
+ "C3": {
+  "label": "rest differential slope, points per extra day of rest (home minus away, clipped 3-14)",
+  "holdout": {
+   "n": 2307,
+   "slope": 0.136,
+   "n_nonzero_diff": 1938,
+   "ci95": [
+    -0.171,
+    0.359
+   ],
+   "p": 0.2429
+  },
+  "train": {
+   "n": 3098,
+   "slope": 0.13,
+   "n_nonzero_diff": 2563
+  },
+  "pooled_2016_2025": {
+   "n": 5405,
+   "slope": 0.133,
+   "n_nonzero_diff": 4501
+  },
+  "fresh_2026": {
+   "n": 410,
+   "slope": 0.373,
+   "n_nonzero_diff": 378
+  },
+  "verdict": "inconclusive at this power"
+ },
+ "C6": {
+  "label": "home residual beyond the constant 3-point home term, by season; 2020 natural experiment",
+  "by_season": {
+   "2016": {
+    "home_games": 497,
+    "mean_home_residual": -0.36,
+    "ci95": [
+     -1.97,
+     1.23
+    ],
+    "neutral_games": 54,
+    "mean_neutral_residual": 2.58
+   },
+   "2017": {
+    "home_games": 511,
+    "mean_home_residual": 1.13,
+    "ci95": [
+     -0.41,
+     2.52
+    ],
+    "neutral_games": 47,
+    "mean_neutral_residual": -2.34
+   },
+   "2018": {
+    "home_games": 502,
+    "mean_home_residual": -0.44,
+    "ci95": [
+     -1.84,
+     0.96
+    ],
+    "neutral_games": 52,
+    "mean_neutral_residual": 2.5
+   },
+   "2019": {
+    "home_games": 508,
+    "mean_home_residual": 0.41,
+    "ci95": [
+     -0.97,
+     1.87
+    ],
+    "neutral_games": 49,
+    "mean_neutral_residual": 4.24
+   },
+   "2020": {
+    "home_games": 283,
+    "mean_home_residual": -0.67,
+    "ci95": [
+     -2.49,
+     1.18
+    ],
+    "neutral_games": 34,
+    "mean_neutral_residual": 1.68
+   },
+   "2021": {
+    "home_games": 512,
+    "mean_home_residual": -1.03,
+    "ci95": [
+     -2.42,
+     0.4
+    ],
+    "neutral_games": 49,
+    "mean_neutral_residual": -1.9
+   },
+   "2022": {
+    "home_games": 508,
+    "mean_home_residual": -0.69,
+    "ci95": [
+     -2.01,
+     0.66
+    ],
+    "neutral_games": 55,
+    "mean_neutral_residual": -0.67
+   },
+   "2023": {
+    "home_games": 525,
+    "mean_home_residual": -0.11,
+    "ci95": [
+     -1.48,
+     1.21
+    ],
+    "neutral_games": 54,
+    "mean_neutral_residual": -0.56
+   },
+   "2024": {
+    "home_games": 513,
+    "mean_home_residual": 0.77,
+    "ci95": [
+     -0.59,
+     2.07
+    ],
+    "neutral_games": 65,
+    "mean_neutral_residual": -0.3
+   },
+   "2025": {
+    "home_games": 530,
+    "mean_home_residual": 0.47,
+    "ci95": [
+     -0.89,
+     1.79
+    ],
+    "neutral_games": 57,
+    "mean_neutral_residual": 3.46
+   },
+   "2026": {
+    "home_games": 406,
+    "mean_home_residual": 0.29,
+    "ci95": [
+     -1.24,
+     1.84
+    ],
+    "neutral_games": 4,
+    "mean_neutral_residual": 1.09
+   },
+   "2020_minus_other_2016_2025": -0.69
+  }
+ },
+ "games": {
+  "total": 5815,
+  "with_context": 5815
+ }
+}

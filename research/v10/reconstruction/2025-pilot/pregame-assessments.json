@@ -1,0 +1,6734 @@
+{
+ "assessments": [
+  {
+   "away": "Kansas",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 136,
+     "previous_site": "home",
+     "rest_days": 7.3
+    },
+    "home": {
+     "previous_game_total_plays": 131,
+     "previous_site": "away",
+     "rest_days": 7.3
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "UCF",
+     "defense_allowed_rate": 0.333,
+     "defense_pct": 79,
+     "edge": -69,
+     "offense": "Kansas",
+     "offense_pct": 10,
+     "offense_rate": 0.31,
+     "unit": "third"
+    },
+    {
+     "defense": "UCF",
+     "defense_allowed_rate": 0.13,
+     "defense_pct": 33,
+     "edge": 60,
+     "offense": "Kansas",
+     "offense_pct": 93,
+     "offense_rate": 0.173,
+     "unit": "expl"
+    },
+    {
+     "defense": "Kansas",
+     "defense_allowed_rate": 0.204,
+     "defense_pct": 68,
+     "edge": -48,
+     "offense": "UCF",
+     "offense_pct": 20,
+     "offense_rate": 0.22,
+     "unit": "stuff"
+    },
+    {
+     "defense": "UCF",
+     "defense_allowed_rate": 0.462,
+     "defense_pct": 29,
+     "edge": 47,
+     "offense": "Kansas",
+     "offense_pct": 76,
+     "offense_rate": 0.479,
+     "unit": "rush_sr"
+    }
+   ],
+   "expected": {
+    "home_margin": -1.5,
+    "home_win_probability": 0.465,
+    "range_80": [
+     -23.2,
+     20.3
+    ],
+    "score": {
+     "Kansas": 25.6,
+     "UCF": 24.2
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 49.8,
+    "winner": "Kansas"
+   },
+   "game_id": "401756915",
+   "home": "UCF",
+   "kickoff_utc": "2025-10-04T23:30:00.000Z",
+   "pregame_gap": -0.97,
+   "progression": {
+    "expected_plays_per_team": 57.1,
+    "favorite_path": {
+     "defense": "UCF",
+     "defense_allowed_rate": 0.13,
+     "defense_pct": 33,
+     "edge": 60,
+     "offense": "Kansas",
+     "offense_pct": 93,
+     "offense_rate": 0.173,
+     "unit": "expl"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Kansas",
+     "defense_allowed_rate": 0.453,
+     "defense_pct": 31,
+     "edge": 29,
+     "offense": "UCF",
+     "offense_pct": 60,
+     "offense_rate": 0.442,
+     "unit": "pass_sr"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Kansas": {
+     "defense_percentiles": {
+      "expl": 71,
+      "pass_expl": 48,
+      "pass_sr": 31,
+      "ppd": 59,
+      "rush_sr": 66,
+      "sack": 45,
+      "stuff": 68,
+      "third": 45,
+      "to_drive": 68
+     },
+     "offense_percentiles": {
+      "expl": 93,
+      "pass_expl": 82,
+      "pass_sr": 93,
+      "ppd": 77,
+      "rush_sr": 76,
+      "sack": 79,
+      "stuff": 97,
+      "third": 10,
+      "to_drive": 57
+     },
+     "plays_per_game": 50.5,
+     "prior_fbs_games": 4,
+     "run_share": 0.487
+    },
+    "UCF": {
+     "defense_percentiles": {
+      "expl": 33,
+      "pass_expl": 95,
+      "pass_sr": 90,
+      "ppd": 76,
+      "rush_sr": 29,
+      "sack": 55,
+      "stuff": 74,
+      "third": 79,
+      "to_drive": 79
+     },
+     "offense_percentiles": {
+      "expl": 48,
+      "pass_expl": 41,
+      "pass_sr": 60,
+      "ppd": 52,
+      "rush_sr": 26,
+      "sack": 46,
+      "stuff": 20,
+      "third": 35,
+      "to_drive": 38
+     },
+     "plays_per_game": 63.7,
+     "prior_fbs_games": 3,
+     "run_share": 0.489
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 6
+  },
+  {
+   "away": "New Mexico",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 134,
+     "previous_site": "home",
+     "rest_days": 6.2
+    },
+    "home": {
+     "previous_game_total_plays": 141,
+     "previous_site": "away",
+     "rest_days": 6.1
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "New Mexico",
+     "defense_allowed_rate": 1.676,
+     "defense_pct": 75,
+     "edge": -63,
+     "offense": "San Jos\u00e9 State",
+     "offense_pct": 12,
+     "offense_rate": 1.25,
+     "unit": "ppd"
+    },
+    {
+     "defense": "San Jos\u00e9 State",
+     "defense_allowed_rate": 0.153,
+     "defense_pct": 7,
+     "edge": 61,
+     "offense": "New Mexico",
+     "offense_pct": 68,
+     "offense_rate": 0.124,
+     "unit": "pass_expl"
+    },
+    {
+     "defense": "San Jos\u00e9 State",
+     "defense_allowed_rate": 0.16,
+     "defense_pct": 29,
+     "edge": 61,
+     "offense": "New Mexico",
+     "offense_pct": 90,
+     "offense_rate": 0.124,
+     "unit": "stuff"
+    },
+    {
+     "defense": "New Mexico",
+     "defense_allowed_rate": 0.11,
+     "defense_pct": 62,
+     "edge": -50,
+     "offense": "San Jos\u00e9 State",
+     "offense_pct": 12,
+     "offense_rate": 0.088,
+     "unit": "expl"
+    }
+   ],
+   "expected": {
+    "home_margin": 1.0,
+    "home_win_probability": 0.524,
+    "range_80": [
+     -20.8,
+     22.8
+    ],
+    "score": {
+     "New Mexico": 23.5,
+     "San Jos\u00e9 State": 24.5
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 48.0,
+    "winner": "San Jos\u00e9 State"
+   },
+   "game_id": "401760384",
+   "home": "San Jos\u00e9 State",
+   "kickoff_utc": "2025-10-04T02:00:00.000Z",
+   "pregame_gap": 1.45,
+   "progression": {
+    "expected_plays_per_team": 66.2,
+    "favorite_path": {
+     "defense": "New Mexico",
+     "defense_allowed_rate": 0.118,
+     "defense_pct": 7,
+     "edge": 19,
+     "offense": "San Jos\u00e9 State",
+     "offense_pct": 26,
+     "offense_rate": 0.208,
+     "unit": "stuff"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "San Jos\u00e9 State",
+     "defense_allowed_rate": 0.153,
+     "defense_pct": 7,
+     "edge": 61,
+     "offense": "New Mexico",
+     "offense_pct": 68,
+     "offense_rate": 0.124,
+     "unit": "pass_expl"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "New Mexico": {
+     "defense_percentiles": {
+      "expl": 62,
+      "pass_expl": 18,
+      "pass_sr": 71,
+      "ppd": 75,
+      "rush_sr": 53,
+      "sack": 94,
+      "stuff": 7,
+      "third": 68,
+      "to_drive": 32
+     },
+     "offense_percentiles": {
+      "expl": 47,
+      "pass_expl": 68,
+      "pass_sr": 81,
+      "ppd": 69,
+      "rush_sr": 29,
+      "sack": 73,
+      "stuff": 90,
+      "third": 62,
+      "to_drive": 14
+     },
+     "plays_per_game": 68.0,
+     "prior_fbs_games": 3,
+     "run_share": 0.52
+    },
+    "San Jos\u00e9 State": {
+     "defense_percentiles": {
+      "expl": 33,
+      "pass_expl": 7,
+      "pass_sr": 35,
+      "ppd": 55,
+      "rush_sr": 68,
+      "sack": 44,
+      "stuff": 29,
+      "third": 99,
+      "to_drive": 28
+     },
+     "offense_percentiles": {
+      "expl": 12,
+      "pass_expl": 36,
+      "pass_sr": 46,
+      "ppd": 12,
+      "rush_sr": 33,
+      "sack": 92,
+      "stuff": 26,
+      "third": 49,
+      "to_drive": 12
+     },
+     "plays_per_game": 64.3,
+     "prior_fbs_games": 3,
+     "run_share": 0.282
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 6
+  },
+  {
+   "away": "Coastal Carolina",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 133,
+     "previous_site": "away",
+     "rest_days": 14.0
+    },
+    "home": {
+     "previous_game_total_plays": 123,
+     "previous_site": "home",
+     "rest_days": 7.0
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Old Dominion",
+     "defense_allowed_rate": 0.139,
+     "defense_pct": 90,
+     "edge": -86,
+     "offense": "Coastal Carolina",
+     "offense_pct": 4,
+     "offense_rate": 0.171,
+     "unit": "to_drive"
+    },
+    {
+     "defense": "Old Dominion",
+     "defense_allowed_rate": 0.349,
+     "defense_pct": 84,
+     "edge": -84,
+     "offense": "Coastal Carolina",
+     "offense_pct": 0,
+     "offense_rate": 0.243,
+     "unit": "pass_sr"
+    },
+    {
+     "defense": "Old Dominion",
+     "defense_allowed_rate": 1.472,
+     "defense_pct": 82,
+     "edge": -78,
+     "offense": "Coastal Carolina",
+     "offense_pct": 4,
+     "offense_rate": 0.927,
+     "unit": "ppd"
+    },
+    {
+     "defense": "Old Dominion",
+     "defense_allowed_rate": 0.063,
+     "defense_pct": 92,
+     "edge": -76,
+     "offense": "Coastal Carolina",
+     "offense_pct": 16,
+     "offense_rate": 0.068,
+     "unit": "pass_expl"
+    }
+   ],
+   "expected": {
+    "home_margin": 18.9,
+    "home_win_probability": 0.872,
+    "range_80": [
+     -2.8,
+     40.7
+    ],
+    "score": {
+     "Coastal Carolina": 14.8,
+     "Old Dominion": 33.7
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 48.5,
+    "winner": "Old Dominion"
+   },
+   "game_id": "401761619",
+   "home": "Old Dominion",
+   "kickoff_utc": "2025-10-04T22:00:00.000Z",
+   "pregame_gap": 19.07,
+   "progression": {
+    "expected_plays_per_team": 49.2,
+    "favorite_path": {
+     "defense": "Coastal Carolina",
+     "defense_allowed_rate": 0.11,
+     "defense_pct": 4,
+     "edge": 73,
+     "offense": "Old Dominion",
+     "offense_pct": 77,
+     "offense_rate": 0.154,
+     "unit": "stuff"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Old Dominion",
+     "defense_allowed_rate": 0.138,
+     "defense_pct": 15,
+     "edge": 56,
+     "offense": "Coastal Carolina",
+     "offense_pct": 71,
+     "offense_rate": 0.161,
+     "unit": "stuff"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Coastal Carolina": {
+     "defense_percentiles": {
+      "expl": 85,
+      "pass_expl": 45,
+      "pass_sr": 17,
+      "ppd": 32,
+      "rush_sr": 51,
+      "sack": 7,
+      "stuff": 4,
+      "third": 9,
+      "to_drive": 62
+     },
+     "offense_percentiles": {
+      "expl": 64,
+      "pass_expl": 16,
+      "pass_sr": 0,
+      "ppd": 4,
+      "rush_sr": 46,
+      "sack": 46,
+      "stuff": 71,
+      "third": 4,
+      "to_drive": 4
+     },
+     "plays_per_game": 44.0,
+     "prior_fbs_games": 3,
+     "run_share": 0.431
+    },
+    "Old Dominion": {
+     "defense_percentiles": {
+      "expl": 48,
+      "pass_expl": 92,
+      "pass_sr": 84,
+      "ppd": 82,
+      "rush_sr": 4,
+      "sack": 85,
+      "stuff": 15,
+      "third": 13,
+      "to_drive": 90
+     },
+     "offense_percentiles": {
+      "expl": 90,
+      "pass_expl": 88,
+      "pass_sr": 70,
+      "ppd": 53,
+      "rush_sr": 96,
+      "sack": 79,
+      "stuff": 77,
+      "third": 76,
+      "to_drive": 13
+     },
+     "plays_per_game": 54.3,
+     "prior_fbs_games": 3,
+     "run_share": 0.572
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 6
+  },
+  {
+   "away": "Texas State",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 95,
+     "previous_site": "home",
+     "rest_days": 13.8
+    },
+    "home": {
+     "previous_game_total_plays": 135,
+     "previous_site": "away",
+     "rest_days": 7.0
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Arkansas State",
+     "defense_allowed_rate": 0.537,
+     "defense_pct": 5,
+     "edge": 87,
+     "offense": "Texas State",
+     "offense_pct": 92,
+     "offense_rate": 0.519,
+     "unit": "rush_sr"
+    },
+    {
+     "defense": "Arkansas State",
+     "defense_allowed_rate": 0.165,
+     "defense_pct": 5,
+     "edge": 78,
+     "offense": "Texas State",
+     "offense_pct": 83,
+     "offense_rate": 0.144,
+     "unit": "expl"
+    },
+    {
+     "defense": "Arkansas State",
+     "defense_allowed_rate": 0.539,
+     "defense_pct": 1,
+     "edge": 69,
+     "offense": "Texas State",
+     "offense_pct": 70,
+     "offense_rate": 0.459,
+     "unit": "pass_sr"
+    },
+    {
+     "defense": "Arkansas State",
+     "defense_allowed_rate": 3.13,
+     "defense_pct": 12,
+     "edge": 68,
+     "offense": "Texas State",
+     "offense_pct": 80,
+     "offense_rate": 3.057,
+     "unit": "ppd"
+    }
+   ],
+   "expected": {
+    "home_margin": -12.6,
+    "home_win_probability": 0.224,
+    "range_80": [
+     -34.4,
+     9.1
+    ],
+    "score": {
+     "Arkansas State": 23.6,
+     "Texas State": 36.3
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 59.9,
+    "winner": "Texas State"
+   },
+   "game_id": "401761620",
+   "home": "Arkansas State",
+   "kickoff_utc": "2025-10-04T20:00:00.000Z",
+   "pregame_gap": -11.94,
+   "progression": {
+    "expected_plays_per_team": 65.3,
+    "favorite_path": {
+     "defense": "Arkansas State",
+     "defense_allowed_rate": 0.537,
+     "defense_pct": 5,
+     "edge": 87,
+     "offense": "Texas State",
+     "offense_pct": 92,
+     "offense_rate": 0.519,
+     "unit": "rush_sr"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Texas State",
+     "defense_allowed_rate": 0.0,
+     "defense_pct": 0,
+     "edge": 60,
+     "offense": "Arkansas State",
+     "offense_pct": 60,
+     "offense_rate": 0.068,
+     "unit": "to_drive"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Arkansas State": {
+     "defense_percentiles": {
+      "expl": 5,
+      "pass_expl": 18,
+      "pass_sr": 1,
+      "ppd": 12,
+      "rush_sr": 5,
+      "sack": 15,
+      "stuff": 41,
+      "third": 5,
+      "to_drive": 51
+     },
+     "offense_percentiles": {
+      "expl": 18,
+      "pass_expl": 18,
+      "pass_sr": 13,
+      "ppd": 9,
+      "rush_sr": 44,
+      "sack": 14,
+      "stuff": 43,
+      "third": 47,
+      "to_drive": 60
+     },
+     "plays_per_game": 70.2,
+     "prior_fbs_games": 4,
+     "run_share": 0.387
+    },
+    "Texas State": {
+     "defense_percentiles": {
+      "expl": 1,
+      "pass_expl": 57,
+      "pass_sr": 74,
+      "ppd": 17,
+      "rush_sr": 12,
+      "sack": 32,
+      "stuff": 85,
+      "third": 72,
+      "to_drive": 0
+     },
+     "offense_percentiles": {
+      "expl": 83,
+      "pass_expl": 57,
+      "pass_sr": 70,
+      "ppd": 80,
+      "rush_sr": 92,
+      "sack": 45,
+      "stuff": 68,
+      "third": 69,
+      "to_drive": 71
+     },
+     "plays_per_game": 60.3,
+     "prior_fbs_games": 3,
+     "run_share": 0.584
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 6
+  },
+  {
+   "away": "Charlotte",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 125,
+     "previous_site": "home",
+     "rest_days": 15.0
+    },
+    "home": {
+     "previous_game_total_plays": 81,
+     "previous_site": "home",
+     "rest_days": 13.3
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Charlotte",
+     "defense_allowed_rate": 0.031,
+     "defense_pct": 14,
+     "edge": 60,
+     "offense": "South Florida",
+     "offense_pct": 74,
+     "offense_rate": 0.056,
+     "unit": "to_drive"
+    },
+    {
+     "defense": "South Florida",
+     "defense_allowed_rate": 0.171,
+     "defense_pct": 93,
+     "edge": -53,
+     "offense": "Charlotte",
+     "offense_pct": 40,
+     "offense_rate": 0.088,
+     "unit": "to_drive"
+    },
+    {
+     "defense": "South Florida",
+     "defense_allowed_rate": 0.228,
+     "defense_pct": 81,
+     "edge": -49,
+     "offense": "Charlotte",
+     "offense_pct": 32,
+     "offense_rate": 0.2,
+     "unit": "stuff"
+    },
+    {
+     "defense": "South Florida",
+     "defense_allowed_rate": 2.057,
+     "defense_pct": 57,
+     "edge": -47,
+     "offense": "Charlotte",
+     "offense_pct": 10,
+     "offense_rate": 1.147,
+     "unit": "ppd"
+    }
+   ],
+   "expected": {
+    "home_margin": 26.1,
+    "home_win_probability": 0.941,
+    "range_80": [
+     4.4,
+     47.9
+    ],
+    "score": {
+     "Charlotte": 7.7,
+     "South Florida": 33.8
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 41.5,
+    "winner": "South Florida"
+   },
+   "game_id": "401762475",
+   "home": "South Florida",
+   "kickoff_utc": "2025-10-03T23:00:00.000Z",
+   "pregame_gap": 26.15,
+   "progression": {
+    "expected_plays_per_team": 58.5,
+    "favorite_path": {
+     "defense": "Charlotte",
+     "defense_allowed_rate": 0.031,
+     "defense_pct": 14,
+     "edge": 60,
+     "offense": "South Florida",
+     "offense_pct": 74,
+     "offense_rate": 0.056,
+     "unit": "to_drive"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "South Florida",
+     "defense_allowed_rate": 0.022,
+     "defense_pct": 10,
+     "edge": 30,
+     "offense": "Charlotte",
+     "offense_pct": 40,
+     "offense_rate": 0.06,
+     "unit": "sack"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Charlotte": {
+     "defense_percentiles": {
+      "expl": 51,
+      "pass_expl": 79,
+      "pass_sr": 21,
+      "ppd": 46,
+      "rush_sr": 29,
+      "sack": 4,
+      "stuff": 49,
+      "third": 48,
+      "to_drive": 14
+     },
+     "offense_percentiles": {
+      "expl": 2,
+      "pass_expl": 23,
+      "pass_sr": 14,
+      "ppd": 10,
+      "rush_sr": 4,
+      "sack": 40,
+      "stuff": 32,
+      "third": 49,
+      "to_drive": 40
+     },
+     "plays_per_game": 64.7,
+     "prior_fbs_games": 3,
+     "run_share": 0.393
+    },
+    "South Florida": {
+     "defense_percentiles": {
+      "expl": 35,
+      "pass_expl": 15,
+      "pass_sr": 57,
+      "ppd": 57,
+      "rush_sr": 26,
+      "sack": 10,
+      "stuff": 81,
+      "third": 34,
+      "to_drive": 93
+     },
+     "offense_percentiles": {
+      "expl": 37,
+      "pass_expl": 57,
+      "pass_sr": 21,
+      "ppd": 32,
+      "rush_sr": 0,
+      "sack": 30,
+      "stuff": 84,
+      "third": 46,
+      "to_drive": 74
+     },
+     "plays_per_game": 52.3,
+     "prior_fbs_games": 3,
+     "run_share": 0.419
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 6
+  },
+  {
+   "away": "Florida Atlantic",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 139,
+     "previous_site": "home",
+     "rest_days": 7.0
+    },
+    "home": {
+     "previous_game_total_plays": 120,
+     "previous_site": "away",
+     "rest_days": 7.1
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Florida Atlantic",
+     "defense_allowed_rate": 0.024,
+     "defense_pct": 7,
+     "edge": 83,
+     "offense": "Rice",
+     "offense_pct": 90,
+     "offense_rate": 0.026,
+     "unit": "to_drive"
+    },
+    {
+     "defense": "Rice",
+     "defense_allowed_rate": 0.331,
+     "defense_pct": 88,
+     "edge": -65,
+     "offense": "Florida Atlantic",
+     "offense_pct": 23,
+     "offense_rate": 0.371,
+     "unit": "pass_sr"
+    },
+    {
+     "defense": "Florida Atlantic",
+     "defense_allowed_rate": 0.333,
+     "defense_pct": 79,
+     "edge": -64,
+     "offense": "Rice",
+     "offense_pct": 15,
+     "offense_rate": 0.327,
+     "unit": "third"
+    },
+    {
+     "defense": "Rice",
+     "defense_allowed_rate": 0.397,
+     "defense_pct": 68,
+     "edge": -58,
+     "offense": "Florida Atlantic",
+     "offense_pct": 10,
+     "offense_rate": 0.343,
+     "unit": "rush_sr"
+    }
+   ],
+   "expected": {
+    "home_margin": 6.9,
+    "home_win_probability": 0.66,
+    "range_80": [
+     -14.9,
+     28.6
+    ],
+    "score": {
+     "Florida Atlantic": 22.0,
+     "Rice": 28.8
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 50.8,
+    "winner": "Rice"
+   },
+   "game_id": "401762477",
+   "home": "Rice",
+   "kickoff_utc": "2025-10-04T23:00:00.000Z",
+   "pregame_gap": 7.23,
+   "progression": {
+    "expected_plays_per_team": 62.4,
+    "favorite_path": {
+     "defense": "Florida Atlantic",
+     "defense_allowed_rate": 0.024,
+     "defense_pct": 7,
+     "edge": 83,
+     "offense": "Rice",
+     "offense_pct": 90,
+     "offense_rate": 0.026,
+     "unit": "to_drive"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Rice",
+     "defense_allowed_rate": 0.524,
+     "defense_pct": 7,
+     "edge": 47,
+     "offense": "Florida Atlantic",
+     "offense_pct": 54,
+     "offense_rate": 0.411,
+     "unit": "third"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Florida Atlantic": {
+     "defense_percentiles": {
+      "expl": 7,
+      "pass_expl": 30,
+      "pass_sr": 39,
+      "ppd": 14,
+      "rush_sr": 17,
+      "sack": 20,
+      "stuff": 43,
+      "third": 79,
+      "to_drive": 7
+     },
+     "offense_percentiles": {
+      "expl": 57,
+      "pass_expl": 46,
+      "pass_sr": 23,
+      "ppd": 10,
+      "rush_sr": 10,
+      "sack": 89,
+      "stuff": 35,
+      "third": 54,
+      "to_drive": 0
+     },
+     "plays_per_game": 67.3,
+     "prior_fbs_games": 3,
+     "run_share": 0.337
+    },
+    "Rice": {
+     "defense_percentiles": {
+      "expl": 54,
+      "pass_expl": 73,
+      "pass_sr": 88,
+      "ppd": 51,
+      "rush_sr": 68,
+      "sack": 80,
+      "stuff": 6,
+      "third": 7,
+      "to_drive": 28
+     },
+     "offense_percentiles": {
+      "expl": 23,
+      "pass_expl": 28,
+      "pass_sr": 9,
+      "ppd": 29,
+      "rush_sr": 26,
+      "sack": 1,
+      "stuff": 40,
+      "third": 15,
+      "to_drive": 90
+     },
+     "plays_per_game": 57.5,
+     "prior_fbs_games": 4,
+     "run_share": 0.73
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 6
+  },
+  {
+   "away": "Western Michigan",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 72,
+     "previous_site": "home",
+     "rest_days": 6.8
+    },
+    "home": {
+     "previous_game_total_plays": 99,
+     "previous_site": "away",
+     "rest_days": 6.8
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Massachusetts",
+     "defense_allowed_rate": 3.647,
+     "defense_pct": 4,
+     "edge": 92,
+     "offense": "Western Michigan",
+     "offense_pct": 96,
+     "offense_rate": 3.778,
+     "unit": "ppd"
+    },
+    {
+     "defense": "Western Michigan",
+     "defense_allowed_rate": 0.066,
+     "defense_pct": 89,
+     "edge": -89,
+     "offense": "Massachusetts",
+     "offense_pct": 0,
+     "offense_rate": 0.015,
+     "unit": "pass_expl"
+    },
+    {
+     "defense": "Massachusetts",
+     "defense_allowed_rate": 0.029,
+     "defense_pct": 11,
+     "edge": 69,
+     "offense": "Western Michigan",
+     "offense_pct": 80,
+     "offense_rate": 0.044,
+     "unit": "to_drive"
+    },
+    {
+     "defense": "Western Michigan",
+     "defense_allowed_rate": 0.066,
+     "defense_pct": 72,
+     "edge": -65,
+     "offense": "Massachusetts",
+     "offense_pct": 7,
+     "offense_rate": 0.103,
+     "unit": "sack"
+    }
+   ],
+   "expected": {
+    "home_margin": -11.3,
+    "home_win_probability": 0.249,
+    "range_80": [
+     -33.1,
+     10.5
+    ],
+    "score": {
+     "Massachusetts": 17.0,
+     "Western Michigan": 28.3
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 45.3,
+    "winner": "Western Michigan"
+   },
+   "game_id": "401762832",
+   "home": "Massachusetts",
+   "kickoff_utc": "2025-10-04T18:30:00.000Z",
+   "pregame_gap": -10.61,
+   "progression": {
+    "expected_plays_per_team": 50.4,
+    "favorite_path": {
+     "defense": "Massachusetts",
+     "defense_allowed_rate": 3.647,
+     "defense_pct": 4,
+     "edge": 92,
+     "offense": "Western Michigan",
+     "offense_pct": 96,
+     "offense_rate": 3.778,
+     "unit": "ppd"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Western Michigan",
+     "defense_allowed_rate": 0.065,
+     "defense_pct": 38,
+     "edge": 4,
+     "offense": "Massachusetts",
+     "offense_pct": 42,
+     "offense_rate": 0.088,
+     "unit": "to_drive"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Massachusetts": {
+     "defense_percentiles": {
+      "expl": 24,
+      "pass_expl": 12,
+      "pass_sr": 1,
+      "ppd": 4,
+      "rush_sr": 24,
+      "sack": 50,
+      "stuff": 1,
+      "third": 0,
+      "to_drive": 11
+     },
+     "offense_percentiles": {
+      "expl": 0,
+      "pass_expl": 0,
+      "pass_sr": 2,
+      "ppd": 1,
+      "rush_sr": 7,
+      "sack": 7,
+      "stuff": 5,
+      "third": 1,
+      "to_drive": 42
+     },
+     "plays_per_game": 38.0,
+     "prior_fbs_games": 3,
+     "run_share": 0.398
+    },
+    "Western Michigan": {
+     "defense_percentiles": {
+      "expl": 30,
+      "pass_expl": 89,
+      "pass_sr": 65,
+      "ppd": 1,
+      "rush_sr": 21,
+      "sack": 72,
+      "stuff": 44,
+      "third": 52,
+      "to_drive": 38
+     },
+     "offense_percentiles": {
+      "expl": 2,
+      "pass_expl": 14,
+      "pass_sr": 7,
+      "ppd": 96,
+      "rush_sr": 23,
+      "sack": 7,
+      "stuff": 28,
+      "third": 39,
+      "to_drive": 80
+     },
+     "plays_per_game": 62.8,
+     "prior_fbs_games": 4,
+     "run_share": 0.573
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 6
+  },
+  {
+   "away": "BYU",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 130,
+     "previous_site": "home",
+     "rest_days": 7.9
+    },
+    "home": {
+     "previous_game_total_plays": 104,
+     "previous_site": "home",
+     "rest_days": 7.2
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "BYU",
+     "defense_allowed_rate": 0.156,
+     "defense_pct": 93,
+     "edge": -69,
+     "offense": "Arizona",
+     "offense_pct": 24,
+     "offense_rate": 0.113,
+     "unit": "to_drive"
+    },
+    {
+     "defense": "BYU",
+     "defense_allowed_rate": 1.2,
+     "defense_pct": 94,
+     "edge": -56,
+     "offense": "Arizona",
+     "offense_pct": 38,
+     "offense_rate": 1.962,
+     "unit": "ppd"
+    },
+    {
+     "defense": "BYU",
+     "defense_allowed_rate": 0.346,
+     "defense_pct": 76,
+     "edge": -44,
+     "offense": "Arizona",
+     "offense_pct": 32,
+     "offense_rate": 0.373,
+     "unit": "third"
+    },
+    {
+     "defense": "Arizona",
+     "defense_allowed_rate": 0.304,
+     "defense_pct": 90,
+     "edge": -41,
+     "offense": "BYU",
+     "offense_pct": 49,
+     "offense_rate": 0.404,
+     "unit": "third"
+    }
+   ],
+   "expected": {
+    "home_margin": -6.8,
+    "home_win_probability": 0.342,
+    "range_80": [
+     -28.6,
+     15.0
+    ],
+    "score": {
+     "Arizona": 20.2,
+     "BYU": 27.0
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 47.1,
+    "winner": "BYU"
+   },
+   "game_id": "401756916",
+   "home": "Arizona",
+   "kickoff_utc": "2025-10-12T00:00:00.000Z",
+   "pregame_gap": -6.2,
+   "progression": {
+    "expected_plays_per_team": 60.9,
+    "favorite_path": {
+     "defense": "Arizona",
+     "defense_allowed_rate": 0.06,
+     "defense_pct": 62,
+     "edge": 23,
+     "offense": "BYU",
+     "offense_pct": 85,
+     "offense_rate": 0.028,
+     "unit": "sack"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "BYU",
+     "defense_allowed_rate": 0.18,
+     "defense_pct": 47,
+     "edge": -5,
+     "offense": "Arizona",
+     "offense_pct": 42,
+     "offense_rate": 0.191,
+     "unit": "stuff"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Arizona": {
+     "defense_percentiles": {
+      "expl": 91,
+      "pass_expl": 85,
+      "pass_sr": 97,
+      "ppd": 90,
+      "rush_sr": 89,
+      "sack": 62,
+      "stuff": 92,
+      "third": 90,
+      "to_drive": 86
+     },
+     "offense_percentiles": {
+      "expl": 84,
+      "pass_expl": 59,
+      "pass_sr": 43,
+      "ppd": 38,
+      "rush_sr": 48,
+      "sack": 46,
+      "stuff": 42,
+      "third": 32,
+      "to_drive": 24
+     },
+     "plays_per_game": 58.0,
+     "prior_fbs_games": 4,
+     "run_share": 0.409
+    },
+    "BYU": {
+     "defense_percentiles": {
+      "expl": 93,
+      "pass_expl": 80,
+      "pass_sr": 71,
+      "ppd": 94,
+      "rush_sr": 55,
+      "sack": 77,
+      "stuff": 47,
+      "third": 76,
+      "to_drive": 93
+     },
+     "offense_percentiles": {
+      "expl": 91,
+      "pass_expl": 92,
+      "pass_sr": 82,
+      "ppd": 68,
+      "rush_sr": 76,
+      "sack": 85,
+      "stuff": 65,
+      "third": 49,
+      "to_drive": 85
+     },
+     "plays_per_game": 63.8,
+     "prior_fbs_games": 4,
+     "run_share": 0.567
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 7
+  },
+  {
+   "away": "South Florida",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 145,
+     "previous_site": "home",
+     "rest_days": 7.0
+    },
+    "home": {
+     "previous_game_total_plays": 143,
+     "previous_site": "home",
+     "rest_days": 13.3
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "North Texas",
+     "defense_allowed_rate": 0.119,
+     "defense_pct": 4,
+     "edge": 80,
+     "offense": "South Florida",
+     "offense_pct": 84,
+     "offense_rate": 0.138,
+     "unit": "stuff"
+    },
+    {
+     "defense": "North Texas",
+     "defense_allowed_rate": 0.214,
+     "defense_pct": 99,
+     "edge": -75,
+     "offense": "South Florida",
+     "offense_pct": 24,
+     "offense_rate": 0.115,
+     "unit": "to_drive"
+    },
+    {
+     "defense": "North Texas",
+     "defense_allowed_rate": 0.311,
+     "defense_pct": 95,
+     "edge": -67,
+     "offense": "South Florida",
+     "offense_pct": 28,
+     "offense_rate": 0.379,
+     "unit": "pass_sr"
+    },
+    {
+     "defense": "South Florida",
+     "defense_allowed_rate": 0.026,
+     "defense_pct": 12,
+     "edge": 53,
+     "offense": "North Texas",
+     "offense_pct": 65,
+     "offense_rate": 0.041,
+     "unit": "sack"
+    }
+   ],
+   "expected": {
+    "home_margin": 1.5,
+    "home_win_probability": 0.536,
+    "range_80": [
+     -20.3,
+     23.3
+    ],
+    "score": {
+     "North Texas": 31.3,
+     "South Florida": 29.8
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 61.1,
+    "winner": "North Texas"
+   },
+   "game_id": "401762481",
+   "home": "North Texas",
+   "kickoff_utc": "2025-10-10T23:30:00.000Z",
+   "pregame_gap": 1.94,
+   "progression": {
+    "expected_plays_per_team": 62.2,
+    "favorite_path": {
+     "defense": "South Florida",
+     "defense_allowed_rate": 0.026,
+     "defense_pct": 12,
+     "edge": 53,
+     "offense": "North Texas",
+     "offense_pct": 65,
+     "offense_rate": 0.041,
+     "unit": "sack"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "North Texas",
+     "defense_allowed_rate": 0.119,
+     "defense_pct": 4,
+     "edge": 80,
+     "offense": "South Florida",
+     "offense_pct": 84,
+     "offense_rate": 0.138,
+     "unit": "stuff"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "North Texas": {
+     "defense_percentiles": {
+      "expl": 85,
+      "pass_expl": 70,
+      "pass_sr": 95,
+      "ppd": 0,
+      "rush_sr": 31,
+      "sack": 17,
+      "stuff": 4,
+      "third": 15,
+      "to_drive": 99
+     },
+     "offense_percentiles": {
+      "expl": 81,
+      "pass_expl": 28,
+      "pass_sr": 55,
+      "ppd": 99,
+      "rush_sr": 97,
+      "sack": 65,
+      "stuff": 80,
+      "third": 73,
+      "to_drive": 93
+     },
+     "plays_per_game": 61.8,
+     "prior_fbs_games": 4,
+     "run_share": 0.5
+    },
+    "South Florida": {
+     "defense_percentiles": {
+      "expl": 29,
+      "pass_expl": 9,
+      "pass_sr": 73,
+      "ppd": 66,
+      "rush_sr": 57,
+      "sack": 12,
+      "stuff": 84,
+      "third": 48,
+      "to_drive": 97
+     },
+     "offense_percentiles": {
+      "expl": 63,
+      "pass_expl": 51,
+      "pass_sr": 28,
+      "ppd": 51,
+      "rush_sr": 23,
+      "sack": 51,
+      "stuff": 84,
+      "third": 57,
+      "to_drive": 24
+     },
+     "plays_per_game": 62.8,
+     "prior_fbs_games": 4,
+     "run_share": 0.498
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 7
+  },
+  {
+   "away": "Oklahoma",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 131,
+     "previous_site": "neutral",
+     "rest_days": 6.9
+    },
+    "home": {
+     "previous_game_total_plays": 133,
+     "previous_site": "away",
+     "rest_days": 6.7
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Oklahoma",
+     "defense_allowed_rate": 0.115,
+     "defense_pct": 99,
+     "edge": -95,
+     "offense": "South Carolina",
+     "offense_pct": 4,
+     "offense_rate": 0.105,
+     "unit": "sack"
+    },
+    {
+     "defense": "Oklahoma",
+     "defense_allowed_rate": 0.282,
+     "defense_pct": 99,
+     "edge": -86,
+     "offense": "South Carolina",
+     "offense_pct": 13,
+     "offense_rate": 0.367,
+     "unit": "rush_sr"
+    },
+    {
+     "defense": "Oklahoma",
+     "defense_allowed_rate": 0.033,
+     "defense_pct": 10,
+     "edge": 80,
+     "offense": "South Carolina",
+     "offense_pct": 90,
+     "offense_rate": 0.039,
+     "unit": "to_drive"
+    },
+    {
+     "defense": "Oklahoma",
+     "defense_allowed_rate": 0.817,
+     "defense_pct": 99,
+     "edge": -78,
+     "offense": "South Carolina",
+     "offense_pct": 21,
+     "offense_rate": 1.608,
+     "unit": "ppd"
+    }
+   ],
+   "expected": {
+    "home_margin": -1.6,
+    "home_win_probability": 0.463,
+    "range_80": [
+     -23.3,
+     20.2
+    ],
+    "score": {
+     "Oklahoma": 20.6,
+     "South Carolina": 19.0
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 39.6,
+    "winner": "Oklahoma"
+   },
+   "game_id": "401752744",
+   "home": "South Carolina",
+   "kickoff_utc": "2025-10-18T16:45:00.000Z",
+   "pregame_gap": -1.05,
+   "progression": {
+    "expected_plays_per_team": 58.9,
+    "favorite_path": {
+     "defense": "South Carolina",
+     "defense_allowed_rate": 0.424,
+     "defense_pct": 40,
+     "edge": 36,
+     "offense": "Oklahoma",
+     "offense_pct": 76,
+     "offense_rate": 0.451,
+     "unit": "third"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Oklahoma",
+     "defense_allowed_rate": 0.033,
+     "defense_pct": 10,
+     "edge": 80,
+     "offense": "South Carolina",
+     "offense_pct": 90,
+     "offense_rate": 0.039,
+     "unit": "to_drive"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Oklahoma": {
+     "defense_percentiles": {
+      "expl": 96,
+      "pass_expl": 93,
+      "pass_sr": 99,
+      "ppd": 99,
+      "rush_sr": 99,
+      "sack": 99,
+      "stuff": 98,
+      "third": 96,
+      "to_drive": 10
+     },
+     "offense_percentiles": {
+      "expl": 68,
+      "pass_expl": 76,
+      "pass_sr": 70,
+      "ppd": 51,
+      "rush_sr": 65,
+      "sack": 26,
+      "stuff": 7,
+      "third": 76,
+      "to_drive": 30
+     },
+     "plays_per_game": 60.6,
+     "prior_fbs_games": 5,
+     "run_share": 0.439
+    },
+    "South Carolina": {
+     "defense_percentiles": {
+      "expl": 52,
+      "pass_expl": 56,
+      "pass_sr": 41,
+      "ppd": 72,
+      "rush_sr": 33,
+      "sack": 43,
+      "stuff": 76,
+      "third": 40,
+      "to_drive": 96
+     },
+     "offense_percentiles": {
+      "expl": 70,
+      "pass_expl": 72,
+      "pass_sr": 32,
+      "ppd": 21,
+      "rush_sr": 13,
+      "sack": 4,
+      "stuff": 88,
+      "third": 40,
+      "to_drive": 90
+     },
+     "plays_per_game": 57.2,
+     "prior_fbs_games": 5,
+     "run_share": 0.56
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 8
+  },
+  {
+   "away": "Michigan State",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 121,
+     "previous_site": "home",
+     "rest_days": 7.1
+    },
+    "home": {
+     "previous_game_total_plays": 129,
+     "previous_site": "away",
+     "rest_days": 7.0
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Indiana",
+     "defense_allowed_rate": 0.274,
+     "defense_pct": 97,
+     "edge": -92,
+     "offense": "Michigan State",
+     "offense_pct": 5,
+     "offense_rate": 0.245,
+     "unit": "stuff"
+    },
+    {
+     "defense": "Indiana",
+     "defense_allowed_rate": 0.058,
+     "defense_pct": 94,
+     "edge": -84,
+     "offense": "Michigan State",
+     "offense_pct": 10,
+     "offense_rate": 0.066,
+     "unit": "pass_expl"
+    },
+    {
+     "defense": "Michigan State",
+     "defense_allowed_rate": 3.236,
+     "defense_pct": 5,
+     "edge": 77,
+     "offense": "Indiana",
+     "offense_pct": 82,
+     "offense_rate": 2.917,
+     "unit": "ppd"
+    },
+    {
+     "defense": "Michigan State",
+     "defense_allowed_rate": 0.448,
+     "defense_pct": 29,
+     "edge": 68,
+     "offense": "Indiana",
+     "offense_pct": 97,
+     "offense_rate": 0.543,
+     "unit": "pass_sr"
+    }
+   ],
+   "expected": {
+    "home_margin": 29.7,
+    "home_win_probability": 0.962,
+    "range_80": [
+     7.9,
+     51.4
+    ],
+    "score": {
+     "Indiana": 43.2,
+     "Michigan State": 13.5
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 56.7,
+    "winner": "Indiana"
+   },
+   "game_id": "401752878",
+   "home": "Indiana",
+   "kickoff_utc": "2025-10-18T19:30:00.000Z",
+   "pregame_gap": 29.6,
+   "progression": {
+    "expected_plays_per_team": 58.0,
+    "favorite_path": {
+     "defense": "Michigan State",
+     "defense_allowed_rate": 3.236,
+     "defense_pct": 5,
+     "edge": 77,
+     "offense": "Indiana",
+     "offense_pct": 82,
+     "offense_rate": 2.917,
+     "unit": "ppd"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Indiana",
+     "defense_allowed_rate": 0.119,
+     "defense_pct": 78,
+     "edge": -1,
+     "offense": "Michigan State",
+     "offense_pct": 77,
+     "offense_rate": 0.055,
+     "unit": "to_drive"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Indiana": {
+     "defense_percentiles": {
+      "expl": 94,
+      "pass_expl": 94,
+      "pass_sr": 93,
+      "ppd": 96,
+      "rush_sr": 94,
+      "sack": 94,
+      "stuff": 97,
+      "third": 94,
+      "to_drive": 78
+     },
+     "offense_percentiles": {
+      "expl": 92,
+      "pass_expl": 93,
+      "pass_sr": 97,
+      "ppd": 82,
+      "rush_sr": 76,
+      "sack": 79,
+      "stuff": 70,
+      "third": 93,
+      "to_drive": 82
+     },
+     "plays_per_game": 60.2,
+     "prior_fbs_games": 5,
+     "run_share": 0.572
+    },
+    "Michigan State": {
+     "defense_percentiles": {
+      "expl": 24,
+      "pass_expl": 54,
+      "pass_sr": 29,
+      "ppd": 5,
+      "rush_sr": 16,
+      "sack": 60,
+      "stuff": 70,
+      "third": 32,
+      "to_drive": 26
+     },
+     "offense_percentiles": {
+      "expl": 37,
+      "pass_expl": 10,
+      "pass_sr": 39,
+      "ppd": 77,
+      "rush_sr": 40,
+      "sack": 34,
+      "stuff": 5,
+      "third": 45,
+      "to_drive": 77
+     },
+     "plays_per_game": 55.8,
+     "prior_fbs_games": 5,
+     "run_share": 0.504
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 8
+  },
+  {
+   "away": "Kent State",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 91,
+     "previous_site": "home",
+     "rest_days": 7.0
+    },
+    "home": {
+     "previous_game_total_plays": 124,
+     "previous_site": "away",
+     "rest_days": 7.1
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Toledo",
+     "defense_allowed_rate": 0.055,
+     "defense_pct": 99,
+     "edge": -96,
+     "offense": "Kent State",
+     "offense_pct": 3,
+     "offense_rate": 0.077,
+     "unit": "expl"
+    },
+    {
+     "defense": "Toledo",
+     "defense_allowed_rate": 0.295,
+     "defense_pct": 99,
+     "edge": -89,
+     "offense": "Kent State",
+     "offense_pct": 10,
+     "offense_rate": 0.34,
+     "unit": "pass_sr"
+    },
+    {
+     "defense": "Toledo",
+     "defense_allowed_rate": 1.258,
+     "defense_pct": 93,
+     "edge": -84,
+     "offense": "Kent State",
+     "offense_pct": 9,
+     "offense_rate": 1.27,
+     "unit": "ppd"
+    },
+    {
+     "defense": "Toledo",
+     "defense_allowed_rate": 0.245,
+     "defense_pct": 93,
+     "edge": -82,
+     "offense": "Kent State",
+     "offense_pct": 11,
+     "offense_rate": 0.232,
+     "unit": "stuff"
+    }
+   ],
+   "expected": {
+    "home_margin": 30.3,
+    "home_win_probability": 0.965,
+    "range_80": [
+     8.6,
+     52.1
+    ],
+    "score": {
+     "Kent State": 11.6,
+     "Toledo": 41.9
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 53.5,
+    "winner": "Toledo"
+   },
+   "game_id": "401762842",
+   "home": "Toledo",
+   "kickoff_utc": "2025-10-18T18:00:00.000Z",
+   "pregame_gap": 30.27,
+   "progression": {
+    "expected_plays_per_team": 47.4,
+    "favorite_path": {
+     "defense": "Kent State",
+     "defense_allowed_rate": 0.171,
+     "defense_pct": 2,
+     "edge": 70,
+     "offense": "Toledo",
+     "offense_pct": 72,
+     "offense_rate": 0.133,
+     "unit": "expl"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Toledo",
+     "defense_allowed_rate": 0.076,
+     "defense_pct": 46,
+     "edge": -11,
+     "offense": "Kent State",
+     "offense_pct": 35,
+     "offense_rate": 0.095,
+     "unit": "to_drive"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Kent State": {
+     "defense_percentiles": {
+      "expl": 2,
+      "pass_expl": 8,
+      "pass_sr": 10,
+      "ppd": 7,
+      "rush_sr": 4,
+      "sack": 28,
+      "stuff": 51,
+      "third": 11,
+      "to_drive": 38
+     },
+     "offense_percentiles": {
+      "expl": 3,
+      "pass_expl": 67,
+      "pass_sr": 10,
+      "ppd": 9,
+      "rush_sr": 4,
+      "sack": 11,
+      "stuff": 11,
+      "third": 2,
+      "to_drive": 35
+     },
+     "plays_per_game": 39.2,
+     "prior_fbs_games": 5,
+     "run_share": 0.513
+    },
+    "Toledo": {
+     "defense_percentiles": {
+      "expl": 99,
+      "pass_expl": 79,
+      "pass_sr": 99,
+      "ppd": 93,
+      "rush_sr": 78,
+      "sack": 81,
+      "stuff": 93,
+      "third": 68,
+      "to_drive": 46
+     },
+     "offense_percentiles": {
+      "expl": 72,
+      "pass_expl": 71,
+      "pass_sr": 59,
+      "ppd": 39,
+      "rush_sr": 39,
+      "sack": 79,
+      "stuff": 61,
+      "third": 12,
+      "to_drive": 54
+     },
+     "plays_per_game": 55.6,
+     "prior_fbs_games": 5,
+     "run_share": 0.513
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 8
+  },
+  {
+   "away": "Northern Illinois",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 134,
+     "previous_site": "away",
+     "rest_days": 7.1
+    },
+    "home": {
+     "previous_game_total_plays": 139,
+     "previous_site": "away",
+     "rest_days": 14.1
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Ohio",
+     "defense_allowed_rate": 0.319,
+     "defense_pct": 86,
+     "edge": -81,
+     "offense": "Northern Illinois",
+     "offense_pct": 5,
+     "offense_rate": 0.274,
+     "unit": "third"
+    },
+    {
+     "defense": "Northern Illinois",
+     "defense_allowed_rate": 0.057,
+     "defense_pct": 95,
+     "edge": -58,
+     "offense": "Ohio",
+     "offense_pct": 37,
+     "offense_rate": 0.09,
+     "unit": "pass_expl"
+    },
+    {
+     "defense": "Ohio",
+     "defense_allowed_rate": 2.066,
+     "defense_pct": 55,
+     "edge": -54,
+     "offense": "Northern Illinois",
+     "offense_pct": 1,
+     "offense_rate": 0.821,
+     "unit": "ppd"
+    },
+    {
+     "defense": "Northern Illinois",
+     "defense_allowed_rate": 0.158,
+     "defense_pct": 26,
+     "edge": 50,
+     "offense": "Ohio",
+     "offense_pct": 76,
+     "offense_rate": 0.16,
+     "unit": "stuff"
+    }
+   ],
+   "expected": {
+    "home_margin": 12.2,
+    "home_win_probability": 0.767,
+    "range_80": [
+     -9.6,
+     33.9
+    ],
+    "score": {
+     "Northern Illinois": 12.8,
+     "Ohio": 25.0
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 37.8,
+    "winner": "Ohio"
+   },
+   "game_id": "401762843",
+   "home": "Ohio",
+   "kickoff_utc": "2025-10-18T19:30:00.000Z",
+   "pregame_gap": 12.42,
+   "progression": {
+    "expected_plays_per_team": 62.0,
+    "favorite_path": {
+     "defense": "Northern Illinois",
+     "defense_allowed_rate": 0.158,
+     "defense_pct": 26,
+     "edge": 50,
+     "offense": "Ohio",
+     "offense_pct": 76,
+     "offense_rate": 0.16,
+     "unit": "stuff"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Ohio",
+     "defense_allowed_rate": 0.098,
+     "defense_pct": 65,
+     "edge": -7,
+     "offense": "Northern Illinois",
+     "offense_pct": 58,
+     "offense_rate": 0.071,
+     "unit": "to_drive"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Northern Illinois": {
+     "defense_percentiles": {
+      "expl": 67,
+      "pass_expl": 95,
+      "pass_sr": 73,
+      "ppd": 73,
+      "rush_sr": 46,
+      "sack": 20,
+      "stuff": 26,
+      "third": 62,
+      "to_drive": 23
+     },
+     "offense_percentiles": {
+      "expl": 3,
+      "pass_expl": 6,
+      "pass_sr": 1,
+      "ppd": 1,
+      "rush_sr": 0,
+      "sack": 48,
+      "stuff": 37,
+      "third": 5,
+      "to_drive": 58
+     },
+     "plays_per_game": 57.8,
+     "prior_fbs_games": 5,
+     "run_share": 0.582
+    },
+    "Ohio": {
+     "defense_percentiles": {
+      "expl": 15,
+      "pass_expl": 46,
+      "pass_sr": 35,
+      "ppd": 55,
+      "rush_sr": 44,
+      "sack": 71,
+      "stuff": 82,
+      "third": 86,
+      "to_drive": 65
+     },
+     "offense_percentiles": {
+      "expl": 67,
+      "pass_expl": 37,
+      "pass_sr": 54,
+      "ppd": 34,
+      "rush_sr": 12,
+      "sack": 21,
+      "stuff": 76,
+      "third": 38,
+      "to_drive": 62
+     },
+     "plays_per_game": 66.2,
+     "prior_fbs_games": 5,
+     "run_share": 0.52
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 8
+  },
+  {
+   "away": "Texas",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 142,
+     "previous_site": "away",
+     "rest_days": 6.9
+    },
+    "home": {
+     "previous_game_total_plays": 148,
+     "previous_site": "away",
+     "rest_days": 7.0
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Texas",
+     "defense_allowed_rate": 0.072,
+     "defense_pct": 84,
+     "edge": -74,
+     "offense": "Mississippi State",
+     "offense_pct": 10,
+     "offense_rate": 0.088,
+     "unit": "sack"
+    },
+    {
+     "defense": "Texas",
+     "defense_allowed_rate": 0.043,
+     "defense_pct": 99,
+     "edge": -64,
+     "offense": "Mississippi State",
+     "offense_pct": 35,
+     "offense_rate": 0.088,
+     "unit": "pass_expl"
+    },
+    {
+     "defense": "Mississippi State",
+     "defense_allowed_rate": 0.389,
+     "defense_pct": 73,
+     "edge": -63,
+     "offense": "Texas",
+     "offense_pct": 10,
+     "offense_rate": 0.346,
+     "unit": "pass_sr"
+    },
+    {
+     "defense": "Mississippi State",
+     "defense_allowed_rate": 0.12,
+     "defense_pct": 22,
+     "edge": 54,
+     "offense": "Texas",
+     "offense_pct": 76,
+     "offense_rate": 0.12,
+     "unit": "pass_expl"
+    }
+   ],
+   "expected": {
+    "home_margin": -12.4,
+    "home_win_probability": 0.229,
+    "range_80": [
+     -34.1,
+     9.4
+    ],
+    "score": {
+     "Mississippi State": 15.9,
+     "Texas": 28.3
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 44.2,
+    "winner": "Texas"
+   },
+   "game_id": "401752749",
+   "home": "Mississippi State",
+   "kickoff_utc": "2025-10-25T20:15:00.000Z",
+   "pregame_gap": -11.68,
+   "progression": {
+    "expected_plays_per_team": 61.8,
+    "favorite_path": {
+     "defense": "Mississippi State",
+     "defense_allowed_rate": 0.12,
+     "defense_pct": 22,
+     "edge": 54,
+     "offense": "Texas",
+     "offense_pct": 76,
+     "offense_rate": 0.12,
+     "unit": "pass_expl"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Texas",
+     "defense_allowed_rate": 0.356,
+     "defense_pct": 90,
+     "edge": -4,
+     "offense": "Mississippi State",
+     "offense_pct": 86,
+     "offense_rate": 0.486,
+     "unit": "rush_sr"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Mississippi State": {
+     "defense_percentiles": {
+      "expl": 26,
+      "pass_expl": 22,
+      "pass_sr": 73,
+      "ppd": 82,
+      "rush_sr": 24,
+      "sack": 37,
+      "stuff": 8,
+      "third": 62,
+      "to_drive": 65
+     },
+     "offense_percentiles": {
+      "expl": 58,
+      "pass_expl": 35,
+      "pass_sr": 30,
+      "ppd": 50,
+      "rush_sr": 86,
+      "sack": 10,
+      "stuff": 65,
+      "third": 73,
+      "to_drive": 72
+     },
+     "plays_per_game": 66.7,
+     "prior_fbs_games": 6,
+     "run_share": 0.542
+    },
+    "Texas": {
+     "defense_percentiles": {
+      "expl": 99,
+      "pass_expl": 99,
+      "pass_sr": 78,
+      "ppd": 99,
+      "rush_sr": 90,
+      "sack": 84,
+      "stuff": 87,
+      "third": 85,
+      "to_drive": 85
+     },
+     "offense_percentiles": {
+      "expl": 54,
+      "pass_expl": 76,
+      "pass_sr": 10,
+      "ppd": 40,
+      "rush_sr": 61,
+      "sack": 29,
+      "stuff": 9,
+      "third": 33,
+      "to_drive": 49
+     },
+     "plays_per_game": 57.0,
+     "prior_fbs_games": 7,
+     "run_share": 0.52
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 9
+  },
+  {
+   "away": "Alabama",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 138,
+     "previous_site": "home",
+     "rest_days": 6.8
+    },
+    "home": {
+     "previous_game_total_plays": 131,
+     "previous_site": "home",
+     "rest_days": 7.1
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Alabama",
+     "defense_allowed_rate": 1.603,
+     "defense_pct": 84,
+     "edge": -72,
+     "offense": "South Carolina",
+     "offense_pct": 12,
+     "offense_rate": 1.413,
+     "unit": "ppd"
+    },
+    {
+     "defense": "Alabama",
+     "defense_allowed_rate": 0.064,
+     "defense_pct": 70,
+     "edge": -69,
+     "offense": "South Carolina",
+     "offense_pct": 1,
+     "offense_rate": 0.117,
+     "unit": "sack"
+    },
+    {
+     "defense": "South Carolina",
+     "defense_allowed_rate": 0.445,
+     "defense_pct": 30,
+     "edge": 66,
+     "offense": "Alabama",
+     "offense_pct": 96,
+     "offense_rate": 0.524,
+     "unit": "pass_sr"
+    },
+    {
+     "defense": "South Carolina",
+     "defense_allowed_rate": 0.439,
+     "defense_pct": 29,
+     "edge": 64,
+     "offense": "Alabama",
+     "offense_pct": 93,
+     "offense_rate": 0.505,
+     "unit": "third"
+    }
+   ],
+   "expected": {
+    "home_margin": -10.7,
+    "home_win_probability": 0.262,
+    "range_80": [
+     -32.4,
+     11.1
+    ],
+    "score": {
+     "Alabama": 28.3,
+     "South Carolina": 17.6
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 45.8,
+    "winner": "Alabama"
+   },
+   "game_id": "401752751",
+   "home": "South Carolina",
+   "kickoff_utc": "2025-10-25T19:30:00.000Z",
+   "pregame_gap": -9.99,
+   "progression": {
+    "expected_plays_per_team": 60.1,
+    "favorite_path": {
+     "defense": "South Carolina",
+     "defense_allowed_rate": 0.445,
+     "defense_pct": 30,
+     "edge": 66,
+     "offense": "Alabama",
+     "offense_pct": 96,
+     "offense_rate": 0.524,
+     "unit": "pass_sr"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Alabama",
+     "defense_allowed_rate": 0.157,
+     "defense_pct": 26,
+     "edge": 45,
+     "offense": "South Carolina",
+     "offense_pct": 71,
+     "offense_rate": 0.162,
+     "unit": "stuff"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Alabama": {
+     "defense_percentiles": {
+      "expl": 43,
+      "pass_expl": 87,
+      "pass_sr": 61,
+      "ppd": 84,
+      "rush_sr": 47,
+      "sack": 70,
+      "stuff": 26,
+      "third": 59,
+      "to_drive": 86
+     },
+     "offense_percentiles": {
+      "expl": 48,
+      "pass_expl": 72,
+      "pass_sr": 96,
+      "ppd": 96,
+      "rush_sr": 35,
+      "sack": 44,
+      "stuff": 53,
+      "third": 93,
+      "to_drive": 96
+     },
+     "plays_per_game": 61.7,
+     "prior_fbs_games": 7,
+     "run_share": 0.467
+    },
+    "South Carolina": {
+     "defense_percentiles": {
+      "expl": 49,
+      "pass_expl": 62,
+      "pass_sr": 30,
+      "ppd": 71,
+      "rush_sr": 48,
+      "sack": 39,
+      "stuff": 61,
+      "third": 29,
+      "to_drive": 91
+     },
+     "offense_percentiles": {
+      "expl": 52,
+      "pass_expl": 44,
+      "pass_sr": 20,
+      "ppd": 12,
+      "rush_sr": 7,
+      "sack": 1,
+      "stuff": 71,
+      "third": 24,
+      "to_drive": 74
+     },
+     "plays_per_game": 58.5,
+     "prior_fbs_games": 6,
+     "run_share": 0.533
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 9
+  },
+  {
+   "away": "Wisconsin",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 87,
+     "previous_site": "home",
+     "rest_days": 7.1
+    },
+    "home": {
+     "previous_game_total_plays": 67,
+     "previous_site": "away",
+     "rest_days": 7.0
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Oregon",
+     "defense_allowed_rate": 0.076,
+     "defense_pct": 96,
+     "edge": -94,
+     "offense": "Wisconsin",
+     "offense_pct": 2,
+     "offense_rate": 0.083,
+     "unit": "expl"
+    },
+    {
+     "defense": "Wisconsin",
+     "defense_allowed_rate": 0.512,
+     "defense_pct": 4,
+     "edge": 78,
+     "offense": "Oregon",
+     "offense_pct": 82,
+     "offense_rate": 0.468,
+     "unit": "pass_sr"
+    },
+    {
+     "defense": "Oregon",
+     "defense_allowed_rate": 0.08,
+     "defense_pct": 82,
+     "edge": -76,
+     "offense": "Wisconsin",
+     "offense_pct": 6,
+     "offense_rate": 0.064,
+     "unit": "pass_expl"
+    },
+    {
+     "defense": "Oregon",
+     "defense_allowed_rate": 0.314,
+     "defense_pct": 89,
+     "edge": -76,
+     "offense": "Wisconsin",
+     "offense_pct": 13,
+     "offense_rate": 0.341,
+     "unit": "third"
+    }
+   ],
+   "expected": {
+    "home_margin": 27.1,
+    "home_win_probability": 0.948,
+    "range_80": [
+     5.3,
+     48.9
+    ],
+    "score": {
+     "Oregon": 37.0,
+     "Wisconsin": 9.9
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 47.0,
+    "winner": "Oregon"
+   },
+   "game_id": "401752886",
+   "home": "Oregon",
+   "kickoff_utc": "2025-10-25T23:00:00.000Z",
+   "pregame_gap": 27.09,
+   "progression": {
+    "expected_plays_per_team": 48.9,
+    "favorite_path": {
+     "defense": "Wisconsin",
+     "defense_allowed_rate": 0.512,
+     "defense_pct": 4,
+     "edge": 78,
+     "offense": "Oregon",
+     "offense_pct": 82,
+     "offense_rate": 0.468,
+     "unit": "pass_sr"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Oregon",
+     "defense_allowed_rate": 0.163,
+     "defense_pct": 33,
+     "edge": 49,
+     "offense": "Wisconsin",
+     "offense_pct": 82,
+     "offense_rate": 0.148,
+     "unit": "stuff"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Oregon": {
+     "defense_percentiles": {
+      "expl": 96,
+      "pass_expl": 82,
+      "pass_sr": 85,
+      "ppd": 90,
+      "rush_sr": 79,
+      "sack": 27,
+      "stuff": 33,
+      "third": 89,
+      "to_drive": 77
+     },
+     "offense_percentiles": {
+      "expl": 96,
+      "pass_expl": 96,
+      "pass_sr": 82,
+      "ppd": 91,
+      "rush_sr": 95,
+      "sack": 82,
+      "stuff": 89,
+      "third": 79,
+      "to_drive": 81
+     },
+     "plays_per_game": 51.2,
+     "prior_fbs_games": 6,
+     "run_share": 0.495
+    },
+    "Wisconsin": {
+     "defense_percentiles": {
+      "expl": 51,
+      "pass_expl": 25,
+      "pass_sr": 4,
+      "ppd": 36,
+      "rush_sr": 40,
+      "sack": 48,
+      "stuff": 76,
+      "third": 77,
+      "to_drive": 23
+     },
+     "offense_percentiles": {
+      "expl": 2,
+      "pass_expl": 6,
+      "pass_sr": 29,
+      "ppd": 18,
+      "rush_sr": 17,
+      "sack": 10,
+      "stuff": 82,
+      "third": 13,
+      "to_drive": 4
+     },
+     "plays_per_game": 46.7,
+     "prior_fbs_games": 7,
+     "run_share": 0.52
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 9
+  },
+  {
+   "away": "Akron",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 137,
+     "previous_site": "away",
+     "rest_days": 6.9
+    },
+    "home": {
+     "previous_game_total_plays": 151,
+     "previous_site": "away",
+     "rest_days": 6.9
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Buffalo",
+     "defense_allowed_rate": 0.084,
+     "defense_pct": 92,
+     "edge": -90,
+     "offense": "Akron",
+     "offense_pct": 2,
+     "offense_rate": 0.081,
+     "unit": "expl"
+    },
+    {
+     "defense": "Akron",
+     "defense_allowed_rate": 0.048,
+     "defense_pct": 14,
+     "edge": 82,
+     "offense": "Buffalo",
+     "offense_pct": 96,
+     "offense_rate": 0.027,
+     "unit": "to_drive"
+    },
+    {
+     "defense": "Buffalo",
+     "defense_allowed_rate": 1.707,
+     "defense_pct": 81,
+     "edge": -78,
+     "offense": "Akron",
+     "offense_pct": 3,
+     "offense_rate": 1.093,
+     "unit": "ppd"
+    },
+    {
+     "defense": "Buffalo",
+     "defense_allowed_rate": 0.079,
+     "defense_pct": 91,
+     "edge": -76,
+     "offense": "Akron",
+     "offense_pct": 15,
+     "offense_rate": 0.081,
+     "unit": "sack"
+    }
+   ],
+   "expected": {
+    "home_margin": 11.8,
+    "home_win_probability": 0.76,
+    "range_80": [
+     -10.0,
+     33.6
+    ],
+    "score": {
+     "Akron": 17.5,
+     "Buffalo": 29.3
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 46.8,
+    "winner": "Buffalo"
+   },
+   "game_id": "401762844",
+   "home": "Buffalo",
+   "kickoff_utc": "2025-10-25T17:00:00.000Z",
+   "pregame_gap": 12.07,
+   "progression": {
+    "expected_plays_per_team": 62.8,
+    "favorite_path": {
+     "defense": "Akron",
+     "defense_allowed_rate": 0.048,
+     "defense_pct": 14,
+     "edge": 82,
+     "offense": "Buffalo",
+     "offense_pct": 96,
+     "offense_rate": 0.027,
+     "unit": "to_drive"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Buffalo",
+     "defense_allowed_rate": 0.027,
+     "defense_pct": 4,
+     "edge": 50,
+     "offense": "Akron",
+     "offense_pct": 54,
+     "offense_rate": 0.081,
+     "unit": "to_drive"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Akron": {
+     "defense_percentiles": {
+      "expl": 17,
+      "pass_expl": 13,
+      "pass_sr": 53,
+      "ppd": 22,
+      "rush_sr": 54,
+      "sack": 49,
+      "stuff": 85,
+      "third": 41,
+      "to_drive": 14
+     },
+     "offense_percentiles": {
+      "expl": 2,
+      "pass_expl": 1,
+      "pass_sr": 9,
+      "ppd": 3,
+      "rush_sr": 32,
+      "sack": 15,
+      "stuff": 13,
+      "third": 6,
+      "to_drive": 54
+     },
+     "plays_per_game": 58.0,
+     "prior_fbs_games": 7,
+     "run_share": 0.451
+    },
+    "Buffalo": {
+     "defense_percentiles": {
+      "expl": 92,
+      "pass_expl": 74,
+      "pass_sr": 56,
+      "ppd": 81,
+      "rush_sr": 72,
+      "sack": 91,
+      "stuff": 16,
+      "third": 15,
+      "to_drive": 4
+     },
+     "offense_percentiles": {
+      "expl": 7,
+      "pass_expl": 20,
+      "pass_sr": 38,
+      "ppd": 54,
+      "rush_sr": 14,
+      "sack": 93,
+      "stuff": 67,
+      "third": 14,
+      "to_drive": 96
+     },
+     "plays_per_game": 67.7,
+     "prior_fbs_games": 6,
+     "run_share": 0.446
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 9
+  },
+  {
+   "away": "Kentucky",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 121,
+     "previous_site": "home",
+     "rest_days": 7.0
+    },
+    "home": {
+     "previous_game_total_plays": 115,
+     "previous_site": "away",
+     "rest_days": 7.3
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Auburn",
+     "defense_allowed_rate": 0.072,
+     "defense_pct": 88,
+     "edge": -59,
+     "offense": "Kentucky",
+     "offense_pct": 29,
+     "offense_rate": 0.061,
+     "unit": "sack"
+    },
+    {
+     "defense": "Kentucky",
+     "defense_allowed_rate": 0.073,
+     "defense_pct": 38,
+     "edge": 58,
+     "offense": "Auburn",
+     "offense_pct": 96,
+     "offense_rate": 0.034,
+     "unit": "to_drive"
+    },
+    {
+     "defense": "Auburn",
+     "defense_allowed_rate": 0.296,
+     "defense_pct": 99,
+     "edge": -56,
+     "offense": "Kentucky",
+     "offense_pct": 43,
+     "offense_rate": 0.19,
+     "unit": "stuff"
+    },
+    {
+     "defense": "Auburn",
+     "defense_allowed_rate": 0.096,
+     "defense_pct": 79,
+     "edge": -53,
+     "offense": "Kentucky",
+     "offense_pct": 26,
+     "offense_rate": 0.103,
+     "unit": "expl"
+    }
+   ],
+   "expected": {
+    "home_margin": 9.7,
+    "home_win_probability": 0.72,
+    "range_80": [
+     -12.0,
+     31.5
+    ],
+    "score": {
+     "Auburn": 29.3,
+     "Kentucky": 19.5
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 48.8,
+    "winner": "Auburn"
+   },
+   "game_id": "401752754",
+   "home": "Auburn",
+   "kickoff_utc": "2025-11-01T23:30:00.000Z",
+   "pregame_gap": 10.04,
+   "progression": {
+    "expected_plays_per_team": 63.4,
+    "favorite_path": {
+     "defense": "Kentucky",
+     "defense_allowed_rate": 0.073,
+     "defense_pct": 38,
+     "edge": 58,
+     "offense": "Auburn",
+     "offense_pct": 96,
+     "offense_rate": 0.034,
+     "unit": "to_drive"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Auburn",
+     "defense_allowed_rate": 0.106,
+     "defense_pct": 40,
+     "edge": 2,
+     "offense": "Kentucky",
+     "offense_pct": 42,
+     "offense_rate": 0.096,
+     "unit": "pass_expl"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Auburn": {
+     "defense_percentiles": {
+      "expl": 79,
+      "pass_expl": 40,
+      "pass_sr": 34,
+      "ppd": 79,
+      "rush_sr": 98,
+      "sack": 88,
+      "stuff": 99,
+      "third": 84,
+      "to_drive": 55
+     },
+     "offense_percentiles": {
+      "expl": 33,
+      "pass_expl": 9,
+      "pass_sr": 20,
+      "ppd": 32,
+      "rush_sr": 90,
+      "sack": 2,
+      "stuff": 87,
+      "third": 29,
+      "to_drive": 96
+     },
+     "plays_per_game": 64.2,
+     "prior_fbs_games": 8,
+     "run_share": 0.532
+    },
+    "Kentucky": {
+     "defense_percentiles": {
+      "expl": 27,
+      "pass_expl": 1,
+      "pass_sr": 24,
+      "ppd": 29,
+      "rush_sr": 64,
+      "sack": 38,
+      "stuff": 72,
+      "third": 40,
+      "to_drive": 38
+     },
+     "offense_percentiles": {
+      "expl": 26,
+      "pass_expl": 42,
+      "pass_sr": 34,
+      "ppd": 36,
+      "rush_sr": 66,
+      "sack": 29,
+      "stuff": 43,
+      "third": 54,
+      "to_drive": 31
+     },
+     "plays_per_game": 62.6,
+     "prior_fbs_games": 7,
+     "run_share": 0.54
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 10
+  },
+  {
+   "away": "Purdue",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 126,
+     "previous_site": "home",
+     "rest_days": 7.3
+    },
+    "home": {
+     "previous_game_total_plays": 140,
+     "previous_site": "away",
+     "rest_days": 7.0
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Michigan",
+     "defense_allowed_rate": 0.14,
+     "defense_pct": 89,
+     "edge": -78,
+     "offense": "Purdue",
+     "offense_pct": 11,
+     "offense_rate": 0.128,
+     "unit": "to_drive"
+    },
+    {
+     "defense": "Purdue",
+     "defense_allowed_rate": 0.051,
+     "defense_pct": 16,
+     "edge": 72,
+     "offense": "Michigan",
+     "offense_pct": 88,
+     "offense_rate": 0.053,
+     "unit": "to_drive"
+    },
+    {
+     "defense": "Purdue",
+     "defense_allowed_rate": 0.148,
+     "defense_pct": 11,
+     "edge": 63,
+     "offense": "Michigan",
+     "offense_pct": 74,
+     "offense_rate": 0.131,
+     "unit": "expl"
+    },
+    {
+     "defense": "Michigan",
+     "defense_allowed_rate": 1.495,
+     "defense_pct": 88,
+     "edge": -57,
+     "offense": "Purdue",
+     "offense_pct": 31,
+     "offense_rate": 1.91,
+     "unit": "ppd"
+    }
+   ],
+   "expected": {
+    "home_margin": 23.5,
+    "home_win_probability": 0.92,
+    "range_80": [
+     1.7,
+     45.3
+    ],
+    "score": {
+     "Michigan": 36.0,
+     "Purdue": 12.5
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 48.5,
+    "winner": "Michigan"
+   },
+   "game_id": "401752890",
+   "home": "Michigan",
+   "kickoff_utc": "2025-11-01T23:00:00.000Z",
+   "pregame_gap": 23.55,
+   "progression": {
+    "expected_plays_per_team": 58.8,
+    "favorite_path": {
+     "defense": "Purdue",
+     "defense_allowed_rate": 0.051,
+     "defense_pct": 16,
+     "edge": 72,
+     "offense": "Michigan",
+     "offense_pct": 88,
+     "offense_rate": 0.053,
+     "unit": "to_drive"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Michigan",
+     "defense_allowed_rate": 0.158,
+     "defense_pct": 23,
+     "edge": 43,
+     "offense": "Purdue",
+     "offense_pct": 66,
+     "offense_rate": 0.167,
+     "unit": "stuff"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Michigan": {
+     "defense_percentiles": {
+      "expl": 88,
+      "pass_expl": 74,
+      "pass_sr": 32,
+      "ppd": 88,
+      "rush_sr": 60,
+      "sack": 89,
+      "stuff": 23,
+      "third": 56,
+      "to_drive": 89
+     },
+     "offense_percentiles": {
+      "expl": 74,
+      "pass_expl": 57,
+      "pass_sr": 57,
+      "ppd": 60,
+      "rush_sr": 74,
+      "sack": 62,
+      "stuff": 99,
+      "third": 57,
+      "to_drive": 88
+     },
+     "plays_per_game": 58.2,
+     "prior_fbs_games": 8,
+     "run_share": 0.552
+    },
+    "Purdue": {
+     "defense_percentiles": {
+      "expl": 11,
+      "pass_expl": 12,
+      "pass_sr": 21,
+      "ppd": 44,
+      "rush_sr": 56,
+      "sack": 75,
+      "stuff": 79,
+      "third": 71,
+      "to_drive": 16
+     },
+     "offense_percentiles": {
+      "expl": 72,
+      "pass_expl": 54,
+      "pass_sr": 64,
+      "ppd": 31,
+      "rush_sr": 65,
+      "sack": 66,
+      "stuff": 66,
+      "third": 41,
+      "to_drive": 11
+     },
+     "plays_per_game": 59.3,
+     "prior_fbs_games": 7,
+     "run_share": 0.412
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 10
+  },
+  {
+   "away": "UAB",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 127,
+     "previous_site": "home",
+     "rest_days": 13.8
+    },
+    "home": {
+     "previous_game_total_plays": 152,
+     "previous_site": "away",
+     "rest_days": 6.9
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "UAB",
+     "defense_allowed_rate": 0.063,
+     "defense_pct": 30,
+     "edge": 69,
+     "offense": "UConn",
+     "offense_pct": 99,
+     "offense_rate": 0.0,
+     "unit": "to_drive"
+    },
+    {
+     "defense": "UAB",
+     "defense_allowed_rate": 3.302,
+     "defense_pct": 3,
+     "edge": 66,
+     "offense": "UConn",
+     "offense_pct": 69,
+     "offense_rate": 2.528,
+     "unit": "ppd"
+    },
+    {
+     "defense": "UConn",
+     "defense_allowed_rate": 0.093,
+     "defense_pct": 95,
+     "edge": -62,
+     "offense": "UAB",
+     "offense_pct": 33,
+     "offense_rate": 0.06,
+     "unit": "sack"
+    },
+    {
+     "defense": "UAB",
+     "defense_allowed_rate": 0.047,
+     "defense_pct": 43,
+     "edge": 50,
+     "offense": "UConn",
+     "offense_pct": 93,
+     "offense_rate": 0.021,
+     "unit": "sack"
+    }
+   ],
+   "expected": {
+    "home_margin": 13.7,
+    "home_win_probability": 0.795,
+    "range_80": [
+     -8.0,
+     35.5
+    ],
+    "score": {
+     "UAB": 24.1,
+     "UConn": 37.9
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 62.0,
+    "winner": "UConn"
+   },
+   "game_id": "401757173",
+   "home": "UConn",
+   "kickoff_utc": "2025-11-01T16:00:00.000Z",
+   "pregame_gap": 13.97,
+   "progression": {
+    "expected_plays_per_team": 59.1,
+    "favorite_path": {
+     "defense": "UAB",
+     "defense_allowed_rate": 0.063,
+     "defense_pct": 30,
+     "edge": 69,
+     "offense": "UConn",
+     "offense_pct": 99,
+     "offense_rate": 0.0,
+     "unit": "to_drive"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "UConn",
+     "defense_allowed_rate": 0.139,
+     "defense_pct": 7,
+     "edge": 41,
+     "offense": "UAB",
+     "offense_pct": 48,
+     "offense_rate": 0.186,
+     "unit": "stuff"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "UAB": {
+     "defense_percentiles": {
+      "expl": 22,
+      "pass_expl": 9,
+      "pass_sr": 37,
+      "ppd": 3,
+      "rush_sr": 1,
+      "sack": 43,
+      "stuff": 0,
+      "third": 29,
+      "to_drive": 30
+     },
+     "offense_percentiles": {
+      "expl": 32,
+      "pass_expl": 56,
+      "pass_sr": 47,
+      "ppd": 43,
+      "rush_sr": 15,
+      "sack": 33,
+      "stuff": 48,
+      "third": 79,
+      "to_drive": 12
+     },
+     "plays_per_game": 55.5,
+     "prior_fbs_games": 6,
+     "run_share": 0.391
+    },
+    "UConn": {
+     "defense_percentiles": {
+      "expl": 37,
+      "pass_expl": 76,
+      "pass_sr": 45,
+      "ppd": 68,
+      "rush_sr": 21,
+      "sack": 95,
+      "stuff": 7,
+      "third": 91,
+      "to_drive": 47
+     },
+     "offense_percentiles": {
+      "expl": 31,
+      "pass_expl": 45,
+      "pass_sr": 57,
+      "ppd": 69,
+      "rush_sr": 36,
+      "sack": 93,
+      "stuff": 35,
+      "third": 20,
+      "to_drive": 99
+     },
+     "plays_per_game": 62.7,
+     "prior_fbs_games": 7,
+     "run_share": 0.443
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 10
+  },
+  {
+   "away": "Florida International",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 130,
+     "previous_site": "home",
+     "rest_days": 8.0
+    },
+    "home": {
+     "previous_game_total_plays": 135,
+     "previous_site": "away",
+     "rest_days": 7.0
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Florida International",
+     "defense_allowed_rate": 0.156,
+     "defense_pct": 4,
+     "edge": 86,
+     "offense": "Missouri State",
+     "offense_pct": 90,
+     "offense_rate": 0.148,
+     "unit": "expl"
+    },
+    {
+     "defense": "Missouri State",
+     "defense_allowed_rate": 0.089,
+     "defense_pct": 65,
+     "edge": -62,
+     "offense": "Florida International",
+     "offense_pct": 3,
+     "offense_rate": 0.061,
+     "unit": "pass_expl"
+    },
+    {
+     "defense": "Florida International",
+     "defense_allowed_rate": 0.111,
+     "defense_pct": 34,
+     "edge": 57,
+     "offense": "Missouri State",
+     "offense_pct": 91,
+     "offense_rate": 0.141,
+     "unit": "pass_expl"
+    },
+    {
+     "defense": "Missouri State",
+     "defense_allowed_rate": 0.179,
+     "defense_pct": 50,
+     "edge": -37,
+     "offense": "Florida International",
+     "offense_pct": 13,
+     "offense_rate": 0.223,
+     "unit": "stuff"
+    }
+   ],
+   "expected": {
+    "home_margin": 8.0,
+    "home_win_probability": 0.683,
+    "range_80": [
+     -13.8,
+     29.7
+    ],
+    "score": {
+     "Florida International": 21.6,
+     "Missouri State": 29.6
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 51.2,
+    "winner": "Missouri State"
+   },
+   "game_id": "401757291",
+   "home": "Missouri State",
+   "kickoff_utc": "2025-10-30T00:00:00.000Z",
+   "pregame_gap": 8.3,
+   "progression": {
+    "expected_plays_per_team": 60.8,
+    "favorite_path": {
+     "defense": "Florida International",
+     "defense_allowed_rate": 0.156,
+     "defense_pct": 4,
+     "edge": 86,
+     "offense": "Missouri State",
+     "offense_pct": 90,
+     "offense_rate": 0.148,
+     "unit": "expl"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Missouri State",
+     "defense_allowed_rate": 0.052,
+     "defense_pct": 50,
+     "edge": 19,
+     "offense": "Florida International",
+     "offense_pct": 69,
+     "offense_rate": 0.039,
+     "unit": "sack"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Florida International": {
+     "defense_percentiles": {
+      "expl": 4,
+      "pass_expl": 34,
+      "pass_sr": 62,
+      "ppd": 34,
+      "rush_sr": 29,
+      "sack": 18,
+      "stuff": 5,
+      "third": 20,
+      "to_drive": 64
+     },
+     "offense_percentiles": {
+      "expl": 28,
+      "pass_expl": 3,
+      "pass_sr": 24,
+      "ppd": 19,
+      "rush_sr": 19,
+      "sack": 69,
+      "stuff": 13,
+      "third": 10,
+      "to_drive": 22
+     },
+     "plays_per_game": 61.8,
+     "prior_fbs_games": 6,
+     "run_share": 0.505
+    },
+    "Missouri State": {
+     "defense_percentiles": {
+      "expl": 46,
+      "pass_expl": 65,
+      "pass_sr": 8,
+      "ppd": 33,
+      "rush_sr": 15,
+      "sack": 50,
+      "stuff": 50,
+      "third": 32,
+      "to_drive": 51
+     },
+     "offense_percentiles": {
+      "expl": 90,
+      "pass_expl": 91,
+      "pass_sr": 33,
+      "ppd": 20,
+      "rush_sr": 26,
+      "sack": 14,
+      "stuff": 1,
+      "third": 4,
+      "to_drive": 34
+     },
+     "plays_per_game": 59.7,
+     "prior_fbs_games": 6,
+     "run_share": 0.416
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 10
+  },
+  {
+   "away": "Nebraska",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 121,
+     "previous_site": "home",
+     "rest_days": 7.1
+    },
+    "home": {
+     "previous_game_total_plays": 70,
+     "previous_site": "away",
+     "rest_days": 14.4
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Nebraska",
+     "defense_allowed_rate": 0.062,
+     "defense_pct": 98,
+     "edge": -94,
+     "offense": "UCLA",
+     "offense_pct": 4,
+     "offense_rate": 0.065,
+     "unit": "pass_expl"
+    },
+    {
+     "defense": "UCLA",
+     "defense_allowed_rate": 0.128,
+     "defense_pct": 4,
+     "edge": 81,
+     "offense": "Nebraska",
+     "offense_pct": 85,
+     "offense_rate": 0.149,
+     "unit": "stuff"
+    },
+    {
+     "defense": "UCLA",
+     "defense_allowed_rate": 0.514,
+     "defense_pct": 0,
+     "edge": 75,
+     "offense": "Nebraska",
+     "offense_pct": 75,
+     "offense_rate": 0.466,
+     "unit": "rush_sr"
+    },
+    {
+     "defense": "Nebraska",
+     "defense_allowed_rate": 0.337,
+     "defense_pct": 86,
+     "edge": -74,
+     "offense": "UCLA",
+     "offense_pct": 12,
+     "offense_rate": 0.337,
+     "unit": "third"
+    }
+   ],
+   "expected": {
+    "home_margin": -6.0,
+    "home_win_probability": 0.36,
+    "range_80": [
+     -27.7,
+     15.8
+    ],
+    "score": {
+     "Nebraska": 28.6,
+     "UCLA": 22.6
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 51.2,
+    "winner": "Nebraska"
+   },
+   "game_id": "401752895",
+   "home": "UCLA",
+   "kickoff_utc": "2025-11-09T02:00:00.000Z",
+   "pregame_gap": -5.38,
+   "progression": {
+    "expected_plays_per_team": 58.4,
+    "favorite_path": {
+     "defense": "UCLA",
+     "defense_allowed_rate": 0.128,
+     "defense_pct": 4,
+     "edge": 81,
+     "offense": "Nebraska",
+     "offense_pct": 85,
+     "offense_rate": 0.149,
+     "unit": "stuff"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Nebraska",
+     "defense_allowed_rate": 0.448,
+     "defense_pct": 36,
+     "edge": 44,
+     "offense": "UCLA",
+     "offense_pct": 80,
+     "offense_rate": 0.468,
+     "unit": "rush_sr"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Nebraska": {
+     "defense_percentiles": {
+      "expl": 43,
+      "pass_expl": 98,
+      "pass_sr": 93,
+      "ppd": 82,
+      "rush_sr": 36,
+      "sack": 38,
+      "stuff": 35,
+      "third": 86,
+      "to_drive": 53
+     },
+     "offense_percentiles": {
+      "expl": 43,
+      "pass_expl": 24,
+      "pass_sr": 76,
+      "ppd": 62,
+      "rush_sr": 75,
+      "sack": 4,
+      "stuff": 85,
+      "third": 74,
+      "to_drive": 50
+     },
+     "plays_per_game": 59.6,
+     "prior_fbs_games": 8,
+     "run_share": 0.469
+    },
+    "UCLA": {
+     "defense_percentiles": {
+      "expl": 50,
+      "pass_expl": 80,
+      "pass_sr": 26,
+      "ppd": 17,
+      "rush_sr": 0,
+      "sack": 5,
+      "stuff": 4,
+      "third": 0,
+      "to_drive": 43
+     },
+     "offense_percentiles": {
+      "expl": 38,
+      "pass_expl": 4,
+      "pass_sr": 51,
+      "ppd": 29,
+      "rush_sr": 80,
+      "sack": 24,
+      "stuff": 57,
+      "third": 12,
+      "to_drive": 23
+     },
+     "plays_per_game": 57.2,
+     "prior_fbs_games": 8,
+     "run_share": 0.49
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 11
+  },
+  {
+   "away": "Florida State",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 94,
+     "previous_site": "home",
+     "rest_days": 7.0
+    },
+    "home": {
+     "previous_game_total_plays": 136,
+     "previous_site": "home",
+     "rest_days": 7.3
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Florida State",
+     "defense_allowed_rate": 0.108,
+     "defense_pct": 72,
+     "edge": -57,
+     "offense": "Clemson",
+     "offense_pct": 15,
+     "offense_rate": 0.121,
+     "unit": "to_drive"
+    },
+    {
+     "defense": "Florida State",
+     "defense_allowed_rate": 0.087,
+     "defense_pct": 90,
+     "edge": -41,
+     "offense": "Clemson",
+     "offense_pct": 49,
+     "offense_rate": 0.114,
+     "unit": "expl"
+    },
+    {
+     "defense": "Florida State",
+     "defense_allowed_rate": 0.426,
+     "defense_pct": 46,
+     "edge": 30,
+     "offense": "Clemson",
+     "offense_pct": 76,
+     "offense_rate": 0.456,
+     "unit": "pass_sr"
+    },
+    {
+     "defense": "Florida State",
+     "defense_allowed_rate": 0.365,
+     "defense_pct": 74,
+     "edge": -30,
+     "offense": "Clemson",
+     "offense_pct": 44,
+     "offense_rate": 0.388,
+     "unit": "third"
+    }
+   ],
+   "expected": {
+    "home_margin": 4.1,
+    "home_win_probability": 0.597,
+    "range_80": [
+     -17.7,
+     25.9
+    ],
+    "score": {
+     "Clemson": 29.6,
+     "Florida State": 25.5
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 55.1,
+    "winner": "Clemson"
+   },
+   "game_id": "401754586",
+   "home": "Clemson",
+   "kickoff_utc": "2025-11-09T00:00:00.000Z",
+   "pregame_gap": 4.52,
+   "progression": {
+    "expected_plays_per_team": 62.3,
+    "favorite_path": {
+     "defense": "Florida State",
+     "defense_allowed_rate": 0.426,
+     "defense_pct": 46,
+     "edge": 30,
+     "offense": "Clemson",
+     "offense_pct": 76,
+     "offense_rate": 0.456,
+     "unit": "pass_sr"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Clemson",
+     "defense_allowed_rate": 1.793,
+     "defense_pct": 78,
+     "edge": 20,
+     "offense": "Florida State",
+     "offense_pct": 98,
+     "offense_rate": 3.432,
+     "unit": "ppd"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Clemson": {
+     "defense_percentiles": {
+      "expl": 83,
+      "pass_expl": 89,
+      "pass_sr": 71,
+      "ppd": 78,
+      "rush_sr": 86,
+      "sack": 55,
+      "stuff": 93,
+      "third": 82,
+      "to_drive": 15
+     },
+     "offense_percentiles": {
+      "expl": 49,
+      "pass_expl": 64,
+      "pass_sr": 76,
+      "ppd": 65,
+      "rush_sr": 74,
+      "sack": 85,
+      "stuff": 62,
+      "third": 44,
+      "to_drive": 15
+     },
+     "plays_per_game": 61.4,
+     "prior_fbs_games": 8,
+     "run_share": 0.411
+    },
+    "Florida State": {
+     "defense_percentiles": {
+      "expl": 90,
+      "pass_expl": 51,
+      "pass_sr": 46,
+      "ppd": 75,
+      "rush_sr": 75,
+      "sack": 69,
+      "stuff": 49,
+      "third": 74,
+      "to_drive": 72
+     },
+     "offense_percentiles": {
+      "expl": 95,
+      "pass_expl": 96,
+      "pass_sr": 63,
+      "ppd": 98,
+      "rush_sr": 94,
+      "sack": 33,
+      "stuff": 93,
+      "third": 94,
+      "to_drive": 33
+     },
+     "plays_per_game": 63.3,
+     "prior_fbs_games": 7,
+     "run_share": 0.581
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 11
+  },
+  {
+   "away": "Charlotte",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 128,
+     "previous_site": "home",
+     "rest_days": 14.9
+    },
+    "home": {
+     "previous_game_total_plays": 106,
+     "previous_site": "away",
+     "rest_days": 7.1
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "East Carolina",
+     "defense_allowed_rate": 1.444,
+     "defense_pct": 90,
+     "edge": -85,
+     "offense": "Charlotte",
+     "offense_pct": 5,
+     "offense_rate": 1.193,
+     "unit": "ppd"
+    },
+    {
+     "defense": "Charlotte",
+     "defense_allowed_rate": 0.508,
+     "defense_pct": 4,
+     "edge": 84,
+     "offense": "East Carolina",
+     "offense_pct": 88,
+     "offense_rate": 0.477,
+     "unit": "pass_sr"
+    },
+    {
+     "defense": "East Carolina",
+     "defense_allowed_rate": 0.27,
+     "defense_pct": 96,
+     "edge": -84,
+     "offense": "Charlotte",
+     "offense_pct": 12,
+     "offense_rate": 0.226,
+     "unit": "stuff"
+    },
+    {
+     "defense": "East Carolina",
+     "defense_allowed_rate": 0.377,
+     "defense_pct": 87,
+     "edge": -83,
+     "offense": "Charlotte",
+     "offense_pct": 4,
+     "offense_rate": 0.34,
+     "unit": "rush_sr"
+    }
+   ],
+   "expected": {
+    "home_margin": 29.7,
+    "home_win_probability": 0.962,
+    "range_80": [
+     7.9,
+     51.4
+    ],
+    "score": {
+     "Charlotte": 9.9,
+     "East Carolina": 39.6
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 49.5,
+    "winner": "East Carolina"
+   },
+   "game_id": "401762504",
+   "home": "East Carolina",
+   "kickoff_utc": "2025-11-08T20:00:00.000Z",
+   "pregame_gap": 29.63,
+   "progression": {
+    "expected_plays_per_team": 63.9,
+    "favorite_path": {
+     "defense": "Charlotte",
+     "defense_allowed_rate": 0.508,
+     "defense_pct": 4,
+     "edge": 84,
+     "offense": "East Carolina",
+     "offense_pct": 88,
+     "offense_rate": 0.477,
+     "unit": "pass_sr"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "East Carolina",
+     "defense_allowed_rate": 0.057,
+     "defense_pct": 58,
+     "edge": -21,
+     "offense": "Charlotte",
+     "offense_pct": 37,
+     "offense_rate": 0.057,
+     "unit": "sack"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Charlotte": {
+     "defense_percentiles": {
+      "expl": 15,
+      "pass_expl": 26,
+      "pass_sr": 4,
+      "ppd": 12,
+      "rush_sr": 4,
+      "sack": 4,
+      "stuff": 13,
+      "third": 29,
+      "to_drive": 65
+     },
+     "offense_percentiles": {
+      "expl": 9,
+      "pass_expl": 46,
+      "pass_sr": 6,
+      "ppd": 5,
+      "rush_sr": 4,
+      "sack": 37,
+      "stuff": 12,
+      "third": 29,
+      "to_drive": 24
+     },
+     "plays_per_game": 53.7,
+     "prior_fbs_games": 7,
+     "run_share": 0.43
+    },
+    "East Carolina": {
+     "defense_percentiles": {
+      "expl": 54,
+      "pass_expl": 72,
+      "pass_sr": 66,
+      "ppd": 90,
+      "rush_sr": 87,
+      "sack": 58,
+      "stuff": 96,
+      "third": 88,
+      "to_drive": 63
+     },
+     "offense_percentiles": {
+      "expl": 32,
+      "pass_expl": 79,
+      "pass_sr": 88,
+      "ppd": 51,
+      "rush_sr": 53,
+      "sack": 82,
+      "stuff": 83,
+      "third": 90,
+      "to_drive": 45
+     },
+     "plays_per_game": 74.1,
+     "prior_fbs_games": 7,
+     "run_share": 0.529
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 11
+  },
+  {
+   "away": "Kent State",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 130,
+     "previous_site": "home",
+     "rest_days": 11.3
+    },
+    "home": {
+     "previous_game_total_plays": 130,
+     "previous_site": "away",
+     "rest_days": 11.2
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Kent State",
+     "defense_allowed_rate": 0.048,
+     "defense_pct": 11,
+     "edge": 55,
+     "offense": "Ball State",
+     "offense_pct": 66,
+     "offense_rate": 0.074,
+     "unit": "to_drive"
+    },
+    {
+     "defense": "Ball State",
+     "defense_allowed_rate": 0.065,
+     "defense_pct": 73,
+     "edge": -55,
+     "offense": "Kent State",
+     "offense_pct": 18,
+     "offense_rate": 0.07,
+     "unit": "sack"
+    },
+    {
+     "defense": "Ball State",
+     "defense_allowed_rate": 0.114,
+     "defense_pct": 29,
+     "edge": 39,
+     "offense": "Kent State",
+     "offense_pct": 68,
+     "offense_rate": 0.113,
+     "unit": "pass_expl"
+    },
+    {
+     "defense": "Ball State",
+     "defense_allowed_rate": 0.179,
+     "defense_pct": 53,
+     "edge": -36,
+     "offense": "Kent State",
+     "offense_pct": 17,
+     "offense_rate": 0.216,
+     "unit": "stuff"
+    }
+   ],
+   "expected": {
+    "home_margin": 7.7,
+    "home_win_probability": 0.678,
+    "range_80": [
+     -14.0,
+     29.5
+    ],
+    "score": {
+     "Ball State": 29.2,
+     "Kent State": 21.5
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 50.6,
+    "winner": "Ball State"
+   },
+   "game_id": "401762853",
+   "home": "Ball State",
+   "kickoff_utc": "2025-11-06T00:00:00.000Z",
+   "pregame_gap": 8.06,
+   "progression": {
+    "expected_plays_per_team": 49.0,
+    "favorite_path": {
+     "defense": "Kent State",
+     "defense_allowed_rate": 0.048,
+     "defense_pct": 11,
+     "edge": 55,
+     "offense": "Ball State",
+     "offense_pct": 66,
+     "offense_rate": 0.074,
+     "unit": "to_drive"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Ball State",
+     "defense_allowed_rate": 0.114,
+     "defense_pct": 29,
+     "edge": 39,
+     "offense": "Kent State",
+     "offense_pct": 68,
+     "offense_rate": 0.113,
+     "unit": "pass_expl"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Ball State": {
+     "defense_percentiles": {
+      "expl": 28,
+      "pass_expl": 29,
+      "pass_sr": 30,
+      "ppd": 33,
+      "rush_sr": 24,
+      "sack": 73,
+      "stuff": 53,
+      "third": 24,
+      "to_drive": 38
+     },
+     "offense_percentiles": {
+      "expl": 10,
+      "pass_expl": 1,
+      "pass_sr": 5,
+      "ppd": 3,
+      "rush_sr": 1,
+      "sack": 0,
+      "stuff": 12,
+      "third": 4,
+      "to_drive": 66
+     },
+     "plays_per_game": 56.0,
+     "prior_fbs_games": 7,
+     "run_share": 0.574
+    },
+    "Kent State": {
+     "defense_percentiles": {
+      "expl": 9,
+      "pass_expl": 7,
+      "pass_sr": 13,
+      "ppd": 8,
+      "rush_sr": 13,
+      "sack": 21,
+      "stuff": 19,
+      "third": 2,
+      "to_drive": 11
+     },
+     "offense_percentiles": {
+      "expl": 3,
+      "pass_expl": 68,
+      "pass_sr": 9,
+      "ppd": 7,
+      "rush_sr": 5,
+      "sack": 18,
+      "stuff": 17,
+      "third": 2,
+      "to_drive": 57
+     },
+     "plays_per_game": 42.0,
+     "prior_fbs_games": 7,
+     "run_share": 0.51
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 11
+  },
+  {
+   "away": "New Mexico State",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 155,
+     "previous_site": "home",
+     "rest_days": 7.0
+    },
+    "home": {
+     "previous_game_total_plays": 143,
+     "previous_site": "home",
+     "rest_days": 13.9
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "New Mexico State",
+     "defense_allowed_rate": 0.486,
+     "defense_pct": 10,
+     "edge": 83,
+     "offense": "Tennessee",
+     "offense_pct": 93,
+     "offense_rate": 0.493,
+     "unit": "pass_sr"
+    },
+    {
+     "defense": "Tennessee",
+     "defense_allowed_rate": 0.139,
+     "defense_pct": 89,
+     "edge": -76,
+     "offense": "New Mexico State",
+     "offense_pct": 13,
+     "offense_rate": 0.122,
+     "unit": "to_drive"
+    },
+    {
+     "defense": "Tennessee",
+     "defense_allowed_rate": 0.073,
+     "defense_pct": 89,
+     "edge": -65,
+     "offense": "New Mexico State",
+     "offense_pct": 24,
+     "offense_rate": 0.068,
+     "unit": "sack"
+    },
+    {
+     "defense": "New Mexico State",
+     "defense_allowed_rate": 0.036,
+     "defense_pct": 16,
+     "edge": 60,
+     "offense": "Tennessee",
+     "offense_pct": 76,
+     "offense_rate": 0.037,
+     "unit": "sack"
+    }
+   ],
+   "expected": {
+    "home_margin": 37.4,
+    "home_win_probability": 0.987,
+    "range_80": [
+     15.6,
+     59.2
+    ],
+    "score": {
+     "New Mexico State": 11.9,
+     "Tennessee": 49.3
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 61.2,
+    "winner": "Tennessee"
+   },
+   "game_id": "401752771",
+   "home": "Tennessee",
+   "kickoff_utc": "2025-11-15T21:15:00.000Z",
+   "pregame_gap": 37.22,
+   "progression": {
+    "expected_plays_per_team": 65.8,
+    "favorite_path": {
+     "defense": "New Mexico State",
+     "defense_allowed_rate": 0.486,
+     "defense_pct": 10,
+     "edge": 83,
+     "offense": "Tennessee",
+     "offense_pct": 93,
+     "offense_rate": 0.493,
+     "unit": "pass_sr"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Tennessee",
+     "defense_allowed_rate": 0.431,
+     "defense_pct": 30,
+     "edge": 50,
+     "offense": "New Mexico State",
+     "offense_pct": 80,
+     "offense_rate": 0.457,
+     "unit": "third"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "New Mexico State": {
+     "defense_percentiles": {
+      "expl": 65,
+      "pass_expl": 37,
+      "pass_sr": 10,
+      "ppd": 43,
+      "rush_sr": 49,
+      "sack": 16,
+      "stuff": 58,
+      "third": 21,
+      "to_drive": 90
+     },
+     "offense_percentiles": {
+      "expl": 27,
+      "pass_expl": 64,
+      "pass_sr": 50,
+      "ppd": 24,
+      "rush_sr": 10,
+      "sack": 24,
+      "stuff": 15,
+      "third": 80,
+      "to_drive": 13
+     },
+     "plays_per_game": 65.4,
+     "prior_fbs_games": 8,
+     "run_share": 0.369
+    },
+    "Tennessee": {
+     "defense_percentiles": {
+      "expl": 51,
+      "pass_expl": 26,
+      "pass_sr": 32,
+      "ppd": 29,
+      "rush_sr": 14,
+      "sack": 89,
+      "stuff": 61,
+      "third": 30,
+      "to_drive": 89
+     },
+     "offense_percentiles": {
+      "expl": 71,
+      "pass_expl": 88,
+      "pass_sr": 93,
+      "ppd": 86,
+      "rush_sr": 93,
+      "sack": 76,
+      "stuff": 92,
+      "third": 74,
+      "to_drive": 74
+     },
+     "plays_per_game": 66.2,
+     "prior_fbs_games": 8,
+     "run_share": 0.489
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 12
+  },
+  {
+   "away": "South Carolina",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 128,
+     "previous_site": "away",
+     "rest_days": 13.8
+    },
+    "home": {
+     "previous_game_total_plays": 124,
+     "previous_site": "away",
+     "rest_days": 6.9
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Texas A&M",
+     "defense_allowed_rate": 0.089,
+     "defense_pct": 96,
+     "edge": -95,
+     "offense": "South Carolina",
+     "offense_pct": 1,
+     "offense_rate": 0.116,
+     "unit": "sack"
+    },
+    {
+     "defense": "Texas A&M",
+     "defense_allowed_rate": 0.276,
+     "defense_pct": 98,
+     "edge": -83,
+     "offense": "South Carolina",
+     "offense_pct": 15,
+     "offense_rate": 0.339,
+     "unit": "third"
+    },
+    {
+     "defense": "Texas A&M",
+     "defense_allowed_rate": 0.349,
+     "defense_pct": 92,
+     "edge": -74,
+     "offense": "South Carolina",
+     "offense_pct": 18,
+     "offense_rate": 0.366,
+     "unit": "pass_sr"
+    },
+    {
+     "defense": "Texas A&M",
+     "defense_allowed_rate": 1.743,
+     "defense_pct": 80,
+     "edge": -68,
+     "offense": "South Carolina",
+     "offense_pct": 12,
+     "offense_rate": 1.42,
+     "unit": "ppd"
+    }
+   ],
+   "expected": {
+    "home_margin": 14.0,
+    "home_win_probability": 0.799,
+    "range_80": [
+     -7.8,
+     35.7
+    ],
+    "score": {
+     "South Carolina": 18.4,
+     "Texas A&M": 32.4
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 50.8,
+    "winner": "Texas A&M"
+   },
+   "game_id": "401752772",
+   "home": "Texas A&M",
+   "kickoff_utc": "2025-11-15T17:00:00.000Z",
+   "pregame_gap": 14.19,
+   "progression": {
+    "expected_plays_per_team": 62.4,
+    "favorite_path": {
+     "defense": "South Carolina",
+     "defense_allowed_rate": 0.042,
+     "defense_pct": 26,
+     "edge": 67,
+     "offense": "Texas A&M",
+     "offense_pct": 93,
+     "offense_rate": 0.024,
+     "unit": "sack"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Texas A&M",
+     "defense_allowed_rate": 0.018,
+     "defense_pct": 0,
+     "edge": 46,
+     "offense": "South Carolina",
+     "offense_pct": 46,
+     "offense_rate": 0.091,
+     "unit": "to_drive"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "South Carolina": {
+     "defense_percentiles": {
+      "expl": 46,
+      "pass_expl": 55,
+      "pass_sr": 28,
+      "ppd": 74,
+      "rush_sr": 57,
+      "sack": 26,
+      "stuff": 75,
+      "third": 41,
+      "to_drive": 79
+     },
+     "offense_percentiles": {
+      "expl": 32,
+      "pass_expl": 31,
+      "pass_sr": 18,
+      "ppd": 12,
+      "rush_sr": 17,
+      "sack": 1,
+      "stuff": 76,
+      "third": 15,
+      "to_drive": 46
+     },
+     "plays_per_game": 60.4,
+     "prior_fbs_games": 8,
+     "run_share": 0.513
+    },
+    "Texas A&M": {
+     "defense_percentiles": {
+      "expl": 40,
+      "pass_expl": 80,
+      "pass_sr": 92,
+      "ppd": 80,
+      "rush_sr": 80,
+      "sack": 96,
+      "stuff": 56,
+      "third": 98,
+      "to_drive": 0
+     },
+     "offense_percentiles": {
+      "expl": 91,
+      "pass_expl": 90,
+      "pass_sr": 93,
+      "ppd": 83,
+      "rush_sr": 81,
+      "sack": 93,
+      "stuff": 86,
+      "third": 74,
+      "to_drive": 92
+     },
+     "plays_per_game": 64.3,
+     "prior_fbs_games": 9,
+     "run_share": 0.557
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 12
+  },
+  {
+   "away": "Arizona",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 129,
+     "previous_site": "home",
+     "rest_days": 6.9
+    },
+    "home": {
+     "previous_game_total_plays": 116,
+     "previous_site": "away",
+     "rest_days": 13.6
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Arizona",
+     "defense_allowed_rate": 0.462,
+     "defense_pct": 22,
+     "edge": 74,
+     "offense": "Cincinnati",
+     "offense_pct": 96,
+     "offense_rate": 0.527,
+     "unit": "rush_sr"
+    },
+    {
+     "defense": "Arizona",
+     "defense_allowed_rate": 0.041,
+     "defense_pct": 25,
+     "edge": 73,
+     "offense": "Cincinnati",
+     "offense_pct": 98,
+     "offense_rate": 0.009,
+     "unit": "sack"
+    },
+    {
+     "defense": "Cincinnati",
+     "defense_allowed_rate": 0.123,
+     "defense_pct": 1,
+     "edge": 64,
+     "offense": "Arizona",
+     "offense_pct": 65,
+     "offense_rate": 0.171,
+     "unit": "stuff"
+    },
+    {
+     "defense": "Cincinnati",
+     "defense_allowed_rate": 0.466,
+     "defense_pct": 17,
+     "edge": 51,
+     "offense": "Arizona",
+     "offense_pct": 68,
+     "offense_rate": 0.451,
+     "unit": "rush_sr"
+    }
+   ],
+   "expected": {
+    "home_margin": 3.8,
+    "home_win_probability": 0.589,
+    "range_80": [
+     -18.0,
+     25.5
+    ],
+    "score": {
+     "Arizona": 25.4,
+     "Cincinnati": 29.1
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 54.5,
+    "winner": "Cincinnati"
+   },
+   "game_id": "401756951",
+   "home": "Cincinnati",
+   "kickoff_utc": "2025-11-15T17:00:00.000Z",
+   "pregame_gap": 4.18,
+   "progression": {
+    "expected_plays_per_team": 58.2,
+    "favorite_path": {
+     "defense": "Arizona",
+     "defense_allowed_rate": 0.462,
+     "defense_pct": 22,
+     "edge": 74,
+     "offense": "Cincinnati",
+     "offense_pct": 96,
+     "offense_rate": 0.527,
+     "unit": "rush_sr"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Cincinnati",
+     "defense_allowed_rate": 0.123,
+     "defense_pct": 1,
+     "edge": 64,
+     "offense": "Arizona",
+     "offense_pct": 65,
+     "offense_rate": 0.171,
+     "unit": "stuff"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Arizona": {
+     "defense_percentiles": {
+      "expl": 85,
+      "pass_expl": 76,
+      "pass_sr": 95,
+      "ppd": 84,
+      "rush_sr": 22,
+      "sack": 25,
+      "stuff": 60,
+      "third": 62,
+      "to_drive": 84
+     },
+     "offense_percentiles": {
+      "expl": 67,
+      "pass_expl": 19,
+      "pass_sr": 41,
+      "ppd": 69,
+      "rush_sr": 68,
+      "sack": 28,
+      "stuff": 65,
+      "third": 22,
+      "to_drive": 49
+     },
+     "plays_per_game": 58.0,
+     "prior_fbs_games": 8,
+     "run_share": 0.419
+    },
+    "Cincinnati": {
+     "defense_percentiles": {
+      "expl": 63,
+      "pass_expl": 65,
+      "pass_sr": 48,
+      "ppd": 41,
+      "rush_sr": 17,
+      "sack": 37,
+      "stuff": 1,
+      "third": 47,
+      "to_drive": 9
+     },
+     "offense_percentiles": {
+      "expl": 96,
+      "pass_expl": 79,
+      "pass_sr": 81,
+      "ppd": 84,
+      "rush_sr": 96,
+      "sack": 98,
+      "stuff": 88,
+      "third": 70,
+      "to_drive": 74
+     },
+     "plays_per_game": 58.4,
+     "prior_fbs_games": 8,
+     "run_share": 0.522
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 12
+  },
+  {
+   "away": "App State",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 149,
+     "previous_site": "home",
+     "rest_days": 8.8
+    },
+    "home": {
+     "previous_game_total_plays": 144,
+     "previous_site": "away",
+     "rest_days": 7.1
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "App State",
+     "defense_allowed_rate": 0.441,
+     "defense_pct": 23,
+     "edge": 73,
+     "offense": "James Madison",
+     "offense_pct": 96,
+     "offense_rate": 0.514,
+     "unit": "third"
+    },
+    {
+     "defense": "James Madison",
+     "defense_allowed_rate": 0.336,
+     "defense_pct": 85,
+     "edge": -68,
+     "offense": "App State",
+     "offense_pct": 17,
+     "offense_rate": 0.342,
+     "unit": "third"
+    },
+    {
+     "defense": "James Madison",
+     "defense_allowed_rate": 0.087,
+     "defense_pct": 90,
+     "edge": -61,
+     "offense": "App State",
+     "offense_pct": 29,
+     "offense_rate": 0.106,
+     "unit": "expl"
+    },
+    {
+     "defense": "App State",
+     "defense_allowed_rate": 0.458,
+     "defense_pct": 20,
+     "edge": 51,
+     "offense": "James Madison",
+     "offense_pct": 71,
+     "offense_rate": 0.449,
+     "unit": "pass_sr"
+    }
+   ],
+   "expected": {
+    "home_margin": 20.8,
+    "home_win_probability": 0.894,
+    "range_80": [
+     -1.0,
+     42.6
+    ],
+    "score": {
+     "App State": 16.5,
+     "James Madison": 37.3
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 53.9,
+    "winner": "James Madison"
+   },
+   "game_id": "401761652",
+   "home": "James Madison",
+   "kickoff_utc": "2025-11-15T20:30:00.000Z",
+   "pregame_gap": 20.9,
+   "progression": {
+    "expected_plays_per_team": 65.0,
+    "favorite_path": {
+     "defense": "App State",
+     "defense_allowed_rate": 0.441,
+     "defense_pct": 23,
+     "edge": 73,
+     "offense": "James Madison",
+     "offense_pct": 96,
+     "offense_rate": 0.514,
+     "unit": "third"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "James Madison",
+     "defense_allowed_rate": 0.067,
+     "defense_pct": 29,
+     "edge": -3,
+     "offense": "App State",
+     "offense_pct": 26,
+     "offense_rate": 0.105,
+     "unit": "to_drive"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "App State": {
+     "defense_percentiles": {
+      "expl": 74,
+      "pass_expl": 57,
+      "pass_sr": 20,
+      "ppd": 37,
+      "rush_sr": 37,
+      "sack": 11,
+      "stuff": 33,
+      "third": 23,
+      "to_drive": 39
+     },
+     "offense_percentiles": {
+      "expl": 29,
+      "pass_expl": 29,
+      "pass_sr": 46,
+      "ppd": 49,
+      "rush_sr": 48,
+      "sack": 66,
+      "stuff": 71,
+      "third": 17,
+      "to_drive": 26
+     },
+     "plays_per_game": 68.2,
+     "prior_fbs_games": 8,
+     "run_share": 0.396
+    },
+    "James Madison": {
+     "defense_percentiles": {
+      "expl": 90,
+      "pass_expl": 71,
+      "pass_sr": 97,
+      "ppd": 93,
+      "rush_sr": 91,
+      "sack": 92,
+      "stuff": 85,
+      "third": 85,
+      "to_drive": 29
+     },
+     "offense_percentiles": {
+      "expl": 68,
+      "pass_expl": 79,
+      "pass_sr": 71,
+      "ppd": 74,
+      "rush_sr": 60,
+      "sack": 43,
+      "stuff": 38,
+      "third": 96,
+      "to_drive": 71
+     },
+     "plays_per_game": 61.8,
+     "prior_fbs_games": 8,
+     "run_share": 0.582
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 12
+  },
+  {
+   "away": "Texas State",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 137,
+     "previous_site": "away",
+     "rest_days": 6.9
+    },
+    "home": {
+     "previous_game_total_plays": 164,
+     "previous_site": "away",
+     "rest_days": 7.1
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Texas State",
+     "defense_allowed_rate": 0.042,
+     "defense_pct": 4,
+     "edge": 85,
+     "offense": "Southern Miss",
+     "offense_pct": 89,
+     "offense_rate": 0.061,
+     "unit": "to_drive"
+    },
+    {
+     "defense": "Southern Miss",
+     "defense_allowed_rate": 0.19,
+     "defense_pct": 99,
+     "edge": -73,
+     "offense": "Texas State",
+     "offense_pct": 26,
+     "offense_rate": 0.105,
+     "unit": "to_drive"
+    },
+    {
+     "defense": "Texas State",
+     "defense_allowed_rate": 0.143,
+     "defense_pct": 10,
+     "edge": 69,
+     "offense": "Southern Miss",
+     "offense_pct": 79,
+     "offense_rate": 0.132,
+     "unit": "expl"
+    },
+    {
+     "defense": "Texas State",
+     "defense_allowed_rate": 4.198,
+     "defense_pct": 0,
+     "edge": 56,
+     "offense": "Southern Miss",
+     "offense_pct": 56,
+     "offense_rate": 2.263,
+     "unit": "ppd"
+    }
+   ],
+   "expected": {
+    "home_margin": -3.1,
+    "home_win_probability": 0.425,
+    "range_80": [
+     -24.9,
+     18.6
+    ],
+    "score": {
+     "Southern Miss": 30.9,
+     "Texas State": 34.0
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 64.9,
+    "winner": "Texas State"
+   },
+   "game_id": "401761654",
+   "home": "Southern Miss",
+   "kickoff_utc": "2025-11-15T20:30:00.000Z",
+   "pregame_gap": -2.62,
+   "progression": {
+    "expected_plays_per_team": 66.1,
+    "favorite_path": {
+     "defense": "Southern Miss",
+     "defense_allowed_rate": 0.475,
+     "defense_pct": 8,
+     "edge": 54,
+     "offense": "Texas State",
+     "offense_pct": 62,
+     "offense_rate": 0.426,
+     "unit": "third"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Texas State",
+     "defense_allowed_rate": 0.042,
+     "defense_pct": 4,
+     "edge": 85,
+     "offense": "Southern Miss",
+     "offense_pct": 89,
+     "offense_rate": 0.061,
+     "unit": "to_drive"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Southern Miss": {
+     "defense_percentiles": {
+      "expl": 54,
+      "pass_expl": 42,
+      "pass_sr": 64,
+      "ppd": 68,
+      "rush_sr": 50,
+      "sack": 52,
+      "stuff": 24,
+      "third": 8,
+      "to_drive": 99
+     },
+     "offense_percentiles": {
+      "expl": 79,
+      "pass_expl": 97,
+      "pass_sr": 53,
+      "ppd": 56,
+      "rush_sr": 26,
+      "sack": 57,
+      "stuff": 70,
+      "third": 52,
+      "to_drive": 89
+     },
+     "plays_per_game": 62.5,
+     "prior_fbs_games": 8,
+     "run_share": 0.538
+    },
+    "Texas State": {
+     "defense_percentiles": {
+      "expl": 10,
+      "pass_expl": 44,
+      "pass_sr": 21,
+      "ppd": 0,
+      "rush_sr": 49,
+      "sack": 63,
+      "stuff": 88,
+      "third": 32,
+      "to_drive": 4
+     },
+     "offense_percentiles": {
+      "expl": 90,
+      "pass_expl": 95,
+      "pass_sr": 71,
+      "ppd": 84,
+      "rush_sr": 41,
+      "sack": 35,
+      "stuff": 51,
+      "third": 62,
+      "to_drive": 26
+     },
+     "plays_per_game": 69.8,
+     "prior_fbs_games": 8,
+     "run_share": 0.542
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 12
+  },
+  {
+   "away": "Memphis",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 125,
+     "previous_site": "home",
+     "rest_days": 7.8
+    },
+    "home": {
+     "previous_game_total_plays": 119,
+     "previous_site": "home",
+     "rest_days": 7.0
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "East Carolina",
+     "defense_allowed_rate": 0.294,
+     "defense_pct": 99,
+     "edge": -67,
+     "offense": "Memphis",
+     "offense_pct": 32,
+     "offense_rate": 0.201,
+     "unit": "stuff"
+    },
+    {
+     "defense": "Memphis",
+     "defense_allowed_rate": 0.039,
+     "defense_pct": 20,
+     "edge": 60,
+     "offense": "East Carolina",
+     "offense_pct": 80,
+     "offense_rate": 0.035,
+     "unit": "sack"
+    },
+    {
+     "defense": "Memphis",
+     "defense_allowed_rate": 0.443,
+     "defense_pct": 30,
+     "edge": 58,
+     "offense": "East Carolina",
+     "offense_pct": 88,
+     "offense_rate": 0.477,
+     "unit": "pass_sr"
+    },
+    {
+     "defense": "Memphis",
+     "defense_allowed_rate": 0.421,
+     "defense_pct": 38,
+     "edge": 51,
+     "offense": "East Carolina",
+     "offense_pct": 89,
+     "offense_rate": 0.476,
+     "unit": "third"
+    }
+   ],
+   "expected": {
+    "home_margin": -0.4,
+    "home_win_probability": 0.49,
+    "range_80": [
+     -22.2,
+     21.4
+    ],
+    "score": {
+     "East Carolina": 27.0,
+     "Memphis": 27.4
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 54.4,
+    "winner": "Memphis"
+   },
+   "game_id": "401762508",
+   "home": "East Carolina",
+   "kickoff_utc": "2025-11-15T21:00:00.000Z",
+   "pregame_gap": 0.08,
+   "progression": {
+    "expected_plays_per_team": 69.0,
+    "favorite_path": {
+     "defense": "East Carolina",
+     "defense_allowed_rate": 0.119,
+     "defense_pct": 49,
+     "edge": 44,
+     "offense": "Memphis",
+     "offense_pct": 93,
+     "offense_rate": 0.153,
+     "unit": "expl"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Memphis",
+     "defense_allowed_rate": 0.039,
+     "defense_pct": 20,
+     "edge": 60,
+     "offense": "East Carolina",
+     "offense_pct": 80,
+     "offense_rate": 0.035,
+     "unit": "sack"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "East Carolina": {
+     "defense_percentiles": {
+      "expl": 49,
+      "pass_expl": 59,
+      "pass_sr": 69,
+      "ppd": 90,
+      "rush_sr": 92,
+      "sack": 61,
+      "stuff": 99,
+      "third": 88,
+      "to_drive": 68
+     },
+     "offense_percentiles": {
+      "expl": 21,
+      "pass_expl": 62,
+      "pass_sr": 88,
+      "ppd": 62,
+      "rush_sr": 62,
+      "sack": 80,
+      "stuff": 84,
+      "third": 89,
+      "to_drive": 46
+     },
+     "plays_per_game": 73.9,
+     "prior_fbs_games": 8,
+     "run_share": 0.514
+    },
+    "Memphis": {
+     "defense_percentiles": {
+      "expl": 46,
+      "pass_expl": 50,
+      "pass_sr": 30,
+      "ppd": 76,
+      "rush_sr": 87,
+      "sack": 20,
+      "stuff": 92,
+      "third": 38,
+      "to_drive": 76
+     },
+     "offense_percentiles": {
+      "expl": 93,
+      "pass_expl": 70,
+      "pass_sr": 76,
+      "ppd": 98,
+      "rush_sr": 90,
+      "sack": 21,
+      "stuff": 32,
+      "third": 64,
+      "to_drive": 82
+     },
+     "plays_per_game": 64.1,
+     "prior_fbs_games": 9,
+     "run_share": 0.504
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 12
+  },
+  {
+   "away": "Toledo",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 86,
+     "previous_site": "home",
+     "rest_days": 7.0
+    },
+    "home": {
+     "previous_game_total_plays": 87,
+     "previous_site": "away",
+     "rest_days": 8.0
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Toledo",
+     "defense_allowed_rate": 0.281,
+     "defense_pct": 99,
+     "edge": -57,
+     "offense": "Miami (OH)",
+     "offense_pct": 42,
+     "offense_rate": 0.405,
+     "unit": "pass_sr"
+    },
+    {
+     "defense": "Toledo",
+     "defense_allowed_rate": 1.192,
+     "defense_pct": 95,
+     "edge": -57,
+     "offense": "Miami (OH)",
+     "offense_pct": 38,
+     "offense_rate": 2.0,
+     "unit": "ppd"
+    },
+    {
+     "defense": "Toledo",
+     "defense_allowed_rate": 0.336,
+     "defense_pct": 86,
+     "edge": -54,
+     "offense": "Miami (OH)",
+     "offense_pct": 32,
+     "offense_rate": 0.367,
+     "unit": "third"
+    },
+    {
+     "defense": "Miami (OH)",
+     "defense_allowed_rate": 0.5,
+     "defense_pct": 4,
+     "edge": 47,
+     "offense": "Toledo",
+     "offense_pct": 51,
+     "offense_rate": 0.404,
+     "unit": "third"
+    }
+   ],
+   "expected": {
+    "home_margin": -3.0,
+    "home_win_probability": 0.428,
+    "range_80": [
+     -24.8,
+     18.7
+    ],
+    "score": {
+     "Miami (OH)": 22.0,
+     "Toledo": 25.0
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 47.0,
+    "winner": "Toledo"
+   },
+   "game_id": "401762860",
+   "home": "Miami (OH)",
+   "kickoff_utc": "2025-11-13T00:00:00.000Z",
+   "pregame_gap": -2.5,
+   "progression": {
+    "expected_plays_per_team": 55.2,
+    "favorite_path": {
+     "defense": "Miami (OH)",
+     "defense_allowed_rate": 0.5,
+     "defense_pct": 4,
+     "edge": 47,
+     "offense": "Toledo",
+     "offense_pct": 51,
+     "offense_rate": 0.404,
+     "unit": "third"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Toledo",
+     "defense_allowed_rate": 0.084,
+     "defense_pct": 76,
+     "edge": -2,
+     "offense": "Miami (OH)",
+     "offense_pct": 74,
+     "offense_rate": 0.117,
+     "unit": "pass_expl"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Miami (OH)": {
+     "defense_percentiles": {
+      "expl": 91,
+      "pass_expl": 98,
+      "pass_sr": 54,
+      "ppd": 54,
+      "rush_sr": 27,
+      "sack": 77,
+      "stuff": 51,
+      "third": 4,
+      "to_drive": 42
+     },
+     "offense_percentiles": {
+      "expl": 57,
+      "pass_expl": 74,
+      "pass_sr": 42,
+      "ppd": 38,
+      "rush_sr": 46,
+      "sack": 52,
+      "stuff": 51,
+      "third": 32,
+      "to_drive": 25
+     },
+     "plays_per_game": 56.1,
+     "prior_fbs_games": 8,
+     "run_share": 0.54
+    },
+    "Toledo": {
+     "defense_percentiles": {
+      "expl": 99,
+      "pass_expl": 76,
+      "pass_sr": 99,
+      "ppd": 95,
+      "rush_sr": 74,
+      "sack": 91,
+      "stuff": 82,
+      "third": 86,
+      "to_drive": 43
+     },
+     "offense_percentiles": {
+      "expl": 62,
+      "pass_expl": 74,
+      "pass_sr": 81,
+      "ppd": 46,
+      "rush_sr": 27,
+      "sack": 97,
+      "stuff": 73,
+      "third": 51,
+      "to_drive": 86
+     },
+     "plays_per_game": 54.4,
+     "prior_fbs_games": 8,
+     "run_share": 0.469
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 12
+  },
+  {
+   "away": "California",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 143,
+     "previous_site": "away",
+     "rest_days": 14.0
+    },
+    "home": {
+     "previous_game_total_plays": 126,
+     "previous_site": "away",
+     "rest_days": 14.1
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "California",
+     "defense_allowed_rate": 0.368,
+     "defense_pct": 85,
+     "edge": -69,
+     "offense": "Stanford",
+     "offense_pct": 16,
+     "offense_rate": 0.364,
+     "unit": "pass_sr"
+    },
+    {
+     "defense": "Stanford",
+     "defense_allowed_rate": 0.122,
+     "defense_pct": 16,
+     "edge": 66,
+     "offense": "California",
+     "offense_pct": 82,
+     "offense_rate": 0.127,
+     "unit": "pass_expl"
+    },
+    {
+     "defense": "California",
+     "defense_allowed_rate": 0.118,
+     "defense_pct": 52,
+     "edge": -42,
+     "offense": "Stanford",
+     "offense_pct": 10,
+     "offense_rate": 0.094,
+     "unit": "expl"
+    },
+    {
+     "defense": "California",
+     "defense_allowed_rate": 0.052,
+     "defense_pct": 40,
+     "edge": -38,
+     "offense": "Stanford",
+     "offense_pct": 2,
+     "offense_rate": 0.108,
+     "unit": "sack"
+    }
+   ],
+   "expected": {
+    "home_margin": -3.0,
+    "home_win_probability": 0.428,
+    "range_80": [
+     -24.8,
+     18.7
+    ],
+    "score": {
+     "California": 26.1,
+     "Stanford": 23.0
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 49.1,
+    "winner": "California"
+   },
+   "game_id": "401754599",
+   "home": "Stanford",
+   "kickoff_utc": "2025-11-23T00:30:00.000Z",
+   "pregame_gap": -2.52,
+   "progression": {
+    "expected_plays_per_team": 63.4,
+    "favorite_path": {
+     "defense": "Stanford",
+     "defense_allowed_rate": 0.122,
+     "defense_pct": 16,
+     "edge": 66,
+     "offense": "California",
+     "offense_pct": 82,
+     "offense_rate": 0.127,
+     "unit": "pass_expl"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "California",
+     "defense_allowed_rate": 0.129,
+     "defense_pct": 4,
+     "edge": 31,
+     "offense": "Stanford",
+     "offense_pct": 35,
+     "offense_rate": 0.193,
+     "unit": "stuff"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "California": {
+     "defense_percentiles": {
+      "expl": 52,
+      "pass_expl": 67,
+      "pass_sr": 85,
+      "ppd": 24,
+      "rush_sr": 21,
+      "sack": 40,
+      "stuff": 4,
+      "third": 42,
+      "to_drive": 46
+     },
+     "offense_percentiles": {
+      "expl": 33,
+      "pass_expl": 82,
+      "pass_sr": 54,
+      "ppd": 26,
+      "rush_sr": 10,
+      "sack": 32,
+      "stuff": 33,
+      "third": 41,
+      "to_drive": 40
+     },
+     "plays_per_game": 66.0,
+     "prior_fbs_games": 9,
+     "run_share": 0.385
+    },
+    "Stanford": {
+     "defense_percentiles": {
+      "expl": 46,
+      "pass_expl": 16,
+      "pass_sr": 34,
+      "ppd": 32,
+      "rush_sr": 44,
+      "sack": 25,
+      "stuff": 38,
+      "third": 43,
+      "to_drive": 26
+     },
+     "offense_percentiles": {
+      "expl": 10,
+      "pass_expl": 49,
+      "pass_sr": 16,
+      "ppd": 11,
+      "rush_sr": 12,
+      "sack": 2,
+      "stuff": 35,
+      "third": 31,
+      "to_drive": 36
+     },
+     "plays_per_game": 60.8,
+     "prior_fbs_games": 10,
+     "run_share": 0.448
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 13
+  },
+  {
+   "away": "Ball State",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 123,
+     "previous_site": "home",
+     "rest_days": 7.1
+    },
+    "home": {
+     "previous_game_total_plays": 133,
+     "previous_site": "away",
+     "rest_days": 9.8
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Toledo",
+     "defense_allowed_rate": 0.063,
+     "defense_pct": 99,
+     "edge": -97,
+     "offense": "Ball State",
+     "offense_pct": 2,
+     "offense_rate": 0.085,
+     "unit": "expl"
+    },
+    {
+     "defense": "Toledo",
+     "defense_allowed_rate": 0.09,
+     "defense_pct": 97,
+     "edge": -97,
+     "offense": "Ball State",
+     "offense_pct": 0,
+     "offense_rate": 0.136,
+     "unit": "sack"
+    },
+    {
+     "defense": "Toledo",
+     "defense_allowed_rate": 0.27,
+     "defense_pct": 99,
+     "edge": -96,
+     "offense": "Ball State",
+     "offense_pct": 3,
+     "offense_rate": 0.308,
+     "unit": "pass_sr"
+    },
+    {
+     "defense": "Toledo",
+     "defense_allowed_rate": 1.085,
+     "defense_pct": 96,
+     "edge": -93,
+     "offense": "Ball State",
+     "offense_pct": 3,
+     "offense_rate": 1.078,
+     "unit": "ppd"
+    }
+   ],
+   "expected": {
+    "home_margin": 26.7,
+    "home_win_probability": 0.945,
+    "range_80": [
+     4.9,
+     48.4
+    ],
+    "score": {
+     "Ball State": 7.9,
+     "Toledo": 34.5
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 42.4,
+    "winner": "Toledo"
+   },
+   "game_id": "401762867",
+   "home": "Toledo",
+   "kickoff_utc": "2025-11-22T19:00:00.000Z",
+   "pregame_gap": 26.68,
+   "progression": {
+    "expected_plays_per_team": 55.9,
+    "favorite_path": {
+     "defense": "Ball State",
+     "defense_allowed_rate": 0.438,
+     "defense_pct": 32,
+     "edge": 46,
+     "offense": "Toledo",
+     "offense_pct": 78,
+     "offense_rate": 0.456,
+     "unit": "pass_sr"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Toledo",
+     "defense_allowed_rate": 0.094,
+     "defense_pct": 56,
+     "edge": 27,
+     "offense": "Ball State",
+     "offense_pct": 83,
+     "offense_rate": 0.068,
+     "unit": "to_drive"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Ball State": {
+     "defense_percentiles": {
+      "expl": 43,
+      "pass_expl": 22,
+      "pass_sr": 32,
+      "ppd": 44,
+      "rush_sr": 43,
+      "sack": 52,
+      "stuff": 76,
+      "third": 34,
+      "to_drive": 50
+     },
+     "offense_percentiles": {
+      "expl": 2,
+      "pass_expl": 1,
+      "pass_sr": 3,
+      "ppd": 3,
+      "rush_sr": 2,
+      "sack": 0,
+      "stuff": 13,
+      "third": 3,
+      "to_drive": 83
+     },
+     "plays_per_game": 56.4,
+     "prior_fbs_games": 9,
+     "run_share": 0.561
+    },
+    "Toledo": {
+     "defense_percentiles": {
+      "expl": 99,
+      "pass_expl": 79,
+      "pass_sr": 99,
+      "ppd": 96,
+      "rush_sr": 80,
+      "sack": 97,
+      "stuff": 74,
+      "third": 87,
+      "to_drive": 56
+     },
+     "offense_percentiles": {
+      "expl": 63,
+      "pass_expl": 66,
+      "pass_sr": 78,
+      "ppd": 44,
+      "rush_sr": 29,
+      "sack": 97,
+      "stuff": 51,
+      "third": 59,
+      "to_drive": 60
+     },
+     "plays_per_game": 55.3,
+     "prior_fbs_games": 9,
+     "run_share": 0.473
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 13
+  },
+  {
+   "away": "Ohio State",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 90,
+     "previous_site": "home",
+     "rest_days": 7.0
+    },
+    "home": {
+     "previous_game_total_plays": 114,
+     "previous_site": "away",
+     "rest_days": 6.8
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Michigan",
+     "defense_allowed_rate": 0.429,
+     "defense_pct": 38,
+     "edge": 61,
+     "offense": "Ohio State",
+     "offense_pct": 99,
+     "offense_rate": 0.588,
+     "unit": "pass_sr"
+    },
+    {
+     "defense": "Ohio State",
+     "defense_allowed_rate": 0.095,
+     "defense_pct": 99,
+     "edge": -56,
+     "offense": "Michigan",
+     "offense_pct": 43,
+     "offense_rate": 0.055,
+     "unit": "sack"
+    },
+    {
+     "defense": "Michigan",
+     "defense_allowed_rate": 0.079,
+     "defense_pct": 85,
+     "edge": -44,
+     "offense": "Ohio State",
+     "offense_pct": 41,
+     "offense_rate": 0.096,
+     "unit": "pass_expl"
+    },
+    {
+     "defense": "Michigan",
+     "defense_allowed_rate": 0.086,
+     "defense_pct": 93,
+     "edge": -35,
+     "offense": "Ohio State",
+     "offense_pct": 58,
+     "offense_rate": 0.122,
+     "unit": "expl"
+    }
+   ],
+   "expected": {
+    "home_margin": -13.2,
+    "home_win_probability": 0.214,
+    "range_80": [
+     -35.0,
+     8.6
+    ],
+    "score": {
+     "Michigan": 16.0,
+     "Ohio State": 29.2
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 45.1,
+    "winner": "Ohio State"
+   },
+   "game_id": "401752921",
+   "home": "Michigan",
+   "kickoff_utc": "2025-11-29T17:00:00.000Z",
+   "pregame_gap": -12.5,
+   "progression": {
+    "expected_plays_per_team": 57.2,
+    "favorite_path": {
+     "defense": "Michigan",
+     "defense_allowed_rate": 0.429,
+     "defense_pct": 38,
+     "edge": 61,
+     "offense": "Ohio State",
+     "offense_pct": 99,
+     "offense_rate": 0.588,
+     "unit": "pass_sr"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Ohio State",
+     "defense_allowed_rate": 0.072,
+     "defense_pct": 32,
+     "edge": 19,
+     "offense": "Michigan",
+     "offense_pct": 51,
+     "offense_rate": 0.088,
+     "unit": "to_drive"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Michigan": {
+     "defense_percentiles": {
+      "expl": 93,
+      "pass_expl": 85,
+      "pass_sr": 38,
+      "ppd": 90,
+      "rush_sr": 75,
+      "sack": 87,
+      "stuff": 26,
+      "third": 65,
+      "to_drive": 80
+     },
+     "offense_percentiles": {
+      "expl": 79,
+      "pass_expl": 82,
+      "pass_sr": 70,
+      "ppd": 72,
+      "rush_sr": 91,
+      "sack": 43,
+      "stuff": 99,
+      "third": 92,
+      "to_drive": 51
+     },
+     "plays_per_game": 60.1,
+     "prior_fbs_games": 11,
+     "run_share": 0.555
+    },
+    "Ohio State": {
+     "defense_percentiles": {
+      "expl": 99,
+      "pass_expl": 99,
+      "pass_sr": 85,
+      "ppd": 99,
+      "rush_sr": 98,
+      "sack": 99,
+      "stuff": 92,
+      "third": 97,
+      "to_drive": 32
+     },
+     "offense_percentiles": {
+      "expl": 58,
+      "pass_expl": 41,
+      "pass_sr": 99,
+      "ppd": 95,
+      "rush_sr": 63,
+      "sack": 96,
+      "stuff": 27,
+      "third": 99,
+      "to_drive": 93
+     },
+     "plays_per_game": 54.3,
+     "prior_fbs_games": 10,
+     "run_share": 0.496
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 14
+  },
+  {
+   "away": "Notre Dame",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 30,
+     "previous_site": "home",
+     "rest_days": 7.3
+    },
+    "home": {
+     "previous_game_total_plays": 132,
+     "previous_site": "home",
+     "rest_days": 7.1
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Notre Dame",
+     "defense_allowed_rate": 0.071,
+     "defense_pct": 87,
+     "edge": -85,
+     "offense": "Stanford",
+     "offense_pct": 2,
+     "offense_rate": 0.105,
+     "unit": "sack"
+    },
+    {
+     "defense": "Notre Dame",
+     "defense_allowed_rate": 1.48,
+     "defense_pct": 91,
+     "edge": -83,
+     "offense": "Stanford",
+     "offense_pct": 8,
+     "offense_rate": 1.449,
+     "unit": "ppd"
+    },
+    {
+     "defense": "Notre Dame",
+     "defense_allowed_rate": 0.357,
+     "defense_pct": 87,
+     "edge": -73,
+     "offense": "Stanford",
+     "offense_pct": 14,
+     "offense_rate": 0.364,
+     "unit": "pass_sr"
+    },
+    {
+     "defense": "Stanford",
+     "defense_allowed_rate": 0.113,
+     "defense_pct": 27,
+     "edge": 72,
+     "offense": "Notre Dame",
+     "offense_pct": 99,
+     "offense_rate": 0.171,
+     "unit": "pass_expl"
+    }
+   ],
+   "expected": {
+    "home_margin": -32.0,
+    "home_win_probability": 0.027,
+    "range_80": [
+     -53.8,
+     -10.3
+    ],
+    "score": {
+     "Notre Dame": 42.2,
+     "Stanford": 10.2
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 52.4,
+    "winner": "Notre Dame"
+   },
+   "game_id": "401754614",
+   "home": "Stanford",
+   "kickoff_utc": "2025-11-30T03:30:00.000Z",
+   "pregame_gap": -30.99,
+   "progression": {
+    "expected_plays_per_team": 55.9,
+    "favorite_path": {
+     "defense": "Stanford",
+     "defense_allowed_rate": 0.113,
+     "defense_pct": 27,
+     "edge": 72,
+     "offense": "Notre Dame",
+     "offense_pct": 99,
+     "offense_rate": 0.171,
+     "unit": "pass_expl"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Notre Dame",
+     "defense_allowed_rate": 0.103,
+     "defense_pct": 44,
+     "edge": 9,
+     "offense": "Stanford",
+     "offense_pct": 53,
+     "offense_rate": 0.102,
+     "unit": "pass_expl"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Notre Dame": {
+     "defense_percentiles": {
+      "expl": 74,
+      "pass_expl": 44,
+      "pass_sr": 87,
+      "ppd": 91,
+      "rush_sr": 80,
+      "sack": 87,
+      "stuff": 57,
+      "third": 84,
+      "to_drive": 99
+     },
+     "offense_percentiles": {
+      "expl": 99,
+      "pass_expl": 99,
+      "pass_sr": 96,
+      "ppd": 93,
+      "rush_sr": 83,
+      "sack": 83,
+      "stuff": 28,
+      "third": 82,
+      "to_drive": 79
+     },
+     "plays_per_game": 51.4,
+     "prior_fbs_games": 11,
+     "run_share": 0.538
+    },
+    "Stanford": {
+     "defense_percentiles": {
+      "expl": 64,
+      "pass_expl": 27,
+      "pass_sr": 49,
+      "ppd": 44,
+      "rush_sr": 55,
+      "sack": 33,
+      "stuff": 32,
+      "third": 43,
+      "to_drive": 46
+     },
+     "offense_percentiles": {
+      "expl": 9,
+      "pass_expl": 53,
+      "pass_sr": 14,
+      "ppd": 8,
+      "rush_sr": 18,
+      "sack": 2,
+      "stuff": 52,
+      "third": 32,
+      "to_drive": 53
+     },
+     "plays_per_game": 60.4,
+     "prior_fbs_games": 11,
+     "run_share": 0.464
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 14
+  },
+  {
+   "away": "UTEP",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 144,
+     "previous_site": "home",
+     "rest_days": 6.9
+    },
+    "home": {
+     "previous_game_total_plays": 78,
+     "previous_site": "away",
+     "rest_days": 7.0
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "UTEP",
+     "defense_allowed_rate": 0.213,
+     "defense_pct": 86,
+     "edge": -59,
+     "offense": "Delaware",
+     "offense_pct": 27,
+     "offense_rate": 0.202,
+     "unit": "stuff"
+    },
+    {
+     "defense": "Delaware",
+     "defense_allowed_rate": 0.404,
+     "defense_pct": 71,
+     "edge": -56,
+     "offense": "UTEP",
+     "offense_pct": 15,
+     "offense_rate": 0.375,
+     "unit": "rush_sr"
+    },
+    {
+     "defense": "Delaware",
+     "defense_allowed_rate": 0.189,
+     "defense_pct": 62,
+     "edge": -52,
+     "offense": "UTEP",
+     "offense_pct": 10,
+     "offense_rate": 0.223,
+     "unit": "stuff"
+    },
+    {
+     "defense": "UTEP",
+     "defense_allowed_rate": 0.387,
+     "defense_pct": 85,
+     "edge": -36,
+     "offense": "Delaware",
+     "offense_pct": 49,
+     "offense_rate": 0.431,
+     "unit": "rush_sr"
+    }
+   ],
+   "expected": {
+    "home_margin": 6.2,
+    "home_win_probability": 0.645,
+    "range_80": [
+     -15.5,
+     28.0
+    ],
+    "score": {
+     "Delaware": 30.5,
+     "UTEP": 24.3
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 54.9,
+    "winner": "Delaware"
+   },
+   "game_id": "401757310",
+   "home": "Delaware",
+   "kickoff_utc": "2025-11-29T18:00:00.000Z",
+   "pregame_gap": 6.59,
+   "progression": {
+    "expected_plays_per_team": 64.6,
+    "favorite_path": {
+     "defense": "UTEP",
+     "defense_allowed_rate": 0.05,
+     "defense_pct": 10,
+     "edge": 11,
+     "offense": "Delaware",
+     "offense_pct": 21,
+     "offense_rate": 0.11,
+     "unit": "to_drive"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Delaware",
+     "defense_allowed_rate": 0.037,
+     "defense_pct": 18,
+     "edge": 30,
+     "offense": "UTEP",
+     "offense_pct": 48,
+     "offense_rate": 0.052,
+     "unit": "sack"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Delaware": {
+     "defense_percentiles": {
+      "expl": 31,
+      "pass_expl": 49,
+      "pass_sr": 15,
+      "ppd": 18,
+      "rush_sr": 71,
+      "sack": 18,
+      "stuff": 62,
+      "third": 35,
+      "to_drive": 19
+     },
+     "offense_percentiles": {
+      "expl": 44,
+      "pass_expl": 69,
+      "pass_sr": 64,
+      "ppd": 45,
+      "rush_sr": 49,
+      "sack": 40,
+      "stuff": 27,
+      "third": 65,
+      "to_drive": 21
+     },
+     "plays_per_game": 65.3,
+     "prior_fbs_games": 10,
+     "run_share": 0.393
+    },
+    "UTEP": {
+     "defense_percentiles": {
+      "expl": 74,
+      "pass_expl": 91,
+      "pass_sr": 62,
+      "ppd": 64,
+      "rush_sr": 85,
+      "sack": 60,
+      "stuff": 86,
+      "third": 96,
+      "to_drive": 10
+     },
+     "offense_percentiles": {
+      "expl": 58,
+      "pass_expl": 46,
+      "pass_sr": 1,
+      "ppd": 7,
+      "rush_sr": 15,
+      "sack": 48,
+      "stuff": 10,
+      "third": 4,
+      "to_drive": 17
+     },
+     "plays_per_game": 63.9,
+     "prior_fbs_games": 10,
+     "run_share": 0.457
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 14
+  },
+  {
+   "away": "Kennesaw State",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 141,
+     "previous_site": "home",
+     "rest_days": 7.1
+    },
+    "home": {
+     "previous_game_total_plays": 139,
+     "previous_site": "away",
+     "rest_days": 7.0
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Liberty",
+     "defense_allowed_rate": 0.135,
+     "defense_pct": 18,
+     "edge": 69,
+     "offense": "Kennesaw State",
+     "offense_pct": 87,
+     "offense_rate": 0.14,
+     "unit": "expl"
+    },
+    {
+     "defense": "Liberty",
+     "defense_allowed_rate": 0.117,
+     "defense_pct": 24,
+     "edge": 64,
+     "offense": "Kennesaw State",
+     "offense_pct": 88,
+     "offense_rate": 0.133,
+     "unit": "pass_expl"
+    },
+    {
+     "defense": "Liberty",
+     "defense_allowed_rate": 0.041,
+     "defense_pct": 19,
+     "edge": 48,
+     "offense": "Kennesaw State",
+     "offense_pct": 67,
+     "offense_rate": 0.042,
+     "unit": "sack"
+    },
+    {
+     "defense": "Kennesaw State",
+     "defense_allowed_rate": 0.089,
+     "defense_pct": 49,
+     "edge": -46,
+     "offense": "Liberty",
+     "offense_pct": 3,
+     "offense_rate": 0.157,
+     "unit": "to_drive"
+    }
+   ],
+   "expected": {
+    "home_margin": 4.3,
+    "home_win_probability": 0.601,
+    "range_80": [
+     -17.5,
+     26.0
+    ],
+    "score": {
+     "Kennesaw State": 23.4,
+     "Liberty": 27.6
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 51.0,
+    "winner": "Liberty"
+   },
+   "game_id": "401757313",
+   "home": "Liberty",
+   "kickoff_utc": "2025-11-29T20:30:00.000Z",
+   "pregame_gap": 4.67,
+   "progression": {
+    "expected_plays_per_team": 66.0,
+    "favorite_path": {
+     "defense": "Kennesaw State",
+     "defense_allowed_rate": 0.428,
+     "defense_pct": 52,
+     "edge": 25,
+     "offense": "Liberty",
+     "offense_pct": 77,
+     "offense_rate": 0.468,
+     "unit": "rush_sr"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Liberty",
+     "defense_allowed_rate": 0.135,
+     "defense_pct": 18,
+     "edge": 69,
+     "offense": "Kennesaw State",
+     "offense_pct": 87,
+     "offense_rate": 0.14,
+     "unit": "expl"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Kennesaw State": {
+     "defense_percentiles": {
+      "expl": 45,
+      "pass_expl": 47,
+      "pass_sr": 51,
+      "ppd": 64,
+      "rush_sr": 52,
+      "sack": 70,
+      "stuff": 62,
+      "third": 70,
+      "to_drive": 49
+     },
+     "offense_percentiles": {
+      "expl": 87,
+      "pass_expl": 88,
+      "pass_sr": 57,
+      "ppd": 40,
+      "rush_sr": 54,
+      "sack": 67,
+      "stuff": 38,
+      "third": 48,
+      "to_drive": 63
+     },
+     "plays_per_game": 68.4,
+     "prior_fbs_games": 10,
+     "run_share": 0.542
+    },
+    "Liberty": {
+     "defense_percentiles": {
+      "expl": 18,
+      "pass_expl": 24,
+      "pass_sr": 66,
+      "ppd": 50,
+      "rush_sr": 21,
+      "sack": 19,
+      "stuff": 35,
+      "third": 19,
+      "to_drive": 30
+     },
+     "offense_percentiles": {
+      "expl": 55,
+      "pass_expl": 22,
+      "pass_sr": 31,
+      "ppd": 65,
+      "rush_sr": 77,
+      "sack": 29,
+      "stuff": 62,
+      "third": 30,
+      "to_drive": 3
+     },
+     "plays_per_game": 63.5,
+     "prior_fbs_games": 10,
+     "run_share": 0.579
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 14
+  },
+  {
+   "away": "Rice",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 103,
+     "previous_site": "home",
+     "rest_days": 7.0
+    },
+    "home": {
+     "previous_game_total_plays": 110,
+     "previous_site": "away",
+     "rest_days": 7.2
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Rice",
+     "defense_allowed_rate": 0.439,
+     "defense_pct": 25,
+     "edge": 65,
+     "offense": "South Florida",
+     "offense_pct": 90,
+     "offense_rate": 0.483,
+     "unit": "third"
+    },
+    {
+     "defense": "South Florida",
+     "defense_allowed_rate": 0.384,
+     "defense_pct": 74,
+     "edge": -64,
+     "offense": "Rice",
+     "offense_pct": 10,
+     "offense_rate": 0.344,
+     "unit": "pass_sr"
+    },
+    {
+     "defense": "South Florida",
+     "defense_allowed_rate": 0.391,
+     "defense_pct": 81,
+     "edge": -61,
+     "offense": "Rice",
+     "offense_pct": 20,
+     "offense_rate": 0.384,
+     "unit": "rush_sr"
+    },
+    {
+     "defense": "Rice",
+     "defense_allowed_rate": 0.123,
+     "defense_pct": 18,
+     "edge": 59,
+     "offense": "South Florida",
+     "offense_pct": 77,
+     "offense_rate": 0.118,
+     "unit": "pass_expl"
+    }
+   ],
+   "expected": {
+    "home_margin": 25.4,
+    "home_win_probability": 0.936,
+    "range_80": [
+     3.6,
+     47.1
+    ],
+    "score": {
+     "Rice": 16.8,
+     "South Florida": 42.2
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 59.0,
+    "winner": "South Florida"
+   },
+   "game_id": "401762520",
+   "home": "South Florida",
+   "kickoff_utc": "2025-11-30T00:00:00.000Z",
+   "pregame_gap": 25.4,
+   "progression": {
+    "expected_plays_per_team": 57.5,
+    "favorite_path": {
+     "defense": "Rice",
+     "defense_allowed_rate": 0.439,
+     "defense_pct": 25,
+     "edge": 65,
+     "offense": "South Florida",
+     "offense_pct": 90,
+     "offense_rate": 0.483,
+     "unit": "third"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "South Florida",
+     "defense_allowed_rate": 0.156,
+     "defense_pct": 96,
+     "edge": -4,
+     "offense": "Rice",
+     "offense_pct": 92,
+     "offense_rate": 0.056,
+     "unit": "to_drive"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Rice": {
+     "defense_percentiles": {
+      "expl": 28,
+      "pass_expl": 18,
+      "pass_sr": 65,
+      "ppd": 28,
+      "rush_sr": 65,
+      "sack": 56,
+      "stuff": 46,
+      "third": 25,
+      "to_drive": 1
+     },
+     "offense_percentiles": {
+      "expl": 38,
+      "pass_expl": 14,
+      "pass_sr": 10,
+      "ppd": 25,
+      "rush_sr": 20,
+      "sack": 4,
+      "stuff": 35,
+      "third": 21,
+      "to_drive": 92
+     },
+     "plays_per_game": 54.2,
+     "prior_fbs_games": 10,
+     "run_share": 0.713
+    },
+    "South Florida": {
+     "defense_percentiles": {
+      "expl": 55,
+      "pass_expl": 32,
+      "pass_sr": 74,
+      "ppd": 58,
+      "rush_sr": 81,
+      "sack": 38,
+      "stuff": 88,
+      "third": 48,
+      "to_drive": 96
+     },
+     "offense_percentiles": {
+      "expl": 85,
+      "pass_expl": 77,
+      "pass_sr": 81,
+      "ppd": 85,
+      "rush_sr": 69,
+      "sack": 57,
+      "stuff": 96,
+      "third": 90,
+      "to_drive": 54
+     },
+     "plays_per_game": 60.8,
+     "prior_fbs_games": 10,
+     "run_share": 0.519
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 14
+  },
+  {
+   "away": "Ohio",
+   "context": {
+    "away": {
+     "previous_game_total_plays": 126,
+     "previous_site": "home",
+     "rest_days": 9.7
+    },
+    "home": {
+     "previous_game_total_plays": 147,
+     "previous_site": "home",
+     "rest_days": 8.7
+    }
+   },
+   "decisive_interactions": [
+    {
+     "defense": "Ohio",
+     "defense_allowed_rate": 0.328,
+     "defense_pct": 90,
+     "edge": -83,
+     "offense": "Buffalo",
+     "offense_pct": 7,
+     "offense_rate": 0.32,
+     "unit": "third"
+    },
+    {
+     "defense": "Buffalo",
+     "defense_allowed_rate": 0.087,
+     "defense_pct": 96,
+     "edge": -73,
+     "offense": "Ohio",
+     "offense_pct": 23,
+     "offense_rate": 0.069,
+     "unit": "sack"
+    },
+    {
+     "defense": "Ohio",
+     "defense_allowed_rate": 0.087,
+     "defense_pct": 70,
+     "edge": -53,
+     "offense": "Buffalo",
+     "offense_pct": 17,
+     "offense_rate": 0.08,
+     "unit": "pass_expl"
+    },
+    {
+     "defense": "Buffalo",
+     "defense_allowed_rate": 0.37,
+     "defense_pct": 93,
+     "edge": -53,
+     "offense": "Ohio",
+     "offense_pct": 40,
+     "offense_rate": 0.42,
+     "unit": "rush_sr"
+    }
+   ],
+   "expected": {
+    "home_margin": -7.1,
+    "home_win_probability": 0.335,
+    "range_80": [
+     -28.9,
+     14.6
+    ],
+    "score": {
+     "Buffalo": 19.9,
+     "Ohio": 27.0
+    },
+    "score_method": "total from both teams' prior points for and against (FBS games); split by the expected margin",
+    "total_points": 46.8,
+    "winner": "Ohio"
+   },
+   "game_id": "401762870",
+   "home": "Buffalo",
+   "kickoff_utc": "2025-11-28T17:00:00.000Z",
+   "pregame_gap": -6.52,
+   "progression": {
+    "expected_plays_per_team": 65.0,
+    "favorite_path": {
+     "defense": "Buffalo",
+     "defense_allowed_rate": 0.059,
+     "defense_pct": 18,
+     "edge": 42,
+     "offense": "Ohio",
+     "offense_pct": 60,
+     "offense_rate": 0.083,
+     "unit": "to_drive"
+    },
+    "note": "Aggregate unit percentiles describe how the game is likely played; they do not adjust the margin.",
+    "underdog_path": {
+     "defense": "Ohio",
+     "defense_allowed_rate": 0.062,
+     "defense_pct": 71,
+     "edge": -14,
+     "offense": "Buffalo",
+     "offense_pct": 57,
+     "offense_rate": 0.048,
+     "unit": "sack"
+    }
+   },
+   "season": 2025,
+   "site": "home",
+   "teams": {
+    "Buffalo": {
+     "defense_percentiles": {
+      "expl": 85,
+      "pass_expl": 44,
+      "pass_sr": 60,
+      "ppd": 87,
+      "rush_sr": 93,
+      "sack": 96,
+      "stuff": 57,
+      "third": 66,
+      "to_drive": 18
+     },
+     "offense_percentiles": {
+      "expl": 11,
+      "pass_expl": 17,
+      "pass_sr": 24,
+      "ppd": 27,
+      "rush_sr": 10,
+      "sack": 57,
+      "stuff": 34,
+      "third": 7,
+      "to_drive": 20
+     },
+     "plays_per_game": 66.1,
+     "prior_fbs_games": 10,
+     "run_share": 0.423
+    },
+    "Ohio": {
+     "defense_percentiles": {
+      "expl": 26,
+      "pass_expl": 70,
+      "pass_sr": 62,
+      "ppd": 71,
+      "rush_sr": 49,
+      "sack": 71,
+      "stuff": 48,
+      "third": 90,
+      "to_drive": 67
+     },
+     "offense_percentiles": {
+      "expl": 82,
+      "pass_expl": 41,
+      "pass_sr": 74,
+      "ppd": 60,
+      "rush_sr": 40,
+      "sack": 23,
+      "stuff": 90,
+      "third": 65,
+      "to_drive": 60
+     },
+     "plays_per_game": 63.9,
+     "prior_fbs_games": 10,
+     "run_share": 0.587
+    }
+   },
+   "unknown": [
+    "coaching identity and game plan",
+    "scheme detail",
+    "personnel and injuries",
+    "travel and time zones",
+    "venue elevation, surface, roof",
+    "weather",
+    "in-game events"
+   ],
+   "week": 14
+  }
+ ],
+ "assessments_sha256": "4285ece9d7f4875956d089129e4eea1186bffa8e6c5c4a0a2ec62cbd740a713b",
+ "kind": "reconstructed_pregame_assessments",
+ "model": {
+  "half_width_80_2016_2021": 21.8,
+  "margin": "-0.484 + 1.0180*gap (fit 2016-2021)",
+  "residual_sd_2016_2021": 16.69
+ },
+ "not_archived_forecasts": true,
+ "season": 2025,
+ "selection": "seeded random (reconstruction-2025), 10 per pregame favorite-probability tier [(0.5, 0.6), (0.6, 0.75), (0.75, 0.9), (0.9, 1.01)], weeks 6-14, FBS vs FBS; selection uses pregame gap only"
+}
