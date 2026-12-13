@@ -29,6 +29,17 @@ Use these rules for all implementation and review work in this repository.
 - Make routine engineering decisions without interrupting for minor approvals.
 - Document only decisions, setup, and operational details needed to maintain or use the system.
 
+## Permanent objective — comprehensive matchup intelligence (owner directive, 2026-12-13)
+
+Understand every FBS program well enough to evaluate any two schools, scheduled or not, with the highest
+evidence-supported confidence: who wins, the expected score and margin, how and why, the decisive personnel, positional
+and schematic matchups, likely coaching approaches and adjustments, and what could change the outcome. Learn from every
+completed game, preserving original expectations. Translate the knowledge into an any-two-schools fan analysis where
+the expected score is the culmination, not the whole. The assessment and research priorities are in
+`docs/knowledge/MATCHUP-INTELLIGENCE.md`. This is a standing objective pursued through ordinary research and operations.
+It authorizes no foundational reconstruction or major development project. Prediction-methodology protections, source
+restrictions, expense controls and owner merge approval are unchanged. Never claim certainty the evidence does not support.
+
 ## Version 10 — initiated, roadmap under review (2026-12-02)
 
 The owner initiated Version 10 (intelligent, self-maintaining, self-evaluating, continuously researching platform).
