@@ -1,0 +1,321 @@
+{
+ "kind": "coordinator_portability",
+ "evidence": "D for identity; V/P for moves as labelled",
+ "note": "Percentile 0-100 within season; defensive percentiles rank the value allowed (low = fewer allowed). Pull shown only when the predecessor and prior identities differ by at least 15 percentile points.",
+ "moves": [
+  {
+   "coordinator": "Zach Kittley",
+   "side": "off",
+   "from": "Western Kentucky 2021",
+   "to": "Texas Tech",
+   "first_season": 2022,
+   "evidence": "V: Texas Tech game notes and search reports; WKU 2021 OC [P]",
+   "measures": {
+    "run_share": {
+     "coordinator_prior_pct": 1,
+     "new_team_before_pct": 49,
+     "year1_pct": 20,
+     "year1_pull": 0.6,
+     "year2_pct": 37,
+     "year2_pull": 0.25
+    },
+    "secs_per_play": {
+     "coordinator_prior_pct": 1,
+     "new_team_before_pct": 54,
+     "year1_pct": 6,
+     "year1_pull": 0.91,
+     "year2_pct": 8,
+     "year2_pull": 0.87
+    },
+    "pace": {
+     "coordinator_prior_pct": 91,
+     "new_team_before_pct": 19,
+     "year1_pct": 100,
+     "year1_pull": 1.12,
+     "year2_pct": 89,
+     "year2_pull": 0.97
+    },
+    "rush_sr": {
+     "coordinator_prior_pct": 98,
+     "new_team_before_pct": 76,
+     "year1_pct": 75,
+     "year1_pull": -0.05,
+     "year2_pct": 79,
+     "year2_pull": 0.14
+    },
+    "pass_sr": {
+     "coordinator_prior_pct": 98,
+     "new_team_before_pct": 85,
+     "year1_pct": 25,
+     "year1_pull": null,
+     "year2_pct": 35,
+     "year2_pull": null
+    },
+    "pass_expl": {
+     "coordinator_prior_pct": 83,
+     "new_team_before_pct": 67,
+     "year1_pct": 17,
+     "year1_pull": -3.12,
+     "year2_pct": 23,
+     "year2_pull": -2.75
+    },
+    "ppd": {
+     "coordinator_prior_pct": 100,
+     "new_team_before_pct": 77,
+     "year1_pct": 68,
+     "year1_pull": -0.39,
+     "year2_pct": 54,
+     "year2_pull": -1.0
+    }
+   }
+  },
+  {
+   "coordinator": "Mack Leftwich",
+   "side": "off",
+   "from": "Texas State 2024",
+   "to": "Texas Tech",
+   "first_season": 2025,
+   "evidence": "V: Texas Tech game notes 2026 GM7 (Texas State 2023-24)",
+   "measures": {
+    "run_share": {
+     "coordinator_prior_pct": 60,
+     "new_team_before_pct": 27,
+     "year1_pct": 33,
+     "year1_pull": 0.18,
+     "year2_pct": 76,
+     "year2_pull": 1.48
+    },
+    "secs_per_play": {
+     "coordinator_prior_pct": 24,
+     "new_team_before_pct": 5,
+     "year1_pct": 13,
+     "year1_pull": 0.42,
+     "year2_pct": 12,
+     "year2_pull": 0.37
+    },
+    "pace": {
+     "coordinator_prior_pct": 89,
+     "new_team_before_pct": 100,
+     "year1_pct": 98,
+     "year1_pull": null,
+     "year2_pct": 65,
+     "year2_pull": null
+    },
+    "rush_sr": {
+     "coordinator_prior_pct": 89,
+     "new_team_before_pct": 67,
+     "year1_pct": 36,
+     "year1_pull": -1.41,
+     "year2_pct": 55,
+     "year2_pull": -0.55
+    },
+    "pass_sr": {
+     "coordinator_prior_pct": 95,
+     "new_team_before_pct": 59,
+     "year1_pct": 50,
+     "year1_pull": -0.25,
+     "year2_pct": 64,
+     "year2_pull": 0.14
+    },
+    "pass_expl": {
+     "coordinator_prior_pct": 74,
+     "new_team_before_pct": 59,
+     "year1_pct": 68,
+     "year1_pull": 0.6,
+     "year2_pct": 84,
+     "year2_pull": 1.67
+    },
+    "ppd": {
+     "coordinator_prior_pct": 94,
+     "new_team_before_pct": 92,
+     "year1_pct": 80,
+     "year1_pull": null,
+     "year2_pct": 74,
+     "year2_pull": null
+    }
+   }
+  },
+  {
+   "coordinator": "Rob Ezell",
+   "side": "off",
+   "from": "South Alabama 2024",
+   "to": "Wake Forest",
+   "first_season": 2025,
+   "evidence": "V: Wake Forest game notes 2025 (South Alabama OC 2024)",
+   "measures": {
+    "run_share": {
+     "coordinator_prior_pct": 50,
+     "new_team_before_pct": 36,
+     "year1_pct": 53,
+     "year1_pull": null,
+     "year2_pct": 58,
+     "year2_pull": null
+    },
+    "secs_per_play": {
+     "coordinator_prior_pct": 38,
+     "new_team_before_pct": 13,
+     "year1_pct": 39,
+     "year1_pull": 1.04,
+     "year2_pct": 46,
+     "year2_pull": 1.32
+    },
+    "pace": {
+     "coordinator_prior_pct": 35,
+     "new_team_before_pct": 86,
+     "year1_pct": 58,
+     "year1_pull": 0.55,
+     "year2_pct": 53,
+     "year2_pull": 0.65
+    },
+    "rush_sr": {
+     "coordinator_prior_pct": 97,
+     "new_team_before_pct": 41,
+     "year1_pct": 35,
+     "year1_pull": -0.11,
+     "year2_pct": 96,
+     "year2_pull": 0.98
+    },
+    "pass_sr": {
+     "coordinator_prior_pct": 85,
+     "new_team_before_pct": 38,
+     "year1_pct": 16,
+     "year1_pull": -0.47,
+     "year2_pct": 95,
+     "year2_pull": 1.21
+    },
+    "pass_expl": {
+     "coordinator_prior_pct": 76,
+     "new_team_before_pct": 11,
+     "year1_pct": 64,
+     "year1_pull": 0.82,
+     "year2_pct": 94,
+     "year2_pull": 1.28
+    },
+    "ppd": {
+     "coordinator_prior_pct": 80,
+     "new_team_before_pct": 18,
+     "year1_pct": 30,
+     "year1_pull": 0.19,
+     "year2_pct": 100,
+     "year2_pull": 1.32
+    }
+   }
+  },
+  {
+   "coordinator": "Corey Hetherman",
+   "side": "def",
+   "from": "Minnesota 2024",
+   "to": "Miami",
+   "first_season": 2025,
+   "evidence": "V: Miami game notes 2025 (Minnesota DC 2024, hired January 2025)",
+   "measures": {
+    "sack_rate": {
+     "coordinator_prior_pct": 77,
+     "new_team_before_pct": 80,
+     "year1_pct": 96,
+     "year1_pull": null,
+     "year2_pct": 71,
+     "year2_pull": null
+    },
+    "run_share": {
+     "coordinator_prior_pct": 59,
+     "new_team_before_pct": 9,
+     "year1_pct": 2,
+     "year1_pull": -0.14,
+     "year2_pct": 0,
+     "year2_pull": -0.18
+    },
+    "rush_sr": {
+     "coordinator_prior_pct": 5,
+     "new_team_before_pct": 9,
+     "year1_pct": 10,
+     "year1_pull": null,
+     "year2_pct": 8,
+     "year2_pull": null
+    },
+    "pass_sr": {
+     "coordinator_prior_pct": 54,
+     "new_team_before_pct": 38,
+     "year1_pct": 16,
+     "year1_pull": -1.38,
+     "year2_pct": 72,
+     "year2_pull": 2.12
+    },
+    "pass_expl": {
+     "coordinator_prior_pct": 2,
+     "new_team_before_pct": 73,
+     "year1_pct": 20,
+     "year1_pull": 0.75,
+     "year2_pct": 40,
+     "year2_pull": 0.46
+    },
+    "ppd": {
+     "coordinator_prior_pct": 12,
+     "new_team_before_pct": 59,
+     "year1_pct": 4,
+     "year1_pull": 1.17,
+     "year2_pct": 34,
+     "year2_pull": 0.53
+    }
+   }
+  },
+  {
+   "coordinator": "Shiel Wood",
+   "side": "def",
+   "from": "Houston 2024",
+   "to": "Texas Tech",
+   "first_season": 2025,
+   "evidence": "V: Texas Tech game notes 2026 GM7 (Houston 2024; role there [P])",
+   "measures": {
+    "sack_rate": {
+     "coordinator_prior_pct": 47,
+     "new_team_before_pct": 27,
+     "year1_pct": 73,
+     "year1_pull": 2.3,
+     "year2_pct": 84,
+     "year2_pull": 2.85
+    },
+    "run_share": {
+     "coordinator_prior_pct": 53,
+     "new_team_before_pct": 14,
+     "year1_pct": 0,
+     "year1_pull": -0.36,
+     "year2_pct": 2,
+     "year2_pull": -0.31
+    },
+    "rush_sr": {
+     "coordinator_prior_pct": 30,
+     "new_team_before_pct": 52,
+     "year1_pct": 1,
+     "year1_pull": 2.32,
+     "year2_pct": 3,
+     "year2_pull": 2.23
+    },
+    "pass_sr": {
+     "coordinator_prior_pct": 34,
+     "new_team_before_pct": 58,
+     "year1_pct": 1,
+     "year1_pull": 2.38,
+     "year2_pct": 55,
+     "year2_pull": 0.12
+    },
+    "pass_expl": {
+     "coordinator_prior_pct": 31,
+     "new_team_before_pct": 66,
+     "year1_pct": 1,
+     "year1_pull": 1.86,
+     "year2_pct": 41,
+     "year2_pull": 0.71
+    },
+    "ppd": {
+     "coordinator_prior_pct": 23,
+     "new_team_before_pct": 68,
+     "year1_pct": 0,
+     "year1_pull": 1.51,
+     "year2_pct": 27,
+     "year2_pull": 0.91
+    }
+   }
+  }
+ ]
+}

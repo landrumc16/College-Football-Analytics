@@ -30,6 +30,7 @@ question. Reserved samples are used only for the confirmation they are reserved 
 | 2016–2026 altitude games, pooled | Drive length, snap load and tempo description (same date) | No support for drive-length or snap-load mechanisms | Description only; AM1 and AM2 still reserved for 2027 |
 | Program-seasons 2016–2019→next (development) and 2021–2024→next (validation) | Coaching persistence C1–C2 (coaching preregistration, 2026-12-13) | C1 consistent, below threshold; C2 inconclusive | **Used for program-persistence questions** |
 | 2025→2026 program-seasons; CFP coaches' tenures 2016–2026 | Descriptive coach profiles (same study) | No claim | Description only |
+| 2016–2026 all FBS program-seasons | Identity evolution and coordinator-portability description (2026-12-13) | Tempo travels with coordinators; run share partially; efficiency does not (5 cases) | Description only; a portability hypothesis, if registered, needs moves not yet examined (2027+ hires, or pre-2026 moves not in the five cases) |
 
 ## Reserved for independent confirmation
 
