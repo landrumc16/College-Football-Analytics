@@ -31,6 +31,7 @@ question. Reserved samples are used only for the confirmation they are reserved 
 | Program-seasons 2016–2019→next (development) and 2021–2024→next (validation) | Coaching persistence C1–C2 (coaching preregistration, 2026-12-13) | C1 consistent, below threshold; C2 inconclusive | **Used for program-persistence questions** |
 | 2025→2026 program-seasons; CFP coaches' tenures 2016–2026 | Descriptive coach profiles (same study) | No claim | Description only |
 | 2016–2026 all FBS program-seasons | Identity evolution and coordinator-portability description (2026-12-13) | Tempo travels with coordinators; run share partially; efficiency does not (5 cases) | Description only; a portability hypothesis, if registered, needs moves not yet examined (2027+ hires, or pre-2026 moves not in the five cases) |
+| 2016–2026 all FBS program-seasons + returning production 2016–2025 | Coaching portability (11 moves, game-state/opponent/regression adjusted) and 12 CFP identity timelines (2026-12-14) | Tempo and run share travel; passing efficiency and points per drive travel with a lag; rushing efficiency does not; 2026-12-13 efficiency reading corrected | Description only; selection-biased move list. A registered portability hypothesis needs 2027+ moves or an unbiased CFBD /coaches change list |
 
 ## Reserved for independent confirmation
 

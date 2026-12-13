@@ -1,0 +1,1020 @@
+{
+ "kind": "coaching_portability_study",
+ "evidence": "D (boxes, returning production); moves P/V as labelled",
+ "status": "exploratory description; no hypothesis tested; small hand-documented move list",
+ "game_state_coefficients": {
+  "2016": {
+   "run_share_per_margin_point": 0.00202,
+   "secs_per_play_per_margin_point": 0.0304
+  },
+  "2017": {
+   "run_share_per_margin_point": 0.00187,
+   "secs_per_play_per_margin_point": 0.0175
+  },
+  "2018": {
+   "run_share_per_margin_point": 0.00191,
+   "secs_per_play_per_margin_point": 0.0289
+  },
+  "2019": {
+   "run_share_per_margin_point": 0.00175,
+   "secs_per_play_per_margin_point": 0.0267
+  },
+  "2020": {
+   "run_share_per_margin_point": 0.00177,
+   "secs_per_play_per_margin_point": 0.0524
+  },
+  "2021": {
+   "run_share_per_margin_point": 0.00153,
+   "secs_per_play_per_margin_point": 0.0204
+  },
+  "2022": {
+   "run_share_per_margin_point": 0.00181,
+   "secs_per_play_per_margin_point": 0.0213
+  },
+  "2023": {
+   "run_share_per_margin_point": 0.00172,
+   "secs_per_play_per_margin_point": 0.0253
+  },
+  "2024": {
+   "run_share_per_margin_point": 0.00168,
+   "secs_per_play_per_margin_point": 0.0197
+  },
+  "2025": {
+   "run_share_per_margin_point": 0.0019,
+   "secs_per_play_per_margin_point": 0.0266
+  },
+  "2026": {
+   "run_share_per_margin_point": 0.00192,
+   "secs_per_play_per_margin_point": 0.0346
+  }
+ },
+ "part_a_all_fbs": {
+  "pairs": 1139,
+  "returning_tercile_cuts": [
+   0.447,
+   0.678
+  ],
+  "persistence_r": {
+   "run_share_gs": {
+    "all": {
+     "n": 1139,
+     "r": 0.693
+    },
+    "low_returning": {
+     "n": 378,
+     "r": 0.608
+    },
+    "mid_returning": {
+     "n": 380,
+     "r": 0.712
+    },
+    "high_returning": {
+     "n": 381,
+     "r": 0.773
+    }
+   },
+   "secs_per_play_gs": {
+    "all": {
+     "n": 1139,
+     "r": 0.523
+    },
+    "low_returning": {
+     "n": 378,
+     "r": 0.529
+    },
+    "mid_returning": {
+     "n": 380,
+     "r": 0.508
+    },
+    "high_returning": {
+     "n": 381,
+     "r": 0.523
+    }
+   },
+   "rush_sr_adj": {
+    "all": {
+     "n": 1139,
+     "r": 0.415
+    },
+    "low_returning": {
+     "n": 378,
+     "r": 0.375
+    },
+    "mid_returning": {
+     "n": 380,
+     "r": 0.361
+    },
+    "high_returning": {
+     "n": 381,
+     "r": 0.517
+    }
+   },
+   "pass_sr_adj": {
+    "all": {
+     "n": 1139,
+     "r": 0.436
+    },
+    "low_returning": {
+     "n": 378,
+     "r": 0.437
+    },
+    "mid_returning": {
+     "n": 380,
+     "r": 0.4
+    },
+    "high_returning": {
+     "n": 381,
+     "r": 0.511
+    }
+   },
+   "ppd_adj": {
+    "all": {
+     "n": 1139,
+     "r": 0.492
+    },
+    "low_returning": {
+     "n": 378,
+     "r": 0.467
+    },
+    "mid_returning": {
+     "n": 380,
+     "r": 0.452
+    },
+    "high_returning": {
+     "n": 381,
+     "r": 0.582
+    }
+   }
+  }
+ },
+ "part_b_moves": [
+  {
+   "coach": "Mike Leach",
+   "role": "HC",
+   "move": "Washington State 2019 -> Mississippi State 2020",
+   "evidence": "P: multiple January 2020 reports",
+   "new_team_returning_offense_year1": 0.495,
+   "measures": {
+    "run_share_gs": {
+     "coach_prior_pct": 0,
+     "before_pct": 91,
+     "year1_pct": 0,
+     "year1_pull": 1.0,
+     "year1_expected_pct": 71,
+     "year1_excess_pull": 0.78,
+     "year2_pct": 0,
+     "year2_pull": 1.0,
+     "year2_expected_pct": 65,
+     "year2_excess_pull": 0.72
+    },
+    "secs_per_play_gs": {
+     "coach_prior_pct": 30,
+     "before_pct": 98,
+     "year1_pct": 42,
+     "year1_pull": 0.82,
+     "year1_expected_pct": 75,
+     "year1_excess_pull": 0.49,
+     "year2_pct": 59,
+     "year2_pull": 0.57,
+     "year2_expected_pct": 66,
+     "year2_excess_pull": 0.1
+    },
+    "rush_sr_adj": {
+     "coach_prior_pct": 95,
+     "before_pct": 87,
+     "year1_pct": 59,
+     "year1_pull": null,
+     "year1_expected_pct": 65,
+     "year1_excess_pull": null,
+     "year2_pct": 95,
+     "year2_pull": null,
+     "year2_expected_pct": 59,
+     "year2_excess_pull": null
+    },
+    "pass_sr_adj": {
+     "coach_prior_pct": 91,
+     "before_pct": 67,
+     "year1_pct": 25,
+     "year1_pull": -1.75,
+     "year1_expected_pct": 57,
+     "year1_excess_pull": -1.31,
+     "year2_pct": 96,
+     "year2_pull": 1.21,
+     "year2_expected_pct": 55,
+     "year2_excess_pull": 1.72
+    },
+    "ppd_adj": {
+     "coach_prior_pct": 93,
+     "before_pct": 67,
+     "year1_pct": 9,
+     "year1_pull": -2.23,
+     "year1_expected_pct": 58,
+     "year1_excess_pull": -1.88,
+     "year2_pct": 74,
+     "year2_pull": 0.27,
+     "year2_expected_pct": 56,
+     "year2_excess_pull": 0.71
+    }
+   }
+  },
+  {
+   "coach": "Lane Kiffin",
+   "role": "HC",
+   "move": "Florida Atlantic 2019 -> Ole Miss 2020",
+   "evidence": "P: SI, NBC Sports, Oxford Eagle (Dec. 2019)",
+   "new_team_returning_offense_year1": 0.899,
+   "measures": {
+    "run_share_gs": {
+     "coach_prior_pct": 36,
+     "before_pct": 88,
+     "year1_pct": 69,
+     "year1_pull": 0.37,
+     "year1_expected_pct": 70,
+     "year1_excess_pull": 0.01,
+     "year2_pct": 67,
+     "year2_pull": 0.4,
+     "year2_expected_pct": 64,
+     "year2_excess_pull": -0.05
+    },
+    "secs_per_play_gs": {
+     "coach_prior_pct": 11,
+     "before_pct": 28,
+     "year1_pct": 6,
+     "year1_pull": 1.29,
+     "year1_expected_pct": 38,
+     "year1_excess_pull": 1.91,
+     "year2_pct": 2,
+     "year2_pull": 1.53,
+     "year2_expected_pct": 43,
+     "year2_excess_pull": 2.38
+    },
+    "rush_sr_adj": {
+     "coach_prior_pct": 37,
+     "before_pct": 53,
+     "year1_pct": 46,
+     "year1_pull": 0.44,
+     "year1_expected_pct": 51,
+     "year1_excess_pull": 0.34,
+     "year2_pct": 80,
+     "year2_pull": -1.69,
+     "year2_expected_pct": 51,
+     "year2_excess_pull": -1.81
+    },
+    "pass_sr_adj": {
+     "coach_prior_pct": 78,
+     "before_pct": 28,
+     "year1_pct": 93,
+     "year1_pull": 1.3,
+     "year1_expected_pct": 42,
+     "year1_excess_pull": 1.02,
+     "year2_pct": 81,
+     "year2_pull": 1.06,
+     "year2_expected_pct": 45,
+     "year2_excess_pull": 0.73
+    },
+    "ppd_adj": {
+     "coach_prior_pct": 77,
+     "before_pct": 47,
+     "year1_pct": 91,
+     "year1_pull": 1.47,
+     "year1_expected_pct": 49,
+     "year1_excess_pull": 1.4,
+     "year2_pct": 84,
+     "year2_pull": 1.23,
+     "year2_expected_pct": 49,
+     "year2_excess_pull": 1.15
+    }
+   }
+  },
+  {
+   "coach": "Josh Heupel",
+   "role": "HC",
+   "move": "UCF 2020 -> Tennessee 2021",
+   "evidence": "P: utsports.com bio via search (2018-20 UCF)",
+   "new_team_returning_offense_year1": 0.31,
+   "measures": {
+    "run_share_gs": {
+     "coach_prior_pct": 32,
+     "before_pct": 57,
+     "year1_pct": 60,
+     "year1_pull": -0.12,
+     "year1_expected_pct": 54,
+     "year1_excess_pull": -0.25,
+     "year2_pct": 33,
+     "year2_pull": 0.96,
+     "year2_expected_pct": 53,
+     "year2_excess_pull": 0.79
+    },
+    "secs_per_play_gs": {
+     "coach_prior_pct": 1,
+     "before_pct": 74,
+     "year1_pct": 1,
+     "year1_pull": 1.0,
+     "year1_expected_pct": 63,
+     "year1_excess_pull": 0.84,
+     "year2_pct": 0,
+     "year2_pull": 1.01,
+     "year2_expected_pct": 58,
+     "year2_excess_pull": 0.79
+    },
+    "rush_sr_adj": {
+     "coach_prior_pct": 99,
+     "before_pct": 36,
+     "year1_pct": 98,
+     "year1_pull": 0.98,
+     "year1_expected_pct": 45,
+     "year1_excess_pull": 0.84,
+     "year2_pct": 98,
+     "year2_pull": 0.98,
+     "year2_expected_pct": 47,
+     "year2_excess_pull": 0.81
+    },
+    "pass_sr_adj": {
+     "coach_prior_pct": 78,
+     "before_pct": 40,
+     "year1_pct": 73,
+     "year1_pull": 0.87,
+     "year1_expected_pct": 46,
+     "year1_excess_pull": 0.7,
+     "year2_pct": 98,
+     "year2_pull": 1.53,
+     "year2_expected_pct": 48,
+     "year2_excess_pull": 1.32
+    },
+    "ppd_adj": {
+     "coach_prior_pct": 93,
+     "before_pct": 11,
+     "year1_pct": 98,
+     "year1_pull": 1.06,
+     "year1_expected_pct": 33,
+     "year1_excess_pull": 0.8,
+     "year2_pct": 98,
+     "year2_pull": 1.06,
+     "year2_expected_pct": 38,
+     "year2_excess_pull": 0.73
+    }
+   }
+  },
+  {
+   "coach": "Kalen DeBoer",
+   "role": "HC",
+   "move": "Fresno State 2021 -> Washington 2022",
+   "evidence": "P: OPB, UPI (Nov. 2021)",
+   "new_team_returning_offense_year1": 0.83,
+   "measures": {
+    "run_share_gs": {
+     "coach_prior_pct": 5,
+     "before_pct": 29,
+     "year1_pct": 2,
+     "year1_pull": 1.12,
+     "year1_expected_pct": 39,
+     "year1_excess_pull": 1.55,
+     "year2_pct": 4,
+     "year2_pull": 1.04,
+     "year2_expected_pct": 42,
+     "year2_excess_pull": 1.6
+    },
+    "secs_per_play_gs": {
+     "coach_prior_pct": 36,
+     "before_pct": 62,
+     "year1_pct": 18,
+     "year1_pull": 1.69,
+     "year1_expected_pct": 56,
+     "year1_excess_pull": 1.47,
+     "year2_pct": 52,
+     "year2_pull": 0.38,
+     "year2_expected_pct": 54,
+     "year2_excess_pull": 0.07
+    },
+    "rush_sr_adj": {
+     "coach_prior_pct": 64,
+     "before_pct": 36,
+     "year1_pct": 63,
+     "year1_pull": 0.96,
+     "year1_expected_pct": 45,
+     "year1_excess_pull": 0.65,
+     "year2_pct": 95,
+     "year2_pull": 2.11,
+     "year2_expected_pct": 47,
+     "year2_excess_pull": 1.71
+    },
+    "pass_sr_adj": {
+     "coach_prior_pct": 94,
+     "before_pct": 52,
+     "year1_pct": 91,
+     "year1_pull": 0.93,
+     "year1_expected_pct": 51,
+     "year1_excess_pull": 0.96,
+     "year2_pct": 96,
+     "year2_pull": 1.05,
+     "year2_expected_pct": 51,
+     "year2_excess_pull": 1.08
+    },
+    "ppd_adj": {
+     "coach_prior_pct": 60,
+     "before_pct": 29,
+     "year1_pct": 95,
+     "year1_pull": 2.13,
+     "year1_expected_pct": 41,
+     "year1_excess_pull": 1.75,
+     "year2_pct": 95,
+     "year2_pull": 2.13,
+     "year2_expected_pct": 44,
+     "year2_excess_pull": 1.65
+    }
+   }
+  },
+  {
+   "coach": "Kalen DeBoer",
+   "role": "HC",
+   "move": "Washington 2023 -> Alabama 2024",
+   "evidence": "P: SI and others (after Saban retirement)",
+   "new_team_returning_offense_year1": 0.602,
+   "measures": {
+    "run_share_gs": {
+     "coach_prior_pct": 4,
+     "before_pct": 78,
+     "year1_pct": 58,
+     "year1_pull": 0.27,
+     "year1_expected_pct": 64,
+     "year1_excess_pull": 0.09,
+     "year2_pct": 5,
+     "year2_pull": 0.99,
+     "year2_expected_pct": 60,
+     "year2_excess_pull": 0.75
+    },
+    "secs_per_play_gs": {
+     "coach_prior_pct": 52,
+     "before_pct": 72,
+     "year1_pct": 44,
+     "year1_pull": 1.4,
+     "year1_expected_pct": 61,
+     "year1_excess_pull": 0.87,
+     "year2_pct": 79,
+     "year2_pull": -0.35,
+     "year2_expected_pct": 57,
+     "year2_excess_pull": -1.09
+    },
+    "rush_sr_adj": {
+     "coach_prior_pct": 95,
+     "before_pct": 84,
+     "year1_pct": 75,
+     "year1_pull": null,
+     "year1_expected_pct": 63,
+     "year1_excess_pull": null,
+     "year2_pct": 44,
+     "year2_pull": null,
+     "year2_expected_pct": 59,
+     "year2_excess_pull": null
+    },
+    "pass_sr_adj": {
+     "coach_prior_pct": 96,
+     "before_pct": 70,
+     "year1_pct": 83,
+     "year1_pull": 0.5,
+     "year1_expected_pct": 58,
+     "year1_excess_pull": 0.97,
+     "year2_pct": 79,
+     "year2_pull": 0.35,
+     "year2_expected_pct": 55,
+     "year2_excess_pull": 0.9
+    },
+    "ppd_adj": {
+     "coach_prior_pct": 95,
+     "before_pct": 91,
+     "year1_pct": 94,
+     "year1_pull": null,
+     "year1_expected_pct": 69,
+     "year1_excess_pull": null,
+     "year2_pct": 92,
+     "year2_pull": null,
+     "year2_expected_pct": 63,
+     "year2_excess_pull": null
+    }
+   }
+  },
+  {
+   "coach": "Jamey Chadwell",
+   "role": "HC",
+   "move": "Coastal Carolina 2022 -> Liberty 2023",
+   "evidence": "P: liberty.edu release (Dec. 2022)",
+   "new_team_returning_offense_year1": 0.448,
+   "measures": {
+    "run_share_gs": {
+     "coach_prior_pct": 81,
+     "before_pct": 55,
+     "year1_pct": 98,
+     "year1_pull": 1.65,
+     "year1_expected_pct": 53,
+     "year1_excess_pull": 1.75,
+     "year2_pct": 96,
+     "year2_pull": 1.58,
+     "year2_expected_pct": 52,
+     "year2_excess_pull": 1.69
+    },
+    "secs_per_play_gs": {
+     "coach_prior_pct": 90,
+     "before_pct": 52,
+     "year1_pct": 67,
+     "year1_pull": 0.39,
+     "year1_expected_pct": 51,
+     "year1_excess_pull": 0.42,
+     "year2_pct": 32,
+     "year2_pull": -0.53,
+     "year2_expected_pct": 51,
+     "year2_excess_pull": -0.49
+    },
+    "rush_sr_adj": {
+     "coach_prior_pct": 82,
+     "before_pct": 77,
+     "year1_pct": 99,
+     "year1_pull": null,
+     "year1_expected_pct": 61,
+     "year1_excess_pull": null,
+     "year2_pct": 98,
+     "year2_pull": null,
+     "year2_expected_pct": 57,
+     "year2_excess_pull": null
+    },
+    "pass_sr_adj": {
+     "coach_prior_pct": 92,
+     "before_pct": 28,
+     "year1_pct": 95,
+     "year1_pull": 1.05,
+     "year1_expected_pct": 42,
+     "year1_excess_pull": 0.83,
+     "year2_pct": 42,
+     "year2_pull": 0.22,
+     "year2_expected_pct": 45,
+     "year2_excess_pull": -0.04
+    },
+    "ppd_adj": {
+     "coach_prior_pct": 85,
+     "before_pct": 37,
+     "year1_pct": 97,
+     "year1_pull": 1.25,
+     "year1_expected_pct": 44,
+     "year1_excess_pull": 1.1,
+     "year2_pct": 55,
+     "year2_pull": 0.38,
+     "year2_expected_pct": 46,
+     "year2_excess_pull": 0.18
+    }
+   }
+  },
+  {
+   "coach": "Curt Cignetti",
+   "role": "HC",
+   "move": "James Madison 2023 -> Indiana 2024",
+   "evidence": "P: SI, Yahoo",
+   "new_team_returning_offense_year1": 0.432,
+   "measures": {
+    "run_share_gs": {
+     "coach_prior_pct": 16,
+     "before_pct": 64,
+     "year1_pct": 29,
+     "year1_pull": 0.73,
+     "year1_expected_pct": 57,
+     "year1_excess_pull": 0.59,
+     "year2_pct": 64,
+     "year2_pull": -0.0,
+     "year2_expected_pct": 55,
+     "year2_excess_pull": -0.18
+    },
+    "secs_per_play_gs": {
+     "coach_prior_pct": 58,
+     "before_pct": 42,
+     "year1_pct": 62,
+     "year1_pull": 1.25,
+     "year1_expected_pct": 46,
+     "year1_excess_pull": 1.02,
+     "year2_pct": 89,
+     "year2_pull": 2.94,
+     "year2_expected_pct": 47,
+     "year2_excess_pull": 2.61
+    },
+    "rush_sr_adj": {
+     "coach_prior_pct": 17,
+     "before_pct": 33,
+     "year1_pct": 92,
+     "year1_pull": -3.69,
+     "year1_expected_pct": 44,
+     "year1_excess_pull": -3.02,
+     "year2_pct": 81,
+     "year2_pull": -3.0,
+     "year2_expected_pct": 46,
+     "year2_excess_pull": -2.17
+    },
+    "pass_sr_adj": {
+     "coach_prior_pct": 95,
+     "before_pct": 73,
+     "year1_pct": 99,
+     "year1_pull": 1.18,
+     "year1_expected_pct": 59,
+     "year1_excess_pull": 1.83,
+     "year2_pct": 99,
+     "year2_pull": 1.18,
+     "year2_expected_pct": 56,
+     "year2_excess_pull": 1.94
+    },
+    "ppd_adj": {
+     "coach_prior_pct": 80,
+     "before_pct": 30,
+     "year1_pct": 98,
+     "year1_pull": 1.36,
+     "year1_expected_pct": 41,
+     "year1_excess_pull": 1.14,
+     "year2_pct": 99,
+     "year2_pull": 1.38,
+     "year2_expected_pct": 44,
+     "year2_excess_pull": 1.1
+    }
+   }
+  },
+  {
+   "coach": "Zach Kittley",
+   "role": "OC",
+   "move": "Western Kentucky 2021 -> Texas Tech 2022",
+   "evidence": "P",
+   "new_team_returning_offense_year1": 0.565,
+   "measures": {
+    "run_share_gs": {
+     "coach_prior_pct": 1,
+     "before_pct": 47,
+     "year1_pct": 23,
+     "year1_pull": 0.52,
+     "year1_expected_pct": 49,
+     "year1_excess_pull": 0.55,
+     "year2_pct": 42,
+     "year2_pull": 0.11,
+     "year2_expected_pct": 49,
+     "year2_excess_pull": 0.15
+    },
+    "secs_per_play_gs": {
+     "coach_prior_pct": 0,
+     "before_pct": 53,
+     "year1_pct": 5,
+     "year1_pull": 0.91,
+     "year1_expected_pct": 52,
+     "year1_excess_pull": 0.88,
+     "year2_pct": 8,
+     "year2_pull": 0.85,
+     "year2_expected_pct": 51,
+     "year2_excess_pull": 0.81
+    },
+    "rush_sr_adj": {
+     "coach_prior_pct": 99,
+     "before_pct": 79,
+     "year1_pct": 82,
+     "year1_pull": 0.15,
+     "year1_expected_pct": 61,
+     "year1_excess_pull": 1.03,
+     "year2_pct": 70,
+     "year2_pull": -0.45,
+     "year2_expected_pct": 57,
+     "year2_excess_pull": 0.63
+    },
+    "pass_sr_adj": {
+     "coach_prior_pct": 98,
+     "before_pct": 76,
+     "year1_pct": 21,
+     "year1_pull": -2.5,
+     "year1_expected_pct": 60,
+     "year1_excess_pull": -1.77,
+     "year2_pct": 22,
+     "year2_pull": -2.45,
+     "year2_expected_pct": 57,
+     "year2_excess_pull": -1.59
+    },
+    "ppd_adj": {
+     "coach_prior_pct": 99,
+     "before_pct": 70,
+     "year1_pct": 60,
+     "year1_pull": -0.34,
+     "year1_expected_pct": 59,
+     "year1_excess_pull": 0.02,
+     "year2_pct": 45,
+     "year2_pull": -0.86,
+     "year2_expected_pct": 57,
+     "year2_excess_pull": -0.4
+    }
+   }
+  },
+  {
+   "coach": "Zach Kittley",
+   "role": "HC",
+   "move": "Texas Tech 2024 -> Florida Atlantic 2025",
+   "evidence": "P: FAU release Dec. 2024",
+   "new_team_returning_offense_year1": 0.208,
+   "measures": {
+    "run_share_gs": {
+     "coach_prior_pct": 23,
+     "before_pct": 77,
+     "year1_pct": 2,
+     "year1_pull": 1.39,
+     "year1_expected_pct": 64,
+     "year1_excess_pull": 1.15,
+     "year2_pct": 8,
+     "year2_pull": 1.28,
+     "year2_expected_pct": 60,
+     "year2_excess_pull": 0.97
+    },
+    "secs_per_play_gs": {
+     "coach_prior_pct": 5,
+     "before_pct": 46,
+     "year1_pct": 1,
+     "year1_pull": 1.1,
+     "year1_expected_pct": 48,
+     "year1_excess_pull": 1.14,
+     "year2_pct": 1,
+     "year2_pull": 1.1,
+     "year2_expected_pct": 49,
+     "year2_excess_pull": 1.16
+    },
+    "rush_sr_adj": {
+     "coach_prior_pct": 58,
+     "before_pct": 24,
+     "year1_pct": 17,
+     "year1_pull": -0.21,
+     "year1_expected_pct": 40,
+     "year1_excess_pull": -0.68,
+     "year2_pct": 34,
+     "year2_pull": 0.29,
+     "year2_expected_pct": 44,
+     "year2_excess_pull": -0.3
+    },
+    "pass_sr_adj": {
+     "coach_prior_pct": 49,
+     "before_pct": 22,
+     "year1_pct": 44,
+     "year1_pull": 0.81,
+     "year1_expected_pct": 40,
+     "year1_excess_pull": 0.16,
+     "year2_pct": 92,
+     "year2_pull": 2.59,
+     "year2_expected_pct": 43,
+     "year2_excess_pull": 1.81
+    },
+    "ppd_adj": {
+     "coach_prior_pct": 89,
+     "before_pct": 20,
+     "year1_pct": 27,
+     "year1_pull": 0.1,
+     "year1_expected_pct": 37,
+     "year1_excess_pull": -0.14,
+     "year2_pct": 85,
+     "year2_pull": 0.94,
+     "year2_expected_pct": 41,
+     "year2_excess_pull": 0.64
+    }
+   }
+  },
+  {
+   "coach": "Mack Leftwich",
+   "role": "OC",
+   "move": "Texas State 2024 -> Texas Tech 2025",
+   "evidence": "V: Texas Tech game notes",
+   "new_team_returning_offense_year1": 0.589,
+   "measures": {
+    "run_share_gs": {
+     "coach_prior_pct": 41,
+     "before_pct": 23,
+     "year1_pct": 9,
+     "year1_pull": -0.78,
+     "year1_expected_pct": 36,
+     "year1_excess_pull": -1.51,
+     "year2_pct": 58,
+     "year2_pull": 1.94,
+     "year2_expected_pct": 40,
+     "year2_excess_pull": 1.0
+    },
+    "secs_per_play_gs": {
+     "coach_prior_pct": 20,
+     "before_pct": 5,
+     "year1_pct": 7,
+     "year1_pull": 0.13,
+     "year1_expected_pct": 26,
+     "year1_excess_pull": -1.29,
+     "year2_pct": 9,
+     "year2_pull": 0.27,
+     "year2_expected_pct": 35,
+     "year2_excess_pull": -1.72
+    },
+    "rush_sr_adj": {
+     "coach_prior_pct": 77,
+     "before_pct": 58,
+     "year1_pct": 37,
+     "year1_pull": -1.11,
+     "year1_expected_pct": 53,
+     "year1_excess_pull": -0.86,
+     "year2_pct": 48,
+     "year2_pull": -0.53,
+     "year2_expected_pct": 52,
+     "year2_excess_pull": -0.23
+    },
+    "pass_sr_adj": {
+     "coach_prior_pct": 93,
+     "before_pct": 49,
+     "year1_pct": 61,
+     "year1_pull": 0.27,
+     "year1_expected_pct": 50,
+     "year1_excess_pull": 0.26,
+     "year2_pct": 63,
+     "year2_pull": 0.32,
+     "year2_expected_pct": 50,
+     "year2_excess_pull": 0.3
+    },
+    "ppd_adj": {
+     "coach_prior_pct": 88,
+     "before_pct": 89,
+     "year1_pct": 77,
+     "year1_pull": null,
+     "year1_expected_pct": 68,
+     "year1_excess_pull": null,
+     "year2_pct": 73,
+     "year2_pull": null,
+     "year2_expected_pct": 62,
+     "year2_excess_pull": null
+    }
+   }
+  },
+  {
+   "coach": "Rob Ezell",
+   "role": "OC",
+   "move": "South Alabama 2024 -> Wake Forest 2025",
+   "evidence": "V: Wake Forest game notes",
+   "new_team_returning_offense_year1": 0.262,
+   "measures": {
+    "run_share_gs": {
+     "coach_prior_pct": 50,
+     "before_pct": 45,
+     "year1_pct": 49,
+     "year1_pull": null,
+     "year1_expected_pct": 47,
+     "year1_excess_pull": null,
+     "year2_pct": 37,
+     "year2_pull": null,
+     "year2_expected_pct": 48,
+     "year2_excess_pull": null
+    },
+    "secs_per_play_gs": {
+     "coach_prior_pct": 39,
+     "before_pct": 16,
+     "year1_pct": 36,
+     "year1_pull": 0.87,
+     "year1_expected_pct": 32,
+     "year1_excess_pull": 0.17,
+     "year2_pct": 29,
+     "year2_pull": 0.57,
+     "year2_expected_pct": 38,
+     "year2_excess_pull": -0.41
+    },
+    "rush_sr_adj": {
+     "coach_prior_pct": 85,
+     "before_pct": 47,
+     "year1_pct": 36,
+     "year1_pull": -0.29,
+     "year1_expected_pct": 49,
+     "year1_excess_pull": -0.34,
+     "year2_pct": 90,
+     "year2_pull": 1.13,
+     "year2_expected_pct": 50,
+     "year2_excess_pull": 1.06
+    },
+    "pass_sr_adj": {
+     "coach_prior_pct": 71,
+     "before_pct": 55,
+     "year1_pct": 12,
+     "year1_pull": -2.69,
+     "year1_expected_pct": 52,
+     "year1_excess_pull": -2.5,
+     "year2_pct": 96,
+     "year2_pull": 2.56,
+     "year2_expected_pct": 52,
+     "year2_excess_pull": 2.78
+    },
+    "ppd_adj": {
+     "coach_prior_pct": 62,
+     "before_pct": 23,
+     "year1_pct": 16,
+     "year1_pull": -0.18,
+     "year1_expected_pct": 38,
+     "year1_excess_pull": -0.57,
+     "year2_pct": 99,
+     "year2_pull": 1.95,
+     "year2_expected_pct": 42,
+     "year2_excess_pull": 1.46
+    }
+   }
+  }
+ ],
+ "part_b_summary": {
+  "run_share_gs.year1_pull": {
+   "n": 10,
+   "median": 0.62,
+   "share_toward": 0.8
+  },
+  "run_share_gs.year2_pull": {
+   "n": 10,
+   "median": 0.99,
+   "share_toward": 0.9
+  },
+  "run_share_gs.year1_excess_pull": {
+   "n": 10,
+   "median": 0.57,
+   "share_toward": 0.8
+  },
+  "run_share_gs.year2_excess_pull": {
+   "n": 10,
+   "median": 0.77,
+   "share_toward": 0.8
+  },
+  "secs_per_play_gs.year1_pull": {
+   "n": 11,
+   "median": 1.0,
+   "share_toward": 1.0
+  },
+  "secs_per_play_gs.year2_pull": {
+   "n": 11,
+   "median": 0.57,
+   "share_toward": 0.82
+  },
+  "secs_per_play_gs.year1_excess_pull": {
+   "n": 11,
+   "median": 0.87,
+   "share_toward": 0.91
+  },
+  "secs_per_play_gs.year2_excess_pull": {
+   "n": 11,
+   "median": 0.1,
+   "share_toward": 0.64
+  },
+  "rush_sr_adj.year1_pull": {
+   "n": 8,
+   "median": -0.03,
+   "share_toward": 0.5
+  },
+  "rush_sr_adj.year2_pull": {
+   "n": 8,
+   "median": -0.08,
+   "share_toward": 0.5
+  },
+  "rush_sr_adj.year1_excess_pull": {
+   "n": 8,
+   "median": 0.0,
+   "share_toward": 0.5
+  },
+  "rush_sr_adj.year2_excess_pull": {
+   "n": 8,
+   "median": 0.2,
+   "share_toward": 0.5
+  },
+  "pass_sr_adj.year1_pull": {
+   "n": 11,
+   "median": 0.81,
+   "share_toward": 0.73
+  },
+  "pass_sr_adj.year2_pull": {
+   "n": 11,
+   "median": 1.06,
+   "share_toward": 0.91
+  },
+  "pass_sr_adj.year1_excess_pull": {
+   "n": 11,
+   "median": 0.7,
+   "share_toward": 0.73
+  },
+  "pass_sr_adj.year2_excess_pull": {
+   "n": 11,
+   "median": 1.08,
+   "share_toward": 0.82
+  },
+  "ppd_adj.year1_pull": {
+   "n": 9,
+   "median": 1.06,
+   "share_toward": 0.67
+  },
+  "ppd_adj.year2_pull": {
+   "n": 9,
+   "median": 1.06,
+   "share_toward": 0.89
+  },
+  "ppd_adj.year1_excess_pull": {
+   "n": 9,
+   "median": 0.8,
+   "share_toward": 0.67
+  },
+  "ppd_adj.year2_excess_pull": {
+   "n": 9,
+   "median": 0.73,
+   "share_toward": 0.89
+  }
+ },
+ "not_observable": [
+  "formations and personnel groupings",
+  "play-calling by down and distance",
+  "recruiting by coach",
+  "player development by coach",
+  "roster talent (recruiting ratings not held)"
+ ]
+}
