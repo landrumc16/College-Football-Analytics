@@ -323,5 +323,17 @@
   "ap_source": "CFBD rankings endpoint (reconciled the free publishers)",
   "cfp_selections_status": "official",
   "cfp_verification": "alternate_source_pending",
-  "cfp_publisher": "NCAA.com"
+  "cfp_publisher": "NCAA.com",
+  "pending_polls": {
+    "ap_top25": {
+      "week": 16,
+      "since": "2026-12-13T17:27:45+00:00",
+      "reason": "CFBD has not published the newest released week"
+    },
+    "coaches_top25": {
+      "week": 16,
+      "since": "2026-12-13T17:27:45+00:00",
+      "reason": "CFBD has not published the newest released week"
+    }
+  }
 }
