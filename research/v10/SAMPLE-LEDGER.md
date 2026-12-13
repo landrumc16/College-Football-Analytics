@@ -14,6 +14,8 @@ question. Reserved samples are used only for the confirmation they are reserved 
 | 2016–2021 home-venue games | Context study C1–C6; combined conditions H1–H4, H6, C7 (development) | Hypothesis development | Used |
 | 2022–2025 home-venue games | Context study and combined conditions (validation) | Verdicts. Altitude (H3a) was first seen here | **Used for altitude, travel, time zone, crowd and weather × identity**: not independent for those |
 | 2026 weeks 1–14 | Context study C1–C6 replication (rest, bye, road streak, previous load) | Replication only | Used for C1–C6. **Never used for altitude or weather** |
+| 2026 home-venue games (weeks 4–12 with gap records) | Altitude replication A1 (components preregistration, 2026-12-13) | Direction-consistent (−5.2, n = 20) | **Now used for altitude**: cannot confirm it again |
+| 2016–2024 weather | Weather components W1–W6, R1 (2026-12-13) | All inconclusive; wind consistent in sign | Used for weather components |
 | 2025 weeks 6–14, 40 games (seed `reconstruction-2025`) | Reconstruction pilot | Pilot conclusions; correction K4 | Used; never re-score |
 | 2017–2020 weeks 6–14 census (1,672 games) | Expanded reconstruction (development) | Choice of the post-hoc M3 interaction measure | Used |
 | 2022–2024 weeks 6–14 census (1,438 games) | Expanded reconstruction (validation) | Calibration verdict; M3 shown post-hoc here | Used |
@@ -24,7 +26,7 @@ question. Reserved samples are used only for the confirmation they are reserved 
 
 | Reserved sample | Reserved for | Notes |
 |---|---|---|
-| 2026 home-venue games (all weeks) | Altitude replication (A1 in the components preregistration) | About 20 qualifying games: direction only |
+| ~~2026 home-venue games~~ | ~~Altitude replication~~ | Consumed by A1 on 2026-12-13 (see above) |
 | 2027 season and later | Altitude confirmation at adequate power; any condition flagged as a watch item | Hypotheses must be stated before the season |
 | 2025 weeks 6–14 games not in the pilot (about 466) | Next reconstruction validation, after any method change | Untouched by reconstruction |
 | 2026 CFP and bowl games | Evaluation of archived pregame assessments only | No method tuning on these games |
