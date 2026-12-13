@@ -62,8 +62,8 @@ Style terciles come from season-to-date profiles, cut within each season.
 The owner asked for mechanisms (fatigue, pace, late-game performance). Altitude games are few, and all of 2016–2026 has
 now been used (A1 and A2 in #215). This section therefore **describes and does not test**.
 
-- **Pooled measures,** for visitors from below 1,000 m at venues above 1,200 m (same classification as #215), compared
-  with all other visitors:
+- **Pooled measures,** for visitors whose proxy station is below 600 m at venues whose proxy station is at or above
+  1,200 m (the #215 classification), compared with the same visitors' other road games:
   - visitor offense: close-game fourth-quarter success minus overall success (offensive fade);
   - home offense: the same measure (visitor *defensive* fade);
   - visitor plays relative to the visitor's prior average, and seconds per play (pace);
@@ -88,6 +88,11 @@ now been used (A1 and A2 in #215). This section therefore **describes and does n
   more pass-oriented team, each split by offense pass-share tercile.
 - **Use:** results generate hypotheses only. Any pattern becomes a confirmatory hypothesis registered for 2025–2026
   weather, once that weather is acquired from GHCNh, the permitted public-domain source. It is not a claim.
+
+## Pre-analysis correction (committed before any analysis)
+
+The first commit of this file said "visitors from below 1,000 m" while also saying "same classification as #215".
+#215 uses below 600 m. The 600 m definition applies. No analysis had been run when this correction was made.
 
 ## Not changed
 
