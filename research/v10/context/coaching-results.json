@@ -1,0 +1,803 @@
+{
+ "kind": "coaching_results",
+ "preregistration": "coaching-preregistration.md (281b8a58)",
+ "model": {
+  "a": 1.47,
+  "b": 1.372,
+  "home": 1.769
+ },
+ "program_seasons": 1374,
+ "program_season_residual_rms": 6.86,
+ "confirmatory": {
+  "C1": {
+   "development": {
+    "n": 440,
+    "estimate": 0.2113,
+    "ci95": [
+     0.1304,
+     0.2992
+    ],
+    "p": 0.0,
+    "predicted_sign": 1,
+    "threshold": 0.2
+   },
+   "validation": {
+    "n": 528,
+    "estimate": 0.1097,
+    "ci95": [
+     0.0212,
+     0.1967
+    ],
+    "p": 0.0129,
+    "predicted_sign": 1,
+    "threshold": 0.2
+   },
+   "descriptive_2025_to_2026": {
+    "n": 136,
+    "estimate": 0.1727,
+    "ci95": [
+     0.0077,
+     0.3418
+    ],
+    "p": 0.0386,
+    "predicted_sign": 1,
+    "threshold": 0.2
+   },
+   "bh_pass": true,
+   "verdict": "consistent, below threshold"
+  },
+  "C2": {
+   "development": {
+    "n": 370,
+    "estimate": 0.019,
+    "ci95": [
+     -0.1056,
+     0.1346
+    ],
+    "p": 0.7531,
+    "predicted_sign": 1,
+    "threshold": 0.2
+   },
+   "validation": {
+    "n": 470,
+    "estimate": 0.0061,
+    "ci95": [
+     -0.0836,
+     0.1006
+    ],
+    "p": 0.8951,
+    "predicted_sign": 1,
+    "threshold": 0.2
+   },
+   "descriptive_2025_to_2026": {
+    "n": 118,
+    "estimate": 0.1436,
+    "ci95": [
+     -0.0116,
+     0.31
+    ],
+    "p": 0.081,
+    "predicted_sign": 1,
+    "threshold": 0.2
+   },
+   "bh_pass": false,
+   "verdict": "inconclusive"
+  }
+ },
+ "population_baseline_2016_2026": {
+  "games": 11878,
+  "mean_residual": 0.0,
+  "residual_sd": 16.9,
+  "after_loss": {
+   "n": 5051,
+   "mean_residual": -0.7
+  },
+  "after_win": {
+   "n": 5382,
+   "mean_residual": 0.6
+  },
+  "as_clear_underdog": {
+   "n": 3174,
+   "mean_residual": 0.7
+  },
+  "as_clear_favourite": {
+   "n": 3174,
+   "mean_residual": -0.7
+  },
+  "after_13_plus_days_rest": {
+   "n": 2022,
+   "mean_residual": 0.4
+  },
+  "finishing_mean": -0.021,
+  "finishing_seasons": 1275,
+  "rematches": [],
+  "by_season": {}
+ },
+ "expectation_caveat": "The margin expectation uses season-to-date scoring without schedule adjustment, so strong programs that play strong schedules tend to show positive residuals. Compare a coach with the population baseline and within the coach (after loss vs after win), not across coaches.",
+ "cfp_coaches_descriptive": {
+  "Georgia": {
+   "coach": "Kirby Smart",
+   "since_season": 2016,
+   "source_label": "P (public record)",
+   "profile": {
+    "games": 107,
+    "mean_residual": 7.1,
+    "residual_sd": 15.6,
+    "after_loss": {
+     "n": 15,
+     "mean_residual": 11.0
+    },
+    "after_win": {
+     "n": 81,
+     "mean_residual": 6.7
+    },
+    "as_clear_underdog": {
+     "n": 9,
+     "mean_residual": 8.4
+    },
+    "as_clear_favourite": {
+     "n": 60,
+     "mean_residual": 5.8
+    },
+    "after_13_plus_days_rest": {
+     "n": 24,
+     "mean_residual": 8.6
+    },
+    "finishing_mean": -0.034,
+    "finishing_seasons": 10,
+    "rematches": [
+     {
+      "season": 2017,
+      "opponent": "Auburn",
+      "first_margin": -23,
+      "second_margin": 21,
+      "second_residual": 22.22
+     },
+     {
+      "season": 2021,
+      "opponent": "Alabama",
+      "first_margin": -17,
+      "second_margin": 15,
+      "second_residual": 11.99
+     },
+     {
+      "season": 2024,
+      "opponent": "Texas",
+      "first_margin": 15,
+      "second_margin": 3,
+      "second_residual": 10.06
+     },
+     {
+      "season": 2025,
+      "opponent": "Ole Miss",
+      "first_margin": 8,
+      "second_margin": -5,
+      "second_residual": -6.36
+     }
+    ],
+    "by_season": {
+     "2016": 6.4,
+     "2017": 8.2,
+     "2018": 2.9,
+     "2019": 0.4,
+     "2020": 4.2,
+     "2021": 9.5,
+     "2022": 7.3,
+     "2023": 13.1,
+     "2024": 6.7,
+     "2025": 7.6,
+     "2026": 10.6
+    }
+   }
+  },
+  "Utah": {
+   "coach": "Morgan Scalley",
+   "since_season": 2026,
+   "source_label": "P (public record)",
+   "profile": {
+    "games": 9,
+    "mean_residual": 1.7,
+    "residual_sd": 10.6,
+    "after_loss": {
+     "n": 0,
+     "mean_residual": null
+    },
+    "after_win": {
+     "n": 8,
+     "mean_residual": 1.6
+    },
+    "as_clear_underdog": {
+     "n": 0,
+     "mean_residual": null
+    },
+    "as_clear_favourite": {
+     "n": 6,
+     "mean_residual": -0.3
+    },
+    "after_13_plus_days_rest": {
+     "n": 0,
+     "mean_residual": null
+    },
+    "finishing_mean": -0.015,
+    "finishing_seasons": 1,
+    "rematches": [],
+    "by_season": {
+     "2026": 1.7
+    }
+   },
+   "previous_coach": {
+    "coach": "Kyle Whittingham",
+    "seasons": [
+     2016,
+     2025
+    ],
+    "profile": {
+     "games": 85,
+     "mean_residual": 6.0,
+     "residual_sd": 16.5,
+     "after_loss": {
+      "n": 27,
+      "mean_residual": 2.9
+     },
+     "after_win": {
+      "n": 48,
+      "mean_residual": 6.3
+     },
+     "as_clear_underdog": {
+      "n": 12,
+      "mean_residual": 8.0
+     },
+     "as_clear_favourite": {
+      "n": 31,
+      "mean_residual": 6.4
+     },
+     "after_13_plus_days_rest": {
+      "n": 14,
+      "mean_residual": 5.7
+     },
+     "finishing_mean": -0.037,
+     "finishing_seasons": 9,
+     "rematches": [
+      {
+       "season": 2021,
+       "opponent": "Oregon",
+       "first_margin": 31,
+       "second_margin": 28,
+       "second_residual": 24.61
+      },
+      {
+       "season": 2022,
+       "opponent": "USC",
+       "first_margin": 1,
+       "second_margin": 23,
+       "second_residual": 25.21
+      }
+     ],
+     "by_season": {
+      "2016": 1.8,
+      "2017": -0.3,
+      "2018": 5.7,
+      "2019": 7.3,
+      "2021": 14.8,
+      "2022": 6.9,
+      "2023": 1.4,
+      "2024": -1.1,
+      "2025": 11.8
+     }
+    }
+   }
+  },
+  "Notre Dame": {
+   "coach": "Marcus Freeman",
+   "since_season": 2022,
+   "source_label": "P (public record)",
+   "profile": {
+    "games": 44,
+    "mean_residual": 11.6,
+    "residual_sd": 15.6,
+    "after_loss": {
+     "n": 5,
+     "mean_residual": 14.0
+    },
+    "after_win": {
+     "n": 34,
+     "mean_residual": 9.8
+    },
+    "as_clear_underdog": {
+     "n": 3,
+     "mean_residual": 12.0
+    },
+    "as_clear_favourite": {
+     "n": 25,
+     "mean_residual": 10.2
+    },
+    "after_13_plus_days_rest": {
+     "n": 8,
+     "mean_residual": 12.2
+    },
+    "finishing_mean": -0.064,
+    "finishing_seasons": 4,
+    "rematches": [],
+    "by_season": {
+     "2022": 9.5,
+     "2023": 13.0,
+     "2024": 10.2,
+     "2025": 19.3,
+     "2026": 4.7
+    }
+   }
+  },
+  "Wake Forest": {
+   "coach": "Jake Dickert (departing; interim Justin Kramer for the CFP)",
+   "since_season": 2025,
+   "source_label": "P (public record)",
+   "profile": {
+    "games": 17,
+    "mean_residual": 12.0,
+    "residual_sd": 17.5,
+    "after_loss": {
+     "n": 2,
+     "mean_residual": 14.8
+    },
+    "after_win": {
+     "n": 13,
+     "mean_residual": 10.1
+    },
+    "as_clear_underdog": {
+     "n": 1,
+     "mean_residual": 19.0
+    },
+    "as_clear_favourite": {
+     "n": 9,
+     "mean_residual": 19.5
+    },
+    "after_13_plus_days_rest": {
+     "n": 4,
+     "mean_residual": 19.6
+    },
+    "finishing_mean": -0.02,
+    "finishing_seasons": 1,
+    "rematches": [],
+    "by_season": {
+     "2025": 5.0,
+     "2026": 19.8
+    }
+   },
+   "previous_coach": {
+    "coach": "Dave Clawson",
+    "seasons": [
+     2016,
+     2024
+    ],
+    "profile": {
+     "games": 74,
+     "mean_residual": -0.9,
+     "residual_sd": 16.9,
+     "after_loss": {
+      "n": 36,
+      "mean_residual": 1.4
+     },
+     "after_win": {
+      "n": 29,
+      "mean_residual": -5.6
+     },
+     "as_clear_underdog": {
+      "n": 22,
+      "mean_residual": -0.3
+     },
+     "as_clear_favourite": {
+      "n": 13,
+      "mean_residual": 5.0
+     },
+     "after_13_plus_days_rest": {
+      "n": 17,
+      "mean_residual": 2.0
+     },
+     "finishing_mean": -0.015,
+     "finishing_seasons": 8,
+     "rematches": [],
+     "by_season": {
+      "2016": -2.8,
+      "2017": 1.3,
+      "2018": 4.8,
+      "2019": -6.7,
+      "2021": -0.4,
+      "2022": 1.6,
+      "2023": -6.8,
+      "2024": 0.6
+     }
+    }
+   }
+  },
+  "Texas": {
+   "coach": "Steve Sarkisian",
+   "since_season": 2021,
+   "source_label": "P (public record)",
+   "profile": {
+    "games": 57,
+    "mean_residual": 0.7,
+    "residual_sd": 16.6,
+    "after_loss": {
+     "n": 15,
+     "mean_residual": -1.6
+    },
+    "after_win": {
+     "n": 36,
+     "mean_residual": 1.8
+    },
+    "as_clear_underdog": {
+     "n": 2,
+     "mean_residual": -0.0
+    },
+    "as_clear_favourite": {
+     "n": 31,
+     "mean_residual": -1.0
+    },
+    "after_13_plus_days_rest": {
+     "n": 11,
+     "mean_residual": -2.4
+    },
+    "finishing_mean": -0.046,
+    "finishing_seasons": 6,
+    "rematches": [
+     {
+      "season": 2024,
+      "opponent": "Georgia",
+      "first_margin": -15,
+      "second_margin": -3,
+      "second_residual": -10.06
+     }
+    ],
+    "by_season": {
+     "2021": -13.1,
+     "2022": 6.2,
+     "2023": 7.6,
+     "2024": -5.3,
+     "2025": 2.6,
+     "2026": 4.5
+    }
+   }
+  },
+  "Tennessee": {
+   "coach": "Josh Heupel",
+   "since_season": 2021,
+   "source_label": "P (public record)",
+   "profile": {
+    "games": 53,
+    "mean_residual": 2.5,
+    "residual_sd": 19.3,
+    "after_loss": {
+     "n": 14,
+     "mean_residual": 11.2
+    },
+    "after_win": {
+     "n": 33,
+     "mean_residual": -0.8
+    },
+    "as_clear_underdog": {
+     "n": 3,
+     "mean_residual": -11.2
+    },
+    "as_clear_favourite": {
+     "n": 24,
+     "mean_residual": 4.5
+    },
+    "after_13_plus_days_rest": {
+     "n": 13,
+     "mean_residual": 7.2
+    },
+    "finishing_mean": 0.013,
+    "finishing_seasons": 6,
+    "rematches": [],
+    "by_season": {
+     "2021": 7.9,
+     "2022": 5.4,
+     "2023": 1.9,
+     "2024": -6.8,
+     "2025": 0.7,
+     "2026": 6.2
+    }
+   }
+  },
+  "Miami": {
+   "coach": "Mario Cristobal",
+   "since_season": 2022,
+   "source_label": "P (public record)",
+   "profile": {
+    "games": 47,
+    "mean_residual": -2.8,
+    "residual_sd": 14.3,
+    "after_loss": {
+     "n": 14,
+     "mean_residual": 2.9
+    },
+    "after_win": {
+     "n": 28,
+     "mean_residual": -4.8
+    },
+    "as_clear_underdog": {
+     "n": 3,
+     "mean_residual": -1.8
+    },
+    "as_clear_favourite": {
+     "n": 23,
+     "mean_residual": -4.0
+    },
+    "after_13_plus_days_rest": {
+     "n": 6,
+     "mean_residual": -4.8
+    },
+    "finishing_mean": -0.02,
+    "finishing_seasons": 5,
+    "rematches": [],
+    "by_season": {
+     "2022": -9.7,
+     "2023": -8.0,
+     "2024": -7.1,
+     "2025": 7.2,
+     "2026": -0.3
+    }
+   }
+  },
+  "BYU": {
+   "coach": "Kalani Sitake",
+   "since_season": 2016,
+   "source_label": "P (public record)",
+   "profile": {
+    "games": 90,
+    "mean_residual": 1.8,
+    "residual_sd": 13.9,
+    "after_loss": {
+     "n": 32,
+     "mean_residual": 2.3
+    },
+    "after_win": {
+     "n": 47,
+     "mean_residual": 2.6
+    },
+    "as_clear_underdog": {
+     "n": 21,
+     "mean_residual": 2.6
+    },
+    "as_clear_favourite": {
+     "n": 25,
+     "mean_residual": 1.4
+    },
+    "after_13_plus_days_rest": {
+     "n": 20,
+     "mean_residual": 4.7
+    },
+    "finishing_mean": -0.037,
+    "finishing_seasons": 11,
+    "rematches": [
+     {
+      "season": 2025,
+      "opponent": "Texas Tech",
+      "first_margin": -22,
+      "second_margin": -27,
+      "second_residual": -16.19
+     }
+    ],
+    "by_season": {
+     "2016": 9.7,
+     "2017": 1.2,
+     "2018": 7.3,
+     "2019": 7.8,
+     "2020": -1.6,
+     "2021": 1.3,
+     "2022": -5.8,
+     "2023": -8.6,
+     "2024": -0.1,
+     "2025": 3.1,
+     "2026": 6.3
+    }
+   }
+  },
+  "Indiana": {
+   "coach": "Curt Cignetti",
+   "since_season": 2024,
+   "source_label": "P (public record)",
+   "profile": {
+    "games": 30,
+    "mean_residual": 5.9,
+    "residual_sd": 15.7,
+    "after_loss": {
+     "n": 3,
+     "mean_residual": 13.1
+    },
+    "after_win": {
+     "n": 24,
+     "mean_residual": 5.6
+    },
+    "as_clear_underdog": {
+     "n": 0,
+     "mean_residual": null
+    },
+    "as_clear_favourite": {
+     "n": 20,
+     "mean_residual": 7.8
+    },
+    "after_13_plus_days_rest": {
+     "n": 7,
+     "mean_residual": 12.7
+    },
+    "finishing_mean": -0.083,
+    "finishing_seasons": 3,
+    "rematches": [
+     {
+      "season": 2025,
+      "opponent": "Oregon",
+      "first_margin": 10,
+      "second_margin": 34,
+      "second_residual": 27.68
+     }
+    ],
+    "by_season": {
+     "2024": 3.7,
+     "2025": 10.5,
+     "2026": 2.1
+    }
+   }
+  },
+  "Texas Tech": {
+   "coach": "Joey McGuire",
+   "since_season": 2022,
+   "source_label": "P (public record)",
+   "profile": {
+    "games": 46,
+    "mean_residual": 3.5,
+    "residual_sd": 17.1,
+    "after_loss": {
+     "n": 12,
+     "mean_residual": 8.9
+    },
+    "after_win": {
+     "n": 29,
+     "mean_residual": 0.3
+    },
+    "as_clear_underdog": {
+     "n": 5,
+     "mean_residual": -2.2
+    },
+    "as_clear_favourite": {
+     "n": 15,
+     "mean_residual": 2.2
+    },
+    "after_13_plus_days_rest": {
+     "n": 9,
+     "mean_residual": 4.8
+    },
+    "finishing_mean": -0.066,
+    "finishing_seasons": 4,
+    "rematches": [
+     {
+      "season": 2025,
+      "opponent": "BYU",
+      "first_margin": 22,
+      "second_margin": 27,
+      "second_residual": 16.19
+     }
+    ],
+    "by_season": {
+     "2022": 8.0,
+     "2023": 1.1,
+     "2024": -0.4,
+     "2025": 5.3,
+     "2026": 3.4
+    }
+   }
+  },
+  "Iowa": {
+   "coach": "Kirk Ferentz",
+   "since_season": 2016,
+   "source_label": "P (public record)",
+   "profile": {
+    "games": 97,
+    "mean_residual": 3.4,
+    "residual_sd": 17.1,
+    "after_loss": {
+     "n": 31,
+     "mean_residual": 4.1
+    },
+    "after_win": {
+     "n": 55,
+     "mean_residual": 2.9
+    },
+    "as_clear_underdog": {
+     "n": 14,
+     "mean_residual": 5.2
+    },
+    "as_clear_favourite": {
+     "n": 30,
+     "mean_residual": -2.2
+    },
+    "after_13_plus_days_rest": {
+     "n": 19,
+     "mean_residual": -3.0
+    },
+    "finishing_mean": -0.069,
+    "finishing_seasons": 10,
+    "rematches": [],
+    "by_season": {
+     "2016": -3.6,
+     "2017": 7.5,
+     "2018": 10.0,
+     "2019": 2.0,
+     "2021": -5.3,
+     "2022": 5.5,
+     "2023": -4.1,
+     "2024": 4.0,
+     "2025": 8.2,
+     "2026": 11.3
+    }
+   }
+  },
+  "Boise State": {
+   "coach": "Spencer Danielson",
+   "since_season": 2024,
+   "source_label": "P (public record)",
+   "profile": {
+    "games": 29,
+    "mean_residual": 0.5,
+    "residual_sd": 14.1,
+    "after_loss": {
+     "n": 4,
+     "mean_residual": 8.0
+    },
+    "after_win": {
+     "n": 22,
+     "mean_residual": -0.6
+    },
+    "as_clear_underdog": {
+     "n": 1,
+     "mean_residual": -10.7
+    },
+    "as_clear_favourite": {
+     "n": 17,
+     "mean_residual": -1.8
+    },
+    "after_13_plus_days_rest": {
+     "n": 3,
+     "mean_residual": -4.8
+    },
+    "finishing_mean": -0.036,
+    "finishing_seasons": 3,
+    "rematches": [
+     {
+      "season": 2024,
+      "opponent": "UNLV",
+      "first_margin": 5,
+      "second_margin": 14,
+      "second_residual": 9.2
+     },
+     {
+      "season": 2025,
+      "opponent": "UNLV",
+      "first_margin": 25,
+      "second_margin": 17,
+      "second_residual": 16.69
+     },
+     {
+      "season": 2026,
+      "opponent": "Colorado State",
+      "first_margin": 26,
+      "second_margin": 21,
+      "second_residual": 3.6
+     },
+     {
+      "season": 2026,
+      "opponent": "San Diego State",
+      "first_margin": -2,
+      "second_margin": 11,
+      "second_residual": -6.27
+     }
+    ],
+    "by_season": {
+     "2024": 1.4,
+     "2025": 0.9,
+     "2026": -1.0
+    }
+   }
+  }
+ }
+}
