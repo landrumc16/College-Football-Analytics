@@ -1,0 +1,346 @@
+{
+ "kind": "environment_components_results",
+ "preregistration_commit": "38aa7960",
+ "coverage": {
+  "games_2016_2026": 5267,
+  "weather_known_2016_2024": 4090,
+  "closed_roof": 98
+ },
+ "tests": {
+  "W1": {
+   "kind": "slope",
+   "predicted_sign": -1,
+   "threshold": 0.5,
+   "development": {
+    "n": 2161,
+    "estimate": -0.4402,
+    "ci95": [
+     -0.7676,
+     -0.1092
+    ],
+    "p": 0.0075
+   },
+   "validation": {
+    "n": 1927,
+    "estimate": -0.3678,
+    "ci95": [
+     -0.7143,
+     -0.0146
+    ],
+    "p": 0.034
+   },
+   "bh_pass": false,
+   "verdict": "inconclusive"
+  },
+  "W2": {
+   "kind": "slope",
+   "predicted_sign": -1,
+   "threshold": 0.004,
+   "development": {
+    "n": 4321,
+    "estimate": -0.0033,
+    "ci95": [
+     -0.0048,
+     -0.0017
+    ],
+    "p": 0.0
+   },
+   "validation": {
+    "n": 3853,
+    "estimate": -0.002,
+    "ci95": [
+     -0.0038,
+     -0.0002
+    ],
+    "p": 0.0327
+   },
+   "bh_pass": false,
+   "verdict": "inconclusive"
+  },
+  "W3": {
+   "kind": "did",
+   "predicted_sign": -1,
+   "threshold": 0.02,
+   "development": {
+    "n": 3437,
+    "estimate": -0.002,
+    "ci95": [
+     -0.0266,
+     0.0246
+    ],
+    "p": 0.877
+   },
+   "validation": {
+    "n": 3147,
+    "estimate": 0.0209,
+    "ci95": [
+     -0.0084,
+     0.0486
+    ],
+    "p": 0.154
+   },
+   "bh_pass": false,
+   "verdict": "inconclusive"
+  },
+  "W4": {
+   "kind": "contrast",
+   "predicted_sign": 1,
+   "threshold": 0.02,
+   "development": {
+    "n": 3484,
+    "estimate": 0.0127,
+    "ci95": [
+     -0.0017,
+     0.0275
+    ],
+    "p": 0.0845
+   },
+   "validation": {
+    "n": 3040,
+    "estimate": 0.0008,
+    "ci95": [
+     -0.0221,
+     0.0233
+    ],
+    "p": 0.9463
+   },
+   "bh_pass": false,
+   "verdict": "inconclusive"
+  },
+  "W5": {
+   "kind": "did",
+   "predicted_sign": -1,
+   "threshold": 1.5,
+   "development": {
+    "n": 1525,
+    "estimate": -4.6571,
+    "ci95": [
+     -15.0506,
+     6.1023
+    ],
+    "p": 0.3846
+   },
+   "validation": {
+    "n": 1513,
+    "estimate": -0.884,
+    "ci95": [
+     -11.6081,
+     11.0506
+    ],
+    "p": 0.8797
+   },
+   "bh_pass": false,
+   "verdict": "inconclusive"
+  },
+  "W6": {
+   "kind": "did",
+   "predicted_sign": -1,
+   "threshold": 1.5,
+   "development": {
+    "n": 2158,
+    "estimate": 0.629,
+    "ci95": [
+     -7.1232,
+     8.3015
+    ],
+    "p": 0.8734
+   },
+   "validation": {
+    "n": 1926,
+    "estimate": 4.5702,
+    "ci95": [
+     -2.699,
+     12.1691
+    ],
+    "p": 0.228
+   },
+   "bh_pass": false,
+   "verdict": "inconclusive"
+  },
+  "R1": {
+   "kind": "contrast",
+   "predicted_sign": 0,
+   "threshold": 3.0,
+   "development": {
+    "n": 981,
+    "estimate": 2.6125,
+    "ci95": [
+     -2.4438,
+     8.0049
+    ],
+    "p": 0.3341
+   },
+   "validation": {
+    "n": 1043,
+    "estimate": 0.6568,
+    "ci95": [
+     -3.2763,
+     4.6436
+    ],
+    "p": 0.7443
+   },
+   "bh_pass": false,
+   "verdict": "inconclusive"
+  },
+  "E1": {
+   "kind": "contrast",
+   "predicted_sign": 1,
+   "threshold": 0.01,
+   "development": {
+    "n": 2378,
+    "estimate": -0.0022,
+    "ci95": [
+     -0.0109,
+     0.0068
+    ],
+    "p": 0.6402
+   },
+   "validation": {
+    "n": 2607,
+    "estimate": 0.005,
+    "ci95": [
+     -0.0026,
+     0.0127
+    ],
+    "p": 0.2011
+   },
+   "bh_pass": false,
+   "verdict": "inconclusive"
+  },
+  "E2": {
+   "kind": "contrast",
+   "predicted_sign": 1,
+   "threshold": 0.01,
+   "development": {
+    "n": 4569,
+    "estimate": 0.0032,
+    "ci95": [
+     -0.0025,
+     0.0087
+    ],
+    "p": 0.2611
+   },
+   "validation": {
+    "n": 5175,
+    "estimate": -0.0012,
+    "ci95": [
+     -0.0056,
+     0.0032
+    ],
+    "p": 0.5882
+   },
+   "bh_pass": false,
+   "verdict": "inconclusive"
+  },
+  "E3": {
+   "kind": "contrast",
+   "predicted_sign": 1,
+   "threshold": 0.02,
+   "development": {
+    "n": 2378,
+    "estimate": -0.0032,
+    "ci95": [
+     -0.0171,
+     0.0113
+    ],
+    "p": 0.6577
+   },
+   "validation": {
+    "n": 2607,
+    "estimate": -0.0044,
+    "ci95": [
+     -0.0171,
+     0.0092
+    ],
+    "p": 0.5166
+   },
+   "bh_pass": false,
+   "verdict": "inconclusive"
+  },
+  "E4": {
+   "kind": "contrast",
+   "predicted_sign": -1,
+   "threshold": 0.02,
+   "development": {
+    "n": 1016,
+    "estimate": 0.0157,
+    "ci95": [
+     0.0001,
+     0.0314
+    ],
+    "p": 0.0497
+   },
+   "validation": {
+    "n": 1161,
+    "estimate": 0.0121,
+    "ci95": [
+     -0.0019,
+     0.027
+    ],
+    "p": 0.097
+   },
+   "bh_pass": false,
+   "verdict": "inconclusive"
+  },
+  "A2": {
+   "kind": "contrast",
+   "predicted_sign": -1,
+   "threshold": 0.03,
+   "development": {
+    "n": 958,
+    "estimate": -0.027,
+    "ci95": [
+     -0.0906,
+     0.0371
+    ],
+    "p": 0.4152
+   },
+   "validation": {
+    "n": 1184,
+    "estimate": -0.0191,
+    "ci95": [
+     -0.0814,
+     0.0452
+    ],
+    "p": 0.552
+   },
+   "bh_pass": false,
+   "verdict": "inconclusive"
+  },
+  "A3": {
+   "kind": "contrast",
+   "predicted_sign": -1,
+   "threshold": 2.0,
+   "development": {
+    "n": 1967,
+    "estimate": -2.6627,
+    "ci95": [
+     -6.1805,
+     0.7428
+    ],
+    "p": 0.1421
+   },
+   "validation": {
+    "n": 2225,
+    "estimate": -0.6679,
+    "ci95": [
+     -3.3151,
+     2.1529
+    ],
+    "p": 0.6365
+   },
+   "bh_pass": false,
+   "verdict": "inconclusive"
+  }
+ },
+ "A1_altitude_replication_2026": {
+  "n_altitude": 20,
+  "n_other": 326,
+  "estimate": -5.18,
+  "ci95": [
+   -10.71,
+   1.54
+  ],
+  "reading": "consistent (direction only)"
+ }
+}
