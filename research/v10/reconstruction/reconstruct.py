@@ -12,6 +12,7 @@ Phase `reveal` (run only after the pregame commit exists):
 These are RECONSTRUCTED forecasts made in 2026, never archived historical forecasts. Coaching identity, scheme,
 personnel, injuries, travel, venue and weather are not held for these games and are recorded as unknown.
 Usage: reconstruct.py pregame|reveal [--season 2025] [--n-per-tier 10]
+       reconstruct.py census-pregame   (expanded development 2017-2020 / validation 2022-2024 census)
 """
 import argparse, gzip, hashlib, json, math, random
 from collections import defaultdict
@@ -83,10 +84,15 @@ def days(a, b):
     return round((f(b) - f(a)).total_seconds() / 86400, 1)
 
 
-def assess(rows, rec, a, b, sd, half80):
+def assess(rows, rec, a, b, sd, half80, cache=None):
     home, away, kick = rec['home'], rec['away'], rec['date']
     fbs = sorted({r['team'] for r in rows if r['team_fbs']})
-    profs = {t: profile(rows, t, kick) for t in fbs}
+    if cache is not None and kick in cache:   # same kickoff time -> identical pre-kickoff information
+        profs = cache[kick]
+    else:
+        profs = {t: profile(rows, t, kick) for t in fbs}
+        if cache is not None:
+            cache[kick] = profs
     P = {}
     for side, t in (('home', home), ('away', away)):
         p = profs[t]
@@ -244,11 +250,60 @@ def reveal(out_dir):
         print(f"{e['away']:>20} at {e['home']:<20} exp {e['expected_home_margin']:+6.1f} act {e['actual_home_margin']:+4d} res {e['residual']:+6.1f} TO {e['home_turnover_margin']:+d} {e['first_pass_classification']}")
 
 
+EXPANDED = {'development': [2017, 2018, 2019, 2020], 'validation': [2022, 2023, 2024]}
+EXPANDED_DIR = ROOT / 'research/v10/reconstruction/expanded'
+
+
+def census_pregame():
+    """Every FBS-vs-FBS game in weeks 6-14 of the development and validation seasons (a census, so no sampling
+    weights are needed). 2021 is excluded because it lies inside the 2016-2021 gap-model fit window, and the 2025
+    pilot games are not re-scored. Development seasons are in-sample for the gap model; validation seasons are not."""
+    a, b, sd, half80 = gap_model()
+    feats = json.load(gzip.open(ROOT / 'research/v8/challenger-features.json.gz'))['records']
+    EXPANDED_DIR.mkdir(parents=True, exist_ok=True)
+    manifest = {}
+    for sample, seasons in EXPANDED.items():
+        for season in seasons:
+            rows = load_rows(season)
+            meta = defaultdict(dict)
+            for row in rows:
+                meta[row['game_id']][row['team']] = row
+            cache, out = {}, []
+            recs = sorted((r for r in feats if r['season'] == season and r['x'].get('gap') is not None and 6 <= r['week'] <= 14),
+                          key=lambda r: (r['week'], r['game_id']))
+            for r in recs:
+                home_row = (meta.get(r['game_id']) or {}).get(r['home'])
+                if not home_row or not home_row['date']:
+                    continue
+                rec = {'game_id': r['game_id'], 'season': season, 'week': r['week'], 'home': r['home'],
+                       'away': r['away'], 'gap': r['x']['gap'], 'date': home_row['date'], 'site': home_row['site']}
+                x = assess(rows, rec, a, b, sd, half80, cache)
+                if all(t['prior_fbs_games'] >= 3 for t in x['teams'].values()):
+                    out.append(x)
+            body = json.dumps(out, indent=1, sort_keys=True)
+            doc = {'kind': 'reconstructed_pregame_assessments', 'season': season, 'sample': sample,
+                   'not_archived_forecasts': True,
+                   'selection': 'census: every FBS-vs-FBS game, weeks 6-14, both teams with >= 3 prior FBS games',
+                   'model': {'margin': f'{a:.3f} + {b:.4f}*gap (fit 2016-2021)', 'residual_sd_2016_2021': round(sd, 2),
+                             'half_width_80_2016_2021': round(half80, 1),
+                             'in_sample_for_gap_model': season <= 2021},
+                   'assessments_sha256': hashlib.sha256(body.encode()).hexdigest(), 'assessments': out}
+            path = EXPANDED_DIR / f'pregame-{season}.json.gz'
+            with gzip.GzipFile(path, 'wb', mtime=0) as f:
+                f.write((json.dumps(doc, sort_keys=True) + '\n').encode())
+            manifest[str(season)] = {'sample': sample, 'games': len(out), 'assessments_sha256': doc['assessments_sha256']}
+            print(season, sample, len(out), doc['assessments_sha256'][:16])
+    (EXPANDED_DIR / 'pregame-manifest.json').write_text(json.dumps(manifest, indent=1, sort_keys=True) + '\n')
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('phase', choices=['pregame', 'reveal'])
+    ap.add_argument('phase', choices=['pregame', 'reveal', 'census-pregame'])
     ap.add_argument('--season', type=int, default=2025)
     ap.add_argument('--n-per-tier', type=int, default=10)
     args = ap.parse_args()
     out_dir = ROOT / f'research/v10/reconstruction/{args.season}-pilot'
-    pregame(args.season, args.n_per_tier, out_dir) if args.phase == 'pregame' else reveal(out_dir)
+    if args.phase == 'census-pregame':
+        census_pregame()
+    else:
+        pregame(args.season, args.n_per_tier, out_dir) if args.phase == 'pregame' else reveal(out_dir)
