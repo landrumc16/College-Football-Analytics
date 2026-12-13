@@ -1,0 +1,464 @@
+{
+ "kind": "weather_confirmation_results",
+ "registered": "matchup-dynamics-preregistration.md (eff88352)",
+ "confirmation_sample": {
+  "seasons": [
+   2025,
+   2026
+  ],
+  "games_with_window": 1029,
+  "heavy_precip_games": 13,
+  "strong_wind_games": 25
+ },
+ "confirmatory": {
+  "X1_total": {
+   "n": 951,
+   "estimate": -1.1125,
+   "ci95": [
+    -11.2299,
+    7.9716
+   ],
+   "p": 0.8204,
+   "predicted_sign": -1,
+   "threshold": 3.0,
+   "n_extreme": 13,
+   "bh_pass": false,
+   "sign_as_predicted": true,
+   "verdict": "consistent (not confirmed)"
+  },
+  "X1_dropback": {
+   "n": 1902,
+   "estimate": -0.0373,
+   "ci95": [
+    -0.0847,
+    0.0049
+   ],
+   "p": 0.0988,
+   "predicted_sign": -1,
+   "threshold": 0.03,
+   "n_extreme": 26,
+   "bh_pass": false,
+   "sign_as_predicted": true,
+   "verdict": "consistent (not confirmed)"
+  },
+  "X2_total": {
+   "n": 1024,
+   "estimate": -3.3259,
+   "ci95": [
+    -9.1141,
+    2.793
+   ],
+   "p": 0.2756,
+   "predicted_sign": -1,
+   "threshold": 3.0,
+   "n_extreme": 25,
+   "bh_pass": false,
+   "sign_as_predicted": true,
+   "verdict": "consistent (not confirmed)"
+  },
+  "X2_dropback": {
+   "n": 2048,
+   "estimate": -0.0299,
+   "ci95": [
+    -0.0605,
+    0.0019
+   ],
+   "p": 0.061,
+   "predicted_sign": -1,
+   "threshold": 0.015,
+   "n_extreme": 50,
+   "bh_pass": false,
+   "sign_as_predicted": true,
+   "verdict": "consistent (not confirmed)"
+  },
+  "X3_style_heavy_rain": {
+   "n": 1278,
+   "estimate": -0.1693,
+   "ci95": [
+    -1.2333,
+    0.9801
+   ],
+   "p": 0.7632,
+   "predicted_sign": -1,
+   "threshold": 0.2,
+   "n_extreme": 17,
+   "bh_pass": false,
+   "sign_as_predicted": true,
+   "verdict": "consistent (not confirmed)"
+  }
+ },
+ "descriptive_all_years": {
+  "note": "Pooled 2016-2026; includes samples already used (W1-W6, exploratory X). Description only.",
+  "games": 5119,
+  "dose_response": {
+   "wind m/s": [
+    {
+     "range": "(0, 2]",
+     "games": 1241,
+     "total_res": -0.53,
+     "rush_sr_res": 0.0022,
+     "pass_sr_res": -0.0013,
+     "ppd_res": -0.002,
+     "sack_rate_res": 0.0043,
+     "turnovers_per_drive_res": -0.0019,
+     "close_late_minus_all": -0.0038,
+     "n_late": 1311
+    },
+    {
+     "range": "(2, 4]",
+     "games": 1952,
+     "total_res": 0.7,
+     "rush_sr_res": 0.0016,
+     "pass_sr_res": -0.0011,
+     "ppd_res": 0.04,
+     "sack_rate_res": 0.0,
+     "turnovers_per_drive_res": -0.0015,
+     "close_late_minus_all": -0.0019,
+     "n_late": 1993
+    },
+    {
+     "range": "(4, 6]",
+     "games": 1070,
+     "total_res": -0.41,
+     "rush_sr_res": 0.0004,
+     "pass_sr_res": -0.0034,
+     "ppd_res": 0.021,
+     "sack_rate_res": 0.0036,
+     "turnovers_per_drive_res": -0.0023,
+     "close_late_minus_all": -0.008,
+     "n_late": 1107
+    },
+    {
+     "range": "(6, 8]",
+     "games": 468,
+     "total_res": -1.47,
+     "rush_sr_res": 0.0032,
+     "pass_sr_res": -0.0111,
+     "ppd_res": -0.043,
+     "sack_rate_res": -0.0015,
+     "turnovers_per_drive_res": -0.0021,
+     "close_late_minus_all": -0.0103,
+     "n_late": 478
+    },
+    {
+     "range": "(8, 10]",
+     "games": 144,
+     "total_res": -3.98,
+     "rush_sr_res": -0.0056,
+     "pass_sr_res": -0.0262,
+     "ppd_res": -0.178,
+     "sack_rate_res": 0.0122,
+     "turnovers_per_drive_res": -0.0035,
+     "close_late_minus_all": -0.0012,
+     "n_late": 147
+    },
+    {
+     "range": "(10, 99]",
+     "games": 35,
+     "total_res": -9.58,
+     "rush_sr_res": -0.0375,
+     "pass_sr_res": -0.0419,
+     "ppd_res": -0.364,
+     "sack_rate_res": -0.0056,
+     "turnovers_per_drive_res": -0.0034,
+     "close_late_minus_all": -0.0694,
+     "n_late": 44
+    }
+   ],
+   "precip mm (4 h)": [
+    {
+     "range": "(-0.1, 0]",
+     "games": 4060,
+     "total_res": -0.12,
+     "rush_sr_res": 0.0024,
+     "pass_sr_res": -0.0006,
+     "ppd_res": 0.017,
+     "sack_rate_res": 0.0019,
+     "turnovers_per_drive_res": -0.001,
+     "close_late_minus_all": -0.0051,
+     "n_late": 4251
+    },
+    {
+     "range": "(0, 1]",
+     "games": 180,
+     "total_res": -1.8,
+     "rush_sr_res": 0.0007,
+     "pass_sr_res": -0.0153,
+     "ppd_res": -0.047,
+     "sack_rate_res": 0.0024,
+     "turnovers_per_drive_res": -0.0055,
+     "close_late_minus_all": 0.0083,
+     "n_late": 167
+    },
+    {
+     "range": "(1, 5]",
+     "games": 172,
+     "total_res": -0.31,
+     "rush_sr_res": 0.0008,
+     "pass_sr_res": -0.0305,
+     "ppd_res": -0.023,
+     "sack_rate_res": -0.0027,
+     "turnovers_per_drive_res": -0.0066,
+     "close_late_minus_all": 0.0065,
+     "n_late": 177
+    },
+    {
+     "range": "(5, 15]",
+     "games": 77,
+     "total_res": -5.29,
+     "rush_sr_res": -0.0127,
+     "pass_sr_res": -0.0531,
+     "ppd_res": -0.206,
+     "sack_rate_res": 0.0076,
+     "turnovers_per_drive_res": 0.0025,
+     "close_late_minus_all": -0.0054,
+     "n_late": 78
+    },
+    {
+     "range": "(15, 999]",
+     "games": 15,
+     "total_res": -14.23,
+     "rush_sr_res": -0.0573,
+     "pass_sr_res": -0.1625,
+     "ppd_res": -0.574,
+     "sack_rate_res": 0.0102,
+     "turnovers_per_drive_res": 0.039,
+     "close_late_minus_all": 0.0353,
+     "n_late": 10
+    }
+   ],
+   "tmin C": [
+    {
+     "range": "(-99, -5]",
+     "games": 25,
+     "total_res": -7.39,
+     "rush_sr_res": -0.0182,
+     "pass_sr_res": -0.0256,
+     "ppd_res": -0.097,
+     "sack_rate_res": 0.007,
+     "turnovers_per_drive_res": -0.0016,
+     "close_late_minus_all": -0.0675,
+     "n_late": 30
+    },
+    {
+     "range": "(-5, 0]",
+     "games": 153,
+     "total_res": -2.54,
+     "rush_sr_res": -0.0017,
+     "pass_sr_res": -0.0111,
+     "ppd_res": 0.016,
+     "sack_rate_res": 0.0004,
+     "turnovers_per_drive_res": -0.0096,
+     "close_late_minus_all": -0.0084,
+     "n_late": 158
+    },
+    {
+     "range": "(0, 5]",
+     "games": 504,
+     "total_res": -0.39,
+     "rush_sr_res": -0.0023,
+     "pass_sr_res": -0.01,
+     "ppd_res": -0.009,
+     "sack_rate_res": 0.0035,
+     "turnovers_per_drive_res": -0.0016,
+     "close_late_minus_all": 0.0091,
+     "n_late": 472
+    },
+    {
+     "range": "(5, 10]",
+     "games": 882,
+     "total_res": -0.46,
+     "rush_sr_res": 0.0034,
+     "pass_sr_res": -0.0114,
+     "ppd_res": 0.027,
+     "sack_rate_res": 0.0022,
+     "turnovers_per_drive_res": -0.0019,
+     "close_late_minus_all": 0.0014,
+     "n_late": 894
+    },
+    {
+     "range": "(10, 20]",
+     "games": 2228,
+     "total_res": -0.19,
+     "rush_sr_res": 0.0004,
+     "pass_sr_res": -0.002,
+     "ppd_res": 0.015,
+     "sack_rate_res": 0.0016,
+     "turnovers_per_drive_res": 0.0002,
+     "close_late_minus_all": -0.0063,
+     "n_late": 2353
+    },
+    {
+     "range": "(20, 99]",
+     "games": 1321,
+     "total_res": 0.34,
+     "rush_sr_res": 0.0043,
+     "pass_sr_res": 0.0033,
+     "ppd_res": 0.002,
+     "sack_rate_res": 0.0011,
+     "turnovers_per_drive_res": -0.0034,
+     "close_late_minus_all": -0.0085,
+     "n_late": 1365
+    }
+   ],
+   "tmax C": [
+    {
+     "range": "(-99, 25]",
+     "games": 4157,
+     "total_res": -0.24,
+     "rush_sr_res": 0.0013,
+     "pass_sr_res": -0.0047,
+     "ppd_res": 0.018,
+     "sack_rate_res": 0.0019,
+     "turnovers_per_drive_res": -0.0013,
+     "close_late_minus_all": -0.0049,
+     "n_late": 4268
+    },
+    {
+     "range": "(25, 30]",
+     "games": 766,
+     "total_res": -0.49,
+     "rush_sr_res": 0.0029,
+     "pass_sr_res": 0.0039,
+     "ppd_res": -0.023,
+     "sack_rate_res": 0.0014,
+     "turnovers_per_drive_res": -0.0023,
+     "close_late_minus_all": -0.0038,
+     "n_late": 790
+    },
+    {
+     "range": "(30, 33]",
+     "games": 157,
+     "total_res": 0.13,
+     "rush_sr_res": -0.0062,
+     "pass_sr_res": -0.0058,
+     "ppd_res": -0.079,
+     "sack_rate_res": 0.0001,
+     "turnovers_per_drive_res": 0.0016,
+     "close_late_minus_all": -0.0007,
+     "n_late": 172
+    },
+    {
+     "range": "(33, 99]",
+     "games": 33,
+     "total_res": 5.83,
+     "rush_sr_res": 0.034,
+     "pass_sr_res": 0.0042,
+     "ppd_res": 0.284,
+     "sack_rate_res": 0.0028,
+     "turnovers_per_drive_res": -0.0297,
+     "close_late_minus_all": -0.0118,
+     "n_late": 42
+    }
+   ]
+  },
+  "style_by_condition": {
+   "heavy precip": {
+    "run-oriented": {
+     "rush_sr": {
+      "extreme": -0.0138,
+      "ordinary": -0.0036,
+      "n_extreme_sides": 63
+     },
+     "pass_sr": {
+      "extreme": -0.0704,
+      "ordinary": 0.0026,
+      "n_extreme_sides": 63
+     },
+     "ppd": {
+      "extreme": -0.1329,
+      "ordinary": -0.0203,
+      "n_extreme_sides": 63
+     }
+    },
+    "balanced": {
+     "rush_sr": {
+      "extreme": -0.0303,
+      "ordinary": 0.0016,
+      "n_extreme_sides": 60
+     },
+     "pass_sr": {
+      "extreme": -0.0824,
+      "ordinary": -0.0009,
+      "n_extreme_sides": 60
+     },
+     "ppd": {
+      "extreme": -0.3085,
+      "ordinary": 0.0216,
+      "n_extreme_sides": 60
+     }
+    },
+    "pass-oriented": {
+     "rush_sr": {
+      "extreme": -0.0162,
+      "ordinary": 0.009,
+      "n_extreme_sides": 61
+     },
+     "pass_sr": {
+      "extreme": -0.0603,
+      "ordinary": -0.0034,
+      "n_extreme_sides": 61
+     },
+     "ppd": {
+      "extreme": -0.3605,
+      "ordinary": 0.0484,
+      "n_extreme_sides": 61
+     }
+    }
+   },
+   "strong wind": {
+    "run-oriented": {
+     "rush_sr": {
+      "extreme": -0.0119,
+      "ordinary": -0.0043,
+      "n_extreme_sides": 131
+     },
+     "pass_sr": {
+      "extreme": -0.036,
+      "ordinary": 0.0002,
+      "n_extreme_sides": 130
+     },
+     "ppd": {
+      "extreme": -0.3082,
+      "ordinary": -0.0145,
+      "n_extreme_sides": 131
+     }
+    },
+    "balanced": {
+     "rush_sr": {
+      "extreme": -0.0269,
+      "ordinary": 0.0018,
+      "n_extreme_sides": 130
+     },
+     "pass_sr": {
+      "extreme": -0.0277,
+      "ordinary": -0.0022,
+      "n_extreme_sides": 130
+     },
+     "ppd": {
+      "extreme": -0.2455,
+      "ordinary": 0.035,
+      "n_extreme_sides": 130
+     }
+    },
+    "pass-oriented": {
+     "rush_sr": {
+      "extreme": 0.0114,
+      "ordinary": 0.0079,
+      "n_extreme_sides": 113
+     },
+     "pass_sr": {
+      "extreme": -0.0179,
+      "ordinary": -0.0052,
+      "n_extreme_sides": 113
+     },
+     "ppd": {
+      "extreme": -0.0637,
+      "ordinary": 0.0383,
+      "n_extreme_sides": 113
+     }
+    }
+   }
+  }
+ }
+}

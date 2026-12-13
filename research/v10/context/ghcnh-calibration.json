@@ -1,0 +1,21 @@
+{
+ "temp": {
+  "hours": 45055,
+  "mean_diff_ghcnh_minus_isd": 0.0,
+  "share_abs_diff_le_0.5": 0.9962
+ },
+ "wind": {
+  "hours": 44767,
+  "mean_diff_ghcnh_minus_isd": 0.0,
+  "share_abs_diff_le_0.5": 0.994,
+  "agree_on_ge_8": 0.9996
+ },
+ "precip": {
+  "hours": 35237,
+  "mean_diff_ghcnh_minus_isd": 0.024,
+  "share_abs_diff_le_0.5": 0.9956,
+  "agree_on_ge_1mm": 0.9969,
+  "isd_total": 4600.8,
+  "ghcnh_total": 5434.5
+ }
+}

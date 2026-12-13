@@ -1,0 +1,2185 @@
+{
+ "kind": "matchup_dynamics_results",
+ "preregistration": "matchup-dynamics-preregistration.md (bfb83405, corrected 7c610238)",
+ "margin_model": {
+  "a": 1.47,
+  "b": 1.372,
+  "home": 1.769,
+  "fit": "non-rematch FBS games 2016-2020",
+  "n_fit": 2479,
+  "residual_sd_dev": 17.39
+ },
+ "games_built": 5939,
+ "rematch_pairs": {
+  "development": 21,
+  "validation": 30,
+  "2026": 9
+ },
+ "confirmatory": {
+  "M1": {
+   "development": {
+    "n": 21,
+    "estimate": -0.6814,
+    "ci95": [
+     -4.3743,
+     3.4029
+    ],
+    "p": 0.7336,
+    "predicted_sign": 1,
+    "threshold": 3.0
+   },
+   "validation": {
+    "n": 30,
+    "estimate": 0.1953,
+    "ci95": [
+     -5.7,
+     5.8253
+    ],
+    "p": 0.9468,
+    "predicted_sign": 1,
+    "threshold": 3.0
+   },
+   "descriptive_2026": {
+    "n": 9,
+    "estimate": 1.6622,
+    "ci95": [
+     -5.9344,
+     10.2689
+    ],
+    "p": 0.6943,
+    "predicted_sign": 1,
+    "threshold": 3.0
+   },
+   "bh_pass": false,
+   "verdict": "inconclusive",
+   "signs_consistent": false
+  },
+  "M2": {
+   "development": {
+    "n": 21,
+    "estimate": 0.0886,
+    "ci95": [
+     -0.1732,
+     0.3068
+    ],
+    "p": 0.459,
+    "predicted_sign": 1,
+    "threshold": 0.25
+   },
+   "validation": {
+    "n": 30,
+    "estimate": 0.2045,
+    "ci95": [
+     -0.1949,
+     0.5008
+    ],
+    "p": 0.2508,
+    "predicted_sign": 1,
+    "threshold": 0.25
+   },
+   "descriptive_2026": {
+    "n": 9,
+    "estimate": 0.141,
+    "ci95": [
+     -0.5239,
+     0.4698
+    ],
+    "p": 0.5568,
+    "predicted_sign": 1,
+    "threshold": 0.25
+   },
+   "bh_pass": false,
+   "verdict": "inconclusive",
+   "signs_consistent": true
+  },
+  "S1": {
+   "development": {
+    "n": 2521,
+    "estimate": 1.7011,
+    "ci95": [
+     -1.3823,
+     4.8599
+    ],
+    "p": 0.2797,
+    "predicted_sign": 1,
+    "threshold": 3.0
+   },
+   "validation": {
+    "n": 2868,
+    "estimate": 1.1104,
+    "ci95": [
+     -1.601,
+     3.6692
+    ],
+    "p": 0.4196,
+    "predicted_sign": 1,
+    "threshold": 3.0
+   },
+   "descriptive_2026": {
+    "n": 550,
+    "estimate": -1.0871,
+    "ci95": [
+     -7.5988,
+     5.1379
+    ],
+    "p": 0.7369,
+    "predicted_sign": 1,
+    "threshold": 3.0
+   },
+   "bh_pass": false,
+   "verdict": "inconclusive",
+   "signs_consistent": true
+  },
+  "S2": {
+   "development": {
+    "n": 5042,
+    "estimate": -0.0087,
+    "ci95": [
+     -0.0231,
+     0.0054
+    ],
+    "p": 0.2306,
+    "predicted_sign": -1,
+    "threshold": 0.02
+   },
+   "validation": {
+    "n": 5736,
+    "estimate": -0.0065,
+    "ci95": [
+     -0.0208,
+     0.0068
+    ],
+    "p": 0.3598,
+    "predicted_sign": -1,
+    "threshold": 0.02
+   },
+   "descriptive_2026": {
+    "n": 1100,
+    "estimate": -0.0031,
+    "ci95": [
+     -0.0343,
+     0.0285
+    ],
+    "p": 0.8467,
+    "predicted_sign": -1,
+    "threshold": 0.02
+   },
+   "bh_pass": false,
+   "verdict": "inconclusive",
+   "signs_consistent": true
+  },
+  "S3": {
+   "development": {
+    "n": 5042,
+    "estimate": 0.0374,
+    "ci95": [
+     -0.1665,
+     0.2543
+    ],
+    "p": 0.7296,
+    "predicted_sign": -1,
+    "threshold": 0.15
+   },
+   "validation": {
+    "n": 5736,
+    "estimate": -0.0794,
+    "ci95": [
+     -0.2872,
+     0.1484
+    ],
+    "p": 0.4723,
+    "predicted_sign": -1,
+    "threshold": 0.15
+   },
+   "descriptive_2026": {
+    "n": 1100,
+    "estimate": -0.2686,
+    "ci95": [
+     -0.7107,
+     0.1609
+    ],
+    "p": 0.2216,
+    "predicted_sign": -1,
+    "threshold": 0.15
+   },
+   "bh_pass": false,
+   "verdict": "inconclusive",
+   "signs_consistent": false
+  }
+ },
+ "rematches": [
+  {
+   "season": 2016,
+   "teams": [
+    "Louisiana Tech",
+    "Western Kentucky"
+   ],
+   "first": "2016-10-07",
+   "second": "2016-12-03",
+   "second_type": "regular",
+   "fixed": "Louisiana Tech",
+   "r1": 1.13,
+   "r2": -5.77,
+   "first_margin_fixed": 3,
+   "second_margin_fixed": -14,
+   "loser_res2": 5.77
+  },
+  {
+   "season": 2016,
+   "teams": [
+    "San Diego State",
+    "Wyoming"
+   ],
+   "first": "2016-11-19",
+   "second": "2016-12-04",
+   "second_type": "regular",
+   "fixed": "San Diego State",
+   "r1": -10.06,
+   "r2": -3.17,
+   "first_margin_fixed": -1,
+   "second_margin_fixed": 3,
+   "loser_res2": -3.17
+  },
+  {
+   "season": 2016,
+   "teams": [
+    "Army",
+    "North Texas"
+   ],
+   "first": "2016-10-22",
+   "second": "2016-12-27",
+   "second_type": "postseason",
+   "fixed": "Army",
+   "r1": -39.34,
+   "r2": -3.15,
+   "first_margin_fixed": -17,
+   "second_margin_fixed": 7,
+   "loser_res2": -3.15
+  },
+  {
+   "season": 2017,
+   "teams": [
+    "Akron",
+    "Toledo"
+   ],
+   "first": "2017-10-21",
+   "second": "2017-12-02",
+   "second_type": "regular",
+   "fixed": "Akron",
+   "r1": -16.12,
+   "r2": -6.5,
+   "first_margin_fixed": -27,
+   "second_margin_fixed": -17,
+   "loser_res2": -6.5
+  },
+  {
+   "season": 2017,
+   "teams": [
+    "Florida Atlantic",
+    "North Texas"
+   ],
+   "first": "2017-10-21",
+   "second": "2017-12-02",
+   "second_type": "regular",
+   "fixed": "Florida Atlantic",
+   "r1": 31.61,
+   "r2": 12.78,
+   "first_margin_fixed": 38,
+   "second_margin_fixed": 24,
+   "loser_res2": -12.78
+  },
+  {
+   "season": 2017,
+   "teams": [
+    "Auburn",
+    "Georgia"
+   ],
+   "first": "2017-11-11",
+   "second": "2017-12-02",
+   "second_type": "regular",
+   "fixed": "Auburn",
+   "r1": 22.33,
+   "r2": -22.22,
+   "first_margin_fixed": 23,
+   "second_margin_fixed": -21,
+   "loser_res2": 22.22
+  },
+  {
+   "season": 2017,
+   "teams": [
+    "Oklahoma",
+    "TCU"
+   ],
+   "first": "2017-11-12",
+   "second": "2017-12-02",
+   "second_type": "regular",
+   "fixed": "Oklahoma",
+   "r1": 14.74,
+   "r2": 19.26,
+   "first_margin_fixed": 18,
+   "second_margin_fixed": 24,
+   "loser_res2": -19.26
+  },
+  {
+   "season": 2017,
+   "teams": [
+    "Boise State",
+    "Fresno State"
+   ],
+   "first": "2017-11-25",
+   "second": "2017-12-03",
+   "second_type": "regular",
+   "fixed": "Boise State",
+   "r1": -12.69,
+   "r2": -3.47,
+   "first_margin_fixed": -11,
+   "second_margin_fixed": 3,
+   "loser_res2": -3.47
+  },
+  {
+   "season": 2018,
+   "teams": [
+    "Liberty",
+    "New Mexico State"
+   ],
+   "first": "2018-10-07",
+   "second": "2018-11-24",
+   "second_type": "regular",
+   "fixed": "Liberty",
+   "r1": -18.58,
+   "r2": -2.67,
+   "first_margin_fixed": -8,
+   "second_margin_fixed": 7,
+   "loser_res2": -2.67
+  },
+  {
+   "season": 2018,
+   "teams": [
+    "Oklahoma",
+    "Texas"
+   ],
+   "first": "2018-10-06",
+   "second": "2018-12-01",
+   "second_type": "regular",
+   "fixed": "Oklahoma",
+   "r1": -15.72,
+   "r2": 2.99,
+   "first_margin_fixed": -3,
+   "second_margin_fixed": 12,
+   "loser_res2": 2.99
+  },
+  {
+   "season": 2018,
+   "teams": [
+    "Memphis",
+    "UCF"
+   ],
+   "first": "2018-10-13",
+   "second": "2018-12-01",
+   "second_type": "regular",
+   "fixed": "Memphis",
+   "r1": 5.29,
+   "r2": -4.02,
+   "first_margin_fixed": -1,
+   "second_margin_fixed": -15,
+   "loser_res2": -4.02
+  },
+  {
+   "season": 2018,
+   "teams": [
+    "App State",
+    "Louisiana"
+   ],
+   "first": "2018-10-20",
+   "second": "2018-12-01",
+   "second_type": "regular",
+   "fixed": "App State",
+   "r1": -16.83,
+   "r2": -6.55,
+   "first_margin_fixed": 10,
+   "second_margin_fixed": 11,
+   "loser_res2": 6.55
+  },
+  {
+   "season": 2018,
+   "teams": [
+    "Middle Tennessee",
+    "UAB"
+   ],
+   "first": "2018-11-24",
+   "second": "2018-12-01",
+   "second_type": "regular",
+   "fixed": "Middle Tennessee",
+   "r1": 29.13,
+   "r2": -0.63,
+   "first_margin_fixed": 24,
+   "second_margin_fixed": -2,
+   "loser_res2": 0.63
+  },
+  {
+   "season": 2018,
+   "teams": [
+    "Boise State",
+    "Fresno State"
+   ],
+   "first": "2018-11-10",
+   "second": "2018-12-02",
+   "second_type": "regular",
+   "fixed": "Boise State",
+   "r1": 9.96,
+   "r2": -3.39,
+   "first_margin_fixed": 7,
+   "second_margin_fixed": -3,
+   "loser_res2": 3.39
+  },
+  {
+   "season": 2019,
+   "teams": [
+    "Liberty",
+    "New Mexico State"
+   ],
+   "first": "2019-10-06",
+   "second": "2019-11-30",
+   "second_type": "regular",
+   "fixed": "Liberty",
+   "r1": -5.53,
+   "r2": 3.62,
+   "first_margin_fixed": 7,
+   "second_margin_fixed": 21,
+   "loser_res2": -3.62
+  },
+  {
+   "season": 2019,
+   "teams": [
+    "App State",
+    "Louisiana"
+   ],
+   "first": "2019-10-10",
+   "second": "2019-12-07",
+   "second_type": "regular",
+   "fixed": "App State",
+   "r1": 12.32,
+   "r2": 2.14,
+   "first_margin_fixed": 10,
+   "second_margin_fixed": 7,
+   "loser_res2": -2.14
+  },
+  {
+   "season": 2019,
+   "teams": [
+    "Boise State",
+    "Hawai'i"
+   ],
+   "first": "2019-10-13",
+   "second": "2019-12-07",
+   "second_type": "regular",
+   "fixed": "Boise State",
+   "r1": 15.5,
+   "r2": 9.7,
+   "first_margin_fixed": 22,
+   "second_margin_fixed": 21,
+   "loser_res2": -9.7
+  },
+  {
+   "season": 2019,
+   "teams": [
+    "Baylor",
+    "Oklahoma"
+   ],
+   "first": "2019-11-17",
+   "second": "2019-12-07",
+   "second_type": "regular",
+   "fixed": "Baylor",
+   "r1": -2.21,
+   "r2": -8.1,
+   "first_margin_fixed": -3,
+   "second_margin_fixed": -7,
+   "loser_res2": -8.1
+  },
+  {
+   "season": 2019,
+   "teams": [
+    "Cincinnati",
+    "Memphis"
+   ],
+   "first": "2019-11-29",
+   "second": "2019-12-07",
+   "second_type": "regular",
+   "fixed": "Cincinnati",
+   "r1": -2.37,
+   "r2": 3.37,
+   "first_margin_fixed": -10,
+   "second_margin_fixed": -5,
+   "loser_res2": 3.37
+  },
+  {
+   "season": 2019,
+   "teams": [
+    "Ohio State",
+    "Wisconsin"
+   ],
+   "first": "2019-10-26",
+   "second": "2019-12-08",
+   "second_type": "regular",
+   "fixed": "Ohio State",
+   "r1": 21.2,
+   "r2": -0.07,
+   "first_margin_fixed": 31,
+   "second_margin_fixed": 13,
+   "loser_res2": 0.07
+  },
+  {
+   "season": 2020,
+   "teams": [
+    "Clemson",
+    "Notre Dame"
+   ],
+   "first": "2020-11-08",
+   "second": "2020-12-19",
+   "second_type": "regular",
+   "fixed": "Clemson",
+   "r1": -5.82,
+   "r2": 19.28,
+   "first_margin_fixed": -7,
+   "second_margin_fixed": 24,
+   "loser_res2": 19.28
+  },
+  {
+   "season": 2021,
+   "teams": [
+    "Hawai'i",
+    "New Mexico State"
+   ],
+   "first": "2021-09-26",
+   "second": "2021-10-24",
+   "second_type": "regular",
+   "fixed": "Hawai'i",
+   "r1": 23.7,
+   "r2": 4.25,
+   "first_margin_fixed": 20,
+   "second_margin_fixed": 14,
+   "loser_res2": -4.25
+  },
+  {
+   "season": 2021,
+   "teams": [
+    "Baylor",
+    "Oklahoma State"
+   ],
+   "first": "2021-10-02",
+   "second": "2021-12-04",
+   "second_type": "regular",
+   "fixed": "Baylor",
+   "r1": -14.08,
+   "r2": 7.83,
+   "first_margin_fixed": -10,
+   "second_margin_fixed": 5,
+   "loser_res2": 7.83
+  },
+  {
+   "season": 2021,
+   "teams": [
+    "UTSA",
+    "Western Kentucky"
+   ],
+   "first": "2021-10-09",
+   "second": "2021-12-04",
+   "second_type": "regular",
+   "fixed": "UTSA",
+   "r1": -1.11,
+   "r2": 6.88,
+   "first_margin_fixed": 6,
+   "second_margin_fixed": 8,
+   "loser_res2": -6.88
+  },
+  {
+   "season": 2021,
+   "teams": [
+    "App State",
+    "Louisiana"
+   ],
+   "first": "2021-10-12",
+   "second": "2021-12-04",
+   "second_type": "regular",
+   "fixed": "App State",
+   "r1": -27.68,
+   "r2": -5.88,
+   "first_margin_fixed": -28,
+   "second_margin_fixed": -8,
+   "loser_res2": -5.88
+  },
+  {
+   "season": 2021,
+   "teams": [
+    "Kent State",
+    "Northern Illinois"
+   ],
+   "first": "2021-11-03",
+   "second": "2021-12-04",
+   "second_type": "regular",
+   "fixed": "Kent State",
+   "r1": 5.97,
+   "r2": -19.22,
+   "first_margin_fixed": 5,
+   "second_margin_fixed": -18,
+   "loser_res2": 19.22
+  },
+  {
+   "season": 2021,
+   "teams": [
+    "Oregon",
+    "Utah"
+   ],
+   "first": "2021-11-21",
+   "second": "2021-12-04",
+   "second_type": "regular",
+   "fixed": "Oregon",
+   "r1": -27.0,
+   "r2": -24.61,
+   "first_margin_fixed": -31,
+   "second_margin_fixed": -28,
+   "loser_res2": -24.61
+  },
+  {
+   "season": 2021,
+   "teams": [
+    "Alabama",
+    "Georgia"
+   ],
+   "first": "2021-12-04",
+   "second": "2022-01-11",
+   "second_type": "postseason",
+   "fixed": "Alabama",
+   "r1": 22.82,
+   "r2": -11.99,
+   "first_margin_fixed": 17,
+   "second_margin_fixed": -15,
+   "loser_res2": 11.99
+  },
+  {
+   "season": 2022,
+   "teams": [
+    "Boise State",
+    "Fresno State"
+   ],
+   "first": "2022-10-09",
+   "second": "2022-12-03",
+   "second_type": "regular",
+   "fixed": "Boise State",
+   "r1": 7.67,
+   "r2": -17.3,
+   "first_margin_fixed": 20,
+   "second_margin_fixed": -12,
+   "loser_res2": 17.3
+  },
+  {
+   "season": 2022,
+   "teams": [
+    "USC",
+    "Utah"
+   ],
+   "first": "2022-10-16",
+   "second": "2022-12-03",
+   "second_type": "regular",
+   "fixed": "USC",
+   "r1": -4.0,
+   "r2": -25.21,
+   "first_margin_fixed": -1,
+   "second_margin_fixed": -23,
+   "loser_res2": -25.21
+  },
+  {
+   "season": 2022,
+   "teams": [
+    "North Texas",
+    "UTSA"
+   ],
+   "first": "2022-10-22",
+   "second": "2022-12-03",
+   "second_type": "regular",
+   "fixed": "North Texas",
+   "r1": 4.04,
+   "r2": -12.27,
+   "first_margin_fixed": -4,
+   "second_margin_fixed": -21,
+   "loser_res2": -12.27
+  },
+  {
+   "season": 2022,
+   "teams": [
+    "Kansas State",
+    "TCU"
+   ],
+   "first": "2022-10-23",
+   "second": "2022-12-03",
+   "second_type": "regular",
+   "fixed": "Kansas State",
+   "r1": -1.82,
+   "r2": 3.15,
+   "first_margin_fixed": -10,
+   "second_margin_fixed": 3,
+   "loser_res2": 3.15
+  },
+  {
+   "season": 2022,
+   "teams": [
+    "Tulane",
+    "UCF"
+   ],
+   "first": "2022-11-12",
+   "second": "2022-12-03",
+   "second_type": "regular",
+   "fixed": "Tulane",
+   "r1": -9.04,
+   "r2": 13.39,
+   "first_margin_fixed": -7,
+   "second_margin_fixed": 17,
+   "loser_res2": 13.39
+  },
+  {
+   "season": 2023,
+   "teams": [
+    "Oregon",
+    "Washington"
+   ],
+   "first": "2023-10-14",
+   "second": "2023-12-02",
+   "second_type": "regular",
+   "fixed": "Oregon",
+   "r1": -2.26,
+   "r2": -11.52,
+   "first_margin_fixed": -3,
+   "second_margin_fixed": -3,
+   "loser_res2": -11.52
+  },
+  {
+   "season": 2023,
+   "teams": [
+    "Miami (OH)",
+    "Toledo"
+   ],
+   "first": "2023-10-21",
+   "second": "2023-12-02",
+   "second_type": "regular",
+   "fixed": "Miami (OH)",
+   "r1": -7.13,
+   "r2": 8.84,
+   "first_margin_fixed": -4,
+   "second_margin_fixed": 9,
+   "loser_res2": 8.84
+  },
+  {
+   "season": 2024,
+   "teams": [
+    "Miami (OH)",
+    "Ohio"
+   ],
+   "first": "2024-10-19",
+   "second": "2024-12-07",
+   "second_type": "regular",
+   "fixed": "Miami (OH)",
+   "r1": 6.71,
+   "r2": -34.79,
+   "first_margin_fixed": 10,
+   "second_margin_fixed": -35,
+   "loser_res2": 34.79
+  },
+  {
+   "season": 2024,
+   "teams": [
+    "Georgia",
+    "Texas"
+   ],
+   "first": "2024-10-19",
+   "second": "2024-12-07",
+   "second_type": "regular",
+   "fixed": "Georgia",
+   "r1": 36.23,
+   "r2": 10.06,
+   "first_margin_fixed": 15,
+   "second_margin_fixed": 3,
+   "loser_res2": -10.06
+  },
+  {
+   "season": 2024,
+   "teams": [
+    "Boise State",
+    "UNLV"
+   ],
+   "first": "2024-10-26",
+   "second": "2024-12-07",
+   "second_type": "regular",
+   "fixed": "Boise State",
+   "r1": 7.16,
+   "r2": 9.2,
+   "first_margin_fixed": 5,
+   "second_margin_fixed": 14,
+   "loser_res2": -9.2
+  },
+  {
+   "season": 2024,
+   "teams": [
+    "Jacksonville State",
+    "Western Kentucky"
+   ],
+   "first": "2024-11-30",
+   "second": "2024-12-07",
+   "second_type": "regular",
+   "fixed": "Jacksonville State",
+   "r1": -3.74,
+   "r2": 32.42,
+   "first_margin_fixed": -2,
+   "second_margin_fixed": 40,
+   "loser_res2": 32.42
+  },
+  {
+   "season": 2024,
+   "teams": [
+    "Ohio State",
+    "Oregon"
+   ],
+   "first": "2024-10-12",
+   "second": "2025-01-01",
+   "second_type": "postseason",
+   "fixed": "Ohio State",
+   "r1": -10.93,
+   "r2": 14.56,
+   "first_margin_fixed": -1,
+   "second_margin_fixed": 20,
+   "loser_res2": 14.56
+  },
+  {
+   "season": 2025,
+   "teams": [
+    "Oregon State",
+    "Washington State"
+   ],
+   "first": "2025-11-01",
+   "second": "2025-11-29",
+   "second_type": "regular",
+   "fixed": "Oregon State",
+   "r1": 9.26,
+   "r2": -11.64,
+   "first_margin_fixed": 3,
+   "second_margin_fixed": -24,
+   "loser_res2": 11.64
+  },
+  {
+   "season": 2025,
+   "teams": [
+    "Boise State",
+    "UNLV"
+   ],
+   "first": "2025-10-18",
+   "second": "2025-12-06",
+   "second_type": "regular",
+   "fixed": "Boise State",
+   "r1": 26.01,
+   "r2": 16.69,
+   "first_margin_fixed": 25,
+   "second_margin_fixed": 17,
+   "loser_res2": -16.69
+  },
+  {
+   "season": 2025,
+   "teams": [
+    "Miami (OH)",
+    "Western Michigan"
+   ],
+   "first": "2025-10-25",
+   "second": "2025-12-06",
+   "second_type": "regular",
+   "fixed": "Miami (OH)",
+   "r1": 7.25,
+   "r2": -10.53,
+   "first_margin_fixed": 9,
+   "second_margin_fixed": -10,
+   "loser_res2": 10.53
+  },
+  {
+   "season": 2025,
+   "teams": [
+    "BYU",
+    "Texas Tech"
+   ],
+   "first": "2025-11-08",
+   "second": "2025-12-06",
+   "second_type": "regular",
+   "fixed": "BYU",
+   "r1": -8.83,
+   "r2": -16.19,
+   "first_margin_fixed": -22,
+   "second_margin_fixed": -27,
+   "loser_res2": -16.19
+  },
+  {
+   "season": 2025,
+   "teams": [
+    "Jacksonville State",
+    "Kennesaw State"
+   ],
+   "first": "2025-11-16",
+   "second": "2025-12-06",
+   "second_type": "regular",
+   "fixed": "Jacksonville State",
+   "r1": 8.33,
+   "r2": -5.49,
+   "first_margin_fixed": 9,
+   "second_margin_fixed": -4,
+   "loser_res2": 5.49
+  },
+  {
+   "season": 2025,
+   "teams": [
+    "Duke",
+    "Virginia"
+   ],
+   "first": "2025-11-15",
+   "second": "2025-12-07",
+   "second_type": "regular",
+   "fixed": "Duke",
+   "r1": -16.31,
+   "r2": 10.83,
+   "first_margin_fixed": -17,
+   "second_margin_fixed": 7,
+   "loser_res2": 10.83
+  },
+  {
+   "season": 2025,
+   "teams": [
+    "Ole Miss",
+    "Tulane"
+   ],
+   "first": "2025-09-20",
+   "second": "2025-12-20",
+   "second_type": "postseason",
+   "fixed": "Ole Miss",
+   "r1": 22.62,
+   "r2": 22.4,
+   "first_margin_fixed": 35,
+   "second_margin_fixed": 31,
+   "loser_res2": -22.4
+  },
+  {
+   "season": 2025,
+   "teams": [
+    "Alabama",
+    "Oklahoma"
+   ],
+   "first": "2025-11-15",
+   "second": "2025-12-20",
+   "second_type": "postseason",
+   "fixed": "Alabama",
+   "r1": -7.25,
+   "r2": 13.51,
+   "first_margin_fixed": -2,
+   "second_margin_fixed": 10,
+   "loser_res2": 13.51
+  },
+  {
+   "season": 2025,
+   "teams": [
+    "App State",
+    "Georgia Southern"
+   ],
+   "first": "2025-11-07",
+   "second": "2025-12-29",
+   "second_type": "postseason",
+   "fixed": "App State",
+   "r1": -12.0,
+   "r2": -23.15,
+   "first_margin_fixed": -2,
+   "second_margin_fixed": -19,
+   "loser_res2": -23.15
+  },
+  {
+   "season": 2025,
+   "teams": [
+    "Georgia",
+    "Ole Miss"
+   ],
+   "first": "2025-10-18",
+   "second": "2026-01-02",
+   "second_type": "postseason",
+   "fixed": "Georgia",
+   "r1": 8.1,
+   "r2": -6.36,
+   "first_margin_fixed": 8,
+   "second_margin_fixed": -5,
+   "loser_res2": 6.36
+  },
+  {
+   "season": 2025,
+   "teams": [
+    "Indiana",
+    "Oregon"
+   ],
+   "first": "2025-10-11",
+   "second": "2026-01-10",
+   "second_type": "postseason",
+   "fixed": "Indiana",
+   "r1": 14.61,
+   "r2": 27.68,
+   "first_margin_fixed": 10,
+   "second_margin_fixed": 34,
+   "loser_res2": -27.68
+  },
+  {
+   "season": 2026,
+   "teams": [
+    "San Diego State",
+    "Washington State"
+   ],
+   "first": "2026-10-31",
+   "second": "2026-11-28",
+   "second_type": "regular",
+   "fixed": "San Diego State",
+   "r1": 2.66,
+   "r2": -2.35,
+   "first_margin_fixed": 6,
+   "second_margin_fixed": -6,
+   "loser_res2": 2.35
+  },
+  {
+   "season": 2026,
+   "teams": [
+    "Boise State",
+    "Colorado State"
+   ],
+   "first": "2026-11-07",
+   "second": "2026-11-28",
+   "second_type": "regular",
+   "fixed": "Boise State",
+   "r1": 12.29,
+   "r2": 3.6,
+   "first_margin_fixed": 26,
+   "second_margin_fixed": 21,
+   "loser_res2": -3.6
+  },
+  {
+   "season": 2026,
+   "teams": [
+    "Texas State",
+    "Utah State"
+   ],
+   "first": "2026-10-24",
+   "second": "2026-11-29",
+   "second_type": "regular",
+   "fixed": "Texas State",
+   "r1": -5.18,
+   "r2": -9.07,
+   "first_margin_fixed": 3,
+   "second_margin_fixed": -6,
+   "loser_res2": 9.07
+  },
+  {
+   "season": 2026,
+   "teams": [
+    "Fresno State",
+    "Oregon State"
+   ],
+   "first": "2026-11-01",
+   "second": "2026-11-29",
+   "second_type": "regular",
+   "fixed": "Fresno State",
+   "r1": 19.81,
+   "r2": -30.45,
+   "first_margin_fixed": 16,
+   "second_margin_fixed": -28,
+   "loser_res2": 30.45
+  },
+  {
+   "season": 2026,
+   "teams": [
+    "Buffalo",
+    "Toledo"
+   ],
+   "first": "2026-10-10",
+   "second": "2026-12-05",
+   "second_type": "regular",
+   "fixed": "Buffalo",
+   "r1": 36.81,
+   "r2": 1.76,
+   "first_margin_fixed": 15,
+   "second_margin_fixed": -1,
+   "loser_res2": -1.76
+  },
+  {
+   "season": 2026,
+   "teams": [
+    "New Mexico",
+    "North Dakota State"
+   ],
+   "first": "2026-10-25",
+   "second": "2026-12-05",
+   "second_type": "regular",
+   "fixed": "New Mexico",
+   "r1": -3.43,
+   "r2": -3.17,
+   "first_margin_fixed": 5,
+   "second_margin_fixed": 3,
+   "loser_res2": 3.17
+  },
+  {
+   "season": 2026,
+   "teams": [
+    "Boise State",
+    "San Diego State"
+   ],
+   "first": "2026-11-22",
+   "second": "2026-12-05",
+   "second_type": "regular",
+   "fixed": "Boise State",
+   "r1": -20.63,
+   "r2": -6.27,
+   "first_margin_fixed": -2,
+   "second_margin_fixed": 11,
+   "loser_res2": -6.27
+  },
+  {
+   "season": 2026,
+   "teams": [
+    "Georgia Southern",
+    "Louisiana Tech"
+   ],
+   "first": "2026-11-28",
+   "second": "2026-12-05",
+   "second_type": "regular",
+   "fixed": "Georgia Southern",
+   "r1": 37.16,
+   "r2": 18.2,
+   "first_margin_fixed": 38,
+   "second_margin_fixed": 24,
+   "loser_res2": -18.2
+  },
+  {
+   "season": 2026,
+   "teams": [
+    "North Texas",
+    "UTSA"
+   ],
+   "first": "2026-11-15",
+   "second": "2026-12-06",
+   "second_type": "regular",
+   "fixed": "North Texas",
+   "r1": -22.19,
+   "r2": -0.25,
+   "first_margin_fixed": -19,
+   "second_margin_fixed": -1,
+   "loser_res2": -0.25
+  }
+ ],
+ "altitude_mechanisms_descriptive": {
+  "definition": "visitors with proxy station < 600 m; altitude venue proxy >= 1200 m vs other venues; 2016-2026 pooled; no test",
+  "measures": {
+   "visitor_offense_fade": {
+    "altitude_mean": -0.0071,
+    "other_mean": -0.006,
+    "difference": -0.0011,
+    "ci95_descriptive": [
+     -0.0462,
+     0.0443
+    ],
+    "n_altitude": 111,
+    "n_other": 2279
+   },
+   "visitor_defense_fade (home late minus all)": {
+    "altitude_mean": 0.0184,
+    "other_mean": -0.0044,
+    "difference": 0.0228,
+    "ci95_descriptive": [
+     -0.0157,
+     0.0642
+    ],
+    "n_altitude": 116,
+    "n_other": 2293
+   },
+   "visitor_plays_minus_prior": {
+    "altitude_mean": -1.0177,
+    "other_mean": 0.3296,
+    "difference": -1.3473,
+    "ci95_descriptive": [
+     -3.4325,
+     0.7026
+    ],
+    "n_altitude": 221,
+    "n_other": 4430
+   },
+   "visitor_secs_per_play_minus_prior": {
+    "altitude_mean": -3.1035,
+    "other_mean": -0.8075,
+    "difference": -2.296,
+    "ci95_descriptive": [
+     -4.5304,
+     -0.4616
+    ],
+    "n_altitude": 221,
+    "n_other": 4430
+   },
+   "visitor_rush_sr_residual": {
+    "altitude_mean": -0.0127,
+    "other_mean": -0.0026,
+    "difference": -0.0101,
+    "ci95_descriptive": [
+     -0.0287,
+     0.0072
+    ],
+    "n_altitude": 221,
+    "n_other": 4430
+   },
+   "visitor_pass_sr_residual": {
+    "altitude_mean": -0.0207,
+    "other_mean": -0.0128,
+    "difference": -0.0079,
+    "ci95_descriptive": [
+     -0.0246,
+     0.0088
+    ],
+    "n_altitude": 220,
+    "n_other": 4430
+   },
+   "home_rush_sr_residual": {
+    "altitude_mean": -0.0011,
+    "other_mean": 0.0093,
+    "difference": -0.0103,
+    "ci95_descriptive": [
+     -0.0268,
+     0.0052
+    ],
+    "n_altitude": 221,
+    "n_other": 4430
+   },
+   "home_pass_sr_residual": {
+    "altitude_mean": 0.0295,
+    "other_mean": 0.0069,
+    "difference": 0.0226,
+    "ci95_descriptive": [
+     0.0054,
+     0.0394
+    ],
+    "n_altitude": 221,
+    "n_other": 4430
+   },
+   "visitor_margin_residual": {
+    "altitude_mean": -2.3535,
+    "other_mean": 0.163,
+    "difference": -2.5165,
+    "ci95_descriptive": [
+     -4.7829,
+     -0.1974
+    ],
+    "n_altitude": 221,
+    "n_other": 4430
+   }
+  },
+  "visitor_margin_residual_by_visitor_tempo": {
+   "slow": {
+    "altitude_mean": 1.45,
+    "other_mean": 0.1,
+    "n_altitude": 77
+   },
+   "middle": {
+    "altitude_mean": -4.65,
+    "other_mean": 0.74,
+    "n_altitude": 65
+   },
+   "fast": {
+    "altitude_mean": -4.17,
+    "other_mean": -0.33,
+    "n_altitude": 79
+   }
+  },
+  "games_2026": [
+   {
+    "date": "2026-10-02",
+    "home": "New Mexico State",
+    "away": "Western Kentucky",
+    "visitor_margin_residual": -1.3,
+    "visitor_offense_fade": null,
+    "visitor_defense_fade": null,
+    "visitor_plays_minus_prior": 26.0
+   },
+   {
+    "date": "2026-10-03",
+    "home": "Colorado State",
+    "away": "Oregon State",
+    "visitor_margin_residual": 30.5,
+    "visitor_offense_fade": null,
+    "visitor_defense_fade": null,
+    "visitor_plays_minus_prior": -3.3
+   },
+   {
+    "date": "2026-10-10",
+    "home": "BYU",
+    "away": "Iowa State",
+    "visitor_margin_residual": -8.4,
+    "visitor_offense_fade": null,
+    "visitor_defense_fade": null,
+    "visitor_plays_minus_prior": -4.0
+   },
+   {
+    "date": "2026-10-11",
+    "home": "Utah",
+    "away": "Kansas",
+    "visitor_margin_residual": -2.6,
+    "visitor_offense_fade": null,
+    "visitor_defense_fade": 0.046,
+    "visitor_plays_minus_prior": -8.0
+   },
+   {
+    "date": "2026-10-17",
+    "home": "Wyoming",
+    "away": "Northern Illinois",
+    "visitor_margin_residual": -2.4,
+    "visitor_offense_fade": null,
+    "visitor_defense_fade": null,
+    "visitor_plays_minus_prior": 19.2
+   },
+   {
+    "date": "2026-10-17",
+    "home": "BYU",
+    "away": "Notre Dame",
+    "visitor_margin_residual": -14.8,
+    "visitor_offense_fade": 0.069,
+    "visitor_defense_fade": 0.022,
+    "visitor_plays_minus_prior": 31.2
+   },
+   {
+    "date": "2026-10-18",
+    "home": "UTEP",
+    "away": "San Jos\u00e9 State",
+    "visitor_margin_residual": -5.4,
+    "visitor_offense_fade": null,
+    "visitor_defense_fade": null,
+    "visitor_plays_minus_prior": -4.4
+   },
+   {
+    "date": "2026-10-24",
+    "home": "Nevada",
+    "away": "San Jos\u00e9 State",
+    "visitor_margin_residual": -6.5,
+    "visitor_offense_fade": null,
+    "visitor_defense_fade": null,
+    "visitor_plays_minus_prior": -5.7
+   },
+   {
+    "date": "2026-10-24",
+    "home": "Colorado State",
+    "away": "San Diego State",
+    "visitor_margin_residual": -2.8,
+    "visitor_offense_fade": 0.5,
+    "visitor_defense_fade": -0.204,
+    "visitor_plays_minus_prior": 17.8
+   },
+   {
+    "date": "2026-10-25",
+    "home": "Utah",
+    "away": "Houston",
+    "visitor_margin_residual": 2.4,
+    "visitor_offense_fade": -0.15,
+    "visitor_defense_fade": -0.046,
+    "visitor_plays_minus_prior": -6.3
+   },
+   {
+    "date": "2026-10-29",
+    "home": "New Mexico State",
+    "away": "Jacksonville State",
+    "visitor_margin_residual": 23.5,
+    "visitor_offense_fade": null,
+    "visitor_defense_fade": null,
+    "visitor_plays_minus_prior": -3.5
+   },
+   {
+    "date": "2026-10-31",
+    "home": "Colorado",
+    "away": "Kansas State",
+    "visitor_margin_residual": -12.9,
+    "visitor_offense_fade": -0.042,
+    "visitor_defense_fade": 0.03,
+    "visitor_plays_minus_prior": 3.3
+   },
+   {
+    "date": "2026-10-31",
+    "home": "Air Force",
+    "away": "UConn",
+    "visitor_margin_residual": -7.4,
+    "visitor_offense_fade": 0.009,
+    "visitor_defense_fade": 0.079,
+    "visitor_plays_minus_prior": -5.8
+   },
+   {
+    "date": "2026-10-31",
+    "home": "BYU",
+    "away": "Arizona State",
+    "visitor_margin_residual": 7.9,
+    "visitor_offense_fade": 0.105,
+    "visitor_defense_fade": -0.034,
+    "visitor_plays_minus_prior": 18.2
+   },
+   {
+    "date": "2026-11-08",
+    "home": "New Mexico State",
+    "away": "Liberty",
+    "visitor_margin_residual": -3.1,
+    "visitor_offense_fade": 0.167,
+    "visitor_defense_fade": 0.627,
+    "visitor_plays_minus_prior": 18.9
+   },
+   {
+    "date": "2026-11-08",
+    "home": "Utah State",
+    "away": "Fresno State",
+    "visitor_margin_residual": -11.9,
+    "visitor_offense_fade": 0.727,
+    "visitor_defense_fade": -0.436,
+    "visitor_plays_minus_prior": 11.0
+   },
+   {
+    "date": "2026-11-08",
+    "home": "UTEP",
+    "away": "Hawai'i",
+    "visitor_margin_residual": -12.7,
+    "visitor_offense_fade": 0.013,
+    "visitor_defense_fade": 0.583,
+    "visitor_plays_minus_prior": 7.0
+   },
+   {
+    "date": "2026-11-14",
+    "home": "Colorado",
+    "away": "Houston",
+    "visitor_margin_residual": -20.8,
+    "visitor_offense_fade": null,
+    "visitor_defense_fade": null,
+    "visitor_plays_minus_prior": 7.0
+   },
+   {
+    "date": "2026-11-15",
+    "home": "BYU",
+    "away": "Baylor",
+    "visitor_margin_residual": -21.9,
+    "visitor_offense_fade": null,
+    "visitor_defense_fade": null,
+    "visitor_plays_minus_prior": -11.1
+   },
+   {
+    "date": "2026-11-15",
+    "home": "Air Force",
+    "away": "San Jos\u00e9 State",
+    "visitor_margin_residual": -13.5,
+    "visitor_offense_fade": null,
+    "visitor_defense_fade": null,
+    "visitor_plays_minus_prior": -13.3
+   },
+   {
+    "date": "2026-11-21",
+    "home": "New Mexico State",
+    "away": "Delaware",
+    "visitor_margin_residual": 9.7,
+    "visitor_offense_fade": null,
+    "visitor_defense_fade": null,
+    "visitor_plays_minus_prior": 13.7
+   },
+   {
+    "date": "2026-11-22",
+    "home": "Nevada",
+    "away": "Hawai'i",
+    "visitor_margin_residual": -1.7,
+    "visitor_offense_fade": 0.702,
+    "visitor_defense_fade": -0.061,
+    "visitor_plays_minus_prior": -13.2
+   },
+   {
+    "date": "2026-11-28",
+    "home": "Utah",
+    "away": "West Virginia",
+    "visitor_margin_residual": -6.4,
+    "visitor_offense_fade": null,
+    "visitor_defense_fade": null,
+    "visitor_plays_minus_prior": -30.4
+   },
+   {
+    "date": "2026-11-28",
+    "home": "Wyoming",
+    "away": "UConn",
+    "visitor_margin_residual": 7.5,
+    "visitor_offense_fade": -0.155,
+    "visitor_defense_fade": 0.098,
+    "visitor_plays_minus_prior": 5.2
+   },
+   {
+    "date": "2026-11-28",
+    "home": "Colorado",
+    "away": "UCF",
+    "visitor_margin_residual": -22.1,
+    "visitor_offense_fade": null,
+    "visitor_defense_fade": null,
+    "visitor_plays_minus_prior": -38.6
+   },
+   {
+    "date": "2026-11-28",
+    "home": "BYU",
+    "away": "Cincinnati",
+    "visitor_margin_residual": -21.3,
+    "visitor_offense_fade": null,
+    "visitor_defense_fade": null,
+    "visitor_plays_minus_prior": -14.7
+   },
+   {
+    "date": "2026-11-29",
+    "home": "Utah State",
+    "away": "Texas State",
+    "visitor_margin_residual": -9.1,
+    "visitor_offense_fade": 0.109,
+    "visitor_defense_fade": -0.412,
+    "visitor_plays_minus_prior": 12.2
+   }
+  ]
+ },
+ "weather_extremes_exploratory_2016_2020": {
+  "n_games": 2162,
+  "conditions": {
+   "wind>=8 vs <8 m/s": {
+    "n_extreme": 104,
+    "n_ordinary": 2057,
+    "total_residual": [
+     -5.88,
+     -0.25
+    ],
+    "pass_sr_residual": [
+     -0.0296,
+     -0.003
+    ],
+    "rush_sr_residual": [
+     -0.0116,
+     0.0027
+    ],
+    "by_offense_style [extreme, ordinary]": {
+     "run-oriented": {
+      "pass_sr": [
+       -0.0323,
+       -0.0008
+      ],
+      "rush_sr": [
+       -0.009,
+       -0.0006
+      ],
+      "ppd": [
+       -0.3685,
+       0.0379
+      ]
+     },
+     "pass-oriented": {
+      "pass_sr": [
+       -0.0322,
+       -0.0076
+      ],
+      "rush_sr": [
+       0.0116,
+       0.0082
+      ],
+      "ppd": [
+       -0.2028,
+       0.0426
+      ]
+     }
+    }
+   },
+   "tmin<=-5 vs >=0 C": {
+    "n_extreme": 14,
+    "n_ordinary": 2098,
+    "total_residual": [
+     -6.5,
+     -0.51
+    ],
+    "pass_sr_residual": [
+     -0.0098,
+     -0.0045
+    ],
+    "rush_sr_residual": [
+     -0.0185,
+     0.0019
+    ],
+    "by_offense_style [extreme, ordinary]": {
+     "run-oriented": {
+      "pass_sr": [
+       -0.0227,
+       -0.0026
+      ],
+      "rush_sr": [
+       0.0046,
+       -0.0013
+      ],
+      "ppd": [
+       0.205,
+       0.0082
+      ]
+     },
+     "pass-oriented": {
+      "pass_sr": [
+       0.0202,
+       -0.0091
+      ],
+      "rush_sr": [
+       -0.0689,
+       0.0087
+      ],
+      "ppd": [
+       -0.5807,
+       0.0325
+      ]
+     }
+    }
+   },
+   "precip>=5 vs 0 mm": {
+    "n_extreme": 58,
+    "n_ordinary": 1643,
+    "total_residual": [
+     -8.99,
+     -0.11
+    ],
+    "pass_sr_residual": [
+     -0.0821,
+     0.0009
+    ],
+    "rush_sr_residual": [
+     -0.0339,
+     0.0027
+    ],
+    "by_offense_style [extreme, ordinary]": {
+     "run-oriented": {
+      "pass_sr": [
+       -0.0787,
+       0.0044
+      ],
+      "rush_sr": [
+       -0.0191,
+       -0.0019
+      ],
+      "ppd": [
+       -0.1363,
+       0.0283
+      ]
+     },
+     "pass-oriented": {
+      "pass_sr": [
+       -0.0701,
+       -0.0035
+      ],
+      "rush_sr": [
+       -0.0361,
+       0.0091
+      ],
+      "ppd": [
+       -0.5118,
+       0.0609
+      ]
+     }
+    }
+   }
+  }
+ },
+ "cfp_2026_profiles": {
+  "league_2026": {
+   "plays_pg": 60.933,
+   "run_share": 0.508,
+   "rush_sr": 0.43,
+   "pass_sr": 0.413,
+   "expl": 0.116,
+   "sr": 0.417,
+   "ppd": 2.113,
+   "spp": 26.476
+  },
+  "teams": {
+   "Georgia": {
+    "games": 12,
+    "offense": {
+     "plays_pg": 52.417,
+     "run_share": 0.558,
+     "rush_sr": 0.5,
+     "pass_sr": 0.507,
+     "expl": 0.145,
+     "sr": 0.499,
+     "ppd": 3.213,
+     "spp": 30.3
+    },
+    "offense_pct": {
+     "plays_pg": 3,
+     "run_share": 85,
+     "rush_sr": 92,
+     "pass_sr": 97,
+     "expl": 91,
+     "sr": 96,
+     "ppd": 96
+    },
+    "defense_allowed": {
+     "rush_sr": 0.357,
+     "pass_sr": 0.353,
+     "expl": 0.092,
+     "sr": 0.348,
+     "ppd": 1.175
+    },
+    "defense_pct (higher = better)": {
+     "rush_sr": 91,
+     "pass_sr": 94,
+     "expl": 92,
+     "sr": 98,
+     "ppd": 98
+    }
+   },
+   "Utah": {
+    "games": 12,
+    "offense": {
+     "plays_pg": 59.167,
+     "run_share": 0.5,
+     "rush_sr": 0.501,
+     "pass_sr": 0.476,
+     "expl": 0.161,
+     "sr": 0.483,
+     "ppd": 2.912,
+     "spp": 27.113
+    },
+    "offense_pct": {
+     "plays_pg": 34,
+     "run_share": 50,
+     "rush_sr": 93,
+     "pass_sr": 90,
+     "expl": 99,
+     "sr": 91,
+     "ppd": 92
+    },
+    "defense_allowed": {
+     "rush_sr": 0.414,
+     "pass_sr": 0.334,
+     "expl": 0.108,
+     "sr": 0.364,
+     "ppd": 1.586
+    },
+    "defense_pct (higher = better)": {
+     "rush_sr": 64,
+     "pass_sr": 99,
+     "expl": 64,
+     "sr": 90,
+     "ppd": 88
+    }
+   },
+   "Notre Dame": {
+    "games": 12,
+    "offense": {
+     "plays_pg": 53.25,
+     "run_share": 0.506,
+     "rush_sr": 0.498,
+     "pass_sr": 0.529,
+     "expl": 0.117,
+     "sr": 0.51,
+     "ppd": 3.432,
+     "spp": 27.993
+    },
+    "offense_pct": {
+     "plays_pg": 5,
+     "run_share": 53,
+     "rush_sr": 91,
+     "pass_sr": 99,
+     "expl": 59,
+     "sr": 99,
+     "ppd": 99
+    },
+    "defense_allowed": {
+     "rush_sr": 0.344,
+     "pass_sr": 0.37,
+     "expl": 0.074,
+     "sr": 0.353,
+     "ppd": 1.197
+    },
+    "defense_pct (higher = better)": {
+     "rush_sr": 94,
+     "pass_sr": 85,
+     "expl": 98,
+     "sr": 95,
+     "ppd": 97
+    }
+   },
+   "Wake Forest": {
+    "games": 12,
+    "offense": {
+     "plays_pg": 53.167,
+     "run_share": 0.515,
+     "rush_sr": 0.509,
+     "pass_sr": 0.498,
+     "expl": 0.152,
+     "sr": 0.5,
+     "ppd": 3.659,
+     "spp": 26.625
+    },
+    "offense_pct": {
+     "plays_pg": 4,
+     "run_share": 58,
+     "rush_sr": 96,
+     "pass_sr": 95,
+     "expl": 96,
+     "sr": 97,
+     "ppd": 100
+    },
+    "defense_allowed": {
+     "rush_sr": 0.383,
+     "pass_sr": 0.417,
+     "expl": 0.071,
+     "sr": 0.397,
+     "ppd": 1.894
+    },
+    "defense_pct (higher = better)": {
+     "rush_sr": 84,
+     "pass_sr": 46,
+     "expl": 99,
+     "sr": 71,
+     "ppd": 66
+    }
+   },
+   "Texas": {
+    "games": 13,
+    "offense": {
+     "plays_pg": 61.462,
+     "run_share": 0.478,
+     "rush_sr": 0.427,
+     "pass_sr": 0.391,
+     "expl": 0.11,
+     "sr": 0.404,
+     "ppd": 2.247,
+     "spp": 26.315
+    },
+    "offense_pct": {
+     "plays_pg": 56,
+     "run_share": 40,
+     "rush_sr": 52,
+     "pass_sr": 41,
+     "expl": 39,
+     "sr": 40,
+     "ppd": 65
+    },
+    "defense_allowed": {
+     "rush_sr": 0.337,
+     "pass_sr": 0.357,
+     "expl": 0.081,
+     "sr": 0.344,
+     "ppd": 1.14
+    },
+    "defense_pct (higher = better)": {
+     "rush_sr": 98,
+     "pass_sr": 92,
+     "expl": 96,
+     "sr": 99,
+     "ppd": 99
+    }
+   },
+   "Tennessee": {
+    "games": 11,
+    "offense": {
+     "plays_pg": 67.727,
+     "run_share": 0.612,
+     "rush_sr": 0.458,
+     "pass_sr": 0.396,
+     "expl": 0.111,
+     "sr": 0.428,
+     "ppd": 2.066,
+     "spp": 26.885
+    },
+    "offense_pct": {
+     "plays_pg": 93,
+     "run_share": 93,
+     "rush_sr": 75,
+     "pass_sr": 45,
+     "expl": 41,
+     "sr": 66,
+     "ppd": 50
+    },
+    "defense_allowed": {
+     "rush_sr": 0.395,
+     "pass_sr": 0.357,
+     "expl": 0.098,
+     "sr": 0.364,
+     "ppd": 1.066
+    },
+    "defense_pct (higher = better)": {
+     "rush_sr": 77,
+     "pass_sr": 93,
+     "expl": 81,
+     "sr": 91,
+     "ppd": 100
+    }
+   },
+   "Miami": {
+    "games": 12,
+    "offense": {
+     "plays_pg": 62.167,
+     "run_share": 0.46,
+     "rush_sr": 0.449,
+     "pass_sr": 0.541,
+     "expl": 0.129,
+     "sr": 0.497,
+     "ppd": 3.636,
+     "spp": 27.778
+    },
+    "offense_pct": {
+     "plays_pg": 64,
+     "run_share": 22,
+     "rush_sr": 70,
+     "pass_sr": 100,
+     "expl": 78,
+     "sr": 95,
+     "ppd": 99
+    },
+    "defense_allowed": {
+     "rush_sr": 0.355,
+     "pass_sr": 0.433,
+     "expl": 0.095,
+     "sr": 0.401,
+     "ppd": 1.901
+    },
+    "defense_pct (higher = better)": {
+     "rush_sr": 92,
+     "pass_sr": 28,
+     "expl": 84,
+     "sr": 68,
+     "ppd": 66
+    }
+   },
+   "BYU": {
+    "games": 11,
+    "offense": {
+     "plays_pg": 61.0,
+     "run_share": 0.531,
+     "rush_sr": 0.467,
+     "pass_sr": 0.42,
+     "expl": 0.115,
+     "sr": 0.441,
+     "ppd": 2.447,
+     "spp": 28.407
+    },
+    "offense_pct": {
+     "plays_pg": 50,
+     "run_share": 67,
+     "rush_sr": 81,
+     "pass_sr": 58,
+     "expl": 51,
+     "sr": 72,
+     "ppd": 74
+    },
+    "defense_allowed": {
+     "rush_sr": 0.421,
+     "pass_sr": 0.367,
+     "expl": 0.093,
+     "sr": 0.387,
+     "ppd": 1.721
+    },
+    "defense_pct (higher = better)": {
+     "rush_sr": 59,
+     "pass_sr": 87,
+     "expl": 88,
+     "sr": 78,
+     "ppd": 80
+    }
+   },
+   "Indiana": {
+    "games": 12,
+    "offense": {
+     "plays_pg": 55.917,
+     "run_share": 0.538,
+     "rush_sr": 0.388,
+     "pass_sr": 0.45,
+     "expl": 0.142,
+     "sr": 0.416,
+     "ppd": 2.312,
+     "spp": 27.504
+    },
+    "offense_pct": {
+     "plays_pg": 14,
+     "run_share": 73,
+     "rush_sr": 20,
+     "pass_sr": 77,
+     "expl": 90,
+     "sr": 57,
+     "ppd": 67
+    },
+    "defense_allowed": {
+     "rush_sr": 0.354,
+     "pass_sr": 0.374,
+     "expl": 0.088,
+     "sr": 0.363,
+     "ppd": 1.227
+    },
+    "defense_pct (higher = better)": {
+     "rush_sr": 93,
+     "pass_sr": 82,
+     "expl": 94,
+     "sr": 91,
+     "ppd": 96
+    }
+   },
+   "Texas Tech": {
+    "games": 12,
+    "offense": {
+     "plays_pg": 63.333,
+     "run_share": 0.545,
+     "rush_sr": 0.431,
+     "pass_sr": 0.428,
+     "expl": 0.15,
+     "sr": 0.425,
+     "ppd": 2.44,
+     "spp": 24.087
+    },
+    "offense_pct": {
+     "plays_pg": 73,
+     "run_share": 76,
+     "rush_sr": 55,
+     "pass_sr": 64,
+     "expl": 95,
+     "sr": 65,
+     "ppd": 74
+    },
+    "defense_allowed": {
+     "rush_sr": 0.337,
+     "pass_sr": 0.419,
+     "expl": 0.107,
+     "sr": 0.381,
+     "ppd": 1.815
+    },
+    "defense_pct (higher = better)": {
+     "rush_sr": 97,
+     "pass_sr": 45,
+     "expl": 66,
+     "sr": 82,
+     "ppd": 73
+    }
+   },
+   "Iowa": {
+    "games": 11,
+    "offense": {
+     "plays_pg": 57.909,
+     "run_share": 0.526,
+     "rush_sr": 0.45,
+     "pass_sr": 0.461,
+     "expl": 0.107,
+     "sr": 0.451,
+     "ppd": 2.057,
+     "spp": 27.871
+    },
+    "offense_pct": {
+     "plays_pg": 24,
+     "run_share": 63,
+     "rush_sr": 72,
+     "pass_sr": 81,
+     "expl": 32,
+     "sr": 77,
+     "ppd": 48
+    },
+    "defense_allowed": {
+     "rush_sr": 0.339,
+     "pass_sr": 0.415,
+     "expl": 0.073,
+     "sr": 0.375,
+     "ppd": 1.137
+    },
+    "defense_pct (higher = better)": {
+     "rush_sr": 95,
+     "pass_sr": 48,
+     "expl": 99,
+     "sr": 86,
+     "ppd": 99
+    }
+   },
+   "Boise State": {
+    "games": 12,
+    "offense": {
+     "plays_pg": 67.0,
+     "run_share": 0.561,
+     "rush_sr": 0.481,
+     "pass_sr": 0.486,
+     "expl": 0.137,
+     "sr": 0.48,
+     "ppd": 3.267,
+     "spp": 29.35
+    },
+    "offense_pct": {
+     "plays_pg": 90,
+     "run_share": 86,
+     "rush_sr": 87,
+     "pass_sr": 92,
+     "expl": 85,
+     "sr": 90,
+     "ppd": 97
+    },
+    "defense_allowed": {
+     "rush_sr": 0.433,
+     "pass_sr": 0.405,
+     "expl": 0.121,
+     "sr": 0.416,
+     "ppd": 2.279
+    },
+    "defense_pct (higher = better)": {
+     "rush_sr": 53,
+     "pass_sr": 58,
+     "expl": 39,
+     "sr": 50,
+     "ppd": 41
+    }
+   }
+  }
+ },
+ "cfp_2026_meetings_between_field_teams": [
+  [
+   "2026-09-18",
+   "Miami",
+   "Wake Forest",
+   33,
+   20
+  ],
+  [
+   "2026-09-26",
+   "Tennessee",
+   "Texas",
+   17,
+   20
+  ],
+  [
+   "2026-10-17",
+   "BYU",
+   "Notre Dame",
+   28,
+   24
+  ],
+  [
+   "2026-11-07",
+   "BYU",
+   "Utah",
+   20,
+   28
+  ],
+  [
+   "2026-11-08",
+   "Miami",
+   "Notre Dame",
+   24,
+   31
+  ],
+  [
+   "2026-12-05",
+   "Georgia",
+   "Texas",
+   34,
+   17
+  ],
+  [
+   "2026-12-05",
+   "Miami",
+   "Wake Forest",
+   31,
+   34
+  ],
+  [
+   "2026-12-05",
+   "Texas Tech",
+   "Utah",
+   33,
+   34
+  ]
+ ]
+}
