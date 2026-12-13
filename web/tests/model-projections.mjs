@@ -10,7 +10,22 @@ import { chooseSection, assertSection, assertNavigationFits, openDestination, ch
 const PORT = 4206, base = process.env.BASE || `http://127.0.0.1:${PORT}/`;
 const evidence = process.env.EVIDENCE || 'docs/evidence/dual-projections';
 await mkdir(evidence, { recursive: true });
-const data = JSON.parse(await readFile(process.env.DATA || 'web/public/dual-projections.json', 'utf8'));
+const live = JSON.parse(await readFile(process.env.DATA || 'web/public/dual-projections.json', 'utf8'));
+// After the last pending game the live file has no games to compare. The journey then uses the genuine projections
+// published with the controlled pre-championship stage (the same Dec 4 refresh as the rest of that fixture), served at
+// that moment's clock; SEASON_STAGE=controlled forces it in any season. The live empty state is checked separately.
+const controlled = process.env.SEASON_STAGE === 'controlled' || !live.games.length;
+const fixtureBody = controlled ? await readFile('tests/fixtures/pre-championship-2026/dual-projections.json', 'utf8') : null;
+const data = controlled ? JSON.parse(fixtureBody) : live;
+if (controlled) {
+  assert.ok(data.games.length, 'controlled stage must have games to compare');
+  console.log(`${live.games.length ? 'SEASON_STAGE=controlled' : 'Live dual projections have no remaining games'}; using the controlled pre-championship stage`);
+}
+async function serveProjections(page) {
+  if (!controlled) return;
+  await page.route('**/dual-projections.json', route => route.fulfill({ contentType: 'application/json', body: fixtureBody }));
+  await page.clock.setFixedTime(Date.parse(data.data_retrieved_at) + 60_000);
+}
 const firstWeek = Math.min(...data.games.map(g => g.week));
 const TEAM = 'Texas Tech';
 const ttGames = data.games.filter(g => g.home === TEAM || g.away === TEAM);
@@ -34,6 +49,7 @@ try {
   for (const width of [375, 390, 430, 768, 1536]) {
     const page = await browser.newPage({ viewport: { width, height: width === 1536 ? 900 : 844 }, deviceScaleFactor: width === 390 || width === 1536 ? 2 : 1 });
     const errors = []; page.on('pageerror', e => errors.push(e.message));
+    await serveProjections(page);
     await page.goto(base, { waitUntil: 'networkidle' });
     // One canonical section in the Teams menu (phone dropdown / desktop tabs), still linked from Game Predictions.
     await openDestination(page, 'Home');
@@ -154,6 +170,20 @@ try {
     assert.deepEqual(errors, [], `page errors at ${width}`);
     await page.close();
     console.log(`Model projections passed at ${width}px`);
+  }
+  if (controlled && !live.games.length) {
+    // The live publication itself: no remaining games, so the page says so instead of showing projection cards.
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    const errors = []; page.on('pageerror', e => errors.push(e.message));
+    await page.goto(base + '#/projections', { waitUntil: 'networkidle' });
+    const mp = page.locator('.model-projections');
+    await mp.getByRole('heading', { name: 'Model Projections', level: 2 }).waitFor();
+    const empty = (live.postseason_games || []).length ? 'No remaining regular-season games match this selection.' : 'No remaining games match this selection.';
+    await mp.getByRole('status').filter({ hasText: empty }).waitFor();
+    assert.equal(await mp.locator('.mp-games:not(.mp-post-games) .mp-game').count(), 0);
+    assert.deepEqual(errors, [], 'page errors on the live empty state');
+    await page.close();
+    console.log('Model projections live empty state passed');
   }
   if (!process.env.BASE) {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
