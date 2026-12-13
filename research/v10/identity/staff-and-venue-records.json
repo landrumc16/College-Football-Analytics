@@ -1,0 +1,53 @@
+{
+ "kind": "dated_staff_and_venue_records",
+ "recorded": "2026-12-13",
+ "evidence_classes": {
+  "V": "Read in an official athletics document (game notes or postgame transcript) on the date recorded; the document is cited by URL. Only facts stated in the text are recorded.",
+  "P": "Reported in search-result summaries or unopened pages; preliminary."
+ },
+ "policy": "Individual documents were read for reference, not bulk-acquired; the PDFs and their text stay outside the repository. Hosts outside the session allowlist (school websites, Wikipedia, On3) could not be opened; their reports remain P.",
+ "staff": [
+  {"program": "Texas Tech", "season": 2026, "role": "Offensive coordinator / quarterbacks", "person": "Mack Leftwich", "since": 2025, "evidence": "V",
+   "facts": ["Second season in 2026 (hired for 2025)", "Previously two seasons at Texas State (2023-24)", "Coached quarterbacks for five seasons at Incarnate Word",
+             "Stated that his version of the Air Raid would be 'more 50-50 in terms of play calls, focusing heavily on running the football and capitalizing on big plays in the passing game'",
+             "2025: 3,500+ passing and 2,560 rushing yards, a first in program history; 39.4 points per game"],
+   "source": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/texastech.com/documents/2026/10/19/2026_Texas_Tech_Game_Notes_-_GM7_-_Cincinnati.pdf"},
+  {"program": "Texas Tech", "season": 2026, "role": "Defensive coordinator / inside linebackers", "person": "Shiel Wood", "since": 2025, "evidence": "V",
+   "facts": ["Second season in 2026", "Previous stops include Troy, Tulane and Houston (Houston job accepted in 2024); Wofford defensive coordinator 2017",
+             "2025: national-best 32 takeaways and 68.1 rushing yards allowed per game; 11.8 points per game allowed",
+             "Texas Tech and Cincinnati defensive schemes both trace to Wofford (Wood, co-DC Rob Greene, Cincinnati DC Nate Woody)"],
+   "source": "same as above"},
+  {"program": "Texas Tech", "season": 2026, "role": "Run game coordinator / tight ends", "person": "Josh Cochran", "since": 2022, "evidence": "V",
+   "facts": ["Fifth season in 2026"], "source": "same as above"},
+  {"program": "Texas Tech", "season": 2022, "role": "Offensive coordinator / quarterbacks", "person": "Zach Kittley", "since": 2022, "until": 2024, "evidence": "P",
+   "facts": ["Houston Baptist OC 2018-20; Western Kentucky OC 2021 (with QB Bailey Zappe); Texas Tech OC 2022-24; Florida Atlantic head coach from December 2024"],
+   "source": "search summaries citing fausports.com, kcbd.com and Wikipedia (not opened)"},
+  {"program": "Texas", "season": 2026, "role": "Staff list", "person": "Kyle Flood (OC/offensive line); AJ Milwee (co-OC/QBs); Will Muschamp (DC); Johnny Nansen (co-DC/LBs)", "evidence": "V",
+   "source": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/texassports_com/documents/2026/12/2/SEC_Championship_-_UGA.pdf"},
+  {"program": "BYU", "season": 2026, "role": "Staff list", "person": "Aaron Roderick (OC/QBs); Kelly Poppinga (DC)", "evidence": "V",
+   "source": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/dixieathletics.com/documents/2026/9/1/2026BYUFBNotes_vsUtahTech.pdf"},
+  {"program": "Wake Forest", "season": 2025, "role": "Staff", "person": "Jake Dickert (HC); Scottie Hazelton (DC); Rob Ezell (OC); Dan Enos; Justin Kramer", "evidence": "V",
+   "facts": ["Ezell's 2024 offense at South Alabama ranked 18th nationally (441.8 yards, 34.4 points per game)"],
+   "source": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/wakeforestsports.com/documents/2025/10/27/Game_Notes_vs_FSU.pdf"},
+  {"program": "Miami", "season": 2025, "role": "Staff", "person": "Shannon Dawson (OC); Corey Hetherman (DC)", "evidence": "V",
+   "facts": ["Hetherman hired January 2025 from Minnesota, where 2024 was his only season as defensive coordinator (Minnesota 9th nationally, 16.9 points allowed)"],
+   "source": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/tamu.sidearmsports.com/documents/2025/12/19/251220miami_notes.pdf"},
+  {"program": "Tennessee", "season": 2025, "role": "Staff", "person": "Joey Halzle (OC/QBs); Tim Banks (DC)", "evidence": "V",
+   "facts": ["Banks was Heupel's defensive coordinator all five seasons 2021-25. His December 2025 replacement by Jim Knowles is P"],
+   "source": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/utsports.com/documents/2025/11/17/G11_UT_Notes_Florida.pdf"},
+  {"program": "Boise State", "season": 2025, "role": "Staff", "person": "Spencer Danielson (HC); Nate Potter (OC/tight ends); Erik Chinander (DC/defensive line); Zak Hill (quarterbacks)", "evidence": "V",
+   "source": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/broncosports.com/documents/2025/12/1/2025-12-05_Boise_State_Game_Notes_vs._UNLV.pdf"}
+ ],
+ "venues": [
+  {"venue": "Jones AT&T Stadium (Texas Tech)", "surface": "Hellas Matrix Helix artificial turf", "installed": 2023, "evidence": "V", "source": "Texas Tech 2026 GM7 notes (above)"},
+  {"venue": "Allegacy Stadium (Wake Forest)", "surface": "FieldTurf", "installed": 2006, "evidence": "V", "source": "Wake Forest 2025 notes (above)"},
+  {"venue": "Albertsons Stadium (Boise State)", "surface": "FieldTurf ('The Blue')", "installed": null, "evidence": "V", "source": "Boise State 2025 notes (above)"},
+  {"venue": "LaVell Edwards Stadium (BYU)", "surface": "Natural grass", "installed": null, "evidence": "V", "source": "BYU 2026 notes (above)"}
+ ],
+ "documented_coaching_statements": [
+  {"game": "SEC Championship, 2026-12-05, Georgia 34 Texas 17", "speaker": "Kirby Smart",
+   "statements": ["Said affecting the quarterback was the key: make Texas 'one-dimensional', with Schumann calling 'some good pressures'", "Of Georgia's offense against Muschamp's defense: 'We couldn't run the ball very well'"],
+   "box_check_D": "Georgia rushing success 37.2% (season 92nd percentile); Texas 39 dropbacks to 24 rushes; Texas 2 sacks taken, 2 turnovers",
+   "evidence": "V", "source": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/georgiadogs.com/documents/2026/12/6/26FB_GameQuotes_Texas.pdf"}
+ ]
+}
