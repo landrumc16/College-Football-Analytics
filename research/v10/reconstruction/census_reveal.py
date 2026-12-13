@@ -19,6 +19,9 @@ Analyses
 3. Postgame decomposition: margin residual regressed on actual-minus-expected unit residuals (development fit, applied
    to validation) to show which unit deviations account for misses. At census scale a miss can only be attributed to
    box-score-evident contributing events; documented causes require sourced case study.
+4. POST-HOC (added after the first run, labelled as such): M3 league-norm measure. M1 fell below 50%, which a
+   regression-to-the-mean artefact would produce (when both norms are extreme, the game rate drifts toward the league
+   norm, i.e. past the midpoint). M3 asks whether the advantaged side's unit landed on its good side of the league norm.
 Usage: census_reveal.py
 """
 import gzip, hashlib, json, math, random
@@ -88,6 +91,7 @@ def binom_ci(k, n):
 
 def evaluate_sample(seasons):
     games, units, m0, m1 = [], [], defaultdict(lambda: [0, 0]), defaultdict(lambda: [0, 0])
+    m3 = defaultdict(lambda: [0, 0])
     for season in seasons:
         doc = load(season); half = doc['model']['half_width_80_2016_2021']
         rows = load_rows(season)
@@ -123,6 +127,8 @@ def evaluate_sample(seasons):
                     good_for_off = (actual > mid) == hib
                     m1[eb][0] += (good_for_off == off_adv); m1[eb][1] += 1
                 lg = norms.get(i['unit'])
+                if lg is not None and actual != lg:
+                    m3[eb][0] += (((actual > lg) == hib) == off_adv); m3[eb][1] += 1
                 if lg is not None:
                     units.append({'unit': i['unit'], 'actual': actual, 'off': i['offense_rate'],
                                   'def': i['defense_allowed_rate'], 'add': i['offense_rate'] + i['defense_allowed_rate'] - lg,
@@ -132,10 +138,10 @@ def evaluate_sample(seasons):
                           'tempo_err': (h['off']['plays'] + w['off']['plays']) / 2 - x['progression']['expected_plays_per_team'],
                           'to_margin': w['off']['turnovers'] - h['off']['turnovers'],
                           'box': {'h': h['off'], 'w': w['off']}})
-    return games, units, m0, m1
+    return games, units, m0, m1, m3
 
 
-def summarize(games, units, m0, m1):
+def summarize(games, units, m0, m1, m3):
     dec = [g for g in games if g['fav_won'] is not None]
     n = len(dec); k = sum(g['fav_won'] for g in dec)
     brier = sum((g['p_fav'] - g['fav_won']) ** 2 for g in dec) / n
@@ -161,6 +167,9 @@ def summarize(games, units, m0, m1):
     out['M1_midpoint'] = [{'abs_edge': f'{EDGE_BINS[b][0]}-{EDGE_BINS[b][1] - 1}', 'n': m1[b][1],
                            'advantaged_side': round(m1[b][0] / m1[b][1], 3), '95ci': binom_ci(*m1[b])}
                           for b in sorted(m1) if m1[b][1]]
+    out['M3_league_norm_POST_HOC'] = [{'abs_edge': f'{EDGE_BINS[b][0]}-{EDGE_BINS[b][1] - 1}', 'n': m3[b][1],
+                                       'advantaged_side': round(m3[b][0] / m3[b][1], 3), '95ci': binom_ci(*m3[b])}
+                                      for b in sorted(m3) if m3[b][1]]
     by_unit = defaultdict(list)
     for u in units:
         by_unit[u['unit']].append(u)
@@ -213,9 +222,9 @@ def main():
               'samples': {}}
     data = {}
     for sample, seasons in EXPANDED.items():
-        games, units, m0, m1 = evaluate_sample(seasons)
+        games, units, m0, m1, m3 = evaluate_sample(seasons)
         data[sample] = (games, expected_units(seasons))
-        result['samples'][sample] = summarize(games, units, m0, m1)
+        result['samples'][sample] = summarize(games, units, m0, m1, m3)
     # postgame decomposition: fit on development, apply to validation
     Xd, yd = unit_matrix(*data['development']); Xv, yv = unit_matrix(*data['validation'])
     coef = ols(Xd, yd)
@@ -251,7 +260,7 @@ def main():
             'turnover_direction_agrees_share': round(sum((g['to_margin'] > 0) == (g['res'] > 0) for g in big if g['to_margin']) / max(1, sum(1 for g in big if g['to_margin'])), 3),
             'note': 'Box-score evident contributing events only; causes need sourced case study.'}
     OUT.write_text(json.dumps(result, indent=1) + '\n')
-    print(json.dumps({s: {k: v for k, v in r.items() if k not in ('calibration', 'M2_additive_by_unit', 'M0_nearer_own_norm', 'M1_midpoint')}
+    print(json.dumps({s: {k: v for k, v in r.items() if k not in ('calibration', 'M2_additive_by_unit', 'M0_nearer_own_norm', 'M1_midpoint', 'M3_league_norm_POST_HOC')}
                       for s, r in result['samples'].items()}, indent=1))
 
 
