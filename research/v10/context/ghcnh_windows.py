@@ -31,7 +31,7 @@ def num(v):
         return None
 
 
-def parse_hours(lines, want=None):
+def parse_hours(lines, want=None, blank_as_zero=False):
     """Return {hour (UTC datetime): (temp, wind, precip)} using the obs nearest the top of each hour."""
     rd = csv.reader(lines, delimiter='|'); head = next(rd); ix = {k: i for i, k in enumerate(head)}
     best = {}
@@ -43,10 +43,23 @@ def parse_hours(lines, want=None):
         h = (t + timedelta(minutes=30)).replace(minute=0, second=0)
         if want is not None and h not in want:
             continue
-        d = abs((t - h).total_seconds())
-        if d > 1800 or (h in best and best[h][0] <= d):
+        vals = (num(f[ix['temperature']]), num(f[ix['wind_speed']]), num(f[ix['precipitation']]))
+        if all(v is None for v in vals):  # 2026 files carry empty 5-minute placeholder rows
             continue
-        best[h] = (d, num(f[ix['temperature']]), num(f[ix['wind_speed']]), num(f[ix['precipitation']]))
+        routine = f[ix['temperature_Report_Type']] == 'FM15' or f[ix['wind_speed_Report_Type']] == 'FM15'
+        blank_p = routine and vals[2] is None
+        if blank_p and blank_as_zero:
+            # From late Aug 2025 GHCNh leaves hourly precipitation blank when a routine METAR carries no precipitation
+            # group (METAR convention: the group is reported only when precipitation fell; P0000 = trace). Documented
+            # deviation: blank in a routine report = no precipitation. Counted per window as 'precip_blank_hours'.
+            vals = (vals[0], vals[1], 0.0, True)
+        else:
+            vals = vals + (False,)
+        # prefer the routine hourly report (FM-15, the basis of ISD-Lite), then the nearest report
+        d = (0 if routine else 1, abs((t - h).total_seconds()))
+        if d[1] > 1800 or (h in best and best[h][0] <= d):
+            continue
+        best[h] = (d,) + vals
     return {h: v[1:] for h, v in best.items()}
 
 
@@ -58,7 +71,7 @@ def window(hours, kick):
     T = [g[0] for g in got if g[0] is not None]; W = [g[1] for g in got if g[1] is not None]
     P = [max(g[2], 0) for g in got if g[2] is not None]
     return {'wind': round(sum(W) / len(W), 2) if W else None, 'tmin': min(T) if T else None, 'tmax': max(T) if T else None,
-            'precip': round(sum(P), 2) if P else None, 'hours': len(got)}
+            'precip': round(sum(P), 2) if P else None, 'hours': len(got), 'precip_blank_hours': sum(1 for g in got if g[3])}
 
 
 def games():
@@ -79,7 +92,7 @@ def fetch(key, kicks):
     want = {k.replace(minute=0, second=0, microsecond=0) + timedelta(hours=h) for _, k in kicks for h in range(4)}
     try:
         with urllib.request.urlopen(url, timeout=300) as resp:
-            hours = parse_hours(io.TextIOWrapper(resp, encoding='utf-8', errors='replace'), want)
+            hours = parse_hours(io.TextIOWrapper(resp, encoding='utf-8', errors='replace'), want, blank_as_zero=True)
     except Exception as e:  # recorded, not retried silently
         return key, url, None, f'{type(e).__name__}: {e}'
     return key, url, {gid: window(hours, k) for gid, k in kicks}, None
@@ -116,7 +129,7 @@ def calibrate(lite, gdir):
             if h not in g:
                 continue
             v = lambda s, d=10: None if s == '-9999' else int(s) / d
-            for name, a, b in (('temp', v(f[4]), g[h][0]), ('wind', v(f[8]), g[h][1]), ('precip', None if f[10] == '-9999' else max(int(f[10]), 0) / 10, g[h][2])):
+            for name, a, b in (('temp', v(f[4]), g[h][0]), ('wind', v(f[8]), g[h][1]), ('precip', None if f[10] == '-9999' else max(int(f[10]), 0) / 10, g[h][2])):  # calibration: blanks stay blank
                 if a is not None and b is not None:
                     pairs[name].append((a, b))
     res = {}
