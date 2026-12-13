@@ -83,3 +83,21 @@ No finding is closed: closing needs the closing requirements and the owner's app
 - **Reproducibility (LAF-c85b686a39):** the package's data states are catalogs at `7f63389a` and `0b4b7a4c`. The tooling that builds and checks it is at `fc04ac11` (main, 2026-12-12) or later. The five published intervals need digest-matched study runs before this finding can be verified.
 
 Grok's revised response, if any, is checked with the same validator. These corrections are the librarian's own and must be verified independently.
+
+## Closure of the four verified findings (2026-12-13)
+
+The owner authorized closing independently verified findings once their existing closing requirements are met.
+The documented requirements are: close only after independent verification, by the Chief Librarian; Learn names a
+prevention (`library.advance` enforces both). Each finding below was verified by ChatGPT Work on 2026-12-12 by
+external review, and the preserved response is cited in its verification evidence.
+
+| Finding | Check | Prevention recorded at Learn |
+|---|---|---|
+| LAF-c4e3f62a49 | relation_direction | The 'uses' direction is a published filing rule checked at intake |
+| LAF-949703e1d5 | source_link_validity | Weekly link-validity audit; defunct-host sources excluded from support by the shared eligibility policy |
+| LAF-354ebca8db | research_conclusion_wording | Weekly audit flags practical conclusions stronger than the study outcome |
+| LAF-55f801e561 | subtype_consistency | Published subtype allowances checked at intake; unlisted subtypes rejected |
+
+The six partly verified findings (LAF-79c917aec5, LAF-307f2ce6ea, LAF-bcfe993070, LAF-8004adbe1c, LAF-c85b686a39,
+LAF-e72f786c89) stay open at Correct. The ledger's status summary was also recounted; it had not been refreshed when
+the four findings moved to Verify.

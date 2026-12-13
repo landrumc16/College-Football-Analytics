@@ -1099,15 +1099,26 @@
      "by": "ChatGPT Work",
      "method": "external_review",
      "stage": "verify"
+    },
+    {
+     "at": "2026-12-13T04:13:11+00:00",
+     "by": "Chief Librarian",
+     "note": "Closing requirements met: independent external verification recorded (ChatGPT Work, 2026-12-12; preserved response sha256 2faca436...); owner authorized closing verified findings on 2026-12-13",
+     "stage": "close"
+    },
+    {
+     "at": "2026-12-13T04:13:11+00:00",
+     "by": "Chief Librarian",
+     "stage": "learn"
     }
    ],
    "id": "LAF-c4e3f62a49",
-   "prevention": null,
+   "prevention": "The 'uses' direction is a published filing rule (filing-standards reconciliation_rules.relation_subjects) checked at intake by relation_direction",
    "proposed_correction": "remove or reverse the relation in a corrected version",
    "responsible_function": "Chief Librarian",
    "root_cause": "A personnel package was filed with a 'uses' edge to a scheme; the relation vocabulary had no direction rule.",
    "severity": "high",
-   "status": "verify",
+   "status": "learn",
    "summary": "1 record(s) state a relation in the wrong direction ('uses' means 'is built from the target concept': a scheme uses a grouping or term, never the reverse)",
    "verification": {
     "at": "2026-12-12T12:50:21+00:00",
@@ -1252,15 +1263,26 @@
      "by": "ChatGPT Work",
      "method": "external_review",
      "stage": "verify"
+    },
+    {
+     "at": "2026-12-13T04:13:11+00:00",
+     "by": "Chief Librarian",
+     "note": "Closing requirements met: independent external verification recorded (ChatGPT Work, 2026-12-12; preserved response sha256 2faca436...); owner authorized closing verified findings on 2026-12-13",
+     "stage": "close"
+    },
+    {
+     "at": "2026-12-13T04:13:11+00:00",
+     "by": "Chief Librarian",
+     "stage": "learn"
     }
    ],
    "id": "LAF-949703e1d5",
-   "prevention": null,
+   "prevention": "source_link_validity runs in the weekly library audit; defunct-host sources are excluded from support by the shared source-eligibility policy (public_knowledge.source_eligibility)",
    "proposed_correction": "repair the link through a register source correction",
    "responsible_function": "Research Librarian",
    "root_cause": "Source URLs were registered without checking form or host status after filing.",
    "severity": "high",
-   "status": "verify",
+   "status": "learn",
    "summary": "1 source record(s) have a malformed link",
    "verification": {
     "at": "2026-12-12T12:50:21+00:00",
@@ -1730,15 +1752,26 @@
      "by": "ChatGPT Work",
      "method": "external_review",
      "stage": "verify"
+    },
+    {
+     "at": "2026-12-13T04:13:11+00:00",
+     "by": "Chief Librarian",
+     "note": "Closing requirements met: independent external verification recorded (ChatGPT Work, 2026-12-12; preserved response sha256 2faca436...); owner authorized closing verified findings on 2026-12-13",
+     "stage": "close"
+    },
+    {
+     "at": "2026-12-13T04:13:11+00:00",
+     "by": "Chief Librarian",
+     "stage": "learn"
     }
    ],
    "id": "LAF-354ebca8db",
-   "prevention": null,
+   "prevention": "research_conclusion_wording runs in the weekly library audit and flags practical conclusions stronger than the study outcome",
    "proposed_correction": "qualify the wording in the study and re-run the research cycle",
    "responsible_function": "Research Librarian",
    "root_cause": "Practical-importance text was written from the point estimate rather than the registered outcome.",
    "severity": "medium",
-   "status": "verify",
+   "status": "learn",
    "summary": "1 research record(s) state a practical conclusion stronger than their outcome",
    "verification": {
     "at": "2026-12-12T12:50:21+00:00",
@@ -2055,15 +2088,26 @@
      "by": "ChatGPT Work",
      "method": "external_review",
      "stage": "verify"
+    },
+    {
+     "at": "2026-12-13T04:13:11+00:00",
+     "by": "Chief Librarian",
+     "note": "Closing requirements met: independent external verification recorded (ChatGPT Work, 2026-12-12; preserved response sha256 2faca436...); owner authorized closing verified findings on 2026-12-13",
+     "stage": "close"
+    },
+    {
+     "at": "2026-12-13T04:13:11+00:00",
+     "by": "Chief Librarian",
+     "stage": "learn"
     }
    ],
    "id": "LAF-55f801e561",
-   "prevention": null,
+   "prevention": "Published subtype allowances (filing-standards reconciliation_rules.subtypes) are checked at intake by subtype_consistency; unlisted subtypes are rejected",
    "proposed_correction": "publish the subtype in the filing standards and check it at intake",
    "responsible_function": "Catalog Librarian",
    "root_cause": "expertise.KINDS deliberately files position rubrics as technique_rubric, but the standard did not say so.",
    "severity": "medium",
-   "status": "verify",
+   "status": "learn",
    "summary": "4 packaged technique_rubric record(s) (23 library-wide) hold a position_rubric payload without a published subtype rule",
    "verification": {
     "at": "2026-12-12T12:50:21+00:00",
@@ -2087,10 +2131,10 @@
   "by_status": {
    "classify": 0,
    "close": 3,
-   "correct": 13,
+   "correct": 9,
    "detect": 0,
    "investigate": 0,
-   "learn": 5,
+   "learn": 9,
    "verify": 0
   },
   "findings": 21

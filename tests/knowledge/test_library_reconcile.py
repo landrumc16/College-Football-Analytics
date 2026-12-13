@@ -82,11 +82,16 @@ def test_ledger_records_the_reconciliation_findings_without_claiming_verificatio
         assert f["root_cause"] and f["correction_history"]
         if f["status"] == "correct":
             assert f["verification"] is None
-        else:  # verified since: only by an independent external review that cites its preserved response, never closed
+        else:  # verified since: only by an independent external review that cites its preserved response
             from cfa_knowledge import correction_verification as cv
             v = f["verification"]
-            assert f["status"] == "verify" and v["method"] == "external_review" and not cv._is_corrector(v["by"])
+            assert f["status"] in ("verify", "close", "learn") and v["method"] == "external_review" and not cv._is_corrector(v["by"])
             assert (Path(v["evidence"]["response"])).is_file() and len(v["evidence"]["sha256"]) == 64
+            stages = [h["stage"] for h in f["history"]]
+            if f["status"] != "verify":  # closed by the Chief Librarian only after verification; Learn names a prevention
+                assert stages.index("verify") < stages.index("close")
+                assert next(h for h in f["history"] if h["stage"] == "close")["by"] == "Chief Librarian"
+                assert f["status"] == "close" or f["prevention"]
     register = json.loads((LIB / "librarian-review.json").read_text())
     for c in register["record_corrections"] + register["entry_corrections"]:
         assert not c.get("finding") or c["finding"] in ledger

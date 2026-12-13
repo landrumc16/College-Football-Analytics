@@ -1,0 +1,13 @@
+{
+  "release": "Library administration (2026-12-13): close the four independently verified findings (close and learn with recorded preventions) and recount the ledger status summary. Records only; dormant Records Room; no prediction methodology change",
+  "head_ref": "maintenance/close-verified-findings",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "data/knowledge/library/findings.json": {
+      "sha256": "d88c666946031ca8c0ed5f815a49c7e96770adb125f8a71a08bf41825d6ed356",
+      "reason": "Four verified findings advanced to Close and Learn by the Chief Librarian with recorded preventions; status summary recounted; pinned exactly here"
+    }
+  }
+}
