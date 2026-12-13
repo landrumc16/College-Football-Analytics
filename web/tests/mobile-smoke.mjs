@@ -354,7 +354,10 @@ try {
           return { filters: top('.program-filters'), selected: top('.selected-program'), table: top('.program-intelligence-table') };
         });
         if (!(order.filters < order.selected && order.selected < order.table)) throw new Error(`Selected program is not between controls and list: ${JSON.stringify(order)}`);
-        if (Math.abs((await page.evaluate(() => window.scrollY)) - scrollBefore) > 1) throw new Error('Selecting a program scrolled the page');
+        const scrollAfter = await page.evaluate(() => ({ y: window.scrollY, max: document.documentElement.scrollHeight - window.innerHeight,
+          inputTop: Math.round(document.querySelector('[aria-label="Find a program"]')?.getBoundingClientRect().top ?? NaN) }));
+        // Strict as before; the details identify the section and geometry when it fails (intermittent at 768px, Dec 12-13).
+        if (Math.abs(scrollAfter.y - scrollBefore) > 1) throw new Error(`Selecting a program scrolled the page (${section}, ${width}px, ${firstTeam}): ${JSON.stringify({ before: scrollBefore, ...scrollAfter })}`);
         const overlaps = await page.locator('.program-filters label').evaluateAll(labels => labels.some((a, i) => labels.some((b, j) => {
           if (i >= j) return false; const x = a.getBoundingClientRect(), y = b.getBoundingClientRect();
           return x.left < y.right && y.left < x.right && x.top < y.bottom && y.top < x.bottom; })));
