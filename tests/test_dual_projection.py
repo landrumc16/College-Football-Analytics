@@ -107,7 +107,12 @@ def test_published_projections_are_internally_consistent():
     import json
     from pathlib import Path
     data = json.loads(Path("web/public/dual-projections.json").read_text())
-    assert data["games"] and len(data["teams"]) >= 130
+    assert len(data["teams"]) >= 130
+    # Every unplayed FBS game in the season snapshot is projected, so the list is empty once the regular season is over.
+    snapshot = json.loads(Path("data/cfbd-2026-games.json").read_text())
+    fbs = set(json.loads(Path("research/v8/fbs-membership.json").read_text())[str(snapshot["season"])])
+    pending = {g["game_id"] for g in snapshot["games"] if not g["completed"] and (g["home"] in fbs or g["away"] in fbs)}
+    assert {g["game_id"] for g in data["games"]} == pending
     for g in data["games"]:
         for k in ("standard", "momentum"):
             m = g[k]
