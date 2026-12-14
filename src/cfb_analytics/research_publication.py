@@ -103,6 +103,39 @@ def _clip(text, limit):
     return text[:limit - 1].rsplit(' ', 1)[0].rstrip(',;:') + '…'
 
 
+def publication_text(rec, review):
+    """The plain-language headline and summary, only as the latest independent review cleared them: 'approved' uses
+    the researcher's wording, 'revised' the reviewer's; anything else (withheld, never checked) falls back to the
+    original question and summary. The question, method, evidence and limitations are always published unchanged."""
+    check = review.get('publication_check')
+    if check == 'revised':
+        return review.get('publication') or {}
+    if check == 'approved':
+        return rec.get('publication') or {}
+    return {}
+
+
+def latest_review(base, rec):
+    """The review that decides publication: the latest one in the finding's review history (a challenge can replace
+    an earlier verdict), or the single original review for findings filed before review history existed."""
+    cid = rec.get('cycle_id')
+    history = [h for h in rec.get('review_history') or [] if isinstance(h, dict) and h.get('review')]
+    name = history[-1]['review'] if history else f'R-{cid}'
+    path = base / 'reviews' / f'{name}.json'
+    if not re.fullmatch(r'R-[A-Za-z0-9_-]+(\.[0-9]+)?', name) or not path.is_file():
+        return None
+    return _read(path)
+
+
+def _read(path):
+    """JSON from the journal, or None when it is missing or malformed (the finding is then held, never guessed)."""
+    try:
+        data = json.loads(Path(path).read_text())
+    except (OSError, ValueError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
 def note(rec, review, teams_list, journal_commit, repo):
     claims, note_teams = [], set()
     for c in rec.get('claims') or []:
@@ -113,7 +146,7 @@ def note(rec, review, teams_list, journal_commit, repo):
         note_teams.update(t)
         claims.append({'text': c.get('text'), 'label': label, 'period': _period(c.get('period')), 'teams': t,
                        'evidence': sorted({e.get('label') for e in c.get('evidence') or [] if e.get('label')})})
-    pub = rec.get('publication') or {}
+    pub = publication_text(rec, review)
     categories = [c for c in pub.get('categories') or [] if c in CATEGORIES] or [PILLAR_CATEGORY.get(rec.get('pillar'), 'identity')]
     if pub.get('teams'):
         note_teams = {ALIASES.get(t, t) for t in pub['teams'] if t in teams_list or ALIASES.get(t) in teams_list}
@@ -146,26 +179,34 @@ def build(journal, config=None, now=None):
     teams_list = fbs_teams()
     notes, withdrawn, held = [], [], []
     for path in sorted((base / 'cycles').glob('C-*.json')):
-        rec = json.loads(path.read_text())
-        cid = rec.get('cycle_id')
+        rec = _read(path)
+        if rec is None or rec.get('cycle_id') != path.stem:
+            held.append({'id': path.stem, 'reason': 'record is unreadable or does not match its file name'})
+            continue
+        cid = rec['cycle_id']
         if rec.get('status') == 'quarantined':
-            q = base / 'quarantine' / f'{cid}.json'
-            reason = json.loads(q.read_text()).get('corrections') if q.is_file() else None
-            withdrawn.append({'id': cid, 'question': rec.get('question'), 'reason': reason or 'Rejected on independent review'})
+            q = _read(base / 'quarantine' / f'{cid}.json') or {}
+            withdrawn.append({'id': cid, 'question': rec.get('question'),
+                              'reason': q.get('corrections') or 'Rejected on independent review'})
             continue
         if rec.get('status') not in ELIGIBLE:
             held.append({'id': cid, 'reason': f"awaiting independent review ({rec.get('status')})"})
             continue
-        review_path = base / 'reviews' / f'R-{cid}.json'
-        review = json.loads(review_path.read_text()) if review_path.is_file() else None
+        review = latest_review(base, rec)
         if not review or not review.get('reviewer_session') or review.get('reviewer_session') == rec.get('researcher_session'):
             held.append({'id': cid, 'reason': 'no review by a different session'})
             continue
-        problems = checker.check(json.loads(path.read_text()), root=journal)
+        if review.get('outcome') not in ('upheld', 'qualified'):
+            held.append({'id': cid, 'reason': f"latest review outcome is {review.get('outcome')!r}"})
+            continue
+        try:
+            problems = checker.check(_read(path), root=journal)
+        except Exception as error:   # a record the checker cannot evaluate is held, never published
+            problems = [f'checker error: {type(error).__name__}']
         if problems:
             held.append({'id': cid, 'reason': 'fails the governance checker: ' + problems[0]})
             continue
-        if rec.get('verdict') in ('rejected', 'redirected'):
+        if rec.get('verdict') in ('rejected', 'redirected', 'suspended'):
             continue
         notes.append(note(rec, review, teams_list, commit, config['repository']))
     notes.sort(key=lambda n: n.get('finished_at') or '', reverse=True)
@@ -173,6 +214,15 @@ def build(journal, config=None, now=None):
             'journal_commit': commit, 'governance_tree': tree, 'notes': notes, 'withdrawn': withdrawn, 'held': held,
             'policy': 'Only findings independently reviewed by a different research session are shown. Patterns in the '
                       'data describe the stated period and are not inputs to predictions.'}
+
+
+def write_atomic(out, doc):
+    """Write beside the target and rename over it, so an interrupted run leaves the previous publication intact."""
+    out = Path(out)
+    tmp = out.with_name(out.name + '.tmp')
+    tmp.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + '\n')
+    json.loads(tmp.read_text())
+    tmp.replace(out)
 
 
 def same_content(a, b):
@@ -193,10 +243,10 @@ def main(argv=None):
         print(f'Publication refused: {error}', file=sys.stderr)
         return 2
     out = Path(args.out)
-    if out.is_file() and same_content(json.loads(out.read_text()), doc):
+    if out.is_file() and same_content(_read(out) or {}, doc):
         print('No knowledge changes')
         return 0
-    out.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + '\n')
+    write_atomic(out, doc)
     print(f"Published {len(doc['notes'])} reviewed findings, {len(doc['withdrawn'])} withdrawn, {len(doc['held'])} held")
     return 0
 
