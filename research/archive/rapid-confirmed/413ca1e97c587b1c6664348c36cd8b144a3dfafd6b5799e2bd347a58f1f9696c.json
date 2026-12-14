@@ -1,0 +1,33 @@
+{
+  "authoritative": true,
+  "id": "413ca1e97c587b1c6664348c36cd8b144a3dfafd6b5799e2bd347a58f1f9696c",
+  "observation": {
+    "away": "Texas State",
+    "away_score": 31,
+    "game_id": 401860928,
+    "home": "Utah State",
+    "home_score": 37,
+    "kind": "game_final",
+    "observed_at": "2026-12-14T02:31:29.256608+00:00",
+    "published_at": "2026-12-14T02:31:29.256608+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "status": "final"
+  },
+  "result": {
+    "away": "Texas State",
+    "away_score": 31,
+    "basic_stats": {},
+    "game_id": 401860928,
+    "home": "Utah State",
+    "home_score": 37,
+    "model_ingestion_allowed": true,
+    "observed_at": "2026-12-14T02:31:29.256608+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "statistics_pending": true,
+    "statistics_source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+    "statistics_verified": false,
+    "status": "confirmed",
+    "verified_at": "2026-12-14T02:31:29.256608+00:00"
+  },
+  "revision": 521
+}
