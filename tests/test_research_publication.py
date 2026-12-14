@@ -127,3 +127,11 @@ def test_long_headlines_are_shortened_at_a_word_boundary():
     assert clipped.endswith('…') and len(clipped) <= 60
     assert clipped == 'Under an unchanged head coach about 63% of a change is…'
     assert P._clip('Short headline.', 60) == 'Short headline.'
+
+
+def test_rejected_premises_and_redirected_questions_are_not_published(tmp_path):
+    # A question whose premise failed grounding (a game that never happened) or that falls outside college football is
+    # not knowledge, even after independent review: its question must never reach fans as a headline.
+    j, config = _journal(tmp_path, [cycle('C-1', verdict='rejected', claims=[]), cycle('C-2', verdict='redirected', claims=[]),
+                                    cycle('C-3')], [review('C-1'), review('C-2'), review('C-3')])
+    assert [n['id'] for n in P.build(j, config)['notes']] == ['C-3']

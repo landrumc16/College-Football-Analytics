@@ -1,9 +1,79 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-14T04:54:01.644604+00:00",
- "journal_commit": "41571b0069dd9434c7324f13b267a094e7c34fed",
+ "generated_at": "2026-12-14T08:48:02.859134+00:00",
+ "journal_commit": "7bac0cf29cf5c95dc91b37ac71c9bfc26d4f323f",
  "governance_tree": "b21346b3b1b96377cfd7c38e95c0cf563e94f088",
  "notes": [
+  {
+   "id": "C-20261214T0414Z-Q-002",
+   "headline": "Is the year-1 offensive decline after a head-coach change explained by lower returning production rather than by the coaching change itself?",
+   "summary": "New head coaches do inherit less returning production (52.8% vs 59.7% of prior offensive PPA, gap -6.9 pp, CI -10.2 to -3.6), and returning production matters (+0.20 ppd percentile per point). But it accounts for only about a fifth of the year-1 offensive decline: the change coefficient moves from -7.0 to -5.6 percentile points (CI -9.7 to -1.4), 80% of the decline remaining (CI 45-92%).",
+   "question": "Is the year-1 offensive decline after a head-coach change explained by lower returning production rather than by the coaching change itself?",
+   "categories": [
+    "coaching"
+   ],
+   "teams": [],
+   "scope": "league",
+   "period": "2016–2024 seasons",
+   "finished_at": "2026-12-14T04:16:00+00:00",
+   "verdict": "contradicted",
+   "confidence": "low-moderate",
+   "verification": "Independently reviewed",
+   "reviewed_at": "2026-12-14T08:13:52.860041+00:00",
+   "qualifications": [],
+   "claims": [
+    {
+     "text": "In 2017-2024 regular seasons, programs in a head coach's first season returned on average 52.8% of the prior season's offensive PPA, against 59.7% for same-coach seasons (gap -6.9 pp, team-clustered 95% CI -10.2 to -3.6; 196 change and 778 continuity seasons).",
+     "label": "Pattern in the data",
+     "period": "2016–2024 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "Controlling for prior-season level, a first-year head coach's offense ranks 7.0 percentile points lower in regular-season opponent-adjusted points per drive than a continuing coach's (CI -11.3 to -2.9). Adding returning production (each point of returning PPA share worth +0.20 percentile points, CI 0.13-0.27) reduces this only to -5.6 (CI -9.7 to -1.4): about 80% of the decline remains (CI 45-92%).",
+     "label": "Pattern in the data",
+     "period": "2016–2024 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "For adjusted passing success percentile (secondary, descriptive) the first-year gap is -4.9 (CI -9.7 to -0.2) unadjusted and -3.3 (CI -7.9 to +1.5) with returning production; the passing decline is not separable from zero once returning production is included.",
+     "label": "Pattern in the data",
+     "period": "2016–2024 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "Inference: for a first-year staff in a matchup, returning production should lower expectations, but a separate first-year coaching-change penalty of a few percentile points in offensive efficiency is supported on average; its size is uncertain (roughly 1-10 points) and individual first years vary widely.",
+     "label": "Open question",
+     "period": "2016–2024 seasons",
+     "teams": [],
+     "evidence": [
+      "D",
+      "I"
+     ]
+    }
+   ],
+   "method": "Team-seasons 2017-2024 (FBS, regular season, opponent-adjusted points per drive percentile from portability_study.season_table restricted to regular-season games) with an unambiguous dominant coach and either a tenure start or same-coach continuity (V6 foundation). M0: ppd_pct ~ prior ppd_pct + change. M1 adds returning percentPPA. OLS; team-clustered bootstrap (134 teams, 2000 reps, seed 20261214). Secondary: adjusted passing success percentile (descriptive). Post-hoc sensitivity: target seasons excluding 2020 and 2021.",
+   "limitations": [
+    "Post-hoc (sensitivity.json): excluding 2020 and 2021 target seasons, d1 = -4.23 [-8.87, +0.34] and remaining share 0.71 [-0.19, 0.90]; the adjusted decline is no longer distinguishable from zero, so the 'contradicted' verdict leans on pandemic-era seasons.",
+    "Mediator problem [I]: CFBD returning production counts players on the roster after departures; transfers and early exits triggered by the coaching change lower it, so the control can absorb part of the coaching effect. This biases toward 'supported', meaning the true unexplained share is if anything larger.",
+    "Unmeasured confounders [I]: programs that change coaches may differ in ways the prior-season level and returning PPA share do not capture (quarterback-specific continuity, coordinator turnover under continuing head coaches, in-season firing seasons excluded as ambiguous). Coordinator changes are not observable in the retained data.",
+    "Searched for contrary internal evidence: coaching-transitions.json by_returning bands describe absolute change size, not direction; no retained analysis contradicts or tests this."
+   ],
+   "open_questions": [
+    "Whether quarterback continuity specifically (rather than total returning PPA) explains more of the decline is [U]; returning-<season> files hold percentPassingPPA, untested here.",
+    "Whether the post-hoc fragility (2020-21) reflects a real era effect or sampling noise is [U]; 2025-2026 tenure starts cannot be used until 2025 is released from reservation and 2026 returning production is acquired."
+   ],
+   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/7bac0cf29cf5c95dc91b37ac71c9bfc26d4f323f/research/autonomous/cycles/C-20261214T0414Z-Q-002.json",
+   "version": 1
+  },
   {
    "id": "C-20261214T0202Z-Q-001",
    "headline": "Is a team's close-game run-share preference stable from one season to the next when the head coach is unchanged, or is most of the season-to-season variation noise?",
@@ -105,14 +175,18 @@
     "Whether a game-state model with possession-level margins (no play-by-play held) would reduce the noise share is [U].",
     "Q-001 cannot test 2025->2026 stability because 2025 game-level results are reserved; the newest same-coach pair here is 2023->2024."
    ],
-   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/41571b0069dd9434c7324f13b267a094e7c34fed/research/autonomous/cycles/C-20261214T0202Z-Q-001.json",
+   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/7bac0cf29cf5c95dc91b37ac71c9bfc26d4f323f/research/autonomous/cycles/C-20261214T0202Z-Q-001.json",
    "version": 1
   }
  ],
  "withdrawn": [],
  "held": [
   {
-   "id": "C-20261214T0414Z-Q-002",
+   "id": "C-20261214T0812Z-Q-008",
+   "reason": "awaiting independent review (researcher_finding)"
+  },
+  {
+   "id": "C-20261214T0815Z-Q-004",
    "reason": "awaiting independent review (researcher_finding)"
   }
  ],
