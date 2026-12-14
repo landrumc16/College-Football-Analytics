@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-14T08:48:02.859134+00:00",
- "journal_commit": "7bac0cf29cf5c95dc91b37ac71c9bfc26d4f323f",
+ "generated_at": "2026-12-14T12:47:26.989334+00:00",
+ "journal_commit": "604b1795c13a8f0963e9d9167a924de02eca2e58",
  "governance_tree": "b21346b3b1b96377cfd7c38e95c0cf563e94f088",
  "notes": [
   {
@@ -71,7 +71,7 @@
     "Whether quarterback continuity specifically (rather than total returning PPA) explains more of the decline is [U]; returning-<season> files hold percentPassingPPA, untested here.",
     "Whether the post-hoc fragility (2020-21) reflects a real era effect or sampling noise is [U]; 2025-2026 tenure starts cannot be used until 2025 is released from reservation and 2026 returning production is acquired."
    ],
-   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/7bac0cf29cf5c95dc91b37ac71c9bfc26d4f323f/research/autonomous/cycles/C-20261214T0414Z-Q-002.json",
+   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/604b1795c13a8f0963e9d9167a924de02eca2e58/research/autonomous/cycles/C-20261214T0414Z-Q-002.json",
    "version": 1
   },
   {
@@ -175,18 +175,18 @@
     "Whether a game-state model with possession-level margins (no play-by-play held) would reduce the noise share is [U].",
     "Q-001 cannot test 2025->2026 stability because 2025 game-level results are reserved; the newest same-coach pair here is 2023->2024."
    ],
-   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/7bac0cf29cf5c95dc91b37ac71c9bfc26d4f323f/research/autonomous/cycles/C-20261214T0202Z-Q-001.json",
+   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/604b1795c13a8f0963e9d9167a924de02eca2e58/research/autonomous/cycles/C-20261214T0202Z-Q-001.json",
    "version": 1
   }
  ],
  "withdrawn": [],
  "held": [
   {
-   "id": "C-20261214T0812Z-Q-008",
+   "id": "C-20261214T0815Z-Q-004",
    "reason": "awaiting independent review (researcher_finding)"
   },
   {
-   "id": "C-20261214T0815Z-Q-004",
+   "id": "C-20261214T1211Z-Q-009",
    "reason": "awaiting independent review (researcher_finding)"
   }
  ],
