@@ -1,0 +1,98 @@
+{
+ "question": "Q-002",
+ "target_seasons": [
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "excluded": [
+  "postseason (R-POST)",
+  "2025 (R-2025-W6-14)"
+ ],
+ "n_rows": 974,
+ "n_change": 196,
+ "n_continuity": 778,
+ "n_teams": 134,
+ "drops": {
+  "no_prior_stats": 22,
+  "no_returning": 0,
+  "ambiguous_or_unknown": 33
+ },
+ "returning_pct_mean": {
+  "change": 52.8,
+  "continuity": 59.7,
+  "gap_change_minus_continuity": -6.9,
+  "ci95_gap": [
+   -10.21,
+   -3.57
+  ]
+ },
+ "models": {
+  "ppd": {
+   "M0": {
+    "intercept": 29.81,
+    "prior": 0.445,
+    "change_d0": -7.03,
+    "ci95_d0": [
+     -11.25,
+     -2.85
+    ]
+   },
+   "M1": {
+    "intercept": 17.39,
+    "prior": 0.456,
+    "returning_per_pp": 0.199,
+    "ci95_returning": [
+     0.13,
+     0.27
+    ],
+    "change_d1": -5.59,
+    "ci95_d1": [
+     -9.67,
+     -1.39
+    ]
+   },
+   "share_of_d0_remaining": 0.795,
+   "ci95_share_remaining": [
+    0.45,
+    0.92
+   ]
+  },
+  "pass": {
+   "M0": {
+    "intercept": 32.75,
+    "prior": 0.374,
+    "change_d0": -4.85,
+    "ci95_d0": [
+     -9.7,
+     -0.18
+    ]
+   },
+   "M1": {
+    "intercept": 18.99,
+    "prior": 0.392,
+    "returning_per_pp": 0.215,
+    "ci95_returning": [
+     0.14,
+     0.29
+    ],
+    "change_d1": -3.25,
+    "ci95_d1": [
+     -7.9,
+     1.48
+    ]
+   },
+   "share_of_d0_remaining": 0.671,
+   "ci95_share_remaining": [
+    -0.97,
+    1.44
+   ]
+  }
+ },
+ "preregistered_verdict": "contradicted"
+}

@@ -17,7 +17,7 @@
   },
   {
    "id": "Q-002",
-   "status": "open",
+   "status": "closed",
    "depth": 0,
    "origin": "2026-12-14 coaching-transitions study, section 3",
    "pillar": "coaching",
@@ -26,8 +26,8 @@
    "value": 3,
    "feasibility": 3,
    "urgency": 2,
-   "claimed_at": "2026-12-14T04:30:00+00:00",
-   "claimed_by": "cse_01BjZCop7vioevpjDmzW4aSU (research desk B)"
+   "claimed_by": "cse_01BjZCop7vioevpjDmzW4aSU (research desk B)",
+   "closed_by": "C-20261214T0414Z-Q-002"
   },
   {
    "id": "Q-003",
@@ -151,6 +151,30 @@
    "relevance": "Tempo is treated as the most portable trait; its reliability decides how confidently a tempo change can be read.",
    "value": 2,
    "feasibility": 3,
+   "urgency": 1
+  },
+  {
+   "id": "C-20261214T0414Z-Q-002-S1",
+   "status": "backlog",
+   "origin": "C-20261214T0414Z-Q-002",
+   "depth": 1,
+   "pillar": "coaching",
+   "question": "Does returning passing production (quarterback continuity, percentPassingPPA) explain more of the first-year offensive decline after a head-coach change than total returning production?",
+   "relevance": "Quarterback continuity is the most likely personnel channel; if it absorbs the decline, a first-year staff should be judged chiefly by its quarterback situation.",
+   "value": 2,
+   "feasibility": 3,
+   "urgency": 1
+  },
+  {
+   "id": "C-20261214T0414Z-Q-002-S2",
+   "status": "backlog",
+   "origin": "C-20261214T0414Z-Q-002",
+   "depth": 1,
+   "pillar": "coaching",
+   "question": "Is the first-year offensive decline larger when the prior season ended with an in-season firing or interim coach than after an off-season departure?",
+   "relevance": "Distinguishes turmoil from installation as the source of the first-year cost.",
+   "value": 2,
+   "feasibility": 2,
    "urgency": 1
   }
  ]

@@ -1,0 +1,273 @@
+{
+ "cycle_id": "C-20261214T0414Z-Q-002",
+ "item_id": "Q-002",
+ "question": "Is the year-1 offensive decline after a head-coach change explained by lower returning production rather than by the coaching change itself?",
+ "pillar": "coaching",
+ "relevance": "Separates coaching from inherited personnel when assessing a first-year staff in a matchup.",
+ "existing_knowledge": [
+  "docs/knowledge/matchup/2026-12-14-coaching-transitions-and-game-situations.md section 3: intent-to-treat year-1 points-per-drive excess -4.9 percentile points [-9.3,-0.4] after a change, relative to all-FBS regression expectation; returning production not controlled (described, no hypothesis registered).",
+  "research/v10/identity/coaching_transitions.py section 1 split absolute change in each measure by returning-production band but did not model the year-1 level decline against returning production.",
+  "research/v10/SAMPLE-LEDGER.md: returning production 2016-2025 already used descriptively for coaching portability; no registered test of this question.",
+  "Prior autonomous cycles: C-20261214T0202Z-Q-001 (run-share stability) only; not a duplicate."
+ ],
+ "expected_value": "Tells matchup analysis whether a first-year staff's expected offensive dip should be read off returning production alone or carried as a separate coaching-change penalty.",
+ "permitted_sources": [
+  "retained repository data only: research/v8/team-games, research/v6/foundation.json.gz, data/knowledge/acquired/returning-<season>.json; no web requests"
+ ],
+ "limits": {
+  "minutes": 75,
+  "web_requests": 25,
+  "cfbd_calls": 0,
+  "paid": 0,
+  "reserved": "postseason games (R-POST) and all 2025 data (R-2025-W6-14) excluded; 2026 not usable (no returning-production file, prior season 2025)"
+ },
+ "completion_criteria": "Preregistered decision rule (preregistration.md) applied to M0/M1 change coefficients for regular-season adjusted points-per-drive percentile; suspend if fewer than 60 change seasons.",
+ "period": {
+  "start": "2016",
+  "end": "2024",
+  "note": "regular-season target seasons 2017-2024 with prior seasons 2016-2023; 2025 and postseason excluded"
+ },
+ "preregistration": "research/autonomous/work/C-20261214T0414Z-Q-002/preregistration.md",
+ "hypothesis": "H: the year-1 decline is explained by lower returning production: after controlling for returning offensive PPA share, the change coefficient is at most half its unadjusted size and its 95% CI includes 0.",
+ "method": "Team-seasons 2017-2024 (FBS, regular season, opponent-adjusted points per drive percentile from portability_study.season_table restricted to regular-season games) with an unambiguous dominant coach and either a tenure start or same-coach continuity (V6 foundation). M0: ppd_pct ~ prior ppd_pct + change. M1 adds returning percentPPA. OLS; team-clustered bootstrap (134 teams, 2000 reps, seed 20261214). Secondary: adjusted passing success percentile (descriptive). Post-hoc sensitivity: target seasons excluding 2020 and 2021.",
+ "verdict": "contradicted",
+ "confidence": "low-moderate",
+ "summary": "New head coaches do inherit less returning production (52.8% vs 59.7% of prior offensive PPA, gap -6.9 pp, CI -10.2 to -3.6), and returning production matters (+0.20 ppd percentile per point). But it accounts for only about a fifth of the year-1 offensive decline: the change coefficient moves from -7.0 to -5.6 percentile points (CI -9.7 to -1.4), 80% of the decline remaining (CI 45-92%). The preregistered rule gives contradicted: returning production does not explain the decline. The conclusion is fragile: dropping 2020-21 target seasons (post-hoc) leaves -4.2 (CI -8.9 to +0.3), still ~70% of the decline but no longer distinguishable from zero, and returning production can itself be lowered by a coaching change, so part of what it absorbs may be a coaching effect.",
+ "claims": [
+  {
+   "text": "In 2017-2024 regular seasons, programs in a head coach's first season returned on average 52.8% of the prior season's offensive PPA, against 59.7% for same-coach seasons (gap -6.9 pp, team-clustered 95% CI -10.2 to -3.6; 196 change and 778 continuity seasons).",
+   "kind": "statistical_inference",
+   "period": {
+    "start": "2016",
+    "end": "2024",
+    "note": "regular-season target seasons 2017-2024 with prior seasons 2016-2023; 2025 and postseason excluded"
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261214T0414Z-Q-002/decline.json",
+     "label": "D",
+     "stance": "for",
+     "note": "returning_pct_mean"
+    }
+   ]
+  },
+  {
+   "text": "Controlling for prior-season level, a first-year head coach's offense ranks 7.0 percentile points lower in regular-season opponent-adjusted points per drive than a continuing coach's (CI -11.3 to -2.9). Adding returning production (each point of returning PPA share worth +0.20 percentile points, CI 0.13-0.27) reduces this only to -5.6 (CI -9.7 to -1.4): about 80% of the decline remains (CI 45-92%).",
+   "kind": "statistical_inference",
+   "period": {
+    "start": "2016",
+    "end": "2024",
+    "note": "regular-season target seasons 2017-2024 with prior seasons 2016-2023; 2025 and postseason excluded"
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261214T0414Z-Q-002/decline.json",
+     "label": "D",
+     "stance": "for",
+     "note": "models.ppd"
+    },
+    {
+     "ref": "research/autonomous/work/C-20261214T0414Z-Q-002/sensitivity.json",
+     "label": "D",
+     "stance": "against",
+     "note": "post-hoc: excluding 2020-21 target seasons the adjusted change coefficient is -4.2, CI -8.9 to +0.3"
+    }
+   ]
+  },
+  {
+   "text": "For adjusted passing success percentile (secondary, descriptive) the first-year gap is -4.9 (CI -9.7 to -0.2) unadjusted and -3.3 (CI -7.9 to +1.5) with returning production; the passing decline is not separable from zero once returning production is included.",
+   "kind": "statistical_inference",
+   "period": {
+    "start": "2016",
+    "end": "2024",
+    "note": "regular-season target seasons 2017-2024 with prior seasons 2016-2023; 2025 and postseason excluded"
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261214T0414Z-Q-002/decline.json",
+     "label": "D",
+     "stance": "for",
+     "note": "models.pass"
+    }
+   ]
+  },
+  {
+   "text": "Inference: for a first-year staff in a matchup, returning production should lower expectations, but a separate first-year coaching-change penalty of a few percentile points in offensive efficiency is supported on average; its size is uncertain (roughly 1-10 points) and individual first years vary widely.",
+   "kind": "unresolved_hypothesis",
+   "period": {
+    "start": "2016",
+    "end": "2024",
+    "note": "regular-season target seasons 2017-2024 with prior seasons 2016-2023; 2025 and postseason excluded"
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261214T0414Z-Q-002/decline.json",
+     "label": "D",
+     "stance": "for",
+     "note": "models.ppd.M1"
+    },
+    {
+     "ref": "docs/knowledge/matchup/2026-12-14-coaching-transitions-and-game-situations.md",
+     "label": "I",
+     "stance": "for",
+     "note": "section 3 year-1 readings; internal, not evidence"
+    }
+   ]
+  }
+ ],
+ "evidence_for": [
+  "Preregistered primary: d0 = -7.03 [-11.25, -2.85], d1 = -5.59 [-9.67, -1.39]; |d1|/|d0| = 0.795 >= 0.75 and d1 CI excludes 0 -> contradicted.",
+  "Clustered CI for the share of the decline remaining after the control is 0.45-0.92; its lower bound is near the 0.5 'supported' threshold but does not reach it."
+ ],
+ "evidence_against": [
+  "Post-hoc (sensitivity.json): excluding 2020 and 2021 target seasons, d1 = -4.23 [-8.87, +0.34] and remaining share 0.71 [-0.19, 0.90]; the adjusted decline is no longer distinguishable from zero, so the 'contradicted' verdict leans on pandemic-era seasons.",
+  "Mediator problem [I]: CFBD returning production counts players on the roster after departures; transfers and early exits triggered by the coaching change lower it, so the control can absorb part of the coaching effect. This biases toward 'supported', meaning the true unexplained share is if anything larger.",
+  "Unmeasured confounders [I]: programs that change coaches may differ in ways the prior-season level and returning PPA share do not capture (quarterback-specific continuity, coordinator turnover under continuing head coaches, in-season firing seasons excluded as ambiguous). Coordinator changes are not observable in the retained data.",
+  "Searched for contrary internal evidence: coaching-transitions.json by_returning bands describe absolute change size, not direction; no retained analysis contradicts or tests this."
+ ],
+ "data": [
+  {
+   "path": "research/v8/team-games/2016.json.gz",
+   "sha256": "f2dd3c891d3ef378b8bcdd2de66323c01a7bdf60e59f792fef63cc8ce672fa84",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2017.json.gz",
+   "sha256": "fd01bb200bf8a345c99cd3f247b01d321320afed190fb3ccbf012d9085334cab",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2018.json.gz",
+   "sha256": "a995ce2630d1170c69835fb872be483308bc8cbc0dea9731994b8f4d5ae4e424",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2019.json.gz",
+   "sha256": "9b9a06ce8eb677abbe7e890caa44621e3942c32c129efd1e01ce8d625aebe093",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2020.json.gz",
+   "sha256": "663639b9d769260ed0543b55ac85627d147d049092c40e209ff5ea094675edf7",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2021.json.gz",
+   "sha256": "dfff79b19ef73d6838b75c459f97894b1184b0617b9f58af38c969958a7ed27e",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2022.json.gz",
+   "sha256": "574d471c1c1b435f63da3c2f95dbcda3be7af3e597ff5cce35680d2b2558b593",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2023.json.gz",
+   "sha256": "cf3cb3f7b0970027e50b748b18b38b53db081f761f950a9b473123486294a15e",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2024.json.gz",
+   "sha256": "38ae77023a06522a1b8e137fbfc094724393743c65b126abd9ccc531d5751771",
+   "role": "input"
+  },
+  {
+   "path": "research/v6/foundation.json.gz",
+   "sha256": "242145484807e3aedc4a80aa805cf2b6db5822cffbb701d43372613637bbb106",
+   "role": "input"
+  },
+  {
+   "path": "data/knowledge/acquired/returning-2017.json",
+   "sha256": "8bacde761d15496f64326799523b1b8ac8b559ced4ae34899bc21d946620ae11",
+   "role": "input"
+  },
+  {
+   "path": "data/knowledge/acquired/returning-2018.json",
+   "sha256": "451d6a3f52b9304587d6e8c9c35b20ed67c65d282b6b8abf1faab6445a682aa6",
+   "role": "input"
+  },
+  {
+   "path": "data/knowledge/acquired/returning-2019.json",
+   "sha256": "eaeff455fa9878485eaaf09d1626113e47fb1c6f164dadbd1574451afeaba179",
+   "role": "input"
+  },
+  {
+   "path": "data/knowledge/acquired/returning-2020.json",
+   "sha256": "28c56247b10a8b33c57b12938abcc2342d48a4f24aee78be6ed79c31490ed3a6",
+   "role": "input"
+  },
+  {
+   "path": "data/knowledge/acquired/returning-2021.json",
+   "sha256": "063166f8442f546f0dd2bfe042d5a7fe8586b78e00060d64295dbc1deb44be28",
+   "role": "input"
+  },
+  {
+   "path": "data/knowledge/acquired/returning-2022.json",
+   "sha256": "ac8bfaba61d59bab0de23ef9648f08a33a0a6ce947ac3797b39424d2db57276c",
+   "role": "input"
+  },
+  {
+   "path": "data/knowledge/acquired/returning-2023.json",
+   "sha256": "d0f9df4a3d936d9867d186a412315c995e06436341a61b2ea934c3512ecb6172",
+   "role": "input"
+  },
+  {
+   "path": "data/knowledge/acquired/returning-2024.json",
+   "sha256": "9931ce654932d60b9f674c9f9e54633097a63c5f0b69cd4b0e412b10c82aee78",
+   "role": "input"
+  },
+  {
+   "path": "research/v10/identity/portability_study.py",
+   "sha256": "dc3b060267057cead9bfd1d9f83e0c648b8fde04fe946bc9d8fe0669a5d99aee",
+   "role": "input"
+  },
+  {
+   "path": "research/autonomous/work/C-20261214T0414Z-Q-002/decline.json",
+   "sha256": "c56b3d678a8ddb78149293004e1f2f824e13aeb55fdc06ce8567719bd261e9de",
+   "role": "output of decline.py"
+  },
+  {
+   "path": "research/autonomous/work/C-20261214T0414Z-Q-002/sensitivity.json",
+   "sha256": "e686b318ebe4ad895198da6d16329fcee83b01c61add7c6f48d55f09c0f93d4f",
+   "role": "output of sensitivity.py (post-hoc)"
+  }
+ ],
+ "scripts": [
+  "research/autonomous/work/C-20261214T0414Z-Q-002/decline.py",
+  "research/autonomous/work/C-20261214T0414Z-Q-002/sensitivity.py"
+ ],
+ "usage": {
+  "minutes": 6,
+  "web_requests": 0,
+  "cfbd_calls": 0,
+  "paid": 0
+ },
+ "reserved_samples_touched": false,
+ "unresolved": [
+  "Whether quarterback continuity specifically (rather than total returning PPA) explains more of the decline is [U]; returning-<season> files hold percentPassingPPA, untested here.",
+  "Whether the post-hoc fragility (2020-21) reflects a real era effect or sampling noise is [U]; 2025-2026 tenure starts cannot be used until 2025 is released from reservation and 2026 returning production is acquired."
+ ],
+ "secondary_questions": [
+  {
+   "pillar": "coaching",
+   "question": "Does returning passing production (quarterback continuity, percentPassingPPA) explain more of the first-year offensive decline after a head-coach change than total returning production?",
+   "relevance": "Quarterback continuity is the most likely personnel channel; if it absorbs the decline, a first-year staff should be judged chiefly by its quarterback situation.",
+   "value": 2,
+   "feasibility": 3,
+   "urgency": 1
+  },
+  {
+   "pillar": "coaching",
+   "question": "Is the first-year offensive decline larger when the prior season ended with an in-season firing or interim coach than after an off-season departure?",
+   "relevance": "Distinguishes turmoil from installation as the source of the first-year cost.",
+   "value": 2,
+   "feasibility": 2,
+   "urgency": 1
+  }
+ ],
+ "depth": 0,
+ "started_at": "2026-12-14T04:12:00+00:00",
+ "finished_at": "2026-12-14T04:16:00+00:00",
+ "researcher_session": "cse_01BjZCop7vioevpjDmzW4aSU",
+ "status": "researcher_finding"
+}
