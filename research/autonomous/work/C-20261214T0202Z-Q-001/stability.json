@@ -1,0 +1,190 @@
+{
+ "question": "Q-001",
+ "seasons": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2026
+ ],
+ "excluded": [
+  "postseason (R-POST)",
+  "2025 entire season (R-2025-W6-14)"
+ ],
+ "within_team_season_game_sd_close_pp": 9.35,
+ "results": {
+  "same_coach": {
+   "pairs": 534,
+   "mean_close_games_per_season": 4.7,
+   "r_close_to_close": 0.663,
+   "ci95": [
+    0.583,
+    0.73
+   ],
+   "r_all_to_all": 0.743,
+   "ci95_all": [
+    0.673,
+    0.797
+   ],
+   "r_all_to_next_close": 0.701,
+   "ci95_all_to_next_close": [
+    0.627,
+    0.761
+   ],
+   "predictive_advantage_all_minus_close": 0.038,
+   "ci95_advantage": [
+    0.011,
+    0.065
+   ],
+   "noise_share_of_change_variance": 0.628,
+   "ci95_noise_share": [
+    0.557,
+    0.713
+   ],
+   "single_season_reliability_close": 0.804,
+   "sd_close_share_pp": 9.74,
+   "sd_change_pp": 8.0,
+   "expected_noise_sd_change_pp": 6.34,
+   "r_close_disattenuated": 0.825
+  },
+  "changed_coach": {
+   "pairs": 107,
+   "mean_close_games_per_season": 4.49,
+   "r_close_to_close": 0.419,
+   "ci95": [
+    0.213,
+    0.58
+   ],
+   "r_all_to_all": 0.503,
+   "ci95_all": [
+    0.326,
+    0.64
+   ],
+   "r_all_to_next_close": 0.413,
+   "ci95_all_to_next_close": [
+    0.208,
+    0.572
+   ],
+   "predictive_advantage_all_minus_close": -0.006,
+   "ci95_advantage": [
+    -0.097,
+    0.086
+   ],
+   "noise_share_of_change_variance": 0.534,
+   "ci95_noise_share": [
+    0.419,
+    0.724
+   ],
+   "single_season_reliability_close": 0.71,
+   "sd_close_share_pp": 8.18,
+   "sd_change_pp": 8.9,
+   "expected_noise_sd_change_pp": 6.51
+  }
+ },
+ "preregistered_verdict": "mixed",
+ "n_close_distribution_same_coach": {
+  "3": 220,
+  "4": 291,
+  "5": 287,
+  "6": 178,
+  "7": 61,
+  "8": 18,
+  "9": 13,
+  "10": 0,
+  "11": 0,
+  "12": 0
+ },
+ "post_hoc_sensitivity": {
+  "excluding_2020_pairs": {
+   "pairs": 432,
+   "r_close_to_close": 0.662,
+   "ci95": [
+    0.566,
+    0.739
+   ],
+   "noise_share_of_change_variance": 0.627,
+   "ci95_noise_share": [
+    0.555,
+    0.719
+   ],
+   "predictive_advantage_all_minus_close": 0.032,
+   "ci95_advantage": [
+    0.005,
+    0.062
+   ]
+  },
+  "both_seasons_5plus_close": {
+   "pairs": 140,
+   "r_close_to_close": 0.751,
+   "ci95": [
+    0.607,
+    0.839
+   ],
+   "noise_share_of_change_variance": 0.51,
+   "ci95_noise_share": [
+    0.403,
+    0.677
+   ],
+   "predictive_advantage_all_minus_close": 0.024,
+   "ci95_advantage": [
+    -0.009,
+    0.065
+   ]
+  }
+ },
+ "post_hoc_focus_2024_to_2026": {
+  "Texas Tech": {
+   "2024": {
+    "all": 44.8,
+    "close": 47.2,
+    "n_close": 6
+   },
+   "2026": {
+    "all": 53.5,
+    "close": 55.8,
+    "n_close": 4
+   },
+   "close_change_pp": 8.6,
+   "noise_sd_of_change_pp": 6.0,
+   "change_in_noise_sds": 1.42,
+   "all_game_change_pp": 8.7
+  },
+  "Tennessee": {
+   "2024": {
+    "all": 56.7,
+    "close": 53.8,
+    "n_close": 3
+   },
+   "2026": {
+    "all": 61.3,
+    "close": 54.8,
+    "n_close": 3
+   },
+   "close_change_pp": 1.1,
+   "noise_sd_of_change_pp": 7.6,
+   "change_in_noise_sds": 0.14,
+   "all_game_change_pp": 4.6
+  },
+  "Iowa": {
+   "2024": {
+    "all": 62.0,
+    "close": 58.9,
+    "n_close": 3
+   },
+   "2026": {
+    "all": 52.0,
+    "close": 44.1,
+    "n_close": 3
+   },
+   "close_change_pp": -14.8,
+   "noise_sd_of_change_pp": 7.6,
+   "change_in_noise_sds": -1.94,
+   "all_game_change_pp": -10.0
+  }
+ }
+}

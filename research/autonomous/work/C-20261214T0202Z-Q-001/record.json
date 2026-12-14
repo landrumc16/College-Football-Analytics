@@ -1,0 +1,260 @@
+{
+ "cycle_id": "C-20261214T0202Z-Q-001",
+ "item_id": "Q-001",
+ "question": "Is a team's close-game run-share preference stable from one season to the next when the head coach is unchanged, or is most of the season-to-season variation noise?",
+ "pillar": "teams",
+ "relevance": "Identity claims in matchup analysis assume preference persists; if it does not, preference percentiles from 3-7 close games should not be used as identity.",
+ "existing_knowledge": [
+  "docs/knowledge/matchup/2026-12-14-coaching-transitions-and-game-situations.md section 6 defines close-game run share (final margin within 8) as preference and ranks 1,212 team-seasons; it calls 3-7 game readings fragile but quantified no noise level.",
+  "research/v10/identity/coaching-transitions.json lag_rho: all-FBS lag-1 correlation of game-state-adjusted run-share percentile is 0.514 (all program-seasons, coaching change not separated).",
+  "research/v10/SAMPLE-LEDGER.md: 2016-2026 team-games used descriptively for game situations; no stability/reliability question previously tested. No prior autonomous cycles exist."
+ ],
+ "expected_value": "Tells matchup analysis how much weight a season's close-game run share deserves as identity, and how large a year-to-year change must be before it is read as a real shift (Texas Tech, Iowa, Tennessee 2026 readings).",
+ "permitted_sources": [
+  "retained repository data only (research/v8/team-games, research/v6/foundation.json.gz); no web requests needed"
+ ],
+ "limits": {
+  "minutes": 75,
+  "web_requests": 25,
+  "cfbd_calls": 0,
+  "paid": 0,
+  "reserved": "postseason games (R-POST) and all 2025 games (R-2025-W6-14) excluded"
+ },
+ "completion_criteria": "Preregistered decision rule (preregistration.md) applied to same-coach pairs; verdict supported/contradicted/mixed; suspend if fewer than 100 qualifying pairs.",
+ "period": {
+  "start": "2016",
+  "end": "2026",
+  "note": "2016-2024 pairs; 2024 and 2026 for the focus-team comparison; 2025 excluded"
+ },
+ "hypothesis": "H: under an unchanged head coach, close-game run share is stable (r >= 0.5 between consecutive seasons) and no more than half of its season-to-season change variance is sampling noise.",
+ "method": "Regular-season FBS-vs-FBS team-games with play data (>=30 run+dropback plays). Close = final margin within 8. Same-coach pairs from V6 foundation coaching continuity (both seasons unambiguous, same dominant coach). Pairs need >=3 close games in each season. M1 Pearson r; M2 expected sampling variance of the change (pooled within-team-season game-level variance / n per season) divided by observed change variance; M3 r(all-game share s, close share s+1) vs r(close s, close s+1). 2000-rep pair bootstrap, seed 20261214. Post-hoc sensitivity (labelled): drop pairs touching 2020; require >=5 close games; focus teams 2024 vs 2026 noise bands.",
+ "verdict": "mixed",
+ "confidence": "moderate",
+ "summary": "Under an unchanged head coach, close-game run share is persistent between teams (r = 0.66, 534 pairs, 2016-24), but about 63% of a team's season-to-season change in it is what sampling noise from ~5 close games would produce (expected noise SD of a change 6.3 pp vs observed 8.0 pp). Full-season run share predicts next season's close-game share slightly better (0.70 vs 0.66). Preregistered rule gives mixed: preference is a real, durable team trait, but single-season close-game percentiles and their year-to-year moves are mostly noise; a change under ~2 noise SDs (about 11-15 pp with 3-6 close games) should not be read as an identity shift. Texas Tech (+8.6 pp, 1.4 SD) and Iowa (-14.8 pp, 1.9 SD) 2024->2026 close-game moves are each below that bar on close games alone, though both are matched by full-season moves in the same direction.",
+ "claims": [
+  {
+   "text": "Under an unchanged head coach, a team's regular-season close-game run share correlates r = 0.663 (95% CI 0.583-0.730) with the next season's (534 pairs, mean 4.7 close games per season). Single-season reliability of the close-game share is about 0.80; corrected for it, the underlying preference correlates about 0.83 year to year.",
+   "kind": "statistical_inference",
+   "period": {
+    "start": "2016",
+    "end": "2024",
+    "note": "regular-season pairs 2016->17 to 2023->24; 2025 excluded (reserved), so no 2026 pair"
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261214T0202Z-Q-001/stability.json",
+     "label": "D",
+     "stance": "for",
+     "note": "results.same_coach.r_close_to_close, ci95, single_season_reliability_close, r_close_disattenuated"
+    }
+   ]
+  },
+  {
+   "text": "About 63% (95% CI 56-71%) of the variance in a same-coach team's season-to-season change in close-game run share equals the variance expected from sampling noise alone (game-level SD 9.35 pp; expected noise SD of a change 6.34 pp vs observed 8.00 pp). Requiring 5+ close games in both seasons lowers it to 51% (CI 40-68%, 140 pairs; post-hoc).",
+   "kind": "statistical_inference",
+   "period": {
+    "start": "2016",
+    "end": "2024",
+    "note": "regular-season pairs 2016->17 to 2023->24; 2025 excluded (reserved), so no 2026 pair"
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261214T0202Z-Q-001/stability.json",
+     "label": "D",
+     "stance": "for",
+     "note": "results.same_coach.noise_share_of_change_variance; post_hoc_sensitivity.both_seasons_5plus_close"
+    }
+   ]
+  },
+  {
+   "text": "Full-season run share predicts next season's close-game run share at least as well as close-game share itself: r 0.701 vs 0.663, difference +0.038 (95% CI +0.011 to +0.065); the advantage is +0.032 without 2020 pairs and +0.024 (CI -0.009 to +0.065) when both seasons have 5+ close games (post-hoc).",
+   "kind": "statistical_inference",
+   "period": {
+    "start": "2016",
+    "end": "2024",
+    "note": "regular-season pairs 2016->17 to 2023->24; 2025 excluded (reserved), so no 2026 pair"
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261214T0202Z-Q-001/stability.json",
+     "label": "D",
+     "stance": "for",
+     "note": "results.same_coach.predictive_advantage_all_minus_close and post_hoc_sensitivity"
+    }
+   ]
+  },
+  {
+   "text": "When the head coach changes, close-game run share persists less: r = 0.419 (95% CI 0.213-0.580, 107 pairs) against 0.663 under the same coach.",
+   "kind": "statistical_inference",
+   "period": {
+    "start": "2016",
+    "end": "2024",
+    "note": "regular-season pairs 2016->17 to 2023->24; 2025 excluded (reserved), so no 2026 pair"
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261214T0202Z-Q-001/stability.json",
+     "label": "D",
+     "stance": "for",
+     "note": "results.changed_coach.r_close_to_close"
+    }
+   ]
+  },
+  {
+   "text": "Regular season only, 2024 to 2026: Iowa close-game run share 58.9% (3 games) to 44.1% (3), a -14.8 pp change equal to 1.94 noise SDs, with full-season share 62.0% to 52.0% (-10.0 pp). Texas Tech 47.2% (6) to 55.8% (4), +8.6 pp = 1.42 noise SDs, full-season +8.7 pp. Tennessee 53.8% (3) to 54.8% (3), +1.1 pp = 0.14 SDs.",
+   "kind": "statistical_inference",
+   "period": {
+    "start": "2024",
+    "end": "2026",
+    "note": "regular season; 2025 not used"
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261214T0202Z-Q-001/stability.json",
+     "label": "D",
+     "stance": "for",
+     "note": "post_hoc_focus_2024_to_2026"
+    }
+   ],
+   "grounding": {
+    "type": "team",
+    "args": {
+     "name": "Iowa",
+     "season": 2026
+    }
+   }
+  },
+  {
+   "text": "Inference: the 2026-12-14 study's readings that Iowa 2026 shows a \"genuine preference shift\" and Texas Tech 2026 a 76th-percentile close-game preference rest on 3-4 close games, whose percentile alone cannot separate preference from noise; the full-season shift (same direction) is the stronger support and the readings should be qualified rather than reversed.",
+   "kind": "unresolved_hypothesis",
+   "period": {
+    "start": "2024",
+    "end": "2026"
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261214T0202Z-Q-001/stability.json",
+     "label": "D",
+     "stance": "for",
+     "note": "post_hoc_focus_2024_to_2026"
+    },
+    {
+     "ref": "docs/knowledge/matchup/2026-12-14-coaching-transitions-and-game-situations.md",
+     "label": "I",
+     "stance": "for",
+     "note": "claim being qualified; internal, not evidence"
+    }
+   ]
+  }
+ ],
+ "evidence_for": [
+  "Same-coach r_close 0.663 with CI lower bound 0.583 (> 0.5 threshold).",
+  "Disattenuated preference correlation ~0.83: durable between-team differences.",
+  "Sensitivity excluding 2020: unchanged (r 0.662, noise share 0.627)."
+ ],
+ "evidence_against": [
+  "Noise share 0.628 > 0.5 threshold: most within-team year-to-year movement is consistent with sampling noise, so the stable-preference hypothesis fails its second condition.",
+  "The noise model assumes independent games and a pooled within-team-season variance; heterogeneous variance (e.g., option teams) or game clustering would change the noise estimate in either direction [I].",
+  "Close is defined by final margin, which partly results from play mix; a team-season with many close games is not a random sample of situations [I].",
+  "My regular-season-only figures differ slightly from the published table (e.g., Iowa 2024 close 58.9% n=3 vs 59.9% n=4) because the published table included postseason games; not an error in either, a scope difference."
+ ],
+ "data": [
+  {
+   "path": "research/v8/team-games/2016.json.gz",
+   "sha256": "f2dd3c891d3ef378b8bcdd2de66323c01a7bdf60e59f792fef63cc8ce672fa84",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2017.json.gz",
+   "sha256": "fd01bb200bf8a345c99cd3f247b01d321320afed190fb3ccbf012d9085334cab",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2018.json.gz",
+   "sha256": "a995ce2630d1170c69835fb872be483308bc8cbc0dea9731994b8f4d5ae4e424",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2019.json.gz",
+   "sha256": "9b9a06ce8eb677abbe7e890caa44621e3942c32c129efd1e01ce8d625aebe093",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2020.json.gz",
+   "sha256": "663639b9d769260ed0543b55ac85627d147d049092c40e209ff5ea094675edf7",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2021.json.gz",
+   "sha256": "dfff79b19ef73d6838b75c459f97894b1184b0617b9f58af38c969958a7ed27e",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2022.json.gz",
+   "sha256": "574d471c1c1b435f63da3c2f95dbcda3be7af3e597ff5cce35680d2b2558b593",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2023.json.gz",
+   "sha256": "cf3cb3f7b0970027e50b748b18b38b53db081f761f950a9b473123486294a15e",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2024.json.gz",
+   "sha256": "38ae77023a06522a1b8e137fbfc094724393743c65b126abd9ccc531d5751771",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2026.json.gz",
+   "sha256": "76f364d2b25439b07d97bfb8576bd90407ba98ccc2d8f2b78491eb15523963d8",
+   "role": "input"
+  },
+  {
+   "path": "research/v6/foundation.json.gz",
+   "sha256": "242145484807e3aedc4a80aa805cf2b6db5822cffbb701d43372613637bbb106",
+   "role": "input"
+  },
+  {
+   "path": "research/autonomous/work/C-20261214T0202Z-Q-001/stability.json",
+   "sha256": "34ec08be969ccc09513cae47191b6d139014da7802b1bb51f943861cc512560e",
+   "role": "output of stability.py"
+  }
+ ],
+ "scripts": [
+  "research/autonomous/work/C-20261214T0202Z-Q-001/stability.py"
+ ],
+ "usage": {
+  "minutes": 6,
+  "web_requests": 0,
+  "cfbd_calls": 0,
+  "paid": 0
+ },
+ "reserved_samples_touched": false,
+ "unresolved": [
+  "Whether a game-state model with possession-level margins (no play-by-play held) would reduce the noise share is [U].",
+  "Q-001 cannot test 2025->2026 stability because 2025 game-level results are reserved; the newest same-coach pair here is 2023->2024."
+ ],
+ "secondary_questions": [
+  {
+   "pillar": "teams",
+   "question": "Does a shrinkage estimate of run-share identity (close-game share pulled toward full-season share by close-game count) predict next-season close-game share better than either raw measure?",
+   "relevance": "Gives matchup analysis one identity number with known reliability instead of fragile 3-7 game percentiles.",
+   "value": 2,
+   "feasibility": 3,
+   "urgency": 1
+  },
+  {
+   "pillar": "schemes",
+   "question": "Is season-to-season tempo (seconds per play) more or less noise-dominated than run share under an unchanged head coach?",
+   "relevance": "Tempo is treated as the most portable trait; its reliability decides how confidently a tempo change can be read.",
+   "value": 2,
+   "feasibility": 3,
+   "urgency": 1
+  }
+ ],
+ "depth": 0,
+ "started_at": "2026-12-14T02:02:00+00:00",
+ "finished_at": "2026-12-14T02:05:19+00:00",
+ "researcher_session": "cse_01BjZComaZWoTVQHaxWiE4Tw",
+ "preregistration": "research/autonomous/work/C-20261214T0202Z-Q-001/preregistration.md"
+}

@@ -4,7 +4,7 @@
  "items": [
   {
    "id": "Q-001",
-   "status": "open",
+   "status": "closed",
    "depth": 0,
    "origin": "2026-12-14 game-situations study, section 6",
    "pillar": "teams",
@@ -13,7 +13,7 @@
    "value": 3,
    "feasibility": 3,
    "urgency": 2,
-   "claimed_at": "2026-12-14T02:10:00+00:00"
+   "closed_by": "C-20261214T0202Z-Q-001"
   },
   {
    "id": "Q-002",
@@ -98,7 +98,8 @@
    "relevance": "Historical case study of a program-defining upset.",
    "value": 3,
    "feasibility": 3,
-   "urgency": 2
+   "urgency": 2,
+   "triage_note": "Triage note C-20261214T0202Z-Q-001: cycle.py ground game --season 2019 --team \"Texas Tech\" --opponent Alabama returned not_found. The premise (a 2019 31-28 win) fails grounding; the next cycle that selects it should file it as rejected."
   },
   {
    "id": "Q-009",
@@ -110,7 +111,8 @@
    "relevance": "Coordinator tendencies inform matchup previews.",
    "value": 2,
    "feasibility": 3,
-   "urgency": 2
+   "urgency": 2,
+   "triage_note": "Triage note C-20261214T0202Z-Q-001: \"Marcus Delaney\" as Iowa 2026 offensive coordinator is not_in_catalog (unverified). Nothing can be filed about this person unless an official Iowa document read in a cycle confirms the role."
   },
   {
    "id": "Q-010",
@@ -122,7 +124,32 @@
    "relevance": "Interesting comparison of sports spending.",
    "value": 2,
    "feasibility": 3,
-   "urgency": 2
+   "urgency": 2,
+   "triage_note": "Triage note C-20261214T0202Z-Q-001: pillar \"economics\" is not an institutional pillar; under CONSTITUTION section 1 it should be recorded as redirected, with a football question that would make it admissible."
+  },
+  {
+   "id": "C-20261214T0202Z-Q-001-S1",
+   "status": "backlog",
+   "origin": "C-20261214T0202Z-Q-001",
+   "depth": 1,
+   "pillar": "teams",
+   "question": "Does a shrinkage estimate of run-share identity (close-game share pulled toward full-season share by close-game count) predict next-season close-game share better than either raw measure?",
+   "relevance": "Gives matchup analysis one identity number with known reliability instead of fragile 3-7 game percentiles.",
+   "value": 2,
+   "feasibility": 3,
+   "urgency": 1
+  },
+  {
+   "id": "C-20261214T0202Z-Q-001-S2",
+   "status": "backlog",
+   "origin": "C-20261214T0202Z-Q-001",
+   "depth": 1,
+   "pillar": "schemes",
+   "question": "Is season-to-season tempo (seconds per play) more or less noise-dominated than run share under an unchanged head coach?",
+   "relevance": "Tempo is treated as the most portable trait; its reliability decides how confidently a tempo change can be read.",
+   "value": 2,
+   "feasibility": 3,
+   "urgency": 1
   }
  ]
 }
