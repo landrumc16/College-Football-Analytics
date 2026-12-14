@@ -1,0 +1,698 @@
+{
+ "kind": "game_situation_identity",
+ "status": "exploratory description; game-level final margins only",
+ "evidence": "D: team-game boxes 2016-2026 (FBS vs FBS, play data available)",
+ "games": 16311,
+ "team_seasons_with_3plus_close_games": 1212,
+ "league_effects": {
+  "state": {
+   "close": {
+    "n": 6233,
+    "pp_vs_own_mean": 0.0
+   },
+   "led": {
+    "n": 5146,
+    "pp_vs_own_mean": 4.6
+   },
+   "trailed": {
+    "n": 4932,
+    "pp_vs_own_mean": -4.9
+   }
+  },
+  "opponent_run_defense": {
+   "middle": {
+    "n": 5284,
+    "pp_vs_own_mean": 0.1
+   },
+   "strong": {
+    "n": 5579,
+    "pp_vs_own_mean": -2.2
+   },
+   "weak": {
+    "n": 5388,
+    "pp_vs_own_mean": 2.1
+   }
+  }
+ },
+ "focus": {
+  "Texas Tech": {
+   "2019": {
+    "all": {
+     "n": 10,
+     "run_share": 39.5
+    },
+    "close": {
+     "n": 4,
+     "run_share": 42.4
+    },
+    "led": {
+     "n": 3,
+     "run_share": 43.5
+    },
+    "trailed": {
+     "n": 3,
+     "run_share": 31.8
+    },
+    "vs_strong_run_defense": {
+     "n": 2,
+     "run_share": 38.7
+    },
+    "vs_weak_run_defense": {
+     "n": 3,
+     "run_share": 46.7
+    },
+    "close_game_preference_pct": 14
+   },
+   "2020": {
+    "all": {
+     "n": 9,
+     "run_share": 43.4
+    },
+    "close": {
+     "n": 5,
+     "run_share": 47.5
+    },
+    "led": {
+     "n": 0,
+     "run_share": null
+    },
+    "trailed": {
+     "n": 4,
+     "run_share": 38.2
+    },
+    "vs_strong_run_defense": {
+     "n": 6,
+     "run_share": 40.7
+    },
+    "vs_weak_run_defense": {
+     "n": 1,
+     "run_share": 59.1
+    },
+    "close_game_preference_pct": 36
+   },
+   "2021": {
+    "all": {
+     "n": 12,
+     "run_share": 50.1
+    },
+    "close": {
+     "n": 4,
+     "run_share": 51.2
+    },
+    "led": {
+     "n": 4,
+     "run_share": 52.8
+    },
+    "trailed": {
+     "n": 4,
+     "run_share": 46.2
+    },
+    "vs_strong_run_defense": {
+     "n": 6,
+     "run_share": 51.3
+    },
+    "vs_weak_run_defense": {
+     "n": 3,
+     "run_share": 50.7
+    },
+    "close_game_preference_pct": 55
+   },
+   "2022": {
+    "all": {
+     "n": 12,
+     "run_share": 44.0
+    },
+    "close": {
+     "n": 4,
+     "run_share": 46.5
+    },
+    "led": {
+     "n": 3,
+     "run_share": 50.5
+    },
+    "trailed": {
+     "n": 5,
+     "run_share": 38.0
+    },
+    "vs_strong_run_defense": {
+     "n": 4,
+     "run_share": 42.8
+    },
+    "vs_weak_run_defense": {
+     "n": 3,
+     "run_share": 46.3
+    },
+    "close_game_preference_pct": 32
+   },
+   "2023": {
+    "all": {
+     "n": 12,
+     "run_share": 47.3
+    },
+    "close": {
+     "n": 6,
+     "run_share": 45.8
+    },
+    "led": {
+     "n": 3,
+     "run_share": 54.0
+    },
+    "trailed": {
+     "n": 3,
+     "run_share": 43.5
+    },
+    "vs_strong_run_defense": {
+     "n": 3,
+     "run_share": 39.3
+    },
+    "vs_weak_run_defense": {
+     "n": 5,
+     "run_share": 50.6
+    },
+    "close_game_preference_pct": 28
+   },
+   "2024": {
+    "all": {
+     "n": 12,
+     "run_share": 45.3
+    },
+    "close": {
+     "n": 6,
+     "run_share": 47.2
+    },
+    "led": {
+     "n": 2,
+     "run_share": 43.8
+    },
+    "trailed": {
+     "n": 4,
+     "run_share": 43.3
+    },
+    "vs_strong_run_defense": {
+     "n": 4,
+     "run_share": 46.7
+    },
+    "vs_weak_run_defense": {
+     "n": 6,
+     "run_share": 44.9
+    },
+    "close_game_preference_pct": 35
+   },
+   "2025": {
+    "all": {
+     "n": 13,
+     "run_share": 46.1
+    },
+    "close": {
+     "n": 1,
+     "run_share": 39.1
+    },
+    "led": {
+     "n": 11,
+     "run_share": 47.2
+    },
+    "trailed": {
+     "n": 1,
+     "run_share": 40.7
+    },
+    "vs_strong_run_defense": {
+     "n": 3,
+     "run_share": 47.1
+    },
+    "vs_weak_run_defense": {
+     "n": 3,
+     "run_share": 44.3
+    },
+    "close_game_preference_pct": null
+   },
+   "2026": {
+    "all": {
+     "n": 12,
+     "run_share": 53.5
+    },
+    "close": {
+     "n": 4,
+     "run_share": 55.8
+    },
+    "led": {
+     "n": 7,
+     "run_share": 53.3
+    },
+    "trailed": {
+     "n": 1,
+     "run_share": 45.9
+    },
+    "vs_strong_run_defense": {
+     "n": 3,
+     "run_share": 54.0
+    },
+    "vs_weak_run_defense": {
+     "n": 4,
+     "run_share": 50.0
+    },
+    "close_game_preference_pct": 76
+   }
+  },
+  "Tennessee": {
+   "2019": {
+    "all": {
+     "n": 12,
+     "run_share": 50.8
+    },
+    "close": {
+     "n": 5,
+     "run_share": 46.0
+    },
+    "led": {
+     "n": 4,
+     "run_share": 63.5
+    },
+    "trailed": {
+     "n": 3,
+     "run_share": 41.9
+    },
+    "vs_strong_run_defense": {
+     "n": 4,
+     "run_share": 41.5
+    },
+    "vs_weak_run_defense": {
+     "n": 3,
+     "run_share": 60.2
+    },
+    "close_game_preference_pct": 29
+   },
+   "2020": {
+    "all": {
+     "n": 10,
+     "run_share": 50.8
+    },
+    "close": {
+     "n": 1,
+     "run_share": 48.4
+    },
+    "led": {
+     "n": 2,
+     "run_share": 53.4
+    },
+    "trailed": {
+     "n": 7,
+     "run_share": 50.4
+    },
+    "vs_strong_run_defense": {
+     "n": 3,
+     "run_share": 45.6
+    },
+    "vs_weak_run_defense": {
+     "n": 6,
+     "run_share": 52.2
+    },
+    "close_game_preference_pct": null
+   },
+   "2021": {
+    "all": {
+     "n": 12,
+     "run_share": 53.5
+    },
+    "close": {
+     "n": 4,
+     "run_share": 50.6
+    },
+    "led": {
+     "n": 5,
+     "run_share": 61.3
+    },
+    "trailed": {
+     "n": 3,
+     "run_share": 44.3
+    },
+    "vs_strong_run_defense": {
+     "n": 5,
+     "run_share": 42.8
+    },
+    "vs_weak_run_defense": {
+     "n": 4,
+     "run_share": 61.3
+    },
+    "close_game_preference_pct": 52
+   },
+   "2022": {
+    "all": {
+     "n": 12,
+     "run_share": 49.8
+    },
+    "close": {
+     "n": 3,
+     "run_share": 50.3
+    },
+    "led": {
+     "n": 7,
+     "run_share": 52.3
+    },
+    "trailed": {
+     "n": 2,
+     "run_share": 40.4
+    },
+    "vs_strong_run_defense": {
+     "n": 5,
+     "run_share": 48.2
+    },
+    "vs_weak_run_defense": {
+     "n": 3,
+     "run_share": 45.3
+    },
+    "close_game_preference_pct": 50
+   },
+   "2023": {
+    "all": {
+     "n": 11,
+     "run_share": 50.1
+    },
+    "close": {
+     "n": 2,
+     "run_share": 64.9
+    },
+    "led": {
+     "n": 5,
+     "run_share": 51.2
+    },
+    "trailed": {
+     "n": 4,
+     "run_share": 41.4
+    },
+    "vs_strong_run_defense": {
+     "n": 6,
+     "run_share": 49.3
+    },
+    "vs_weak_run_defense": {
+     "n": 2,
+     "run_share": 54.4
+    },
+    "close_game_preference_pct": null
+   },
+   "2024": {
+    "all": {
+     "n": 11,
+     "run_share": 56.2
+    },
+    "close": {
+     "n": 3,
+     "run_share": 53.8
+    },
+    "led": {
+     "n": 6,
+     "run_share": 59.5
+    },
+    "trailed": {
+     "n": 2,
+     "run_share": 50.3
+    },
+    "vs_strong_run_defense": {
+     "n": 7,
+     "run_share": 53.6
+    },
+    "vs_weak_run_defense": {
+     "n": 4,
+     "run_share": 60.9
+    },
+    "close_game_preference_pct": 68
+   },
+   "2025": {
+    "all": {
+     "n": 12,
+     "run_share": 52.0
+    },
+    "close": {
+     "n": 5,
+     "run_share": 50.2
+    },
+    "led": {
+     "n": 5,
+     "run_share": 59.9
+    },
+    "trailed": {
+     "n": 2,
+     "run_share": 36.6
+    },
+    "vs_strong_run_defense": {
+     "n": 3,
+     "run_share": 41.5
+    },
+    "vs_weak_run_defense": {
+     "n": 4,
+     "run_share": 55.0
+    },
+    "close_game_preference_pct": 49
+   },
+   "2026": {
+    "all": {
+     "n": 11,
+     "run_share": 61.3
+    },
+    "close": {
+     "n": 3,
+     "run_share": 54.8
+    },
+    "led": {
+     "n": 8,
+     "run_share": 63.7
+    },
+    "trailed": {
+     "n": 0,
+     "run_share": null
+    },
+    "vs_strong_run_defense": {
+     "n": 5,
+     "run_share": 59.6
+    },
+    "vs_weak_run_defense": {
+     "n": 5,
+     "run_share": 61.8
+    },
+    "close_game_preference_pct": 72
+   }
+  },
+  "Iowa": {
+   "2019": {
+    "all": {
+     "n": 13,
+     "run_share": 48.9
+    },
+    "close": {
+     "n": 7,
+     "run_share": 45.0
+    },
+    "led": {
+     "n": 6,
+     "run_share": 53.4
+    },
+    "trailed": {
+     "n": 0,
+     "run_share": null
+    },
+    "vs_strong_run_defense": {
+     "n": 6,
+     "run_share": 45.2
+    },
+    "vs_weak_run_defense": {
+     "n": 4,
+     "run_share": 51.5
+    },
+    "close_game_preference_pct": 25
+   },
+   "2020": {
+    "all": {
+     "n": 8,
+     "run_share": 51.4
+    },
+    "close": {
+     "n": 3,
+     "run_share": 45.0
+    },
+    "led": {
+     "n": 5,
+     "run_share": 55.3
+    },
+    "trailed": {
+     "n": 0,
+     "run_share": null
+    },
+    "vs_strong_run_defense": {
+     "n": 3,
+     "run_share": 53.1
+    },
+    "vs_weak_run_defense": {
+     "n": 2,
+     "run_share": 58.5
+    },
+    "close_game_preference_pct": 25
+   },
+   "2021": {
+    "all": {
+     "n": 14,
+     "run_share": 51.7
+    },
+    "close": {
+     "n": 5,
+     "run_share": 52.3
+    },
+    "led": {
+     "n": 6,
+     "run_share": 55.3
+    },
+    "trailed": {
+     "n": 3,
+     "run_share": 43.5
+    },
+    "vs_strong_run_defense": {
+     "n": 7,
+     "run_share": 50.8
+    },
+    "vs_weak_run_defense": {
+     "n": 5,
+     "run_share": 54.0
+    },
+    "close_game_preference_pct": 60
+   },
+   "2022": {
+    "all": {
+     "n": 12,
+     "run_share": 47.8
+    },
+    "close": {
+     "n": 4,
+     "run_share": 42.7
+    },
+    "led": {
+     "n": 6,
+     "run_share": 53.6
+    },
+    "trailed": {
+     "n": 2,
+     "run_share": 40.6
+    },
+    "vs_strong_run_defense": {
+     "n": 7,
+     "run_share": 45.2
+    },
+    "vs_weak_run_defense": {
+     "n": 3,
+     "run_share": 52.0
+    },
+    "close_game_preference_pct": 15
+   },
+   "2023": {
+    "all": {
+     "n": 13,
+     "run_share": 55.6
+    },
+    "close": {
+     "n": 6,
+     "run_share": 55.7
+    },
+    "led": {
+     "n": 5,
+     "run_share": 57.8
+    },
+    "trailed": {
+     "n": 2,
+     "run_share": 49.4
+    },
+    "vs_strong_run_defense": {
+     "n": 5,
+     "run_share": 58.1
+    },
+    "vs_weak_run_defense": {
+     "n": 3,
+     "run_share": 57.1
+    },
+    "close_game_preference_pct": 76
+   },
+   "2024": {
+    "all": {
+     "n": 12,
+     "run_share": 62.1
+    },
+    "close": {
+     "n": 4,
+     "run_share": 59.9
+    },
+    "led": {
+     "n": 6,
+     "run_share": 68.6
+    },
+    "trailed": {
+     "n": 2,
+     "run_share": 47.0
+    },
+    "vs_strong_run_defense": {
+     "n": 4,
+     "run_share": 55.7
+    },
+    "vs_weak_run_defense": {
+     "n": 2,
+     "run_share": 62.2
+    },
+    "close_game_preference_pct": 89
+   },
+   "2025": {
+    "all": {
+     "n": 12,
+     "run_share": 59.2
+    },
+    "close": {
+     "n": 7,
+     "run_share": 58.9
+    },
+    "led": {
+     "n": 5,
+     "run_share": 59.5
+    },
+    "trailed": {
+     "n": 0,
+     "run_share": null
+    },
+    "vs_strong_run_defense": {
+     "n": 3,
+     "run_share": 55.3
+    },
+    "vs_weak_run_defense": {
+     "n": 6,
+     "run_share": 60.5
+    },
+    "close_game_preference_pct": 86
+   },
+   "2026": {
+    "all": {
+     "n": 11,
+     "run_share": 52.0
+    },
+    "close": {
+     "n": 3,
+     "run_share": 44.1
+    },
+    "led": {
+     "n": 7,
+     "run_share": 57.4
+    },
+    "trailed": {
+     "n": 1,
+     "run_share": 37.8
+    },
+    "vs_strong_run_defense": {
+     "n": 5,
+     "run_share": 51.0
+    },
+    "vs_weak_run_defense": {
+     "n": 5,
+     "run_share": 54.3
+    },
+    "close_game_preference_pct": 22
+   }
+  }
+ },
+ "not_observable": [
+  "margin, down, distance and time remaining when each play was called (no play-by-play held)",
+  "personnel availability by game (injury reports not acquired)",
+  "possession-level context"
+ ]
+}
