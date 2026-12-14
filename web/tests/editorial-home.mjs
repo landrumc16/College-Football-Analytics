@@ -134,7 +134,7 @@ try {
     await page.getByRole('heading', { name: officialField ? 'Official 12-Team CFP Field' : 'Projected 12-Team CFP Field', exact: true }).waitFor();
     assert.equal(await page.getByRole('heading', { name: officialField ? 'Projected 12-Team CFP Field' : 'Official 12-Team CFP Field', exact: true }).count(), 0);
     await nav.getByRole('button', { name: 'Home', exact: true }).click();
-    await page.locator('.editorial-spotlight button').click();
+    await page.locator('.editorial-spotlight .editorial-story-link').click();
     await assertSection(page, 'Team Profile Sections', 'Historical Intelligence');
     if (width === 390) {
       await page.setViewportSize({ width: 1536, height: 900 });

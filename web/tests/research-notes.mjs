@@ -36,7 +36,8 @@ let browser;
 try {
   for (let i = 0; i < 40; i++) { try { if ((await fetch(url)).ok) break; } catch {} await delay(500); }
   browser = startAsDeclinedVisitor(await chromium.launch({ headless: true }));
-  // Home height at phone width with no research published, so the research line's own cost is measured.
+  // Phone Home with and without research published: the insight costs at most one touch target and Home stays
+  // within two phone screens (the Program Spotlight is reorganized to make room, nothing else grows).
   const homeHeight = async fulfil => {
     const context = await browser.newContext({ viewport: { width: 375, height: 844 }, deviceScaleFactor: 1 });
     await serveStage(context, stage);
@@ -51,8 +52,9 @@ try {
   };
   const without = await homeHeight(route => route.fulfill({ status: 404, body: '' }));
   const withResearch = await homeHeight(route => route.fulfill({ json: fixture }));
-  assert.equal(withResearch, without, `Phone Home must not grow with research (${without} → ${withResearch})`);
-  console.log(`Phone Home height unchanged by research: ${without}px`);
+  assert.ok(withResearch - without <= 52, `Phone Home research insight must cost at most one touch target (${without} → ${withResearch})`);
+  assert.ok(withResearch <= 2 * 844, `Phone Home exceeds two screens with research: ${withResearch}px`);
+  console.log(`Phone Home: ${without}px without research, ${withResearch}px with the Program Spotlight insight`);
   for (const width of [375, 768, 1536]) {
     const context = await browser.newContext({ viewport: { width, height: width === 1536 ? 900 : 844 }, deviceScaleFactor: 1 });
     await serveStage(context, stage);
@@ -63,17 +65,14 @@ try {
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(url, { waitUntil: 'networkidle' });
 
-    // Home: one line inside Program Spotlight on tablet and desktop; phones open Research from the navigation.
+    // Home: the insight sits inside Program Spotlight at every width: one line on tablet and desktop, a touch target of
+    // at most two lines on phones. It opens Research.
     const home = page.getByRole('button', { name: 'Research Desk: Iowa close-game run rate is mostly stable. 2 reviewed findings.', exact: true });
-    if (width >= 768) {
-      const line = await home.boundingBox();
-      assert.ok(line && line.height <= 30 && line.x >= 0 && line.x + line.width <= width + 1, `Home research line ${JSON.stringify(line)}`);
-      assert.equal(await page.locator('.editorial-spotlight .editorial-research').count(), 1);
-      await home.click();
-    } else {
-      assert.equal(await home.isVisible(), false);
-      await openDestination(page, 'Research');
-    }
+    const line = await home.boundingBox();
+    assert.ok(line && line.height <= (width >= 768 ? 30 : 44) && (width >= 768 || line.height >= 44) && line.x >= 0
+      && line.x + line.width <= width + 1, `Home research line ${JSON.stringify(line)}`);
+    assert.equal(await page.locator('.editorial-spotlight .editorial-research').count(), 1);
+    await home.click();
     // Research lists reviewed findings, the held count and withdrawn findings.
     const library = page.getByRole('region', { name: 'Research discoveries', exact: true });
     await library.getByText('2 reviewed findings · 1 awaiting independent review', { exact: false }).waitFor();
@@ -106,6 +105,15 @@ try {
     const context_ = page.locator('.research-rankings');
     await context_.locator(':scope > summary').click();
     await context_.getByText('Rankings and ratings are unchanged by research findings.', { exact: false }).waitFor();
+
+    // Playoffs: the opening-round matchups (official field, or the projection before it) carry the research behind
+    // them; league-wide findings apply to every game, so the panel appears whenever a bracket is published.
+    await openDestination(page, 'Playoffs');
+    const bracket = page.locator('.research-playoffs');
+    await bracket.locator(':scope > summary').click();
+    await bracket.getByText('Seeds, playoff odds and forecasts are unchanged by research findings.', { exact: false }).waitFor();
+    await bracket.getByRole('heading', { name: 'League-wide findings that apply', exact: true }).waitFor();
+    assert.equal(await page.locator('.research-playoffs').count(), 1);
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     assert.ok(overflow <= 1, `Horizontal overflow ${overflow}px at ${width}`);

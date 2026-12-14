@@ -62,6 +62,22 @@ export function MatchupResearch({ home, away }: { home: string; away: string }) 
   </details>
 }
 
+/** Playoffs: reviewed findings behind the opening-round matchups (official or projected), school-specific findings per
+ *  game and league-wide findings once. Findings are context; seeds, odds and forecasts are unchanged by them. */
+export function PlayoffResearch({ matchups }: { matchups: { home: string; away: string; home_seed: number; away_seed: number }[] }) {
+  const k = useResearchKnowledge()
+  if (!k?.notes.length || !matchups.length) return null
+  const games = matchups.map(m => ({ ...m, notes: k.notes.filter(n => n.teams.includes(m.home) || n.teams.includes(m.away)) })).filter(g => g.notes.length)
+  const league = forMatchup(k, '', '').filter(n => n.scope === 'league')
+  const total = new Set([...games.flatMap(g => g.notes), ...league]).size
+  if (!total) return null
+  return <details className="profile-more research-playoffs"><summary>Research Behind These Matchups · {total}</summary>
+    <p className="page-deck">Context for reading the bracket. Seeds, playoff odds and forecasts are unchanged by research findings.</p>
+    {games.map(g => <div key={g.home_seed}><h4>No. {g.away_seed} {g.away} at No. {g.home_seed} {g.home}</h4><Group notes={g.notes} /></div>)}
+    {league.length > 0 && <><h4>League-wide findings that apply</h4><Group notes={league} /></>}
+  </details>
+}
+
 /** Rankings: research context for the selected school, or league-wide trajectory and identity findings. */
 export function RankingResearch({ team }: { team?: string }) {
   const k = useResearchKnowledge()
