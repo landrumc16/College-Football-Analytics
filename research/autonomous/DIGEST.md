@@ -1,11 +1,12 @@
 # Autonomous research digest
 
-Generated 2026-12-14 16:09 UTC by research/autonomous/governance/cycle.py. Researcher findings are not independent knowledge until another session reviews them.
+Generated 2026-12-14 16:11 UTC by research/autonomous/governance/cycle.py. Researcher findings are not independent knowledge until another session reviews them.
 
 ## Findings
 
 | Cycle | Pillar | Question | Verdict | Status |
 |---|---|---|---|---|
+| C-20261214T1610Z-Q-003 | personnel | Why does defensive run quality barely change when the head coach changes: is it more closely tied to returning | supported | researcher_finding |
 | C-20261214T1609Z-Q-010 | economics | Which European soccer clubs had the highest wage bills in 2025? | redirected | researcher_finding |
 | C-20261214T1211Z-Q-009 | schemes | What are the play-calling tendencies of Iowa's 2026 offensive coordinator Marcus Delaney on third down? | rejected | independently_reviewed |
 | C-20261214T0815Z-Q-004 | coaching | Do the lasting-cohort tenure gains exceed what selection on early noise alone would produce (a survivorship si | supported | researcher_finding |
@@ -15,6 +16,7 @@ Generated 2026-12-14 16:09 UTC by research/autonomous/governance/cycle.py. Resea
 
 ## Summaries
 
+- **C-20261214T1610Z-Q-003** (supported, researcher_finding): Run defense keeps its rank through a head-coach change as well as it does without one (lag-1 r 0.40 after a change vs 0.37 under continuity; difference -0.03, CI -0.17 to +0.09), while tempo (0.17 vs 0.63) and pass defense (0.28 vs 0.47) lose persistence, so the method can detect staff effects. Four-class blue-chip share explains about three times as much next-season run-defense variance as the change indicator (dR2 0.045 vs 0.015; +0.34 percentile per blue-chip point, CI 0.25-0.43); whole-roster retention adds nothing. Preregistered verdict: supported. One qualification: a change still lowers the year-1 run-defense level by about 8 percentile points (CI -12.4 to -3.4) after talent is controlled, so a new staff is a one-time level cost, not a reshuffle of who is good. Run-defense rank is also noisy in general (r about 0.37), which is why its absolute year-to-year movement looks the same with or without a change. Returning defensive production could not be tested [U].
 - **C-20261214T1609Z-Q-010** (redirected, researcher_finding): Redirected: European soccer wage bills serve no institutional pillar. An admissible football question would be: "Do FBS programs' reported athletics or football expenses (official NCAA or institutional financial reports) predict their adjusted on-field strength beyond recruiting talent, 2016-2024?" (pillar: teams or competition). That version would need official financial documents, which are permitted sources, and is left for the owner or a later cycle to queue.
 - **C-20261214T1211Z-Q-009** (rejected, independently_reviewed): Rejected at grounding: 'Marcus Delaney' is not in the master catalog as Iowa's 2026 offensive coordinator or in any role, and no document read this cycle confirms him. Search summaries (unopened, P) consistently name Tim Lester as Iowa's offensive coordinator for 2026, in his third season since 2024, and none mention Delaney. Two official bigten.org articles that would have verified the role returned 404, so Iowa's actual 2026 coordinator remains unverified here. Third-down tendencies were not investigated.
 - **C-20261214T0815Z-Q-004** (supported, researcher_finding): The lasting-cohort offensive gains are partly real and partly selection. Lasting tenures (54 of 96 starts, 2017-2021) reach +14.5 percentile points of points-per-drive excess in year 4; ordinary program trajectories weighted by the same survival selection reach only +4.3, leaving a gain of +10.2 (team-clustered CI 2.9 to 17.3), so selection explains about 30% (preregistered verdict: supported). Passing (+10.9) and rushing (+8.4) gains also exceed selection by year 4. In years 2-3, though, about 60% of the cohort's excess is what selection alone produces and the gains are not separable from it. A post-hoc check finds the cohort definition also selects on year 4 itself (coaches changed during year 4 are excluded): counting them lowers the ppd gain to +7.9 (CI 0.6 to 14.8) and rushing becomes indistinguishable from zero. Of the year-4 ppd excess under the published cohort definition (+14.5 here), about 30% (primary) to 45% (post-hoc, +7.9 remaining) is not a staff effect.
@@ -24,7 +26,7 @@ Generated 2026-12-14 16:09 UTC by research/autonomous/governance/cycle.py. Resea
 
 ## Research allocation
 
-coaching: 2, economics: 1, history: 1, schemes: 1, teams: 1
+coaching: 2, economics: 1, history: 1, personnel: 1, schemes: 1, teams: 1
 
 ## Corrections and quarantine
 
@@ -42,10 +44,11 @@ coaching: 2, economics: 1, history: 1, schemes: 1, teams: 1
 - Iowa's 2026 offensive coordinator is [U] at V level; a working official document (Iowa or opponent game notes on s3 sidearm, or a bigten.org page) would settle it.
 - Whether official school athletics sites (e.g. hawkeyesports.com) may be cited as V is an owner question (escalated).
 - Whether to queue the admissible football-spending question is left open; it is not added here to keep secondary questions for investigated items.
+- Returning defensive production and defensive-coordinator continuity are not held; whether either explains run-defense persistence better than blue-chip share is [U].
+- Whether the -8 year-1 run-defense level cost recovers in year 2 under the same staff was not tested here.
 
 ## Queue (top 8)
 
-- Q-003 [personnel, open]: Why does defensive run quality barely change when the head coach changes: is it more closely tied to returning defensive
 - Q-005 [schemes, open]: After a coaching change moves tempo sharply in year 1, does the new tempo persist in year 2, or partly revert?
 - Q-007 [teams, open]: Was Iowa's 2026 fall in close-game run share a choice, or forced by game state and opponents?
 - C-20261214T0202Z-Q-001-S1 [teams, backlog]: Does a shrinkage estimate of run-share identity (close-game share pulled toward full-season share by close-game count) p
@@ -53,6 +56,7 @@ coaching: 2, economics: 1, history: 1, schemes: 1, teams: 1
 - C-20261214T1211Z-Q-009-N1 [coaching, open]: Who is Iowa's 2026 offensive coordinator, verified in an official document on a listed host (Iowa or opponent game notes
 - C-20261214T0414Z-Q-002-S1 [coaching, backlog]: Does returning passing production (quarterback continuity, percentPassingPPA) explain more of the first-year offensive d
 - C-20261214T0815Z-Q-004-S1 [coaching, backlog]: Does adding regular-season defensive performance (points per drive allowed, opponent-adjusted) to the survival model red
+- C-20261214T0815Z-Q-004-S2 [coaching, backlog]: Is the installation-horizon correlation between year-1 and year-3 offensive excess (r = 0.40) larger than ordinary progr
 
 ## Escalations for the owner
 

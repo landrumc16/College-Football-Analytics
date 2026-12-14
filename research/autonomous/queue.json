@@ -31,7 +31,7 @@
   },
   {
    "id": "Q-003",
-   "status": "open",
+   "status": "closed",
    "depth": 0,
    "origin": "2026-12-14 coaching-transitions study, section 2",
    "pillar": "personnel",
@@ -40,7 +40,7 @@
    "value": 2,
    "feasibility": 3,
    "urgency": 1,
-   "claimed_at": "2026-12-14T16:10:00+00:00"
+   "closed_by": "C-20261214T1610Z-Q-003"
   },
   {
    "id": "Q-004",
@@ -218,6 +218,30 @@
    "value": 2,
    "feasibility": 2,
    "urgency": 2
+  },
+  {
+   "id": "C-20261214T1610Z-Q-003-S1",
+   "status": "backlog",
+   "origin": "C-20261214T1610Z-Q-003",
+   "depth": 1,
+   "pillar": "coaching",
+   "question": "Does the first-year run-defense level cost after a head-coach change (about -8 percentile points beyond talent) recover in year 2, and is it larger when the inherited defense was strong?",
+   "relevance": "Tells matchup analysis how long to discount a new staff's run defense.",
+   "value": 2,
+   "feasibility": 3,
+   "urgency": 1
+  },
+  {
+   "id": "C-20261214T1610Z-Q-003-S2",
+   "status": "backlog",
+   "origin": "C-20261214T1610Z-Q-003",
+   "depth": 1,
+   "pillar": "personnel",
+   "question": "Is defensive blue-chip share (defensive recruits only, from the retained recruiting classes) a stronger predictor of run-defense quality than overall blue-chip share?",
+   "relevance": "Sharpens the talent anchor for projecting run defense in matchups.",
+   "value": 2,
+   "feasibility": 2,
+   "urgency": 1
   }
  ]
 }

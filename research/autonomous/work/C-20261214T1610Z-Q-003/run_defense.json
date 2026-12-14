@@ -1,0 +1,146 @@
+{
+ "question": "Q-003",
+ "seasons": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "excluded": [
+  "postseason (R-POST)",
+  "2025 (R-2025-W6-14)"
+ ],
+ "n_rows": 974,
+ "n_change": 196,
+ "n_teams": 134,
+ "persistence_lag1": {
+  "def_rush_q": {
+   "r_continuity": 0.366,
+   "r_change": 0.398,
+   "n_continuity": 778,
+   "n_change": 196,
+   "D": -0.033,
+   "ci_D": [
+    -0.168,
+    0.087
+   ]
+  },
+  "def_pass_q": {
+   "r_continuity": 0.468,
+   "r_change": 0.284,
+   "n_continuity": 778,
+   "n_change": 196,
+   "D": 0.184,
+   "ci_D": [
+    0.047,
+    0.331
+   ]
+  },
+  "tempo": {
+   "r_continuity": 0.63,
+   "r_change": 0.174,
+   "n_continuity": 778,
+   "n_change": 196,
+   "D": 0.455,
+   "ci_D": [
+    0.298,
+    0.618
+   ]
+  }
+ },
+ "models_2019_2024": {
+  "def_rush_q": {
+   "n": 712,
+   "R2_base_prior_only": 0.1347,
+   "dR2_change": 0.0151,
+   "dR2_personnel": 0.0454,
+   "ci_dR2_personnel_minus_change": [
+    0.002,
+    0.061
+   ],
+   "full_model": {
+    "prior": 0.292,
+    "change": -8.03,
+    "blue4_per_pp": 0.337,
+    "retained_per_pp": 0.023
+   },
+   "ci_change": [
+    -12.362,
+    -3.427
+   ],
+   "ci_blue4": [
+    0.249,
+    0.429
+   ],
+   "ci_retained": [
+    -0.237,
+    0.274
+   ]
+  },
+  "def_pass_q": {
+   "n": 712,
+   "R2_base_prior_only": 0.1712,
+   "dR2_change": 0.0065,
+   "dR2_personnel": 0.0521,
+   "ci_dR2_personnel_minus_change": [
+    0.018,
+    0.075
+   ],
+   "full_model": {
+    "prior": 0.318,
+    "change": -4.71,
+    "blue4_per_pp": 0.359,
+    "retained_per_pp": 0.136
+   },
+   "ci_change": [
+    -9.711,
+    0.033
+   ],
+   "ci_blue4": [
+    0.262,
+    0.468
+   ],
+   "ci_retained": [
+    -0.124,
+    0.393
+   ]
+  },
+  "tempo": {
+   "n": 712,
+   "R2_base_prior_only": 0.2371,
+   "dR2_change": 0.0067,
+   "dR2_personnel": 0.0035,
+   "ci_dR2_personnel_minus_change": [
+    -0.02,
+    0.009
+   ],
+   "full_model": {
+    "prior": 0.487,
+    "change": -5.3,
+    "blue4_per_pp": 0.036,
+    "retained_per_pp": 0.13
+   },
+   "ci_change": [
+    -11.206,
+    0.401
+   ],
+   "ci_blue4": [
+    -0.063,
+    0.128
+   ],
+   "ci_retained": [
+    -0.104,
+    0.359
+   ]
+  }
+ },
+ "H1_holds": true,
+ "H2_holds": true,
+ "positive_control_tempo_ok": true,
+ "preregistered_verdict": "supported"
+}
