@@ -456,18 +456,20 @@ def test_librarian_review_manifest_touches_only_the_dormant_knowledge_package():
     assert all(len(v["sha256"]) == 64 for v in review["modified_exact"].values())
 
 
-def test_research_knowledge_manifest_pins_only_the_reviewed_home(monkeypatch):
+def test_research_knowledge_manifest_pins_only_the_reviewed_files(monkeypatch):
     m = _manifest("feature/research-knowledge-publication")
-    assert set(m["modified_exact"]) == {"web/src/EditorialHome.tsx"}
-    assert m["added_files"] == m["added_file_patterns"] == m["modified_additive_only"] == {}
+    assert set(m["modified_exact"]) == {"web/src/EditorialHome.tsx", "src/cfb_analytics/fast_publish.py"}
+    assert set(m["added_files"]) == {"src/cfb_analytics/research_publication.py", "web/public/research-knowledge.json"}
+    assert m["added_file_patterns"] == m["modified_additive_only"] == {}
     assert m["modified_exact"]["web/src/EditorialHome.tsx"]["sha256"] == \
         _manifest("v9-development")["modified_exact"]["web/src/EditorialHome.tsx"]["sha256"]
     monkeypatch.setattr(guard, "file_sha256", lambda p: m["modified_exact"][p]["sha256"])
     rows = [("M", "web/src/EditorialHome.tsx")]
     approved, rejected = guard.evaluate(rows, m, "feature/research-knowledge-publication", True, none_removed)
     assert len(approved) == 1 and not rejected
-    _, rejected = guard.evaluate(rows + [("M", "src/cfb_analytics/model.py"), ("M", "src/cfb_analytics/predictions.py")],
+    _, rejected = guard.evaluate(rows + [("M", "src/cfb_analytics/model.py"), ("M", "src/cfb_analytics/predictions.py"),
+                                         ("M", "src/cfb_analytics/pipeline.py"), ("A", "web/public/other.json")],
                                  m, "feature/research-knowledge-publication", True, none_removed)
-    assert len(rejected) == 2
+    assert len(rejected) == 4                                             # protected calculations stay strict
     monkeypatch.setattr(guard, "file_sha256", lambda p: "0" * 64)          # any further edit after review
     assert guard.evaluate(rows, m, "feature/research-knowledge-publication", True, none_removed)[1]

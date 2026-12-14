@@ -1,13 +1,20 @@
 {
   "release": "Autonomous research knowledge publication (owner direction 2026-12-14): reviewed findings in Home Program Spotlight, Teams, Compare, Rankings, Playoffs and Research",
   "head_ref": "feature/research-knowledge-publication",
-  "added_files": {},
+  "added_files": {
+    "src/cfb_analytics/research_publication.py": "Publication gate from the research journal: only independently reviewed findings under the owner-approved governance tree; writes only web/public/research-knowledge.json; not imported by any model, ranking or rating code",
+    "web/public/research-knowledge.json": "Published reviewed research knowledge (data only), rebuilt hourly by research-publication.yml and served on the existing fast data lane; never an input to predictions"
+  },
   "added_file_patterns": {},
   "modified_additive_only": {},
   "modified_exact": {
     "web/src/EditorialHome.tsx": {
       "sha256": "94c4d3f1de2f87859e3b5685199cfe68f7bb619afe5cfe9dd098d0d938987dea",
       "reason": "Owner-authorized 2026-12-14 (knowledge publication release preparation): one reviewed research insight inside Program Spotlight; no data, forecast or calculation change"
+    },
+    "src/cfb_analytics/fast_publish.py": {
+      "sha256": "3d4dd6340113bb9a2e8b477990133c1f821aea7f6c2f5d4f4d0a4bd3d3acd964",
+      "reason": "Serves research-knowledge.json on the existing data-only lane and recognises its publishing commit; no change to validation, other files or publication rules"
     }
   }
 }
