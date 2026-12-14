@@ -181,8 +181,71 @@ def _approved_hosts(root=ROOT):
     return {h["host"] for h in reg if h.get("status") == "approved"}
 
 
+def _matches(host, h):
+    return host == h or host.endswith("." + h)
+
+
+def institution_entries(root=ROOT):
+    """The directory of official university athletics sources (owner-approved category, 2026-12-14)."""
+    return _load(root / LIMITS["institution_sources"]["register"], {}).get("institutions", [])
+
+
+def institution_problems(entry, catalog=None, root=ROOT):
+    """Why a directory entry does not (yet) count as verified. An entry counts only when an official conference or
+    NCAA page read by one session links the host to the school, and a different session confirmed it."""
+    problems, official = [], set(LIMITS["official_document_hosts"])
+    ev, conf = entry.get("evidence") or {}, entry.get("confirmed") or {}
+    if not entry.get("team") or not entry.get("hosts"):
+        problems.append("team and hosts are required")
+    elif (catalog or Catalog(root)).team(entry["team"], int(entry.get("season") or 2026))["status"] != "confirmed":
+        problems.append(f"'{entry['team']}' is not an FBS member in the master catalog")
+    if not any(_matches(_host(ev.get("ref", "")), h) for h in official):
+        problems.append("evidence must be an official conference or NCAA page (official_document_hosts)")
+    if not ev.get("read_at") or not ev.get("session") or not ev.get("excerpt"):
+        problems.append("evidence needs read_at, session and the excerpt that names the school's athletics site")
+    if not conf.get("session") or conf.get("session") == ev.get("session") or not conf.get("at"):
+        problems.append("a different session must confirm the entry (confirmed.session, confirmed.at)")
+    return problems
+
+
+def institution_hosts(root=ROOT, catalog=None):
+    """host -> FBS school, for verified directory entries only."""
+    out = {}
+    for e in institution_entries(root):
+        if not institution_problems(e, catalog, root):
+            for h in e["hosts"]:
+                out[h.lower()] = e["team"]
+    return out
+
+
 def _internal(ref):
     return any((ref or "").startswith(p) for p in LIMITS["internal_prefixes"])
+
+
+def publication_problems(pub, rec=None, root=ROOT, catalog=None):
+    """The optional plain-language publication block: short, grounded, and no stronger than the finding."""
+    if pub is None:
+        return []
+    errors, lim = [], LIMITS["publication"]
+    for field, cap in (("headline", lim["headline_max"]), ("summary", lim["summary_max"])):
+        text = pub.get(field) or ""
+        if not text or len(text) > cap:
+            errors.append(f"publication: {field} is required and at most {cap} characters")
+        strong = sorted({w for w in lim["overclaim_terms"] if re.search(rf"\b{re.escape(w)}\b", text, re.I)})
+        if strong:
+            errors.append(f"publication: {field} uses wording stronger than research supports ({', '.join(strong)})")
+    if rec is not None and rec.get("verdict") in ("rejected", "redirected", "suspended"):
+        errors.append("publication: a rejected, redirected or suspended question is not published")
+    bad = [c for c in pub.get("categories") or [] if c not in lim["categories"]]
+    if bad or not pub.get("categories"):
+        errors.append(f"publication: categories must be from {lim['categories']}")
+    if pub.get("teams"):
+        catalog = catalog or Catalog(root)
+        season = int(pub.get("season") or 2026)
+        for team in pub["teams"]:
+            if catalog.team(team, season)["status"] != "confirmed":
+                errors.append(f"publication: team '{team}' is not an FBS member in {season} in the master catalog")
+    return errors
 
 
 def check(rec, root=ROOT, catalog=None, today=None):
@@ -236,6 +299,16 @@ def check(rec, root=ROOT, catalog=None, today=None):
                               "with the new evidence that justifies repeating it, or stop")
 
     approved, official = _approved_hosts(root), set(LIMITS["official_document_hosts"])
+    inst_rules = LIMITS["institution_sources"]
+    institutions = institution_hosts(root) if any(
+        e.get("label") == "V" for c in rec.get("claims") or [] for e in c.get("evidence") or []) else {}
+    inst_docs = set()
+    work = root / "research/autonomous/work" / str(rec.get("cycle_id", ""))
+    if rec.get("cycle_id") and work.is_dir():
+        copies = [p.name for p in work.rglob("*") if p.suffix.lower() in inst_rules["forbidden_copy_suffixes"]]
+        if copies:
+            errors.append("retention: store extracted facts with their URL, not copies of pages or documents ("
+                          + ", ".join(sorted(copies)[:5]) + ")")
     data_hashes = {d.get("path"): d.get("sha256") for d in rec.get("data") or []}
     for d in rec.get("data") or []:
         p = root / d.get("path", "")
@@ -264,7 +337,18 @@ def check(rec, root=ROOT, catalog=None, today=None):
             if any(host == h or host.endswith("." + h) for h in LIMITS["excluded_hosts"]):
                 errors.append(f"{tag}: {host} is an excluded source")
             elif label == "V" and host and host not in official and host not in approved:
-                errors.append(f"{tag}: {host} is not an official or approved host; a new source needs owner approval")
+                school = next((t for h, t in institutions.items() if _matches(host, h)), None)
+                if school is None:
+                    errors.append(f"{tag}: {host} is not an official or approved host, nor a verified official "
+                                  "university source in the institution directory; a new source needs owner approval")
+                else:
+                    inst_docs.add(ref.split("#")[0])
+                    if school not in (c.get("teams") or []) and school.lower() not in (c.get("text") or "").lower():
+                        errors.append(f"{tag}: {host} is {school}'s official site; it verifies facts about {school} "
+                                      "only (name the school in the claim, or use a conference or NCAA source)")
+                    if not e.get("accessed"):
+                        errors.append(f"{tag}: official university sources need the access date ('accessed') for "
+                                      "attribution")
             if label == "V" and _internal(ref):
                 errors.append(f"{tag}: an internal research document cannot be cited as verified evidence ({ref})")
         support = [e for e in evidence if e.get("label") in LIMITS["supporting_labels"]
@@ -307,6 +391,10 @@ def check(rec, root=ROOT, catalog=None, today=None):
             errors.append(f"{tag}: credible sources disagree; record the claim as 'contested' with both sides")
         if kind in ("hypothetical", "unresolved_hypothesis", "reconstructed_forecast") and status == "established":
             errors.append(f"{tag}: a {kind} cannot be established knowledge")
+    if len(inst_docs) > inst_rules["max_documents_per_cycle"]:
+        errors.append(f"official university sources: {len(inst_docs)} documents exceed the "
+                      f"{inst_rules['max_documents_per_cycle']} per cycle (no bulk collection)")
+    errors.extend(publication_problems(rec.get("publication"), rec, root, catalog))
     if verdict == "supported" and not any(
             (c.get("status") not in ("rejected", "unverified", "contested")) for c in rec.get("claims") or []):
         errors.append("verdict: 'supported' needs at least one supported claim; insufficient evidence is 'inconclusive'")
@@ -409,7 +497,12 @@ def file_record(rec, root=ROOT):
     return []
 
 
+REVIEWABLE = ("researcher_finding", "independently_reviewed", "reviewed_with_qualifications")
+
+
 def review(cycle_id, rev):
+    """Review a finding. A finding already reviewed may be reviewed again later (a challenge): every review is kept
+    and the latest one decides what the application shows, so a later rejection withdraws a published finding."""
     path = CYCLES / f"{cycle_id}.json"
     rec = _load(path, None)
     if rec is None:
@@ -418,17 +511,29 @@ def review(cycle_id, rev):
     reviewer = rev.get("reviewer_session") or os.environ.get("CLAUDE_CODE_REMOTE_SESSION_ID", "")
     if not reviewer or reviewer == rec.get("researcher_session"):
         errors.append("independence: the reviewer must be a different session from the researcher")
+    if rec.get("status") not in REVIEWABLE:
+        errors.append(f"a finding with status '{rec.get('status')}' cannot be reviewed")
     if rev.get("outcome") not in ("upheld", "qualified", "rejected"):
         errors.append("outcome must be upheld, qualified or rejected")
     if not rev.get("checks"):
         errors.append("the review must list what it re-checked (reproduction, grounding, sources, contrary evidence)")
+    pc = rev.get("publication_check")
+    if rec.get("publication") is not None or pc is not None:
+        if pc not in ("approved", "revised", "withheld"):
+            errors.append("publication_check must be approved, revised or withheld when the finding has a "
+                          "publication block")
+        if pc == "revised":
+            errors.extend(publication_problems(rev.get("publication"), rec))
     if errors:
         return errors
     rev.update({"cycle_id": cycle_id, "reviewer_session": reviewer, "reviewed_at": now().isoformat()})
-    _dump(REVIEWS / f"R-{cycle_id}.json", rev)
+    n = len(rec.get("review_history") or [])
+    name = f"R-{cycle_id}" if n == 0 else f"R-{cycle_id}.{n + 1}"
+    _dump(REVIEWS / f"{name}.json", rev)
     rec["status"] = {"upheld": "independently_reviewed", "qualified": "reviewed_with_qualifications",
                      "rejected": "quarantined"}[rev["outcome"]]
-    rec.setdefault("review_history", []).append({"review": f"R-{cycle_id}", "outcome": rev["outcome"]})
+    rec.setdefault("review_history", []).append({"review": name, "outcome": rev["outcome"],
+                                                 "reviewed_at": rev["reviewed_at"]})
     if rev["outcome"] == "rejected":
         _dump(QUARANTINE / f"{cycle_id}.json", {"quarantined_at": now().isoformat(), "reason": "rejected on review",
                                                  "corrections": rev.get("corrections", []), "record": rec})
@@ -484,7 +589,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="cycle.py")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("preflight"); p.add_argument("--pinned", required=True)
-    sub.add_parser("select"); sub.add_parser("digest"); sub.add_parser("unreviewed")
+    sub.add_parser("select"); sub.add_parser("digest"); sub.add_parser("unreviewed"); sub.add_parser("sources")
     g = sub.add_parser("ground"); g.add_argument("type", choices=["game", "team", "person"])
     for a in ("--season", "--team", "--opponent", "--week", "--score", "--name", "--program", "--role"):
         g.add_argument(a)
@@ -502,6 +607,11 @@ def main(argv=None):
         return 0
     if args.cmd == "unreviewed":
         print(json.dumps(unreviewed()))
+        return 0
+    if args.cmd == "sources":
+        rows = [{"team": e.get("team"), "hosts": e.get("hosts"), "verified": not institution_problems(e),
+                 "problems": institution_problems(e)} for e in institution_entries()]
+        print(json.dumps(rows, indent=1))
         return 0
     if args.cmd == "digest":
         digest()

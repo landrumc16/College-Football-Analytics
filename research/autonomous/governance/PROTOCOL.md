@@ -18,18 +18,30 @@ Throughout, `T` means `research/autonomous/governance/cycle.py`.
    - re-run its scripts and compare outputs;
    - re-ground its subjects;
    - check each cited source's host and label;
-   - search for contrary evidence.
+   - search for contrary evidence;
+   - if the finding has a `publication` block, check that it says no more than the claims support, in plain
+     football language. Set `publication_check` to `approved`, `revised` (give the corrected block as
+     `publication`) or `withheld` (the app then shows the question and the full summary instead).
 3. Write `reviews/draft-<id>.json` with these fields:
 
    ```
    {"outcome": "upheld|qualified|rejected",
     "checks": [...],
     "notes": "...",
-    "corrections": [...]}
+    "corrections": [...],
+    "publication_check": "approved|revised|withheld",   (only when the finding has a publication block)
+    "publication": {...}}                               (only when revised)
    ```
 
 4. Run `python3 T review <id> <file>`.
 5. A rejection quarantines the finding and keeps the original.
+6. If no finding awaits review and you find a genuine error in an already-reviewed finding, you may challenge it with
+   the same command (`python3 T review <id> <file>`). Every review is kept; the latest decides what is published.
+7. Institution directory: if `python3 T sources` lists an entry another session recorded that is not yet confirmed,
+   re-read its evidence page; if it still links the host to the school, set `confirmed` to
+   `{"session": "<your session>", "at": "<UTC time>"}`. If it does not, record why in `notes` on the entry and leave
+   it unconfirmed. You may add an entry for another FBS school only from an official conference or NCAA page you
+   read in this cycle; another session must confirm it. Commit the directory with your cycle.
 
 ## 2. Select
 
@@ -87,7 +99,15 @@ Work only in `research/autonomous/work/<cycle_id>/`, and write scripts there.
    - `usage` (`minutes`, `web_requests`, `cfbd_calls`, `paid`);
    - `reserved_samples_touched` (`false`);
    - `unresolved`, `secondary_questions` (at most 2), `depth`;
-   - `started_at`, `finished_at`, `researcher_session` (`$CLAUDE_CODE_REMOTE_SESSION_ID`).
+   - `started_at`, `finished_at`, `researcher_session` (`$CLAUDE_CODE_REMOTE_SESSION_ID`);
+   - `publication`, for any finding fans could use: `headline` (plain football language, at most 110 characters),
+     `summary` (one or two sentences, at most 420 characters), `categories` (from `publication.categories` in
+     limits.json), `teams` (exact FBS school names the finding is about; empty for league-wide findings) and `season`.
+     It must say no more than the verdict, confidence and claim statuses support: name the uncertainty, phrase open
+     questions as open, keep past seasons in the past tense. Wording such as "proves", "always" or "definitely" is
+     refused. It is shown only after independent review approves it.
+   - For a V source on an official university site: `accessed` (UTC date) on the evidence item; the claim must
+     name that school.
 2. Run `python3 T check <record>` and fix genuine errors. Never weaken a claim's evidence labels to pass.
 3. Run `python3 T file <record>`. A failed check quarantines the record and counts an attempt.
 

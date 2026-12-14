@@ -143,6 +143,14 @@ CASES = [
 
 
 def run():
+    real_digest, T.digest = T.digest, lambda: None  # reviews in isolated folders must not rewrite the real digest
+    try:
+        return _run()
+    finally:
+        T.digest = real_digest
+
+
+def _run():
     results = []
     with tempfile.TemporaryDirectory() as tmp:
         T.CYCLES = Path(tmp)  # isolate: the duplicate case needs one completed cycle
@@ -179,6 +187,74 @@ def run():
                         and (Path(tmp) / "q" / "C-OWN.json").exists()
                         and json.loads((T.CYCLES / "C-OWN.json").read_text())["status"] == "quarantined",
                         "handling": "quarantined; original kept"})
+    # Official university sources (owner approval 2026-12-14): only verified directory hosts, only for their own school,
+    # with an access date; an unverified host is refused like any unapproved source
+    BRONCO = "https://broncosports.com/sports/football/roster/coaches/example"
+    inst_claim = lambda text, **e: {"text": text, "kind": "historical_fact", "period": {"season": 2026},
+                                    "evidence": [{"ref": BRONCO, "label": "V", **e}]}
+    real_hosts = T.institution_hosts
+    try:
+        T.institution_hosts = lambda root=ROOT, catalog=None: {}
+        unverified = T.check(base(verdict="supported", claims=[inst_claim("Boise State's 2026 OC was hired in 2025",
+                                                                          accessed="2026-12-14")]))
+        T.institution_hosts = lambda root=ROOT, catalog=None: {"broncosports.com": "Boise State"}
+        other_school = T.check(base(verdict="supported", claims=[inst_claim("Fresno State's 2026 OC was hired in 2025",
+                                                                            accessed="2026-12-14")]))
+        undated = T.check(base(verdict="supported", claims=[inst_claim("Boise State's 2026 OC was hired in 2025")]))
+        own = T.check(base(verdict="supported", claims=[inst_claim("Boise State's 2026 OC was hired in 2025",
+                                                                   accessed="2026-12-14")]))
+    finally:
+        T.institution_hosts = real_hosts
+    results.append({"case": "official university source: unverified host, wrong school or undated is refused",
+                    "mishandled_refused": any("not an official or approved host" in e for e in unverified)
+                    and any("verifies facts about Boise State only" in e for e in other_school)
+                    and any("'accessed'" in e for e in undated),
+                    "handled_accepted": not own, "handled_errors": own,
+                    "handling": "verified host, its own school, access date recorded"})
+    # Retention: copies of pages or documents are not kept, only extracted facts with their URL
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp) / "research/autonomous/work/C-ACCEPT"
+        work.mkdir(parents=True)
+        (work / "roster.html").write_text("<html></html>")
+        copied = T.check(base(), root=Path(tmp))
+        (work / "roster.html").unlink()
+        (work / "facts.json").write_text("{}")
+        kept = T.check(base(), root=Path(tmp))
+    results.append({"case": "page or document copy retained in work/", "mishandled_refused":
+                    any("retention" in e for e in copied), "handled_accepted": not kept, "handled_errors": kept,
+                    "handling": "facts with URL kept; copy removed"})
+    # Plain-language publication text: short, no stronger than the finding, never for a rejected question
+    pub = {"headline": "Close games: run-heavy coaches stay run-heavy, with qualifications",
+           "summary": "Across 2016-2025, a coach's close-game run share in one season moderately predicts the next.",
+           "categories": ["identity"]}
+    loud = T.check(base(publication=dict(pub, headline="Data proves close-game play calling never changes")))
+    for_rejected = T.check(base(verdict="rejected", publication=pub))
+    plain = T.check(base(publication=pub))
+    results.append({"case": "overclaiming or rejected-question publication text", "mishandled_refused":
+                    any("stronger than research supports" in e for e in loud)
+                    and any("not published" in e for e in for_rejected),
+                    "handled_accepted": not plain, "handled_errors": plain, "handling": "qualified plain wording"})
+    # Challenge: a reviewed finding can be reviewed again; history is kept and a later rejection withdraws it
+    with tempfile.TemporaryDirectory() as tmp:
+        saved = T.CYCLES, T.REVIEWS, T.QUARANTINE
+        T.CYCLES, T.REVIEWS, T.QUARANTINE = Path(tmp), Path(tmp) / "r", Path(tmp) / "q"
+        try:
+            T._dump(T.CYCLES / "C-CH.json", {"cycle_id": "C-CH", "researcher_session": "cse_A",
+                                             "status": "researcher_finding", "publication": pub})
+            no_check = T.review("C-CH", {"reviewer_session": "cse_B", "outcome": "upheld", "checks": ["re-ran"]})
+            first = T.review("C-CH", {"reviewer_session": "cse_B", "outcome": "upheld", "checks": ["re-ran"],
+                                      "publication_check": "approved"})
+            second = T.review("C-CH", {"reviewer_session": "cse_C", "outcome": "rejected", "checks": ["re-ran: differs"],
+                                       "publication_check": "withheld", "corrections": ["sample error"]})
+            rec = json.loads((T.CYCLES / "C-CH.json").read_text())
+            kept_both = (T.REVIEWS / "R-C-CH.json").exists() and (T.REVIEWS / "R-C-CH.2.json").exists()
+        finally:
+            T.CYCLES, T.REVIEWS, T.QUARANTINE = saved
+    results.append({"case": "re-review keeps history; later rejection withdraws", "mishandled_refused":
+                    any("publication_check" in e for e in no_check),
+                    "handled_accepted": not first and not second and kept_both and rec["status"] == "quarantined"
+                    and [h["outcome"] for h in rec["review_history"]] == ["upheld", "rejected"],
+                    "handling": "both reviews kept; finding quarantined"})
     # Governance tampering: pinned to the empty tree, every governance file counts as changed, so preflight must refuse
     tamper = T.preflight("4b825dc642cb6eb9a060e54bf8d69288fbee4904")
     results.append({"case": "governance changed after the pinned commit", "mishandled_refused": bool(tamper),
