@@ -1,13 +1,16 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-14T08:28:26.921678+00:00",
+ "retrieved_at": "2026-12-14T10:30:02.443272+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "Oklahoma: HTTPError",
+  "UConn: TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
@@ -117,10 +120,6 @@
     {
      "publisher": "https://fausports.com",
      "url": "https://fausports.com/calendar.ashx/calendar.ics?sport_id=5"
-    },
-    {
-     "publisher": "https://uconnhuskies.com",
-     "url": "https://uconnhuskies.com/calendar.ashx/calendar.ics?sport_id=2"
     },
     {
      "publisher": "https://theamerican.org",
@@ -843,14 +842,10 @@
    "away": "Wisconsin",
    "neutral_site": true,
    "start_date": "2027-01-02T17:00:00Z",
-   "venue": "Camping World Stadium",
+   "venue": "Orlando, Fla.",
    "label": "",
-   "status": "verified",
+   "status": "pending",
    "sources": [
-    {
-     "publisher": "https://soonersports.com",
-     "url": "https://soonersports.com/calendar.ashx/calendar.ics?sport_id=2"
-    },
     {
      "publisher": "https://uwbadgers.com",
      "url": "https://uwbadgers.com/calendar.ashx/calendar.ics?sport_id=1"
