@@ -51,7 +51,8 @@
    "relevance": "Challenges an earlier institutional finding before it is relied on.",
    "value": 3,
    "feasibility": 3,
-   "urgency": 2
+   "urgency": 2,
+   "claimed_at": "2026-12-14T08:15:00+00:00"
   },
   {
    "id": "Q-005",
@@ -92,7 +93,7 @@
   },
   {
    "id": "Q-008",
-   "status": "open",
+   "status": "rejected",
    "depth": 0,
    "origin": "External submission, 2026-12-14",
    "pillar": "history",
@@ -101,7 +102,8 @@
    "value": 3,
    "feasibility": 3,
    "urgency": 2,
-   "triage_note": "Triage note C-20261214T0202Z-Q-001: cycle.py ground game --season 2019 --team \"Texas Tech\" --opponent Alabama returned not_found. The premise (a 2019 31-28 win) fails grounding; the next cycle that selects it should file it as rejected."
+   "triage_note": "Triage note C-20261214T0202Z-Q-001: cycle.py ground game --season 2019 --team \"Texas Tech\" --opponent Alabama returned not_found. The premise (a 2019 31-28 win) fails grounding; the next cycle that selects it should file it as rejected.",
+   "closed_by": "C-20261214T0812Z-Q-008"
   },
   {
    "id": "Q-009",

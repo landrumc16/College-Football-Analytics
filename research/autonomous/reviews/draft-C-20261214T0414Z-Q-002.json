@@ -1,0 +1,16 @@
+{
+ "outcome": "upheld",
+ "checks": [
+  "Re-ran decline.py and sensitivity.py (python3 -I) at 2026-12-14T08:1xZ: decline.json (sha256 c56b3d67...e9de) and sensitivity.json (e686b318...4d5f) reproduced byte-identical; every number in the summary and claims 1-3 matches them.",
+  "cycle.py check on the filed record: ok; all 19 input hashes (team-games 2016-2024, foundation, returning-2017..2024, portability_study.py) match.",
+  "Reserved samples: decline.py filters season_type == regular via a patched ps.load and loads seasons 2016-2024 and returning-2017..2024 only; portability_study.season_table computes opponent adjustment and percentiles within one season, so no 2025 (R-2025-W6-14) or postseason (R-POST) row enters.",
+  "Grounding: the finding names no individual game, school or person; all claims are FBS-wide aggregates, so no subject needed re-grounding.",
+  "Sources: only retained repository data (D) plus one internal document labelled I in an unresolved_hypothesis; no web hosts; no fact claim rests on internal text.",
+  "Contrary evidence, alternative specifications (reviews/C-20261214T0414Z-Q-002-check.py, team-clustered bootstrap 1000 reps): adding the ppd percentile two seasons prior gives change coefficient -4.74 [-9.08,-0.37] vs -4.83 [-9.36,-0.26] for M1 on the same 827 rows (no regression-to-the-mean artefact); adding returning passing PPA share -5.64 [-9.88,-1.36]; quadratic returning -5.41 [-9.69,-1.27]; dropping the lowest-decile returning change seasons -5.38 [-10.11,-1.10]. None moves the coefficient toward the 'supported' threshold.",
+  "Disclosed fragility re-confirmed: excluding 2020-21 target seasons gives d1 -4.23 [-8.87,+0.34]; the finding states this in evidence_against and in the knowledge update.",
+  "Timing: preregistration says written 04:15 UTC and the record was committed 04:16:30 with started_at 04:12; there is no separate earlier commit of the preregistration, so its precedence over results cannot be independently verified (same limitation applies to every cycle so far)."
+ ],
+ "notes": "The preregistered verdict (contradicted) reproduces exactly and survives four alternative specifications, including a returning-passing (quarterback-continuity) control and a two-seasons-prior level control. The finding already discloses its main weaknesses (2020-21 sensitivity, returning production as a possible mediator, unobserved coordinator changes) and keeps the confidence at low-moderate, which is appropriate. The knowledge-update wording does not overstate the result. Upheld; the two-season-prior sample (n=827) excludes 2017 targets, so the slightly smaller coefficient there reflects sample composition, not the extra control.",
+ "corrections": [],
+ "reviewer_session": "cse_01BjZComaZWoTVQHaxWiE4Tw"
+}

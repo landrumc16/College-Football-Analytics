@@ -1,0 +1,56 @@
+{
+ "M1_reproduced": {
+  "n": 974,
+  "n_change": 196,
+  "change_coef": -5.59,
+  "ci95": [
+   -9.72,
+   -1.37
+  ]
+ },
+ "A_plus_two_seasons_prior": {
+  "n": 827,
+  "n_change": 164,
+  "change_coef": -4.74,
+  "ci95": [
+   -9.08,
+   -0.37
+  ]
+ },
+ "A_base_M1_same_rows": {
+  "n": 827,
+  "n_change": 164,
+  "change_coef": -4.83,
+  "ci95": [
+   -9.36,
+   -0.26
+  ]
+ },
+ "B_plus_returning_passing": {
+  "n": 974,
+  "n_change": 196,
+  "change_coef": -5.64,
+  "ci95": [
+   -9.88,
+   -1.36
+  ]
+ },
+ "C_returning_squared": {
+  "n": 974,
+  "n_change": 196,
+  "change_coef": -5.41,
+  "ci95": [
+   -9.69,
+   -1.27
+  ]
+ },
+ "D_drop_lowest_decile_change_returning": {
+  "n": 955,
+  "n_change": 177,
+  "change_coef": -5.38,
+  "ci95": [
+   -10.11,
+   -1.1
+  ]
+ }
+}

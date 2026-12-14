@@ -1,0 +1,167 @@
+{
+ "cycle_id": "C-20261214T0812Z-Q-008",
+ "item_id": "Q-008",
+ "question": "How did Texas Tech's 31-28 regular-season win over Alabama in 2019 shape its later passing identity?",
+ "pillar": "history",
+ "relevance": "Historical case study of a program-defining upset (external submission).",
+ "existing_knowledge": [
+  "Triage note on Q-008 (C-20261214T0202Z-Q-001): grounding returned not_found.",
+  "No prior cycle or library document describes a Texas Tech-Alabama game."
+ ],
+ "expected_value": "None if the premise is false; filing the rejection keeps a fabricated game out of the knowledge base.",
+ "permitted_sources": [
+  "master catalog (cycle.py ground) and retained team-games; no web requests"
+ ],
+ "limits": {
+  "minutes": 75,
+  "web_requests": 25,
+  "cfbd_calls": 0,
+  "paid": 0
+ },
+ "completion_criteria": "Ground the subject game; if not found, file as rejected per PROTOCOL section 3.",
+ "period": {
+  "start": "2019",
+  "end": "2019"
+ },
+ "hypothesis": "Premise check only: a 2019 regular-season Texas Tech 31, Alabama 28 game exists.",
+ "method": "cycle.py ground game --season 2019 --team \"Texas Tech\" --opponent Alabama (and 2018-2026); schedule_check.py lists both teams' complete 2019 schedules and any meeting 2016-2026 in research/v8/team-games.",
+ "verdict": "rejected",
+ "confidence": "high",
+ "summary": "Rejected at grounding: the master catalog holds no 2019 Texas Tech-Alabama game, and none in any season 2016-2026. Texas Tech's retained 2019 schedule is 12 regular-season games (4-8; opponents Montana State through Texas) and Alabama's 13 games do not include Texas Tech. The question's premise is false; nothing about its consequences was investigated.",
+ "claims": [
+  {
+   "text": "Texas Tech defeated Alabama 31-28 in the 2019 regular season.",
+   "kind": "historical_fact",
+   "status": "rejected",
+   "period": {
+    "start": "2019",
+    "end": "2019"
+   },
+   "grounding": {
+    "type": "game",
+    "args": {
+     "season": 2019,
+     "team": "Texas Tech",
+     "opponent": "Alabama"
+    }
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261214T0812Z-Q-008/schedule_check.json",
+     "label": "D",
+     "stance": "against",
+     "note": "no such game in either team's 2019 schedule"
+    }
+   ]
+  },
+  {
+   "text": "Texas Tech's retained 2019 schedule has 12 regular-season games (4-8: Montana State, UTEP, Arizona, Oklahoma, Oklahoma State, Baylor, Iowa State, Kansas, West Virginia, TCU, Kansas State, Texas); Alabama is not among them, and no Texas Tech-Alabama game appears in the retained team-games for 2016-2026.",
+   "kind": "historical_fact",
+   "period": {
+    "start": "2016",
+    "end": "2026"
+   },
+   "grounding": {
+    "type": "game",
+    "args": {
+     "season": 2019,
+     "team": "Texas Tech",
+     "opponent": "Oklahoma"
+    }
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261214T0812Z-Q-008/schedule_check.json",
+     "label": "D",
+     "stance": "for",
+     "note": "texas_tech_2019, texas_tech_vs_alabama_2016_2026"
+    }
+   ]
+  }
+ ],
+ "evidence_for": [],
+ "evidence_against": [
+  "Master catalog grounding 2018-2026: not_found in every season.",
+  "Retained 2019 schedules of both teams (schedule_check.json)."
+ ],
+ "data": [
+  {
+   "path": "research/v8/team-games/2016.json.gz",
+   "sha256": "f2dd3c891d3ef378b8bcdd2de66323c01a7bdf60e59f792fef63cc8ce672fa84",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2017.json.gz",
+   "sha256": "fd01bb200bf8a345c99cd3f247b01d321320afed190fb3ccbf012d9085334cab",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2018.json.gz",
+   "sha256": "a995ce2630d1170c69835fb872be483308bc8cbc0dea9731994b8f4d5ae4e424",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2019.json.gz",
+   "sha256": "9b9a06ce8eb677abbe7e890caa44621e3942c32c129efd1e01ce8d625aebe093",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2020.json.gz",
+   "sha256": "663639b9d769260ed0543b55ac85627d147d049092c40e209ff5ea094675edf7",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2021.json.gz",
+   "sha256": "dfff79b19ef73d6838b75c459f97894b1184b0617b9f58af38c969958a7ed27e",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2022.json.gz",
+   "sha256": "574d471c1c1b435f63da3c2f95dbcda3be7af3e597ff5cce35680d2b2558b593",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2023.json.gz",
+   "sha256": "cf3cb3f7b0970027e50b748b18b38b53db081f761f950a9b473123486294a15e",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2024.json.gz",
+   "sha256": "38ae77023a06522a1b8e137fbfc094724393743c65b126abd9ccc531d5751771",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2025.json.gz",
+   "sha256": "9f3ad8b8469012a1109632dc3fad2cb7ce5b60c897d16bb28432d29008ce57da",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2026.json.gz",
+   "sha256": "76f364d2b25439b07d97bfb8576bd90407ba98ccc2d8f2b78491eb15523963d8",
+   "role": "input"
+  },
+  {
+   "path": "research/autonomous/work/C-20261214T0812Z-Q-008/schedule_check.json",
+   "sha256": "671b540c5aad8bb79c7f2413473a202fb22b476f4852c84aaa7c8656ecdb690b",
+   "role": "output of schedule_check.py"
+  }
+ ],
+ "scripts": [
+  "research/autonomous/work/C-20261214T0812Z-Q-008/schedule_check.py"
+ ],
+ "usage": {
+  "minutes": 3,
+  "web_requests": 0,
+  "cfbd_calls": 0,
+  "paid": 0
+ },
+ "reserved_samples_touched": false,
+ "unresolved": [
+  "If the submitter meant a different game (another opponent, season or a non-retained exhibition), it would need a new, grounded question."
+ ],
+ "secondary_questions": [],
+ "depth": 0,
+ "started_at": "2026-12-14T08:13:00+00:00",
+ "finished_at": "2026-12-14T08:14:27+00:00",
+ "researcher_session": "cse_01BjZComaZWoTVQHaxWiE4Tw"
+}
