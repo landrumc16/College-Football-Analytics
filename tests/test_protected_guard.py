@@ -95,7 +95,7 @@ def test_reviewed_release_manifests_and_selection_are_per_branch():
     # Temporary v7-development event-driven release manifest (release preparation); remove after that merge.
     # The freshness-reliability manifest is the reviewed exception for that pull request (see the test below).
     manifests = guard.load_manifests(MANIFEST_DIR)
-    assert [m["head_ref"] for m in manifests] == ["feature/adaptive-poll-monitoring", "ai-research-adapter", "feature/authoritative-first-polls", "cfp-group-bid-disclosure", "hotfix/cfp-provider-round-labels", "data/restore-coaches-week14", "feature/compact-tables", "fix-conference-title-games", "fix/derived-analytics-freshness", "fix/essential-quota-floor", "fix/favorite-next-game", "fix/floor-publication-waves", "feature/free-poll-sources", "freshness-alert-flapping", "freshness-reliability", "fix/game-day-final-detection", "fix/sticky-tables-hype", "feature/hype-ranking-depth", "foundation/eighth-pass", "foundation/knowledge-architecture", "maintenance/library-integrity", "foundation/librarian-review", "foundation/library-administration", "foundation/ninth-pass", "foundation/operational-release", "foundation/seventh-pass", "foundation/stage2-operations", "foundation/tenth-pass", "chore/retire-legacy-spreadsheet", "maintenance/contributor-intake-20261213", "fix/missed-schedule-recovery", "fix/multisource-lifecycle", "fix/official-bracket-simulation", "feature/poll-publication-latency", "fix/poll-recovery-chain-safety", "fix/poll-site-team-names", "fix/poll-week-test-and-authoritative-polls", "feature/postseason-calendar-assignments", "feature/publication-independence", "fix/rapid-official-feed-dispatch", "fix/rapid-superseded-batch", "feature/research-bot", "research/ra10-implications", "fix/shared-acquisition-control", "fix/timely-acquisition", "feature/universal-ranking-acquisition", "hotfix/v10-live-audit-build-stamp", "v10-development", "v10-pass-b-sync", "v10-pass-b", "v10-pass-c", "v10-pass-d", "v7-development", "v9-development", "fix/watcher-test-network-isolation"]
+    assert [m["head_ref"] for m in manifests] == ["feature/adaptive-poll-monitoring", "ai-research-adapter", "feature/authoritative-first-polls", "cfp-group-bid-disclosure", "hotfix/cfp-provider-round-labels", "data/restore-coaches-week14", "feature/compact-tables", "fix-conference-title-games", "fix/derived-analytics-freshness", "fix/essential-quota-floor", "fix/favorite-next-game", "fix/floor-publication-waves", "feature/free-poll-sources", "freshness-alert-flapping", "freshness-reliability", "fix/game-day-final-detection", "fix/sticky-tables-hype", "feature/hype-ranking-depth", "foundation/eighth-pass", "foundation/knowledge-architecture", "maintenance/library-integrity", "foundation/librarian-review", "foundation/library-administration", "foundation/ninth-pass", "foundation/operational-release", "foundation/seventh-pass", "foundation/stage2-operations", "foundation/tenth-pass", "chore/retire-legacy-spreadsheet", "maintenance/contributor-intake-20261213", "fix/missed-schedule-recovery", "fix/multisource-lifecycle", "fix/official-bracket-simulation", "feature/poll-publication-latency", "fix/poll-recovery-chain-safety", "fix/poll-site-team-names", "fix/poll-week-test-and-authoritative-polls", "feature/postseason-calendar-assignments", "feature/publication-independence", "fix/rapid-official-feed-dispatch", "fix/rapid-superseded-batch", "feature/research-bot", "feature/research-knowledge-publication", "research/ra10-implications", "fix/shared-acquisition-control", "fix/timely-acquisition", "feature/universal-ranking-acquisition", "hotfix/v10-live-audit-build-stamp", "v10-development", "v10-pass-b-sync", "v10-pass-b", "v10-pass-c", "v10-pass-d", "v7-development", "v9-development", "fix/watcher-test-network-isolation"]
     release = next(m for m in manifests if m["head_ref"] == "v7-development")
     assert release["added_file_patterns"] == {} and release["modified_additive_only"] == {} and release["modified_exact"] == {}
     assert guard.select_manifest(manifests, "v7-development", True) is release
@@ -454,3 +454,20 @@ def test_librarian_review_manifest_touches_only_the_dormant_knowledge_package():
     assert paths and all(p.startswith(("src/cfa_knowledge/", "data/knowledge/")) for p in paths), paths
     assert "data/knowledge/library/librarian-review.json" in review["added_files"]
     assert all(len(v["sha256"]) == 64 for v in review["modified_exact"].values())
+
+
+def test_research_knowledge_manifest_pins_only_the_reviewed_home(monkeypatch):
+    m = _manifest("feature/research-knowledge-publication")
+    assert set(m["modified_exact"]) == {"web/src/EditorialHome.tsx"}
+    assert m["added_files"] == m["added_file_patterns"] == m["modified_additive_only"] == {}
+    assert m["modified_exact"]["web/src/EditorialHome.tsx"]["sha256"] == \
+        _manifest("v9-development")["modified_exact"]["web/src/EditorialHome.tsx"]["sha256"]
+    monkeypatch.setattr(guard, "file_sha256", lambda p: m["modified_exact"][p]["sha256"])
+    rows = [("M", "web/src/EditorialHome.tsx")]
+    approved, rejected = guard.evaluate(rows, m, "feature/research-knowledge-publication", True, none_removed)
+    assert len(approved) == 1 and not rejected
+    _, rejected = guard.evaluate(rows + [("M", "src/cfb_analytics/model.py"), ("M", "src/cfb_analytics/predictions.py")],
+                                 m, "feature/research-knowledge-publication", True, none_removed)
+    assert len(rejected) == 2
+    monkeypatch.setattr(guard, "file_sha256", lambda p: "0" * 64)          # any further edit after review
+    assert guard.evaluate(rows, m, "feature/research-knowledge-publication", True, none_removed)[1]

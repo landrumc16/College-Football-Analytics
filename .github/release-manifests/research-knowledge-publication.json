@@ -1,0 +1,13 @@
+{
+  "release": "Autonomous research knowledge publication (owner direction 2026-12-14): reviewed findings in Home Program Spotlight, Teams, Compare, Rankings, Playoffs and Research",
+  "head_ref": "feature/research-knowledge-publication",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "web/src/EditorialHome.tsx": {
+      "sha256": "94c4d3f1de2f87859e3b5685199cfe68f7bb619afe5cfe9dd098d0d938987dea",
+      "reason": "Owner-authorized 2026-12-14 (knowledge publication release preparation): one reviewed research insight inside Program Spotlight; no data, forecast or calculation change"
+    }
+  }
+}
