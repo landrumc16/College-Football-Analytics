@@ -184,7 +184,9 @@ def build(journal, config=None, now=None):
             held.append({'id': path.stem, 'reason': 'record is unreadable or does not match its file name'})
             continue
         cid = rec['cycle_id']
-        if rec.get('status') == 'quarantined':
+        # A withdrawn finding stays withdrawn: a quarantine record outranks any later status change, so a finding
+        # rejected on review cannot return to the application through another review.
+        if rec.get('status') == 'quarantined' or (base / 'quarantine' / f'{cid}.json').exists():
             q = _read(base / 'quarantine' / f'{cid}.json') or {}
             withdrawn.append({'id': cid, 'question': rec.get('question'),
                               'reason': q.get('corrections') or 'Rejected on independent review'})

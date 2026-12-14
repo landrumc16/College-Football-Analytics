@@ -245,3 +245,11 @@ def test_publication_cannot_touch_prediction_ranking_or_rating_code(tmp_path, mo
         path = root / 'src/cfb_analytics' / module
         if path.is_file():
             assert 'research-knowledge' not in path.read_text() and 'research_publication' not in path.read_text()
+
+
+def test_a_withdrawn_finding_cannot_return_through_a_later_review(tmp_path):
+    # The pinned governance lets a different session review any finding again; a quarantine record still wins.
+    j, config = _journal(tmp_path, [cycle('C-1', status='independently_reviewed')], [review('C-1', session='cse_C')],
+                         [{'cycle_id': 'C-1', 'corrections': ['Figure did not reproduce']}])
+    doc = P.build(j, config)
+    assert doc['notes'] == [] and doc['withdrawn'][0]['id'] == 'C-1'
