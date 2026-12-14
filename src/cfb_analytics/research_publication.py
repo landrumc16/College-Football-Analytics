@@ -191,6 +191,8 @@ def build(journal, config=None, now=None):
             withdrawn.append({'id': cid, 'question': rec.get('question'),
                               'reason': q.get('corrections') or 'Rejected on independent review'})
             continue
+        if rec.get('verdict') in ('rejected', 'redirected', 'suspended'):
+            continue                                   # never published, so never counted as awaiting review
         if rec.get('status') not in ELIGIBLE:
             held.append({'id': cid, 'reason': f"awaiting independent review ({rec.get('status')})"})
             continue

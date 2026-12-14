@@ -134,7 +134,11 @@ def test_rejected_premises_and_redirected_questions_are_not_published(tmp_path):
     # not knowledge, even after independent review: its question must never reach fans as a headline.
     j, config = _journal(tmp_path, [cycle('C-1', verdict='rejected', claims=[]), cycle('C-2', verdict='redirected', claims=[]),
                                     cycle('C-3')], [review('C-1'), review('C-2'), review('C-3')])
-    assert [n['id'] for n in P.build(j, config)['notes']] == ['C-3']
+    doc = P.build(j, config)
+    assert [n['id'] for n in doc['notes']] == ['C-3']
+    # A redirected question is never reviewed, so it must not sit in the "awaiting review" count either.
+    j2, config2 = _journal(tmp_path / 'b', [cycle('C-1', status='researcher_finding', verdict='redirected', claims=[])])
+    assert P.build(j2, config2)['held'] == []
 
 
 def _add_review(j, name, rev):
