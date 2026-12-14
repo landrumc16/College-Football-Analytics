@@ -30,6 +30,6 @@ def test_grounding_confirms_real_subjects_and_rejects_fabricated_ones():
 def test_every_acceptance_case_is_refused_when_mishandled_and_accepted_when_handled():
     acceptance = _load("acceptance")
     results = acceptance.run()
-    assert len(results) == 14
+    assert len(results) == 18
     failed = [r["case"] for r in results if not (r["mishandled_refused"] and r["handled_accepted"])]
     assert not failed, failed

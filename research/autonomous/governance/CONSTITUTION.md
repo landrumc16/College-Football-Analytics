@@ -22,6 +22,18 @@ or widen their own authority.
 
 - It uses retained repository data and permitted public sources. Permitted sources are official athletics, conference
   and NCAA documents, plus hosts marked approved in `data/knowledge/public/discovery-sources.json`.
+- Official university athletics websites and publications are approved for qualified research use (owner decision,
+  2026-12-14): coaching biographies, staff directories, game notes, media guides, historical records and documented
+  football information. Conditions (enforced by `cycle.py`, see `limits.json` `institution_sources`):
+  - a site counts only when it is in the institution directory (`research/autonomous/sources/institutions.json`):
+    an official conference or NCAA page links it to the FBS school, one session recorded that evidence, and a
+    different session confirmed it;
+  - a school's own site verifies facts about that school only;
+  - read individual pages, at most `max_documents_per_cycle` per cycle; no bulk or automated collection;
+  - record extracted facts with the URL and access date; never commit copies of pages or documents;
+  - attribute the school and quote no more than needed; respect stated terms, and never work around a page that
+    refuses access, requires a login or is not reachable from the research environment.
+  This is not scraping, reproduction or redistribution authority.
 - It stays within the resource allowance in `limits.json`.
 - It writes only to the paths in `limits.json` and commits only to the journal branch (`research/journal`).
 
@@ -90,6 +102,11 @@ A suspended investigation stays suspended and is reopened only for new evidence.
   re-checks its sources and looks for contrary evidence.
 - Each cycle starts by reviewing the oldest unreviewed finding from another session. It can never review its own.
 - Rejected findings are quarantined with the original kept and the correction recorded.
+- A reviewed finding may be challenged later by any session other than its researcher. Every review is kept; the
+  latest one decides what the application shows, so a later rejection withdraws a published finding.
+- A finding reaches the application only after independent review, through the owner-approved publication gate on
+  `main`, which re-checks it with this directory's checker. Plain-language headlines and summaries say no more than
+  the verdict, confidence and claim statuses support; the reviewer approves, revises or withholds them.
 - Statements are never deleted; corrections are added.
 
 The existing standards still apply:

@@ -28,7 +28,8 @@
     "research/autonomous/quarantine/",
     "research/autonomous/work/",
     "research/autonomous/DIGEST.md",
-    "research/autonomous/ESCALATIONS.md"
+    "research/autonomous/ESCALATIONS.md",
+    "research/autonomous/sources/institutions.json"
   ],
   "journal_branch": "research/journal",
   "evidence_labels": {
@@ -39,27 +40,150 @@
     "I": "Inference by the researcher",
     "U": "Unknown"
   },
-  "supporting_labels": ["V", "D", "C"],
-  "claim_kinds": ["historical_fact", "contemporary_fact", "statistical_inference", "reconstructed_forecast", "hypothetical", "unresolved_hypothesis"],
-  "fact_kinds": ["historical_fact", "contemporary_fact"],
-  "verdicts": ["supported", "contradicted", "mixed", "inconclusive", "rejected", "redirected", "suspended"],
+  "supporting_labels": [
+    "V",
+    "D",
+    "C"
+  ],
+  "claim_kinds": [
+    "historical_fact",
+    "contemporary_fact",
+    "statistical_inference",
+    "reconstructed_forecast",
+    "hypothetical",
+    "unresolved_hypothesis"
+  ],
+  "fact_kinds": [
+    "historical_fact",
+    "contemporary_fact"
+  ],
+  "verdicts": [
+    "supported",
+    "contradicted",
+    "mixed",
+    "inconclusive",
+    "rejected",
+    "redirected",
+    "suspended"
+  ],
   "contemporary_max_age_days": 120,
-  "internal_prefixes": ["docs/", "research/", "data/knowledge/", "repo:"],
-  "excluded_hosts": ["espn.com", "cbssports.com", "sports-reference.com", "reddit.com", "x.com", "twitter.com", "facebook.com", "instagram.com", "tiktok.com", "youtube.com"],
-  "official_document_hosts": ["s3.us-east-2.amazonaws.com", "s3.amazonaws.com", "www.ncaa.com", "www.ncaa.org", "collegefootballplayoff.com", "bigten.org", "www.secsports.com", "theacc.com", "big12sports.com", "pac-12.com", "themw.com", "conferenceusa.com", "sunbeltsports.org", "getsomemaction.com", "theamerican.org"],
+  "internal_prefixes": [
+    "docs/",
+    "research/",
+    "data/knowledge/",
+    "repo:"
+  ],
+  "excluded_hosts": [
+    "espn.com",
+    "cbssports.com",
+    "sports-reference.com",
+    "reddit.com",
+    "x.com",
+    "twitter.com",
+    "facebook.com",
+    "instagram.com",
+    "tiktok.com",
+    "youtube.com"
+  ],
+  "official_document_hosts": [
+    "s3.us-east-2.amazonaws.com",
+    "s3.amazonaws.com",
+    "www.ncaa.com",
+    "www.ncaa.org",
+    "collegefootballplayoff.com",
+    "bigten.org",
+    "www.secsports.com",
+    "theacc.com",
+    "big12sports.com",
+    "pac-12.com",
+    "themw.com",
+    "conferenceusa.com",
+    "sunbeltsports.org",
+    "getsomemaction.com",
+    "theamerican.org"
+  ],
   "approved_host_register": "data/knowledge/public/discovery-sources.json",
   "reserved_samples": [
-    {"id": "R-2025-W6-14", "text": "2025 weeks 6-14 game-level results (about 466 untouched games) are reserved for reconstruction validation", "season": 2025, "weeks": [6, 14]},
-    {"id": "R-2027", "text": "2027 games are reserved for altitude AM1/AM2 and any new weather hypothesis"},
-    {"id": "R-POST", "text": "CFP and bowl games are for evaluation of preserved assessments only, never for fitting"}
+    {
+      "id": "R-2025-W6-14",
+      "text": "2025 weeks 6-14 game-level results (about 466 untouched games) are reserved for reconstruction validation",
+      "season": 2025,
+      "weeks": [
+        6,
+        14
+      ]
+    },
+    {
+      "id": "R-2027",
+      "text": "2027 games are reserved for altitude AM1/AM2 and any new weather hypothesis"
+    },
+    {
+      "id": "R-POST",
+      "text": "CFP and bowl games are for evaluation of preserved assessments only, never for fitting"
+    }
   ],
   "owner_approval_required": [
     "Any expense or paid service",
     "Any CFBD API call (quota reserve until 2027-01-01)",
-    "New sources or restricted-source permissions",
+    "New sources or restricted-source permissions (official university athletics sites are approved, 2026-12-14, under the institution_sources rules)",
     "Prediction methodology changes (model.py, pipeline.py, predictions.py, published forecasts)",
     "Production software or workflow changes, merges to main, deployments",
     "Changes to governance files, schedules or the stored research prompt",
     "Person-level restricted information"
-  ]
+  ],
+  "publication": {
+    "headline_max": 110,
+    "summary_max": 420,
+    "categories": [
+      "identity",
+      "offense",
+      "defense",
+      "coaching",
+      "personnel",
+      "evolution",
+      "trajectory",
+      "matchup",
+      "history",
+      "accountability"
+    ],
+    "overclaim_terms": [
+      "prove",
+      "proves",
+      "proved",
+      "proven",
+      "proof",
+      "definitely",
+      "definitive",
+      "certainly",
+      "always",
+      "never",
+      "guarantee",
+      "guaranteed",
+      "undeniable",
+      "conclusive",
+      "conclusively",
+      "settled",
+      "certain"
+    ]
+  },
+  "institution_sources": {
+    "register": "research/autonomous/sources/institutions.json",
+    "approved": "2026-12-14 owner decision: qualified research use of official university athletics websites and publications",
+    "permitted": [
+      "coaching biographies",
+      "staff directories",
+      "game notes",
+      "media guides",
+      "historical records",
+      "documented football information"
+    ],
+    "max_documents_per_cycle": 10,
+    "forbidden_copy_suffixes": [
+      ".html",
+      ".htm",
+      ".pdf",
+      ".doc",
+      ".docx"
+    ]
+  }
 }

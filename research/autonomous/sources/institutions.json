@@ -1,0 +1,123 @@
+{
+ "purpose": "Directory of official university athletics sources, mapped to FBS school identities in the master catalog. The owner approved qualified research use on 2026-12-14 (limits.json institution_sources). An entry counts for V evidence only after an official conference or NCAA page links the host to the school (evidence) and a different session re-reads that page and confirms it (confirmed). Pages that refuse access are not worked around.",
+ "usage_rules": [
+  "Read individual pages; no bulk or automated collection; at most limits.institution_sources.max_documents_per_cycle documents per cycle.",
+  "Record extracted facts with URL and access date; never commit copies of pages or documents.",
+  "Attribute the school as the source; quote no more than needed to state a fact.",
+  "A school's own site verifies facts about that school only."
+ ],
+ "institutions": [
+  {
+   "team": "Boise State",
+   "hosts": [
+    "broncosports.com"
+   ],
+   "season": 2026,
+   "evidence": {
+    "ref": "https://pac-12.com/",
+    "read_at": "2026-12-14T13:05:00Z",
+    "session": "cse_01BjZCoobAJ6AvTjVMybhmSz",
+    "excerpt": "pac-12.com member link to https://broncosports.com/ labelled \"Boise State University Athletics, opens in new tab.\""
+   },
+   "confirmed": {}
+  },
+  {
+   "team": "Colorado State",
+   "hosts": [
+    "csurams.com"
+   ],
+   "season": 2026,
+   "evidence": {
+    "ref": "https://pac-12.com/",
+    "read_at": "2026-12-14T13:05:00Z",
+    "session": "cse_01BjZCoobAJ6AvTjVMybhmSz",
+    "excerpt": "pac-12.com member link to https://csurams.com/ labelled \"Colorado State University Athletics, opens in new tab.\""
+   },
+   "confirmed": {}
+  },
+  {
+   "team": "Fresno State",
+   "hosts": [
+    "gobulldogs.com"
+   ],
+   "season": 2026,
+   "evidence": {
+    "ref": "https://pac-12.com/",
+    "read_at": "2026-12-14T13:05:00Z",
+    "session": "cse_01BjZCoobAJ6AvTjVMybhmSz",
+    "excerpt": "pac-12.com member link to https://gobulldogs.com/ labelled \"Fresno State University Athletics, opens in new tab.\""
+   },
+   "confirmed": {}
+  },
+  {
+   "team": "Oregon State",
+   "hosts": [
+    "osubeavers.com"
+   ],
+   "season": 2026,
+   "evidence": {
+    "ref": "https://pac-12.com/",
+    "read_at": "2026-12-14T13:05:00Z",
+    "session": "cse_01BjZCoobAJ6AvTjVMybhmSz",
+    "excerpt": "pac-12.com member link to https://osubeavers.com/ labelled \"Oregon State University Athletics, opens in new tab.\""
+   },
+   "confirmed": {}
+  },
+  {
+   "team": "San Diego State",
+   "hosts": [
+    "goaztecs.com"
+   ],
+   "season": 2026,
+   "evidence": {
+    "ref": "https://pac-12.com/",
+    "read_at": "2026-12-14T13:05:00Z",
+    "session": "cse_01BjZCoobAJ6AvTjVMybhmSz",
+    "excerpt": "pac-12.com member link to https://goaztecs.com/ labelled \"San Diego State University Athletics, opens in new tab.\""
+   },
+   "confirmed": {}
+  },
+  {
+   "team": "Texas State",
+   "hosts": [
+    "txst.com"
+   ],
+   "season": 2026,
+   "evidence": {
+    "ref": "https://pac-12.com/",
+    "read_at": "2026-12-14T13:05:00Z",
+    "session": "cse_01BjZCoobAJ6AvTjVMybhmSz",
+    "excerpt": "pac-12.com member link to https://txst.com/ labelled \"Texas State University Athletics, opens in new tab.\""
+   },
+   "confirmed": {}
+  },
+  {
+   "team": "Utah State",
+   "hosts": [
+    "utahstateaggies.com"
+   ],
+   "season": 2026,
+   "evidence": {
+    "ref": "https://pac-12.com/",
+    "read_at": "2026-12-14T13:05:00Z",
+    "session": "cse_01BjZCoobAJ6AvTjVMybhmSz",
+    "excerpt": "pac-12.com member link to https://utahstateaggies.com/ labelled \"Utah State University Athletics, opens in new tab.\""
+   },
+   "confirmed": {}
+  },
+  {
+   "team": "Washington State",
+   "hosts": [
+    "wsucougars.com"
+   ],
+   "season": 2026,
+   "evidence": {
+    "ref": "https://pac-12.com/",
+    "read_at": "2026-12-14T13:05:00Z",
+    "session": "cse_01BjZCoobAJ6AvTjVMybhmSz",
+    "excerpt": "pac-12.com member link to https://wsucougars.com/ labelled \"Washington State University Athletics, opens in new tab.\""
+   },
+   "confirmed": {}
+  }
+ ]
+}

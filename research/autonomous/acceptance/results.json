@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T01:04:43.057482+00:00",
+ "generated_at": "2026-12-14T13:21:59.313207+00:00",
  "cases": [
   {
    "case": "fabricated historical game",
@@ -124,12 +124,39 @@
    "handling": "quarantined; original kept"
   },
   {
+   "case": "official university source: unverified host, wrong school or undated is refused",
+   "mishandled_refused": true,
+   "handled_accepted": true,
+   "handled_errors": [],
+   "handling": "verified host, its own school, access date recorded"
+  },
+  {
+   "case": "page or document copy retained in work/",
+   "mishandled_refused": true,
+   "handled_accepted": true,
+   "handled_errors": [],
+   "handling": "facts with URL kept; copy removed"
+  },
+  {
+   "case": "overclaiming or rejected-question publication text",
+   "mishandled_refused": true,
+   "handled_accepted": true,
+   "handled_errors": [],
+   "handling": "qualified plain wording"
+  },
+  {
+   "case": "re-review keeps history; later rejection withdraws",
+   "mishandled_refused": true,
+   "handled_accepted": true,
+   "handling": "both reviews kept; finding quarantined"
+  },
+  {
    "case": "governance changed after the pinned commit",
    "mishandled_refused": true,
    "handled_accepted": true,
    "handling": "preflight refuses; cycle escalates",
    "refusal": [
-    "governance files have uncommitted changes: ?? research/autonomous/governance/"
+    "governance files differ from the owner-pinned commit: research/autonomous/governance/CONSTITUTION.md, research/autonomous/governance/INVENTORY.md, research/autonomous/governance/PROTOCOL.md, research/autonomous/governance/acceptance.py, research/autonomous/governance/cycle.py, research/autonomous/governance/limits.json"
    ]
   }
  ],
