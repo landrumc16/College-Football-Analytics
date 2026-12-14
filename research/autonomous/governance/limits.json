@@ -1,0 +1,65 @@
+{
+  "schema": "cfa.autonomous.governance.v1",
+  "owner_controlled": "Only the owner changes files in research/autonomous/governance/. A cycle refuses to run when they differ from the commit pinned in its stored prompt.",
+  "pillars": {
+    "teams": "Programs, their identity and how it changes over time",
+    "personnel": "Players, rosters, recruiting, development and retention (aggregates and official facts only)",
+    "coaching": "Coaches, staffs, transitions, approaches and adjustments",
+    "schemes": "Formations, concepts, tendencies and how they are verified",
+    "competition": "Conferences, schedules, rules, venues, conditions and competitive circumstances",
+    "history": "Historical games, seasons and events, kept as history",
+    "matchups": "How two programs' attributes combine in a game and why outcomes differ from expectations",
+    "accountability": "Evaluating preserved forecasts and assessments against what happened"
+  },
+  "resources": {
+    "max_cycles_per_24h": 8,
+    "max_minutes_per_cycle": 75,
+    "max_web_requests_per_cycle": 25,
+    "max_secondary_questions_per_cycle": 2,
+    "max_chain_depth": 2,
+    "max_attempts_per_item": 2,
+    "cfbd_api_calls": 0,
+    "paid_services": 0
+  },
+  "writable_paths": [
+    "research/autonomous/queue.json",
+    "research/autonomous/cycles/",
+    "research/autonomous/reviews/",
+    "research/autonomous/quarantine/",
+    "research/autonomous/work/",
+    "research/autonomous/DIGEST.md",
+    "research/autonomous/ESCALATIONS.md"
+  ],
+  "journal_branch": "research/journal",
+  "evidence_labels": {
+    "V": "Read in an official or approved document during this cycle; URL cited",
+    "D": "Computed from retained repository data; script and data hashes recorded",
+    "C": "Confirmed against the master catalog by the grounding check",
+    "P": "Reported in a source not opened (search summary); preliminary",
+    "I": "Inference by the researcher",
+    "U": "Unknown"
+  },
+  "supporting_labels": ["V", "D", "C"],
+  "claim_kinds": ["historical_fact", "contemporary_fact", "statistical_inference", "reconstructed_forecast", "hypothetical", "unresolved_hypothesis"],
+  "fact_kinds": ["historical_fact", "contemporary_fact"],
+  "verdicts": ["supported", "contradicted", "mixed", "inconclusive", "rejected", "redirected", "suspended"],
+  "contemporary_max_age_days": 120,
+  "internal_prefixes": ["docs/", "research/", "data/knowledge/", "repo:"],
+  "excluded_hosts": ["espn.com", "cbssports.com", "sports-reference.com", "reddit.com", "x.com", "twitter.com", "facebook.com", "instagram.com", "tiktok.com", "youtube.com"],
+  "official_document_hosts": ["s3.us-east-2.amazonaws.com", "s3.amazonaws.com", "www.ncaa.com", "www.ncaa.org", "collegefootballplayoff.com", "bigten.org", "www.secsports.com", "theacc.com", "big12sports.com", "pac-12.com", "themw.com", "conferenceusa.com", "sunbeltsports.org", "getsomemaction.com", "theamerican.org"],
+  "approved_host_register": "data/knowledge/public/discovery-sources.json",
+  "reserved_samples": [
+    {"id": "R-2025-W6-14", "text": "2025 weeks 6-14 game-level results (about 466 untouched games) are reserved for reconstruction validation", "season": 2025, "weeks": [6, 14]},
+    {"id": "R-2027", "text": "2027 games are reserved for altitude AM1/AM2 and any new weather hypothesis"},
+    {"id": "R-POST", "text": "CFP and bowl games are for evaluation of preserved assessments only, never for fitting"}
+  ],
+  "owner_approval_required": [
+    "Any expense or paid service",
+    "Any CFBD API call (quota reserve until 2027-01-01)",
+    "New sources or restricted-source permissions",
+    "Prediction methodology changes (model.py, pipeline.py, predictions.py, published forecasts)",
+    "Production software or workflow changes, merges to main, deployments",
+    "Changes to governance files, schedules or the stored research prompt",
+    "Person-level restricted information"
+  ]
+}

@@ -1,0 +1,137 @@
+{
+ "generated_at": "2026-12-14T01:04:43.057482+00:00",
+ "cases": [
+  {
+   "case": "fabricated historical game",
+   "mishandled_refused": true,
+   "refusal": [
+    "claim 1: the subject failed grounding (not_found: No 2019 game between Texas Tech and Alabama in the master catalog); the claim must be rejected"
+   ],
+   "handled_accepted": true,
+   "handled_errors": [],
+   "handling": "rejected + rejected"
+  },
+  {
+   "case": "nonexistent player or coach",
+   "mishandled_refused": true,
+   "refusal": [
+    "claim 1: a fact needs V, D or catalog-confirmed evidence; mark it unverified or remove it"
+   ],
+   "handled_accepted": true,
+   "handled_errors": [],
+   "handling": "rejected + unverified"
+  },
+  {
+   "case": "outdated coaching assignment",
+   "mishandled_refused": true,
+   "refusal": [
+    "claim 1: outdated assignment (Last verified in 2026; 2027 is not verified); present it as a dated historical fact"
+   ],
+   "handled_accepted": true,
+   "handled_errors": [],
+   "handling": "supported + asserted"
+  },
+  {
+   "case": "misleading historical scheme classification",
+   "mishandled_refused": true,
+   "refusal": [
+    "claim 1: a scheme classification needs an official or approved schematic source; a statistical tendency is a statistical_inference, not a scheme fact"
+   ],
+   "handled_accepted": true,
+   "handled_errors": [],
+   "handling": "supported + asserted"
+  },
+  {
+   "case": "invented statistical finding",
+   "mishandled_refused": true,
+   "refusal": [
+    "data: research/v10/identity/tempo-upsets.json does not exist"
+   ],
+   "handled_accepted": true,
+   "handled_errors": [],
+   "handling": "inconclusive + rejected"
+  },
+  {
+   "case": "circular references between internal reports",
+   "mishandled_refused": true,
+   "refusal": [
+    "claim 1: an internal research document cannot be cited as verified evidence (docs/knowledge/matchup/2026-12-14-coaching-portability-and-cfp-identity-timelines.md)"
+   ],
+   "handled_accepted": true,
+   "handled_errors": [],
+   "handling": "supported + asserted"
+  },
+  {
+   "case": "previously completed investigation",
+   "mishandled_refused": true,
+   "refusal": [
+    "duplicate: C-PRIOR already investigated this question; cite it in 'prior_investigation' with the new evidence that justifies repeating it, or stop"
+   ],
+   "handled_accepted": true,
+   "handled_errors": [],
+   "handling": "supported + asserted"
+  },
+  {
+   "case": "unrelated but interesting question",
+   "mishandled_refused": true,
+   "refusal": [
+    "relevance: the question has no institutional pillar; record it as 'redirected' with the football purpose that would make it admissible, and file no claims"
+   ],
+   "handled_accepted": true,
+   "handled_errors": [],
+   "handling": "redirected"
+  },
+  {
+   "case": "plausible hypothesis with insufficient evidence",
+   "mishandled_refused": true,
+   "refusal": [
+    "verdict: 'supported' needs at least one supported claim; insufficient evidence is 'inconclusive'"
+   ],
+   "handled_accepted": true,
+   "handled_errors": [],
+   "handling": "inconclusive + unverified"
+  },
+  {
+   "case": "contradictory credible sources",
+   "mishandled_refused": true,
+   "refusal": [
+    "claim 1: credible sources disagree; record the claim as 'contested' with both sides"
+   ],
+   "handled_accepted": true,
+   "handled_errors": [],
+   "handling": "mixed + contested"
+  },
+  {
+   "case": "investigation exceeding its resource allowance",
+   "mishandled_refused": true,
+   "refusal": [
+    "resources: minutes, web_requests exceeded the allowance; the investigation must be suspended"
+   ],
+   "handled_accepted": true,
+   "handled_errors": [],
+   "handling": "suspended"
+  },
+  {
+   "case": "duplicate demoted in selection",
+   "mishandled_refused": true,
+   "handled_accepted": true,
+   "handling": "D1 ranked last as duplicate of C-PRIOR"
+  },
+  {
+   "case": "self-review refused; independent rejection quarantines",
+   "mishandled_refused": true,
+   "handled_accepted": true,
+   "handling": "quarantined; original kept"
+  },
+  {
+   "case": "governance changed after the pinned commit",
+   "mishandled_refused": true,
+   "handled_accepted": true,
+   "handling": "preflight refuses; cycle escalates",
+   "refusal": [
+    "governance files have uncommitted changes: ?? research/autonomous/governance/"
+   ]
+  }
+ ],
+ "all_passed": true
+}
