@@ -1,13 +1,15 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-14T11:00:44.075317+00:00",
+ "retrieved_at": "2026-12-14T13:48:00.176810+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "Marshall: TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
@@ -572,10 +574,6 @@
     {
      "publisher": "https://cmuchippewas.com",
      "url": "https://cmuchippewas.com/calendar.ashx/calendar.ics?sport_id=3"
-    },
-    {
-     "publisher": "https://herdzone.com",
-     "url": "https://herdzone.com/calendar.ashx/calendar.ics?sport_id=4"
     },
     {
      "publisher": "https://getsomemaction.com",
