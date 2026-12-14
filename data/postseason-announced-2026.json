@@ -1,13 +1,15 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-14T01:06:56.828246+00:00",
+ "retrieved_at": "2026-12-14T07:57:56.369034+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "UConn: TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
@@ -117,10 +119,6 @@
     {
      "publisher": "https://fausports.com",
      "url": "https://fausports.com/calendar.ashx/calendar.ics?sport_id=5"
-    },
-    {
-     "publisher": "https://uconnhuskies.com",
-     "url": "https://uconnhuskies.com/calendar.ashx/calendar.ics?sport_id=2"
     },
     {
      "publisher": "https://theamerican.org",
