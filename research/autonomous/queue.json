@@ -43,7 +43,7 @@
   },
   {
    "id": "Q-004",
-   "status": "open",
+   "status": "closed",
    "depth": 0,
    "origin": "2026-12-14 coaching-transitions study, section 3",
    "pillar": "coaching",
@@ -52,7 +52,7 @@
    "value": 3,
    "feasibility": 3,
    "urgency": 2,
-   "claimed_at": "2026-12-14T08:15:00+00:00"
+   "closed_by": "C-20261214T0815Z-Q-004"
   },
   {
    "id": "Q-005",
@@ -177,6 +177,30 @@
    "relevance": "Distinguishes turmoil from installation as the source of the first-year cost.",
    "value": 2,
    "feasibility": 2,
+   "urgency": 1
+  },
+  {
+   "id": "C-20261214T0815Z-Q-004-S1",
+   "status": "backlog",
+   "origin": "C-20261214T0815Z-Q-004",
+   "depth": 1,
+   "pillar": "coaching",
+   "question": "Does adding regular-season defensive performance (points per drive allowed, opponent-adjusted) to the survival model reduce the lasting-cohort year-4 offensive gain beyond selection?",
+   "relevance": "The Q-004 null omits defense; if retention also selects on defense that correlates with later offense, the staff effect is smaller than estimated.",
+   "value": 2,
+   "feasibility": 3,
+   "urgency": 1
+  },
+  {
+   "id": "C-20261214T0815Z-Q-004-S2",
+   "status": "backlog",
+   "origin": "C-20261214T0815Z-Q-004",
+   "depth": 1,
+   "pillar": "coaching",
+   "question": "Is the installation-horizon correlation between year-1 and year-3 offensive excess (r = 0.40) larger than ordinary program windows conditioned on reaching year 3 would show?",
+   "relevance": "The year-1 signal is used to judge first-year staffs; it is measured only on survivors and may share the same selection artefact.",
+   "value": 2,
+   "feasibility": 3,
    "urgency": 1
   }
  ]

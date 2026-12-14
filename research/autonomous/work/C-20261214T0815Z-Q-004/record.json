@@ -1,0 +1,251 @@
+{
+ "cycle_id": "C-20261214T0815Z-Q-004",
+ "item_id": "Q-004",
+ "question": "Do the lasting-cohort tenure gains exceed what selection on early noise alone would produce (a survivorship simulation)?",
+ "pillar": "coaching",
+ "relevance": "Challenges an earlier institutional finding before it is relied on.",
+ "existing_knowledge": [
+  "docs/knowledge/matchup/2026-12-14-coaching-transitions-and-game-situations.md sections 1 and 3: lasting cohort (tenures 2016-2022 lasting 4+ seasons) year-4 excess ppd +13.0, passing +12.7, rushing +9.0; the document says the cohort is successful by selection and shown only for shape, but no selection null was computed.",
+  "research/v10/identity/coaching-transitions.json: intent-to-treat year-4 excess ppd +3.5 [-0.8, 8.4], passing +6.2 [1.5, 10.8]; installation horizon r(year1, year3) = 0.40 for ppd.",
+  "C-20261214T0414Z-Q-002 (upheld on review): first-year offensive penalty of about -5.6 percentile points persists after returning production.",
+  "No prior survivorship simulation in research/ or prior cycles."
+ ],
+ "expected_value": "Decides whether \"staffs that last improve the offense by year 4\" can be used in matchup analysis of established staffs, or is mostly an artefact of who keeps the job.",
+ "permitted_sources": [
+  "retained repository data only: research/v8/team-games 2016-2024, research/v6/foundation.json.gz, research/v10/identity/portability_study.py; no web requests"
+ ],
+ "limits": {
+  "minutes": 75,
+  "web_requests": 25,
+  "cfbd_calls": 0,
+  "paid": 0,
+  "reserved": "postseason (R-POST) and all 2025 data (R-2025-W6-14) excluded"
+ },
+ "completion_criteria": "Preregistered rule (preregistration.md, pushed in bba24fb before analysis) applied to ppd year-4 gain G = observed - survival-weighted null; suspend if fewer than 30 lasting tenures.",
+ "period": {
+  "start": "2016",
+  "end": "2024",
+  "note": "tenure starts 2017-2021 (prior season 2016-2020), followed to year 4 (<= 2024); regular season; 2025 and postseason excluded"
+ },
+ "preregistration": "research/autonomous/work/C-20261214T0815Z-Q-004/preregistration.md (commit bba24fb, 2026-12-14 08:15:43 UTC)",
+ "hypothesis": "H: the lasting cohort's year-4 offensive excess exceeds what survival selection on years 1-3 performance (offense ppd excess and win percentage) would produce in ordinary program trajectories.",
+ "method": "Regular-season opponent-adjusted offensive percentiles (portability_study.season_table, regular season) 2016-2024; excess vs all-program lag-k regression expectation. Observed: 96 unambiguous tenure starts 2017-2021, 54 lasting 4 seasons. Selection model: logistic of lasting on ppd excess years 1-3 and win pct years 1-3, fitted on the tenures. Null: 455 non-tenure-start program windows 2017-2021, weighted by their fitted survival probability. G = O - N; 2000-rep team-clustered bootstrap with refit. Preregistered sensitivities: null including start windows; ppd-only selection. Post-hoc: count coaches retained into year 4 but changed in-season as lasting.",
+ "verdict": "supported",
+ "confidence": "moderate",
+ "summary": "The lasting-cohort offensive gains are partly real and partly selection. Lasting tenures (54 of 96 starts, 2017-2021) reach +14.5 percentile points of points-per-drive excess in year 4; ordinary program trajectories weighted by the same survival selection reach only +4.3, leaving a gain of +10.2 (team-clustered CI 2.9 to 17.3), so selection explains about 30% (preregistered verdict: supported). Passing (+10.9) and rushing (+8.4) gains also exceed selection by year 4. In years 2-3, though, about 60% of the cohort's excess is what selection alone produces and the gains are not separable from it. A post-hoc check finds the cohort definition also selects on year 4 itself (coaches changed during year 4 are excluded): counting them lowers the ppd gain to +7.9 (CI 0.6 to 14.8) and rushing becomes indistinguishable from zero. Of the year-4 ppd excess under the published cohort definition (+14.5 here), about 30% (primary) to 45% (post-hoc, +7.9 remaining) is not a staff effect.",
+ "claims": [
+  {
+   "text": "Of 96 unambiguous head-coach tenure starts in 2017-2021, 54 lasted four seasons. Their year-4 regular-season points-per-drive excess is +14.5 percentile points (CI 8.5 to 20.6); ordinary program windows weighted by the fitted survival selection on years 1-3 reach +4.3 (CI 0.2 to 8.7). The gain beyond selection is +10.2 (CI 2.9 to 17.3); selection accounts for about 30% of the observed excess.",
+   "kind": "statistical_inference",
+   "period": {
+    "start": "2016",
+    "end": "2024",
+    "note": "tenure starts 2017-2021 (prior season 2016-2020), followed to year 4 (<= 2024); regular season; 2025 and postseason excluded"
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261214T0815Z-Q-004/survivorship.json",
+     "label": "D",
+     "stance": "for",
+     "note": "results.primary.table.ppd_adj.year4"
+    }
+   ]
+  },
+  {
+   "text": "Year-4 gains beyond selection for passing success +10.9 (CI 4.3 to 18.0) and rushing success +8.4 (CI 1.7 to 14.7); both preregistered sensitivities (null including tenure-start windows; selection on ppd only) keep all three year-4 lower bounds above zero (ppd +9.3 and +10.7).",
+   "kind": "statistical_inference",
+   "period": {
+    "start": "2016",
+    "end": "2024",
+    "note": "tenure starts 2017-2021 (prior season 2016-2020), followed to year 4 (<= 2024); regular season; 2025 and postseason excluded"
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261214T0815Z-Q-004/survivorship.json",
+     "label": "D",
+     "stance": "for",
+     "note": "results.*.table.*.year4"
+    }
+   ]
+  },
+  {
+   "text": "In tenure years 2 and 3 the lasting cohort's offensive excess (ppd +9.0 and +14.0) is mostly what selection produces (null +5.6 and +8.3); gains beyond selection of +3.4 (CI -3.0 to 9.3) and +5.7 (CI -0.2 to 11.0) are not distinguishable from zero.",
+   "kind": "statistical_inference",
+   "period": {
+    "start": "2016",
+    "end": "2024",
+    "note": "tenure starts 2017-2021 (prior season 2016-2020), followed to year 4 (<= 2024); regular season; 2025 and postseason excluded"
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261214T0815Z-Q-004/survivorship.json",
+     "label": "D",
+     "stance": "for",
+     "note": "results.primary.table.ppd_adj.year2, year3"
+    }
+   ]
+  },
+  {
+   "text": "Post-hoc: the cohort definition requires an unambiguous coach in year 4, so 4 coaches retained into year 4 but changed during it were excluded. Counting them as lasting lowers the year-4 gain beyond selection to ppd +7.9 (CI 0.6 to 14.8), passing +9.3 (CI 2.4 to 16.4) and rushing +6.4 (CI -0.3 to 12.9).",
+   "kind": "statistical_inference",
+   "period": {
+    "start": "2016",
+    "end": "2024",
+    "note": "tenure starts 2017-2021 (prior season 2016-2020), followed to year 4 (<= 2024); regular season; 2025 and postseason excluded"
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261214T0815Z-Q-004/sensitivity_posthoc.json",
+     "label": "D",
+     "stance": "against",
+     "note": "table.*.year4"
+    }
+   ]
+  },
+  {
+   "text": "Inference: staffs that last do improve offense beyond what keeping the job implies, but about 30-45% of the lasting-cohort year-4 offensive excess as published (+13.0 ppd, +12.7 passing, +9.0 rushing; 2016-2022 starts, postseason included) is selection rather than staff effect, and the cohort's year-2/3 shape should not be read as installation progress.",
+   "kind": "unresolved_hypothesis",
+   "period": {
+    "start": "2016",
+    "end": "2024",
+    "note": "tenure starts 2017-2021 (prior season 2016-2020), followed to year 4 (<= 2024); regular season; 2025 and postseason excluded"
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261214T0815Z-Q-004/survivorship.json",
+     "label": "D",
+     "stance": "for",
+     "note": "primary"
+    },
+    {
+     "ref": "research/autonomous/work/C-20261214T0815Z-Q-004/sensitivity_posthoc.json",
+     "label": "D",
+     "stance": "for",
+     "note": "post-hoc"
+    },
+    {
+     "ref": "docs/knowledge/matchup/2026-12-14-coaching-transitions-and-game-situations.md",
+     "label": "I",
+     "stance": "for",
+     "note": "figures being qualified; internal, not evidence"
+    }
+   ]
+  }
+ ],
+ "evidence_for": [
+  "Preregistered primary: ppd year-4 G = +10.2 [2.9, 17.3], lower bound > 0 -> supported; N/O = 0.30.",
+  "Both preregistered sensitivities keep the lower bound above zero (+3.2 and +3.8).",
+  "Passing and rushing year-4 gains have the same sign and size."
+ ],
+ "evidence_against": [
+  "Post-hoc: removing selection on year 4 itself (4 reclassified tenures) cuts the ppd gain to +7.9 with lower bound 0.6, and the rushing gain loses significance; the margin above zero is thin.",
+  "Selection on unmodelled factors (defense, recruiting, buyouts, administration) is not in the survival model; if those correlate with later offense, the null is too small and the gain too large [I].",
+  "Opposite-direction selection: successful coaches who leave for better jobs within four seasons drop out of the cohort, which would make the observed gain conservative [I]; coach identities are not held, so this cannot be measured [U].",
+  "Small sample: 54 lasting tenures from 5 start seasons including 2020; intervals are wide (gain CI spans roughly 3 to 17 points).",
+  "Excess uses lag-k regression expectations from all programs; programs that change coaches may revert differently, but the null windows share the same expectation, so this affects O and N alike [I]."
+ ],
+ "data": [
+  {
+   "path": "research/v8/team-games/2016.json.gz",
+   "sha256": "f2dd3c891d3ef378b8bcdd2de66323c01a7bdf60e59f792fef63cc8ce672fa84",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2017.json.gz",
+   "sha256": "fd01bb200bf8a345c99cd3f247b01d321320afed190fb3ccbf012d9085334cab",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2018.json.gz",
+   "sha256": "a995ce2630d1170c69835fb872be483308bc8cbc0dea9731994b8f4d5ae4e424",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2019.json.gz",
+   "sha256": "9b9a06ce8eb677abbe7e890caa44621e3942c32c129efd1e01ce8d625aebe093",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2020.json.gz",
+   "sha256": "663639b9d769260ed0543b55ac85627d147d049092c40e209ff5ea094675edf7",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2021.json.gz",
+   "sha256": "dfff79b19ef73d6838b75c459f97894b1184b0617b9f58af38c969958a7ed27e",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2022.json.gz",
+   "sha256": "574d471c1c1b435f63da3c2f95dbcda3be7af3e597ff5cce35680d2b2558b593",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2023.json.gz",
+   "sha256": "cf3cb3f7b0970027e50b748b18b38b53db081f761f950a9b473123486294a15e",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2024.json.gz",
+   "sha256": "38ae77023a06522a1b8e137fbfc094724393743c65b126abd9ccc531d5751771",
+   "role": "input"
+  },
+  {
+   "path": "research/v6/foundation.json.gz",
+   "sha256": "242145484807e3aedc4a80aa805cf2b6db5822cffbb701d43372613637bbb106",
+   "role": "input"
+  },
+  {
+   "path": "research/v10/identity/portability_study.py",
+   "sha256": "dc3b060267057cead9bfd1d9f83e0c648b8fde04fe946bc9d8fe0669a5d99aee",
+   "role": "input"
+  },
+  {
+   "path": "research/autonomous/work/C-20261214T0815Z-Q-004/survivorship.json",
+   "sha256": "224d94434b73ceb0e279aa6a342e39fe31688351e5cfa0a3035a9ab0b529ead6",
+   "role": "output"
+  },
+  {
+   "path": "research/autonomous/work/C-20261214T0815Z-Q-004/sensitivity_posthoc.json",
+   "sha256": "d8e77134eb827c21ffa2d04cccd905f902d9d0e752ff3cd0252596ba664053d7",
+   "role": "output"
+  }
+ ],
+ "scripts": [
+  "research/autonomous/work/C-20261214T0815Z-Q-004/survivorship.py",
+  "research/autonomous/work/C-20261214T0815Z-Q-004/sensitivity_posthoc.py"
+ ],
+ "usage": {
+  "minutes": 12,
+  "web_requests": 0,
+  "cfbd_calls": 0,
+  "paid": 0
+ },
+ "reserved_samples_touched": false,
+ "unresolved": [
+  "Defensive selection: whether adding regular-season defensive quality to the survival model changes the gain is [U] (season_table yields offense only).",
+  "Voluntary departures of successful coaches cannot be separated from firings without coach identities [U]."
+ ],
+ "secondary_questions": [
+  {
+   "pillar": "coaching",
+   "question": "Does adding regular-season defensive performance (points per drive allowed, opponent-adjusted) to the survival model reduce the lasting-cohort year-4 offensive gain beyond selection?",
+   "relevance": "The Q-004 null omits defense; if retention also selects on defense that correlates with later offense, the staff effect is smaller than estimated.",
+   "value": 2,
+   "feasibility": 3,
+   "urgency": 1
+  },
+  {
+   "pillar": "coaching",
+   "question": "Is the installation-horizon correlation between year-1 and year-3 offensive excess (r = 0.40) larger than ordinary program windows conditioned on reaching year 3 would show?",
+   "relevance": "The year-1 signal is used to judge first-year staffs; it is measured only on survivors and may share the same selection artefact.",
+   "value": 2,
+   "feasibility": 3,
+   "urgency": 1
+  }
+ ],
+ "depth": 0,
+ "started_at": "2026-12-14T08:15:00+00:00",
+ "finished_at": "2026-12-14T08:17:32+00:00",
+ "researcher_session": "cse_01BjZComaZWoTVQHaxWiE4Tw"
+}

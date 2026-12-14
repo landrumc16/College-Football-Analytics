@@ -1,0 +1,754 @@
+{
+ "question": "Q-004",
+ "seasons": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "excluded": [
+  "postseason (R-POST)",
+  "2025 (R-2025-W6-14)"
+ ],
+ "n_tenure_starts": 96,
+ "n_lasted_4": 54,
+ "n_null_windows_non_start": 455,
+ "n_null_windows_all": 551,
+ "start_seasons": [
+  2017,
+  2018,
+  2019,
+  2020,
+  2021
+ ],
+ "rho": {
+  "ppd_adj": {
+   "1": 0.457,
+   "2": 0.308,
+   "3": 0.297,
+   "4": 0.222
+  },
+  "pass_sr_adj": {
+   "1": 0.383,
+   "2": 0.25,
+   "3": 0.189,
+   "4": 0.173
+  },
+  "rush_sr_adj": {
+   "1": 0.413,
+   "2": 0.246,
+   "3": 0.292,
+   "4": 0.229
+  }
+ },
+ "results": {
+  "primary": {
+   "table": {
+    "ppd_adj": {
+     "year1": {
+      "observed_O": -1.3,
+      "ci_O": [
+       -7.7,
+       5.8
+      ],
+      "null_N": 3.5,
+      "ci_N": [
+       -1.6,
+       8.2
+      ],
+      "gain_G": -4.8,
+      "ci_G": [
+       -11.5,
+       2.0
+      ],
+      "null_share_N_over_O": -2.69
+     },
+     "year2": {
+      "observed_O": 9.0,
+      "ci_O": [
+       2.2,
+       15.8
+      ],
+      "null_N": 5.6,
+      "ci_N": [
+       -0.8,
+       12.3
+      ],
+      "gain_G": 3.4,
+      "ci_G": [
+       -3.0,
+       9.3
+      ],
+      "null_share_N_over_O": 0.62
+     },
+     "year3": {
+      "observed_O": 14.0,
+      "ci_O": [
+       6.4,
+       21.2
+      ],
+      "null_N": 8.3,
+      "ci_N": [
+       1.8,
+       15.0
+      ],
+      "gain_G": 5.7,
+      "ci_G": [
+       -0.2,
+       11.0
+      ],
+      "null_share_N_over_O": 0.59
+     },
+     "year4": {
+      "observed_O": 14.5,
+      "ci_O": [
+       8.5,
+       20.6
+      ],
+      "null_N": 4.3,
+      "ci_N": [
+       0.2,
+       8.7
+      ],
+      "gain_G": 10.2,
+      "ci_G": [
+       2.9,
+       17.3
+      ],
+      "null_share_N_over_O": 0.3
+     }
+    },
+    "pass_sr_adj": {
+     "year1": {
+      "observed_O": -0.2,
+      "ci_O": [
+       -7.7,
+       7.0
+      ],
+      "null_N": 1.9,
+      "ci_N": [
+       -2.6,
+       6.2
+      ],
+      "gain_G": -2.0,
+      "ci_G": [
+       -9.5,
+       5.3
+      ],
+      "null_share_N_over_O": -12.11
+     },
+     "year2": {
+      "observed_O": 8.6,
+      "ci_O": [
+       1.6,
+       15.3
+      ],
+      "null_N": 4.3,
+      "ci_N": [
+       -0.8,
+       9.8
+      ],
+      "gain_G": 4.3,
+      "ci_G": [
+       -2.6,
+       10.8
+      ],
+      "null_share_N_over_O": 0.5
+     },
+     "year3": {
+      "observed_O": 12.5,
+      "ci_O": [
+       5.3,
+       19.8
+      ],
+      "null_N": 6.6,
+      "ci_N": [
+       1.0,
+       12.3
+      ],
+      "gain_G": 5.9,
+      "ci_G": [
+       -1.1,
+       12.1
+      ],
+      "null_share_N_over_O": 0.53
+     },
+     "year4": {
+      "observed_O": 13.5,
+      "ci_O": [
+       7.6,
+       19.6
+      ],
+      "null_N": 2.7,
+      "ci_N": [
+       -1.5,
+       7.2
+      ],
+      "gain_G": 10.9,
+      "ci_G": [
+       4.3,
+       18.0
+      ],
+      "null_share_N_over_O": 0.2
+     }
+    },
+    "rush_sr_adj": {
+     "year1": {
+      "observed_O": 0.2,
+      "ci_O": [
+       -7.5,
+       8.2
+      ],
+      "null_N": 2.5,
+      "ci_N": [
+       -1.5,
+       6.2
+      ],
+      "gain_G": -2.3,
+      "ci_G": [
+       -10.8,
+       6.4
+      ],
+      "null_share_N_over_O": 11.1
+     },
+     "year2": {
+      "observed_O": 3.8,
+      "ci_O": [
+       -3.0,
+       10.1
+      ],
+      "null_N": 3.6,
+      "ci_N": [
+       -0.7,
+       8.2
+      ],
+      "gain_G": 0.1,
+      "ci_G": [
+       -6.2,
+       5.9
+      ],
+      "null_share_N_over_O": 0.97
+     },
+     "year3": {
+      "observed_O": 9.3,
+      "ci_O": [
+       1.5,
+       16.7
+      ],
+      "null_N": 5.3,
+      "ci_N": [
+       0.7,
+       9.7
+      ],
+      "gain_G": 4.0,
+      "ci_G": [
+       -3.3,
+       10.8
+      ],
+      "null_share_N_over_O": 0.57
+     },
+     "year4": {
+      "observed_O": 11.8,
+      "ci_O": [
+       5.7,
+       17.4
+      ],
+      "null_N": 3.4,
+      "ci_N": [
+       -0.3,
+       7.3
+      ],
+      "gain_G": 8.4,
+      "ci_G": [
+       1.7,
+       14.7
+      ],
+      "null_share_N_over_O": 0.29
+     }
+    }
+   },
+   "selection_coefs_standardized": [
+    0.287,
+    0.178,
+    0.006,
+    0.391,
+    -0.451,
+    0.257,
+    0.36
+   ]
+  },
+  "sens_a_null_includes_starts": {
+   "table": {
+    "ppd_adj": {
+     "year1": {
+      "observed_O": -1.3,
+      "ci_O": [
+       -7.9,
+       5.6
+      ],
+      "null_N": 2.6,
+      "ci_N": [
+       -2.3,
+       7.3
+      ],
+      "gain_G": -3.9,
+      "ci_G": [
+       -9.3,
+       1.9
+      ],
+      "null_share_N_over_O": -2.0
+     },
+     "year2": {
+      "observed_O": 9.0,
+      "ci_O": [
+       2.0,
+       16.0
+      ],
+      "null_N": 6.2,
+      "ci_N": [
+       0.0,
+       12.7
+      ],
+      "gain_G": 2.8,
+      "ci_G": [
+       -2.3,
+       7.9
+      ],
+      "null_share_N_over_O": 0.69
+     },
+     "year3": {
+      "observed_O": 14.0,
+      "ci_O": [
+       6.4,
+       21.0
+      ],
+      "null_N": 9.4,
+      "ci_N": [
+       3.0,
+       15.6
+      ],
+      "gain_G": 4.6,
+      "ci_G": [
+       -0.1,
+       9.0
+      ],
+      "null_share_N_over_O": 0.67
+     },
+     "year4": {
+      "observed_O": 14.5,
+      "ci_O": [
+       8.1,
+       20.4
+      ],
+      "null_N": 5.2,
+      "ci_N": [
+       1.3,
+       9.3
+      ],
+      "gain_G": 9.3,
+      "ci_G": [
+       3.2,
+       14.9
+      ],
+      "null_share_N_over_O": 0.36
+     }
+    },
+    "pass_sr_adj": {
+     "year1": {
+      "observed_O": -0.2,
+      "ci_O": [
+       -7.2,
+       7.1
+      ],
+      "null_N": 1.5,
+      "ci_N": [
+       -2.8,
+       5.5
+      ],
+      "gain_G": -1.6,
+      "ci_G": [
+       -7.5,
+       4.7
+      ],
+      "null_share_N_over_O": -9.54
+     },
+     "year2": {
+      "observed_O": 8.6,
+      "ci_O": [
+       1.4,
+       15.5
+      ],
+      "null_N": 5.1,
+      "ci_N": [
+       0.2,
+       10.6
+      ],
+      "gain_G": 3.5,
+      "ci_G": [
+       -2.3,
+       9.1
+      ],
+      "null_share_N_over_O": 0.59
+     },
+     "year3": {
+      "observed_O": 12.5,
+      "ci_O": [
+       5.2,
+       19.5
+      ],
+      "null_N": 7.6,
+      "ci_N": [
+       2.4,
+       13.1
+      ],
+      "gain_G": 4.9,
+      "ci_G": [
+       -0.7,
+       10.4
+      ],
+      "null_share_N_over_O": 0.61
+     },
+     "year4": {
+      "observed_O": 13.5,
+      "ci_O": [
+       7.3,
+       19.7
+      ],
+      "null_N": 4.2,
+      "ci_N": [
+       0.6,
+       8.1
+      ],
+      "gain_G": 9.4,
+      "ci_G": [
+       3.3,
+       15.3
+      ],
+      "null_share_N_over_O": 0.31
+     }
+    },
+    "rush_sr_adj": {
+     "year1": {
+      "observed_O": 0.2,
+      "ci_O": [
+       -7.5,
+       8.5
+      ],
+      "null_N": 2.0,
+      "ci_N": [
+       -1.8,
+       5.3
+      ],
+      "gain_G": -1.7,
+      "ci_G": [
+       -8.9,
+       5.6
+      ],
+      "null_share_N_over_O": 8.6
+     },
+     "year2": {
+      "observed_O": 3.8,
+      "ci_O": [
+       -3.0,
+       10.6
+      ],
+      "null_N": 3.8,
+      "ci_N": [
+       -0.7,
+       8.3
+      ],
+      "gain_G": -0.1,
+      "ci_G": [
+       -5.4,
+       5.3
+      ],
+      "null_share_N_over_O": 1.02
+     },
+     "year3": {
+      "observed_O": 9.3,
+      "ci_O": [
+       1.4,
+       17.0
+      ],
+      "null_N": 5.9,
+      "ci_N": [
+       1.7,
+       10.2
+      ],
+      "gain_G": 3.4,
+      "ci_G": [
+       -2.9,
+       9.4
+      ],
+      "null_share_N_over_O": 0.64
+     },
+     "year4": {
+      "observed_O": 11.8,
+      "ci_O": [
+       5.8,
+       17.7
+      ],
+      "null_N": 4.0,
+      "ci_N": [
+       0.5,
+       7.7
+      ],
+      "gain_G": 7.9,
+      "ci_G": [
+       2.5,
+       13.3
+      ],
+      "null_share_N_over_O": 0.34
+     }
+    }
+   },
+   "selection_coefs_standardized": [
+    0.287,
+    0.178,
+    0.006,
+    0.391,
+    -0.451,
+    0.257,
+    0.36
+   ]
+  },
+  "sens_b_ppd_only_selection": {
+   "table": {
+    "ppd_adj": {
+     "year1": {
+      "observed_O": -1.3,
+      "ci_O": [
+       -7.9,
+       5.8
+      ],
+      "null_N": 4.6,
+      "ci_N": [
+       -0.3,
+       8.8
+      ],
+      "gain_G": -5.9,
+      "ci_G": [
+       -11.9,
+       0.3
+      ],
+      "null_share_N_over_O": -3.51
+     },
+     "year2": {
+      "observed_O": 9.0,
+      "ci_O": [
+       1.8,
+       16.0
+      ],
+      "null_N": 5.7,
+      "ci_N": [
+       -0.8,
+       12.6
+      ],
+      "gain_G": 3.3,
+      "ci_G": [
+       -2.5,
+       9.2
+      ],
+      "null_share_N_over_O": 0.63
+     },
+     "year3": {
+      "observed_O": 14.0,
+      "ci_O": [
+       6.3,
+       21.0
+      ],
+      "null_N": 7.4,
+      "ci_N": [
+       0.5,
+       13.9
+      ],
+      "gain_G": 6.6,
+      "ci_G": [
+       1.5,
+       12.0
+      ],
+      "null_share_N_over_O": 0.53
+     },
+     "year4": {
+      "observed_O": 14.5,
+      "ci_O": [
+       7.9,
+       20.7
+      ],
+      "null_N": 3.8,
+      "ci_N": [
+       -0.5,
+       8.1
+      ],
+      "gain_G": 10.7,
+      "ci_G": [
+       3.8,
+       17.5
+      ],
+      "null_share_N_over_O": 0.26
+     }
+    },
+    "pass_sr_adj": {
+     "year1": {
+      "observed_O": -0.2,
+      "ci_O": [
+       -7.5,
+       7.5
+      ],
+      "null_N": 3.1,
+      "ci_N": [
+       -0.9,
+       6.7
+      ],
+      "gain_G": -3.3,
+      "ci_G": [
+       -10.3,
+       4.4
+      ],
+      "null_share_N_over_O": -20.08
+     },
+     "year2": {
+      "observed_O": 8.6,
+      "ci_O": [
+       1.6,
+       15.6
+      ],
+      "null_N": 4.3,
+      "ci_N": [
+       -0.9,
+       10.0
+      ],
+      "gain_G": 4.3,
+      "ci_G": [
+       -2.2,
+       10.5
+      ],
+      "null_share_N_over_O": 0.5
+     },
+     "year3": {
+      "observed_O": 12.5,
+      "ci_O": [
+       5.0,
+       19.7
+      ],
+      "null_N": 5.6,
+      "ci_N": [
+       0.0,
+       11.1
+      ],
+      "gain_G": 6.9,
+      "ci_G": [
+       0.0,
+       13.5
+      ],
+      "null_share_N_over_O": 0.45
+     },
+     "year4": {
+      "observed_O": 13.5,
+      "ci_O": [
+       7.4,
+       19.5
+      ],
+      "null_N": 2.3,
+      "ci_N": [
+       -1.7,
+       6.4
+      ],
+      "gain_G": 11.3,
+      "ci_G": [
+       4.3,
+       18.3
+      ],
+      "null_share_N_over_O": 0.17
+     }
+    },
+    "rush_sr_adj": {
+     "year1": {
+      "observed_O": 0.2,
+      "ci_O": [
+       -7.7,
+       8.0
+      ],
+      "null_N": 2.9,
+      "ci_N": [
+       -0.6,
+       6.2
+      ],
+      "gain_G": -2.7,
+      "ci_G": [
+       -10.8,
+       5.2
+      ],
+      "null_share_N_over_O": 12.79
+     },
+     "year2": {
+      "observed_O": 3.8,
+      "ci_O": [
+       -3.0,
+       10.1
+      ],
+      "null_N": 4.0,
+      "ci_N": [
+       -0.7,
+       8.6
+      ],
+      "gain_G": -0.2,
+      "ci_G": [
+       -6.3,
+       5.6
+      ],
+      "null_share_N_over_O": 1.06
+     },
+     "year3": {
+      "observed_O": 9.3,
+      "ci_O": [
+       1.5,
+       16.8
+      ],
+      "null_N": 4.9,
+      "ci_N": [
+       0.3,
+       9.4
+      ],
+      "gain_G": 4.4,
+      "ci_G": [
+       -2.5,
+       11.4
+      ],
+      "null_share_N_over_O": 0.53
+     },
+     "year4": {
+      "observed_O": 11.8,
+      "ci_O": [
+       5.8,
+       17.7
+      ],
+      "null_N": 2.9,
+      "ci_N": [
+       -1.1,
+       6.6
+      ],
+      "gain_G": 9.0,
+      "ci_G": [
+       2.6,
+       15.2
+      ],
+      "null_share_N_over_O": 0.24
+     }
+    }
+   },
+   "selection_coefs_standardized": [
+    0.273,
+    0.041,
+    0.181,
+    0.517
+   ]
+  }
+ },
+ "preregistered_verdict": "supported"
+}
