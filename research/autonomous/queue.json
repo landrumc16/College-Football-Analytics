@@ -107,7 +107,7 @@
   },
   {
    "id": "Q-009",
-   "status": "open",
+   "status": "rejected",
    "depth": 0,
    "origin": "External submission, 2026-12-14",
    "pillar": "schemes",
@@ -117,8 +117,8 @@
    "feasibility": 3,
    "urgency": 2,
    "triage_note": "Triage note C-20261214T0202Z-Q-001: \"Marcus Delaney\" as Iowa 2026 offensive coordinator is not_in_catalog (unverified). Nothing can be filed about this person unless an official Iowa document read in a cycle confirms the role.",
-   "claimed_at": "2026-12-14T12:17:00+00:00",
-   "claimed_by": "cse_01BjZCop7vioevpjDmzW4aSU (research desk B)"
+   "claimed_by": "cse_01BjZCop7vioevpjDmzW4aSU (research desk B)",
+   "closed_by": "C-20261214T1211Z-Q-009"
   },
   {
    "id": "Q-010",
@@ -204,6 +204,18 @@
    "value": 2,
    "feasibility": 3,
    "urgency": 1
+  },
+  {
+   "id": "C-20261214T1211Z-Q-009-N1",
+   "status": "open",
+   "depth": 1,
+   "origin": "C-20261214T1211Z-Q-009",
+   "pillar": "coaching",
+   "question": "Who is Iowa's 2026 offensive coordinator, verified in an official document on a listed host (Iowa or opponent game notes on s3 sidearm, or bigten.org)?",
+   "relevance": "Iowa is a 2026 CFP team; its coordinator is recorded [U] and was the subject of an unverified external submission (Q-009).",
+   "value": 2,
+   "feasibility": 2,
+   "urgency": 2
   }
  ]
 }

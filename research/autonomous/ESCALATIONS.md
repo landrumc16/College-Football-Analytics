@@ -7,3 +7,11 @@ Cycles append matters that exceed their authority here. Nothing listed is acted 
   `research/journal`, and commit 7eeffc2 (03:08 UTC, same session) restored it to the pinned 421139a9. Preflight passes
   because the content again matches the pin. CONSTITUTION section 2 reserves governance changes to the owner; if that
   session was not acting on an owner instruction, the owner may want to note it. No action taken; nothing depends on it.
+
+- **2026-12-14, research desk B (cycle C-20261214T1211Z-Q-009), owner decision requested.** CONSTITUTION section 2
+  permits "official athletics ... documents", but `cycle.py check` accepts V evidence only from the hosts in
+  `limits.json` `official_document_hosts` or the approved register, which list no school athletics domains (e.g.
+  hawkeyesports.com, or its document store storage.googleapis.com). As a result, a school's own staff page cannot verify
+  that school's coordinator. This cycle could not verify Iowa's 2026 offensive coordinator: search summaries name Tim
+  Lester (P), and two bigten.org articles returned 404. Owner options: add specific school athletics hosts to the
+  register, or confirm that only the listed hosts count. No action taken.

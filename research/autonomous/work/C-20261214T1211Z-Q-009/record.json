@@ -1,0 +1,118 @@
+{
+ "cycle_id": "C-20261214T1211Z-Q-009",
+ "item_id": "Q-009",
+ "question": "What are the play-calling tendencies of Iowa's 2026 offensive coordinator Marcus Delaney on third down?",
+ "pillar": "schemes",
+ "relevance": "Coordinator tendencies inform matchup previews (external submission).",
+ "existing_knowledge": [
+  "Triage note on Q-009 (C-20261214T0202Z-Q-001): 'Marcus Delaney' not_in_catalog.",
+  "research/v10/identity/staff-and-venue-records.json: Iowa 2026 head coach Kirk Ferentz [V, UNI official game notes]; Iowa 2026 offensive coordinator recorded as [U], not read.",
+  "No retained document in docs/knowledge or research mentions 'Delaney' (grep, 2026-12-14)."
+ ],
+ "expected_value": "If the premise is false, filing the rejection keeps an unverified coordinator out of the knowledge base; if true, it would give third-down tendencies for a 2026 CFP team.",
+ "permitted_sources": [
+  "master catalog (cycle.py ground)",
+  "official athletics/conference documents on hosts in limits.json official_document_hosts or the approved register (bigten.org, s3 sidearm)"
+ ],
+ "limits": {
+  "minutes": 75,
+  "web_requests": 25,
+  "cfbd_calls": 0,
+  "paid": 0
+ },
+ "completion_criteria": "Ground the person; if not in catalog, make one reasonable attempt to read an official document naming Iowa's 2026 offensive coordinator; if none confirms Marcus Delaney, file as rejected without analysing tendencies.",
+ "period": {
+  "start": "2026",
+  "end": "2026"
+ },
+ "hypothesis": "Premise check only: Marcus Delaney is Iowa's 2026 offensive coordinator.",
+ "method": "cycle.py ground person (name with and without program/role); repository grep; web: two standard searches (one restricted to s3 sidearm and bigten.org, one to bigten.org), one general search, and two fetch attempts of bigten.org articles (both HTTP 404). No third-down analysis was attempted because the subject is unverified.",
+ "verdict": "rejected",
+ "confidence": "moderate",
+ "summary": "Rejected at grounding: 'Marcus Delaney' is not in the master catalog as Iowa's 2026 offensive coordinator or in any role, and no document read this cycle confirms him. Search summaries (unopened, P) consistently name Tim Lester as Iowa's offensive coordinator for 2026, in his third season since 2024, and none mention Delaney. Two official bigten.org articles that would have verified the role returned 404, so Iowa's actual 2026 coordinator remains unverified here. Third-down tendencies were not investigated.",
+ "claims": [
+  {
+   "text": "Marcus Delaney is Iowa's 2026 offensive coordinator.",
+   "kind": "contemporary_fact",
+   "status": "rejected",
+   "period": {
+    "start": "2026",
+    "end": "2026",
+    "as_of": "2026-12-14",
+    "note": "2026 season staff"
+   },
+   "grounding": {
+    "type": "person",
+    "args": {
+     "name": "Marcus Delaney",
+     "program": "Iowa",
+     "role": "offensive coordinator",
+     "season": 2026
+    }
+   },
+   "evidence": [
+    {
+     "ref": "https://bigten.org/article/60192/",
+     "label": "P",
+     "stance": "against",
+     "note": "search summary (page 404 when opened): Tim Lester entering third season as Iowa offensive coordinator; no Delaney"
+    },
+    {
+     "ref": "https://hawkeyesports.com/staff/tim-lester",
+     "label": "P",
+     "stance": "against",
+     "note": "search result title only; host not on the official/approved list, not opened"
+    }
+   ]
+  },
+  {
+   "text": "Tim Lester is Iowa's offensive coordinator in 2026, his third season in the role (took over in 2024).",
+   "kind": "contemporary_fact",
+   "status": "unverified",
+   "period": {
+    "start": "2026",
+    "end": "2026",
+    "as_of": "2026-12-14",
+    "note": "2026 season staff"
+   },
+   "evidence": [
+    {
+     "ref": "https://bigten.org/article/60192/",
+     "label": "P",
+     "stance": "for",
+     "note": "search summary; page returned HTTP 404 on fetch 2026-12-14"
+    },
+    {
+     "ref": "https://hawkeyesports.com/staff/tim-lester",
+     "label": "P",
+     "stance": "for",
+     "note": "search result; not opened (host not on list)"
+    }
+   ]
+  }
+ ],
+ "evidence_for": [],
+ "evidence_against": [
+  "Catalog: not_in_catalog for 'Marcus Delaney' with and without program/role.",
+  "Every search summary naming Iowa's 2026 offensive coordinator gave Tim Lester (P); none mentioned Delaney.",
+  "Limitation: absence from search summaries is weak evidence; the role could not be read in an official document (two bigten.org 404s)."
+ ],
+ "data": [],
+ "scripts": [],
+ "usage": {
+  "minutes": 3,
+  "web_requests": 5,
+  "cfbd_calls": 0,
+  "paid": 0
+ },
+ "reserved_samples_touched": false,
+ "unresolved": [
+  "Iowa's 2026 offensive coordinator is [U] at V level; a working official document (Iowa or opponent game notes on s3 sidearm, or a bigten.org page) would settle it.",
+  "Whether official school athletics sites (e.g. hawkeyesports.com) may be cited as V is an owner question (escalated)."
+ ],
+ "secondary_questions": [],
+ "depth": 0,
+ "started_at": "2026-12-14T12:10:39+00:00",
+ "finished_at": "2026-12-14T12:12:53+00:00",
+ "researcher_session": "cse_01BjZCop7vioevpjDmzW4aSU"
+}
