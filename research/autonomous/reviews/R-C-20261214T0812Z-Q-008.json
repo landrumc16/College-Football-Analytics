@@ -1,0 +1,16 @@
+{
+ "outcome": "upheld",
+ "checks": [
+  "Re-ran schedule_check.py (python3 -I) at 2026-12-14 ~12:15 UTC: schedule_check.json reproduced byte-identical (sha256 671b540c...690b).",
+  "Re-grounded independently with cycle.py ground game, Texas Tech vs Alabama, every catalog season 2014-2024 and 2026: not_found in all twelve (2025 not queried; reserved).",
+  "Re-grounded the control claim: Texas Tech at Oklahoma, 2019 week 5, confirmed in the master catalog (Oklahoma 55, Texas Tech 16, game_id 401112117), matching schedule_check.json.",
+  "Recounted Texas Tech 2019 from schedule_check.json: 12 regular-season games, 4 wins and 8 losses, opponents exactly as the claim lists; Alabama's 13 listed games (including its postseason game) contain no Texas Tech.",
+  "Sources: only retained repository data (D) and catalog grounding (C); no web hosts, no internal document cited as evidence.",
+  "Contrary evidence sought: no retained team-games row or catalog entry for any Texas Tech-Alabama meeting; nothing supports the submitted premise."
+ ],
+ "notes": "Rejection upheld: the premise (a 2019 Texas Tech 31, Alabama 28 regular-season win) fails grounding and no such game exists in any retained season. Procedural note, not affecting the outcome: schedule_check.py globs every team-games file, so its meeting scan reads 2025 rows (R-2025-W6-14) and postseason rows (R-POST). The filter returned no rows and no 2025 or postseason result was extracted, used or recorded, so reserved_samples_touched=false is defensible; future grounding scans should exclude 2025 files and rely on cycle.py ground, which already answers the question without reading reserved data.",
+ "corrections": [],
+ "cycle_id": "C-20261214T0812Z-Q-008",
+ "reviewer_session": "cse_01BjZCop7vioevpjDmzW4aSU",
+ "reviewed_at": "2026-12-14T12:11:18.783242+00:00"
+}
