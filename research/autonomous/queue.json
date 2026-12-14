@@ -39,7 +39,8 @@
    "relevance": "Determines whether defensive run strength should be credited to personnel or coaching when coaches change.",
    "value": 2,
    "feasibility": 3,
-   "urgency": 1
+   "urgency": 1,
+   "claimed_at": "2026-12-14T16:10:00+00:00"
   },
   {
    "id": "Q-004",
@@ -122,7 +123,7 @@
   },
   {
    "id": "Q-010",
-   "status": "open",
+   "status": "redirected",
    "depth": 0,
    "origin": "External submission, 2026-12-14",
    "pillar": "economics",
@@ -131,7 +132,8 @@
    "value": 2,
    "feasibility": 3,
    "urgency": 2,
-   "triage_note": "Triage note C-20261214T0202Z-Q-001: pillar \"economics\" is not an institutional pillar; under CONSTITUTION section 1 it should be recorded as redirected, with a football question that would make it admissible."
+   "triage_note": "Triage note C-20261214T0202Z-Q-001: pillar \"economics\" is not an institutional pillar; under CONSTITUTION section 1 it should be recorded as redirected, with a football question that would make it admissible.",
+   "closed_by": "C-20261214T1609Z-Q-010"
   },
   {
    "id": "C-20261214T0202Z-Q-001-S1",

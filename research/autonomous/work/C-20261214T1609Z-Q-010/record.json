@@ -1,0 +1,50 @@
+{
+ "cycle_id": "C-20261214T1609Z-Q-010",
+ "item_id": "Q-010",
+ "question": "Which European soccer clubs had the highest wage bills in 2025?",
+ "pillar": "economics",
+ "relevance": "Submitted as \"interesting comparison of sports spending\"; no college football question stated.",
+ "existing_knowledge": [
+  "No institutional document studies European soccer; limits.json pillars are teams, personnel, coaching, schemes, competition, history, matchups, accountability."
+ ],
+ "expected_value": "None for the mission as submitted. The admissible version below could inform whether resources predict FBS program strength.",
+ "permitted_sources": [
+  "none used; question not investigated"
+ ],
+ "limits": {
+  "minutes": 75,
+  "web_requests": 25,
+  "cfbd_calls": 0,
+  "paid": 0
+ },
+ "completion_criteria": "CONSTITUTION section 1: a question that does not connect to a pillar is recorded as redirected with the football question that would make it admissible, and is not investigated.",
+ "period": {
+  "start": "2025",
+  "end": "2025"
+ },
+ "hypothesis": "Not applicable (redirected before investigation).",
+ "method": "Relevance screen only. No sources consulted.",
+ "verdict": "redirected",
+ "confidence": "high",
+ "summary": "Redirected: European soccer wage bills serve no institutional pillar. An admissible football question would be: \"Do FBS programs' reported athletics or football expenses (official NCAA or institutional financial reports) predict their adjusted on-field strength beyond recruiting talent, 2016-2024?\" (pillar: teams or competition). That version would need official financial documents, which are permitted sources, and is left for the owner or a later cycle to queue.",
+ "claims": [],
+ "evidence_for": [],
+ "evidence_against": [],
+ "data": [],
+ "scripts": [],
+ "usage": {
+  "minutes": 1,
+  "web_requests": 0,
+  "cfbd_calls": 0,
+  "paid": 0
+ },
+ "reserved_samples_touched": false,
+ "unresolved": [
+  "Whether to queue the admissible football-spending question is left open; it is not added here to keep secondary questions for investigated items."
+ ],
+ "secondary_questions": [],
+ "depth": 0,
+ "started_at": "2026-12-14T16:09:30+00:00",
+ "finished_at": "2026-12-14T16:09:41+00:00",
+ "researcher_session": "cse_01BjZComaZWoTVQHaxWiE4Tw"
+}

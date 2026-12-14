@@ -1,12 +1,13 @@
 # Autonomous research digest
 
-Generated 2026-12-14 12:12 UTC by research/autonomous/governance/cycle.py. Researcher findings are not independent knowledge until another session reviews them.
+Generated 2026-12-14 16:09 UTC by research/autonomous/governance/cycle.py. Researcher findings are not independent knowledge until another session reviews them.
 
 ## Findings
 
 | Cycle | Pillar | Question | Verdict | Status |
 |---|---|---|---|---|
-| C-20261214T1211Z-Q-009 | schemes | What are the play-calling tendencies of Iowa's 2026 offensive coordinator Marcus Delaney on third down? | rejected | researcher_finding |
+| C-20261214T1609Z-Q-010 | economics | Which European soccer clubs had the highest wage bills in 2025? | redirected | researcher_finding |
+| C-20261214T1211Z-Q-009 | schemes | What are the play-calling tendencies of Iowa's 2026 offensive coordinator Marcus Delaney on third down? | rejected | independently_reviewed |
 | C-20261214T0815Z-Q-004 | coaching | Do the lasting-cohort tenure gains exceed what selection on early noise alone would produce (a survivorship si | supported | researcher_finding |
 | C-20261214T0812Z-Q-008 | history | How did Texas Tech's 31-28 regular-season win over Alabama in 2019 shape its later passing identity? | rejected | independently_reviewed |
 | C-20261214T0414Z-Q-002 | coaching | Is the year-1 offensive decline after a head-coach change explained by lower returning production rather than  | contradicted | independently_reviewed |
@@ -14,7 +15,8 @@ Generated 2026-12-14 12:12 UTC by research/autonomous/governance/cycle.py. Resea
 
 ## Summaries
 
-- **C-20261214T1211Z-Q-009** (rejected, researcher_finding): Rejected at grounding: 'Marcus Delaney' is not in the master catalog as Iowa's 2026 offensive coordinator or in any role, and no document read this cycle confirms him. Search summaries (unopened, P) consistently name Tim Lester as Iowa's offensive coordinator for 2026, in his third season since 2024, and none mention Delaney. Two official bigten.org articles that would have verified the role returned 404, so Iowa's actual 2026 coordinator remains unverified here. Third-down tendencies were not investigated.
+- **C-20261214T1609Z-Q-010** (redirected, researcher_finding): Redirected: European soccer wage bills serve no institutional pillar. An admissible football question would be: "Do FBS programs' reported athletics or football expenses (official NCAA or institutional financial reports) predict their adjusted on-field strength beyond recruiting talent, 2016-2024?" (pillar: teams or competition). That version would need official financial documents, which are permitted sources, and is left for the owner or a later cycle to queue.
+- **C-20261214T1211Z-Q-009** (rejected, independently_reviewed): Rejected at grounding: 'Marcus Delaney' is not in the master catalog as Iowa's 2026 offensive coordinator or in any role, and no document read this cycle confirms him. Search summaries (unopened, P) consistently name Tim Lester as Iowa's offensive coordinator for 2026, in his third season since 2024, and none mention Delaney. Two official bigten.org articles that would have verified the role returned 404, so Iowa's actual 2026 coordinator remains unverified here. Third-down tendencies were not investigated.
 - **C-20261214T0815Z-Q-004** (supported, researcher_finding): The lasting-cohort offensive gains are partly real and partly selection. Lasting tenures (54 of 96 starts, 2017-2021) reach +14.5 percentile points of points-per-drive excess in year 4; ordinary program trajectories weighted by the same survival selection reach only +4.3, leaving a gain of +10.2 (team-clustered CI 2.9 to 17.3), so selection explains about 30% (preregistered verdict: supported). Passing (+10.9) and rushing (+8.4) gains also exceed selection by year 4. In years 2-3, though, about 60% of the cohort's excess is what selection alone produces and the gains are not separable from it. A post-hoc check finds the cohort definition also selects on year 4 itself (coaches changed during year 4 are excluded): counting them lowers the ppd gain to +7.9 (CI 0.6 to 14.8) and rushing becomes indistinguishable from zero. Of the year-4 ppd excess under the published cohort definition (+14.5 here), about 30% (primary) to 45% (post-hoc, +7.9 remaining) is not a staff effect.
 - **C-20261214T0812Z-Q-008** (rejected, independently_reviewed): Rejected at grounding: the master catalog holds no 2019 Texas Tech-Alabama game, and none in any season 2016-2026. Texas Tech's retained 2019 schedule is 12 regular-season games (4-8; opponents Montana State through Texas) and Alabama's 13 games do not include Texas Tech. The question's premise is false; nothing about its consequences was investigated.
 - **C-20261214T0414Z-Q-002** (contradicted, independently_reviewed): New head coaches do inherit less returning production (52.8% vs 59.7% of prior offensive PPA, gap -6.9 pp, CI -10.2 to -3.6), and returning production matters (+0.20 ppd percentile per point). But it accounts for only about a fifth of the year-1 offensive decline: the change coefficient moves from -7.0 to -5.6 percentile points (CI -9.7 to -1.4), 80% of the decline remaining (CI 45-92%). The preregistered rule gives contradicted: returning production does not explain the decline. The conclusion is fragile: dropping 2020-21 target seasons (post-hoc) leaves -4.2 (CI -8.9 to +0.3), still ~70% of the decline but no longer distinguishable from zero, and returning production can itself be lowered by a coaching change, so part of what it absorbs may be a coaching effect.
@@ -22,7 +24,7 @@ Generated 2026-12-14 12:12 UTC by research/autonomous/governance/cycle.py. Resea
 
 ## Research allocation
 
-coaching: 2, history: 1, schemes: 1, teams: 1
+coaching: 2, economics: 1, history: 1, schemes: 1, teams: 1
 
 ## Corrections and quarantine
 
@@ -39,15 +41,16 @@ coaching: 2, history: 1, schemes: 1, teams: 1
 - Voluntary departures of successful coaches cannot be separated from firings without coach identities [U].
 - Iowa's 2026 offensive coordinator is [U] at V level; a working official document (Iowa or opponent game notes on s3 sidearm, or a bigten.org page) would settle it.
 - Whether official school athletics sites (e.g. hawkeyesports.com) may be cited as V is an owner question (escalated).
+- Whether to queue the admissible football-spending question is left open; it is not added here to keep secondary questions for investigated items.
 
 ## Queue (top 8)
 
-- Q-010 [economics, open]: Which European soccer clubs had the highest wage bills in 2025?
 - Q-003 [personnel, open]: Why does defensive run quality barely change when the head coach changes: is it more closely tied to returning defensive
 - Q-005 [schemes, open]: After a coaching change moves tempo sharply in year 1, does the new tempo persist in year 2, or partly revert?
 - Q-007 [teams, open]: Was Iowa's 2026 fall in close-game run share a choice, or forced by game state and opponents?
 - C-20261214T0202Z-Q-001-S1 [teams, backlog]: Does a shrinkage estimate of run-share identity (close-game share pulled toward full-season share by close-game count) p
 - C-20261214T0202Z-Q-001-S2 [schemes, backlog]: Is season-to-season tempo (seconds per play) more or less noise-dominated than run share under an unchanged head coach?
+- C-20261214T1211Z-Q-009-N1 [coaching, open]: Who is Iowa's 2026 offensive coordinator, verified in an official document on a listed host (Iowa or opponent game notes
 - C-20261214T0414Z-Q-002-S1 [coaching, backlog]: Does returning passing production (quarterback continuity, percentPassingPPA) explain more of the first-year offensive d
 - C-20261214T0815Z-Q-004-S1 [coaching, backlog]: Does adding regular-season defensive performance (points per drive allowed, opponent-adjusted) to the survival model red
 

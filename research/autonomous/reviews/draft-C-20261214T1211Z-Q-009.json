@@ -1,0 +1,13 @@
+{
+ "outcome": "upheld",
+ "checks": [
+  "Re-grounded with cycle.py ground person: 'Marcus Delaney' not_in_catalog with no arguments and with program Iowa, season 2026, role offensive coordinator; 'Tim Lester' (Iowa) also not_in_catalog, consistent with the finding filing Lester only as unverified.",
+  "cycle.py check on the filed record: ok. Both claims are correctly statused (rejected; unverified) and no fact rests on P evidence.",
+  "Sources: the cited refs are bigten.org (official host, page 404 per the finding) and hawkeyesports.com (not on the official/approved lists), both labelled P (not opened as evidence). Labels match the hosts; no excluded host cited.",
+  "Repository: grep of docs/, research/ and data/knowledge/ for 'Delaney' outside research/autonomous returns nothing. Two institutional documents (2026-12-13 CFP pregame and weather/coaching docs) name Tim Lester as Iowa OC at P level via si.com; internal and not evidence, but consistent with the finding.",
+  "Contrary-evidence search (1 web request): read the official UNI game notes for the Sept. 19, 2026 game at Iowa (s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/uni.sidearmsports.com/documents/2026/9/14/2026_UNI_FB_Game_Notes_at_Iowa.pdf, official host), full text extracted with pdftotext (178 KB). 'Delaney', 'Marcus' and 'Lester' appear nowhere; every coordinator mention is UNI staff; the Iowa section names only 'Head Coach ... Kirk Ferentz (28th Season)'. No official evidence for Delaney found; the document cannot settle who Iowa's OC is."
+ ],
+ "notes": "The rejection at grounding is correct: the premise names a person who is in no catalog record and in no official document read by either session, and the finding correctly declined to analyse third-down tendencies. Iowa's actual 2026 offensive coordinator remains [U] at V level; the desk-B escalation about school athletics hosts is the right route for that. No corrections.",
+ "corrections": [],
+ "reviewer_session": "cse_01BjZComaZWoTVQHaxWiE4Tw"
+}
