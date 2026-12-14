@@ -95,6 +95,14 @@ def _period(period):
     return str(period) if period else 'period not stated'
 
 
+def _clip(text, limit):
+    """Shorten at a word boundary with an ellipsis; never cut a word or number in half."""
+    text = ' '.join(str(text or '').split())
+    if len(text) <= limit:
+        return text
+    return text[:limit - 1].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+
+
 def note(rec, review, teams_list, journal_commit, repo):
     claims, note_teams = [], set()
     for c in rec.get('claims') or []:
@@ -112,7 +120,7 @@ def note(rec, review, teams_list, journal_commit, repo):
     qualifications = [review.get('notes')] + list(review.get('corrections') or []) if review.get('outcome') == 'qualified' else []
     path = f"research/autonomous/cycles/{rec['cycle_id']}.json"
     return {
-        'id': rec['cycle_id'], 'headline': (pub.get('headline') or _sentences(rec.get('summary'), 1) or rec.get('question'))[:180],
+        'id': rec['cycle_id'], 'headline': _clip(pub.get('headline') or rec.get('question') or _sentences(rec.get('summary'), 1), 180),
         'summary': pub.get('summary') or _sentences(rec.get('summary'), 2), 'question': rec.get('question'),
         'categories': categories, 'teams': sorted(note_teams), 'scope': 'team' if note_teams else 'league',
         'period': _period(rec.get('period')), 'finished_at': rec.get('finished_at'), 'verdict': rec.get('verdict'),

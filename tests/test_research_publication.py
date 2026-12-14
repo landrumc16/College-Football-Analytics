@@ -90,7 +90,8 @@ def test_claims_are_labelled_and_rejected_claims_dropped(tmp_path):
     assert n['teams'] == ['Iowa', 'Texas', 'Texas Tech']
     tt = next(c for c in n['claims'] if c['text'].startswith('Texas Tech'))
     assert tt['teams'] == ['Texas Tech']                # 'Texas Tech' is not also read as 'Texas'
-    assert n['headline'] == 'Close-game run share is a durable trait.'
+    # Without a plain-language publication headline, the study's own question leads and the summary answers it.
+    assert n['headline'] == 'Question C-1' and n['summary'].startswith('Close-game run share is a durable trait.')
     assert n['period'] == '2016–2024 seasons' and n['open_questions'] and n['limitations']
     assert n['record_url'].startswith('https://github.com/o/r/blob/')
 
@@ -119,3 +120,10 @@ def test_published_file_is_on_the_fast_data_lane_with_a_contract():
     assert fast_publish.classify(['web/public/research-knowledge.json']) == 'fast'
     contract = contracts.for_site('research-knowledge.json')
     assert {'schema_version', 'notes', 'journal_commit', 'governance_tree'} <= set(contract['required'])
+
+
+def test_long_headlines_are_shortened_at_a_word_boundary():
+    clipped = P._clip('Under an unchanged head coach about 63% of a change is what sampling noise would produce', 60)
+    assert clipped.endswith('…') and len(clipped) <= 60
+    assert clipped == 'Under an unchanged head coach about 63% of a change is…'
+    assert P._clip('Short headline.', 60) == 'Short headline.'
