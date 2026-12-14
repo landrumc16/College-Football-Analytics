@@ -2,7 +2,7 @@
  "season": 2026,
  "season_type": "postseason",
  "source": "collegefootballdata.com/games?seasonType=postseason",
- "retrieved_at": "2026-12-14T02:31:39.300890+00:00",
+ "retrieved_at": "2026-12-14T12:34:46.385907+00:00",
  "games": [
   {
    "game_id": 401874421,
@@ -96,32 +96,6 @@
    "label": "College Football Playoff First Round Game"
   },
   {
-   "game_id": 401942196,
-   "season": 2026,
-   "week": 1,
-   "home": "Wisconsin Whitewater",
-   "away": "Wheaton (IL)",
-   "completed": false,
-   "home_score": null,
-   "away_score": null,
-   "neutral_site": false,
-   "start_date": "2026-12-19T05:00:00.000Z",
-   "label": "Division III Championship - Semifinal"
-  },
-  {
-   "game_id": 401942197,
-   "season": 2026,
-   "week": 1,
-   "home": "SUNY Cortland",
-   "away": "Baldwin Wallace",
-   "completed": false,
-   "home_score": null,
-   "away_score": null,
-   "neutral_site": false,
-   "start_date": "2026-12-19T05:00:00.000Z",
-   "label": "Division III Championship - Semifinal"
-  },
-  {
    "game_id": 401874296,
    "season": 2026,
    "week": 1,
@@ -133,6 +107,32 @@
    "neutral_site": false,
    "start_date": "2026-12-19T17:00:00.000Z",
    "label": "College Football Playoff First Round Game"
+  },
+  {
+   "game_id": 401942197,
+   "season": 2026,
+   "week": 1,
+   "home": "SUNY Cortland",
+   "away": "Baldwin Wallace",
+   "completed": false,
+   "home_score": null,
+   "away_score": null,
+   "neutral_site": false,
+   "start_date": "2026-12-19T17:00:00.000Z",
+   "label": "Division III Championship - Semifinal"
+  },
+  {
+   "game_id": 401942196,
+   "season": 2026,
+   "week": 1,
+   "home": "Wisconsin Whitewater",
+   "away": "Wheaton (IL)",
+   "completed": false,
+   "home_score": null,
+   "away_score": null,
+   "neutral_site": false,
+   "start_date": "2026-12-19T20:00:00.000Z",
+   "label": "Division III Championship - Semifinal"
   },
   {
    "game_id": 401874297,
