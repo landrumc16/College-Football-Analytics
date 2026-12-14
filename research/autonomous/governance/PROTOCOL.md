@@ -18,7 +18,9 @@ Throughout, `T` means `research/autonomous/governance/cycle.py`.
    - re-run its scripts and compare outputs;
    - re-ground its subjects;
    - check each cited source's host and label;
-   - search for contrary evidence.
+   - search for contrary evidence;
+   - confirm the `publication` block (if any) says no more than the claims support, in plain language. If it
+     overstates, the outcome is `qualified` with the correction stated, or `rejected`.
 3. Write `reviews/draft-<id>.json` with these fields:
 
    ```
@@ -88,6 +90,12 @@ Work only in `research/autonomous/work/<cycle_id>/`, and write scripts there.
    - `reserved_samples_touched` (`false`);
    - `unresolved`, `secondary_questions` (at most 2), `depth`;
    - `started_at`, `finished_at`, `researcher_session` (`$CLAUDE_CODE_REMOTE_SESSION_ID`).
+   - `publication`, for any finding fans could use: `headline` (plain football language, at most 110 characters),
+     `summary` (one or two sentences, at most 420 characters), `categories` (from `publication_categories` in
+     limits.json), `teams` (exact FBS school names the finding is about; empty for league-wide findings) and
+     `season` (the season the team names refer to). It must say no more than the verdict and claim statuses support:
+     no "proves", no current-tense statements about past seasons, open questions phrased as open. Only findings that
+     pass independent review are published to the application, and the reviewer checks this block too.
 2. Run `python3 T check <record>` and fix genuine errors. Never weaken a claim's evidence labels to pass.
 3. Run `python3 T file <record>`. A failed check quarantines the record and counts an attempt.
 

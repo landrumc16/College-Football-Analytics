@@ -307,6 +307,22 @@ def check(rec, root=ROOT, catalog=None, today=None):
             errors.append(f"{tag}: credible sources disagree; record the claim as 'contested' with both sides")
         if kind in ("hypothetical", "unresolved_hypothesis", "reconstructed_forecast") and status == "established":
             errors.append(f"{tag}: a {kind} cannot be established knowledge")
+    pub = rec.get("publication")
+    if pub is not None:
+        lim = LIMITS["publication"]
+        if not pub.get("headline") or len(pub["headline"]) > lim["headline_max"]:
+            errors.append(f"publication: headline is required and at most {lim['headline_max']} characters")
+        if not pub.get("summary") or len(pub["summary"]) > lim["summary_max"]:
+            errors.append(f"publication: summary is required and at most {lim['summary_max']} characters")
+        bad = [c for c in pub.get("categories") or [] if c not in LIMITS["publication_categories"]]
+        if bad or not pub.get("categories"):
+            errors.append(f"publication: categories must be from {LIMITS['publication_categories']}")
+        if pub.get("teams"):
+            catalog = catalog or Catalog(root)
+            season = int(pub.get("season") or 2026)
+            for team in pub["teams"]:
+                if catalog.team(team, season)["status"] != "confirmed":
+                    errors.append(f"publication: team '{team}' is not an FBS member in {season} in the master catalog")
     if verdict == "supported" and not any(
             (c.get("status") not in ("rejected", "unverified", "contested")) for c in rec.get("claims") or []):
         errors.append("verdict: 'supported' needs at least one supported claim; insufficient evidence is 'inconclusive'")
