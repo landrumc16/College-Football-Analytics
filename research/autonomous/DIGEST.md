@@ -1,16 +1,16 @@
 # Autonomous research digest
 
-Generated 2026-12-14 02:05 UTC by research/autonomous/governance/cycle.py. Researcher findings are not independent knowledge until another session reviews them.
+Generated 2026-12-14 04:13 UTC by research/autonomous/governance/cycle.py. Researcher findings are not independent knowledge until another session reviews them.
 
 ## Findings
 
 | Cycle | Pillar | Question | Verdict | Status |
 |---|---|---|---|---|
-| C-20261214T0202Z-Q-001 | teams | Is a team's close-game run-share preference stable from one season to the next when the head coach is unchange | mixed | researcher_finding |
+| C-20261214T0202Z-Q-001 | teams | Is a team's close-game run-share preference stable from one season to the next when the head coach is unchange | mixed | reviewed_with_qualifications |
 
 ## Summaries
 
-- **C-20261214T0202Z-Q-001** (mixed, researcher_finding): Under an unchanged head coach, close-game run share is persistent between teams (r = 0.66, 534 pairs, 2016-24), but about 63% of a team's season-to-season change in it is what sampling noise from ~5 close games would produce (expected noise SD of a change 6.3 pp vs observed 8.0 pp). Full-season run share predicts next season's close-game share slightly better (0.70 vs 0.66). Preregistered rule gives mixed: preference is a real, durable team trait, but single-season close-game percentiles and their year-to-year moves are mostly noise; a change under ~2 noise SDs (about 11-15 pp with 3-6 close games) should not be read as an identity shift. Texas Tech (+8.6 pp, 1.4 SD) and Iowa (-14.8 pp, 1.9 SD) 2024->2026 close-game moves are each below that bar on close games alone, though both are matched by full-season moves in the same direction.
+- **C-20261214T0202Z-Q-001** (mixed, reviewed_with_qualifications): Under an unchanged head coach, close-game run share is persistent between teams (r = 0.66, 534 pairs, 2016-24), but about 63% of a team's season-to-season change in it is what sampling noise from ~5 close games would produce (expected noise SD of a change 6.3 pp vs observed 8.0 pp). Full-season run share predicts next season's close-game share slightly better (0.70 vs 0.66). Preregistered rule gives mixed: preference is a real, durable team trait, but single-season close-game percentiles and their year-to-year moves are mostly noise; a change under ~2 noise SDs (about 11-15 pp with 3-6 close games) should not be read as an identity shift. Texas Tech (+8.6 pp, 1.4 SD) and Iowa (-14.8 pp, 1.9 SD) 2024->2026 close-game moves are each below that bar on close games alone, though both are matched by full-season moves in the same direction.
 
 ## Research allocation
 

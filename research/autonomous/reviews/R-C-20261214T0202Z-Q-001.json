@@ -1,0 +1,25 @@
+{
+ "outcome": "qualified",
+ "checks": [
+  "Re-ran stability.py (python3 -I) at 2026-12-14T04:2xZ: stability.json reproduced byte-identical (sha256 34ec08be...560e); every figure in claims 1-5 matches.",
+  "Re-hashed all 11 input files (research/v8/team-games 2016-2024, 2026; research/v6/foundation.json.gz): all match the recorded sha256.",
+  "Re-grounded Iowa, Texas Tech, Tennessee for 2024 and 2026 with cycle.py ground team: all confirmed FBS.",
+  "Coaching continuity for the three focus teams 2023-2026 read from foundation.json.gz: unambiguous dominant coach and same as prior season in every season used.",
+  "Coach-lookup alias check (reviews/C-20261214T0202Z-Q-001-check.py): 0 of 676 candidate pairs lost to team-name mismatches.",
+  "Reserved samples: script filters season_type == regular and excludes 2025 entirely; no R-POST or R-2025-W6-14 rows enter.",
+  "Scope note verified: research/v10/identity/game_situations.py has no regular-season filter, so the published table includes postseason games, as the finding states.",
+  "Sources: finding cites only retained repository data (label D) plus one internal document labelled I; no web hosts to check; no fact claim rests on internal text.",
+  "Contrary evidence: team-clustered bootstrap (132 teams, 2000 reps, seed 20261214) widens the same-coach r_close 95% CI to 0.488-0.770 (finding: 0.583-0.730, pair bootstrap). Noise share cluster CI 0.545-0.737 and all-minus-close advantage cluster CI +0.014 to +0.069 remain on the same side of their thresholds.",
+  "Noise-model check: random split-halves of 267 team-seasons with 6+ close games give observed half-difference variance 1.21x the analytic pooled-variance prediction (single shuffle; inference only). If real, sampling noise is understated, which would raise the noise share and strengthen, not weaken, the 'mostly noise' conclusion.",
+  "Variance heterogeneity: within-season close-game SD 9.33 pp in the lowest run-share quartile vs 9.57 pp in the highest; the pooled-variance assumption is not materially violated by run-heavy teams."
+ ],
+ "notes": "The preregistered verdict (mixed) and the central conclusions stand: preference is persistent between teams, most within-team season-to-season movement is consistent with sampling noise, and full-season run share is the slightly better identity indicator. Qualified because the finding's pair bootstrap treats up to eight pairs from one program as independent; the team-clustered CI for r_close (0.488-0.770) crosses the 0.5 threshold, so the evidence_for statement that the CI lower bound exceeds 0.5 overstates certainty about the first preregistered condition. The verdict rule is defined on point estimates, so the verdict itself is unchanged. Changed-coach CI (0.213-0.580) is likewise a pair-bootstrap interval and is probably too narrow. Minor: stability.py's docstring cites a non-existent path (C-20261214T0210Z-Q-001) for the run command.",
+ "corrections": [
+  "Claim 1 / evidence_for: the 95% CI for same-coach r_close should be reported as team-clustered 0.488-0.770; the first preregistered condition (r >= 0.5) is met on the point estimate only, not with interval confidence. Source: research/autonomous/reviews/C-20261214T0202Z-Q-001-check.json.",
+  "Claims 2-4: all bootstrap intervals in the finding are pair (not team-clustered) intervals and should be read as lower bounds on uncertainty; clustered noise-share CI is 0.545-0.737 and all-minus-close advantage CI +0.014 to +0.069.",
+  "stability.py docstring run path should read work/C-20261214T0202Z-Q-001/ (cosmetic; not edited, original kept)."
+ ],
+ "cycle_id": "C-20261214T0202Z-Q-001",
+ "reviewer_session": "cse_01BjZCop7vioevpjDmzW4aSU",
+ "reviewed_at": "2026-12-14T04:13:41.376624+00:00"
+}

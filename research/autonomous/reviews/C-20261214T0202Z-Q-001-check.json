@@ -1,0 +1,32 @@
+{
+ "same_coach_pairs": 534,
+ "distinct_teams": 132,
+ "candidate_pairs": 676,
+ "coach_lookup_misses": 0,
+ "r_close": 0.663,
+ "cluster_ci95_r_close": [
+  0.488,
+  0.77
+ ],
+ "noise_share": 0.628,
+ "cluster_ci95_noise_share": [
+  0.545,
+  0.737
+ ],
+ "advantage_all_minus_close": 0.038,
+ "cluster_ci95_advantage": [
+  0.014,
+  0.069
+ ],
+ "empirical_split_half": {
+  "team_seasons": 267,
+  "observed_var_half_diff": 0.00686,
+  "analytic_pred_mean": 0.00566,
+  "ratio_observed_over_predicted": 1.212
+ },
+ "variance_heterogeneity": {
+  "team_seasons": 817,
+  "sd_pp_lowest_run_quartile": 9.33,
+  "sd_pp_highest_run_quartile": 9.57
+ }
+}
