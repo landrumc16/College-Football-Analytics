@@ -59,13 +59,17 @@ try{
   // The favorite's game is preselected only while Texas Tech has an upcoming FBS-vs-FBS forecast (none between its
   // title game and bowl selection); otherwise the page must still open on a real game.
   await section(p,'Research','Market Intelligence')
-  if(hasPendingGame(report,'Texas Tech',{fbsOnly:true})){assert.match(await p.locator('.market-selected-game').innerText(),/Texas Tech/)
+  // Between the last regular-season game and the bowls no FBS-vs-FBS forecast is pending: the page says so and offers a
+  // custom comparison instead of a game, and there is no other school's game to choose.
+  if(!pendingSchools(report,{fbsOnly:true}).length){await p.getByText('No upcoming FBS-vs-FBS game has a published forecast right now.',{exact:true}).waitFor()
+  await p.getByRole('button',{name:'Compare Any Two Schools',exact:true}).waitFor();assert.equal(await p.locator('.market-selected-game').count(),0)}
+  else{if(hasPendingGame(report,'Texas Tech',{fbsOnly:true})){assert.match(await p.locator('.market-selected-game').innerText(),/Texas Tech/)
   assert.equal(await p.getByRole('radio',{name:'Texas Tech',exact:true}).isChecked(),true)}else assert.ok((await p.locator('.market-selected-game').innerText()).trim())
   // A school (not Texas Tech) with an upcoming FBS-vs-FBS forecast; a fixed school (Georgia) has none once its season ends.
   const other=pendingSchools(report,{fbsOnly:true,exclude:['Texas Tech']})[0]
   await p.getByLabel('Find a Game by Team Name',{exact:true}).fill(other);await p.locator('.market-game-results button').first().click()
   const chosen=await p.locator('.market-selected-game').innerText();assert.ok(chosen.includes(other),chosen)
-  await section(p,'Home');await section(p,'Research','Market Intelligence');assert.equal(await p.locator('.market-selected-game').innerText(),chosen)
+  await section(p,'Home');await section(p,'Research','Market Intelligence');assert.equal(await p.locator('.market-selected-game').innerText(),chosen)}
   await section(p,'Playoffs');await p.getByRole('button',{name:'Explore Scenarios',exact:true}).click()
   const match=field(p,'Scenario matchup');await match.waitFor()
   await p.waitForFunction(()=>{const s=document.querySelector('[aria-label="Scenario matchup"]');return s&&!s.disabled})

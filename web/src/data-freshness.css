@@ -7,3 +7,11 @@
 .data-status strong{color:#dbe5f1;font-weight:600}
 .data-status li[data-state=delayed],.data-status li[data-state=awaiting]{color:#f2d3a2}
 @media(max-width:767px){.data-status ul{flex-direction:column}}
+/* A stale or unverifiable report keeps its warning visible as one line; the explanation opens on demand, so an
+   outage does not push the phone Home past two screens. */
+.notice.freshness-warning{padding:0 16px;margin-bottom:10px}
+.freshness-warning>details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}
+.freshness-warning>details>summary::before{content:"▸";color:#f2d3a2}
+.freshness-warning>details[open]>summary::before{content:"▾"}
+.freshness-warning>details>summary::-webkit-details-marker{display:none}
+.freshness-warning>details>p{margin:0 0 10px}

@@ -38,6 +38,8 @@ SERVED = {
     'web/public/v5-program-report-cards.json': 'v5-program-report-cards.json',
     'web/public/hype-ranking-depth.json': 'hype-ranking-depth.json',
     'data/poll-2026-snapshot.json': 'poll-snapshot.json',
+    # Independently reviewed research knowledge (research_publication.py gate, research-publication workflow).
+    'web/public/research-knowledge.json': 'research-knowledge.json',
 }
 # Records and evidence committed alongside them that the site does not serve.
 UNSERVED = re.compile(r'^(operations/rapid-state\.json|operations/rapid-inbox(\.json|/.*)|research/archive/(rapid-confirmed|polls|cfp-projections)/.*'
@@ -89,7 +91,7 @@ def changed_between(base, head):
 VALIDATED_COMMITS = re.compile(r'^(Refresh verified official poll snapshot( and current-season intelligence)?'
                                r'|Retry current-season intelligence for the published polls'
                                r'|Refresh CFBD season snapshot|(Queue|Add) AI research rapid batch \S+'
-                               r'|Record publication latency)$')
+                               r'|Record publication latency|Publish reviewed research knowledge)$')
 BOT = 'github-actions[bot]'
 
 

@@ -1,5 +1,6 @@
 import { titleCase } from './titleCase'
 import { IntelligenceBrief } from './Intelligence'
+import { HomeResearch } from './ResearchNotes'
 import type { ReactNode } from 'react'
 import { primaryDestinations } from './Navigation'
 import { useReportCards } from './ProgramReportCard'
@@ -44,12 +45,12 @@ export function EditorialNavigation({ destination, onChange }: { destination: st
   </nav>
 }
 
-export default function EditorialHome({ report, games, postseason, favorites, poll, favoriteControls, onGame, onMatchup, onTeam, onRankings, onPlayoffs, onSpotlight, onAllGames }: {
+export default function EditorialHome({ report, games, postseason, favorites, poll, favoriteControls, onGame, onMatchup, onTeam, onRankings, onPlayoffs, onSpotlight, onAllGames, onResearch }: {
   report: HomeReport; games: Game[]; postseason: Postseason | null; favorites: (string | null)[];
   onMatchup: (home: string, away: string, neutral: boolean) => void;
   poll: { season: number; ap_top25: { team: string; rank: number }[] } | null;
   favoriteControls: ReactNode; onGame: (game: Game) => void; onTeam: (team: string) => void;
-  onRankings: () => void; onPlayoffs: () => void; onSpotlight: (team: string) => void; onAllGames: () => void;
+  onRankings: () => void; onPlayoffs: () => void; onSpotlight: (team: string) => void; onAllGames: () => void; onResearch?: () => void;
 }) {
   const cards = useReportCards()
   const nextWeek = games.length ? Math.min(...games.map(game => game.week)) : null
@@ -134,6 +135,7 @@ export default function EditorialHome({ report, games, postseason, favorites, po
       </section>
       <section className="editorial-spotlight" aria-labelledby="spotlight-heading"><div className="editorial-section-heading"><h2 id="spotlight-heading">Program Spotlight</h2><span className="editorial-verified">VERIFIED HISTORY</span></div>
         {spotlight?.trajectory ? <button className="editorial-story-link" onClick={() => onSpotlight(spotlight.team)}><strong>{spotlight.team} is trending up.</strong><span>FBS win rate: {percent(spotlight.trajectory.windows['3'])} over 3 years, compared with {percent(spotlight.trajectory.windows['10'])} over 10 years.</span><small>2016–2025 archive · 2020 excluded <span aria-hidden="true">↗</span></small></button> : <p className="editorial-empty">No reviewed rising-program finding is available.</p>}
+        {onResearch && <HomeResearch favorites={saved} onOpen={onResearch} />}
       </section>
     </div>
   </div>

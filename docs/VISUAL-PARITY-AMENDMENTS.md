@@ -66,3 +66,12 @@ line above the team name on phones (under 768px); wider screens keep it inline (
 first-card team-name size is unchanged, so names like "Texas Tech" stay on one line and Home stays within two phone
 screens (`editorial-polish.mjs`: 1669px at 375px, limit 1688px, unchanged). The card's text, seeds, forecast and
 behaviour are identical; only the line break differs. Pinned by `.github/release-manifests/cfp-provider-round-labels.json`.
+
+## Research insight in Program Spotlight (owner direction, 2026-12-14)
+
+Program Spotlight carries one reviewed research insight from `research-knowledge.json` at every width: one truncated line
+on tablet and desktop, a 44px touch target of at most two lines on phones. On phones the spotlight's archive note runs on
+after the win-rate sentence to make room. The Data Freshness Warning is one visible line with its explanation on demand.
+Phone Home measures 1556px at 375px with research and no favorites, and 1684px in the worst measured case (stale data,
+three favorites), against the 1688px limit. No data, forecast or calculation changes. Pinned by
+`.github/release-manifests/research-knowledge-publication.json`.

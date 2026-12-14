@@ -371,6 +371,21 @@
     "teams",
     "policy"
    ]
+  },
+  {
+   "site": "research-knowledge.json",
+   "source": "web/public/research-knowledge.json",
+   "producer": "research_publication (research-publication workflow; reviewed autonomous research only)",
+   "required": [
+    "schema_version",
+    "generated_at",
+    "journal_commit",
+    "governance_tree",
+    "notes",
+    "withdrawn",
+    "held",
+    "policy"
+   ]
   }
  ]
 }

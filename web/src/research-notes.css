@@ -1,0 +1,28 @@
+/* Reviewed research notes: compact cards in the existing navy-and-gold language; details stay collapsed. */
+.research-library h2 { font-family: Georgia, serif; }
+.research-notes { display: grid; gap: .75rem; margin: .5rem 0; }
+.research-note { border-left: 3px solid #c6a66a; padding: .35rem 0 .35rem .75rem; min-width: 0; }
+.research-note p { margin: .2rem 0; line-height: 1.5; overflow-wrap: anywhere; }
+.research-note-headline { font-weight: 700; }
+.research-note-meta { display: flex; flex-wrap: wrap; gap: .25rem .75rem; font-size: .8rem; opacity: .85; }
+.research-note-meta span + span::before { content: '·'; margin-right: .75rem; }
+.research-note-more summary { cursor: pointer; min-height: 24px; font-size: .9rem; }
+.research-note-more ul { padding-left: 1.1rem; margin: .3rem 0; }
+.research-note-more li { margin: .25rem 0; overflow-wrap: anywhere; }
+.research-note-label { display: inline-block; font-size: .75rem; font-weight: 700; color: #c6a66a; text-transform: uppercase; letter-spacing: .03em; }
+.research-team h4, .research-matchup h4 { margin: .75rem 0 .25rem; }
+.research-search { display: grid; gap: .25rem; margin: .75rem 0; max-width: 28rem; }
+.research-search input { min-height: 40px; max-width: 100%; }
+/* Home: one research insight inside the Program Spotlight, under its story. Wide screens use one truncated line;
+   phones run the label into a wrapping headline, a full-height touch target within the two-screen Home. */
+.editorial-research { display: flex; align-items: baseline; gap: 8px; width: 100%; min-height: 24px; margin: 8px 0 0; padding: 0 0 0 18px;
+  border-radius: 0; background: none; color: #e9e3d9; font-weight: 400; font-size: 13px; line-height: 18px; text-align: left; }
+.editorial-research small { flex: none; font-size: 9px; color: #caa36c; letter-spacing: .6px; }
+.editorial-research span:first-of-type { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+@media (max-width: 767px) {
+  .editorial-research { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; position: relative;
+    min-height: 44px; max-height: 44px; margin-top: 8px; padding: 4px 22px 0 18px; }
+  .editorial-research small { margin-right: 6px; }
+  .editorial-research span:first-of-type { display: inline; white-space: normal; }
+  .editorial-research span:last-of-type { position: absolute; right: 0; bottom: 0; }
+}

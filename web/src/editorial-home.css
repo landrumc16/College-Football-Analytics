@@ -114,3 +114,10 @@
 /* Official CFP seed on Featured Matchups: inline on wider screens, its own compact line above the team name on phones. */
 .editorial-game>strong .editorial-seed{font:inherit;color:inherit}
 @media (max-width:767px){.editorial-app .editorial-game>strong .editorial-seed{display:block;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:10px;font-weight:700;letter-spacing:.6px;line-height:1.3;color:var(--editorial-gold,#d7b46a)}}
+/* Research desk release: the Program Spotlight makes room for one reviewed research insight on phones by running its
+   archive note on after the win-rate sentence instead of on a line of its own. Nothing is removed. */
+@media(max-width:767px){
+ .editorial-app .editorial-spotlight .editorial-story-link{display:block}
+ .editorial-app .editorial-spotlight .editorial-story-link>strong{display:block;margin-bottom:6px}
+ .editorial-app .editorial-spotlight .editorial-story-link>small{margin-left:6px;white-space:nowrap}
+}
