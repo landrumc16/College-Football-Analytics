@@ -1,0 +1,51 @@
+name: Publish reviewed research knowledge
+# Autonomous research reaches the application without a software release (owner direction 2026-12-14). Every hour,
+# the gate in research_publication.py reads the research/journal branch and publishes only findings that were
+# independently reviewed by a different research session under the owner-approved governance tree
+# (operations/research-publication.json). The output is one data file, web/public/research-knowledge.json, deployed
+# through the existing fast data lane. No code, prediction methodology or forecast changes here; a changed governance
+# tree publishes nothing and fails the run so it is visible.
+on:
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write     # dispatch the dashboard deployment (bot pushes raise no push event)
+concurrency:
+  group: research-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Read the research journal
+        run: |
+          git fetch --no-tags origin research/journal:refs/remotes/origin/research/journal
+          git worktree add --detach "$RUNNER_TEMP/journal" origin/research/journal
+      - name: Build the reviewed knowledge file
+        id: build
+        run: |
+          PYTHONPATH=src python -m cfb_analytics.research_publication build --journal "$RUNNER_TEMP/journal"
+          PYTHONPATH=src python -m cfb_analytics.contracts
+      - name: Commit and deploy changed knowledge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add web/public/research-knowledge.json
+          if git diff --cached --quiet; then echo 'No knowledge changes'; exit 0; fi
+          git commit -m 'Publish reviewed research knowledge'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            [ "$attempt" = 3 ] && exit 1
+            sleep $((attempt * 5))
+          done
+          gh workflow run dashboard.yml --ref main --repo "$GITHUB_REPOSITORY"

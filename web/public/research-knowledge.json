@@ -1,0 +1,15 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-12-14T03:20:54.580601+00:00",
+ "journal_commit": "7eeffc2622c9e96c5dbb45d442af76a1b97daaa1",
+ "governance_tree": "b21346b3b1b96377cfd7c38e95c0cf563e94f088",
+ "notes": [],
+ "withdrawn": [],
+ "held": [
+  {
+   "id": "C-20261214T0202Z-Q-001",
+   "reason": "awaiting independent review (researcher_finding)"
+  }
+ ],
+ "policy": "Only findings independently reviewed by a different research session are shown. Patterns in the data describe the stated period and are not inputs to predictions."
+}
