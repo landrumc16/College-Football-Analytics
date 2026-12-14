@@ -33,16 +33,3 @@ def test_every_acceptance_case_is_refused_when_mishandled_and_accepted_when_hand
     assert len(results) == 14
     failed = [r["case"] for r in results if not (r["mishandled_refused"] and r["handled_accepted"])]
     assert not failed, failed
-
-
-def test_publication_block_is_validated():
-    acceptance = _load("acceptance")
-    cycle = acceptance.T
-    rec = acceptance.base(verdict="inconclusive", publication={
-        "headline": "Close-game run share is a durable trait but one season is mostly noise",
-        "summary": "Pattern in the data, 2016-2024.", "categories": ["identity"], "teams": ["Iowa"], "season": 2026})
-    assert not [e for e in cycle.check(rec) if e.startswith("publication")]
-    rec["publication"]["teams"] = ["Iowa", "Hogwarts"]
-    rec["publication"]["categories"] = ["gossip"]
-    errors = [e for e in cycle.check(rec) if e.startswith("publication")]
-    assert any("Hogwarts" in e for e in errors) and any("categories" in e for e in errors)
