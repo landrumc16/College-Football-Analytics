@@ -57,7 +57,7 @@
   },
   {
    "id": "Q-005",
-   "status": "open",
+   "status": "closed",
    "depth": 0,
    "origin": "2026-12-14 coaching-transitions study, section 2",
    "pillar": "schemes",
@@ -66,8 +66,8 @@
    "value": 2,
    "feasibility": 3,
    "urgency": 1,
-   "claimed_at": "2026-12-14T20:25:00+00:00",
-   "claimed_by": "cse_01BjZCop7vioevpjDmzW4aSU (research desk B)"
+   "claimed_by": "cse_01BjZCop7vioevpjDmzW4aSU (research desk B)",
+   "closed_by": "C-20261214T2013Z-Q-005"
   },
   {
    "id": "Q-006",
@@ -243,6 +243,18 @@
    "relevance": "Sharpens the talent anchor for projecting run defense in matchups.",
    "value": 2,
    "feasibility": 2,
+   "urgency": 1
+  },
+  {
+   "id": "C-20261214T2013Z-Q-005-S1",
+   "status": "backlog",
+   "origin": "C-20261214T2013Z-Q-005",
+   "depth": 1,
+   "pillar": "schemes",
+   "question": "Under a continuing head coach, are sharp season-to-season tempo swings concentrated in seasons with a new offensive coordinator, using officially verified coordinator records where available?",
+   "relevance": "Would separate staff-driven tempo changes from noise when reading a team's tempo shift.",
+   "value": 2,
+   "feasibility": 1,
    "urgency": 1
   }
  ]

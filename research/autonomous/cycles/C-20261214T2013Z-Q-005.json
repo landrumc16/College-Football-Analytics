@@ -1,0 +1,229 @@
+{
+ "cycle_id": "C-20261214T2013Z-Q-005",
+ "item_id": "Q-005",
+ "question": "After a coaching change moves tempo sharply in year 1, does the new tempo persist in year 2, or partly revert?",
+ "pillar": "schemes",
+ "relevance": "Tempo is the most coach-portable trait found so far; persistence decides whether it can be projected for a new staff.",
+ "existing_knowledge": [
+  "docs/knowledge/matchup/2026-12-14-coaching-transitions-and-game-situations.md section 2: tempo changes most after a head-coach change (mean absolute percentile change 29.8 vs 18.9 under continuity); section 3: tempo excess -5.6 (faster) in year 1, -3.7 in year 2 (intent-to-treat, postseason included). Year-2 persistence of sharp year-1 moves not tested.",
+  "research/v10/identity/portability_study.py and coaching-portability doc (2026-12-14): 'tempo and run share travel' across 11 selected moves; descriptive, selection-biased.",
+  "Prior autonomous cycles: Q-001 (run-share stability), Q-002 (year-1 offensive decline), Q-003 (run defense), Q-004 (lasting-cohort selection); backlog C-20261214T0202Z-Q-001-S2 asks tempo noise under unchanged coach (related, not this question). Not a duplicate."
+ ],
+ "expected_value": "Tells matchup analysis whether a first-year staff's new tempo should be projected forward at face value, shrunk, or treated like any other one-year swing.",
+ "permitted_sources": [
+  "retained repository data only: research/v8/team-games 2016-2024, research/v6/foundation.json.gz; no web requests for the analysis"
+ ],
+ "limits": {
+  "minutes": 75,
+  "web_requests": 25,
+  "cfbd_calls": 0,
+  "paid": 0,
+  "reserved": "postseason (R-POST) and all 2025 data (R-2025-W6-14) excluded"
+ },
+ "completion_criteria": "Preregistered rule (preregistration.md, commit 3958524) applied to beta for sharp (>=25 pp) year-1 tempo moves after tenure starts vs same-coach seasons; suspend if fewer than 25 sharp-moving starts.",
+ "period": {
+  "start": "2016",
+  "end": "2024",
+  "note": "tenure starts and comparison seasons 2017-2023 with year 2 through 2024; regular season; 2025 and postseason excluded"
+ },
+ "preregistration": "research/autonomous/work/C-20261214T2013Z-Q-005/preregistration.md",
+ "hypothesis": "H: after a head-coach change, a sharp year-1 tempo move persists: at least half of it remains in year 2 (beta CI lower bound >= 0.5) and it persists more than equally sharp moves under a continuing coach.",
+ "method": "Regular-season game-state-adjusted seconds-per-play percentile (portability_study.season_table, regular season only) 2016-2024. Change group: unambiguous tenure starts 2017-2023 with the same coach in year 2; comparison: same-coach seasons followed by the same coach. Sharp move |D1| >= 25 pp. OLS D2 = a + beta*D1 + g*(prior-50) in each group; team-clustered bootstrap 2000 reps, seed 20261214. Descriptive 15-pp threshold. Post-hoc (labelled): model without the prior term and model-implied retained share, because D1 and prior correlate -0.86.",
+ "verdict": "mixed",
+ "confidence": "low-moderate",
+ "summary": "Sharp first-year tempo changes under a new head coach mostly last into year 2, but no more than equally sharp tempo swings under a continuing coach. The preregistered coefficient puts the retained share at about half (0.50, CI 0.31-0.67), so the rule gives mixed. That coefficient splits the reversion with the prior-level term (they correlate -0.86); taken together, the model implies about 76% of a new staff's year-1 move remains in year 2 (CI 63-87%, post-hoc), against 70% (61-80%) for same-coach swings. The new-coach advantage (+0.06, CI -0.16 to +0.28) is not distinguishable from zero. 88% of new staffs' sharp moves keep the same direction in year 2.",
+ "claims": [
+  {
+   "text": "Among 69 head-coach tenure starts (2017-2023) whose regular-season adjusted tempo percentile moved at least 25 points in year 1 (mean 49.9 points), the preregistered model retains a share of 0.496 (team-clustered 95% CI 0.308-0.672) of the move in year 2, against 0.440 (0.277-0.589) for 143 equally sharp moves under a continuing coach; the difference +0.056 (CI -0.161 to +0.279) is not distinguishable from zero.",
+   "kind": "statistical_inference",
+   "period": {
+    "start": "2016",
+    "end": "2024",
+    "note": "tenure starts and comparison seasons 2017-2023 with year 2 through 2024; regular season; 2025 and postseason excluded"
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261214T2013Z-Q-005/tempo.json",
+     "label": "D",
+     "stance": "for",
+     "note": "primary_threshold_25"
+    }
+   ]
+  },
+  {
+   "text": "Post-hoc: because the year-1 move and the prior tempo level correlate -0.86 among sharp movers, the preregistered coefficient understates total persistence. The fitted model implies on average 76% of a new staff's sharp year-1 move remains in year 2 (CI 63-87%), against 70% (61-80%) for continuing coaches; a model without the prior term gives 0.77 vs 0.71 (difference CI -0.07 to +0.19).",
+   "kind": "statistical_inference",
+   "period": {
+    "start": "2016",
+    "end": "2024",
+    "note": "tenure starts and comparison seasons 2017-2023 with year 2 through 2024; regular season; 2025 and postseason excluded"
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261214T2013Z-Q-005/sensitivity.json",
+     "label": "D",
+     "stance": "for",
+     "note": "post-hoc change and comparison"
+    }
+   ]
+  },
+  {
+   "text": "In year 2 the tempo change keeps its year-1 direction for 88% of sharp-moving new staffs and 82% of sharp-moving continuing coaches; at a 15-point threshold (descriptive) the preregistered coefficients are 0.518 and 0.510.",
+   "kind": "statistical_inference",
+   "period": {
+    "start": "2016",
+    "end": "2024",
+    "note": "tenure starts and comparison seasons 2017-2023 with year 2 through 2024; regular season; 2025 and postseason excluded"
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261214T2013Z-Q-005/tempo.json",
+     "label": "D",
+     "stance": "for",
+     "note": "share_same_sign_D2; descriptive_threshold_15"
+    }
+   ]
+  },
+  {
+   "text": "Inference: a first-year staff's new tempo can be projected forward with modest shrinkage (keep roughly three quarters of the year-1 shift), the same treatment a sharp tempo swing under any coach deserves; there is no evidence here that new-staff tempo is stickier than other tempo changes.",
+   "kind": "unresolved_hypothesis",
+   "period": {
+    "start": "2016",
+    "end": "2024",
+    "note": "tenure starts and comparison seasons 2017-2023 with year 2 through 2024; regular season; 2025 and postseason excluded"
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261214T2013Z-Q-005/sensitivity.json",
+     "label": "D",
+     "stance": "for",
+     "note": "sensitivity"
+    },
+    {
+     "ref": "research/autonomous/work/C-20261214T2013Z-Q-005/tempo.json",
+     "label": "D",
+     "stance": "for",
+     "note": "primary_threshold_25"
+    }
+   ]
+  }
+ ],
+ "evidence_for": [
+  "Primary point estimate beta_change 0.496 is at the 0.5 threshold; direction persists for 88% of sharp new-staff moves.",
+  "Post-hoc model-implied retention 0.76 (CI lower bound 0.63) is well above half."
+ ],
+ "evidence_against": [
+  "Preregistered rule: beta_change CI lower bound 0.31 < 0.5 and the difference from continuing coaches has CI -0.16 to +0.28, so neither persistence above half (as specified) nor new-staff distinctiveness is established.",
+  "Comparison group sharp moves under a continuing coach persist almost as much (0.70 retained), so a large tempo change is not a distinctive marker of a new staff [D].",
+  "The 0.76 retention reading is post-hoc and model-based; percentiles are bounded, so extreme priors limit how far a team can move and revert [I].",
+  "Coordinator changes under continuing head coaches are not observable in retained data and may drive many comparison-group swings [U].",
+  "Searched internal knowledge for contrary evidence: the coaching-transitions intent-to-treat tempo excess (-5.6 year 1, -3.7 year 2) is consistent with partial persistence; no retained analysis contradicts it."
+ ],
+ "data": [
+  {
+   "path": "research/v8/team-games/2016.json.gz",
+   "sha256": "f2dd3c891d3ef378b8bcdd2de66323c01a7bdf60e59f792fef63cc8ce672fa84",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2017.json.gz",
+   "sha256": "fd01bb200bf8a345c99cd3f247b01d321320afed190fb3ccbf012d9085334cab",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2018.json.gz",
+   "sha256": "a995ce2630d1170c69835fb872be483308bc8cbc0dea9731994b8f4d5ae4e424",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2019.json.gz",
+   "sha256": "9b9a06ce8eb677abbe7e890caa44621e3942c32c129efd1e01ce8d625aebe093",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2020.json.gz",
+   "sha256": "663639b9d769260ed0543b55ac85627d147d049092c40e209ff5ea094675edf7",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2021.json.gz",
+   "sha256": "dfff79b19ef73d6838b75c459f97894b1184b0617b9f58af38c969958a7ed27e",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2022.json.gz",
+   "sha256": "574d471c1c1b435f63da3c2f95dbcda3be7af3e597ff5cce35680d2b2558b593",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2023.json.gz",
+   "sha256": "cf3cb3f7b0970027e50b748b18b38b53db081f761f950a9b473123486294a15e",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2024.json.gz",
+   "sha256": "38ae77023a06522a1b8e137fbfc094724393743c65b126abd9ccc531d5751771",
+   "role": "input"
+  },
+  {
+   "path": "research/v6/foundation.json.gz",
+   "sha256": "242145484807e3aedc4a80aa805cf2b6db5822cffbb701d43372613637bbb106",
+   "role": "input"
+  },
+  {
+   "path": "research/v10/identity/portability_study.py",
+   "sha256": "dc3b060267057cead9bfd1d9f83e0c648b8fde04fe946bc9d8fe0669a5d99aee",
+   "role": "input"
+  },
+  {
+   "path": "research/autonomous/work/C-20261214T2013Z-Q-005/tempo.json",
+   "sha256": "408f2c8a25577c486f5fd97185fcfea202d55289126a4e5fe512da29e207bdc0",
+   "role": "output of tempo.py"
+  },
+  {
+   "path": "research/autonomous/work/C-20261214T2013Z-Q-005/sensitivity.json",
+   "sha256": "19d583991020e0446993a8d8a22012e4e8b8a6dbe1e98bd10fc1560b9f230203",
+   "role": "output of sensitivity.py (post-hoc)"
+  }
+ ],
+ "scripts": [
+  "research/autonomous/work/C-20261214T2013Z-Q-005/tempo.py",
+  "research/autonomous/work/C-20261214T2013Z-Q-005/sensitivity.py"
+ ],
+ "usage": {
+  "minutes": 9,
+  "web_requests": 0,
+  "cfbd_calls": 0,
+  "paid": 0
+ },
+ "reserved_samples_touched": false,
+ "unresolved": [
+  "Whether year-3 tempo holds the year-2 level for new staffs is [U] (needs year 3 <= 2024; untested).",
+  "How much of the continuing-coach swings are coordinator changes is [U]."
+ ],
+ "secondary_questions": [
+  {
+   "pillar": "schemes",
+   "question": "Under a continuing head coach, are sharp season-to-season tempo swings concentrated in seasons with a new offensive coordinator, using officially verified coordinator records where available?",
+   "relevance": "Would separate staff-driven tempo changes from noise when reading a team's tempo shift.",
+   "value": 2,
+   "feasibility": 1,
+   "urgency": 1
+  }
+ ],
+ "depth": 0,
+ "publication": {
+  "headline": "New coaches' tempo changes mostly stick into year two, about as much as other big tempo swings",
+  "summary": "In 2017-2024 regular seasons, when a new head coach sharply changed a team's pace in year one, roughly three quarters of that change was still there in year two on average. Big pace swings under continuing coaches held up about as well, so the evidence here does not show new-staff tempo is stickier. The estimate is uncertain.",
+  "categories": [
+   "coaching",
+   "evolution"
+  ],
+  "teams": [],
+  "season": 2024
+ },
+ "started_at": "2026-12-14T20:10:40+00:00",
+ "finished_at": "2026-12-14T20:14:11+00:00",
+ "researcher_session": "cse_01BjZCop7vioevpjDmzW4aSU",
+ "status": "researcher_finding"
+}

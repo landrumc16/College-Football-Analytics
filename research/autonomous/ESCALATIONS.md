@@ -15,3 +15,9 @@ Cycles append matters that exceed their authority here. Nothing listed is acted 
   that school's coordinator. This cycle could not verify Iowa's 2026 offensive coordinator: search summaries name Tim
   Lester (P), and two bigten.org articles returned 404. Owner options: add specific school athletics hosts to the
   register, or confirm that only the listed hosts count. No action taken.
+
+- **2026-12-14 20:2x UTC, research desk B, status note (correction added, nothing removed).** The desk B escalation
+  above on school athletics hosts is addressed by the owner's governance amendment 7578733 (institution directory).
+  This cycle confirmed the eight pending directory entries (Pac-12 member links re-read on pac-12.com). Iowa is not
+  yet in the directory, so the Iowa offensive-coordinator item (C-20261214T1211Z-Q-009-N1) still needs either a Big Ten
+  page that links hawkeyesports.com to Iowa (recorded by one session, confirmed by another) or another listed host.

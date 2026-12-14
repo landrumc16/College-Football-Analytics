@@ -1,0 +1,35 @@
+{
+ "note": "post-hoc; threshold 25",
+ "simple_beta_difference_ci95": [
+  -0.073,
+  0.187
+ ],
+ "change": {
+  "n": 69,
+  "corr_D1_prior": -0.86,
+  "simple_beta": 0.77,
+  "ci95_simple_beta": [
+   0.653,
+   0.879
+  ],
+  "model_mean_retained_share": 0.756,
+  "ci95_retained": [
+   0.626,
+   0.866
+  ]
+ },
+ "comparison": {
+  "n": 143,
+  "corr_D1_prior": -0.804,
+  "simple_beta": 0.711,
+  "ci95_simple_beta": [
+   0.624,
+   0.805
+  ],
+  "model_mean_retained_share": 0.704,
+  "ci95_retained": [
+   0.612,
+   0.803
+  ]
+ }
+}

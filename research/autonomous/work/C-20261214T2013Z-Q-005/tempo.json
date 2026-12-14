@@ -1,0 +1,89 @@
+{
+ "question": "Q-005",
+ "seasons": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "excluded": [
+  "postseason (R-POST)",
+  "2025 (R-2025-W6-14)"
+ ],
+ "measure": "secs_per_play_gs_pct (game-state-adjusted seconds per play percentile; regular season)",
+ "n_rows": 663,
+ "primary_threshold_25": {
+  "threshold_pct_points": 25,
+  "change": {
+   "n": 69,
+   "n_teams": 58,
+   "mean_abs_D1": 49.9,
+   "beta": 0.496,
+   "ci95_beta": [
+    0.308,
+    0.672
+   ],
+   "g_prior": -0.599,
+   "share_same_sign_D2": 0.88,
+   "mean_ratio_D2_over_D1": 0.72
+  },
+  "comparison": {
+   "n": 143,
+   "n_teams": 78,
+   "mean_abs_D1": 40.7,
+   "beta": 0.44,
+   "ci95_beta": [
+    0.277,
+    0.589
+   ],
+   "g_prior": -0.534,
+   "share_same_sign_D2": 0.82,
+   "mean_ratio_D2_over_D1": 0.7
+  },
+  "beta_difference_change_minus_comparison": 0.056,
+  "ci95_difference": [
+   -0.161,
+   0.279
+  ]
+ },
+ "descriptive_threshold_15": {
+  "threshold_pct_points": 15,
+  "change": {
+   "n": 101,
+   "n_teams": 79,
+   "mean_abs_D1": 39.9,
+   "beta": 0.518,
+   "ci95_beta": [
+    0.358,
+    0.67
+   ],
+   "g_prior": -0.554,
+   "share_same_sign_D2": 0.82,
+   "mean_ratio_D2_over_D1": 0.83
+  },
+  "comparison": {
+   "n": 254,
+   "n_teams": 107,
+   "mean_abs_D1": 31.5,
+   "beta": 0.51,
+   "ci95_beta": [
+    0.396,
+    0.618
+   ],
+   "g_prior": -0.397,
+   "share_same_sign_D2": 0.76,
+   "mean_ratio_D2_over_D1": 0.7
+  },
+  "beta_difference_change_minus_comparison": 0.008,
+  "ci95_difference": [
+   -0.181,
+   0.201
+  ]
+ },
+ "preregistered_verdict": "mixed"
+}
