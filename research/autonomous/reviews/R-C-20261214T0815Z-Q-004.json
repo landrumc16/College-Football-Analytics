@@ -1,0 +1,18 @@
+{
+ "outcome": "upheld",
+ "checks": [
+  "Re-ran survivorship.py and sensitivity_posthoc.py (python3 -I) at 2026-12-14 ~20:20 UTC: both outputs reproduced byte-identical (survivorship.json sha256 224d9443...ead6, sensitivity_posthoc.json d8e77134...53d7), matching the filed hashes; every figure in claims 1-4 matches the JSON.",
+  "Code read: postseason rows filtered (season_type == regular), seasons 2016-2024 only, so 2025 (R-2025-W6-14) and R-POST are never loaded; preregistration (commit bba24fb) precedes the result commit and the decision rule in the script matches it; bootstrap resamples teams and refits the selection model in each replicate.",
+  "Grounding: findings are league-wide (no named game, team or person); FBS membership enters through the retained team-games flags. No subject to re-ground.",
+  "Sources: only retained repository data (D) and one internal document labelled I as the figure being qualified; no web hosts; no fact claim rests on internal text.",
+  "Contrary evidence (reviews/C-20261214T0815Z-Q-004-check.py, team-clustered, 2000 reps, seed 20261214): the finding's null mixes mid-tenure windows with windows that contain later coaching changes. Restricting the null to windows with a continuing coach at s0 (440 windows) gives ppd year-4 gain +10.5 [3.2, 17.5]; restricting it to programs whose coach stayed through the whole window (195) gives +10.7 [2.7, 18.3]. Passing (+10.8, +12.4) and rushing (+8.6, +9.2) keep lower bounds above zero. The result is not an artefact of null composition.",
+  "Wording check: claim 2's parenthetical (+9.3, +10.7) gives the sensitivities' point gains, not their lower bounds (3.2 and 3.8, as evidence_for states); the claim's substance (lower bounds above zero) is correct."
+ ],
+ "notes": "Upheld. The preregistered verdict (supported, moderate) and its caveats stand: lasting staffs improve offense by year 4 beyond what survival selection on years 1-3 implies, while the year-2/3 cohort excess is mostly selection. The finding's own post-hoc check (+7.9, CI 0.6-14.8, when in-season year-4 changes count as lasting) remains the main fragility, and unmodelled selection on defense, recruiting or administration is still untested. Independent null-composition checks give the same answer. No publication block to assess.",
+ "corrections": [
+  "Claim 2 wording: '(ppd +9.3 and +10.7)' are the two sensitivities' point gains; their lower bounds are +3.2 and +3.8 (survivorship.json results.sens_*.table.ppd_adj.year4.ci_G). Clarification only; no figure changes."
+ ],
+ "cycle_id": "C-20261214T0815Z-Q-004",
+ "reviewer_session": "cse_01BjZCop7vioevpjDmzW4aSU",
+ "reviewed_at": "2026-12-14T20:12:06.075549+00:00"
+}
