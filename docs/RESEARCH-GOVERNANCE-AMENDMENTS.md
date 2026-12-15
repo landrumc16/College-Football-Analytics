@@ -70,3 +70,27 @@ Remaining limitation: no deterministic control stops a desk from attaching anoth
 scheduled task, because those tools run with the owner's authority and are guarded only by the classifier and by
 settings the desk can edit. Such an action is visible afterwards in the session transcript and, for governance or
 settings, at the gate.
+
+## Amendment: filing validation and research repository references (owner-authorized 2026-12-15)
+
+Raised by research desk A's escalation of 2026-12-15 (a malformed secondary question passed `cycle.py check` and
+`cycle.py file` then crashed after writing the cycle file). Scope is limited to the owner's authorization:
+
+- `check` refuses secondary questions that are not objects with exactly `pillar`, `question`, `relevance`, `value`,
+  `feasibility` and `urgency` (a valid pillar, non-empty text, integers 1-3). Researchers can no longer set `id`,
+  `status`, `origin` or `depth`, which filing assigns.
+- `file` prepares the queue before writing, and every file is written atomically. Re-filing an interrupted cycle
+  completes it without duplicate queue items, and a reviewed or quarantined finding is never re-filed.
+- `PROTOCOL.md`, `CONSTITUTION.md` and `limits.json` name the research repository's `main` branch.
+
+Approved reference: research repository commit `939bbfe490ba24181d2ae2dccde3a33d2d2acefc`, governance tree
+`2f8bd066476e34cc517d3fb346e45556571ecabc`, with the session settings hash unchanged. Evidence:
+
+- New tests cover malformed inputs, interrupted filing and repeated recovery.
+- All 12 filed cycles give identical checker results before and after (0 errors).
+- With the new pin, the gate built from production `main` publishes the same 7 findings and holds the same 2. With
+  the old pin it refuses.
+
+Activation merges the research repository pull request and this configuration together, between desk cycles. Until
+both are merged, the gate and desk preflight fail closed.
+
