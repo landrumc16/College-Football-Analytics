@@ -1,11 +1,12 @@
 # Autonomous research digest
 
-Generated 2026-12-15 08:10 UTC by research/autonomous/governance/cycle.py. Researcher findings are not independent knowledge until another session reviews them.
+Generated 2026-12-15 08:12 UTC by research/autonomous/governance/cycle.py. Researcher findings are not independent knowledge until another session reviews them.
 
 ## Findings
 
 | Cycle | Pillar | Question | Verdict | Status |
 |---|---|---|---|---|
+| C-20261215T0810Z-Q-009-N1 | coaching | Who is Iowa's 2026 offensive coordinator, verified in an official document on a listed host (Iowa or opponent  | supported | researcher_finding |
 | C-20261215T0412Z-Q-007 | teams | Was Iowa's 2026 fall in close-game run share a choice, or forced by game state and opponents? | supported | researcher_finding |
 | C-20261214T2013Z-Q-005 | schemes | After a coaching change moves tempo sharply in year 1, does the new tempo persist in year 2, or partly revert? | mixed | reviewed_with_qualifications |
 | C-20261214T1610Z-Q-003 | personnel | Why does defensive run quality barely change when the head coach changes: is it more closely tied to returning | supported | reviewed_with_qualifications |
@@ -18,6 +19,7 @@ Generated 2026-12-15 08:10 UTC by research/autonomous/governance/cycle.py. Resea
 
 ## Summaries
 
+- **C-20261215T0810Z-Q-009-N1** (supported, researcher_finding): Tim Lester is Iowa's offensive coordinator in the 2026 season. The University of Minnesota's official game notes for the Oct. 24, 2026 Minnesota-Iowa game (Minnesota won 13-10, catalog-confirmed) refer to "Iowa offensive coordinator Tim Lester" and say he was Western Michigan's head coach in 2020-21, having taken over there in 2017. "Delaney" appears nowhere in the 650 KB of extracted text. This positively confirms that the Q-009 premise (Marcus Delaney as Iowa's coordinator) was false. How many seasons Lester has held the role was not stated in the document and remains unverified.
 - **C-20261215T0412Z-Q-007** (supported, researcher_finding): Iowa's 2026 drop in run share was not forced by game state or opponents. In 2026 Iowa's margins and opponents would have predicted slightly more running than in 2024 (+2.4 pp), yet Iowa ran 10.0 pp less over its 11 regular-season FBS games (62.0% to 52.0%). Beyond the league-wide expectation, Iowa went from +10.8 pp (8th most run-heavy of 134) to -1.6 pp (78th of 138), a change of -12.4 pp (CI -19.3 to -5.8). The same drop appears in close games (-16.0, 3 games each, descriptive) and in games Iowa led by more than 8 (-12.8). 'Choice' here means not explained by final margin or opponent defence; whether it came from a new offensive coordinator, the quarterback or another cause is not identified.
 - **C-20261214T2013Z-Q-005** (mixed, reviewed_with_qualifications): Sharp first-year tempo changes under a new head coach mostly last into year 2, but no more than equally sharp tempo swings under a continuing coach. The preregistered coefficient puts the retained share at about half (0.50, CI 0.31-0.67), so the rule gives mixed. That coefficient splits the reversion with the prior-level term (they correlate -0.86); taken together, the model implies about 76% of a new staff's year-1 move remains in year 2 (CI 63-87%, post-hoc), against 70% (61-80%) for same-coach swings. The new-coach advantage (+0.06, CI -0.16 to +0.28) is not distinguishable from zero. 88% of new staffs' sharp moves keep the same direction in year 2.
 - **C-20261214T1610Z-Q-003** (supported, reviewed_with_qualifications): Run defense keeps its rank through a head-coach change as well as it does without one (lag-1 r 0.40 after a change vs 0.37 under continuity; difference -0.03, CI -0.17 to +0.09), while tempo (0.17 vs 0.63) and pass defense (0.28 vs 0.47) lose persistence, so the method can detect staff effects. Four-class blue-chip share explains about three times as much next-season run-defense variance as the change indicator (dR2 0.045 vs 0.015; +0.34 percentile per blue-chip point, CI 0.25-0.43); whole-roster retention adds nothing. Preregistered verdict: supported. One qualification: a change still lowers the year-1 run-defense level by about 8 percentile points (CI -12.4 to -3.4) after talent is controlled, so a new staff is a one-time level cost, not a reshuffle of who is good. Run-defense rank is also noisy in general (r about 0.37), which is why its absolute year-to-year movement looks the same with or without a change. Returning defensive production could not be tested [U].
@@ -30,7 +32,7 @@ Generated 2026-12-15 08:10 UTC by research/autonomous/governance/cycle.py. Resea
 
 ## Research allocation
 
-coaching: 2, economics: 1, history: 1, personnel: 1, schemes: 2, teams: 2
+coaching: 3, economics: 1, history: 1, personnel: 1, schemes: 2, teams: 2
 
 ## Corrections and quarantine
 
@@ -38,8 +40,6 @@ coaching: 2, economics: 1, history: 1, personnel: 1, schemes: 2, teams: 2
 
 ## Unresolved questions
 
-- Q-001 cannot test 2025->2026 stability because 2025 game-level results are reserved; the newest same-coach pair here is 2023->2024.
-- Whether quarterback continuity specifically (rather than total returning PPA) explains more of the decline is [U]; returning-<season> files hold percentPassingPPA, untested here.
 - Whether the post-hoc fragility (2020-21) reflects a real era effect or sampling noise is [U]; 2025-2026 tenure starts cannot be used until 2025 is released from reservation and 2026 returning production is acquired.
 - If the submitter meant a different game (another opponent, season or a non-retained exhibition), it would need a new, grounded question.
 - Defensive selection: whether adding regular-season defensive quality to the survival model changes the gain is [U] (season_table yields offense only).
@@ -53,6 +53,8 @@ coaching: 2, economics: 1, history: 1, personnel: 1, schemes: 2, teams: 2
 - How much of the continuing-coach swings are coordinator changes is [U].
 - The cause of Iowa's shift (offensive coordinator, quarterback, line personnel) is [U]; Iowa's 2026 offensive coordinator remains unverified at V level.
 - Whether the shift persists in Iowa's 2026 CFP game is for evaluation only (R-POST), after the game.
+- Iowa is not in the institution directory: bigten.org returned an advertising interstitial on every route tried (3 requests), so no official conference page linking hawkeyesports.com to Iowa was read.
+- Lester's start year as Iowa coordinator (reported 2024 at P level) is not verified.
 
 ## Queue (top 8)
 

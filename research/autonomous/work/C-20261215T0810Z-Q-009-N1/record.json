@@ -1,0 +1,165 @@
+{
+ "cycle_id": "C-20261215T0810Z-Q-009-N1",
+ "item_id": "C-20261214T1211Z-Q-009-N1",
+ "question": "Who is Iowa's 2026 offensive coordinator, verified in an official document on a listed host (Iowa or opponent game notes on s3 sidearm, or bigten.org)?",
+ "pillar": "coaching",
+ "relevance": "Iowa is a 2026 CFP team; its coordinator is recorded [U] and was the subject of an unverified external submission (Q-009).",
+ "existing_knowledge": [
+  "C-20261214T1211Z-Q-009 (rejected; upheld on review): \"Marcus Delaney\" is not in the catalog; search summaries named Tim Lester (P); two bigten.org pages returned 404.",
+  "Review R-C-20261214T1211Z-Q-009: the official UNI game notes (Sept. 19, 2026 at Iowa) name only Iowa head coach Kirk Ferentz; no Iowa coordinator.",
+  "research/v10/identity/staff-and-venue-records.json: Iowa 2026 head coach Kirk Ferentz [V]; offensive coordinator [U].",
+  "docs/knowledge/matchup/2026-12-13-cfp-first-round-pregame.md names OC Tim Lester at P (si.com); internal, not evidence."
+ ],
+ "expected_value": "Replaces an [U] with a verified 2026 coordinator for a CFP team and closes the false Q-009 premise with positive evidence.",
+ "permitted_sources": [
+  "official athletics documents on limits.json official_document_hosts (s3.us-east-2.amazonaws.com sidearm game notes) and bigten.org; master catalog"
+ ],
+ "limits": {
+  "minutes": 75,
+  "web_requests": 25,
+  "cfbd_calls": 0,
+  "paid": 0,
+  "institution_documents_max": 10
+ },
+ "completion_criteria": "Supported if an official document read in this cycle names Iowa's 2026 offensive coordinator; suspended if none can be read within the request allowance.",
+ "period": {
+  "start": "2026",
+  "end": "2026",
+  "as_of": "2026-10-24"
+ },
+ "hypothesis": "Decision rule fixed before reading any document: the coordinator named by an official 2026 document read in full this cycle is filed as V; search summaries stay P; no name is filed without a document read.",
+ "method": "One web search restricted to s3 sidearm hosts and bigten.org; one fetch of the University of Minnesota official game notes for the Oct. 24, 2026 Minnesota vs. Iowa game, full text extracted locally with pdftotext (650 KB; raw document kept outside the repository); search of the text for \"Lester\", \"Delaney\" and Iowa coordinator mentions. Game grounded in the master catalog. One attempt (three requests) to read bigten.org for an institution-directory link to hawkeyesports.com.",
+ "verdict": "supported",
+ "confidence": "high",
+ "summary": "Tim Lester is Iowa's offensive coordinator in the 2026 season. The University of Minnesota's official game notes for the Oct. 24, 2026 Minnesota-Iowa game (Minnesota won 13-10, catalog-confirmed) refer to \"Iowa offensive coordinator Tim Lester\" and say he was Western Michigan's head coach in 2020-21, having taken over there in 2017. \"Delaney\" appears nowhere in the 650 KB of extracted text. This positively confirms that the Q-009 premise (Marcus Delaney as Iowa's coordinator) was false. How many seasons Lester has held the role was not stated in the document and remains unverified.",
+ "claims": [
+  {
+   "text": "Tim Lester was Iowa's offensive coordinator during the 2026 season (as of the Oct. 24, 2026 Minnesota vs. Iowa game).",
+   "kind": "contemporary_fact",
+   "status": "established",
+   "topic": "staff",
+   "period": {
+    "start": "2026",
+    "end": "2026",
+    "as_of": "2026-10-24",
+    "note": "document dated for the Oct. 24, 2026 game"
+   },
+   "grounding": {
+    "type": "game",
+    "args": {
+     "season": 2026,
+     "team": "Minnesota",
+     "opponent": "Iowa"
+    }
+   },
+   "evidence": [
+    {
+     "ref": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/gophersports.com/documents/2026/10/19/26.10.24_Iowa_Notes.pdf",
+     "label": "V",
+     "stance": "for",
+     "accessed": "2026-12-15",
+     "note": "University of Minnesota official game notes, Minnesota vs. Iowa // Oct. 24, 2026: \"Iowa offensive coordinator Tim Lester\""
+    }
+   ]
+  },
+  {
+   "text": "Tim Lester was Western Michigan's head coach in 2020-21; he took over at Western Michigan in 2017, when P.J. Fleck became Minnesota's head coach.",
+   "kind": "historical_fact",
+   "status": "established",
+   "period": {
+    "start": "2017",
+    "end": "2021"
+   },
+   "evidence": [
+    {
+     "ref": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/gophersports.com/documents/2026/10/19/26.10.24_Iowa_Notes.pdf",
+     "label": "V",
+     "stance": "for",
+     "accessed": "2026-12-15",
+     "note": "same document: \"...when Iowa offensive coordinator Tim Lester was the Broncos' head coach. It was Lester who took over at WMU when Fleck became Minnesota's head coach in 2017.\""
+    }
+   ]
+  },
+  {
+   "text": "Marcus Delaney was Iowa's 2026 offensive coordinator.",
+   "kind": "contemporary_fact",
+   "status": "rejected",
+   "period": {
+    "start": "2026",
+    "end": "2026",
+    "as_of": "2026-10-24"
+   },
+   "grounding": {
+    "type": "person",
+    "args": {
+     "name": "Marcus Delaney",
+     "program": "Iowa",
+     "season": 2026
+    }
+   },
+   "evidence": [
+    {
+     "ref": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/gophersports.com/documents/2026/10/19/26.10.24_Iowa_Notes.pdf",
+     "label": "V",
+     "stance": "against",
+     "accessed": "2026-12-15",
+     "note": "names Tim Lester as Iowa OC; \"Delaney\" absent from full text"
+    }
+   ]
+  },
+  {
+   "text": "Whether 2026 is Lester's third season as Iowa's coordinator (tenure since 2024) is not stated in the document read.",
+   "kind": "unresolved_hypothesis",
+   "period": {
+    "start": "2024",
+    "end": "2026"
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/cycles/C-20261214T1211Z-Q-009.json",
+     "label": "P",
+     "stance": "for",
+     "note": "search summary recorded by the prior cycle; not opened"
+    }
+   ]
+  }
+ ],
+ "evidence_for": [
+  "Official University of Minnesota game notes (s3.us-east-2.amazonaws.com, sidearm) read in full text this cycle name \"Iowa offensive coordinator Tim Lester\".",
+  "The Oct. 24, 2026 Minnesota-Iowa game is confirmed in the master catalog (week 8, Minnesota 13, Iowa 10)."
+ ],
+ "evidence_against": [
+  "Searched the full extracted text of the document for \"Delaney\": absent. No source read or summarised in either Q-009 cycle names anyone other than Lester.",
+  "The document is an opponent's publication, not Iowa's own; Iowa's own staff page could not be used because Iowa is not yet in the institution directory (the bigten.org page served an advertising interstitial; not worked around).",
+  "The document is dated about seven weeks before this cycle; a later in-season change is not excluded, but none is reported in any source seen [I]."
+ ],
+ "data": [],
+ "scripts": [],
+ "usage": {
+  "minutes": 4,
+  "web_requests": 5,
+  "cfbd_calls": 0,
+  "paid": 0
+ },
+ "reserved_samples_touched": false,
+ "unresolved": [
+  "Iowa is not in the institution directory: bigten.org returned an advertising interstitial on every route tried (3 requests), so no official conference page linking hawkeyesports.com to Iowa was read.",
+  "Lester's start year as Iowa coordinator (reported 2024 at P level) is not verified."
+ ],
+ "secondary_questions": [],
+ "depth": 1,
+ "started_at": "2026-12-15T08:10:00+00:00",
+ "finished_at": "2026-12-15T08:11:50+00:00",
+ "researcher_session": "cse_01BjZComaZWoTVQHaxWiE4Tw",
+ "publication": {
+  "headline": "Tim Lester was Iowa's offensive coordinator in 2026",
+  "summary": "Official University of Minnesota game notes for the Oct. 24, 2026 game against Iowa identify Tim Lester as Iowa's offensive coordinator; the notes say he took over as Western Michigan's head coach in 2017. An earlier submitted name for the role did not appear in any official source.",
+  "categories": [
+   "coaching"
+  ],
+  "teams": [
+   "Iowa"
+  ],
+  "season": 2026
+ }
+}
