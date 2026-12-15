@@ -1,0 +1,33 @@
+{
+  "authoritative": true,
+  "id": "0978b3a821464bae01ccc94a28a84294944f4e329b750e56c8d77882471cbe29",
+  "observation": {
+    "away": "Wake Forest",
+    "away_score": 34,
+    "game_id": 401858318,
+    "home": "Miami (FL)",
+    "home_score": 31,
+    "kind": "game_final",
+    "observed_at": "2026-12-15T12:25:32.456635+00:00",
+    "published_at": "2026-12-15T12:25:32.456635+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "status": "final"
+  },
+  "result": {
+    "away": "Wake Forest",
+    "away_score": 34,
+    "basic_stats": {},
+    "game_id": 401858318,
+    "home": "Miami (FL)",
+    "home_score": 31,
+    "model_ingestion_allowed": true,
+    "observed_at": "2026-12-15T12:25:32.456635+00:00",
+    "source": "https://api.collegefootballdata.com/games",
+    "statistics_pending": true,
+    "statistics_source": "https://godeacs.com/calendar.ashx/calendar.ics?sport_id=4",
+    "statistics_verified": false,
+    "status": "confirmed",
+    "verified_at": "2026-12-15T12:25:32.456635+00:00"
+  },
+  "revision": 575
+}
