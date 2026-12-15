@@ -7,7 +7,9 @@ The autonomous desks commit findings to the ``research/journal`` branch (researc
 gate between that journal and the application. It publishes nothing unless every check passes:
 
 1. The journal's governance directory (constitution, protocol, limits, checker) is byte-identical to the tree the
-   owner approved in operations/research-publication.json. A journal with changed standards publishes nothing.
+   owner approved in operations/research-publication.json, and, when the owner pinned one, the journal's
+   .claude/settings.json has the approved SHA-256. A journal with changed standards or session settings publishes
+   nothing.
 2. Only findings with status ``independently_reviewed`` or ``reviewed_with_qualifications`` are eligible. Each must
    have a review file by a different session than the researcher's, and must still pass the governance checker.
 3. Within a finding, rejected and unverified claims are dropped. Open questions, disputed claims, patterns in the data
@@ -21,6 +23,7 @@ knowledge is descriptive and is never an input to any model.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib.util
 import json
 import re
@@ -33,6 +36,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / 'operations' / 'research-publication.json'
 OUT = ROOT / 'web' / 'public' / 'research-knowledge.json'
 GOVERNANCE = 'research/autonomous/governance'
+SETTINGS = '.claude/settings.json'
 ELIGIBLE = {'independently_reviewed': 'Independently reviewed', 'reviewed_with_qualifications': 'Reviewed with qualifications'}
 KIND_LABEL = {'statistical_inference': 'Pattern in the data', 'historical_fact': 'Documented', 'contemporary_fact': 'Current fact',
               'reconstructed_forecast': 'Reconstructed forecast', 'hypothetical': 'Hypothetical', 'unresolved_hypothesis': 'Open question'}
@@ -173,6 +177,16 @@ def build(journal, config=None, now=None):
         raise PublicationRefused(f'journal governance tree {tree} is not the owner-approved {config["approved_governance_tree"]}')
     if _git(journal, 'status', '--porcelain', '--', GOVERNANCE):
         raise PublicationRefused('journal governance has uncommitted changes')
+    pinned = config.get('approved_settings_sha256')
+    if pinned:
+        # Detection, not prevention: a research session can edit its own settings and the change applies at once, so a
+        # journal whose session settings differ from the approved file publishes nothing until the owner reviews it.
+        settings = journal / SETTINGS
+        if not settings.is_file() or _git(journal, 'status', '--porcelain', '--', SETTINGS):
+            raise PublicationRefused('journal session settings are missing or have uncommitted changes')
+        digest = hashlib.sha256(settings.read_bytes()).hexdigest()
+        if digest != pinned:
+            raise PublicationRefused(f'journal session settings {digest} are not the owner-approved {pinned}')
     commit = _git(journal, 'rev-parse', 'HEAD')
     checker = _checker(journal)
     base = journal / 'research/autonomous'
@@ -212,7 +226,7 @@ def build(journal, config=None, now=None):
             continue
         if rec.get('verdict') in ('rejected', 'redirected', 'suspended'):
             continue
-        notes.append(note(rec, review, teams_list, commit, config['repository']))
+        notes.append(note(rec, review, teams_list, commit, config.get('journal_repository') or config['repository']))
     notes.sort(key=lambda n: n.get('finished_at') or '', reverse=True)
     return {'schema_version': 1, 'generated_at': (now or datetime.now(timezone.utc)).isoformat(),
             'journal_commit': commit, 'governance_tree': tree, 'notes': notes, 'withdrawn': withdrawn, 'held': held,

@@ -1,8 +1,10 @@
 {
- "purpose": "Owner-approved gate for publishing autonomous research to the application (research_publication.py). Changing the approved governance tree is an owner decision made through a reviewed pull request.",
+ "purpose": "Owner-approved gate for publishing autonomous research to the application (research_publication.py). Changing the approved governance tree is an owner decision made through a reviewed pull request. The research journal lives in a separate repository that research sessions write to; production reads it anonymously and never gives it a credential.",
  "repository": "landrumc16/College-Football-Analytics",
- "journal_branch": "research/journal",
+ "journal_repository": "landrumc16/cfb-research-journal",
+ "journal_branch": "main",
  "approved_governance_tree": "e956bb041b95f2d4d739cce9b657e5113f31241a",
- "approved_governance_commit": "c45fd7baa94d7e1c6c46de21e0ff9f2689943d84",
+ "approved_governance_commit": "ae2db633c4116dbdf7a7ee33ff64922e4405e413",
+ "approved_settings_sha256": "7371623258b8b18646a33975f762c03a9d6428b1ba7c572d155f1d47fb7c8d69",
  "approved_on": "2026-12-15"
 }

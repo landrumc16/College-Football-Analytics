@@ -1,8 +1,8 @@
 name: Publish reviewed research knowledge
 # Autonomous research reaches the application without a software release (owner direction 2026-12-14). Every hour,
-# the gate in research_publication.py reads the research/journal branch and publishes only findings that were
-# independently reviewed by a different research session under the owner-approved governance tree
-# (operations/research-publication.json). The output is one data file, web/public/research-knowledge.json, deployed
+# the gate in research_publication.py reads the research journal named in operations/research-publication.json and
+# publishes only findings that were independently reviewed by a different research session under the owner-approved
+# governance tree and session settings. The output is one data file, web/public/research-knowledge.json, deployed
 # through the existing fast data lane. No code, prediction methodology or forecast changes here; a changed governance
 # tree publishes nothing and fails the run so it is visible.
 on:
@@ -26,9 +26,20 @@ jobs:
         with:
           python-version: '3.11'
       - name: Read the research journal
+        # The journal lives where operations/research-publication.json says (owner-controlled, on main). A separate
+        # research repository is read anonymously over public HTTPS: this job never holds a credential for it.
+        # Production's public data/ and research/ inputs are laid over the journal, never overwriting journal files.
         run: |
-          git fetch --no-tags origin research/journal:refs/remotes/origin/research/journal
-          git worktree add --detach "$RUNNER_TEMP/journal" origin/research/journal
+          repo=$(python -c "import json; c = json.load(open('operations/research-publication.json')); print(c.get('journal_repository') or c['repository'])")
+          branch=$(python -c "import json; print(json.load(open('operations/research-publication.json'))['journal_branch'])")
+          if [ "$repo" = "$GITHUB_REPOSITORY" ]; then
+            git fetch --no-tags origin "$branch:refs/remotes/origin/$branch"
+            git worktree add --detach "$RUNNER_TEMP/journal" "origin/$branch"
+          else
+            git -c credential.helper= -c http.extraheader= clone --quiet --single-branch --branch "$branch" "https://github.com/$repo" "$RUNNER_TEMP/journal"
+          fi
+          git archive HEAD data research | tar -x --skip-old-files -C "$RUNNER_TEMP/journal"
+          test -z "$(git -C "$RUNNER_TEMP/journal" status --porcelain --untracked-files=no)"
       - name: Build the reviewed knowledge file
         id: build
         run: |

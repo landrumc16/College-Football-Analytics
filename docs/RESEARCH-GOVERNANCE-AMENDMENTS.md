@@ -36,18 +36,37 @@ If the file cannot be read or preflight fails, escalate as the protocol says and
 
 Future amendments need no visit to the research conversations.
 
+## Separate research repository (from the 2026-12-15 cutover)
+
+The journal lives in `landrumc16/cfb-research-journal` (`journal_repository` and `journal_branch` above). Desks are
+sessions attached only to that repository. They read production's public data by anonymous clone
+(`scripts/overlay-production.sh` there) and read the pin with:
+
+```
+git fetch https://github.com/landrumc16/College-Football-Analytics main && git show FETCH_HEAD:operations/research-publication.json
+```
+
+The gate clones the research repository anonymously and lays production's public `data/` and `research/` under it.
+It refuses to publish when the governance tree or the research repository's `.claude/settings.json` (SHA-256 in
+`approved_settings_sha256`) differs from the approved values. The old `research/journal` branch stays here, unchanged,
+as the frozen archive; `commit-map.tsv` in the research repository maps its commits.
+
 ## What enforces the boundary (verified 2026-12-15)
 
-All cloud sessions, the research desks included, reach GitHub through the owner's connected account. That account
-has admin rights, and `main` and `research/journal` have no branch protection or rulesets. GitHub permissions
-therefore cannot tell a desk from the owner, and they do not by themselves stop a desk from changing `main`. The
-controls that hold are these:
+All cloud sessions, the research desks included, reach GitHub through the owner's connected account, which has admin
+rights. GitHub permissions cannot tell a desk from the owner. What a desk can and cannot do therefore depends on the
+session, as tested live on 2026-12-15:
 
-- **Desk instructions.** The scheduled prompts allow pushes only to `research/journal` and forbid edits to
-  governance, workflows and production code.
-- **The fail-closed gate.** The gate runs from `main` in GitHub Actions. A desk that writes only to the journal cannot
-  change what is approved. Any governance change on the journal stops publication and fails the other desk's
-  preflight visibly.
-- **Committed history.** Every change to the reference file is a commit on `main` with its author and pull request.
+| Control | Kind | Holds against |
+|---|---|---|
+| Session repository set, enforced by the network proxy | Prevention (mechanism) | Git push to, and GitHub API reads of, any repository not attached to the session |
+| Proxy refusal of raw GitHub API ref writes | Prevention (mechanism) | Creating or moving refs through the API, even on an attached repository |
+| Gate runs from production `main` in GitHub Actions and writes one file | Prevention (mechanism) | A journal change altering production code, workflows, methodology or the approved reference |
+| Governance tree and settings hash pins | Detection | A changed governance or session-settings file: publication stops and preflight fails |
+| Auto-mode permission classifier | Model judgement, not a control | Attaching a repository (`add_repo`), editing scheduled tasks, lifting a deny rule |
+| `.claude/settings.json` deny rules | Defence in depth, not a control | The same tools, but a session can edit the file and the change applies within seconds |
 
-A permission-level boundary needs a decision by the owner, which is recorded in the operations report.
+Remaining limitation: no deterministic control stops a desk from attaching another repository or editing its own
+scheduled task, because those tools run with the owner's authority and are guarded only by the classifier and by
+settings the desk can edit. Such an action is visible afterwards in the session transcript and, for governance or
+settings, at the gate.
