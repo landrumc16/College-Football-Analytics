@@ -455,16 +455,55 @@ def preflight(pinned, root=ROOT):
                            cwd=root, capture_output=True, text=True).stdout.strip()
     if dirty:
         problems.append("governance files have uncommitted changes: " + dirty.replace("\n", ", "))
-    cut = now() - timedelta(hours=24)
-    n = sum(1 for p in CYCLES.glob("C-*.json")
-            if _load(p, {}).get("finished_at", "") >= cut.isoformat())
-    if n >= LIMITS["resources"]["max_cycles_per_24h"]:
-        problems.append(f"{n} cycles in the last 24 hours reach the daily allowance")
+    investigations, _ = recent_counts()
+    if investigations >= LIMITS["resources"]["max_investigations_per_24h"]:
+        problems.append(f"{investigations} investigations in the last 24 hours reach the daily investigation allowance")
     return problems
+
+
+def is_screening(rec):
+    """A rejected premise or redirected question filed quickly, without preregistration, is a screening; anything
+    larger, whatever its verdict, counts as a substantive investigation."""
+    s, use = LIMITS["resources"]["screening"], rec.get("usage") or {}
+    return (rec.get("verdict") in s["verdicts"] and not rec.get("preregistration")
+            and (use.get("minutes") or 0) <= s["max_minutes"] and (use.get("web_requests") or 0) <= s["max_web_requests"])
+
+
+def recent_counts(today=None, exclude=None):
+    """(investigations, screenings) filed in the 24 hours before `today`."""
+    cut = ((today or now()) - timedelta(hours=24)).isoformat()
+    investigations = screenings = 0
+    for p in CYCLES.glob("C-*.json"):
+        r = _load(p, {})
+        if r.get("cycle_id") == exclude or r.get("finished_at", "") < cut:
+            continue
+        if is_screening(r):
+            screenings += 1
+        else:
+            investigations += 1
+    return investigations, screenings
+
+
+def allowance_problems(rec, today=None):
+    """Checked when a new record is filed (never when an old record is re-checked)."""
+    if (CYCLES / f"{rec.get('cycle_id')}.json").exists():
+        return []
+    res = LIMITS["resources"]
+    investigations, screenings = recent_counts(today, exclude=rec.get("cycle_id"))
+    if is_screening(rec):
+        if screenings >= res["max_screenings_per_24h"]:
+            return [f"allowance: {screenings} screenings in the last 24 hours reach the screening allowance; leave the "
+                    "item open for a later cycle"]
+    elif investigations >= res["max_investigations_per_24h"]:
+        return [f"allowance: {investigations} investigations in the last 24 hours reach the daily investigation allowance"]
+    return []
 
 
 # ---- filing ---------------------------------------------------------------------------------------------------------
 def file_record(rec, root=ROOT):
+    over = allowance_problems(rec)
+    if over:
+        return over  # not an integrity failure: nothing is quarantined and no attempt is counted
     queue = load_queue()
     errors = check(rec, root)
     item = next((it for it in queue["items"] if it["id"] == rec.get("item_id")), None)

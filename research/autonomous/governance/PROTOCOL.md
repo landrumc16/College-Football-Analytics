@@ -65,6 +65,12 @@ format `C-YYYYMMDDTHHMMZ-<item>`. Then:
 2. Ground every subject with `python3 T ground ...`. If a subject is not found, set the verdict to `rejected`, file the
    rejection, and choose another item.
 
+A rejected premise or a redirected question that is filed quickly is a **screening**, not an investigation. To count
+as one it must be filed without preregistration and within the `screening` limits in `limits.json`. Screenings have
+their own daily allowance (`max_screenings_per_24h`). They do not use up the investigation allowance
+(`max_investigations_per_24h`), so the cycle can still run its one investigation afterwards. If the screening
+allowance is reached, `T file` refuses the screening without quarantine; leave the item open for a later cycle.
+
 ## 4. Investigate (within the limits)
 
 Work only in `research/autonomous/work/<cycle_id>/`, and write scripts there.

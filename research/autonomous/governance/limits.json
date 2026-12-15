@@ -12,7 +12,14 @@
     "accountability": "Evaluating preserved forecasts and assessments against what happened"
   },
   "resources": {
-    "max_cycles_per_24h": 8,
+    "max_investigations_per_24h": 8,
+    "max_screenings_per_24h": 6,
+    "screening": {
+      "purpose": "Grounding and relevance screening, counted apart from substantive investigations (owner direction 2026-12-15): a question filed as rejected or redirected, without preregistration and within these small limits, uses the screening allowance instead of an investigation. Anything larger counts as an investigation.",
+      "verdicts": ["rejected", "redirected"],
+      "max_minutes": 15,
+      "max_web_requests": 5
+    },
     "max_minutes_per_cycle": 75,
     "max_web_requests_per_cycle": 25,
     "max_secondary_questions_per_cycle": 2,
