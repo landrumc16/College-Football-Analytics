@@ -1,13 +1,15 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-15T15:42:08.370058+00:00",
+ "retrieved_at": "2026-12-15T18:56:44.630396+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "Western Michigan: RemoteDisconnected"
+ ],
  "games": [
   {
    "home": "Army",
@@ -262,10 +264,6 @@
     {
      "publisher": "https://txst.com",
      "url": "https://txst.com/calendar.ashx/calendar.ics?sport_id=2"
-    },
-    {
-     "publisher": "https://wmubroncos.com",
-     "url": "https://wmubroncos.com/calendar.ashx/calendar.ics?sport_id=2"
     },
     {
      "publisher": "https://getsomemaction.com",
