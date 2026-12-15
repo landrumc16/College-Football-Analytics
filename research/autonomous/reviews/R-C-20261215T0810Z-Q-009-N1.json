@@ -1,0 +1,30 @@
+{
+ "outcome": "upheld",
+ "checks": [
+  "Source re-read (1 web request, 2026-12-15 ~12:15 UTC): fetched https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/gophersports.com/documents/2026/10/19/26.10.24_Iowa_Notes.pdf (HTTP 200, PDF, sha256 b6e65f10...28f4cd); extracted with pdftotext -layout in the scratchpad (650,796 bytes of text, matching the finding's 650 KB; nothing committed). Page 1 header reads 'MINNESOTA VS. #15/14 IOWA ... Date/Time: Oct. 24, 2026'.",
+  "Quote verified verbatim: 'Minnesota offensive coordinator Greg Harbaugh was the wide receivers coach at Western Michigan from 2020-21 when Iowa offensive coordinator Tim Lester was the Broncos' head coach. It was Lester who took over at WMU when Fleck became Minnesota's head coach in 2017.' Claims 1 and 2 match the document.",
+  "Contrary check: 'Delaney' does not occur anywhere in the extracted text; 'Lester' occurs only in that passage; no other person is called Iowa's offensive coordinator.",
+  "Host and label: s3.us-east-2.amazonaws.com is in limits.json official_document_hosts; V labels carry accessed dates; claim 1 names Iowa; contemporary as_of 2026-10-24 is within 120 days.",
+  "Grounding re-run: Minnesota vs Iowa, 2026 week 8, confirmed in the master catalog (Minnesota 13, Iowa 10, game_id 401858497). 'Tim Lester' is not in the catalog (expected); he is now confirmed by an official document read in this cycle and in the researcher's.",
+  "No scripts or data to re-run (document-reading finding)."
+ ],
+ "notes": "Upheld. Iowa's 2026 offensive coordinator is verified at V level as Tim Lester as of Oct. 24, 2026, and the Q-009 premise (Marcus Delaney) is positively contradicted. Two notes, neither changing the outcome. (1) The source is Minnesota's publication; claim 1 (Iowa staff) and claim 2 (Western Michigan history) describe other schools. This is allowed for listed official-document hosts, as earlier staff records also relied on opponent game notes. It is weaker than the institution-directory rule that a school's own site verifies only facts about that school, and Iowa's own confirmation would be stronger once Iowa is in the directory. (2) The publication summary says the earlier name 'did not appear in any official source'. Only two official documents were checked (UNI and Minnesota game notes), so it is revised to say that.",
+ "corrections": [
+  "Publication summary: 'did not appear in any official source' overstates the search; revised to 'did not appear in the official game notes checked'."
+ ],
+ "publication_check": "revised",
+ "publication": {
+  "headline": "Tim Lester was Iowa's offensive coordinator in 2026",
+  "summary": "Official University of Minnesota game notes for the Oct. 24, 2026 game against Iowa identify Tim Lester as Iowa's offensive coordinator and say he took over as Western Michigan's head coach in 2017. An earlier submitted name for the role did not appear in the official game notes checked.",
+  "categories": [
+   "coaching"
+  ],
+  "teams": [
+   "Iowa"
+  ],
+  "season": 2026
+ },
+ "cycle_id": "C-20261215T0810Z-Q-009-N1",
+ "reviewer_session": "cse_01BjZCop7vioevpjDmzW4aSU",
+ "reviewed_at": "2026-12-15T12:11:45.713358+00:00"
+}
