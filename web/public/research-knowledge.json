@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-15T12:34:51.641822+00:00",
- "journal_commit": "ff898e137839d835bc45eb9aac77211d00c803f9",
+ "generated_at": "2026-12-15T16:15:29.885233+00:00",
+ "journal_commit": "acd9ebebdeca9b578231331721c014e79a2cf8fa",
  "governance_tree": "e956bb041b95f2d4d739cce9b657e5113f31241a",
  "notes": [
   {
@@ -70,7 +70,95 @@
     "Iowa is not in the institution directory: bigten.org returned an advertising interstitial on every route tried (3 requests), so no official conference page linking hawkeyesports.com to Iowa was read.",
     "Lester's start year as Iowa coordinator (reported 2024 at P level) is not verified."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/ff898e137839d835bc45eb9aac77211d00c803f9/research/autonomous/cycles/C-20261215T0810Z-Q-009-N1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/acd9ebebdeca9b578231331721c014e79a2cf8fa/research/autonomous/cycles/C-20261215T0810Z-Q-009-N1.json",
+   "version": 1
+  },
+  {
+   "id": "C-20261215T0412Z-Q-007",
+   "headline": "Iowa ran less in 2026 than in 2024, and scores or opponents don't explain it; 2024 was the run-heavy outlier",
+   "summary": "Iowa ran on 52% of plays in 2026 regular-season games against FBS teams, down from 62% in 2024, though its scores and opponents pointed to slightly more running. Measured the same way, 2024 was Iowa's most run-heavy season since 2016, and 2026 was close to its 2016-2023 level. The cause is not identified, and 11 games per season leave real uncertainty.",
+   "question": "Was Iowa's 2026 fall in close-game run share a choice, or forced by game state and opponents?",
+   "categories": [
+    "identity",
+    "evolution",
+    "offense"
+   ],
+   "teams": [
+    "Iowa"
+   ],
+   "scope": "team",
+   "period": "2024–2026 seasons",
+   "finished_at": "2026-12-15T04:13:42+00:00",
+   "verdict": "supported",
+   "confidence": "moderate",
+   "verification": "Reviewed with qualifications",
+   "reviewed_at": "2026-12-15T16:13:04.572095+00:00",
+   "qualifications": [
+    "Qualified. The statistical result reproduces exactly and survives every robustness check I ran: Iowa's 2026 run share fell versus 2024 and final margins and opponent defences do not explain the fall. But the finding's framing treats 2024 as Iowa's run-first baseline and 2026 as a departure. Under the finding's own league model, Iowa's 2016-2023 seasons averaged -0.5 pp beyond expectation (range -4.3 to +4.9); 2024 (+10.8) was the unusual season and 2026 (-1.6) sits inside Iowa's earlier range. So 'choice' is best read as 'not explained by margin or opponents', and the change is better described as a return from an unusually run-heavy 2024 than as a new pass-leaning identity. Claim 4's projection (roughly league-average balance) is consistent with this. The cause of the 2024 spike and of the 2026 return is not identified; Iowa's 2024 offensive coordinator is not recorded in the repository at V level, so whether the staff changed between 2024 and 2026 is unknown. Relevance line 'historically described as run-first' is not supported by this measure for 2016-2023.",
+    "Preregistration reference: commit 141eb3b is not in this repository; the preregistration is commit 4dd07a47 (2026-12-15 04:12:45 UTC), before result commit e66cb178.",
+    "Context added: by the finding's league model, Iowa's 2024 residual (+10.8 pp) was its highest of 2016-2024 and 2026; its 2016-2023 mean was -0.5 pp (range -4.3 to +4.9). The 2026 fall is a return toward Iowa's earlier norm, not evidence of a pass-leaning identity [D, review script robustness.py].",
+    "Publication headline 'by its own choice' overstates what the design identifies ('not explained by margin or opponent defence'); revised."
+   ],
+   "claims": [
+    {
+     "text": "Iowa's regular-season FBS run share fell from 62.0% (11 games, 2024) to 52.0% (11 games, 2026), a change of -10.0 percentage points (game-resampling 95% CI -18.5 to -1.4).",
+     "label": "Pattern in the data",
+     "period": "as of 2026-12-15",
+     "teams": [
+      "Iowa"
+     ],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "A league-wide model of game run share on final margin and opponents' run and pass defence predicts Iowa's 2026 games to be slightly more run-friendly than its 2024 games (+2.4 pp, CI -1.0 to +5.8); Iowa's run share beyond expectation changed by -12.4 pp (CI -19.3 to -5.8), from +10.8 (8th most run-heavy of 134 FBS teams) to -1.6 (78th of 138).",
+     "label": "Pattern in the data",
+     "period": "as of 2026-12-15",
+     "teams": [
+      "Iowa"
+     ],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "Descriptive: the residual drop appears in close games (-16.0 pp, 3 games each season) and in games Iowa led by more than 8 points (-12.8 pp, 6 and 7 games), so Iowa also passed more when comfortably ahead.",
+     "label": "Pattern in the data",
+     "period": "as of 2026-12-15",
+     "teams": [
+      "Iowa"
+     ],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "Inference: Iowa's 2026 offence should be projected as roughly league-average in run-pass balance for its game situations, not as the strongly run-first 2024 offence; the cause of the change (staff, quarterback, personnel) is not identified here.",
+     "label": "Open question",
+     "period": "as of 2026-12-15",
+     "teams": [
+      "Iowa"
+     ],
+     "evidence": [
+      "D",
+      "I"
+     ]
+    }
+   ],
+   "method": "League-wide OLS per season (2024: 1,475; 2026: 1,515 FBS regular-season team-games, >= 30 plays) of game run share on capped final margin and the opponent's season rushing and dropback success allowed. Iowa residual = actual - expected per game; 2026 minus 2024 differences over Iowa's 11 regular-season FBS games each season; 2000 within-season bootstrap resamples of Iowa games (seed 20261215). Close games and games Iowa led by 9+ are descriptive. Note: the script's block() contains a vestigial one-draw line that consumes random numbers before the bootstrap; it affects only which bootstrap draws are taken, not any point estimate. Preregistration note: its header says 'written ~04:20 UTC'; that was an estimate, and the commit 141eb3b timestamp (before any result) is authoritative.",
+   "limitations": [
+    "Final margin is a coarse proxy for game state; within-game trailing stretches in games Iowa won are not captured, since play-level game state is not held [I].",
+    "Only 11 games per season; the raw-change CI upper bound (-1.4) is close to zero, and the uncertainty excludes opponent-model error (expected values held fixed) [I].",
+    "Weather, injuries and in-game personnel are not held [U]; any of them could change run share without a change of philosophy.",
+    "'Choice' is defined as unexplained by margin and opponent defence; it may reflect personnel (quarterback ability) rather than coaching preference, which this design cannot separate.",
+    "Searched for contrary internal evidence: C-20261214T0202Z-Q-001 judged the close-game change alone within noise (1.94 SD); this cycle's all-game test is consistent with a real shift but does not settle the close-game reading by itself."
+   ],
+   "open_questions": [
+    "The cause of Iowa's shift (offensive coordinator, quarterback, line personnel) is [U]; Iowa's 2026 offensive coordinator remains unverified at V level.",
+    "Whether the shift persists in Iowa's 2026 CFP game is for evaluation only (R-POST), after the game."
+   ],
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/acd9ebebdeca9b578231331721c014e79a2cf8fa/research/autonomous/cycles/C-20261215T0412Z-Q-007.json",
    "version": 1
   },
   {
@@ -146,7 +234,7 @@
     "Whether year-3 tempo holds the year-2 level for new staffs is [U] (needs year 3 <= 2024; untested).",
     "How much of the continuing-coach swings are coordinator changes is [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/ff898e137839d835bc45eb9aac77211d00c803f9/research/autonomous/cycles/C-20261214T2013Z-Q-005.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/acd9ebebdeca9b578231331721c014e79a2cf8fa/research/autonomous/cycles/C-20261214T2013Z-Q-005.json",
    "version": 1
   },
   {
@@ -221,7 +309,7 @@
     "Returning defensive production and defensive-coordinator continuity are not held; whether either explains run-defense persistence better than blue-chip share is [U].",
     "Whether the -8 year-1 run-defense level cost recovers in year 2 under the same staff was not tested here."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/ff898e137839d835bc45eb9aac77211d00c803f9/research/autonomous/cycles/C-20261214T1610Z-Q-003.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/acd9ebebdeca9b578231331721c014e79a2cf8fa/research/autonomous/cycles/C-20261214T1610Z-Q-003.json",
    "version": 1
   },
   {
@@ -301,7 +389,7 @@
     "Defensive selection: whether adding regular-season defensive quality to the survival model changes the gain is [U] (season_table yields offense only).",
     "Voluntary departures of successful coaches cannot be separated from firings without coach identities [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/ff898e137839d835bc45eb9aac77211d00c803f9/research/autonomous/cycles/C-20261214T0815Z-Q-004.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/acd9ebebdeca9b578231331721c014e79a2cf8fa/research/autonomous/cycles/C-20261214T0815Z-Q-004.json",
    "version": 1
   },
   {
@@ -371,7 +459,7 @@
     "Whether quarterback continuity specifically (rather than total returning PPA) explains more of the decline is [U]; returning-<season> files hold percentPassingPPA, untested here.",
     "Whether the post-hoc fragility (2020-21) reflects a real era effect or sampling noise is [U]; 2025-2026 tenure starts cannot be used until 2025 is released from reservation and 2026 returning production is acquired."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/ff898e137839d835bc45eb9aac77211d00c803f9/research/autonomous/cycles/C-20261214T0414Z-Q-002.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/acd9ebebdeca9b578231331721c014e79a2cf8fa/research/autonomous/cycles/C-20261214T0414Z-Q-002.json",
    "version": 1
   },
   {
@@ -475,16 +563,12 @@
     "Whether a game-state model with possession-level margins (no play-by-play held) would reduce the noise share is [U].",
     "Q-001 cannot test 2025->2026 stability because 2025 game-level results are reserved; the newest same-coach pair here is 2023->2024."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/ff898e137839d835bc45eb9aac77211d00c803f9/research/autonomous/cycles/C-20261214T0202Z-Q-001.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/acd9ebebdeca9b578231331721c014e79a2cf8fa/research/autonomous/cycles/C-20261214T0202Z-Q-001.json",
    "version": 1
   }
  ],
  "withdrawn": [],
  "held": [
-  {
-   "id": "C-20261215T0412Z-Q-007",
-   "reason": "awaiting independent review (researcher_finding)"
-  },
   {
    "id": "C-20261215T1212Z-Q-001-S1",
    "reason": "awaiting independent review (researcher_finding)"
