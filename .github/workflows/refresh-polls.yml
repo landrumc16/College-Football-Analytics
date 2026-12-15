@@ -148,3 +148,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: PYTHONPATH=src python -m cfb_analytics.watch_keeper
+      - name: Start the reviewed research knowledge gate
+        # GitHub can start scheduled runs hours late or not at all (no research-publication.yml cron run fired on
+        # 2026-12-14 from 19:17 to 24:00 UTC), so each run of this chain also starts that gate. The gate publishes only
+        # independently reviewed findings under the owner-approved governance and commits only
+        # web/public/research-knowledge.json. Its concurrency group prevents overlap; this step never fails this run.
+        if: always() && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run research-publication.yml --ref main --repo "$GITHUB_REPOSITORY"

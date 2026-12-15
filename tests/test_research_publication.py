@@ -257,3 +257,17 @@ def test_a_withdrawn_finding_cannot_return_through_a_later_review(tmp_path):
                          [{'cycle_id': 'C-1', 'corrections': ['Figure did not reproduce']}])
     doc = P.build(j, config)
     assert doc['notes'] == [] and doc['withdrawn'][0]['id'] == 'C-1'
+
+
+def test_poll_chain_starts_the_knowledge_gate_without_relying_on_cron():
+    """GitHub cron can be hours late, so the self-dispatching poll chain also starts the gate, after its own deploy
+    and watcher steps, never failing the poll run."""
+    from pathlib import Path
+    root = Path(P.__file__).resolve().parents[2]
+    polls = (root / '.github/workflows/refresh-polls.yml').read_text()
+    step = polls[polls.index('- name: Start the reviewed research knowledge gate'):]
+    assert 'gh workflow run research-publication.yml --ref main' in step
+    assert 'continue-on-error: true' in step and "github.ref == 'refs/heads/main'" in step
+    assert polls.index('cfb_analytics.watch_keeper') < polls.index('Start the reviewed research knowledge gate')
+    gate = (root / '.github/workflows/research-publication.yml').read_text()
+    assert 'workflow_dispatch' in gate and 'group: research-publication' in gate and 'cancel-in-progress: false' in gate
