@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-15T14:09:15.397268+00:00",
+ "retrieved_at": "2026-12-15T15:11:00.583274+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -8,7 +8,7 @@
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
  "unreadable": [
-  "Hawai'i: RemoteDisconnected"
+  "Central Michigan: TimeoutError"
  ],
  "games": [
   {
@@ -567,14 +567,10 @@
    "away": "Marshall",
    "neutral_site": true,
    "start_date": "2026-12-26T22:30:00Z",
-   "venue": "Mobile, Ala./Hancock Whitney Stadium",
-   "label": "68 Ventures Bowl",
+   "venue": "Mobile, Ala.",
+   "label": "",
    "status": "verified",
    "sources": [
-    {
-     "publisher": "https://cmuchippewas.com",
-     "url": "https://cmuchippewas.com/calendar.ashx/calendar.ics?sport_id=3"
-    },
     {
      "publisher": "https://herdzone.com",
      "url": "https://herdzone.com/calendar.ashx/calendar.ics?sport_id=4"
