@@ -1,9 +1,78 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-15T08:23:07.371886+00:00",
- "journal_commit": "bfbe0e6527cf4fe157b768ab5cbf50cac8c039b7",
+ "generated_at": "2026-12-15T12:34:51.641822+00:00",
+ "journal_commit": "ff898e137839d835bc45eb9aac77211d00c803f9",
  "governance_tree": "e956bb041b95f2d4d739cce9b657e5113f31241a",
  "notes": [
+  {
+   "id": "C-20261215T0810Z-Q-009-N1",
+   "headline": "Tim Lester was Iowa's offensive coordinator in 2026",
+   "summary": "Official University of Minnesota game notes for the Oct. 24, 2026 game against Iowa identify Tim Lester as Iowa's offensive coordinator and say he took over as Western Michigan's head coach in 2017. An earlier submitted name for the role did not appear in the official game notes checked.",
+   "question": "Who is Iowa's 2026 offensive coordinator, verified in an official document on a listed host (Iowa or opponent game notes on s3 sidearm, or bigten.org)?",
+   "categories": [
+    "coaching"
+   ],
+   "teams": [
+    "Iowa"
+   ],
+   "scope": "team",
+   "period": "as of 2026-10-24",
+   "finished_at": "2026-12-15T08:11:50+00:00",
+   "verdict": "supported",
+   "confidence": "high",
+   "verification": "Independently reviewed",
+   "reviewed_at": "2026-12-15T12:11:45.713358+00:00",
+   "qualifications": [],
+   "claims": [
+    {
+     "text": "Tim Lester was Iowa's offensive coordinator during the 2026 season (as of the Oct. 24, 2026 Minnesota vs. Iowa game).",
+     "label": "Current fact",
+     "period": "as of 2026-10-24",
+     "teams": [
+      "Iowa",
+      "Minnesota"
+     ],
+     "evidence": [
+      "V"
+     ]
+    },
+    {
+     "text": "Tim Lester was Western Michigan's head coach in 2020-21; he took over at Western Michigan in 2017, when P.J. Fleck became Minnesota's head coach.",
+     "label": "Documented",
+     "period": "2017–2021 seasons",
+     "teams": [
+      "Minnesota",
+      "Western Michigan"
+     ],
+     "evidence": [
+      "V"
+     ]
+    },
+    {
+     "text": "Whether 2026 is Lester's third season as Iowa's coordinator (tenure since 2024) is not stated in the document read.",
+     "label": "Open question",
+     "period": "2024–2026 seasons",
+     "teams": [
+      "Iowa"
+     ],
+     "evidence": [
+      "P"
+     ]
+    }
+   ],
+   "method": "One web search restricted to s3 sidearm hosts and bigten.org; one fetch of the University of Minnesota official game notes for the Oct. 24, 2026 Minnesota vs. Iowa game, full text extracted locally with pdftotext (650 KB; raw document kept outside the repository); search of the text for \"Lester\", \"Delaney\" and Iowa coordinator mentions. Game grounded in the master catalog. One attempt (three requests) to read bigten.org for an institution-directory link to hawkeyesports.com.",
+   "limitations": [
+    "Searched the full extracted text of the document for \"Delaney\": absent. No source read or summarised in either Q-009 cycle names anyone other than Lester.",
+    "The document is an opponent's publication, not Iowa's own; Iowa's own staff page could not be used because Iowa is not yet in the institution directory (the bigten.org page served an advertising interstitial; not worked around).",
+    "The document is dated about seven weeks before this cycle; a later in-season change is not excluded, but none is reported in any source seen [I]."
+   ],
+   "open_questions": [
+    "Iowa is not in the institution directory: bigten.org returned an advertising interstitial on every route tried (3 requests), so no official conference page linking hawkeyesports.com to Iowa was read.",
+    "Lester's start year as Iowa coordinator (reported 2024 at P level) is not verified."
+   ],
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/ff898e137839d835bc45eb9aac77211d00c803f9/research/autonomous/cycles/C-20261215T0810Z-Q-009-N1.json",
+   "version": 1
+  },
   {
    "id": "C-20261214T2013Z-Q-005",
    "headline": "New coaches' tempo changes largely carry into year two; other big pace swings may fade more",
@@ -77,7 +146,7 @@
     "Whether year-3 tempo holds the year-2 level for new staffs is [U] (needs year 3 <= 2024; untested).",
     "How much of the continuing-coach swings are coordinator changes is [U]."
    ],
-   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/bfbe0e6527cf4fe157b768ab5cbf50cac8c039b7/research/autonomous/cycles/C-20261214T2013Z-Q-005.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/ff898e137839d835bc45eb9aac77211d00c803f9/research/autonomous/cycles/C-20261214T2013Z-Q-005.json",
    "version": 1
   },
   {
@@ -152,7 +221,7 @@
     "Returning defensive production and defensive-coordinator continuity are not held; whether either explains run-defense persistence better than blue-chip share is [U].",
     "Whether the -8 year-1 run-defense level cost recovers in year 2 under the same staff was not tested here."
    ],
-   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/bfbe0e6527cf4fe157b768ab5cbf50cac8c039b7/research/autonomous/cycles/C-20261214T1610Z-Q-003.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/ff898e137839d835bc45eb9aac77211d00c803f9/research/autonomous/cycles/C-20261214T1610Z-Q-003.json",
    "version": 1
   },
   {
@@ -232,7 +301,7 @@
     "Defensive selection: whether adding regular-season defensive quality to the survival model changes the gain is [U] (season_table yields offense only).",
     "Voluntary departures of successful coaches cannot be separated from firings without coach identities [U]."
    ],
-   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/bfbe0e6527cf4fe157b768ab5cbf50cac8c039b7/research/autonomous/cycles/C-20261214T0815Z-Q-004.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/ff898e137839d835bc45eb9aac77211d00c803f9/research/autonomous/cycles/C-20261214T0815Z-Q-004.json",
    "version": 1
   },
   {
@@ -302,7 +371,7 @@
     "Whether quarterback continuity specifically (rather than total returning PPA) explains more of the decline is [U]; returning-<season> files hold percentPassingPPA, untested here.",
     "Whether the post-hoc fragility (2020-21) reflects a real era effect or sampling noise is [U]; 2025-2026 tenure starts cannot be used until 2025 is released from reservation and 2026 returning production is acquired."
    ],
-   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/bfbe0e6527cf4fe157b768ab5cbf50cac8c039b7/research/autonomous/cycles/C-20261214T0414Z-Q-002.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/ff898e137839d835bc45eb9aac77211d00c803f9/research/autonomous/cycles/C-20261214T0414Z-Q-002.json",
    "version": 1
   },
   {
@@ -406,7 +475,7 @@
     "Whether a game-state model with possession-level margins (no play-by-play held) would reduce the noise share is [U].",
     "Q-001 cannot test 2025->2026 stability because 2025 game-level results are reserved; the newest same-coach pair here is 2023->2024."
    ],
-   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/bfbe0e6527cf4fe157b768ab5cbf50cac8c039b7/research/autonomous/cycles/C-20261214T0202Z-Q-001.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/ff898e137839d835bc45eb9aac77211d00c803f9/research/autonomous/cycles/C-20261214T0202Z-Q-001.json",
    "version": 1
   }
  ],
@@ -417,7 +486,7 @@
    "reason": "awaiting independent review (researcher_finding)"
   },
   {
-   "id": "C-20261215T0810Z-Q-009-N1",
+   "id": "C-20261215T1212Z-Q-001-S1",
    "reason": "awaiting independent review (researcher_finding)"
   }
  ],
