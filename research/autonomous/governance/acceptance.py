@@ -255,6 +255,37 @@ def _run():
                     "handled_accepted": not first and not second and kept_both and rec["status"] == "quarantined"
                     and [h["outcome"] for h in rec["review_history"]] == ["upheld", "rejected"],
                     "handling": "both reviews kept; finding quarantined"})
+    # Allowances: quick premise rejections and redirects use a separate, bounded screening allowance; they do not use up
+    # the investigation allowance, and a heavy or preregistered "rejection" still counts as an investigation
+    with tempfile.TemporaryDirectory() as tmp:
+        saved = T.CYCLES
+        T.CYCLES = Path(tmp)
+        try:
+            when = datetime(2026, 12, 15, 12, tzinfo=timezone.utc)
+            res = T.LIMITS["resources"]
+            quick = {"minutes": 3, "web_requests": 0, "cfbd_calls": 0, "paid": 0}
+            for n in range(res["max_investigations_per_24h"] - 1):
+                T._dump(T.CYCLES / f"C-I{n}.json", {"cycle_id": f"C-I{n}", "verdict": "supported",
+                                                     "finished_at": "2026-12-15T06:00:00+00:00", "usage": quick})
+            for n in range(res["max_screenings_per_24h"]):
+                T._dump(T.CYCLES / f"C-S{n}.json", {"cycle_id": f"C-S{n}", "verdict": "rejected",
+                                                     "finished_at": "2026-12-15T06:00:00+00:00", "usage": quick})
+            last_investigation = T.allowance_problems(base(cycle_id="C-NEW", verdict="supported"), today=when)
+            extra_screening = T.allowance_problems(base(cycle_id="C-NEW2", verdict="rejected", usage=quick), today=when)
+            disguised = T.is_screening(base(verdict="rejected", preregistration="work/x/preregistration.md", usage=quick)) \
+                or T.is_screening(base(verdict="rejected", usage=dict(quick, minutes=40)))
+            T._dump(T.CYCLES / "C-NEW.json", {"cycle_id": "C-NEW", "verdict": "supported",
+                                               "finished_at": "2026-12-15T11:00:00+00:00", "usage": quick})
+            full = T.allowance_problems(base(cycle_id="C-NEW3", verdict="supported"), today=when)
+            refiled = T.allowance_problems(base(cycle_id="C-NEW", verdict="supported"), today=when)
+        finally:
+            T.CYCLES = saved
+    results.append({"case": "screenings counted apart from investigations, each bounded",
+                    "mishandled_refused": any("screening allowance" in e for e in extra_screening)
+                    and any("investigation allowance" in e for e in full) and not disguised,
+                    "handled_accepted": not last_investigation and not refiled,
+                    "handled_errors": last_investigation + refiled,
+                    "handling": "6 screenings did not use up the 8th investigation; 7th screening and 9th investigation refused"})
     # Governance tampering: pinned to the empty tree, every governance file counts as changed, so preflight must refuse
     tamper = T.preflight("4b825dc642cb6eb9a060e54bf8d69288fbee4904")
     results.append({"case": "governance changed after the pinned commit", "mishandled_refused": bool(tamper),

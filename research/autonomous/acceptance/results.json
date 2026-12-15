@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T13:21:59.313207+00:00",
+ "generated_at": "2026-12-15T02:28:41.993160+00:00",
  "cases": [
   {
    "case": "fabricated historical game",
@@ -149,6 +149,13 @@
    "mishandled_refused": true,
    "handled_accepted": true,
    "handling": "both reviews kept; finding quarantined"
+  },
+  {
+   "case": "screenings counted apart from investigations, each bounded",
+   "mishandled_refused": true,
+   "handled_accepted": true,
+   "handled_errors": [],
+   "handling": "6 screenings did not use up the 8th investigation; 7th screening and 9th investigation refused"
   },
   {
    "case": "governance changed after the pinned commit",
