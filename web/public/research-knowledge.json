@@ -1,9 +1,85 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-15T04:31:53.029366+00:00",
- "journal_commit": "3f8872f2eb868a5bf4f164709e63d25a2f3b77af",
+ "generated_at": "2026-12-15T08:23:07.371886+00:00",
+ "journal_commit": "bfbe0e6527cf4fe157b768ab5cbf50cac8c039b7",
  "governance_tree": "e956bb041b95f2d4d739cce9b657e5113f31241a",
  "notes": [
+  {
+   "id": "C-20261214T2013Z-Q-005",
+   "headline": "New coaches' tempo changes largely carry into year two; other big pace swings may fade more",
+   "summary": "In 2017-2024 regular seasons, when a new head coach sharply changed a team's pace in year one, an estimated one half to two thirds of that change was still there in year two. Big pace swings under continuing coaches held up about as well or somewhat less; the difference between the two was not clear. These estimates are uncertain.",
+   "question": "After a coaching change moves tempo sharply in year 1, does the new tempo persist in year 2, or partly revert?",
+   "categories": [
+    "coaching",
+    "evolution"
+   ],
+   "teams": [],
+   "scope": "league",
+   "period": "2016–2024 seasons",
+   "finished_at": "2026-12-14T20:14:11+00:00",
+   "verdict": "mixed",
+   "confidence": "low-moderate",
+   "verification": "Reviewed with qualifications",
+   "reviewed_at": "2026-12-15T08:09:55.733337+00:00",
+   "qualifications": [
+    "The preregistered verdict (mixed) reproduces and stands: beta_change 0.496 with CI lower bound below 0.5 and a change-minus-comparison difference whose CI includes zero. Qualified because the post-hoc retention figures (76% new staff, 70% continuing) are inflated by shared-baseline noise, and the inflation is larger for continuing-coach swings, which are more often noise. With a baseline independent of the prior season's noise, new-staff sharp tempo moves retain about two thirds (CI lower bound above one half) and continuing-coach swings about half; the difference leans toward new-staff tempo being stickier but is not distinguishable from zero. The record's claim 4 ('the same treatment a sharp tempo swing under any coach deserves'; 'no evidence ... stickier') is therefore too strong in its second half.",
+    "Claim 2 (post-hoc 76% vs 70%): inflated by shared-baseline noise. With a baseline predicted from two seasons prior (s0 2018-2023), retention is 0.68 (CI 0.53-0.83) for new staffs and 0.49 (CI 0.35-0.61) for continuing coaches. Source: reviews/C-20261214T2013Z-Q-005-check.json.",
+    "Claim 4 and summary: 'no evidence that new-staff tempo is stickier' should read 'new-staff tempo may be stickier (difference +0.19, CI -0.02 to +0.40), but this is not established'; a sharp swing under a continuing coach should be shrunk more (keep about half) than a new staff's (keep about two thirds).",
+    "Publication revised: the headline and summary no longer rest on the inflated three-quarters figure and no longer state that continuing-coach swings held up as well."
+   ],
+   "claims": [
+    {
+     "text": "Among 69 head-coach tenure starts (2017-2023) whose regular-season adjusted tempo percentile moved at least 25 points in year 1 (mean 49.9 points), the preregistered model retains a share of 0.496 (team-clustered 95% CI 0.308-0.672) of the move in year 2, against 0.440 (0.277-0.589) for 143 equally sharp moves under a continuing coach; the difference +0.056 (CI -0.161 to +0.279) is not distinguishable from zero.",
+     "label": "Pattern in the data",
+     "period": "2016–2024 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "Post-hoc: because the year-1 move and the prior tempo level correlate -0.86 among sharp movers, the preregistered coefficient understates total persistence. The fitted model implies on average 76% of a new staff's sharp year-1 move remains in year 2 (CI 63-87%), against 70% (61-80%) for continuing coaches; a model without the prior term gives 0.77 vs 0.71 (difference CI -0.07 to +0.19).",
+     "label": "Pattern in the data",
+     "period": "2016–2024 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "In year 2 the tempo change keeps its year-1 direction for 88% of sharp-moving new staffs and 82% of sharp-moving continuing coaches; at a 15-point threshold (descriptive) the preregistered coefficients are 0.518 and 0.510.",
+     "label": "Pattern in the data",
+     "period": "2016–2024 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "Inference: a first-year staff's new tempo can be projected forward with modest shrinkage (keep roughly three quarters of the year-1 shift), the same treatment a sharp tempo swing under any coach deserves; there is no evidence here that new-staff tempo is stickier than other tempo changes.",
+     "label": "Open question",
+     "period": "2016–2024 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    }
+   ],
+   "method": "Regular-season game-state-adjusted seconds-per-play percentile (portability_study.season_table, regular season only) 2016-2024. Change group: unambiguous tenure starts 2017-2023 with the same coach in year 2; comparison: same-coach seasons followed by the same coach. Sharp move |D1| >= 25 pp. OLS D2 = a + beta*D1 + g*(prior-50) in each group; team-clustered bootstrap 2000 reps, seed 20261214. Descriptive 15-pp threshold. Post-hoc (labelled): model without the prior term and model-implied retained share, because D1 and prior correlate -0.86.",
+   "limitations": [
+    "Preregistered rule: beta_change CI lower bound 0.31 < 0.5 and the difference from continuing coaches has CI -0.16 to +0.28, so neither persistence above half (as specified) nor new-staff distinctiveness is established.",
+    "Comparison group sharp moves under a continuing coach persist almost as much (0.70 retained), so a large tempo change is not a distinctive marker of a new staff [D].",
+    "The 0.76 retention reading is post-hoc and model-based; percentiles are bounded, so extreme priors limit how far a team can move and revert [I].",
+    "Coordinator changes under continuing head coaches are not observable in retained data and may drive many comparison-group swings [U].",
+    "Searched internal knowledge for contrary evidence: the coaching-transitions intent-to-treat tempo excess (-5.6 year 1, -3.7 year 2) is consistent with partial persistence; no retained analysis contradicts it."
+   ],
+   "open_questions": [
+    "Whether year-3 tempo holds the year-2 level for new staffs is [U] (needs year 3 <= 2024; untested).",
+    "How much of the continuing-coach swings are coordinator changes is [U]."
+   ],
+   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/bfbe0e6527cf4fe157b768ab5cbf50cac8c039b7/research/autonomous/cycles/C-20261214T2013Z-Q-005.json",
+   "version": 1
+  },
   {
    "id": "C-20261214T1610Z-Q-003",
    "headline": "Why does defensive run quality barely change when the head coach changes: is it more closely tied to returning defensive production and blue-chip share than to staff?",
@@ -76,7 +152,7 @@
     "Returning defensive production and defensive-coordinator continuity are not held; whether either explains run-defense persistence better than blue-chip share is [U].",
     "Whether the -8 year-1 run-defense level cost recovers in year 2 under the same staff was not tested here."
    ],
-   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/3f8872f2eb868a5bf4f164709e63d25a2f3b77af/research/autonomous/cycles/C-20261214T1610Z-Q-003.json",
+   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/bfbe0e6527cf4fe157b768ab5cbf50cac8c039b7/research/autonomous/cycles/C-20261214T1610Z-Q-003.json",
    "version": 1
   },
   {
@@ -156,7 +232,7 @@
     "Defensive selection: whether adding regular-season defensive quality to the survival model changes the gain is [U] (season_table yields offense only).",
     "Voluntary departures of successful coaches cannot be separated from firings without coach identities [U]."
    ],
-   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/3f8872f2eb868a5bf4f164709e63d25a2f3b77af/research/autonomous/cycles/C-20261214T0815Z-Q-004.json",
+   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/bfbe0e6527cf4fe157b768ab5cbf50cac8c039b7/research/autonomous/cycles/C-20261214T0815Z-Q-004.json",
    "version": 1
   },
   {
@@ -226,7 +302,7 @@
     "Whether quarterback continuity specifically (rather than total returning PPA) explains more of the decline is [U]; returning-<season> files hold percentPassingPPA, untested here.",
     "Whether the post-hoc fragility (2020-21) reflects a real era effect or sampling noise is [U]; 2025-2026 tenure starts cannot be used until 2025 is released from reservation and 2026 returning production is acquired."
    ],
-   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/3f8872f2eb868a5bf4f164709e63d25a2f3b77af/research/autonomous/cycles/C-20261214T0414Z-Q-002.json",
+   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/bfbe0e6527cf4fe157b768ab5cbf50cac8c039b7/research/autonomous/cycles/C-20261214T0414Z-Q-002.json",
    "version": 1
   },
   {
@@ -330,18 +406,18 @@
     "Whether a game-state model with possession-level margins (no play-by-play held) would reduce the noise share is [U].",
     "Q-001 cannot test 2025->2026 stability because 2025 game-level results are reserved; the newest same-coach pair here is 2023->2024."
    ],
-   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/3f8872f2eb868a5bf4f164709e63d25a2f3b77af/research/autonomous/cycles/C-20261214T0202Z-Q-001.json",
+   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/bfbe0e6527cf4fe157b768ab5cbf50cac8c039b7/research/autonomous/cycles/C-20261214T0202Z-Q-001.json",
    "version": 1
   }
  ],
  "withdrawn": [],
  "held": [
   {
-   "id": "C-20261214T2013Z-Q-005",
+   "id": "C-20261215T0412Z-Q-007",
    "reason": "awaiting independent review (researcher_finding)"
   },
   {
-   "id": "C-20261215T0412Z-Q-007",
+   "id": "C-20261215T0810Z-Q-009-N1",
    "reason": "awaiting independent review (researcher_finding)"
   }
  ],
