@@ -1,0 +1,13 @@
+{
+  "release": "Separate research repository (owner approval 2026-12-15): the publication gate reads the journal from landrumc16/cfb-research-journal and refuses publication when the research session settings differ from the approved file",
+  "head_ref": "ops/research-repository-cutover-20261215",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/research_publication.py": {
+      "sha256": "9f14894b54f4d63beaf50ad40a03de3cc135f59bb331636bf30c129aaad421cb",
+      "reason": "Adds the approved_settings_sha256 refusal and links records to journal_repository; publication rules, outputs and the single written file are otherwise unchanged; not imported by any model, ranking or rating code"
+    }
+  }
+}

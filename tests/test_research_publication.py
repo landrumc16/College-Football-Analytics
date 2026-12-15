@@ -271,3 +271,49 @@ def test_poll_chain_starts_the_knowledge_gate_without_relying_on_cron():
     assert polls.index('cfb_analytics.watch_keeper') < polls.index('Start the reviewed research knowledge gate')
     gate = (root / '.github/workflows/research-publication.yml').read_text()
     assert 'workflow_dispatch' in gate and 'group: research-publication' in gate and 'cancel-in-progress: false' in gate
+
+
+def _with_settings(tmp_path, text='{"permissions": {"deny": ["mcp__claude-code-remote"]}}'):
+    import hashlib
+    j, config = _journal(tmp_path, [cycle('C-1')], [review('C-1')])
+    (j / '.claude').mkdir()
+    (j / P.SETTINGS).write_text(text)
+    _git(j, 'add', '.')
+    _git(j, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', 'settings')
+    config['approved_settings_sha256'] = hashlib.sha256(text.encode()).hexdigest()
+    return j, config
+
+
+def test_changed_or_missing_session_settings_publish_nothing(tmp_path):
+    """A research session can lift its own deny rules (the change applies at once), so the gate detects any change to
+    the approved settings file and publishes nothing; it cannot prevent the change."""
+    j, config = _with_settings(tmp_path)
+    assert len(P.build(j, config)['notes']) == 1
+    (j / P.SETTINGS).write_text('{"permissions": {"deny": []}}')                       # uncommitted edit
+    with pytest.raises(P.PublicationRefused, match='settings'):
+        P.build(j, config)
+    _git(j, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qam', 'loosen')     # committed edit
+    with pytest.raises(P.PublicationRefused, match='not the owner-approved'):
+        P.build(j, config)
+    (j / P.SETTINGS).unlink()
+    _git(j, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qam', 'remove')    # removed
+    with pytest.raises(P.PublicationRefused, match='missing'):
+        P.build(j, config)
+
+
+def test_records_link_to_the_research_repository(tmp_path):
+    j, config = _with_settings(tmp_path)
+    config['journal_repository'] = 'o/journal'
+    assert P.build(j, config)['notes'][0]['record_url'].startswith('https://github.com/o/journal/blob/')
+
+
+def test_gate_reads_the_configured_journal_anonymously_and_lays_production_inputs_under_it():
+    from pathlib import Path
+    root = Path(P.__file__).resolve().parents[2]
+    config = json.loads((root / 'operations/research-publication.json').read_text())
+    assert config['journal_repository'] != config['repository'] and config['journal_branch']
+    assert len(config['approved_settings_sha256']) == 64 and len(config['approved_governance_commit']) == 40
+    gate = (root / '.github/workflows/research-publication.yml').read_text()
+    step = gate[gate.index('- name: Read the research journal'):gate.index('- name: Build the reviewed knowledge file')]
+    assert 'journal_repository' in step and 'credential.helper=' in step and 'https://github.com/$repo' in step
+    assert 'tar -x --skip-old-files' in step and '--untracked-files=no' in step
