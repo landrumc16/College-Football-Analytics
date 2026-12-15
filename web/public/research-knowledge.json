@@ -1,9 +1,84 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-15T03:31:08.819054+00:00",
- "journal_commit": "7e14ee927b0f0cf9f2ae1407767c969273591881",
+ "generated_at": "2026-12-15T04:31:53.029366+00:00",
+ "journal_commit": "3f8872f2eb868a5bf4f164709e63d25a2f3b77af",
  "governance_tree": "e956bb041b95f2d4d739cce9b657e5113f31241a",
  "notes": [
+  {
+   "id": "C-20261214T1610Z-Q-003",
+   "headline": "Why does defensive run quality barely change when the head coach changes: is it more closely tied to returning defensive production and blue-chip share than to staff?",
+   "summary": "Run defense keeps its rank through a head-coach change as well as it does without one (lag-1 r 0.40 after a change vs 0.37 under continuity; difference -0.03, CI -0.17 to +0.09), while tempo (0.17 vs 0.63) and pass defense (0.28 vs 0.47) lose persistence, so the method can detect staff effects. Four-class blue-chip share explains about three times as much next-season run-defense variance as the change indicator (dR2 0.045 vs 0.015; +0.34 percentile per blue-chip point, CI 0.25-0.43); whole-roster retention adds nothing.",
+   "question": "Why does defensive run quality barely change when the head coach changes: is it more closely tied to returning defensive production and blue-chip share than to staff?",
+   "categories": [
+    "personnel"
+   ],
+   "teams": [],
+   "scope": "league",
+   "period": "2016–2024 seasons",
+   "finished_at": "2026-12-14T16:11:52+00:00",
+   "verdict": "supported",
+   "confidence": "moderate",
+   "verification": "Reviewed with qualifications",
+   "reviewed_at": "2026-12-15T04:12:13.063578+00:00",
+   "qualifications": [
+    "The preregistered verdict (supported, moderate) stands and survives both added robustness checks. Qualified on interpretation. The question asked why run defense in particular barely changes, but the personnel tie is not specific to run defense: four-class blue-chip share predicts pass-defense quality at least as strongly. What distinguishes run from pass defense here is rank persistence (pass defense loses it after a change, run defense does not). The first-year level penalty is the reverse: larger for run defense (-8.0) than pass (-4.7). Claim 4's reading that 'pass defense depends more on staff' rests on the persistence contrast alone and should name the opposite level-effect contrast.",
+    "Summary/claim 2 context: the blue-chip relationship is not run-defense-specific; pass defense shows the same or a slightly stronger tie (blue4 +0.359 per point, dR2 0.052; run_defense.json models_2019_2024.def_pass_q). The run-vs-pass difference lies in rank persistence, not in the talent tie.",
+    "Claim 4 (unresolved hypothesis): add that the first-year level cost of a change is larger for run defense (-8.0) than for pass defense (-4.7), which cuts against 'pass defense depends more on staff' on the level dimension; the inference holds for rank persistence only."
+   ],
+   "claims": [
+    {
+     "text": "Regular season 2017-2024: lag-1 correlation of opponent-adjusted run-defense quality percentile is 0.398 across 196 head-coach changes and 0.366 across 778 continuity seasons (difference -0.033, team-clustered CI -0.168 to +0.087). The same test shows clear drops for tempo (0.174 vs 0.630, difference +0.455, CI 0.298 to 0.618) and pass defense (0.284 vs 0.468, difference +0.184, CI 0.047 to 0.331).",
+     "label": "Pattern in the data",
+     "period": "2016–2024 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "Seasons 2019-2024 (n = 712): beyond the prior-season level, four-class blue-chip share and roster retention add R2 0.045 for run defense against 0.015 for the coaching-change indicator (difference CI 0.002 to 0.061). Each blue-chip percentage point is worth +0.34 run-defense percentile points (CI 0.25 to 0.43); whole-roster retention is not distinguishable from zero (+0.02, CI -0.24 to +0.27).",
+     "label": "Pattern in the data",
+     "period": "2016–2024 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "With talent and retention controlled, a head-coach change still lowers year-1 run-defense quality by 8.0 percentile points (CI -12.4 to -3.4), larger than for pass defense (-4.7, CI -9.7 to 0.0).",
+     "label": "Pattern in the data",
+     "period": "2016–2024 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "Inference: when projecting a new staff in a matchup, run defense should be anchored to the roster's blue-chip talent and to the prior defense's rank, minus a one-time first-year level cost; pass defense depends more on staff and should carry more uncertainty after a change.",
+     "label": "Open question",
+     "period": "2016–2024 seasons",
+     "teams": [],
+     "evidence": [
+      "D",
+      "I"
+     ]
+    }
+   ],
+   "method": "Regular-season opponent-adjusted rushing success allowed, converted to a quality percentile (100 - percentile), per FBS team-season 2016-2024; dropback defense and tempo (portability_study) for contrast and positive control. 974 team-seasons (196 head-coach changes, 134 teams). Lag-1 correlations by change vs continuity; OLS of current percentile on prior percentile plus change indicator and/or four-class blue-chip share (classes s-3..s, size-weighted) and whole-roster retention, seasons 2019-2024 (n=712). 2000-rep team-clustered bootstrap, seed 20261214.",
+   "limitations": [
+    "Level effect: a change carries an -8.0 (CI -12.4 to -3.4) year-1 run-defense penalty beyond talent; staff matters for the level even though it does not reorder teams.",
+    "The personnel advantage over the change indicator is small in absolute terms (dR2 difference CI 0.002 to 0.061); most variance in run-defense rank is unexplained by either (prior-only R2 0.13).",
+    "Run-defense persistence is low overall (r about 0.37), so H1 has limited power: a staff effect that reduces persistence by up to about 0.09 could not be excluded (continuity-minus-change CI -0.168 to +0.087).",
+    "Blue-chip share is recruiting composition, not defensive personnel specifically; returning defensive production, transfers in and defensive coordinator changes are not held [U].",
+    "Coaching changes are not random: programs change coaches after bad seasons. The prior-season control handles level but not unmeasured causes of both the change and later run defense [I]."
+   ],
+   "open_questions": [
+    "Returning defensive production and defensive-coordinator continuity are not held; whether either explains run-defense persistence better than blue-chip share is [U].",
+    "Whether the -8 year-1 run-defense level cost recovers in year 2 under the same staff was not tested here."
+   ],
+   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/3f8872f2eb868a5bf4f164709e63d25a2f3b77af/research/autonomous/cycles/C-20261214T1610Z-Q-003.json",
+   "version": 1
+  },
   {
    "id": "C-20261214T0815Z-Q-004",
    "headline": "Do the lasting-cohort tenure gains exceed what selection on early noise alone would produce (a survivorship simulation)?",
@@ -81,7 +156,7 @@
     "Defensive selection: whether adding regular-season defensive quality to the survival model changes the gain is [U] (season_table yields offense only).",
     "Voluntary departures of successful coaches cannot be separated from firings without coach identities [U]."
    ],
-   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/7e14ee927b0f0cf9f2ae1407767c969273591881/research/autonomous/cycles/C-20261214T0815Z-Q-004.json",
+   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/3f8872f2eb868a5bf4f164709e63d25a2f3b77af/research/autonomous/cycles/C-20261214T0815Z-Q-004.json",
    "version": 1
   },
   {
@@ -151,7 +226,7 @@
     "Whether quarterback continuity specifically (rather than total returning PPA) explains more of the decline is [U]; returning-<season> files hold percentPassingPPA, untested here.",
     "Whether the post-hoc fragility (2020-21) reflects a real era effect or sampling noise is [U]; 2025-2026 tenure starts cannot be used until 2025 is released from reservation and 2026 returning production is acquired."
    ],
-   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/7e14ee927b0f0cf9f2ae1407767c969273591881/research/autonomous/cycles/C-20261214T0414Z-Q-002.json",
+   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/3f8872f2eb868a5bf4f164709e63d25a2f3b77af/research/autonomous/cycles/C-20261214T0414Z-Q-002.json",
    "version": 1
   },
   {
@@ -255,18 +330,18 @@
     "Whether a game-state model with possession-level margins (no play-by-play held) would reduce the noise share is [U].",
     "Q-001 cannot test 2025->2026 stability because 2025 game-level results are reserved; the newest same-coach pair here is 2023->2024."
    ],
-   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/7e14ee927b0f0cf9f2ae1407767c969273591881/research/autonomous/cycles/C-20261214T0202Z-Q-001.json",
+   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/3f8872f2eb868a5bf4f164709e63d25a2f3b77af/research/autonomous/cycles/C-20261214T0202Z-Q-001.json",
    "version": 1
   }
  ],
  "withdrawn": [],
  "held": [
   {
-   "id": "C-20261214T1610Z-Q-003",
+   "id": "C-20261214T2013Z-Q-005",
    "reason": "awaiting independent review (researcher_finding)"
   },
   {
-   "id": "C-20261214T2013Z-Q-005",
+   "id": "C-20261215T0412Z-Q-007",
    "reason": "awaiting independent review (researcher_finding)"
   }
  ],
