@@ -21,3 +21,12 @@ Cycles append matters that exceed their authority here. Nothing listed is acted 
   This cycle confirmed the eight pending directory entries (Pac-12 member links re-read on pac-12.com). Iowa is not
   yet in the directory, so the Iowa offensive-coordinator item (C-20261214T1211Z-Q-009-N1) still needs either a Big Ten
   page that links hawkeyesports.com to Iowa (recorded by one session, confirmed by another) or another listed host.
+
+- **2026-12-15 00:08 UTC, research desk A, preflight failure (no research done).** `cycle.py preflight --pinned
+  7578733a` returned one problem: "8 cycles in the last 24 hours reach the daily allowance" (limits.json
+  `max_cycles_per_24h` = 8). Governance itself matches the new pin (amendment active via merge 2720d13e). The eight
+  filings finished 2026-12-14 02:05-20:14 UTC; three are quick premise filings rather than investigations (Q-008
+  rejected and Q-009 rejected at grounding, Q-010 redirected), each filed as its own cycle as PROTOCOL requires. This
+  cycle did no review or investigation. The window clears from 02:05 UTC today, so the 08:07 run should pass
+  preflight. For owner information only: if grounding rejections and redirects are not meant to consume the daily
+  allowance, that is a governance decision. No action taken.
