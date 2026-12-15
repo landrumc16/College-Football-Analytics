@@ -1,0 +1,20 @@
+{
+ "outcome": "qualified",
+ "checks": [
+  "Re-ran run_defense.py (python3 -I) at 2026-12-15 ~04:15 UTC: run_defense.json reproduced byte-identical (sha256 60829931...352d); every figure in claims 1-3 matches the JSON.",
+  "Code read: regular-season filter on every load, seasons 2016-2024 only (2025 and postseason never loaded); preregistration (commit fe488d4) precedes results and the H1/H2/positive-control rule in the script matches it.",
+  "Grounding: league-wide finding, no named game, team or person; FBS status enters through team-games flags.",
+  "Sources: retained repository data (D) only, plus one internal document labelled I as the reading being tested; no web hosts.",
+  "Contrary evidence (reviews/C-20261214T1610Z-Q-003-check.py, team-clustered, 2000 reps, seed 20261214): excluding 2020-2021 target seasons, persistence difference D = -0.003 (CI -0.145 to +0.140); reweighting continuity seasons to the change group's prior-level deciles (coaches are fired after bad years), D = +0.015 (CI -0.128 to +0.137). H1 holds in both. Without 2020-2021 the full model gives change -6.4 (CI -11.9 to -1.1) and blue-chip +0.43 per point (CI 0.29 to 0.56). The main results are not artefacts of pandemic seasons or prior-level selection.",
+  "Placebo check inside the finding's own output: blue-chip share does not predict tempo (+0.036, CI -0.063 to +0.128), so it is not a generic program-quality proxy for every measure.",
+  "Specificity check inside the finding's own output: blue-chip share predicts pass defense as strongly as run defense (+0.359, CI 0.262-0.468; dR2 0.052 vs 0.045 for run defense)."
+ ],
+ "notes": "The preregistered verdict (supported, moderate) stands and survives both added robustness checks. Qualified on interpretation. The question asked why run defense in particular barely changes, but the personnel tie is not specific to run defense: four-class blue-chip share predicts pass-defense quality at least as strongly. What distinguishes run from pass defense here is rank persistence (pass defense loses it after a change, run defense does not). The first-year level penalty is the reverse: larger for run defense (-8.0) than pass (-4.7). Claim 4's reading that 'pass defense depends more on staff' rests on the persistence contrast alone and should name the opposite level-effect contrast.",
+ "corrections": [
+  "Summary/claim 2 context: the blue-chip relationship is not run-defense-specific; pass defense shows the same or a slightly stronger tie (blue4 +0.359 per point, dR2 0.052; run_defense.json models_2019_2024.def_pass_q). The run-vs-pass difference lies in rank persistence, not in the talent tie.",
+  "Claim 4 (unresolved hypothesis): add that the first-year level cost of a change is larger for run defense (-8.0) than for pass defense (-4.7), which cuts against 'pass defense depends more on staff' on the level dimension; the inference holds for rank persistence only."
+ ],
+ "cycle_id": "C-20261214T1610Z-Q-003",
+ "reviewer_session": "cse_01BjZCop7vioevpjDmzW4aSU",
+ "reviewed_at": "2026-12-15T04:12:13.063578+00:00"
+}

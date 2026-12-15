@@ -1,0 +1,27 @@
+{
+ "n_rows": 974,
+ "D_all_reproduced": -0.033,
+ "D_excluding_2020_2021": -0.003,
+ "ci": [
+  -0.145,
+  0.14
+ ],
+ "D_reweighted_continuity_to_change_prior_deciles": 0.015,
+ "ci_reweighted": [
+  -0.128,
+  0.137
+ ],
+ "model_excluding_2020_2021": {
+  "n": 498,
+  "change": -6.44,
+  "ci_change": [
+   -11.876,
+   -1.091
+  ],
+  "blue4_per_pp": 0.425,
+  "ci_blue4": [
+   0.291,
+   0.558
+  ]
+ }
+}
