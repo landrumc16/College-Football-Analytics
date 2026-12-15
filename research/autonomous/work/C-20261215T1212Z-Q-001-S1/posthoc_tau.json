@@ -1,0 +1,22 @@
+{
+ "note": "post-hoc",
+ "var_close_minus_all_observed_pp2": 14.63,
+ "expected_noise_naive_pp2": 20.15,
+ "expected_noise_overlap_corrected_pp2": 11.89,
+ "excess_obs_minus_corrected_pp2": 2.73,
+ "ci95_excess_pp2": [
+  0.43,
+  5.18
+ ],
+ "tau_sd_pp": 1.65,
+ "weight_on_close_at_n": {
+  "3": 0.086,
+  "5": 0.135,
+  "7": 0.179
+ },
+ "r_shrink_minus_r_all": 0.001,
+ "ci95": [
+  -0.002,
+  0.005
+ ]
+}

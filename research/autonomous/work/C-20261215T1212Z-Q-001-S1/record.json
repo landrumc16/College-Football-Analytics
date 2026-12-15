@@ -1,0 +1,227 @@
+{
+ "cycle_id": "C-20261215T1212Z-Q-001-S1",
+ "item_id": "C-20261214T0202Z-Q-001-S1",
+ "question": "Does a shrinkage estimate of run-share identity (close-game share pulled toward full-season share by close-game count) predict next-season close-game share better than either raw measure?",
+ "pillar": "teams",
+ "relevance": "Gives matchup analysis one identity number with known reliability instead of fragile 3-7 game percentiles.",
+ "existing_knowledge": [
+  "C-20261214T0202Z-Q-001 (reviewed, qualified): same-coach close-game run share r = 0.663 to next season's; full-season share predicts next season's close-game share better (0.701); about 63% of season-to-season change in close-game share is sampling noise.",
+  "C-20261215T0412Z-Q-007: Iowa's 2026 run-share shift tested over all games with game-state adjustment rather than close games alone.",
+  "No prior shrinkage estimate in docs/knowledge or research (searched 'shrink')."
+ ],
+ "expected_value": "Decides whether matchup analysis should carry a separate close-game 'preference' number at all, or use full-season run share as the identity measure.",
+ "permitted_sources": [
+  "retained repository data only (the Q-001 sample and loaders); no web requests"
+ ],
+ "limits": {
+  "minutes": 75,
+  "web_requests": 25,
+  "cfbd_calls": 0,
+  "paid": 0,
+  "reserved": "2025 never used (R-2025-W6-14); postseason excluded (R-POST)"
+ },
+ "completion_criteria": "Preregistered rule (preregistration.md, commit f4cd8d2) on r(shrink) - r(all) for next-season close-game share.",
+ "period": {
+  "start": "2016",
+  "end": "2024",
+  "note": "same-coach regular-season pairs 2016->17 to 2023->24; 2025 and postseason excluded"
+ },
+ "preregistration": "research/autonomous/work/C-20261215T1212Z-Q-001-S1/preregistration.md",
+ "hypothesis": "H: an empirical-Bayes shrinkage of close-game run share toward full-season run share (weight n_close / (n_close + k)) predicts next-season close-game share better than the full-season share alone (team-clustered CI of the r difference above 0).",
+ "method": "534 same-coach pairs (132 teams) rebuilt with Q-001's own stability.py loaders. k = within-season game-level variance / tau2, tau2 = var(close - all) minus expected noise, estimated from season-s values only; team-clustered bootstrap 2000 reps, seed 20261215, k recomputed each replicate. Season-s members of the pairs were used to estimate tau2. Post-hoc (labelled): noise term corrected for close games being a subset of all games.",
+ "verdict": "inconclusive",
+ "confidence": "moderate",
+ "summary": "Close-game run share adds almost nothing to full-season run share as an identity measure. Under the preregistered estimate, the team-specific gap between close-game and full-season share was no larger than noise, so the shrinkage estimate put under 1% weight on close games and predicted exactly as well as the full-season share (r 0.701 vs 0.701; close-game share alone 0.663). The preregistered noise term was too large because close games are part of the full season. Corrected post hoc, a small real gap remains (SD about 1.7 pp) and the shrinkage weight on close games is 9-18% at 3-7 close games, but prediction still improves by only +0.001 in r (CI -0.002 to +0.005). The preregistered rule gives inconclusive; the practical reading is to use full-season run share, lightly adjusted at most.",
+ "claims": [
+  {
+   "text": "In 534 same-coach pairs (regular seasons 2016-2024), the preregistered shrinkage estimate of close-game run share predicts next-season close-game share with r = 0.701, identical to full-season run share (0.701; difference 0.000) and better than close-game share alone (0.663; difference +0.038, CI +0.015 to +0.068).",
+   "kind": "statistical_inference",
+   "period": {
+    "start": "2016",
+    "end": "2024",
+    "note": "same-coach regular-season pairs 2016->17 to 2023->24; 2025 and postseason excluded"
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261215T1212Z-Q-001-S1/shrinkage.json",
+     "label": "D",
+     "stance": "for",
+     "note": "r_next_close; primary; descriptive"
+    }
+   ]
+  },
+  {
+   "text": "The preregistered between-team variance of (close-game minus full-season share) was not distinguishable from noise (estimate at its floor), giving close games under 1% weight; the preregistered noise term (20.2 pp^2) overstated noise because close games are a subset of all games.",
+   "kind": "statistical_inference",
+   "period": {
+    "start": "2016",
+    "end": "2024",
+    "note": "same-coach regular-season pairs 2016->17 to 2023->24; 2025 and postseason excluded"
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261215T1212Z-Q-001-S1/shrinkage.json",
+     "label": "D",
+     "stance": "for",
+     "note": "k, weight_on_close_at_n"
+    },
+    {
+     "ref": "research/autonomous/work/C-20261215T1212Z-Q-001-S1/posthoc_tau.json",
+     "label": "D",
+     "stance": "for",
+     "note": "expected_noise_naive_pp2"
+    }
+   ]
+  },
+  {
+   "text": "Post-hoc, with the overlap-corrected noise term (11.9 pp^2 vs observed 14.6 pp^2), a small team-specific close-game difference remains (excess 2.7 pp^2, CI 0.4 to 5.2; SD about 1.7 pp); optimal weight on close-game share is 0.09, 0.14 and 0.18 at 3, 5 and 7 close games, and prediction improves over full-season share by +0.001 in r (CI -0.002 to +0.005).",
+   "kind": "statistical_inference",
+   "period": {
+    "start": "2016",
+    "end": "2024",
+    "note": "same-coach regular-season pairs 2016->17 to 2023->24; 2025 and postseason excluded"
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261215T1212Z-Q-001-S1/posthoc_tau.json",
+     "label": "D",
+     "stance": "for",
+     "note": "post-hoc"
+    }
+   ]
+  },
+  {
+   "text": "Inference: matchup analysis should use full-season run share (or its game-state-adjusted version) as a team's run-pass identity and treat close-game run-share percentiles as at most a small adjustment; close-game 'preference' differences between teams are mostly noise at 3-7 games.",
+   "kind": "unresolved_hypothesis",
+   "period": {
+    "start": "2016",
+    "end": "2024",
+    "note": "same-coach regular-season pairs 2016->17 to 2023->24; 2025 and postseason excluded"
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261215T1212Z-Q-001-S1/shrinkage.json",
+     "label": "D",
+     "stance": "for",
+     "note": "primary"
+    },
+    {
+     "ref": "research/autonomous/work/C-20261215T1212Z-Q-001-S1/posthoc_tau.json",
+     "label": "D",
+     "stance": "for",
+     "note": "post-hoc"
+    }
+   ]
+  }
+ ],
+ "evidence_for": [
+  "Shrinkage beats close-game share alone (+0.038, CI excludes 0), consistent with close-game share being noisy."
+ ],
+ "evidence_against": [
+  "Preregistered primary: shrinkage minus full-season r = 0.000 (CI 0.000 to 0.000 because k sat at its floor in every replicate) -> inconclusive; H not supported.",
+  "Post-hoc correction shows the preregistered noise term was mis-specified; the corrected test finds a small genuine close-game component, so 'close-game share is pure noise' would overstate the result.",
+  "Both evaluations use r with linear calibration; a different loss (e.g. ranking accuracy at the extremes) was not tested [I].",
+  "Close is defined by final margin, which partly results from play mix [I]."
+ ],
+ "data": [
+  {
+   "path": "research/v8/team-games/2016.json.gz",
+   "sha256": "f2dd3c891d3ef378b8bcdd2de66323c01a7bdf60e59f792fef63cc8ce672fa84",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2017.json.gz",
+   "sha256": "fd01bb200bf8a345c99cd3f247b01d321320afed190fb3ccbf012d9085334cab",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2018.json.gz",
+   "sha256": "a995ce2630d1170c69835fb872be483308bc8cbc0dea9731994b8f4d5ae4e424",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2019.json.gz",
+   "sha256": "9b9a06ce8eb677abbe7e890caa44621e3942c32c129efd1e01ce8d625aebe093",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2020.json.gz",
+   "sha256": "663639b9d769260ed0543b55ac85627d147d049092c40e209ff5ea094675edf7",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2021.json.gz",
+   "sha256": "dfff79b19ef73d6838b75c459f97894b1184b0617b9f58af38c969958a7ed27e",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2022.json.gz",
+   "sha256": "574d471c1c1b435f63da3c2f95dbcda3be7af3e597ff5cce35680d2b2558b593",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2023.json.gz",
+   "sha256": "cf3cb3f7b0970027e50b748b18b38b53db081f761f950a9b473123486294a15e",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2024.json.gz",
+   "sha256": "38ae77023a06522a1b8e137fbfc094724393743c65b126abd9ccc531d5751771",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2026.json.gz",
+   "sha256": "76f364d2b25439b07d97bfb8576bd90407ba98ccc2d8f2b78491eb15523963d8",
+   "role": "input"
+  },
+  {
+   "path": "research/v6/foundation.json.gz",
+   "sha256": "242145484807e3aedc4a80aa805cf2b6db5822cffbb701d43372613637bbb106",
+   "role": "input"
+  },
+  {
+   "path": "research/autonomous/work/C-20261214T0202Z-Q-001/stability.py",
+   "sha256": "23ad11539b21d6eda406afb5d53aeb95a3011f72bed40b6fbf369d09c967ba1a",
+   "role": "input"
+  },
+  {
+   "path": "research/autonomous/work/C-20261215T1212Z-Q-001-S1/shrinkage.json",
+   "sha256": "41dd74f4a2c45fe163ac3d3fd272f1f05525e7e38a30e7555460c0d8637da8e4",
+   "role": "output of shrinkage.py"
+  },
+  {
+   "path": "research/autonomous/work/C-20261215T1212Z-Q-001-S1/posthoc_tau.json",
+   "sha256": "3028eec9cc5260cb16a12f3cc273e1329569156bc1b8c66e954b44353e794767",
+   "role": "output of posthoc_tau.py (post-hoc)"
+  }
+ ],
+ "scripts": [
+  "research/autonomous/work/C-20261215T1212Z-Q-001-S1/shrinkage.py",
+  "research/autonomous/work/C-20261215T1212Z-Q-001-S1/posthoc_tau.py"
+ ],
+ "usage": {
+  "minutes": 3,
+  "web_requests": 1,
+  "cfbd_calls": 0,
+  "paid": 0
+ },
+ "reserved_samples_touched": false,
+ "unresolved": [
+  "Whether game-state-adjusted all-game run share (as in Q-007) predicts next-season close-game share better than raw full-season share is [U]."
+ ],
+ "secondary_questions": [],
+ "depth": 1,
+ "publication": {
+  "headline": "For a team's run-pass identity, its full-season run share tells you nearly everything close games do",
+  "summary": "Across 2016-2024 regular seasons under unchanged head coaches, a team's run share over the whole season predicted the next season's close-game run share as well as any blend with close-game figures, and better than close games alone. Close games add at most a small adjustment.",
+  "categories": [
+   "identity",
+   "offense"
+  ],
+  "teams": [],
+  "season": 2024
+ },
+ "started_at": "2026-12-15T12:10:42+00:00",
+ "finished_at": "2026-12-15T12:13:13+00:00",
+ "researcher_session": "cse_01BjZCop7vioevpjDmzW4aSU"
+}

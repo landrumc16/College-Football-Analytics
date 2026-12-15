@@ -1,11 +1,12 @@
 # Autonomous research digest
 
-Generated 2026-12-15 12:11 UTC by research/autonomous/governance/cycle.py. Researcher findings are not independent knowledge until another session reviews them.
+Generated 2026-12-15 12:13 UTC by research/autonomous/governance/cycle.py. Researcher findings are not independent knowledge until another session reviews them.
 
 ## Findings
 
 | Cycle | Pillar | Question | Verdict | Status |
 |---|---|---|---|---|
+| C-20261215T1212Z-Q-001-S1 | teams | Does a shrinkage estimate of run-share identity (close-game share pulled toward full-season share by close-gam | inconclusive | researcher_finding |
 | C-20261215T0810Z-Q-009-N1 | coaching | Who is Iowa's 2026 offensive coordinator, verified in an official document on a listed host (Iowa or opponent  | supported | independently_reviewed |
 | C-20261215T0412Z-Q-007 | teams | Was Iowa's 2026 fall in close-game run share a choice, or forced by game state and opponents? | supported | researcher_finding |
 | C-20261214T2013Z-Q-005 | schemes | After a coaching change moves tempo sharply in year 1, does the new tempo persist in year 2, or partly revert? | mixed | reviewed_with_qualifications |
@@ -19,6 +20,7 @@ Generated 2026-12-15 12:11 UTC by research/autonomous/governance/cycle.py. Resea
 
 ## Summaries
 
+- **C-20261215T1212Z-Q-001-S1** (inconclusive, researcher_finding): Close-game run share adds almost nothing to full-season run share as an identity measure. Under the preregistered estimate, the team-specific gap between close-game and full-season share was no larger than noise, so the shrinkage estimate put under 1% weight on close games and predicted exactly as well as the full-season share (r 0.701 vs 0.701; close-game share alone 0.663). The preregistered noise term was too large because close games are part of the full season. Corrected post hoc, a small real gap remains (SD about 1.7 pp) and the shrinkage weight on close games is 9-18% at 3-7 close games, but prediction still improves by only +0.001 in r (CI -0.002 to +0.005). The preregistered rule gives inconclusive; the practical reading is to use full-season run share, lightly adjusted at most.
 - **C-20261215T0810Z-Q-009-N1** (supported, independently_reviewed): Tim Lester is Iowa's offensive coordinator in the 2026 season. The University of Minnesota's official game notes for the Oct. 24, 2026 Minnesota-Iowa game (Minnesota won 13-10, catalog-confirmed) refer to "Iowa offensive coordinator Tim Lester" and say he was Western Michigan's head coach in 2020-21, having taken over there in 2017. "Delaney" appears nowhere in the 650 KB of extracted text. This positively confirms that the Q-009 premise (Marcus Delaney as Iowa's coordinator) was false. How many seasons Lester has held the role was not stated in the document and remains unverified.
 - **C-20261215T0412Z-Q-007** (supported, researcher_finding): Iowa's 2026 drop in run share was not forced by game state or opponents. In 2026 Iowa's margins and opponents would have predicted slightly more running than in 2024 (+2.4 pp), yet Iowa ran 10.0 pp less over its 11 regular-season FBS games (62.0% to 52.0%). Beyond the league-wide expectation, Iowa went from +10.8 pp (8th most run-heavy of 134) to -1.6 pp (78th of 138), a change of -12.4 pp (CI -19.3 to -5.8). The same drop appears in close games (-16.0, 3 games each, descriptive) and in games Iowa led by more than 8 (-12.8). 'Choice' here means not explained by final margin or opponent defence; whether it came from a new offensive coordinator, the quarterback or another cause is not identified.
 - **C-20261214T2013Z-Q-005** (mixed, reviewed_with_qualifications): Sharp first-year tempo changes under a new head coach mostly last into year 2, but no more than equally sharp tempo swings under a continuing coach. The preregistered coefficient puts the retained share at about half (0.50, CI 0.31-0.67), so the rule gives mixed. That coefficient splits the reversion with the prior-level term (they correlate -0.86); taken together, the model implies about 76% of a new staff's year-1 move remains in year 2 (CI 63-87%, post-hoc), against 70% (61-80%) for same-coach swings. The new-coach advantage (+0.06, CI -0.16 to +0.28) is not distinguishable from zero. 88% of new staffs' sharp moves keep the same direction in year 2.
@@ -32,7 +34,7 @@ Generated 2026-12-15 12:11 UTC by research/autonomous/governance/cycle.py. Resea
 
 ## Research allocation
 
-coaching: 3, economics: 1, history: 1, personnel: 1, schemes: 2, teams: 2
+coaching: 3, economics: 1, history: 1, personnel: 1, schemes: 2, teams: 3
 
 ## Corrections and quarantine
 
@@ -40,7 +42,6 @@ coaching: 3, economics: 1, history: 1, personnel: 1, schemes: 2, teams: 2
 
 ## Unresolved questions
 
-- Whether the post-hoc fragility (2020-21) reflects a real era effect or sampling noise is [U]; 2025-2026 tenure starts cannot be used until 2025 is released from reservation and 2026 returning production is acquired.
 - If the submitter meant a different game (another opponent, season or a non-retained exhibition), it would need a new, grounded question.
 - Defensive selection: whether adding regular-season defensive quality to the survival model changes the gain is [U] (season_table yields offense only).
 - Voluntary departures of successful coaches cannot be separated from firings without coach identities [U].
@@ -55,10 +56,10 @@ coaching: 3, economics: 1, history: 1, personnel: 1, schemes: 2, teams: 2
 - Whether the shift persists in Iowa's 2026 CFP game is for evaluation only (R-POST), after the game.
 - Iowa is not in the institution directory: bigten.org returned an advertising interstitial on every route tried (3 requests), so no official conference page linking hawkeyesports.com to Iowa was read.
 - Lester's start year as Iowa coordinator (reported 2024 at P level) is not verified.
+- Whether game-state-adjusted all-game run share (as in Q-007) predicts next-season close-game share better than raw full-season share is [U].
 
 ## Queue (top 8)
 
-- C-20261214T0202Z-Q-001-S1 [teams, backlog]: Does a shrinkage estimate of run-share identity (close-game share pulled toward full-season share by close-game count) p
 - C-20261214T0202Z-Q-001-S2 [schemes, backlog]: Is season-to-season tempo (seconds per play) more or less noise-dominated than run share under an unchanged head coach?
 - C-20261214T0414Z-Q-002-S1 [coaching, backlog]: Does returning passing production (quarterback continuity, percentPassingPPA) explain more of the first-year offensive d
 - C-20261214T0815Z-Q-004-S1 [coaching, backlog]: Does adding regular-season defensive performance (points per drive allowed, opponent-adjusted) to the survival model red
@@ -66,6 +67,7 @@ coaching: 3, economics: 1, history: 1, personnel: 1, schemes: 2, teams: 2
 - C-20261214T1610Z-Q-003-S1 [coaching, backlog]: Does the first-year run-defense level cost after a head-coach change (about -8 percentile points beyond talent) recover 
 - C-20261214T1610Z-Q-003-S2 [personnel, backlog]: Is defensive blue-chip share (defensive recruits only, from the retained recruiting classes) a stronger predictor of run
 - C-20261214T0414Z-Q-002-S2 [coaching, backlog]: Is the first-year offensive decline larger when the prior season ended with an in-season firing or interim coach than af
+- C-20261214T2013Z-Q-005-S1 [schemes, backlog]: Under a continuing head coach, are sharp season-to-season tempo swings concentrated in seasons with a new offensive coor
 
 ## Escalations for the owner
 

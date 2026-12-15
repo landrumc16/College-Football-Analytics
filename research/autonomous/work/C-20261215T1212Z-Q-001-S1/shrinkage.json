@@ -1,0 +1,45 @@
+{
+ "question": "C-20261214T0202Z-Q-001-S1",
+ "pairs": 534,
+ "teams": 132,
+ "excluded": [
+  "postseason (R-POST)",
+  "2025 (R-2025-W6-14)"
+ ],
+ "within_sd_pp": 9.35,
+ "k": 874.71,
+ "ci95_k": [
+  874.711,
+  874.711
+ ],
+ "weight_on_close_at_n": {
+  "3": 0.003,
+  "5": 0.006,
+  "7": 0.008
+ },
+ "r_next_close": {
+  "close": 0.663,
+  "all": 0.701,
+  "shrink": 0.701
+ },
+ "primary_r_shrink_minus_r_all": {
+  "diff": 0.0,
+  "ci95": [
+   -0.0,
+   0.0
+  ]
+ },
+ "descriptive_r_shrink_minus_r_close": {
+  "diff": 0.038,
+  "ci95": [
+   0.015,
+   0.068
+  ]
+ },
+ "rmse_pp_after_linear_calibration": {
+  "close": 7.26,
+  "all": 6.92,
+  "shrink": 6.92
+ },
+ "preregistered_verdict": "inconclusive"
+}
