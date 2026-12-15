@@ -99,6 +99,8 @@ jobs:
         run: node web/tests/data-freshness-unit.mjs
       - name: Verify statistics takeaways (wording thresholds and agreement with published numbers)
         run: node web/tests/stat-takeaways-unit.mjs
+      - name: Verify any-two-schools matchup analysis (incumbent outcome unchanged, published edges only, broad FBS sample)
+        run: node web/tests/matchup-analysis-unit.mjs
       - name: Briefing and Structured Football Analyst unit tests
         run: node web/tests/briefing-unit.mjs
       - name: Structured Football Analyst golden questions and published-data coverage
@@ -140,6 +142,8 @@ jobs:
         run: node web/tests/team-next-game.mjs
       - name: Verify reviewed research reaches Home, Teams, Compare, Rankings and Research, and fails closed (375, 768, 1536)
         run: node web/tests/research-notes.mjs
+      - name: Verify the Compare matchup analysis (five widths, restates the Compare outcome, uncertainty and unknowns)
+        run: node web/tests/matchup-analysis.mjs
       - name: Verify season-stage-dependent pages on the controlled championship-week stage (games pending, pre-selection)
         # The steps above use the live staged stage, or this controlled stage when the live one lacks the games they
         # need. Forcing it here keeps both stages covered in every season (web/tests/season-stage.mjs).
