@@ -1,0 +1,11 @@
+/* Compare: matchup analysis in the existing navy-and-gold language; supporting evidence stays collapsed. */
+.matchup-analysis { margin: 1rem 0; padding: .75rem 0 .25rem; border-top: 1px solid rgba(198, 166, 106, .45); min-width: 0; }
+.matchup-analysis h3 { font-family: Georgia, serif; margin: 0 0 .35rem; }
+.matchup-analysis h4 { margin: .9rem 0 .3rem; }
+.matchup-analysis p, .matchup-analysis li { line-height: 1.5; overflow-wrap: anywhere; }
+.matchup-analysis-headline { font-weight: 700; font-size: 1.05rem; }
+.matchup-analysis-list { padding-left: 1.1rem; margin: .3rem 0; }
+.matchup-analysis-list li { margin: .35rem 0; }
+.matchup-analysis-tag { font-size: .75rem; font-weight: 700; color: #c6a66a; text-transform: uppercase; letter-spacing: .03em; }
+.matchup-analysis-more summary { cursor: pointer; min-height: 24px; }
+.matchup-analysis-more ul { padding-left: 1.1rem; }
