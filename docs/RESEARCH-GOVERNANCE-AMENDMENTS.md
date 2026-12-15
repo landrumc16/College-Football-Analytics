@@ -28,12 +28,26 @@ one-time change, made by the owner in each desk's own conversation, since schedu
 
 ```
 PINNED governance commit: read it from the owner-controlled file on main, never from the journal:
-  git fetch origin main && git show origin/main:operations/research-publication.json
+  git fetch origin main && git show FETCH_HEAD:operations/research-publication.json
 Use its "approved_governance_commit" value for preflight:
   python3 research/autonomous/governance/cycle.py preflight --pinned <that commit>
 If the file cannot be read or preflight fails, escalate as the protocol says and stop.
 ```
 
-Desks cannot change `main`: their prompts forbid it and the publication workflow commits only
-`web/public/research-knowledge.json`. So the pin stays under owner control, and future amendments need no visit to the
-research conversations.
+Future amendments need no visit to the research conversations.
+
+## What enforces the boundary (verified 2026-12-15)
+
+All cloud sessions, the research desks included, reach GitHub through the owner's connected account. That account
+has admin rights, and `main` and `research/journal` have no branch protection or rulesets. GitHub permissions
+therefore cannot tell a desk from the owner, and they do not by themselves stop a desk from changing `main`. The
+controls that hold are these:
+
+- **Desk instructions.** The scheduled prompts allow pushes only to `research/journal` and forbid edits to
+  governance, workflows and production code.
+- **The fail-closed gate.** The gate runs from `main` in GitHub Actions. A desk that writes only to the journal cannot
+  change what is approved. Any governance change on the journal stops publication and fails the other desk's
+  preflight visibly.
+- **Committed history.** Every change to the reference file is a commit on `main` with its author and pull request.
+
+A permission-level boundary needs a decision by the owner, which is recorded in the operations report.
