@@ -1,11 +1,12 @@
 # Autonomous research digest
 
-Generated 2026-12-15 04:12 UTC by research/autonomous/governance/cycle.py. Researcher findings are not independent knowledge until another session reviews them.
+Generated 2026-12-15 04:13 UTC by research/autonomous/governance/cycle.py. Researcher findings are not independent knowledge until another session reviews them.
 
 ## Findings
 
 | Cycle | Pillar | Question | Verdict | Status |
 |---|---|---|---|---|
+| C-20261215T0412Z-Q-007 | teams | Was Iowa's 2026 fall in close-game run share a choice, or forced by game state and opponents? | supported | researcher_finding |
 | C-20261214T2013Z-Q-005 | schemes | After a coaching change moves tempo sharply in year 1, does the new tempo persist in year 2, or partly revert? | mixed | researcher_finding |
 | C-20261214T1610Z-Q-003 | personnel | Why does defensive run quality barely change when the head coach changes: is it more closely tied to returning | supported | reviewed_with_qualifications |
 | C-20261214T1609Z-Q-010 | economics | Which European soccer clubs had the highest wage bills in 2025? | redirected | researcher_finding |
@@ -17,6 +18,7 @@ Generated 2026-12-15 04:12 UTC by research/autonomous/governance/cycle.py. Resea
 
 ## Summaries
 
+- **C-20261215T0412Z-Q-007** (supported, researcher_finding): Iowa's 2026 drop in run share was not forced by game state or opponents. In 2026 Iowa's margins and opponents would have predicted slightly more running than in 2024 (+2.4 pp), yet Iowa ran 10.0 pp less over its 11 regular-season FBS games (62.0% to 52.0%). Beyond the league-wide expectation, Iowa went from +10.8 pp (8th most run-heavy of 134) to -1.6 pp (78th of 138), a change of -12.4 pp (CI -19.3 to -5.8). The same drop appears in close games (-16.0, 3 games each, descriptive) and in games Iowa led by more than 8 (-12.8). 'Choice' here means not explained by final margin or opponent defence; whether it came from a new offensive coordinator, the quarterback or another cause is not identified.
 - **C-20261214T2013Z-Q-005** (mixed, researcher_finding): Sharp first-year tempo changes under a new head coach mostly last into year 2, but no more than equally sharp tempo swings under a continuing coach. The preregistered coefficient puts the retained share at about half (0.50, CI 0.31-0.67), so the rule gives mixed. That coefficient splits the reversion with the prior-level term (they correlate -0.86); taken together, the model implies about 76% of a new staff's year-1 move remains in year 2 (CI 63-87%, post-hoc), against 70% (61-80%) for same-coach swings. The new-coach advantage (+0.06, CI -0.16 to +0.28) is not distinguishable from zero. 88% of new staffs' sharp moves keep the same direction in year 2.
 - **C-20261214T1610Z-Q-003** (supported, reviewed_with_qualifications): Run defense keeps its rank through a head-coach change as well as it does without one (lag-1 r 0.40 after a change vs 0.37 under continuity; difference -0.03, CI -0.17 to +0.09), while tempo (0.17 vs 0.63) and pass defense (0.28 vs 0.47) lose persistence, so the method can detect staff effects. Four-class blue-chip share explains about three times as much next-season run-defense variance as the change indicator (dR2 0.045 vs 0.015; +0.34 percentile per blue-chip point, CI 0.25-0.43); whole-roster retention adds nothing. Preregistered verdict: supported. One qualification: a change still lowers the year-1 run-defense level by about 8 percentile points (CI -12.4 to -3.4) after talent is controlled, so a new staff is a one-time level cost, not a reshuffle of who is good. Run-defense rank is also noisy in general (r about 0.37), which is why its absolute year-to-year movement looks the same with or without a change. Returning defensive production could not be tested [U].
 - **C-20261214T1609Z-Q-010** (redirected, researcher_finding): Redirected: European soccer wage bills serve no institutional pillar. An admissible football question would be: "Do FBS programs' reported athletics or football expenses (official NCAA or institutional financial reports) predict their adjusted on-field strength beyond recruiting talent, 2016-2024?" (pillar: teams or competition). That version would need official financial documents, which are permitted sources, and is left for the owner or a later cycle to queue.
@@ -28,7 +30,7 @@ Generated 2026-12-15 04:12 UTC by research/autonomous/governance/cycle.py. Resea
 
 ## Research allocation
 
-coaching: 2, economics: 1, history: 1, personnel: 1, schemes: 2, teams: 1
+coaching: 2, economics: 1, history: 1, personnel: 1, schemes: 2, teams: 2
 
 ## Corrections and quarantine
 
@@ -36,7 +38,6 @@ coaching: 2, economics: 1, history: 1, personnel: 1, schemes: 2, teams: 1
 
 ## Unresolved questions
 
-- Whether a game-state model with possession-level margins (no play-by-play held) would reduce the noise share is [U].
 - Q-001 cannot test 2025->2026 stability because 2025 game-level results are reserved; the newest same-coach pair here is 2023->2024.
 - Whether quarterback continuity specifically (rather than total returning PPA) explains more of the decline is [U]; returning-<season> files hold percentPassingPPA, untested here.
 - Whether the post-hoc fragility (2020-21) reflects a real era effect or sampling noise is [U]; 2025-2026 tenure starts cannot be used until 2025 is released from reservation and 2026 returning production is acquired.
@@ -50,17 +51,19 @@ coaching: 2, economics: 1, history: 1, personnel: 1, schemes: 2, teams: 1
 - Whether the -8 year-1 run-defense level cost recovers in year 2 under the same staff was not tested here.
 - Whether year-3 tempo holds the year-2 level for new staffs is [U] (needs year 3 <= 2024; untested).
 - How much of the continuing-coach swings are coordinator changes is [U].
+- The cause of Iowa's shift (offensive coordinator, quarterback, line personnel) is [U]; Iowa's 2026 offensive coordinator remains unverified at V level.
+- Whether the shift persists in Iowa's 2026 CFP game is for evaluation only (R-POST), after the game.
 
 ## Queue (top 8)
 
-- Q-007 [teams, open]: Was Iowa's 2026 fall in close-game run share a choice, or forced by game state and opponents?
-- C-20261214T0202Z-Q-001-S1 [teams, backlog]: Does a shrinkage estimate of run-share identity (close-game share pulled toward full-season share by close-game count) p
 - C-20261214T1211Z-Q-009-N1 [coaching, open]: Who is Iowa's 2026 offensive coordinator, verified in an official document on a listed host (Iowa or opponent game notes
+- C-20261214T0202Z-Q-001-S1 [teams, backlog]: Does a shrinkage estimate of run-share identity (close-game share pulled toward full-season share by close-game count) p
 - C-20261214T0202Z-Q-001-S2 [schemes, backlog]: Is season-to-season tempo (seconds per play) more or less noise-dominated than run share under an unchanged head coach?
 - C-20261214T0414Z-Q-002-S1 [coaching, backlog]: Does returning passing production (quarterback continuity, percentPassingPPA) explain more of the first-year offensive d
 - C-20261214T0815Z-Q-004-S1 [coaching, backlog]: Does adding regular-season defensive performance (points per drive allowed, opponent-adjusted) to the survival model red
 - C-20261214T0815Z-Q-004-S2 [coaching, backlog]: Is the installation-horizon correlation between year-1 and year-3 offensive excess (r = 0.40) larger than ordinary progr
 - C-20261214T1610Z-Q-003-S1 [coaching, backlog]: Does the first-year run-defense level cost after a head-coach change (about -8 percentile points beyond talent) recover 
+- C-20261214T1610Z-Q-003-S2 [personnel, backlog]: Is defensive blue-chip share (defensive recruits only, from the retained recruiting classes) a stronger predictor of run
 
 ## Escalations for the owner
 

@@ -1,0 +1,204 @@
+{
+ "cycle_id": "C-20261215T0412Z-Q-007",
+ "item_id": "Q-007",
+ "question": "Was Iowa's 2026 fall in close-game run share a choice, or forced by game state and opponents?",
+ "pillar": "teams",
+ "relevance": "Distinguishes preference from circumstance for a program historically described as run-first; Iowa is a 2026 CFP team.",
+ "existing_knowledge": [
+  "docs/knowledge/matchup/2026-12-14-coaching-transitions-and-game-situations.md section 6: Iowa 2026 close-game run share 44.1% (3 games, 22nd percentile) vs 59.9% in 2024, read as 'a genuine preference shift toward passing, not something trailing forced' (internal reading, postseason included).",
+  "C-20261214T0202Z-Q-001 (reviewed, qualified): Iowa regular-season close-game share 58.9% (3) to 44.1% (3), -14.8 pp = 1.94 noise SDs; full-season -10.0 pp; close-game readings from 3 games cannot separate preference from noise.",
+  "research/v10/identity/staff-and-venue-records.json: Iowa 2026 head coach Kirk Ferentz [V]; 2026 offensive coordinator [U] (C-20261214T1211Z-Q-009)."
+ ],
+ "expected_value": "Tells matchup analysis whether to project Iowa as the run-first team of 2024 or as a balanced offence, which changes how its CFP opponent's run defence matters.",
+ "permitted_sources": [
+  "retained repository data only: research/v8/team-games 2024 and 2026 (regular season); no web requests"
+ ],
+ "limits": {
+  "minutes": 75,
+  "web_requests": 25,
+  "cfbd_calls": 0,
+  "paid": 0,
+  "reserved": "2025 never loaded (R-2025-W6-14); Iowa's 2026 CFP game and all postseason excluded (R-POST)"
+ },
+ "completion_criteria": "Preregistered rule (preregistration.md, commit 141eb3b) applied to D_raw, D_exp, D_resid over Iowa's regular-season FBS games 2024 vs 2026.",
+ "period": {
+  "start": "2024",
+  "end": "2026"
+ },
+ "preregistration": "research/autonomous/work/C-20261215T0412Z-Q-007/preregistration.md",
+ "hypothesis": "H: Iowa's lower 2026 run share was a choice: after a league-wide adjustment for final margin and opponents' run and pass defence, Iowa's run share still fell (residual change CI below 0), and the change in expected run share accounts for at most half the raw change.",
+ "method": "League-wide OLS per season (2024: 1,475; 2026: 1,515 FBS regular-season team-games, >= 30 plays) of game run share on capped final margin and the opponent's season rushing and dropback success allowed. Iowa residual = actual - expected per game; 2026 minus 2024 differences over Iowa's 11 regular-season FBS games each season; 2000 within-season bootstrap resamples of Iowa games (seed 20261215). Close games and games Iowa led by 9+ are descriptive. Note: the script's block() contains a vestigial one-draw line that consumes random numbers before the bootstrap; it affects only which bootstrap draws are taken, not any point estimate. Preregistration note: its header says 'written ~04:20 UTC'; that was an estimate, and the commit 141eb3b timestamp (before any result) is authoritative.",
+ "verdict": "supported",
+ "confidence": "moderate",
+ "summary": "Iowa's 2026 drop in run share was not forced by game state or opponents. In 2026 Iowa's margins and opponents would have predicted slightly more running than in 2024 (+2.4 pp), yet Iowa ran 10.0 pp less over its 11 regular-season FBS games (62.0% to 52.0%). Beyond the league-wide expectation, Iowa went from +10.8 pp (8th most run-heavy of 134) to -1.6 pp (78th of 138), a change of -12.4 pp (CI -19.3 to -5.8). The same drop appears in close games (-16.0, 3 games each, descriptive) and in games Iowa led by more than 8 (-12.8). 'Choice' here means not explained by final margin or opponent defence; whether it came from a new offensive coordinator, the quarterback or another cause is not identified.",
+ "claims": [
+  {
+   "text": "Iowa's regular-season FBS run share fell from 62.0% (11 games, 2024) to 52.0% (11 games, 2026), a change of -10.0 percentage points (game-resampling 95% CI -18.5 to -1.4).",
+   "kind": "statistical_inference",
+   "period": {
+    "start": "2024",
+    "end": "2026",
+    "as_of": "2026-12-15",
+    "note": "regular seasons 2024 and 2026; 2025 (reserved) and postseason excluded"
+   },
+   "grounding": {
+    "type": "team",
+    "args": {
+     "name": "Iowa",
+     "season": 2026
+    }
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261215T0412Z-Q-007/iowa_runshare.json",
+     "label": "D",
+     "stance": "for",
+     "note": "primary_all_games.D_raw, levels"
+    }
+   ]
+  },
+  {
+   "text": "A league-wide model of game run share on final margin and opponents' run and pass defence predicts Iowa's 2026 games to be slightly more run-friendly than its 2024 games (+2.4 pp, CI -1.0 to +5.8); Iowa's run share beyond expectation changed by -12.4 pp (CI -19.3 to -5.8), from +10.8 (8th most run-heavy of 134 FBS teams) to -1.6 (78th of 138).",
+   "kind": "statistical_inference",
+   "period": {
+    "start": "2024",
+    "end": "2026",
+    "as_of": "2026-12-15",
+    "note": "regular seasons 2024 and 2026; 2025 (reserved) and postseason excluded"
+   },
+   "grounding": {
+    "type": "team",
+    "args": {
+     "name": "Iowa",
+     "season": 2026
+    }
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261215T0412Z-Q-007/iowa_runshare.json",
+     "label": "D",
+     "stance": "for",
+     "note": "primary_all_games.D_exp, D_resid; league_rank"
+    }
+   ]
+  },
+  {
+   "text": "Descriptive: the residual drop appears in close games (-16.0 pp, 3 games each season) and in games Iowa led by more than 8 points (-12.8 pp, 6 and 7 games), so Iowa also passed more when comfortably ahead.",
+   "kind": "statistical_inference",
+   "period": {
+    "start": "2024",
+    "end": "2026",
+    "as_of": "2026-12-15",
+    "note": "regular seasons 2024 and 2026; 2025 (reserved) and postseason excluded"
+   },
+   "grounding": {
+    "type": "team",
+    "args": {
+     "name": "Iowa",
+     "season": 2026
+    }
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261215T0412Z-Q-007/iowa_runshare.json",
+     "label": "D",
+     "stance": "for",
+     "note": "descriptive_close_games, descriptive_led_by_more_than_8"
+    }
+   ]
+  },
+  {
+   "text": "Inference: Iowa's 2026 offence should be projected as roughly league-average in run-pass balance for its game situations, not as the strongly run-first 2024 offence; the cause of the change (staff, quarterback, personnel) is not identified here.",
+   "kind": "unresolved_hypothesis",
+   "period": {
+    "start": "2024",
+    "end": "2026",
+    "as_of": "2026-12-15",
+    "note": "regular seasons 2024 and 2026; 2025 (reserved) and postseason excluded"
+   },
+   "grounding": {
+    "type": "team",
+    "args": {
+     "name": "Iowa",
+     "season": 2026
+    }
+   },
+   "evidence": [
+    {
+     "ref": "research/autonomous/work/C-20261215T0412Z-Q-007/iowa_runshare.json",
+     "label": "D",
+     "stance": "for",
+     "note": "primary_all_games"
+    },
+    {
+     "ref": "docs/knowledge/matchup/2026-12-14-coaching-transitions-and-game-situations.md",
+     "label": "I",
+     "stance": "for",
+     "note": "section 6 Iowa reading being tested; internal, not evidence"
+    }
+   ]
+  }
+ ],
+ "evidence_for": [
+  "Preregistered primary: D_raw -10.0 [-18.5, -1.4] excludes 0; D_resid -12.4 [-19.3, -5.8] below 0; |D_exp| 2.4 <= 0.5 x 10.0 -> supported.",
+  "Expected run share moved the opposite way from actual (+2.4 pp), so opponents and margins cannot account for the fall.",
+  "League rank of Iowa's residual moved from 8th to 78th."
+ ],
+ "evidence_against": [
+  "Final margin is a coarse proxy for game state; within-game trailing stretches in games Iowa won are not captured, since play-level game state is not held [I].",
+  "Only 11 games per season; the raw-change CI upper bound (-1.4) is close to zero, and the uncertainty excludes opponent-model error (expected values held fixed) [I].",
+  "Weather, injuries and in-game personnel are not held [U]; any of them could change run share without a change of philosophy.",
+  "'Choice' is defined as unexplained by margin and opponent defence; it may reflect personnel (quarterback ability) rather than coaching preference, which this design cannot separate.",
+  "Searched for contrary internal evidence: C-20261214T0202Z-Q-001 judged the close-game change alone within noise (1.94 SD); this cycle's all-game test is consistent with a real shift but does not settle the close-game reading by itself."
+ ],
+ "data": [
+  {
+   "path": "research/v8/team-games/2024.json.gz",
+   "sha256": "38ae77023a06522a1b8e137fbfc094724393743c65b126abd9ccc531d5751771",
+   "role": "input"
+  },
+  {
+   "path": "research/v8/team-games/2026.json.gz",
+   "sha256": "76f364d2b25439b07d97bfb8576bd90407ba98ccc2d8f2b78491eb15523963d8",
+   "role": "input"
+  },
+  {
+   "path": "research/autonomous/work/C-20261215T0412Z-Q-007/iowa_runshare.json",
+   "sha256": "40a14e8b19104c0c8ccd9575eb65ee95fc97599dc8ba53a6db0e170efb4f6d12",
+   "role": "output of iowa_runshare.py"
+  }
+ ],
+ "scripts": [
+  "research/autonomous/work/C-20261215T0412Z-Q-007/iowa_runshare.py"
+ ],
+ "usage": {
+  "minutes": 3,
+  "web_requests": 0,
+  "cfbd_calls": 0,
+  "paid": 0
+ },
+ "reserved_samples_touched": false,
+ "unresolved": [
+  "The cause of Iowa's shift (offensive coordinator, quarterback, line personnel) is [U]; Iowa's 2026 offensive coordinator remains unverified at V level.",
+  "Whether the shift persists in Iowa's 2026 CFP game is for evaluation only (R-POST), after the game."
+ ],
+ "secondary_questions": [],
+ "depth": 0,
+ "publication": {
+  "headline": "Iowa threw more in 2026 by its own choice, not because games or opponents forced it",
+  "summary": "Iowa ran on 52% of plays in its 2026 regular-season games against FBS teams, down from 62% in 2024. Its scores and opponents would have predicted slightly more running, not less, so the shift looks like a change in approach. The data does not show what caused it, and 11 games per season leave real uncertainty.",
+  "categories": [
+   "identity",
+   "evolution",
+   "offense"
+  ],
+  "teams": [
+   "Iowa"
+  ],
+  "season": 2026
+ },
+ "started_at": "2026-12-15T04:10:44+00:00",
+ "finished_at": "2026-12-15T04:13:42+00:00",
+ "researcher_session": "cse_01BjZCop7vioevpjDmzW4aSU",
+ "status": "researcher_finding"
+}

@@ -1,0 +1,338 @@
+{
+ "question": "Q-007",
+ "team": "Iowa",
+ "seasons": [
+  2024,
+  2026
+ ],
+ "excluded": [
+  "postseason (R-POST)",
+  "2025 (R-2025-W6-14)"
+ ],
+ "league_models": {
+  "2024": {
+   "intercept": 0.4839,
+   "per_margin_point": 0.0023,
+   "opp_rush_success_allowed": 0.335,
+   "opp_dropback_success_allowed": -0.312,
+   "n_team_games": 1475
+  },
+  "2026": {
+   "intercept": 0.4664,
+   "per_margin_point": 0.00261,
+   "opp_rush_success_allowed": 0.234,
+   "opp_dropback_success_allowed": -0.148,
+   "n_team_games": 1515
+  }
+ },
+ "primary_all_games": {
+  "n_2024": 11,
+  "n_2026": 11,
+  "D_raw": -10.0,
+  "D_exp": 2.4,
+  "D_resid": -12.4,
+  "D_raw_ci95": [
+   -18.5,
+   -1.4
+  ],
+  "D_exp_ci95": [
+   -1.0,
+   5.8
+  ],
+  "D_resid_ci95": [
+   -19.3,
+   -5.8
+  ],
+  "levels": {
+   "2024": {
+    "rs": 62.0,
+    "exp": 51.2,
+    "resid": 10.8
+   },
+   "2026": {
+    "rs": 52.0,
+    "exp": 53.6,
+    "resid": -1.6
+   }
+  }
+ },
+ "descriptive_close_games": {
+  "n_2024": 3,
+  "n_2026": 3,
+  "D_raw": -14.8,
+  "D_exp": 1.2,
+  "D_resid": -16.0,
+  "D_raw_ci95": [
+   -20.9,
+   -9.3
+  ],
+  "D_exp_ci95": [
+   -0.7,
+   3.1
+  ],
+  "D_resid_ci95": [
+   -22.0,
+   -9.9
+  ],
+  "levels": {
+   "2024": {
+    "rs": 58.9,
+    "exp": 49.4,
+    "resid": 9.4
+   },
+   "2026": {
+    "rs": 44.1,
+    "exp": 50.6,
+    "resid": -6.5
+   }
+  }
+ },
+ "descriptive_led_by_more_than_8": {
+  "n_2024": 6,
+  "n_2026": 7,
+  "D_raw": -11.2,
+  "D_exp": 1.6,
+  "D_resid": -12.8,
+  "D_raw_ci95": [
+   -20.2,
+   -2.9
+  ],
+  "D_exp_ci95": [
+   -0.6,
+   3.8
+  ],
+  "D_resid_ci95": [
+   -22.5,
+   -3.7
+  ],
+  "levels": {
+   "2024": {
+    "rs": 68.6,
+    "exp": 54.5,
+    "resid": 14.1
+   },
+   "2026": {
+    "rs": 57.4,
+    "exp": 56.1,
+    "resid": 1.3
+   }
+  }
+ },
+ "league_rank": {
+  "2024": {
+   "rank_of_mean_residual_high_is_run_heavier": 8,
+   "of": 134,
+   "iowa_mean_residual_pp": 10.8
+  },
+  "2026": {
+   "rank_of_mean_residual_high_is_run_heavier": 78,
+   "of": 138,
+   "iowa_mean_residual_pp": -1.6
+  }
+ },
+ "iowa_games": {
+  "2024": [
+   {
+    "team": "Iowa",
+    "opp": "Iowa State",
+    "week": 2,
+    "margin": -1,
+    "rs": 0.552,
+    "exp": 0.513,
+    "resid": 0.039
+   },
+   {
+    "team": "Iowa",
+    "opp": "Troy",
+    "week": 3,
+    "margin": 17,
+    "rs": 0.618,
+    "exp": 0.542,
+    "resid": 0.075
+   },
+   {
+    "team": "Iowa",
+    "opp": "Minnesota",
+    "week": 4,
+    "margin": 17,
+    "rs": 0.688,
+    "exp": 0.515,
+    "resid": 0.172
+   },
+   {
+    "team": "Iowa",
+    "opp": "Ohio State",
+    "week": 6,
+    "margin": -28,
+    "rs": 0.429,
+    "exp": 0.435,
+    "resid": -0.006
+   },
+   {
+    "team": "Iowa",
+    "opp": "Washington",
+    "week": 7,
+    "margin": 24,
+    "rs": 0.692,
+    "exp": 0.587,
+    "resid": 0.106
+   },
+   {
+    "team": "Iowa",
+    "opp": "Michigan State",
+    "week": 8,
+    "margin": -12,
+    "rs": 0.511,
+    "exp": 0.449,
+    "resid": 0.062
+   },
+   {
+    "team": "Iowa",
+    "opp": "Northwestern",
+    "week": 9,
+    "margin": 26,
+    "rs": 0.54,
+    "exp": 0.545,
+    "resid": -0.005
+   },
+   {
+    "team": "Iowa",
+    "opp": "Wisconsin",
+    "week": 10,
+    "margin": 32,
+    "rs": 0.792,
+    "exp": 0.563,
+    "resid": 0.228
+   },
+   {
+    "team": "Iowa",
+    "opp": "UCLA",
+    "week": 11,
+    "margin": -3,
+    "rs": 0.614,
+    "exp": 0.48,
+    "resid": 0.134
+   },
+   {
+    "team": "Iowa",
+    "opp": "Maryland",
+    "week": 13,
+    "margin": 16,
+    "rs": 0.789,
+    "exp": 0.518,
+    "resid": 0.271
+   },
+   {
+    "team": "Iowa",
+    "opp": "Nebraska",
+    "week": 14,
+    "margin": 3,
+    "rs": 0.6,
+    "exp": 0.49,
+    "resid": 0.11
+   }
+  ],
+  "2026": [
+   {
+    "team": "Iowa",
+    "opp": "Northern Illinois",
+    "week": 1,
+    "margin": 40,
+    "rs": 0.42,
+    "exp": 0.587,
+    "resid": -0.167
+   },
+   {
+    "team": "Iowa",
+    "opp": "Iowa State",
+    "week": 2,
+    "margin": 3,
+    "rs": 0.492,
+    "exp": 0.52,
+    "resid": -0.028
+   },
+   {
+    "team": "Iowa",
+    "opp": "Michigan",
+    "week": 4,
+    "margin": 1,
+    "rs": 0.379,
+    "exp": 0.495,
+    "resid": -0.115
+   },
+   {
+    "team": "Iowa",
+    "opp": "Ohio State",
+    "week": 5,
+    "margin": -17,
+    "rs": 0.378,
+    "exp": 0.455,
+    "resid": -0.077
+   },
+   {
+    "team": "Iowa",
+    "opp": "Washington",
+    "week": 6,
+    "margin": 17,
+    "rs": 0.604,
+    "exp": 0.542,
+    "resid": 0.062
+   },
+   {
+    "team": "Iowa",
+    "opp": "Minnesota",
+    "week": 8,
+    "margin": -3,
+    "rs": 0.452,
+    "exp": 0.505,
+    "resid": -0.053
+   },
+   {
+    "team": "Iowa",
+    "opp": "Wisconsin",
+    "week": 9,
+    "margin": 30,
+    "rs": 0.58,
+    "exp": 0.567,
+    "resid": 0.013
+   },
+   {
+    "team": "Iowa",
+    "opp": "Northwestern",
+    "week": 10,
+    "margin": 14,
+    "rs": 0.577,
+    "exp": 0.548,
+    "resid": 0.029
+   },
+   {
+    "team": "Iowa",
+    "opp": "Purdue",
+    "week": 11,
+    "margin": 21,
+    "rs": 0.569,
+    "exp": 0.564,
+    "resid": 0.005
+   },
+   {
+    "team": "Iowa",
+    "opp": "Illinois",
+    "week": 12,
+    "margin": 17,
+    "rs": 0.658,
+    "exp": 0.55,
+    "resid": 0.108
+   },
+   {
+    "team": "Iowa",
+    "opp": "Nebraska",
+    "week": 13,
+    "margin": 24,
+    "rs": 0.611,
+    "exp": 0.567,
+    "resid": 0.044
+   }
+  ]
+ },
+ "preregistered_verdict": "supported"
+}
