@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-15T02:30:30.887969+00:00",
- "journal_commit": "a601ded0a7880d3f3bca5ec4195adff4522eee8a",
- "governance_tree": "686d76f5535a0df54d8ac2d6d54cc9bcea6c0edf",
+ "generated_at": "2026-12-15T03:31:08.819054+00:00",
+ "journal_commit": "7e14ee927b0f0cf9f2ae1407767c969273591881",
+ "governance_tree": "e956bb041b95f2d4d739cce9b657e5113f31241a",
  "notes": [
   {
    "id": "C-20261214T0815Z-Q-004",
@@ -81,7 +81,7 @@
     "Defensive selection: whether adding regular-season defensive quality to the survival model changes the gain is [U] (season_table yields offense only).",
     "Voluntary departures of successful coaches cannot be separated from firings without coach identities [U]."
    ],
-   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/a601ded0a7880d3f3bca5ec4195adff4522eee8a/research/autonomous/cycles/C-20261214T0815Z-Q-004.json",
+   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/7e14ee927b0f0cf9f2ae1407767c969273591881/research/autonomous/cycles/C-20261214T0815Z-Q-004.json",
    "version": 1
   },
   {
@@ -151,7 +151,7 @@
     "Whether quarterback continuity specifically (rather than total returning PPA) explains more of the decline is [U]; returning-<season> files hold percentPassingPPA, untested here.",
     "Whether the post-hoc fragility (2020-21) reflects a real era effect or sampling noise is [U]; 2025-2026 tenure starts cannot be used until 2025 is released from reservation and 2026 returning production is acquired."
    ],
-   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/a601ded0a7880d3f3bca5ec4195adff4522eee8a/research/autonomous/cycles/C-20261214T0414Z-Q-002.json",
+   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/7e14ee927b0f0cf9f2ae1407767c969273591881/research/autonomous/cycles/C-20261214T0414Z-Q-002.json",
    "version": 1
   },
   {
@@ -255,7 +255,7 @@
     "Whether a game-state model with possession-level margins (no play-by-play held) would reduce the noise share is [U].",
     "Q-001 cannot test 2025->2026 stability because 2025 game-level results are reserved; the newest same-coach pair here is 2023->2024."
    ],
-   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/a601ded0a7880d3f3bca5ec4195adff4522eee8a/research/autonomous/cycles/C-20261214T0202Z-Q-001.json",
+   "record_url": "https://github.com/landrumc16/College-Football-Analytics/blob/7e14ee927b0f0cf9f2ae1407767c969273591881/research/autonomous/cycles/C-20261214T0202Z-Q-001.json",
    "version": 1
   }
  ],
