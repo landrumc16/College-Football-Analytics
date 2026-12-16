@@ -1,9 +1,95 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-16T04:24:01.586551+00:00",
- "journal_commit": "fde08dfd8e5f71f3646d98b6676d97345ff53b7d",
+ "generated_at": "2026-12-16T08:41:44.561244+00:00",
+ "journal_commit": "c776d72a39e5840db5933aaf1ed9ce999955432e",
  "governance_tree": "2f8bd066476e34cc517d3fb346e45556571ecabc",
  "notes": [
+  {
+   "id": "C-20261216T0408Z-Q-013",
+   "headline": "Pass-heavy offenses did not struggle more than run-heavy ones against high-sack defenses, 2016-2026",
+   "summary": "Across 9,414 FBS offense-games (2016-2024 and 2026), pass-heavy offenses lost no more of their usual efficiency than run-heavy offenses against defenses with high sack rates, after accounting for both teams' strength. No large extra loss showed up, though a modest one cannot be excluded in later-season games, and early-down passing tendency could not be measured.",
+   "question": "Do pass-heavy offenses (early-down dropback share) lose more of their usual efficiency against high-sack-rate defenses than run-heavy offenses do, after opponent strength (eligible retained team-games)?",
+   "categories": [
+    "matchup",
+    "offense",
+    "defense"
+   ],
+   "teams": [],
+   "scope": "league",
+   "period": "2016–2026 seasons",
+   "finished_at": "2026-12-16T04:12:27+00:00",
+   "verdict": "contradicted",
+   "confidence": "moderate",
+   "verification": "Reviewed with qualifications",
+   "reviewed_at": "2026-12-16T08:12:01.157175+00:00",
+   "qualifications": [
+    "Qualified. The analysis reproduces exactly and the preregistered verdict (contradicted) is correctly applied to the preregistered sample. One qualification: the claim that an extra loss of 1.5 points or more is ruled out depends partly on early-season games, where 3-game profiles misclassify teams into terciles and attenuate any interaction toward zero. In later-season games, with steadier profiles, the point estimate moves toward the hypothesis (-0.6 pp) and the interval reaches -1.95 pp, so a modest extra loss cannot be excluded there. The quintile-extreme check points the other way, and leave-one-season-out is stable. Taken together: no evidence that pass-heavy offenses suffer more against high-sack defenses, but 'ruled out' overstates the precision. The matchup-writing inference (claim 5) stands as an unresolved hypothesis.",
+    "Claim 1 and summary: 'an extra loss of 1.5 points or more is ruled out' holds for the full preregistered sample only; in later-season games (steadier profiles) the DiD is -0.0057 (CI -0.0195 to +0.0072) and does not exclude it [D, review_checks.py].",
+    "Publication: 'A large extra loss is ruled out' revised to say none was found, with the later-season caveat."
+   ],
+   "claims": [
+    {
+     "text": "In 9,414 FBS-vs-FBS regular-season offense-games (2016-2024 and 2026), the difference-in-differences in success-rate residual for pass-heavy versus run-heavy offenses facing top-tercile sack-rate defenses was +0.0042 (95% CI -0.0050 to +0.0130); an extra loss of 0.015 or more for pass-heavy offenses is outside the interval, so the preregistered rule gives contradicted.",
+     "label": "Pattern in the data",
+     "period": "2016–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "On dropback success rate the same comparison was -0.0018 (CI -0.0143 to +0.0106), and on sacks per dropback -0.0035 (CI -0.0098 to +0.0030): pass-heavy offenses did not take relatively more sacks than expected against high-sack defenses.",
+     "label": "Pattern in the data",
+     "period": "2016–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "The comparison differed by era: +0.0156 in 2016-2020 and -0.0058 in 2021-2024 plus 2026 (descriptive, no intervals); a continuous model gave an interaction of +0.0015 success rate per SD x SD.",
+     "label": "Pattern in the data",
+     "period": "2016–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "Whether early-down dropback share (rather than overall share) interacts with defensive sack rate is unknown: the retained team-game rows have no down split.",
+     "label": "Open question",
+     "period": "2016–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "U"
+     ]
+    },
+    {
+     "text": "Inference for matchup writing: at team level, 'a pass-heavy offense will struggle more than usual against this pass rush' is not supported beyond each side's own efficiency; describe the pass rush through the defense's overall success rate allowed instead.",
+     "label": "Open question",
+     "period": "2016–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "D",
+      "I"
+     ]
+    }
+   ],
+   "method": "9,414 offense-games (4,707 FBS-vs-FBS regular-season games, 2016-2024 and 2026). Season-to-date profiles from games on earlier dates, both teams >= 3 prior games. Residual = game success rate - (offense SR + defense SR allowed - league SR to date). Terciles cut within season. Difference-in-differences: (pass-heavy vs high-sack minus pass-heavy vs other) minus (run-heavy vs high-sack minus run-heavy vs other). 2,000 game resamples (seed 20261216). Overall dropback share stands in for early-down share, which the retained rows cannot measure (stated in the preregistration).",
+   "limitations": [
+    "2016-2020 alone gave +0.0156 and 2021-2024 plus 2026 gave -0.0058; the sign is not stable by era, so the pooled near-zero result could mask changes over time [D].",
+    "Overall dropback share partly reflects game state (teams that trail pass more), so 'pass-heavy' may partly mean 'often behind' rather than a chosen identity; early-down share would be cleaner but is unavailable [I].",
+    "Terciles are coarse; an effect confined to the most extreme pass-heavy offenses or most extreme pass rushes would be diluted [I].",
+    "Whether garbage-time plays are excluded from the team-game boxes is not verified in this cycle [U].",
+    "Seasons 2016-2026 were already used for related style-clash tests (S1-S3), so this is a new test on seen games [D: research/v10/SAMPLE-LEDGER.md, internal]."
+   ],
+   "open_questions": [
+    "Early-down dropback share interaction [U].",
+    "Whether the era difference (2016-2020 vs later) is real or noise [U]."
+   ],
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/c776d72a39e5840db5933aaf1ed9ce999955432e/research/autonomous/cycles/C-20261216T0408Z-Q-013.json",
+   "version": 1
+  },
   {
    "id": "C-20261215T2010Z-Q-018",
    "headline": "When 2026 forecasts missed, turnover and passing-efficiency gaps tracked the misses most closely",
@@ -119,7 +205,7 @@
     "Share of forecast misses due to field position and special teams [U].",
     "Whether the turnover component of misses is forecastable pregame or behaves as noise [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fde08dfd8e5f71f3646d98b6676d97345ff53b7d/research/autonomous/cycles/C-20261215T2010Z-Q-018.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/c776d72a39e5840db5933aaf1ed9ce999955432e/research/autonomous/cycles/C-20261215T2010Z-Q-018.json",
    "version": 1
   },
   {
@@ -191,7 +277,7 @@
     "Whether an opponent-adjusted unit edge, or a large-mismatch threshold, adds beyond overall efficiency is untested.",
     "Whether the validation-season variation in T1 (0.07 to 0.22) reflects a real change or noise is not assessed."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fde08dfd8e5f71f3646d98b6676d97345ff53b7d/research/autonomous/cycles/C-20261215T1613Z-Q-011.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/c776d72a39e5840db5933aaf1ed9ce999955432e/research/autonomous/cycles/C-20261215T1613Z-Q-011.json",
    "version": 1
   },
   {
@@ -266,7 +352,7 @@
    "open_questions": [
     "Whether game-state-adjusted all-game run share (as in Q-007) predicts next-season close-game share better than raw full-season share is [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fde08dfd8e5f71f3646d98b6676d97345ff53b7d/research/autonomous/cycles/C-20261215T1212Z-Q-001-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/c776d72a39e5840db5933aaf1ed9ce999955432e/research/autonomous/cycles/C-20261215T1212Z-Q-001-S1.json",
    "version": 1
   },
   {
@@ -335,7 +421,7 @@
     "Iowa is not in the institution directory: bigten.org returned an advertising interstitial on every route tried (3 requests), so no official conference page linking hawkeyesports.com to Iowa was read.",
     "Lester's start year as Iowa coordinator (reported 2024 at P level) is not verified."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fde08dfd8e5f71f3646d98b6676d97345ff53b7d/research/autonomous/cycles/C-20261215T0810Z-Q-009-N1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/c776d72a39e5840db5933aaf1ed9ce999955432e/research/autonomous/cycles/C-20261215T0810Z-Q-009-N1.json",
    "version": 1
   },
   {
@@ -423,7 +509,7 @@
     "The cause of Iowa's shift (offensive coordinator, quarterback, line personnel) is [U]; Iowa's 2026 offensive coordinator remains unverified at V level.",
     "Whether the shift persists in Iowa's 2026 CFP game is for evaluation only (R-POST), after the game."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fde08dfd8e5f71f3646d98b6676d97345ff53b7d/research/autonomous/cycles/C-20261215T0412Z-Q-007.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/c776d72a39e5840db5933aaf1ed9ce999955432e/research/autonomous/cycles/C-20261215T0412Z-Q-007.json",
    "version": 1
   },
   {
@@ -499,7 +585,7 @@
     "Whether year-3 tempo holds the year-2 level for new staffs is [U] (needs year 3 <= 2024; untested).",
     "How much of the continuing-coach swings are coordinator changes is [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fde08dfd8e5f71f3646d98b6676d97345ff53b7d/research/autonomous/cycles/C-20261214T2013Z-Q-005.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/c776d72a39e5840db5933aaf1ed9ce999955432e/research/autonomous/cycles/C-20261214T2013Z-Q-005.json",
    "version": 1
   },
   {
@@ -574,7 +660,7 @@
     "Returning defensive production and defensive-coordinator continuity are not held; whether either explains run-defense persistence better than blue-chip share is [U].",
     "Whether the -8 year-1 run-defense level cost recovers in year 2 under the same staff was not tested here."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fde08dfd8e5f71f3646d98b6676d97345ff53b7d/research/autonomous/cycles/C-20261214T1610Z-Q-003.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/c776d72a39e5840db5933aaf1ed9ce999955432e/research/autonomous/cycles/C-20261214T1610Z-Q-003.json",
    "version": 1
   },
   {
@@ -654,7 +740,7 @@
     "Defensive selection: whether adding regular-season defensive quality to the survival model changes the gain is [U] (season_table yields offense only).",
     "Voluntary departures of successful coaches cannot be separated from firings without coach identities [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fde08dfd8e5f71f3646d98b6676d97345ff53b7d/research/autonomous/cycles/C-20261214T0815Z-Q-004.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/c776d72a39e5840db5933aaf1ed9ce999955432e/research/autonomous/cycles/C-20261214T0815Z-Q-004.json",
    "version": 1
   },
   {
@@ -724,7 +810,7 @@
     "Whether quarterback continuity specifically (rather than total returning PPA) explains more of the decline is [U]; returning-<season> files hold percentPassingPPA, untested here.",
     "Whether the post-hoc fragility (2020-21) reflects a real era effect or sampling noise is [U]; 2025-2026 tenure starts cannot be used until 2025 is released from reservation and 2026 returning production is acquired."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fde08dfd8e5f71f3646d98b6676d97345ff53b7d/research/autonomous/cycles/C-20261214T0414Z-Q-002.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/c776d72a39e5840db5933aaf1ed9ce999955432e/research/autonomous/cycles/C-20261214T0414Z-Q-002.json",
    "version": 1
   },
   {
@@ -828,7 +914,7 @@
     "Whether a game-state model with possession-level margins (no play-by-play held) would reduce the noise share is [U].",
     "Q-001 cannot test 2025->2026 stability because 2025 game-level results are reserved; the newest same-coach pair here is 2023->2024."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fde08dfd8e5f71f3646d98b6676d97345ff53b7d/research/autonomous/cycles/C-20261214T0202Z-Q-001.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/c776d72a39e5840db5933aaf1ed9ce999955432e/research/autonomous/cycles/C-20261214T0202Z-Q-001.json",
    "version": 1
   }
  ],
@@ -839,7 +925,7 @@
    "reason": "awaiting independent review (researcher_finding)"
   },
   {
-   "id": "C-20261216T0408Z-Q-013",
+   "id": "C-20261216T0812Z-Q-020",
    "reason": "awaiting independent review (researcher_finding)"
   }
  ],
