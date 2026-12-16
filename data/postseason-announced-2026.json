@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-15T19:27:25.153496+00:00",
+ "retrieved_at": "2026-12-16T06:37:10.626952+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -8,7 +8,7 @@
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
  "unreadable": [
-  "Hawai'i: RemoteDisconnected"
+  "North Carolina: TimeoutError"
  ],
  "games": [
   {
@@ -551,10 +551,6 @@
     {
      "publisher": "https://fightingillini.com",
      "url": "https://fightingillini.com/calendar.ashx/calendar.ics?sport_id=2"
-    },
-    {
-     "publisher": "https://goheels.com",
-     "url": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3"
     },
     {
      "publisher": "https://theacc.com",
