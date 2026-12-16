@@ -1,9 +1,127 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-15T20:31:02.933957+00:00",
- "journal_commit": "eff0c768afdc4948c2c4ae1ffb0c41d27b713b4e",
+ "generated_at": "2026-12-16T00:19:33.362150+00:00",
+ "journal_commit": "a492c4cf7d90a0a418a7d8ce51a4956debef28e9",
  "governance_tree": "2f8bd066476e34cc517d3fb346e45556571ecabc",
  "notes": [
+  {
+   "id": "C-20261215T2010Z-Q-018",
+   "headline": "When 2026 forecasts missed, turnover and passing-efficiency gaps tracked the misses most closely",
+   "summary": "In 259 FBS games from November and early December 2026, forecasts missed the final margin by 12 points on average. Unexpected turnover margins and passing-efficiency gaps lined up with the misses more than rushing or red-zone finishing did, with no clear leader. These gaps partly follow from the score, explain much less in games decided by 16 points or fewer, and field position was not measured.",
+   "question": "For completed 2026 regular-season games with authentic archived pregame forecasts, which unit-level gaps (rushing success, passing success, turnovers, red-zone touchdown rate, field position) best account for the largest forecast misses?",
+   "categories": [
+    "accountability",
+    "matchup"
+   ],
+   "teams": [
+    "Arkansas",
+    "Coastal Carolina",
+    "James Madison",
+    "Kansas State",
+    "Oklahoma State",
+    "South Carolina"
+   ],
+   "scope": "team",
+   "period": "2026-11-05–2026-12-05 seasons",
+   "finished_at": "2026-12-15T20:12:42+00:00",
+   "verdict": "mixed",
+   "confidence": "moderate",
+   "verification": "Reviewed with qualifications",
+   "reviewed_at": "2026-12-16T00:10:25.330935+00:00",
+   "qualifications": [
+    "Qualified. The analysis reproduces exactly, the join is complete and the mixed verdict (turnovers and passing success lead, neither clearly first) is robust to dropping any week. Two qualifications. (1) The finding's 'all four explain 59%' is driven by lopsided games: in games decided by 16 or fewer, the same units explain about 22%, so for the close games a matchup analysis cares most about, these post-game gaps leave most of the miss unaccounted for. The ordering (passing and turnovers ahead of rushing and red zone) holds there too. (2) Claim 7 calls it 'turnover luck', but whether the turnover surprise is noise is listed by the finding itself as unresolved and is queued as its secondary question; 'luck' should read 'turnover margin'. The publication headline 'did most of the damage' reads as causal for what the finding calls accounting relationships; revised.",
+    "Claim 7: 'turnover luck' should read 'unexpected turnover margin'; whether it behaves as noise is unresolved (secondary question C-20261215T2010Z-Q-018-S1).",
+    "Context added: the four units explain 22.3% of miss variance in the 164 games decided by 16 or fewer and 65.8% in the 95 decided by 17 or more [D, review_checks.py]; the overall 59.3% is weighted toward lopsided games.",
+    "Publication headline 'did most of the damage' implies cause; revised to describe association."
+   ],
+   "claims": [
+    {
+     "text": "In 259 FBS-vs-FBS 2026 regular-season games (weeks 10-14) with forecasts recorded before kickoff, the archived forecast's mean absolute error in home margin was 12.0 points and it picked the wrong winner in 32.0% of games.",
+     "label": "Pattern in the data",
+     "period": "2026-11-05–2026-12-05 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "Unanticipated turnover margin and dropback-success gaps had the largest unique shares of forecast-miss variance (unique R^2 0.163, CI 0.105-0.225, and 0.148, CI 0.094-0.211), ahead of rushing success (0.066, CI 0.031-0.109) and red-zone TD rate (0.031, CI 0.007-0.069); all four explained 59.3% (CI 51.2-67.2%).",
+     "label": "Pattern in the data",
+     "period": "2026-11-05–2026-12-05 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "Neither turnovers nor passing success clearly leads: turnovers ranked first in unique R^2 in 61.1% of 2,000 resamples and passing success in 38.9% (rushing 0.05%, red zone 0%), so the preregistered rule gives mixed.",
+     "label": "Pattern in the data",
+     "period": "2026-11-05–2026-12-05 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "In the 26 largest misses (|miss| >= 25.3 points), the leading unit in the miss's direction was turnovers in 12, passing success in 9, rushing success in 4 and red zone in 1; in all 259 games the shares were 38%, 33%, 16% and 11%, so the largest misses show a similar mix.",
+     "label": "Pattern in the data",
+     "period": "2026-11-05–2026-12-05 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "Examples among the largest misses: Kansas State 28, Oklahoma State 66 (week 10; forecast Kansas State by 3.3; passing-success surprise -3.4 SD); James Madison 66, Coastal Carolina 10 (week 13; forecast James Madison by 15.9); Arkansas 34, South Carolina 6 (week 11; forecast South Carolina by 10.4; turnover surprise +2.6 SD).",
+     "label": "Documented",
+     "period": "2026-11-05–2026-12-05 seasons",
+     "teams": [
+      "Arkansas",
+      "Coastal Carolina",
+      "James Madison",
+      "Kansas State",
+      "Oklahoma State",
+      "South Carolina"
+     ],
+     "evidence": [
+      "C",
+      "D"
+     ]
+    },
+    {
+     "text": "Field-position gaps could not be measured: the retained team-game rows hold no drive start position, so their share of forecast misses is unknown.",
+     "label": "Open question",
+     "period": "2026-11-05–2026-12-05 seasons",
+     "teams": [],
+     "evidence": [
+      "U"
+     ]
+    },
+    {
+     "text": "Inference: a matchup analysis should name turnover luck and the passing-efficiency matchup as the main sources of uncertainty around a forecast margin; red-zone finishing and rushing success account for less of how forecasts go wrong.",
+     "label": "Open question",
+     "period": "2026-11-05–2026-12-05 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    }
+   ],
+   "method": "259 FBS-vs-FBS regular-season games (weeks 10-14) whose archived forecast (model workbook_2026_baseline) was recorded before scheduled kickoff, joined to both team-game rows. miss = actual home margin - forecast home margin. Each observed post-game unit gap (home minus away) residualised on the forecast margin and standardised; OLS of miss on the four; unique R^2 = drop when a unit is removed; 2,000 game resamples (seed 20261215). Largest misses = top 10% by |miss| (26 games, |miss| >= 25.3): per game, the unit with the largest coefficient x surprise in the miss's direction. Field position is absent from the retained rows and not measured. Join correction: the first run dropped 16 FBS games because team-game rows use short names (Miami, App State, UL Monroe, Sam Houston); an alias map was added and the analysis re-run unchanged (first run: 243 games, same verdict, turnovers first in 64%).",
+   "limitations": [
+    "Ordering between turnovers and passing is unstable: the post-hoc raw-gap version widens turnovers' lead (0.160 vs 0.089), the preregistered version nearly ties them [D].",
+    "Passing-success and turnover surprises overlap (correlation 0.22; an interception is an unsuccessful dropback), so their separate shares are partly an artefact of how the units are defined [D].",
+    "Observed post-game gaps are partly consequences of the score: trailing teams throw more and commit more turnovers, so these are accounting relationships, not causes [I].",
+    "Sample is 259 games from weeks 10-14 of one season, from one forecast model; earlier weeks have no authentic archived forecasts [D].",
+    "Field position, special teams and penalties are not measured; part of the unexplained 41% may belong to them [U]."
+   ],
+   "open_questions": [
+    "Share of forecast misses due to field position and special teams [U].",
+    "Whether the turnover component of misses is forecastable pregame or behaves as noise [U]."
+   ],
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a492c4cf7d90a0a418a7d8ce51a4956debef28e9/research/autonomous/cycles/C-20261215T2010Z-Q-018.json",
+   "version": 1
+  },
   {
    "id": "C-20261215T1212Z-Q-001-S1",
    "headline": "For a team's run-pass identity, its full-season run share tells you nearly everything close games do",
@@ -76,7 +194,7 @@
    "open_questions": [
     "Whether game-state-adjusted all-game run share (as in Q-007) predicts next-season close-game share better than raw full-season share is [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/eff0c768afdc4948c2c4ae1ffb0c41d27b713b4e/research/autonomous/cycles/C-20261215T1212Z-Q-001-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a492c4cf7d90a0a418a7d8ce51a4956debef28e9/research/autonomous/cycles/C-20261215T1212Z-Q-001-S1.json",
    "version": 1
   },
   {
@@ -145,7 +263,7 @@
     "Iowa is not in the institution directory: bigten.org returned an advertising interstitial on every route tried (3 requests), so no official conference page linking hawkeyesports.com to Iowa was read.",
     "Lester's start year as Iowa coordinator (reported 2024 at P level) is not verified."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/eff0c768afdc4948c2c4ae1ffb0c41d27b713b4e/research/autonomous/cycles/C-20261215T0810Z-Q-009-N1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a492c4cf7d90a0a418a7d8ce51a4956debef28e9/research/autonomous/cycles/C-20261215T0810Z-Q-009-N1.json",
    "version": 1
   },
   {
@@ -233,7 +351,7 @@
     "The cause of Iowa's shift (offensive coordinator, quarterback, line personnel) is [U]; Iowa's 2026 offensive coordinator remains unverified at V level.",
     "Whether the shift persists in Iowa's 2026 CFP game is for evaluation only (R-POST), after the game."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/eff0c768afdc4948c2c4ae1ffb0c41d27b713b4e/research/autonomous/cycles/C-20261215T0412Z-Q-007.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a492c4cf7d90a0a418a7d8ce51a4956debef28e9/research/autonomous/cycles/C-20261215T0412Z-Q-007.json",
    "version": 1
   },
   {
@@ -309,7 +427,7 @@
     "Whether year-3 tempo holds the year-2 level for new staffs is [U] (needs year 3 <= 2024; untested).",
     "How much of the continuing-coach swings are coordinator changes is [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/eff0c768afdc4948c2c4ae1ffb0c41d27b713b4e/research/autonomous/cycles/C-20261214T2013Z-Q-005.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a492c4cf7d90a0a418a7d8ce51a4956debef28e9/research/autonomous/cycles/C-20261214T2013Z-Q-005.json",
    "version": 1
   },
   {
@@ -384,7 +502,7 @@
     "Returning defensive production and defensive-coordinator continuity are not held; whether either explains run-defense persistence better than blue-chip share is [U].",
     "Whether the -8 year-1 run-defense level cost recovers in year 2 under the same staff was not tested here."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/eff0c768afdc4948c2c4ae1ffb0c41d27b713b4e/research/autonomous/cycles/C-20261214T1610Z-Q-003.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a492c4cf7d90a0a418a7d8ce51a4956debef28e9/research/autonomous/cycles/C-20261214T1610Z-Q-003.json",
    "version": 1
   },
   {
@@ -464,7 +582,7 @@
     "Defensive selection: whether adding regular-season defensive quality to the survival model changes the gain is [U] (season_table yields offense only).",
     "Voluntary departures of successful coaches cannot be separated from firings without coach identities [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/eff0c768afdc4948c2c4ae1ffb0c41d27b713b4e/research/autonomous/cycles/C-20261214T0815Z-Q-004.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a492c4cf7d90a0a418a7d8ce51a4956debef28e9/research/autonomous/cycles/C-20261214T0815Z-Q-004.json",
    "version": 1
   },
   {
@@ -534,7 +652,7 @@
     "Whether quarterback continuity specifically (rather than total returning PPA) explains more of the decline is [U]; returning-<season> files hold percentPassingPPA, untested here.",
     "Whether the post-hoc fragility (2020-21) reflects a real era effect or sampling noise is [U]; 2025-2026 tenure starts cannot be used until 2025 is released from reservation and 2026 returning production is acquired."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/eff0c768afdc4948c2c4ae1ffb0c41d27b713b4e/research/autonomous/cycles/C-20261214T0414Z-Q-002.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a492c4cf7d90a0a418a7d8ce51a4956debef28e9/research/autonomous/cycles/C-20261214T0414Z-Q-002.json",
    "version": 1
   },
   {
@@ -638,7 +756,7 @@
     "Whether a game-state model with possession-level margins (no play-by-play held) would reduce the noise share is [U].",
     "Q-001 cannot test 2025->2026 stability because 2025 game-level results are reserved; the newest same-coach pair here is 2023->2024."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/eff0c768afdc4948c2c4ae1ffb0c41d27b713b4e/research/autonomous/cycles/C-20261214T0202Z-Q-001.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a492c4cf7d90a0a418a7d8ce51a4956debef28e9/research/autonomous/cycles/C-20261214T0202Z-Q-001.json",
    "version": 1
   }
  ],
@@ -649,7 +767,7 @@
    "reason": "awaiting independent review (researcher_finding)"
   },
   {
-   "id": "C-20261215T2010Z-Q-018",
+   "id": "C-20261216T0010Z-Q-012",
    "reason": "awaiting independent review (researcher_finding)"
   }
  ],
