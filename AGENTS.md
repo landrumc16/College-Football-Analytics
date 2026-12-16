@@ -40,6 +40,15 @@ the expected score is the culmination, not the whole. The assessment and researc
 It authorizes no foundational reconstruction or major development project. Prediction-methodology protections, source
 restrictions, expense controls and owner merge approval are unchanged. Never claim certainty the evidence does not support.
 
+## 2027 public launch — owner directive (2026-12-16)
+
+Target: free public launch on August 1, 2027; the beta stays live through the offseason. Direct research, applied
+football intelligence and launch-necessary development toward the objectives, milestones, constraints and owner
+decisions in `docs/PUBLIC-LAUNCH-2027.md`, the single readiness list. Report readiness only inside the consolidated
+weekly report. No foundational reconstruction, no unsupported claims or unvalidated prediction methods to meet the date;
+financial, source, security and merge-approval rules are unchanged. Separate essential launch requirements from
+enhancements that can follow launch.
+
 ## Version 10 — initiated, roadmap under review (2026-12-02)
 
 The owner initiated Version 10 (intelligent, self-maintaining, self-evaluating, continuously researching platform).
