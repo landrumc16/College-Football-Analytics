@@ -1,15 +1,13 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-16T09:59:16.249605+00:00",
+ "retrieved_at": "2026-12-16T10:10:10.061969+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [
-  "Miami (OH): TimeoutError"
- ],
+ "unreadable": [],
  "games": [
   {
    "home": "Army",
@@ -306,6 +304,10 @@
     {
      "publisher": "https://bluehens.com",
      "url": "https://bluehens.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://miamiredhawks.com",
+     "url": "https://miamiredhawks.com/calendar.ashx/calendar.ics?sport_id=4"
     },
     {
      "publisher": "https://conferenceusa.com",
