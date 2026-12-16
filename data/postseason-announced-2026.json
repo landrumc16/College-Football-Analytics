@@ -1,13 +1,15 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-16T08:38:51.968014+00:00",
+ "retrieved_at": "2026-12-16T09:09:16.301978+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "Louisiana: TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
@@ -369,10 +371,6 @@
     {
      "publisher": "https://jaxstatesports.com",
      "url": "https://jaxstatesports.com/calendar.ashx/calendar.ics?sport_id=3"
-    },
-    {
-     "publisher": "https://ragincajuns.com",
-     "url": "https://ragincajuns.com/calendar.ashx/calendar.ics?sport_id=3"
     },
     {
      "publisher": "https://conferenceusa.com",
