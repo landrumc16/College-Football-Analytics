@@ -1,13 +1,16 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-17T22:26:59.602017+00:00",
+ "retrieved_at": "2026-12-17T22:57:56.860169+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "Georgia Southern: TimeoutError",
+  "Miami (OH): TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
@@ -314,10 +317,6 @@
      "url": "https://bluehens.com/calendar.ashx/calendar.ics?sport_id=3"
     },
     {
-     "publisher": "https://miamiredhawks.com",
-     "url": "https://miamiredhawks.com/calendar.ashx/calendar.ics?sport_id=4"
-    },
-    {
      "publisher": "https://conferenceusa.com",
      "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2"
     }
@@ -328,14 +327,10 @@
    "away": "Toledo",
    "neutral_site": true,
    "start_date": "2026-12-22T22:00:00Z",
-   "venue": "Orlando, FL",
+   "venue": "Orlando, Fla.",
    "label": "",
    "status": "verified",
    "sources": [
-    {
-     "publisher": "https://gseagles.com",
-     "url": "https://gseagles.com/calendar.ashx/calendar.ics?sport_id=3"
-    },
     {
      "publisher": "https://utrockets.com",
      "url": "https://utrockets.com/calendar.ashx/calendar.ics?sport_id=2"
