@@ -1,13 +1,15 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-17T10:35:51.702165+00:00",
+ "retrieved_at": "2026-12-17T11:48:08.819732+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "SMU: TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
@@ -797,12 +799,8 @@
    "start_date": "2026-12-31T19:00:00Z",
    "venue": "El Paso, Texas",
    "label": "",
-   "status": "verified",
+   "status": "pending",
    "sources": [
-    {
-     "publisher": "https://smumustangs.com",
-     "url": "https://smumustangs.com/calendar.ashx/calendar.ics?sport_id=3"
-    },
     {
      "publisher": "https://theacc.com",
      "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
