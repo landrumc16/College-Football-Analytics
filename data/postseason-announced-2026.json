@@ -1,13 +1,15 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-17T12:18:39.730929+00:00",
+ "retrieved_at": "2026-12-17T15:56:48.230277+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "Tulsa: TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
@@ -44,10 +46,6 @@
     {
      "publisher": "https://ksuowls.com",
      "url": "https://ksuowls.com/calendar.ashx/calendar.ics?sport_id=20"
-    },
-    {
-     "publisher": "https://tulsahurricane.com",
-     "url": "https://tulsahurricane.com/calendar.ashx/calendar.ics?sport_id=1"
     },
     {
      "publisher": "https://theamerican.org",
