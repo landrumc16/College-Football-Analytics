@@ -1,9 +1,127 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-17T04:16:19.609673+00:00",
- "journal_commit": "944d5b9ae042898ee198f5420eec1e1a6daf1ac9",
+ "generated_at": "2026-12-17T08:33:17.729426+00:00",
+ "journal_commit": "2cedadf734830296d76952bcaa7c8207eb2f8bd7",
  "governance_tree": "2f8bd066476e34cc517d3fb346e45556571ecabc",
  "notes": [
+  {
+   "id": "C-20261217T0408Z-Q-027",
+   "headline": "James Madison moves from the Sun Belt to the American Conference on July 1, 2027",
+   "summary": "The American Conference and the Sun Belt both announced on Nov. 19, 2026 that James Madison changes conferences on July 1, 2027, a year earlier than first planned. Neither named another school or a Sun Belt replacement. Other conferences' 2027 lineups were not fully checked, so further changes remain possible.",
+   "question": "Which programs change FBS status or conference membership for the 2027 season, as stated by official conference or NCAA sources on approved hosts?",
+   "categories": [
+    "evolution"
+   ],
+   "teams": [
+    "James Madison"
+   ],
+   "scope": "team",
+   "period": "as of 2026-12-17",
+   "finished_at": "2026-12-17T04:12:21+00:00",
+   "verdict": "mixed",
+   "confidence": "moderate",
+   "verification": "Independently reviewed",
+   "reviewed_at": "2026-12-17T08:10:07.417358+00:00",
+   "qualifications": [],
+   "claims": [
+    {
+     "text": "James Madison will join the American Conference on July 1, 2027, as stated by the American Conference on Nov. 19, 2026.",
+     "label": "Current fact",
+     "period": "as of 2026-12-17",
+     "teams": [
+      "James Madison"
+     ],
+     "evidence": [
+      "C",
+      "V"
+     ]
+    },
+    {
+     "text": "The Sun Belt Conference and James Madison agreed that James Madison withdraws from the Sun Belt on July 1, 2027, a year earlier than previously announced (Sun Belt release, Nov. 19, 2026); the Sun Belt named no replacement member in that release or in its Oct. 12, 2026 statement.",
+     "label": "Current fact",
+     "period": "as of 2026-12-17",
+     "teams": [
+      "James Madison"
+     ],
+     "evidence": [
+      "V"
+     ]
+    },
+    {
+     "text": "When first announced on Oct. 12, 2026, the American Conference admitted James Madison as a full member to begin competition 'no later than July 1, 2028'; the Nov. 19, 2026 release moved the date to July 1, 2027.",
+     "label": "Documented",
+     "period": "as of 2026-12-17",
+     "teams": [
+      "James Madison"
+     ],
+     "evidence": [
+      "V"
+     ]
+    },
+    {
+     "text": "Louisiana Tech's Sun Belt membership, announced in July 2025 as 'no later than July 1, 2027', took effect on July 1, 2026, making the Sun Belt a 14-member conference in 2026; it is not a 2027 change.",
+     "label": "Documented",
+     "period": "as of 2026-12-17",
+     "teams": [
+      "Louisiana Tech"
+     ],
+     "evidence": [
+      "D",
+      "V"
+     ]
+    },
+    {
+     "text": "The Mountain West chronology (read Dec. 17, 2026) lists no membership change dated after July 1, 2026; the SEC's 2027 football schedules (released Dec. 16, 2026) cover the same 16 schools as its 2026 membership.",
+     "label": "Current fact",
+     "period": "as of 2026-12-17",
+     "teams": [],
+     "evidence": [
+      "V"
+     ]
+    },
+    {
+     "text": "On current official statements the 2027 football membership would be 13 for the Sun Belt and 15 for the American (2026 counts in retained rows minus or plus James Madison), unless further changes are announced.",
+     "label": "Open question",
+     "period": "as of 2026-12-17",
+     "teams": [
+      "James Madison"
+     ],
+     "evidence": [
+      "D",
+      "I"
+     ]
+    },
+    {
+     "text": "2027 membership for the ACC (official page failed to load), Big Ten, Big 12, MAC, Conference USA, Pac-12 and FBS independents, and the 2027 postseason-eligibility status of transitioning programs (North Dakota State, Sacramento State, Delaware, Missouri State), are not verified in this cycle.",
+     "label": "Open question",
+     "period": "as of 2026-12-17",
+     "teams": [
+      "Delaware",
+      "Missouri State",
+      "North Dakota State",
+      "Sacramento State"
+     ],
+     "evidence": [
+      "P",
+      "U"
+     ]
+    }
+   ],
+   "method": "Baseline from retained 2026 team-game rows. 7 web searches (conference-domain-restricted where possible) to locate official releases; 8 official pages fetched (7 loaded, the ACC page failed with a redirect loop). Facts recorded with URL and access date; no page copies kept. Subjects grounded with cycle.py ground (2026).",
+   "limitations": [
+    "Search results are not exhaustive; a 2027 change announced only on a school site or a conference page not surfaced by search would be missed [I].",
+    "The ACC page failed and six conferences plus independents were not checked on official pages [U].",
+    "The releases do not state in which conference James Madison's 2027 football schedule is played; competition in the American in 2027 follows from the July 1, 2027 effective date but is not stated in football terms [I].",
+    "Further changes could be announced before the 2027 season; this is a dated snapshot (as of 2026-12-17) [I]."
+   ],
+   "open_questions": [
+    "Sun Belt replacement for James Madison, if any [U].",
+    "2027 membership of the ACC, Big Ten, Big 12, MAC, CUSA, Pac-12 and independents on official pages [U].",
+    "2027 FBS postseason eligibility of transitioning programs [U]."
+   ],
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/2cedadf734830296d76952bcaa7c8207eb2f8bd7/research/autonomous/cycles/C-20261217T0408Z-Q-027.json",
+   "version": 1
+  },
   {
    "id": "C-20261216T2008Z-Q-024",
    "headline": "2026 preseason ratings tracked the season fairly well; returning production looked over-credited",
@@ -97,7 +215,7 @@
     "Whether the 2026 returning-production over-weighting recurs across seasons (needs priors for other seasons) [U].",
     "Owner interpretation of whether the 2025 end-rating field of the frozen 2026 prior falls outside R-2025-W6-14 (escalated) [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/944d5b9ae042898ee198f5420eec1e1a6daf1ac9/research/autonomous/cycles/C-20261216T2008Z-Q-024.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/2cedadf734830296d76952bcaa7c8207eb2f8bd7/research/autonomous/cycles/C-20261216T2008Z-Q-024.json",
    "version": 1
   },
   {
@@ -178,7 +296,7 @@
     "How much of the movement toward talent is new talent arriving (recruits, transfers) versus development of returning players [U].",
     "Whether the pattern holds in the 2025-2026 transfer-portal era, which this design cannot reach [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/944d5b9ae042898ee198f5420eec1e1a6daf1ac9/research/autonomous/cycles/C-20261216T1208Z-Q-017.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/2cedadf734830296d76952bcaa7c8207eb2f8bd7/research/autonomous/cycles/C-20261216T1208Z-Q-017.json",
    "version": 1
   },
   {
@@ -264,7 +382,7 @@
     "A direct early-down test needs play-level down data, which the retained team-game rows lack.",
     "Whether sack havoc and stuff havoc act differently on struggling offenses is untested (combined here)."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/944d5b9ae042898ee198f5420eec1e1a6daf1ac9/research/autonomous/cycles/C-20261216T0812Z-Q-020.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/2cedadf734830296d76952bcaa7c8207eb2f8bd7/research/autonomous/cycles/C-20261216T0812Z-Q-020.json",
    "version": 1
   },
   {
@@ -350,7 +468,7 @@
     "Early-down dropback share interaction [U].",
     "Whether the era difference (2016-2020 vs later) is real or noise [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/944d5b9ae042898ee198f5420eec1e1a6daf1ac9/research/autonomous/cycles/C-20261216T0408Z-Q-013.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/2cedadf734830296d76952bcaa7c8207eb2f8bd7/research/autonomous/cycles/C-20261216T0408Z-Q-013.json",
    "version": 1
   },
   {
@@ -430,7 +548,7 @@
     "Whether the underdog explosive route is mainly passing or rushing explosives is untested.",
     "How much of underdog wins with neither edge is turnovers or special teams is unmeasured here."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/944d5b9ae042898ee198f5420eec1e1a6daf1ac9/research/autonomous/cycles/C-20261216T0010Z-Q-012.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/2cedadf734830296d76952bcaa7c8207eb2f8bd7/research/autonomous/cycles/C-20261216T0010Z-Q-012.json",
    "version": 1
   },
   {
@@ -548,7 +666,7 @@
     "Share of forecast misses due to field position and special teams [U].",
     "Whether the turnover component of misses is forecastable pregame or behaves as noise [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/944d5b9ae042898ee198f5420eec1e1a6daf1ac9/research/autonomous/cycles/C-20261215T2010Z-Q-018.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/2cedadf734830296d76952bcaa7c8207eb2f8bd7/research/autonomous/cycles/C-20261215T2010Z-Q-018.json",
    "version": 1
   },
   {
@@ -620,7 +738,7 @@
     "Whether an opponent-adjusted unit edge, or a large-mismatch threshold, adds beyond overall efficiency is untested.",
     "Whether the validation-season variation in T1 (0.07 to 0.22) reflects a real change or noise is not assessed."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/944d5b9ae042898ee198f5420eec1e1a6daf1ac9/research/autonomous/cycles/C-20261215T1613Z-Q-011.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/2cedadf734830296d76952bcaa7c8207eb2f8bd7/research/autonomous/cycles/C-20261215T1613Z-Q-011.json",
    "version": 1
   },
   {
@@ -695,7 +813,7 @@
    "open_questions": [
     "Whether game-state-adjusted all-game run share (as in Q-007) predicts next-season close-game share better than raw full-season share is [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/944d5b9ae042898ee198f5420eec1e1a6daf1ac9/research/autonomous/cycles/C-20261215T1212Z-Q-001-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/2cedadf734830296d76952bcaa7c8207eb2f8bd7/research/autonomous/cycles/C-20261215T1212Z-Q-001-S1.json",
    "version": 1
   },
   {
@@ -764,7 +882,7 @@
     "Iowa is not in the institution directory: bigten.org returned an advertising interstitial on every route tried (3 requests), so no official conference page linking hawkeyesports.com to Iowa was read.",
     "Lester's start year as Iowa coordinator (reported 2024 at P level) is not verified."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/944d5b9ae042898ee198f5420eec1e1a6daf1ac9/research/autonomous/cycles/C-20261215T0810Z-Q-009-N1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/2cedadf734830296d76952bcaa7c8207eb2f8bd7/research/autonomous/cycles/C-20261215T0810Z-Q-009-N1.json",
    "version": 1
   },
   {
@@ -852,7 +970,7 @@
     "The cause of Iowa's shift (offensive coordinator, quarterback, line personnel) is [U]; Iowa's 2026 offensive coordinator remains unverified at V level.",
     "Whether the shift persists in Iowa's 2026 CFP game is for evaluation only (R-POST), after the game."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/944d5b9ae042898ee198f5420eec1e1a6daf1ac9/research/autonomous/cycles/C-20261215T0412Z-Q-007.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/2cedadf734830296d76952bcaa7c8207eb2f8bd7/research/autonomous/cycles/C-20261215T0412Z-Q-007.json",
    "version": 1
   },
   {
@@ -928,7 +1046,7 @@
     "Whether year-3 tempo holds the year-2 level for new staffs is [U] (needs year 3 <= 2024; untested).",
     "How much of the continuing-coach swings are coordinator changes is [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/944d5b9ae042898ee198f5420eec1e1a6daf1ac9/research/autonomous/cycles/C-20261214T2013Z-Q-005.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/2cedadf734830296d76952bcaa7c8207eb2f8bd7/research/autonomous/cycles/C-20261214T2013Z-Q-005.json",
    "version": 1
   },
   {
@@ -1003,7 +1121,7 @@
     "Returning defensive production and defensive-coordinator continuity are not held; whether either explains run-defense persistence better than blue-chip share is [U].",
     "Whether the -8 year-1 run-defense level cost recovers in year 2 under the same staff was not tested here."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/944d5b9ae042898ee198f5420eec1e1a6daf1ac9/research/autonomous/cycles/C-20261214T1610Z-Q-003.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/2cedadf734830296d76952bcaa7c8207eb2f8bd7/research/autonomous/cycles/C-20261214T1610Z-Q-003.json",
    "version": 1
   },
   {
@@ -1083,7 +1201,7 @@
     "Defensive selection: whether adding regular-season defensive quality to the survival model changes the gain is [U] (season_table yields offense only).",
     "Voluntary departures of successful coaches cannot be separated from firings without coach identities [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/944d5b9ae042898ee198f5420eec1e1a6daf1ac9/research/autonomous/cycles/C-20261214T0815Z-Q-004.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/2cedadf734830296d76952bcaa7c8207eb2f8bd7/research/autonomous/cycles/C-20261214T0815Z-Q-004.json",
    "version": 1
   },
   {
@@ -1153,7 +1271,7 @@
     "Whether quarterback continuity specifically (rather than total returning PPA) explains more of the decline is [U]; returning-<season> files hold percentPassingPPA, untested here.",
     "Whether the post-hoc fragility (2020-21) reflects a real era effect or sampling noise is [U]; 2025-2026 tenure starts cannot be used until 2025 is released from reservation and 2026 returning production is acquired."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/944d5b9ae042898ee198f5420eec1e1a6daf1ac9/research/autonomous/cycles/C-20261214T0414Z-Q-002.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/2cedadf734830296d76952bcaa7c8207eb2f8bd7/research/autonomous/cycles/C-20261214T0414Z-Q-002.json",
    "version": 1
   },
   {
@@ -1257,14 +1375,14 @@
     "Whether a game-state model with possession-level margins (no play-by-play held) would reduce the noise share is [U].",
     "Q-001 cannot test 2025->2026 stability because 2025 game-level results are reserved; the newest same-coach pair here is 2023->2024."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/944d5b9ae042898ee198f5420eec1e1a6daf1ac9/research/autonomous/cycles/C-20261214T0202Z-Q-001.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/2cedadf734830296d76952bcaa7c8207eb2f8bd7/research/autonomous/cycles/C-20261214T0202Z-Q-001.json",
    "version": 1
   }
  ],
  "withdrawn": [],
  "held": [
   {
-   "id": "C-20261217T0408Z-Q-027",
+   "id": "C-20261217T0810Z-Q-026",
    "reason": "awaiting independent review (researcher_finding)"
   }
  ],
