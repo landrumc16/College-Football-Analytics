@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-17T20:10:57.001713+00:00",
+ "retrieved_at": "2026-12-17T20:41:16.248857+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -8,7 +8,8 @@
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
  "unreadable": [
-  "Baylor: TimeoutError"
+  "Alabama: TimeoutError",
+  "Ohio State: TimeoutError"
  ],
  "games": [
   {
@@ -139,14 +140,10 @@
    "away": "Cincinnati",
    "neutral_site": true,
    "start_date": "2026-12-18T19:30:00Z",
-   "venue": "Tampa, Fla.",
+   "venue": "(Union Home Mortgage Gasparilla Bowl) Tampa, Fla. / Raymond James Stadium",
    "label": "",
-   "status": "verified",
+   "status": "pending",
    "sources": [
-    {
-     "publisher": "https://rolltide.com",
-     "url": "https://rolltide.com/calendar.ashx/calendar.ics?sport_id=3"
-    },
     {
      "publisher": "https://big12sports.com",
      "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
@@ -835,10 +832,14 @@
    "away": "Missouri",
    "neutral_site": true,
    "start_date": "2027-01-01T00:30:00Z",
-   "venue": "(Kinder's Texas Bowl) Houston, Texas / Reliant Stadium",
+   "venue": "Houston, Texas",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
+    {
+     "publisher": "https://baylorbears.com",
+     "url": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4"
+    },
     {
      "publisher": "https://big12sports.com",
      "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
