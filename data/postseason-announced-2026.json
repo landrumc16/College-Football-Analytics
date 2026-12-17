@@ -1,16 +1,13 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-17T20:41:16.248857+00:00",
+ "retrieved_at": "2026-12-17T21:12:04.381060+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [
-  "Alabama: TimeoutError",
-  "Ohio State: TimeoutError"
- ],
+ "unreadable": [],
  "games": [
   {
    "home": "Army",
@@ -140,10 +137,14 @@
    "away": "Cincinnati",
    "neutral_site": true,
    "start_date": "2026-12-18T19:30:00Z",
-   "venue": "(Union Home Mortgage Gasparilla Bowl) Tampa, Fla. / Raymond James Stadium",
+   "venue": "Tampa, Fla.",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
+    {
+     "publisher": "https://rolltide.com",
+     "url": "https://rolltide.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
     {
      "publisher": "https://big12sports.com",
      "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
