@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-18T09:21:06.041310+00:00",
+ "retrieved_at": "2026-12-18T09:51:21.184611+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -8,7 +8,7 @@
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
  "unreadable": [
-  "James Madison: HTTPError"
+  "Troy: TimeoutError"
  ],
  "games": [
   {
@@ -537,10 +537,14 @@
    "away": "Pittsburgh",
    "neutral_site": true,
    "start_date": "2026-12-26T19:00:00Z",
-   "venue": "Boston, MA, Fenway Park",
+   "venue": "Boston, Mass.",
    "label": "",
    "status": "verified",
    "sources": [
+    {
+     "publisher": "https://jmusports.com",
+     "url": "https://jmusports.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
     {
      "publisher": "https://pittsburghpanthers.com",
      "url": "https://pittsburghpanthers.com/calendar.ashx/calendar.ics?sport_id=3"
