@@ -1,27 +1,26 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-18T18:30:08.732686+00:00",
+ "retrieved_at": "2026-12-18T20:35:43.367034+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "Army: TimeoutError",
+  "Tulsa: TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
    "away": "Navy",
    "neutral_site": true,
    "start_date": "2026-12-12T20:00:00Z",
-   "venue": "East Rutherford, N.J., MetLife Stadium",
+   "venue": "East Rutherford, N.J.",
    "label": "",
    "status": "verified",
    "sources": [
-    {
-     "publisher": "https://goarmywestpoint.com",
-     "url": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2"
-    },
     {
      "publisher": "https://navysports.com",
      "url": "https://navysports.com/calendar.ashx/calendar.ics?sport_id=2"
@@ -44,10 +43,6 @@
     {
      "publisher": "https://ksuowls.com",
      "url": "https://ksuowls.com/calendar.ashx/calendar.ics?sport_id=20"
-    },
-    {
-     "publisher": "https://tulsahurricane.com",
-     "url": "https://tulsahurricane.com/calendar.ashx/calendar.ics?sport_id=1"
     },
     {
      "publisher": "https://theamerican.org",
@@ -631,14 +626,10 @@
    "away": "Virginia Tech",
    "neutral_site": true,
    "start_date": "2026-12-28T19:00:00Z",
-   "venue": "Annapolis, Md., Navy-Marine Corps Memorial Stadium",
+   "venue": "Annapolis, Md. / Freedom Mortgage Military Bowl",
    "label": "",
    "status": "verified",
    "sources": [
-    {
-     "publisher": "https://goarmywestpoint.com",
-     "url": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2"
-    },
     {
      "publisher": "https://theacc.com",
      "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
