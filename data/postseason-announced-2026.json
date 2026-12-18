@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-18T09:51:21.184611+00:00",
+ "retrieved_at": "2026-12-18T10:07:51.037090+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -8,7 +8,14 @@
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
  "unreadable": [
-  "Troy: TimeoutError"
+  "Air Force: HTTPError",
+  "Delaware: TimeoutError",
+  "Houston: TimeoutError",
+  "Kansas State: TimeoutError",
+  "Marshall: TimeoutError",
+  "North Texas: TimeoutError",
+  "Rice: TimeoutError",
+  "Southern Miss: TimeoutError"
  ],
  "games": [
   {
@@ -73,10 +80,6 @@
     {
      "publisher": "https://ubbulls.com",
      "url": "https://ubbulls.com/calendar.ashx/calendar.ics?sport_id=2"
-    },
-    {
-     "publisher": "https://meangreensports.com",
-     "url": "https://meangreensports.com/calendar.ashx/calendar.ics?sport_id=2"
     },
     {
      "publisher": "https://getsomemaction.com",
@@ -307,14 +310,10 @@
    "away": "Miami (OH)",
    "neutral_site": true,
    "start_date": "2026-12-22T18:30:00Z",
-   "venue": "Bayam\u00f3n, Puerto Rico / Juan Ram\u00f3n Loubriel Stadium",
+   "venue": "Bayam\u00f3n, Puerto Rico",
    "label": "",
    "status": "verified",
    "sources": [
-    {
-     "publisher": "https://bluehens.com",
-     "url": "https://bluehens.com/calendar.ashx/calendar.ics?sport_id=3"
-    },
     {
      "publisher": "https://miamiredhawks.com",
      "url": "https://miamiredhawks.com/calendar.ashx/calendar.ics?sport_id=4"
@@ -403,14 +402,10 @@
    "away": "UTSA",
    "neutral_site": true,
    "start_date": "2026-12-23T22:30:00Z",
-   "venue": "Fort Worth, TX",
+   "venue": "Fort Worth, Texas",
    "label": "",
    "status": "verified",
    "sources": [
-    {
-     "publisher": "https://goairforcefalcons.com",
-     "url": "https://goairforcefalcons.com/calendar.ashx/calendar.ics?sport_id=4"
-    },
     {
      "publisher": "https://theamerican.org",
      "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
@@ -596,10 +591,6 @@
      "url": "https://cmuchippewas.com/calendar.ashx/calendar.ics?sport_id=3"
     },
     {
-     "publisher": "https://herdzone.com",
-     "url": "https://herdzone.com/calendar.ashx/calendar.ics?sport_id=4"
-    },
-    {
      "publisher": "https://getsomemaction.com",
      "url": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4"
     },
@@ -725,14 +716,10 @@
    "away": "Oregon",
    "neutral_site": true,
    "start_date": "2026-12-30T02:00:00Z",
-   "venue": "San Antonio, Texas, Alamodome",
+   "venue": "(Valero Alamo Bowl) San Antonio, Texas / Alamodome",
    "label": "",
-   "status": "verified",
+   "status": "pending",
    "sources": [
-    {
-     "publisher": "https://uhcougars.com",
-     "url": "https://uhcougars.com/calendar.ashx/calendar.ics?sport_id=3"
-    },
     {
      "publisher": "https://big12sports.com",
      "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
