@@ -1,13 +1,15 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-17T23:52:14.634407+00:00",
+ "retrieved_at": "2026-12-18T03:04:40.547594+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "Florida: TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
@@ -772,21 +774,6 @@
     {
      "publisher": "https://big12sports.com",
      "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
-    }
-   ]
-  },
-  {
-   "home": "Florida",
-   "away": "Nebraska",
-   "neutral_site": true,
-   "start_date": "2026-12-31T17:00:00Z",
-   "venue": "Tampa, Fla. / Raymond James Stadium",
-   "label": "ReliaQuest Bowl",
-   "status": "pending",
-   "sources": [
-    {
-     "publisher": "https://floridagators.com",
-     "url": "https://floridagators.com/calendar.ashx/calendar.ics?sport_id=24"
     }
    ]
   },
