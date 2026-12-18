@@ -1,13 +1,16 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-18T05:18:06.442467+00:00",
+ "retrieved_at": "2026-12-18T08:51:08.310672+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
- "requests": 115,
- "unreadable": [],
+ "requests": 114,
+ "unreadable": [
+  "James Madison: TimeoutError",
+  "American: PermissionError"
+ ],
  "games": [
   {
    "home": "Army",
@@ -25,10 +28,6 @@
     {
      "publisher": "https://navysports.com",
      "url": "https://navysports.com/calendar.ashx/calendar.ics?sport_id=2"
-    },
-    {
-     "publisher": "https://theamerican.org",
-     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
     }
    ]
   },
@@ -48,10 +47,6 @@
     {
      "publisher": "https://tulsahurricane.com",
      "url": "https://tulsahurricane.com/calendar.ashx/calendar.ics?sport_id=1"
-    },
-    {
-     "publisher": "https://theamerican.org",
-     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
     },
     {
      "publisher": "https://conferenceusa.com",
@@ -125,10 +120,6 @@
     {
      "publisher": "https://uconnhuskies.com",
      "url": "https://uconnhuskies.com/calendar.ashx/calendar.ics?sport_id=2"
-    },
-    {
-     "publisher": "https://theamerican.org",
-     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
     }
    ]
   },
@@ -410,10 +401,6 @@
      "url": "https://goairforcefalcons.com/calendar.ashx/calendar.ics?sport_id=4"
     },
     {
-     "publisher": "https://theamerican.org",
-     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
-    },
-    {
      "publisher": "https://themw.com",
      "url": "https://themw.com/calendar.ashx/calendar.ics?sport_id=4"
     }
@@ -483,10 +470,6 @@
      "url": "https://gowyo.com/calendar.ashx/calendar.ics?sport_id=2"
     },
     {
-     "publisher": "https://theamerican.org",
-     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
-    },
-    {
      "publisher": "https://themw.com",
      "url": "https://themw.com/calendar.ashx/calendar.ics?sport_id=4"
     }
@@ -535,14 +518,10 @@
    "away": "Pittsburgh",
    "neutral_site": true,
    "start_date": "2026-12-26T19:00:00Z",
-   "venue": "Boston, Mass.",
+   "venue": "Boston, MA, Fenway Park",
    "label": "",
    "status": "verified",
    "sources": [
-    {
-     "publisher": "https://jmusports.com",
-     "url": "https://jmusports.com/calendar.ashx/calendar.ics?sport_id=3"
-    },
     {
      "publisher": "https://pittsburghpanthers.com",
      "url": "https://pittsburghpanthers.com/calendar.ashx/calendar.ics?sport_id=3"
@@ -642,10 +621,6 @@
     {
      "publisher": "https://theacc.com",
      "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
-    },
-    {
-     "publisher": "https://theamerican.org",
-     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
     }
    ]
   },
@@ -683,15 +658,11 @@
    "start_date": "2026-12-29T19:00:00Z",
    "venue": "Birmingham, Ala., Protective Stadium",
    "label": "",
-   "status": "verified",
+   "status": "pending",
    "sources": [
     {
      "publisher": "https://ecupirates.com",
      "url": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2"
-    },
-    {
-     "publisher": "https://theamerican.org",
-     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
     }
    ]
   },
