@@ -1,15 +1,13 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-18T04:47:41.352299+00:00",
+ "retrieved_at": "2026-12-18T05:18:06.442467+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
- "requests": 114,
- "unreadable": [
-  "North Carolina: PermissionError"
- ],
+ "requests": 115,
+ "unreadable": [],
  "games": [
   {
    "home": "Army",
@@ -571,6 +569,10 @@
     {
      "publisher": "https://fightingillini.com",
      "url": "https://fightingillini.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://goheels.com",
+     "url": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3"
     },
     {
      "publisher": "https://theacc.com",
