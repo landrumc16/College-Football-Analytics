@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-18T03:35:00.237442+00:00",
+ "retrieved_at": "2026-12-18T04:06:05.051116+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -8,7 +8,7 @@
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
  "unreadable": [
-  "Liberty: TimeoutError"
+  "Texas Tech: TimeoutError"
  ],
  "games": [
   {
@@ -215,14 +215,10 @@
    "away": "Texas Tech",
    "neutral_site": false,
    "start_date": "2026-12-20T00:30:00Z",
-   "venue": "Miami Gardens, Fla. (Hard Rock Stadium)",
+   "venue": "Coral Gables, Fla. / CFP First Round",
    "label": "",
    "status": "verified",
    "sources": [
-    {
-     "publisher": "https://texastech.com",
-     "url": "https://texastech.com/calendar.ashx/calendar.ics?sport_id=3"
-    },
     {
      "publisher": "https://theacc.com",
      "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
@@ -449,10 +445,14 @@
    "away": "New Mexico",
    "neutral_site": true,
    "start_date": "2026-12-24T02:00:00Z",
-   "venue": "Frisco, TX",
+   "venue": "Frisco, Texas",
    "label": "",
    "status": "verified",
    "sources": [
+    {
+     "publisher": "https://libertyflames.com",
+     "url": "https://libertyflames.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
     {
      "publisher": "https://conferenceusa.com",
      "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2"
