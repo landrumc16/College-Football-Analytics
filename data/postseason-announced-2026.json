@@ -1,13 +1,15 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-18T21:06:18.218865+00:00",
+ "retrieved_at": "2026-12-18T23:51:33.995287+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "North Dakota State: TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
@@ -905,14 +907,10 @@
    "away": "Ohio",
    "neutral_site": true,
    "start_date": "2027-01-02T21:30:00Z",
-   "venue": "Tucson, Ariz.",
+   "venue": "Snoop Dogg Arizona Bowl (Tucson, Ariz.)",
    "label": "",
    "status": "verified",
    "sources": [
-    {
-     "publisher": "https://gobison.com",
-     "url": "https://gobison.com/calendar.ashx/calendar.ics?sport_id=2"
-    },
     {
      "publisher": "https://ohiobobcats.com",
      "url": "https://ohiobobcats.com/calendar.ashx/calendar.ics?sport_id=3"
