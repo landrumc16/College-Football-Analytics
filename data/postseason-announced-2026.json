@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-18T10:37:54.242725+00:00",
+ "retrieved_at": "2026-12-18T18:01:17.699689+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -8,7 +8,7 @@
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
  "unreadable": [
-  "Akron: TimeoutError"
+  "Oklahoma: TimeoutError"
  ],
  "games": [
   {
@@ -869,14 +869,10 @@
    "away": "Wisconsin",
    "neutral_site": true,
    "start_date": "2027-01-02T17:00:00Z",
-   "venue": "Camping World Stadium",
+   "venue": "Orlando, Fla.",
    "label": "",
-   "status": "verified",
+   "status": "pending",
    "sources": [
-    {
-     "publisher": "https://soonersports.com",
-     "url": "https://soonersports.com/calendar.ashx/calendar.ics?sport_id=2"
-    },
     {
      "publisher": "https://uwbadgers.com",
      "url": "https://uwbadgers.com/calendar.ashx/calendar.ics?sport_id=1"
