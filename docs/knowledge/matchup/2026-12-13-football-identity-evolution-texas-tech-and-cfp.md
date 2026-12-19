@@ -133,6 +133,12 @@ where the gap is at least 15 percentile points.
 - For forecasting, a coordinator's previous **style** is informative in year one; their previous **efficiency** is
   not [I].
 
+> **Correction (2026-12-14).** The "efficiency does not travel" reading above was premature: five cases, raw rates and no
+> regression-to-the-mean baseline. With eleven moves and game-state, opponent and regression adjustments, passing
+> efficiency and points per drive moved toward the coach's previous team in most moves, often after a one-year
+> installation lag; rushing efficiency did not. See
+> `2026-12-14-coaching-portability-and-cfp-identity-timelines.md`. The original text is kept as the dated record.
+
 ## 3. CFP labels against 2026 practice [P labels, D practice]
 
 Practice is shown as 2026 FBS percentiles: run share / seconds per play (low = fast) / pass explosive rate.

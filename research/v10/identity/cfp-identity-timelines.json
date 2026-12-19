@@ -1,0 +1,3842 @@
+{
+ "kind": "cfp_identity_timelines",
+ "evidence": "D measures; P/V coach eras",
+ "teams": {
+  "Georgia": [
+   {
+    "season": 2016,
+    "head_coach": "Kirby Smart",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 76,
+     "secs_per_play_gs": 88,
+     "pass_sr_adj": 20,
+     "rush_sr_adj": 44,
+     "ppd_adj": 41
+    },
+    "def_pct": {
+     "rush_sr": 47,
+     "pass_sr": 25,
+     "pass_expl": 35,
+     "sack_rate": 86,
+     "ppd": 20
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.405,
+     "fg40_pct": 0.444,
+     "fg50_share": 0.08,
+     "touchback_rate_pct": 51
+    }
+   },
+   {
+    "season": 2017,
+    "head_coach": "Kirby Smart",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 88,
+     "secs_per_play_gs": 91,
+     "pass_sr_adj": 88,
+     "rush_sr_adj": 86,
+     "ppd_adj": 95
+    },
+    "def_pct": {
+     "rush_sr": 22,
+     "pass_sr": 2,
+     "pass_expl": 22,
+     "sack_rate": 70,
+     "ppd": 8
+    },
+    "breaks": [],
+    "in_season": [
+     "def.rush_expl +2.1"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.328,
+     "fg40_pct": 0.667,
+     "fg50_share": 0.083,
+     "touchback_rate_pct": 95
+    }
+   },
+   {
+    "season": 2018,
+    "head_coach": "Kirby Smart",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 68,
+     "secs_per_play_gs": 73,
+     "pass_sr_adj": 99,
+     "rush_sr_adj": 86,
+     "ppd_adj": 98
+    },
+    "def_pct": {
+     "rush_sr": 64,
+     "pass_sr": 33,
+     "pass_expl": 0,
+     "sack_rate": 47,
+     "ppd": 27
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.264,
+     "fg40_pct": 0.8,
+     "fg50_share": 0.043,
+     "touchback_rate_pct": 98
+    }
+   },
+   {
+    "season": 2019,
+    "head_coach": "Kirby Smart",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 53,
+     "secs_per_play_gs": 93,
+     "pass_sr_adj": 86,
+     "rush_sr_adj": 80,
+     "ppd_adj": 82
+    },
+    "def_pct": {
+     "rush_sr": 1,
+     "pass_sr": 22,
+     "pass_expl": 10,
+     "sack_rate": 16,
+     "ppd": 1
+    },
+    "breaks": [
+     "def.rush_sr -2.1"
+    ],
+    "in_season": [
+     "off.rush_sr -2.3"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.349,
+     "fg40_pct": 0.688,
+     "fg50_share": 0.152,
+     "touchback_rate_pct": 95
+    }
+   },
+   {
+    "season": 2020,
+    "head_coach": "Kirby Smart",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 39,
+     "secs_per_play_gs": 81,
+     "pass_sr_adj": 22,
+     "rush_sr_adj": 85,
+     "ppd_adj": 69
+    },
+    "def_pct": {
+     "rush_sr": 23,
+     "pass_sr": 46,
+     "pass_expl": 32,
+     "sack_rate": 73,
+     "ppd": 12
+    },
+    "breaks": [],
+    "in_season": [
+     "def.pass_sr +2.5"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.314,
+     "fg40_pct": 0.571,
+     "fg50_share": 0.188,
+     "touchback_rate_pct": 94
+    }
+   },
+   {
+    "season": 2021,
+    "head_coach": "Kirby Smart",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 33,
+     "secs_per_play_gs": 84,
+     "pass_sr_adj": 97,
+     "rush_sr_adj": 91,
+     "ppd_adj": 94
+    },
+    "def_pct": {
+     "rush_sr": 1,
+     "pass_sr": 2,
+     "pass_expl": 2,
+     "sack_rate": 87,
+     "ppd": 0
+    },
+    "breaks": [],
+    "in_season": [
+     "def.pace +2.2"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.266,
+     "fg40_pct": 0.625,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 97
+    }
+   },
+   {
+    "season": 2022,
+    "head_coach": "Kirby Smart",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 38,
+     "secs_per_play_gs": 73,
+     "pass_sr_adj": 100,
+     "rush_sr_adj": 95,
+     "ppd_adj": 96
+    },
+    "def_pct": {
+     "rush_sr": 6,
+     "pass_sr": 18,
+     "pass_expl": 35,
+     "sack_rate": 58,
+     "ppd": 4
+    },
+    "breaks": [],
+    "in_season": [
+     "off.rush_sr -2.3"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.213,
+     "fg40_pct": 0.375,
+     "fg50_share": 0.094,
+     "touchback_rate_pct": 93
+    }
+   },
+   {
+    "season": 2023,
+    "head_coach": "Kirby Smart",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 24,
+     "secs_per_play_gs": 77,
+     "pass_sr_adj": 98,
+     "rush_sr_adj": 98,
+     "ppd_adj": 99
+    },
+    "def_pct": {
+     "rush_sr": 66,
+     "pass_sr": 4,
+     "pass_expl": 20,
+     "sack_rate": 79,
+     "ppd": 8
+    },
+    "breaks": [],
+    "in_season": [
+     "def.stuff_rate -2.2",
+     "off.rush_expl +2.4"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.208,
+     "fg40_pct": 0.667,
+     "fg50_share": 0.04,
+     "touchback_rate_pct": 84
+    }
+   },
+   {
+    "season": 2024,
+    "head_coach": "Kirby Smart",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 14,
+     "secs_per_play_gs": 29,
+     "pass_sr_adj": 95,
+     "rush_sr_adj": 57,
+     "ppd_adj": 87
+    },
+    "def_pct": {
+     "rush_sr": 28,
+     "pass_sr": 23,
+     "pass_expl": 16,
+     "sack_rate": 79,
+     "ppd": 24
+    },
+    "breaks": [
+     "off.ppd -2.3"
+    ],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.269,
+     "fg40_pct": 0.8,
+     "fg50_share": 0.227,
+     "touchback_rate_pct": 56
+    }
+   },
+   {
+    "season": 2025,
+    "head_coach": "Kirby Smart",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 76,
+     "secs_per_play_gs": 79,
+     "pass_sr_adj": 78,
+     "rush_sr_adj": 74,
+     "ppd_adj": 90
+    },
+    "def_pct": {
+     "rush_sr": 20,
+     "pass_sr": 41,
+     "pass_expl": 11,
+     "sack_rate": 10,
+     "ppd": 10
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.325,
+     "fg40_pct": 0.8,
+     "fg50_share": 0.211,
+     "touchback_rate_pct": 88
+    }
+   },
+   {
+    "season": 2026,
+    "head_coach": "Kirby Smart",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 45,
+     "secs_per_play_gs": 95,
+     "pass_sr_adj": 97,
+     "rush_sr_adj": 94,
+     "ppd_adj": 97
+    },
+    "def_pct": {
+     "rush_sr": 9,
+     "pass_sr": 6,
+     "pass_expl": 13,
+     "sack_rate": 93,
+     "ppd": 2
+    },
+    "breaks": [
+     "def.sack_rate +2.2"
+    ],
+    "in_season": []
+   }
+  ],
+  "Utah": [
+   {
+    "season": 2016,
+    "head_coach": "Kyle Whittingham",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 73,
+     "secs_per_play_gs": 65,
+     "pass_sr_adj": 29,
+     "rush_sr_adj": 80,
+     "ppd_adj": 34
+    },
+    "def_pct": {
+     "rush_sr": 45,
+     "pass_sr": 28,
+     "pass_expl": 50,
+     "sack_rate": 75,
+     "ppd": 34
+    },
+    "breaks": [],
+    "in_season": [
+     "def.pace +2.5",
+     "def.stuff_rate +2.1",
+     "off.rush_expl +2.1"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.366,
+     "fg40_pct": 0.7,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 66
+    }
+   },
+   {
+    "season": 2017,
+    "head_coach": "Kyle Whittingham",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 43,
+     "secs_per_play_gs": 58,
+     "pass_sr_adj": 54,
+     "rush_sr_adj": 85,
+     "ppd_adj": 54
+    },
+    "def_pct": {
+     "rush_sr": 29,
+     "pass_sr": 32,
+     "pass_expl": 19,
+     "sack_rate": 36,
+     "ppd": 37
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.306,
+     "fg40_pct": 0.692,
+     "fg50_share": 0.171,
+     "touchback_rate_pct": 82
+    }
+   },
+   {
+    "season": 2018,
+    "head_coach": "Kyle Whittingham",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 61,
+     "secs_per_play_gs": 40,
+     "pass_sr_adj": 68,
+     "rush_sr_adj": 83,
+     "ppd_adj": 63
+    },
+    "def_pct": {
+     "rush_sr": 6,
+     "pass_sr": 38,
+     "pass_expl": 36,
+     "sack_rate": 73,
+     "ppd": 11
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.348,
+     "fg40_pct": 0.667,
+     "fg50_share": 0.161,
+     "touchback_rate_pct": 90
+    }
+   },
+   {
+    "season": 2019,
+    "head_coach": "Kyle Whittingham",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 76,
+     "secs_per_play_gs": 99,
+     "pass_sr_adj": 84,
+     "rush_sr_adj": 79,
+     "ppd_adj": 84
+    },
+    "def_pct": {
+     "rush_sr": 23,
+     "pass_sr": 17,
+     "pass_expl": 2,
+     "sack_rate": 50,
+     "ppd": 8
+    },
+    "breaks": [],
+    "in_season": [
+     "off.sack_rate +2.1"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.29,
+     "fg40_pct": null,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 61
+    }
+   },
+   {
+    "season": 2021,
+    "head_coach": "Kyle Whittingham",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 60,
+     "secs_per_play_gs": 67,
+     "pass_sr_adj": 88,
+     "rush_sr_adj": 71,
+     "ppd_adj": 91
+    },
+    "def_pct": {
+     "rush_sr": 49,
+     "pass_sr": 28,
+     "pass_expl": 14,
+     "sack_rate": 88,
+     "ppd": 25
+    },
+    "breaks": [],
+    "in_season": [
+     "off.run_share +2.0"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.261,
+     "fg40_pct": 0.5,
+     "fg50_share": 0.118,
+     "touchback_rate_pct": 43
+    }
+   },
+   {
+    "season": 2022,
+    "head_coach": "Kyle Whittingham",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 50,
+     "secs_per_play_gs": 75,
+     "pass_sr_adj": 75,
+     "rush_sr_adj": 88,
+     "ppd_adj": 88
+    },
+    "def_pct": {
+     "rush_sr": 28,
+     "pass_sr": 24,
+     "pass_expl": 88,
+     "sack_rate": 96,
+     "ppd": 37
+    },
+    "breaks": [],
+    "in_season": [
+     "def.stuff_rate +2.1"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.239,
+     "fg40_pct": null,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 9
+    }
+   },
+   {
+    "season": 2023,
+    "head_coach": "Kyle Whittingham",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 92,
+     "secs_per_play_gs": 88,
+     "pass_sr_adj": 26,
+     "rush_sr_adj": 23,
+     "ppd_adj": 24
+    },
+    "def_pct": {
+     "rush_sr": 20,
+     "pass_sr": 10,
+     "pass_expl": 57,
+     "sack_rate": 84,
+     "ppd": 18
+    },
+    "breaks": [
+     "off.ppd -2.2",
+     "off.rush_sr -2.3"
+    ],
+    "in_season": [
+     "def.sack_rate -2.1"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.366,
+     "fg40_pct": 0.6,
+     "fg50_share": 0.1,
+     "touchback_rate_pct": 24
+    }
+   },
+   {
+    "season": 2024,
+    "head_coach": "Kyle Whittingham",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 43,
+     "secs_per_play_gs": 92,
+     "pass_sr_adj": 8,
+     "rush_sr_adj": 11,
+     "ppd_adj": 5
+    },
+    "def_pct": {
+     "rush_sr": 8,
+     "pass_sr": 5,
+     "pass_expl": 70,
+     "sack_rate": 34,
+     "ppd": 13
+    },
+    "breaks": [],
+    "in_season": [
+     "off.pace -2.3"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.399,
+     "fg40_pct": 0.583,
+     "fg50_share": 0.08,
+     "touchback_rate_pct": 38
+    }
+   },
+   {
+    "season": 2025,
+    "head_coach": "Kyle Whittingham",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 76,
+     "secs_per_play_gs": 16,
+     "pass_sr_adj": 88,
+     "rush_sr_adj": 95,
+     "ppd_adj": 98
+    },
+    "def_pct": {
+     "rush_sr": 62,
+     "pass_sr": 3,
+     "pass_expl": 34,
+     "sack_rate": 69,
+     "ppd": 14
+    },
+    "breaks": [
+     "off.ppd +3.6",
+     "off.rush_sr +2.3",
+     "off.stuff_rate -2.2"
+    ],
+    "in_season": [
+     "off.pass_expl +2.2"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.252,
+     "fg40_pct": 0.429,
+     "fg50_share": 0.143,
+     "touchback_rate_pct": 70
+    }
+   },
+   {
+    "season": 2026,
+    "head_coach": "Morgan Scalley",
+    "coach_change": true,
+    "off_adj_pct": {
+     "run_share_gs": 31,
+     "secs_per_play_gs": 44,
+     "pass_sr_adj": 86,
+     "rush_sr_adj": 91,
+     "ppd_adj": 92
+    },
+    "def_pct": {
+     "rush_sr": 36,
+     "pass_sr": 1,
+     "pass_expl": 55,
+     "sack_rate": 36,
+     "ppd": 12
+    },
+    "breaks": [],
+    "in_season": []
+   }
+  ],
+  "Notre Dame": [
+   {
+    "season": 2016,
+    "head_coach": "Brian Kelly",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 28,
+     "secs_per_play_gs": 48,
+     "pass_sr_adj": 67,
+     "rush_sr_adj": 83,
+     "ppd_adj": 72
+    },
+    "def_pct": {
+     "rush_sr": 43,
+     "pass_sr": 89,
+     "pass_expl": 47,
+     "sack_rate": 12,
+     "ppd": 36
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.371,
+     "fg40_pct": null,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 59
+    }
+   },
+   {
+    "season": 2017,
+    "head_coach": "Brian Kelly",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 72,
+     "secs_per_play_gs": 16,
+     "pass_sr_adj": 25,
+     "rush_sr_adj": 89,
+     "ppd_adj": 93
+    },
+    "def_pct": {
+     "rush_sr": 20,
+     "pass_sr": 43,
+     "pass_expl": 42,
+     "sack_rate": 45,
+     "ppd": 23
+    },
+    "breaks": [
+     "def.run_share -2.1"
+    ],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.376,
+     "fg40_pct": 0.556,
+     "fg50_share": 0.056,
+     "touchback_rate_pct": 22
+    }
+   },
+   {
+    "season": 2018,
+    "head_coach": "Brian Kelly",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 40,
+     "secs_per_play_gs": 15,
+     "pass_sr_adj": 90,
+     "rush_sr_adj": 28,
+     "ppd_adj": 78
+    },
+    "def_pct": {
+     "rush_sr": 16,
+     "pass_sr": 20,
+     "pass_expl": 4,
+     "sack_rate": 61,
+     "ppd": 8
+    },
+    "breaks": [
+     "off.pass_sr +2.1",
+     "off.stuff_rate +2.1"
+    ],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.331,
+     "fg40_pct": 0.667,
+     "fg50_share": 0.045,
+     "touchback_rate_pct": 48
+    }
+   },
+   {
+    "season": 2019,
+    "head_coach": "Brian Kelly",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 26,
+     "secs_per_play_gs": 43,
+     "pass_sr_adj": 73,
+     "rush_sr_adj": 60,
+     "ppd_adj": 81
+    },
+    "def_pct": {
+     "rush_sr": 40,
+     "pass_sr": 9,
+     "pass_expl": 0,
+     "sack_rate": 93,
+     "ppd": 5
+    },
+    "breaks": [],
+    "in_season": [
+     "def.rush_expl -2.2"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.382,
+     "fg40_pct": 0.778,
+     "fg50_share": 0.1,
+     "touchback_rate_pct": 58
+    }
+   },
+   {
+    "season": 2020,
+    "head_coach": "Brian Kelly",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 66,
+     "secs_per_play_gs": 96,
+     "pass_sr_adj": 87,
+     "rush_sr_adj": 75,
+     "ppd_adj": 86
+    },
+    "def_pct": {
+     "rush_sr": 19,
+     "pass_sr": 32,
+     "pass_expl": 72,
+     "sack_rate": 60,
+     "ppd": 20
+    },
+    "breaks": [
+     "def.pass_expl +2.4"
+    ],
+    "in_season": [
+     "def.pass_sr +2.4",
+     "def.ppd +2.4"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.312,
+     "fg40_pct": 0.5,
+     "fg50_share": 0.13,
+     "touchback_rate_pct": 41
+    }
+   },
+   {
+    "season": 2021,
+    "head_coach": "Brian Kelly",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 16,
+     "secs_per_play_gs": 42,
+     "pass_sr_adj": 84,
+     "rush_sr_adj": 30,
+     "ppd_adj": 78
+    },
+    "def_pct": {
+     "rush_sr": 14,
+     "pass_sr": 38,
+     "pass_expl": 21,
+     "sack_rate": 72,
+     "ppd": 9
+    },
+    "breaks": [],
+    "in_season": [
+     "off.ppd +2.0"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.355,
+     "fg40_pct": 0.667,
+     "fg50_share": 0.095,
+     "touchback_rate_pct": 30
+    }
+   },
+   {
+    "season": 2022,
+    "head_coach": "Marcus Freeman",
+    "coach_change": true,
+    "off_adj_pct": {
+     "run_share_gs": 85,
+     "secs_per_play_gs": 85,
+     "pass_sr_adj": 78,
+     "rush_sr_adj": 75,
+     "ppd_adj": 67
+    },
+    "def_pct": {
+     "rush_sr": 53,
+     "pass_sr": 5,
+     "pass_expl": 11,
+     "sack_rate": 90,
+     "ppd": 19
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.32,
+     "fg40_pct": 0.6,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 79
+    }
+   },
+   {
+    "season": 2023,
+    "head_coach": "Marcus Freeman",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 49,
+     "secs_per_play_gs": 75,
+     "pass_sr_adj": 85,
+     "rush_sr_adj": 97,
+     "ppd_adj": 93
+    },
+    "def_pct": {
+     "rush_sr": 14,
+     "pass_sr": 2,
+     "pass_expl": 2,
+     "sack_rate": 78,
+     "ppd": 4
+    },
+    "breaks": [],
+    "in_season": [
+     "def.sack_rate +2.3"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.25,
+     "fg40_pct": 0.538,
+     "fg50_share": 0.318,
+     "touchback_rate_pct": 83
+    }
+   },
+   {
+    "season": 2024,
+    "head_coach": "Marcus Freeman",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 46,
+     "secs_per_play_gs": 47,
+     "pass_sr_adj": 89,
+     "rush_sr_adj": 76,
+     "ppd_adj": 95
+    },
+    "def_pct": {
+     "rush_sr": 47,
+     "pass_sr": 0,
+     "pass_expl": 32,
+     "sack_rate": 84,
+     "ppd": 4
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.268,
+     "fg40_pct": 0.647,
+     "fg50_share": 0.074,
+     "touchback_rate_pct": 34
+    }
+   },
+   {
+    "season": 2025,
+    "head_coach": "Marcus Freeman",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 56,
+     "secs_per_play_gs": 64,
+     "pass_sr_adj": 98,
+     "rush_sr_adj": 89,
+     "ppd_adj": 96
+    },
+    "def_pct": {
+     "rush_sr": 9,
+     "pass_sr": 10,
+     "pass_expl": 47,
+     "sack_rate": 83,
+     "ppd": 8
+    },
+    "breaks": [
+     "off.pass_expl +2.7"
+    ],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.175,
+     "fg40_pct": null,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 88
+    }
+   },
+   {
+    "season": 2026,
+    "head_coach": "Marcus Freeman",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 20,
+     "secs_per_play_gs": 58,
+     "pass_sr_adj": 98,
+     "rush_sr_adj": 88,
+     "ppd_adj": 96
+    },
+    "def_pct": {
+     "rush_sr": 6,
+     "pass_sr": 15,
+     "pass_expl": 15,
+     "sack_rate": 31,
+     "ppd": 3
+    },
+    "breaks": [],
+    "in_season": [
+     "def.pace +2.2",
+     "def.rush_sr +2.3"
+    ]
+   }
+  ],
+  "Wake Forest": [
+   {
+    "season": 2016,
+    "head_coach": "Dave Clawson",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 76,
+     "secs_per_play_gs": 72,
+     "pass_sr_adj": 17,
+     "rush_sr_adj": 13,
+     "ppd_adj": 15
+    },
+    "def_pct": {
+     "rush_sr": 39,
+     "pass_sr": 48,
+     "pass_expl": 26,
+     "sack_rate": 94,
+     "ppd": 13
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.483,
+     "fg40_pct": 0.545,
+     "fg50_share": 0.037,
+     "touchback_rate_pct": 74
+    }
+   },
+   {
+    "season": 2017,
+    "head_coach": "Dave Clawson",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 57,
+     "secs_per_play_gs": 5,
+     "pass_sr_adj": 99,
+     "rush_sr_adj": 13,
+     "ppd_adj": 84
+    },
+    "def_pct": {
+     "rush_sr": 38,
+     "pass_sr": 71,
+     "pass_expl": 15,
+     "sack_rate": 17,
+     "ppd": 47
+    },
+    "breaks": [
+     "def.sack_rate -2.2",
+     "off.pass_sr +2.3",
+     "off.sack_rate -2.1"
+    ],
+    "in_season": [
+     "def.pace +2.2",
+     "def.pass_sr +2.1",
+     "def.run_share -2.1"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.384,
+     "fg40_pct": 0.571,
+     "fg50_share": 0.04,
+     "touchback_rate_pct": 46
+    }
+   },
+   {
+    "season": 2018,
+    "head_coach": "Dave Clawson",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 63,
+     "secs_per_play_gs": 5,
+     "pass_sr_adj": 52,
+     "rush_sr_adj": 43,
+     "ppd_adj": 50
+    },
+    "def_pct": {
+     "rush_sr": 29,
+     "pass_sr": 48,
+     "pass_expl": 22,
+     "sack_rate": 19,
+     "ppd": 60
+    },
+    "breaks": [],
+    "in_season": [
+     "off.pace -2.1",
+     "off.rush_expl +2.7"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.419,
+     "fg40_pct": null,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 43
+    }
+   },
+   {
+    "season": 2019,
+    "head_coach": "Dave Clawson",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 63,
+     "secs_per_play_gs": 5,
+     "pass_sr_adj": 83,
+     "rush_sr_adj": 18,
+     "ppd_adj": 52
+    },
+    "def_pct": {
+     "rush_sr": 22,
+     "pass_sr": 68,
+     "pass_expl": 39,
+     "sack_rate": 53,
+     "ppd": 36
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.394,
+     "fg40_pct": 0.833,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 12
+    }
+   },
+   {
+    "season": 2020,
+    "head_coach": "Dave Clawson",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 41,
+     "secs_per_play_gs": 8,
+     "pass_sr_adj": 58,
+     "rush_sr_adj": 21,
+     "ppd_adj": 70
+    },
+    "def_pct": {
+     "rush_sr": 83,
+     "pass_sr": 69,
+     "pass_expl": 50,
+     "sack_rate": 23,
+     "ppd": 81
+    },
+    "breaks": [],
+    "in_season": [
+     "def.pace -2.1",
+     "def.secs_per_play +2.6",
+     "off.run_share -2.1",
+     "off.sack_rate -2.5"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.336,
+     "fg40_pct": 0.875,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 77
+    }
+   },
+   {
+    "season": 2021,
+    "head_coach": "Dave Clawson",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 22,
+     "secs_per_play_gs": 4,
+     "pass_sr_adj": 86,
+     "rush_sr_adj": 58,
+     "ppd_adj": 95
+    },
+    "def_pct": {
+     "rush_sr": 91,
+     "pass_sr": 60,
+     "pass_expl": 78,
+     "sack_rate": 80,
+     "ppd": 55
+    },
+    "breaks": [
+     "def.secs_per_play +2.2"
+    ],
+    "in_season": [
+     "off.run_share -2.2"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.276,
+     "fg40_pct": 0.875,
+     "fg50_share": 0.04,
+     "touchback_rate_pct": 45
+    }
+   },
+   {
+    "season": 2022,
+    "head_coach": "Dave Clawson",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 27,
+     "secs_per_play_gs": 7,
+     "pass_sr_adj": 96,
+     "rush_sr_adj": 60,
+     "ppd_adj": 92
+    },
+    "def_pct": {
+     "rush_sr": 61,
+     "pass_sr": 70,
+     "pass_expl": 85,
+     "sack_rate": 49,
+     "ppd": 57
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.311,
+     "fg40_pct": null,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 3
+    }
+   },
+   {
+    "season": 2023,
+    "head_coach": "Dave Clawson",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 76,
+     "secs_per_play_gs": 48,
+     "pass_sr_adj": 53,
+     "rush_sr_adj": 48,
+     "ppd_adj": 29
+    },
+    "def_pct": {
+     "rush_sr": 30,
+     "pass_sr": 73,
+     "pass_expl": 77,
+     "sack_rate": 48,
+     "ppd": 48
+    },
+    "breaks": [
+     "off.ppd -2.0"
+    ],
+    "in_season": [
+     "off.pace -2.9"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.385,
+     "fg40_pct": null,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 82
+    }
+   },
+   {
+    "season": 2024,
+    "head_coach": "Dave Clawson",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 45,
+     "secs_per_play_gs": 16,
+     "pass_sr_adj": 55,
+     "rush_sr_adj": 47,
+     "ppd_adj": 23
+    },
+    "def_pct": {
+     "rush_sr": 81,
+     "pass_sr": 99,
+     "pass_expl": 17,
+     "sack_rate": 12,
+     "ppd": 73
+    },
+    "breaks": [
+     "def.run_share -2.1"
+    ],
+    "in_season": [
+     "def.pass_expl -2.2",
+     "def.ppd -2.4"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.359,
+     "fg40_pct": 0.333,
+     "fg50_share": 0.05,
+     "touchback_rate_pct": 84
+    }
+   },
+   {
+    "season": 2025,
+    "head_coach": "Jake Dickert (V: 2025 notes)",
+    "coach_change": true,
+    "off_adj_pct": {
+     "run_share_gs": 49,
+     "secs_per_play_gs": 36,
+     "pass_sr_adj": 12,
+     "rush_sr_adj": 36,
+     "ppd_adj": 16
+    },
+    "def_pct": {
+     "rush_sr": 11,
+     "pass_sr": 4,
+     "pass_expl": 4,
+     "sack_rate": 41,
+     "ppd": 27
+    },
+    "breaks": [
+     "def.pass_sr -3.8",
+     "off.sack_rate -2.1"
+    ],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.376,
+     "fg40_pct": 0.8,
+     "fg50_share": 0.182,
+     "touchback_rate_pct": 72
+    }
+   },
+   {
+    "season": 2026,
+    "head_coach": "Jake Dickert (V: 2025 notes)",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 37,
+     "secs_per_play_gs": 29,
+     "pass_sr_adj": 96,
+     "rush_sr_adj": 90,
+     "ppd_adj": 99
+    },
+    "def_pct": {
+     "rush_sr": 16,
+     "pass_sr": 54,
+     "pass_expl": 0,
+     "sack_rate": 55,
+     "ppd": 34
+    },
+    "breaks": [
+     "off.pass_sr +2.2",
+     "off.ppd +3.2"
+    ],
+    "in_season": [
+     "def.pass_sr -2.2",
+     "off.pass_expl +3.2"
+    ]
+   }
+  ],
+  "Texas": [
+   {
+    "season": 2016,
+    "head_coach": "Charlie Strong",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 80,
+     "secs_per_play_gs": 3,
+     "pass_sr_adj": 51,
+     "rush_sr_adj": 70,
+     "ppd_adj": 40
+    },
+    "def_pct": {
+     "rush_sr": 50,
+     "pass_sr": 49,
+     "pass_expl": 72,
+     "sack_rate": 90,
+     "ppd": 50
+    },
+    "breaks": [],
+    "in_season": [
+     "def.pass_expl -2.0"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.352,
+     "fg40_pct": null,
+     "fg50_share": 0.042,
+     "touchback_rate_pct": 52
+    }
+   },
+   {
+    "season": 2017,
+    "head_coach": "Tom Herman",
+    "coach_change": true,
+    "off_adj_pct": {
+     "run_share_gs": 20,
+     "secs_per_play_gs": 30,
+     "pass_sr_adj": 23,
+     "rush_sr_adj": 38,
+     "ppd_adj": 16
+    },
+    "def_pct": {
+     "rush_sr": 9,
+     "pass_sr": 26,
+     "pass_expl": 84,
+     "sack_rate": 54,
+     "ppd": 7
+    },
+    "breaks": [
+     "off.stuff_rate +2.0"
+    ],
+    "in_season": [
+     "off.stuff_rate +2.5"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.441,
+     "fg40_pct": 0.333,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 68
+    }
+   },
+   {
+    "season": 2018,
+    "head_coach": "Tom Herman",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 43,
+     "secs_per_play_gs": 43,
+     "pass_sr_adj": 84,
+     "rush_sr_adj": 49,
+     "ppd_adj": 65
+    },
+    "def_pct": {
+     "rush_sr": 74,
+     "pass_sr": 64,
+     "pass_expl": 35,
+     "sack_rate": 38,
+     "ppd": 52
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.37,
+     "fg40_pct": 0.615,
+     "fg50_share": 0.08,
+     "touchback_rate_pct": 74
+    }
+   },
+   {
+    "season": 2019,
+    "head_coach": "Tom Herman",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 25,
+     "secs_per_play_gs": 37,
+     "pass_sr_adj": 84,
+     "rush_sr_adj": 91,
+     "ppd_adj": 95
+    },
+    "def_pct": {
+     "rush_sr": 47,
+     "pass_sr": 67,
+     "pass_expl": 64,
+     "sack_rate": 26,
+     "ppd": 51
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.345,
+     "fg40_pct": 0.667,
+     "fg50_share": 0.111,
+     "touchback_rate_pct": 85
+    }
+   },
+   {
+    "season": 2020,
+    "head_coach": "Tom Herman",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 17,
+     "secs_per_play_gs": 47,
+     "pass_sr_adj": 64,
+     "rush_sr_adj": 89,
+     "ppd_adj": 90
+    },
+    "def_pct": {
+     "rush_sr": 32,
+     "pass_sr": 81,
+     "pass_expl": 73,
+     "sack_rate": 12,
+     "ppd": 35
+    },
+    "breaks": [],
+    "in_season": [
+     "def.pass_expl +2.1"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.348,
+     "fg40_pct": 0.625,
+     "fg50_share": 0.05,
+     "touchback_rate_pct": 95
+    }
+   },
+   {
+    "season": 2021,
+    "head_coach": "Steve Sarkisian",
+    "coach_change": true,
+    "off_adj_pct": {
+     "run_share_gs": 52,
+     "secs_per_play_gs": 30,
+     "pass_sr_adj": 53,
+     "rush_sr_adj": 78,
+     "ppd_adj": 81
+    },
+    "def_pct": {
+     "rush_sr": 64,
+     "pass_sr": 83,
+     "pass_expl": 40,
+     "sack_rate": 20,
+     "ppd": 57
+    },
+    "breaks": [
+     "off.stuff_rate -2.0"
+    ],
+    "in_season": [
+     "off.ppd -2.7"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.333,
+     "fg40_pct": 0.6,
+     "fg50_share": 0.133,
+     "touchback_rate_pct": 85
+    }
+   },
+   {
+    "season": 2022,
+    "head_coach": "Steve Sarkisian",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 38,
+     "secs_per_play_gs": 13,
+     "pass_sr_adj": 82,
+     "rush_sr_adj": 93,
+     "ppd_adj": 85
+    },
+    "def_pct": {
+     "rush_sr": 8,
+     "pass_sr": 48,
+     "pass_expl": 7,
+     "sack_rate": 31,
+     "ppd": 22
+    },
+    "breaks": [],
+    "in_season": [
+     "off.pass_sr -2.1"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.305,
+     "fg40_pct": 0.778,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 30
+    }
+   },
+   {
+    "season": 2023,
+    "head_coach": "Steve Sarkisian",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 20,
+     "secs_per_play_gs": 21,
+     "pass_sr_adj": 86,
+     "rush_sr_adj": 52,
+     "ppd_adj": 86
+    },
+    "def_pct": {
+     "rush_sr": 5,
+     "pass_sr": 33,
+     "pass_expl": 49,
+     "sack_rate": 53,
+     "ppd": 12
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.234,
+     "fg40_pct": 0.667,
+     "fg50_share": 0.118,
+     "touchback_rate_pct": 55
+    }
+   },
+   {
+    "season": 2024,
+    "head_coach": "Steve Sarkisian",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 10,
+     "secs_per_play_gs": 17,
+     "pass_sr_adj": 80,
+     "rush_sr_adj": 87,
+     "ppd_adj": 89
+    },
+    "def_pct": {
+     "rush_sr": 48,
+     "pass_sr": 2,
+     "pass_expl": 7,
+     "sack_rate": 97,
+     "ppd": 1
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.264,
+     "fg40_pct": 0.429,
+     "fg50_share": 0.08,
+     "touchback_rate_pct": 83
+    }
+   },
+   {
+    "season": 2025,
+    "head_coach": "Steve Sarkisian",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 24,
+     "secs_per_play_gs": 28,
+     "pass_sr_adj": 30,
+     "rush_sr_adj": 62,
+     "ppd_adj": 81
+    },
+    "def_pct": {
+     "rush_sr": 22,
+     "pass_sr": 28,
+     "pass_expl": 4,
+     "sack_rate": 86,
+     "ppd": 12
+    },
+    "breaks": [],
+    "in_season": [
+     "def.pace +2.7",
+     "def.ppd +2.0"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.391,
+     "fg40_pct": 0.75,
+     "fg50_share": 0.217,
+     "touchback_rate_pct": 11
+    }
+   },
+   {
+    "season": 2026,
+    "head_coach": "Steve Sarkisian",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 18,
+     "secs_per_play_gs": 34,
+     "pass_sr_adj": 49,
+     "rush_sr_adj": 69,
+     "ppd_adj": 78
+    },
+    "def_pct": {
+     "rush_sr": 2,
+     "pass_sr": 8,
+     "pass_expl": 7,
+     "sack_rate": 72,
+     "ppd": 1
+    },
+    "breaks": [],
+    "in_season": []
+   }
+  ],
+  "Tennessee": [
+   {
+    "season": 2016,
+    "head_coach": "Butch Jones",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 72,
+     "secs_per_play_gs": 24,
+     "pass_sr_adj": 85,
+     "rush_sr_adj": 89,
+     "ppd_adj": 82
+    },
+    "def_pct": {
+     "rush_sr": 83,
+     "pass_sr": 22,
+     "pass_expl": 69,
+     "sack_rate": 69,
+     "ppd": 45
+    },
+    "breaks": [],
+    "in_season": [
+     "def.rush_expl +2.5"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.376,
+     "fg40_pct": 0.429,
+     "fg50_share": 0.125,
+     "touchback_rate_pct": 80
+    }
+   },
+   {
+    "season": 2017,
+    "head_coach": "Butch Jones",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 68,
+     "secs_per_play_gs": 81,
+     "pass_sr_adj": 34,
+     "rush_sr_adj": 33,
+     "ppd_adj": 12
+    },
+    "def_pct": {
+     "rush_sr": 98,
+     "pass_sr": 41,
+     "pass_expl": 6,
+     "sack_rate": 81,
+     "ppd": 77
+    },
+    "breaks": [
+     "off.stuff_rate +2.1"
+    ],
+    "in_season": [
+     "def.sack_rate -2.1",
+     "off.sack_rate +2.9"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.48,
+     "fg40_pct": 0.462,
+     "fg50_share": 0.095,
+     "touchback_rate_pct": 87
+    }
+   },
+   {
+    "season": 2018,
+    "head_coach": "Jeremy Pruitt",
+    "coach_change": true,
+    "off_adj_pct": {
+     "run_share_gs": 64,
+     "secs_per_play_gs": 90,
+     "pass_sr_adj": 42,
+     "rush_sr_adj": 13,
+     "ppd_adj": 22
+    },
+    "def_pct": {
+     "rush_sr": 83,
+     "pass_sr": 87,
+     "pass_expl": 60,
+     "sack_rate": 71,
+     "ppd": 78
+    },
+    "breaks": [
+     "def.run_share -2.2",
+     "off.stuff_rate +2.0"
+    ],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.458,
+     "fg40_pct": 0.667,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 45
+    }
+   },
+   {
+    "season": 2019,
+    "head_coach": "Jeremy Pruitt",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 53,
+     "secs_per_play_gs": 71,
+     "pass_sr_adj": 49,
+     "rush_sr_adj": 26,
+     "ppd_adj": 46
+    },
+    "def_pct": {
+     "rush_sr": 63,
+     "pass_sr": 36,
+     "pass_expl": 9,
+     "sack_rate": 94,
+     "ppd": 39
+    },
+    "breaks": [
+     "off.stuff_rate -3.1"
+    ],
+    "in_season": [
+     "def.ppd -2.2",
+     "off.pass_expl +2.1"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.338,
+     "fg40_pct": 0.818,
+     "fg50_share": 0.074,
+     "touchback_rate_pct": 88
+    }
+   },
+   {
+    "season": 2020,
+    "head_coach": "Jeremy Pruitt",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 57,
+     "secs_per_play_gs": 74,
+     "pass_sr_adj": 40,
+     "rush_sr_adj": 36,
+     "ppd_adj": 11
+    },
+    "def_pct": {
+     "rush_sr": 64,
+     "pass_sr": 98,
+     "pass_expl": 77,
+     "sack_rate": 32,
+     "ppd": 69
+    },
+    "breaks": [
+     "def.pass_sr +2.1"
+    ],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.422,
+     "fg40_pct": 0.6,
+     "fg50_share": 0.222,
+     "touchback_rate_pct": 81
+    }
+   },
+   {
+    "season": 2021,
+    "head_coach": "Josh Heupel",
+    "coach_change": true,
+    "off_adj_pct": {
+     "run_share_gs": 60,
+     "secs_per_play_gs": 1,
+     "pass_sr_adj": 73,
+     "rush_sr_adj": 98,
+     "ppd_adj": 98
+    },
+    "def_pct": {
+     "rush_sr": 43,
+     "pass_sr": 57,
+     "pass_expl": 71,
+     "sack_rate": 38,
+     "ppd": 76
+    },
+    "breaks": [
+     "off.ppd +2.7"
+    ],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.292,
+     "fg40_pct": 0.5,
+     "fg50_share": 0.062,
+     "touchback_rate_pct": 51
+    }
+   },
+   {
+    "season": 2022,
+    "head_coach": "Josh Heupel",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 33,
+     "secs_per_play_gs": 0,
+     "pass_sr_adj": 98,
+     "rush_sr_adj": 98,
+     "ppd_adj": 98
+    },
+    "def_pct": {
+     "rush_sr": 18,
+     "pass_sr": 68,
+     "pass_expl": 61,
+     "sack_rate": 29,
+     "ppd": 14
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.236,
+     "fg40_pct": 0.625,
+     "fg50_share": 0.1,
+     "touchback_rate_pct": 45
+    }
+   },
+   {
+    "season": 2023,
+    "head_coach": "Josh Heupel",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 44,
+     "secs_per_play_gs": 1,
+     "pass_sr_adj": 89,
+     "rush_sr_adj": 88,
+     "ppd_adj": 86
+    },
+    "def_pct": {
+     "rush_sr": 14,
+     "pass_sr": 49,
+     "pass_expl": 65,
+     "sack_rate": 86,
+     "ppd": 17
+    },
+    "breaks": [],
+    "in_season": [
+     "off.pass_expl +2.1"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.361,
+     "fg40_pct": 0.375,
+     "fg50_share": 0.125,
+     "touchback_rate_pct": 92
+    }
+   },
+   {
+    "season": 2024,
+    "head_coach": "Josh Heupel",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 68,
+     "secs_per_play_gs": 8,
+     "pass_sr_adj": 75,
+     "rush_sr_adj": 84,
+     "ppd_adj": 82
+    },
+    "def_pct": {
+     "rush_sr": 7,
+     "pass_sr": 32,
+     "pass_expl": 56,
+     "sack_rate": 83,
+     "ppd": 2
+    },
+    "breaks": [],
+    "in_season": [
+     "def.stuff_rate -3.3",
+     "off.rush_sr +2.2"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.323,
+     "fg40_pct": 0.583,
+     "fg50_share": 0.231,
+     "touchback_rate_pct": 95
+    }
+   },
+   {
+    "season": 2025,
+    "head_coach": "Josh Heupel",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 61,
+     "secs_per_play_gs": 3,
+     "pass_sr_adj": 91,
+     "rush_sr_adj": 96,
+     "ppd_adj": 81
+    },
+    "def_pct": {
+     "rush_sr": 93,
+     "pass_sr": 53,
+     "pass_expl": 59,
+     "sack_rate": 71,
+     "ppd": 70
+    },
+    "breaks": [
+     "def.ppd +2.3",
+     "def.rush_sr +2.1"
+    ],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.258,
+     "fg40_pct": 0.667,
+     "fg50_share": 0.15,
+     "touchback_rate_pct": 95
+    }
+   },
+   {
+    "season": 2026,
+    "head_coach": "Josh Heupel",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 93,
+     "secs_per_play_gs": 40,
+     "pass_sr_adj": 37,
+     "rush_sr_adj": 79,
+     "ppd_adj": 55
+    },
+    "def_pct": {
+     "rush_sr": 23,
+     "pass_sr": 7,
+     "pass_expl": 1,
+     "sack_rate": 99,
+     "ppd": 0
+    },
+    "breaks": [
+     "def.ppd -2.7",
+     "def.sack_rate +2.1"
+    ],
+    "in_season": []
+   }
+  ],
+  "Miami": [
+   {
+    "season": 2016,
+    "head_coach": "Mark Richt",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 17,
+     "secs_per_play_gs": 45,
+     "pass_sr_adj": 72,
+     "rush_sr_adj": 9,
+     "ppd_adj": 68
+    },
+    "def_pct": {
+     "rush_sr": 30,
+     "pass_sr": 24,
+     "pass_expl": 9,
+     "sack_rate": 69,
+     "ppd": 11
+    },
+    "breaks": [],
+    "in_season": [
+     "off.pace +2.0",
+     "off.stuff_rate +2.4"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.38,
+     "fg40_pct": 0.909,
+     "fg50_share": 0.077,
+     "touchback_rate_pct": 84
+    }
+   },
+   {
+    "season": 2017,
+    "head_coach": "Mark Richt",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 16,
+     "secs_per_play_gs": 34,
+     "pass_sr_adj": 67,
+     "rush_sr_adj": 46,
+     "ppd_adj": 67
+    },
+    "def_pct": {
+     "rush_sr": 31,
+     "pass_sr": 23,
+     "pass_expl": 13,
+     "sack_rate": 94,
+     "ppd": 18
+    },
+    "breaks": [],
+    "in_season": [
+     "def.pace -2.0",
+     "def.rush_expl -2.6"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.427,
+     "fg40_pct": 0.375,
+     "fg50_share": 0.174,
+     "touchback_rate_pct": 53
+    }
+   },
+   {
+    "season": 2018,
+    "head_coach": "Mark Richt",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 57,
+     "secs_per_play_gs": 68,
+     "pass_sr_adj": 16,
+     "rush_sr_adj": 30,
+     "ppd_adj": 20
+    },
+    "def_pct": {
+     "rush_sr": 16,
+     "pass_sr": 4,
+     "pass_expl": 19,
+     "sack_rate": 98,
+     "ppd": 12
+    },
+    "breaks": [],
+    "in_season": [
+     "off.pass_expl -2.4"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.371,
+     "fg40_pct": null,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 74
+    }
+   },
+   {
+    "season": 2019,
+    "head_coach": "Manny Diaz",
+    "coach_change": true,
+    "off_adj_pct": {
+     "run_share_gs": 11,
+     "secs_per_play_gs": 84,
+     "pass_sr_adj": 33,
+     "rush_sr_adj": 49,
+     "ppd_adj": 26
+    },
+    "def_pct": {
+     "rush_sr": 10,
+     "pass_sr": 3,
+     "pass_expl": 12,
+     "sack_rate": 99,
+     "ppd": 22
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.392,
+     "fg40_pct": null,
+     "fg50_share": 0.05,
+     "touchback_rate_pct": 65
+    }
+   },
+   {
+    "season": 2020,
+    "head_coach": "Manny Diaz",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 29,
+     "secs_per_play_gs": 17,
+     "pass_sr_adj": 77,
+     "rush_sr_adj": 50,
+     "ppd_adj": 86
+    },
+    "def_pct": {
+     "rush_sr": 61,
+     "pass_sr": 32,
+     "pass_expl": 25,
+     "sack_rate": 67,
+     "ppd": 33
+    },
+    "breaks": [
+     "off.secs_per_play -2.3"
+    ],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.345,
+     "fg40_pct": 0.818,
+     "fg50_share": 0.091,
+     "touchback_rate_pct": 91
+    }
+   },
+   {
+    "season": 2021,
+    "head_coach": "Manny Diaz",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 12,
+     "secs_per_play_gs": 6,
+     "pass_sr_adj": 59,
+     "rush_sr_adj": 32,
+     "ppd_adj": 57
+    },
+    "def_pct": {
+     "rush_sr": 50,
+     "pass_sr": 19,
+     "pass_expl": 47,
+     "sack_rate": 53,
+     "ppd": 57
+    },
+    "breaks": [],
+    "in_season": [
+     "off.rush_expl -3.0"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.312,
+     "fg40_pct": 0.833,
+     "fg50_share": 0.048,
+     "touchback_rate_pct": 75
+    }
+   },
+   {
+    "season": 2022,
+    "head_coach": "Mario Cristobal",
+    "coach_change": true,
+    "off_adj_pct": {
+     "run_share_gs": 44,
+     "secs_per_play_gs": 63,
+     "pass_sr_adj": 64,
+     "rush_sr_adj": 72,
+     "ppd_adj": 15
+    },
+    "def_pct": {
+     "rush_sr": 62,
+     "pass_sr": 40,
+     "pass_expl": 52,
+     "sack_rate": 97,
+     "ppd": 46
+    },
+    "breaks": [],
+    "in_season": [
+     "def.rush_sr +2.1",
+     "off.pace -3.1"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.347,
+     "fg40_pct": 0.667,
+     "fg50_share": 0.05,
+     "touchback_rate_pct": 81
+    }
+   },
+   {
+    "season": 2023,
+    "head_coach": "Mario Cristobal",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 31,
+     "secs_per_play_gs": 63,
+     "pass_sr_adj": 72,
+     "rush_sr_adj": 41,
+     "ppd_adj": 83
+    },
+    "def_pct": {
+     "rush_sr": 24,
+     "pass_sr": 36,
+     "pass_expl": 30,
+     "sack_rate": 64,
+     "ppd": 39
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.285,
+     "fg40_pct": 0.727,
+     "fg50_share": 0.231,
+     "touchback_rate_pct": 77
+    }
+   },
+   {
+    "season": 2024,
+    "head_coach": "Mario Cristobal",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 5,
+     "secs_per_play_gs": 50,
+     "pass_sr_adj": 97,
+     "rush_sr_adj": 100,
+     "ppd_adj": 100
+    },
+    "def_pct": {
+     "rush_sr": 9,
+     "pass_sr": 38,
+     "pass_expl": 73,
+     "sack_rate": 80,
+     "ppd": 59
+    },
+    "breaks": [
+     "off.ppd +2.3",
+     "off.rush_sr +2.8"
+    ],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.174,
+     "fg40_pct": 0.875,
+     "fg50_share": 0.1,
+     "touchback_rate_pct": 79
+    }
+   },
+   {
+    "season": 2025,
+    "head_coach": "Mario Cristobal",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 37,
+     "secs_per_play_gs": 91,
+     "pass_sr_adj": 93,
+     "rush_sr_adj": 79,
+     "ppd_adj": 80
+    },
+    "def_pct": {
+     "rush_sr": 10,
+     "pass_sr": 16,
+     "pass_expl": 20,
+     "sack_rate": 96,
+     "ppd": 4
+    },
+    "breaks": [
+     "off.ppd -2.1",
+     "off.rush_sr -2.4"
+    ],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.311,
+     "fg40_pct": 0.538,
+     "fg50_share": 0.12,
+     "touchback_rate_pct": 99
+    }
+   },
+   {
+    "season": 2026,
+    "head_coach": "Mario Cristobal",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 7,
+     "secs_per_play_gs": 60,
+     "pass_sr_adj": 99,
+     "rush_sr_adj": 73,
+     "ppd_adj": 100
+    },
+    "def_pct": {
+     "rush_sr": 8,
+     "pass_sr": 72,
+     "pass_expl": 40,
+     "sack_rate": 71,
+     "ppd": 34
+    },
+    "breaks": [
+     "off.ppd +2.1"
+    ],
+    "in_season": []
+   }
+  ],
+  "BYU": [
+   {
+    "season": 2016,
+    "head_coach": "Kalani Sitake",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 61,
+     "secs_per_play_gs": 43,
+     "pass_sr_adj": 43,
+     "rush_sr_adj": 76,
+     "ppd_adj": 61
+    },
+    "def_pct": {
+     "rush_sr": 17,
+     "pass_sr": 82,
+     "pass_expl": 37,
+     "sack_rate": 24,
+     "ppd": 21
+    },
+    "breaks": [],
+    "in_season": [
+     "off.secs_per_play +2.1"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.311,
+     "fg40_pct": 0.333,
+     "fg50_share": 0.043,
+     "touchback_rate_pct": 28
+    }
+   },
+   {
+    "season": 2017,
+    "head_coach": "Kalani Sitake",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 29,
+     "secs_per_play_gs": 49,
+     "pass_sr_adj": 17,
+     "rush_sr_adj": 50,
+     "ppd_adj": 10
+    },
+    "def_pct": {
+     "rush_sr": 46,
+     "pass_sr": 85,
+     "pass_expl": 54,
+     "sack_rate": 16,
+     "ppd": 53
+    },
+    "breaks": [],
+    "in_season": [
+     "def.rush_sr -2.3",
+     "off.pace +3.1",
+     "off.ppd +2.1",
+     "off.rush_expl +2.1"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.39,
+     "fg40_pct": null,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 25
+    }
+   },
+   {
+    "season": 2018,
+    "head_coach": "Kalani Sitake",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 40,
+     "secs_per_play_gs": 71,
+     "pass_sr_adj": 61,
+     "rush_sr_adj": 77,
+     "ppd_adj": 60
+    },
+    "def_pct": {
+     "rush_sr": 54,
+     "pass_sr": 53,
+     "pass_expl": 1,
+     "sack_rate": 36,
+     "ppd": 32
+    },
+    "breaks": [],
+    "in_season": [
+     "def.ppd -2.0"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.378,
+     "fg40_pct": 0.444,
+     "fg50_share": 0.125,
+     "touchback_rate_pct": 29
+    }
+   },
+   {
+    "season": 2019,
+    "head_coach": "Kalani Sitake",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 27,
+     "secs_per_play_gs": 31,
+     "pass_sr_adj": 75,
+     "rush_sr_adj": 43,
+     "ppd_adj": 47
+    },
+    "def_pct": {
+     "rush_sr": 53,
+     "pass_sr": 69,
+     "pass_expl": 29,
+     "sack_rate": 17,
+     "ppd": 43
+    },
+    "breaks": [],
+    "in_season": [
+     "def.run_share -2.8",
+     "def.secs_per_play -2.1"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.321,
+     "fg40_pct": 0.625,
+     "fg50_share": 0.074,
+     "touchback_rate_pct": 21
+    }
+   },
+   {
+    "season": 2020,
+    "head_coach": "Kalani Sitake",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 7,
+     "secs_per_play_gs": 75,
+     "pass_sr_adj": 98,
+     "rush_sr_adj": 90,
+     "ppd_adj": 99
+    },
+    "def_pct": {
+     "rush_sr": 8,
+     "pass_sr": 28,
+     "pass_expl": 6,
+     "sack_rate": 50,
+     "ppd": 7
+    },
+    "breaks": [
+     "off.ppd +2.8"
+    ],
+    "in_season": [
+     "def.pass_expl -2.0",
+     "def.rush_sr +2.2",
+     "def.stuff_rate -2.3"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.206,
+     "fg40_pct": 1.0,
+     "fg50_share": 0.167,
+     "touchback_rate_pct": 88
+    }
+   },
+   {
+    "season": 2021,
+    "head_coach": "Kalani Sitake",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 56,
+     "secs_per_play_gs": 58,
+     "pass_sr_adj": 87,
+     "rush_sr_adj": 97,
+     "ppd_adj": 92
+    },
+    "def_pct": {
+     "rush_sr": 72,
+     "pass_sr": 85,
+     "pass_expl": 20,
+     "sack_rate": 27,
+     "ppd": 69
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.276,
+     "fg40_pct": 0.5,
+     "fg50_share": 0.062,
+     "touchback_rate_pct": 63
+    }
+   },
+   {
+    "season": 2022,
+    "head_coach": "Kalani Sitake",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 58,
+     "secs_per_play_gs": 66,
+     "pass_sr_adj": 83,
+     "rush_sr_adj": 39,
+     "ppd_adj": 72
+    },
+    "def_pct": {
+     "rush_sr": 88,
+     "pass_sr": 95,
+     "pass_expl": 77,
+     "sack_rate": 12,
+     "ppd": 88
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.28,
+     "fg40_pct": null,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 57
+    }
+   },
+   {
+    "season": 2023,
+    "head_coach": "Kalani Sitake",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 43,
+     "secs_per_play_gs": 45,
+     "pass_sr_adj": 11,
+     "rush_sr_adj": 11,
+     "ppd_adj": 15
+    },
+    "def_pct": {
+     "rush_sr": 57,
+     "pass_sr": 79,
+     "pass_expl": 58,
+     "sack_rate": 2,
+     "ppd": 62
+    },
+    "breaks": [
+     "off.pass_sr -2.2"
+    ],
+    "in_season": [
+     "off.rush_expl +2.0"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.483,
+     "fg40_pct": 0.667,
+     "fg50_share": 0.143,
+     "touchback_rate_pct": 73
+    }
+   },
+   {
+    "season": 2024,
+    "head_coach": "Kalani Sitake",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 40,
+     "secs_per_play_gs": 75,
+     "pass_sr_adj": 59,
+     "rush_sr_adj": 92,
+     "ppd_adj": 68
+    },
+    "def_pct": {
+     "rush_sr": 71,
+     "pass_sr": 21,
+     "pass_expl": 14,
+     "sack_rate": 18,
+     "ppd": 25
+    },
+    "breaks": [],
+    "in_season": [
+     "def.pace -2.9",
+     "def.secs_per_play +2.4"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.266,
+     "fg40_pct": 0.833,
+     "fg50_share": 0.185,
+     "touchback_rate_pct": 44
+    }
+   },
+   {
+    "season": 2025,
+    "head_coach": "Kalani Sitake",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 66,
+     "secs_per_play_gs": 78,
+     "pass_sr_adj": 82,
+     "rush_sr_adj": 90,
+     "ppd_adj": 82
+    },
+    "def_pct": {
+     "rush_sr": 33,
+     "pass_sr": 42,
+     "pass_expl": 21,
+     "sack_rate": 45,
+     "ppd": 39
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.271,
+     "fg40_pct": 0.5,
+     "fg50_share": 0.194,
+     "touchback_rate_pct": 52
+    }
+   },
+   {
+    "season": 2026,
+    "head_coach": "Kalani Sitake",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 61,
+     "secs_per_play_gs": 80,
+     "pass_sr_adj": 50,
+     "rush_sr_adj": 77,
+     "ppd_adj": 70
+    },
+    "def_pct": {
+     "rush_sr": 41,
+     "pass_sr": 13,
+     "pass_expl": 5,
+     "sack_rate": 66,
+     "ppd": 20
+    },
+    "breaks": [],
+    "in_season": []
+   }
+  ],
+  "Indiana": [
+   {
+    "season": 2016,
+    "head_coach": "Kevin Wilson",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 49,
+     "secs_per_play_gs": 13,
+     "pass_sr_adj": 71,
+     "rush_sr_adj": 19,
+     "ppd_adj": 42
+    },
+    "def_pct": {
+     "rush_sr": 14,
+     "pass_sr": 14,
+     "pass_expl": 27,
+     "sack_rate": 79,
+     "ppd": 19
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.34,
+     "fg40_pct": 0.455,
+     "fg50_share": 0.115,
+     "touchback_rate_pct": 65
+    }
+   },
+   {
+    "season": 2017,
+    "head_coach": "Tom Allen",
+    "coach_change": true,
+    "off_adj_pct": {
+     "run_share_gs": 7,
+     "secs_per_play_gs": 3,
+     "pass_sr_adj": 57,
+     "rush_sr_adj": 17,
+     "ppd_adj": 43
+    },
+    "def_pct": {
+     "rush_sr": 43,
+     "pass_sr": 12,
+     "pass_expl": 11,
+     "sack_rate": 91,
+     "ppd": 26
+    },
+    "breaks": [],
+    "in_season": [
+     "def.pace -2.1",
+     "def.sack_rate +2.5"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.472,
+     "fg40_pct": 0.833,
+     "fg50_share": 0.118,
+     "touchback_rate_pct": 67
+    }
+   },
+   {
+    "season": 2018,
+    "head_coach": "Tom Allen",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 17,
+     "secs_per_play_gs": 9,
+     "pass_sr_adj": 84,
+     "rush_sr_adj": 60,
+     "ppd_adj": 67
+    },
+    "def_pct": {
+     "rush_sr": 60,
+     "pass_sr": 62,
+     "pass_expl": 42,
+     "sack_rate": 33,
+     "ppd": 69
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.347,
+     "fg40_pct": 0.571,
+     "fg50_share": 0.056,
+     "touchback_rate_pct": 33
+    }
+   },
+   {
+    "season": 2019,
+    "head_coach": "Tom Allen",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 17,
+     "secs_per_play_gs": 80,
+     "pass_sr_adj": 88,
+     "rush_sr_adj": 78,
+     "ppd_adj": 76
+    },
+    "def_pct": {
+     "rush_sr": 49,
+     "pass_sr": 42,
+     "pass_expl": 82,
+     "sack_rate": 43,
+     "ppd": 48
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.323,
+     "fg40_pct": 0.667,
+     "fg50_share": 0.087,
+     "touchback_rate_pct": 66
+    }
+   },
+   {
+    "season": 2020,
+    "head_coach": "Tom Allen",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 15,
+     "secs_per_play_gs": 87,
+     "pass_sr_adj": 20,
+     "rush_sr_adj": 41,
+     "ppd_adj": 59
+    },
+    "def_pct": {
+     "rush_sr": 34,
+     "pass_sr": 30,
+     "pass_expl": 75,
+     "sack_rate": 86,
+     "ppd": 14
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.382,
+     "fg40_pct": 0.833,
+     "fg50_share": 0.273,
+     "touchback_rate_pct": 60
+    }
+   },
+   {
+    "season": 2021,
+    "head_coach": "Tom Allen",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 40,
+     "secs_per_play_gs": 64,
+     "pass_sr_adj": 12,
+     "rush_sr_adj": 31,
+     "ppd_adj": 11
+    },
+    "def_pct": {
+     "rush_sr": 71,
+     "pass_sr": 84,
+     "pass_expl": 64,
+     "sack_rate": 3,
+     "ppd": 84
+    },
+    "breaks": [
+     "def.ppd +2.2",
+     "def.sack_rate -2.2",
+     "off.ppd -2.0"
+    ],
+    "in_season": [
+     "def.pass_sr +2.2",
+     "off.pace -2.4"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.464,
+     "fg40_pct": 0.7,
+     "fg50_share": 0.111,
+     "touchback_rate_pct": 68
+    }
+   },
+   {
+    "season": 2022,
+    "head_coach": "Tom Allen",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 15,
+     "secs_per_play_gs": 10,
+     "pass_sr_adj": 27,
+     "rush_sr_adj": 12,
+     "ppd_adj": 29
+    },
+    "def_pct": {
+     "rush_sr": 28,
+     "pass_sr": 98,
+     "pass_expl": 75,
+     "sack_rate": 5,
+     "ppd": 64
+    },
+    "breaks": [],
+    "in_season": [
+     "off.pace -2.6",
+     "off.run_share +2.3",
+     "off.secs_per_play +3.1"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.473,
+     "fg40_pct": 0.714,
+     "fg50_share": 0.1,
+     "touchback_rate_pct": 60
+    }
+   },
+   {
+    "season": 2023,
+    "head_coach": "Tom Allen",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 64,
+     "secs_per_play_gs": 42,
+     "pass_sr_adj": 73,
+     "rush_sr_adj": 33,
+     "ppd_adj": 30
+    },
+    "def_pct": {
+     "rush_sr": 84,
+     "pass_sr": 92,
+     "pass_expl": 70,
+     "sack_rate": 17,
+     "ppd": 71
+    },
+    "breaks": [],
+    "in_season": [
+     "off.rush_sr +2.8"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.421,
+     "fg40_pct": 0.4,
+     "fg50_share": 0.143,
+     "touchback_rate_pct": 43
+    }
+   },
+   {
+    "season": 2024,
+    "head_coach": "Curt Cignetti",
+    "coach_change": true,
+    "off_adj_pct": {
+     "run_share_gs": 29,
+     "secs_per_play_gs": 62,
+     "pass_sr_adj": 99,
+     "rush_sr_adj": 92,
+     "ppd_adj": 98
+    },
+    "def_pct": {
+     "rush_sr": 4,
+     "pass_sr": 52,
+     "pass_expl": 2,
+     "sack_rate": 71,
+     "ppd": 5
+    },
+    "breaks": [
+     "def.rush_sr -2.2",
+     "off.pass_sr +2.1",
+     "off.ppd +3.2"
+    ],
+    "in_season": [
+     "off.pass_expl -2.8",
+     "off.pass_sr -2.8",
+     "off.ppd -2.2"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.237,
+     "fg40_pct": null,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 5
+    }
+   },
+   {
+    "season": 2025,
+    "head_coach": "Curt Cignetti",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 64,
+     "secs_per_play_gs": 89,
+     "pass_sr_adj": 99,
+     "rush_sr_adj": 81,
+     "ppd_adj": 99
+    },
+    "def_pct": {
+     "rush_sr": 3,
+     "pass_sr": 30,
+     "pass_expl": 33,
+     "sack_rate": 93,
+     "ppd": 2
+    },
+    "breaks": [],
+    "in_season": [
+     "off.sack_rate +2.0"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.25,
+     "fg40_pct": 0.833,
+     "fg50_share": 0.095,
+     "touchback_rate_pct": 63
+    }
+   },
+   {
+    "season": 2026,
+    "head_coach": "Curt Cignetti",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 60,
+     "secs_per_play_gs": 54,
+     "pass_sr_adj": 78,
+     "rush_sr_adj": 23,
+     "ppd_adj": 69
+    },
+    "def_pct": {
+     "rush_sr": 7,
+     "pass_sr": 18,
+     "pass_expl": 9,
+     "sack_rate": 81,
+     "ppd": 4
+    },
+    "breaks": [],
+    "in_season": []
+   }
+  ],
+  "Texas Tech": [
+   {
+    "season": 2016,
+    "head_coach": "Kliff Kingsbury",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 1,
+     "secs_per_play_gs": 14,
+     "pass_sr_adj": 91,
+     "rush_sr_adj": 57,
+     "ppd_adj": 91
+    },
+    "def_pct": {
+     "rush_sr": 95,
+     "pass_sr": 97,
+     "pass_expl": 83,
+     "sack_rate": 1,
+     "ppd": 100
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.272,
+     "fg40_pct": 0.8,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 78
+    }
+   },
+   {
+    "season": 2017,
+    "head_coach": "Kliff Kingsbury",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 9,
+     "secs_per_play_gs": 19,
+     "pass_sr_adj": 74,
+     "rush_sr_adj": 80,
+     "ppd_adj": 71
+    },
+    "def_pct": {
+     "rush_sr": 65,
+     "pass_sr": 86,
+     "pass_expl": 57,
+     "sack_rate": 2,
+     "ppd": 71
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.346,
+     "fg40_pct": 0.2,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 74
+    }
+   },
+   {
+    "season": 2018,
+    "head_coach": "Kliff Kingsbury",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 5,
+     "secs_per_play_gs": 11,
+     "pass_sr_adj": 89,
+     "rush_sr_adj": 33,
+     "ppd_adj": 64
+    },
+    "def_pct": {
+     "rush_sr": 64,
+     "pass_sr": 71,
+     "pass_expl": 70,
+     "sack_rate": 49,
+     "ppd": 71
+    },
+    "breaks": [],
+    "in_season": [
+     "def.secs_per_play +2.1",
+     "off.pace -2.4"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.317,
+     "fg40_pct": 1.0,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 64
+    }
+   },
+   {
+    "season": 2019,
+    "head_coach": "Matt Wells",
+    "coach_change": true,
+    "off_adj_pct": {
+     "run_share_gs": 13,
+     "secs_per_play_gs": 2,
+     "pass_sr_adj": 51,
+     "rush_sr_adj": 41,
+     "ppd_adj": 57
+    },
+    "def_pct": {
+     "rush_sr": 37,
+     "pass_sr": 73,
+     "pass_expl": 96,
+     "sack_rate": 46,
+     "ppd": 66
+    },
+    "breaks": [],
+    "in_season": [
+     "def.sack_rate -2.0",
+     "off.stuff_rate -2.4"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.364,
+     "fg40_pct": 0.667,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 54
+    }
+   },
+   {
+    "season": 2020,
+    "head_coach": "Matt Wells",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 22,
+     "secs_per_play_gs": 10,
+     "pass_sr_adj": 39,
+     "rush_sr_adj": 83,
+     "ppd_adj": 47
+    },
+    "def_pct": {
+     "rush_sr": 65,
+     "pass_sr": 41,
+     "pass_expl": 9,
+     "sack_rate": 28,
+     "ppd": 74
+    },
+    "breaks": [
+     "def.pass_expl -2.2"
+    ],
+    "in_season": [
+     "def.pass_sr -2.4"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.362,
+     "fg40_pct": 0.5,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 51
+    }
+   },
+   {
+    "season": 2021,
+    "head_coach": "Matt Wells",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 47,
+     "secs_per_play_gs": 53,
+     "pass_sr_adj": 76,
+     "rush_sr_adj": 79,
+     "ppd_adj": 70
+    },
+    "def_pct": {
+     "rush_sr": 34,
+     "pass_sr": 81,
+     "pass_expl": 55,
+     "sack_rate": 15,
+     "ppd": 83
+    },
+    "breaks": [
+     "def.secs_per_play +3.3",
+     "off.secs_per_play +2.9"
+    ],
+    "in_season": [
+     "def.pass_sr +2.0"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.29,
+     "fg40_pct": 0.8,
+     "fg50_share": 0.125,
+     "touchback_rate_pct": 77
+    }
+   },
+   {
+    "season": 2022,
+    "head_coach": "Joey McGuire",
+    "coach_change": true,
+    "off_adj_pct": {
+     "run_share_gs": 23,
+     "secs_per_play_gs": 5,
+     "pass_sr_adj": 21,
+     "rush_sr_adj": 82,
+     "ppd_adj": 60
+    },
+    "def_pct": {
+     "rush_sr": 45,
+     "pass_sr": 36,
+     "pass_expl": 83,
+     "sack_rate": 62,
+     "ppd": 48
+    },
+    "breaks": [
+     "off.pace +4.3"
+    ],
+    "in_season": [
+     "def.pace +2.1",
+     "def.stuff_rate +2.3",
+     "off.pace -2.4"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.304,
+     "fg40_pct": 0.583,
+     "fg50_share": 0.077,
+     "touchback_rate_pct": 65
+    }
+   },
+   {
+    "season": 2023,
+    "head_coach": "Joey McGuire",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 42,
+     "secs_per_play_gs": 8,
+     "pass_sr_adj": 22,
+     "rush_sr_adj": 70,
+     "ppd_adj": 45
+    },
+    "def_pct": {
+     "rush_sr": 55,
+     "pass_sr": 34,
+     "pass_expl": 24,
+     "sack_rate": 44,
+     "ppd": 55
+    },
+    "breaks": [
+     "off.pace -2.6"
+    ],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.348,
+     "fg40_pct": 0.556,
+     "fg50_share": 0.227,
+     "touchback_rate_pct": 75
+    }
+   },
+   {
+    "season": 2024,
+    "head_coach": "Joey McGuire",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 23,
+     "secs_per_play_gs": 5,
+     "pass_sr_adj": 49,
+     "rush_sr_adj": 58,
+     "ppd_adj": 89
+    },
+    "def_pct": {
+     "rush_sr": 52,
+     "pass_sr": 58,
+     "pass_expl": 66,
+     "sack_rate": 27,
+     "ppd": 68
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.284,
+     "fg40_pct": 0.75,
+     "fg50_share": 0.125,
+     "touchback_rate_pct": 66
+    }
+   },
+   {
+    "season": 2025,
+    "head_coach": "Joey McGuire",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 9,
+     "secs_per_play_gs": 7,
+     "pass_sr_adj": 61,
+     "rush_sr_adj": 37,
+     "ppd_adj": 77
+    },
+    "def_pct": {
+     "rush_sr": 1,
+     "pass_sr": 1,
+     "pass_expl": 1,
+     "sack_rate": 73,
+     "ppd": 0
+    },
+    "breaks": [
+     "def.pass_sr -2.2",
+     "def.ppd -2.8",
+     "def.rush_sr -2.5"
+    ],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.249,
+     "fg40_pct": 0.643,
+     "fg50_share": 0.152,
+     "touchback_rate_pct": 83
+    }
+   },
+   {
+    "season": 2026,
+    "head_coach": "Joey McGuire",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 58,
+     "secs_per_play_gs": 9,
+     "pass_sr_adj": 63,
+     "rush_sr_adj": 48,
+     "ppd_adj": 73
+    },
+    "def_pct": {
+     "rush_sr": 3,
+     "pass_sr": 55,
+     "pass_expl": 41,
+     "sack_rate": 84,
+     "ppd": 27
+    },
+    "breaks": [
+     "def.pass_sr +2.1"
+    ],
+    "in_season": [
+     "off.pass_expl +3.1"
+    ]
+   }
+  ],
+  "Iowa": [
+   {
+    "season": 2016,
+    "head_coach": "Kirk Ferentz",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 81,
+     "secs_per_play_gs": 87,
+     "pass_sr_adj": 24,
+     "rush_sr_adj": 78,
+     "ppd_adj": 46
+    },
+    "def_pct": {
+     "rush_sr": 41,
+     "pass_sr": 21,
+     "pass_expl": 13,
+     "sack_rate": 56,
+     "ppd": 6
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.484,
+     "fg40_pct": null,
+     "fg50_share": 0.071,
+     "touchback_rate_pct": 91
+    }
+   },
+   {
+    "season": 2017,
+    "head_coach": "Kirk Ferentz",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 57,
+     "secs_per_play_gs": 79,
+     "pass_sr_adj": 55,
+     "rush_sr_adj": 33,
+     "ppd_adj": 79
+    },
+    "def_pct": {
+     "rush_sr": 48,
+     "pass_sr": 37,
+     "pass_expl": 2,
+     "sack_rate": 53,
+     "ppd": 14
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.43,
+     "fg40_pct": null,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 60
+    }
+   },
+   {
+    "season": 2018,
+    "head_coach": "Kirk Ferentz",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 30,
+     "secs_per_play_gs": 75,
+     "pass_sr_adj": 64,
+     "rush_sr_adj": 9,
+     "ppd_adj": 73
+    },
+    "def_pct": {
+     "rush_sr": 74,
+     "pass_sr": 15,
+     "pass_expl": 2,
+     "sack_rate": 83,
+     "ppd": 6
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.357,
+     "fg40_pct": 0.889,
+     "fg50_share": 0.045,
+     "touchback_rate_pct": 62
+    }
+   },
+   {
+    "season": 2019,
+    "head_coach": "Kirk Ferentz",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 35,
+     "secs_per_play_gs": 90,
+     "pass_sr_adj": 62,
+     "rush_sr_adj": 67,
+     "ppd_adj": 66
+    },
+    "def_pct": {
+     "rush_sr": 39,
+     "pass_sr": 22,
+     "pass_expl": 8,
+     "sack_rate": 74,
+     "ppd": 3
+    },
+    "breaks": [],
+    "in_season": [
+     "def.pace +2.4",
+     "off.pace -2.0",
+     "off.stuff_rate +2.4"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.383,
+     "fg40_pct": 0.778,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 51
+    }
+   },
+   {
+    "season": 2020,
+    "head_coach": "Kirk Ferentz",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 40,
+     "secs_per_play_gs": 65,
+     "pass_sr_adj": 50,
+     "rush_sr_adj": 80,
+     "ppd_adj": 58
+    },
+    "def_pct": {
+     "rush_sr": 27,
+     "pass_sr": 20,
+     "pass_expl": 5,
+     "sack_rate": 62,
+     "ppd": 3
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.385,
+     "fg40_pct": 0.556,
+     "fg50_share": 0.211,
+     "touchback_rate_pct": 84
+    }
+   },
+   {
+    "season": 2021,
+    "head_coach": "Kirk Ferentz",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 51,
+     "secs_per_play_gs": 65,
+     "pass_sr_adj": 16,
+     "rush_sr_adj": 21,
+     "ppd_adj": 28
+    },
+    "def_pct": {
+     "rush_sr": 13,
+     "pass_sr": 12,
+     "pass_expl": 37,
+     "sack_rate": 43,
+     "ppd": 9
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.448,
+     "fg40_pct": 0.846,
+     "fg50_share": 0.214,
+     "touchback_rate_pct": 81
+    }
+   },
+   {
+    "season": 2022,
+    "head_coach": "Kirk Ferentz",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 40,
+     "secs_per_play_gs": 82,
+     "pass_sr_adj": 30,
+     "rush_sr_adj": 31,
+     "ppd_adj": 14
+    },
+    "def_pct": {
+     "rush_sr": 20,
+     "pass_sr": 1,
+     "pass_expl": 0,
+     "sack_rate": 66,
+     "ppd": 1
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.516,
+     "fg40_pct": 0.636,
+     "fg50_share": 0.095,
+     "touchback_rate_pct": 62
+    }
+   },
+   {
+    "season": 2023,
+    "head_coach": "Kirk Ferentz",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 75,
+     "secs_per_play_gs": 73,
+     "pass_sr_adj": 9,
+     "rush_sr_adj": 2,
+     "ppd_adj": 7
+    },
+    "def_pct": {
+     "rush_sr": 9,
+     "pass_sr": 3,
+     "pass_expl": 0,
+     "sack_rate": 46,
+     "ppd": 2
+    },
+    "breaks": [],
+    "in_season": [
+     "def.pace -2.1",
+     "def.sack_rate +2.7"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.522,
+     "fg40_pct": 0.5,
+     "fg50_share": 0.148,
+     "touchback_rate_pct": 93
+    }
+   },
+   {
+    "season": 2024,
+    "head_coach": "Kirk Ferentz",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 95,
+     "secs_per_play_gs": 81,
+     "pass_sr_adj": 11,
+     "rush_sr_adj": 73,
+     "ppd_adj": 54
+    },
+    "def_pct": {
+     "rush_sr": 66,
+     "pass_sr": 47,
+     "pass_expl": 35,
+     "sack_rate": 24,
+     "ppd": 9
+    },
+    "breaks": [
+     "def.pass_expl +2.1",
+     "off.rush_sr +2.2"
+    ],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.413,
+     "fg40_pct": 0.75,
+     "fg50_share": 0.304,
+     "touchback_rate_pct": 59
+    }
+   },
+   {
+    "season": 2025,
+    "head_coach": "Kirk Ferentz",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 84,
+     "secs_per_play_gs": 96,
+     "pass_sr_adj": 26,
+     "rush_sr_adj": 70,
+     "ppd_adj": 64
+    },
+    "def_pct": {
+     "rush_sr": 47,
+     "pass_sr": 21,
+     "pass_expl": 48,
+     "sack_rate": 70,
+     "ppd": 7
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.316,
+     "fg40_pct": 0.688,
+     "fg50_share": 0.214,
+     "touchback_rate_pct": 36
+    }
+   },
+   {
+    "season": 2026,
+    "head_coach": "Kirk Ferentz",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 47,
+     "secs_per_play_gs": 65,
+     "pass_sr_adj": 82,
+     "rush_sr_adj": 66,
+     "ppd_adj": 51
+    },
+    "def_pct": {
+     "rush_sr": 5,
+     "pass_sr": 52,
+     "pass_expl": 24,
+     "sack_rate": 87,
+     "ppd": 1
+    },
+    "breaks": [],
+    "in_season": []
+   }
+  ],
+  "Boise State": [
+   {
+    "season": 2016,
+    "head_coach": "Bryan Harsin",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 30,
+     "secs_per_play_gs": 30,
+     "pass_sr_adj": 93,
+     "rush_sr_adj": 81,
+     "ppd_adj": 83
+    },
+    "def_pct": {
+     "rush_sr": 50,
+     "pass_sr": 34,
+     "pass_expl": 24,
+     "sack_rate": 50,
+     "ppd": 25
+    },
+    "breaks": [],
+    "in_season": [
+     "def.run_share +2.9"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.314,
+     "fg40_pct": null,
+     "fg50_share": 0.0,
+     "touchback_rate_pct": 79
+    }
+   },
+   {
+    "season": 2017,
+    "head_coach": "Bryan Harsin",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 45,
+     "secs_per_play_gs": 62,
+     "pass_sr_adj": 86,
+     "rush_sr_adj": 51,
+     "ppd_adj": 85
+    },
+    "def_pct": {
+     "rush_sr": 25,
+     "pass_sr": 64,
+     "pass_expl": 4,
+     "sack_rate": 58,
+     "ppd": 21
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.358,
+     "fg40_pct": 0.4,
+     "fg50_share": 0.043,
+     "touchback_rate_pct": 84
+    }
+   },
+   {
+    "season": 2018,
+    "head_coach": "Bryan Harsin",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 16,
+     "secs_per_play_gs": 49,
+     "pass_sr_adj": 91,
+     "rush_sr_adj": 84,
+     "ppd_adj": 92
+    },
+    "def_pct": {
+     "rush_sr": 36,
+     "pass_sr": 29,
+     "pass_expl": 59,
+     "sack_rate": 94,
+     "ppd": 25
+    },
+    "breaks": [],
+    "in_season": [
+     "def.rush_sr +2.2"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.316,
+     "fg40_pct": 0.286,
+     "fg50_share": 0.05,
+     "touchback_rate_pct": 81
+    }
+   },
+   {
+    "season": 2019,
+    "head_coach": "Bryan Harsin",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 39,
+     "secs_per_play_gs": 48,
+     "pass_sr_adj": 56,
+     "rush_sr_adj": 74,
+     "ppd_adj": 80
+    },
+    "def_pct": {
+     "rush_sr": 38,
+     "pass_sr": 25,
+     "pass_expl": 23,
+     "sack_rate": 67,
+     "ppd": 34
+    },
+    "breaks": [],
+    "in_season": [
+     "def.secs_per_play -2.4"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.335,
+     "fg40_pct": 0.667,
+     "fg50_share": 0.105,
+     "touchback_rate_pct": 74
+    }
+   },
+   {
+    "season": 2020,
+    "head_coach": "Bryan Harsin",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 26,
+     "secs_per_play_gs": 68,
+     "pass_sr_adj": 84,
+     "rush_sr_adj": 62,
+     "ppd_adj": 87
+    },
+    "def_pct": {
+     "rush_sr": 15,
+     "pass_sr": 6,
+     "pass_expl": 76,
+     "sack_rate": 84,
+     "ppd": 47
+    },
+    "breaks": [],
+    "in_season": [
+     "def.run_share -3.5",
+     "def.rush_sr -3.3",
+     "def.stuff_rate +2.6",
+     "off.pass_sr -2.2",
+     "off.rush_expl -2.3",
+     "off.stuff_rate +2.0"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.429,
+     "fg40_pct": null,
+     "fg50_share": 0.25,
+     "touchback_rate_pct": 78
+    }
+   },
+   {
+    "season": 2021,
+    "head_coach": "Andy Avalos",
+    "coach_change": true,
+    "off_adj_pct": {
+     "run_share_gs": 22,
+     "secs_per_play_gs": 14,
+     "pass_sr_adj": 91,
+     "rush_sr_adj": 50,
+     "ppd_adj": 66
+    },
+    "def_pct": {
+     "rush_sr": 21,
+     "pass_sr": 16,
+     "pass_expl": 79,
+     "sack_rate": 77,
+     "ppd": 10
+    },
+    "breaks": [],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.34,
+     "fg40_pct": 0.857,
+     "fg50_share": 0.036,
+     "touchback_rate_pct": 47
+    }
+   },
+   {
+    "season": 2022,
+    "head_coach": "Andy Avalos",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 79,
+     "secs_per_play_gs": 45,
+     "pass_sr_adj": 53,
+     "rush_sr_adj": 72,
+     "ppd_adj": 81
+    },
+    "def_pct": {
+     "rush_sr": 11,
+     "pass_sr": 2,
+     "pass_expl": 87,
+     "sack_rate": 78,
+     "ppd": 17
+    },
+    "breaks": [],
+    "in_season": [
+     "off.pass_expl +2.1"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.383,
+     "fg40_pct": 0.889,
+     "fg50_share": 0.037,
+     "touchback_rate_pct": 31
+    }
+   },
+   {
+    "season": 2023,
+    "head_coach": "Andy Avalos",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 87,
+     "secs_per_play_gs": 67,
+     "pass_sr_adj": 46,
+     "rush_sr_adj": 89,
+     "ppd_adj": 83
+    },
+    "def_pct": {
+     "rush_sr": 44,
+     "pass_sr": 42,
+     "pass_expl": 67,
+     "sack_rate": 58,
+     "ppd": 37
+    },
+    "breaks": [],
+    "in_season": [
+     "def.pass_expl -2.2",
+     "def.ppd -2.0"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.333,
+     "fg40_pct": 0.909,
+     "fg50_share": 0.185,
+     "touchback_rate_pct": 48
+    }
+   },
+   {
+    "season": 2024,
+    "head_coach": "Spencer Danielson",
+    "coach_change": true,
+    "off_adj_pct": {
+     "run_share_gs": 62,
+     "secs_per_play_gs": 50,
+     "pass_sr_adj": 86,
+     "rush_sr_adj": 47,
+     "ppd_adj": 91
+    },
+    "def_pct": {
+     "rush_sr": 17,
+     "pass_sr": 17,
+     "pass_expl": 47,
+     "sack_rate": 100,
+     "ppd": 33
+    },
+    "breaks": [
+     "def.sack_rate +2.0"
+    ],
+    "in_season": [],
+    "special_teams": {
+     "punts_per_drive": 0.301,
+     "fg40_pct": 0.625,
+     "fg50_share": 0.056,
+     "touchback_rate_pct": 24
+    }
+   },
+   {
+    "season": 2025,
+    "head_coach": "Spencer Danielson",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 61,
+     "secs_per_play_gs": 52,
+     "pass_sr_adj": 39,
+     "rush_sr_adj": 41,
+     "ppd_adj": 56
+    },
+    "def_pct": {
+     "rush_sr": 33,
+     "pass_sr": 4,
+     "pass_expl": 61,
+     "sack_rate": 56,
+     "ppd": 31
+    },
+    "breaks": [
+     "def.sack_rate -2.3"
+    ],
+    "in_season": [
+     "def.pass_expl -2.4"
+    ],
+    "special_teams": {
+     "punts_per_drive": 0.322,
+     "fg40_pct": 0.5,
+     "fg50_share": 0.176,
+     "touchback_rate_pct": 91
+    }
+   },
+   {
+    "season": 2026,
+    "head_coach": "Spencer Danielson",
+    "coach_change": false,
+    "off_adj_pct": {
+     "run_share_gs": 77,
+     "secs_per_play_gs": 90,
+     "pass_sr_adj": 77,
+     "rush_sr_adj": 62,
+     "ppd_adj": 91
+    },
+    "def_pct": {
+     "rush_sr": 47,
+     "pass_sr": 42,
+     "pass_expl": 80,
+     "sack_rate": 48,
+     "ppd": 59
+    },
+    "breaks": [],
+    "in_season": [
+     "off.pass_expl +2.3"
+    ]
+   }
+  ]
+ },
+ "break_alignment": {
+  "coach_change_seasons": 15,
+  "with_offensive_style_break": 1,
+  "other_seasons": 104,
+  "other_with_offensive_style_break": 3,
+  "mean_abs_pct_change": {
+   "run_share_gs": {
+    "coach_change": {
+     "n": 15,
+     "mean_abs_change": 29.1
+    },
+    "other": {
+     "n": 103,
+     "mean_abs_change": 19.8
+    }
+   },
+   "secs_per_play_gs": {
+    "coach_change": {
+     "n": 15,
+     "mean_abs_change": 29.9
+    },
+    "other": {
+     "n": 103,
+     "mean_abs_change": 19.2
+    }
+   },
+   "pass_sr_adj": {
+    "coach_change": {
+     "n": 15,
+     "mean_abs_change": 22.2
+    },
+    "other": {
+     "n": 103,
+     "mean_abs_change": 24.7
+    }
+   },
+   "rush_sr_adj": {
+    "coach_change": {
+     "n": 15,
+     "mean_abs_change": 24.7
+    },
+    "other": {
+     "n": 103,
+     "mean_abs_change": 23.1
+    }
+   },
+   "ppd_adj": {
+    "coach_change": {
+     "n": 15,
+     "mean_abs_change": 21.1
+    },
+    "other": {
+     "n": 103,
+     "mean_abs_change": 21.3
+    }
+   }
+  }
+ }
+}
