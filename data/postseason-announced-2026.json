@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-18T23:51:33.995287+00:00",
+ "retrieved_at": "2026-12-19T00:22:15.585061+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -8,7 +8,7 @@
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
  "unreadable": [
-  "North Dakota State: TimeoutError"
+  "Kansas State: RemoteDisconnected"
  ],
  "games": [
   {
@@ -907,10 +907,14 @@
    "away": "Ohio",
    "neutral_site": true,
    "start_date": "2027-01-02T21:30:00Z",
-   "venue": "Snoop Dogg Arizona Bowl (Tucson, Ariz.)",
+   "venue": "Tucson, Ariz.",
    "label": "",
    "status": "verified",
    "sources": [
+    {
+     "publisher": "https://gobison.com",
+     "url": "https://gobison.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
     {
      "publisher": "https://ohiobobcats.com",
      "url": "https://ohiobobcats.com/calendar.ashx/calendar.ics?sport_id=3"
