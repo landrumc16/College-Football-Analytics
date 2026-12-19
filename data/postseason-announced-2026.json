@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-19T00:22:15.585061+00:00",
+ "retrieved_at": "2026-12-19T02:23:52.404786+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -8,7 +8,7 @@
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
  "unreadable": [
-  "Kansas State: RemoteDisconnected"
+  "Boise State: TimeoutError"
  ],
  "games": [
   {
@@ -192,14 +192,10 @@
    "away": "Boise State",
    "neutral_site": false,
    "start_date": "2026-12-19T20:30:00Z",
-   "venue": "Austin, Texas",
+   "venue": "Austin, Texas, DKR-Texas Memorial Stadium",
    "label": "",
    "status": "verified",
    "sources": [
-    {
-     "publisher": "https://broncosports.com",
-     "url": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2"
-    },
     {
      "publisher": "https://texaslonghorns.com",
      "url": "https://texaslonghorns.com/calendar.ashx/calendar.ics?sport_id=2"
