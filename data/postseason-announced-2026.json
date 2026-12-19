@@ -1,26 +1,27 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-19T09:28:40.733075+00:00",
+ "retrieved_at": "2026-12-19T09:59:22.170539+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [
-  "Army: TimeoutError",
-  "Kansas State: RemoteDisconnected"
- ],
+ "unreadable": [],
  "games": [
   {
    "home": "Army",
    "away": "Navy",
    "neutral_site": true,
    "start_date": "2026-12-12T20:00:00Z",
-   "venue": "East Rutherford, N.J.",
+   "venue": "East Rutherford, N.J., MetLife Stadium",
    "label": "",
    "status": "verified",
    "sources": [
+    {
+     "publisher": "https://goarmywestpoint.com",
+     "url": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
     {
      "publisher": "https://navysports.com",
      "url": "https://navysports.com/calendar.ashx/calendar.ics?sport_id=2"
@@ -630,10 +631,14 @@
    "away": "Virginia Tech",
    "neutral_site": true,
    "start_date": "2026-12-28T19:00:00Z",
-   "venue": "Annapolis, Md. / Freedom Mortgage Military Bowl",
+   "venue": "Annapolis, Md., Navy-Marine Corps Memorial Stadium",
    "label": "",
    "status": "verified",
    "sources": [
+    {
+     "publisher": "https://goarmywestpoint.com",
+     "url": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
     {
      "publisher": "https://theacc.com",
      "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
