@@ -459,3 +459,16 @@ def test_a_scheduled_run_dropped_behind_an_active_run_is_not_reported_as_missed(
     assert "missed-schedule:event-watcher.yml" not in keys
     finished = {"event-watcher.yml": [{**r, "status": "completed"} for r in active["event-watcher.yml"]]}
     assert "missed-schedule:event-watcher.yml" in {a["key"] for a in fm.assess(now, **_state(now, crons=crons, runs=finished))}
+
+
+def test_no_overdue_poll_alert_after_selection_day():
+    """Dec 13, 2026: 'week 16 AP/Coaches poll overdue' was a false alarm; the last regular-season poll is week 15."""
+    now = datetime(2026, 12, 13, 22, 40, tzinfo=timezone.utc)
+    state = _state(now)
+    state["snapshot"] = {**state["snapshot"], "games": state["snapshot"]["games"] + [
+        {"game_id": 90, "week": 14, "start_date": "2026-12-06T01:00:00Z", "completed": True},
+        {"game_id": 91, "week": 15, "start_date": "2026-12-12T20:00:00Z", "completed": True}]}
+    state["live_polls"] = {**state["live_polls"], "poll_weeks": {"ap_top25": 15, "coaches_top25": 15}}
+    assert not {a["key"] for a in fm.assess(now, **state)} & {"poll-overdue:ap_top25:16", "poll-overdue:coaches_top25:16"}
+    state["live_polls"] = {**state["live_polls"], "poll_weeks": {"ap_top25": 14, "coaches_top25": 15}}
+    assert "poll-overdue:ap_top25:15" in {a["key"] for a in fm.assess(now, **state)}

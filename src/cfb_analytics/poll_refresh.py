@@ -8,6 +8,17 @@ from .quota_client import urlopen
 from zoneinfo import ZoneInfo
 
 CFP_DATES = {(11, 10), (11, 17), (11, 24), (12, 1), (12, 6)}
+# CFP selection day. The regular-season AP/Coaches polls end with that day's release; the next poll is the final
+# postseason poll. CFBD rankings records (2014: polls through week 16, none after the week-16 Army-Navy game; 2015:
+# through week 15, none after week 15) show no poll after the last regular-season week. Add each season's date when it
+# is announced; a season without one keeps the plain weekly expectation.
+SELECTION_DAYS = {2026: date(2026, 12, 6)}
+
+
+def regular_polls_end(when):
+    """The last day a regular-season AP/Coaches poll is released for the season containing `when`, or None."""
+    local = when.astimezone(ZoneInfo("America/Chicago"))
+    return SELECTION_DAYS.get(local.year if local.month >= 7 else local.year - 1)
 
 def release_window(now):
     local = now.astimezone(ZoneInfo("America/Chicago"))
@@ -92,7 +103,9 @@ def expected_poll_week(now, games):
             kickoff = datetime.fromisoformat(str(g["start_date"]).replace("Z", "+00:00"))
             if kickoff <= now:
                 last[g["week"]] = max(last.get(g["week"], kickoff), kickoff)
-    released = [week for week, kickoff in last.items() if poll_due_at(kickoff) <= now]
+    end = regular_polls_end(now)
+    released = [week for week, kickoff in last.items() if poll_due_at(kickoff) <= now
+                and (end is None or poll_due_at(kickoff).astimezone(ZoneInfo("America/Chicago")).date() <= end)]
     return max(released) + 1 if released else None
 
 

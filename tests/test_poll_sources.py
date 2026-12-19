@@ -237,3 +237,23 @@ def test_published_poll_snapshot_uses_the_sites_team_names():
     snap = json.loads((ROOT / 'data/poll-2026-snapshot.json').read_text())
     for key in ('ap_top25', 'coaches_top25', 'cfp_top25'):
         assert {r['team'] for r in snap.get(key, [])} <= KNOWN, key
+
+
+def test_no_regular_season_poll_after_cfp_selection_day():
+    """Dec 13, 2026: the monitor expected a week-16 AP/Coaches poll after the Army-Navy week. CFBD records show none
+    exists (2014 and 2015 polls end with the selection-day release); the selection-day poll stays required."""
+    from datetime import datetime, timezone
+    from cfb_analytics import event_calendar as cal
+    games = {'games': [{'week': 14, 'start_date': '2026-12-05T20:00:00Z'}, {'week': 14, 'start_date': '2026-12-06T01:00:00Z'},
+                       {'week': 15, 'start_date': '2026-12-12T20:00:00Z'}]}
+    selection_afternoon = datetime(2026, 12, 6, 18, 0, tzinfo=timezone.utc)
+    after_army_navy = datetime(2026, 12, 13, 22, 40, tzinfo=timezone.utc)
+    assert poll_refresh.expected_poll_week(selection_afternoon, games) == 15        # selection-day poll still due
+    assert poll_refresh.expected_poll_week(after_army_navy, games) == 15            # no week-16 poll
+    assert cal.expected_poll_week(games, selection_afternoon) == 15
+    assert cal.expected_poll_week(games, after_army_navy) == 15
+    assert not poll_refresh.poll_check_needed(after_army_navy, {'poll_weeks': {'ap_top25': 15, 'coaches_top25': 15}}, games)
+    assert poll_refresh.poll_check_needed(after_army_navy, {'poll_weeks': {'ap_top25': 14, 'coaches_top25': 15}}, games)
+    # A season without a recorded selection day keeps the plain weekly expectation.
+    later = {'games': [{'week': 15, 'start_date': '2027-12-11T20:00:00Z'}]}
+    assert poll_refresh.expected_poll_week(datetime(2027, 12, 12, 22, 0, tzinfo=timezone.utc), later) == 16
