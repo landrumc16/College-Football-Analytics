@@ -1,0 +1,17 @@
+{
+  "release": "2027-28 24-team College Football Playoff in the simulation engines (owner-mandated launch requirement, 2026-12-19); merge only with owner approval of the final tested SHA",
+  "head_ref": "launch/cfp-24-team-2027",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/cfp.py": {
+      "sha256": "7fabb8cf2e95004380690cda78f261ff05171b2e00d362917a37c77d6b74d76d",
+      "reason": "Season-specific bracket rules: a 2027 entry (24 teams, five automatic bids, eight byes, two campus rounds) from the official announcement, with unconfirmed points listed; the bracket is generated from field size and byes with the incumbent draw and argument order, so every 12-team output is byte-identical (verified for no rules, 2026 rules, overrides and the official field); the rating and game-prediction methodology is unchanged"
+    },
+    "web/src/scenarios.ts": {
+      "sha256": "14833a5f58ef79aa35bb57e2711e7afa91f83f6bf888ed3d7f07fc17deca60f7",
+      "reason": "Browser port of the same season-specific bracket (exact Python parity for 12 and 24 teams, fixture-tested); no timing regression"
+    }
+  }
+}

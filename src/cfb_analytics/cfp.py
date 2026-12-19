@@ -35,9 +35,39 @@ CFP_SELECTION_RULES = {2026: {
     'power_conferences': ['ACC', 'Big 12', 'Big Ten', 'SEC'],
     'group_conferences': ['American', 'Conference USA', 'MAC', 'Mountain West', 'Pac-12', 'Sun Belt'],
     'ranked_independent': 'Notre Dame', 'ranked_independent_top': 12, 'field_size': 12,
+}, 2027: {
+    # 24-team format, 2027-28 through 2031-32 (CFP announcement Nov. 9, 2026, as published by NCAA.com Nov. 10, 2026:
+    # https://www.ncaa.com/news/football/article/2026-11-10/college-football-playoff-expand-24-teams-2027-28-season).
+    # Stated: ACC, Big Ten, Big 12 and SEC champions; the highest-ranked team from the six group conferences; the 19
+    # highest-ranked remaining teams; seeds 1-8 have byes and host second-round games on campus; seeds 9-16 host
+    # 9-24, 10-23, ..., 16-17; quarterfinals and semifinals at the six bowl partners. No independent provision is stated.
+    # See CFP_FORMAT_UNCONFIRMED for what the announcement leaves open.
+    'power_conferences': ['ACC', 'Big 12', 'Big Ten', 'SEC'],
+    'group_conferences': ['American', 'Conference USA', 'MAC', 'Mountain West', 'Pac-12', 'Sun Belt'],
+    'ranked_independent': None, 'ranked_independent_top': 0, 'field_size': 24, 'byes': 8, 'campus_rounds': 2,
 }}
+# Assumptions the 2027 model makes where the published announcement is silent. Each is shown with 2027 outputs and must
+# be replaced by the official rule when the CFP publishes it (the CFP's own format page could not be read: bot protection).
+CFP_FORMAT_UNCONFIRMED = {2027: [
+    "Seeding: straight by ranking (as in 2025-26); the announcement does not say how seeds 1-24 are assigned.",
+    "Second round: fixed bracket, seed 1 hosts the 16-17 winner, 2 hosts 15-18, ... 8 hosts 9-24; not stated.",
+    "Quarterfinals and semifinals: fixed bracket by seed line (1-8, 4-5, 2-7, 3-6), no reseeding; bowl assignments "
+    "not stated.",
+    "Conference champions: each conference will determine its process (details to be announced); the model keeps "
+    "verified championship games where recorded and otherwise a game between the two leading conference-win teams.",
+    "Dates: only the end of the regular season (Nov. 27, 2027), the CFP starting the first full week of December and "
+    "the title game (Jan. 24, 2028, New Orleans) are stated; selection day and round dates are not.",
+]}
 
 
+def bracket_rules(selection_rules):
+    """Field size, number of byes and number of campus rounds; the 12-team values when the rules do not say."""
+    rules = selection_rules or {}
+    return rules.get('field_size', 12), rules.get('byes', 4), rules.get('campus_rounds', 1 if selection_rules else 0)
+
+
+# Bracket stage reached, by the number of teams still alive in it.
+ROUND_KEYS = {16: 'second_round', 8: 'quarterfinal', 4: 'semifinal', 2: 'final'}
 IMPACT_MIN_SEASONS = 200          # conditional shares need at least this many simulated seasons with that result
 IMPACT_MIN_CHANGE = 0.02           # effects smaller than two percentage points are not listed
 IMPACT_MIN_Z = 3.0                 # ... nor any not clearly larger than simulation noise (three standard errors)
@@ -149,8 +179,9 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
         raise ValueError("at least one team is required")
     if scale <= 0:
         raise ValueError("probability scale must be positive")
-    if len(teams) < 12:
-        raise ValueError("CFP simulation requires at least 12 eligible teams")
+    field_size, byes, campus_rounds = bracket_rules(selection_rules)
+    if len(teams) < field_size:
+        raise ValueError(f"CFP simulation requires at least {field_size} eligible teams")
     for name, team in teams.items():
         if not isinstance(team["rating"], (int, float)) or not isfinite(team["rating"]):
             raise ValueError(f"Invalid rating for {name}")
@@ -179,9 +210,9 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
     if official_field is not None:
         official_seeds = list(official_field["seeds"])
         official_automatic = set(official_field.get("automatic") or ())
-        if len(official_seeds) != 12 or len(set(official_seeds)) != 12 or any(n not in teams for n in official_seeds) \
-                or not official_automatic <= set(official_seeds):
-            raise ValueError("official_field must name 12 distinct modeled teams in seed order")
+        if len(official_seeds) != field_size or len(set(official_seeds)) != field_size \
+                or any(n not in teams for n in official_seeds) or not official_automatic <= set(official_seeds):
+            raise ValueError(f"official_field must name {field_size} distinct modeled teams in seed order")
     if selection_rules:
         power, group = set(selection_rules["power_conferences"]), set(selection_rules["group_conferences"])
     rng = random_source if random_source is not None else Random(seed)
@@ -308,31 +339,34 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
             for index, winner in enumerate(results):
                 outcome_counts[index, winner] += 1
                 outcome_field[index, winner].update(field)
-                outcome_bye[index, winner].update(field[:4])
+                outcome_bye[index, winner].update(field[:byes])
         for i, n in enumerate(field):
             seed_counts[n][i + 1] += 1
             totals[n]["cfp_field"] += 1
             totals[n]["automatic_bid" if n in automatic else "at_large_bid"] += 1
-            if i < 4:
+            if i < byes:
                 totals[n]["first_round_bye"] += 1
-        if len(field) != 12:
+        if len(field) != field_size:
             continue
         def game(a, b, edge=0.0):
             p = win_probability_from_rating_gap(teams[a]["rating"]-teams[b]["rating"]+edge, scale)
             return a if rng.random() < p else b
-        # Seeds 5-12, 6-11, 7-10, 8-9; winners play 4,3,2,1. Under the 2026 rules first-round games are played at the
-        # higher seed's home field (later rounds at neutral bowl sites); otherwise all rounds are neutral (incumbent).
-        first_round_edge = home_edge if selection_rules else 0.0
-        round_one = [game(field[a-1],field[b-1],first_round_edge) for a,b in ((5,12),(6,11),(7,10),(8,9))]
-        for n in field[:4] + round_one:
-            totals[n]["quarterfinal"] += 1
-        quarter = [game(field[a-1],n) for a,n in zip((4,3,2,1),round_one)]
-        for n in quarter:
-            totals[n]["semifinal"] += 1
-        semis = [game(quarter[0],quarter[3]), game(quarter[1],quarter[2])]
-        for n in semis:
-            totals[n]["final"] += 1
-        title_counts[game(*semis)] += 1
+        # First round: seed byes+1+k hosts seed field_size-k (12 teams: 5-12, 6-11, 7-10, 8-9; 24 teams: 9-24 ... 16-17).
+        # Bye seeds byes-k then meet those winners (4,3,2,1 or 8,...,1); each later round pairs the list's ends (the
+        # fixed bracket by seed line, no reseeding). Campus rounds give the higher seed the home edge; the rest are
+        # neutral (12 teams, 2026 rules: first round only; 24 teams: first and second rounds; incumbent: none). The
+        # draw order and argument order are the incumbent's, so 12-team results are unchanged.
+        round_one = [game(field[byes+k], field[field_size-1-k], home_edge if campus_rounds >= 1 else 0.0)
+                     for k in range((field_size - byes) // 2)]
+        for n in field[:byes] + round_one:
+            totals[n][ROUND_KEYS[byes + len(round_one)]] += 1
+        alive = [game(field[byes-1-k], winner, home_edge if campus_rounds >= 2 else 0.0)
+                 for k, winner in enumerate(round_one)]
+        while len(alive) > 1:
+            for n in alive:
+                totals[n][ROUND_KEYS[len(alive)]] += 1
+            alive = [game(alive[i], alive[-1-i]) for i in range(len(alive) // 2)]
+        title_counts[alive[0]] += 1
     def percentile_win(histogram, percentile):
         target = simulations * percentile
         count = 0
@@ -382,6 +416,9 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
     rule_text = ("Official 2026 CFP rules: ACC, Big Ten, Big 12 and SEC champions, the highest-ranked team from the American, Conference USA, MAC, Mountain West, Pac-12 and Sun Belt (champion or not) and Notre Dame if ranked in the top 12 receive automatic bids; the rest are at-large; straight seeding with byes for the top four; first-round games at the higher seed's home field, later rounds at neutral sites. "
                  + (f"Group-bid wording follows the NCAA.com 2026-27 format article; the CFP's own protocol text could not be verified. If the bid instead goes to the highest-ranked group champion, no team's playoff chance changes by more than {sensitivity['max_cfp_field_difference'] * 100:.1f} percentage points. " if sensitivity else "")
                  + "Ranked means the model's projected-win/rating score, not the committee's ranking; committee decisions and conference tiebreakers not modeled.") if selection_rules else None
+    rule_text = ("Official 2027-28 CFP format (24 teams): ACC, Big Ten, Big 12 and SEC champions and the highest-ranked team from the American, Conference USA, MAC, Mountain West, Pac-12 and Sun Belt receive automatic bids; the 19 highest-ranked remaining teams are at-large; seeds 1-8 have byes and host second-round games on campus; seeds 9-16 host first-round games against seeds 17-24; quarterfinals and later rounds at neutral sites. "
+                 "Not yet published, and assumed here: " + " ".join(CFP_FORMAT_UNCONFIRMED[2027]) + " "
+                 "Ranked means the model's projected-win/rating score, not the committee's ranking; committee decisions and conference tiebreakers not modeled.") if field_size == 24 else rule_text
     return {
         "simulations": simulations, "seed": seed,
         "scenario": "current_model_probabilities",
@@ -403,7 +440,8 @@ def simulate_cfp(teams, games, *, simulations=10000, seed=2026,
              "most_likely_seed": (max(seed_counts[n], key=lambda seed: (seed_counts[n][seed], -seed)) if seed_counts[n] else None),
              "average_seed_when_selected": (round(sum(seed * count for seed, count in seed_counts[n].items()) / sum(seed_counts[n].values()), 2) if seed_counts[n] else None),
              "bowl_eligible": round(sum(count for wins, count in win_histograms[n].items() if wins >= 6) / simulations, 4),
-             **{k: round(totals[n][k]/simulations, 4) for k in ("conference_title","cfp_field","first_round_bye","quarterfinal","semifinal","final")},
+             **{k: round(totals[n][k]/simulations, 4) for k in ("conference_title","cfp_field","first_round_bye")
+                 + (("second_round",) if field_size > 12 else ()) + ("quarterfinal","semifinal","final")},
              "national_title": round(title_counts[n]/simulations, 4),
              **({k: round(totals[n][k]/simulations, 4) for k in ("automatic_bid", "at_large_bid")} if selection_rules else {})}
             for n in sorted(names, key=lambda n:(-title_counts[n],n))
