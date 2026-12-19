@@ -28,13 +28,24 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ('inbox', 'schedule', 'sources', 'state', 'output', 'archive'):
         p.add_argument('--'+name, required=True, type=Path)
-    p.add_argument('--cfbd-snapshot', type=Path)
+    p.add_argument('--cfbd-snapshot', type=Path, action='append', default=[],
+                   help='retained CFBD snapshot(s) to reconcile against (regular season and postseason); repeatable')
+    p.add_argument('--postseason', type=Path,
+                   help='retained postseason calendar (data/cfbd-2026-postseason.json): bowls and CFP become eligible (issue #230)')
     p.add_argument('--expected-batch')
     p.add_argument('--reconcile-only', action='store_true')
     p.add_argument('--confirmed-games', type=Path)
     a = p.parse_args()
     schedule = json.loads(a.schedule.read_text())
-    if isinstance(schedule, dict): schedule = schedule['schedule']
+    if isinstance(schedule, dict):
+        report, schedule = schedule, schedule['schedule']
+    else:
+        report = None
+    if a.postseason and a.postseason.exists():
+        from .postseason import rapid_schedule, fbs_teams
+        listed = {str(g['game_id']) for g in schedule}
+        fbs = fbs_teams(report) or {t for g in schedule for t in (g['home'], g['away'])}
+        schedule = schedule + [g for g in rapid_schedule(json.loads(a.postseason.read_text()), fbs) if str(g['game_id']) not in listed]
     registry = json.loads(a.sources.read_text())
     state = json.loads(a.state.read_text()) if a.state.exists() else None
     revision = state['revision'] if state else 0
@@ -61,8 +72,9 @@ def main():
             print(f"Superseded observation acknowledged: game {observation.get('game_id')} already verified with the same score")
             continue
         state = transition(state, observation, schedule, sources)
-    if a.cfbd_snapshot and state:
-        snapshot = json.loads(a.cfbd_snapshot.read_text())
+    for snapshot_path in a.cfbd_snapshot:
+        if not state or not snapshot_path.exists(): continue
+        snapshot = json.loads(snapshot_path.read_text())
         games = snapshot.get('games', snapshot.get('schedule', [])) if isinstance(snapshot, dict) else snapshot
         source = 'https://api.collegefootballdata.com/games'
         for game in games:

@@ -275,6 +275,9 @@ def authorized_sources(registry, observations):
 ADAPTIVE_SETTLE = timedelta(minutes=210)        # measured: no confirmation earlier than kickoff + 3h31m
 ADAPTIVE_FIRST_RETRY = timedelta(minutes=6)
 ADAPTIVE_MAX_RETRY = timedelta(minutes=20)
+# Postseason finals stay researchable for a week: official calendars keep result lines, and a final missed while the
+# postseason was not monitored (issue #230) must still be recovered. Regular-season games keep the 12-hour window.
+POSTSEASON_HORIZON = timedelta(days=7)
 
 
 def retry_after(count):
@@ -300,7 +303,8 @@ def due_games(schedule, state, now, attempts=None, *, settle=ADAPTIVE_SETTLE, ho
         if game.get('completed') or not game.get('start_date') or str(game['game_id']) in known:
             continue
         kickoff = _parse(game['start_date'])
-        if kickoff is None or not kickoff + settle <= now <= kickoff + horizon:
+        limit = max(horizon, POSTSEASON_HORIZON) if game.get('season_type') == 'postseason' else horizon
+        if kickoff is None or not kickoff + settle <= now <= kickoff + limit:
             continue
         previous = attempts.get(str(game['game_id']))
         if previous:
@@ -476,10 +480,15 @@ def utcnow():
 
 # --- Watcher integration ----------------------------------------------------------------------------------------
 
-def research_schedule(report_schedule, cfbd_games):
-    """Canonical report identities (what the publisher validates) plus CFBD kickoff times for event windows."""
+def research_schedule(report_schedule, cfbd_games, postseason=()):
+    """Canonical report identities (what the publisher validates) plus CFBD kickoff times for event windows.
+
+    ``postseason`` adds the retained postseason calendar rows (bowls and CFP; see ``postseason.rapid_schedule``), so
+    their finals are researched and published through the same verified path (issue #230)."""
     kickoffs = {str(g['game_id']): g.get('start_date') for g in cfbd_games}
-    return [dict(g, start_date=g.get('start_date') or kickoffs.get(str(g['game_id']))) for g in report_schedule]
+    rows = [dict(g, start_date=g.get('start_date') or kickoffs.get(str(g['game_id']))) for g in report_schedule]
+    listed = {str(g['game_id']) for g in rows}
+    return rows + [dict(g) for g in postseason if str(g['game_id']) not in listed]
 
 
 def publish_batch_github(providers, envelope):

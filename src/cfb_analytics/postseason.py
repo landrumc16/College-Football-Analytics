@@ -13,6 +13,7 @@ postseason games are already known. A failed call keeps the last good files.
 """
 import json
 import os
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request
@@ -26,6 +27,21 @@ DATA = Path(f"data/cfbd-{SEASON}-postseason.json")
 PUBLIC = Path(f"web/public/postseason-{SEASON}.json")
 REPORT = Path(f"data/season-{SEASON}-report.json")
 ALIASES = {"Miami": "Miami (FL)", "App State": "Appalachian State", "Sam Houston": "Sam Houston State", "UL Monroe": "ULM"}
+
+
+def rapid_schedule(snap, fbs):
+    """Postseason games eligible for rapid finals: FBS against FBS only (FCS, Division II and III championships and the
+    Celebration Bowl are not published), in the identity shape the rapid publisher validates. Needs no CFBD call: the
+    retained calendar already lists every announced bowl and CFP game with its kickoff."""
+    fbs = set(fbs)
+    return [{"game_id": g["game_id"], "week": g.get("week"), "home": g["home"], "away": g["away"],
+             "neutral_site": g.get("neutral_site"), "completed": bool(g.get("completed")), "home_score": g.get("home_score"),
+             "away_score": g.get("away_score"), "start_date": g.get("start_date"), "season_type": "postseason"}
+            for g in (snap or {}).get("games", []) if g.get("home") in fbs and g.get("away") in fbs]
+
+
+def fbs_teams(report):
+    return {r["team"] for r in (report or {}).get("rankings", [])}
 
 
 def fetch(season, key):
@@ -136,6 +152,90 @@ def merge_announced(doc, announced, report, scheduled=()):
     return dict(doc, games=games)
 
 
+FAST = Path("web/public/fast-results.json")
+CFP_ROUND = re.compile(r"\b(CFP|College Football Playoff) (First Round|Quarterfinal|Semifinal|National Championship)\b", re.I)
+
+
+def keep_pregame(doc, previous):
+    """A completed game keeps the forecast published before it was played. `public` computes forecasts only for games
+    not yet completed, so without this a final would erase its own archived pregame prediction (issue #230)."""
+    before = {str(g["game_id"]): g.get("prediction") for g in (previous or {}).get("games", []) if g.get("prediction")}
+    games = [dict(g, prediction=before[str(g["game_id"])]) if g.get("completed") and not g.get("prediction")
+             and str(g["game_id"]) in before else g for g in doc.get("games", [])]
+    return dict(doc, games=games)
+
+
+def apply_rapid(doc, fast):
+    """Publish verified rapid finals (official school and conference calendars; web/public/fast-results.json) on the
+    postseason games they belong to. Matching is by game ID with identical home and away teams, so a result can never
+    create a game or attach to another one. A game the retained CFBD calendar already shows as final keeps that score
+    (CFBD reconciles; a conflicting secondary result was already refused by the rapid publisher). Disputed results are
+    not shown as finals. The pregame forecast stays on the game."""
+    events = {str(e["game_id"]): e for e in (fast or {}).get("events", []) if isinstance(e, dict)}
+    games = []
+    for g in doc.get("games", []):
+        e = events.get(str(g["game_id"]))
+        if (e and not g.get("completed") and e.get("home") == g["home"] and e.get("away") == g["away"]
+                and e.get("status") in ("provisional", "confirmed", "corrected")
+                and isinstance(e.get("home_score"), int) and isinstance(e.get("away_score"), int)):
+            g = dict(g, completed=True, home_score=e["home_score"], away_score=e["away_score"],
+                     result={"status": e["status"], "label": (e.get("display") or {}).get("label"),
+                             "source": e.get("source"), "observed_at": e.get("observed_at"),
+                             "verified": bool(e.get("model_ingestion_allowed"))})
+        games.append(g)
+    return dict(doc, games=games, cfp_advancement=cfp_advancement(games, _load(REPORT)))
+
+
+def cfp_advancement(games, report):
+    """Chances to reach each later round for the official 12-team field, conditioned on the verified CFP results.
+
+    The incumbent bracket formula of the season simulation (cfp.simulate_cfp), computed exactly instead of sampled:
+    rating gap plus the home edge at the higher seed's field in the first round under the 2026 rules, neutral later
+    rounds, logistic scale; seeds 4/3/2/1 meet the 5-12/6-11/7-10/8-9 winners, and quarterfinal winners 1 and 4 and 2
+    and 3 meet in the semifinals. A known result replaces its chance with certainty; nothing else changes. None until
+    the official field is published."""
+    official = (report or {}).get("official_cfp_selections") or {}
+    seeds = {s["seed"]: s["team"] for s in official.get("seeds", [])}
+    ratings = {r["team"]: r["rating"] for r in (report or {}).get("rankings", [])}
+    if sorted(seeds) != list(range(1, 13)) or any(t not in ratings for t in seeds.values()):
+        return None
+    meta = report.get("model_metadata", {})
+    edge, scale = meta.get("home_field_advantage", 3.0), meta.get("prediction_scale", 18.0)
+    played = {}
+    for g in games:
+        if g.get("completed") and CFP_ROUND.search(g.get("label") or "") and g.get("home_score") is not None \
+                and g.get("away_score") is not None and g["home_score"] != g["away_score"]:
+            played[frozenset((g["home"], g["away"]))] = g["home"] if g["home_score"] > g["away_score"] else g["away"]
+    p = lambda a, b, e=0.0: win_probability_from_rating_gap(ratings[a] - ratings[b] + e, scale)
+
+    def meet(x, y, e=0.0):
+        """Winner distribution of a game between the winners of two slots (team -> probability)."""
+        out = {}
+        for a, pa in x.items():
+            for b, pb in y.items():
+                known = played.get(frozenset((a, b)))
+                win = 1.0 if known == a else 0.0 if known == b else p(a, b, e)
+                out[a] = out.get(a, 0.0) + pa * pb * win
+                out[b] = out.get(b, 0.0) + pa * pb * (1 - win)
+        return out
+    first = [meet({seeds[h]: 1.0}, {seeds[l]: 1.0}, edge) for h, l in ((5, 12), (6, 11), (7, 10), (8, 9))]
+    quarter = [meet({seeds[b]: 1.0}, w) for b, w in zip((4, 3, 2, 1), first)]
+    semis = [meet(quarter[0], quarter[3]), meet(quarter[1], quarter[2])]
+    title = meet(*semis)
+    reach = lambda slots, team: sum(s.get(team, 0.0) for s in slots)
+    teams = {}
+    for seed, team in sorted(seeds.items()):
+        q = 1.0 if seed <= 4 else reach(first, team)
+        row = {"seed": seed, "quarterfinal": q, "semifinal": reach(quarter, team), "final": reach(semis, team),
+               "national_title": title.get(team, 0.0)}
+        row = {k: (round(v, 4) if isinstance(v, float) else v) for k, v in row.items()}
+        lost = any(team in pair and winner != team for pair, winner in played.items())
+        teams[team] = dict(row, status="eliminated" if lost else "alive")
+    return {"results_applied": len(played), "teams": teams,
+            "basis": ("Exact chances from the incumbent bracket formula with the official field; verified CFP results are "
+                      "fixed. Ratings do not change after results (postseason results are not fed into the ratings).")}
+
+
 def _scheduled():
     return [(g["home"], g["away"]) for g in _load(REGULAR).get("games", [])]
 
@@ -145,10 +245,28 @@ def write_public_with_official(selections, now=None):
     doc = _load(PUBLIC) or {"season": SEASON, "retrieved_at": (now or datetime.now(timezone.utc)).isoformat(), "games": []}
     doc = dict(doc, games=[g for g in doc.get("games", []) if not str(g.get("game_id")).startswith("calendar-")])
     doc = merge_official(doc, selections, report)
-    PUBLIC.write_text(json.dumps(merge_announced(doc, _load(ANNOUNCED), report, _scheduled()), separators=(",", ":")) + "\n")
+    doc = apply_rapid(merge_announced(doc, _load(ANNOUNCED), report, _scheduled()), _load(FAST))
+    PUBLIC.write_text(json.dumps(doc, separators=(",", ":")) + "\n")
 
 
-def main():
+def publish_rapid():
+    """Apply the latest verified rapid finals to the published postseason file. No CFBD call (works at zero quota)."""
+    previous = _load(PUBLIC)
+    if not previous.get("games"):
+        return False
+    doc = apply_rapid(previous, _load(FAST))
+    text = json.dumps(doc, separators=(",", ":")) + "\n"
+    if PUBLIC.read_text() == text:
+        return False
+    PUBLIC.write_text(text)
+    return True
+
+
+def main(argv=None):
+    import sys
+    if "--apply-rapid" in (sys.argv[1:] if argv is None else argv):
+        print("postseason: rapid finals applied" if publish_rapid() else "postseason: no change from rapid finals")
+        return
     now = datetime.now(timezone.utc)
     existing = json.loads(DATA.read_text()) if DATA.exists() else {}
     if not should_fetch(now, existing):
@@ -166,8 +284,9 @@ def main():
     DATA.write_text(json.dumps(snap, indent=1) + "\n")
     from .cfp_selections import official
     report = json.loads(REPORT.read_text())
-    doc = merge_official(public(snap, report), official(), report)
-    PUBLIC.write_text(json.dumps(merge_announced(doc, _load(ANNOUNCED), report, _scheduled()), separators=(",", ":")) + "\n")
+    doc = keep_pregame(merge_official(public(snap, report), official(), report), _load(PUBLIC))
+    doc = apply_rapid(merge_announced(doc, _load(ANNOUNCED), report, _scheduled()), _load(FAST))
+    PUBLIC.write_text(json.dumps(doc, separators=(",", ":")) + "\n")
     print(f"postseason: {len(snap['games'])} games, {sum(g['completed'] for g in snap['games'])} final")
 
 

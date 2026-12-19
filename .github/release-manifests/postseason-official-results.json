@@ -1,0 +1,37 @@
+{
+  "release": "Issue #230: bowl and CFP finals acquired from official calendars and published with zero CFBD quota; no prediction, rating or model change",
+  "head_ref": "fix/postseason-official-results-230",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/ai_research.py": {
+      "sha256": "59db48bc5b87b52696982d60a9727add744c257939bb9900c51fbd28809b5d63",
+      "reason": "Issue #230: research_schedule accepts the retained postseason calendar; postseason games stay due for 7 days so missed finals are recovered (regular-season 12-hour window unchanged)"
+    },
+    "src/cfb_analytics/event_watcher.py": {
+      "sha256": "27c58659de561a5614efaf957ef3e670bc3e00290acf9a6a86bcdc6687fa974b",
+      "reason": "Issue #230: the official-feed (and optional AI) research schedule includes FBS bowl and CFP games from data/cfbd-2026-postseason.json"
+    },
+    "src/cfb_analytics/integrity_audit.py": {
+      "sha256": "247a4ad3a07fab4179114301c438853dd4eb075095f2b854d53d638f009419c9",
+      "reason": "Issue #230: rapid result IDs are validated against regular-season and postseason games"
+    },
+    "src/cfb_analytics/playoff_paths.py": {
+      "sha256": "efeb4ac2bb2bdd8bc6adda92a0cd273f249c8874c69352baf0361787fe49aac0",
+      "reason": "Issue #230: bracket shows verified first-round results; a bye team awaits the known winner (no new odds method)"
+    },
+    "src/cfb_analytics/postseason.py": {
+      "sha256": "a3e13e59aca0103b473bbaf558672842dcc82ad105bea46963a5757d8e7bd1bf",
+      "reason": "Issue #230: rapid finals published on postseason games (identity-matched, CFBD finals keep precedence), pregame forecasts preserved on completed games, exact incumbent-formula bracket chances conditioned on verified CFP results; --apply-rapid needs no CFBD call"
+    },
+    "src/cfb_analytics/rapid_results.py": {
+      "sha256": "ab865b688242cf80a684a599e7c36a2f2659e2e1e9c859f74ad030ef4aae6419",
+      "reason": "Issue #230: season records state postseason wins and losses separately"
+    },
+    "src/cfb_analytics/rapid_results_cli.py": {
+      "sha256": "26a36e30978b6f43c05e9809ff9bdbd1f7827a0d22208a7918ccde340bca8536",
+      "reason": "Issue #230: --postseason makes bowl and CFP games eligible identities; --cfbd-snapshot is repeatable for postseason reconciliation"
+    }
+  }
+}

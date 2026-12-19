@@ -8,7 +8,10 @@ export type PostseasonGame = { game_id: number | string; home: string; away: str
   // Present when the game comes from the Records Room: the structured round and the official seeds filed with it.
   round?: string | null; home_seed?: number | null; away_seed?: number | null; record?: string
   prediction?: { home_margin: number; home_win_probability: number; predicted_winner: string } }
-export type Postseason = { season: number; retrieved_at: string; games: PostseasonGame[] }
+// cfp_advancement (postseason.cfp_advancement): later-round chances for the official field with verified CFP results fixed.
+export type CfpAdvancement = { results_applied: number; basis: string
+  teams: Record<string, { seed: number; quarterfinal: number; semifinal: number; final: number; national_title: number; status: 'alive' | 'eliminated' }> }
+export type Postseason = { season: number; retrieved_at: string; games: PostseasonGame[]; cfp_advancement?: CfpAdvancement | null }
 export type Seed = { seed: number; team: string }
 type RegularGame = { game_id: number; week: number; home: string; away: string; neutral_site?: boolean; home_margin: number; home_win_probability: number; predicted_winner: string }
 
