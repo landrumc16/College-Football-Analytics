@@ -81,6 +81,7 @@ jobs:
         run: |
           node web/tests/historical-publication.mjs
           node web/tests/v6-scenarios.mjs
+          node web/tests/cfp-24-scenarios.mjs
       - name: Market Analysis Calculator math fixtures (moneyline, spread, probability, perspective)
         run: node web/tests/market-calculator-unit.mjs
       - name: Team strength three-score fixtures and TypeScript/Python parity on the published report

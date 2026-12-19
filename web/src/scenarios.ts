@@ -2,14 +2,14 @@
 export type ScenarioTeam = { conference: string; rating: number; wins: number; conference_wins: number }
 export type ScenarioGame = { game_id: number; week: number; home: string; away: string; completed: boolean; neutral_site: boolean; start_date: string | null }
 export type TitleGame = { game_id: number | string | null; home: string; away: string; winner: string | null }
-export type SelectionRules = { power_conferences: string[]; group_conferences: string[]; ranked_independent: string; ranked_independent_top: number; field_size: number }
+export type SelectionRules = { power_conferences: string[]; group_conferences: string[]; ranked_independent: string | null; ranked_independent_top: number; field_size: number; byes?: number; campus_rounds?: number }
 export type ScenarioInput = { schema_version: number; season: number; retrieved_at: string | null; report_sha256: string; teams: Record<string,ScenarioTeam>; games: ScenarioGame[]; title_games?: Record<string,TitleGame>; selection_rules?: SelectionRules; official_field?: { seeds: string[]; automatic: string[] }; scale: number; home_edge: number; fcs_rating: number; draws: number; seed: number }
 export type ScenarioResult = { teams: { team: string; conference_title: number; cfp_field: number; national_title: number }[]; milliseconds: number }
 const cmp=(a:string,b:string)=>a<b?-1:a>b?1:0
 const round=(n:number)=>Math.round(n*10000)/10000
 export function simulate(data:ScenarioInput, overrides:Record<string,string>, now:string):ScenarioResult {
   const start=performance.now(),time=Date.parse(now),names=Object.keys(data.teams).sort(cmp),teams=data.teams
-  if(!Number.isFinite(time) || names.length<12 || data.draws!==2000 || data.scale<=0)throw Error('Invalid scenario inputs')
+  if(!Number.isFinite(time) || names.length<(data.selection_rules?.field_size??12) || data.draws!==2000 || data.scale<=0)throw Error('Invalid scenario inputs')
   const byId=new Map(data.games.map(g=>[String(g.game_id),g]))
   if(byId.size!==data.games.length)throw Error('Duplicate game identity')
   for(const [id,winner] of Object.entries(overrides)) {
@@ -67,7 +67,8 @@ export function simulate(data:ScenarioInput, overrides:Record<string,string>, no
       auto=champions.filter(c=>rules.power_conferences.includes(teams[c].conference))
       const group=ranked.find(n=>rules.group_conferences.includes(teams[n].conference))
       if(group)auto.push(group)
-      if(ranked.slice(0,rules.ranked_independent_top).includes(rules.ranked_independent)&&!auto.includes(rules.ranked_independent))auto.push(rules.ranked_independent)
+      const independent=rules.ranked_independent
+      if(independent&&ranked.slice(0,rules.ranked_independent_top).includes(independent)&&!auto.includes(independent))auto.push(independent)
       field=[...auto,...ranked.filter(n=>!auto.includes(n)).slice(0,rules.field_size-auto.length)].sort(order)
     }else{
       auto=champions.sort(order).slice(0,5)
@@ -76,13 +77,17 @@ export function simulate(data:ScenarioInput, overrides:Record<string,string>, no
     // From Selection Sunday the committee's announced field and seeds are played as facts (as cfp.py official_field).
     if(data.official_field)field=[...data.official_field.seeds]
     for(const n of field)totals[n].cfp_field++
-    if(field.length!==12)continue
+    // Bracket size by season (as cfp.py bracket_rules): 12 teams with four byes, or 24 with eight (2027-28 format).
+    const size=rules?.field_size??12,byes=rules?.byes??4,campus=rules?.campus_rounds??(rules?1:0)
+    if(field.length!==size)continue
     const game=(a:string,b:string,edge=0)=>random()<p(teams[a].rating-teams[b].rating+edge)?a:b
-    // 2026 rules: first-round games at the higher seed's home field; later rounds neutral (as cfp.py).
-    const first=[[5,12],[6,11],[7,10],[8,9]].map(([a,b])=>game(field[a-1],field[b-1],data.selection_rules?data.home_edge:0))
-    const quarter=[4,3,2,1].map((seed,i)=>game(field[seed-1],first[i]))
-    const semis=[game(quarter[0],quarter[3]),game(quarter[1],quarter[2])]
-    totals[game(semis[0],semis[1])].national_title++
+    // First round: seed byes+1+k hosts seed size-k; bye seeds byes-k meet those winners; later rounds pair the list's
+    // ends (fixed bracket by seed line). Campus rounds give the higher seed the home edge, the rest are neutral. Draw
+    // and argument order match cfp.py, so 12-team results are unchanged.
+    const first=Array.from({length:(size-byes)/2},(_,k)=>game(field[byes+k],field[size-1-k],campus>=1?data.home_edge:0))
+    let alive=first.map((winner,k)=>game(field[byes-1-k],winner,campus>=2?data.home_edge:0))
+    while(alive.length>1)alive=alive.slice(0,alive.length/2).map((a,i)=>game(a,alive[alive.length-1-i]))
+    totals[alive[0]].national_title++
   }
   return {teams:names.map(n=>({team:n,conference_title:round(totals[n].conference_title/data.draws),cfp_field:round(totals[n].cfp_field/data.draws),national_title:round(totals[n].national_title/data.draws)})),milliseconds:performance.now()-start}
 }
