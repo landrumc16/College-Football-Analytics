@@ -91,11 +91,17 @@ def public_snapshot(state, schedule):
     records = {}
     games = {str(g['game_id']): g for g in schedule if g.get('completed')}
     games.update({str(e['game_id']): e for e in state['events']})
-    for game in games.values():
+    # Postseason games (bowls, CFP) count in the season record and are also stated separately (issue #230).
+    postseason = {str(g['game_id']) for g in schedule if g.get('season_type') == 'postseason'}
+    for key, game in games.items():
         for side, other in (('home', 'away'), ('away', 'home')):
             r = records.setdefault(game[side], {'wins': 0, 'losses': 0, 'provisional_games': 0})
-            r['wins' if game[side+'_score'] > game[other+'_score'] else 'losses'] += 1
+            won = game[side+'_score'] > game[other+'_score']
+            r['wins' if won else 'losses'] += 1
             r['provisional_games'] += game.get('status') == 'provisional'
+            if key in postseason:
+                r['postseason_wins'] = r.get('postseason_wins', 0) + won
+                r['postseason_losses'] = r.get('postseason_losses', 0) + (not won)
     return {k: v for k, v in state.items() if k != 'history'} | {'records': records,
             'events': [dict(e, display=display(e, records)) for e in state['events']]}
 
@@ -112,7 +118,8 @@ def display(event, records):
         'Provisional statistics.' if stats and not event.get('statistics_verified') else '')
     lines = [f"{event[side]} · " + ' · '.join(f"{k.replace('_', ' ')}: {v if isinstance(v, int) else 'Pending'}" for k, v in stats[side].items())
              for side in ('away', 'home') if side in stats]
-    teams = ' · '.join(f"{t}: {records[t]['wins']}–{records[t]['losses']}{' (provisional)' if records[t]['provisional_games'] else ''}"
+    post = lambda r: (f", postseason {r['postseason_wins']}–{r['postseason_losses']}" if 'postseason_wins' in r else '')
+    teams = ' · '.join(f"{t}: {records[t]['wins']}–{records[t]['losses']}{post(records[t])}{' (provisional)' if records[t]['provisional_games'] else ''}"
                        for t in (event['away'], event['home']) if t in records)
     return {'label': label, 'note': note.strip(), 'lines': lines + ([teams] if teams else [])}
 

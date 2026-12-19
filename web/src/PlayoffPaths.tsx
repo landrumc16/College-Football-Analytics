@@ -19,7 +19,8 @@ type Game = { opponent: string; score: string; opponent_committee_rank: number |
 type Resume = { team: string; committee_rank: number | null; model_rank: number | null; record: string; wins_vs_committee_top25: number;
   losses: Game[]; best_win: Game | null; worst_loss: Game | null; average_opponent_rating: number | null; cfp_field: number }
 type Profile = { team: string; record: string; model_rank: number | null; committee_rank: number | null; strengths: string[]; weaknesses: string[] }
-type Matchup = { home_seed: number; away_seed: number; home: string; away: string; venue: string; home_win_probability: number | null; teams: Profile[] }
+type Result = { winner: string; home_score: number; away_score: number; status: string }
+type Matchup = { home_seed: number; away_seed: number; home: string; away: string; venue: string; home_win_probability: number | null; teams: Profile[]; result?: Result }
 type Bye = { seed: number; team: string; awaits: string; quarterfinal_win_probability: Record<string, number | null> }
 type Packet = { schema_version: number; status: string; method: { assumptions: string; impacts: string; deterministic: string; zero: string }
   teams: Team[]; qualification?: Qualification; bubble: { rule: string; teams: Resume[] }; bracket: { status: string; method?: string; matchups: Matchup[]; byes: Bye[] }
@@ -76,8 +77,8 @@ export default function PlayoffPaths({ initialTeam = '' }: { initialTeam?: strin
     </>}
     {view === 'bracket' && <>
       <p>{label(data.bracket.status)}. {data.bracket.method}</p>
-      <div className="table-wrap" tabIndex={0} role="region" aria-label="First-round matchups"><table><thead><tr><th scope="col">First Round</th><th scope="col">Venue</th><th scope="col">Higher Seed Wins</th><th scope="col">Strengths (Home / Away)</th></tr></thead><tbody>
-        {data.bracket.matchups.map(m => <tr key={m.home_seed}><th scope="row">No. {m.away_seed} {m.away} at No. {m.home_seed} {m.home}</th><td>{m.venue}</td><td>{pct(m.home_win_probability)}</td><td>{m.teams.map(p => p.strengths.join(', ') || '—').join(' / ')}</td></tr>)}
+      <div className="table-wrap" tabIndex={0} role="region" aria-label="First-round matchups"><table><thead><tr><th scope="col">First Round</th><th scope="col">Venue</th><th scope="col">Higher Seed Wins</th><th scope="col">Result</th><th scope="col">Strengths (Home / Away)</th></tr></thead><tbody>
+        {data.bracket.matchups.map(m => <tr key={m.home_seed}><th scope="row">No. {m.away_seed} {m.away} at No. {m.home_seed} {m.home}</th><td>{m.venue}</td><td>{pct(m.home_win_probability)}</td><td>{m.result ? `Final: ${m.away} ${m.result.away_score}, ${m.home} ${m.result.home_score} · ${m.result.winner} advances` : 'Not yet played'}</td><td>{m.teams.map(p => p.strengths.join(', ') || '—').join(' / ')}</td></tr>)}
       </tbody></table></div>
       <div className="table-wrap" tabIndex={0} role="region" aria-label="Quarterfinal byes"><table><thead><tr><th scope="col">Bye</th><th scope="col">Awaits</th><th scope="col">Quarterfinal Chance by Opponent (Neutral)</th></tr></thead><tbody>
         {data.bracket.byes.map(b => <tr key={b.seed}><th scope="row">No. {b.seed} {b.team}</th><td>{b.awaits}</td><td>{Object.entries(b.quarterfinal_win_probability).map(([o, p]) => `vs ${o} ${pct(p)}`).join(' · ')}</td></tr>)}
