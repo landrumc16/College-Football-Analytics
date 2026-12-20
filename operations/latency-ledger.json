@@ -103,6 +103,96 @@
    "run_id": "47462772949",
    "source": "cfbd/games"
   },
+  "game:401874295": {
+   "available_after": null,
+   "batch_id": "ai-20261220T000046Z-77e46f12a9a4",
+   "detected_at": "2026-12-20T00:00:46.662857+00:00",
+   "key": "game:401874295",
+   "path": "official_calendar",
+   "published_at": null,
+   "run_id": "50556803382",
+   "source": "official_feeds"
+  },
+  "game:401874296": {
+   "available_after": null,
+   "batch_id": "ai-20261220T000046Z-77e46f12a9a4",
+   "detected_at": "2026-12-20T00:00:46.662857+00:00",
+   "key": "game:401874296",
+   "path": "official_calendar",
+   "published_at": null,
+   "run_id": "50556803382",
+   "source": "official_feeds"
+  },
+  "game:401874297": {
+   "available_after": "2026-12-20T00:08:34.659356+00:00",
+   "batch_id": "ai-20261220T002047Z-152e9fa19fb9",
+   "detected_at": "2026-12-20T00:20:47.587223+00:00",
+   "key": "game:401874297",
+   "path": "official_calendar",
+   "published_at": null,
+   "run_id": "50556803382",
+   "source": "official_feeds"
+  },
+  "game:401874298": {
+   "available_after": "2026-12-20T05:02:34.316955+00:00",
+   "batch_id": "ai-20261220T052349Z-f2230851b0ec",
+   "detected_at": "2026-12-20T05:23:49.743841+00:00",
+   "key": "game:401874298",
+   "path": "official_calendar",
+   "published_at": null,
+   "run_id": "50556803382",
+   "source": "official_feeds"
+  },
+  "game:401874403": {
+   "available_after": null,
+   "batch_id": "ai-20261220T000046Z-77e46f12a9a4",
+   "detected_at": "2026-12-20T00:00:46.662857+00:00",
+   "key": "game:401874403",
+   "path": "official_calendar",
+   "published_at": null,
+   "run_id": "50556803382",
+   "source": "official_feeds"
+  },
+  "game:401874404": {
+   "available_after": null,
+   "batch_id": "ai-20261220T000046Z-77e46f12a9a4",
+   "detected_at": "2026-12-20T00:00:46.662857+00:00",
+   "key": "game:401874404",
+   "path": "official_calendar",
+   "published_at": null,
+   "run_id": "50556803382",
+   "source": "official_feeds"
+  },
+  "game:401874405": {
+   "available_after": null,
+   "batch_id": "ai-20261220T000046Z-77e46f12a9a4",
+   "detected_at": "2026-12-20T00:00:46.662857+00:00",
+   "key": "game:401874405",
+   "path": "official_calendar",
+   "published_at": null,
+   "run_id": "50556803382",
+   "source": "official_feeds"
+  },
+  "game:401874406": {
+   "available_after": null,
+   "batch_id": "ai-20261220T000046Z-77e46f12a9a4",
+   "detected_at": "2026-12-20T00:00:46.662857+00:00",
+   "key": "game:401874406",
+   "path": "official_calendar",
+   "published_at": null,
+   "run_id": "50556803382",
+   "source": "official_feeds"
+  },
+  "game:401932016": {
+   "available_after": null,
+   "batch_id": "ai-20261220T000046Z-77e46f12a9a4",
+   "detected_at": "2026-12-20T00:00:46.662857+00:00",
+   "key": "game:401932016",
+   "path": "official_calendar",
+   "published_at": null,
+   "run_id": "50556803382",
+   "source": "official_feeds"
+  },
   "poll:ap_top25:15": {
    "available_after": null,
    "detected_at": "2026-12-06T17:00:57.198403+00:00",
@@ -170,7 +260,8 @@
   "50373251855",
   "50432437625",
   "50465637214",
-  "50499614806"
+  "50499614806",
+  "50556803382"
  ],
  "schema_version": 1,
  "started_at": "2026-12-03T02:31:48.386692+00:00"
