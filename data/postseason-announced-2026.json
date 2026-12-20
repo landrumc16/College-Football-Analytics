@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-20T00:32:11.774577+00:00",
+ "retrieved_at": "2026-12-20T02:03:45.106796+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -867,10 +867,14 @@
    "away": "Wake Forest",
    "neutral_site": true,
    "start_date": "2027-01-02T01:00:00Z",
-   "venue": "Pasadena, Calif.",
+   "venue": "Pasadena, Calif. , Rose Bowl Stadium",
    "label": "",
    "status": "verified",
    "sources": [
+    {
+     "publisher": "https://texaslonghorns.com",
+     "url": "https://texaslonghorns.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
     {
      "publisher": "https://godeacs.com",
      "url": "https://godeacs.com/calendar.ashx/calendar.ics?sport_id=4"
