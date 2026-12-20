@@ -1,9 +1,103 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-20T00:34:31.656962+00:00",
- "journal_commit": "fdc4b42e867f88d0e674f95362b7f858caadd731",
+ "generated_at": "2026-12-20T04:39:00.222487+00:00",
+ "journal_commit": "a0a795f2ccecd099523c1b9d3abe354a304f4d47",
  "governance_tree": "2f8bd066476e34cc517d3fb346e45556571ecabc",
  "notes": [
+  {
+   "id": "C-20261219T1609Z-Q-028",
+   "headline": "Teams returning more offensive production rated better than expected, mostly via pass-catchers, 2019-2024",
+   "summary": "Across 767 FBS team-seasons from 2019 to 2024, teams returning more offensive production rated better than their previous season and recruited talent suggested, in every season, with returning pass-catchers carrying most of the link. Whether this matches the weight in the 2026 preseason formula is unclear, because the formula's input is measured differently; defensive returners were not measured.",
+   "question": "Is the 2026 over-weighting of returning production (C-20261216T2008Z-Q-024) also present when roster turnover is measured by its parts (returning offensive versus defensive production, and transfer-portal and recruiting-class inflow as team aggregates where retained), for 2017-2024 and 2026 with 2025 excluded?",
+   "categories": [
+    "accountability",
+    "personnel"
+   ],
+   "teams": [],
+   "scope": "league",
+   "period": "2018–2024 seasons",
+   "finished_at": "2026-12-19T16:12:18+00:00",
+   "verdict": "inconclusive",
+   "confidence": "low",
+   "verification": "Reviewed with qualifications",
+   "reviewed_at": "2026-12-20T04:09:11.640281+00:00",
+   "qualifications": [
+    "Qualified. The regression result reproduces and is robust as stated: returning offensive production (percentPPA) carries about 0.15 SD of season rating per SD beyond prior rating and four-class talent in 2019-2024, positive every season, with receiving production carrying most of it. The qualification concerns the comparison with the 2026 formula: the workbook's returning input does not have the same distribution as the retained percentPPA (mean 0.418 vs 0.588), so whether the formula's 1.60-point weight corresponds to 0.151 SD of this cycle's target is not established. Claim 2's 'almost the same as the 2026 workbook prior's implied weight' and the publication headline ('about as much as the 2026 preseason formula assumed') therefore say more than the evidence supports; the verdict 'inconclusive' is right. Publication revised to report the association and leave the comparison open.",
+    "Claim 2 qualification: the workbook's returning-production input (retPPA; fitted mean 0.418, SD 0.279) does not match the retained percentPPA distribution (mean 0.588, SD 0.255, 2016-2024), so the like-for-like comparison with the 0.151 comparator is not established [D, review script comparator.py].",
+    "Publication headline and summary revised: they now report the 2019-2024 association and state that the comparison with the 2026 formula is uncertain."
+   ],
+   "claims": [
+    {
+     "text": "In 767 FBS team-seasons (targets 2019-2024), a season's results-only rating rose 0.149 SD per SD of returning offensive production (percentPPA), beyond previous-season rating (0.435) and four-class talent (0.382); team-clustered CI 0.103 to 0.200.",
+     "label": "Pattern in the data",
+     "period": "2018–2024 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "That weight is almost the same as the 2026 workbook prior's implied 0.151 SD per SD (+1.60 points over a 10.62-point target SD, from C-20261216T2008Z-Q-024), so the preregistered rule gives inconclusive; by season the coefficient ranged 0.072 (2021) to 0.214 (2019) and was positive in every season.",
+     "label": "Pattern in the data",
+     "period": "2018–2024 seasons",
+     "teams": [],
+     "evidence": [
+      "D",
+      "I"
+     ]
+    },
+    {
+     "text": "Split into parts, returning receiving production carried the association (0.137, CI 0.084 to 0.187); returning passing (0.033, CI -0.013 to 0.099) and rushing (0.021, CI -0.026 to 0.081) production, and the incoming recruiting class (0.015, CI -0.120 to 0.159), were not distinguishable from zero.",
+     "label": "Pattern in the data",
+     "period": "2018–2024 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "For 2022-2024 (386 team-seasons), transfer-portal net (0.037, CI -0.035 to 0.109) and transfers in (0.058, CI -0.015 to 0.127) added no clear association beyond returning production and talent.",
+     "label": "Pattern in the data",
+     "period": "2018–2024 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "Defensive returning production is not in retained data, and 2026 could not be decomposed (no returning-2026 file; a 2025 rating would require reserved games).",
+     "label": "Open question",
+     "period": "2018–2024 seasons",
+     "teams": [],
+     "evidence": [
+      "U"
+     ]
+    },
+    {
+     "text": "Inference for the 2027 prior: the 2026 over-weighting looks like a one-season result rather than a recurring bias in returning offensive production; returning receiving production carries most of that input's signal.",
+     "label": "Open question",
+     "period": "2018–2024 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    }
+   ],
+   "method": "767 FBS team-seasons, target seasons 2019-2024. Season rating = own results-only least-squares margin rating (FBS-vs-FBS regular season), in pooled-SD units. OLS on previous-season rating, four-class talent z and returning offensive production z (percentPPA); team-clustered bootstrap, 2,000 reps (seed 20261219). Descriptive: passing, rushing and receiving parts; recruiting class s; portal net and inflow (2022-2024); without 2020-2021; by season. Planned 2017-2018 targets and 2026 dropped (talent from 2019 only; 2026 needs a 2025 rating and has no returning file); defensive returning production is not retained.",
+   "limitations": [
+    "The workbook's returning-production z is not documented here; if it is built differently from percentPPA (e.g. includes defense), the comparator does not match like for like [U].",
+    "The comparator converts a points weight to SD units using the 2026 target SD (10.62) while this cycle's target has a different scale (13.75-point SD); the conversion is approximate [I].",
+    "The model includes previous-season rating and talent but not coaching changes or other prior inputs; coefficients are associations within this model only [I].",
+    "Whether portal-s counts transfers into season s is not documented [U].",
+    "Two seasons (2021, 2024) had weights near 0.07-0.08, so year-to-year variation is substantial; 2026 could be an extreme of that variation [D]."
+   ],
+   "open_questions": [
+    "Defensive returning production and a 2026 decomposition need data not retained.",
+    "How the workbook builds its returning-production z."
+   ],
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a0a795f2ccecd099523c1b9d3abe354a304f4d47/research/autonomous/cycles/C-20261219T1609Z-Q-028.json",
+   "version": 1
+  },
   {
    "id": "C-20261219T1208Z-Q-015",
    "headline": "Red-zone touchdown rates swung far more than overall efficiency, 2016-2026",
@@ -79,7 +173,7 @@
    "open_questions": [
     "Whether multi-season pooling (several seasons of trips) reveals a persistent red-zone finishing skill beyond efficiency [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fdc4b42e867f88d0e674f95362b7f858caadd731/research/autonomous/cycles/C-20261219T1208Z-Q-015.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a0a795f2ccecd099523c1b9d3abe354a304f4d47/research/autonomous/cycles/C-20261219T1208Z-Q-015.json",
    "version": 1
   },
   {
@@ -148,7 +242,7 @@
    "open_questions": [
     "Whether interception rates (as distinct from fumbles) carry predictable signal is untested; the retained rows hold total turnovers only."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fdc4b42e867f88d0e674f95362b7f858caadd731/research/autonomous/cycles/C-20261219T0809Z-Q-018-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a0a795f2ccecd099523c1b9d3abe354a304f4d47/research/autonomous/cycles/C-20261219T0809Z-Q-018-S1.json",
    "version": 1
   },
   {
@@ -226,7 +320,7 @@
    "open_questions": [
     "Persistence of true early-down success versus third-down conversion with play-level down data [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fdc4b42e867f88d0e674f95362b7f858caadd731/research/autonomous/cycles/C-20261219T0408Z-Q-014.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a0a795f2ccecd099523c1b9d3abe354a304f4d47/research/autonomous/cycles/C-20261219T0408Z-Q-014.json",
    "version": 1
   },
   {
@@ -296,7 +390,7 @@
    "open_questions": [
     "Why the weight shifted between eras (2016-2020 vs 2021-2026) is untested."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fdc4b42e867f88d0e674f95362b7f858caadd731/research/autonomous/cycles/C-20261219T0010Z-Q-021.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a0a795f2ccecd099523c1b9d3abe354a304f4d47/research/autonomous/cycles/C-20261219T0010Z-Q-021.json",
    "version": 1
   },
   {
@@ -382,7 +476,7 @@
    "open_questions": [
     "A published, model-based uncertainty for the rating (e.g. from the production engine) would replace this approximation [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fdc4b42e867f88d0e674f95362b7f858caadd731/research/autonomous/cycles/C-20261217T0810Z-Q-026.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a0a795f2ccecd099523c1b9d3abe354a304f4d47/research/autonomous/cycles/C-20261217T0810Z-Q-026.json",
    "version": 1
   },
   {
@@ -500,7 +594,7 @@
     "2027 membership of the ACC, Big Ten, Big 12, MAC, CUSA, Pac-12 and independents on official pages [U].",
     "2027 FBS postseason eligibility of transitioning programs [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fdc4b42e867f88d0e674f95362b7f858caadd731/research/autonomous/cycles/C-20261217T0408Z-Q-027.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a0a795f2ccecd099523c1b9d3abe354a304f4d47/research/autonomous/cycles/C-20261217T0408Z-Q-027.json",
    "version": 1
   },
   {
@@ -596,7 +690,7 @@
     "Whether the 2026 returning-production over-weighting recurs across seasons (needs priors for other seasons) [U].",
     "Owner interpretation of whether the 2025 end-rating field of the frozen 2026 prior falls outside R-2025-W6-14 (escalated) [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fdc4b42e867f88d0e674f95362b7f858caadd731/research/autonomous/cycles/C-20261216T2008Z-Q-024.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a0a795f2ccecd099523c1b9d3abe354a304f4d47/research/autonomous/cycles/C-20261216T2008Z-Q-024.json",
    "version": 1
   },
   {
@@ -677,7 +771,7 @@
     "How much of the movement toward talent is new talent arriving (recruits, transfers) versus development of returning players [U].",
     "Whether the pattern holds in the 2025-2026 transfer-portal era, which this design cannot reach [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fdc4b42e867f88d0e674f95362b7f858caadd731/research/autonomous/cycles/C-20261216T1208Z-Q-017.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a0a795f2ccecd099523c1b9d3abe354a304f4d47/research/autonomous/cycles/C-20261216T1208Z-Q-017.json",
    "version": 1
   },
   {
@@ -763,7 +857,7 @@
     "A direct early-down test needs play-level down data, which the retained team-game rows lack.",
     "Whether sack havoc and stuff havoc act differently on struggling offenses is untested (combined here)."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fdc4b42e867f88d0e674f95362b7f858caadd731/research/autonomous/cycles/C-20261216T0812Z-Q-020.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a0a795f2ccecd099523c1b9d3abe354a304f4d47/research/autonomous/cycles/C-20261216T0812Z-Q-020.json",
    "version": 1
   },
   {
@@ -849,7 +943,7 @@
     "Early-down dropback share interaction [U].",
     "Whether the era difference (2016-2020 vs later) is real or noise [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fdc4b42e867f88d0e674f95362b7f858caadd731/research/autonomous/cycles/C-20261216T0408Z-Q-013.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a0a795f2ccecd099523c1b9d3abe354a304f4d47/research/autonomous/cycles/C-20261216T0408Z-Q-013.json",
    "version": 1
   },
   {
@@ -929,7 +1023,7 @@
     "Whether the underdog explosive route is mainly passing or rushing explosives is untested.",
     "How much of underdog wins with neither edge is turnovers or special teams is unmeasured here."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fdc4b42e867f88d0e674f95362b7f858caadd731/research/autonomous/cycles/C-20261216T0010Z-Q-012.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a0a795f2ccecd099523c1b9d3abe354a304f4d47/research/autonomous/cycles/C-20261216T0010Z-Q-012.json",
    "version": 1
   },
   {
@@ -1047,7 +1141,7 @@
     "Share of forecast misses due to field position and special teams [U].",
     "Whether the turnover component of misses is forecastable pregame or behaves as noise [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fdc4b42e867f88d0e674f95362b7f858caadd731/research/autonomous/cycles/C-20261215T2010Z-Q-018.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a0a795f2ccecd099523c1b9d3abe354a304f4d47/research/autonomous/cycles/C-20261215T2010Z-Q-018.json",
    "version": 1
   },
   {
@@ -1119,7 +1213,7 @@
     "Whether an opponent-adjusted unit edge, or a large-mismatch threshold, adds beyond overall efficiency is untested.",
     "Whether the validation-season variation in T1 (0.07 to 0.22) reflects a real change or noise is not assessed."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fdc4b42e867f88d0e674f95362b7f858caadd731/research/autonomous/cycles/C-20261215T1613Z-Q-011.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a0a795f2ccecd099523c1b9d3abe354a304f4d47/research/autonomous/cycles/C-20261215T1613Z-Q-011.json",
    "version": 1
   },
   {
@@ -1194,7 +1288,7 @@
    "open_questions": [
     "Whether game-state-adjusted all-game run share (as in Q-007) predicts next-season close-game share better than raw full-season share is [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fdc4b42e867f88d0e674f95362b7f858caadd731/research/autonomous/cycles/C-20261215T1212Z-Q-001-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a0a795f2ccecd099523c1b9d3abe354a304f4d47/research/autonomous/cycles/C-20261215T1212Z-Q-001-S1.json",
    "version": 1
   },
   {
@@ -1263,7 +1357,7 @@
     "Iowa is not in the institution directory: bigten.org returned an advertising interstitial on every route tried (3 requests), so no official conference page linking hawkeyesports.com to Iowa was read.",
     "Lester's start year as Iowa coordinator (reported 2024 at P level) is not verified."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fdc4b42e867f88d0e674f95362b7f858caadd731/research/autonomous/cycles/C-20261215T0810Z-Q-009-N1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a0a795f2ccecd099523c1b9d3abe354a304f4d47/research/autonomous/cycles/C-20261215T0810Z-Q-009-N1.json",
    "version": 1
   },
   {
@@ -1351,7 +1445,7 @@
     "The cause of Iowa's shift (offensive coordinator, quarterback, line personnel) is [U]; Iowa's 2026 offensive coordinator remains unverified at V level.",
     "Whether the shift persists in Iowa's 2026 CFP game is for evaluation only (R-POST), after the game."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fdc4b42e867f88d0e674f95362b7f858caadd731/research/autonomous/cycles/C-20261215T0412Z-Q-007.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a0a795f2ccecd099523c1b9d3abe354a304f4d47/research/autonomous/cycles/C-20261215T0412Z-Q-007.json",
    "version": 1
   },
   {
@@ -1427,7 +1521,7 @@
     "Whether year-3 tempo holds the year-2 level for new staffs is [U] (needs year 3 <= 2024; untested).",
     "How much of the continuing-coach swings are coordinator changes is [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fdc4b42e867f88d0e674f95362b7f858caadd731/research/autonomous/cycles/C-20261214T2013Z-Q-005.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a0a795f2ccecd099523c1b9d3abe354a304f4d47/research/autonomous/cycles/C-20261214T2013Z-Q-005.json",
    "version": 1
   },
   {
@@ -1502,7 +1596,7 @@
     "Returning defensive production and defensive-coordinator continuity are not held; whether either explains run-defense persistence better than blue-chip share is [U].",
     "Whether the -8 year-1 run-defense level cost recovers in year 2 under the same staff was not tested here."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fdc4b42e867f88d0e674f95362b7f858caadd731/research/autonomous/cycles/C-20261214T1610Z-Q-003.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a0a795f2ccecd099523c1b9d3abe354a304f4d47/research/autonomous/cycles/C-20261214T1610Z-Q-003.json",
    "version": 1
   },
   {
@@ -1582,7 +1676,7 @@
     "Defensive selection: whether adding regular-season defensive quality to the survival model changes the gain is [U] (season_table yields offense only).",
     "Voluntary departures of successful coaches cannot be separated from firings without coach identities [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fdc4b42e867f88d0e674f95362b7f858caadd731/research/autonomous/cycles/C-20261214T0815Z-Q-004.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a0a795f2ccecd099523c1b9d3abe354a304f4d47/research/autonomous/cycles/C-20261214T0815Z-Q-004.json",
    "version": 1
   },
   {
@@ -1652,7 +1746,7 @@
     "Whether quarterback continuity specifically (rather than total returning PPA) explains more of the decline is [U]; returning-<season> files hold percentPassingPPA, untested here.",
     "Whether the post-hoc fragility (2020-21) reflects a real era effect or sampling noise is [U]; 2025-2026 tenure starts cannot be used until 2025 is released from reservation and 2026 returning production is acquired."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fdc4b42e867f88d0e674f95362b7f858caadd731/research/autonomous/cycles/C-20261214T0414Z-Q-002.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a0a795f2ccecd099523c1b9d3abe354a304f4d47/research/autonomous/cycles/C-20261214T0414Z-Q-002.json",
    "version": 1
   },
   {
@@ -1756,18 +1850,18 @@
     "Whether a game-state model with possession-level margins (no play-by-play held) would reduce the noise share is [U].",
     "Q-001 cannot test 2025->2026 stability because 2025 game-level results are reserved; the newest same-coach pair here is 2023->2024."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/fdc4b42e867f88d0e674f95362b7f858caadd731/research/autonomous/cycles/C-20261214T0202Z-Q-001.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/a0a795f2ccecd099523c1b9d3abe354a304f4d47/research/autonomous/cycles/C-20261214T0202Z-Q-001.json",
    "version": 1
   }
  ],
  "withdrawn": [],
  "held": [
   {
-   "id": "C-20261219T1609Z-Q-028",
+   "id": "C-20261220T0009Z-Q-029",
    "reason": "awaiting independent review (researcher_finding)"
   },
   {
-   "id": "C-20261220T0009Z-Q-029",
+   "id": "C-20261220T0408Z-Q-016",
    "reason": "awaiting independent review (researcher_finding)"
   }
  ],
