@@ -1,15 +1,13 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-20T05:37:10.654860+00:00",
+ "retrieved_at": "2026-12-20T07:23:29.469604+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [
-  "Akron: TimeoutError"
- ],
+ "unreadable": [],
  "games": [
   {
    "home": "Army",
@@ -774,18 +772,7 @@
     {
      "publisher": "https://theacc.com",
      "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
-    }
-   ]
-  },
-  {
-   "home": "Texas Tech",
-   "away": "Utah",
-   "neutral_site": true,
-   "start_date": "2026-12-31T00:30:00Z",
-   "venue": "(CFP Quarterfinals - Vrbo Fiesta Bowl) Glendale, Ariz. / State Farm Stadium",
-   "label": "",
-   "status": "pending",
-   "sources": [
+    },
     {
      "publisher": "https://big12sports.com",
      "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
