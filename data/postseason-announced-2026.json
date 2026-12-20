@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-19T21:39:30.900672+00:00",
+ "retrieved_at": "2026-12-20T00:32:11.774577+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -863,17 +863,21 @@
    ]
   },
   {
-   "home": "Boise State",
+   "home": "Texas",
    "away": "Wake Forest",
    "neutral_site": true,
    "start_date": "2027-01-02T01:00:00Z",
    "venue": "Pasadena, Calif.",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://godeacs.com",
      "url": "https://godeacs.com/calendar.ashx/calendar.ics?sport_id=4"
+    },
+    {
+     "publisher": "https://theacc.com",
+     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
     }
    ]
   },
