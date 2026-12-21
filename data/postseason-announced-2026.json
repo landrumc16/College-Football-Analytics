@@ -1,15 +1,13 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-21T18:26:28.070309+00:00",
+ "retrieved_at": "2026-12-21T18:56:55.635944+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [
-  "USC: TimeoutError"
- ],
+ "unreadable": [],
  "games": [
   {
    "home": "Army",
@@ -822,11 +820,15 @@
    "start_date": "2026-12-31T20:45:00Z",
    "venue": "Las Vegas, Nev.",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://olemisssports.com",
      "url": "https://olemisssports.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://usctrojans.com",
+     "url": "https://usctrojans.com/calendar.ashx/calendar.ics?sport_id=2"
     }
    ]
   },
