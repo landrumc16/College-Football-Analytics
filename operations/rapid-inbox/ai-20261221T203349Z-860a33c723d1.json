@@ -1,0 +1,45 @@
+{
+  "batch_id": "ai-20261221T203349Z-860a33c723d1",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Appalachian State",
+        "away_score": 45,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "goblueraiders.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://goblueraiders.com",
+            "url": "https://goblueraiders.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "conferenceusa.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://conferenceusa.com",
+            "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874407,
+        "home": "Middle Tennessee",
+        "home_score": 10,
+        "independent_families": [
+          "conferenceusa.com",
+          "goblueraiders.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-21T20:33:49.184148+00:00",
+        "overtime": false,
+        "published_at": "2026-12-21T20:33:49.184148+00:00",
+        "source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      }
+    }
+  ]
+}
