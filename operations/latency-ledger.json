@@ -183,6 +183,16 @@
    "run_id": "50556803382",
    "source": "official_feeds"
   },
+  "game:401874407": {
+   "available_after": "2026-12-21T20:11:26.636590+00:00",
+   "batch_id": "ai-20261221T203349Z-860a33c723d1",
+   "detected_at": "2026-12-21T20:33:49.184148+00:00",
+   "key": "game:401874407",
+   "path": "official_calendar",
+   "published_at": null,
+   "run_id": "50804229030",
+   "source": "official_feeds"
+  },
   "game:401932016": {
    "available_after": null,
    "batch_id": "ai-20261220T000046Z-77e46f12a9a4",
@@ -267,7 +277,8 @@
   "50636094899",
   "50693657958",
   "50732131518",
-  "50771670940"
+  "50771670940",
+  "50804229030"
  ],
  "schema_version": 1,
  "started_at": "2026-12-03T02:31:48.386692+00:00"
