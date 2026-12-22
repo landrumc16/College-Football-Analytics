@@ -461,8 +461,8 @@ def test_research_knowledge_manifest_pins_only_the_reviewed_files(monkeypatch):
     assert set(m["modified_exact"]) == {"web/src/EditorialHome.tsx", "src/cfb_analytics/fast_publish.py"}
     assert set(m["added_files"]) == {"src/cfb_analytics/research_publication.py", "web/public/research-knowledge.json"}
     assert m["added_file_patterns"] == m["modified_additive_only"] == {}
-    assert m["modified_exact"]["web/src/EditorialHome.tsx"]["sha256"] == \
-        _manifest("v9-development")["modified_exact"]["web/src/EditorialHome.tsx"]["sha256"]
+    # Its reviewed Home hash is the record of that release; the V9 pin now follows the newest Home change (below).
+    assert len(m["modified_exact"]["web/src/EditorialHome.tsx"]["sha256"]) == 64
     monkeypatch.setattr(guard, "file_sha256", lambda p: m["modified_exact"][p]["sha256"])
     rows = [("M", "web/src/EditorialHome.tsx")]
     approved, rejected = guard.evaluate(rows, m, "feature/research-knowledge-publication", True, none_removed)
@@ -473,3 +473,22 @@ def test_research_knowledge_manifest_pins_only_the_reviewed_files(monkeypatch):
     assert len(rejected) == 4                                             # protected calculations stay strict
     monkeypatch.setattr(guard, "file_sha256", lambda p: "0" * 64)          # any further edit after review
     assert guard.evaluate(rows, m, "feature/research-knowledge-publication", True, none_removed)[1]
+
+
+def test_records_room_live_facts_manifest_pins_the_newest_home(monkeypatch):
+    # Issue #230: the only Home change is the Featured Matchups empty state beneath a shown bye card; the V9 pin follows it.
+    m = _manifest("feature/records-room-live-facts-230")
+    home = m["modified_exact"]["web/src/EditorialHome.tsx"]["sha256"]
+    assert home == _manifest("v9-development")["modified_exact"]["web/src/EditorialHome.tsx"]["sha256"]
+    assert not any(p.startswith("web/public/") or p in {"src/cfb_analytics/model.py", "src/cfb_analytics/pipeline.py",
+                   "src/cfb_analytics/predictions.py"} for p in [*m["modified_exact"], *m["added_files"]])
+    monkeypatch.setattr(guard, "file_sha256", lambda p: m["modified_exact"].get(p, {}).get("sha256", "0" * 64))
+    rows = [("M", "web/src/EditorialHome.tsx")]
+    approved, rejected = guard.evaluate(rows, m, "feature/records-room-live-facts-230", True, none_removed)
+    assert len(approved) == 1 and not rejected
+    _, rejected = guard.evaluate(rows + [("M", "src/cfb_analytics/model.py"), ("M", "src/cfb_analytics/predictions.py"),
+                                         ("M", "src/cfb_analytics/pipeline.py")], m, "feature/records-room-live-facts-230",
+                                 True, none_removed)
+    assert len(rejected) == 3                                             # the prediction engine stays protected
+    monkeypatch.setattr(guard, "file_sha256", lambda p: "0" * 64)          # any further edit after review
+    assert guard.evaluate(rows, m, "feature/records-room-live-facts-230", True, none_removed)[1]
