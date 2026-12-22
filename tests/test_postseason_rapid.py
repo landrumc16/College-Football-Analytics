@@ -38,6 +38,15 @@ def zero_cfbd_quota(monkeypatch):
     monkeypatch.delenv('CFBD_API_KEY', raising=False)
 
 
+def pristine():
+    """The published postseason file as it was before any rapid final was applied. The rapid publication job runs these
+    tests after applying real finals to the live file, so the tests must not depend on what has been recovered."""
+    doc = json.loads((ROOT / 'web/public/postseason-2026.json').read_text())
+    games = [{k: v for k, v in dict(g, completed=False, home_score=None, away_score=None).items() if k != 'result'}
+             if g.get('result') else g for g in doc['games']]
+    return {k: v for k, v in dict(doc, games=games).items() if k != 'cfp_advancement'}
+
+
 def calendar():
     snap = json.loads((ROOT / 'data/cfbd-2026-postseason.json').read_text())
     return dict(snap, games=snap['games'] + [QUARTERFINAL])
@@ -129,7 +138,7 @@ def test_first_round_and_bowl_finals_are_recovered_and_published_with_zero_quota
     assert 'postseason 1–0' in ' '.join(events[401874295]['display']['lines'])
 
     # Published once on the postseason games: finals shown, pregame forecasts kept, bracket advanced.
-    before = json.loads((ROOT / 'web/public/postseason-2026.json').read_text())
+    before = pristine()
     doc = ps.apply_rapid(before, fast)
     games = {g['game_id']: g for g in doc['games']}
     assert len(doc['games']) == len(before['games'])                     # no phantom games
@@ -192,11 +201,12 @@ def test_duplicate_stale_phantom_and_conflicting_results_are_refused(tmp_path):
     with pytest.raises(ValueError, match='identity'):                    # teams must match the calendar
         rapid_results.transition(state, dict(row, home='Indiana', away='BYU'), sched, sources)
     # The postseason file never attaches a result to a mismatched game, and a CFBD final keeps its score.
-    doc = {'season': 2026, 'games': [dict(g) for g in json.loads((ROOT / 'web/public/postseason-2026.json').read_text())['games']]}
+    doc = {'season': 2026, 'games': [dict(g) for g in pristine()['games']]}
+    already = {g['game_id'] for g in doc['games'] if g['completed']}
     swapped = copy.deepcopy(fast)
     for e in swapped['events']:
         e['home'], e['away'] = e['away'], e['home']
-    assert all(not g['completed'] or g['game_id'] == 401874421 for g in ps.apply_rapid(doc, swapped)['games'])
+    assert {g['game_id'] for g in ps.apply_rapid(doc, swapped)['games'] if g['completed']} == already
     for g in doc['games']:
         if g['game_id'] == 401874295:
             g.update(completed=True, home_score=31, away_score=21)
@@ -214,7 +224,7 @@ def test_cfbd_refresh_keeps_the_pregame_forecast_on_a_completed_game():
 
 def test_apply_rapid_command_needs_no_cfbd_and_audit_accepts_postseason_results(tmp_path, monkeypatch):
     public = tmp_path / 'postseason.json'
-    public.write_text((ROOT / 'web/public/postseason-2026.json').read_text())
+    public.write_text(json.dumps(pristine()))
     fast = tmp_path / 'fast.json'
     event = {'game_id': 401874295, 'home': 'BYU', 'away': 'Indiana', 'home_score': 31, 'away_score': 21, 'status': 'provisional',
              'source': 'https://iuhoosiers.com/calendar.ashx/calendar.ics?sport_id=3', 'observed_at': '2026-12-19T05:00:00+00:00',
