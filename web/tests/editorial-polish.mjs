@@ -143,10 +143,20 @@ try {
  if(phase==='after'){
   const before=JSON.parse(await readFile('web/polish-evidence/before/proof.json','utf8'))
   assert.deepEqual(hashes,before.hashes,'Before/after must use identical real data bytes')
-  const authorized=[],authorizedFavorites=[],scenarioInput=stage.scenario
+  const authorized=[],authorizedFavorites=[],authorizedRecords=[],scenarioInput=stage.scenario
   for(let i=0;i<records.length;i++){
    // Navigation is asserted per phase above; every other visible metric and behaviour must stay identical.
    const {layout:beforeLayout,navigation:beforeNavigation,scenario:beforeScenario,favorites:beforeFavorites,...a}=before.records[i],{layout:afterLayout,navigation:afterNavigation,scenario:afterScenario,scenarioWithoutAmendments,favorites:afterFavorites,...b}=records[i]
+   // Profile Record tile: identical, except that published bowl and CFP finals are added and stated separately (owner
+   // direction, issue #230: "season records with postseason explicitly accounted for"). The regular-season record the
+   // released build showed must be exactly the record minus those postseason results; nothing else may change.
+   const RECORD=2,recordWas=a.profile?.[RECORD],recordNow=b.profile?.[RECORD]
+   if(recordNow!==recordWas){
+    const was=recordWas.match(/^(\d+)–(\d+)$/),now=recordNow.match(/^(\d+)–(\d+) \(postseason (\d+)–(\d+)\)$/)
+    assert.ok(was&&now&&+now[1]-+now[3]===+was[1]&&+now[2]-+now[4]===+was[2]&&+now[3]+ +now[4]>0,`Only postseason results may be added to the record: ${recordWas} -> ${recordNow}`)
+    authorizedRecords.push({width:records[i].width,released:recordWas,with_postseason:recordNow})
+    b.profile=b.profile.map((v,j)=>j===RECORD?recordWas:v)
+   }
    assert.deepEqual(b,a,'Visible metrics, model output, favorites and research must remain identical')
    // Saved-team rows: identical, except that where the released Home had no regular-season game to name ("No upcoming
    // game listed", "Forecast unavailable") a row may name the published postseason status instead (owner correction
@@ -168,7 +178,7 @@ try {
     authorized.push({width:records[i].width,pick:records[i].pick,frozen_v6:beforeScenario,with_amendments:afterScenario})
    }
   }
-  await writeFile('web/polish-evidence/behavior-parity.json',JSON.stringify({status:'passed',viewports:records.map(r=>r.width),sameData:true,unchanged:['navigation','favorites (team, rank and record; regular-season rows exactly)','rankings','profile metrics','program metrics','matchup probabilities','verified scoring','research tables','tracked ledger','scenario results without amendment inputs (exact)','scenario reset'],authorized_amendment_differences:authorized,authorized_postseason_status_rows:authorizedFavorites,reference:'docs/VISUAL-PARITY-AMENDMENTS.md'},null,2)+'\n')
+  await writeFile('web/polish-evidence/behavior-parity.json',JSON.stringify({status:'passed',viewports:records.map(r=>r.width),sameData:true,unchanged:['navigation','favorites (team, rank and record; regular-season rows exactly)','rankings','profile metrics','program metrics','matchup probabilities','verified scoring','research tables','tracked ledger','scenario results without amendment inputs (exact)','scenario reset'],authorized_amendment_differences:authorized,authorized_postseason_status_rows:authorizedFavorites,authorized_postseason_records:authorizedRecords,reference:'docs/VISUAL-PARITY-AMENDMENTS.md'},null,2)+'\n')
  }
  console.log(`${phase}: seven pages captured at all five widths; data and functionality verified`)
 } catch(error){if(page)await page.screenshot({path:`${directory}/failure.png`,fullPage:true}).catch(()=>{});throw error}

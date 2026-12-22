@@ -89,17 +89,31 @@ assert.equal(n.kickoff(null), 'Date and kickoff time not yet announced')
 assert.match(n.kickoff('2026-12-19T20:00:00Z'), /Dec/)
 assert.equal(n.seeded('Texas Tech', 10), 'No. 10 Texas Tech')
 
-// Every official seed in the published report has a next game or a bye opponent, consistent with the postseason file.
+// Every official seed in the published report has its first-round game, a bye opponent or a known result, consistent
+// with the postseason file at whatever stage the real bracket has reached (issue #230: first-round games become finals).
 const report = JSON.parse(await readFile('data/season-2026-report.json', 'utf8'))
 const official = report.official_cfp_selections?.seeds
 let file = null
 try { file = JSON.parse(await readFile('web/public/postseason-2026.json', 'utf8')) } catch { /* not staged */ }
 if (official?.length === 12 && file?.games?.some(n.isCfp)) {
-  for (const { team, seed } of official) {
-    const game = n.nextGameFor(team, [], file, official)
-    if (seed <= 4) assert.ok(n.byeOpponents(team, official, file) || game, `${team}: bye opponent`)
-    else { assert.ok(game?.cfp, `${team}: first-round game`); assert.equal(game.home === team ? game.homeSeed : game.awaySeed, seed) }
+  const team = s => official.find(x => x.seed === s).team
+  const played = (a, b) => file.games.some(g => g.completed && n.isCfp(g) && [g.home, g.away].includes(a) && [g.home, g.away].includes(b))
+  let finals = 0
+  for (const { team: name, seed } of official) {
+    const game = n.nextGameFor(name, [], file, official)
+    const opponent = seed <= 4 ? null : team(17 - seed)
+    if (seed <= 4) {
+      // Before its feeder game: the two possible opponents; after it: the winner, as a listed game or as the known
+      // opponent (a quarterfinal the calendars have not listed yet).
+      const feeder = played(team(9 - seed), team(8 + seed))
+      assert.ok(n.byeOpponents(name, official, file) || game || feeder, `${name}: bye opponent`)
+      // Once its feeder game is final, a bye team without a listed quarterfinal says so; it never shows the two old candidates.
+      if (feeder && !game) { assert.equal(n.byeOpponents(name, official, file), null, name); assert.match(n.postseasonStatus(name, official, file) || '', /CFP game not yet listed|CFP quarterfinal next/, name) }
+    } else if (played(name, opponent)) {
+      finals++
+      if (n.lostCfpGame(name, official, file)) assert.equal(n.postseasonStatus(name, official, file), 'Eliminated from the CFP', name)
+    } else { assert.ok(game?.cfp, `${name}: first-round game`); assert.equal(game.home === name ? game.homeSeed : game.awaySeed, seed) }
   }
-  console.log('Published official field: every seed has its first-round game or quarterfinal opponent')
+  console.log(`Published official field: every seed has its first-round game, quarterfinal opponent or result (${finals / 2} first-round finals)`)
 } else console.log('No official field with CFP games staged; fixture checks only')
 console.log('next-game unit checks passed')
