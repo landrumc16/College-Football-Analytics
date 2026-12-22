@@ -26,7 +26,8 @@
     "ai-20261220T232203Z-8aa338c36eef": "6746459972711e268573a3fd249354eb759c5dbe038da3ec3418182b513ac88a",
     "ai-20261221T051222Z-f5e1468f9541": "5d9d5f099f25d3bde7408f580bb5ad996b9533571780480527f02090d858d1a8",
     "ai-20261221T110236Z-6f1843389725": "eec7dd3ccc0933c7a3fe84e01be00797325f96bc0bf8fef60c83f7325dfae236",
-    "ai-20261221T165238Z-83b690db432c": "d8d0719b7987d83a7afe8e47744744c9202f2bec46ff0bc1b4d87d20e2485ebc"
+    "ai-20261221T165238Z-83b690db432c": "d8d0719b7987d83a7afe8e47744744c9202f2bec46ff0bc1b4d87d20e2485ebc",
+    "ai-20261221T203349Z-860a33c723d1": "e9ea76d3077bcfa347d62f524f474522725271b6b9fe16917ab355f06009fcfd"
   },
   "events": [
     {
@@ -421,13 +422,220 @@
       }
     },
     {
+      "away": "Kennesaw State",
+      "away_score": 23,
+      "basic_stats": {},
       "game_id": 401874403,
       "home": "Tulsa",
-      "away": "Kennesaw State",
       "home_score": 29,
-      "away_score": 23,
-      "source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+      "model_ingestion_allowed": false,
       "observed_at": "2026-12-21T16:52:38.746152+00:00",
+      "source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Kennesaw State: 6\u20137, postseason 0\u20131 (provisional) \u00b7 Tulsa: 8\u20135, postseason 1\u20130 (provisional)"
+        ]
+      }
+    },
+    {
+      "away": "Buffalo",
+      "away_score": 35,
+      "basic_stats": {},
+      "game_id": 401874404,
+      "home": "North Texas",
+      "home_score": 44,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-21T16:52:38.746152+00:00",
+      "source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Buffalo: 9\u20135, postseason 0\u20131 (provisional) \u00b7 North Texas: 9\u20135, postseason 1\u20130 (provisional)"
+        ]
+      }
+    },
+    {
+      "away": "South Alabama",
+      "away_score": 7,
+      "basic_stats": {},
+      "game_id": 401932016,
+      "home": "Fresno State",
+      "home_score": 38,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-21T16:52:38.746152+00:00",
+      "source": "https://gobulldogs.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_pending": true,
+      "statistics_source": "https://gobulldogs.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "South Alabama: 7\u20136, postseason 0\u20131 (provisional) \u00b7 Fresno State: 7\u20136, postseason 1\u20130 (provisional)"
+        ]
+      }
+    },
+    {
+      "away": "UConn",
+      "away_score": 42,
+      "basic_stats": {},
+      "game_id": 401874405,
+      "home": "Florida Atlantic",
+      "home_score": 17,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-21T16:52:38.746152+00:00",
+      "source": "https://fausports.com/calendar.ashx/calendar.ics?sport_id=5",
+      "statistics_pending": true,
+      "statistics_source": "https://fausports.com/calendar.ashx/calendar.ics?sport_id=5",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "UConn: 8\u20135, postseason 1\u20130 (provisional) \u00b7 Florida Atlantic: 8\u20135, postseason 0\u20131 (provisional)"
+        ]
+      }
+    },
+    {
+      "away": "Cincinnati",
+      "away_score": 27,
+      "basic_stats": {},
+      "game_id": 401874406,
+      "home": "Alabama",
+      "home_score": 37,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-21T16:52:38.746152+00:00",
+      "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Cincinnati: 6\u20137, postseason 0\u20131 (provisional) \u00b7 Alabama: 10\u20133, postseason 1\u20130 (provisional)"
+        ]
+      }
+    },
+    {
+      "away": "Indiana",
+      "away_score": 21,
+      "basic_stats": {},
+      "game_id": 401874295,
+      "home": "BYU",
+      "home_score": 31,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-21T16:52:38.746152+00:00",
+      "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Indiana: 11\u20133, postseason 0\u20131 (provisional) \u00b7 BYU: 11\u20132, postseason 1\u20130 (provisional)"
+        ]
+      }
+    },
+    {
+      "away": "Iowa",
+      "away_score": 25,
+      "basic_stats": {},
+      "game_id": 401874296,
+      "home": "Tennessee",
+      "home_score": 24,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-21T16:52:38.746152+00:00",
+      "source": "https://utsports.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://utsports.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Iowa: 11\u20132, postseason 1\u20130 (provisional) \u00b7 Tennessee: 10\u20133, postseason 0\u20131 (provisional)"
+        ]
+      }
+    },
+    {
+      "away": "Boise State",
+      "away_score": 18,
+      "basic_stats": {},
+      "game_id": 401874297,
+      "home": "Texas",
+      "home_score": 44,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-21T16:52:38.746152+00:00",
+      "source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Boise State: 11\u20133, postseason 0\u20131 (provisional) \u00b7 Texas: 11\u20133, postseason 1\u20130 (provisional)"
+        ]
+      }
+    },
+    {
+      "away": "Texas Tech",
+      "away_score": 33,
+      "basic_stats": {},
+      "game_id": 401874298,
+      "home": "Miami (FL)",
+      "home_score": 35,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-21T16:52:38.746152+00:00",
+      "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Texas Tech: 11\u20133, postseason 0\u20131 (provisional) \u00b7 Miami (FL): 12\u20132, postseason 1\u20130 (provisional)"
+        ]
+      }
+    },
+    {
+      "game_id": 401874407,
+      "home": "Middle Tennessee",
+      "away": "Appalachian State",
+      "home_score": 10,
+      "away_score": 45,
+      "source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+      "observed_at": "2026-12-21T20:33:49.184148+00:00",
       "status": "provisional",
       "basic_stats": {},
       "statistics_verified": false,
@@ -439,196 +647,12 @@
         "label": "Provisional Final",
         "note": "Statistics pending.",
         "lines": [
-          "Kennesaw State: 6\u20137, postseason 0\u20131 (provisional) \u00b7 Tulsa: 8\u20135, postseason 1\u20130 (provisional)"
-        ]
-      }
-    },
-    {
-      "game_id": 401874404,
-      "home": "North Texas",
-      "away": "Buffalo",
-      "home_score": 44,
-      "away_score": 35,
-      "source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
-      "observed_at": "2026-12-21T16:52:38.746152+00:00",
-      "status": "provisional",
-      "basic_stats": {},
-      "statistics_verified": false,
-      "statistics_source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
-      "verified_at": null,
-      "statistics_pending": true,
-      "model_ingestion_allowed": false,
-      "display": {
-        "label": "Provisional Final",
-        "note": "Statistics pending.",
-        "lines": [
-          "Buffalo: 9\u20135, postseason 0\u20131 (provisional) \u00b7 North Texas: 9\u20135, postseason 1\u20130 (provisional)"
-        ]
-      }
-    },
-    {
-      "game_id": 401932016,
-      "home": "Fresno State",
-      "away": "South Alabama",
-      "home_score": 38,
-      "away_score": 7,
-      "source": "https://gobulldogs.com/calendar.ashx/calendar.ics?sport_id=3",
-      "observed_at": "2026-12-21T16:52:38.746152+00:00",
-      "status": "provisional",
-      "basic_stats": {},
-      "statistics_verified": false,
-      "statistics_source": "https://gobulldogs.com/calendar.ashx/calendar.ics?sport_id=3",
-      "verified_at": null,
-      "statistics_pending": true,
-      "model_ingestion_allowed": false,
-      "display": {
-        "label": "Provisional Final",
-        "note": "Statistics pending.",
-        "lines": [
-          "South Alabama: 7\u20136, postseason 0\u20131 (provisional) \u00b7 Fresno State: 7\u20136, postseason 1\u20130 (provisional)"
-        ]
-      }
-    },
-    {
-      "game_id": 401874405,
-      "home": "Florida Atlantic",
-      "away": "UConn",
-      "home_score": 17,
-      "away_score": 42,
-      "source": "https://fausports.com/calendar.ashx/calendar.ics?sport_id=5",
-      "observed_at": "2026-12-21T16:52:38.746152+00:00",
-      "status": "provisional",
-      "basic_stats": {},
-      "statistics_verified": false,
-      "statistics_source": "https://fausports.com/calendar.ashx/calendar.ics?sport_id=5",
-      "verified_at": null,
-      "statistics_pending": true,
-      "model_ingestion_allowed": false,
-      "display": {
-        "label": "Provisional Final",
-        "note": "Statistics pending.",
-        "lines": [
-          "UConn: 8\u20135, postseason 1\u20130 (provisional) \u00b7 Florida Atlantic: 8\u20135, postseason 0\u20131 (provisional)"
-        ]
-      }
-    },
-    {
-      "game_id": 401874406,
-      "home": "Alabama",
-      "away": "Cincinnati",
-      "home_score": 37,
-      "away_score": 27,
-      "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
-      "observed_at": "2026-12-21T16:52:38.746152+00:00",
-      "status": "provisional",
-      "basic_stats": {},
-      "statistics_verified": false,
-      "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
-      "verified_at": null,
-      "statistics_pending": true,
-      "model_ingestion_allowed": false,
-      "display": {
-        "label": "Provisional Final",
-        "note": "Statistics pending.",
-        "lines": [
-          "Cincinnati: 6\u20137, postseason 0\u20131 (provisional) \u00b7 Alabama: 10\u20133, postseason 1\u20130 (provisional)"
-        ]
-      }
-    },
-    {
-      "game_id": 401874295,
-      "home": "BYU",
-      "away": "Indiana",
-      "home_score": 31,
-      "away_score": 21,
-      "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
-      "observed_at": "2026-12-21T16:52:38.746152+00:00",
-      "status": "provisional",
-      "basic_stats": {},
-      "statistics_verified": false,
-      "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
-      "verified_at": null,
-      "statistics_pending": true,
-      "model_ingestion_allowed": false,
-      "display": {
-        "label": "Provisional Final",
-        "note": "Statistics pending.",
-        "lines": [
-          "Indiana: 11\u20133, postseason 0\u20131 (provisional) \u00b7 BYU: 11\u20132, postseason 1\u20130 (provisional)"
-        ]
-      }
-    },
-    {
-      "game_id": 401874296,
-      "home": "Tennessee",
-      "away": "Iowa",
-      "home_score": 24,
-      "away_score": 25,
-      "source": "https://utsports.com/calendar.ashx/calendar.ics?sport_id=2",
-      "observed_at": "2026-12-21T16:52:38.746152+00:00",
-      "status": "provisional",
-      "basic_stats": {},
-      "statistics_verified": false,
-      "statistics_source": "https://utsports.com/calendar.ashx/calendar.ics?sport_id=2",
-      "verified_at": null,
-      "statistics_pending": true,
-      "model_ingestion_allowed": false,
-      "display": {
-        "label": "Provisional Final",
-        "note": "Statistics pending.",
-        "lines": [
-          "Iowa: 11\u20132, postseason 1\u20130 (provisional) \u00b7 Tennessee: 10\u20133, postseason 0\u20131 (provisional)"
-        ]
-      }
-    },
-    {
-      "game_id": 401874297,
-      "home": "Texas",
-      "away": "Boise State",
-      "home_score": 44,
-      "away_score": 18,
-      "source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
-      "observed_at": "2026-12-21T16:52:38.746152+00:00",
-      "status": "provisional",
-      "basic_stats": {},
-      "statistics_verified": false,
-      "statistics_source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
-      "verified_at": null,
-      "statistics_pending": true,
-      "model_ingestion_allowed": false,
-      "display": {
-        "label": "Provisional Final",
-        "note": "Statistics pending.",
-        "lines": [
-          "Boise State: 11\u20133, postseason 0\u20131 (provisional) \u00b7 Texas: 11\u20133, postseason 1\u20130 (provisional)"
-        ]
-      }
-    },
-    {
-      "game_id": 401874298,
-      "home": "Miami (FL)",
-      "away": "Texas Tech",
-      "home_score": 35,
-      "away_score": 33,
-      "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
-      "observed_at": "2026-12-21T16:52:38.746152+00:00",
-      "status": "provisional",
-      "basic_stats": {},
-      "statistics_verified": false,
-      "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
-      "verified_at": null,
-      "statistics_pending": true,
-      "model_ingestion_allowed": false,
-      "display": {
-        "label": "Provisional Final",
-        "note": "Statistics pending.",
-        "lines": [
-          "Texas Tech: 11\u20133, postseason 0\u20131 (provisional) \u00b7 Miami (FL): 12\u20132, postseason 1\u20130 (provisional)"
+          "Appalachian State: 8\u20135, postseason 1\u20130 (provisional) \u00b7 Middle Tennessee: 7\u20136, postseason 0\u20131 (provisional)"
         ]
       }
     }
   ],
-  "generated_at": "2026-12-21T16:52:38.746152+00:00",
+  "generated_at": "2026-12-21T20:33:49.184148+00:00",
   "processed_batch_ids": [
     "ai-20261129T060959Z-93eec732b262",
     "ai-20261129T062005Z-367427e7861b",
@@ -656,9 +680,10 @@
     "ai-20261220T232203Z-8aa338c36eef",
     "ai-20261221T051222Z-f5e1468f9541",
     "ai-20261221T110236Z-6f1843389725",
-    "ai-20261221T165238Z-83b690db432c"
+    "ai-20261221T165238Z-83b690db432c",
+    "ai-20261221T203349Z-860a33c723d1"
   ],
-  "revision": 657,
+  "revision": 658,
   "schema_version": 1,
   "records": {
     "Alabama": {
@@ -1516,9 +1541,11 @@
       "provisional_games": 0
     },
     "Appalachian State": {
-      "wins": 7,
+      "wins": 8,
       "losses": 5,
-      "provisional_games": 0
+      "provisional_games": 1,
+      "postseason_wins": 1,
+      "postseason_losses": 0
     },
     "Maine": {
       "wins": 0,
@@ -1527,8 +1554,10 @@
     },
     "Middle Tennessee": {
       "wins": 7,
-      "losses": 5,
-      "provisional_games": 0
+      "losses": 6,
+      "provisional_games": 1,
+      "postseason_wins": 0,
+      "postseason_losses": 1
     },
     "Murray State": {
       "wins": 0,

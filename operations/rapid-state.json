@@ -26,7 +26,8 @@
     "ai-20261220T232203Z-8aa338c36eef": "6746459972711e268573a3fd249354eb759c5dbe038da3ec3418182b513ac88a",
     "ai-20261221T051222Z-f5e1468f9541": "5d9d5f099f25d3bde7408f580bb5ad996b9533571780480527f02090d858d1a8",
     "ai-20261221T110236Z-6f1843389725": "eec7dd3ccc0933c7a3fe84e01be00797325f96bc0bf8fef60c83f7325dfae236",
-    "ai-20261221T165238Z-83b690db432c": "d8d0719b7987d83a7afe8e47744744c9202f2bec46ff0bc1b4d87d20e2485ebc"
+    "ai-20261221T165238Z-83b690db432c": "d8d0719b7987d83a7afe8e47744744c9202f2bec46ff0bc1b4d87d20e2485ebc",
+    "ai-20261221T203349Z-860a33c723d1": "e9ea76d3077bcfa347d62f524f474522725271b6b9fe16917ab355f06009fcfd"
   },
   "events": [
     {
@@ -444,9 +445,25 @@
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
+    },
+    {
+      "away": "Appalachian State",
+      "away_score": 45,
+      "basic_stats": {},
+      "game_id": 401874407,
+      "home": "Middle Tennessee",
+      "home_score": 10,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-21T20:33:49.184148+00:00",
+      "source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2026-12-21T16:52:38.746152+00:00",
+  "generated_at": "2026-12-21T20:33:49.184148+00:00",
   "history": [
     {
       "authoritative": false,
@@ -24807,6 +24824,65 @@
         "verified_at": null
       },
       "revision": 657
+    },
+    {
+      "authoritative": false,
+      "id": "8ab119dd8dd83499ae7bfd4b9f9fbc514008cfadc0e8cf9628e089917b420d24",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Appalachian State",
+        "away_score": 45,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "goblueraiders.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://goblueraiders.com",
+            "url": "https://goblueraiders.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "conferenceusa.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://conferenceusa.com",
+            "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874407,
+        "home": "Middle Tennessee",
+        "home_score": 10,
+        "independent_families": [
+          "conferenceusa.com",
+          "goblueraiders.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-21T20:33:49.184148+00:00",
+        "overtime": false,
+        "published_at": "2026-12-21T20:33:49.184148+00:00",
+        "source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      },
+      "result": {
+        "away": "Appalachian State",
+        "away_score": 45,
+        "basic_stats": {},
+        "game_id": 401874407,
+        "home": "Middle Tennessee",
+        "home_score": 10,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-21T20:33:49.184148+00:00",
+        "source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_pending": true,
+        "statistics_source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 658
     }
   ],
   "processed_batch_ids": [
@@ -24836,8 +24912,9 @@
     "ai-20261220T232203Z-8aa338c36eef",
     "ai-20261221T051222Z-f5e1468f9541",
     "ai-20261221T110236Z-6f1843389725",
-    "ai-20261221T165238Z-83b690db432c"
+    "ai-20261221T165238Z-83b690db432c",
+    "ai-20261221T203349Z-860a33c723d1"
   ],
-  "revision": 657,
+  "revision": 658,
   "schema_version": 1
 }
