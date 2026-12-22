@@ -29,7 +29,8 @@
     "ai-20261221T165238Z-83b690db432c": "d8d0719b7987d83a7afe8e47744744c9202f2bec46ff0bc1b4d87d20e2485ebc",
     "ai-20261221T203349Z-860a33c723d1": "e9ea76d3077bcfa347d62f524f474522725271b6b9fe16917ab355f06009fcfd",
     "ai-20261221T224257Z-94a680329585": "b94b943243a60b66a462c74112b110da2bdd32987ee50767834209f207336379",
-    "ai-20261221T231919Z-7c5b17231031": "a6925795a96475065c14779bc7d8017b42f97b32151585946078ca65f29b5a30"
+    "ai-20261221T231919Z-7c5b17231031": "a6925795a96475065c14779bc7d8017b42f97b32151585946078ca65f29b5a30",
+    "ai-20261222T220223Z-fd258710e52a": "8609c1cd200364d436e82c773b06aa07f96bf81d2a49b680423cd2abfff5d0c5"
   },
   "events": [
     {
@@ -479,9 +480,25 @@
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
+    },
+    {
+      "away": "Delaware",
+      "away_score": 9,
+      "basic_stats": {},
+      "game_id": 401874409,
+      "home": "Miami (OH)",
+      "home_score": 28,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-22T22:02:23.690674+00:00",
+      "source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2026-12-21T23:19:19.350807+00:00",
+  "generated_at": "2026-12-22T22:02:23.690674+00:00",
   "history": [
     {
       "authoritative": false,
@@ -25613,6 +25630,65 @@
         "verified_at": null
       },
       "revision": 669
+    },
+    {
+      "authoritative": false,
+      "id": "33c74bfb03d39c981d0dfcaff10442a86092eca1d4f995d4e1644845978b416a",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Delaware",
+        "away_score": 9,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "miamiredhawks.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://miamiredhawks.com",
+            "url": "https://miamiredhawks.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          },
+          {
+            "family": "getsomemaction.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://getsomemaction.com",
+            "url": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874409,
+        "home": "Miami (OH)",
+        "home_score": 28,
+        "independent_families": [
+          "getsomemaction.com",
+          "miamiredhawks.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-22T22:02:23.690674+00:00",
+        "overtime": false,
+        "published_at": "2026-12-22T22:02:23.690674+00:00",
+        "source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      },
+      "result": {
+        "away": "Delaware",
+        "away_score": 9,
+        "basic_stats": {},
+        "game_id": 401874409,
+        "home": "Miami (OH)",
+        "home_score": 28,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-22T22:02:23.690674+00:00",
+        "source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_pending": true,
+        "statistics_source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 670
     }
   ],
   "processed_batch_ids": [
@@ -25645,8 +25721,9 @@
     "ai-20261221T165238Z-83b690db432c",
     "ai-20261221T203349Z-860a33c723d1",
     "ai-20261221T224257Z-94a680329585",
-    "ai-20261221T231919Z-7c5b17231031"
+    "ai-20261221T231919Z-7c5b17231031",
+    "ai-20261222T220223Z-fd258710e52a"
   ],
-  "revision": 669,
+  "revision": 670,
   "schema_version": 1
 }

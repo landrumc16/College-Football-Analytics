@@ -29,7 +29,8 @@
     "ai-20261221T165238Z-83b690db432c": "d8d0719b7987d83a7afe8e47744744c9202f2bec46ff0bc1b4d87d20e2485ebc",
     "ai-20261221T203349Z-860a33c723d1": "e9ea76d3077bcfa347d62f524f474522725271b6b9fe16917ab355f06009fcfd",
     "ai-20261221T224257Z-94a680329585": "b94b943243a60b66a462c74112b110da2bdd32987ee50767834209f207336379",
-    "ai-20261221T231919Z-7c5b17231031": "a6925795a96475065c14779bc7d8017b42f97b32151585946078ca65f29b5a30"
+    "ai-20261221T231919Z-7c5b17231031": "a6925795a96475065c14779bc7d8017b42f97b32151585946078ca65f29b5a30",
+    "ai-20261222T220223Z-fd258710e52a": "8609c1cd200364d436e82c773b06aa07f96bf81d2a49b680423cd2abfff5d0c5"
   },
   "events": [
     {
@@ -675,9 +676,32 @@
           "Western Michigan: 8\u20135, postseason 0\u20131 (provisional) \u00b7 Texas State: 8\u20135, postseason 1\u20130 (provisional)"
         ]
       }
+    },
+    {
+      "game_id": 401874409,
+      "home": "Miami (OH)",
+      "away": "Delaware",
+      "home_score": 28,
+      "away_score": 9,
+      "source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+      "observed_at": "2026-12-22T22:02:23.690674+00:00",
+      "status": "provisional",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+      "verified_at": null,
+      "statistics_pending": true,
+      "model_ingestion_allowed": false,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Delaware: 6\u20137, postseason 0\u20131 (provisional) \u00b7 Miami (OH): 9\u20134, postseason 1\u20130 (provisional)"
+        ]
+      }
     }
   ],
-  "generated_at": "2026-12-21T23:19:19.350807+00:00",
+  "generated_at": "2026-12-22T22:02:23.690674+00:00",
   "processed_batch_ids": [
     "ai-20261129T060959Z-93eec732b262",
     "ai-20261129T062005Z-367427e7861b",
@@ -708,9 +732,10 @@
     "ai-20261221T165238Z-83b690db432c",
     "ai-20261221T203349Z-860a33c723d1",
     "ai-20261221T224257Z-94a680329585",
-    "ai-20261221T231919Z-7c5b17231031"
+    "ai-20261221T231919Z-7c5b17231031",
+    "ai-20261222T220223Z-fd258710e52a"
   ],
-  "revision": 669,
+  "revision": 670,
   "schema_version": 1,
   "records": {
     "Alabama": {
@@ -1084,9 +1109,11 @@
       "provisional_games": 0
     },
     "Miami (OH)": {
-      "wins": 8,
+      "wins": 9,
       "losses": 4,
-      "provisional_games": 0
+      "provisional_games": 1,
+      "postseason_wins": 1,
+      "postseason_losses": 0
     },
     "Syracuse": {
       "wins": 5,
@@ -1449,8 +1476,10 @@
     },
     "Delaware": {
       "wins": 6,
-      "losses": 6,
-      "provisional_games": 0
+      "losses": 7,
+      "provisional_games": 1,
+      "postseason_wins": 0,
+      "postseason_losses": 1
     },
     "Merrimack": {
       "wins": 0,
