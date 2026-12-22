@@ -28,7 +28,8 @@
     "ai-20261221T110236Z-6f1843389725": "eec7dd3ccc0933c7a3fe84e01be00797325f96bc0bf8fef60c83f7325dfae236",
     "ai-20261221T165238Z-83b690db432c": "d8d0719b7987d83a7afe8e47744744c9202f2bec46ff0bc1b4d87d20e2485ebc",
     "ai-20261221T203349Z-860a33c723d1": "e9ea76d3077bcfa347d62f524f474522725271b6b9fe16917ab355f06009fcfd",
-    "ai-20261221T224257Z-94a680329585": "b94b943243a60b66a462c74112b110da2bdd32987ee50767834209f207336379"
+    "ai-20261221T224257Z-94a680329585": "b94b943243a60b66a462c74112b110da2bdd32987ee50767834209f207336379",
+    "ai-20261221T231919Z-7c5b17231031": "a6925795a96475065c14779bc7d8017b42f97b32151585946078ca65f29b5a30"
   },
   "events": [
     {
@@ -462,9 +463,25 @@
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
+    },
+    {
+      "away": "Western Michigan",
+      "away_score": 17,
+      "basic_stats": {},
+      "game_id": 401874408,
+      "home": "Texas State",
+      "home_score": 65,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-21T23:19:19.350807+00:00",
+      "source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2026-12-21T22:42:57.834406+00:00",
+  "generated_at": "2026-12-21T23:19:19.350807+00:00",
   "history": [
     {
       "authoritative": false,
@@ -25546,6 +25563,56 @@
         "verified_at": null
       },
       "revision": 668
+    },
+    {
+      "authoritative": false,
+      "id": "c36dd4139fefb78bcb7e795047eb2ae9d1a2fa4ec89040ed3fbb61c4b70ed88a",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Western Michigan",
+        "away_score": 17,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "pac-12.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://pac-12.com",
+            "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874408,
+        "home": "Texas State",
+        "home_score": 65,
+        "independent_families": [
+          "pac-12.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-21T23:19:19.350807+00:00",
+        "overtime": false,
+        "published_at": "2026-12-21T23:19:19.350807+00:00",
+        "source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      },
+      "result": {
+        "away": "Western Michigan",
+        "away_score": 17,
+        "basic_stats": {},
+        "game_id": 401874408,
+        "home": "Texas State",
+        "home_score": 65,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-21T23:19:19.350807+00:00",
+        "source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_pending": true,
+        "statistics_source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 669
     }
   ],
   "processed_batch_ids": [
@@ -25577,8 +25644,9 @@
     "ai-20261221T110236Z-6f1843389725",
     "ai-20261221T165238Z-83b690db432c",
     "ai-20261221T203349Z-860a33c723d1",
-    "ai-20261221T224257Z-94a680329585"
+    "ai-20261221T224257Z-94a680329585",
+    "ai-20261221T231919Z-7c5b17231031"
   ],
-  "revision": 668,
+  "revision": 669,
   "schema_version": 1
 }
