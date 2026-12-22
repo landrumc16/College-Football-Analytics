@@ -89,6 +89,59 @@ assert.equal(n.kickoff(null), 'Date and kickoff time not yet announced')
 assert.match(n.kickoff('2026-12-19T20:00:00Z'), /Dec/)
 assert.equal(n.seeded('Texas Tech', 10), 'No. 10 Texas Tech')
 
+// Issue #230: newer verified information from another approved path is never hidden by an older library generation.
+{
+  const T = (h, a, extra = {}) => ({ game_id: `g-${h}-${a}`, home: h, away: a, neutral_site: false, start_date: '2026-12-20T01:00:00Z', label: 'CFP First Round',
+    completed: false, home_score: null, away_score: null, round: 'first_round', home_seed: 7, away_seed: 10, record: `game/${h}-${a}@1`, ...extra })
+  const libraryAt = '2026-12-20T00:00:00Z'
+  const library = { season: 2026, retrieved_at: libraryAt, games: [T('Miami (FL)', 'Texas Tech'), T('Iowa', 'Tennessee'), T('Ohio State', 'Oregon', { completed: true, home_score: 30, away_score: 20 })] }
+  const fileGame = (g, extra) => ({ game_id: g.game_id, home: g.home, away: g.away, neutral_site: false, start_date: g.start_date, label: g.label, completed: false, home_score: null, away_score: null, ...extra })
+  const file = (extra = [], adv = 0) => ({ season: 2026, retrieved_at: '2026-12-19T00:00:00Z', games: [...library.games.map(g => fileGame(g, {})), ...extra],
+    cfp_advancement: { results_applied: adv, basis: 'test', teams: {} } })
+  const event = (h, a, hs, as, extra = {}) => ({ game_id: `g-${h}-${a}`, home: h, away: a, home_score: hs, away_score: as, status: 'provisional', observed_at: '2026-12-20T04:00:00Z',
+    verified_at: null, statistics_pending: true, source: 'https://www.example.edu/schedule', model_ingestion_allowed: false, display: { label: '', note: '', lines: [] }, ...extra })
+  const feed = (...events) => ({ schema_version: 1, generated_at: '2026-12-20T04:01:00Z', revision: 1, events, records: {} })
+  const now = Date.parse('2026-12-22T00:00:00Z')
+  const game = (ps, h) => ps.games.find(g => g.home === h)
+  // Library delayed: the postseason file already has the final; the library generation still lists the game unplayed.
+  let ps = n.mergePostseason(library, file([], 1).games ? { ...file([], 1), games: file().games.map(g => g.home === 'Miami (FL)' ? { ...g, completed: true, home_score: 35, away_score: 33 } : g) } : null, null, now)
+  assert.deepEqual([game(ps, 'Miami (FL)').completed, game(ps, 'Miami (FL)').home_score, game(ps, 'Miami (FL)').away_score], [true, 35, 33])
+  assert.equal(game(ps, 'Miami (FL)').round, 'first_round', 'the filed round and seeds stay')
+  // Library delayed and the bracket calculation behind: only the rapid results feed has the score.
+  ps = n.mergePostseason(library, file(), feed(event('Miami (FL)', 'Texas Tech', 35, 33)), now)
+  assert.deepEqual([game(ps, 'Miami (FL)').home_score, game(ps, 'Miami (FL)').away_score], [35, 33])
+  assert.equal(ps.advancement_pending, true, 'chances flagged as catching up')
+  assert.equal(n.postseasonStatus('Texas Tech', seeds, ps), 'Eliminated from the CFP')
+  assert.equal(n.nextGameFor('Texas Tech', [], ps, seeds), null, 'a played game is never the next game')
+  // Library unavailable or disabled: the file and the feed alone.
+  ps = n.mergePostseason(null, file(), feed(event('Miami (FL)', 'Texas Tech', 35, 33)), now)
+  assert.deepEqual([game(ps, 'Miami (FL)').completed, game(ps, 'Miami (FL)').home_score], [true, 35])
+  assert.equal(n.mergePostseason(null, null, feed(event('Miami (FL)', 'Texas Tech', 35, 33)), now), null, 'the feed never invents a game list')
+  // A rapid correction observed after the library published replaces its score; an older observation does not.
+  const filedFinal = { ...library, games: library.games.map(g => g.home === 'Miami (FL)' ? { ...g, completed: true, home_score: 35, away_score: 33 } : g) }
+  ps = n.mergePostseason(filedFinal, file(), feed(event('Miami (FL)', 'Texas Tech', 35, 30, { status: 'corrected', verified_at: '2026-12-21T00:00:00Z' })), now)
+  assert.equal(game(ps, 'Miami (FL)').away_score, 30)
+  ps = n.mergePostseason(filedFinal, file(), feed(event('Miami (FL)', 'Texas Tech', 35, 30, { observed_at: '2026-12-19T23:00:00Z' })), now)
+  assert.equal(game(ps, 'Miami (FL)').away_score, 33, 'an older observation never overwrites the newer filed record')
+  // A final is never withdrawn by an older unplayed copy; disputed, swapped, tied, future and unknown results are not shown.
+  ps = n.mergePostseason(library, file(), feed(event('Iowa', 'Tennessee', 25, 24, { status: 'disputed' }), event('Texas Tech', 'Miami (FL)', 33, 35, { game_id: 'g-Miami (FL)-Texas Tech' }),
+    event('Ohio State', 'Oregon', 21, 21), event('Iowa', 'Tennessee', 1, 0, { observed_at: '2026-12-30T00:00:00Z' }), event('Nowhere', 'Elsewhere', 7, 3, { game_id: 'unknown' })), now)
+  assert.equal(game(ps, 'Iowa').completed, false); assert.equal(game(ps, 'Miami (FL)').completed, false)
+  assert.deepEqual([game(ps, 'Ohio State').home_score, game(ps, 'Ohio State').away_score], [30, 20])
+  assert.equal(ps.games.length, 3)
+  // The file's reverse home/away orientation keeps the scores with their teams; an alias names the same school.
+  ps = n.mergePostseason(library, { ...file(), games: [{ ...fileGame(library.games[1], {}), game_id: 'other', home: 'Tennessee', away: 'Iowa', completed: true, home_score: 24, away_score: 25 }] }, null, now)
+  assert.deepEqual([game(ps, 'Iowa').home_score, game(ps, 'Iowa').away_score], [25, 24])
+  ps = n.mergePostseason(library, file(), feed(event('Miami', 'Texas Tech', 35, 33)), now, name => (name === 'Miami' ? 'Miami (FL)' : name))
+  assert.equal(game(ps, 'Miami (FL)').home_score, 35)
+  // A game the file lists after the library last published (a quarterfinal) is kept.
+  ps = n.mergePostseason(library, file([{ game_id: 'qf', home: 'Utah', away: 'Miami (FL)', neutral_site: true, start_date: '2026-12-31T00:30:00Z', label: 'Fiesta Bowl - CFP Quarterfinal', completed: false, home_score: null, away_score: null }]), null, now)
+  assert.ok(ps.games.some(g => g.game_id === 'qf'))
+  // Unchanged when every path agrees: the library generation as filed.
+  assert.deepEqual(n.mergePostseason(library, null, null, now).games, library.games)
+  console.log('Newer verified results from any approved path are kept when the library is delayed, unavailable or disabled')
+}
+
 // Every official seed in the published report has its first-round game, a bye opponent or a known result, consistent
 // with the postseason file at whatever stage the real bracket has reached (issue #230: first-round games become finals).
 const report = JSON.parse(await readFile('data/season-2026-report.json', 'utf8'))
