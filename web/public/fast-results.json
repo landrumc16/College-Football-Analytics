@@ -18,7 +18,8 @@
     "ai-20261206T062112Z-97d72c667662": "c10dd518b31bef7ef7cf7aaf8f85a1024dde79a765df07f6720e38496844a98b",
     "ai-20261212T233652Z-d1d6d621b78a": "57d49b5df90bdeb0d65d600d320b7e783d022c3a97735f9374ad7b6c67011477",
     "ai-20261220T000046Z-77e46f12a9a4": "9bce1c25150caa9fe2e60380095804cdabceefed435f527ac8185b74faf6b137",
-    "ai-20261220T002047Z-152e9fa19fb9": "9b25074eeee1815d80c049a528c630e4029bc64fe88a82883cc32c5cd3ba6971"
+    "ai-20261220T002047Z-152e9fa19fb9": "9b25074eeee1815d80c049a528c630e4029bc64fe88a82883cc32c5cd3ba6971",
+    "ai-20261220T052349Z-f2230851b0ec": "d1997b1b366901e28b09d9531a63e23b53245790d25d5f898bfa3b2c580bd7b1"
   },
   "events": [
     {
@@ -178,7 +179,7 @@
         "label": "Verified Final",
         "note": "Statistics pending.",
         "lines": [
-          "Wake Forest: 12\u20131 \u00b7 Miami (FL): 11\u20132"
+          "Wake Forest: 12\u20131 \u00b7 Miami (FL): 12\u20132, postseason 1\u20130 (provisional)"
         ]
       }
     },
@@ -224,7 +225,7 @@
         "label": "Verified Final",
         "note": "Statistics pending.",
         "lines": [
-          "Texas Tech: 11\u20132 \u00b7 Utah: 13\u20130"
+          "Texas Tech: 11\u20133, postseason 0\u20131 (provisional) \u00b7 Utah: 13\u20130"
         ]
       }
     },
@@ -574,20 +575,20 @@
       }
     },
     {
+      "away": "Boise State",
+      "away_score": 18,
+      "basic_stats": {},
       "game_id": 401874297,
       "home": "Texas",
-      "away": "Boise State",
       "home_score": 44,
-      "away_score": 18,
-      "source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
-      "observed_at": "2026-12-20T00:20:47.587223+00:00",
-      "status": "provisional",
-      "basic_stats": {},
-      "statistics_verified": false,
-      "statistics_source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
-      "verified_at": null,
-      "statistics_pending": true,
       "model_ingestion_allowed": false,
+      "observed_at": "2026-12-20T00:20:47.587223+00:00",
+      "source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
       "display": {
         "label": "Provisional Final",
         "note": "Statistics pending.",
@@ -595,9 +596,32 @@
           "Boise State: 11\u20133, postseason 0\u20131 (provisional) \u00b7 Texas: 11\u20133, postseason 1\u20130 (provisional)"
         ]
       }
+    },
+    {
+      "game_id": 401874298,
+      "home": "Miami (FL)",
+      "away": "Texas Tech",
+      "home_score": 35,
+      "away_score": 33,
+      "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "observed_at": "2026-12-20T05:23:49.743841+00:00",
+      "status": "provisional",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "verified_at": null,
+      "statistics_pending": true,
+      "model_ingestion_allowed": false,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Texas Tech: 11\u20133, postseason 0\u20131 (provisional) \u00b7 Miami (FL): 12\u20132, postseason 1\u20130 (provisional)"
+        ]
+      }
     }
   ],
-  "generated_at": "2026-12-20T00:20:47.587223+00:00",
+  "generated_at": "2026-12-20T05:23:49.743841+00:00",
   "processed_batch_ids": [
     "ai-20261129T060959Z-93eec732b262",
     "ai-20261129T062005Z-367427e7861b",
@@ -617,9 +641,10 @@
     "ai-20261206T062112Z-97d72c667662",
     "ai-20261212T233652Z-d1d6d621b78a",
     "ai-20261220T000046Z-77e46f12a9a4",
-    "ai-20261220T002047Z-152e9fa19fb9"
+    "ai-20261220T002047Z-152e9fa19fb9",
+    "ai-20261220T052349Z-f2230851b0ec"
   ],
-  "revision": 593,
+  "revision": 594,
   "schema_version": 1,
   "records": {
     "Alabama": {
@@ -832,8 +857,10 @@
     },
     "Texas Tech": {
       "wins": 11,
-      "losses": 2,
-      "provisional_games": 0
+      "losses": 3,
+      "provisional_games": 1,
+      "postseason_wins": 0,
+      "postseason_losses": 1
     },
     "Abilene Christian": {
       "wins": 0,
@@ -977,9 +1004,11 @@
       "provisional_games": 0
     },
     "Miami (FL)": {
-      "wins": 11,
+      "wins": 12,
       "losses": 2,
-      "provisional_games": 0
+      "provisional_games": 1,
+      "postseason_wins": 1,
+      "postseason_losses": 0
     },
     "Pittsburgh": {
       "wins": 6,

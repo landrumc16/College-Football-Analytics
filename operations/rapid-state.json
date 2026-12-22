@@ -18,7 +18,8 @@
     "ai-20261206T062112Z-97d72c667662": "c10dd518b31bef7ef7cf7aaf8f85a1024dde79a765df07f6720e38496844a98b",
     "ai-20261212T233652Z-d1d6d621b78a": "57d49b5df90bdeb0d65d600d320b7e783d022c3a97735f9374ad7b6c67011477",
     "ai-20261220T000046Z-77e46f12a9a4": "9bce1c25150caa9fe2e60380095804cdabceefed435f527ac8185b74faf6b137",
-    "ai-20261220T002047Z-152e9fa19fb9": "9b25074eeee1815d80c049a528c630e4029bc64fe88a82883cc32c5cd3ba6971"
+    "ai-20261220T002047Z-152e9fa19fb9": "9b25074eeee1815d80c049a528c630e4029bc64fe88a82883cc32c5cd3ba6971",
+    "ai-20261220T052349Z-f2230851b0ec": "d1997b1b366901e28b09d9531a63e23b53245790d25d5f898bfa3b2c580bd7b1"
   },
   "events": [
     {
@@ -420,9 +421,25 @@
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
+    },
+    {
+      "away": "Texas Tech",
+      "away_score": 33,
+      "basic_stats": {},
+      "game_id": 401874298,
+      "home": "Miami (FL)",
+      "home_score": 35,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-20T05:23:49.743841+00:00",
+      "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2026-12-20T00:20:47.587223+00:00",
+  "generated_at": "2026-12-20T05:23:49.743841+00:00",
   "history": [
     {
       "authoritative": false,
@@ -20620,6 +20637,74 @@
         "verified_at": null
       },
       "revision": 593
+    },
+    {
+      "authoritative": false,
+      "id": "449470b8dbf972e572a839f7e35acd8ca794e38760d39289140d28d1afdb5861",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Texas Tech",
+        "away_score": 33,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "texastech.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://texastech.com",
+            "url": "https://texastech.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "theacc.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theacc.com",
+            "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "big12sports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://big12sports.com",
+            "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874298,
+        "home": "Miami (FL)",
+        "home_score": 35,
+        "independent_families": [
+          "big12sports.com",
+          "texastech.com",
+          "theacc.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-20T05:23:49.743841+00:00",
+        "overtime": true,
+        "published_at": "2026-12-20T05:23:49.743841+00:00",
+        "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      },
+      "result": {
+        "away": "Texas Tech",
+        "away_score": 33,
+        "basic_stats": {},
+        "game_id": 401874298,
+        "home": "Miami (FL)",
+        "home_score": 35,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-20T05:23:49.743841+00:00",
+        "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_pending": true,
+        "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 594
     }
   ],
   "processed_batch_ids": [
@@ -20641,8 +20726,9 @@
     "ai-20261206T062112Z-97d72c667662",
     "ai-20261212T233652Z-d1d6d621b78a",
     "ai-20261220T000046Z-77e46f12a9a4",
-    "ai-20261220T002047Z-152e9fa19fb9"
+    "ai-20261220T002047Z-152e9fa19fb9",
+    "ai-20261220T052349Z-f2230851b0ec"
   ],
-  "revision": 593,
+  "revision": 594,
   "schema_version": 1
 }
