@@ -17,7 +17,8 @@
     "ai-20261206T061826Z-57ec8e96b7ea": "aa9451c5b13713ef7e7e1dc25442e660981472a2a0366f5d7792f25f22417c05",
     "ai-20261206T062112Z-97d72c667662": "c10dd518b31bef7ef7cf7aaf8f85a1024dde79a765df07f6720e38496844a98b",
     "ai-20261212T233652Z-d1d6d621b78a": "57d49b5df90bdeb0d65d600d320b7e783d022c3a97735f9374ad7b6c67011477",
-    "ai-20261220T000046Z-77e46f12a9a4": "9bce1c25150caa9fe2e60380095804cdabceefed435f527ac8185b74faf6b137"
+    "ai-20261220T000046Z-77e46f12a9a4": "9bce1c25150caa9fe2e60380095804cdabceefed435f527ac8185b74faf6b137",
+    "ai-20261220T002047Z-152e9fa19fb9": "9b25074eeee1815d80c049a528c630e4029bc64fe88a82883cc32c5cd3ba6971"
   },
   "events": [
     {
@@ -403,9 +404,25 @@
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
+    },
+    {
+      "away": "Boise State",
+      "away_score": 18,
+      "basic_stats": {},
+      "game_id": 401874297,
+      "home": "Texas",
+      "home_score": 44,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-20T00:20:47.587223+00:00",
+      "source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2026-12-20T00:00:46.662857+00:00",
+  "generated_at": "2026-12-20T00:20:47.587223+00:00",
   "history": [
     {
       "authoritative": false,
@@ -20553,6 +20570,56 @@
         "verified_at": null
       },
       "revision": 592
+    },
+    {
+      "authoritative": false,
+      "id": "2ce7ed447bd843f72cbde949c1e71a9f2d7c347d1ae77f92491a4bfada2b6601",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Boise State",
+        "away_score": 18,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "broncosports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://broncosports.com",
+            "url": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874297,
+        "home": "Texas",
+        "home_score": 44,
+        "independent_families": [
+          "broncosports.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-20T00:20:47.587223+00:00",
+        "overtime": false,
+        "published_at": "2026-12-20T00:20:47.587223+00:00",
+        "source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      },
+      "result": {
+        "away": "Boise State",
+        "away_score": 18,
+        "basic_stats": {},
+        "game_id": 401874297,
+        "home": "Texas",
+        "home_score": 44,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-20T00:20:47.587223+00:00",
+        "source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_pending": true,
+        "statistics_source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 593
     }
   ],
   "processed_batch_ids": [
@@ -20573,8 +20640,9 @@
     "ai-20261206T061826Z-57ec8e96b7ea",
     "ai-20261206T062112Z-97d72c667662",
     "ai-20261212T233652Z-d1d6d621b78a",
-    "ai-20261220T000046Z-77e46f12a9a4"
+    "ai-20261220T000046Z-77e46f12a9a4",
+    "ai-20261220T002047Z-152e9fa19fb9"
   ],
-  "revision": 592,
+  "revision": 593,
   "schema_version": 1
 }
