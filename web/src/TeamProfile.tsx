@@ -116,6 +116,13 @@ export default function TeamProfile({ team, rankings, poll, cfp, schedule, predi
   // The next game sits right after the headline tiles (which stay on the first phone screen) and leads Schedule & Predictions.
   const nextGame = onMatchup && onPaths ? <TeamNextGame team={team} rank={t => rankings.find(r => r.team === t)?.rank} regular={regularUpcoming} postseason={postseason} seeds={seeds} onMatchup={onMatchup} onPaths={onPaths} /> : null
   const tile = (name: string, value: string) => <div className="team-profile-tile" key={name}><small>{name}</small><strong>{value}</strong></div>
+  // Bowl and CFP finals count in the season record and are stated separately (issue #230); the regular-season record
+  // comes from the report, the postseason finals from the published postseason games (verified facts when available).
+  const postFinals = (postseason?.games || []).filter(g => g.completed && g.home_score != null && g.away_score != null && (g.home === team || g.away === team))
+  const postWins = postFinals.filter(g => (g.home === team) === (g.home_score! > g.away_score!)).length
+  const recordText = !current ? 'Unavailable' : postFinals.length
+    ? `${current.wins + postWins}–${current.losses + postFinals.length - postWins} (postseason ${postWins}–${postFinals.length - postWins})`
+    : current.wins + '–' + current.losses
   return <section className="notice team-profile">
     <h2>Team Profile</h2><div className="profile-tools"><SchoolSearch label="Choose School" value={team} onChange={onChoose} onAsk={onAsk} schools={rankings.map(r => r.team).sort((a, b) => a.localeCompare(b))} /><button type="button" onClick={() => onCompare(team)} disabled={!team}>Compare This School</button>{onStats && <button type="button" onClick={() => onStats(team)} disabled={!team}>Offense &amp; Defense</button>}</div>
     {analyst}
@@ -126,7 +133,7 @@ export default function TeamProfile({ team, rankings, poll, cfp, schedule, predi
     {section === 'overview' && <>{current && <Takeaway>{profileTakeaway(team, current.rank, ap, coaches, !!poll)}</Takeaway>}<div className="team-profile-grid">
       {tile('Current Model Rank', current ? '#' + current.rank : 'Unavailable')}
       {tile('Current Strength', current ? current.rating.toFixed(1) : 'Unavailable')}
-      {tile('Record', current ? current.wins + '–' + current.losses : 'Unavailable')}
+      {tile('Record', recordText)}
       {tile('Projected Wins', current ? current.projected_wins.toFixed(1) : 'Unavailable')}
       {tile('AP Poll', !poll ? 'Poll unavailable' : ap ? '#' + ap : 'Unranked')}
       {tile('Coaches Poll', !poll ? 'Poll unavailable' : coaches ? '#' + coaches : 'Unranked')}

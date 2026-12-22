@@ -99,7 +99,10 @@ def test_ledger_appends_and_summarizes_without_ever_raising(tmp_path):
 @pytest.fixture
 def repo(tmp_path):
     for rel in ['data/season-2026-report.json', 'data/poll-2026-snapshot.json', 'data/cfbd-2026-games.json',
-                'web/public/fast-results.json', 'web/public/postseason-2026.json']:
+                'web/public/fast-results.json', 'web/public/postseason-2026.json',
+                # Rapid result IDs are checked against the postseason listing too (issue #230): published bowl and CFP
+                # finals are unknown IDs without it.
+                'data/cfbd-2026-postseason.json']:
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / rel, tmp_path / rel)
     return tmp_path
@@ -312,15 +315,21 @@ def _site(tmp_path, data):
 def test_rollback_restores_the_application_but_rolls_every_verified_data_file_forward(tmp_path):
     site = _site(tmp_path, {'fast-results.json': '{"old": 1}', 'season-report.json': '{"old": 1}'})
     copied = fp.overlay(site, ROOT, None, fp.ROLLBACK_DATA)
-    for source, served in fp.ROLLBACK_DATA.items():
+    present = {source: served for source, served in fp.ROLLBACK_DATA.items() if (ROOT / source).is_file()}
+    # Only an optional release that has not happened yet (the Records Room facts, issue #230) may be absent.
+    from cfb_analytics import contracts
+    assert all(contracts.for_site(served)['optional'] for source, served in fp.ROLLBACK_DATA.items() if source not in present)
+    for source, served in present.items():
         assert (site / served).read_bytes() == (ROOT / source).read_bytes()   # newer verified data survives
-    assert {c['path'] for c in copied} == set(fp.ROLLBACK_DATA.values())
+    assert {c['path'] for c in copied} == set(present.values())
     assert 'old application' in (site / 'index.html').read_text()           # application restored as is
 
 
 def test_rollback_refuses_a_bad_data_file_and_writes_nothing(tmp_path):
     repo = tmp_path / 'repo'
     for source in fp.ROLLBACK_DATA:
+        if not (ROOT / source).is_file():
+            continue  # an optional release not yet published
         (repo / source).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / source, repo / source)
     (repo / 'web/public/postseason-2026.json').write_text('{"season": 2026')          # truncated

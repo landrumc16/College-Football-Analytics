@@ -40,6 +40,9 @@ SERVED = {
     'data/poll-2026-snapshot.json': 'poll-snapshot.json',
     # Independently reviewed research knowledge (research_publication.py gate, research-publication workflow).
     'web/public/research-knowledge.json': 'research-knowledge.json',
+    # Records Room essential facts, released only after integrity, regression and staleness checks (site_release).
+    'web/public/knowledge/facts.json': 'knowledge/facts.json',
+    'web/public/knowledge/manifest.json': 'knowledge/manifest.json',
 }
 # Records and evidence committed alongside them that the site does not serve.
 UNSERVED = re.compile(r'^(operations/rapid-state\.json|operations/rapid-inbox(\.json|/.*)|research/archive/(rapid-confirmed|polls|cfp-projections)/.*'
@@ -91,7 +94,8 @@ def changed_between(base, head):
 VALIDATED_COMMITS = re.compile(r'^(Refresh verified official poll snapshot( and current-season intelligence)?'
                                r'|Retry current-season intelligence for the published polls'
                                r'|Refresh CFBD season snapshot|(Queue|Add) AI research rapid batch \S+'
-                               r'|Record publication latency|Publish reviewed research knowledge)$')
+                               r'|Record publication latency|Publish reviewed research knowledge|Publish verified Records Room facts'
+                               r'|Publish verified rapid results|Apply verified rapid results to the postseason bracket)$')
 BOT = 'github-actions[bot]'
 
 
@@ -168,6 +172,8 @@ def overlay(site, repo='.', changed=None, mapping=None):
     for source, target in mapping.items():
         if changed is not None and source not in changed:
             continue
+        if not (repo / source).is_file() and (contracts.for_site(target, catalogue) or {}).get('optional'):
+            continue  # an optional release (Records Room facts) not yet published: nothing to roll forward
         data = (repo / source).read_bytes()
         problems = contracts.validate_bytes(data, contracts.for_site(target, catalogue))   # never deploy a bad file
         if problems:
@@ -175,6 +181,7 @@ def overlay(site, repo='.', changed=None, mapping=None):
         staged.append((target, data))
     copied = []
     for target, data in staged:                                  # all checked first: nothing is half-replaced
+        (site / target).parent.mkdir(parents=True, exist_ok=True)
         (site / target).write_bytes(data)
         copied.append({'path': target, 'sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data)})
     return copied

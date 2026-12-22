@@ -1,0 +1,27 @@
+{
+  "release": "Issue #230: the Records Room receives verified scores without CFBD and releases essential facts to the application independently of analytics; scores publish before calculations and tests; no prediction, rating or model change",
+  "head_ref": "feature/records-room-live-facts-230",
+  "added_files": {
+    "src/cfa_knowledge/site_release.py": "Issue #230: essential facts release (integrity, regression and staleness checks; facts.json with an essential-only manifest) from a verified Stage 2 generation to web/public/knowledge. No prediction, rating or forecast change"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfa_knowledge/intake.py": {
+      "sha256": "8ff1aad8b1ddec93859c199069bf6870973cce200fea6cf975148c0ff9fa76db",
+      "reason": "Issue #230: the library files official-source provisional, confirmed and corrected finals on existing game records (source and standing kept; disputed never filed; unknown games held, no phantom game; canonical-ID identity; stale observations refused by the catalog; a confirmed final is never downgraded)"
+    },
+    "src/cfa_knowledge/publish.py": {
+      "sha256": "5b9d34ef5e58fccf3e3031419d143c8b3f6fa76c91ba135bb60bbb36fe4c20e5",
+      "reason": "Issue #230: facts.json carries each final's result standing and source (result_status, result_source); no other field changes"
+    },
+    "src/cfb_analytics/contracts.py": {
+      "sha256": "f76ca227bf273081eed98824ec29034a6cf6a3db64d6b328dfb3f6e1558e01b5",
+      "reason": "Issue #230: an optional data contract (a file written only by an automated release) is checked when present and not required before its first release"
+    },
+    "src/cfb_analytics/fast_publish.py": {
+      "sha256": "7ebf0a6fea2ce72c9f747fdd8364b53954983fad421d0ce73c4bc115eb847a86",
+      "reason": "Issue #230: the fast lane serves the released Records Room facts and accepts the new validated publication commit messages; overlay creates the knowledge folder"
+    }
+  }
+}

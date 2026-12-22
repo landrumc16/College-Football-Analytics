@@ -6,7 +6,7 @@ if git diff --cached --quiet; then
 fi
 base=$(git rev-parse HEAD)
 mapfile -d '' staged_paths < <(git diff --cached --name-only -z)
-git commit -m "Refresh CFBD season snapshot"
+git commit -m "${PUBLISH_MESSAGE:-Refresh CFBD season snapshot}"
 # A push can lose a race to an independent commit (a poll or rapid publication landing between rebase and push).
 # Retry the whole fetch / overlap check / rebase / push sequence a few times; the safeguards apply on every attempt.
 for attempt in 1 2 3; do

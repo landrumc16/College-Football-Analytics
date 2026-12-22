@@ -11,7 +11,9 @@ export type PostseasonGame = { game_id: number | string; home: string; away: str
 // cfp_advancement (postseason.cfp_advancement): later-round chances for the official field with verified CFP results fixed.
 export type CfpAdvancement = { results_applied: number; basis: string
   teams: Record<string, { seed: number; quarterfinal: number; semifinal: number; final: number; national_title: number; status: 'alive' | 'eliminated' }> }
-export type Postseason = { season: number; retrieved_at: string; games: PostseasonGame[]; cfp_advancement?: CfpAdvancement | null }
+export type Postseason = { season: number; retrieved_at: string; games: PostseasonGame[]; cfp_advancement?: CfpAdvancement | null
+  // Set when verified CFP finals are newer than the published later-round calculation (it catches up separately).
+  advancement_pending?: boolean }
 export type Seed = { seed: number; team: string }
 type RegularGame = { game_id: number; week: number; home: string; away: string; neutral_site?: boolean; home_margin: number; home_win_probability: number; predicted_winner: string }
 
@@ -28,13 +30,27 @@ export function usePostseason(): Postseason | null {
   const [data, setData] = useState<Postseason | null>(null)
   useEffect(() => {
     let on = true
-    void loadKnowledge().then(k => k ? void (on && (p => p.games.length && setData(p))(postseasonFromFacts(k))) : fetch(import.meta.env.BASE_URL + 'postseason-2026.json', { cache: 'no-store' })
-      .then(r => (r.ok && r.headers.get('content-type')?.includes('json') ? r.json() : null))
-      .then((d: Postseason | null) => { if (on && d?.games?.length) setData(d) }))
-      .catch(() => {})
+    const file = fetch(import.meta.env.BASE_URL + 'postseason-2026.json', { cache: 'no-store' })
+      .then(r => (r.ok && r.headers.get('content-type')?.includes('json') ? r.json() as Promise<Postseason> : null)).catch(() => null)
+    void Promise.all([loadKnowledge(), file]).then(([k, published]) => {
+      if (!on) return
+      const facts = k ? postseasonFromFacts(k) : null
+      if (facts?.games.length) setData(withAdvancement(facts, published))
+      else if (published?.games?.length) setData(published)
+    }).catch(() => {})
     return () => { on = false }
   }, [])
   return data
+}
+
+/** Verified facts decide which games are final; the later-round chances are a separate calculation published in the
+ *  postseason file. They are shown with the facts, and flagged as catching up when the facts hold more CFP finals than
+ *  the calculation has applied (a slow or failed calculation never hides a verified score). */
+export function withAdvancement(facts: Postseason, published: Postseason | null): Postseason {
+  const advancement = published?.cfp_advancement
+  if (!advancement) return facts
+  const cfpFinals = facts.games.filter(g => g.completed && isCfp(g)).length
+  return { ...facts, cfp_advancement: advancement, advancement_pending: cfpFinals > advancement.results_applied }
 }
 
 // A playoff game: the round filed in the Records Room when present; otherwise (legacy files) a playoff round in the
