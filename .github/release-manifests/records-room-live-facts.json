@@ -22,6 +22,10 @@
     "src/cfb_analytics/fast_publish.py": {
       "sha256": "7ebf0a6fea2ce72c9f747fdd8364b53954983fad421d0ce73c4bc115eb847a86",
       "reason": "Issue #230: the fast lane serves the released Records Room facts and accepts the new validated publication commit messages; overlay creates the knowledge folder"
+    },
+    "web/src/EditorialHome.tsx": {
+      "sha256": "941f141b8a467165d8fc140c626f90c68c2f586d463ab56a601fd287732ae35a",
+      "reason": "Issue #230: Featured Matchups no longer says 'No upcoming games in the published report' beneath a shown bye-week quarterfinal card (the empty state now checks the card actually displayed); no other change"
     }
   }
 }

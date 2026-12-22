@@ -39,11 +39,9 @@ def one_game(snapshot, game_id, retrieved_at, **change):
 
 
 @pytest.fixture(scope="module")
-def cat(tmp_path_factory):
-    root = tmp_path_factory.mktemp("intake")
-    catalog = Catalog(root / "catalog.sqlite", root / "objects", durable=False)
-    populate(catalog, history=False)
-    return catalog
+def cat(tmp_path_factory, populated_root):
+    from .conftest import catalog_copy
+    return catalog_copy(populated_root, tmp_path_factory.mktemp("intake"))
 
 
 def game(cat, gid):
@@ -53,10 +51,8 @@ def game(cat, gid):
 def test_replaying_every_current_artifact_changes_nothing(cat, tmp_path):
     # On a copy: replaying files today's official-source finals, which must not change the shared catalog that the
     # other tests read (their scheduled games become finals as the real season goes on).
-    import shutil
-    shutil.copy2(cat.path, tmp_path / "catalog.sqlite")
-    shutil.copytree(cat.objects, tmp_path / "objects")
-    cat = Catalog(tmp_path / "catalog.sqlite", tmp_path / "objects", durable=False)
+    from .conftest import catalog_copy
+    cat = catalog_copy(cat.path.parent, tmp_path / "copy")
     before = cat.fingerprint()
     result = run(cat, ROOT, publish_dir=tmp_path / "pub")
     outcomes = {r["mechanism"]: r["outcomes"] for r in result["receipts"]}
@@ -68,8 +64,8 @@ def test_replaying_every_current_artifact_changes_nothing(cat, tmp_path):
     provisional = sum(e["status"] == "provisional" for e in fast["events"])
     assert set(outcomes["rapid_results"]) <= {"unchanged", "result"}
     assert outcomes["rapid_results"].get("result", 0) == provisional
-    again = {r["mechanism"]: r["outcomes"] for r in run(cat, ROOT)["receipts"]}
-    assert set(again["rapid_results"]) <= {"unchanged"}  # replaying the same artifact files nothing twice
+    again = Intake(cat).fast_results(fast)["outcomes"]
+    assert set(again) <= {"unchanged"}  # replaying the same artifact files nothing twice
     assert result["publication"]["verified_readback"]
     records = {k: v for k, v in cat.verify()["counts"].items() if k == "records"}
     assert records and cat.verify()["ok"] and before != cat.fingerprint()  # only run receipts were added

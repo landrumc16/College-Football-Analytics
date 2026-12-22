@@ -8,15 +8,13 @@ from __future__ import annotations
 
 import json
 import re
-import shutil
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
 
-from cfa_knowledge import Catalog
 from cfa_knowledge.identity import cfa_id
-from cfa_knowledge.importers import ROOT, populate
+from cfa_knowledge.importers import ROOT
 from cfa_knowledge.intake import Intake
 from cfa_knowledge.publish import publish
 from cfa_knowledge.site_release import integrity, regressions, release
@@ -38,19 +36,19 @@ def zero_cfbd_quota(monkeypatch):
     monkeypatch.setattr(urllib.request, "urlopen", refuse)
 
 
-@pytest.fixture(scope="module")
-def base_catalog(tmp_path_factory):
-    root = tmp_path_factory.mktemp("live")
-    catalog = Catalog(root / "catalog.sqlite", root / "objects", durable=False)
-    populate(catalog, history=False)
-    return catalog
-
-
 @pytest.fixture
-def cat(base_catalog, tmp_path):
-    shutil.copy2(base_catalog.path, tmp_path / "catalog.sqlite")
-    shutil.copytree(base_catalog.objects, tmp_path / "objects")
-    return Catalog(tmp_path / "catalog.sqlite", tmp_path / "objects", durable=False)
+def cat(populated_root, tmp_path):
+    from .conftest import catalog_copy
+    return catalog_copy(populated_root, tmp_path / "catalog")
+
+
+@pytest.fixture(scope="module")
+def published_facts(populated_root, tmp_path_factory):
+    """One generation of the unchanged catalog, shared by the read-only integrity and regression tests."""
+    from .conftest import catalog_copy
+    root = tmp_path_factory.mktemp("facts")
+    publish(catalog_copy(populated_root, root / "catalog"), root / "gen", season=2026)
+    return json.loads((root / "gen" / "facts.json").read_bytes())
 
 
 def scheduled(cat, n=1):
@@ -151,8 +149,9 @@ def test_release_publishes_essential_facts_and_reads_them_back(cat, tmp_path):
     item = next(x for x in facts["games"] if x["provider_game_id"] == g["provider_game_id"])
     assert item["completed"] and item["result_status"] == "provisional" and "forecast" not in item
     # Nothing new from the same commit, and an unchanged catalog is not re-released.
-    assert release(_generation(cat, tmp_path, "gen2"), site, "a" * 40)["outcome"] == "already published from this commit"
-    assert release(_generation(cat, tmp_path, "gen3"), site, "b" * 40, published_is_ancestor=True)["outcome"] == "unchanged facts"
+    gen2 = _generation(cat, tmp_path, "gen2")
+    assert release(gen2, site, "a" * 40)["outcome"] == "already published from this commit"
+    assert release(gen2, site, "b" * 40, published_is_ancestor=True)["outcome"] == "unchanged facts"
 
 
 def test_release_never_replaces_newer_published_facts(cat, tmp_path):
@@ -177,12 +176,8 @@ def test_release_refuses_tampered_or_invalid_facts_and_keeps_the_site(cat, tmp_p
     assert (site / "facts.json").read_bytes() == kept
 
 
-def _facts(cat, tmp_path):
-    return json.loads((_generation(cat, tmp_path, "g") / "facts.json").read_bytes())
-
-
-def test_integrity_checks(cat, tmp_path):
-    facts = _facts(cat, tmp_path)
+def test_integrity_checks(published_facts):
+    facts = published_facts
     assert integrity(facts, 2026) == []
     final = next(g for g in facts["games"] if g["completed"])
     upcoming = next(g for g in facts["games"] if not g["completed"])
@@ -200,8 +195,8 @@ def test_integrity_checks(cat, tmp_path):
     assert any("synthetic" in p for p in integrity(synthetic, 2026))
 
 
-def test_regressions_against_published_facts(cat, tmp_path):
-    old = _facts(cat, tmp_path)
+def test_regressions_against_published_facts(published_facts):
+    old = published_facts
     new = json.loads(json.dumps(old))
     final = next(g for g in new["games"] if g["completed"])
     final.update(completed=False, home_score=None, away_score=None)
