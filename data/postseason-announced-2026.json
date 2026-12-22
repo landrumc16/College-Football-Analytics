@@ -1,13 +1,15 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-19T21:39:30.900672+00:00",
+ "retrieved_at": "2026-12-22T02:17:07.197815+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "Alabama: TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
@@ -137,14 +139,10 @@
    "away": "Cincinnati",
    "neutral_site": true,
    "start_date": "2026-12-18T19:30:00Z",
-   "venue": "Tampa, Fla.",
+   "venue": "(Union Home Mortgage Gasparilla Bowl) Tampa, Fla. / Raymond James Stadium",
    "label": "",
-   "status": "verified",
+   "status": "pending",
    "sources": [
-    {
-     "publisher": "https://rolltide.com",
-     "url": "https://rolltide.com/calendar.ashx/calendar.ics?sport_id=3"
-    },
     {
      "publisher": "https://big12sports.com",
      "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
@@ -757,7 +755,7 @@
    ]
   },
   {
-   "home": "Texas Tech",
+   "home": "Miami (FL)",
    "away": "Utah",
    "neutral_site": true,
    "start_date": "2026-12-31T00:30:00Z",
@@ -768,6 +766,10 @@
     {
      "publisher": "https://utahutes.com",
      "url": "https://utahutes.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://theacc.com",
+     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
     },
     {
      "publisher": "https://big12sports.com",
@@ -863,17 +865,25 @@
    ]
   },
   {
-   "home": "Boise State",
+   "home": "Texas",
    "away": "Wake Forest",
    "neutral_site": true,
    "start_date": "2027-01-02T01:00:00Z",
-   "venue": "Pasadena, Calif.",
+   "venue": "Pasadena, Calif. , Rose Bowl Stadium",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
+    {
+     "publisher": "https://texaslonghorns.com",
+     "url": "https://texaslonghorns.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
     {
      "publisher": "https://godeacs.com",
      "url": "https://godeacs.com/calendar.ashx/calendar.ics?sport_id=4"
+    },
+    {
+     "publisher": "https://theacc.com",
+     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
     }
    ]
   },
