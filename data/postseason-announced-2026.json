@@ -1,13 +1,16 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-22T09:37:28.134819+00:00",
+ "retrieved_at": "2026-12-22T18:45:38.852792+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "Arizona: TimeoutError",
+  "North Texas: TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
@@ -71,10 +74,6 @@
     {
      "publisher": "https://ubbulls.com",
      "url": "https://ubbulls.com/calendar.ashx/calendar.ics?sport_id=2"
-    },
-    {
-     "publisher": "https://meangreensports.com",
-     "url": "https://meangreensports.com/calendar.ashx/calendar.ics?sport_id=2"
     },
     {
      "publisher": "https://getsomemaction.com",
@@ -654,14 +653,10 @@
    "away": "Duke",
    "neutral_site": true,
    "start_date": "2026-12-28T22:00:00Z",
-   "venue": "San Diego, Calif. / Snapdragon Stadium",
-   "label": "Arizona: #14 AP / #16 CFP",
+   "venue": "San Diego, Calif., Snapdragon Stadium",
+   "label": "",
    "status": "verified",
    "sources": [
-    {
-     "publisher": "https://arizonawildcats.com",
-     "url": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3"
-    },
     {
      "publisher": "https://goduke.com",
      "url": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5"
