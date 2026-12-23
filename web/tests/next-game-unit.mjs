@@ -123,6 +123,26 @@ assert.equal(n.seeded('Texas Tech', 10), 'No. 10 Texas Tech')
   assert.equal(game(ps, 'Miami (FL)').away_score, 30)
   ps = n.mergePostseason(filedFinal, file(), feed(event('Miami (FL)', 'Texas Tech', 35, 30, { observed_at: '2026-12-19T23:00:00Z' })), now)
   assert.equal(game(ps, 'Miami (FL)').away_score, 33, 'an older observation never overwrites the newer filed record')
+  // Single elimination (Dec 23 production): a school calendar's conditional quarterfinal for the first-round loser is
+  // never shown once that loss is verified, by any path; the winner's games and every other game stay.
+  {
+    const qf = (h, a, extra = {}) => T(h, a, { game_id: `qf-${h}-${a}`, round: 'quarterfinal', label: 'CFP Quarterfinal · if advancing', start_date: '2026-12-31T00:30:00Z', home_seed: 2, away_seed: 10, ...extra })
+    const bowl = { ...fileGame({ game_id: 'bowl-1', home: 'Duke', away: 'Navy', start_date: '2026-12-27T20:00:00Z', label: 'Some Bowl' }, {}), round: null }
+    const withQf = { ...library, games: [...library.games, qf('Utah', 'Texas Tech'), qf('Ohio State', 'Indiana', { home_seed: 1, away_seed: 9 }), bowl] }
+    ps = n.mergePostseason(withQf, file(), feed(event('Miami (FL)', 'Texas Tech', 35, 33)), now)
+    assert.ok(!ps.games.some(g => g.home === 'Utah' && g.away === 'Texas Tech'), 'the eliminated team\'s conditional game is gone')
+    assert.ok(ps.games.some(g => g.home === 'Ohio State' && g.away === 'Indiana'), 'an undecided conditional game stays')
+    assert.ok(ps.games.some(g => g.home === 'Duke'), 'non-playoff games are unaffected')
+    assert.ok(ps.games.some(g => g.home === 'Miami (FL)' && g.completed), 'the played game itself stays')
+    assert.ok(!n.upcomingPostseason(ps, seeds).some(g => g.home === 'Utah' && g.away === 'Texas Tech'))
+    assert.equal(n.nextGameFor('Texas Tech', [], ps, seeds), null)
+    // Before the first-round result is verified, the conditional game is still listed.
+    ps = n.mergePostseason(withQf, file(), null, now)
+    assert.ok(ps.games.some(g => g.home === 'Utah' && g.away === 'Texas Tech'))
+    // The same loss filed in the postseason file only (library delayed) removes it too.
+    ps = n.mergePostseason(withQf, { ...file(), games: file().games.map(g => g.home === 'Miami (FL)' ? { ...g, completed: true, home_score: 35, away_score: 33 } : g) }, null, now)
+    assert.ok(!ps.games.some(g => g.home === 'Utah' && g.away === 'Texas Tech'))
+  }
   // A final is never withdrawn by an older unplayed copy; disputed, swapped, tied, future and unknown results are not shown.
   ps = n.mergePostseason(library, file(), feed(event('Iowa', 'Tennessee', 25, 24, { status: 'disputed' }), event('Texas Tech', 'Miami (FL)', 33, 35, { game_id: 'g-Miami (FL)-Texas Tech' }),
     event('Ohio State', 'Oregon', 21, 21), event('Iowa', 'Tennessee', 1, 0, { observed_at: '2026-12-30T00:00:00Z' }), event('Nowhere', 'Elsewhere', 7, 3, { game_id: 'unknown' })), now)
