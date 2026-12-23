@@ -74,4 +74,20 @@ assert.equal(m.exports.statusSummary(f(fresh, cfp24, at, games)), 'Scores and re
 assert.equal(f(fresh, cfp24, at, undefined).length, 5)
 assert.equal(f(fresh, cfp24, at, { alerts: [], watcher: { state: 'unknown' } }).length, 5)
 results.push('monitor status: active/interrupted monitoring and critical alerts reflected; warnings and unknowns are not')
+// Issue #207: once the postseason has a verified final, scores are as current as the newest verified postseason result,
+// not the last CFBD check; before that (or without a newer verification) the CFBD check stands.
+{
+  const sc = m.exports.scoresCheckedAt
+  const cfbd = { retrieved_at: '2026-12-15T12:25:32Z', summary: { upcoming_games: 14 } }
+  const post = (completed, verified_at = '2026-12-23T12:35:02Z') => ({ verified_at, games: [{ completed }, { completed: false }] })
+  assert.equal(sc(cfbd, post(true)), '2026-12-23T12:35:02Z')
+  assert.equal(sc(cfbd, post(false)), '2026-12-15T12:25:32Z', 'regular season not over: the CFBD check stands')
+  assert.equal(sc(cfbd, post(true, '2026-12-10T00:00:00Z')), '2026-12-15T12:25:32Z', 'never an older time')
+  assert.equal(sc(cfbd, null), '2026-12-15T12:25:32Z')
+  assert.equal(sc({}, post(true)), '2026-12-23T12:35:02Z')
+  const day = new Date('2026-12-23T14:00:00Z')
+  assert.equal(by(f(cfbd, polls, day, undefined, post(true)))['Scores and records'].state, 'current')
+  assert.equal(by(f(cfbd, polls, day, undefined, post(false)))['Scores and records'].state, 'delayed')
+  results.push('postseason: verified official finals keep scores current when CFBD cannot be called')
+}
 console.log(JSON.stringify({ status: 'PASS', cases: results.length, results }, null, 2))

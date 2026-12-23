@@ -1,0 +1,21 @@
+{
+  "release": "Issue #207: current scores and their freshness no longer depend on CFBD availability; a withheld quota keeps the retained snapshot instead of stopping recalculation and publication; no prediction, rating or model change",
+  "head_ref": "fix/cfbd-independent-freshness-207",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/freshness_monitor.py": {
+      "sha256": "dacdee380e4b76a631aad340c1c2f81413849fdb0c0934cf5e0decfe2c255df5",
+      "reason": "Issue #207: the quota-floor alert no longer claims automatic detection stopped; it states that CFBD-based checks and refreshes are paused while official-calendar finals and the Records Room continue (key and severity unchanged)"
+    },
+    "src/cfb_analytics/refresh.py": {
+      "sha256": "855d585494d5a6ad6f7b1ae3213ed6fb37a8215f0d24549e8a53aad490db8d3c",
+      "reason": "Issue #207: with CFBD_RETAIN_ON_QUOTA=true (set only on the workflow's snapshot step) a QuotaUnavailable keeps the retained validated snapshot, which was never written, with a warning, so recalculation, the postseason, verified rapid finals and publication still run, as the postseason refresh already does; any other failure, or no retained snapshot, still fails"
+    },
+    "web/src/EditorialHome.tsx": {
+      "sha256": "749244cee48fbd4e4e5f5fb62c9a8bc9c1316c7114dc4d4f3eb7c7be98febfc9",
+      "reason": "Issue #207: the Home 'Checked' date is scoresCheckedAt(report, postseason): the CFBD check, or the newer verified postseason results once the postseason has a final; nothing else on Home changes"
+    }
+  }
+}

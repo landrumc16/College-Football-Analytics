@@ -6,6 +6,7 @@ import { primaryDestinations } from './Navigation'
 import { useReportCards } from './ProgramReportCard'
 import './editorial-home.css'
 import { byeOpponents, kickoff, nextGameFor, nextPlayoffOpponent, postseasonStatus, seeded, teamForecast, upcomingPostseason, type NextGame, type Postseason } from './nextGame'
+import { scoresCheckedAt } from './dataFreshness'
 
 type Team = { team: string; rank: number; wins: number; losses: number }
 type Game = { game_id: number; week: number; home: string; away: string; predicted_winner: string; home_win_probability: number; home_margin: number }
@@ -89,12 +90,13 @@ export default function EditorialHome({ report, games, postseason, favorites, po
       <span className="editorial-game-note">First-round bye · date, kickoff and TV TBA</span>
       <span className="editorial-pick">Official bracket<span aria-hidden="true"> →</span></span>
     </button> : null
+  const checkedAt = scoresCheckedAt(report, postseason)   // CFBD check, or newer verified postseason results (#207)
   const lead = yourCard ? 1 : 0
   const third = (index: number) => index === 2 ? 'editorial-third-game' : ''
   const officialPositions = official ? saved.map(name => { const s = official.find(seed => seed.team === name); return `${name} ${s ? `No. ${s.seed} seed${s.seed <= 4 ? ' (bye)' : ''}` : 'not selected'}` }) : []
   return <div className="editorial-home">
     <div className="editorial-lede"><p className="editorial-kicker">THE WEEK AHEAD</p><h2>This Week in College Football.</h2>
-      <p>{report.season} season{nextWeek !== null ? ` · Week ${nextWeek}` : ''}{report.retrieved_at ? ` · Checked ${new Date(report.retrieved_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}` : ''}</p>
+      <p>{report.season} season{nextWeek !== null ? ` · Week ${nextWeek}` : ''}{checkedAt ? ` · Checked ${new Date(checkedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}` : ''}</p>
     </div>
     <section className="editorial-featured" aria-labelledby="featured-heading">
       <div className="editorial-section-heading"><h2 id="featured-heading">Featured Matchups</h2><button type="button" onClick={onAllGames}>All Games <span aria-hidden="true">↗</span></button></div>

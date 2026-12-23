@@ -13,6 +13,9 @@ export type PostseasonGame = { game_id: number | string; home: string; away: str
 export type CfpAdvancement = { results_applied: number; basis: string
   teams: Record<string, { seed: number; quarterfinal: number; semifinal: number; final: number; national_title: number; status: 'alive' | 'eliminated' }> }
 export type Postseason = { season: number; retrieved_at: string; games: PostseasonGame[]; cfp_advancement?: CfpAdvancement | null
+  // The newest verification behind the merged list: the library and file publication times and every shown rapid
+  // final that matched a listed game (issue #207: postseason freshness without CFBD).
+  verified_at?: string
   // Set when verified CFP finals are newer than the published later-round calculation (it catches up separately).
   advancement_pending?: boolean }
 export type Seed = { seed: number; team: string }
@@ -80,15 +83,18 @@ export function mergePostseason(facts: Postseason | null, published: Postseason 
     if (same || reversed) Object.assign(mine, { completed: true, home_score: same ? g.home_score : g.away_score, away_score: same ? g.away_score : g.home_score })
   }
   const baseAt = at(base.retrieved_at)
+  let verified = Math.max(at(facts?.retrieved_at), at(published?.retrieved_at))
   for (const e of fast?.events || []) {
     if (!shownEvent(e, now)) continue
     const mine = find(e)
     if (!mine || pair(mine) !== pair(e)) continue                                   // identity must agree; never a new game
-    const newer = Math.max(at(e.verified_at), at(e.observed_at)) > baseAt
+    const seen = Math.max(at(e.verified_at), at(e.observed_at))
+    verified = Math.max(verified, Math.min(seen, now))
+    const newer = seen > baseAt
     if (!mine.completed || (newer && (mine.home_score !== e.home_score || mine.away_score !== e.away_score)))
       Object.assign(mine, { completed: true, home_score: e.home_score, away_score: e.away_score })
   }
-  const merged: Postseason = { ...base, games }
+  const merged: Postseason = { ...base, games, ...(Number.isFinite(verified) ? { verified_at: new Date(verified).toISOString() } : {}) }
   return withAdvancement(merged, published)
 }
 

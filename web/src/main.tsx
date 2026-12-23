@@ -37,7 +37,7 @@ import PostseasonGames from './Postseason'
 import { usePostseason } from './nextGame'
 import { officialFromFacts, pollFromFacts, useKnowledge } from './knowledge'
 import RecordsRoom from './RecordsRoom'
-import { freshness, statusSummary, type FreshnessItem, type MonitorStatus } from './dataFreshness'
+import { freshness, scoresCheckedAt, statusSummary, type FreshnessItem, type MonitorStatus } from './dataFreshness'
 import { loadMonitorStatus } from './monitorStatus'
 import ApplicationHealth from './ApplicationHealth'
 import { Explain, StatExplain, Takeaway } from './StatExplain'
@@ -285,7 +285,9 @@ export function App() {
   ), [futurePredictions, week, nextWeek, predictionSchool])
   const sortedPredictions = [...predictions].sort((a, b) => a.week - b.week || Math.abs(b.home_win_probability - .5) - Math.abs(a.home_win_probability - .5))
   const isDemo = !!report?.source?.includes('DEMO')
-  const retrievedTime = report?.retrieved_at ? Date.parse(report.retrieved_at) : NaN
+  // Scores and records: the CFBD check, or the newer verified postseason results once no regular-season games remain.
+  const checkedAt = report ? scoresCheckedAt(report, postseason) : null
+  const retrievedTime = checkedAt ? Date.parse(checkedAt) : NaN
   const freshnessUnknown = !!report && !isDemo && !Number.isFinite(retrievedTime)
   const staleData = !!report && !isDemo && Number.isFinite(retrievedTime) &&
     (retrievedTime > Date.now() + 60 * 60 * 1000 || Date.now() - retrievedTime > 72 * 60 * 60 * 1000)
@@ -449,7 +451,7 @@ export function App() {
       {tab === 'conferences' && !!report.projected_bracket?.conference_championships?.length && <><h2>Projected Conference Championship Games</h2><div className="table-wrap"><table><thead><tr><th>Conference</th><th>Projected Finalists</th><th>Model Favorite</th></tr></thead><tbody>{report.projected_bracket.conference_championships.filter(m => selectedConference === m.conference).map(m => <tr key={m.conference}><td className="team">{m.conference}</td><td>{m.first} vs {m.second}</td><td className="emphasis">{m.projected_champion}</td></tr>)}</tbody></table></div></>}
       {tab === 'cfp' && <section className="notice"><strong>{report.cfp?.simulations?.toLocaleString() || 'No'} CFP simulations</strong><p>{report.cfp?.methodology || 'Rebuild the season report to enable CFP Forecasting.'}</p></section>}
       {tab === 'conferences' && !!report.conference_strength?.length && <><h2>Conference Strength</h2><div className="table-wrap"><table><thead><tr><th>Conference</th><th>Teams</th><th>Average Rating</th><th>Best Team</th></tr></thead><tbody>{report.conference_strength.map(c => <tr key={c.conference}><td className="team">{c.conference}</td><td>{c.teams}</td><td>{num(c.average_rating)}</td><td>{c.best_team}</td></tr>)}</tbody></table></div></>}
-      </div><footer>Model estimates are probabilistic, not guarantees. Rankings are our model; historical trends are descriptive. Data source: {report.source || 'CFBD'}. {report.retrieved_at ? `Last successful data check: ${new Date(report.retrieved_at).toLocaleString()}.` : 'Historical fixture or retrieval date unavailable.'} {report.data_changed_at ? `Game data last changed: ${new Date(report.data_changed_at).toLocaleString()}.` : ''}<DataStatus items={freshness(report, pollSnapshot, new Date(), monitorStatus)} /></footer>
+      </div><footer>Model estimates are probabilistic, not guarantees. Rankings are our model; historical trends are descriptive. Data source: {report.source || 'CFBD'}. {report.retrieved_at ? `Last successful data check: ${new Date(report.retrieved_at).toLocaleString()}.` : 'Historical fixture or retrieval date unavailable.'} {report.data_changed_at ? `Game data last changed: ${new Date(report.data_changed_at).toLocaleString()}.` : ''}<DataStatus items={freshness(report, pollSnapshot, new Date(), monitorStatus, postseason)} /></footer>
     </>}
   </main></BriefingContext.Provider>
 }

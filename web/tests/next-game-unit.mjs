@@ -123,6 +123,13 @@ assert.equal(n.seeded('Texas Tech', 10), 'No. 10 Texas Tech')
   assert.equal(game(ps, 'Miami (FL)').away_score, 30)
   ps = n.mergePostseason(filedFinal, file(), feed(event('Miami (FL)', 'Texas Tech', 35, 30, { observed_at: '2026-12-19T23:00:00Z' })), now)
   assert.equal(game(ps, 'Miami (FL)').away_score, 33, 'an older observation never overwrites the newer filed record')
+  // Issue #207: the merged list carries its newest verification: library or file publication, or a matched shown final.
+  assert.equal(n.mergePostseason(library, file(), null, now).verified_at, '2026-12-20T00:00:00.000Z')
+  assert.equal(n.mergePostseason(library, file(), feed(event('Miami (FL)', 'Texas Tech', 35, 33)), now).verified_at, '2026-12-20T04:00:00.000Z')
+  assert.equal(n.mergePostseason(library, file(), feed(event('Miami (FL)', 'Texas Tech', 35, 33, { observed_at: '2026-12-23T00:00:00Z' })), now).verified_at,
+    '2026-12-20T00:00:00.000Z', 'a future observation is not shown and is not a verification')
+  assert.equal(n.mergePostseason(library, file(), feed(event('Ohio State', 'Texas Tech', 35, 33, { observed_at: '2026-12-21T00:00:00Z' })), now).verified_at,
+    '2026-12-20T00:00:00.000Z', 'an event that matches no listed game is not a verification')
   // A final is never withdrawn by an older unplayed copy; disputed, swapped, tied, future and unknown results are not shown.
   ps = n.mergePostseason(library, file(), feed(event('Iowa', 'Tennessee', 25, 24, { status: 'disputed' }), event('Texas Tech', 'Miami (FL)', 33, 35, { game_id: 'g-Miami (FL)-Texas Tech' }),
     event('Ohio State', 'Oregon', 21, 21), event('Iowa', 'Tennessee', 1, 0, { observed_at: '2026-12-30T00:00:00Z' }), event('Nowhere', 'Elsewhere', 7, 3, { game_id: 'unknown' })), now)
