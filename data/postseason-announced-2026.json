@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-23T02:37:32.769106+00:00",
+ "retrieved_at": "2026-12-23T02:54:50.287364+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -8,7 +8,7 @@
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
  "unreadable": [
-  "Georgia Southern: TimeoutError"
+  "Pittsburgh: TimeoutError"
  ],
  "games": [
   {
@@ -330,10 +330,14 @@
    "away": "Toledo",
    "neutral_site": true,
    "start_date": "2026-12-22T22:00:00Z",
-   "venue": "Orlando, Fla.",
+   "venue": "Orlando, FL",
    "label": "",
    "status": "verified",
    "sources": [
+    {
+     "publisher": "https://gseagles.com",
+     "url": "https://gseagles.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
     {
      "publisher": "https://utrockets.com",
      "url": "https://utrockets.com/calendar.ashx/calendar.ics?sport_id=2"
@@ -540,10 +544,6 @@
     {
      "publisher": "https://jmusports.com",
      "url": "https://jmusports.com/calendar.ashx/calendar.ics?sport_id=3"
-    },
-    {
-     "publisher": "https://pittsburghpanthers.com",
-     "url": "https://pittsburghpanthers.com/calendar.ashx/calendar.ics?sport_id=3"
     },
     {
      "publisher": "https://theacc.com",
