@@ -179,6 +179,8 @@ def run(root=".", work="build/stage2", backup_in=None, ledger="operations/latenc
             items += _chains(catalog, result["receipt"], doc, production,
                              {"detected": detected, "validated": validated, "filed": filed})
     steps["intake"] = round(clock() - t0, 3)
+    from .conditionals import resolve as resolve_conditionals
+    conditionals = resolve_conditionals(catalog, season)  # a verified result settles the listings that depended on it
     new_season = not season_known and catalog.resolve(season_id)["available"]
 
     from .publish import publish
@@ -233,7 +235,7 @@ def run(root=".", work="build/stage2", backup_in=None, ledger="operations/latenc
                    "of_which_catalog_start": steps["start_catalog"],
                    "maintenance_after_publication": round(steps["backup"] + steps.get("library_audit", 0), 3),
                    "rule": "publication latency ends at independent read-back; backup and library audit run after it"},
-        "catalog_start": start, "history": chronicle_out, "mechanisms": mechanisms, "filing_failures": filing_failures,
+        "catalog_start": start, "history": chronicle_out, "mechanisms": mechanisms, "conditionals": conditionals, "filing_failures": filing_failures,
         "rejected_artifacts": sorted(m for m, v in mechanisms.items() if v["status"] == "rejected"),
         "publication": {"generation": publication.get("generation"), "files": check["files"],
                         "verified": check["ok"], "mismatched": check["mismatched"]},

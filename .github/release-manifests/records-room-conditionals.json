@@ -1,0 +1,23 @@
+{
+  "release": "Owner directive (2026-12-23): the librarian settles conditional playoff listings from verified results, retiring failed ones with history kept and presenting the actual pairing, and files official calendar listings on every cycle; no prediction, rating or model change",
+  "head_ref": "fix/records-room-conditionals",
+  "added_files": {
+    "src/cfa_knowledge/conditionals.py": "Resolution of conditional playoff listings: confirm a met condition; withdraw a failed listing (versions kept) and file the bracket-determined pairing; an observed listing supersedes a derived one"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfa_knowledge/importers.py": {
+      "sha256": "625eab061720a621431948a9d6e158e2f2ce0c8f101bf70200bf9878597fd88f",
+      "reason": "The quarterfinal bracket classification moves to a module function shared with intake; behaviour unchanged"
+    },
+    "src/cfa_knowledge/intake.py": {
+      "sha256": "59fc8d487d3309377485fbee78481718904b8e2f4d35dda2fe079b62024783c5",
+      "reason": "Official calendar listings are filed on every cycle (same identifiers and classification as the importer; a retired listing is never refiled); conditional listings are resolved after intake"
+    },
+    "src/cfa_knowledge/parallel.py": {
+      "sha256": "0fdac8a0a284d093d007c42e1930d3ab0c18464078e56fec8e2d59f3e6099cbf",
+      "reason": "The Stage 2 cycle resolves conditional listings after intake and before publication, and reports what it resolved"
+    }
+  }
+}
