@@ -1,0 +1,135 @@
+{
+  "label": "RETROSPECTIVE RESEARCH on replayed predictions, not pregame forecasts; factors use only pre-kickoff information; no model change",
+  "kind": "retrospective_research",
+  "authentic_pregame": false,
+  "baseline": "historical-walkforward carry_over",
+  "games": 6877,
+  "discovery_seasons": [
+    2017,
+    2021
+  ],
+  "confirmation_seasons": [
+    2022,
+    2025
+  ],
+  "reserved_excluded": "R-2025-W6-14",
+  "factors": {
+    "F1": {
+      "expected": ">0",
+      "discovery": {
+        "n": 612,
+        "mean": -0.089,
+        "low": -1.391,
+        "high": 1.213
+      },
+      "confirmation": {
+        "n": 388,
+        "mean": 0.862,
+        "low": -0.749,
+        "high": 2.473
+      },
+      "verdict": "not supported"
+    },
+    "F3": {
+      "expected": "<0",
+      "discovery": {
+        "n": 2550,
+        "mean": 2.069,
+        "low": 1.436,
+        "high": 2.701
+      },
+      "confirmation": {
+        "n": 1689,
+        "mean": 1.168,
+        "low": 0.421,
+        "high": 1.916
+      },
+      "verdict": "not supported; opposite direction replicated"
+    },
+    "F4": {
+      "expected": "<0",
+      "discovery": {
+        "n": 621,
+        "mean": 1.426,
+        "low": 0.042,
+        "high": 2.81
+      },
+      "confirmation": {
+        "n": 544,
+        "mean": 2.796,
+        "low": 1.352,
+        "high": 4.241
+      },
+      "verdict": "not supported; opposite direction replicated"
+    },
+    "F5": {
+      "expected": "0",
+      "discovery": {
+        "n": 101,
+        "mean": 1.052,
+        "low": -2.298,
+        "high": 4.402
+      },
+      "confirmation": {
+        "n": 89,
+        "mean": 0.885,
+        "low": -2.605,
+        "high": 4.376
+      },
+      "verdict": "replicated"
+    },
+    "F6": {
+      "expected": "<0",
+      "discovery": {
+        "n": 1104,
+        "mean": 1.568,
+        "low": 0.595,
+        "high": 2.541
+      },
+      "confirmation": {
+        "n": 750,
+        "mean": 1.325,
+        "low": 0.151,
+        "high": 2.499
+      },
+      "verdict": "not supported; opposite direction replicated"
+    },
+    "F2": {
+      "expected": "early MAE > later MAE",
+      "discovery": {
+        "early_n": 1572,
+        "early_mae": 14.359,
+        "later_n": 2346,
+        "later_mae": 13.005,
+        "difference": 1.354,
+        "low": 0.681,
+        "high": 2.027
+      },
+      "confirmation": {
+        "early_n": 1326,
+        "early_mae": 14.074,
+        "later_n": 1633,
+        "later_mae": 12.396,
+        "difference": 1.678,
+        "low": 0.938,
+        "high": 2.418
+      },
+      "verdict": "replicated"
+    },
+    "favourite_all_games": {
+      "note": "descriptive, not preregistered",
+      "discovery": {
+        "n": 3917,
+        "mean": 2.287,
+        "low": 1.757,
+        "high": 2.817
+      },
+      "confirmation": {
+        "n": 2959,
+        "mean": 1.681,
+        "low": 1.085,
+        "high": 2.277
+      }
+    }
+  }
+}
