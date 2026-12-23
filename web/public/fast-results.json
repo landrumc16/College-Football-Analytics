@@ -32,7 +32,8 @@
     "ai-20261221T231919Z-7c5b17231031": "a6925795a96475065c14779bc7d8017b42f97b32151585946078ca65f29b5a30",
     "ai-20261222T220223Z-fd258710e52a": "8609c1cd200364d436e82c773b06aa07f96bf81d2a49b680423cd2abfff5d0c5",
     "ai-20261222T220306Z-395770763c7b": "d3bdd1a769ef8d41aca26df32b838ce94705329f8ae7ff7aa93dc44259104e3f",
-    "ai-20261223T023212Z-2574277646ff": "39b6a94e1a4f93f6f3c9674e8f2287c1295ec668e4a5e401279ee090c025e550"
+    "ai-20261223T023212Z-2574277646ff": "39b6a94e1a4f93f6f3c9674e8f2287c1295ec668e4a5e401279ee090c025e550",
+    "ai-20261223T050852Z-0b9da7cbb50e": "dd11898f36e1362ff1fb69bd00bee295fd7439b60d309e79fb2725c9e5ccc91f"
   },
   "events": [
     {
@@ -54,7 +55,7 @@
         "label": "Verified Final",
         "note": "Statistics pending.",
         "lines": [
-          "Arizona State: 6\u20136 \u00b7 Arizona: 9\u20133"
+          "Arizona State: 6\u20137, postseason 0\u20131 (provisional) \u00b7 Arizona: 9\u20133"
         ]
       }
     },
@@ -703,20 +704,20 @@
       }
     },
     {
+      "away": "Toledo",
+      "away_score": 13,
+      "basic_stats": {},
       "game_id": 401874410,
       "home": "Georgia Southern",
-      "away": "Toledo",
       "home_score": 21,
-      "away_score": 13,
-      "source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
-      "observed_at": "2026-12-23T02:32:12.850033+00:00",
-      "status": "provisional",
-      "basic_stats": {},
-      "statistics_verified": false,
-      "statistics_source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
-      "verified_at": null,
-      "statistics_pending": true,
       "model_ingestion_allowed": false,
+      "observed_at": "2026-12-23T02:32:12.850033+00:00",
+      "source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
       "display": {
         "label": "Provisional Final",
         "note": "Statistics pending.",
@@ -724,9 +725,32 @@
           "Toledo: 11\u20133, postseason 0\u20131 (provisional) \u00b7 Georgia Southern: 10\u20134, postseason 1\u20130 (provisional)"
         ]
       }
+    },
+    {
+      "game_id": 401874411,
+      "home": "Washington",
+      "away": "Arizona State",
+      "home_score": 41,
+      "away_score": 23,
+      "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "observed_at": "2026-12-23T05:08:52.001102+00:00",
+      "status": "provisional",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "verified_at": null,
+      "statistics_pending": true,
+      "model_ingestion_allowed": false,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Arizona State: 6\u20137, postseason 0\u20131 (provisional) \u00b7 Washington: 9\u20134, postseason 1\u20130 (provisional)"
+        ]
+      }
     }
   ],
-  "generated_at": "2026-12-23T02:32:12.850033+00:00",
+  "generated_at": "2026-12-23T05:08:52.001102+00:00",
   "processed_batch_ids": [
     "ai-20261129T060959Z-93eec732b262",
     "ai-20261129T062005Z-367427e7861b",
@@ -760,9 +784,10 @@
     "ai-20261221T231919Z-7c5b17231031",
     "ai-20261222T220223Z-fd258710e52a",
     "ai-20261222T220306Z-395770763c7b",
-    "ai-20261223T023212Z-2574277646ff"
+    "ai-20261223T023212Z-2574277646ff",
+    "ai-20261223T050852Z-0b9da7cbb50e"
   ],
-  "revision": 672,
+  "revision": 673,
   "schema_version": 1,
   "records": {
     "Alabama": {
@@ -1021,8 +1046,10 @@
     },
     "Arizona State": {
       "wins": 6,
-      "losses": 6,
-      "provisional_games": 0
+      "losses": 7,
+      "provisional_games": 1,
+      "postseason_wins": 0,
+      "postseason_losses": 1
     },
     "Morgan State": {
       "wins": 0,
@@ -1357,9 +1384,11 @@
       "postseason_losses": 0
     },
     "Washington": {
-      "wins": 8,
+      "wins": 9,
       "losses": 4,
-      "provisional_games": 0
+      "provisional_games": 1,
+      "postseason_wins": 1,
+      "postseason_losses": 0
     },
     "Washington State": {
       "wins": 3,

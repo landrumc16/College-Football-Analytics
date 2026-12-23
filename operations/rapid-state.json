@@ -32,7 +32,8 @@
     "ai-20261221T231919Z-7c5b17231031": "a6925795a96475065c14779bc7d8017b42f97b32151585946078ca65f29b5a30",
     "ai-20261222T220223Z-fd258710e52a": "8609c1cd200364d436e82c773b06aa07f96bf81d2a49b680423cd2abfff5d0c5",
     "ai-20261222T220306Z-395770763c7b": "d3bdd1a769ef8d41aca26df32b838ce94705329f8ae7ff7aa93dc44259104e3f",
-    "ai-20261223T023212Z-2574277646ff": "39b6a94e1a4f93f6f3c9674e8f2287c1295ec668e4a5e401279ee090c025e550"
+    "ai-20261223T023212Z-2574277646ff": "39b6a94e1a4f93f6f3c9674e8f2287c1295ec668e4a5e401279ee090c025e550",
+    "ai-20261223T050852Z-0b9da7cbb50e": "dd11898f36e1362ff1fb69bd00bee295fd7439b60d309e79fb2725c9e5ccc91f"
   },
   "events": [
     {
@@ -514,9 +515,25 @@
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
+    },
+    {
+      "away": "Arizona State",
+      "away_score": 23,
+      "basic_stats": {},
+      "game_id": 401874411,
+      "home": "Washington",
+      "home_score": 41,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-23T05:08:52.001102+00:00",
+      "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2026-12-23T02:32:12.850033+00:00",
+  "generated_at": "2026-12-23T05:08:52.001102+00:00",
   "history": [
     {
       "authoritative": false,
@@ -25825,6 +25842,56 @@
         "verified_at": null
       },
       "revision": 672
+    },
+    {
+      "authoritative": false,
+      "id": "616676a2c482eb5bce5168c14f0bb0b490afc080fad2e261ae21fe6fe7cd2902",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Arizona State",
+        "away_score": 23,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "big12sports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://big12sports.com",
+            "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874411,
+        "home": "Washington",
+        "home_score": 41,
+        "independent_families": [
+          "big12sports.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-23T05:08:52.001102+00:00",
+        "overtime": false,
+        "published_at": "2026-12-23T05:08:52.001102+00:00",
+        "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      },
+      "result": {
+        "away": "Arizona State",
+        "away_score": 23,
+        "basic_stats": {},
+        "game_id": 401874411,
+        "home": "Washington",
+        "home_score": 41,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-23T05:08:52.001102+00:00",
+        "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_pending": true,
+        "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 673
     }
   ],
   "processed_batch_ids": [
@@ -25860,8 +25927,9 @@
     "ai-20261221T231919Z-7c5b17231031",
     "ai-20261222T220223Z-fd258710e52a",
     "ai-20261222T220306Z-395770763c7b",
-    "ai-20261223T023212Z-2574277646ff"
+    "ai-20261223T023212Z-2574277646ff",
+    "ai-20261223T050852Z-0b9da7cbb50e"
   ],
-  "revision": 672,
+  "revision": 673,
   "schema_version": 1
 }
