@@ -74,6 +74,12 @@ export function mergePostseason(facts: Postseason | null, published: Postseason 
   if (base !== published) for (const g of published?.games || []) {
     const mine = find(g)
     if (!mine) { games.push({ ...g }); continue }
+    // A game the library lists without a forecast (a pairing an official calendar confirmed after the last forecast
+    // archive) shows the file's published pick for the same pairing, turned to the library's home and away teams.
+    const samePair = pair(mine) === pair(g), flipped = pair(mine) === pair({ home: g.away, away: g.home })
+    if (!mine.prediction && g.prediction && !mine.completed && (samePair || flipped))
+      mine.prediction = samePair ? { ...g.prediction } : { home_margin: -g.prediction.home_margin,
+        home_win_probability: 1 - g.prediction.home_win_probability, predicted_winner: g.prediction.predicted_winner }
     if (!g.completed || mine.completed || g.home_score == null || g.away_score == null) continue
     // Scores follow the teams: the same pairing as filed, or the reverse home/away; another pairing is never applied.
     const same = pair(mine) === pair(g), reversed = pair(mine) === pair({ home: g.away, away: g.home })
