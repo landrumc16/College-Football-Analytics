@@ -58,6 +58,13 @@ def main():
     # The school schedule is FBS-filtered and can omit otherwise valid forecasts.
     # Never promote a report with missing or future-dated source provenance.
     retrieved = aware_utc(snapshot_data.get("retrieved_at"))
+    # A retained CFBD snapshot completed with verified official finals (official_results.py) is current as of the
+    # time every FBS game due a result was checked to have one; it is never written without that check passing.
+    official = snapshot_data.get("official_results")
+    if official is not None:
+        if not official.get("ready"):
+            raise RuntimeError("Official results input is incomplete: FBS games are still awaiting verified finals")
+        retrieved = aware_utc(official.get("verified_at"))
     now = datetime.now(timezone.utc)
     if retrieved is None or retrieved > now or (now - retrieved).total_seconds() > 72 * 3600:
         raise RuntimeError("Snapshot retrieval timestamp missing, future-dated, or older than 72 hours")
@@ -98,6 +105,10 @@ def main():
         result["generated_at"] = datetime.now(timezone.utc).isoformat()
         result["data_freshness"] = {"status": "current", "retrieved_at": snapshot_data["retrieved_at"],
                                     "data_changed_at": snapshot_data.get("data_changed_at")}
+        if official is not None:
+            result["data_freshness"].update(retrieved_at=official["verified_at"], source="cfbd_retained_with_official_finals",
+                                            cfbd_retrieved_at=official.get("cfbd_retrieved_at"),
+                                            official_finals_applied=len(official.get("applied", [])))
         history = archive_pending(history, result, snapshot_data)
         result["performance"] = build_performance_against_expectations(
             snapshot_data, roster, history)

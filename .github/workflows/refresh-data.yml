@@ -131,13 +131,23 @@ jobs:
           )
           print(f"Upcoming games with verifiable kickoff: {valid}/{len(pending)}")
           PY
-      - name: Build season rankings and predictions
-        # A retained (unchanged) snapshot keeps the published report: rebuilding it from the same data changes nothing,
-        # and the builder refuses a snapshot older than 72 hours. Later steps still run (issue #207).
-        if: steps.snapshot.outputs.retained != 'true'
+      - name: Complete a retained snapshot with verified official finals (no CFBD call)
+        # Owner priority 1 (2026-12-23): CFBD availability must not decide whether ratings and forecasts can update.
+        # The retained CFBD results plus the official finals the watcher already verified; ready only when every FBS
+        # game due a result has one. Written outside the repository: data/cfbd-*-games.json stays CFBD's own.
+        id: official
+        if: steps.snapshot.outputs.retained == 'true'
         env:
           SEASON: ${{ github.event.inputs.season || '2026' }}
-        run: python -m cfb_analytics.report --season "$SEASON"
+        run: python -m cfb_analytics.official_results --snapshot "data/cfbd-$SEASON-games.json" --output "$RUNNER_TEMP/official-$SEASON-games.json"
+      - name: Build season rankings and predictions
+        # Same methodology from either input. A retained snapshot that is not complete keeps the published report
+        # (the builder also refuses a CFBD snapshot older than 72 hours); later steps still run (issue #207).
+        if: steps.snapshot.outputs.retained != 'true' || steps.official.outputs.ready == 'true'
+        env:
+          SEASON: ${{ github.event.inputs.season || '2026' }}
+          OFFICIAL_SNAPSHOT: ${{ steps.official.outputs.ready == 'true' && steps.official.outputs.snapshot || '' }}
+        run: python -m cfb_analytics.report --season "$SEASON" ${OFFICIAL_SNAPSHOT:+--snapshot "$OFFICIAL_SNAPSHOT"}
       - name: Reconcile rapid results from the already retrieved CFBD snapshot
         if: hashFiles('operations/rapid-state.json') != ''
         run: |

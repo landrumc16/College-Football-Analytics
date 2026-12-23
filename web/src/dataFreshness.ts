@@ -4,7 +4,7 @@
 
 export type FreshnessState = 'current' | 'delayed' | 'awaiting' | 'unavailable'
 export type FreshnessItem = { area: string; text: string; state: FreshnessState }
-type Report = { retrieved_at?: string | null; generated_at?: string | null; data_freshness?: { retrieved_at?: string | null }
+type Report = { retrieved_at?: string | null; generated_at?: string | null; data_freshness?: { retrieved_at?: string | null; source?: string; official_finals_applied?: number }
   summary?: { upcoming_games?: number } }
 type Polls = { poll_weeks?: Record<string, number>; ap_published_at?: string; coaches_published_at?: string
   cfp_published_at?: string; cfp_week?: number } | null
@@ -80,7 +80,10 @@ export function freshness(report: Report, polls: Polls, now: Date, status?: Moni
   else {
     // Judged by the data they use, never by the recalculation time or by scores published since.
     const late = (now.getTime() - new Date(stats).getTime()) / 36e5 > STALE_HOURS
-    items.push({ area: 'Model rankings and projections', text: `based on data checked ${when(stats)}${late ? ' (update delayed)' : ''}; recalculated ${when(report.generated_at)}`,
+    // Rebuilt from the retained CFBD results plus verified official finals (official_results.py): say so.
+    const official = report.data_freshness?.source === 'cfbd_retained_with_official_finals'
+      ? ` (official finals, ${report.data_freshness.official_finals_applied ?? 0} applied to the retained CFBD results)` : ''
+    items.push({ area: 'Model rankings and projections', text: `based on data checked ${when(stats)}${official}${late ? ' (update delayed)' : ''}; recalculated ${when(report.generated_at)}`,
       state: late ? 'delayed' : 'current' })
   }
   for (const [area, key, published] of [['AP Poll', 'ap_top25', polls?.ap_published_at], ['Coaches Poll', 'coaches_top25', polls?.coaches_published_at]] as const) {

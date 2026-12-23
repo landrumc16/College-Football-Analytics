@@ -100,6 +100,15 @@ results.push('monitor status: active/interrupted monitoring and critical alerts 
   assert.match(m.exports.statusSummary(f(recalculated, polls, day, undefined, post(true))), /Model rankings and projections update delayed/)
   const daily = { ...report, generated_at: '2026-11-22T18:35:00Z' }
   assert.equal(by(f(daily, polls, new Date('2026-11-22T20:00:00Z')))['Model rankings and projections'].state, 'current')
+  {
+    // Rebuilt from verified official finals while CFBD is unavailable: current, and labelled with its source.
+    const official = { retrieved_at: '2026-12-15T12:25:32Z', generated_at: '2026-12-23T20:05:00Z', summary: { upcoming_games: 14 },
+      data_freshness: { retrieved_at: '2026-12-23T20:04:00Z', source: 'cfbd_retained_with_official_finals', official_finals_applied: 0 } }
+    const row = by(f(official, polls, new Date('2026-12-23T21:00:00Z')))['Model rankings and projections']
+    assert.equal(row.state, 'current')
+    assert.match(row.text, /^based on data checked .* \(official finals, 0 applied to the retained CFBD results\); recalculated /)
+    results.push('ratings rebuilt from verified official finals are current and say so')
+  }
   assert.equal(by(f({ retrieved_at: '2026-11-22T18:34:29Z' }, polls, new Date('2026-11-22T20:00:00Z')))['Model rankings and projections'].state, 'unavailable')
   results.push('scores and statistics are separate: a new score never makes stale ratings or forecasts current')
 }

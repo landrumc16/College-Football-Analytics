@@ -66,5 +66,8 @@ def test_a_retained_snapshot_keeps_the_published_report_and_later_steps_still_ru
     snap = text[text.index('- name: Refresh validated CFBD snapshot'):text.index('- name: Refresh 2026 recruiting research snapshot')]
     assert 'id: snapshot' in snap
     build = text[text.index('- name: Build season rankings and predictions'):text.index('- name: Reconcile rapid results')]
-    assert "if: steps.snapshot.outputs.retained != 'true'" in build
-    assert text.count('steps.snapshot.outputs.retained') == 1
+    assert "if: steps.snapshot.outputs.retained != 'true' || steps.official.outputs.ready == 'true'" in build
+    assert '${OFFICIAL_SNAPSHOT:+--snapshot "$OFFICIAL_SNAPSHOT"}' in build
+    official = text[text.index('- name: Complete a retained snapshot with verified official finals'):text.index('- name: Build season rankings and predictions')]
+    assert "if: steps.snapshot.outputs.retained == 'true'" in official and '$RUNNER_TEMP/official-' in official
+    assert text.count('steps.snapshot.outputs.retained') == 2
