@@ -29,6 +29,23 @@ const STALE_HOURS = 26          // the daily baseline refresh plus margin; event
 const day = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' })
 const when = (iso: string) => new Date(iso).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
 
+/** When scores and records were last verified: the report's CFBD check, or, once the postseason has a verified final
+ *  (so the regular season is over), the newer of that check and the verified postseason results (issue #207:
+ *  official-calendar finals and the Records Room keep scores current when CFBD cannot be called). */
+export function scoresCheckedAt(report: Report, postseason?: { verified_at?: string; games?: { completed?: boolean }[] } | null): string | null {
+  const checked = statisticsCheckedAt(report)
+  const post = postseason?.verified_at
+  if (!post || !postseason?.games?.some(g => g.completed)) return checked
+  return !checked || Date.parse(post) > Date.parse(checked) ? post : checked
+}
+
+/** When the detailed statistics behind the model rankings, team statistics and forecasts were last checked: the report's
+ *  own data check only. A newer verified score never makes them current (owner directive, 2026-12-23): ratings and
+ *  forecasts are recalculated from that data, not from scores published since. */
+export function statisticsCheckedAt(report: Report): string | null {
+  return report.data_freshness?.retrieved_at || report.retrieved_at || null
+}
+
 /** When a CFP release counts as overdue if it is still not published (release time + grace). */
 export function cfpOverdueAt(release: string): number {
   const d = new Date(`${release}T00:00:00Z`)
@@ -49,15 +66,23 @@ export function monitoringItem(status: MonitorStatus | undefined): FreshnessItem
   return null
 }
 
-export function freshness(report: Report, polls: Polls, now: Date, status?: MonitorStatus): FreshnessItem[] {
+export function freshness(report: Report, polls: Polls, now: Date, status?: MonitorStatus,
+  postseason?: { verified_at?: string; games?: { completed?: boolean }[] } | null): FreshnessItem[] {
   const items: FreshnessItem[] = []
-  const checked = report.data_freshness?.retrieved_at || report.retrieved_at
+  const checked = scoresCheckedAt(report, postseason)
   if (!checked) items.push({ area: 'Scores and records', text: 'not published', state: 'unavailable' })
   else {
     const hours = (now.getTime() - new Date(checked).getTime()) / 36e5
     items.push({ area: 'Scores and records', text: `checked ${when(checked)}${hours > STALE_HOURS ? ' (update delayed)' : ''}`, state: hours > STALE_HOURS ? 'delayed' : 'current' })
   }
-  items.push({ area: 'Model rankings and projections', text: report.generated_at ? `recalculated ${when(report.generated_at)}` : 'not published', state: report.generated_at ? 'current' : 'unavailable' })
+  const stats = statisticsCheckedAt(report)
+  if (!report.generated_at || !stats) items.push({ area: 'Model rankings and projections', text: 'not published', state: 'unavailable' })
+  else {
+    // Judged by the data they use, never by the recalculation time or by scores published since.
+    const late = (now.getTime() - new Date(stats).getTime()) / 36e5 > STALE_HOURS
+    items.push({ area: 'Model rankings and projections', text: `based on data checked ${when(stats)}${late ? ' (update delayed)' : ''}; recalculated ${when(report.generated_at)}`,
+      state: late ? 'delayed' : 'current' })
+  }
   for (const [area, key, published] of [['AP Poll', 'ap_top25', polls?.ap_published_at], ['Coaches Poll', 'coaches_top25', polls?.coaches_published_at]] as const) {
     const week = polls?.poll_weeks?.[key]
     items.push(week ? { area, text: `week ${week}${published ? `, published ${day(published)}` : ''}`, state: 'current' }

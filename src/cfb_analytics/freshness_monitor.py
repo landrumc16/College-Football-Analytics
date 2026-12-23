@@ -175,7 +175,8 @@ def assess(now, *, runs, crons, snapshot, live_report=None, live_polls=None, off
     if quota and "remaining" in quota:
         if quota["remaining"] <= RELEASE_FLOOR:
             alerts.append(_alert("quota-floor", "Data source", "critical",
-                                 f"CFBD quota nearly exhausted ({quota['remaining']} calls left until reset): automatic detection stopped"))
+                                 f"CFBD quota nearly exhausted ({quota['remaining']} calls left until reset): CFBD-based checks and refreshes are "
+                                 "paused; finals from official calendars and the Records Room continue (issue #207)"))
         elif quota.get("spendable", 1) <= 0:
             alerts.append(_alert("quota-discretionary", "Data source", "warning",
                                  f"Discretionary CFBD budget exhausted ({quota['remaining']} calls left, {quota.get('days_to_reset')} days to reset): "

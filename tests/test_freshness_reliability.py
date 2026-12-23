@@ -459,3 +459,11 @@ def test_a_scheduled_run_dropped_behind_an_active_run_is_not_reported_as_missed(
     assert "missed-schedule:event-watcher.yml" not in keys
     finished = {"event-watcher.yml": [{**r, "status": "completed"} for r in active["event-watcher.yml"]]}
     assert "missed-schedule:event-watcher.yml" in {a["key"] for a in fm.assess(now, **_state(now, crons=crons, runs=finished))}
+
+
+def test_quota_floor_alert_does_not_claim_that_score_detection_stopped():
+    # Issue #207: official-calendar finals and the Records Room do not use CFBD; four CFP finals published at zero quota.
+    now = datetime(2026, 11, 23, 22, 0, tzinfo=timezone.utc)
+    state = _state(now)
+    text = next(a["text"] for a in fm.assess(now, **state, quota={"remaining": 0, "spendable": 0}) if a["key"] == "quota-floor")
+    assert "automatic detection stopped" not in text and "official calendars" in text and "paused" in text

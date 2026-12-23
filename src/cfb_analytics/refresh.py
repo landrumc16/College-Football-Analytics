@@ -8,7 +8,7 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request
-from .quota_client import urlopen
+from .quota_client import QuotaUnavailable, urlopen
 from .ingestion import normalize_cfbd_games, snapshot_summary
 
 
@@ -94,7 +94,16 @@ def main():
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     output = args.output or Path("data") / f"cfbd-{args.season}-games.json"
-    print(json.dumps(refresh(args.season, output, os.getenv("CFBD_API_KEY", ""))))
+    try:
+        print(json.dumps(refresh(args.season, output, os.getenv("CFBD_API_KEY", ""))))
+    except QuotaUnavailable as error:
+        # Issue #207: with the CFBD quota withheld, the refresh keeps the retained validated snapshot (nothing was
+        # written) so recalculation, the postseason, verified rapid finals and publication still run, as the postseason
+        # refresh already does. Only an explicit workflow setting allows this; any other failure still fails the run.
+        if os.getenv("CFBD_RETAIN_ON_QUOTA") != "true" or not output.exists():
+            raise
+        print(f"::warning::CFBD acquisition withheld, keeping the retained validated snapshot: {str(error)[:200]}")
+        print(json.dumps({"retained": str(output), "reason": "quota_withheld"}))
 
 
 if __name__ == "__main__":
