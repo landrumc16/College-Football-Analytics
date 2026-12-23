@@ -1,13 +1,15 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-22T19:16:05.693299+00:00",
+ "retrieved_at": "2026-12-23T02:37:32.769106+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "Georgia Southern: TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
@@ -328,14 +330,10 @@
    "away": "Toledo",
    "neutral_site": true,
    "start_date": "2026-12-22T22:00:00Z",
-   "venue": "Orlando, FL",
+   "venue": "Orlando, Fla.",
    "label": "",
    "status": "verified",
    "sources": [
-    {
-     "publisher": "https://gseagles.com",
-     "url": "https://gseagles.com/calendar.ashx/calendar.ics?sport_id=3"
-    },
     {
      "publisher": "https://utrockets.com",
      "url": "https://utrockets.com/calendar.ashx/calendar.ics?sport_id=2"
