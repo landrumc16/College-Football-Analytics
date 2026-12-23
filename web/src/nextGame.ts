@@ -88,7 +88,12 @@ export function mergePostseason(facts: Postseason | null, published: Postseason 
     if (!mine.completed || (newer && (mine.home_score !== e.home_score || mine.away_score !== e.away_score)))
       Object.assign(mine, { completed: true, home_score: e.home_score, away_score: e.away_score })
   }
-  const merged: Postseason = { ...base, games }
+  // Single elimination: an unplayed CFP game naming a team that has lost a completed CFP game cannot be played (a
+  // school calendar's conditional quarterfinal for the first-round loser, Dec 23); it is never shown as upcoming.
+  const decided = (g: PostseasonGame) => g.completed && isCfp(g) && Number.isInteger(g.home_score) && Number.isInteger(g.away_score) && g.home_score !== g.away_score
+  const out = new Set(games.filter(decided).map(g => school((g.home_score as number) > (g.away_score as number) ? g.away : g.home)))
+  const playable = games.filter(g => g.completed || !isCfp(g) || ![g.home, g.away].some(t => out.has(school(t))))
+  const merged: Postseason = { ...base, games: playable }
   return withAdvancement(merged, published)
 }
 
