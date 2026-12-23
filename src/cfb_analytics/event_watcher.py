@@ -1098,7 +1098,7 @@ def main(argv=None):
             max_requests=int(os.environ.get("OFFICIAL_RESULTS_MAX_REQUESTS", 1500)),   # free official reads; 2-minute rounds
             # Direct official reads: from kickoff + 3h, a 2-minute round with a 2-minute per-game retry (no search back-off).
             interval=ai_research.OFFICIAL_FAST_RETRY, settle=ai_research.OFFICIAL_SETTLE, retry=ai_research.official_retry,
-            on_batch=lambda: setattr(watcher.rapid, "next_check", None))
+            on_batch=watcher.rapid.submit)
     elif os.environ.get("AI_RESEARCH_ENABLED") == "true" and os.environ.get("RAPID_RESULTS_ENABLED") == "true":
         from . import ai_research
         try:
@@ -1110,7 +1110,7 @@ def main(argv=None):
         watcher.research = ai_research.ResearchStep(
             providers, watcher.clock, ai_research.research_schedule(report_schedule, snapshot["games"], _postseason_rows()), researcher,
             enabled=True, dry_run=args.dry_run, max_requests=int(os.environ.get("AI_RESEARCH_MAX_REQUESTS", 120)),
-            on_batch=lambda: setattr(watcher.rapid, "next_check", None))
+            on_batch=watcher.rapid.submit)
     now = utcnow()
     # The published snapshot can be newer than the checkout (a refresh committed after this run started).
     try:

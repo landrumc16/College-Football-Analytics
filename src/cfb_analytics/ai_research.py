@@ -590,7 +590,7 @@ class ResearchStep:
             self.queued |= {str(row['game_id']) for row in rows}
             self.batches.append({'batch_id': envelope['batch_id'], 'queued_at': now.isoformat(), 'games': len(rows)})
             if self.on_batch:
-                self.on_batch()
+                self.on_batch(registry, envelope)        # the committed batch, for an immediate dispatch
         except Exception as error:
             message = 'AI research step failed: ' + str(error)[:160]
             if message not in self.alerts:

@@ -6,12 +6,16 @@
   "modified_additive_only": {},
   "modified_exact": {
     "src/cfb_analytics/ai_research.py": {
-      "sha256": "2f50c48ac4705c2b5ec28af628a5eefb8e6c35ebe1780cda9317ad7fc5046fe3",
-      "reason": "Issue #230 latency: the free official-feed adapter reads calendars from kickoff + 3h every 2 minutes for two hours (measured finals 212-272 min after kickoff; all 6-23 min detection delays were the search back-off), then the adaptive interval; the retry exponent is bounded (a long-missed postseason final overflowed). The paid AI search adapter's timing is unchanged; no prediction, rating or model change"
+      "sha256": "0ced97b957e8c6895257bb4ba1374b87fe2b70ab0bed4b84c4095d2ab940ee6f",
+      "reason": "Issue #230 latency: the free official-feed adapter reads calendars from kickoff + 3h every 2 minutes for two hours (measured finals 212-272 min after kickoff; all 6-23 min detection delays were the search back-off), then the adaptive interval; the retry exponent is bounded (a long-missed postseason final overflowed). The paid AI search adapter's timing is unchanged; no prediction, rating or model change; on_batch receives the registry and the committed batch for an immediate dispatch"
     },
     "src/cfb_analytics/event_watcher.py": {
-      "sha256": "1a921d6f9a4617d41dd5808448c5ae60f72cba0f5414001ba42fb71108d70463",
-      "reason": "Issue #230 latency: the official-feed research step uses the official timing (2-minute rounds, kickoff + 3h settle, official_retry) and a 1500-request default cap for free official reads (the repository variable still overrides it); nothing else changes"
+      "sha256": "8147a33ac355c70981947d2744fc5e447a46559b473cd9c7f0ff4db70c75e948",
+      "reason": "Issue #230 latency: the official-feed research step uses the official timing (2-minute rounds, kickoff + 3h settle, official_retry) and a 1500-request default cap for free official reads (the repository variable still overrides it); both research steps hand a committed batch to rapid.submit; nothing else changes"
+    },
+    "src/cfb_analytics/rapid_monitor.py": {
+      "reason": "Issue #230 latency: submit() dispatches a batch this watcher has just committed, under the same registry, source-licence, authoritative-spoof and already-published checks as step() (moved unchanged into _accept), instead of waiting for raw.githubusercontent.com to serve the new inbox (measured 2 minutes); a pending batch, the 20-minute retry and alerting are unchanged",
+      "sha256": "d61b2e7a3a2cb33318d770b120f390306541f3c0dcca8aed8816dc4f4bfa16a3"
     }
   }
 }

@@ -218,9 +218,9 @@ def test_watcher_step_researches_due_games_and_queues_one_verified_batch():
     step.step()
     assert calls == [] and step.batches == []                                    # registry kill switch
     on = WatcherProviders({'enabled': True, 'sources': {}, 'adapters': {'ai_research': True}})
-    step = ar.ResearchStep(on, lambda: NOW, sched, researcher, enabled=True, on_batch=lambda: queued.append(1))
+    step = ar.ResearchStep(on, lambda: NOW, sched, researcher, enabled=True, on_batch=lambda registry, envelope: queued.append(envelope["batch_id"]))
     step.step()
-    assert calls == [[GAME['game_id']]] and len(step.batches) == 1 and queued == [1]
+    assert calls == [[GAME['game_id']]] and len(step.batches) == 1 and queued == [step.batches[0]["batch_id"]]
     index = json.loads(on.b64.b64decode(on.files['operations/rapid-inbox.json']['content']))
     batch = step.batches[0]['batch_id']
     assert index == {'batch_ids': [batch]} and f'operations/rapid-inbox/{batch}.json' in on.files
