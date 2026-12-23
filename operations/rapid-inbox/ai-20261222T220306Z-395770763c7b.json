@@ -1,0 +1,45 @@
+{
+  "batch_id": "ai-20261222T220306Z-395770763c7b",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Delaware",
+        "away_score": 9,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "miamiredhawks.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://miamiredhawks.com",
+            "url": "https://miamiredhawks.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          },
+          {
+            "family": "getsomemaction.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://getsomemaction.com",
+            "url": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874409,
+        "home": "Miami (OH)",
+        "home_score": 28,
+        "independent_families": [
+          "getsomemaction.com",
+          "miamiredhawks.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-22T22:03:06.340171+00:00",
+        "overtime": false,
+        "published_at": "2026-12-22T22:03:06.340171+00:00",
+        "source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      }
+    }
+  ]
+}

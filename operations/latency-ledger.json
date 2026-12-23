@@ -1,6 +1,14 @@
 {
  "batches_published": {
-  "ai-20261212T233652Z-d1d6d621b78a": "2026-12-12T23:43:57.567914+00:00"
+  "ai-20261212T233652Z-d1d6d621b78a": "2026-12-12T23:43:57.567914+00:00",
+  "ai-20261220T232203Z-8aa338c36eef": "2026-12-22T03:25:36.538839+00:00",
+  "ai-20261221T110236Z-6f1843389725": "2026-12-22T03:27:38.285155+00:00",
+  "ai-20261221T203349Z-860a33c723d1": "2026-12-22T03:29:45.817521+00:00",
+  "ai-20261221T231919Z-7c5b17231031": "2026-12-22T03:31:49.681181+00:00",
+  "ai-20261222T220223Z-fd258710e52a": "2026-12-22T22:05:20.288981+00:00",
+  "ai-20261222T220306Z-395770763c7b": "2026-12-22T22:11:22.891656+00:00",
+  "ai-20261223T023212Z-2574277646ff": "2026-12-23T02:37:02.552861+00:00",
+  "ai-20261223T050852Z-0b9da7cbb50e": "2026-12-23T05:12:58.877549+00:00"
  },
  "items": {
   "game:401858318": {
@@ -103,6 +111,146 @@
    "run_id": "47462772949",
    "source": "cfbd/games"
   },
+  "game:401874295": {
+   "available_after": null,
+   "batch_id": "ai-20261220T000046Z-77e46f12a9a4",
+   "detected_at": "2026-12-20T00:00:46.662857+00:00",
+   "key": "game:401874295",
+   "path": "official_calendar",
+   "published_at": null,
+   "run_id": "50556803382",
+   "source": "official_feeds"
+  },
+  "game:401874296": {
+   "available_after": null,
+   "batch_id": "ai-20261220T000046Z-77e46f12a9a4",
+   "detected_at": "2026-12-20T00:00:46.662857+00:00",
+   "key": "game:401874296",
+   "path": "official_calendar",
+   "published_at": null,
+   "run_id": "50556803382",
+   "source": "official_feeds"
+  },
+  "game:401874297": {
+   "available_after": "2026-12-20T00:08:34.659356+00:00",
+   "batch_id": "ai-20261220T002047Z-152e9fa19fb9",
+   "detected_at": "2026-12-20T00:20:47.587223+00:00",
+   "key": "game:401874297",
+   "path": "official_calendar",
+   "published_at": null,
+   "run_id": "50556803382",
+   "source": "official_feeds"
+  },
+  "game:401874298": {
+   "available_after": "2026-12-20T05:02:34.316955+00:00",
+   "batch_id": "ai-20261220T052349Z-f2230851b0ec",
+   "detected_at": "2026-12-20T05:23:49.743841+00:00",
+   "key": "game:401874298",
+   "path": "official_calendar",
+   "published_at": null,
+   "run_id": "50556803382",
+   "source": "official_feeds"
+  },
+  "game:401874403": {
+   "available_after": null,
+   "batch_id": "ai-20261220T000046Z-77e46f12a9a4",
+   "detected_at": "2026-12-20T00:00:46.662857+00:00",
+   "key": "game:401874403",
+   "path": "official_calendar",
+   "published_at": null,
+   "run_id": "50556803382",
+   "source": "official_feeds"
+  },
+  "game:401874404": {
+   "available_after": null,
+   "batch_id": "ai-20261220T000046Z-77e46f12a9a4",
+   "detected_at": "2026-12-20T00:00:46.662857+00:00",
+   "key": "game:401874404",
+   "path": "official_calendar",
+   "published_at": null,
+   "run_id": "50556803382",
+   "source": "official_feeds"
+  },
+  "game:401874405": {
+   "available_after": null,
+   "batch_id": "ai-20261220T000046Z-77e46f12a9a4",
+   "detected_at": "2026-12-20T00:00:46.662857+00:00",
+   "key": "game:401874405",
+   "path": "official_calendar",
+   "published_at": null,
+   "run_id": "50556803382",
+   "source": "official_feeds"
+  },
+  "game:401874406": {
+   "available_after": null,
+   "batch_id": "ai-20261220T000046Z-77e46f12a9a4",
+   "detected_at": "2026-12-20T00:00:46.662857+00:00",
+   "key": "game:401874406",
+   "path": "official_calendar",
+   "published_at": null,
+   "run_id": "50556803382",
+   "source": "official_feeds"
+  },
+  "game:401874407": {
+   "available_after": "2026-12-21T20:11:26.636590+00:00",
+   "batch_id": "ai-20261221T203349Z-860a33c723d1",
+   "detected_at": "2026-12-21T20:33:49.184148+00:00",
+   "key": "game:401874407",
+   "path": "official_calendar",
+   "published_at": "2026-12-22T03:29:45.817521+00:00",
+   "run_id": "50804229030",
+   "source": "official_feeds"
+  },
+  "game:401874408": {
+   "available_after": "2026-12-21T23:06:09.592954+00:00",
+   "batch_id": "ai-20261221T231919Z-7c5b17231031",
+   "detected_at": "2026-12-21T23:19:19.350807+00:00",
+   "key": "game:401874408",
+   "path": "official_calendar",
+   "published_at": "2026-12-22T03:31:49.681181+00:00",
+   "run_id": "50904891246",
+   "source": "official_feeds"
+  },
+  "game:401874409": {
+   "available_after": null,
+   "batch_id": "ai-20261222T220223Z-fd258710e52a",
+   "detected_at": "2026-12-22T22:02:23.690674+00:00",
+   "key": "game:401874409",
+   "path": "official_calendar",
+   "published_at": "2026-12-22T22:05:20.288981+00:00",
+   "run_id": "51043485726",
+   "source": "official_feeds"
+  },
+  "game:401874410": {
+   "available_after": "2026-12-23T02:11:00.982481+00:00",
+   "batch_id": "ai-20261223T023212Z-2574277646ff",
+   "detected_at": "2026-12-23T02:32:12.850033+00:00",
+   "key": "game:401874410",
+   "path": "official_calendar",
+   "published_at": "2026-12-23T02:37:02.552861+00:00",
+   "run_id": "51143658554",
+   "source": "official_feeds"
+  },
+  "game:401874411": {
+   "available_after": "2026-12-23T05:02:46.530103+00:00",
+   "batch_id": "ai-20261223T050852Z-0b9da7cbb50e",
+   "detected_at": "2026-12-23T05:08:52.001102+00:00",
+   "key": "game:401874411",
+   "path": "official_calendar",
+   "published_at": "2026-12-23T05:12:58.877549+00:00",
+   "run_id": "51232098776",
+   "source": "official_feeds"
+  },
+  "game:401932016": {
+   "available_after": null,
+   "batch_id": "ai-20261220T000046Z-77e46f12a9a4",
+   "detected_at": "2026-12-20T00:00:46.662857+00:00",
+   "key": "game:401932016",
+   "path": "official_calendar",
+   "published_at": null,
+   "run_id": "50556803382",
+   "source": "official_feeds"
+  },
   "poll:ap_top25:15": {
    "available_after": null,
    "detected_at": "2026-12-06T17:00:57.198403+00:00",
@@ -168,7 +316,23 @@
   "50252446520",
   "50319672834",
   "50373251855",
-  "50432437625"
+  "50432437625",
+  "50465637214",
+  "50499614806",
+  "50556803382",
+  "50566656329",
+  "50598481167",
+  "50636094899",
+  "50693657958",
+  "50732131518",
+  "50771670940",
+  "50804229030",
+  "50904891246",
+  "50960888493",
+  "51022505338",
+  "51043485726",
+  "51143658554",
+  "51232098776"
  ],
  "schema_version": 1,
  "started_at": "2026-12-03T02:31:48.386692+00:00"

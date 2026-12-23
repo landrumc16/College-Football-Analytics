@@ -1,0 +1,54 @@
+{
+  "batch_id": "ai-20261220T052349Z-f2230851b0ec",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Texas Tech",
+        "away_score": 33,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "texastech.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://texastech.com",
+            "url": "https://texastech.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "theacc.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theacc.com",
+            "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "big12sports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://big12sports.com",
+            "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874298,
+        "home": "Miami (FL)",
+        "home_score": 35,
+        "independent_families": [
+          "big12sports.com",
+          "texastech.com",
+          "theacc.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-20T05:23:49.743841+00:00",
+        "overtime": true,
+        "published_at": "2026-12-20T05:23:49.743841+00:00",
+        "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      }
+    }
+  ]
+}

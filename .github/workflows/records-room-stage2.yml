@@ -87,10 +87,12 @@ concurrency:
 
 jobs:
   cycle:
-    # One live cycle: only when the stage is parallel and the production run it follows succeeded.
+    # One live cycle when the stage is parallel. It follows a finished refresh on main even when a later step of that
+    # refresh failed: the cycle files only what is committed on main and validates it itself, so verified scores that
+    # were committed before a failed calculation still reach the library (issue #230).
     if: >-
       vars.RECORDS_ROOM_STAGE == 'parallel' &&
-      ((github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
+      ((github.event_name == 'workflow_run' && contains(fromJSON('["success","failure"]'), github.event.workflow_run.conclusion) &&
         github.event.workflow_run.head_branch == 'main') ||
        (github.event_name == 'workflow_dispatch' && inputs.mode == 'cycle'))
     runs-on: ubuntu-24.04
@@ -100,6 +102,8 @@ jobs:
       actions: write  # only to delete Stage 2 catalog caches beyond the newest two
     env:
       RECORDS_ROOM_STAGE: ${{ vars.RECORDS_ROOM_STAGE }}
+    outputs:
+      facts: ${{ steps.facts.outputs.ready }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -125,6 +129,24 @@ jobs:
             --backup-in build/stage2-backup/latest --backup-in build/stage2-backup/previous \
             --trigger "${{ github.event.workflow_run.id || inputs.trigger_run || github.run_id }}" \
             --source-sha "${{ github.event.workflow_run.head_sha || inputs.source_sha }}" --to build/stage2/receipt.json
+      - name: Hand the verified essential facts to the release job
+        # Only a generation that passed independent read-back is offered; a duplicate trigger publishes nothing new.
+        id: facts
+        if: success()
+        run: |
+          ok=$(python -c "import json;r=json.load(open('build/stage2/receipt.json'));print('yes' if r.get('ran') and not r.get('duplicate') and r.get('publication',{}).get('verified') and not r.get('recovered') else 'no')")
+          if [ "$ok" = yes ]; then
+            mkdir -p build/release/generation
+            cp build/stage2/generation/manifest.json build/stage2/generation/facts.json build/release/generation/
+            git rev-parse HEAD > build/release/source_commit
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: steps.facts.outputs.ready == 'true'
+        with:
+          name: stage2-facts-${{ github.run_id }}
+          path: build/release
+          retention-days: 7
       - name: Retain the new backup and the one this cycle started from
         id: retain
         if: success() && hashFiles('build/stage2/backup-next/backup-manifest.json') != ''
@@ -159,6 +181,67 @@ jobs:
             build/stage2/receipt.json
             build/stage2/generation
           retention-days: 7
+
+  release-facts:
+    # Essential public read model (issue #230): the verified facts of this cycle's generation are released to the site
+    # (web/public/knowledge) after integrity, regression and staleness checks (cfa_knowledge.site_release), then deployed
+    # by the fast lane. Independent of analytics, research and forecasts. Rollback: set the repository variable
+    # RECORDS_ROOM_PUBLIC to `off` (the site keeps the last released facts; delete web/public/knowledge to return to the
+    # existing files), or RECORDS_ROOM_STAGE to `dormant` to stop the library entirely.
+    needs: cycle
+    if: needs.cycle.outputs.facts == 'true' && vars.RECORDS_ROOM_PUBLIC != 'off'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write  # dispatch the site deployment (GITHUB_TOKEN commits raise no push-triggered workflows)
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0  # ancestry check: never release facts older than the ones already published
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: stage2-facts-${{ github.run_id }}
+          path: build/release
+      - name: Check and release the verified facts
+        id: release
+        env:
+          PUBLISH_MESSAGE: Publish verified Records Room facts
+        run: |
+          src=$(cat build/release/source_commit)
+          pub=$(python -c "import json;print(json.load(open('web/public/knowledge/manifest.json')).get('source_commit',''))" 2>/dev/null || true)
+          anc=unknown
+          if [ -n "$pub" ]; then
+            if git merge-base --is-ancestor "$pub" "$src" 2>/dev/null; then anc=yes; else anc=no; fi
+          fi
+          set +e
+          PYTHONPATH=src python -m cfa_knowledge.site_release --generation build/release/generation \
+            --site web/public/knowledge --source-commit "$src" --published-is-ancestor "$anc" --to build/release/receipt.json
+          status=$?
+          set -e
+          if [ "$status" -ne 0 ]; then echo "::error::Records Room facts release refused; the site keeps its current facts"; exit "$status"; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add web/public/knowledge/manifest.json web/public/knowledge/facts.json
+          before=$(git rev-parse HEAD)
+          bash scripts/publish_refresh_snapshot.sh
+          if [ "$(git rev-parse HEAD)" != "$before" ]; then echo "pushed=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Deploy the released facts
+        if: steps.release.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run dashboard.yml --ref main --repo "$GITHUB_REPOSITORY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage2-release-${{ github.run_id }}
+          path: build/release/receipt.json
+          if-no-files-found: ignore
+          retention-days: 14
 
   audit:
     # One on-demand full library audit of the latest retained Stage 2 backup. Read-only; no schedule exists.

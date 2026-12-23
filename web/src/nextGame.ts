@@ -2,13 +2,19 @@
 // possible playoff opponent from the official bracket. Display only: forecasts are the published ones, never recomputed.
 import { useEffect, useState } from 'react'
 import { loadKnowledge, postseasonFromFacts, selectedNextGame } from './knowledge'
+import type { FastEvent, FastResults } from './fastResults'
 
 export type PostseasonGame = { game_id: number | string; home: string; away: string; neutral_site: boolean; start_date: string | null; label: string
   completed: boolean; home_score: number | null; away_score: number | null
   // Present when the game comes from the Records Room: the structured round and the official seeds filed with it.
   round?: string | null; home_seed?: number | null; away_seed?: number | null; record?: string
   prediction?: { home_margin: number; home_win_probability: number; predicted_winner: string } }
-export type Postseason = { season: number; retrieved_at: string; games: PostseasonGame[] }
+// cfp_advancement (postseason.cfp_advancement): later-round chances for the official field with verified CFP results fixed.
+export type CfpAdvancement = { results_applied: number; basis: string
+  teams: Record<string, { seed: number; quarterfinal: number; semifinal: number; final: number; national_title: number; status: 'alive' | 'eliminated' }> }
+export type Postseason = { season: number; retrieved_at: string; games: PostseasonGame[]; cfp_advancement?: CfpAdvancement | null
+  // Set when verified CFP finals are newer than the published later-round calculation (it catches up separately).
+  advancement_pending?: boolean }
 export type Seed = { seed: number; team: string }
 type RegularGame = { game_id: number; week: number; home: string; away: string; neutral_site?: boolean; home_margin: number; home_win_probability: number; predicted_winner: string }
 
@@ -19,19 +25,81 @@ export type NextGame = {
   regular: RegularGame | null
 }
 
-/** The postseason games: from the verified Records Room generation when one is published, otherwise the published
- *  postseason file, fetched once per page like the Bowls and CFP section; null until it lists games. */
+/** The postseason games from every approved publication path, fetched once per page like the Bowls and CFP section;
+ *  null until one lists games. The verified Records Room generation is the base when published; the postseason file
+ *  and the rapid results feed are merged into it game by game (mergePostseason), so a delayed, unavailable or
+ *  disabled library never hides a newer verified score. */
 export function usePostseason(): Postseason | null {
   const [data, setData] = useState<Postseason | null>(null)
   useEffect(() => {
     let on = true
-    void loadKnowledge().then(k => k ? void (on && (p => p.games.length && setData(p))(postseasonFromFacts(k))) : fetch(import.meta.env.BASE_URL + 'postseason-2026.json', { cache: 'no-store' })
-      .then(r => (r.ok && r.headers.get('content-type')?.includes('json') ? r.json() : null))
-      .then((d: Postseason | null) => { if (on && d?.games?.length) setData(d) }))
-      .catch(() => {})
+    const json = <T,>(name: string) => fetch(import.meta.env.BASE_URL + name, { cache: 'no-store' })
+      .then(r => (r.ok && r.headers.get('content-type')?.includes('json') ? r.json() as Promise<T> : null)).catch(() => null)
+    void Promise.all([loadKnowledge().catch(() => null), json<Postseason>('postseason-2026.json'), json<FastResults>('fast-results.json')]).then(([k, published, fast]) => {
+      if (!on) return
+      // Names compare by the library's canonical school ids (aliases such as "Miami" / "Miami (FL)"), else exactly.
+      const merged = mergePostseason(k ? postseasonFromFacts(k) : null, published, fast, Date.now(), name => k?.schoolId.get(name) ?? name)
+      if (merged) setData(merged)
+    }).catch(() => {})
     return () => { on = false }
   }, [])
   return data
+}
+
+const at = (iso: string | null | undefined) => { const t = iso ? Date.parse(iso) : NaN; return Number.isFinite(t) ? t : -Infinity }
+
+/** A rapid observation that may be shown: a verified, undisputed final with valid scores, observed in the past. */
+function shownEvent(e: FastEvent | null | undefined, now: number): e is FastEvent {
+  return !!e && e.status !== 'disputed' && ['provisional', 'confirmed', 'corrected'].includes(e.status)
+    && [e.home_score, e.away_score].every(v => Number.isInteger(v) && v >= 0) && e.home_score !== e.away_score
+    && at(e.observed_at) <= now && typeof e.source === 'string' && e.source.startsWith('https://')
+}
+
+/** One postseason list, never preferring older information over newer verified information from another approved path.
+ *  - Base: the library generation's games when it lists any (rounds, seeds and records stay filed), else the file's.
+ *  - A final from any path is never hidden by an unplayed copy of the same game from an older path.
+ *  - A rapid result observed after the base was published replaces the base's score (a later correction).
+ *  - A game listed only by the postseason file (scheduled after the library last published) is kept.
+ *  Games match by provider id, otherwise by the same home and away teams. The later-round chances stay those of the
+ *  published file and are flagged as catching up when more CFP finals are shown than it has applied. */
+export function mergePostseason(facts: Postseason | null, published: Postseason | null, fast: FastResults | null, now = Date.now(),
+  school: (name: string) => string = name => name): Postseason | null {
+  const pair = (g: { home: string; away: string }) => `${school(g.home)}|${school(g.away)}`
+  const base = facts?.games?.length ? facts : published?.games?.length ? published : null
+  if (!base) return null
+  const games = base.games.map(g => ({ ...g }))
+  const find = (g: { game_id: number | string; home: string; away: string }) =>
+    games.find(x => String(x.game_id) === String(g.game_id)) ?? games.find(x => pair(x) === pair(g))
+    ?? games.find(x => pair(x) === pair({ home: g.away, away: g.home }))
+  if (base !== published) for (const g of published?.games || []) {
+    const mine = find(g)
+    if (!mine) { games.push({ ...g }); continue }
+    if (!g.completed || mine.completed || g.home_score == null || g.away_score == null) continue
+    // Scores follow the teams: the same pairing as filed, or the reverse home/away; another pairing is never applied.
+    const same = pair(mine) === pair(g), reversed = pair(mine) === pair({ home: g.away, away: g.home })
+    if (same || reversed) Object.assign(mine, { completed: true, home_score: same ? g.home_score : g.away_score, away_score: same ? g.away_score : g.home_score })
+  }
+  const baseAt = at(base.retrieved_at)
+  for (const e of fast?.events || []) {
+    if (!shownEvent(e, now)) continue
+    const mine = find(e)
+    if (!mine || pair(mine) !== pair(e)) continue                                   // identity must agree; never a new game
+    const newer = Math.max(at(e.verified_at), at(e.observed_at)) > baseAt
+    if (!mine.completed || (newer && (mine.home_score !== e.home_score || mine.away_score !== e.away_score)))
+      Object.assign(mine, { completed: true, home_score: e.home_score, away_score: e.away_score })
+  }
+  const merged: Postseason = { ...base, games }
+  return withAdvancement(merged, published)
+}
+
+/** Verified facts decide which games are final; the later-round chances are a separate calculation published in the
+ *  postseason file. They are shown with the facts, and flagged as catching up when the facts hold more CFP finals than
+ *  the calculation has applied (a slow or failed calculation never hides a verified score). */
+export function withAdvancement(facts: Postseason, published: Postseason | null): Postseason {
+  const advancement = published?.cfp_advancement
+  if (!advancement) { const { cfp_advancement: _, advancement_pending: __, ...rest } = facts; return rest }
+  const cfpFinals = facts.games.filter(g => g.completed && isCfp(g)).length
+  return { ...facts, cfp_advancement: advancement, advancement_pending: cfpFinals > advancement.results_applied }
 }
 
 // A playoff game: the round filed in the Records Room when present; otherwise (legacy files) a playoff round in the
@@ -68,7 +136,8 @@ export function nextGameFor(team: string, regular: RegularGame[], postseason: Po
     const reg = chosen.season_type === 'regular' && regular.find(g => g.game_id === chosen.provider_game_id)
     if (reg) return fromRegular(reg)
     const post = (postseason?.games || []).find(g => g.record === chosen.ref)
-    if (post) return fromPostseason(post, seeds)
+    // A newer verified final from another path supersedes the selector's choice: the next unplayed game is found below.
+    if (post && !post.completed) return fromPostseason(post, seeds)
   }
   const reg = regular.filter(g => g.home === team || g.away === team).sort((a, b) => a.week - b.week || a.game_id - b.game_id)[0]
   if (reg) return fromRegular(reg)

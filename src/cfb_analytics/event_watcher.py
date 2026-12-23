@@ -1045,6 +1045,17 @@ def summary_markdown(result, plan):
     return "\n".join(lines) + "\n"
 
 
+
+def _postseason_rows():
+    """Retained postseason calendar (bowls and CFP, FBS against FBS) for official-feed research; empty when unavailable.
+    Issue #230: the research schedule had only regular-season games, so no postseason final was ever acquired."""
+    from . import postseason
+    try:
+        report = json.loads(Path("data/season-2026-report.json").read_text())
+        return postseason.rapid_schedule(json.loads(postseason.DATA.read_text()), postseason.fbs_teams(report))
+    except (OSError, ValueError, KeyError):
+        return []
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="check every real provider once; dispatch nothing")
@@ -1080,7 +1091,7 @@ def main(argv=None):
         from . import ai_research, official_feeds
         report_schedule = json.loads(Path("data/season-2026-report.json").read_text())["schedule"]
         watcher.research = ai_research.ResearchStep(
-            providers, watcher.clock, ai_research.research_schedule(report_schedule, snapshot["games"]),
+            providers, watcher.clock, ai_research.research_schedule(report_schedule, snapshot["games"], _postseason_rows()),
             official_feeds.OfficialFeedResearcher(members={
                 c: [t['team'] for t in rows] for c, rows in json.loads(Path("data/season-2026-report.json").read_text())
                 .get("conference_standings", {}).items()}), enabled=True, dry_run=args.dry_run, adapter="official_feeds",
@@ -1095,7 +1106,7 @@ def main(argv=None):
             watcher._alert(f"AI research unavailable: {str(error)[:120]}")
         report_schedule = json.loads(Path("data/season-2026-report.json").read_text())["schedule"]
         watcher.research = ai_research.ResearchStep(
-            providers, watcher.clock, ai_research.research_schedule(report_schedule, snapshot["games"]), researcher,
+            providers, watcher.clock, ai_research.research_schedule(report_schedule, snapshot["games"], _postseason_rows()), researcher,
             enabled=True, dry_run=args.dry_run, max_requests=int(os.environ.get("AI_RESEARCH_MAX_REQUESTS", 120)),
             on_batch=lambda: setattr(watcher.rapid, "next_check", None))
     now = utcnow()

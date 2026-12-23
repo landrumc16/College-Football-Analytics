@@ -1,0 +1,170 @@
+{
+ "label": "RESEARCH ONLY: outcome-updated calculation. The published forecast below is unchanged and authoritative.",
+ "game": {
+  "game_id": 401874298,
+  "home": "Miami (FL)",
+  "away": "Texas Tech",
+  "neutral_site": false,
+  "kickoff": "2026-12-20T00:30:00.000Z",
+  "label": "College Football Playoff First Round Game"
+ },
+ "published_forecast_frozen": {
+  "favorite": "Miami (FL)",
+  "margin_points": 6.87,
+  "favorite_win_probability": 0.7067,
+  "home_margin": 6.8732,
+  "ratings": {
+   "Miami (FL)": 22.747,
+   "Texas Tech": 18.874
+  }
+ },
+ "research_outcome_updated": {
+  "favorite": "Miami (FL)",
+  "margin_points": 6.64,
+  "favorite_win_probability": 0.7005,
+  "home_margin": 6.6405,
+  "ratings": {
+   "Miami (FL)": 22.806,
+   "Texas Tech": 19.165
+  }
+ },
+ "change": {
+  "home_margin_points": -0.233,
+  "favorite_win_probability_points": -0.62,
+  "relative_to_margin_mae": 0.018
+ },
+ "verified_finals_used": 7,
+ "per_final_influence": [
+  {
+   "game": "Kennesaw State 23 at Tulsa 29",
+   "label": "IS4S Salute to Veterans Bowl",
+   "sources": [
+    "ncaa.com FBS scoreboard, contest 6679716"
+   ],
+   "forecast_margin_change_points": 0.001,
+   "connection": "indirect (through the rating network)"
+  },
+  {
+   "game": "Buffalo 35 at North Texas 44",
+   "label": "Frisco Football Classic",
+   "sources": [
+    "ncaa.com FBS scoreboard, contest 6679701"
+   ],
+   "forecast_margin_change_points": 0.006,
+   "connection": "indirect (through the rating network)"
+  },
+  {
+   "game": "South Alabama 7 at Fresno State 38",
+   "label": "TransPerfect San Juan Bowl",
+   "sources": [
+    "ncaa.com FBS scoreboard, contest 6679717",
+    "pac-12.com official football calendar",
+    "sunbeltsports.org official football calendar"
+   ],
+   "forecast_margin_change_points": -0.039,
+   "connection": "indirect (through the rating network)"
+  },
+  {
+   "game": "UConn 42 at Florida Atlantic 17",
+   "label": "CURE Auto Insurance Boca Raton Bowl",
+   "sources": [
+    "ncaa.com FBS scoreboard, contest 6679718"
+   ],
+   "forecast_margin_change_points": 0.07,
+   "connection": "indirect (through the rating network)"
+  },
+  {
+   "game": "Cincinnati 27 at Alabama 37",
+   "label": "Union Home Mortgage Gasparilla Bowl",
+   "sources": [
+    "ncaa.com FBS scoreboard, contest 6679719"
+   ],
+   "forecast_margin_change_points": -0.171,
+   "connection": "opponent of Texas Tech"
+  },
+  {
+   "game": "Indiana 21 at BYU 31",
+   "label": "College Football Playoff First Round Game",
+   "sources": [
+    "ncaa.com FBS scoreboard, contest 6677591",
+    "collegefootballplayoff.com game center 51 (cited in issue #230)"
+   ],
+   "forecast_margin_change_points": -0.096,
+   "connection": "indirect (through the rating network)"
+  },
+  {
+   "game": "Iowa 25 at Tennessee 24",
+   "label": "College Football Playoff First Round Game",
+   "sources": [
+    "ncaa.com FBS scoreboard, contest 6677592"
+   ],
+   "forecast_margin_change_points": -0.007,
+   "connection": "indirect (through the rating network)"
+  }
+ ],
+ "common_opponents": [],
+ "direct_opponents_with_postseason_results": {
+  "Miami (FL)": [],
+  "Texas Tech": [
+   "Cincinnati"
+  ]
+ },
+ "largest_rating_changes": [
+  {
+   "team": "Florida Atlantic",
+   "change": -1.801
+  },
+  {
+   "team": "UConn",
+   "change": 1.687
+  },
+  {
+   "team": "Fresno State",
+   "change": 1.494
+  },
+  {
+   "team": "South Alabama",
+   "change": -1.422
+  },
+  {
+   "team": "Alabama",
+   "change": -1.076
+  },
+  {
+   "team": "Cincinnati",
+   "change": 0.982
+  },
+  {
+   "team": "North Texas",
+   "change": -0.858
+  },
+  {
+   "team": "BYU",
+   "change": 0.787
+  },
+  {
+   "team": "Tennessee",
+   "change": -0.764
+  },
+  {
+   "team": "Tulsa",
+   "change": -0.688
+  },
+  {
+   "team": "Indiana",
+   "change": -0.527
+  },
+  {
+   "team": "Buffalo",
+   "change": 0.521
+  }
+ ],
+ "methodology": "Unchanged incumbent: ratings.calculate_ratings with ModelSettings defaults on the retained CFBD regular-season results (reproduced to within 1e-9 of the published ratings), plus the listed verified postseason finals as ordinary completed games; forecast = home rating - away rating + 3.0 home edge (not neutral), win probability by the workbook logistic, scale 18. Each final is also added alone to measure its own influence.",
+ "uncertainty": "Incumbent archived-forecast margin MAE 12.589 points over 269 games and winner accuracy 0.684; the change here is a small fraction of ordinary game-to-game error. No interval is published for a single re-fit, and the incumbent has no validated rule for weighting postseason games.",
+ "limitations": [
+  "Postseason games are treated exactly like regular-season games (same home edge in the adjusted margin, including neutral sites, as the workbook does); whether bowls should count differently is not validated.",
+  "Only final scores are used; no box scores, injuries, opt-outs or depth-chart information.",
+  "Finals not yet played before kickoff are excluded; nothing is projected or assumed for them.",
+  "Not a promoted model: the published forecast stays authoritative unless the owner approves otherwise."
+ ]
+}

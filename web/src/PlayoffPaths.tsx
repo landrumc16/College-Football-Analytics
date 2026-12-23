@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useFavoriteSelection } from './FavoriteDefaults'
 import { StatExplain } from './StatExplain'
 import { usePublished } from './usePublished'
+import { usePostseason } from './nextGame'
 
 // V10 M8 championship and playoff paths (v10-playoff-paths.json). Every number comes from the published simulation,
 // the verified title-game registry, the official rules or the official selections; nothing is recalculated here.
@@ -19,7 +20,8 @@ type Game = { opponent: string; score: string; opponent_committee_rank: number |
 type Resume = { team: string; committee_rank: number | null; model_rank: number | null; record: string; wins_vs_committee_top25: number;
   losses: Game[]; best_win: Game | null; worst_loss: Game | null; average_opponent_rating: number | null; cfp_field: number }
 type Profile = { team: string; record: string; model_rank: number | null; committee_rank: number | null; strengths: string[]; weaknesses: string[] }
-type Matchup = { home_seed: number; away_seed: number; home: string; away: string; venue: string; home_win_probability: number | null; teams: Profile[] }
+type Result = { winner: string; home_score: number; away_score: number; status: string }
+type Matchup = { home_seed: number; away_seed: number; home: string; away: string; venue: string; home_win_probability: number | null; teams: Profile[]; result?: Result }
 type Bye = { seed: number; team: string; awaits: string; quarterfinal_win_probability: Record<string, number | null> }
 type Packet = { schema_version: number; status: string; method: { assumptions: string; impacts: string; deterministic: string; zero: string }
   teams: Team[]; qualification?: Qualification; bubble: { rule: string; teams: Resume[] }; bracket: { status: string; method?: string; matchups: Matchup[]; byes: Bye[] }
@@ -46,6 +48,15 @@ function RulesCheck({ rules, q, published }: { rules: Rules; q: Qualification; p
 
 export default function PlayoffPaths({ initialTeam = '' }: { initialTeam?: string }) {
   const [data, failed] = usePublished<Packet>('v10-playoff-paths.json', valid)
+  const postseason = usePostseason()
+  // The paths packet is rebuilt by the full refresh; a verified final published since then (library facts or the
+  // postseason file) is shown here as soon as it is published, never held back for that rebuild.
+  const resultOf = (m: Matchup): Result | undefined => {
+    if (m.result) return m.result
+    const g = postseason?.games.find(x => x.completed && x.home_score != null && x.away_score != null && x.home === m.home && x.away === m.away)
+    if (!g) return undefined
+    return { winner: g.home_score! > g.away_score! ? g.home : g.away, home_score: g.home_score!, away_score: g.away_score!, status: 'final' }
+  }
   const names = data?.teams.map(t => t.team) ?? []
   const [team, setTeam] = useFavoriteSelection({ scope: 'playoff-path', eligible: names, fallback: names[0] || '', initial: initialTeam })
   const [view, setView] = useState<typeof views[number]['id']>('path')
@@ -76,8 +87,8 @@ export default function PlayoffPaths({ initialTeam = '' }: { initialTeam?: strin
     </>}
     {view === 'bracket' && <>
       <p>{label(data.bracket.status)}. {data.bracket.method}</p>
-      <div className="table-wrap" tabIndex={0} role="region" aria-label="First-round matchups"><table><thead><tr><th scope="col">First Round</th><th scope="col">Venue</th><th scope="col">Higher Seed Wins</th><th scope="col">Strengths (Home / Away)</th></tr></thead><tbody>
-        {data.bracket.matchups.map(m => <tr key={m.home_seed}><th scope="row">No. {m.away_seed} {m.away} at No. {m.home_seed} {m.home}</th><td>{m.venue}</td><td>{pct(m.home_win_probability)}</td><td>{m.teams.map(p => p.strengths.join(', ') || '—').join(' / ')}</td></tr>)}
+      <div className="table-wrap" tabIndex={0} role="region" aria-label="First-round matchups"><table><thead><tr><th scope="col">First Round</th><th scope="col">Venue</th><th scope="col">Higher Seed Wins</th><th scope="col">Result</th><th scope="col">Strengths (Home / Away)</th></tr></thead><tbody>
+        {data.bracket.matchups.map(m => <tr key={m.home_seed}><th scope="row">No. {m.away_seed} {m.away} at No. {m.home_seed} {m.home}</th><td>{m.venue}</td><td>{pct(m.home_win_probability)}</td><td>{(r => r ? `Final: ${m.away} ${r.away_score}, ${m.home} ${r.home_score} · ${r.winner} advances` : 'Not yet played')(resultOf(m))}</td><td>{m.teams.map(p => p.strengths.join(', ') || '—').join(' / ')}</td></tr>)}
       </tbody></table></div>
       <div className="table-wrap" tabIndex={0} role="region" aria-label="Quarterfinal byes"><table><thead><tr><th scope="col">Bye</th><th scope="col">Awaits</th><th scope="col">Quarterfinal Chance by Opponent (Neutral)</th></tr></thead><tbody>
         {data.bracket.byes.map(b => <tr key={b.seed}><th scope="row">No. {b.seed} {b.team}</th><td>{b.awaits}</td><td>{Object.entries(b.quarterfinal_win_probability).map(([o, p]) => `vs ${o} ${pct(p)}`).join(' · ')}</td></tr>)}

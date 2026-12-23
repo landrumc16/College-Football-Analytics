@@ -1,0 +1,45 @@
+{
+  "batch_id": "ai-20261223T023212Z-2574277646ff",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Toledo",
+        "away_score": 13,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "utrockets.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://utrockets.com",
+            "url": "https://utrockets.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "getsomemaction.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://getsomemaction.com",
+            "url": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874410,
+        "home": "Georgia Southern",
+        "home_score": 21,
+        "independent_families": [
+          "getsomemaction.com",
+          "utrockets.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-23T02:32:12.850033+00:00",
+        "overtime": false,
+        "published_at": "2026-12-23T02:32:12.850033+00:00",
+        "source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      }
+    }
+  ]
+}

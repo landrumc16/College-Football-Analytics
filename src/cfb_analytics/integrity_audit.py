@@ -130,6 +130,10 @@ def repository_checks(root=ROOT):
         out.append(_check('polls_complete', False, f'poll snapshot unreadable: {error}'))
     try:
         known = {int(g['game_id']) for g in _load(root, 'data/cfbd-2026-games.json').get('games', [])}
+        try:   # bowl and CFP finals are published through the same rapid path (issue #230)
+            known |= {int(g['game_id']) for g in _load(root, 'data/cfbd-2026-postseason.json').get('games', [])}
+        except (OSError, ValueError):
+            pass
         problems = rapid_problems(_load(root, 'web/public/fast-results.json'), known)
         out.append(_check('rapid_results_valid', not problems, '; '.join(problems[:5])))
     except (OSError, ValueError) as error:

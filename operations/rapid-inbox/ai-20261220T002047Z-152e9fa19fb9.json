@@ -1,0 +1,36 @@
+{
+  "batch_id": "ai-20261220T002047Z-152e9fa19fb9",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Boise State",
+        "away_score": 18,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "broncosports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://broncosports.com",
+            "url": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874297,
+        "home": "Texas",
+        "home_score": 44,
+        "independent_families": [
+          "broncosports.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-20T00:20:47.587223+00:00",
+        "overtime": false,
+        "published_at": "2026-12-20T00:20:47.587223+00:00",
+        "source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      }
+    }
+  ]
+}

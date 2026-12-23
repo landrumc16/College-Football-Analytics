@@ -73,7 +73,10 @@ def test_shared_selector_and_structured_cfp_round(built, ids):
         if entry["next_game"]:
             g = games[entry["next_game"]]
             assert not g["completed"] and school in (g["home_id"], g["away_id"])
-    quarterfinal = next(g for g in f["games"] if {g["home"], g["away"]} == {"Texas Tech", "Utah"} and g["season_type"] == "postseason")
+    # No. 2 Utah meets the winner of No. 7 Miami (FL) vs No. 10 Texas Tech: listed first as a conditional pairing, then as
+    # the officially announced game once the schools' calendars name the opponent (Dec 21: Utah vs Miami (FL)).
+    quarterfinal = next(g for g in f["games"] if "Utah" in (g["home"], g["away"]) and g["season_type"] == "postseason")
+    assert ({g for g in (quarterfinal["home"], quarterfinal["away"])} - {"Utah"}) <= {"Texas Tech", "Miami (FL)"}
     assert quarterfinal["round"] == "quarterfinal" and quarterfinal["participation"] == "conditional"
     assert len(f["selection"]["seeds"]) == 12 and len(f["selection"]["slots"]) == 4
 
@@ -121,6 +124,12 @@ def test_eight_lifecycles_publish_without_analytics(built, tmp_path):
             continue
         assert r["analytics_run"] is False and r["filing_to_verified_publication_seconds"] < 300
         observed = r["observed"]
+        if event == "game_completed":
+            # The demonstration records a Texas Tech loss, so Texas Tech has no next game once the quarterfinal pairing
+            # names the winner; a conditional quarterfinal still listing Texas Tech is the only other valid answer.
+            nxt = observed.pop("texas_tech_next_game")
+            facts = json.loads((built["root"] / "pub" / "facts.json").read_bytes())
+            assert nxt is None or any(g["id"] == nxt and g.get("participation") == "conditional" for g in facts["games"]), nxt
         assert all(v not in (False, None) for v in observed.values()), (event, observed)
     assert events["kickoff_changed"]["observed"]["official_forecast_flagged_update_pending"] is True
     assert events["game_completed"]["observed"]["forecast_withdrawn_from_live_card"] is True

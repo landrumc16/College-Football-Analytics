@@ -35,6 +35,7 @@ SNAPSHOT = ROOT / 'data' / 'poll-2026-snapshot.json'
 REGISTRY = ROOT / 'operations' / 'conference-championships.json'
 SELECTIONS = ROOT / cfp_selections.SELECTIONS
 ARCHIVE = ROOT / cfp_selections.PROJECTION_ARCHIVE
+POSTSEASON = ROOT / 'web' / 'public' / 'postseason-2026.json'
 POWER = set(cfp_selections.POWER_CONFERENCES)
 BUBBLE = {'cfp_field': (0.02, 0.98), 'committee_ranks': (9, 16)}
 ZERO_NOTE = ('0 of {n:,} simulated seasons, not mathematical elimination: the committee ranks the teams, and the model '
@@ -169,7 +170,20 @@ def _opponent(team, by_team, committee, outlook):
             'weaknesses': [s['label'] for s in o.get('weaknesses', [])][:3]}
 
 
-def bracket(report, official, by_team, committee, outlook):
+def _played(postseason):
+    """Verified CFP finals in the published postseason file: {frozenset(pair): {winner, home, away, scores}}."""
+    from .postseason import CFP_ROUND
+    out = {}
+    for g in (postseason or {}).get('games', []):
+        if g.get('completed') and CFP_ROUND.search(g.get('label') or '') and g.get('home_score') is not None \
+                and g.get('away_score') is not None and g['home_score'] != g['away_score']:
+            out[frozenset((g['home'], g['away']))] = {'winner': g['home'] if g['home_score'] > g['away_score'] else g['away'],
+                                                       'home': g['home'], 'away': g['away'], 'home_score': g['home_score'],
+                                                       'away_score': g['away_score'], 'status': (g.get('result') or {}).get('status', 'confirmed')}
+    return out
+
+
+def bracket(report, official, by_team, committee, outlook, postseason=None):
     meta = report.get('model_metadata', {})
     hfa, scale = meta.get('home_field_advantage', 3.0), meta.get('prediction_scale', 18.0)
     source = official or report.get('projected_bracket') or report.get('archived_projected_bracket')
@@ -183,6 +197,7 @@ def bracket(report, official, by_team, committee, outlook):
         return round(win_probability_from_rating_gap(
             model_home_margin(by_team[home]['rating'], by_team[away]['rating'], neutral=neutral, home_field_advantage=hfa), scale), 4)
 
+    played = _played(postseason) if official else {}
     matchups = []
     for high, low in cfp_selections.FIRST_ROUND:
         home, away = seeds.get(high), seeds.get(low)
@@ -192,13 +207,17 @@ def bracket(report, official, by_team, committee, outlook):
         matchups.append({'round': 'First Round', 'home_seed': high, 'away_seed': low, 'home': home, 'away': away,
                          'venue': f'{home} home field (higher seed)', 'home_win_probability': p,
                          'favorite': None if p is None else home if p >= 0.5 else away,
-                         'teams': [_opponent(home, by_team, committee, outlook), _opponent(away, by_team, committee, outlook)]})
+                         'teams': [_opponent(home, by_team, committee, outlook), _opponent(away, by_team, committee, outlook)],
+                         **({'result': played[frozenset((home, away))]} if frozenset((home, away)) in played else {})})
     byes = []
     for seed, (high, low) in zip((4, 3, 2, 1), cfp_selections.FIRST_ROUND):
         team, a, b = seeds.get(seed), seeds.get(high), seeds.get(low)
         if team and a and b:
-            byes.append({'seed': seed, 'team': team, 'awaits': f'winner of No. {high} {a} vs No. {low} {b}',
-                         'quarterfinal_win_probability': {a: chance(team, a, True), b: chance(team, b, True)},
+            won = (played.get(frozenset((a, b))) or {}).get('winner')
+            byes.append({'seed': seed, 'team': team,
+                         'awaits': f'No. {high if won == a else low} {won} (won No. {high} {a} vs No. {low} {b})' if won
+                         else f'winner of No. {high} {a} vs No. {low} {b}',
+                         'quarterfinal_win_probability': {won: chance(team, won, True)} if won else {a: chance(team, a, True), b: chance(team, b, True)},
                          'profile': _opponent(team, by_team, committee, outlook)})
     return {'status': 'official' if official else 'projected (model ranking under the 2026 rules)',
             'method': ('Incumbent formula: rating gap plus a home edge of '
@@ -227,7 +246,7 @@ def accountability(official, archive, report):
             'statement': 'The archived projection against the official field; projections are never relabelled official.'}
 
 
-def build(report, snapshot=None, official=None, archive=None, outlook=None, now=None):
+def build(report, snapshot=None, official=None, archive=None, outlook=None, now=None, postseason=None):
     cfp = report.get('cfp') or {}
     simulations = cfp.get('simulations', 0)
     impacts = (cfp.get('game_impacts') or {}).get('games', [])
@@ -276,7 +295,7 @@ def build(report, snapshot=None, official=None, archive=None, outlook=None, now=
         'teams': teams,
         'bubble': {'rule': (f'Model field chance between {low:.0%} and {high:.0%}, or committee rank {rlo}-{rhi}. Résumé facts '
                             'only; the committee\'s criteria are not modeled.'), 'teams': bubble},
-        'bracket': bracket(report, official, by_team, committee, outlook),
+        'bracket': bracket(report, official, by_team, committee, outlook, postseason),
         'accountability': accountability(official, archive, report),
         'limitations': [
             'The committee ranking is not modeled; selection in the simulation follows the model ranking score.',
@@ -297,7 +316,7 @@ def main():
     if not report or not (report.get('cfp') or {}).get('teams'):
         raise SystemExit('season report with CFP simulation required')
     doc = build(report, _load(SNAPSHOT), cfp_selections.official(SELECTIONS), _load(ARCHIVE),
-                _load(args.outlook) if args.outlook else None)
+                _load(args.outlook) if args.outlook else None, postseason=_load(POSTSEASON))
     Path(args.output).write_text(json.dumps(doc, indent=1) + '\n')
     print(f"playoff paths: {len(doc['teams'])} teams, {len(doc['bubble']['teams'])} bubble, status {doc['status']}")
 
