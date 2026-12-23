@@ -14,8 +14,8 @@
       "reason": "Issue #207: with CFBD_RETAIN_ON_QUOTA=true (set only on the workflow's snapshot step) a QuotaUnavailable keeps the retained validated snapshot, which was never written, with a warning, so recalculation, the postseason, verified rapid finals and publication still run, as the postseason refresh already does; any other failure, or no retained snapshot, still fails"
     },
     "web/src/EditorialHome.tsx": {
-      "sha256": "749244cee48fbd4e4e5f5fb62c9a8bc9c1316c7114dc4d4f3eb7c7be98febfc9",
-      "reason": "Issue #207: the Home 'Checked' date is scoresCheckedAt(report, postseason): the CFBD check, or the newer verified postseason results once the postseason has a final; nothing else on Home changes"
+      "sha256": "d119cf6ef89a51693dbb38c0ecb2a324ed57fc0f22d2fa2cdfa966296a8f01b1",
+      "reason": "Issue #207 and owner directive 2026-12-23: the Home date line shows when scores were checked (the CFBD check, or newer verified postseason results) and, when it differs, the separate statistics date ('Scores checked Dec 23 \u00b7 Statistics Dec 15'); nothing else on Home changes"
     }
   }
 }
