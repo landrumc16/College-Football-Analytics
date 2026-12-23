@@ -1095,7 +1095,9 @@ def main(argv=None):
             official_feeds.OfficialFeedResearcher(members={
                 c: [t['team'] for t in rows] for c, rows in json.loads(Path("data/season-2026-report.json").read_text())
                 .get("conference_standings", {}).items()}), enabled=True, dry_run=args.dry_run, adapter="official_feeds",
-            max_requests=int(os.environ.get("OFFICIAL_RESULTS_MAX_REQUESTS", 400)),
+            max_requests=int(os.environ.get("OFFICIAL_RESULTS_MAX_REQUESTS", 1500)),   # free official reads; 2-minute rounds
+            # Direct official reads: from kickoff + 3h, a 2-minute round with a 2-minute per-game retry (no search back-off).
+            interval=ai_research.OFFICIAL_FAST_RETRY, settle=ai_research.OFFICIAL_SETTLE, retry=ai_research.official_retry,
             on_batch=lambda: setattr(watcher.rapid, "next_check", None))
     elif os.environ.get("AI_RESEARCH_ENABLED") == "true" and os.environ.get("RAPID_RESULTS_ENABLED") == "true":
         from . import ai_research

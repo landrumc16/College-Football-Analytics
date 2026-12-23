@@ -280,10 +280,26 @@ ADAPTIVE_MAX_RETRY = timedelta(minutes=20)
 POSTSEASON_HORIZON = timedelta(days=7)
 
 
+# Free official calendars (official_feeds adapter) are read directly, not discovered through a search index, so the
+# search back-off above does not apply. Measured on the 2026 postseason (operations/latency-ledger.json): finals
+# appeared 212-272 minutes after kickoff, and every 6-23 minute detection delay was the back-off itself (the
+# previous check had already missed a final that was then available). Official calendars are read from kickoff + 3h,
+# every 2 minutes for two hours, then at the adaptive interval; one request reads each school calendar once.
+OFFICIAL_SETTLE = timedelta(minutes=180)
+OFFICIAL_FAST_RETRY = timedelta(minutes=2)
+OFFICIAL_FAST_ATTEMPTS = 60
+
+
+def official_retry(count):
+    return OFFICIAL_FAST_RETRY if count <= OFFICIAL_FAST_ATTEMPTS else retry_after(count)
+
+
 def retry_after(count):
     """Adaptive interval: 6, 12, 20, 20 ... minutes. Search indexing, not polling, limits discovery, so repeated
     misses back off instead of searching more often."""
-    return min(ADAPTIVE_FIRST_RETRY * (2 ** max(0, count - 1)), ADAPTIVE_MAX_RETRY)
+    # The exponent is bounded: a final missed for days (POSTSEASON_HORIZON) reaches hundreds of attempts, and an
+    # unbounded 2 ** count overflows timedelta.
+    return min(ADAPTIVE_FIRST_RETRY * (2 ** min(max(0, count - 1), 8)), ADAPTIVE_MAX_RETRY)
 
 
 def _attempt(value):
@@ -309,7 +325,8 @@ def due_games(schedule, state, now, attempts=None, *, settle=ADAPTIVE_SETTLE, ho
         previous = attempts.get(str(game['game_id']))
         if previous:
             last, count = _attempt(previous)
-            if now - last < (retry or retry_after(count)):
+            wait = retry(count) if callable(retry) else (retry or retry_after(count))
+            if now - last < wait:
                 continue
         due.append(game)
     return sorted(due, key=lambda g: (g['start_date'], str(g['game_id'])))
@@ -332,10 +349,11 @@ def batch_id(observations, now):
     return f"ai-{now.strftime('%Y%m%dT%H%M%SZ')}-{digest}"
 
 
-def research_round(schedule, state, researcher, now, *, attempts=None, batch_size=8, max_games=40, adapter=ADAPTER):
+def research_round(schedule, state, researcher, now, *, attempts=None, batch_size=8, max_games=40, adapter=ADAPTER,
+                   settle=ADAPTIVE_SETTLE, retry=None):
     """One adapter pass: research due games, verify, and return publishable observations plus a ledger."""
     attempts = dict(attempts or {})
-    due = due_games(schedule, state, now, attempts)[:max_games]
+    due = due_games(schedule, state, now, attempts, settle=settle, retry=retry)[:max_games]
     observations, ledger = [], []
     for group in batches(due, batch_size):
         try:
@@ -528,12 +546,14 @@ class ResearchStep:
     """
 
     def __init__(self, providers, clock, schedule, researcher, *, enabled=False, dry_run=False,
-                 interval=timedelta(minutes=3), max_requests=120, batch_size=8, on_batch=None, adapter=ADAPTER):
+                 interval=timedelta(minutes=3), max_requests=120, batch_size=8, on_batch=None, adapter=ADAPTER,
+                 settle=ADAPTIVE_SETTLE, retry=None):
         self.p, self.clock, self.schedule, self.researcher = providers, clock, schedule, researcher
         self.enabled, self.dry_run, self.interval = enabled and researcher is not None, dry_run, interval
         self.max_requests, self.batch_size, self.on_batch, self.adapter = max_requests, batch_size, on_batch, adapter
         self.requests, self.attempts, self.queued = 0, {}, set()
         self.next_run, self.ledger, self.batches, self.alerts = None, [], [], []
+        self.settle, self.retry = settle, retry
 
     def _counting(self, games, now):
         if self.requests >= self.max_requests:
@@ -555,10 +575,11 @@ class ResearchStep:
             live = self.p.live_fast_results()
             known = [e for e in live.get('events', []) if isinstance(e, dict)]
             state = {'events': known + [{'game_id': gid} for gid in self.queued]}
-            if not due_games(self.schedule, state, now, self.attempts):
+            if not due_games(self.schedule, state, now, self.attempts, settle=self.settle, retry=self.retry):
                 return
             rows, ledger, self.attempts = research_round(self.schedule, state, self._counting, now,
-                                                         attempts=self.attempts, batch_size=self.batch_size, adapter=self.adapter)
+                                                         attempts=self.attempts, batch_size=self.batch_size, adapter=self.adapter,
+                                                         settle=self.settle, retry=self.retry)
             self.ledger.extend({**d, 'researched_at': now.isoformat()} for d in ledger)
             rows, dropped = prevalidate(rows, self.schedule, None, registry)
             self.ledger.extend({'game_id': d['game_id'], 'decision': 'publisher_rejected', 'reason': d['reason']} for d in dropped)
