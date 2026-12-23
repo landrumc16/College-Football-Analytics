@@ -1,0 +1,556 @@
+{
+ "label": "RETROSPECTIVE REPLAY, not a pregame forecast: computed in December 2026 from archived results with the incumbent's rating and prediction functions, using only games played before each week",
+ "kind": "retrospective_replay",
+ "authentic_pregame": false,
+ "generated_at": "2026-12-23T15:08:59+00:00",
+ "method": [
+  "RETROSPECTIVE REPLAY, not a pregame forecast: computed in December 2026 from archived results. No forecast was published\nfor these games by this application.",
+  "For every week W of each regular season, the incumbent's own functions (ratings.calculate_ratings, predictions.predict,\ndefault ModelSettings) rate the FBS teams from games played before week W, and week W's games are predicted and scored.",
+  "Information availability. The 2026 preseason priors combined last season's rating with talent, returning production\nand coaching change. Point-in-time values of those inputs are not archived for 2016-2025, so two pre-declared variants\nare reported:\n  - results_only: every FBS prior is 0; ratings learn only from the season's results (no outside information);\n  - carry_over: prior = 0.9847 + 0.4569 x the team's final regular-season rating of the previous season in this\n    replay (the workbook's prior formula with the unavailable inputs left out). The two coefficients were fitted by\n    the workbook on 2016-2025, so this variant is partly in-sample and flatters itself; 2016 has no previous season\n    and is a burn-in season, never scored."
+ ],
+ "samples": {
+  "seasons": "2016-2024 regular season; 2025 weeks 1-5",
+  "excluded": [
+   "all bowl and CFP games",
+   "2025 weeks 6-14 (R-2025-W6-14)",
+   "2026 and later"
+  ],
+  "fitted_or_tuned": "nothing",
+  "carry_over_burn_in": 2016
+ },
+ "inputs_sha256": {
+  "research/v8/fbs-membership.json": "e919aae2c6a0f73052d5d720dc2f0fa0a8db882b9f4a901590f645c33dc22294",
+  "research/v8/team-games/2016.json.gz": "f2dd3c891d3ef378b8bcdd2de66323c01a7bdf60e59f792fef63cc8ce672fa84",
+  "research/v8/team-games/2017.json.gz": "fd01bb200bf8a345c99cd3f247b01d321320afed190fb3ccbf012d9085334cab",
+  "research/v8/team-games/2018.json.gz": "a995ce2630d1170c69835fb872be483308bc8cbc0dea9731994b8f4d5ae4e424",
+  "research/v8/team-games/2019.json.gz": "9b9a06ce8eb677abbe7e890caa44621e3942c32c129efd1e01ce8d625aebe093",
+  "research/v8/team-games/2020.json.gz": "663639b9d769260ed0543b55ac85627d147d049092c40e209ff5ea094675edf7",
+  "research/v8/team-games/2021.json.gz": "dfff79b19ef73d6838b75c459f97894b1184b0617b9f58af38c969958a7ed27e",
+  "research/v8/team-games/2022.json.gz": "574d471c1c1b435f63da3c2f95dbcda3be7af3e597ff5cce35680d2b2558b593",
+  "research/v8/team-games/2023.json.gz": "cf3cb3f7b0970027e50b748b18b38b53db081f761f950a9b473123486294a15e",
+  "research/v8/team-games/2024.json.gz": "38ae77023a06522a1b8e137fbfc094724393743c65b126abd9ccc531d5751771",
+  "research/v8/team-games/2025.json.gz": "9f3ad8b8469012a1109632dc3fad2cb7ce5b60c897d16bb28432d29008ce57da",
+  "research/v8/team-games/2026.json.gz": "76f364d2b25439b07d97bfb8576bd90407ba98ccc2d8f2b78491eb15523963d8"
+ },
+ "engine_sha256": {
+  "src/cfb_analytics/ratings.py": "1dc8a8622fc92268189cd23995fe33bed7f79d00ede0cf2a31f0fb2a7ed78d37",
+  "src/cfb_analytics/model.py": "2b09c584e722a4f34cb7afe0436a5c7c717fecaff0f8db8ef807e54310bb6266",
+  "src/cfb_analytics/predictions.py": "9d349fd0c0606899b31fe206582fe8e23ab648c85230097c2aace558696d4474"
+ },
+ "variants": {
+  "results_only": {
+   "fbs_vs_fbs": {
+    "games": 6644,
+    "winner_accuracy": 0.7086,
+    "margin_mae": 13.97,
+    "margin_bias": -0.4,
+    "margin_rmse": 17.8,
+    "brier_score": 0.1915,
+    "brier_skill_vs_home_rate": 0.211,
+    "log_loss": 0.5621
+   },
+   "all_games_including_fcs": {
+    "games": 7709,
+    "winner_accuracy": 0.7406,
+    "margin_mae": 14.15,
+    "margin_bias": -0.51,
+    "margin_rmse": 17.95,
+    "brier_score": 0.1727,
+    "brier_skill_vs_home_rate": 0.2558,
+    "log_loss": 0.515
+   },
+   "by_season": {
+    "2016": {
+     "games": 719,
+     "winner_accuracy": 0.694,
+     "margin_mae": 14.65,
+     "margin_bias": -0.93,
+     "margin_rmse": 18.89,
+     "brier_score": 0.1962,
+     "brier_skill_vs_home_rate": 0.1923,
+     "log_loss": 0.5736
+    },
+    "2017": {
+     "games": 736,
+     "winner_accuracy": 0.7364,
+     "margin_mae": 13.81,
+     "margin_bias": -0.44,
+     "margin_rmse": 17.62,
+     "brier_score": 0.1842,
+     "brier_skill_vs_home_rate": 0.2459,
+     "log_loss": 0.5432
+    },
+    "2018": {
+     "games": 733,
+     "winner_accuracy": 0.708,
+     "margin_mae": 14.04,
+     "margin_bias": -0.08,
+     "margin_rmse": 17.72,
+     "brier_score": 0.1847,
+     "brier_skill_vs_home_rate": 0.2352,
+     "log_loss": 0.5441
+    },
+    "2019": {
+     "games": 734,
+     "winner_accuracy": 0.7384,
+     "margin_mae": 14.3,
+     "margin_bias": -0.98,
+     "margin_rmse": 18.06,
+     "brier_score": 0.1829,
+     "brier_skill_vs_home_rate": 0.2384,
+     "log_loss": 0.5435
+    },
+    "2020": {
+     "games": 508,
+     "winner_accuracy": 0.6929,
+     "margin_mae": 14.39,
+     "margin_bias": 1.47,
+     "margin_rmse": 18.25,
+     "brier_score": 0.1993,
+     "brier_skill_vs_home_rate": 0.19,
+     "log_loss": 0.5815
+    },
+    "2021": {
+     "games": 732,
+     "winner_accuracy": 0.6858,
+     "margin_mae": 14.18,
+     "margin_bias": 0.19,
+     "margin_rmse": 17.82,
+     "brier_score": 0.1959,
+     "brier_skill_vs_home_rate": 0.197,
+     "log_loss": 0.5735
+    },
+    "2022": {
+     "games": 734,
+     "winner_accuracy": 0.7016,
+     "margin_mae": 13.49,
+     "margin_bias": -0.06,
+     "margin_rmse": 17.24,
+     "brier_score": 0.1997,
+     "brier_skill_vs_home_rate": 0.1787,
+     "log_loss": 0.5825
+    },
+    "2023": {
+     "games": 750,
+     "winner_accuracy": 0.7227,
+     "margin_mae": 13.44,
+     "margin_bias": -0.35,
+     "margin_rmse": 17.16,
+     "brier_score": 0.1886,
+     "brier_skill_vs_home_rate": 0.2252,
+     "log_loss": 0.5578
+    },
+    "2024": {
+     "games": 752,
+     "winner_accuracy": 0.6862,
+     "margin_mae": 13.48,
+     "margin_bias": -0.89,
+     "margin_rmse": 17.22,
+     "brier_score": 0.1958,
+     "brier_skill_vs_home_rate": 0.1917,
+     "log_loss": 0.5697
+    },
+    "2025": {
+     "games": 246,
+     "winner_accuracy": 0.7276,
+     "margin_mae": 14.29,
+     "margin_bias": -3.25,
+     "margin_rmse": 18.69,
+     "brier_score": 0.1885,
+     "brier_skill_vs_home_rate": 0.1913,
+     "log_loss": 0.5483
+    }
+   },
+   "by_phase": {
+    "weeks_1_3": {
+     "games": 1334,
+     "winner_accuracy": 0.6949,
+     "margin_mae": 16.7,
+     "margin_bias": -3.74,
+     "margin_rmse": 20.95,
+     "brier_score": 0.2023,
+     "brier_skill_vs_home_rate": 0.1358,
+     "log_loss": 0.5879
+    },
+    "weeks_4_8": {
+     "games": 2436,
+     "winner_accuracy": 0.6995,
+     "margin_mae": 13.39,
+     "margin_bias": 0.52,
+     "margin_rmse": 17.01,
+     "brier_score": 0.1973,
+     "brier_skill_vs_home_rate": 0.1916,
+     "log_loss": 0.5759
+    },
+    "weeks_9_plus": {
+     "games": 2874,
+     "winner_accuracy": 0.7227,
+     "margin_mae": 13.19,
+     "margin_bias": 0.37,
+     "margin_rmse": 16.83,
+     "brier_score": 0.1816,
+     "brier_skill_vs_home_rate": 0.2578,
+     "log_loss": 0.5383
+    }
+   },
+   "eras": {
+    "2017_2019": {
+     "games": 2203,
+     "winner_accuracy": 0.7276,
+     "margin_mae": 14.05,
+     "margin_bias": -0.5,
+     "margin_rmse": 17.8,
+     "brier_score": 0.1839,
+     "brier_skill_vs_home_rate": 0.2402,
+     "log_loss": 0.5436
+    },
+    "2020": {
+     "games": 508,
+     "winner_accuracy": 0.6929,
+     "margin_mae": 14.39,
+     "margin_bias": 1.47,
+     "margin_rmse": 18.25,
+     "brier_score": 0.1993,
+     "brier_skill_vs_home_rate": 0.19,
+     "log_loss": 0.5815
+    },
+    "2021_2023": {
+     "games": 2216,
+     "winner_accuracy": 0.7035,
+     "margin_mae": 13.7,
+     "margin_bias": -0.07,
+     "margin_rmse": 17.41,
+     "brier_score": 0.1947,
+     "brier_skill_vs_home_rate": 0.2005,
+     "log_loss": 0.5712
+    },
+    "2024_2025_expanded_playoff_era": {
+     "games": 998,
+     "winner_accuracy": 0.6964,
+     "margin_mae": 13.68,
+     "margin_bias": -1.47,
+     "margin_rmse": 17.59,
+     "brier_score": 0.194,
+     "brier_skill_vs_home_rate": 0.1928,
+     "log_loss": 0.5644
+    }
+   },
+   "calibration": [
+    {
+     "favourite_probability": "0.5-0.6",
+     "games": 2136,
+     "favourite_won": 0.5899
+    },
+    {
+     "favourite_probability": "0.6-0.7",
+     "games": 1588,
+     "favourite_won": 0.6486
+    },
+    {
+     "favourite_probability": "0.7-0.8",
+     "games": 1342,
+     "favourite_won": 0.7556
+    },
+    {
+     "favourite_probability": "0.8-0.9",
+     "games": 1107,
+     "favourite_won": 0.8618
+    },
+    {
+     "favourite_probability": "0.9-1.0",
+     "games": 471,
+     "favourite_won": 0.9554
+    }
+   ],
+   "large_errors": {
+    "threshold_points": 28.0,
+    "games": 802,
+    "share_of_games": 0.1207,
+    "turnover_margin_3_plus": {
+     "big_misses": 0.204,
+     "all_games": 0.1173
+    },
+    "turnovers_favoured_the_side_that_beat_the_prediction": {
+     "big_misses": 0.8845,
+     "all_games": 0.7206
+    },
+    "a_team_with_fewer_than_3_games": {
+     "big_misses": 0.3603,
+     "all_games": 0.2447
+    },
+    "season_2020": {
+     "big_misses": 0.0823,
+     "all_games": 0.0765
+    },
+    "neutral_site": {
+     "big_misses": 0.0312,
+     "all_games": 0.0304
+    },
+    "note": "Explanatory only: turnover margins are observed after kickoff and cannot be used before a game."
+   }
+  },
+  "carry_over": {
+   "fbs_vs_fbs": {
+    "games": 5925,
+    "winner_accuracy": 0.7278,
+    "margin_mae": 13.17,
+    "margin_bias": 0.01,
+    "margin_rmse": 16.66,
+    "brier_score": 0.1797,
+    "brier_skill_vs_home_rate": 0.2597,
+    "log_loss": 0.5333
+   },
+   "all_games_including_fcs": {
+    "games": 6877,
+    "winner_accuracy": 0.7576,
+    "margin_mae": 13.38,
+    "margin_bias": -0.09,
+    "margin_rmse": 16.88,
+    "brier_score": 0.1618,
+    "brier_skill_vs_home_rate": 0.302,
+    "log_loss": 0.4863
+   },
+   "by_season": {
+    "2017": {
+     "games": 736,
+     "winner_accuracy": 0.7486,
+     "margin_mae": 13.13,
+     "margin_bias": -0.19,
+     "margin_rmse": 16.75,
+     "brier_score": 0.1735,
+     "brier_skill_vs_home_rate": 0.2896,
+     "log_loss": 0.5171
+    },
+    "2018": {
+     "games": 733,
+     "winner_accuracy": 0.7367,
+     "margin_mae": 13.27,
+     "margin_bias": 0.3,
+     "margin_rmse": 16.68,
+     "brier_score": 0.171,
+     "brier_skill_vs_home_rate": 0.2922,
+     "log_loss": 0.5106
+    },
+    "2019": {
+     "games": 734,
+     "winner_accuracy": 0.748,
+     "margin_mae": 13.44,
+     "margin_bias": -0.73,
+     "margin_rmse": 16.95,
+     "brier_score": 0.1714,
+     "brier_skill_vs_home_rate": 0.286,
+     "log_loss": 0.5141
+    },
+    "2020": {
+     "games": 508,
+     "winner_accuracy": 0.7343,
+     "margin_mae": 13.49,
+     "margin_bias": 1.77,
+     "margin_rmse": 17.1,
+     "brier_score": 0.1848,
+     "brier_skill_vs_home_rate": 0.2488,
+     "log_loss": 0.5471
+    },
+    "2021": {
+     "games": 732,
+     "winner_accuracy": 0.7077,
+     "margin_mae": 13.6,
+     "margin_bias": 0.47,
+     "margin_rmse": 16.92,
+     "brier_score": 0.1853,
+     "brier_skill_vs_home_rate": 0.2403,
+     "log_loss": 0.5501
+    },
+    "2022": {
+     "games": 734,
+     "winner_accuracy": 0.7044,
+     "margin_mae": 12.89,
+     "margin_bias": 0.35,
+     "margin_rmse": 16.31,
+     "brier_score": 0.1912,
+     "brier_skill_vs_home_rate": 0.2136,
+     "log_loss": 0.5627
+    },
+    "2023": {
+     "games": 750,
+     "winner_accuracy": 0.744,
+     "margin_mae": 12.8,
+     "margin_bias": -0.02,
+     "margin_rmse": 16.18,
+     "brier_score": 0.1765,
+     "brier_skill_vs_home_rate": 0.2746,
+     "log_loss": 0.5291
+    },
+    "2024": {
+     "games": 752,
+     "winner_accuracy": 0.7021,
+     "margin_mae": 12.97,
+     "margin_bias": -0.52,
+     "margin_rmse": 16.44,
+     "brier_score": 0.1889,
+     "brier_skill_vs_home_rate": 0.2203,
+     "log_loss": 0.5512
+    },
+    "2025": {
+     "games": 246,
+     "winner_accuracy": 0.7236,
+     "margin_mae": 12.8,
+     "margin_bias": -2.25,
+     "margin_rmse": 16.87,
+     "brier_score": 0.1689,
+     "brier_skill_vs_home_rate": 0.2754,
+     "log_loss": 0.4993
+    }
+   },
+   "by_phase": {
+    "weeks_1_3": {
+     "games": 1192,
+     "winner_accuracy": 0.7399,
+     "margin_mae": 14.68,
+     "margin_bias": -2.2,
+     "margin_rmse": 18.38,
+     "brier_score": 0.1722,
+     "brier_skill_vs_home_rate": 0.2685,
+     "log_loss": 0.5153
+    },
+    "weeks_4_8": {
+     "games": 2164,
+     "winner_accuracy": 0.7172,
+     "margin_mae": 12.86,
+     "margin_bias": 0.69,
+     "margin_rmse": 16.19,
+     "brier_score": 0.1872,
+     "brier_skill_vs_home_rate": 0.2323,
+     "log_loss": 0.552
+    },
+    "weeks_9_plus": {
+     "games": 2569,
+     "winner_accuracy": 0.731,
+     "margin_mae": 12.73,
+     "margin_bias": 0.47,
+     "margin_rmse": 16.2,
+     "brier_score": 0.1768,
+     "brier_skill_vs_home_rate": 0.2764,
+     "log_loss": 0.526
+    }
+   },
+   "eras": {
+    "2017_2019": {
+     "games": 2203,
+     "winner_accuracy": 0.7444,
+     "margin_mae": 13.28,
+     "margin_bias": -0.21,
+     "margin_rmse": 16.8,
+     "brier_score": 0.172,
+     "brier_skill_vs_home_rate": 0.2895,
+     "log_loss": 0.5139
+    },
+    "2020": {
+     "games": 508,
+     "winner_accuracy": 0.7343,
+     "margin_mae": 13.49,
+     "margin_bias": 1.77,
+     "margin_rmse": 17.1,
+     "brier_score": 0.1848,
+     "brier_skill_vs_home_rate": 0.2488,
+     "log_loss": 0.5471
+    },
+    "2021_2023": {
+     "games": 2216,
+     "winner_accuracy": 0.7189,
+     "margin_mae": 13.09,
+     "margin_bias": 0.26,
+     "margin_rmse": 16.47,
+     "brier_score": 0.1843,
+     "brier_skill_vs_home_rate": 0.2431,
+     "log_loss": 0.5472
+    },
+    "2024_2025_expanded_playoff_era": {
+     "games": 998,
+     "winner_accuracy": 0.7074,
+     "margin_mae": 12.93,
+     "margin_bias": -0.95,
+     "margin_rmse": 16.54,
+     "brier_score": 0.184,
+     "brier_skill_vs_home_rate": 0.2345,
+     "log_loss": 0.5384
+    }
+   },
+   "calibration": [
+    {
+     "favourite_probability": "0.5-0.6",
+     "games": 1406,
+     "favourite_won": 0.5669
+    },
+    {
+     "favourite_probability": "0.6-0.7",
+     "games": 1394,
+     "favourite_won": 0.6399
+    },
+    {
+     "favourite_probability": "0.7-0.8",
+     "games": 1276,
+     "favourite_won": 0.761
+    },
+    {
+     "favourite_probability": "0.8-0.9",
+     "games": 1144,
+     "favourite_won": 0.8558
+    },
+    {
+     "favourite_probability": "0.9-1.0",
+     "games": 705,
+     "favourite_won": 0.9546
+    }
+   ],
+   "large_errors": {
+    "threshold_points": 28.0,
+    "games": 568,
+    "share_of_games": 0.0959,
+    "turnover_margin_3_plus": {
+     "big_misses": 0.2346,
+     "all_games": 0.1142
+    },
+    "turnovers_favoured_the_side_that_beat_the_prediction": {
+     "big_misses": 0.8808,
+     "all_games": 0.7167
+    },
+    "a_team_with_fewer_than_3_games": {
+     "big_misses": 0.3327,
+     "all_games": 0.2484
+    },
+    "season_2020": {
+     "big_misses": 0.0845,
+     "all_games": 0.0857
+    },
+    "neutral_site": {
+     "big_misses": 0.0282,
+     "all_games": 0.0297
+    },
+    "note": "Explanatory only: turnover margins are observed after kickoff and cannot be used before a game."
+   }
+  }
+ },
+ "paired_2017_2025": {
+  "results_only": {
+   "games": 5925,
+   "winner_accuracy": 0.7104,
+   "margin_mae": 13.89,
+   "margin_bias": -0.34,
+   "margin_rmse": 17.66,
+   "brier_score": 0.191,
+   "brier_skill_vs_home_rate": 0.2133,
+   "log_loss": 0.5607
+  },
+  "carry_over": {
+   "games": 5925,
+   "winner_accuracy": 0.7278,
+   "margin_mae": 13.17,
+   "margin_bias": 0.01,
+   "margin_rmse": 16.66,
+   "brier_score": 0.1797,
+   "brier_skill_vs_home_rate": 0.2597,
+   "log_loss": 0.5333
+  }
+ }
+}
