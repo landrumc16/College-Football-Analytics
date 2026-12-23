@@ -336,23 +336,9 @@ class Importer:
                    "aliases": [{"namespace": "school-calendar", "key": f"{SEASON}/{g['home']}|{g['away']}|{day}"}]})
 
     def _quarterfinal(self, home, away):
-        """Classify a calendar listing against the official 12-team bracket: bye seed s meets the winner of the
-        first-round game hosted by seed 9 - s (1 v 8/9, 2 v 7/10, 3 v 6/11, 4 v 5/12). A listing that names a
-        first-round team is conditional on that team winning; nothing is inferred for any other pairing."""
         if not hasattr(self, "_official"):
             self._official = read_json("data/cfp-selections-2026.json")[0]
-        seeds = {s["team"]: s["seed"] for s in self._official["seeds"]}
-        if home not in seeds or away not in seeds:
-            return None
-        bye, other = sorted((home, away), key=lambda t: seeds[t])
-        if seeds[bye] > 4 or seeds[other] <= 4:
-            return None
-        game = next((f for f in self._official["first_round"] if f["home_seed"] == 9 - seeds[bye]), None)
-        if not game or other not in (game["home"], game["away"]):
-            return None
-        return {"home_seed": seeds[home], "away_seed": seeds[away], "participation": "conditional",
-                "condition": f"{other} must win the CFP First Round game {game['away']} at {game['home']}",
-                "bracket_basis": "official 12-team format: seed s hosts the winner of seed 9-s's first-round game"}
+        return quarterfinal_bracket(self._official, home, away)
 
     # ---------------------------------------------------------------- RA
     def _release(self, poll, week, rows, published_at, verification_note, evidence, extra=None):
@@ -798,3 +784,21 @@ def populate(catalog: Catalog, history: bool = True, identities: Identities | No
     from . import library
     imp.quarantine = library.apply_quarantine(catalog)
     return imp
+
+
+def quarterfinal_bracket(official, home, away):
+    """Classify a calendar listing against the official 12-team bracket: bye seed s meets the winner of the
+    first-round game hosted by seed 9 - s (1 v 8/9, 2 v 7/10, 3 v 6/11, 4 v 5/12). A listing that names a
+    first-round team is conditional on that team winning; nothing is inferred for any other pairing."""
+    seeds = {s["team"]: s["seed"] for s in official["seeds"]}
+    if home not in seeds or away not in seeds:
+        return None
+    bye, other = sorted((home, away), key=lambda t: seeds[t])
+    if seeds[bye] > 4 or seeds[other] <= 4:
+        return None
+    game = next((f for f in official["first_round"] if f["home_seed"] == 9 - seeds[bye]), None)
+    if not game or other not in (game["home"], game["away"]):
+        return None
+    return {"home_seed": seeds[home], "away_seed": seeds[away], "participation": "conditional",
+            "condition": f"{other} must win the CFP First Round game {game['away']} at {game['home']}",
+            "bracket_basis": "official 12-team format: seed s hosts the winner of seed 9-s's first-round game"}

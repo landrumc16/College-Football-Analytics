@@ -1,0 +1,13 @@
+{
+  "release": "Owner directive (2026-12-23): expanded retrospective testing. Labelled historical walk-forward replay of the incumbent (2016-2024 regular season, 2025 weeks 1-5), research only; no engine, prediction, rating or model change",
+  "head_ref": "research/historical-walkforward",
+  "added_files": {
+    "research/retrospective/historical-walkforward-2016-2025.json": "Labelled retrospective replay results (authentic_pregame: false): winners, margins, probabilities, calibration, eras and large errors for two pre-declared prior variants",
+    "research/retrospective/historical-walkforward-2016-2025.md": "Research note: label, method, information availability, samples, results, large-error analysis and limitations"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {
+    "research/v10/SAMPLE-LEDGER.md": "Records the samples this replay and the 2026 weeks 1-4 replay used (entries are never removed)"
+  },
+  "modified_exact": {}
+}

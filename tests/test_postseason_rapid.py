@@ -238,3 +238,35 @@ def test_apply_rapid_command_needs_no_cfbd_and_audit_accepts_postseason_results(
     assert ps.publish_rapid() is False                                   # idempotent
     known = {int(g['game_id']) for g in calendar()['games']}
     assert integrity_audit.rapid_problems({'events': [event]}, known) == []
+
+
+def test_official_calendars_are_read_every_two_minutes_after_three_hours():
+    # Issue #230 latency: the official-feed adapter reads calendars directly, so no search back-off. Measured finals
+    # appeared 212-272 minutes after kickoff; each 6-23 minute detection delay came from the back-off.
+    kickoff = datetime(2026, 12, 23, 0, 0, tzinfo=timezone.utc)
+    game = {'game_id': 9, 'start_date': kickoff.isoformat(), 'season_type': 'postseason', 'completed': False}
+    official = dict(settle=ar.OFFICIAL_SETTLE, retry=ar.official_retry)
+    assert ar.due_games([game], None, kickoff + timedelta(minutes=179), **official) == []
+    assert ar.due_games([game], None, kickoff + timedelta(minutes=180), **official) == [game]
+    assert ar.due_games([game], None, kickoff + timedelta(minutes=180)) == []          # the search adapter keeps 210
+    for count in (1, 5, 30, ar.OFFICIAL_FAST_ATTEMPTS):
+        seen = {'9': {'last': (kickoff + timedelta(minutes=230)).isoformat(), 'count': count}}
+        assert ar.due_games([game], None, kickoff + timedelta(minutes=231), seen, **official) == []
+        assert ar.due_games([game], None, kickoff + timedelta(minutes=232), seen, **official) == [game]
+    later = {'9': {'last': (kickoff + timedelta(minutes=400)).isoformat(), 'count': ar.OFFICIAL_FAST_ATTEMPTS + 1}}
+    assert ar.due_games([game], None, kickoff + timedelta(minutes=410), later, **official) == []   # then back off
+    # The search adapter's adaptive interval is unchanged (6, 12, 20 ... minutes).
+    assert [ar.retry_after(c) for c in (1, 2, 3, 4)] == [timedelta(minutes=m) for m in (6, 12, 20, 20)]
+
+
+def test_official_research_step_uses_the_official_timing():
+    source = Path('src/cfb_analytics/event_watcher.py').read_text()
+    block = source[source.index('official_feeds.OfficialFeedResearcher('):source.index('elif os.environ.get("AI_RESEARCH_ENABLED")')]
+    assert 'interval=ai_research.OFFICIAL_FAST_RETRY' in block and 'settle=ai_research.OFFICIAL_SETTLE' in block
+    assert 'retry=ai_research.official_retry' in block
+    paid = source[source.index('elif os.environ.get("AI_RESEARCH_ENABLED")'):]
+    assert 'official_retry' not in paid[:1500]                                         # paid AI search unchanged
+
+
+def test_retry_interval_never_overflows_for_a_long_missed_final():
+    assert ar.retry_after(500) == ar.ADAPTIVE_MAX_RETRY and ar.official_retry(500) == ar.ADAPTIVE_MAX_RETRY

@@ -36,7 +36,7 @@ results.push('missing data unavailable; five independent areas')
 // The one-line summary names only the areas that need attention.
 assert.equal(m.exports.statusSummary(f(report, polls, new Date('2026-11-22T20:00:00Z'))), 'CFP rankings awaiting verification')
 assert.equal(m.exports.statusSummary(f(report, polls, new Date('2026-11-17T20:00:00Z'))), 'all current')
-assert.equal(m.exports.statusSummary(f(report, polls, new Date('2026-11-24T00:00:00Z'))), 'Scores and records update delayed; CFP rankings awaiting verification')
+assert.equal(m.exports.statusSummary(f(report, polls, new Date('2026-11-24T00:00:00Z'))), 'Scores and records update delayed; Model rankings and projections update delayed; CFP rankings awaiting verification')
 results.push('one-line summary flags only areas needing attention')
 
 // The 24 November incident: the release aired at 18:00 Central (00:00 UTC on the 25th). Fifteen minutes later the
@@ -74,4 +74,33 @@ assert.equal(m.exports.statusSummary(f(fresh, cfp24, at, games)), 'Scores and re
 assert.equal(f(fresh, cfp24, at, undefined).length, 5)
 assert.equal(f(fresh, cfp24, at, { alerts: [], watcher: { state: 'unknown' } }).length, 5)
 results.push('monitor status: active/interrupted monitoring and critical alerts reflected; warnings and unknowns are not')
+// Issue #207: once the postseason has a verified final, scores are as current as the newest verified postseason result,
+// not the last CFBD check; before that (or without a newer verification) the CFBD check stands.
+{
+  const sc = m.exports.scoresCheckedAt
+  const cfbd = { retrieved_at: '2026-12-15T12:25:32Z', summary: { upcoming_games: 14 } }
+  const post = (completed, verified_at = '2026-12-23T12:35:02Z') => ({ verified_at, games: [{ completed }, { completed: false }] })
+  assert.equal(sc(cfbd, post(true)), '2026-12-23T12:35:02Z')
+  assert.equal(sc(cfbd, post(false)), '2026-12-15T12:25:32Z', 'regular season not over: the CFBD check stands')
+  assert.equal(sc(cfbd, post(true, '2026-12-10T00:00:00Z')), '2026-12-15T12:25:32Z', 'never an older time')
+  assert.equal(sc(cfbd, null), '2026-12-15T12:25:32Z')
+  assert.equal(sc({}, post(true)), '2026-12-23T12:35:02Z')
+  const day = new Date('2026-12-23T14:00:00Z')
+  assert.equal(by(f(cfbd, polls, day, undefined, post(true)))['Scores and records'].state, 'current')
+  assert.equal(by(f(cfbd, polls, day, undefined, post(false)))['Scores and records'].state, 'delayed')
+  results.push('postseason: verified official finals keep scores current when CFBD cannot be called')
+  // Owner directive (2026-12-23): a newly published score never makes outdated statistics, ratings or forecasts appear
+  // current. They are judged by their own data check, whatever the recalculation time or the newest verified score.
+  const recalculated = { ...cfbd, generated_at: '2026-12-23T13:00:00Z' }
+  const items = by(f(recalculated, polls, day, undefined, post(true)))
+  assert.equal(items['Scores and records'].state, 'current')
+  assert.equal(items['Model rankings and projections'].state, 'delayed')
+  assert.match(items['Model rankings and projections'].text, /^based on data checked .*\(update delayed\); recalculated /)
+  assert.equal(m.exports.statisticsCheckedAt(recalculated), '2026-12-15T12:25:32Z')
+  assert.match(m.exports.statusSummary(f(recalculated, polls, day, undefined, post(true))), /Model rankings and projections update delayed/)
+  const daily = { ...report, generated_at: '2026-11-22T18:35:00Z' }
+  assert.equal(by(f(daily, polls, new Date('2026-11-22T20:00:00Z')))['Model rankings and projections'].state, 'current')
+  assert.equal(by(f({ retrieved_at: '2026-11-22T18:34:29Z' }, polls, new Date('2026-11-22T20:00:00Z')))['Model rankings and projections'].state, 'unavailable')
+  results.push('scores and statistics are separate: a new score never makes stale ratings or forecasts current')
+}
 console.log(JSON.stringify({ status: 'PASS', cases: results.length, results }, null, 2))

@@ -21,7 +21,7 @@ from pathlib import Path
 from .catalog import Catalog
 from .filing import FilingService
 from .identity import Identities, cfa_id, load_registry
-from .importers import cfp_round
+from .importers import ROOT, cfp_round, quarterfinal_bracket
 
 GAME_FIELDS = ("home", "away", "neutral_site", "start_date", "completed", "home_score", "away_score", "week")
 
@@ -56,6 +56,11 @@ class Intake:
                         "facets": {"season": [str(season)], "competition": [f"fbs-{season}"]}, "verification": "verified",
                         "links": [{"predicate": "belongs_to_season", "target": sid, "version": 1, "dependency": False}]})
         return sid
+
+    def _known(self, record_id):
+        """Filed before, whether or not it is current: a retired listing is never filed again as new."""
+        with self.catalog.connect() as c:
+            return c.execute("SELECT 1 FROM records WHERE id=?", (record_id,)).fetchone() is not None
 
     def _receipt(self, mechanism, source, artifact, observed, outcomes, rows, seconds, extra=None):
         rid = cfa_id("run_receipt", f"intake/{mechanism}/{observed}")
@@ -176,6 +181,58 @@ class Intake:
                                 "disposition": "canonical state preserved until review"},
                     "source_ids": [source], "facets": {"subject": ["conflict", "score"]}, "verification": "unresolved",
                     "links": [{"predicate": "related_to", "target": rid, "version": self.catalog.resolve(rid)["version"], "dependency": False}]})
+
+    # ------------------------------------------------------------------------------------------------ calendar listings
+    def announced(self, doc, mechanism="postseason_announced", season=2026, official=None):
+        """Postseason games named by official athletics calendars (data/postseason-announced-{season}.json), filed on
+        every cycle so a newly confirmed pairing reaches the library without a rebuild. Only listings production marks
+        verified (two official calendars) are filed. A listing of a game the library already holds (same two teams, same
+        day) is recorded as corroboration, never as a second game. Identifiers and bracket classification are those of
+        the importer, so a rebuild and an incremental cycle file the same records."""
+        started, observed = time.monotonic(), doc["retrieved_at"]
+        season_id = self._season(season)
+        if official is None:
+            path = ROOT / f"data/cfp-selections-{season}.json"
+            official = json.loads(path.read_bytes()) if path.exists() else None
+        outcomes, events = Counter(), []
+        with self.catalog.transaction():
+            for g in doc.get("games", []):
+                if g.get("status") != "verified":
+                    outcomes["pending_not_filed"] += 1
+                    continue
+                home, away = self.ids.school(g["home"]), self.ids.school(g["away"])
+                if not home or not away:
+                    outcomes["identity_case"] += 1
+                    continue
+                day = (g.get("start_date") or "")[:10]
+                key = f"{season}/{g['home']}|{g['away']}|{day}"
+                rid = cfa_id("game", f"school-calendar/{key}")
+                if self._known(rid) or any(
+                        {r["payload"]["home_id"], r["payload"]["away_id"]} == {home, away} and (r["payload"].get("start_date") or "")[:10] == day
+                        for r in self.catalog.current(["game"], facet=("school", home))):
+                    outcomes["unchanged"] += 1
+                    continue
+                bracket = quarterfinal_bracket(official, g["home"], g["away"]) if official else None
+                payload = {"provider_game_id": None, "season": season, "week": None, "season_type": "postseason",
+                           "home_id": home, "away_id": away, "home": g["home"], "away": g["away"],
+                           "neutral_site": bool(g.get("neutral_site")), "start_date": g.get("start_date"), "completed": False,
+                           "home_score": None, "away_score": None, "label": g.get("label") or None,
+                           "competition": f"cfp-{season}" if bracket else None,
+                           "round": "quarterfinal" if bracket else cfp_round(g.get("label")), "venue": g.get("venue"), **(bracket or {})}
+                result, error = self._file({
+                    "record_id": rid, "kind": "game", "payload": payload, "source_ids": ["school-calendars"],
+                    "title": f"{g['away']} vs. {g['home']}" + (f" ({g['label']})" if g.get("label") else ""),
+                    "facets": {"school": [home, away], "game": [rid], "season": [str(season)]},
+                    "links": [{"predicate": "belongs_to_season", "target": season_id,
+                               "version": self.catalog.resolve(season_id)["version"], "dependency": False}],
+                    "verification": "verified", "provenance": "official_reported", "observed_at": observed,
+                    "event_at": g.get("start_date"), "aliases": [{"namespace": "school-calendar", "key": key}], "expected_version": 0})
+                outcomes["filed" if result else "held_for_review"] += 1
+                if result:
+                    events.append({"record_id": rid, "outcome": "new"})
+            receipt = self._receipt(mechanism, "school-calendars", None, observed, outcomes, len(doc.get("games", [])),
+                                    round(time.monotonic() - started, 3), {"season": season, "changes": events[:200]})
+        return {"mechanism": mechanism, "observed_at": observed, "outcomes": dict(outcomes), "receipt": receipt}
 
     # ------------------------------------------------------------------------------------------------ fast results
     # Rapid-result standings the library files as game results. Provisional finals are verified by the official-source
@@ -359,6 +416,7 @@ ARTIFACTS = {  # mechanism -> (artifact path template, intake method)
     "cfp_selections": ("data/cfp-selections-{season}.json", "selection"),
     "rapid_results": ("web/public/fast-results.json", "fast_results"),
     "pregame_archive": ("data/pregame-{season}-history.json", "forecasts"),
+    "postseason_announced": ("data/postseason-announced-{season}.json", "announced"),
 }
 
 
@@ -373,8 +431,10 @@ def run(catalog: Catalog, root: Path, season=2026, publish_dir=None, programs=Fa
         doc = json.loads(path.read_bytes())
         receipts.append(getattr(intake, method)(doc, mechanism=mechanism) if method != "games"
                         else intake.games(doc, mechanism=mechanism, artifact=str(path)))
+    from .conditionals import resolve as resolve_conditionals
+    conditionals = resolve_conditionals(catalog, season)
     publication = None
     if publish_dir:
         from .publish import publish
         publication = publish(catalog, publish_dir, season=season, programs=programs)
-    return {"receipts": receipts, "publication": publication}
+    return {"receipts": receipts, "conditionals": conditionals, "publication": publication}

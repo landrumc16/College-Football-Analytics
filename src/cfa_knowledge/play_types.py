@@ -10,7 +10,10 @@ team; a field goal's `yardsGained` is the kick distance; gross punt yards and to
 which is parsed privately for the number and never copied. Predicted points added is empty on these plays, so every
 measure is a count or a rate.
 
-  PYTHONPATH=src python -m cfa_knowledge.play_types --store <private snapshot>/v8-cfbd [--seasons 2016-2025]
+Owner decision D4 (2026-12-23): the counts are regenerated from regular-season games only, so research fitting on them
+never touches the reserved postseason sample (R-POST: bowls and the CFP), and 2026 is added.
+
+  PYTHONPATH=src python -m cfa_knowledge.play_types --store <private snapshot>/v8-cfbd [--seasons 2016-2026]
 """
 from __future__ import annotations
 
@@ -125,12 +128,25 @@ def _sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+SEASON_TYPES = ("regular",)   # D4: regular season only; postseason play files are never read
+# Reserved validation sample R-2025-W6-14: 2025 weeks 6-14 are held out for reconstruction validation, so their plays
+# are not counted either; the 2025 file says which weeks it covers.
+RESERVED_WEEKS = {2025: range(6, 15)}
+_WEEK = re.compile(r"-week(\d+)-")
+
+
+def _included(path, season):
+    m = _WEEK.search(path.name)
+    return not (m and int(m.group(1)) in RESERVED_WEEKS.get(season, ()))
+
+
 def extract(store: Path, seasons, out: Path = OUT, snapshot_commit: str | None = None):
     store = Path(store)
     inputs, written = {}, {}
     for season in seasons:
         team_file = store / f"teams-fbs-year{season}.json.gz"
-        play_files = sorted(store.glob(f"plays-seasonType*-year{season}.json.gz"))
+        play_files = sorted(f for kind in SEASON_TYPES for f in store.glob(f"plays-seasonType{kind}-*year{season}.json.gz")
+                            if _included(f, season))
         if not team_file.exists() or not play_files:
             written[str(season)] = {"status": "not in snapshot"}
             continue
@@ -139,7 +155,12 @@ def extract(store: Path, seasons, out: Path = OUT, snapshot_commit: str | None =
         data = derive(plays, teams)
         for f in [team_file, *play_files]:
             inputs[f.name] = _sha(f)
-        doc = {"schema": SCHEMA, "kind": "special_teams_plays", "season": season, "scope": "team-season counts (FBS)",
+        doc = {"schema": SCHEMA, "kind": "special_teams_plays", "season": season,
+               "scope": "team-season counts (FBS), regular-season games only (no bowl or CFP games)", "season_types": list(SEASON_TYPES),
+               "weeks_included": sorted(int(_WEEK.search(f.name).group(1)) for f in play_files if _WEEK.search(f.name)),
+               **({"reserved_weeks_excluded": [min(RESERVED_WEEKS[season]), max(RESERVED_WEEKS[season])],
+                   "reserved_note": "Weeks 6-14 are the reserved validation sample R-2025-W6-14 and are not counted."}
+                  if season in RESERVED_WEEKS else {}),
                "fields_note": "Counts only. fg_* by kick distance; punt_gross_yards over punts_with_yards; touchbacks over kickoffs; "
                               "*_allowed are returns against the kicking team; blocks_made counts blocked punts and field goals.",
                "data": data}
@@ -148,7 +169,10 @@ def extract(store: Path, seasons, out: Path = OUT, snapshot_commit: str | None =
         written[str(season)] = {"status": "ok", "teams": len(data), "plays_read": len(plays), "file": path.name, "sha256": _sha(path)}
     receipt = {"schema": SCHEMA, "kind": "special_teams_plays_receipt", "approval": {
                    "decision": "DR-3", "approved_by": "owner", "approved_on": "2026-12-09",
-                   "text": "Approve extraction and filing of special-teams play types from the existing permitted private play snapshot."},
+                   "text": "Approve extraction and filing of special-teams play types from the existing permitted private play snapshot.",
+                   "regeneration": {"decision": "D4", "approved_by": "owner", "approved_on": "2026-12-23",
+                                    "text": "Regenerating special-teams research data from regular-season games only."}},
+               "season_types": list(SEASON_TYPES),
                "source": "CollegeFootballData play snapshot held privately by the V8 pipeline (existing terms); no API call made",
                "snapshot_commit": snapshot_commit, "extracted_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
                "raw_retained": "Raw plays stay in the private snapshot repository; public outputs hold team-season counts only.",
@@ -217,13 +241,15 @@ def home_field(store: Path, seasons, out: Path = OUT):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--store", required=True, type=Path)
-    ap.add_argument("--seasons", default="2016-2025")
+    ap.add_argument("--seasons", default="2016-2026")
     ap.add_argument("--snapshot-commit")
+    ap.add_argument("--special-teams-only", action="store_true", help="regenerate only the special-teams counts (D4)")
     a = ap.parse_args(argv)
     lo, hi = (int(x) for x in a.seasons.split("-"))
     r = extract(a.store, range(lo, hi + 1), snapshot_commit=a.snapshot_commit)
-    plays_per_game(a.store, range(lo, hi + 1))
-    home_field(a.store, range(lo, hi + 1))
+    if not a.special_teams_only:
+        plays_per_game(a.store, range(lo, hi + 1))
+        home_field(a.store, range(lo, hi + 1))
     print(json.dumps({k: r[k] for k in ("outputs", "snapshot_commit")}, indent=1))
 
 

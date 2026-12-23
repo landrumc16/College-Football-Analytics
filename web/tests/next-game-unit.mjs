@@ -102,7 +102,7 @@ assert.equal(n.seeded('Texas Tech', 10), 'No. 10 Texas Tech')
     verified_at: null, statistics_pending: true, source: 'https://www.example.edu/schedule', model_ingestion_allowed: false, display: { label: '', note: '', lines: [] }, ...extra })
   const feed = (...events) => ({ schema_version: 1, generated_at: '2026-12-20T04:01:00Z', revision: 1, events, records: {} })
   const now = Date.parse('2026-12-22T00:00:00Z')
-  const game = (ps, h) => ps.games.find(g => g.home === h)
+  const game = (ps, h, id) => ps.games.find(g => g.home === h && (!id || g.game_id === id))
   // Library delayed: the postseason file already has the final; the library generation still lists the game unplayed.
   let ps = n.mergePostseason(library, file([], 1).games ? { ...file([], 1), games: file().games.map(g => g.home === 'Miami (FL)' ? { ...g, completed: true, home_score: 35, away_score: 33 } : g) } : null, null, now)
   assert.deepEqual([game(ps, 'Miami (FL)').completed, game(ps, 'Miami (FL)').home_score, game(ps, 'Miami (FL)').away_score], [true, 35, 33])
@@ -123,6 +123,13 @@ assert.equal(n.seeded('Texas Tech', 10), 'No. 10 Texas Tech')
   assert.equal(game(ps, 'Miami (FL)').away_score, 30)
   ps = n.mergePostseason(filedFinal, file(), feed(event('Miami (FL)', 'Texas Tech', 35, 30, { observed_at: '2026-12-19T23:00:00Z' })), now)
   assert.equal(game(ps, 'Miami (FL)').away_score, 33, 'an older observation never overwrites the newer filed record')
+  // Issue #207: the merged list carries its newest verification: library or file publication, or a matched shown final.
+  assert.equal(n.mergePostseason(library, file(), null, now).verified_at, '2026-12-20T00:00:00.000Z')
+  assert.equal(n.mergePostseason(library, file(), feed(event('Miami (FL)', 'Texas Tech', 35, 33)), now).verified_at, '2026-12-20T04:00:00.000Z')
+  assert.equal(n.mergePostseason(library, file(), feed(event('Miami (FL)', 'Texas Tech', 35, 33, { observed_at: '2026-12-23T00:00:00Z' })), now).verified_at,
+    '2026-12-20T00:00:00.000Z', 'a future observation is not shown and is not a verification')
+  assert.equal(n.mergePostseason(library, file(), feed(event('Ohio State', 'Texas Tech', 35, 33, { observed_at: '2026-12-21T00:00:00Z' })), now).verified_at,
+    '2026-12-20T00:00:00.000Z', 'an event that matches no listed game is not a verification')
   // Single elimination (Dec 23 production): a school calendar's conditional quarterfinal for the first-round loser is
   // never shown once that loss is verified, by any path; the winner's games and every other game stay.
   {
@@ -142,6 +149,25 @@ assert.equal(n.seeded('Texas Tech', 10), 'No. 10 Texas Tech')
     // The same loss filed in the postseason file only (library delayed) removes it too.
     ps = n.mergePostseason(withQf, { ...file(), games: file().games.map(g => g.home === 'Miami (FL)' ? { ...g, completed: true, home_score: 35, away_score: 33 } : g) }, null, now)
     assert.ok(!ps.games.some(g => g.home === 'Utah' && g.away === 'Texas Tech'))
+  }
+  // A library game without a forecast shows the file's published pick for the same pairing, turned to the library's
+  // orientation; a library forecast is never replaced, and another pairing's pick is never applied.
+  {
+    const qf = T('Miami (FL)', 'Utah', { game_id: 'urn:qf', round: 'quarterfinal', start_date: '2026-12-31T00:30:00Z', home_seed: 7, away_seed: 2 })
+    const pick = { home_margin: 2.02, home_win_probability: 0.5642, predicted_winner: 'Miami (FL)' }
+    const lib = { ...library, games: [...library.games, qf] }
+    const calendar = (h, a) => fileGame({ game_id: `calendar-${a}-${h}`, home: h, away: a, start_date: qf.start_date, label: 'Glendale' }, { prediction: pick })
+    let merged = n.mergePostseason(lib, file([calendar('Miami (FL)', 'Utah')]), null, now)
+    assert.equal(merged.games.filter(g => [g.home, g.away].includes('Utah')).length, 1, 'one game, not two')
+    assert.deepEqual(game(merged, 'Miami (FL)', 'urn:qf').prediction, pick)
+    const flippedPick = n.mergePostseason(lib, file([{ ...calendar('Utah', 'Miami (FL)'), prediction: { home_margin: -2.02, home_win_probability: 0.4358, predicted_winner: 'Miami (FL)' } }]), null, now)
+    const p = flippedPick.games.find(g => g.game_id === 'urn:qf').prediction
+    assert.equal(p.home_margin, 2.02); assert.ok(Math.abs(p.home_win_probability - 0.5642) < 1e-9); assert.equal(p.predicted_winner, 'Miami (FL)')
+    const own = { home_margin: 1, home_win_probability: 0.53, predicted_winner: 'Miami (FL)' }
+    merged = n.mergePostseason({ ...lib, games: [...library.games, { ...qf, prediction: own }] }, file([calendar('Miami (FL)', 'Utah')]), null, now)
+    assert.deepEqual(merged.games.find(g => g.game_id === 'urn:qf').prediction, own, 'the library forecast stands')
+    merged = n.mergePostseason(lib, file([calendar('Miami (FL)', 'Ohio State')]), null, now)
+    assert.equal(merged.games.find(g => g.game_id === 'urn:qf').prediction, undefined, 'never another pairing')
   }
   // A final is never withdrawn by an older unplayed copy; disputed, swapped, tied, future and unknown results are not shown.
   ps = n.mergePostseason(library, file(), feed(event('Iowa', 'Tennessee', 25, 24, { status: 'disputed' }), event('Texas Tech', 'Miami (FL)', 33, 35, { game_id: 'g-Miami (FL)-Texas Tech' }),

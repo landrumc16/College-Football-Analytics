@@ -93,6 +93,9 @@ jobs:
         env:
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
           CFBD_ACQUISITION_ROLE: publication   # may spend the protected floor; detection checks may not
+          # Issue #207: a withheld quota keeps the retained snapshot (warning) instead of stopping recalculation and
+          # publication of verified official results; every other refresh failure still fails this run.
+          CFBD_RETAIN_ON_QUOTA: 'true'
           GITHUB_TOKEN: ${{ github.token }}
           SEASON: ${{ github.event.inputs.season || '2026' }}
         run: python -m cfb_analytics.refresh --season "$SEASON"

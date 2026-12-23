@@ -154,3 +154,34 @@ def test_enabled_official_feed_batch_from_production_is_dispatched():
     p.inbox = json.loads((root / f'operations/rapid-inbox/{batch}.json').read_text())
     m.step()
     assert m.alerts and not m.events
+
+
+def test_a_batch_this_watcher_committed_is_dispatched_at_once_without_the_cached_inbox():
+    # raw.githubusercontent.com served the inbox up to five minutes old: a fresh batch waited for a later 2-minute check.
+    now, p, m = setup(); m.next_check = now[0] + timedelta(seconds=120)          # a check had just run
+    p.inbox = {}                                                                  # the cached inbox does not show it yet
+    m.submit(p.registry, {'batch_id': 'batch-2', 'observations': [{'observation': {'source': 'https://licensed.example/finals'}}]})
+    assert 'inbox' not in p.calls
+    assert p.calls[-1] == ('refresh-data.yml', {'season': '2026', 'essential_only': 'true', 'rapid_only': 'true', 'rapid_batch': 'batch-2'})
+    assert m.pending['batch_id'] == 'batch-2'
+    m.submit(p.registry, {'batch_id': 'batch-2', 'observations': [{'observation': {'source': 'https://licensed.example/finals'}}]})
+    assert len([c for c in p.calls if isinstance(c, tuple)]) == 1                # never dispatched twice
+    now[0] += timedelta(minutes=2); p.live = {'processed_batch_ids': ['batch-2']}; m.step()
+    assert m.pending is None and m.events[0]['status'] == 'published'
+
+
+def test_submitted_batches_get_the_same_source_checks_and_wait_behind_a_pending_batch():
+    now, p, m = setup(); p.registry['sources'] = {}
+    m.submit(p.registry, {'batch_id': 'batch-2', 'observations': [{'observation': {'source': 'https://licensed.example/finals'}}]})
+    assert m.alerts and not m.events and m.next_check is None                    # refused; step() re-reads promptly
+    now, p, m = setup(); m.step()                                                 # batch-1 dispatched, not yet public
+    m.submit(p.registry, {'batch_id': 'batch-2', 'observations': [{'observation': {'source': 'https://licensed.example/finals'}}]})
+    assert [e['batch_id'] for e in m.events] == ['batch-1'] and m.next_check is None
+    now, p, m = setup(); p.live = {'processed_batch_ids': ['batch-2']}
+    m.submit(p.registry, {'batch_id': 'batch-2', 'observations': [{'observation': {'source': 'https://licensed.example/finals'}}]})
+    assert not m.events                                                           # already published elsewhere
+
+
+def test_official_research_hands_its_committed_batch_to_the_dispatcher():
+    source = Path('src/cfb_analytics/event_watcher.py').read_text()
+    assert source.count('on_batch=watcher.rapid.submit') == 2
