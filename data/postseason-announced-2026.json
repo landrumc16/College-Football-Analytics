@@ -1,15 +1,13 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-23T13:17:49.251915+00:00",
+ "retrieved_at": "2026-12-23T13:48:14.317760+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [
-  "Texas Tech: TimeoutError"
- ],
+ "unreadable": [],
  "games": [
   {
    "home": "Army",
@@ -215,10 +213,14 @@
    "away": "Texas Tech",
    "neutral_site": false,
    "start_date": "2026-12-20T00:30:00Z",
-   "venue": "Coral Gables, Fla. / CFP First Round",
+   "venue": "Miami Gardens, Fla. (Hard Rock Stadium)",
    "label": "",
    "status": "verified",
    "sources": [
+    {
+     "publisher": "https://texastech.com",
+     "url": "https://texastech.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
     {
      "publisher": "https://theacc.com",
      "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
