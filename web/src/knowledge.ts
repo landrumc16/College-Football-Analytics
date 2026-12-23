@@ -110,6 +110,9 @@ export function pollFromFacts<T extends Poll>(k: Knowledge, legacy: T | null): T
   const latest = k.facts.rankings.latest
   const ap = latest['AP Top 25'], coaches = latest['Coaches Poll'], cfp = latest['CFP Rankings']
   if (!ap || !coaches) return legacy
+  // A newer release published by another approved path (the poll snapshot) is never replaced by an older filing.
+  if (legacy && legacy.season === ap.season && (legacy.week > ap.week || (legacy.poll_weeks?.coaches_top25 ?? 0) > coaches.week
+    || (cfp && (legacy.cfp_week ?? 0) > cfp.week))) return legacy
   const rows = (r: Release) => r.entries.map(e => ({ team: e.team, rank: e.rank }))
   const sameWeeks = legacy && legacy.week === ap.week && legacy.poll_weeks?.coaches_top25 === coaches.week && (!cfp || legacy.cfp_week === cfp.week)
   const base = (sameWeeks ? legacy : { season: k.facts.season, source: `Records Room generation ${k.manifest.generation}` }) as T

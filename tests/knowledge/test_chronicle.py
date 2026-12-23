@@ -33,10 +33,10 @@ def commit(repo, message, files):
 
 
 @pytest.fixture(scope="module")
-def world(tmp_path_factory):
+def world(tmp_path_factory, populated_root):
+    from .conftest import catalog_copy
     base = tmp_path_factory.mktemp("chronicle")
-    cat = Catalog(base / "catalog.sqlite", base / "objects", durable=False)
-    populate(cat, history=False)
+    cat = catalog_copy(populated_root, base)
     repo = base / "repo"
     repo.mkdir()
     git(repo, "init", "-q", "-b", "main")

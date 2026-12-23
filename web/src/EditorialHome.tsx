@@ -106,7 +106,7 @@ export default function EditorialHome({ report, games, postseason, favorites, po
         <span className="editorial-pick">{game.predicted_winner} <b>{percent(game.predicted_winner === game.home ? game.home_win_probability : 1-game.home_win_probability)}</b><span aria-hidden="true"> →</span></span>
         <span className="editorial-game-note">{Math.abs(game.home_margin).toFixed(1)}-point projected margin</span>
       </button> })}</div>
-      {!featured.length && !yourGame && !postseasonFeatured.length && <p>No upcoming games in the published report.</p>}
+      {!featured.length && !yourCard && !postseasonFeatured.length && <p>No upcoming games in the published report.</p>}
     </section>
     <div className="editorial-news-grid">
       <section className="editorial-my-teams" aria-labelledby="my-teams-heading"><div className="editorial-section-heading"><h2 id="my-teams-heading">My Teams</h2><details className="editorial-favorite-editor"><summary>Edit Teams</summary><div>{favoriteControls}</div></details></div>

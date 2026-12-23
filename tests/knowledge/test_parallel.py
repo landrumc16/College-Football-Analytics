@@ -40,8 +40,23 @@ def test_stage2_workflow_is_gated_read_only_and_separate_from_production():
     root = Path(__file__).resolve().parents[2]
     text = (root / ".github/workflows/records-room-stage2.yml").read_text()
     assert "vars.RECORDS_ROOM_STAGE == 'parallel'" in text
-    assert "contents: read" in text and "contents: write" not in text and "pages:" not in text
-    assert "git push" not in text and "deploy" not in text.lower()
+    import re
+    # Owner direction (issue #230, Dec 22): the library releases its verified essential facts to the application. Every
+    # library job stays read-only except release-facts, which may write only the two released facts files, through the
+    # overlap-checked publisher, after site_release's integrity/regression/staleness checks, and can be switched off.
+    jobs = dict(b.split(":", 1) for b in re.split(r"\n(?=  [a-z][a-z0-9-]*:\n)", text.split("\njobs:\n", 1)[1]))
+    jobs = {k.strip(): v for k, v in jobs.items()}
+    assert {"cycle", "release-facts", "audit", "acceptance"} <= set(jobs)
+    assert "pages:" not in text and "git push" not in text
+    for name, body in jobs.items():
+        if name != "release-facts":
+            assert "contents: write" not in body and "publish_refresh_snapshot" not in body and "dashboard.yml" not in body, name
+    release = jobs["release-facts"]
+    assert "needs: cycle" in release and "needs.cycle.outputs.facts == 'true'" in release and "vars.RECORDS_ROOM_PUBLIC != 'off'" in release
+    assert re.findall(r"git add (.*)", release) == ["web/public/knowledge/manifest.json web/public/knowledge/facts.json"]
+    assert "python -m cfa_knowledge.site_release" in release and "bash scripts/publish_refresh_snapshot.sh" in release
+    assert "--published-is-ancestor" in release and "git merge-base --is-ancestor" in release
+    assert "contents: read" in jobs["cycle"] and "git diff --exit-code" in jobs["cycle"]  # the cycle itself writes nothing
     # Option B (owner-approved 2026-12-12): production may mention Stage 2 only in the gated, non-failing dispatch step
     # that runs after its deploy; nothing else in a production workflow may read the stage or run Stage 2 code.
     import re

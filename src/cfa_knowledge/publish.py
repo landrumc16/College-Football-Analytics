@@ -92,7 +92,7 @@ def build_facts(catalog, season, records=None):
         item = {"id": g["record_id"], "ref": ref(g), **{k: p.get(k) for k in (
             "provider_game_id", "week", "season_type", "home_id", "away_id", "home", "away", "neutral_site", "start_date",
             "completed", "home_score", "away_score", "label", "competition", "round", "home_seed", "away_seed", "venue",
-            "participation", "condition")},
+            "participation", "condition", "result_status", "result_source")},
             "display_label": display_label(p), "verification": g["verification"], "synthetic": g["synthetic"],
             "schedule_note": p.get("schedule_note")}
         f = latest_forecast.get(g["record_id"])

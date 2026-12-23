@@ -112,8 +112,12 @@ def test_rapid_only_deploys_skip_the_duplicate_suite_but_nothing_else():
     step = text.split('- name: Build frozen-data demo if live report absent', 1)[1].split('\n      - name:', 1)[0]
     rule = step.split('elif', 1)[1].split('else', 1)[0]
     assert 'workflow_dispatch' in rule and 'github-actions[bot]' in rule and 'Refresh CFBD season snapshot' in rule
-    # Only a commit limited to the rapid results files qualifies; any other path runs the full suite.
-    assert "grep -qvE '^(operations/rapid-state\\.json|web/public/fast-results\\.json|research/archive/rapid-confirmed/)'" in rule
+    # Only a commit limited to validated data files (rapid results, the postseason bracket file and the released
+    # Records Room facts, issue #230) qualifies; any other path, code included, runs the full suite.
+    allowed = rule.split("grep -qvE '^(", 1)[1].split(")'", 1)[0].split('|')
+    assert allowed == ['operations/rapid-state\\.json', 'web/public/fast-results\\.json', 'research/archive/rapid-confirmed/',
+                       'web/public/postseason-2026\\.json', 'web/public/knowledge/(facts', 'manifest)\\.json']
+    assert not any(a.startswith(('src', 'web/src', 'tests', '.github', 'data/')) for a in allowed)
     assert '[ -n "$changed" ]' in rule                                         # an unreadable or empty diff runs the suite
     assert 'PYTHONPATH=. python -m pytest -q' in step.split('else', 2)[-1]
     assert '- name: Browser smoke at mobile widths' in text

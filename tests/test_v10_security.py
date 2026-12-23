@@ -21,7 +21,8 @@ def test_every_workflow_declares_least_privilege_permissions():
 WRITES_THROUGH_SCRIPTS = {'refresh-data.yml': 'scripts/publish_refresh_snapshot.sh pushes the validated snapshot',
                           'shared-quota-acceptance.yml': 'quota_client compare-and-swap ledger ref',
                           'v5-acceptance.yml': 'legacy V5 refresh verification job',
-                          'event-watcher.yml': 'the results research step writes rapid inbox batches through the contents API'}
+                          'event-watcher.yml': 'the results research step writes rapid inbox batches through the contents API',
+                          'records-room-stage2.yml': 'release-facts commits the checked facts through scripts/publish_refresh_snapshot.sh'}
 
 
 def test_contents_write_only_where_a_workflow_commits_or_publishes():

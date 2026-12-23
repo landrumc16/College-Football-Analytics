@@ -192,3 +192,30 @@ Tests are in `tests/knowledge/test_chronicle.py`. The real-data replay evidence 
    - its receipt shows `history.status = reconciled`, `requested_source.included = true`, zero filing failures and a verified generation.
 5. The first cycle after activation records a baseline. Each later cycle files the commits since the previous one.
 6. To stop, see the emergency stop above.
+
+## 16. Essential facts release to the application (issue #230, owner-directed 2026-12-22)
+
+The library now releases verified essential facts to the application on its own path. It does not wait for analytics, research or the forecast calculations.
+
+- **Receive:** the rapid publication job validates each batch: identity, approved sources, official-tier or two-source agreement, no tie, no final before kickoff, stale observations refused. It then commits the scores **before** the bracket calculation and its tests run, deploys them, and starts a Stage 2 cycle. A failed calculation or test still marks the run as failed, but it can no longer hold back a verified score.
+- **File:** `Intake.fast_results` files provisional (official-source), confirmed and corrected finals as new versions of the existing game records, with their source and standing (`result_status`).
+  - Disputed results are never filed.
+  - A score for a game the library does not list is held; no phantom game is created.
+  - Names are matched through canonical school IDs.
+  - The catalog refuses an observation older than the filed version (stale), so older information never replaces a newer verified record.
+  - A lagging CFBD snapshot never withdraws a filed final.
+  - A later CFBD final confirms the record when the scores agree, or files a correction when they differ, keeping the earlier version.
+- **Release:** after a cycle's independent readback, the `release-facts` job runs `cfa_knowledge.site_release`. It copies `facts.json` with an essential-only manifest to `web/public/knowledge/`, commits through the overlap-checked publisher, and deploys through the fast lane. A release is refused, and the site keeps its current facts, on any of these:
+  - a manifest hash mismatch;
+  - a final without two scores, a tie, or a score on an unplayed game;
+  - a duplicate game, provider ID or same-day pairing;
+  - a synthetic record;
+  - a withdrawn final, or a score change without a newer filed version;
+  - an older ranking week;
+  - a generation built from a commit the published facts already contain.
+- **Read:** the application already prefers verified library facts (`knowledge.ts`, fail-closed to the existing files). Postseason games, the CFP field, polls and next games come from the facts. The later-round bracket chances still come from the postseason file and are marked as catching up when the facts hold a newer CFP final. Teams records include postseason results, and Playoff Paths shows verified results as soon as they are published.
+- **Unchanged:** prediction methods, ratings, forecasts (pregame forecasts are archived and shown unchanged), and research.
+- **Stop or roll back:**
+  - Set the repository variable `RECORDS_ROOM_PUBLIC` to `off`. No further release happens, and the site keeps the last released facts.
+  - Delete `web/public/knowledge/` on main to return to the existing files.
+  - Set `RECORDS_ROOM_STAGE` to `dormant` to stop the library entirely.

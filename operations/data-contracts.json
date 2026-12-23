@@ -386,6 +386,33 @@
     "held",
     "policy"
    ]
+  },
+  {
+   "site": "knowledge/manifest.json",
+   "source": "web/public/knowledge/manifest.json",
+   "optional": true,
+   "producer": "records-room-stage2.yml release-facts (cfa_knowledge.site_release)",
+   "required": [
+    "schema",
+    "generation",
+    "published_at",
+    "source_commit",
+    "files"
+   ]
+  },
+  {
+   "site": "knowledge/facts.json",
+   "source": "web/public/knowledge/facts.json",
+   "optional": true,
+   "producer": "records-room-stage2.yml release-facts (cfa_knowledge.site_release)",
+   "required": [
+    "schema",
+    "season",
+    "fingerprint",
+    "games",
+    "rankings",
+    "by_school"
+   ]
   }
  ]
 }

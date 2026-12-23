@@ -68,6 +68,8 @@ def check_repository(root=ROOT, contracts=None):
             continue
         paths = sorted(root / p for p in _served_files(root) if fnmatch.fnmatch(p, c['source'])) if '*' in c['source'] \
             else [root / c['source']]
+        if c.get('optional') and not any(p.exists() for p in paths):
+            continue  # written only by an automated release (e.g. the Records Room facts); absent until the first one
         if not paths or not all(p.exists() for p in paths):
             errors[c['source']] = ['source file missing']
             continue

@@ -22,4 +22,7 @@ web/public/poll-snapshot.json
 /private-store/
 /private-store-verify/
 build/knowledge/
-web/public/knowledge/
+# Local preview generations stay untracked; only the released essential facts are committed (site_release).
+web/public/knowledge/*
+!web/public/knowledge/manifest.json
+!web/public/knowledge/facts.json

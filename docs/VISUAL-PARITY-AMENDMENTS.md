@@ -75,3 +75,7 @@ after the win-rate sentence to make room. The Data Freshness Warning is one visi
 Phone Home measures 1556px at 375px with research and no favorites, and 1684px in the worst measured case (stale data,
 three favorites), against the 1688px limit. No data, forecast or calculation changes. Pinned by
 `.github/release-manifests/research-knowledge-publication.json`.
+
+## Postseason results in the Team Profile record (owner direction, issue #230, 2026-12-22)
+
+The Teams profile Record tile adds published bowl and CFP finals to the season record and states them separately, for example `11–3 (postseason 0–1)`. The parity check accepts a difference in that tile only when removing the stated postseason wins and losses gives exactly the record the released build showed. Every other profile metric stays identical. Each accepted difference is written to `behavior-parity.json` as `authorized_postseason_records`.
