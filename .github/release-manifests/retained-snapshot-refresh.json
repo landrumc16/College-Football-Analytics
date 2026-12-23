@@ -1,11 +1,15 @@
 {
-  "release": "Issue #207 and owner priority 1 (2026-12-23): a retained CFBD snapshot keeps the refresh running, and verified official finals complete it as the engine's results input; methodology unchanged",
+  "release": "Issue #207 and owner priority 1 (2026-12-23): a retained CFBD snapshot keeps the refresh running, and verified official finals complete it as the engine's results input; methodology unchanged; also owner priority 5 research (contextual error factors, research only)",
   "head_ref": "fix/retained-snapshot-refresh",
   "added_files": {
-    "src/cfb_analytics/official_results.py": "Applies verified official finals (two_source or official tier, no conflict) to the retained CFBD snapshot's pending games; never changes a CFBD result; ready only when no FBS game is overdue"
+    "src/cfb_analytics/official_results.py": "Applies verified official finals (two_source or official tier, no conflict) to the retained CFBD snapshot's pending games; never changes a CFBD result; ready only when no FBS game is overdue",
+    "research/retrospective/contextual-error-factors-2017-2025.json": "Labelled research results (authentic_pregame: false): six preregistered pre-kickoff factors, discovery 2017-2021 and confirmation 2022-2025 (2025 weeks 6-14 excluded)",
+    "research/retrospective/contextual-error-factors-2017-2025.md": "Research note: preregistered factors, results, verdicts (failed hypotheses reported as such) and descriptive context"
   },
   "added_file_patterns": {},
-  "modified_additive_only": {},
+  "modified_additive_only": {
+    "research/v10/SAMPLE-LEDGER.md": "Records the samples this study used and what they can no longer confirm (entries are never removed)"
+  },
   "modified_exact": {
     "src/cfb_analytics/refresh.py": {
       "sha256": "ee16a5dfe74142abbd7853480cd78b3ed2292c30a6cffb617db66749e1451a6d",
