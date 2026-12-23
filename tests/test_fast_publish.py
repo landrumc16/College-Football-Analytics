@@ -165,3 +165,22 @@ def test_status_refresh_receipts_never_report_a_publication_latency(tmp_path, mo
     assert fp.main(['confirm', '--site', 'site', '--commit-time', '2026-12-02T04:51:43+00:00', '--head', 'a' * 40]) == 0
     receipt = json.loads((tmp_path / 'fast-publication-receipt.json').read_text())
     assert receipt['status_only'] is True and receipt['commit_to_live_seconds'] is None
+
+
+def test_confirm_outlasts_a_slow_cdn_purge_and_reports_what_was_served(monkeypatch):
+    """13 December: a status refresh's deploy-version.json was still the previous deployment's after the 60 s limit."""
+    monkeypatch.setattr(fp.time, 'sleep', lambda s: None)
+    previous = json.dumps({'commit': 'c' * 40, 'run_id': '1', 'lane': 'fast', 'deployed_at': 'x'}).encode()
+    ours = json.dumps({'commit': 'c' * 40, 'run_id': '2', 'lane': 'fast', 'deployed_at': 'y'}).encode()
+    files = [{'path': fp.VERSION_FILE, 'sha256': hashlib.sha256(ours).hexdigest()}]
+    served = iter([previous] * 25 + [ours])                    # live only after more than 20 reads (the old limit)
+    receipt = fp.confirm('https://site/', files, '2026-12-13T22:08:31+00:00', fetch=lambda url: next(served),
+                         clock=lambda: 1796529600.0)
+    assert receipt['confirmed'] and 'live_seen' not in receipt
+    never = fp.confirm('https://site/', files, '2026-12-13T22:08:31+00:00', fetch=lambda url: previous, attempts=3,
+                       clock=lambda: 1796529600.0)
+    assert not never['confirmed'] and never['live_seen'][fp.VERSION_FILE]['run_id'] == '1'   # still a failure, explained
+    ticks = iter(range(0, 10_000, 100))                         # the wait is bounded by time as well as attempts
+    bounded = fp.confirm('https://site/', files, '2026-12-13T22:08:31+00:00', fetch=lambda url: previous,
+                         clock=lambda: 1796529600.0 + next(ticks))
+    assert not bounded['confirmed'] and bounded['waited_seconds'] <= 400

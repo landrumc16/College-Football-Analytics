@@ -227,26 +227,55 @@ def guard(live, head, ancestor_fn=is_ancestor):
     return True
 
 
-def confirm(live_url, files, commit_time, *, fetch=None, attempts=20, pause=3, clock=time.time):
-    """Read every replaced file back from the live site until its bytes match, and measure commit-to-live time."""
+def confirm(live_url, files, commit_time, *, fetch=None, attempts=48, pause=5, max_wait=240, clock=time.time):
+    """Read every replaced file back from the live site until its bytes match, and measure commit-to-live time.
+
+    GitHub Pages serves these files with `cache-control: max-age=600` and its CDN does not key on the cache-busting
+    query, so a deployment that reports success is live only once the CDN purge reaches the edge. That is usually
+    immediate, but on 13 December it took over 60 s twice (the old limit) and the run was reported as failed. The wait
+    is now up to `max_wait` seconds (within the job's 6-minute limit); an unconfirmed file still fails the job, and the
+    receipt records what the live site served instead (`live_seen`) so a real failure can be told from a slow purge."""
     base = live_url.rstrip('/') + '/'
     pending = {f['path']: f['sha256'] for f in files}
+    seen = {}
+    started = clock()
     for _ in range(attempts):
         for path in list(pending):
             try:
                 body = fetch(base + path) if fetch else urlopen(Request(base + path + f'?t={int(clock())}',
                                                                         headers={'Cache-Control': 'no-cache'}), timeout=15).read()
-            except Exception:
+            except Exception as error:
+                seen[path] = {'error': type(error).__name__}
                 continue
             if hashlib.sha256(body).hexdigest() == pending[path]:
                 del pending[path]
-        if not pending:
+                seen.pop(path, None)
+            else:
+                seen[path] = _describe(path, body)
+        if not pending or clock() - started >= max_wait:
             break
         time.sleep(pause)
-    live_at = datetime.fromtimestamp(clock(), timezone.utc)
+    ended = clock()
+    live_at = datetime.fromtimestamp(ended, timezone.utc)
     committed = datetime.fromisoformat(commit_time.replace('Z', '+00:00'))
-    return {'confirmed': not pending, 'unconfirmed': sorted(pending), 'committed_at': committed.isoformat(),
-            'live_at': live_at.isoformat(), 'commit_to_live_seconds': round((live_at - committed).total_seconds(), 1)}
+    receipt = {'confirmed': not pending, 'unconfirmed': sorted(pending), 'committed_at': committed.isoformat(),
+               'live_at': live_at.isoformat(), 'commit_to_live_seconds': round((live_at - committed).total_seconds(), 1),
+               'waited_seconds': round(ended - started, 1)}
+    if pending:
+        receipt['live_seen'] = {path: seen.get(path, {'error': 'not read'}) for path in sorted(pending)}
+    return receipt
+
+
+def _describe(path, body):
+    """What the live site served for an unconfirmed file: its digest, and for deploy-version.json which deployment."""
+    described = {'sha256': hashlib.sha256(body).hexdigest()}
+    if path == VERSION_FILE:
+        try:
+            live = json.loads(body)
+            described.update({k: live.get(k) for k in ('commit', 'run_id', 'lane', 'deployed_at')})
+        except ValueError:
+            pass
+    return described
 
 
 def _record(decision, detail):
