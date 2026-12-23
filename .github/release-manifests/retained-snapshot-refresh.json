@@ -1,0 +1,13 @@
+{
+  "release": "Issue #207 follow-up (production failure 2026-12-23): a retained CFBD snapshot keeps the published report and the refresh continues; no prediction, rating or model change",
+  "head_ref": "fix/retained-snapshot-refresh",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/refresh.py": {
+      "sha256": "ee16a5dfe74142abbd7853480cd78b3ed2292c30a6cffb617db66749e1451a6d",
+      "reason": "When the quota is withheld and the snapshot is retained, the step reports retained=true so the workflow keeps the published report instead of rebuilding it from the same data"
+    }
+  }
+}

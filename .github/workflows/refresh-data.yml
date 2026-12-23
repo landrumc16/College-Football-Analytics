@@ -90,6 +90,7 @@ jobs:
             exit 1
           fi
       - name: Refresh validated CFBD snapshot
+        id: snapshot
         env:
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
           CFBD_ACQUISITION_ROLE: publication   # may spend the protected floor; detection checks may not
@@ -131,6 +132,9 @@ jobs:
           print(f"Upcoming games with verifiable kickoff: {valid}/{len(pending)}")
           PY
       - name: Build season rankings and predictions
+        # A retained (unchanged) snapshot keeps the published report: rebuilding it from the same data changes nothing,
+        # and the builder refuses a snapshot older than 72 hours. Later steps still run (issue #207).
+        if: steps.snapshot.outputs.retained != 'true'
         env:
           SEASON: ${{ github.event.inputs.season || '2026' }}
         run: python -m cfb_analytics.report --season "$SEASON"
