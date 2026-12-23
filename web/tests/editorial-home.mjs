@@ -174,7 +174,14 @@ try {
     await page.getByRole('heading', { name: 'Featured Matchups', exact: true }).waitFor();
     // Without saved teams: that week's games; once the regular season is over, the upcoming playoff games.
     const postseason = await page.evaluate(() => fetch('./postseason-2026.json').then(r => r.ok ? r.json() : null).catch(() => null))
-    const playoffGames = (postseason?.games || []).filter(g => !g.completed && /\b(CFP|College Football Playoff) (First Round|Quarterfinal|Semifinal|National Championship)\b/i.test(g.label || ''))
+    // Playoff games as the site identifies them: a playoff label in the postseason file, or a round in the Records Room
+    // library (announced listings carry only the venue as their label), one per pairing.
+    const facts = await page.evaluate(() => fetch('./knowledge/facts.json').then(r => r.ok ? r.json() : null).catch(() => null))
+    const pair = g => [g.home, g.away].sort().join('|')
+    const playoffGames = [...new Map([
+      ...(postseason?.games || []).filter(g => !g.completed && /\b(CFP|College Football Playoff) (First Round|Quarterfinal|Semifinal|National Championship)\b/i.test(g.label || '')),
+      ...(facts?.games || []).filter(g => g.round && !g.completed),
+    ].map(g => [pair(g), g])).values()]
     assert.equal(await page.locator('.editorial-game').count(), Math.min(3, upcoming.length ? upcoming.filter(g => g.week === nextWeek).length : playoffGames.length));
     if (!upcoming.length && !playoffGames.length) await page.getByText('No upcoming games in the published report.', { exact: true }).waitFor();
     const official = live.official_cfp_selections?.seeds?.length === 12;
