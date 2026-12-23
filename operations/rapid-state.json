@@ -31,7 +31,8 @@
     "ai-20261221T224257Z-94a680329585": "b94b943243a60b66a462c74112b110da2bdd32987ee50767834209f207336379",
     "ai-20261221T231919Z-7c5b17231031": "a6925795a96475065c14779bc7d8017b42f97b32151585946078ca65f29b5a30",
     "ai-20261222T220223Z-fd258710e52a": "8609c1cd200364d436e82c773b06aa07f96bf81d2a49b680423cd2abfff5d0c5",
-    "ai-20261222T220306Z-395770763c7b": "d3bdd1a769ef8d41aca26df32b838ce94705329f8ae7ff7aa93dc44259104e3f"
+    "ai-20261222T220306Z-395770763c7b": "d3bdd1a769ef8d41aca26df32b838ce94705329f8ae7ff7aa93dc44259104e3f",
+    "ai-20261223T023212Z-2574277646ff": "39b6a94e1a4f93f6f3c9674e8f2287c1295ec668e4a5e401279ee090c025e550"
   },
   "events": [
     {
@@ -497,9 +498,25 @@
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
+    },
+    {
+      "away": "Toledo",
+      "away_score": 13,
+      "basic_stats": {},
+      "game_id": 401874410,
+      "home": "Georgia Southern",
+      "home_score": 21,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-23T02:32:12.850033+00:00",
+      "source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2026-12-22T22:03:06.340171+00:00",
+  "generated_at": "2026-12-23T02:32:12.850033+00:00",
   "history": [
     {
       "authoritative": false,
@@ -25749,6 +25766,65 @@
         "verified_at": null
       },
       "revision": 671
+    },
+    {
+      "authoritative": false,
+      "id": "59ea30069ccce7eff35edcca5c7107a8a42f2267ce84f69f4a702318ee6e451a",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Toledo",
+        "away_score": 13,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "utrockets.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://utrockets.com",
+            "url": "https://utrockets.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "getsomemaction.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://getsomemaction.com",
+            "url": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874410,
+        "home": "Georgia Southern",
+        "home_score": 21,
+        "independent_families": [
+          "getsomemaction.com",
+          "utrockets.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-23T02:32:12.850033+00:00",
+        "overtime": false,
+        "published_at": "2026-12-23T02:32:12.850033+00:00",
+        "source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      },
+      "result": {
+        "away": "Toledo",
+        "away_score": 13,
+        "basic_stats": {},
+        "game_id": 401874410,
+        "home": "Georgia Southern",
+        "home_score": 21,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-23T02:32:12.850033+00:00",
+        "source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_pending": true,
+        "statistics_source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 672
     }
   ],
   "processed_batch_ids": [
@@ -25783,8 +25859,9 @@
     "ai-20261221T224257Z-94a680329585",
     "ai-20261221T231919Z-7c5b17231031",
     "ai-20261222T220223Z-fd258710e52a",
-    "ai-20261222T220306Z-395770763c7b"
+    "ai-20261222T220306Z-395770763c7b",
+    "ai-20261223T023212Z-2574277646ff"
   ],
-  "revision": 671,
+  "revision": 672,
   "schema_version": 1
 }
