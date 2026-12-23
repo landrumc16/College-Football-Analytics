@@ -1,13 +1,15 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-23T02:58:43.192123+00:00",
+ "retrieved_at": "2026-12-23T04:24:34.381923+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "Utah: TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
@@ -761,14 +763,10 @@
    "away": "Utah",
    "neutral_site": true,
    "start_date": "2026-12-31T00:30:00Z",
-   "venue": "Glendale, Ariz. / State Farm Stadium",
+   "venue": "Glendale, Ariz. / Vrbo Fiesta Bowl",
    "label": "",
    "status": "verified",
    "sources": [
-    {
-     "publisher": "https://utahutes.com",
-     "url": "https://utahutes.com/calendar.ashx/calendar.ics?sport_id=2"
-    },
     {
      "publisher": "https://theacc.com",
      "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
