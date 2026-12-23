@@ -37,7 +37,7 @@ import PostseasonGames from './Postseason'
 import { usePostseason } from './nextGame'
 import { officialFromFacts, pollFromFacts, useKnowledge } from './knowledge'
 import RecordsRoom from './RecordsRoom'
-import { freshness, scoresCheckedAt, statusSummary, type FreshnessItem, type MonitorStatus } from './dataFreshness'
+import { freshness, scoresCheckedAt, statisticsCheckedAt, statusSummary, type FreshnessItem, type MonitorStatus } from './dataFreshness'
 import { loadMonitorStatus } from './monitorStatus'
 import ApplicationHealth from './ApplicationHealth'
 import { Explain, StatExplain, Takeaway } from './StatExplain'
@@ -285,9 +285,12 @@ export function App() {
   ), [futurePredictions, week, nextWeek, predictionSchool])
   const sortedPredictions = [...predictions].sort((a, b) => a.week - b.week || Math.abs(b.home_win_probability - .5) - Math.abs(a.home_win_probability - .5))
   const isDemo = !!report?.source?.includes('DEMO')
-  // Scores and records: the CFBD check, or the newer verified postseason results once no regular-season games remain.
-  const checkedAt = report ? scoresCheckedAt(report, postseason) : null
-  const retrievedTime = checkedAt ? Date.parse(checkedAt) : NaN
+  // The warning is about rankings, statistics and forecasts, so it is judged by their own data check: a newly verified
+  // score never makes them look current. Scores and records carry their own (newer) time, shown alongside.
+  const statsAt = report ? statisticsCheckedAt(report) : null
+  const scoresAt = report ? scoresCheckedAt(report, postseason) : null
+  const retrievedTime = statsAt ? Date.parse(statsAt) : NaN
+  const scoresCurrent = !!scoresAt && !!statsAt && Date.parse(scoresAt) > retrievedTime && Date.now() - Date.parse(scoresAt) <= 72 * 60 * 60 * 1000
   const freshnessUnknown = !!report && !isDemo && !Number.isFinite(retrievedTime)
   const staleData = !!report && !isDemo && Number.isFinite(retrievedTime) &&
     (retrievedTime > Date.now() + 60 * 60 * 1000 || Date.now() - retrievedTime > 72 * 60 * 60 * 1000)
@@ -383,7 +386,7 @@ export function App() {
     {error ? <section className="notice"><strong>Waiting for Live Data</strong><p>{error}</p><p>Check your connection and retry. If the report remains unavailable, the published data may need a refresh.</p><button type="button" onClick={() => setRefreshAttempt(n => n + 1)}>Retry Loading Data</button></section> : null}
     {report && <>
       {report.source?.includes("DEMO") && <section className="notice"><strong>Historical Demonstration — Not Live Rankings</strong><p>This view uses the frozen 2026 Week 7 workbook baseline. Live rankings will replace it after the CFBD refresh is verified.</p></section>}
-      {(freshnessUnknown || staleData) && <section className="notice freshness-warning" role="status"><details><summary><strong>Data Freshness Warning</strong></summary><p>{freshnessUnknown ? 'This report has no valid retrieval timestamp; live-data freshness cannot be verified.' : 'This report was retrieved more than 72 hours ago (or has a future timestamp). Rankings and forecasts may be outdated.'}</p></details></section>}
+      {(freshnessUnknown || staleData) && <section className="notice freshness-warning" role="status"><details><summary><strong>Data Freshness Warning</strong></summary><p>{freshnessUnknown ? 'This report has no valid retrieval timestamp; live-data freshness cannot be verified.' : (scoresCurrent ? `Scores and results are current (verified ${new Date(scoresAt as string).toLocaleString()}). Rankings, team statistics and forecasts use data checked ${new Date(statsAt as string).toLocaleString()} and may be outdated.` : 'This report was retrieved more than 72 hours ago (or has a future timestamp). Rankings and forecasts may be outdated.')}</p></details></section>}
 
 
     <EditorialNavigation destination={activeDestination.id} onChange={id => {
