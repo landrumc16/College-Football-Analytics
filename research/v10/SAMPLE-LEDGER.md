@@ -31,6 +31,8 @@ question. Reserved samples are used only for the confirmation they are reserved 
 | Program-seasons 2016–2019→next (development) and 2021–2024→next (validation) | Coaching persistence C1–C2 (coaching preregistration, 2026-12-13) | C1 consistent, below threshold; C2 inconclusive | **Used for program-persistence questions** |
 | 2025→2026 program-seasons; CFP coaches' tenures 2016–2026 | Descriptive coach profiles (same study) | No claim | Description only |
 | 2016–2026 all FBS program-seasons | Identity evolution and coordinator-portability description (2026-12-13) | Tempo travels with coordinators; run share partially; efficiency does not (5 cases) | Description only; a portability hypothesis, if registered, needs moves not yet examined (2027+ hires, or pre-2026 moves not in the five cases) |
+| 2016–2024 regular season and 2025 weeks 1–5, all games | Incumbent walk-forward replay, two prior variants (2026-12-23) | Descriptive evaluation of winners, margins, probabilities and large errors; nothing fitted or tuned | **Used for evaluating the incumbent and its carry-over prior**: any method change it suggests needs samples not yet used (2025 weeks 6–14 reserved sample, 2027+) |
+| 2026 weeks 1–4, all games | Labelled retrospective replay of the 2026 incumbent (2026-12-23) | Early-season accuracy (Q-025) | Used for early-season accuracy |
 
 ## Reserved for independent confirmation
 
