@@ -1,0 +1,59 @@
+{
+  "release": "Owner decision D4 (2026-12-23): special-teams research counts from regular-season games only, with 2026 added; no prediction, rating or model change; not read by the production pipeline",
+  "head_ref": "research/special-teams-regular-season",
+  "added_files": {
+    "data/knowledge/acquired/special_teams_plays-2026.json": "D4: 2026 team-season special-teams counts, regular-season games only (weeks 1-14); counts only"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "data/knowledge/acquired/special_teams_plays-2016.json": {
+      "sha256": "2b665e45e87208066f54b6401ecb1f42cad5aa1cc40ff7f877e2bd76426d8044",
+      "reason": "Owner decision D4 (2026-12-23): team-season special-teams counts regenerated from regular-season games only (no bowl or CFP games, R-POST); 2025 also excludes the reserved weeks 6-14 (R-2025-W6-14) and lists the weeks it covers; counts only, no play rows or names"
+    },
+    "data/knowledge/acquired/special_teams_plays-2017.json": {
+      "sha256": "0847f257bf42fb6c0fe9d594189cf2e9225feda3f536d463f1aa5d6e8b6dd160",
+      "reason": "Owner decision D4 (2026-12-23): team-season special-teams counts regenerated from regular-season games only (no bowl or CFP games, R-POST); 2025 also excludes the reserved weeks 6-14 (R-2025-W6-14) and lists the weeks it covers; counts only, no play rows or names"
+    },
+    "data/knowledge/acquired/special_teams_plays-2018.json": {
+      "sha256": "5283ffe7a0a542bd162927bf2b936abe6e12463eadfa0bb8f9adfb8e774e5039",
+      "reason": "Owner decision D4 (2026-12-23): team-season special-teams counts regenerated from regular-season games only (no bowl or CFP games, R-POST); 2025 also excludes the reserved weeks 6-14 (R-2025-W6-14) and lists the weeks it covers; counts only, no play rows or names"
+    },
+    "data/knowledge/acquired/special_teams_plays-2019.json": {
+      "sha256": "a4364cfd083e068e466fd580a9770337fd843eb949bfa2c36ea98d76fd0c2d48",
+      "reason": "Owner decision D4 (2026-12-23): team-season special-teams counts regenerated from regular-season games only (no bowl or CFP games, R-POST); 2025 also excludes the reserved weeks 6-14 (R-2025-W6-14) and lists the weeks it covers; counts only, no play rows or names"
+    },
+    "data/knowledge/acquired/special_teams_plays-2020.json": {
+      "sha256": "0daadf16f1b049135b34e2cecb9f7201e5e50e474f88d6938db38bb9dfbc0a51",
+      "reason": "Owner decision D4 (2026-12-23): team-season special-teams counts regenerated from regular-season games only (no bowl or CFP games, R-POST); 2025 also excludes the reserved weeks 6-14 (R-2025-W6-14) and lists the weeks it covers; counts only, no play rows or names"
+    },
+    "data/knowledge/acquired/special_teams_plays-2021.json": {
+      "sha256": "2932a82ba4bc7fc133658c595e380e36924ae16d3c30f81b951c1bee9fbe2db9",
+      "reason": "Owner decision D4 (2026-12-23): team-season special-teams counts regenerated from regular-season games only (no bowl or CFP games, R-POST); 2025 also excludes the reserved weeks 6-14 (R-2025-W6-14) and lists the weeks it covers; counts only, no play rows or names"
+    },
+    "data/knowledge/acquired/special_teams_plays-2022.json": {
+      "sha256": "76a6d4de799f75fa4b5c64e0d3c39e30706088c2dbfcad4c1629149ea16b1bee",
+      "reason": "Owner decision D4 (2026-12-23): team-season special-teams counts regenerated from regular-season games only (no bowl or CFP games, R-POST); 2025 also excludes the reserved weeks 6-14 (R-2025-W6-14) and lists the weeks it covers; counts only, no play rows or names"
+    },
+    "data/knowledge/acquired/special_teams_plays-2023.json": {
+      "sha256": "71c5d05f4e80fb49f3999bfbff2cd0b236c270cc0c1c52a4b1b769189071da13",
+      "reason": "Owner decision D4 (2026-12-23): team-season special-teams counts regenerated from regular-season games only (no bowl or CFP games, R-POST); 2025 also excludes the reserved weeks 6-14 (R-2025-W6-14) and lists the weeks it covers; counts only, no play rows or names"
+    },
+    "data/knowledge/acquired/special_teams_plays-2024.json": {
+      "sha256": "a9ee62fd4fcadf994df40875862fe7d1cbb1d941a75eebd104cc8b7f1eeda8af",
+      "reason": "Owner decision D4 (2026-12-23): team-season special-teams counts regenerated from regular-season games only (no bowl or CFP games, R-POST); 2025 also excludes the reserved weeks 6-14 (R-2025-W6-14) and lists the weeks it covers; counts only, no play rows or names"
+    },
+    "data/knowledge/acquired/special_teams_plays-2025.json": {
+      "sha256": "904c249d0d6585145dce6997d654e766497b21fe169910e914e27112a86fe6a8",
+      "reason": "Owner decision D4 (2026-12-23): team-season special-teams counts regenerated from regular-season games only (no bowl or CFP games, R-POST); 2025 also excludes the reserved weeks 6-14 (R-2025-W6-14) and lists the weeks it covers; counts only, no play rows or names"
+    },
+    "data/knowledge/acquired/special_teams_plays-receipt.json": {
+      "sha256": "c809c34e32bdd51a9faa933a7a5e10750211a3e49ea3d5e93c5d78b9ab2fd2f4",
+      "reason": "D4 regeneration receipt: approval, season types, snapshot commit, input hashes and outputs for 2016-2026"
+    },
+    "src/cfa_knowledge/play_types.py": {
+      "sha256": "bb400cfc7cba5232c5b52b3371b27a6be843e697109e13ed4a365b0f578dab04",
+      "reason": "D4: the extractor reads regular-season play files only, skips the reserved 2025 weeks 6-14, records the weeks covered, and can regenerate the special-teams counts alone; plays-per-game and home-field extraction unchanged"
+    }
+  }
+}
