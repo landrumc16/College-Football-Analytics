@@ -1,15 +1,13 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-23T07:57:03.888784+00:00",
+ "retrieved_at": "2026-12-23T08:27:28.483035+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [
-  "Wyoming: TimeoutError"
- ],
+ "unreadable": [],
  "games": [
   {
    "home": "Army",
@@ -479,6 +477,10 @@
     {
      "publisher": "https://tulanegreenwave.com",
      "url": "https://tulanegreenwave.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
+     "publisher": "https://gowyo.com",
+     "url": "https://gowyo.com/calendar.ashx/calendar.ics?sport_id=2"
     },
     {
      "publisher": "https://theamerican.org",
