@@ -37,7 +37,8 @@
     "ai-20261223T222014Z-779c624e6bdd": "ae4465398b5baac4e102f70ccaa77200d26f136a1e530fa0796f8d2fb205da08",
     "ai-20261224T015228Z-005e1cd94ffa": "91b1bfcadd57ae444628a813a4f68647e16212777360e9a8fdbd0a04090715dc",
     "ai-20261224T031512Z-85e200e4987a": "b6637ae33501edd31f4821e0d58249a6ca81fe241819671a4301a7dd031b6644",
-    "ai-20261224T040940Z-b232324e5c80": "5e4472313e8188f56b0e49bc7ba32bd236740c8ad39d388bad0f42ec09474b56"
+    "ai-20261224T040940Z-b232324e5c80": "5e4472313e8188f56b0e49bc7ba32bd236740c8ad39d388bad0f42ec09474b56",
+    "ai-20261224T054433Z-14cd5c2ab5eb": "437c8f384b56870fe1b6ed81f69ba383d2fcf42e48738c6acdbe5d41620f5aae"
   },
   "events": [
     {
@@ -583,9 +584,25 @@
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
+    },
+    {
+      "away": "Liberty",
+      "away_score": 20,
+      "basic_stats": {},
+      "game_id": 401874414,
+      "home": "New Mexico",
+      "home_score": 34,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-24T05:44:33.465290+00:00",
+      "source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2026-12-24T04:09:40.981378+00:00",
+  "generated_at": "2026-12-24T05:44:33.465290+00:00",
   "history": [
     {
       "authoritative": false,
@@ -26248,6 +26265,56 @@
         "verified_at": null
       },
       "revision": 678
+    },
+    {
+      "authoritative": false,
+      "id": "ba761e691c72a7279cc110f0b25eea61852d43fc0396a61c2b8765faa64c4a1b",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Liberty",
+        "away_score": 20,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "conferenceusa.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://conferenceusa.com",
+            "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874414,
+        "home": "New Mexico",
+        "home_score": 34,
+        "independent_families": [
+          "conferenceusa.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-24T05:44:33.465290+00:00",
+        "overtime": false,
+        "published_at": "2026-12-24T05:44:33.465290+00:00",
+        "source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      },
+      "result": {
+        "away": "Liberty",
+        "away_score": 20,
+        "basic_stats": {},
+        "game_id": 401874414,
+        "home": "New Mexico",
+        "home_score": 34,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-24T05:44:33.465290+00:00",
+        "source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_pending": true,
+        "statistics_source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 679
     }
   ],
   "processed_batch_ids": [
@@ -26288,8 +26355,9 @@
     "ai-20261223T222014Z-779c624e6bdd",
     "ai-20261224T015228Z-005e1cd94ffa",
     "ai-20261224T031512Z-85e200e4987a",
-    "ai-20261224T040940Z-b232324e5c80"
+    "ai-20261224T040940Z-b232324e5c80",
+    "ai-20261224T054433Z-14cd5c2ab5eb"
   ],
-  "revision": 678,
+  "revision": 679,
   "schema_version": 1
 }
