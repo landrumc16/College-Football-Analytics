@@ -38,7 +38,8 @@
     "ai-20261224T015228Z-005e1cd94ffa": "91b1bfcadd57ae444628a813a4f68647e16212777360e9a8fdbd0a04090715dc",
     "ai-20261224T031512Z-85e200e4987a": "b6637ae33501edd31f4821e0d58249a6ca81fe241819671a4301a7dd031b6644",
     "ai-20261224T040940Z-b232324e5c80": "5e4472313e8188f56b0e49bc7ba32bd236740c8ad39d388bad0f42ec09474b56",
-    "ai-20261224T054433Z-14cd5c2ab5eb": "437c8f384b56870fe1b6ed81f69ba383d2fcf42e48738c6acdbe5d41620f5aae"
+    "ai-20261224T054433Z-14cd5c2ab5eb": "437c8f384b56870fe1b6ed81f69ba383d2fcf42e48738c6acdbe5d41620f5aae",
+    "ai-20261224T230038Z-3b79ebf6ddd4": "09e32c1d72bf1f01cce2e954f8d9d233213511cc3c856baf40d4d9107486591c"
   },
   "events": [
     {
@@ -600,9 +601,25 @@
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
+    },
+    {
+      "away": "Wyoming",
+      "away_score": 34,
+      "basic_stats": {},
+      "game_id": 401874415,
+      "home": "Tulane",
+      "home_score": 26,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-24T23:00:38.555635+00:00",
+      "source": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_pending": true,
+      "statistics_source": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2026-12-24T05:44:33.465290+00:00",
+  "generated_at": "2026-12-24T23:00:38.555635+00:00",
   "history": [
     {
       "authoritative": false,
@@ -26315,6 +26332,65 @@
         "verified_at": null
       },
       "revision": 679
+    },
+    {
+      "authoritative": false,
+      "id": "5043d2c5f2af0a03b473c4bc14d34309c20114fe4f9862f2aec23ef60d940042",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Wyoming",
+        "away_score": 34,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "tulanegreenwave.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://tulanegreenwave.com",
+            "url": "https://tulanegreenwave.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "theamerican.org",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theamerican.org",
+            "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874415,
+        "home": "Tulane",
+        "home_score": 26,
+        "independent_families": [
+          "theamerican.org",
+          "tulanegreenwave.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-24T23:00:38.555635+00:00",
+        "overtime": false,
+        "published_at": "2026-12-24T23:00:38.555635+00:00",
+        "source": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+        "status": "final"
+      },
+      "result": {
+        "away": "Wyoming",
+        "away_score": 34,
+        "basic_stats": {},
+        "game_id": 401874415,
+        "home": "Tulane",
+        "home_score": 26,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-24T23:00:38.555635+00:00",
+        "source": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_pending": true,
+        "statistics_source": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 680
     }
   ],
   "processed_batch_ids": [
@@ -26356,8 +26432,9 @@
     "ai-20261224T015228Z-005e1cd94ffa",
     "ai-20261224T031512Z-85e200e4987a",
     "ai-20261224T040940Z-b232324e5c80",
-    "ai-20261224T054433Z-14cd5c2ab5eb"
+    "ai-20261224T054433Z-14cd5c2ab5eb",
+    "ai-20261224T230038Z-3b79ebf6ddd4"
   ],
-  "revision": 679,
+  "revision": 680,
   "schema_version": 1
 }

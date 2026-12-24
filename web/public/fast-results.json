@@ -38,7 +38,8 @@
     "ai-20261224T015228Z-005e1cd94ffa": "91b1bfcadd57ae444628a813a4f68647e16212777360e9a8fdbd0a04090715dc",
     "ai-20261224T031512Z-85e200e4987a": "b6637ae33501edd31f4821e0d58249a6ca81fe241819671a4301a7dd031b6644",
     "ai-20261224T040940Z-b232324e5c80": "5e4472313e8188f56b0e49bc7ba32bd236740c8ad39d388bad0f42ec09474b56",
-    "ai-20261224T054433Z-14cd5c2ab5eb": "437c8f384b56870fe1b6ed81f69ba383d2fcf42e48738c6acdbe5d41620f5aae"
+    "ai-20261224T054433Z-14cd5c2ab5eb": "437c8f384b56870fe1b6ed81f69ba383d2fcf42e48738c6acdbe5d41620f5aae",
+    "ai-20261224T230038Z-3b79ebf6ddd4": "09e32c1d72bf1f01cce2e954f8d9d233213511cc3c856baf40d4d9107486591c"
   },
   "events": [
     {
@@ -845,9 +846,32 @@
           "Liberty: 11\u20133, postseason 0\u20131 (provisional) \u00b7 New Mexico: 12\u20132, postseason 1\u20130 (provisional)"
         ]
       }
+    },
+    {
+      "game_id": 401874415,
+      "home": "Tulane",
+      "away": "Wyoming",
+      "home_score": 26,
+      "away_score": 34,
+      "source": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+      "observed_at": "2026-12-24T23:00:38.555635+00:00",
+      "status": "provisional",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+      "verified_at": null,
+      "statistics_pending": true,
+      "model_ingestion_allowed": false,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Wyoming: 8\u20135, postseason 1\u20130 (provisional) \u00b7 Tulane: 6\u20137, postseason 0\u20131 (provisional)"
+        ]
+      }
     }
   ],
-  "generated_at": "2026-12-24T05:44:33.465290+00:00",
+  "generated_at": "2026-12-24T23:00:38.555635+00:00",
   "processed_batch_ids": [
     "ai-20261129T060959Z-93eec732b262",
     "ai-20261129T062005Z-367427e7861b",
@@ -887,9 +911,10 @@
     "ai-20261224T015228Z-005e1cd94ffa",
     "ai-20261224T031512Z-85e200e4987a",
     "ai-20261224T040940Z-b232324e5c80",
-    "ai-20261224T054433Z-14cd5c2ab5eb"
+    "ai-20261224T054433Z-14cd5c2ab5eb",
+    "ai-20261224T230038Z-3b79ebf6ddd4"
   ],
-  "revision": 679,
+  "revision": 680,
   "schema_version": 1,
   "records": {
     "Alabama": {
@@ -1292,8 +1317,10 @@
     },
     "Tulane": {
       "wins": 6,
-      "losses": 6,
-      "provisional_games": 0
+      "losses": 7,
+      "provisional_games": 1,
+      "postseason_wins": 0,
+      "postseason_losses": 1
     },
     "California": {
       "wins": 4,
@@ -1517,9 +1544,11 @@
       "provisional_games": 0
     },
     "Wyoming": {
-      "wins": 7,
+      "wins": 8,
       "losses": 5,
-      "provisional_games": 0
+      "provisional_games": 1,
+      "postseason_wins": 1,
+      "postseason_losses": 0
     },
     "San Diego State": {
       "wins": 6,
