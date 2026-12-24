@@ -1,0 +1,13 @@
+{
+  "release": "Owner priority 5 (2026-12-23): contextual factors known before kickoff and prediction errors, on the historical walk-forward replay; preregistered discovery/confirmation split; research only, no model change",
+  "head_ref": "research/contextual-error-factors",
+  "added_files": {
+    "research/retrospective/contextual-error-factors-2017-2025.json": "Labelled research results (authentic_pregame: false): six preregistered pre-kickoff factors, discovery 2017-2021 and confirmation 2022-2025 (2025 weeks 6-14 excluded)",
+    "research/retrospective/contextual-error-factors-2017-2025.md": "Research note: preregistered factors, results, verdicts (failed hypotheses reported as such) and descriptive context"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {
+    "research/v10/SAMPLE-LEDGER.md": "Records the samples this study used and what they can no longer confirm (entries are never removed)"
+  },
+  "modified_exact": {}
+}

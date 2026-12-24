@@ -37,6 +37,18 @@ assert.equal(n.shortCfpLabel('Rose Bowl - CFP Quarterfinal'), 'Rose Bowl - CFP Q
   assert.equal(t.label, 'CFP First Round', 'provider-labelled playoff games use the short playoff wording')
 }
 
+// Every scheduled playoff game is listed (Playoffs page), with or without a current forecast; bowls and finals are not.
+{
+  const games = [...post.games, cfp(2, 7, { game_id: 'qf', label: 'CFP Quarterfinal', start_date: '2026-12-31T00:30:00Z', prediction: null }), cfp(1, 8, { completed: true })]
+  const listed = n.scheduledPlayoffGames({ ...post, games }, seeds)
+  assert.equal(listed.length, 5, 'four first-round games and the quarterfinal; the bowl and the completed game are left out')
+  const qf = listed.find(g => g.key === 'post-qf')
+  assert.equal(qf.forecast, null)
+  assert.match(n.playoffGameLine(qf), /^CFP Quarterfinal · .+ · Model forecast not available for this game; matchup and schedule are verified$/)
+  assert.equal(listed[0].key, 'post-qf', 'earliest kickoff first')
+  assert.match(n.playoffGameLine(listed.find(g => g.home === 'Texas')), /^CFP First Round .+ · Texas 70\.7% \(published model pick\)$/)
+}
+
 // The regular season comes first while a team still has a regular-season game; otherwise its postseason game.
 assert.equal(n.nextGameFor('Army', regular, post, seeds).regular.game_id, 9)
 const tech = n.nextGameFor('Texas Tech', regular, post, seeds)

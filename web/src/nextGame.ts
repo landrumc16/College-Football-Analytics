@@ -166,6 +166,19 @@ export function nextGameFor(team: string, regular: RegularGame[], postseason: Po
 export const upcomingPostseason = (postseason: Postseason | null, seeds: Seed[] | null) =>
   (postseason?.games || []).filter(g => !g.completed).sort((a, b) => Number(isCfp(b)) - Number(isCfp(a)) || time(a.start_date) - time(b.start_date)).map(g => fromPostseason(g, seeds))
 
+/** Every scheduled, unplayed playoff game, earliest first, whether or not a current forecast exists. */
+export const scheduledPlayoffGames = (postseason: Postseason | null, seeds: Seed[] | null) =>
+  upcomingPostseason(postseason, seeds).filter(g => g.cfp)
+
+/** One line for a scheduled playoff game: the verified round and kickoff, then the published pick, or a plain statement
+ * that no current forecast is available (the matchup and schedule stay verified facts either way). */
+export function playoffGameLine(g: NextGame) {
+  const pick = g.forecast
+    ? `${g.forecast.winner} ${(Math.max(g.forecast.homeWin, 1 - g.forecast.homeWin) * 100).toFixed(1)}% (published model pick)`
+    : 'Model forecast not available for this game; matchup and schedule are verified'
+  return `${g.label} · ${kickoff(g.start)} · ${pick}`
+}
+
 /** The team's win probability and the published projected margin from its own side. */
 export function teamForecast(game: NextGame, team: string) {
   if (!game.forecast) return null

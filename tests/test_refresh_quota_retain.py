@@ -29,7 +29,10 @@ def _run(monkeypatch, tmp_path, retain, exists=True, error=_withheld):
 
 
 def test_withheld_quota_keeps_the_retained_snapshot_when_allowed(monkeypatch, tmp_path, capsys):
+    outputs = tmp_path / 'github-output'
+    monkeypatch.setenv('GITHUB_OUTPUT', str(outputs))
     out = _run(monkeypatch, tmp_path, retain=True)
+    assert outputs.read_text() == 'retained=true\n'          # the workflow keeps the published report
     assert out.read_text() == '{"games": [1]}\n'
     printed = capsys.readouterr().out
     assert '::warning::CFBD acquisition withheld' in printed and '"reason": "quota_withheld"' in printed
@@ -54,3 +57,17 @@ def test_the_workflow_allows_retention_only_on_the_snapshot_step():
     assert text.count("CFBD_RETAIN_ON_QUOTA: 'true'") == 1
     step = text[text.index('- name: Refresh validated CFBD snapshot'):text.index('- name: Refresh 2026 recruiting research snapshot')]
     assert "CFBD_RETAIN_ON_QUOTA: 'true'" in step and 'continue-on-error' not in step
+
+
+def test_a_retained_snapshot_keeps_the_published_report_and_later_steps_still_run():
+    """Production, 2026-12-23: the retained Dec 15 snapshot reached the report builder, which refuses snapshots older
+    than 72 hours, and the whole refresh failed. Only the rebuild is skipped; nothing after it is."""
+    text = open('.github/workflows/refresh-data.yml').read()
+    snap = text[text.index('- name: Refresh validated CFBD snapshot'):text.index('- name: Refresh 2026 recruiting research snapshot')]
+    assert 'id: snapshot' in snap
+    build = text[text.index('- name: Build season rankings and predictions'):text.index('- name: Reconcile rapid results')]
+    assert "if: steps.snapshot.outputs.retained != 'true' || steps.official.outputs.ready == 'true'" in build
+    assert '${OFFICIAL_SNAPSHOT:+--snapshot "$OFFICIAL_SNAPSHOT"}' in build
+    official = text[text.index('- name: Complete a retained snapshot with verified official finals'):text.index('- name: Build season rankings and predictions')]
+    assert "if: steps.snapshot.outputs.retained == 'true'" in official and '$RUNNER_TEMP/official-' in official
+    assert text.count('steps.snapshot.outputs.retained') == 2

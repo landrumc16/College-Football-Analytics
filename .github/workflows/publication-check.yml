@@ -1,0 +1,64 @@
+name: Confirm live score publication
+
+# Owner directive (2026-12-24): a successful collection or test is not publication. Started by the rapid publication
+# job for each verified batch: confirms the scores are live in the application and the Records Room library, records
+# the latency against the 5-minute objective, redeploys once if needed, and alerts on an unresolved failure. Separate
+# from the refresh workflow so waiting for the site never holds its single-run lock (which would delay later batches).
+on:
+  workflow_dispatch:
+    inputs:
+      rapid_batch:
+        description: Immutable authorized rapid batch ID
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: write      # one redeployment of the site
+  issues: write       # freshness alert issue
+
+concurrency:
+  group: publication-check-${{ inputs.rapid_batch }}
+  cancel-in-progress: false
+
+jobs:
+  confirm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Confirm the verified scores are live (one redeployment if not)
+        id: confirm
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RAPID_BATCH: ${{ inputs.rapid_batch }}
+        run: |
+          PYTHONPATH=src python -c "import os, sys; from cfb_analytics.rapid_monitor import valid_batch_id; sys.exit(None if valid_batch_id(os.environ['RAPID_BATCH']) else 'Invalid immutable rapid batch ID')"
+          PYTHONPATH=src python -m cfb_analytics.publication_check confirm --batch "$RAPID_BATCH" --result "$RUNNER_TEMP/publication.json"
+      - name: Record the live times and latency
+        if: always() && hashFiles(format('{0}/publication.json', runner.temp)) != ''
+        env:
+          RAPID_BATCH: ${{ inputs.rapid_batch }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            PYTHONPATH=src python -m cfb_analytics.publication_check record --batch "$RAPID_BATCH" --result "$RUNNER_TEMP/publication.json"
+            git add operations/latency-ledger.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Record live score publication" && git push -q origin HEAD:main && exit 0
+            sleep $((attempt * 5))
+          done
+          echo '::warning::live publication times not recorded after 3 attempts'
+      - name: Alert on an unresolved publication failure
+        if: failure() && steps.confirm.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RAPID_BATCH: ${{ inputs.rapid_batch }}
+        run: PYTHONPATH=src python -m cfb_analytics.publication_check alert --batch "$RAPID_BATCH" --text "Verified scores in batch $RAPID_BATCH were not live in the application and library after one automatic redeployment (run ${{ github.run_id }})"

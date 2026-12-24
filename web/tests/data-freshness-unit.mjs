@@ -100,6 +100,25 @@ results.push('monitor status: active/interrupted monitoring and critical alerts 
   assert.match(m.exports.statusSummary(f(recalculated, polls, day, undefined, post(true))), /Model rankings and projections update delayed/)
   const daily = { ...report, generated_at: '2026-11-22T18:35:00Z' }
   assert.equal(by(f(daily, polls, new Date('2026-11-22T20:00:00Z')))['Model rankings and projections'].state, 'current')
+  {
+    // Rebuilt from verified official finals while CFBD is unavailable: the ratings row is judged by the verified
+    // results; detailed statistics keep their own CFBD date and stay delayed (owner directive, 2026-12-24).
+    const official = { retrieved_at: '2026-12-15T12:25:32Z', generated_at: '2026-12-24T06:05:00Z', summary: { upcoming_games: 14 },
+      data_freshness: { retrieved_at: '2026-12-15T12:25:32Z', source: 'cfbd_retained_with_official_finals', official_finals_applied: 0,
+        ratings_inputs_verified_at: '2026-12-24T06:04:00Z', ratings_inputs_status: 'complete_regular_season' } }
+    const rows = by(f(official, polls, new Date('2026-12-24T07:00:00Z')))
+    assert.equal(rows['Model rankings and projections'].state, 'current')
+    assert.match(rows['Model rankings and projections'].text, /^game results verified complete .* \(official finals, 0 applied to the retained CFBD results, complete regular season\); recalculated /)
+    assert.equal(rows['Detailed team statistics'].state, 'delayed')
+    assert.match(rows['Detailed team statistics'].text, /^data checked .*\(update delayed\)$/)
+    assert.equal(m.exports.statisticsCheckedAt(official), '2026-12-15T12:25:32Z')
+    const warning = m.exports.freshnessWarningText(official, '2026-12-24T05:14:00Z', Date.parse('2026-12-24T07:00:00Z'))
+    assert.match(warning, /^Scores and results are current .* Rankings and forecasts were recalculated from game results verified complete on .* Detailed team statistics use data checked .* and may be outdated\.$/)
+    // Without the official input the warning keeps its earlier wording.
+    const plain = { ...official, data_freshness: { retrieved_at: '2026-12-15T12:25:32Z' } }
+    assert.match(m.exports.freshnessWarningText(plain, '2026-12-24T05:14:00Z', Date.parse('2026-12-24T07:00:00Z')), /Rankings, team statistics and forecasts use data checked /)
+    results.push('verified ratings inputs and detailed statistics keep separate dates and states')
+  }
   assert.equal(by(f({ retrieved_at: '2026-11-22T18:34:29Z' }, polls, new Date('2026-11-22T20:00:00Z')))['Model rankings and projections'].state, 'unavailable')
   results.push('scores and statistics are separate: a new score never makes stale ratings or forecasts current')
 }

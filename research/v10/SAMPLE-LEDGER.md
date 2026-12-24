@@ -33,6 +33,7 @@ question. Reserved samples are used only for the confirmation they are reserved 
 | 2016–2026 all FBS program-seasons | Identity evolution and coordinator-portability description (2026-12-13) | Tempo travels with coordinators; run share partially; efficiency does not (5 cases) | Description only; a portability hypothesis, if registered, needs moves not yet examined (2027+ hires, or pre-2026 moves not in the five cases) |
 | 2016–2024 regular season and 2025 weeks 1–5, all games | Incumbent walk-forward replay, two prior variants (2026-12-23) | Descriptive evaluation of winners, margins, probabilities and large errors; nothing fitted or tuned | **Used for evaluating the incumbent and its carry-over prior**: any method change it suggests needs samples not yet used (2025 weeks 6–14 reserved sample, 2027+) |
 | 2026 weeks 1–4, all games | Labelled retrospective replay of the 2026 incumbent (2026-12-23) | Early-season accuracy (Q-025) | Used for early-season accuracy |
+| 2017–2021 (discovery) and 2022–2024 plus 2025 weeks 1–5 (confirmation), replayed games | Contextual error factors F1–F6 on the walk-forward replay (preregistered in the script, 2026-12-23) | Early-season error and neutral-site results replicated; conference, large-margin and post-surprise hypotheses failed with the opposite direction replicated (favourites beat replayed margins) | **Used for these factors and for margin-scale questions**: a margin-scale or responsiveness test needs 2025 weeks 6–14 or 2027 |
 
 ## Reserved for independent confirmation
 

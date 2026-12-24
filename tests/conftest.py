@@ -24,17 +24,18 @@ def _no_live_poll_requests(monkeypatch):
 
 
 # ---- execution-time safeguard -----------------------------------------------------------------------------------------
-# A test over 60 s, or a full run over 6 minutes, means an unintended network call or sleep (the Nov 30 regression took
+# A test over 60 s, or a full run over 8 minutes, means an unintended network call or sleep (the Nov 30 regression took
 # ~20 minutes) and fails the run at pull-request time. The deployment sets CFB_TIME_BUDGET=warn so slowness there is
 # reported but never blocks publishing the site.
-# Budget history: 300 s until 2026-12-10, then 360 s (owner-approved). The suite grew from ~1,040 tests (~50 s) to
+# Budget history: 300 s until 2026-12-10, then 360 s (owner-approved), then 480 s from 2026-12-24 (owner-approved:
+# ~1,640 tests ran 307-396 s on identical commits; no individual test, assertion or performance standard changed). The suite grew from ~1,040 tests (~50 s) to
 # ~1,416 (~250 s uncontended) with the Records Room acceptance tests, and identical runs vary 182-321 s across CI
 # runners; no test's own runtime regressed. Evidence: docs/TEST-SUITE-RUNTIME.md.
 import os
 import time
 
 TEST_LIMIT = float(os.environ.get('CFB_TEST_LIMIT_SECONDS', 60))
-SUITE_LIMIT = float(os.environ.get('CFB_SUITE_LIMIT_SECONDS', 360))
+SUITE_LIMIT = float(os.environ.get('CFB_SUITE_LIMIT_SECONDS', 480))
 FULL_SUITE = 900                       # collected tests: only a full run is held to the suite budget
 _ENFORCE = os.environ.get('CFB_TIME_BUDGET', 'enforce') != 'warn'
 _started = time.monotonic()
