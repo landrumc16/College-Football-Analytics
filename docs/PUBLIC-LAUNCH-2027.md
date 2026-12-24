@@ -39,8 +39,12 @@ Guardrails are unchanged:
 | L7 | Professional mobile and desktop | Live | Existing five-width, PWA, accessibility and table-standard tests. Public-scale copy review (beta wording, Texas Tech defaults already national) |
 | L8 | Reliable autonomous operations | In acceptance to 2026-12-22 | Weekly report; escalate only real failures |
 | L9 | Public-use basics | Partial | Analytics privacy notice exists. Add a plain disclaimer (not betting advice, model limits) where missing |
+| L10 | School season recaps (owner requirement, 2026-12-24) | First release built: 2017–2026 | Every FBS school's season against its preseason expectation, in-season expectations, recent program standard and actual results, on the Teams page. Updated each refresh, archived once complete; method in `docs/SEASON-RECAPS.md`. Sequenced behind L1 and L8: it reuses their outputs and never delays them. July dry run includes a 2027 recap from real early results |
 
 ### Enhancements (may continue after launch)
+
+- Five-year institutional independence (permanent objective, `docs/INSTITUTIONAL-INDEPENDENCE.md`): tested backups and a
+  continuity runbook before launch where they are cheap; the rest continues after launch.
 
 - Named coaching staffs and documented coaching statements (after D2 and source approval).
 - Player-level personnel, depth and availability (blocked on a permitted person-level source).

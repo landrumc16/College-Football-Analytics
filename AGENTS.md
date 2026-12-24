@@ -29,6 +29,82 @@ Use these rules for all implementation and review work in this repository.
 - Make routine engineering decisions without interrupting for minor approvals.
 - Document only decisions, setup, and operational details needed to maintain or use the system.
 
+## Permanent institutional evolution authority — owner policy (2026-12-24)
+
+Claude, ChatGPT and future authorized institutional agents may improve, restructure, replace or completely rebuild the
+technical and operational foundations without additional owner approval: application architecture, database and
+knowledge architecture, research and analytical infrastructure, AI systems and providers, hosting, automation and
+operational systems, and institutional operating structures. The mission and core principles are permanent; the
+architecture, software, tools and methods may evolve indefinitely.
+
+Every change is judged against the six permanent principles: **quality, efficiency, user experience, automation,
+football intelligence, and maintenance and reliability.**
+
+Mandatory conditions:
+- No additional financial cost or financial commitment.
+- Demonstrable improvement, supported by testing and evidence.
+- Accumulated institutional knowledge and historical records preserved (archives stay immutable and readable).
+- Independent review of major architectural changes (ChatGPT's audit, or another independent agent's review recorded
+  in the pull request) before the replaced system is retired.
+- Parallel testing and a reversible migration before a functioning system is replaced; the old path stays available
+  until the new one has passed acceptance in production.
+- Security, data permissions and research integrity preserved.
+- No rebuilding merely because newer technology exists.
+
+This supersedes the earlier requirement for individual owner approval of major architectural changes that meet these
+conditions, and the "no foundational reconstruction" clauses elsewhere in this file to the same extent. Changes to
+the mission, financial commitments, security or data-permission boundaries, and significant prediction-methodology
+changes outside the approved validation protocols remain under established governance (owner approval).
+
+## Standing development authority — owner directive (2026-12-24)
+
+Effective December 24, 2026, Claude and ChatGPT operate autonomously in developing, maintaining and improving College
+Football Analytics. This supersedes every earlier clause in this file that requires individual owner approval for a
+merge, a deployment or new development work. It does not change any decision listed below as needing the owner.
+
+**Authorized without individual owner approval**
+- Software development, bug fixes and user-experience improvements.
+- Performance and reliability improvements.
+- Automated data collection, validation and publication within the existing sources and permissions.
+- Historical research and analytical investigations within the existing research boundaries.
+- Routine GitHub merges and production deployments once the required acceptance checks pass: all CI checks, the
+  protected-path guard with its release manifest, byte-identical `style.css` and `editorial-polish.css`, and a clean
+  merge. Release guards are executed and evaluated before, and separately from, the merge command; merges use merge
+  commits at the evaluated SHA; no force-push.
+- Operational recovery and maintenance.
+
+**Still requires owner approval**
+- Significant changes to prediction methodology, including any challenger promotion or engine change (`model.py`,
+  `pipeline.py`, `predictions.py` stay frozen unless approved).
+- Strategic changes to the institutional mission. (Major architectural changes are governed by the institutional
+  evolution authority below.)
+- Any additional expense or paid service.
+- Changes to security, data permissions, source restrictions or institutional research boundaries, including the
+  reserved validation samples.
+
+**Accountability**
+- Preserve existing working functionality, the established tests and the release protections.
+- Never weaken a safeguard, test, budget or limit simply to obtain a passing result.
+- Document significant changes and their purposes in the pull request and the relevant `docs/` page.
+- Report completed work through the weekly operational review (`docs/operations/weekly-reviews/`); ChatGPT's
+  independent monthly institutional audit continues.
+- Escalate genuine problems that need owner intervention through the weekly review's owner-attention issue.
+- Priorities: quality, efficiency, effectiveness, reliability and user experience. Execution over discussion;
+  completion over endless refinement.
+
+## Permanent objective — five-year institutional independence (owner directive, 2026-12-24)
+
+Build a self-sustaining college football intelligence and research institution that the founder could leave for five
+years and find thriving. Permanent autonomous operations, continuous knowledge acquisition, independent research,
+validated improvement, software maintenance and user-experience improvement. Preserve institutional knowledge in the
+repositories, never only in a conversation. Durable governance, automated recovery, tested backups, independent
+auditing, historical accountability and continuity procedures. Details, gaps and plan: `docs/INSTITUTIONAL-INDEPENDENCE.md`.
+When a change needs the owner and the owner is unavailable, it stays pending and the institution keeps operating
+under the approved methodology. Free technologies, open-source software and better AI and engineering tools may be
+adopted without individual approval when testing shows meaningful benefit (no trials, expenses, restrictive agreements
+or unapproved data dependencies; methodology changes keep independent validation). Cost, security and research
+restrictions are unchanged. This does not restart development or delay the 2027 launch.
+
 ## Permanent objective — comprehensive matchup intelligence (owner directive, 2026-12-13)
 
 Understand every FBS program well enough to evaluate any two schools, scheduled or not, with the highest

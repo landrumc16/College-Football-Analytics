@@ -172,6 +172,11 @@ jobs:
         run: |
           python -m cfb_analytics.dual_publish --out /tmp/v9-dual-projections.json
           cp /tmp/v9-dual-projections.json web/public/dual-projections.json
+      - name: Update the season recaps (completed seasons are archived once and never rebuilt)
+        # Descriptive recaps from the published report, the postseason file and the archives; no provider calls and no
+        # model change. A failure keeps the last published recaps and the next refresh retries.
+        continue-on-error: true
+        run: python -m cfb_analytics.season_recap --season "${SEASON:-2026}"
       - name: Retain V9 issued forecasts and strength observation offline
         # Evidence archiving must never block publication of scores and rankings; a failure is reported as a warning
         # and the next refresh retries (first observations are never rewritten).
@@ -279,6 +284,7 @@ jobs:
           git add docs/evidence/v10/synchronized 2>/dev/null || true
           git add data/cfbd-*-postseason.json web/public/postseason-*.json 2>/dev/null || true
           git add web/public/v5-program-report-cards.json web/public/v5-historical-results.json
+          git add data/season-recaps web/public/season-recaps 2>/dev/null || true
           if [ -f data/v7-market-receipts.json ]; then
             git add data/v7-market-receipts.json web/public/v7-team-market-history.json web/public/v7-team-lines web/public/v7-market-metrics.json web/public/v7-model-market research/v7/historical-validation.json
           fi

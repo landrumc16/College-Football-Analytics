@@ -413,6 +413,27 @@
     "rankings",
     "by_school"
    ]
+  },
+  {
+   "site": "season-recaps/index.json",
+   "source": "web/public/season-recaps/index.json",
+   "producer": "season_recap (refresh-data.yml)",
+   "required": [
+    "schema_version",
+    "seasons"
+   ]
+  },
+  {
+   "site": "season-recaps/2*.json",
+   "source": "web/public/season-recaps/2*.json",
+   "producer": "season_recap (refresh-data.yml; completed seasons archived once)",
+   "required": [
+    "schema_version",
+    "season",
+    "status",
+    "provenance",
+    "schools"
+   ]
   }
  ]
 }

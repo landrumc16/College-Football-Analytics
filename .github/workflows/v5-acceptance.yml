@@ -143,6 +143,8 @@ jobs:
         run: node web/tests/favorite-next-game.mjs
       - name: Verify the Team page leads with the next game and its sections include postseason games (Android, 390, 1536)
         run: node web/tests/team-next-game.mjs
+      - name: Verify the Teams page Season Recap, current and archived seasons, with the reserved season withheld (Android, 390, 1536)
+        run: node web/tests/season-recap.mjs
       - name: Verify reviewed research reaches Home, Teams, Compare, Rankings and Research, and fails closed (375, 768, 1536)
         run: node web/tests/research-notes.mjs
       - name: Verify the Compare matchup analysis (five widths, restates the Compare outcome, uncertainty and unknowns)
