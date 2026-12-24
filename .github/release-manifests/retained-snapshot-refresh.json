@@ -1,10 +1,11 @@
 {
-  "release": "Issue #207 and owner priority 1 (2026-12-23): a retained CFBD snapshot keeps the refresh running, and verified official finals complete it as the engine's results input; methodology unchanged; also owner priority 5 research (contextual error factors, research only)",
+  "release": "Issue #207 and owner priority 1 (2026-12-23): a retained CFBD snapshot keeps the refresh running, and verified official finals complete it as the engine's results input; methodology unchanged; also owner priority 5 research (contextual error factors, research only); operational lifecycle: live publication confirmation, latency measurement, automatic retry and alerting",
   "head_ref": "fix/retained-snapshot-refresh",
   "added_files": {
     "src/cfb_analytics/official_results.py": "Applies verified official finals (two_source or official tier, no conflict) to the retained CFBD snapshot's pending games; never changes a CFBD result; ready only when no FBS game is overdue",
     "research/retrospective/contextual-error-factors-2017-2025.json": "Labelled research results (authentic_pregame: false): six preregistered pre-kickoff factors, discovery 2017-2021 and confirmation 2022-2025 (2025 weeks 6-14 excluded)",
-    "research/retrospective/contextual-error-factors-2017-2025.md": "Research note: preregistered factors, results, verdicts (failed hypotheses reported as such) and descriptive context"
+    "research/retrospective/contextual-error-factors-2017-2025.md": "Research note: preregistered factors, results, verdicts (failed hypotheses reported as such) and descriptive context",
+    "src/cfb_analytics/publication_check.py": "Confirms verified scores are live in the application and the Records Room library, records live times and latency against the 5-minute objective, redeploys once and alerts on unresolved failures"
   },
   "added_file_patterns": {},
   "modified_additive_only": {
@@ -18,6 +19,10 @@
     "src/cfb_analytics/report.py": {
       "sha256": "c252bbc84ac67a5cfae9d42c95b37c2815d94f48bf9c4fac5786388ae74f2b5f",
       "reason": "Accepts the official-results input only when ready; the ratings inputs' verification time is checked by the 72-hour rule and recorded as ratings_inputs_verified_at, while data_freshness.retrieved_at keeps the CFBD date of the detailed statistics; top-level retrieved_at (pregame provenance) unchanged"
+    },
+    "src/cfb_analytics/freshness_monitor.py": {
+      "sha256": "54b1167f43d6db4f81c682e0d98adc256f9c79deb7147610964186b4517c1b0d",
+      "reason": "The monitor keeps publication: alerts, which only the live publication check sets and clears"
     }
   }
 }
