@@ -98,7 +98,10 @@ export default function ModelProjections({ initialTeam = '', onTeam, onResearch 
   const games = data.games.filter(g => (week === 'all' || g.week === week) && (!team || g.home === team || g.away === team))
   const shownGames = showAllGames ? games : games.slice(0, 12)
   // Postseason games: the chosen team's bowl or CFP games, otherwise the playoff games (labelled CFP rounds).
-  const postGames = (data.postseason_games || []).filter(g => team ? g.home === team || g.away === team : isCfp(g))
+  // Remaining postseason games for the selection (a team's games, or every bowl and CFP game); only the playoff ones are
+  // listed without a team, but any of them means the empty state is about regular-season games only.
+  const remainingPost = (data.postseason_games || []).filter(g => !team || g.home === team || g.away === team)
+  const postGames = team ? remainingPost : remainingPost.filter(isCfp)
   const sortKey: ModelKey = view === 'momentum' ? 'momentum' : 'standard'
   const teamRows = Object.entries(data.teams)
     .filter(([name]) => !team || name === team)
@@ -122,7 +125,7 @@ export default function ModelProjections({ initialTeam = '', onTeam, onResearch 
     </section>}
     <section aria-labelledby="mp-games-title"><h3 id="mp-games-title">Upcoming Games</h3>
       {games.length ? <ol className="mp-games">{shownGames.map(g => <GameCard key={g.game_id} g={g} view={view} data={data} />)}</ol>
-        : <p role="status">{postGames.length ? 'No remaining regular-season games match this selection.' : 'No remaining games match this selection.'}</p>}
+        : <p role="status">{remainingPost.length ? 'No remaining regular-season games match this selection.' : 'No remaining games match this selection.'}</p>}
       {games.length > 12 && <button type="button" className="mp-more" onClick={() => setShowAllGames(!showAllGames)}>{titleCase(showAllGames ? 'Show fewer games' : `Show all ${games.length} games`)}</button>}
     </section>
     <section aria-labelledby="mp-records-title"><h3 id="mp-records-title">Projected Records and Playoff Odds</h3>
