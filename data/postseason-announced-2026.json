@@ -1,13 +1,15 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-24T03:04:33.662920+00:00",
+ "retrieved_at": "2026-12-24T05:20:01.870610+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "Baylor: TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
@@ -837,14 +839,10 @@
    "away": "Missouri",
    "neutral_site": true,
    "start_date": "2027-01-01T00:30:00Z",
-   "venue": "Houston, Texas",
+   "venue": "(Kinder's Texas Bowl) Houston, Texas / Reliant Stadium",
    "label": "",
-   "status": "verified",
+   "status": "pending",
    "sources": [
-    {
-     "publisher": "https://baylorbears.com",
-     "url": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4"
-    },
     {
      "publisher": "https://big12sports.com",
      "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
