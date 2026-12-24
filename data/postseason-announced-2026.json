@@ -1,16 +1,13 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-24T02:34:22.992929+00:00",
+ "retrieved_at": "2026-12-24T03:04:33.662920+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [
-  "Kansas State: RemoteDisconnected",
-  "Texas State: RemoteDisconnected"
- ],
+ "unreadable": [],
  "games": [
   {
    "home": "Army",
@@ -270,6 +267,10 @@
    "label": "",
    "status": "verified",
    "sources": [
+    {
+     "publisher": "https://txst.com",
+     "url": "https://txst.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
     {
      "publisher": "https://wmubroncos.com",
      "url": "https://wmubroncos.com/calendar.ashx/calendar.ics?sport_id=2"
