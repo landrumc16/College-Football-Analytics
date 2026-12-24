@@ -1,0 +1,36 @@
+{
+  "batch_id": "ai-20261224T054433Z-14cd5c2ab5eb",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Liberty",
+        "away_score": 20,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "conferenceusa.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://conferenceusa.com",
+            "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874414,
+        "home": "New Mexico",
+        "home_score": 34,
+        "independent_families": [
+          "conferenceusa.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-24T05:44:33.465290+00:00",
+        "overtime": false,
+        "published_at": "2026-12-24T05:44:33.465290+00:00",
+        "source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      }
+    }
+  ]
+}
