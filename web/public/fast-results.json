@@ -36,7 +36,8 @@
     "ai-20261223T050852Z-0b9da7cbb50e": "dd11898f36e1362ff1fb69bd00bee295fd7439b60d309e79fb2725c9e5ccc91f",
     "ai-20261223T222014Z-779c624e6bdd": "ae4465398b5baac4e102f70ccaa77200d26f136a1e530fa0796f8d2fb205da08",
     "ai-20261224T015228Z-005e1cd94ffa": "91b1bfcadd57ae444628a813a4f68647e16212777360e9a8fdbd0a04090715dc",
-    "ai-20261224T031512Z-85e200e4987a": "b6637ae33501edd31f4821e0d58249a6ca81fe241819671a4301a7dd031b6644"
+    "ai-20261224T031512Z-85e200e4987a": "b6637ae33501edd31f4821e0d58249a6ca81fe241819671a4301a7dd031b6644",
+    "ai-20261224T040940Z-b232324e5c80": "5e4472313e8188f56b0e49bc7ba32bd236740c8ad39d388bad0f42ec09474b56"
   },
   "events": [
     {
@@ -104,7 +105,7 @@
         "label": "Verified Final",
         "note": "Statistics pending.",
         "lines": [
-          "Oregon State: 7\u20135 \u00b7 Fresno State: 7\u20136, postseason 1\u20130 (provisional)"
+          "Oregon State: 7\u20136, postseason 0\u20131 (provisional) \u00b7 Fresno State: 7\u20136, postseason 1\u20130 (provisional)"
         ]
       }
     },
@@ -753,20 +754,20 @@
       }
     },
     {
+      "away": "Louisiana",
+      "away_score": 31,
+      "basic_stats": {},
       "game_id": 401874412,
       "home": "Jacksonville State",
-      "away": "Louisiana",
       "home_score": 25,
-      "away_score": 31,
-      "source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
-      "observed_at": "2026-12-24T03:15:12.682310+00:00",
-      "status": "provisional",
-      "basic_stats": {},
-      "statistics_verified": false,
-      "statistics_source": "https://ragincajuns.com/calendar.ashx/calendar.ics?sport_id=3",
-      "verified_at": null,
-      "statistics_pending": true,
       "model_ingestion_allowed": false,
+      "observed_at": "2026-12-24T03:15:12.682310+00:00",
+      "source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://ragincajuns.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
       "display": {
         "label": "Provisional Final",
         "note": "Statistics pending.",
@@ -776,20 +777,20 @@
       }
     },
     {
+      "away": "UTSA",
+      "away_score": 7,
+      "basic_stats": {},
       "game_id": 401874413,
       "home": "Air Force",
-      "away": "UTSA",
       "home_score": 31,
-      "away_score": 7,
-      "source": "https://goairforcefalcons.com/calendar.ashx/calendar.ics?sport_id=4",
-      "observed_at": "2026-12-24T03:15:12.682310+00:00",
-      "status": "provisional",
-      "basic_stats": {},
-      "statistics_verified": false,
-      "statistics_source": "https://goairforcefalcons.com/calendar.ashx/calendar.ics?sport_id=4",
-      "verified_at": null,
-      "statistics_pending": true,
       "model_ingestion_allowed": false,
+      "observed_at": "2026-12-24T03:15:12.682310+00:00",
+      "source": "https://goairforcefalcons.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://goairforcefalcons.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
       "display": {
         "label": "Provisional Final",
         "note": "Statistics pending.",
@@ -797,9 +798,32 @@
           "UTSA: 11\u20133, postseason 0\u20131 (provisional) \u00b7 Air Force: 10\u20133, postseason 1\u20130 (provisional)"
         ]
       }
+    },
+    {
+      "game_id": 401915245,
+      "home": "Oregon State",
+      "away": "Stanford",
+      "home_score": 35,
+      "away_score": 50,
+      "source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+      "observed_at": "2026-12-24T04:09:40.981378+00:00",
+      "status": "provisional",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+      "verified_at": null,
+      "statistics_pending": true,
+      "model_ingestion_allowed": false,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Stanford: 8\u20135, postseason 1\u20130 (provisional) \u00b7 Oregon State: 7\u20136, postseason 0\u20131 (provisional)"
+        ]
+      }
     }
   ],
-  "generated_at": "2026-12-24T03:15:12.682310+00:00",
+  "generated_at": "2026-12-24T04:09:40.981378+00:00",
   "processed_batch_ids": [
     "ai-20261129T060959Z-93eec732b262",
     "ai-20261129T062005Z-367427e7861b",
@@ -837,9 +861,10 @@
     "ai-20261223T050852Z-0b9da7cbb50e",
     "ai-20261223T222014Z-779c624e6bdd",
     "ai-20261224T015228Z-005e1cd94ffa",
-    "ai-20261224T031512Z-85e200e4987a"
+    "ai-20261224T031512Z-85e200e4987a",
+    "ai-20261224T040940Z-b232324e5c80"
   ],
-  "revision": 677,
+  "revision": 678,
   "schema_version": 1,
   "records": {
     "Alabama": {
@@ -1149,8 +1174,10 @@
     },
     "Oregon State": {
       "wins": 7,
-      "losses": 5,
-      "provisional_games": 0
+      "losses": 6,
+      "provisional_games": 1,
+      "postseason_wins": 0,
+      "postseason_losses": 1
     },
     "Iowa State": {
       "wins": 6,
@@ -1173,9 +1200,11 @@
       "provisional_games": 0
     },
     "Stanford": {
-      "wins": 7,
+      "wins": 8,
       "losses": 5,
-      "provisional_games": 0
+      "provisional_games": 1,
+      "postseason_wins": 1,
+      "postseason_losses": 0
     },
     "Hawai'i": {
       "wins": 4,

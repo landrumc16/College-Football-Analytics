@@ -36,7 +36,8 @@
     "ai-20261223T050852Z-0b9da7cbb50e": "dd11898f36e1362ff1fb69bd00bee295fd7439b60d309e79fb2725c9e5ccc91f",
     "ai-20261223T222014Z-779c624e6bdd": "ae4465398b5baac4e102f70ccaa77200d26f136a1e530fa0796f8d2fb205da08",
     "ai-20261224T015228Z-005e1cd94ffa": "91b1bfcadd57ae444628a813a4f68647e16212777360e9a8fdbd0a04090715dc",
-    "ai-20261224T031512Z-85e200e4987a": "b6637ae33501edd31f4821e0d58249a6ca81fe241819671a4301a7dd031b6644"
+    "ai-20261224T031512Z-85e200e4987a": "b6637ae33501edd31f4821e0d58249a6ca81fe241819671a4301a7dd031b6644",
+    "ai-20261224T040940Z-b232324e5c80": "5e4472313e8188f56b0e49bc7ba32bd236740c8ad39d388bad0f42ec09474b56"
   },
   "events": [
     {
@@ -566,9 +567,25 @@
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
+    },
+    {
+      "away": "Stanford",
+      "away_score": 50,
+      "basic_stats": {},
+      "game_id": 401915245,
+      "home": "Oregon State",
+      "home_score": 35,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-24T04:09:40.981378+00:00",
+      "source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2026-12-24T03:15:12.682310+00:00",
+  "generated_at": "2026-12-24T04:09:40.981378+00:00",
   "history": [
     {
       "authoritative": false,
@@ -26163,6 +26180,74 @@
         "verified_at": null
       },
       "revision": 677
+    },
+    {
+      "authoritative": false,
+      "id": "91f16cb4a3f8ca72dc95a97f44a74efe99879deaa39accacf637624680b5efaf",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Stanford",
+        "away_score": 50,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "osubeavers.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://osubeavers.com",
+            "url": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "theacc.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theacc.com",
+            "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "pac-12.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://pac-12.com",
+            "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401915245,
+        "home": "Oregon State",
+        "home_score": 35,
+        "independent_families": [
+          "osubeavers.com",
+          "pac-12.com",
+          "theacc.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-24T04:09:40.981378+00:00",
+        "overtime": false,
+        "published_at": "2026-12-24T04:09:40.981378+00:00",
+        "source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      },
+      "result": {
+        "away": "Stanford",
+        "away_score": 50,
+        "basic_stats": {},
+        "game_id": 401915245,
+        "home": "Oregon State",
+        "home_score": 35,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-24T04:09:40.981378+00:00",
+        "source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_pending": true,
+        "statistics_source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 678
     }
   ],
   "processed_batch_ids": [
@@ -26202,8 +26287,9 @@
     "ai-20261223T050852Z-0b9da7cbb50e",
     "ai-20261223T222014Z-779c624e6bdd",
     "ai-20261224T015228Z-005e1cd94ffa",
-    "ai-20261224T031512Z-85e200e4987a"
+    "ai-20261224T031512Z-85e200e4987a",
+    "ai-20261224T040940Z-b232324e5c80"
   ],
-  "revision": 677,
+  "revision": 678,
   "schema_version": 1
 }
