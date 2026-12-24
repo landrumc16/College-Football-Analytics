@@ -1,0 +1,94 @@
+{
+  "batch_id": "ai-20261224T031512Z-85e200e4987a",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Louisiana",
+        "away_score": 31,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "jaxstatesports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://jaxstatesports.com",
+            "url": "https://jaxstatesports.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "ragincajuns.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://ragincajuns.com",
+            "url": "https://ragincajuns.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "conferenceusa.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://conferenceusa.com",
+            "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "sunbeltsports.org",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://sunbeltsports.org",
+            "url": "https://sunbeltsports.org/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874412,
+        "home": "Jacksonville State",
+        "home_score": 25,
+        "independent_families": [
+          "conferenceusa.com",
+          "jaxstatesports.com",
+          "ragincajuns.com",
+          "sunbeltsports.org"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-24T03:15:12.682310+00:00",
+        "overtime": false,
+        "published_at": "2026-12-24T03:15:12.682310+00:00",
+        "source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      }
+    },
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "UTSA",
+        "away_score": 7,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "goairforcefalcons.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://goairforcefalcons.com",
+            "url": "https://goairforcefalcons.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874413,
+        "home": "Air Force",
+        "home_score": 31,
+        "independent_families": [
+          "goairforcefalcons.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-24T03:15:12.682310+00:00",
+        "overtime": false,
+        "published_at": "2026-12-24T03:15:12.682310+00:00",
+        "source": "https://goairforcefalcons.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      }
+    }
+  ]
+}
