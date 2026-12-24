@@ -241,6 +241,26 @@
    "run_id": "51232098776",
    "source": "official_feeds"
   },
+  "game:401874412": {
+   "available_after": "2026-12-23T22:18:11.102452+00:00",
+   "batch_id": "ai-20261223T222014Z-779c624e6bdd",
+   "detected_at": "2026-12-23T22:20:14.891056+00:00",
+   "key": "game:401874412",
+   "path": "official_calendar",
+   "published_at": null,
+   "run_id": "51423723904",
+   "source": "official_feeds"
+  },
+  "game:401874413": {
+   "available_after": "2026-12-24T01:50:25.626828+00:00",
+   "batch_id": "ai-20261224T015228Z-005e1cd94ffa",
+   "detected_at": "2026-12-24T01:52:28.694011+00:00",
+   "key": "game:401874413",
+   "path": "official_calendar",
+   "published_at": null,
+   "run_id": "51423723904",
+   "source": "official_feeds"
+  },
   "game:401932016": {
    "available_after": null,
    "batch_id": "ai-20261220T000046Z-77e46f12a9a4",
@@ -333,7 +353,9 @@
   "51043485726",
   "51143658554",
   "51232098776",
-  "51258418193"
+  "51258418193",
+  "51344155211",
+  "51423723904"
  ],
  "schema_version": 1,
  "started_at": "2026-12-03T02:31:48.386692+00:00"

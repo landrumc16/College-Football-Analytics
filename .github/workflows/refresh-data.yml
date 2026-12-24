@@ -344,7 +344,7 @@ jobs:
             --schedule data/season-2026-report.json --postseason data/cfbd-2026-postseason.json \
             --sources operations/rapid-sources.json --state operations/rapid-state.json \
             --output web/public/fast-results.json --archive research/archive/rapid-confirmed
-          python -c "from cfb_analytics import contracts; import sys; e = contracts.validate_bytes(open('web/public/fast-results.json','rb').read(), contracts.for_site('fast-results.json')); sys.exit('; '.join(e))" 
+          python -c "from cfb_analytics import contracts; import sys; e = contracts.validate_bytes(open('web/public/fast-results.json','rb').read(), contracts.for_site('fast-results.json')); sys.exit('; '.join(e) or None)" 
       - name: Publish the verified scores first (issue #230)
         # Verified scores are committed and deployed before any calculation or test below, so a failed bracket
         # calculation or a failing test can never hold a verified final back from the application.

@@ -1,0 +1,45 @@
+{
+  "batch_id": "ai-20261223T222014Z-779c624e6bdd",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Louisiana",
+        "away_score": 31,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "ragincajuns.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://ragincajuns.com",
+            "url": "https://ragincajuns.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "sunbeltsports.org",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://sunbeltsports.org",
+            "url": "https://sunbeltsports.org/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874412,
+        "home": "Jacksonville State",
+        "home_score": 25,
+        "independent_families": [
+          "ragincajuns.com",
+          "sunbeltsports.org"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-23T22:20:14.891056+00:00",
+        "overtime": false,
+        "published_at": "2026-12-23T22:20:14.891056+00:00",
+        "source": "https://ragincajuns.com/calendar.ashx/calendar.ics?sport_id=3",
+        "status": "final"
+      }
+    }
+  ]
+}
