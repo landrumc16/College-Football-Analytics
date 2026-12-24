@@ -43,6 +43,9 @@ Guardrails are unchanged:
 
 ### Enhancements (may continue after launch)
 
+- Five-year institutional independence (permanent objective, `docs/INSTITUTIONAL-INDEPENDENCE.md`): tested backups and a
+  continuity runbook before launch where they are cheap; the rest continues after launch.
+
 - Named coaching staffs and documented coaching statements (after D2 and source approval).
 - Player-level personnel, depth and availability (blocked on a permitted person-level source).
 - Recruiting beyond team aggregates.

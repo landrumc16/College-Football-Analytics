@@ -64,6 +64,19 @@ merge, a deployment or new development work. It does not change any decision lis
 - Priorities: quality, efficiency, effectiveness, reliability and user experience. Execution over discussion;
   completion over endless refinement.
 
+## Permanent objective — five-year institutional independence (owner directive, 2026-12-24)
+
+Build a self-sustaining college football intelligence and research institution that the founder could leave for five
+years and find thriving. Permanent autonomous operations, continuous knowledge acquisition, independent research,
+validated improvement, software maintenance and user-experience improvement. Preserve institutional knowledge in the
+repositories, never only in a conversation. Durable governance, automated recovery, tested backups, independent
+auditing, historical accountability and continuity procedures. Details, gaps and plan: `docs/INSTITUTIONAL-INDEPENDENCE.md`.
+When a change needs the owner and the owner is unavailable, it stays pending and the institution keeps operating
+under the approved methodology. Free technologies, open-source software and better AI and engineering tools may be
+adopted without individual approval when testing shows meaningful benefit (no trials, expenses, restrictive agreements
+or unapproved data dependencies; methodology changes keep independent validation). Cost, security and research
+restrictions are unchanged. This does not restart development or delay the 2027 launch.
+
 ## Permanent objective — comprehensive matchup intelligence (owner directive, 2026-12-13)
 
 Understand every FBS program well enough to evaluate any two schools, scheduled or not, with the highest
