@@ -539,6 +539,9 @@ jobs:
           assert sum(v["games"] for v in data["by_season"].values()) == 3174
           print("V2 research summary included in production artifact")
           PY
+      - name: Resolve the active season
+        # A new season becomes active automatically once its schedule and a ready roster with priors exist (season.py).
+        run: echo "SEASON=$(PYTHONPATH=src python -m cfb_analytics.season)" >> "$GITHUB_ENV"
       - name: Rebuild and verify V3.1 report from the checked-in live snapshot
         run: |
           # Independently validated rankings, results and postseason selections must stay publishable when CFBD is
@@ -546,33 +549,34 @@ jobs:
           # published unchanged (never rebuilt from stale data, never presented as current): it is explicitly marked
           # cfbd_snapshot_stale, the site labels scores and records "update delayed", and official CFP selections are
           # still applied. Comprehensive statistics and historical records keep their strict rebuild checks.
-          if [ -f data/cfbd-2026-games.json ] && ! python - <<'PY'
-          import json, sys
+          if [ -f "data/cfbd-${SEASON}-games.json" ] && ! python - <<'PY'
+          import json, os, sys
           from datetime import datetime, timezone
-          retrieved = json.load(open('data/cfbd-2026-games.json')).get('retrieved_at') or ''
+          retrieved = json.load(open(f"data/cfbd-{os.environ['SEASON']}-games.json")).get('retrieved_at') or ''
           age = datetime.now(timezone.utc) - datetime.fromisoformat(retrieved.replace('Z', '+00:00'))
           sys.exit(0 if age.total_seconds() <= 72 * 3600 else 1)
           PY
           then
             echo "::warning::CFBD game snapshot older than 72 hours; publishing the committed season report marked stale"
             python - <<'PY'
-          import json
+          import json, os
           from pathlib import Path
           from cfb_analytics import cfp_selections
-          path = Path('data/season-2026-report.json')
+          path = Path(f"data/season-{os.environ['SEASON']}-report.json")
           report = cfp_selections.apply(json.loads(path.read_text()))
           report.setdefault('data_freshness', {})['cfbd_snapshot_stale'] = True
           path.write_text(json.dumps(report, indent=2) + "\n")
           PY
-          elif [ -f data/cfbd-2026-games.json ]; then
-            python -m cfb_analytics.report --season 2026
+          elif [ -f "data/cfbd-${SEASON}-games.json" ]; then
+            python -m cfb_analytics.report --season "$SEASON"
             python - <<'PY'
-          import json
+          import json, os
           from pathlib import Path
           from cfb_analytics.pipeline import build_prediction_accuracy
-          report = json.loads(Path('data/season-2026-report.json').read_text())
-          snapshot = json.loads(Path('data/cfbd-2026-games.json').read_text())
-          history = json.loads(Path('data/pregame-2026-history.json').read_text())
+          season = os.environ['SEASON']
+          report = json.loads(Path(f'data/season-{season}-report.json').read_text())
+          snapshot = json.loads(Path(f'data/cfbd-{season}-games.json').read_text())
+          history = json.loads(Path(f'data/pregame-{season}-history.json').read_text())
           eligible = {team['team'] for team in report['rankings']}
           expected = build_prediction_accuracy(snapshot, history, eligible_teams=eligible)
           assert report['prediction_accuracy'] == expected, 'Accuracy not computed from verified pregame history'
@@ -583,14 +587,14 @@ jobs:
           fi
       - name: Include and validate published season report
         run: |
-          if [ -f data/season-2026-report.json ]; then
-            cp data/season-2026-report.json web/dist/season-report.json
+          if [ -f "data/season-${SEASON}-report.json" ]; then
+            cp "data/season-${SEASON}-report.json" web/dist/season-report.json
           fi
           python - <<'PY'
-          import json
+          import json, os
           from pathlib import Path
           report = json.loads(Path("web/dist/season-report.json").read_text())
-          assert report["season"] == 2026, "Only the 2026 season is supported"
+          assert report["season"] == int(os.environ["SEASON"]), "Published report is not the active season"
           metadata = report.get("model_metadata")
           assert metadata and metadata["model_id"] == "workbook_2026_baseline", "V3 model provenance missing"
           assert metadata["model_status"] == "incumbent_not_v3_promoted"
@@ -864,7 +868,7 @@ jobs:
           assets.feed(html)
           assert assets.scripts, "Published dashboard has no JavaScript entrypoint"
           Path("/tmp/cfb-script-path.txt").write_text(assets.scripts[0])
-          assert report["season"] == 2026 and report["rankings"] and report["predictions"]
+          assert report["rankings"] and report["predictions"]   # the season: byte-identical to the built, season-checked artifact below
           assert report["model_metadata"]["model_id"] == "workbook_2026_baseline", "V3 provenance absent from live dashboard"
           assert report["model_metadata"]["model_status"] == "incumbent_not_v3_promoted"
           # The deployed JSON must match the artifact built from the checked-in

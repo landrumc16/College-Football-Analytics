@@ -7,10 +7,10 @@ DASHBOARD = (Path(__file__).resolve().parents[1] / '.github/workflows/dashboard.
 
 def test_stale_cfbd_snapshot_never_blocks_validated_publications_and_is_marked():
     rebuild = DASHBOARD[DASHBOARD.index('- name: Rebuild and verify V3.1 report'):DASHBOARD.index('- name: Include and validate published season report')]
-    stale, fresh = rebuild.split("elif [ -f data/cfbd-2026-games.json ]; then", 1)
+    stale, fresh = rebuild.split('elif [ -f "data/cfbd-${SEASON}-games.json" ]; then', 1)
     assert "age.total_seconds() <= 72 * 3600" in stale and "cfbd_snapshot_stale'] = True" in stale
     assert 'cfp_selections.apply' in stale and 'python -m cfb_analytics.report' not in stale    # never rebuilt from stale data
-    assert 'python -m cfb_analytics.report --season 2026' in fresh and 'build_prediction_accuracy' in fresh  # strict checks kept
+    assert 'python -m cfb_analytics.report --season "$SEASON"' in fresh and 'build_prediction_accuracy' in fresh  # strict checks kept
 
 
 def test_freshness_gates_accept_an_older_report_only_when_explicitly_marked_and_never_future_dated():

@@ -10,7 +10,7 @@ Windows (all derived from published kickoff times and the official release calen
   daily baseline refresh, which still reconciles them.
 - AP and Coaches polls: Sunday 11:00-16:00 US Central for the week just completed; if not published by then they stay
   overdue through Monday, then fall back to the existing daily poll schedule.
-- CFP rankings: the published 2026 release dates (`poll_refresh.CFP_DATES`), 17:00-21:00 Central (selection Sunday
+- CFP rankings: each season's published release dates (`operations/season-calendar.json`), 17:00-21:00 Central (selection Sunday
   10:00-14:00). The watcher reads the dated official page directly (no CFBD call) from the announcement time until the
   release is published; cfp_publish still requires CFBD to confirm every position before anything is published.
 - Monitoring horizon: the watcher chain keeps itself alive while any game of the season is still scheduled or
@@ -20,7 +20,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-from .poll_refresh import CFP_DATES
+
 
 CENTRAL = ZoneInfo("America/Chicago")
 EARLY_FINISH = timedelta(hours=2, minutes=15)
@@ -100,9 +100,11 @@ def poll_window(now):
     return None
 
 
-def cfp_window(now, year=2026):
+def cfp_window(now, year=None):
+    from . import season
     local = now.astimezone(CENTRAL)
-    if local.year != year or (local.month, local.day) not in CFP_DATES:
+    year = season.calendar_season(local.date()) if year is None else year
+    if local.year != year or (local.month, local.day) not in season.cfp_dates(year):
         return False
     hour = local.hour + local.minute / 60
     return 10 <= hour < 14 if local.weekday() == 6 else 17 <= hour < 21
@@ -139,8 +141,8 @@ def plan(snapshot, polls, now, *, active_interval=ACTIVE_INTERVAL, watch_interva
 
 
 def cfp_release_days(year=2026):
-    from datetime import date
-    return sorted(date(year, m, d) for m, d in CFP_DATES)
+    from . import season
+    return season.cfp_release_dates(year)
 
 
 def horizon_active(snapshot, now, horizon=CHAIN_HORIZON):

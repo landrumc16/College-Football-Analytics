@@ -24,7 +24,7 @@ from urllib.request import Request
 from .quota_client import urlopen
 from zoneinfo import ZoneInfo
 
-from .poll_refresh import CFP_DATES
+
 
 SNAPSHOT = Path("data/poll-2026-snapshot.json")
 EVIDENCE_DIR = Path("docs/evidence")
@@ -39,7 +39,8 @@ class NotPublishable(Exception):
 
 
 def release_dates(season=SEASON):
-    return sorted(date(season, m, d) for m, d in CFP_DATES)
+    from . import season as _season
+    return _season.cfp_release_dates(season)
 
 
 def official_url(day):

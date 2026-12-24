@@ -43,6 +43,7 @@ from .quota_client import urlopen
 from datetime import date
 
 from . import cfp_publish
+from . import season as season_calendar
 from . import event_calendar as cal
 from .ingestion import normalize_cfbd_games
 from .poll_refresh import choose_polls
@@ -301,7 +302,7 @@ def releases_due_today(snapshot, polls, now):
     week = cal.expected_poll_week(snapshot, now)
     published = (polls or {}).get("poll_weeks", {})
     poll = local.weekday() in (6, 0) and week is not None and any((published.get(k) or 0) < week for k in ("ap_top25", "coaches_top25"))
-    cfp = local.year == 2026 and (local.month, local.day) in cal.CFP_DATES
+    cfp = season_calendar.is_cfp_release_day(local.date())
     return {"polls": bool(poll), "cfp": bool(cfp)}
 
 

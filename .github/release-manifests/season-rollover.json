@@ -1,0 +1,37 @@
+{
+  "release": "Owner decision D1 and directive (2026-12-24): season-independent infrastructure and automatic season transition with the methodology unchanged; 2026 behaviour identical; team-level recruiting acquisition mechanism (manual, artifact only)",
+  "head_ref": "feat/season-rollover",
+  "added_files": {
+    "src/cfb_analytics/season.py": "Active season and season-calendar dates; a new season becomes active only with a schedule and a ready roster",
+    "src/cfb_analytics/season_priors.py": "Any-season roster with priors from complete dated inputs using the unchanged workbook formula; refuses incomplete inputs",
+    "src/cfb_analytics/recruiting_groups.py": "Manual, lowest-quota-tier acquisition of CFBD team-level recruiting position-group aggregates for authorized team-level research; no person-level data"
+  },
+  "added_file_patterns": [],
+  "modified_additive_only": [],
+  "modified_exact": {
+    "src/cfb_analytics/cfp_publish.py": {
+      "sha256": "dc0786d036360009bd38d978f857710ef2c8e3a039ee21d70ebb89a556fa239a",
+      "reason": "CFP release dates read from the season calendar instead of fixed 2026 month/day pairs"
+    },
+    "src/cfb_analytics/event_calendar.py": {
+      "sha256": "0622f94ab78e816577a7f7a51e90d8e52856a04b60639f0d6eb1804bab9712fc",
+      "reason": "CFP window and release days read from the season calendar"
+    },
+    "src/cfb_analytics/event_watcher.py": {
+      "sha256": "f5d0e2555ef414c797b6258f45baa442c9fdba474ca768f0a97e876beacc6dd0",
+      "reason": "CFP release days from the season calendar instead of a 2026-only guard"
+    },
+    "src/cfb_analytics/poll_refresh.py": {
+      "sha256": "91344142a95efbeb58540219ecfda680c1c1875ed52a60b4e6165d9084072f60",
+      "reason": "CFP release window and retained CFP publication checked against the season calendar and active season instead of 2026"
+    },
+    "src/cfb_analytics/poll_sources.py": {
+      "sha256": "b8c8428f3e96be0d73ba772c08540871ffd61c756bab64a296ad5ce7bbdd1d91",
+      "reason": "College Poll Archive season page for the active season instead of a fixed 2026 id"
+    },
+    "src/cfb_analytics/report.py": {
+      "sha256": "8ba2b58db7541797f8c19b912922c7b0f5ecb2f108cdb05dfa4ad9a2812a7427",
+      "reason": "Season roster from season_priors.load_roster (2026: the frozen baseline, unchanged) instead of a 2026-only refusal; no calculation change"
+    }
+  }
+}

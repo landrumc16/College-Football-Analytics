@@ -52,5 +52,5 @@ def test_any_other_refresh_failure_still_fails(monkeypatch, tmp_path):
 def test_the_workflow_allows_retention_only_on_the_snapshot_step():
     text = open('.github/workflows/refresh-data.yml').read()
     assert text.count("CFBD_RETAIN_ON_QUOTA: 'true'") == 1
-    step = text[text.index('- name: Refresh validated CFBD snapshot'):text.index('- name: Refresh 2026 recruiting research snapshot')]
+    step = text[text.index('- name: Refresh validated CFBD snapshot'):text.index('- name: Refresh recruiting research snapshot')]
     assert "CFBD_RETAIN_ON_QUOTA: 'true'" in step and 'continue-on-error' not in step
