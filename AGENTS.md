@@ -29,6 +29,41 @@ Use these rules for all implementation and review work in this repository.
 - Make routine engineering decisions without interrupting for minor approvals.
 - Document only decisions, setup, and operational details needed to maintain or use the system.
 
+## Standing development authority — owner directive (2026-12-24)
+
+Effective December 24, 2026, Claude and ChatGPT operate autonomously in developing, maintaining and improving College
+Football Analytics. This supersedes every earlier clause in this file that requires individual owner approval for a
+merge, a deployment or new development work. It does not change any decision listed below as needing the owner.
+
+**Authorized without individual owner approval**
+- Software development, bug fixes and user-experience improvements.
+- Performance and reliability improvements.
+- Automated data collection, validation and publication within the existing sources and permissions.
+- Historical research and analytical investigations within the existing research boundaries.
+- Routine GitHub merges and production deployments once the required acceptance checks pass: all CI checks, the
+  protected-path guard with its release manifest, byte-identical `style.css` and `editorial-polish.css`, and a clean
+  merge. Release guards are executed and evaluated before, and separately from, the merge command; merges use merge
+  commits at the evaluated SHA; no force-push.
+- Operational recovery and maintenance.
+
+**Still requires owner approval**
+- Significant changes to prediction methodology, including any challenger promotion or engine change (`model.py`,
+  `pipeline.py`, `predictions.py` stay frozen unless approved).
+- Major architectural or strategic changes.
+- Any additional expense or paid service.
+- Changes to security, data permissions, source restrictions or institutional research boundaries, including the
+  reserved validation samples.
+
+**Accountability**
+- Preserve existing working functionality, the established tests and the release protections.
+- Never weaken a safeguard, test, budget or limit simply to obtain a passing result.
+- Document significant changes and their purposes in the pull request and the relevant `docs/` page.
+- Report completed work through the weekly operational review (`docs/operations/weekly-reviews/`); ChatGPT's
+  independent monthly institutional audit continues.
+- Escalate genuine problems that need owner intervention through the weekly review's owner-attention issue.
+- Priorities: quality, efficiency, effectiveness, reliability and user experience. Execution over discussion;
+  completion over endless refinement.
+
 ## Permanent objective — comprehensive matchup intelligence (owner directive, 2026-12-13)
 
 Understand every FBS program well enough to evaluate any two schools, scheduled or not, with the highest
