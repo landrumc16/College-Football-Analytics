@@ -318,7 +318,8 @@ def run_pass(providers, *, now=None, snapshot, quota=None, watcher_alerts=None, 
     for a in alerts:
         log(f"freshness {a['severity']}: {a['area']}: {a['text']}")
     if report:
-        keep = (("quota-",) if quota is None else ()) + (("watcher:",) if watcher_alerts is None else ()) \
+        # Score-publication alerts (publication_check.py) are set and cleared only by the live publication check.
+        keep = ("publication:",) + (("quota-",) if quota is None else ()) + (("watcher:",) if watcher_alerts is None else ()) \
             + (("integrity:",) if integrity_alerts is None else ())
         try:
             critical = lambda items: sorted(a["key"] for a in items if a["severity"] == "critical")

@@ -2,7 +2,7 @@
 
 `tests/conftest.py` fails a pull-request run when the full suite exceeds its budget (deployment runs only warn,
 `CFB_TIME_BUDGET=warn`). The per-test limit (60 s) is unchanged. The suite budget moved from 300 s to 360 s on
-2026-12-10 with owner approval, after the investigation below.
+2026-12-10 with owner approval, after the investigation below, and to 480 s on 2026-12-24 with owner approval.
 
 ## Symptom
 
@@ -46,3 +46,12 @@ separate checks and are unaffected.
 
 If runs approach 360 s again, profile with `pytest --durations=30` before raising the budget. Consolidating the
 repeated catalog setup in `tests/knowledge` is the most likely saving.
+
+## 2026-12-24: 360 s to 480 s (owner-approved)
+
+PR #243 head `7ea9ffc5`: all 1,640 tests passed in each run, in 337 s, 396 s and 381 s on CI and 307 s locally. Only
+the budget step failed. The slowest tests are the knowledge-library rebuild tests (about 70 s together:
+`tests/knowledge/test_kernel.py` population, determinism and lifecycle tests). They cannot be shortened without
+changing what they verify. The owner authorized 480 s on the condition that every individual test stays intact and no
+application performance standard, analytical protection or validation requirement is weakened. Nothing else changed:
+the 60 s per-test limit, the 3,000 ms 4x-CPU budget and the 1,688 px Home limit are as before.

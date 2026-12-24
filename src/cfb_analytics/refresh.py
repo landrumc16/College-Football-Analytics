@@ -104,6 +104,11 @@ def main():
             raise
         print(f"::warning::CFBD acquisition withheld, keeping the retained validated snapshot: {str(error)[:200]}")
         print(json.dumps({"retained": str(output), "reason": "quota_withheld"}))
+        # The workflow then keeps the published report (the same data would only rebuild the same ratings; the report
+        # builder rightly refuses a snapshot older than 72 hours) and runs every later step.
+        if os.getenv("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                out.write("retained=true\n")
 
 
 if __name__ == "__main__":
