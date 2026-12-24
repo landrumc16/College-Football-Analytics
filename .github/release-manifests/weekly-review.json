@@ -1,0 +1,10 @@
+{
+  "release": "Owner directive (2026-12-24): permanent automated weekly engineering review from existing records; report-only, no provider calls, no change to analytics or publication",
+  "head_ref": "ops/weekly-review",
+  "added_files": {
+    "src/cfb_analytics/weekly_review.py": "Builds the dated weekly engineering review from existing GitHub records, the latency ledger, the integrity audit, the library manifest and the public journal; escalates through one owner-attention issue"
+  },
+  "added_file_patterns": [],
+  "modified_additive_only": [],
+  "modified_exact": {}
+}
