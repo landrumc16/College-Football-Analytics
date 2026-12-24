@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T16:30:03.802361+00:00",
+ "generated_at": "2026-12-24T18:34:26.673348+00:00",
  "journal_commit": "f4695f29ba68516744abebca2d5fd4f1fdb24614",
  "governance_tree": "60b59a7deaa3712f62ec46dccbeca7cd1c72ea68",
  "notes": [
@@ -1478,87 +1478,6 @@
    "version": 1
   },
   {
-   "id": "C-20261220T0810Z-Q-030",
-   "headline": "Late-season moves in the 2026 ratings were mostly shuffles among teams that were nearly tied",
-   "summary": "From early October to late November 2026, teams that swapped places in the production ratings had usually been very close the week before, and most closely matched teams kept their order. One earlier week's large reshuffle coincided with a change in the ratings' overall scale rather than results alone. Earlier seasons could not be checked, and the uncertainty measure is approximate.",
-   "question": "How much of the week-to-week movement in published rankings is explainable by rating uncertainty alone, and how stable are rating-defined tiers (groups whose internal differences are within uncertainty) from week to week and season to season (2016-2024, 2026; 2025 excluded)?",
-   "categories": [
-    "accountability"
-   ],
-   "teams": [],
-   "scope": "league",
-   "period": "as of 2026-12-15",
-   "finished_at": "2026-12-20T08:12:18+00:00",
-   "verdict": "supported",
-   "confidence": "moderate",
-   "verification": "Reviewed with qualifications",
-   "reviewed_at": "2026-12-20T20:09:11.587876+00:00",
-   "qualifications": [
-    "Qualified. The finding reproduces, its preregistered test is correctly described as close to guaranteed, and the post-hoc results (flipped pairs a median 0.2 SE apart; 8.7% of within-band pairs flipping) are sound. The qualification: the 2026 weekly series is not a clean record of results-driven movement. Between weeks 5 and 6 all ratings shifted by about 15 points, and between weeks 6 and 7 the rating spread widened from 10.0 to 11.6 points while teams with no game moved a median 5.5 points; that interval holds 31% of all flips. Part of the measured week-to-week movement therefore likely reflects a change in the model or its inputs, not football results. From week 9 on, movement is small and the 'near-tied shuffle' reading is well supported. Publication revised to say so.",
-    "Context added: weeks 5-6 (uniform shift of about 15 points, including teams that did not play) and weeks 6-7 (rating SD 10.0 to 11.6; teams on a bye moved a median 5.5 points; 31% of all flips) indicate model or input changes between those weeks; from week 9 the median weekly change is under 0.8 points [D, review script intervals.py]."
-   ],
-   "claims": [
-    {
-     "text": "Across eight weekly intervals in the 2026 production model's ratings (weeks 4-13), all 3,937 pairwise order flips occurred between teams within 1.96 approximate standard errors of each other at the earlier week (team-cluster CI 1.00 to 1.00); the preregistered rule gives supported.",
-     "label": "Pattern in the data",
-     "period": "as of 2026-12-15",
-     "teams": [],
-     "evidence": [
-      "D"
-     ]
-    },
-    {
-     "text": "The preregistered band is wide (1.96 SE of a rating difference is about 18.4 points at 4 games and 10.6 at 12 games, from a 13.28-point residual SD), so the primary share was close to guaranteed; post-hoc, flipped pairs had been a median 0.20 SE apart (90th percentile 0.67, maximum 1.79), and of 45,228 pairs within the band only 8.7% flipped by the next week (24.9% of pairs within 0.5 SE).",
-     "label": "Pattern in the data",
-     "period": "as of 2026-12-15",
-     "teams": [],
-     "evidence": [
-      "D"
-     ]
-    },
-    {
-     "text": "Descriptive: 34.5% of top-25 teams moved 3 or more places between consecutive available weeks, and the share of teams keeping the same uncertainty-tier label ranged from 0.60 (weeks 4-5) to 0.93 (weeks 11-12), with 3 to 5 tiers per week.",
-     "label": "Pattern in the data",
-     "period": "as of 2026-12-15",
-     "teams": [],
-     "evidence": [
-      "D"
-     ]
-    },
-    {
-     "text": "Weekly ratings or rankings for 2016-2024 are not retained, and the 2026 weekly order here is by rating, not by the published rank score; season-to-season tier stability is unknown.",
-     "label": "Open question",
-     "period": "as of 2026-12-15",
-     "teams": [],
-     "evidence": [
-      "U"
-     ]
-    },
-    {
-     "text": "Inference for the public app: present weekly rank changes inside a tier as shuffles among near-tied teams, and show tiers rather than exact ranks where differences are within uncertainty.",
-     "label": "Open question",
-     "period": "as of 2026-12-15",
-     "teams": [],
-     "evidence": [
-      "D"
-     ]
-    }
-   ],
-   "method": "Workbook RatingHistory: the production model's 2026 rating per team per week (weeks 1-7, 9-13 retained; weeks 4-13 used, teams with >= 3 games). Order by rating (weekly rank scores not retained). SE per team = residual SD (13.28 points, FBS-vs-FBS completed games against the final report ratings) / sqrt(games played). For eight consecutive available intervals, every pair whose order flipped; share flipped within 1.96 SE_diff at the earlier week; team-cluster bootstrap. Descriptive: top-25 moves of 3+ places, tier stability. Post-hoc: distance of flipped pairs in SE units, flip rate among close pairs. Seven teams appear under older spellings before week 9 and drop from those intervals.",
-   "limitations": [
-    "The primary test had little power to fail: the band is wider than any plausible one-week rating move [D, I].",
-    "The SE approximation ignores the model's shrinkage toward its preseason prior (which narrows true uncertainty, especially early) and opponent-estimation error (which widens it) [I].",
-    "Rating order is not the published ranking order, which adds projected wins; weekly rank scores are not retained [U].",
-    "Week 8 is missing from the history; the 7-9 interval spans two weeks [D].",
-    "Seven teams appear under older spellings before week 9 and are excluded from those intervals [D]."
-   ],
-   "open_questions": [
-    "Weekly rank-score history and 2016-2024 weekly ratings would allow the full question; a model-based rating uncertainty would replace the approximation."
-   ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/f4695f29ba68516744abebca2d5fd4f1fdb24614/research/autonomous/cycles/C-20261220T0810Z-Q-030.json",
-   "version": 1
-  },
-  {
    "id": "C-20261220T0408Z-Q-016",
    "headline": "Close-game fourth-quarter performance over half a season told little about the rest of it, 2016-2026",
    "summary": "Across 939 FBS team-seasons, how much better or worse an offense played in close fourth quarters than in the rest of its games in the first half of a season said almost nothing about the second half. About 42 such plays per half are mostly chance, so whether coaching staffs have a lasting late-game edge remains an open question; in-game adjustments were not measured.",
@@ -2102,92 +2021,6 @@
    "version": 1
   },
   {
-   "id": "C-20261217T0810Z-Q-026",
-   "headline": "Neighbouring teams in the 2026 rankings were effectively tied, separated by rating or by wins",
-   "summary": "In the published 2026 rankings, each team placed just above a neighbour had either the better rating or more wins, but not both: the rating separated 84 of 137 such pairs and wins 53. By an approximate measure of rating uncertainty, no neighbouring order was clear; a top-25 team typically stood clearly above teams only about 16 places lower. The uncertainty measure is an estimate.",
-   "question": "For adjacent pairs in the published 2026 rankings, which ranking-score components most often decide the order of the two teams, and how often is the order within the components' own uncertainty?",
-   "categories": [
-    "accountability"
-   ],
-   "teams": [
-    "Georgia",
-    "Utah"
-   ],
-   "scope": "team",
-   "period": "as of 2026-12-15",
-   "finished_at": "2026-12-17T08:11:46+00:00",
-   "verdict": "supported",
-   "confidence": "moderate",
-   "verification": "Independently reviewed",
-   "reviewed_at": "2026-12-19T04:08:51.732836+00:00",
-   "qualifications": [],
-   "claims": [
-    {
-     "text": "Of 137 adjacent pairs in the published 2026 rankings (report generated 2026-12-15), the higher-ranked team led on rating but trailed or tied on projected wins in 84, and led on projected wins but trailed on rating in 53; in no pair did one team lead on both. In the top 25 pairs the split was 12 rating, 13 wins.",
-     "label": "Pattern in the data",
-     "period": "as of 2026-12-15",
-     "teams": [],
-     "evidence": [
-      "D"
-     ]
-    },
-    {
-     "text": "Example: Georgia ranked first above Utah because of its higher rating (31.9 vs 20.7), although Utah had more projected wins (13 vs 12); both FBS in 2026.",
-     "label": "Documented",
-     "period": "as of 2026-12-15",
-     "teams": [
-      "Georgia",
-      "Utah"
-     ],
-     "evidence": [
-      "C",
-      "D"
-     ]
-    },
-    {
-     "text": "Using an approximate rating uncertainty (game-residual SD 13.28 points over 775 FBS-vs-FBS games, rating SE = SD / sqrt(games)), all 137 adjacent score differences were within 1.96 standard errors and 136 within one; the median was 0.08 standard errors.",
-     "label": "Pattern in the data",
-     "period": "as of 2026-12-15",
-     "teams": [],
-     "evidence": [
-      "D"
-     ]
-    },
-    {
-     "text": "Post-hoc: a top-25 team's ranking score exceeded a lower team's by more than 1.96 standard errors only about 16 places further down (median; range 3 to 23); Georgia's lead was clear over the team three places below it.",
-     "label": "Pattern in the data",
-     "period": "as of 2026-12-15",
-     "teams": [
-      "Georgia"
-     ],
-     "evidence": [
-      "D"
-     ]
-    },
-    {
-     "text": "Inference for the public app: show neighbouring ranks as effectively tied, and explain an adjacent order by naming the trade-off (better rating vs more wins) rather than presenting it as a clear superiority.",
-     "label": "Open question",
-     "period": "as of 2026-12-15",
-     "teams": [],
-     "evidence": [
-      "D"
-     ]
-    }
-   ],
-   "method": "137 adjacent pairs in the published 2026 ranking (138 teams). Score difference split into wins, rating and tie-break contributions; each pair classified by which component favoured the higher team. Uncertainty approximated (none is published): residual SD of margin over 775 completed FBS-vs-FBS games using the report's ratings and 3.0-point home edge (13.28 points); rating SE = SD / sqrt(games); converted to score units by the rating-contribution slope (0.0433 per rating point); projected wins treated as fixed. Post-hoc (no verdict weight): ranking places needed before a lower team's score is clearly below.",
-   "limitations": [
-    "The uncertainty is an approximation: the published rating shrinks toward a preseason prior, which reduces its game-to-game noise, so the true SE may be smaller; opponent-strength estimation error is ignored, which would make it larger [I].",
-    "The residual SD is computed in-sample from the same ratings, which understates out-of-sample error [I].",
-    "Projected wins are treated as fixed; with the regular season complete this is nearly exact, but any unplayed game would add uncertainty [I].",
-    "The finding describes the 2026 ranking formula as published; it says nothing about whether rating or wins should carry more weight [I]."
-   ],
-   "open_questions": [
-    "A published, model-based uncertainty for the rating (e.g. from the production engine) would replace this approximation [U]."
-   ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/f4695f29ba68516744abebca2d5fd4f1fdb24614/research/autonomous/cycles/C-20261217T0810Z-Q-026.json",
-   "version": 1
-  },
-  {
    "id": "C-20261217T0408Z-Q-027",
    "headline": "James Madison moves from the Sun Belt to the American Conference on July 1, 2027",
    "summary": "The American Conference and the Sun Belt both announced on Nov. 19, 2026 that James Madison changes conferences on July 1, 2027, a year earlier than first planned. Neither named another school or a Sun Belt replacement. Other conferences' 2027 lineups were not fully checked, so further changes remain possible.",
@@ -2303,102 +2136,6 @@
     "2027 FBS postseason eligibility of transitioning programs [U]."
    ],
    "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/f4695f29ba68516744abebca2d5fd4f1fdb24614/research/autonomous/cycles/C-20261217T0408Z-Q-027.json",
-   "version": 1
-  },
-  {
-   "id": "C-20261216T2008Z-Q-024",
-   "headline": "2026 preseason ratings tracked the season fairly well; returning production looked over-credited",
-   "summary": "For 136 FBS teams, 2026 preseason ratings correlated about 0.76 with ratings built only from 2026 results through late November, missing by about 7 points per team on average. Teams with more returning production did somewhat worse than expected. With one season of data that pattern is only suggestive and is not enough to change the formula.",
-   "question": "How closely did the frozen 2026 preseason priors track the 2026 end-of-regular-season ratings for FBS teams, and which prior inputs (previous rating, recruited talent, returning production, new head coach) carried the largest errors?",
-   "categories": [
-    "accountability"
-   ],
-   "teams": [
-    "Oklahoma State",
-    "Wake Forest"
-   ],
-   "scope": "team",
-   "period": "2026-08-01–2026-11-29 seasons",
-   "finished_at": "2026-12-16T20:14:06+00:00",
-   "verdict": "mixed",
-   "confidence": "low",
-   "verification": "Independently reviewed",
-   "reviewed_at": "2026-12-17T00:10:14.404392+00:00",
-   "qualifications": [],
-   "claims": [
-    {
-     "text": "For 136 FBS teams, the frozen 2026 preseason prior correlated 0.759 (Spearman 0.739) with the results-only rating after the 2026 regular season; RMSE 7.39 points raw and 6.91 after linear calibration (target = 2.45 + 0.884 x prior), against a target SD of 10.62.",
-     "label": "Pattern in the data",
-     "period": "2026-08-01–2026-11-29 seasons",
-     "teams": [],
-     "evidence": [
-      "D"
-     ]
-    },
-    {
-     "text": "Calibrated 2026 error fell by 1.47 points per SD of returning-production z (team bootstrap CI -2.64 to -0.21): teams with more returning production did worse than the prior expected, so its +1.60 weight over-credited returning production in 2026.",
-     "label": "Pattern in the data",
-     "period": "2026-08-01–2026-11-29 seasons",
-     "teams": [],
-     "evidence": [
-      "D"
-     ]
-    },
-    {
-     "text": "Error coefficients for the other inputs had intervals including zero: last rating +0.84 per SD (CI -0.81 to 2.26), talent z -0.36 (CI -1.85 to 1.59), new head coach +1.38 points (CI -1.46 to 4.31; 32 teams); no input had the largest |coefficient| in 90% of resamples (new head coach 45%, returning production 40%), so the preregistered rule gives mixed.",
-     "label": "Pattern in the data",
-     "period": "2026-08-01–2026-11-29 seasons",
-     "teams": [],
-     "evidence": [
-      "D"
-     ]
-    },
-    {
-     "text": "The largest calibrated misses were Wake Forest (prior 0.9, results-only 23.7) and Oklahoma State (prior -10.5, results-only 13.4), both FBS in 2026.",
-     "label": "Documented",
-     "period": "2026-08-01–2026-11-29 seasons",
-     "teams": [
-      "Oklahoma State",
-      "Wake Forest"
-     ],
-     "evidence": [
-      "C",
-      "D"
-     ]
-    },
-    {
-     "text": "Against ratings that shrink toward the prior (workbook adaptive final, Nov 29; production report, Dec 14) the correlation is about 0.87 and the returning-production coefficient about -1.4, the same direction; these targets overstate prior accuracy because they contain the prior.",
-     "label": "Pattern in the data",
-     "period": "2026-08-01–2026-11-29 seasons",
-     "teams": [],
-     "evidence": [
-      "D"
-     ]
-    },
-    {
-     "text": "Inference for the 2027 prior feed: returning production is the input to watch; one season does not justify re-weighting, which would need the chronological paired validation the production module requires.",
-     "label": "Open question",
-     "period": "2026-08-01–2026-11-29 seasons",
-     "teams": [],
-     "evidence": [
-      "D",
-      "I"
-     ]
-    }
-   ],
-   "method": "136 FBS teams with a frozen 2026 prior (PreseasonPrior tab) and a results-only rating (Results SOS tab, built from 2026 games only, no prior). Correlation and linear calibration of target on prior; calibrated error regressed on standardised last rating, talent z, returning-production z and the new-head-coach flag; team bootstrap 2,000 reps (seed 20261216). Secondary targets (descriptive): the workbook's adaptive final rating (Nov 29) and the production report rating (2026-12-14), both of which shrink toward the prior. Inspecting tab headers before analysis exposed the first two results-only rows (Boston College, California); no other outcome was seen.",
-   "limitations": [
-    "One season, 136 teams: a single year's mis-weighting can be noise; the formula was fitted on 2016-2025 and may be right on average [I].",
-    "Returning production z and last rating are correlated with each other and with talent; coefficients on correlated inputs are unstable [I].",
-    "The results-only rating uses a tiny stabiliser and FCS opponents at a fixed rating; its own noise inflates RMSE and attenuates correlations [I].",
-    "The returning-production and talent inputs' source dates are not verified in this cycle; whether they were frozen before the season is taken from the workbook as given [U].",
-    "The largest misses (Wake Forest, Oklahoma State, Georgia Southern) are not explained by any input; most error is team-specific [D]."
-   ],
-   "open_questions": [
-    "Whether the 2026 returning-production over-weighting recurs across seasons (needs priors for other seasons) [U].",
-    "Owner interpretation of whether the 2025 end-rating field of the frozen 2026 prior falls outside R-2025-W6-14 (escalated) [U]."
-   ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/f4695f29ba68516744abebca2d5fd4f1fdb24614/research/autonomous/cycles/C-20261216T2008Z-Q-024.json",
    "version": 1
   },
   {
@@ -3564,6 +3301,18 @@
  ],
  "withdrawn": [],
  "held": [
+  {
+   "id": "C-20261216T2008Z-Q-024",
+   "reason": "fails the governance checker: data: data/season-2026-report.json hash does not match the file"
+  },
+  {
+   "id": "C-20261217T0810Z-Q-026",
+   "reason": "fails the governance checker: data: data/season-2026-report.json hash does not match the file"
+  },
+  {
+   "id": "C-20261220T0810Z-Q-030",
+   "reason": "fails the governance checker: data: data/season-2026-report.json hash does not match the file"
+  },
   {
    "id": "C-20261224T0808Z-Q-025-S1-S1",
    "reason": "awaiting independent review (researcher_finding)"
