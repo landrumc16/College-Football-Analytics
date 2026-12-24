@@ -358,6 +358,24 @@
     "mechanism": "a refused or failed build leaves the last published file in place; the next hourly run rebuilds from the journal",
     "reference": "src/cfb_analytics/research_publication.py"
    }
+  },
+  {
+   "id": "operations.weekly_review",
+   "module": "cfb_analytics.weekly_review",
+   "workflow": "weekly-review.yml",
+   "priority": "background",
+   "when": "weekly, Sunday 22:41 UTC, before the Monday independent review",
+   "outputs": [
+    "docs/operations/weekly-reviews/<date>.md",
+    "owner-attention issue"
+   ],
+   "budget": {
+    "cfbd_calls_per_month": 0
+   },
+   "recovery": {
+    "mechanism": "a failed review is re-run by manual dispatch; the next weekly run reviews its full window again",
+    "reference": ".github/workflows/weekly-review.yml"
+   }
   }
  ]
 }
