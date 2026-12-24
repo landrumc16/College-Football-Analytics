@@ -52,8 +52,10 @@ try {
     if (rows > 12) assert.ok(frame.h < frame.sh, `${label}: a long timeline scrolls inside its frame`)
     // An archived season.
     await recap.getByLabel('Recap Season').selectOption(String(OLDER))
+    // Wait for the archived file itself (a headline can read the same in two seasons).
+    await recap.locator('.season-recap-status', { hasText: 'Final · archived' }).waitFor()
     await recap.getByText(older.headline.text, { exact: true }).waitFor()
-    assert.match(await recap.innerText(), /Final · archived/, `${label}: archived season says so`)
+    assert.match(await recap.locator('.season-recap-facts').innerText(), new RegExp(`${older.regular_season.wins}–${older.regular_season.losses}`), `${label}: archived season record`)
     // The reserved 2025 season shows results and history, with model expectations withheld.
     await recap.getByLabel('Recap Season').selectOption('2025')
     await recap.getByText('Withheld', { exact: true }).waitFor()
