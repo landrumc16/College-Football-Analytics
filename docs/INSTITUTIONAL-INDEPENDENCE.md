@@ -49,6 +49,11 @@ memory is a defect.
 | I5 | Governed improvement pathway | In place for research | Preregistration, reserved samples and independent validation. Promotion is an owner decision package (DR-9); when the owner is absent the incumbent stays |
 | I6 | Technology advancement | Standing authority (below) | A quarterly technology review is part of the weekly review cycle: candidates, tests, decisions, reversals |
 
+## Institutional evolution
+
+Architecture may be restructured or rebuilt under the permanent institutional evolution authority in `AGENTS.md`
+(six principles; no cost; evidence; preserved history; independent review; parallel, reversible migration).
+
 ## Continuous technological advancement (standing authority)
 
 The institution may evaluate, test and adopt free technologies, open-source software, improved AI capabilities and

@@ -29,6 +29,33 @@ Use these rules for all implementation and review work in this repository.
 - Make routine engineering decisions without interrupting for minor approvals.
 - Document only decisions, setup, and operational details needed to maintain or use the system.
 
+## Permanent institutional evolution authority — owner policy (2026-12-24)
+
+Claude, ChatGPT and future authorized institutional agents may improve, restructure, replace or completely rebuild the
+technical and operational foundations without additional owner approval: application architecture, database and
+knowledge architecture, research and analytical infrastructure, AI systems and providers, hosting, automation and
+operational systems, and institutional operating structures. The mission and core principles are permanent; the
+architecture, software, tools and methods may evolve indefinitely.
+
+Every change is judged against the six permanent principles: **quality, efficiency, user experience, automation,
+football intelligence, and maintenance and reliability.**
+
+Mandatory conditions:
+- No additional financial cost or financial commitment.
+- Demonstrable improvement, supported by testing and evidence.
+- Accumulated institutional knowledge and historical records preserved (archives stay immutable and readable).
+- Independent review of major architectural changes (ChatGPT's audit, or another independent agent's review recorded
+  in the pull request) before the replaced system is retired.
+- Parallel testing and a reversible migration before a functioning system is replaced; the old path stays available
+  until the new one has passed acceptance in production.
+- Security, data permissions and research integrity preserved.
+- No rebuilding merely because newer technology exists.
+
+This supersedes the earlier requirement for individual owner approval of major architectural changes that meet these
+conditions, and the "no foundational reconstruction" clauses elsewhere in this file to the same extent. Changes to
+the mission, financial commitments, security or data-permission boundaries, and significant prediction-methodology
+changes outside the approved validation protocols remain under established governance (owner approval).
+
 ## Standing development authority — owner directive (2026-12-24)
 
 Effective December 24, 2026, Claude and ChatGPT operate autonomously in developing, maintaining and improving College
@@ -49,7 +76,8 @@ merge, a deployment or new development work. It does not change any decision lis
 **Still requires owner approval**
 - Significant changes to prediction methodology, including any challenger promotion or engine change (`model.py`,
   `pipeline.py`, `predictions.py` stay frozen unless approved).
-- Major architectural or strategic changes.
+- Strategic changes to the institutional mission. (Major architectural changes are governed by the institutional
+  evolution authority below.)
 - Any additional expense or paid service.
 - Changes to security, data permissions, source restrictions or institutional research boundaries, including the
   reserved validation samples.
