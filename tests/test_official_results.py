@@ -46,6 +46,7 @@ def test_a_verified_official_final_completes_a_pending_game_and_the_input_is_rea
     assert (g['completed'], g['home_score'], g['away_score']) == (True, 31, 28)
     r = out['official_results']
     assert r['ready'] and r['verified_at'] == NOW.isoformat() and r['overdue_fbs_games'] == []
+    assert r['status'] == 'current' and r['schedule_current'] and not r['season_complete'] and r['reasons'] == []
     assert r['applied'][0]['tier'] == 'two_source' and r['applied'][0]['publishers'] == ['big12sports.com', 'texastech.com']
     assert out['retrieved_at'] == SNAP['retrieved_at'] and r['cfbd_retrieved_at'] == SNAP['retrieved_at']
     assert out['summary']['completed'] == 2 and SNAP['games'][0]['completed'] is False   # the input is not modified
@@ -72,11 +73,38 @@ def test_unverified_conflicting_or_disputed_finals_are_never_applied(tmp_path):
     assert finals == {} and disputed == [1]
 
 
-def test_cfbd_results_are_never_changed_and_disagreements_are_listed(tmp_path):
-    finals, _ = off.eligible_finals(inbox(tmp_path, final(2, 'Kansas', 'Miami (FL)', 21, 24)))
+def test_cfbd_results_are_never_changed_and_a_disagreement_blocks_readiness(tmp_path):
+    finals, _ = off.eligible_finals(inbox(tmp_path, final(1, 'Texas Tech', 'Utah', 31, 28), final(2, 'Kansas', 'Miami (FL)', 21, 24)))
     out = off.apply(SNAP, finals, FBS, now=NOW)
     g = next(g for g in out['games'] if g['game_id'] == 2)
-    assert (g['home_score'], g['away_score']) == (20, 24) and out['official_results']['cfbd_disagreements'] == [2]
+    r = out['official_results']
+    assert (g['home_score'], g['away_score']) == (20, 24) and r['cfbd_disagreements'] == [2]
+    assert r['ready'] is False and r['status'] == 'incomplete' and any('disagree with CFBD' in x for x in r['reasons'])
+
+
+def test_conflicting_verified_finals_for_a_scheduled_fbs_game_block_readiness(tmp_path):
+    finals, disputed = off.eligible_finals(inbox(tmp_path, final(1, 'Texas Tech', 'Utah', 31, 28),
+                                                 final(1, 'Texas Tech', 'Utah', 28, 31, observed='2027-09-06T04:00:00+00:00')))
+    early = datetime(2027, 9, 6, 3, tzinfo=timezone.utc)
+    r = off.apply(SNAP, finals, FBS, now=early, disputed=disputed)['official_results']
+    assert r['ready'] is False and any('conflicting verified finals' in x for x in r['reasons'])
+    # A disputed game that is not on the schedule (e.g. a bowl) does not affect the ratings input.
+    assert off.apply(SNAP, {}, FBS, now=early, disputed=[999])['official_results']['ready'] is True
+
+
+def test_every_listed_game_having_a_result_is_not_enough_when_the_schedule_is_outdated(tmp_path):
+    """Owner directive (2026-12-24): an outdated schedule can miss added or moved games, so completeness of its own
+    list proves nothing. In season it must be at most seven days old; afterwards, retrieved after the last FBS game."""
+    finals, _ = off.eligible_finals(inbox(tmp_path, final(1, 'Texas Tech', 'Utah', 31, 28),
+                                          final(3, 'Kansas', 'Texas Tech', 10, 3, observed='2027-09-13T04:00:00+00:00')))
+    later = datetime(2027, 9, 14, 12, tzinfo=timezone.utc)          # 13 days after retrieval; every listed game final
+    r = off.apply(SNAP, finals, FBS, now=later)['official_results']
+    assert r['overdue_fbs_games'] == [] and r['ready'] is False and not r['schedule_current'] and not r['season_complete']
+    assert any('schedule not refreshed' in x for x in r['reasons'])
+    final_schedule = {**SNAP, 'retrieved_at': '2027-12-15T00:00:00+00:00',
+                      'games': [{**g, 'completed': True, 'home_score': 1, 'away_score': 0} for g in SNAP['games']]}
+    r = off.apply(final_schedule, {}, FBS, now=datetime(2028, 1, 20, tzinfo=timezone.utc))['official_results']
+    assert r['ready'] and r['season_complete'] and r['status'] == 'complete_regular_season'
 
 
 def test_a_final_observed_before_kickoff_or_for_other_teams_is_not_applied(tmp_path):
@@ -108,8 +136,11 @@ def test_the_report_builder_uses_the_verification_time_and_refuses_an_incomplete
     assert done.returncode == 0, done.stderr[-2000:]
     rebuilt, published = json.loads((tmp_path / 'season-2026-report.json').read_text()), json.loads(report.read_text())
     fresh = rebuilt['data_freshness']
-    assert fresh['source'] == 'cfbd_retained_with_official_finals' and fresh['retrieved_at'] == official['official_results']['verified_at']
-    assert fresh['cfbd_retrieved_at'] == snapshot['retrieved_at'] and rebuilt['retrieved_at'] == snapshot['retrieved_at']
+    assert fresh['source'] == 'cfbd_retained_with_official_finals'
+    assert fresh['ratings_inputs_verified_at'] == official['official_results']['verified_at']
+    assert fresh['ratings_inputs_status'] == 'complete_regular_season'       # 2026: retrieved after the last game
+    # The detailed statistics keep the CFBD date: verified results never make them look current.
+    assert fresh['retrieved_at'] == snapshot['retrieved_at'] and rebuilt['retrieved_at'] == snapshot['retrieved_at']
     rank = lambda r: {t['team']: (t['rank'], round(t['rating'], 9)) for t in r['rankings']}
     pick = lambda r: {p['game_id']: (round(p['home_margin'], 9), round(p['home_win_probability'], 9)) for p in r['predictions']}
     assert rank(rebuilt) == rank(published) and pick(rebuilt) == pick(published)

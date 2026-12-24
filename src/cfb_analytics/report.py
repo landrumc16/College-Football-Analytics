@@ -106,8 +106,11 @@ def main():
         result["data_freshness"] = {"status": "current", "retrieved_at": snapshot_data["retrieved_at"],
                                     "data_changed_at": snapshot_data.get("data_changed_at")}
         if official is not None:
-            result["data_freshness"].update(retrieved_at=official["verified_at"], source="cfbd_retained_with_official_finals",
-                                            cfbd_retrieved_at=official.get("cfbd_retrieved_at"),
+            # Two separate dates: the ratings inputs (results) were verified at verified_at; the comprehensive
+            # statistics stay as of the CFBD retrieval (retrieved_at above, unchanged).
+            result["data_freshness"].update(source="cfbd_retained_with_official_finals",
+                                            ratings_inputs_verified_at=official["verified_at"],
+                                            ratings_inputs_status=official.get("status"),
                                             official_finals_applied=len(official.get("applied", [])))
         history = archive_pending(history, result, snapshot_data)
         result["performance"] = build_performance_against_expectations(

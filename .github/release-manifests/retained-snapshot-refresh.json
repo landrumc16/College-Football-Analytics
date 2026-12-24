@@ -16,8 +16,8 @@
       "reason": "When the quota is withheld and the snapshot is retained, the step reports retained=true so the workflow keeps the published report instead of rebuilding it from the same data"
     },
     "src/cfb_analytics/report.py": {
-      "sha256": "59899ce00bff37d19ff199a626befb9c8206d38a7643d629bc3a6a68eba0acb9",
-      "reason": "Accepts the official-results input only when ready; its verification time is the freshness checked by the 72-hour rule and recorded in data_freshness with the CFBD retrieval time; top-level retrieved_at (pregame provenance) unchanged"
+      "sha256": "c252bbc84ac67a5cfae9d42c95b37c2815d94f48bf9c4fac5786388ae74f2b5f",
+      "reason": "Accepts the official-results input only when ready; the ratings inputs' verification time is checked by the 72-hour rule and recorded as ratings_inputs_verified_at, while data_freshness.retrieved_at keeps the CFBD date of the detailed statistics; top-level retrieved_at (pregame provenance) unchanged"
     }
   }
 }

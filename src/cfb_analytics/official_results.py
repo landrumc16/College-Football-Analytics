@@ -11,8 +11,15 @@ Rules:
   teams and an observation after kickoff. Each applied game keeps its tier and publishers.
 - A game with two verified finals that disagree is not applied (disputed).
 - A result CFBD already has is never changed; an official disagreement with it is listed, not applied.
-- ``ready`` (recalculate) only when no FBS game whose kickoff was over five hours ago is still without a result: an
-  incomplete input never produces a report that looks current. ``verified_at`` is then the time completeness was checked.
+- ``ready`` (recalculate) only when ALL of these hold; otherwise ``reasons`` says why and the published report is kept:
+  1. no FBS game whose kickoff was over five hours ago is still without a result;
+  2. the schedule itself can be trusted: it was retrieved after the regular season's last FBS game (a final schedule,
+     ``complete_regular_season``), or, in season, it is at most seven days old. Every listed game having a result
+     says nothing about games added or moved since the schedule was retrieved;
+  3. no unresolved discrepancy: no official final disagrees with a CFBD result, and no scheduled FBS game has
+     verified finals that disagree with each other.
+  ``verified_at`` is then the time these checks passed. It dates the ratings inputs (results) only: the comprehensive
+  statistics remain as of the CFBD retrieval, and the report keeps that date separately.
 The methodology is unchanged; CFBD's next snapshot replaces this input entirely.
 """
 from __future__ import annotations
@@ -26,6 +33,7 @@ from pathlib import Path
 
 TIERS = ("two_source", "official")
 OVERDUE_AFTER = timedelta(hours=5)
+SCHEDULE_MAX_AGE = timedelta(days=7)        # in season: an older schedule may miss added or moved games
 # The CFBD spellings of four FBS schools (as in report.py).
 ALIASES = {"Miami": "Miami (FL)", "App State": "Appalachian State", "Sam Houston": "Sam Houston State", "UL Monroe": "ULM"}
 
@@ -83,10 +91,29 @@ def apply(snapshot: dict, finals: dict, fbs: set, now: datetime | None = None, d
         if (not game.get("completed") and (is_fbs(game["home"]) or is_fbs(game["away"]))
                 and kickoff and now - kickoff > OVERDUE_AFTER):
             overdue.append(game["game_id"])
-    ready = not overdue
+    fbs_games = [g for g in out["games"] if is_fbs(g["home"]) or is_fbs(g["away"])]
+    fbs_ids = {g["game_id"] for g in fbs_games}
+    disputed_fbs = [gid for gid in disputed if gid in fbs_ids]
+    retrieved = _time(snapshot.get("retrieved_at"))
+    kickoffs = [k for k in (_time(g.get("start_date")) for g in fbs_games) if k]
+    season_complete = bool(retrieved and kickoffs and retrieved > max(kickoffs) + OVERDUE_AFTER
+                           and all(g.get("completed") for g in fbs_games))
+    schedule_current = bool(retrieved and now - retrieved <= SCHEDULE_MAX_AGE)
+    reasons = []
+    if overdue:
+        reasons.append(f"{len(overdue)} FBS game(s) past kickoff without a verified result")
+    if not (season_complete or schedule_current):
+        reasons.append("schedule not refreshed: retrieved more than 7 days ago during the season, so added or moved games could be missing")
+    if disagreements:
+        reasons.append(f"{len(disagreements)} official result(s) disagree with CFBD")
+    if disputed_fbs:
+        reasons.append(f"{len(disputed_fbs)} scheduled FBS game(s) with conflicting verified finals")
+    ready = not reasons
+    status = ("complete_regular_season" if season_complete else "current") if ready else "incomplete"
     out["official_results"] = {
         "cfbd_retrieved_at": snapshot.get("retrieved_at"), "applied": applied, "disputed": list(disputed),
-        "cfbd_disagreements": disagreements, "overdue_fbs_games": overdue, "ready": ready,
+        "cfbd_disagreements": disagreements, "overdue_fbs_games": overdue, "schedule_current": schedule_current,
+        "season_complete": season_complete, "status": status, "reasons": reasons, "ready": ready,
         "verified_at": now.isoformat() if ready else None}
     if applied:
         out["summary"] = {**out.get("summary", {}), "completed": sum(1 for g in out["games"] if g["completed"]),
@@ -108,6 +135,8 @@ def main():
     args.output.write_text(json.dumps(result, indent=2) + "\n")
     receipt = {k: (len(v) if isinstance(v, list) else v) for k, v in result["official_results"].items()}
     print(json.dumps(receipt))
+    for reason in result["official_results"]["reasons"]:
+        print(f"::warning::Ratings not recalculated from official finals: {reason}")
     if os.getenv("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as out:
             out.write(f"ready={'true' if result['official_results']['ready'] else 'false'}\nsnapshot={args.output}\n")

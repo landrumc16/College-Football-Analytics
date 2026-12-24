@@ -4,7 +4,7 @@
 
 export type FreshnessState = 'current' | 'delayed' | 'awaiting' | 'unavailable'
 export type FreshnessItem = { area: string; text: string; state: FreshnessState }
-type Report = { retrieved_at?: string | null; generated_at?: string | null; data_freshness?: { retrieved_at?: string | null; source?: string; official_finals_applied?: number }
+type Report = { retrieved_at?: string | null; generated_at?: string | null; data_freshness?: { retrieved_at?: string | null; source?: string; official_finals_applied?: number; ratings_inputs_verified_at?: string | null; ratings_inputs_status?: string | null }
   summary?: { upcoming_games?: number } }
 type Polls = { poll_weeks?: Record<string, number>; ap_published_at?: string; coaches_published_at?: string
   cfp_published_at?: string; cfp_week?: number } | null
@@ -46,6 +46,26 @@ export function statisticsCheckedAt(report: Report): string | null {
   return report.data_freshness?.retrieved_at || report.retrieved_at || null
 }
 
+/** When the ratings inputs (game results) were last verified. While CFBD is unavailable the report can be rebuilt from
+ *  its retained results plus verified official finals (official_results.py); those results then carry their own
+ *  verification time, separate from the detailed statistics, which keep the CFBD date. Otherwise the two are the same. */
+export function ratingsInputsAt(report: Report): string | null {
+  return report.data_freshness?.ratings_inputs_verified_at || statisticsCheckedAt(report)
+}
+
+/** The freshness warning's text: scores, ratings inputs and detailed statistics, each with its own date. */
+export function freshnessWarningText(report: Report, scoresAt: string | null, now = Date.now()): string {
+  const stats = statisticsCheckedAt(report)
+  const inputs = report.data_freshness?.ratings_inputs_verified_at
+  const at = (iso: string) => new Date(iso).toLocaleString()
+  const scoresCurrent = !!scoresAt && !!stats && Date.parse(scoresAt) > Date.parse(stats) && now - Date.parse(scoresAt) <= 72 * 36e5
+  if (!scoresCurrent) return 'This report was retrieved more than 72 hours ago (or has a future timestamp). Rankings and forecasts may be outdated.'
+  const scores = `Scores and results are current (verified ${at(scoresAt as string)}).`
+  if (inputs && now - Date.parse(inputs) <= 72 * 36e5)
+    return `${scores} Rankings and forecasts were recalculated from game results verified complete on ${at(inputs)}. Detailed team statistics use data checked ${at(stats as string)} and may be outdated.`
+  return `${scores} Rankings, team statistics and forecasts use data checked ${at(stats as string)} and may be outdated.`
+}
+
 /** When a CFP release counts as overdue if it is still not published (release time + grace). */
 export function cfpOverdueAt(release: string): number {
   const d = new Date(`${release}T00:00:00Z`)
@@ -76,14 +96,21 @@ export function freshness(report: Report, polls: Polls, now: Date, status?: Moni
     items.push({ area: 'Scores and records', text: `checked ${when(checked)}${hours > STALE_HOURS ? ' (update delayed)' : ''}`, state: hours > STALE_HOURS ? 'delayed' : 'current' })
   }
   const stats = statisticsCheckedAt(report)
-  if (!report.generated_at || !stats) items.push({ area: 'Model rankings and projections', text: 'not published', state: 'unavailable' })
-  else {
+  const inputs = ratingsInputsAt(report)
+  const lateAt = (iso: string) => (now.getTime() - new Date(iso).getTime()) / 36e5 > STALE_HOURS
+  if (!report.generated_at || !stats || !inputs) items.push({ area: 'Model rankings and projections', text: 'not published', state: 'unavailable' })
+  else if (report.data_freshness?.ratings_inputs_verified_at) {
+    // Rebuilt from the retained CFBD results plus verified official finals: judged by when those results were verified
+    // complete; the detailed statistics are a separate row with their own (older) date.
+    const late = lateAt(inputs)
+    const season = report.data_freshness.ratings_inputs_status === 'complete_regular_season' ? ', complete regular season' : ''
+    items.push({ area: 'Model rankings and projections', text: `game results verified complete ${when(inputs)} (official finals, ${report.data_freshness.official_finals_applied ?? 0} applied to the retained CFBD results${season})${late ? ' (update delayed)' : ''}; recalculated ${when(report.generated_at)}`,
+      state: late ? 'delayed' : 'current' })
+    items.push({ area: 'Detailed team statistics', text: `data checked ${when(stats)}${lateAt(stats) ? ' (update delayed)' : ''}`, state: lateAt(stats) ? 'delayed' : 'current' })
+  } else {
     // Judged by the data they use, never by the recalculation time or by scores published since.
-    const late = (now.getTime() - new Date(stats).getTime()) / 36e5 > STALE_HOURS
-    // Rebuilt from the retained CFBD results plus verified official finals (official_results.py): say so.
-    const official = report.data_freshness?.source === 'cfbd_retained_with_official_finals'
-      ? ` (official finals, ${report.data_freshness.official_finals_applied ?? 0} applied to the retained CFBD results)` : ''
-    items.push({ area: 'Model rankings and projections', text: `based on data checked ${when(stats)}${official}${late ? ' (update delayed)' : ''}; recalculated ${when(report.generated_at)}`,
+    const late = lateAt(stats)
+    items.push({ area: 'Model rankings and projections', text: `based on data checked ${when(stats)}${late ? ' (update delayed)' : ''}; recalculated ${when(report.generated_at)}`,
       state: late ? 'delayed' : 'current' })
   }
   for (const [area, key, published] of [['AP Poll', 'ap_top25', polls?.ap_published_at], ['Coaches Poll', 'coaches_top25', polls?.coaches_published_at]] as const) {
