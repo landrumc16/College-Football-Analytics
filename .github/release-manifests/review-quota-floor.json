@@ -1,0 +1,10 @@
+{
+  "release": "Weekly review: a freshness alert consisting only of the CFBD quota floor is expected maintenance, not owner attention; any other or unreadable alert still escalates",
+  "head_ref": "ops/review-quota-floor",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/weekly_review.py": {"sha256": "94400f716a884024b4f08a05fd80b94bcc52b4e851e1d2ddfbebbbf2dcc533d3", "reason": "Classifies quota-floor-only freshness alerts as expected maintenance"}
+  }
+}

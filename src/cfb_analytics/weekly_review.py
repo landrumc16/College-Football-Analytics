@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import os
 from collections import Counter
 from datetime import datetime, timedelta, timezone
@@ -176,6 +177,19 @@ def research(github, now, days=7):
     return out, problems
 
 
+EXPECTED_ALERTS = {"quota-floor"}
+_MARKER = re.compile(r"<!-- freshness-status (\{.*?\}) -->", re.S)
+
+
+def freshness_alert_keys(body):
+    """Alert keys from the freshness issue's machine-readable block; [] when it cannot be read (then escalated)."""
+    m = _MARKER.search(body)
+    try:
+        return sorted({a["key"] for a in json.loads(m.group(1))["alerts"]}) if m else []
+    except (ValueError, KeyError, TypeError):
+        return []
+
+
 def maintenance(github, now):
     problems = []
     try:
@@ -184,9 +198,18 @@ def maintenance(github, now):
     except Exception as error:
         return {"error": str(error)[:100]}, []
     alert = next((i for i in issues if i.get("title") == "Data freshness alert"), None)
+    expected = None
     if alert:
-        problems.append(f"The data freshness alert issue is open (#{alert['number']})")
-    out = {"open_pull_requests": [{"number": p["number"], "title": p["title"],
+        keys = freshness_alert_keys(alert.get("body") or "")
+        if keys and set(keys) <= EXPECTED_ALERTS:
+            # The CFBD quota floor is the cost restriction working as designed until the monthly reset; finals keep
+            # arriving from the official sources. Reported here, not escalated.
+            expected = {"issue": alert["number"], "alerts": keys, "status": "expected until the CFBD quota resets; "
+                        "official-source publication continues"}
+        else:
+            problems.append(f"The data freshness alert issue is open (#{alert['number']})"
+                            + (f": {', '.join(keys)}" if keys else ""))
+    out = {**({"freshness_alert": expected} if expected else {}),"open_pull_requests": [{"number": p["number"], "title": p["title"],
                                    "age_days": round((now - _t(p["created_at"])).total_seconds() / 86400)} for p in pulls],
            "open_issues": [{"number": i["number"], "title": i["title"]} for i in issues if i.get("title") != ISSUE_TITLE]}
     return out, problems
