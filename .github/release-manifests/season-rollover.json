@@ -1,9 +1,10 @@
 {
-  "release": "Owner decision D1 and directive (2026-12-24): season-independent infrastructure and automatic season transition with the methodology unchanged; 2026 behaviour identical",
+  "release": "Owner decision D1 and directive (2026-12-24): season-independent infrastructure and automatic season transition with the methodology unchanged; 2026 behaviour identical; team-level recruiting acquisition mechanism (manual, artifact only)",
   "head_ref": "feat/season-rollover",
   "added_files": {
     "src/cfb_analytics/season.py": "Active season and season-calendar dates; a new season becomes active only with a schedule and a ready roster",
-    "src/cfb_analytics/season_priors.py": "Any-season roster with priors from complete dated inputs using the unchanged workbook formula; refuses incomplete inputs"
+    "src/cfb_analytics/season_priors.py": "Any-season roster with priors from complete dated inputs using the unchanged workbook formula; refuses incomplete inputs",
+    "src/cfb_analytics/recruiting_groups.py": "Manual, lowest-quota-tier acquisition of CFBD team-level recruiting position-group aggregates for authorized team-level research; no person-level data"
   },
   "added_file_patterns": [],
   "modified_additive_only": [],

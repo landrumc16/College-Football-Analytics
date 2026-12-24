@@ -1,0 +1,44 @@
+name: Research - team recruiting by position group
+
+# Authorized team-level recruiting research (C-20261222T1609Z-Q-003-S2 data request). Manual only. Uses the shared CFBD
+# quota at the lowest priority (supplemental), so it can never take calls reserved for score publication; a withheld
+# quota fails the run and writes nothing. The team-aggregate snapshot is uploaded as an artifact for review; it is
+# retained in research/ only through a reviewed pull request.
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: First class year
+        required: true
+        default: '2015'
+      end:
+        description: Last class year
+        required: true
+        default: '2024'
+
+permissions:
+  contents: write     # shared quota ledger (quota_client)
+
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire team-level position-group aggregates
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+          CFBD_SHARED_QUOTA: github
+          CFBD_ACQUISITION_LIMIT: '12'
+          GITHUB_TOKEN: ${{ github.token }}
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+        run: PYTHONPATH=src python -m cfb_analytics.recruiting_groups --start "$START" --end "$END"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recruiting-position-groups
+          path: research/v6/recruiting-position-groups.json
+          retention-days: 30
