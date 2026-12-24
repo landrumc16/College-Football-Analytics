@@ -1,0 +1,36 @@
+{
+  "batch_id": "ai-20261224T015228Z-005e1cd94ffa",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "UTSA",
+        "away_score": 7,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "goairforcefalcons.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://goairforcefalcons.com",
+            "url": "https://goairforcefalcons.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874413,
+        "home": "Air Force",
+        "home_score": 31,
+        "independent_families": [
+          "goairforcefalcons.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-24T01:52:28.694011+00:00",
+        "overtime": false,
+        "published_at": "2026-12-24T01:52:28.694011+00:00",
+        "source": "https://goairforcefalcons.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      }
+    }
+  ]
+}
