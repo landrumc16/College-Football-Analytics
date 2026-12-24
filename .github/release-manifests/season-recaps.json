@@ -1,0 +1,13 @@
+{
+  "release": "Owner requirement (2026-12-24): school season recaps on the Teams page; descriptive, reuses the incumbent rating and prediction functions unchanged; 2025 model expectations withheld (reserved sample)",
+  "head_ref": "feat/season-recaps",
+  "added_files": {
+    "src/cfb_analytics/season_recap.py": "Season recap builder: preseason, in-season, program-history and actual perspectives; archive-once and dated ledger",
+    "data/season-recaps/ledger-2026.jsonl": "Dated ledger of published projections (one line per day, never rewritten)"
+  },
+  "added_file_patterns": {
+    "web/public/season-recaps/": "One recap file per season; completed seasons carry archived_at and are never rebuilt"
+  },
+  "modified_additive_only": {},
+  "modified_exact": {}
+}
