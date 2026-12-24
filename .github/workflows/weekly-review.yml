@@ -1,0 +1,56 @@
+name: Weekly engineering review
+
+# Owner directive (2026-12-24): a dated weekly report from existing records, ready before Monday morning's independent
+# operational review. Sunday 22:41 UTC. Problems needing the owner go into one issue that closes itself when a later
+# review finds nothing. No provider calls and no paid services; it reads GitHub records and the public journal.
+on:
+  schedule:
+    - cron: '41 22 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write     # commit the dated report
+  issues: write       # owner-attention issue
+  actions: read       # workflow run records
+
+concurrency:
+  group: weekly-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Audit production web dependencies
+        # web/ has no committed lockfile: resolve one from package.json in a temporary copy (nothing is installed or
+        # committed) and audit the production dependencies it resolves to.
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/audit" && cp web/package.json "$RUNNER_TEMP/audit/"
+          cd "$RUNNER_TEMP/audit" && npm install --package-lock-only --ignore-scripts --no-audit --no-fund >/dev/null
+          npm audit --omit=dev --json > "$RUNNER_TEMP/npm-audit.json" || true
+      - name: Write the review and update the owner-attention issue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            PYTHONPATH=src python -m cfb_analytics.weekly_review --write --npm-audit "$RUNNER_TEMP/npm-audit.json" > "$RUNNER_TEMP/review.md"
+            git add docs/operations/weekly-reviews
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Weekly engineering review" && git push -q origin HEAD:main && break
+            sleep $((attempt * 5))
+          done
+          cat "$RUNNER_TEMP/review.md" >> "$GITHUB_STEP_SUMMARY"
