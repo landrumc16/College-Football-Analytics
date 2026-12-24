@@ -81,3 +81,18 @@ def test_serious_dependency_vulnerabilities_are_escalated(tmp_path):
 def test_the_workflow_runs_weekly_before_monday_and_commits_a_dated_report():
     text = open(".github/workflows/weekly-review.yml").read()
     assert "cron: '41 22 * * 0'" in text and "weekly_review --write" in text and "docs/operations/weekly-reviews" in text
+
+
+def test_quota_floor_alone_is_expected_maintenance_not_owner_attention():
+    from datetime import datetime, timezone
+    from cfb_analytics import weekly_review as wr
+    now = datetime(2026, 12, 24, tzinfo=timezone.utc)
+    def issue(alerts):
+        body = "x\n<!-- freshness-status " + json.dumps({"alerts": alerts}) + " -->"
+        return lambda path, *a: [] if path.startswith("pulls") else [{"number": 207, "title": "Data freshness alert", "body": body}]
+    out, problems = wr.maintenance(issue([{"key": "quota-floor", "severity": "critical"}]), now)
+    assert problems == [] and out["freshness_alert"]["alerts"] == ["quota-floor"]
+    out, problems = wr.maintenance(issue([{"key": "quota-floor"}, {"key": "cfp-overdue"}]), now)
+    assert problems and "cfp-overdue" in problems[0]
+    out, problems = wr.maintenance(lambda path, *a: [] if path.startswith("pulls") else [{"number": 207, "title": "Data freshness alert", "body": "no block"}], now)
+    assert problems                                    # unreadable: escalate, never assume healthy
