@@ -1,0 +1,45 @@
+{
+  "batch_id": "ai-20261224T230038Z-3b79ebf6ddd4",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Wyoming",
+        "away_score": 34,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "tulanegreenwave.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://tulanegreenwave.com",
+            "url": "https://tulanegreenwave.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "theamerican.org",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theamerican.org",
+            "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874415,
+        "home": "Tulane",
+        "home_score": 26,
+        "independent_families": [
+          "theamerican.org",
+          "tulanegreenwave.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-24T23:00:38.555635+00:00",
+        "overtime": false,
+        "published_at": "2026-12-24T23:00:38.555635+00:00",
+        "source": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+        "status": "final"
+      }
+    }
+  ]
+}
