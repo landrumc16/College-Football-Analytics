@@ -1,0 +1,54 @@
+{
+  "batch_id": "ai-20261224T040940Z-b232324e5c80",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Stanford",
+        "away_score": 50,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "osubeavers.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://osubeavers.com",
+            "url": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "theacc.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theacc.com",
+            "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "pac-12.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://pac-12.com",
+            "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401915245,
+        "home": "Oregon State",
+        "home_score": 35,
+        "independent_families": [
+          "osubeavers.com",
+          "pac-12.com",
+          "theacc.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-24T04:09:40.981378+00:00",
+        "overtime": false,
+        "published_at": "2026-12-24T04:09:40.981378+00:00",
+        "source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      }
+    }
+  ]
+}
