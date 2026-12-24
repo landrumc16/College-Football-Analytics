@@ -61,7 +61,7 @@ def test_workflow_shares_existing_lock_and_no_provider_credentials_in_rapid_job(
     assert 'CFBD_API_KEY' not in rapid
     assert 'publish_refresh_snapshot.sh' in rapid
     assert '--cfbd-snapshot data/cfbd-2026-games.json' not in rapid
-    assert "'--cfbd-snapshot', 'data/cfbd-2026-games.json'" in workflow
+    assert "'--cfbd-snapshot', f'data/cfbd-{season}-games.json'" in workflow
 
 
 def test_queued_batch_pinned_when_pointer_advances_and_next_batch_detected():

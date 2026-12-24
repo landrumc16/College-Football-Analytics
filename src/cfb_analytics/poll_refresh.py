@@ -7,14 +7,17 @@ from urllib.request import Request
 from .quota_client import urlopen
 from zoneinfo import ZoneInfo
 
-CFP_DATES = {(11, 10), (11, 17), (11, 24), (12, 1), (12, 6)}
+from . import season as _season
+
+# The 2026 releases (kept for callers that pass explicit dates); every check below uses the season calendar.
+CFP_DATES = _season.cfp_dates(2026)
 
 def release_window(now):
     local = now.astimezone(ZoneInfo("America/Chicago"))
     hour = local.hour + local.minute / 60
     if local.weekday() in (6, 0) and 10.5 <= hour <= 17 and 8 <= local.month <= 12:
         return True
-    if (local.month, local.day) in CFP_DATES and local.year == 2026:
+    if _season.is_cfp_release_day(local.date()):
         if local.weekday() == 6:
             return 10 <= hour <= 15
         return 17 <= hour <= 23
@@ -59,7 +62,7 @@ def retained_verified_cfp(existing):
         published = date.fromisoformat(existing.get("cfp_published_at", ""))
     except (ValueError, TypeError):
         return {}
-    if (published.year != 2026 or published > datetime.now(timezone.utc).date()
+    if (published.year != _season.active_season() or published > datetime.now(timezone.utc).date()
             or not str(existing.get("cfp_source", "")).startswith("https://")
             or not isinstance(rows, list) or len(rows) != 25
             or any(not isinstance(r, dict) or type(r.get("rank")) is not int

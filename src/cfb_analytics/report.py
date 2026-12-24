@@ -1,13 +1,14 @@
 """Generate a complete season report from a refreshed CFBD snapshot.
 
-Until season-specific roster/prior ingestion is implemented, only the frozen
-2026 baseline is supported. Refuse other seasons rather than silently
-using incorrect priors.
+2026 uses the frozen baseline roster and priors. A later season runs only with a
+ready roster built by season_priors.py from complete dated inputs (owner decision
+D1: the same prior formula and settings); otherwise it is refused rather than
+silently using incorrect priors.
 """
 import argparse
 import json
 from pathlib import Path
-from .parity import load_baseline
+from .season_priors import BASELINE_SEASON, load_roster
 from .pipeline import run_snapshot
 from .forecast_ledger import archive_pending, aware_utc
 import os
@@ -40,11 +41,12 @@ def main():
     parser.add_argument("--snapshot", type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    if args.season != 2026:
-        parser.error("Only 2026 is supported until season-specific priors are available")
+    try:
+        roster = load_roster(args.season)
+    except (FileNotFoundError, ValueError) as error:
+        parser.error(str(error))
     snapshot = args.snapshot or Path("data") / f"cfbd-{args.season}-games.json"
     output = args.output or Path("data") / f"season-{args.season}-report.json"
-    roster, _ = load_baseline()
     # Preserve published forecasts across refreshes. Never reconstruct an old
     # forecast using a rating calculated after the game was played.
     history_path = output.with_name(f"pregame-{args.season}-history.json")
@@ -86,7 +88,7 @@ def main():
                             "source_retrieved_at": previous_retrieved,
                             "source": "previously_published_forecast"}
 
-    if len(roster) != 138:
+    if args.season == BASELINE_SEASON and len(roster) != 138:
         raise RuntimeError("Expected 138 frozen 2026 roster entries")
     roster_path = output.with_suffix(".roster.tmp.json")
     try:

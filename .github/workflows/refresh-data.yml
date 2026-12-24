@@ -81,14 +81,18 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -e '.[dev]'
-      - name: Reject unsupported season before refresh
+      - name: Resolve the season (automatic transition once a new season is ready)
+        # The requested season, else the active one (season.py): a new season becomes active only when its CFBD
+        # schedule and a ready roster with priors (season_priors.py, unchanged formula) exist. Every later step reads
+        # SEASON from the job environment.
         env:
-          SEASON: ${{ github.event.inputs.season || '2026' }}
+          REQUESTED: ${{ github.event.inputs.season }}
         run: |
-          if [ "$SEASON" != "2026" ]; then
-            echo "Only the 2026 season is supported until season-specific priors are implemented." >&2
-            exit 1
-          fi
+          SEASON="${REQUESTED:-$(PYTHONPATH=src python -m cfb_analytics.season)}"
+          PYTHONPATH=src python -c "import sys; from cfb_analytics.season_priors import load_roster; load_roster(int(sys.argv[1]))" "$SEASON" \
+            || { echo "::error::Season $SEASON has no ready roster with priors; refusing to refresh it" >&2; exit 1; }
+          echo "SEASON=$SEASON" >> "$GITHUB_ENV"
+          echo "Refreshing season $SEASON"
       - name: Refresh validated CFBD snapshot
         env:
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
@@ -97,21 +101,21 @@ jobs:
           # publication of verified official results; every other refresh failure still fails this run.
           CFBD_RETAIN_ON_QUOTA: 'true'
           GITHUB_TOKEN: ${{ github.token }}
-          SEASON: ${{ github.event.inputs.season || '2026' }}
         run: python -m cfb_analytics.refresh --season "$SEASON"
-      - name: Refresh 2026 recruiting research snapshot (development branch only)
+      - name: Refresh recruiting research snapshot (development branch only)
         if: github.ref == 'refs/heads/v3.4-development'
         env:
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: python -m cfb_analytics.v34_recruiting_refresh --year 2026
+        run: python -m cfb_analytics.v34_recruiting_refresh --year "$SEASON"
       - name: Verify live kickoff timestamps are available
         run: |
           python - <<'PY'
           import json
           from datetime import datetime
+          import os
           from pathlib import Path
-          snapshot = json.loads(Path("data/cfbd-2026-games.json").read_text())
+          snapshot = json.loads(Path(f"data/cfbd-{os.environ['SEASON']}-games.json").read_text())
           games = snapshot["games"]
           pending = [g for g in games if not g["completed"]]
           valid = 0
@@ -131,22 +135,21 @@ jobs:
           print(f"Upcoming games with verifiable kickoff: {valid}/{len(pending)}")
           PY
       - name: Build season rankings and predictions
-        env:
-          SEASON: ${{ github.event.inputs.season || '2026' }}
         run: python -m cfb_analytics.report --season "$SEASON"
       - name: Reconcile rapid results from the already retrieved CFBD snapshot
         if: hashFiles('operations/rapid-state.json') != ''
         run: |
           python - <<'PYCODE'
-          import json, subprocess
+          import json, os, subprocess
           from pathlib import Path
+          season = os.environ['SEASON']
           if json.loads(Path('operations/rapid-sources.json').read_text()).get('enabled') is True:
               subprocess.run(['python', '-m', 'cfb_analytics.rapid_results_cli',
-                  '--inbox', 'operations/rapid-inbox.json', '--schedule', 'data/season-2026-report.json',
+                  '--inbox', 'operations/rapid-inbox.json', '--schedule', f'data/season-{season}-report.json',
                   '--sources', 'operations/rapid-sources.json', '--state', 'operations/rapid-state.json',
                   '--output', 'web/public/fast-results.json', '--archive', 'research/archive/rapid-confirmed',
-                  '--postseason', 'data/cfbd-2026-postseason.json',
-                  '--cfbd-snapshot', 'data/cfbd-2026-games.json', '--cfbd-snapshot', 'data/cfbd-2026-postseason.json',
+                  '--postseason', f'data/cfbd-{season}-postseason.json',
+                  '--cfbd-snapshot', f'data/cfbd-{season}-games.json', '--cfbd-snapshot', f'data/cfbd-{season}-postseason.json',
                   '--reconcile-only'], check=True)
           PYCODE
       - name: Refresh dual projections from retained inputs without changing models
@@ -160,7 +163,7 @@ jobs:
         continue-on-error: true
         run: |
           python -m scripts.v9_accountability --retain --output /tmp/v9-accountability.json
-          python scripts/v9_strength_snapshot.py --report data/season-2026-report.json --archive docs/evidence/v9/strength-history --source-commit "$(git rev-parse HEAD)"
+          python scripts/v9_strength_snapshot.py --report "data/season-${SEASON}-report.json" --archive docs/evidence/v9/strength-history --source-commit "$(git rev-parse HEAD)"
       - name: Retain synchronized three-model pregame forecasts (V10)
         # One append-only set per scheduled game per refresh, only when all three models come from this refresh's
         # snapshot (a failed dual refresh leaves an older snapshot, so nothing is retained). Never blocks publication.
@@ -174,10 +177,12 @@ jobs:
           import json
           from pathlib import Path
           from cfb_analytics.forecast_ledger import aware_utc
-          snapshot = json.loads(Path('data/cfbd-2026-games.json').read_text())
-          report = json.loads(Path('data/season-2026-report.json').read_text())
-          history = json.loads(Path('data/pregame-2026-history.json').read_text())
-          assert report['season'] == snapshot['season'] == 2026
+          import os
+          season = int(os.environ['SEASON'])
+          snapshot = json.loads(Path(f'data/cfbd-{season}-games.json').read_text())
+          report = json.loads(Path(f'data/season-{season}-report.json').read_text())
+          history = json.loads(Path(f'data/pregame-{season}-history.json').read_text())
+          assert report['season'] == snapshot['season'] == season
           assert report['retrieved_at'] == snapshot['retrieved_at']
           assert report['data_freshness']['retrieved_at'] == snapshot['retrieved_at']
           verified = 0
@@ -211,7 +216,7 @@ jobs:
         env:
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: python -m cfb_analytics.v7_market_archive --season 2026 --cache "$RUNNER_TEMP/v7-private"
+        run: python -m cfb_analytics.v7_market_archive --season "$SEASON" --cache "$RUNNER_TEMP/v7-private"
       - name: Report V7 market refresh failure without blocking football results
         if: steps.v7_market.outcome == 'failure'
         run: echo "::warning::V7 market refresh rejected; previous verified market archive retained"

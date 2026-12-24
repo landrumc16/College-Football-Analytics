@@ -257,11 +257,13 @@ def _single(url, parse):
 
 
 def _cpa(fetch, ctx):
-    season_page = fetch(CPA_AP + '?seasonid=2026')
+    from .season import active_season
+    season_url = f'{CPA_AP}?seasonid={active_season()}'
+    season_page = fetch(season_url)
     latest = parse_cpa(season_page)
     # The season page shows the latest poll; fetch it by its own ID so the evidence names an immutable page.
     poll_id = latest['polls'][-1][0] if latest['polls'] else None
-    url = f'{CPA_AP}?appollid={poll_id}' if poll_id else CPA_AP + '?seasonid=2026'
+    url = f'{CPA_AP}?appollid={poll_id}' if poll_id else season_url
     page = fetch(url) if poll_id else season_page
     return url, page, parse_cpa(page)
 

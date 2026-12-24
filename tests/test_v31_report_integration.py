@@ -23,7 +23,7 @@ def test_report_archive_survives_refresh_and_scores_completed_game(tmp_path, mon
     snapshot = {"retrieved_at": retrieved, "data_changed_at": retrieved,
                 "games": [game]}
     snapshot_path.write_text(json.dumps(snapshot))
-    monkeypatch.setattr(report_module, "load_baseline", lambda: (roster, None))
+    monkeypatch.setattr(report_module, "load_roster", lambda season: roster)
 
     def fake_run_snapshot(snapshot_file, roster_file, staging_file):
         data = json.loads(snapshot_file.read_text())
@@ -75,7 +75,7 @@ def test_stale_snapshot_cannot_overwrite_existing_report(tmp_path, monkeypatch):
     output.write_text('{"previous":"valid"}')
     snapshot.write_text(json.dumps({"retrieved_at": "2020-01-01T00:00:00Z",
                                     "games": []}))
-    monkeypatch.setattr(report_module, "load_baseline", lambda: ([], None))
+    monkeypatch.setattr(report_module, "load_roster", lambda season: [])
     monkeypatch.setattr(sys, "argv", ["report", "--season", "2026",
                                      "--snapshot", str(snapshot),
                                      "--output", str(output)])
