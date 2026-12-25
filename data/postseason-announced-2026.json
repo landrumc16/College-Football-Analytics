@@ -1,13 +1,15 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-24T14:41:22.253852+00:00",
+ "retrieved_at": "2026-12-25T06:10:34.350456+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "Pittsburgh: TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
@@ -542,10 +544,6 @@
     {
      "publisher": "https://jmusports.com",
      "url": "https://jmusports.com/calendar.ashx/calendar.ics?sport_id=3"
-    },
-    {
-     "publisher": "https://pittsburghpanthers.com",
-     "url": "https://pittsburghpanthers.com/calendar.ashx/calendar.ics?sport_id=3"
     },
     {
      "publisher": "https://theacc.com",
