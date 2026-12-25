@@ -16640,550 +16640,22 @@
       "confidence": "Lean"
     }
   ],
-  "generated_at": "2026-12-24T21:09:01.815619+00:00",
+  "generated_at": "2026-12-25T12:34:00.084396+00:00",
   "data_freshness": {
     "status": "current",
     "retrieved_at": "2026-12-15T12:25:32.456635+00:00",
     "data_changed_at": "2026-12-14T02:31:29.256608+00:00",
     "source": "cfbd_retained_with_official_finals",
-    "ratings_inputs_verified_at": "2026-12-24T21:08:59.719368+00:00",
+    "ratings_inputs_verified_at": "2026-12-25T12:33:58.765908+00:00",
     "ratings_inputs_status": "complete_regular_season",
     "official_finals_applied": 0
   },
   "performance": {
-    "California": {
-      "actual_wins": 1,
-      "expected_wins": 1.103,
-      "games_with_forecasts": 3,
-      "wins_above_expected": -0.103
-    },
-    "Vanderbilt": {
-      "actual_wins": 1,
-      "expected_wins": 0.588,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.412
-    },
-    "Arizona": {
-      "actual_wins": 3,
-      "expected_wins": 2.672,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.328
-    },
-    "Purdue": {
-      "actual_wins": 0,
-      "expected_wins": 1.309,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -1.309
-    },
-    "Liberty": {
-      "actual_wins": 4,
-      "expected_wins": 4.261,
-      "games_with_forecasts": 5,
-      "wins_above_expected": -0.261
-    },
-    "Colorado State": {
-      "actual_wins": 0,
-      "expected_wins": 0.6,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.6
-    },
-    "Minnesota": {
-      "actual_wins": 1,
-      "expected_wins": 1.42,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.42
-    },
-    "Alabama": {
-      "actual_wins": 3,
-      "expected_wins": 3.335,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.335
-    },
-    "UTEP": {
-      "actual_wins": 0,
-      "expected_wins": 1.215,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -1.215
-    },
-    "Rice": {
-      "actual_wins": 1,
-      "expected_wins": 1.103,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.103
-    },
-    "South Carolina": {
-      "actual_wins": 1,
-      "expected_wins": 2.262,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -1.262
-    },
-    "Fresno State": {
-      "actual_wins": 1,
-      "expected_wins": 2.456,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -1.456
-    },
-    "Texas Tech": {
-      "actual_wins": 4,
-      "expected_wins": 3.359,
-      "games_with_forecasts": 5,
-      "wins_above_expected": 0.641
-    },
-    "Clemson": {
-      "actual_wins": 3,
-      "expected_wins": 2.051,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.949
-    },
-    "Washington State": {
-      "actual_wins": 2,
-      "expected_wins": 1.541,
-      "games_with_forecasts": 3,
-      "wins_above_expected": 0.459
-    },
-    "Rutgers": {
-      "actual_wins": 1,
-      "expected_wins": 1.075,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.075
-    },
-    "Boston College": {
-      "actual_wins": 1,
-      "expected_wins": 0.695,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.305
-    },
-    "Florida International": {
-      "actual_wins": 2,
-      "expected_wins": 2.179,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.179
-    },
-    "Notre Dame": {
-      "actual_wins": 4,
-      "expected_wins": 3.519,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.481
-    },
-    "Arkansas State": {
-      "actual_wins": 1,
-      "expected_wins": 2.268,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -1.268
-    },
-    "Maryland": {
-      "actual_wins": 2,
-      "expected_wins": 1.029,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.971
-    },
-    "Hawai'i": {
-      "actual_wins": 2,
-      "expected_wins": 2.447,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.447
-    },
-    "UNLV": {
-      "actual_wins": 3,
-      "expected_wins": 2.35,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.65
-    },
-    "Auburn": {
-      "actual_wins": 4,
-      "expected_wins": 2.256,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 1.744
-    },
-    "Wyoming": {
-      "actual_wins": 2,
-      "expected_wins": 1.247,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.753
-    },
-    "Western Kentucky": {
-      "actual_wins": 1,
-      "expected_wins": 1.681,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.681
-    },
-    "Iowa State": {
-      "actual_wins": 2,
-      "expected_wins": 1.62,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.38
-    },
-    "Missouri": {
-      "actual_wins": 1,
-      "expected_wins": 1.958,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.958
-    },
-    "SMU": {
-      "actual_wins": 1,
-      "expected_wins": 2.144,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -1.144
-    },
-    "Massachusetts": {
-      "actual_wins": 1,
-      "expected_wins": 1.136,
-      "games_with_forecasts": 3,
-      "wins_above_expected": -0.136
-    },
-    "Coastal Carolina": {
-      "actual_wins": 1,
-      "expected_wins": 1.503,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.503
-    },
-    "Texas State": {
-      "actual_wins": 3,
-      "expected_wins": 2.49,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.51
-    },
-    "Marshall": {
-      "actual_wins": 2,
-      "expected_wins": 1.885,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.115
-    },
-    "Troy": {
-      "actual_wins": 0,
-      "expected_wins": 1.566,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -1.566
-    },
-    "USC": {
-      "actual_wins": 2,
-      "expected_wins": 1.684,
-      "games_with_forecasts": 3,
-      "wins_above_expected": 0.316
-    },
-    "Georgia State": {
-      "actual_wins": 1,
-      "expected_wins": 1.918,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.918
-    },
-    "Mississippi State": {
-      "actual_wins": 1,
-      "expected_wins": 2.574,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -1.574
-    },
-    "Texas A&M": {
-      "actual_wins": 0,
-      "expected_wins": 1.922,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -1.922
-    },
-    "Arizona State": {
-      "actual_wins": 2,
-      "expected_wins": 1.869,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.131
-    },
-    "Appalachian State": {
-      "actual_wins": 2,
-      "expected_wins": 2.45,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.45
-    },
-    "Old Dominion": {
-      "actual_wins": 1,
-      "expected_wins": 0.952,
-      "games_with_forecasts": 3,
-      "wins_above_expected": 0.048
-    },
-    "Georgia": {
-      "actual_wins": 5,
-      "expected_wins": 3.78,
-      "games_with_forecasts": 5,
-      "wins_above_expected": 1.22
-    },
-    "Michigan State": {
-      "actual_wins": 2,
-      "expected_wins": 1.036,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.964
-    },
-    "Kennesaw State": {
-      "actual_wins": 4,
-      "expected_wins": 2.181,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 1.819
-    },
-    "Miami (FL)": {
-      "actual_wins": 3,
-      "expected_wins": 3.792,
-      "games_with_forecasts": 5,
-      "wins_above_expected": -0.792
-    },
-    "Sacramento State": {
-      "actual_wins": 0,
-      "expected_wins": 0.257,
-      "games_with_forecasts": 2,
-      "wins_above_expected": -0.257
-    },
-    "Baylor": {
-      "actual_wins": 1,
-      "expected_wins": 2.074,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -1.074
-    },
-    "Buffalo": {
-      "actual_wins": 3,
-      "expected_wins": 1.73,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 1.27
-    },
-    "Northwestern": {
-      "actual_wins": 1,
-      "expected_wins": 1.937,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.937
-    },
-    "Akron": {
-      "actual_wins": 1,
-      "expected_wins": 1.085,
-      "games_with_forecasts": 3,
-      "wins_above_expected": -0.085
-    },
-    "Miami (OH)": {
-      "actual_wins": 3,
-      "expected_wins": 1.404,
-      "games_with_forecasts": 3,
-      "wins_above_expected": 1.596
-    },
-    "West Virginia": {
-      "actual_wins": 0,
-      "expected_wins": 0.976,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.976
-    },
-    "LSU": {
-      "actual_wins": 1,
-      "expected_wins": 2.52,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -1.52
-    },
-    "Colorado": {
-      "actual_wins": 2,
-      "expected_wins": 1.123,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.877
-    },
-    "Houston": {
-      "actual_wins": 3,
-      "expected_wins": 2.907,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.093
-    },
-    "Temple": {
-      "actual_wins": 1,
-      "expected_wins": 1.942,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.942
-    },
-    "South Florida": {
-      "actual_wins": 1,
-      "expected_wins": 2.537,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -1.537
-    },
-    "Central Michigan": {
-      "actual_wins": 2,
-      "expected_wins": 1.998,
-      "games_with_forecasts": 3,
-      "wins_above_expected": 0.002
-    },
-    "Virginia Tech": {
-      "actual_wins": 0,
-      "expected_wins": 1.814,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -1.814
-    },
-    "Oklahoma": {
-      "actual_wins": 4,
-      "expected_wins": 1.529,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 2.471
-    },
-    "UCLA": {
-      "actual_wins": 2,
-      "expected_wins": 2.352,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.352
-    },
-    "Cincinnati": {
-      "actual_wins": 1,
-      "expected_wins": 1.543,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.543
-    },
-    "Bowling Green": {
-      "actual_wins": 1,
-      "expected_wins": 1.266,
-      "games_with_forecasts": 3,
-      "wins_above_expected": -0.266
-    },
-    "Texas": {
-      "actual_wins": 4,
-      "expected_wins": 2.987,
-      "games_with_forecasts": 5,
-      "wins_above_expected": 1.013
-    },
-    "Oklahoma State": {
-      "actual_wins": 3,
-      "expected_wins": 1.698,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 1.302
-    },
-    "North Carolina": {
-      "actual_wins": 2,
-      "expected_wins": 2.205,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.205
-    },
-    "Nebraska": {
-      "actual_wins": 2,
-      "expected_wins": 1.924,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.076
-    },
-    "Boise State": {
-      "actual_wins": 4,
-      "expected_wins": 4.235,
-      "games_with_forecasts": 5,
-      "wins_above_expected": -0.235
-    },
-    "Ole Miss": {
-      "actual_wins": 2,
-      "expected_wins": 2.877,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.877
-    },
-    "Virginia": {
-      "actual_wins": 3,
-      "expected_wins": 1.68,
-      "games_with_forecasts": 3,
-      "wins_above_expected": 1.32
-    },
-    "Michigan": {
-      "actual_wins": 1,
-      "expected_wins": 1.695,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.695
-    },
-    "Sam Houston State": {
-      "actual_wins": 0,
-      "expected_wins": 1.352,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -1.352
-    },
-    "Ohio State": {
-      "actual_wins": 2,
-      "expected_wins": 3.393,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -1.393
-    },
-    "Washington": {
-      "actual_wins": 3,
-      "expected_wins": 1.71,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 1.29
-    },
-    "Tulane": {
-      "actual_wins": 2,
-      "expected_wins": 1.849,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.151
-    },
-    "UTSA": {
-      "actual_wins": 4,
-      "expected_wins": 3.298,
-      "games_with_forecasts": 5,
-      "wins_above_expected": 0.702
-    },
-    "East Carolina": {
-      "actual_wins": 3,
-      "expected_wins": 2.316,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.684
-    },
-    "Penn State": {
-      "actual_wins": 3,
-      "expected_wins": 2.711,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.289
-    },
-    "San Diego State": {
-      "actual_wins": 2,
-      "expected_wins": 1.261,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.739
-    },
-    "ULM": {
-      "actual_wins": 1,
-      "expected_wins": 0.619,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.381
-    },
-    "Wisconsin": {
-      "actual_wins": 3,
-      "expected_wins": 2.777,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.223
-    },
-    "Kansas": {
-      "actual_wins": 1,
-      "expected_wins": 1.935,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.935
-    },
-    "Tulsa": {
-      "actual_wins": 3,
-      "expected_wins": 2.221,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.779
-    },
-    "Delaware": {
-      "actual_wins": 2,
-      "expected_wins": 2.163,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.163
-    },
-    "Wake Forest": {
-      "actual_wins": 5,
-      "expected_wins": 3.504,
-      "games_with_forecasts": 5,
-      "wins_above_expected": 1.496
-    },
-    "Louisiana Tech": {
-      "actual_wins": 3,
-      "expected_wins": 3.252,
-      "games_with_forecasts": 5,
-      "wins_above_expected": -0.252
-    },
     "Middle Tennessee": {
       "actual_wins": 3,
       "expected_wins": 1.569,
       "games_with_forecasts": 4,
       "wins_above_expected": 1.431
-    },
-    "Florida": {
-      "actual_wins": 3,
-      "expected_wins": 2.702,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.298
-    },
-    "James Madison": {
-      "actual_wins": 2,
-      "expected_wins": 2.241,
-      "games_with_forecasts": 3,
-      "wins_above_expected": -0.241
     },
     "Jacksonville State": {
       "actual_wins": 4,
@@ -17191,47 +16663,23 @@
       "games_with_forecasts": 5,
       "wins_above_expected": 1.086
     },
-    "Illinois": {
-      "actual_wins": 1,
-      "expected_wins": 1.302,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.302
-    },
-    "Tennessee": {
-      "actual_wins": 4,
-      "expected_wins": 2.517,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 1.483
-    },
-    "UAB": {
+    "Arizona State": {
       "actual_wins": 2,
-      "expected_wins": 1.598,
+      "expected_wins": 1.869,
       "games_with_forecasts": 4,
-      "wins_above_expected": 0.402
+      "wins_above_expected": 0.131
     },
-    "Navy": {
+    "Oklahoma State": {
       "actual_wins": 3,
-      "expected_wins": 1.816,
+      "expected_wins": 1.698,
       "games_with_forecasts": 4,
-      "wins_above_expected": 1.184
+      "wins_above_expected": 1.302
     },
-    "Duke": {
-      "actual_wins": 1,
-      "expected_wins": 1.567,
+    "BYU": {
+      "actual_wins": 3,
+      "expected_wins": 2.453,
       "games_with_forecasts": 4,
-      "wins_above_expected": -0.567
-    },
-    "Ohio": {
-      "actual_wins": 1,
-      "expected_wins": 1.836,
-      "games_with_forecasts": 3,
-      "wins_above_expected": -0.836
-    },
-    "North Texas": {
-      "actual_wins": 2,
-      "expected_wins": 3.273,
-      "games_with_forecasts": 5,
-      "wins_above_expected": -1.273
+      "wins_above_expected": 0.547
     },
     "Army": {
       "actual_wins": 2,
@@ -17239,65 +16687,23 @@
       "games_with_forecasts": 4,
       "wins_above_expected": -0.666
     },
-    "Louisville": {
-      "actual_wins": 3,
-      "expected_wins": 2.563,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.437
-    },
-    "UConn": {
-      "actual_wins": 3,
-      "expected_wins": 2.386,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.614
-    },
-    "Western Michigan": {
+    "Central Michigan": {
       "actual_wins": 2,
-      "expected_wins": 2.463,
+      "expected_wins": 1.998,
       "games_with_forecasts": 3,
-      "wins_above_expected": -0.463
+      "wins_above_expected": 0.002
     },
-    "South Alabama": {
-      "actual_wins": 3,
-      "expected_wins": 1.906,
+    "Mississippi State": {
+      "actual_wins": 1,
+      "expected_wins": 2.574,
       "games_with_forecasts": 4,
-      "wins_above_expected": 1.094
+      "wins_above_expected": -1.574
     },
-    "Pittsburgh": {
-      "actual_wins": 0,
-      "expected_wins": 1.705,
+    "James Madison": {
+      "actual_wins": 2,
+      "expected_wins": 2.241,
       "games_with_forecasts": 3,
-      "wins_above_expected": -1.705
-    },
-    "Northern Illinois": {
-      "actual_wins": 1,
-      "expected_wins": 0.995,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.005
-    },
-    "New Mexico State": {
-      "actual_wins": 0,
-      "expected_wins": 1.413,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -1.413
-    },
-    "Florida Atlantic": {
-      "actual_wins": 3,
-      "expected_wins": 1.324,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 1.676
-    },
-    "NC State": {
-      "actual_wins": 1,
-      "expected_wins": 1.672,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.672
-    },
-    "San Jos\u00e9 State": {
-      "actual_wins": 1,
-      "expected_wins": 1.815,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.815
+      "wins_above_expected": -0.241
     },
     "Memphis": {
       "actual_wins": 1,
@@ -17305,17 +16711,569 @@
       "games_with_forecasts": 3,
       "wins_above_expected": -1.016
     },
-    "Florida State": {
-      "actual_wins": 2,
-      "expected_wins": 2.183,
+    "Texas State": {
+      "actual_wins": 3,
+      "expected_wins": 2.49,
       "games_with_forecasts": 4,
-      "wins_above_expected": -0.183
+      "wins_above_expected": 0.51
     },
-    "Iowa": {
-      "actual_wins": 4,
-      "expected_wins": 2.627,
+    "Missouri State": {
+      "actual_wins": 1,
+      "expected_wins": 1.288,
       "games_with_forecasts": 4,
-      "wins_above_expected": 1.373
+      "wins_above_expected": -0.288
+    },
+    "Auburn": {
+      "actual_wins": 4,
+      "expected_wins": 2.256,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 1.744
+    },
+    "Georgia State": {
+      "actual_wins": 1,
+      "expected_wins": 1.918,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.918
+    },
+    "Sam Houston State": {
+      "actual_wins": 0,
+      "expected_wins": 1.352,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -1.352
+    },
+    "Ball State": {
+      "actual_wins": 0,
+      "expected_wins": 1.003,
+      "games_with_forecasts": 3,
+      "wins_above_expected": -1.003
+    },
+    "Northern Illinois": {
+      "actual_wins": 1,
+      "expected_wins": 0.995,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.005
+    },
+    "Delaware": {
+      "actual_wins": 2,
+      "expected_wins": 2.163,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.163
+    },
+    "Washington State": {
+      "actual_wins": 2,
+      "expected_wins": 1.541,
+      "games_with_forecasts": 3,
+      "wins_above_expected": 0.459
+    },
+    "Colorado": {
+      "actual_wins": 2,
+      "expected_wins": 1.123,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.877
+    },
+    "Boston College": {
+      "actual_wins": 1,
+      "expected_wins": 0.695,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.305
+    },
+    "San Diego State": {
+      "actual_wins": 2,
+      "expected_wins": 1.261,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.739
+    },
+    "East Carolina": {
+      "actual_wins": 3,
+      "expected_wins": 2.316,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.684
+    },
+    "San Jos\u00e9 State": {
+      "actual_wins": 1,
+      "expected_wins": 1.815,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.815
+    },
+    "Pittsburgh": {
+      "actual_wins": 0,
+      "expected_wins": 1.705,
+      "games_with_forecasts": 3,
+      "wins_above_expected": -1.705
+    },
+    "Hawai'i": {
+      "actual_wins": 2,
+      "expected_wins": 2.447,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.447
+    },
+    "North Carolina": {
+      "actual_wins": 2,
+      "expected_wins": 2.205,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.205
+    },
+    "Charlotte": {
+      "actual_wins": 0,
+      "expected_wins": 0.765,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.765
+    },
+    "Arizona": {
+      "actual_wins": 3,
+      "expected_wins": 2.672,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.328
+    },
+    "Florida Atlantic": {
+      "actual_wins": 3,
+      "expected_wins": 1.324,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 1.676
+    },
+    "SMU": {
+      "actual_wins": 1,
+      "expected_wins": 2.144,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -1.144
+    },
+    "Bowling Green": {
+      "actual_wins": 1,
+      "expected_wins": 1.266,
+      "games_with_forecasts": 3,
+      "wins_above_expected": -0.266
+    },
+    "Old Dominion": {
+      "actual_wins": 1,
+      "expected_wins": 0.952,
+      "games_with_forecasts": 3,
+      "wins_above_expected": 0.048
+    },
+    "Temple": {
+      "actual_wins": 1,
+      "expected_wins": 1.942,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.942
+    },
+    "Kennesaw State": {
+      "actual_wins": 4,
+      "expected_wins": 2.181,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 1.819
+    },
+    "Sacramento State": {
+      "actual_wins": 0,
+      "expected_wins": 0.257,
+      "games_with_forecasts": 2,
+      "wins_above_expected": -0.257
+    },
+    "Iowa State": {
+      "actual_wins": 2,
+      "expected_wins": 1.62,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.38
+    },
+    "Oregon State": {
+      "actual_wins": 2,
+      "expected_wins": 2.113,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.113
+    },
+    "West Virginia": {
+      "actual_wins": 0,
+      "expected_wins": 0.976,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.976
+    },
+    "Colorado State": {
+      "actual_wins": 0,
+      "expected_wins": 0.6,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.6
+    },
+    "Coastal Carolina": {
+      "actual_wins": 1,
+      "expected_wins": 1.503,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.503
+    },
+    "South Alabama": {
+      "actual_wins": 3,
+      "expected_wins": 1.906,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 1.094
+    },
+    "Northwestern": {
+      "actual_wins": 1,
+      "expected_wins": 1.937,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.937
+    },
+    "North Dakota State": {
+      "actual_wins": 3,
+      "expected_wins": 2.533,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.467
+    },
+    "Eastern Michigan": {
+      "actual_wins": 1,
+      "expected_wins": 0.792,
+      "games_with_forecasts": 2,
+      "wins_above_expected": 0.208
+    },
+    "TCU": {
+      "actual_wins": 1,
+      "expected_wins": 1.4,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.4
+    },
+    "Liberty": {
+      "actual_wins": 4,
+      "expected_wins": 4.261,
+      "games_with_forecasts": 5,
+      "wins_above_expected": -0.261
+    },
+    "Georgia Southern": {
+      "actual_wins": 5,
+      "expected_wins": 2.761,
+      "games_with_forecasts": 5,
+      "wins_above_expected": 2.239
+    },
+    "Akron": {
+      "actual_wins": 1,
+      "expected_wins": 1.085,
+      "games_with_forecasts": 3,
+      "wins_above_expected": -0.085
+    },
+    "UCF": {
+      "actual_wins": 2,
+      "expected_wins": 2.144,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.144
+    },
+    "Duke": {
+      "actual_wins": 1,
+      "expected_wins": 1.567,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.567
+    },
+    "Ole Miss": {
+      "actual_wins": 2,
+      "expected_wins": 2.877,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.877
+    },
+    "Toledo": {
+      "actual_wins": 4,
+      "expected_wins": 3.07,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.93
+    },
+    "Nevada": {
+      "actual_wins": 2,
+      "expected_wins": 1.705,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.295
+    },
+    "Virginia": {
+      "actual_wins": 3,
+      "expected_wins": 1.68,
+      "games_with_forecasts": 3,
+      "wins_above_expected": 1.32
+    },
+    "Houston": {
+      "actual_wins": 3,
+      "expected_wins": 2.907,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.093
+    },
+    "Michigan": {
+      "actual_wins": 1,
+      "expected_wins": 1.695,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.695
+    },
+    "UAB": {
+      "actual_wins": 2,
+      "expected_wins": 1.598,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.402
+    },
+    "Georgia Tech": {
+      "actual_wins": 1,
+      "expected_wins": 0.54,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.46
+    },
+    "Illinois": {
+      "actual_wins": 1,
+      "expected_wins": 1.302,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.302
+    },
+    "UNLV": {
+      "actual_wins": 3,
+      "expected_wins": 2.35,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.65
+    },
+    "Boise State": {
+      "actual_wins": 4,
+      "expected_wins": 4.235,
+      "games_with_forecasts": 5,
+      "wins_above_expected": -0.235
+    },
+    "Michigan State": {
+      "actual_wins": 2,
+      "expected_wins": 1.036,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.964
+    },
+    "Washington": {
+      "actual_wins": 3,
+      "expected_wins": 1.71,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 1.29
+    },
+    "Virginia Tech": {
+      "actual_wins": 0,
+      "expected_wins": 1.814,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -1.814
+    },
+    "Rice": {
+      "actual_wins": 1,
+      "expected_wins": 1.103,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.103
+    },
+    "Nebraska": {
+      "actual_wins": 2,
+      "expected_wins": 1.924,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.076
+    },
+    "Tennessee": {
+      "actual_wins": 4,
+      "expected_wins": 2.517,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 1.483
+    },
+    "Wisconsin": {
+      "actual_wins": 3,
+      "expected_wins": 2.777,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.223
+    },
+    "Minnesota": {
+      "actual_wins": 1,
+      "expected_wins": 1.42,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.42
+    },
+    "Clemson": {
+      "actual_wins": 3,
+      "expected_wins": 2.051,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.949
+    },
+    "Purdue": {
+      "actual_wins": 0,
+      "expected_wins": 1.309,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -1.309
+    },
+    "LSU": {
+      "actual_wins": 1,
+      "expected_wins": 2.52,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -1.52
+    },
+    "Western Michigan": {
+      "actual_wins": 2,
+      "expected_wins": 2.463,
+      "games_with_forecasts": 3,
+      "wins_above_expected": -0.463
+    },
+    "Oregon": {
+      "actual_wins": 3,
+      "expected_wins": 2.634,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.366
+    },
+    "UCLA": {
+      "actual_wins": 2,
+      "expected_wins": 2.352,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.352
+    },
+    "California": {
+      "actual_wins": 1,
+      "expected_wins": 1.103,
+      "games_with_forecasts": 3,
+      "wins_above_expected": -0.103
+    },
+    "Louisville": {
+      "actual_wins": 3,
+      "expected_wins": 2.563,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.437
+    },
+    "Texas Tech": {
+      "actual_wins": 4,
+      "expected_wins": 3.359,
+      "games_with_forecasts": 5,
+      "wins_above_expected": 0.641
+    },
+    "Appalachian State": {
+      "actual_wins": 2,
+      "expected_wins": 2.45,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.45
+    },
+    "Wyoming": {
+      "actual_wins": 2,
+      "expected_wins": 1.247,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.753
+    },
+    "Utah State": {
+      "actual_wins": 2,
+      "expected_wins": 1.303,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.697
+    },
+    "Troy": {
+      "actual_wins": 0,
+      "expected_wins": 1.566,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -1.566
+    },
+    "Missouri": {
+      "actual_wins": 1,
+      "expected_wins": 1.958,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.958
+    },
+    "Tulane": {
+      "actual_wins": 2,
+      "expected_wins": 1.849,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.151
+    },
+    "New Mexico": {
+      "actual_wins": 4,
+      "expected_wins": 4.192,
+      "games_with_forecasts": 5,
+      "wins_above_expected": -0.192
+    },
+    "Vanderbilt": {
+      "actual_wins": 1,
+      "expected_wins": 0.588,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.412
+    },
+    "Baylor": {
+      "actual_wins": 1,
+      "expected_wins": 2.074,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -1.074
+    },
+    "Ohio State": {
+      "actual_wins": 2,
+      "expected_wins": 3.393,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -1.393
+    },
+    "Navy": {
+      "actual_wins": 3,
+      "expected_wins": 1.816,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 1.184
+    },
+    "UTSA": {
+      "actual_wins": 4,
+      "expected_wins": 3.298,
+      "games_with_forecasts": 5,
+      "wins_above_expected": 0.702
+    },
+    "Air Force": {
+      "actual_wins": 3,
+      "expected_wins": 1.946,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 1.054
+    },
+    "Louisiana Tech": {
+      "actual_wins": 3,
+      "expected_wins": 3.252,
+      "games_with_forecasts": 5,
+      "wins_above_expected": -0.252
+    },
+    "Alabama": {
+      "actual_wins": 3,
+      "expected_wins": 3.335,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.335
+    },
+    "New Mexico State": {
+      "actual_wins": 0,
+      "expected_wins": 1.413,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -1.413
+    },
+    "Fresno State": {
+      "actual_wins": 1,
+      "expected_wins": 2.456,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -1.456
+    },
+    "South Florida": {
+      "actual_wins": 1,
+      "expected_wins": 2.537,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -1.537
+    },
+    "Marshall": {
+      "actual_wins": 2,
+      "expected_wins": 1.885,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.115
+    },
+    "Syracuse": {
+      "actual_wins": 1,
+      "expected_wins": 1.488,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.488
+    },
+    "North Texas": {
+      "actual_wins": 2,
+      "expected_wins": 3.273,
+      "games_with_forecasts": 5,
+      "wins_above_expected": -1.273
+    },
+    "UTEP": {
+      "actual_wins": 0,
+      "expected_wins": 1.215,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -1.215
+    },
+    "Indiana": {
+      "actual_wins": 2,
+      "expected_wins": 2.385,
+      "games_with_forecasts": 3,
+      "wins_above_expected": -0.385
+    },
+    "Rutgers": {
+      "actual_wins": 1,
+      "expected_wins": 1.075,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.075
+    },
+    "Kent State": {
+      "actual_wins": 0,
+      "expected_wins": 1.063,
+      "games_with_forecasts": 3,
+      "wins_above_expected": -1.063
     },
     "Kentucky": {
       "actual_wins": 1,
@@ -17323,11 +17281,113 @@
       "games_with_forecasts": 4,
       "wins_above_expected": -0.489
     },
+    "Tulsa": {
+      "actual_wins": 3,
+      "expected_wins": 2.221,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.779
+    },
+    "Wake Forest": {
+      "actual_wins": 5,
+      "expected_wins": 3.504,
+      "games_with_forecasts": 5,
+      "wins_above_expected": 1.496
+    },
+    "ULM": {
+      "actual_wins": 1,
+      "expected_wins": 0.619,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.381
+    },
+    "Western Kentucky": {
+      "actual_wins": 1,
+      "expected_wins": 1.681,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.681
+    },
+    "Florida International": {
+      "actual_wins": 2,
+      "expected_wins": 2.179,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.179
+    },
     "Southern Miss": {
       "actual_wins": 1,
       "expected_wins": 1.386,
       "games_with_forecasts": 4,
       "wins_above_expected": -0.386
+    },
+    "Oklahoma": {
+      "actual_wins": 4,
+      "expected_wins": 1.529,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 2.471
+    },
+    "Kansas State": {
+      "actual_wins": 0,
+      "expected_wins": 1.783,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -1.783
+    },
+    "Buffalo": {
+      "actual_wins": 3,
+      "expected_wins": 1.73,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 1.27
+    },
+    "Louisiana": {
+      "actual_wins": 4,
+      "expected_wins": 3.003,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.997
+    },
+    "Ohio": {
+      "actual_wins": 1,
+      "expected_wins": 1.836,
+      "games_with_forecasts": 3,
+      "wins_above_expected": -0.836
+    },
+    "Georgia": {
+      "actual_wins": 5,
+      "expected_wins": 3.78,
+      "games_with_forecasts": 5,
+      "wins_above_expected": 1.22
+    },
+    "Texas": {
+      "actual_wins": 4,
+      "expected_wins": 2.987,
+      "games_with_forecasts": 5,
+      "wins_above_expected": 1.013
+    },
+    "Arkansas State": {
+      "actual_wins": 1,
+      "expected_wins": 2.268,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -1.268
+    },
+    "Florida": {
+      "actual_wins": 3,
+      "expected_wins": 2.702,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.298
+    },
+    "Iowa": {
+      "actual_wins": 4,
+      "expected_wins": 2.627,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 1.373
+    },
+    "Arkansas": {
+      "actual_wins": 1,
+      "expected_wins": 0.536,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.464
+    },
+    "NC State": {
+      "actual_wins": 1,
+      "expected_wins": 1.672,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.672
     },
     "Stanford": {
       "actual_wins": 3,
@@ -17341,143 +17401,83 @@
       "games_with_forecasts": 5,
       "wins_above_expected": 1.555
     },
-    "UCF": {
-      "actual_wins": 2,
-      "expected_wins": 2.144,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.144
-    },
-    "Eastern Michigan": {
-      "actual_wins": 1,
-      "expected_wins": 0.792,
-      "games_with_forecasts": 2,
-      "wins_above_expected": 0.208
-    },
-    "Nevada": {
-      "actual_wins": 2,
-      "expected_wins": 1.705,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.295
-    },
-    "Oregon": {
+    "Penn State": {
       "actual_wins": 3,
-      "expected_wins": 2.634,
+      "expected_wins": 2.711,
       "games_with_forecasts": 4,
-      "wins_above_expected": 0.366
+      "wins_above_expected": 0.289
     },
-    "Syracuse": {
+    "UConn": {
+      "actual_wins": 3,
+      "expected_wins": 2.386,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.614
+    },
+    "Notre Dame": {
+      "actual_wins": 4,
+      "expected_wins": 3.519,
+      "games_with_forecasts": 4,
+      "wins_above_expected": 0.481
+    },
+    "Massachusetts": {
       "actual_wins": 1,
-      "expected_wins": 1.488,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.488
-    },
-    "Utah State": {
-      "actual_wins": 2,
-      "expected_wins": 1.303,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.697
-    },
-    "Ball State": {
-      "actual_wins": 0,
-      "expected_wins": 1.003,
+      "expected_wins": 1.136,
       "games_with_forecasts": 3,
-      "wins_above_expected": -1.003
+      "wins_above_expected": -0.136
     },
-    "Arkansas": {
-      "actual_wins": 1,
-      "expected_wins": 0.536,
+    "Maryland": {
+      "actual_wins": 2,
+      "expected_wins": 1.029,
       "games_with_forecasts": 4,
-      "wins_above_expected": 0.464
+      "wins_above_expected": 0.971
     },
-    "North Dakota State": {
+    "Florida State": {
+      "actual_wins": 2,
+      "expected_wins": 2.183,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.183
+    },
+    "Texas A&M": {
+      "actual_wins": 0,
+      "expected_wins": 1.922,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -1.922
+    },
+    "Cincinnati": {
+      "actual_wins": 1,
+      "expected_wins": 1.543,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.543
+    },
+    "Miami (OH)": {
       "actual_wins": 3,
-      "expected_wins": 2.533,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.467
+      "expected_wins": 1.404,
+      "games_with_forecasts": 3,
+      "wins_above_expected": 1.596
     },
-    "TCU": {
+    "USC": {
+      "actual_wins": 2,
+      "expected_wins": 1.684,
+      "games_with_forecasts": 3,
+      "wins_above_expected": 0.316
+    },
+    "South Carolina": {
       "actual_wins": 1,
-      "expected_wins": 1.4,
+      "expected_wins": 2.262,
       "games_with_forecasts": 4,
-      "wins_above_expected": -0.4
+      "wins_above_expected": -1.262
     },
-    "Georgia Southern": {
-      "actual_wins": 5,
-      "expected_wins": 2.761,
+    "Kansas": {
+      "actual_wins": 1,
+      "expected_wins": 1.935,
+      "games_with_forecasts": 4,
+      "wins_above_expected": -0.935
+    },
+    "Miami (FL)": {
+      "actual_wins": 3,
+      "expected_wins": 3.792,
       "games_with_forecasts": 5,
-      "wins_above_expected": 2.239
-    },
-    "Charlotte": {
-      "actual_wins": 0,
-      "expected_wins": 0.765,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.765
-    },
-    "Louisiana": {
-      "actual_wins": 4,
-      "expected_wins": 3.003,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.997
-    },
-    "Air Force": {
-      "actual_wins": 3,
-      "expected_wins": 1.946,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 1.054
-    },
-    "New Mexico": {
-      "actual_wins": 4,
-      "expected_wins": 4.192,
-      "games_with_forecasts": 5,
-      "wins_above_expected": -0.192
-    },
-    "Oregon State": {
-      "actual_wins": 2,
-      "expected_wins": 2.113,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.113
-    },
-    "Missouri State": {
-      "actual_wins": 1,
-      "expected_wins": 1.288,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -0.288
-    },
-    "Georgia Tech": {
-      "actual_wins": 1,
-      "expected_wins": 0.54,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.46
-    },
-    "Toledo": {
-      "actual_wins": 4,
-      "expected_wins": 3.07,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.93
-    },
-    "Indiana": {
-      "actual_wins": 2,
-      "expected_wins": 2.385,
-      "games_with_forecasts": 3,
-      "wins_above_expected": -0.385
-    },
-    "Kansas State": {
-      "actual_wins": 0,
-      "expected_wins": 1.783,
-      "games_with_forecasts": 4,
-      "wins_above_expected": -1.783
-    },
-    "Kent State": {
-      "actual_wins": 0,
-      "expected_wins": 1.063,
-      "games_with_forecasts": 3,
-      "wins_above_expected": -1.063
-    },
-    "BYU": {
-      "actual_wins": 3,
-      "expected_wins": 2.453,
-      "games_with_forecasts": 4,
-      "wins_above_expected": 0.547
+      "wins_above_expected": -0.792
     }
   },
   "prediction_accuracy": {
