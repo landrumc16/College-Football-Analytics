@@ -1,18 +1,18 @@
 {
- "catalog_fingerprint": "465468cea854022a857eccb97bd39652462466df89d88fa1bdbb7d2f38da9251",
+ "catalog_fingerprint": "c62d97a05d210c434b0c62b2233c7570eaf66b5c5d8e3f463b67fa29a79392ec",
  "channel": "essential",
  "files": {
   "facts.json": {
    "bytes": 823160,
-   "sha256": "7180affee46f29f2b4be015aef3c99c698c70ee36ba2b83a965d05bef263a7de"
+   "sha256": "1d3641a43cfdc912d077c18ddcd0331f4550ea9f1e1f813bcfaf5878e211fa6b"
   }
  },
- "generation": 180,
- "outbox_through": 65537,
+ "generation": 181,
+ "outbox_through": 65539,
  "policy": "Essential verified facts only (results, schedules, rankings, selections). Published independently of analytics, research and forecasts; forecasts shown here are the archived official ones.",
- "published_at": "2026-12-25T03:31:34.216346+00:00",
- "released_at": "2026-12-25T03:32:25+00:00",
+ "published_at": "2026-12-25T06:13:58.129532+00:00",
+ "released_at": "2026-12-25T06:14:49+00:00",
  "schema": "cfa-knowledge-manifest/1",
  "season": 2026,
- "source_commit": "7865a997c79d96bb11cb151108f132b5c7b19fb3"
+ "source_commit": "35f784cc5e802d3f9db46f88db336c8fb95d8b43"
 }
