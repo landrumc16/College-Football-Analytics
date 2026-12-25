@@ -1,0 +1,36 @@
+{
+  "batch_id": "ai-20261225T032947Z-bd7d98d49a2c",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "San Diego State",
+        "away_score": 25,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "pac-12.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://pac-12.com",
+            "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874416,
+        "home": "UNLV",
+        "home_score": 47,
+        "independent_families": [
+          "pac-12.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-25T03:29:47.457718+00:00",
+        "overtime": false,
+        "published_at": "2026-12-25T03:29:47.457718+00:00",
+        "source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      }
+    }
+  ]
+}
