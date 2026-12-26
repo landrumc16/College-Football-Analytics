@@ -1,0 +1,36 @@
+{
+  "batch_id": "ai-20261226T225044Z-9695422be8f1",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "James Madison",
+        "away_score": 31,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "jmusports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://jmusports.com",
+            "url": "https://jmusports.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874418,
+        "home": "Pittsburgh",
+        "home_score": 17,
+        "independent_families": [
+          "jmusports.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-26T22:50:44.506341+00:00",
+        "overtime": false,
+        "published_at": "2026-12-26T22:50:44.506341+00:00",
+        "source": "https://jmusports.com/calendar.ashx/calendar.ics?sport_id=3",
+        "status": "final"
+      }
+    }
+  ]
+}
