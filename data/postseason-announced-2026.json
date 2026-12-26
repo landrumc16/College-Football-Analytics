@@ -1,13 +1,16 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-26T05:00:57.274704+00:00",
+ "retrieved_at": "2026-12-26T09:52:43.560345+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "Arizona: TimeoutError",
+  "Tennessee: TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
@@ -167,21 +170,6 @@
     {
      "publisher": "https://big12sports.com",
      "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
-    }
-   ]
-  },
-  {
-   "home": "Iowa",
-   "away": "Tennessee",
-   "neutral_site": true,
-   "start_date": "2026-12-19T17:00:00Z",
-   "venue": "Knoxville, Tenn., Neyland Stadium",
-   "label": "",
-   "status": "pending",
-   "sources": [
-    {
-     "publisher": "https://utsports.com",
-     "url": "https://utsports.com/calendar.ashx/calendar.ics?sport_id=2"
     }
    ]
   },
@@ -654,14 +642,10 @@
    "away": "Duke",
    "neutral_site": true,
    "start_date": "2026-12-28T22:00:00Z",
-   "venue": "San Diego, Calif. / Snapdragon Stadium",
-   "label": "Arizona: #14 AP / #16 CFP",
+   "venue": "San Diego, Calif., Snapdragon Stadium",
+   "label": "",
    "status": "verified",
    "sources": [
-    {
-     "publisher": "https://arizonawildcats.com",
-     "url": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3"
-    },
     {
      "publisher": "https://goduke.com",
      "url": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5"
