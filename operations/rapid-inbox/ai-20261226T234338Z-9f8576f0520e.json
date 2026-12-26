@@ -1,0 +1,45 @@
+{
+  "batch_id": "ai-20261226T234338Z-9f8576f0520e",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Illinois",
+        "away_score": 35,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "goheels.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://goheels.com",
+            "url": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "theacc.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theacc.com",
+            "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874419,
+        "home": "North Carolina",
+        "home_score": 14,
+        "independent_families": [
+          "goheels.com",
+          "theacc.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-26T23:43:38.246617+00:00",
+        "overtime": false,
+        "published_at": "2026-12-26T23:43:38.246617+00:00",
+        "source": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3",
+        "status": "final"
+      }
+    }
+  ]
+}
