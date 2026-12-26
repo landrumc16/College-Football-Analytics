@@ -1,13 +1,15 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-25T18:50:50.060256+00:00",
+ "retrieved_at": "2026-12-26T04:30:23.336852+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "Iowa State: TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
@@ -959,14 +961,10 @@
    "away": "LSU",
    "neutral_site": true,
    "start_date": "2027-01-03T00:30:00Z",
-   "venue": "Memphis, Tenn.",
+   "venue": "(AutoZone Liberty Bowl) Memphis, Tenn. / Simmons Bank Liberty Stadium",
    "label": "",
-   "status": "verified",
+   "status": "pending",
    "sources": [
-    {
-     "publisher": "https://cyclones.com",
-     "url": "https://cyclones.com/calendar.ashx/calendar.ics?sport_id=1"
-    },
     {
      "publisher": "https://big12sports.com",
      "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
