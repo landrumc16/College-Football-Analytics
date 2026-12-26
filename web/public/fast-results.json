@@ -40,7 +40,8 @@
     "ai-20261224T040940Z-b232324e5c80": "5e4472313e8188f56b0e49bc7ba32bd236740c8ad39d388bad0f42ec09474b56",
     "ai-20261224T054433Z-14cd5c2ab5eb": "437c8f384b56870fe1b6ed81f69ba383d2fcf42e48738c6acdbe5d41620f5aae",
     "ai-20261224T230038Z-3b79ebf6ddd4": "09e32c1d72bf1f01cce2e954f8d9d233213511cc3c856baf40d4d9107486591c",
-    "ai-20261225T032947Z-bd7d98d49a2c": "7657882cc8cf2bf85efb16144020963eeedf893be8048e767253825d625e5e6d"
+    "ai-20261225T032947Z-bd7d98d49a2c": "7657882cc8cf2bf85efb16144020963eeedf893be8048e767253825d625e5e6d",
+    "ai-20261226T225044Z-9695422be8f1": "8711a91784ca293bdd1a0d3069f60f750f162f6e251bd76a9e7e6e4bd5207241"
   },
   "events": [
     {
@@ -893,9 +894,32 @@
           "San Diego State: 6\u20138, postseason 0\u20131 (provisional) \u00b7 UNLV: 9\u20134, postseason 1\u20130 (provisional)"
         ]
       }
+    },
+    {
+      "game_id": 401874418,
+      "home": "Pittsburgh",
+      "away": "James Madison",
+      "home_score": 17,
+      "away_score": 31,
+      "source": "https://jmusports.com/calendar.ashx/calendar.ics?sport_id=3",
+      "observed_at": "2026-12-26T22:50:44.506341+00:00",
+      "status": "provisional",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://jmusports.com/calendar.ashx/calendar.ics?sport_id=3",
+      "verified_at": null,
+      "statistics_pending": true,
+      "model_ingestion_allowed": false,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "James Madison: 10\u20133, postseason 1\u20130 (provisional) \u00b7 Pittsburgh: 6\u20137, postseason 0\u20131 (provisional)"
+        ]
+      }
     }
   ],
-  "generated_at": "2026-12-25T03:29:47.457718+00:00",
+  "generated_at": "2026-12-26T22:50:44.506341+00:00",
   "processed_batch_ids": [
     "ai-20261129T060959Z-93eec732b262",
     "ai-20261129T062005Z-367427e7861b",
@@ -937,9 +961,10 @@
     "ai-20261224T040940Z-b232324e5c80",
     "ai-20261224T054433Z-14cd5c2ab5eb",
     "ai-20261224T230038Z-3b79ebf6ddd4",
-    "ai-20261225T032947Z-bd7d98d49a2c"
+    "ai-20261225T032947Z-bd7d98d49a2c",
+    "ai-20261226T225044Z-9695422be8f1"
   ],
-  "revision": 681,
+  "revision": 682,
   "schema_version": 1,
   "records": {
     "Alabama": {
@@ -1315,8 +1340,10 @@
     },
     "Pittsburgh": {
       "wins": 6,
-      "losses": 6,
-      "provisional_games": 0
+      "losses": 7,
+      "provisional_games": 1,
+      "postseason_wins": 0,
+      "postseason_losses": 1
     },
     "Miami (OH)": {
       "wins": 9,
@@ -1926,9 +1953,11 @@
       "provisional_games": 0
     },
     "James Madison": {
-      "wins": 9,
+      "wins": 10,
       "losses": 3,
-      "provisional_games": 0
+      "provisional_games": 1,
+      "postseason_wins": 1,
+      "postseason_losses": 0
     },
     "Liberty": {
       "wins": 11,
