@@ -47,3 +47,14 @@ expectations are withheld, and a test confirms that no 2025 rating or prediction
 - When the national championship is final, the season is written once with `archived_at` and never rebuilt.
 - `--history` built the archived 2017–2025 seasons from `research/v8/team-games` (no provider calls).
 - Tests: `tests/test_season_recap.py`; browser acceptance `web/tests/season-recap.mjs` (Android, 390, 1536).
+
+
+## Verified regular-season input (issue #251)
+
+The current-season recap reuses the season report's official-results readiness gate and retained
+schedule. Verified official finals from the existing rapid inbox can complete pending games without
+a CFBD request. Conflicts, overdue results, or an untrustworthy schedule retain the prior recap
+without advancing its timestamp; the recap index exposes incomplete input status. The recap records
+the retained snapshot date and the applied official finals with confirmation tier and publishers.
+This is the regular-season input integration only: season-specific roster/prior ingestion, postseason
+completeness, archive corrections, and dated personnel/expectation refinements remain separate work.
