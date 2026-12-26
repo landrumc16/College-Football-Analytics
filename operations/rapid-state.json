@@ -41,7 +41,8 @@
     "ai-20261224T054433Z-14cd5c2ab5eb": "437c8f384b56870fe1b6ed81f69ba383d2fcf42e48738c6acdbe5d41620f5aae",
     "ai-20261224T230038Z-3b79ebf6ddd4": "09e32c1d72bf1f01cce2e954f8d9d233213511cc3c856baf40d4d9107486591c",
     "ai-20261225T032947Z-bd7d98d49a2c": "7657882cc8cf2bf85efb16144020963eeedf893be8048e767253825d625e5e6d",
-    "ai-20261226T225044Z-9695422be8f1": "8711a91784ca293bdd1a0d3069f60f750f162f6e251bd76a9e7e6e4bd5207241"
+    "ai-20261226T225044Z-9695422be8f1": "8711a91784ca293bdd1a0d3069f60f750f162f6e251bd76a9e7e6e4bd5207241",
+    "ai-20261226T234338Z-9f8576f0520e": "08469d9fba1ca4a71e8ba941ebfbd54e4193a0cab718470c5a356376ccd10129"
   },
   "events": [
     {
@@ -651,9 +652,25 @@
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
+    },
+    {
+      "away": "Illinois",
+      "away_score": 35,
+      "basic_stats": {},
+      "game_id": 401874419,
+      "home": "North Carolina",
+      "home_score": 14,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-26T23:43:38.246617+00:00",
+      "source": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_pending": true,
+      "statistics_source": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2026-12-26T22:50:44.506341+00:00",
+  "generated_at": "2026-12-26T23:43:38.246617+00:00",
   "history": [
     {
       "authoritative": false,
@@ -26525,6 +26542,65 @@
         "verified_at": null
       },
       "revision": 682
+    },
+    {
+      "authoritative": false,
+      "id": "d3920bf3aa44327396cb749fe46de1dcb671471e9dd1361bf3f8b08dbf704637",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Illinois",
+        "away_score": 35,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "goheels.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://goheels.com",
+            "url": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "theacc.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theacc.com",
+            "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874419,
+        "home": "North Carolina",
+        "home_score": 14,
+        "independent_families": [
+          "goheels.com",
+          "theacc.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-26T23:43:38.246617+00:00",
+        "overtime": false,
+        "published_at": "2026-12-26T23:43:38.246617+00:00",
+        "source": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3",
+        "status": "final"
+      },
+      "result": {
+        "away": "Illinois",
+        "away_score": 35,
+        "basic_stats": {},
+        "game_id": 401874419,
+        "home": "North Carolina",
+        "home_score": 14,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-26T23:43:38.246617+00:00",
+        "source": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_pending": true,
+        "statistics_source": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 683
     }
   ],
   "processed_batch_ids": [
@@ -26569,8 +26645,9 @@
     "ai-20261224T054433Z-14cd5c2ab5eb",
     "ai-20261224T230038Z-3b79ebf6ddd4",
     "ai-20261225T032947Z-bd7d98d49a2c",
-    "ai-20261226T225044Z-9695422be8f1"
+    "ai-20261226T225044Z-9695422be8f1",
+    "ai-20261226T234338Z-9f8576f0520e"
   ],
-  "revision": 682,
+  "revision": 683,
   "schema_version": 1
 }
