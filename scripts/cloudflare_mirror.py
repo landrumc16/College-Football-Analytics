@@ -123,9 +123,11 @@ def verify(package_dir, cloudflare, github=None, attempts=6, wait=15):
         if result["matches_package"] and not bad_headers and result["matches_github"] is not False:
             result["status"] = "verified"
             return result
-        if github and live and not same(live, packaged):
-            # GitHub Pages moved on while this ran: the next mirror run publishes the newer deployment.
-            result["status"] = "superseded" if result["matches_package"] and not bad_headers else "failed"
+        if github and live and not same(live, packaged) and result["matches_package"] and not bad_headers:
+            # GitHub Pages moved on while this ran: what was published is exact, and the next mirror run publishes the
+            # newer deployment. Until the files match, keep retrying: just-changed files can take a moment to
+            # propagate across Cloudflare (run 52188905638), and that is not a failure.
+            result["status"] = "superseded"
             return result
         time.sleep(wait)
     result["status"] = "failed"

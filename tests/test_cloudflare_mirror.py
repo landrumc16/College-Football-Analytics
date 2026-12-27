@@ -124,3 +124,28 @@ def test_cloudflare_serves_exact_paths_like_github_pages():
     module = importlib.util.module_from_spec(pkg)
     pkg.loader.exec_module(module)
     assert module.REDIRECTS == "/ /index.html 200\n"
+
+
+def test_verify_retries_propagation_even_when_github_moved_on(tmp_path, monkeypatch):
+    # Run 52188905638: three just-changed files still served old bytes on the first pass while a newer GitHub Pages
+    # deployment had already landed; verify gave up after one attempt. It must keep retrying until the files match.
+    files = make_package(tmp_path, OLD)
+    stale = served_copy(files, CF, change="season-report.json") | {GH + "deploy-version.json": (json.dumps(LIVE).encode(), {})}
+    fresh = served_copy(files, CF) | {GH + "deploy-version.json": (json.dumps(LIVE).encode(), {})}
+    passes = []
+
+    def get(url, attempt=""):
+        source = stale if len(passes) < 1 else fresh
+        if url not in source:
+            raise urllib.error.HTTPError(url, 404, "nf", {}, None)
+        return source[url]
+    monkeypatch.setattr(mirror, "get", get)
+    monkeypatch.setattr(mirror.time, "sleep", lambda s: passes.append(s))
+    r = mirror.verify(tmp_path, CF, GH, attempts=4, wait=1)
+    assert r["status"] == "superseded" and r["attempts"] == 2 and r["mismatched"] == []
+    # Files that never converge still fail, after every attempt.
+    passes.clear()
+    sites(monkeypatch, stale)
+    monkeypatch.setattr(mirror.time, "sleep", lambda s: None)
+    r = mirror.verify(tmp_path, CF, GH, attempts=3, wait=0)
+    assert r["status"] == "failed" and r["attempts"] == 3
