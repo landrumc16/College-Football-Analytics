@@ -1,0 +1,45 @@
+{
+  "batch_id": "ai-20261227T015528Z-2472e06eea56",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Marshall",
+        "away_score": 41,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "herdzone.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://herdzone.com",
+            "url": "https://herdzone.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          },
+          {
+            "family": "sunbeltsports.org",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://sunbeltsports.org",
+            "url": "https://sunbeltsports.org/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874420,
+        "home": "Central Michigan",
+        "home_score": 24,
+        "independent_families": [
+          "herdzone.com",
+          "sunbeltsports.org"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-27T01:55:28.334033+00:00",
+        "overtime": false,
+        "published_at": "2026-12-27T01:55:28.334033+00:00",
+        "source": "https://herdzone.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      }
+    }
+  ]
+}
