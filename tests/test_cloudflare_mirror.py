@@ -83,8 +83,17 @@ def test_workflow_is_isolated_unscheduled_and_keeps_credentials_in_secrets():
     assert "permissions:\n  contents: read\n  actions: read" in text and "write" not in text.split("concurrency:")[0].split("permissions:")[1]
     assert "environment:" not in text and "github-pages\n" not in text.split("jobs:")[1].split("steps:")[0]
     assert "${{ secrets.CLOUDFLARE_API_TOKEN }}" in text and "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}" in text
-    import yaml
-    steps = yaml.safe_load(text)["jobs"]["mirror"]["steps"]
-    assert not [s["run"] for s in steps if "${{" in s.get("run", "")]   # inputs and outputs reach the shell only via env
+    # Inputs and outputs reach the shell only via env: no expression inside any run script.
+    shell, indent = [], None
+    for line in text.splitlines():
+        stripped, depth = line.strip(), len(line) - len(line.lstrip())
+        if indent is not None and stripped and depth <= indent:
+            indent = None
+        if indent is not None:
+            shell.append(line)
+        elif stripped.startswith("run:"):
+            shell.append(stripped[4:])
+            indent = depth if stripped in ("run: |", "run: >") else None
+    assert len(shell) > 40 and not [line for line in shell if "${{" in line]
     config = (ROOT / "cloudflare/wrangler.jsonc").read_text()
     assert '"name": "cfb-analytics"' in config and "routes" not in config.replace("no routes", "")
