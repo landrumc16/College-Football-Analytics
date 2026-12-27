@@ -1,0 +1,36 @@
+{
+  "batch_id": "ai-20261227T011829Z-411e329d3932",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Virginia",
+        "away_score": 14,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "theacc.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theacc.com",
+            "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874417,
+        "home": "Northwestern",
+        "home_score": 20,
+        "independent_families": [
+          "theacc.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-27T01:18:29.330299+00:00",
+        "overtime": false,
+        "published_at": "2026-12-27T01:18:29.330299+00:00",
+        "source": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+        "status": "final"
+      }
+    }
+  ]
+}
