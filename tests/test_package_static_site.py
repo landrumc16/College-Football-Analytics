@@ -30,7 +30,7 @@ def fake(monkeypatch):
 def test_mirrors_bundles_workers_and_data_with_index_at_zip_root(tmp_path, fake):
     report, zpath = pkg.package(tmp_path)
     names = set(zipfile.ZipFile(zpath).namelist())
-    assert {"index.html", "_headers", "sw.js", "season-report.json", "assets/index-AbCdEf12.js",
+    assert {"index.html", "_headers", "_redirects", "sw.js", "season-report.json", "assets/index-AbCdEf12.js",
             "assets/index-ZyXw9876.css", "assets/scenario.worker-Qwerty12.js"} <= names
     assert "secret-notes.json" not in names and "secret-notes.json" in report["refused_by_policy"]
     assert "missing.json" in report["skipped_not_served"] and report["source_commit"] == "abc"
@@ -60,6 +60,6 @@ def test_packages_an_unpacked_deployment_artifact_with_the_same_policy(tmp_path)
     (art / ".nojekyll").write_bytes(b"")
     report, zpath = pkg.package(tmp_path / "out", from_dir=art)
     names = set(zipfile.ZipFile(zpath).namelist())
-    assert names == (set(SITE) - {"secret-notes.json"}) | {"_headers"}
+    assert names == (set(SITE) - {"secret-notes.json"}) | {"_headers", "_redirects"}
     assert set(report["refused_by_policy"]) == {".nojekyll", "secret-notes.json"}
     assert report["source_commit"] == "abc"

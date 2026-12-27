@@ -40,7 +40,10 @@ def get(url, attempt=""):
     req = urllib.request.Request(f"{url}{sep}mirror={int(time.time())}{attempt}",
                                  headers={"Cache-Control": "no-cache", "User-Agent": "cfb-analytics-mirror"})
     with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read(), dict(r.headers)
+        headers = dict(r.headers)
+        if r.geturl().split("?")[0] != url.split("?")[0]:
+            headers["X-Mirror-Redirected-To"] = r.geturl().split("?")[0]
+        return r.read(), headers
 
 
 def deployment(base):
@@ -82,16 +85,19 @@ def page(base):
 def verify(package_dir, cloudflare, github=None, attempts=6, wait=15):
     package_dir = Path(package_dir)
     expected = json.loads((package_dir / "package-report.json").read_text())["sha256"]
-    served = [p for p in expected if p != "_headers"]           # parsed by Cloudflare, never served
+    served = [p for p in expected if p not in ("_headers", "_redirects")]   # parsed by Cloudflare, never served
     result = {}
     for attempt in range(1, attempts + 1):
-        mismatched, missing = [], []
+        mismatched, missing, redirected = [], [], {}
         for path in served:
             try:
-                body, _ = get(cloudflare + path, f"-{attempt}")
+                body, served_headers = get(cloudflare + path, f"-{attempt}")
             except urllib.error.HTTPError as error:
                 missing.append(f"{path} ({error.code})")
                 continue
+            if served_headers.get("X-Mirror-Redirected-To"):
+                # GitHub Pages serves every file at its exact path; a redirect breaks the offline page (run 52184739114).
+                redirected[path] = served_headers["X-Mirror-Redirected-To"]
             if hashlib.sha256(body).hexdigest() != expected[path]:
                 mismatched.append(path)
         headers = {}
@@ -104,10 +110,15 @@ def verify(package_dir, cloudflare, github=None, attempts=6, wait=15):
         mirror = deployment(cloudflare)
         packaged = json.loads((package_dir / "site" / "deploy-version.json").read_bytes())
         live = deployment(github) if github else None
-        result = {"files_checked": len(served), "mismatched": mismatched, "missing": missing, "cache_control": headers,
+        try:
+            root_ok = get(cloudflare, f"-r{attempt}")[0] == (package_dir / "site" / "index.html").read_bytes()
+        except urllib.error.URLError:
+            root_ok = False
+        result = {"files_checked": len(served), "mismatched": mismatched, "missing": missing, "redirected": redirected,
+                  "root_serves_index": root_ok, "cache_control": headers,
                   "bad_cache_headers": bad_headers, "cloudflare_deployment": mirror, "packaged_deployment": packaged,
                   "github_deployment": live, "attempts": attempt}
-        result["matches_package"] = not mismatched and not missing and same(mirror, packaged)
+        result["matches_package"] = not mismatched and not missing and not redirected and root_ok and same(mirror, packaged)
         result["matches_github"] = same(mirror, live) if github else None
         if result["matches_package"] and not bad_headers and result["matches_github"] is not False:
             result["status"] = "verified"
