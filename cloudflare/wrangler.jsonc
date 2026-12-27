@@ -1,6 +1,10 @@
 // Cloudflare Workers static-assets mirror of the GitHub Pages site (docs/CLOUDFLARE-PARALLEL-HOSTING.md).
 // Assets only: no Worker code, no bindings, no routes or custom domains. The assets directory is supplied at deploy
 // time (wrangler deploy --assets <packaged site>) by .github/workflows/cloudflare-mirror.yml.
+// html_handling "none": every file is served at its exact path, as on GitHub Pages. The default (auto-trailing-slash)
+// answers /offline.html and /index.html with a 307 redirect; the service worker then caches a redirected offline page,
+// which browsers refuse for a navigation (net::ERR_FAILED offline, run 52184739114). The site root is served by the
+// packaged _redirects rewrite "/ /index.html 200"; a missing file is a 404, as on GitHub Pages.
 {
   "name": "cfb-analytics",
   "compatibility_date": "2026-12-01",
@@ -9,7 +13,7 @@
   "assets": {
     "directory": "./site",
     "not_found_handling": "none",
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "none"
   },
   "observability": { "enabled": false }
 }

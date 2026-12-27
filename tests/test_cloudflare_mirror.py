@@ -44,13 +44,14 @@ def make_package(tmp_path, deploy):
     for k, v in files.items():
         (tmp_path / "site" / k).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / "site" / k).write_bytes(v)
-    sha = {k: hashlib.sha256(v).hexdigest() for k, v in files.items()} | {"_headers": "x"}
+    sha = {k: hashlib.sha256(v).hexdigest() for k, v in files.items()} | {"_headers": "x", "_redirects": "y"}
     (tmp_path / "package-report.json").write_text(json.dumps({"sha256": sha}))
     return files
 
 
 def served_copy(files, base, change=None):
     out = {base + k: (v, {"Cache-Control": "no-cache"}) for k, v in files.items()}
+    out[base] = (files["index.html"], {"Cache-Control": "no-cache"})
     if change:
         out[base + change] = (b"different", {"Cache-Control": "no-cache"})
     return out
@@ -97,3 +98,29 @@ def test_workflow_is_isolated_unscheduled_and_keeps_credentials_in_secrets():
     assert len(shell) > 40 and not [line for line in shell if "${{" in line]
     config = (ROOT / "cloudflare/wrangler.jsonc").read_text()
     assert '"name": "cfb-analytics"' in config and "routes" not in config.replace("no routes", "")
+
+
+def test_verify_rejects_redirects_and_a_root_that_does_not_serve_the_app(tmp_path, monkeypatch):
+    # Run 52184739114: Cloudflare answered /offline.html with a 307 to /offline (same bytes), so the cached offline page
+    # was a redirected response and the offline navigation failed. Byte parity alone missed it.
+    files = make_package(tmp_path, LIVE)
+    gh = {GH + "deploy-version.json": (json.dumps(LIVE).encode(), {})}
+    redirected = served_copy(files, CF) | gh
+    redirected[CF + "index.html"] = (files["index.html"], {"Cache-Control": "no-cache", "X-Mirror-Redirected-To": CF})
+    sites(monkeypatch, redirected)
+    r = mirror.verify(tmp_path, CF, GH, attempts=1, wait=0)
+    assert r["status"] == "failed" and r["redirected"] == {"index.html": CF}
+    no_root = served_copy(files, CF) | gh
+    del no_root[CF]
+    sites(monkeypatch, no_root)
+    r = mirror.verify(tmp_path, CF, GH, attempts=1, wait=0)
+    assert r["status"] == "failed" and r["root_serves_index"] is False
+
+
+def test_cloudflare_serves_exact_paths_like_github_pages():
+    config = (ROOT / "cloudflare/wrangler.jsonc").read_text()
+    assert '"html_handling": "none"' in config and '"not_found_handling": "none"' in config
+    pkg = importlib.util.spec_from_file_location("pkg", ROOT / "scripts/package_static_site.py")
+    module = importlib.util.module_from_spec(pkg)
+    pkg.loader.exec_module(module)
+    assert module.REDIRECTS == "/ /index.html 200\n"

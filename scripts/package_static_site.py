@@ -12,7 +12,8 @@ With --from-dir, the files are those of an unpacked GitHub Pages deployment arti
 scripts/cloudflare_mirror.py). Otherwise files are discovered from (1) the repository's tracked public files, (2) the files the deploy workflow adds, and
 (3) a crawl of index.html, scripts, styles, the service worker and the web manifest for every bundled asset.
 A path the live site does not serve (404) is skipped and listed. The package gets a Cloudflare `_headers` file (cache
-rules so data, the service worker and the page always revalidate while hashed bundles stay immutable). It is
+rules so data, the service worker and the page always revalidate while hashed bundles stay immutable) and a
+`_redirects` file that serves index.html at the site root. It is
 checked against the free-tier limits before it is zipped with index.html at the root.
 """
 from __future__ import annotations
@@ -61,6 +62,11 @@ HEADERS = """# Cloudflare static-asset headers for College Football Analytics (g
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 """
+
+
+# Cloudflare serves files at their exact paths (cloudflare/wrangler.jsonc html_handling "none"); only the site root
+# needs mapping to index.html. A 200 rule is a rewrite, not a redirect: the address stays "/".
+REDIRECTS = "/ /index.html 200\n"
 
 
 def tracked_public():
@@ -136,6 +142,7 @@ def write_package(out, source, files, skipped, refused):
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(body)
     (site / "_headers").write_text(HEADERS)
+    (site / "_redirects").write_text(REDIRECTS)
     every = sorted(p for p in site.rglob("*") if p.is_file())
     sizes = {str(p.relative_to(site)): p.stat().st_size for p in every}
     problems = []

@@ -34,11 +34,12 @@ It is not scheduled.
 2. **retrieve:** download that deployment's own Pages artifact (`github-pages` or `github-pages-fast`). That is the exact
    validated bytes, with no rebuild and no second data collection. If the artifact has expired (7-day retention),
    mirror the live GitHub Pages files instead.
-3. **package:** the public-file policy, `_headers` and the upload limits, as above.
+3. **package:** the public-file policy, `_headers`, the root rewrite in `_redirects` and the upload limits, as above.
 4. **publish:** `wrangler deploy` (pinned version) with `cloudflare/wrangler.jsonc`. The Worker is assets only: no code,
    bindings, routes or custom domains.
 5. **verify:**
-   - every served file's SHA-256 hash matches the package;
+   - every served file's SHA-256 hash matches the package, at its exact path with no redirect;
+   - the site root serves `index.html`;
    - data, the page and the service worker carry `no-cache`;
    - Cloudflare reports the same deployment as GitHub Pages.
 
@@ -115,6 +116,33 @@ ever refuses one of these, the run log names the refused request; add only the p
 - **Revoke access:** delete the token in Cloudflare (My Profile → API Tokens) and remove the two GitHub secrets. The
   copy already published stays as it was.
 - **Retire the copy:** Cloudflare → cfb-analytics → Settings → Delete. GitHub Pages is unaffected.
+
+## Incident: offline page failed on Cloudflare (run 52184739114, 2026-12-27)
+
+**Symptom.** File parity passed, and browser navigation passed at all five widths. Then the Android PWA offline step
+failed at `mobile-smoke.mjs:652` with `page.reload: net::ERR_FAILED`.
+
+**Root cause.** The Worker used Cloudflare's default `html_handling: auto-trailing-slash`. Under that setting
+`/offline.html` answers with a 307 redirect to `/offline`, and `/index.html` redirects to `/`; GitHub Pages serves
+both files directly. The service worker caches `offline.html` at install, so it stored a *redirected* response.
+Browsers refuse a redirected response for a page navigation, so the offline fallback failed. Byte parity did not notice
+because the redirect target serves the same bytes.
+
+**Correction** (hosting configuration only; the application and tests are unchanged):
+- `cloudflare/wrangler.jsonc` uses `html_handling: "none"`, so every file is served at its exact path, as on GitHub
+  Pages.
+- The package adds a `_redirects` rewrite `/ /index.html 200` for the site root. A missing file is still a 404.
+- The parity check now fails on any redirect and on a root that does not serve `index.html`. A recurrence is caught
+  before the browser stage.
+
+**Evidence.**
+- **Reproduction:** `STATIC_SITE=<package> CLOUDFLARE_DEV=<wrangler> node web/tests/mobile-smoke.mjs` runs the
+  journeys under Cloudflare's own asset handling (`wrangler dev`). It reproduced the exact failure with the old
+  configuration and passes with the new one.
+
+**Note for an app installed earlier.** An app installed from the Cloudflare copy before the fix keeps the redirected
+offline page until the service worker's shell cache next changes, at the next application release. Clearing the site's
+data or reinstalling fixes it sooner. GitHub Pages installs were never affected.
 
 ## Behaviour on the Cloudflare copy
 

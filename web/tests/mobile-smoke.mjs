@@ -36,7 +36,10 @@ if (networkGate) {
 }
 // STATIC_SITE=<folder> runs the same journeys against a packaged static site served at the root of a host
 // (hosting portability, e.g. the Cloudflare package) instead of the Vite preview of web/dist.
-const startServer = () => process.env.STATIC_SITE
+// CLOUDFLARE_DEV=<wrangler binary> serves it with Cloudflare's own asset handling (wrangler dev, cloudflare/wrangler.jsonc).
+const startServer = () => process.env.STATIC_SITE && process.env.CLOUDFLARE_DEV
+  ? spawn(process.env.CLOUDFLARE_DEV, ['dev', '--config', 'cloudflare/wrangler.jsonc', '--assets', process.env.STATIC_SITE, '--port', '4178', '--ip', '127.0.0.1'], { stdio: 'ignore', detached: true })
+  : process.env.STATIC_SITE
   ? spawn('python3', ['scripts/static_host.py', process.env.STATIC_SITE, '4178'], { stdio: 'ignore', detached: true })
   : spawn('npm', ['run', 'preview', '--', '--host', '127.0.0.1', '--port', '4178', '--strictPort'], { cwd: 'web', stdio: 'ignore', detached: true });
 let server = liveUrl ? null : startServer();
