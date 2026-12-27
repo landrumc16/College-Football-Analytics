@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-27T01:49:48.148354+00:00",
+ "retrieved_at": "2026-12-27T02:20:24.239731+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -8,8 +8,7 @@
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
  "unreadable": [
-  "Arizona: TimeoutError",
-  "Kansas State: RemoteDisconnected"
+  "Delaware: TimeoutError"
  ],
  "games": [
   {
@@ -308,14 +307,10 @@
    "away": "Miami (OH)",
    "neutral_site": true,
    "start_date": "2026-12-22T18:30:00Z",
-   "venue": "Bayam\u00f3n, Puerto Rico / Juan Ram\u00f3n Loubriel Stadium",
+   "venue": "Bayam\u00f3n, Puerto Rico",
    "label": "",
    "status": "verified",
    "sources": [
-    {
-     "publisher": "https://bluehens.com",
-     "url": "https://bluehens.com/calendar.ashx/calendar.ics?sport_id=3"
-    },
     {
      "publisher": "https://miamiredhawks.com",
      "url": "https://miamiredhawks.com/calendar.ashx/calendar.ics?sport_id=4"
@@ -657,10 +652,14 @@
    "away": "Duke",
    "neutral_site": true,
    "start_date": "2026-12-28T22:00:00Z",
-   "venue": "San Diego, Calif., Snapdragon Stadium",
-   "label": "",
+   "venue": "San Diego, Calif. / Snapdragon Stadium",
+   "label": "Arizona: #14 AP / #16 CFP",
    "status": "verified",
    "sources": [
+    {
+     "publisher": "https://arizonawildcats.com",
+     "url": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
     {
      "publisher": "https://goduke.com",
      "url": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5"
