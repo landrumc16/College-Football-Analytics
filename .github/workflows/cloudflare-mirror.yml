@@ -1,0 +1,180 @@
+name: Mirror the published site to Cloudflare
+
+# Parallel hosting (docs/CLOUDFLARE-PARALLEL-HOSTING.md). GitHub Pages stays the production site.
+# Not scheduled: it runs after each completed dashboard deployment run, and on demand for a rollback or re-check.
+# Isolation: a separate workflow with a read-only GitHub token. It never touches the github-pages environment, the
+# dashboard run's result or any data. The freshness monitor does not read it; a failure here cannot delay, fail or
+# alter the GitHub Pages publication. The weekly review reports its state.
+# It publishes exactly the deployment that is live on GitHub Pages (that run's own Pages artifact: no rebuild and no
+# second data collection), then proves Cloudflare serves identical bytes.
+on:
+  workflow_run:
+    workflows: ['Build and publish analytics dashboard']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Rollback or re-publish. Dashboard run id whose deployed site to publish. Leave empty to mirror whatever is live on GitHub Pages.
+        type: string
+        default: ''
+      source_artifact:
+        description: Pages artifact name in that run (github-pages for a full build, github-pages-fast for a fast publication)
+        type: string
+        default: github-pages
+      browser_checks:
+        description: Run the live browser journeys against Cloudflare even if the application did not change
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: read          # download the Pages artifact of the deployment run
+
+concurrency:
+  # One publication at a time, in order; never cancel one mid-upload. GitHub keeps only the newest pending run, and
+  # each run publishes whatever is live at that moment, so the latest deployment always arrives.
+  group: cloudflare-mirror
+  cancel-in-progress: false
+
+env:
+  GITHUB_SITE: https://landrumc16.github.io/College-Football-Analytics/
+  CLOUDFLARE_SITE: ${{ vars.CLOUDFLARE_SITE_URL || 'https://cfb-analytics.landrumc16.workers.dev/' }}
+  WRANGLER_VERSION: 4.177.0
+  WRANGLER_SEND_METRICS: 'false'
+  WRANGLER_HIDE_BANNER: 'true'
+
+jobs:
+  mirror:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - id: creds
+        name: Check that Cloudflare credentials are configured
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID secrets are not set: packaging and a dry-run deploy only (see docs/CLOUDFLARE-PARALLEL-HOSTING.md)"
+          fi
+      - id: plan
+        name: Decide what to publish (the live GitHub Pages deployment)
+        env:
+          FORCE_RUN: ${{ inputs.source_run_id }}
+          FORCE_ARTIFACT: ${{ inputs.source_artifact }}
+        run: |
+          [[ -z "$FORCE_RUN" || "$FORCE_RUN" =~ ^[0-9]+$ ]] || { echo "::error::source_run_id must be a run id"; exit 1; }
+          [[ -z "$FORCE_RUN" || "$FORCE_ARTIFACT" =~ ^github-pages(-fast)?$ ]] || { echo "::error::source_artifact must be github-pages or github-pages-fast"; exit 1; }
+          python scripts/cloudflare_mirror.py plan --github "$GITHUB_SITE" --cloudflare "$CLOUDFLARE_SITE" \
+            ${FORCE_RUN:+--force-run "$FORCE_RUN" --force-artifact "$FORCE_ARTIFACT"}
+      - id: download
+        name: Retrieve that deployment's Pages artifact
+        if: steps.plan.outputs.action == 'publish'
+        continue-on-error: true      # an expired artifact (7-day retention) falls back to mirroring the live site
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.plan.outputs.artifact }}
+          run-id: ${{ steps.plan.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: /tmp/cf-artifact
+      - id: package
+        name: Package it for Cloudflare (public files only, cache headers, upload limits)
+        if: steps.plan.outputs.action == 'publish'
+        env:
+          PLANNED_RUN: ${{ steps.plan.outputs.run_id }}
+          PLANNED_ARTIFACT: ${{ steps.plan.outputs.artifact }}
+        run: |
+          set -euo pipefail
+          if [ -f /tmp/cf-artifact/artifact.tar ]; then
+            mkdir -p /tmp/cf-unpacked && tar -xf /tmp/cf-artifact/artifact.tar -C /tmp/cf-unpacked
+            python scripts/cloudflare_mirror.py package --artifact-dir /tmp/cf-unpacked --out /tmp/cf-package
+            python - <<'PY'
+          import json, os
+          d = json.load(open("/tmp/cf-package/site/deploy-version.json"))
+          assert str(d.get("run_id")) == os.environ["PLANNED_RUN"] and d.get("artifact") == os.environ["PLANNED_ARTIFACT"], \
+              f"artifact holds {d.get('run_id')}/{d.get('artifact')}, not the planned deployment"
+          print("artifact holds the planned deployment", d.get("commit"))
+          PY
+          else
+            echo "::warning::Pages artifact unavailable; mirroring the live GitHub Pages files instead"
+            python scripts/cloudflare_mirror.py package --mirror-live "$GITHUB_SITE" --out /tmp/cf-package
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.plan.outputs.action == 'publish'
+        with:
+          node-version: '22'
+      - id: deploy
+        name: Publish to Cloudflare Workers static assets
+        if: steps.plan.outputs.action == 'publish'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CONFIGURED: ${{ steps.creds.outputs.configured }}
+        run: |
+          set -euo pipefail
+          if [ "$CONFIGURED" = true ]; then
+            npx --yes "wrangler@$WRANGLER_VERSION" deploy --config cloudflare/wrangler.jsonc --assets /tmp/cf-package/site
+          else
+            npx --yes "wrangler@$WRANGLER_VERSION" deploy --config cloudflare/wrangler.jsonc --assets /tmp/cf-package/site --dry-run --outdir /tmp/cf-dry-run
+          fi
+      - id: verify
+        name: Verify Cloudflare serves exactly the live GitHub Pages files
+        if: steps.plan.outputs.action == 'publish' && steps.creds.outputs.configured == 'true'
+        env:
+          ROLLBACK: ${{ steps.plan.outputs.rollback }}
+        run: |
+          python scripts/cloudflare_mirror.py verify --package /tmp/cf-package --cloudflare "$CLOUDFLARE_SITE" \
+            $([ "$ROLLBACK" = true ] || echo --github "$GITHUB_SITE")
+      - name: Install browser verification dependencies
+        if: steps.verify.outputs.status == 'verified' && (github.event_name == 'workflow_dispatch' && inputs.browser_checks || steps.plan.outputs.app_changed == 'true')
+        working-directory: web
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Verify live Cloudflare desktop, mobile, recap, table and PWA journeys
+        if: steps.verify.outputs.status == 'verified' && (github.event_name == 'workflow_dispatch' && inputs.browser_checks || steps.plan.outputs.app_changed == 'true')
+        env:
+          DASHBOARD_URL: ${{ env.CLOUDFLARE_SITE }}
+          EVIDENCE: web/mobile-evidence
+        run: |
+          mkdir -p web/mobile-evidence
+          node web/tests/mobile-smoke.mjs
+          node web/tests/season-recap.mjs
+          node web/tests/table-usability.mjs
+      - name: Summary
+        if: always()
+        env:
+          ACTION: ${{ steps.plan.outputs.action }}
+          REASON: ${{ steps.plan.outputs.reason }}
+          CONFIGURED: ${{ steps.creds.outputs.configured }}
+          DEPLOY: ${{ steps.deploy.outcome }}
+          VERIFY: ${{ steps.verify.outputs.status }}
+        run: |
+          {
+            echo "### Cloudflare mirror"
+            echo "- Plan: ${ACTION:-none} (${REASON:-})"
+            echo "- Credentials configured: ${CONFIGURED:-unknown}"
+            echo "- Publish step: ${DEPLOY:-skipped}"
+            echo "- Parity: ${VERIFY:-not run}"
+          } >> "$GITHUB_STEP_SUMMARY"
+          python3 -c 'import json,os; json.dump({k: os.environ.get(k) for k in ("ACTION","REASON","CONFIGURED","DEPLOY","VERIFY")}, open("cloudflare-mirror-summary.json","w"))'
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloudflare-mirror-receipt
+          path: |
+            cloudflare-mirror-summary.json
+            cloudflare-mirror-receipt.json
+            /tmp/cf-package/package-report.json
+            web/mobile-evidence/
+          if-no-files-found: ignore
+          retention-days: 30

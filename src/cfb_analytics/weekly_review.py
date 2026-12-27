@@ -27,7 +27,7 @@ JOURNAL = "landrumc16/cfb-research-journal"
 CORE = {"refresh-data.yml": "Data refresh and score publication", "refresh-polls.yml": "Official polls",
         "dashboard.yml": "Site build and deployment", "event-watcher.yml": "Game-day watcher",
         "latency-ledger.yml": "Latency ledger", "records-room-stage2.yml": "Records Room filing",
-        "publication-check.yml": "Live publication check"}
+        "publication-check.yml": "Live publication check", "cloudflare-mirror.yml": "Cloudflare parallel site"}
 
 
 def _t(value):
