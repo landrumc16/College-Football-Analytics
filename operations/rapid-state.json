@@ -44,7 +44,8 @@
     "ai-20261226T225044Z-9695422be8f1": "8711a91784ca293bdd1a0d3069f60f750f162f6e251bd76a9e7e6e4bd5207241",
     "ai-20261226T234338Z-9f8576f0520e": "08469d9fba1ca4a71e8ba941ebfbd54e4193a0cab718470c5a356376ccd10129",
     "ai-20261227T011829Z-411e329d3932": "571581482a7767d6505a7139890b7bc7294d7b5ec3241dc2c48416b0a603554f",
-    "ai-20261227T015528Z-2472e06eea56": "e59a074fa4a6e76df8afb669bc5359baeeb604fddc75b7b6b7ecb61025bb84a8"
+    "ai-20261227T015528Z-2472e06eea56": "e59a074fa4a6e76df8afb669bc5359baeeb604fddc75b7b6b7ecb61025bb84a8",
+    "ai-20261227T034938Z-37bada76967d": "b37ae21ea2f4259ca1db6cf310878b7b1335e00f3216b87c00b2892585150e00"
   },
   "events": [
     {
@@ -702,9 +703,25 @@
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
+    },
+    {
+      "away": "Minnesota",
+      "away_score": 3,
+      "basic_stats": {},
+      "game_id": 401874422,
+      "home": "UCF",
+      "home_score": 24,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-27T03:49:38.883821+00:00",
+      "source": "https://gophersports.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://gophersports.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2026-12-27T01:55:28.334033+00:00",
+  "generated_at": "2026-12-27T03:49:38.883821+00:00",
   "history": [
     {
       "authoritative": false,
@@ -26744,6 +26761,56 @@
         "verified_at": null
       },
       "revision": 685
+    },
+    {
+      "authoritative": false,
+      "id": "c16fde67896dc012a4e99774d508ad1dd1eec1a07de437f03c3dad474ddc82d7",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Minnesota",
+        "away_score": 3,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "gophersports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://gophersports.com",
+            "url": "https://gophersports.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874422,
+        "home": "UCF",
+        "home_score": 24,
+        "independent_families": [
+          "gophersports.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-27T03:49:38.883821+00:00",
+        "overtime": false,
+        "published_at": "2026-12-27T03:49:38.883821+00:00",
+        "source": "https://gophersports.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      },
+      "result": {
+        "away": "Minnesota",
+        "away_score": 3,
+        "basic_stats": {},
+        "game_id": 401874422,
+        "home": "UCF",
+        "home_score": 24,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-27T03:49:38.883821+00:00",
+        "source": "https://gophersports.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_pending": true,
+        "statistics_source": "https://gophersports.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 686
     }
   ],
   "processed_batch_ids": [
@@ -26791,8 +26858,9 @@
     "ai-20261226T225044Z-9695422be8f1",
     "ai-20261226T234338Z-9f8576f0520e",
     "ai-20261227T011829Z-411e329d3932",
-    "ai-20261227T015528Z-2472e06eea56"
+    "ai-20261227T015528Z-2472e06eea56",
+    "ai-20261227T034938Z-37bada76967d"
   ],
-  "revision": 685,
+  "revision": 686,
   "schema_version": 1
 }

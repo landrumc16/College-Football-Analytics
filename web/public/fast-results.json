@@ -44,7 +44,8 @@
     "ai-20261226T225044Z-9695422be8f1": "8711a91784ca293bdd1a0d3069f60f750f162f6e251bd76a9e7e6e4bd5207241",
     "ai-20261226T234338Z-9f8576f0520e": "08469d9fba1ca4a71e8ba941ebfbd54e4193a0cab718470c5a356376ccd10129",
     "ai-20261227T011829Z-411e329d3932": "571581482a7767d6505a7139890b7bc7294d7b5ec3241dc2c48416b0a603554f",
-    "ai-20261227T015528Z-2472e06eea56": "e59a074fa4a6e76df8afb669bc5359baeeb604fddc75b7b6b7ecb61025bb84a8"
+    "ai-20261227T015528Z-2472e06eea56": "e59a074fa4a6e76df8afb669bc5359baeeb604fddc75b7b6b7ecb61025bb84a8",
+    "ai-20261227T034938Z-37bada76967d": "b37ae21ea2f4259ca1db6cf310878b7b1335e00f3216b87c00b2892585150e00"
   },
   "events": [
     {
@@ -968,20 +969,20 @@
       }
     },
     {
+      "away": "Marshall",
+      "away_score": 41,
+      "basic_stats": {},
       "game_id": 401874420,
       "home": "Central Michigan",
-      "away": "Marshall",
       "home_score": 24,
-      "away_score": 41,
-      "source": "https://herdzone.com/calendar.ashx/calendar.ics?sport_id=4",
-      "observed_at": "2026-12-27T01:55:28.334033+00:00",
-      "status": "provisional",
-      "basic_stats": {},
-      "statistics_verified": false,
-      "statistics_source": "https://herdzone.com/calendar.ashx/calendar.ics?sport_id=4",
-      "verified_at": null,
-      "statistics_pending": true,
       "model_ingestion_allowed": false,
+      "observed_at": "2026-12-27T01:55:28.334033+00:00",
+      "source": "https://herdzone.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://herdzone.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
       "display": {
         "label": "Provisional Final",
         "note": "Statistics pending.",
@@ -989,9 +990,32 @@
           "Marshall: 8\u20135, postseason 1\u20130 (provisional) \u00b7 Central Michigan: 6\u20137, postseason 0\u20131 (provisional)"
         ]
       }
+    },
+    {
+      "game_id": 401874422,
+      "home": "UCF",
+      "away": "Minnesota",
+      "home_score": 24,
+      "away_score": 3,
+      "source": "https://gophersports.com/calendar.ashx/calendar.ics?sport_id=2",
+      "observed_at": "2026-12-27T03:49:38.883821+00:00",
+      "status": "provisional",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://gophersports.com/calendar.ashx/calendar.ics?sport_id=2",
+      "verified_at": null,
+      "statistics_pending": true,
+      "model_ingestion_allowed": false,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Minnesota: 6\u20137, postseason 0\u20131 (provisional) \u00b7 UCF: 7\u20136, postseason 1\u20130 (provisional)"
+        ]
+      }
     }
   ],
-  "generated_at": "2026-12-27T01:55:28.334033+00:00",
+  "generated_at": "2026-12-27T03:49:38.883821+00:00",
   "processed_batch_ids": [
     "ai-20261129T060959Z-93eec732b262",
     "ai-20261129T062005Z-367427e7861b",
@@ -1037,9 +1061,10 @@
     "ai-20261226T225044Z-9695422be8f1",
     "ai-20261226T234338Z-9f8576f0520e",
     "ai-20261227T011829Z-411e329d3932",
-    "ai-20261227T015528Z-2472e06eea56"
+    "ai-20261227T015528Z-2472e06eea56",
+    "ai-20261227T034938Z-37bada76967d"
   ],
-  "revision": 685,
+  "revision": 686,
   "schema_version": 1,
   "records": {
     "Alabama": {
@@ -1225,9 +1250,11 @@
       "postseason_losses": 1
     },
     "UCF": {
-      "wins": 6,
+      "wins": 7,
       "losses": 6,
-      "provisional_games": 0
+      "provisional_games": 1,
+      "postseason_wins": 1,
+      "postseason_losses": 0
     },
     "Bethune-Cookman": {
       "wins": 0,
@@ -1485,8 +1512,10 @@
     },
     "Minnesota": {
       "wins": 6,
-      "losses": 6,
-      "provisional_games": 0
+      "losses": 7,
+      "provisional_games": 1,
+      "postseason_wins": 0,
+      "postseason_losses": 1
     },
     "Eastern Illinois": {
       "wins": 0,
