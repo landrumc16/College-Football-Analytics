@@ -1,0 +1,10 @@
+{
+  "release": "Cloudflare parallel hosting: the weekly review reports the isolated Cloudflare mirror workflow alongside the other publication systems",
+  "head_ref": "feat/cloudflare-package",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/weekly_review.py": {"sha256": "2a063471c93e2e18cc20c17242aa7720ec7fd2bf55927c3ab68d02b0b54f73b3", "reason": "Adds cloudflare-mirror.yml to the reviewed workflows; a mirror whose latest run failed is reported for attention"}
+  }
+}

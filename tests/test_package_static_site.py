@@ -50,3 +50,16 @@ def test_headers_keep_data_fresh_and_bundles_immutable():
     assert "/assets/*\n  Cache-Control: public, max-age=31536000, immutable" in h
     for path in ("/*.json", "/sw.js", "/index.html", "/season-recaps/*", "/knowledge/*"):
         assert f"{path}\n  Cache-Control: no-cache" in h
+
+
+def test_packages_an_unpacked_deployment_artifact_with_the_same_policy(tmp_path):
+    art = tmp_path / "artifact"
+    for path, body in SITE.items():
+        (art / path).parent.mkdir(parents=True, exist_ok=True)
+        (art / path).write_bytes(body)
+    (art / ".nojekyll").write_bytes(b"")
+    report, zpath = pkg.package(tmp_path / "out", from_dir=art)
+    names = set(zipfile.ZipFile(zpath).namelist())
+    assert names == (set(SITE) - {"secret-notes.json"}) | {"_headers"}
+    assert set(report["refused_by_policy"]) == {".nojekyll", "secret-notes.json"}
+    assert report["source_commit"] == "abc"

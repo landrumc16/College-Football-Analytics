@@ -1,0 +1,15 @@
+// Cloudflare Workers static-assets mirror of the GitHub Pages site (docs/CLOUDFLARE-PARALLEL-HOSTING.md).
+// Assets only: no Worker code, no bindings, no routes or custom domains. The assets directory is supplied at deploy
+// time (wrangler deploy --assets <packaged site>) by .github/workflows/cloudflare-mirror.yml.
+{
+  "name": "cfb-analytics",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "none",
+    "html_handling": "auto-trailing-slash"
+  },
+  "observability": { "enabled": false }
+}

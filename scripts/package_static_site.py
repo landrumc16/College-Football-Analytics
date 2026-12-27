@@ -8,7 +8,8 @@ packets, monitoring status and the analytics public token held in GitHub's secre
 base (`base: './'`), so the exact deployed bytes work at the root of any host. Mirroring reuses that tested build and
 includes only files the public site already serves.
 
-Files are discovered from (1) the repository's tracked public files, (2) the files the deploy workflow adds, and
+With --from-dir, the files are those of an unpacked GitHub Pages deployment artifact instead (the automatic mirror,
+scripts/cloudflare_mirror.py). Otherwise files are discovered from (1) the repository's tracked public files, (2) the files the deploy workflow adds, and
 (3) a crawl of index.html, scripts, styles, the service worker and the web manifest for every bundled asset.
 A path the live site does not serve (404) is skipped and listed. The package gets a Cloudflare `_headers` file (cache
 rules so data, the service worker and the page always revalidate while hashed bundles stay immutable). It is
@@ -78,11 +79,30 @@ def fetch(base, path):
         raise
 
 
-def package(out, base=BASE):
+def allowed(path):
+    return not FORBIDDEN.search(path) and Path(path).suffix.lower() in ALLOWED
+
+
+def from_directory(root):
+    """Every file of an unpacked deployment artifact (the exact bytes GitHub Pages serves), through the same policy."""
+    root, files, refused = Path(root), {}, []
+    for f in sorted(p for p in root.rglob("*") if p.is_file()):
+        rel = f.relative_to(root).as_posix()
+        if allowed(rel):
+            files[rel] = f.read_bytes()
+        else:
+            refused.append(rel)
+    return files, [], refused
+
+
+def package(out, base=BASE, from_dir=None):
     out = Path(out)
     site = out / "site"
     if site.exists():
         raise SystemExit(f"{site} exists; choose an empty output directory")
+    if from_dir:
+        files, skipped, refused = from_directory(from_dir)
+        return write_package(out, f"artifact:{from_dir}", files, skipped, refused)
     queue = list(dict.fromkeys(DEPLOY_ONLY + tracked_public()))
     seen, files, skipped, refused = set(), {}, [], []
     while queue:
@@ -90,7 +110,7 @@ def package(out, base=BASE):
         if path in seen:
             continue
         seen.add(path)
-        if FORBIDDEN.search(path) or Path(path).suffix.lower() not in ALLOWED:
+        if not allowed(path):
             refused.append(path)
             continue
         body = fetch(base, path)
@@ -104,8 +124,13 @@ def package(out, base=BASE):
             if path.startswith("assets/"):
                 refs += ["assets/" + m for m in SIBLING_REF.findall(text)]
             queue += [m for m in refs if m not in seen]
+    return write_package(out, base, files, skipped, refused)
+
+
+def write_package(out, source, files, skipped, refused):
+    site = out / "site"
     if "index.html" not in files:
-        raise SystemExit("the live site returned no index.html")
+        raise SystemExit("the source has no index.html")
     for path, body in files.items():
         dest = site / path
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -118,7 +143,7 @@ def package(out, base=BASE):
         problems.append(f"{len(every)} files exceed the {LIMITS['files']}-file upload limit")
     problems += [f"{p} is {s} bytes (limit {LIMITS['file_bytes']})" for p, s in sizes.items() if s > LIMITS["file_bytes"]]
     deployed = json.loads(files.get("deploy-version.json", b"{}") or b"{}")
-    report = {"source": base, "source_commit": deployed.get("commit"), "source_deployed_at": deployed.get("deployed_at"),
+    report = {"source": source, "source_commit": deployed.get("commit"), "source_deployed_at": deployed.get("deployed_at"),
               "files": len(every), "bytes": sum(sizes.values()), "largest": max(sizes.items(), key=lambda kv: kv[1]),
               "limits": LIMITS, "problems": problems, "skipped_not_served": skipped, "refused_by_policy": refused,
               "sha256": {p: hashlib.sha256((site / p).read_bytes()).hexdigest() for p in sizes}}
@@ -136,8 +161,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", required=True)
     ap.add_argument("--base", default=BASE)
+    ap.add_argument("--from-dir", help="package an unpacked deployment artifact instead of mirroring the live site")
     a = ap.parse_args(argv)
-    report, zpath = package(a.out, a.base if a.base.endswith("/") else a.base + "/")
+    report, zpath = package(a.out, a.base if a.base.endswith("/") else a.base + "/", a.from_dir)
     print(json.dumps({k: v for k, v in report.items() if k != "sha256"}, indent=1))
     print(zpath)
 

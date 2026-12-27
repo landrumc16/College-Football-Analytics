@@ -8,9 +8,14 @@ import { chromium, devices } from 'playwright'
 import { startAsDeclinedVisitor } from './consent-prompt.mjs'
 import { chooseSection, openDestination } from './section-navigation.mjs'
 
-const PORT = 4231, base = `http://127.0.0.1:${PORT}/`
-const index = JSON.parse(await readFile('web/dist/season-recaps/index.json', 'utf8'))
-const season = s => JSON.parse(readFileSync(`web/dist/season-recaps/${s}.json`, 'utf8'))
+// DASHBOARD_URL checks a published site (e.g. the Cloudflare mirror) against its own published recaps.
+const live = process.env.DASHBOARD_URL
+const PORT = 4231, base = live ? new URL('./', live).href : `http://127.0.0.1:${PORT}/`
+const published = async path => live ? (await fetch(new URL(`${path}?check=${Date.now()}`, base))).json() : JSON.parse(await readFile(`web/dist/${path}`, 'utf8'))
+const index = await published('season-recaps/index.json')
+const cache = {}
+for (const s of index.seasons.map(x => x.season)) cache[s] = await published(`season-recaps/${s}.json`)
+const season = s => cache[s] ?? JSON.parse(readFileSync(`web/dist/season-recaps/${s}.json`, 'utf8'))
 const latest = index.seasons[0].season, TEAM = 'Texas Tech', OLDER = 2024
 const now = season(latest).schools[TEAM], older = season(OLDER).schools[TEAM]
 
@@ -23,7 +28,7 @@ async function openProfile(page, name) {
   await page.getByRole('heading', { name, level: 3, exact: true }).waitFor()
 }
 
-const server = spawn('npm', ['run', 'preview', '--', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'], { cwd: 'web', stdio: 'ignore', detached: true })
+const server = live ? null : spawn('npm', ['run', 'preview', '--', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'], { cwd: 'web', stdio: 'ignore', detached: true })
 let browser
 try {
   for (let i = 0; i < 40; i++) { try { if ((await fetch(base)).ok) break } catch {} await delay(500) }
@@ -70,5 +75,5 @@ try {
   console.log('Season Recap acceptance passed')
 } finally {
   await browser?.close()
-  try { process.kill(-server.pid) } catch {}
+  if (server) try { process.kill(-server.pid) } catch {}
 }
