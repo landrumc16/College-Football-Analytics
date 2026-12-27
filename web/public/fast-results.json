@@ -42,7 +42,8 @@
     "ai-20261224T230038Z-3b79ebf6ddd4": "09e32c1d72bf1f01cce2e954f8d9d233213511cc3c856baf40d4d9107486591c",
     "ai-20261225T032947Z-bd7d98d49a2c": "7657882cc8cf2bf85efb16144020963eeedf893be8048e767253825d625e5e6d",
     "ai-20261226T225044Z-9695422be8f1": "8711a91784ca293bdd1a0d3069f60f750f162f6e251bd76a9e7e6e4bd5207241",
-    "ai-20261226T234338Z-9f8576f0520e": "08469d9fba1ca4a71e8ba941ebfbd54e4193a0cab718470c5a356376ccd10129"
+    "ai-20261226T234338Z-9f8576f0520e": "08469d9fba1ca4a71e8ba941ebfbd54e4193a0cab718470c5a356376ccd10129",
+    "ai-20261227T011829Z-411e329d3932": "571581482a7767d6505a7139890b7bc7294d7b5ec3241dc2c48416b0a603554f"
   },
   "events": [
     {
@@ -920,20 +921,20 @@
       }
     },
     {
+      "away": "Illinois",
+      "away_score": 35,
+      "basic_stats": {},
       "game_id": 401874419,
       "home": "North Carolina",
-      "away": "Illinois",
       "home_score": 14,
-      "away_score": 35,
-      "source": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3",
-      "observed_at": "2026-12-26T23:43:38.246617+00:00",
-      "status": "provisional",
-      "basic_stats": {},
-      "statistics_verified": false,
-      "statistics_source": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3",
-      "verified_at": null,
-      "statistics_pending": true,
       "model_ingestion_allowed": false,
+      "observed_at": "2026-12-26T23:43:38.246617+00:00",
+      "source": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_pending": true,
+      "statistics_source": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
       "display": {
         "label": "Provisional Final",
         "note": "Statistics pending.",
@@ -941,9 +942,32 @@
           "Illinois: 7\u20136, postseason 1\u20130 (provisional) \u00b7 North Carolina: 6\u20137, postseason 0\u20131 (provisional)"
         ]
       }
+    },
+    {
+      "game_id": 401874417,
+      "home": "Northwestern",
+      "away": "Virginia",
+      "home_score": 20,
+      "away_score": 14,
+      "source": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+      "observed_at": "2026-12-27T01:18:29.330299+00:00",
+      "status": "provisional",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+      "verified_at": null,
+      "statistics_pending": true,
+      "model_ingestion_allowed": false,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Virginia: 7\u20136, postseason 0\u20131 (provisional) \u00b7 Northwestern: 8\u20135, postseason 1\u20130 (provisional)"
+        ]
+      }
     }
   ],
-  "generated_at": "2026-12-26T23:43:38.246617+00:00",
+  "generated_at": "2026-12-27T01:18:29.330299+00:00",
   "processed_batch_ids": [
     "ai-20261129T060959Z-93eec732b262",
     "ai-20261129T062005Z-367427e7861b",
@@ -987,9 +1011,10 @@
     "ai-20261224T230038Z-3b79ebf6ddd4",
     "ai-20261225T032947Z-bd7d98d49a2c",
     "ai-20261226T225044Z-9695422be8f1",
-    "ai-20261226T234338Z-9f8576f0520e"
+    "ai-20261226T234338Z-9f8576f0520e",
+    "ai-20261227T011829Z-411e329d3932"
   ],
-  "revision": 683,
+  "revision": 684,
   "schema_version": 1,
   "records": {
     "Alabama": {
@@ -1340,8 +1365,10 @@
     },
     "Virginia": {
       "wins": 7,
-      "losses": 5,
-      "provisional_games": 0
+      "losses": 6,
+      "provisional_games": 1,
+      "postseason_wins": 0,
+      "postseason_losses": 1
     },
     "NC State": {
       "wins": 5,
@@ -1534,9 +1561,11 @@
       "provisional_games": 0
     },
     "Northwestern": {
-      "wins": 7,
+      "wins": 8,
       "losses": 5,
-      "provisional_games": 0
+      "provisional_games": 1,
+      "postseason_wins": 1,
+      "postseason_losses": 0
     },
     "South Dakota State": {
       "wins": 0,
