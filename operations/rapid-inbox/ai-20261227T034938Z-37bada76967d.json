@@ -1,0 +1,36 @@
+{
+  "batch_id": "ai-20261227T034938Z-37bada76967d",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Minnesota",
+        "away_score": 3,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "gophersports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://gophersports.com",
+            "url": "https://gophersports.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874422,
+        "home": "UCF",
+        "home_score": 24,
+        "independent_families": [
+          "gophersports.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-27T03:49:38.883821+00:00",
+        "overtime": false,
+        "published_at": "2026-12-27T03:49:38.883821+00:00",
+        "source": "https://gophersports.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      }
+    }
+  ]
+}
