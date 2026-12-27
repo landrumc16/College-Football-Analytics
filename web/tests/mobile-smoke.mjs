@@ -34,7 +34,11 @@ if (networkGate) {
   });
   await new Promise(resolve => networkGate.listen(0, '127.0.0.1', resolve));
 }
-const startServer = () => spawn('npm', ['run', 'preview', '--', '--host', '127.0.0.1', '--port', '4178', '--strictPort'], { cwd: 'web', stdio: 'ignore', detached: true });
+// STATIC_SITE=<folder> runs the same journeys against a packaged static site served at the root of a host
+// (hosting portability, e.g. the Cloudflare package) instead of the Vite preview of web/dist.
+const startServer = () => process.env.STATIC_SITE
+  ? spawn('python3', ['scripts/static_host.py', process.env.STATIC_SITE, '4178'], { stdio: 'ignore', detached: true })
+  : spawn('npm', ['run', 'preview', '--', '--host', '127.0.0.1', '--port', '4178', '--strictPort'], { cwd: 'web', stdio: 'ignore', detached: true });
 let server = liveUrl ? null : startServer();
 let browser;
 async function waitForPreview() {
