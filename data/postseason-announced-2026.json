@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-27T18:36:32.565345+00:00",
+ "retrieved_at": "2026-12-27T18:49:25.336810+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -8,7 +8,7 @@
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
  "unreadable": [
-  "Texas State: RemoteDisconnected"
+  "Kansas State: RemoteDisconnected"
  ],
  "games": [
   {
@@ -269,6 +269,10 @@
    "label": "",
    "status": "verified",
    "sources": [
+    {
+     "publisher": "https://txst.com",
+     "url": "https://txst.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
     {
      "publisher": "https://wmubroncos.com",
      "url": "https://wmubroncos.com/calendar.ashx/calendar.ics?sport_id=2"
