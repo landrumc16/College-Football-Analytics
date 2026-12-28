@@ -44,3 +44,12 @@ def test_no_overdue_alert_for_a_week_16_poll_that_cannot_exist():
     alerts = fm.assess(utc(2026, 12, 28, 17), runs={}, crons={}, snapshot=GAMES,
                        live_polls={"poll_weeks": {"ap_top25": 15, "coaches_top25": 15}})
     assert not [a for a in alerts if a["key"].startswith("poll-overdue")]
+
+
+def test_a_later_season_is_never_silenced_by_this_seasons_cut_off():
+    from datetime import datetime, timezone
+    from cfb_analytics.poll_refresh import produces_weekly_poll, FINAL_WEEKLY_POLL, QUIET_UNTIL
+    assert not produces_weekly_poll(FINAL_WEEKLY_POLL)
+    assert produces_weekly_poll(QUIET_UNTIL)
+    assert produces_weekly_poll(datetime(2027, 9, 4, 18, tzinfo=timezone.utc))      # 2027 week 1
+    assert produces_weekly_poll(datetime(2027, 12, 12, 18, tzinfo=timezone.utc))    # 2027 week 15, CFP dates not yet set

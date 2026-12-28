@@ -78,9 +78,15 @@ RELEASE_HOUR_CT = 11   # AP and Coaches polls are released on the Sunday after e
 FINAL_WEEKLY_POLL = datetime(2026, *max(CFP_DATES), RELEASE_HOUR_CT, tzinfo=ZoneInfo("America/Chicago"))
 
 
+# The quiet period ends with that postseason: a later season's games make polls due again even before its own CFP dates
+# are configured, so monitoring is never silenced by a stale cut-off.
+QUIET_UNTIL = datetime(FINAL_WEEKLY_POLL.year + 1, 7, 1, tzinfo=ZoneInfo("America/Chicago"))
+
+
 def produces_weekly_poll(kickoff):
-    """Whether a game kicked off at `kickoff` is covered by a weekly AP/Coaches poll (before Selection Sunday)."""
-    return kickoff < FINAL_WEEKLY_POLL
+    """Whether a game kicked off at `kickoff` is covered by a weekly AP/Coaches poll: anything except this season's games
+    after Selection Sunday (Army-Navy week, FCS and the postseason)."""
+    return not (FINAL_WEEKLY_POLL <= kickoff < QUIET_UNTIL)
 
 
 def poll_due_at(kickoff):
