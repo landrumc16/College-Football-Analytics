@@ -68,15 +68,9 @@ function identity(){
   if(persistent)put('localStorage',RETURN,{...returning,seen:true})
   put('sessionStorage',VISIT,visit);return visit
 }
-// Genuine visitors: the GitHub Pages project site and the commercial domain (docs/COMMERCIAL-READINESS.md). The
-// workers.dev mirror, previews, local builds and automated checks stay test traffic.
-const COMMERCIAL_HOSTS=['collegefbanalytics.com','www.collegefbanalytics.com']
-function productionSite(){
-  return (location.hostname==='landrumc16.github.io' && location.pathname.startsWith('/College-Football-Analytics/')) || COMMERCIAL_HOSTS.includes(location.hostname)
-}
 function common(){
   const v=identity()
-  const test=import.meta.env.VITE_POSTHOG_TRAFFIC==='test' || !productionSite() || new URLSearchParams(location.search).get('analytics_test')==='1'
+  const test=import.meta.env.VITE_POSTHOG_TRAFFIC==='test' || location.hostname!=='landrumc16.github.io' || !location.pathname.startsWith('/College-Football-Analytics/') || new URLSearchParams(location.search).get('analytics_test')==='1'
   return {schema_version:1,traffic_type:test?'test':'beta',device_type:innerWidth<768?'mobile':innerWidth<1024?'tablet':'desktop',display_mode:matchMedia('(display-mode: standalone)').matches?'pwa':'browser',identity_scope:v.scope,return_visit:v.returning,$session_id:v.id,sequence:++sequence,$process_person_profile:false,$geoip_disable:true,$ip:null}
 }
 function enqueue(event:EventName,properties:Record<string,unknown>){

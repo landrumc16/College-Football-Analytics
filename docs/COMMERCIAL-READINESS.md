@@ -44,13 +44,14 @@ attached it to the `cfb-analytics` Cloudflare Worker.
   - Season Recap;
   - table usability.
 
-**Genuine visitor measurement.**
-- Visitors on `collegefbanalytics.com` (and `www.`) are counted as genuine (`traffic_type: beta`), like the GitHub Pages
-  project site.
-- The workers.dev mirror, look-alike hosts, previews, local builds, `?analytics_test=1` and automated checks stay
-  `test`. This is covered by `web/tests/analytics-unit.mjs`.
-- Measurement stays consent-gated. It honours Global Privacy Control and Do Not Track, and sends no IP, geolocation,
-  person profiles or URLs.
+**Genuine visitor measurement: prepared, pending review.**
+- Today, consented analytics counts only the GitHub Pages project site as genuine traffic. Visitors on
+  `collegefbanalytics.com` are classified as `test` and are not counted.
+- The one-line correction (count `collegefbanalytics.com` and `www.` as genuine; keep the workers.dev mirror, previews,
+  local builds and automated checks as `test`) is in its own pull request.
+- That pull request is waiting on review of a stale safeguard. The beta-analytics bundle budget compares the whole app
+  against a fixed Nov 25 build (`b204bd6f`), so 56 KB of unrelated feature growth since then now fails any change to
+  `analytics.ts`. Correcting that measurement needs independent review; the limit itself is not to be loosened.
 
 ## Assessment
 
@@ -99,7 +100,8 @@ only image is its own icon.
 
 ### 3. Genuine visitor traffic measurement
 
-- **Fixed:** the commercial domain was previously classified as test traffic, so real visitors there were not counted.
+- **Gap:** the commercial domain is classified as test traffic, so real visitors there are not counted yet. The
+  correction is prepared (see above, blocker B4).
 - **Limitation:** PostHog counts only visitors who consent. That is a lower bound on real traffic. Cloudflare's
   built-in zone analytics for `collegefbanalytics.com` (requests and unique visitors, collected at the edge, no script)
   is free in the owner's dashboard and gives the unconsented total. Use the two together: Cloudflare for volume,
@@ -161,6 +163,7 @@ destinations.
 | B1 | NCAA.com named as a source in published poll and CFP data; its terms prohibit commercial use | Option B of `docs/knowledge/NCAA-COM-USAGE-REVIEW.md`: AP ranks from CFBD with College Poll Archive confirmation; CFP from collegefootballplayoff.com; no NCAA.com use. Or written NCAA permission | Yes: a source-policy change |
 | B2 | No AdSense-compliant privacy policy page | Draft for owner approval, linked from every page | Yes: content and legal wording |
 | B3 | No certified consent tool for EEA, UK and Switzerland visitors | Configure AdSense Privacy & messaging (free) at activation | Yes: AdSense account setting |
+| B4 | Commercial-domain visitors are not counted as genuine traffic | Merge the prepared classification PR once its bundle-budget safeguard is corrected under independent review | Independent review of the safeguard change |
 
 **Review items**
 
