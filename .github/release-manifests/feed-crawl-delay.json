@@ -1,0 +1,13 @@
+{
+  "release": "Official feeds honour each host's robots.txt Crawl-delay between requests (licensing review 2.3)",
+  "head_ref": "fix/feed-crawl-delay",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/official_feeds.py": {
+      "sha256": "916a99bbf930192368068f91f55fca614dc3f5cd31c5c30faca467f203f18aec",
+      "reason": "Per-host Crawl-delay (Sidearm sites ask 5 s) between requests to the same host; other hosts unaffected"
+    }
+  }
+}
