@@ -149,3 +149,39 @@ def test_verify_retries_propagation_even_when_github_moved_on(tmp_path, monkeypa
     monkeypatch.setattr(mirror.time, "sleep", lambda s: None)
     r = mirror.verify(tmp_path, CF, GH, attempts=3, wait=0)
     assert r["status"] == "failed" and r["attempts"] == 3
+
+
+TAG = '<meta name="google-adsense-account" content="ca-pub-2940814737914585"/>'
+
+
+def test_adsense_verification_tag_is_in_the_built_page_head_only_as_a_meta_tag():
+    html = (ROOT / "web/index.html").read_text()
+    head = html.split("<head>", 1)[1].split("</head>", 1)[0]
+    assert html.count(TAG) == 1 and TAG in head
+    assert mirror.head_meta(html.encode(), "google-adsense-account") == "ca-pub-2940814737914585"
+    # Ownership verification only: no advertising script or ad markup anywhere in the shell or the application.
+    sources = [html] + [p.read_text() for p in (ROOT / "web/src").rglob("*.ts*")]
+    for banned in ("adsbygoogle", "pagead2.googlesyndication.com", "googletagservices", "data-ad-client", "data-ad-slot"):
+        assert not any(banned in s for s in sources), banned
+
+
+def test_head_meta_ignores_a_tag_outside_the_head():
+    assert mirror.head_meta(b'<html><head><title>x</title></head><body><meta name="google-adsense-account" content="ca-pub-1"></body></html>', "google-adsense-account") is None
+    assert mirror.head_meta(b'<html><head><meta name="google-adsense-account" content="ca-pub-1"></head></html>', "google-adsense-account") == "ca-pub-1"
+
+
+def test_verify_fails_when_the_served_page_lacks_the_required_meta(tmp_path, monkeypatch):
+    files = make_package(tmp_path, LIVE)
+    sites(monkeypatch, served_copy(files, CF) | {GH + "deploy-version.json": (json.dumps(LIVE).encode(), {})})
+    r = mirror.verify(tmp_path, CF, GH, attempts=1, wait=0, require_meta={"google-adsense-account": "ca-pub-2940814737914585"})
+    assert r["status"] == "failed" and r["required_meta_present"] is False
+
+
+def test_automatic_deploys_leave_the_dashboard_custom_domain_alone_and_check_both_addresses():
+    config = (ROOT / "cloudflare/wrangler.jsonc").read_text()
+    code = "\n".join(line.split("//")[0] for line in config.splitlines())
+    # wrangler deploy changes routes or custom domains only when the config declares them (wrangler 4.177 source).
+    assert '"routes"' not in code and '"route"' not in code and "custom_domain" not in code
+    text = (ROOT / ".github/workflows/cloudflare-mirror.yml").read_text()
+    assert "COMMERCIAL_SITE: ${{ vars.COMMERCIAL_SITE_URL || 'https://collegefbanalytics.com/' }}" in text
+    assert text.count('--require-meta "$ADSENSE_META"') == 2 and 'DASHBOARD_URL: ${{ env.COMMERCIAL_SITE }}' in text
