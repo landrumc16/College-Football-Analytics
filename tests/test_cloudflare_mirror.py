@@ -212,3 +212,17 @@ def test_search_readiness_metadata_robots_and_sitemap():
     pkg = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(pkg)
     assert pkg.allowed("sitemap.xml") and pkg.allowed("robots.txt")
+
+
+def test_contact_page():
+    import re
+    contact = (ROOT / "web/public/contact.html").read_text()
+    emails = set(re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}", contact))
+    assert emails == {"contact@collegefbanalytics.com"}, emails     # never the owner's personal address
+    assert 'href="mailto:contact@collegefbanalytics.com"' in contact
+    assert "Data provided by <a href=\"https://collegefootballdata.com\">CollegeFootballData.com</a>" in contact
+    assert "SportsDataverse</a> (sportsdataverse.org), CC BY 4.0" in contact
+    assert "<script" not in contact and "adsbygoogle" not in contact
+    for href in re.findall(r'href="\./([^"#]*)"', contact):           # every local link resolves
+        assert href == "" or (ROOT / "web/public" / href).exists(), href
+    assert 'href="./contact.html"' in (ROOT / "web/src/AnalyticsPrivacy.tsx").read_text()

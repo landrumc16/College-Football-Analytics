@@ -45,7 +45,8 @@
     "ai-20261226T234338Z-9f8576f0520e": "08469d9fba1ca4a71e8ba941ebfbd54e4193a0cab718470c5a356376ccd10129",
     "ai-20261227T011829Z-411e329d3932": "571581482a7767d6505a7139890b7bc7294d7b5ec3241dc2c48416b0a603554f",
     "ai-20261227T015528Z-2472e06eea56": "e59a074fa4a6e76df8afb669bc5359baeeb604fddc75b7b6b7ecb61025bb84a8",
-    "ai-20261227T034938Z-37bada76967d": "b37ae21ea2f4259ca1db6cf310878b7b1335e00f3216b87c00b2892585150e00"
+    "ai-20261227T034938Z-37bada76967d": "b37ae21ea2f4259ca1db6cf310878b7b1335e00f3216b87c00b2892585150e00",
+    "ai-20261228T224825Z-634072d75897": "432cc4b162a7e10523a3438dc8c487b3287993be7819fa3d06f98da350a6c0d6"
   },
   "events": [
     {
@@ -435,7 +436,7 @@
         "label": "Verified Final",
         "note": "Statistics pending.",
         "lines": [
-          "Navy: 5\u20137 \u00b7 Army: 7\u20135"
+          "Navy: 5\u20137 \u00b7 Army: 8\u20135, postseason 1\u20130 (provisional)"
         ]
       }
     },
@@ -1013,9 +1014,32 @@
           "Minnesota: 6\u20137, postseason 0\u20131 (provisional) \u00b7 UCF: 7\u20136, postseason 1\u20130 (provisional)"
         ]
       }
+    },
+    {
+      "game_id": 401874423,
+      "home": "Virginia Tech",
+      "away": "Army",
+      "home_score": 18,
+      "away_score": 34,
+      "source": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
+      "observed_at": "2026-12-28T22:48:25.942562+00:00",
+      "status": "provisional",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
+      "verified_at": null,
+      "statistics_pending": true,
+      "model_ingestion_allowed": false,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Army: 8\u20135, postseason 1\u20130 (provisional) \u00b7 Virginia Tech: 6\u20137, postseason 0\u20131 (provisional)"
+        ]
+      }
     }
   ],
-  "generated_at": "2026-12-27T03:49:38.883821+00:00",
+  "generated_at": "2026-12-28T22:48:25.942562+00:00",
   "processed_batch_ids": [
     "ai-20261129T060959Z-93eec732b262",
     "ai-20261129T062005Z-367427e7861b",
@@ -1062,9 +1086,10 @@
     "ai-20261226T234338Z-9f8576f0520e",
     "ai-20261227T011829Z-411e329d3932",
     "ai-20261227T015528Z-2472e06eea56",
-    "ai-20261227T034938Z-37bada76967d"
+    "ai-20261227T034938Z-37bada76967d",
+    "ai-20261228T224825Z-634072d75897"
   ],
-  "revision": 686,
+  "revision": 687,
   "schema_version": 1,
   "records": {
     "Alabama": {
@@ -1492,8 +1517,10 @@
     },
     "Virginia Tech": {
       "wins": 6,
-      "losses": 6,
-      "provisional_games": 0
+      "losses": 7,
+      "provisional_games": 1,
+      "postseason_wins": 0,
+      "postseason_losses": 1
     },
     "VMI": {
       "wins": 0,
@@ -1830,9 +1857,11 @@
       "provisional_games": 0
     },
     "Army": {
-      "wins": 7,
+      "wins": 8,
       "losses": 5,
-      "provisional_games": 0
+      "provisional_games": 1,
+      "postseason_wins": 1,
+      "postseason_losses": 0
     },
     "Bryant": {
       "wins": 0,
