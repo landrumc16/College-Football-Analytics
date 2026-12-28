@@ -82,7 +82,35 @@ def page(base):
         return None
 
 
-def verify(package_dir, cloudflare, github=None, attempts=6, wait=15):
+def head_meta(html, name):
+    """content of <meta name=NAME> inside the document <head>, or None."""
+    from html.parser import HTMLParser
+
+    class Head(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.in_head, self.found = False, None
+
+        def handle_starttag(self, tag, attrs):
+            if tag == "head":
+                self.in_head = True
+            elif tag == "body":
+                self.in_head = False
+            elif tag == "meta" and self.in_head and dict(attrs).get("name") == name and self.found is None:
+                self.found = dict(attrs).get("content")
+
+        handle_startendtag = handle_starttag
+
+        def handle_endtag(self, tag):
+            if tag == "head":
+                self.in_head = False
+
+    parser = Head()
+    parser.feed(html.decode("utf-8", "replace"))
+    return parser.found
+
+
+def verify(package_dir, cloudflare, github=None, attempts=6, wait=15, require_meta=None):
     package_dir = Path(package_dir)
     expected = json.loads((package_dir / "package-report.json").read_text())["sha256"]
     served = [p for p in expected if p not in ("_headers", "_redirects")]   # parsed by Cloudflare, never served
@@ -111,14 +139,19 @@ def verify(package_dir, cloudflare, github=None, attempts=6, wait=15):
         packaged = json.loads((package_dir / "site" / "deploy-version.json").read_bytes())
         live = deployment(github) if github else None
         try:
-            root_ok = get(cloudflare, f"-r{attempt}")[0] == (package_dir / "site" / "index.html").read_bytes()
+            root = get(cloudflare, f"-r{attempt}")[0]
         except urllib.error.URLError:
-            root_ok = False
+            root = b""
+        root_ok = root == (package_dir / "site" / "index.html").read_bytes()
+        meta = {n: head_meta(root, n) for n in (require_meta or {})}
+        meta_ok = all(meta[n] == c for n, c in (require_meta or {}).items())
         result = {"files_checked": len(served), "mismatched": mismatched, "missing": missing, "redirected": redirected,
-                  "root_serves_index": root_ok, "cache_control": headers,
+                  "root_serves_index": root_ok, "required_meta": meta, "required_meta_present": meta_ok,
+                  "cache_control": headers,
                   "bad_cache_headers": bad_headers, "cloudflare_deployment": mirror, "packaged_deployment": packaged,
                   "github_deployment": live, "attempts": attempt}
-        result["matches_package"] = not mismatched and not missing and not redirected and root_ok and same(mirror, packaged)
+        result["matches_package"] = (not mismatched and not missing and not redirected and root_ok and meta_ok
+                                     and same(mirror, packaged))
         result["matches_github"] = same(mirror, live) if github else None
         if result["matches_package"] and not bad_headers and result["matches_github"] is not False:
             result["status"] = "verified"
@@ -160,6 +193,8 @@ def main(argv=None):
     v.add_argument("--cloudflare", default=CLOUDFLARE)
     v.add_argument("--github")
     v.add_argument("--receipt", default="cloudflare-mirror-receipt.json")
+    v.add_argument("--require-meta", action="append", default=[], metavar="NAME=CONTENT",
+                   help="a <meta name=NAME content=CONTENT> the served page head must carry (repeatable)")
     a = ap.parse_args(argv)
     if a.command == "plan":
         result = plan(a.github, a.cloudflare, a.force_run, a.force_artifact or None)
@@ -171,7 +206,9 @@ def main(argv=None):
         result = {k: v for k, v in report.items() if k != "sha256"}
         write_output({"site": str(Path(a.out) / "site"), "files": report["files"]})
     else:
-        result = verify(a.package, a.cloudflare.rstrip("/") + "/", a.github and a.github.rstrip("/") + "/")
+        required = dict(item.split("=", 1) for item in a.require_meta)
+        result = verify(a.package, a.cloudflare.rstrip("/") + "/", a.github and a.github.rstrip("/") + "/",
+                        require_meta=required)
         Path(a.receipt).write_text(json.dumps(result, indent=1) + "\n")
         write_output({"status": result["status"]})
     print(json.dumps(result, indent=1))
