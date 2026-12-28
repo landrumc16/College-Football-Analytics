@@ -1,13 +1,15 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-28T17:55:39.796873+00:00",
+ "retrieved_at": "2026-12-28T22:52:16.473120+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "Middle Tennessee: TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
@@ -243,10 +245,6 @@
     {
      "publisher": "https://appstatesports.com",
      "url": "https://appstatesports.com/calendar.ashx/calendar.ics?sport_id=3"
-    },
-    {
-     "publisher": "https://goblueraiders.com",
-     "url": "https://goblueraiders.com/calendar.ashx/calendar.ics?sport_id=2"
     },
     {
      "publisher": "https://conferenceusa.com",
