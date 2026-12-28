@@ -40,6 +40,11 @@ concurrency:
 env:
   GITHUB_SITE: https://landrumc16.github.io/College-Football-Analytics/
   CLOUDFLARE_SITE: ${{ vars.CLOUDFLARE_SITE_URL || 'https://cfb-analytics.landrumc16.workers.dev/' }}
+  # The owner's commercial domain, attached to the same Worker in the Cloudflare dashboard. wrangler deploy leaves
+  # dashboard-attached domains untouched because cloudflare/wrangler.jsonc declares no routes (tested).
+  COMMERCIAL_SITE: ${{ vars.COMMERCIAL_SITE_URL || 'https://collegefbanalytics.com/' }}
+  # AdSense ownership verification only (no advertising script): it must be in the served page head on every host.
+  ADSENSE_META: google-adsense-account=ca-pub-2940814737914585
   WRANGLER_VERSION: 4.177.0
   WRANGLER_SEND_METRICS: 'false'
   WRANGLER_HIDE_BANNER: 'true'
@@ -127,23 +132,31 @@ jobs:
             npx --yes "wrangler@$WRANGLER_VERSION" deploy --config cloudflare/wrangler.jsonc --assets /tmp/cf-package/site --dry-run --outdir /tmp/cf-dry-run
           fi
       - id: verify
-        name: Verify Cloudflare serves exactly the live GitHub Pages files
+        name: Verify both Cloudflare addresses serve exactly the live GitHub Pages files
         if: steps.plan.outputs.action == 'publish' && steps.creds.outputs.configured == 'true'
         env:
           ROLLBACK: ${{ steps.plan.outputs.rollback }}
         run: |
+          set -euo pipefail
+          github=(); [ "$ROLLBACK" = true ] || github=(--github "$GITHUB_SITE")
           python scripts/cloudflare_mirror.py verify --package /tmp/cf-package --cloudflare "$CLOUDFLARE_SITE" \
-            $([ "$ROLLBACK" = true ] || echo --github "$GITHUB_SITE")
+            --require-meta "$ADSENSE_META" --receipt cloudflare-mirror-receipt.json "${github[@]}"
+          python scripts/cloudflare_mirror.py verify --package /tmp/cf-package --cloudflare "$COMMERCIAL_SITE" \
+            --require-meta "$ADSENSE_META" --receipt commercial-domain-receipt.json "${github[@]}"
       - name: Install browser verification dependencies
-        if: steps.verify.outputs.status == 'verified' && (github.event_name == 'workflow_dispatch' && inputs.browser_checks || steps.plan.outputs.app_changed == 'true')
+        # The journeys run whenever the publication succeeded, so a parity failure (still failing the run) never hides
+        # whether the site itself works.
+        if: always() && steps.deploy.outcome == 'success' && steps.creds.outputs.configured == 'true' && (github.event_name == 'workflow_dispatch' && inputs.browser_checks || steps.plan.outputs.app_changed == 'true')
         working-directory: web
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium
-      - name: Verify live Cloudflare desktop, mobile, recap, table and PWA journeys
-        if: steps.verify.outputs.status == 'verified' && (github.event_name == 'workflow_dispatch' && inputs.browser_checks || steps.plan.outputs.app_changed == 'true')
+      - name: Verify live desktop, mobile, recap, table and PWA journeys on the commercial domain
+        # The journeys run whenever the publication succeeded, so a parity failure (still failing the run) never hides
+        # whether the site itself works.
+        if: always() && steps.deploy.outcome == 'success' && steps.creds.outputs.configured == 'true' && (github.event_name == 'workflow_dispatch' && inputs.browser_checks || steps.plan.outputs.app_changed == 'true')
         env:
-          DASHBOARD_URL: ${{ env.CLOUDFLARE_SITE }}
+          DASHBOARD_URL: ${{ env.COMMERCIAL_SITE }}
           EVIDENCE: web/mobile-evidence
         run: |
           mkdir -p web/mobile-evidence
@@ -174,6 +187,7 @@ jobs:
           path: |
             cloudflare-mirror-summary.json
             cloudflare-mirror-receipt.json
+            commercial-domain-receipt.json
             /tmp/cf-package/package-report.json
             web/mobile-evidence/
           if-no-files-found: ignore

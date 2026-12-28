@@ -66,6 +66,27 @@ It is not scheduled.
 **Without credentials.** If the secrets are missing, every run still plans, packages and runs a wrangler dry run, then
 reports that credentials are not configured. Nothing is published, and the run does not fail.
 
+## Commercial domain (2026-12-28)
+
+**Setup.** `collegefbanalytics.com` is attached to the `cfb-analytics` Worker in the Cloudflare dashboard. It stays
+attached through automatic deployments: `wrangler deploy` changes routes or custom domains only when the config
+declares them, and `cloudflare/wrangler.jsonc` declares none (tested). Do not add `routes` to that file; it would
+require zone permissions on the token and would hand the domain's routing to the config.
+
+**Checks on every publication.** The mirror verifies the commercial domain exactly like workers.dev:
+- byte parity, no redirects, root, cache headers and deployment identity;
+- the AdSense ownership tag in the page head.
+
+The live browser journeys now run on the commercial domain. Override the address with the repository variable
+`COMMERCIAL_SITE_URL`. Commercial readiness: `docs/COMMERCIAL-READINESS.md`.
+
+**Host-side changes.** When files mismatch, the parity receipt now records a short diff of each changed text file.
+That is how the Cloudflare Web Analytics beacon injected into the commercial domain's HTML was identified (blocker B5
+in `docs/COMMERCIAL-READINESS.md`). Fix it in the Cloudflare dashboard: turn off Web Analytics automatic injection for
+the site. Never allow-list it in the parity check.
+
+The live journeys run whenever the publish step succeeded, even if parity failed. A parity failure still fails the run.
+
 ## Owner setup (one time, free)
 
 **1. Create the API token** in the Cloudflare dashboard: **My Profile → API Tokens → Create Token → Create Custom Token**.
