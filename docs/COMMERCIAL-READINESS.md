@@ -35,7 +35,7 @@ attached it to the `cfb-analytics` Cloudflare Worker.
   domain, and the API token needs no zone permissions.
 
 **Domain verified on every publication.** (Status 2026-12-28:
-- Everything matches except the beacon Cloudflare injects into the two HTML pages (B5).
+- Verified 2026-12-28 (run 52305518218): all 333 files match on both Cloudflare addresses, no injected script, AdSense tag present, journeys passed. (B5 closed.)
 - The AdSense tag is present.
 - The live journeys pass on the commercial domain (mirror run 52226515936).)
 
@@ -111,7 +111,7 @@ only image is its own icon.
   built-in zone analytics for `collegefbanalytics.com` (requests and unique visitors, collected at the edge from
   server logs, no script) is free in the owner's dashboard and gives the unconsented total.
 - **Do not use the Web Analytics beacon:** it is a client-side script that Cloudflare injects into pages. It is
-  currently on (blocker B5) and must be turned off. Use the two together: Cloudflare for volume,
+  was turned off by the owner on 2026-12-28 (blocker B5, closed) and must stay off. Use the two together: Cloudflare for volume,
   PostHog for consented behaviour.
 - **What the AdSense review needs:** real, organic visitors to the commercial domain. Do not drive traffic with paid,
   incentivized or automated visits; automated checks run declined-consent and as test traffic.
@@ -167,17 +167,21 @@ destinations.
 
 | ID | Blocker | Remedy | Owner decision? |
 |---|---|---|---|
-| B1 | NCAA.com named as a source in published poll and CFP data; its terms prohibit commercial use | Option B of `docs/knowledge/NCAA-COM-USAGE-REVIEW.md`: AP ranks from CFBD with College Poll Archive confirmation; CFP from collegefootballplayoff.com; no NCAA.com use. Or written NCAA permission | Yes: a source-policy change |
-| B2 | No AdSense-compliant privacy policy page | Draft for owner approval, linked from every page | Yes: content and legal wording |
+| B1 | NCAA.com named as a source in published poll and CFP data; its terms prohibit commercial use | Option B of `docs/knowledge/NCAA-COM-USAGE-REVIEW.md`: AP ranks from CFBD with College Poll Archive confirmation; CFP from collegefootballplayoff.com; no NCAA.com use. Or written NCAA permission | Yes: option B or C; plan and full inventory in `docs/commercial/NCAA-COM-MIGRATION-PLAN.md` |
+| B2 | No AdSense-compliant privacy policy page | Draft ready: `docs/commercial/PRIVACY-POLICY-DRAFT.md` (current practice now; advertising disclosures at activation) | Yes: approve the wording and a contact channel |
 | B3 | No certified consent tool for EEA, UK and Switzerland visitors | Configure AdSense Privacy & messaging (free) at activation | Yes: AdSense account setting |
-| B5 | Cloudflare injects its Web Analytics beacon (`static.cloudflareinsights.com/beacon.min.js`) into every HTML page on `collegefbanalytics.com`. That is a third-party analytics script outside the site's consent and Global Privacy Control rules. It also makes the commercial domain fail byte parity (found in mirror runs 52225111865 and 52225924255) | Owner, in the Cloudflare dashboard, turns off Web Analytics **automatic setup / injection** for the `collegefbanalytics.com` site (Analytics & Logs → Web Analytics → the site → Manage). Zone analytics stays available without any script. The next mirror run then verifies | Yes: a Cloudflare zone setting (the token has no zone permissions, by design) |
 | B4 | Commercial-domain visitors are not counted as genuine traffic | Merge the prepared classification PR once its bundle-budget safeguard is corrected under independent review | Independent review of the safeguard change |
+
+## Closed blockers
+| ID | Blocker | Closed | Evidence |
+|---|---|---|---|
+| B5 | Cloudflare Web Analytics beacon (`static.cloudflareinsights.com/beacon.min.js`) injected into the commercial domain's HTML, outside the site's consent and GPC rules | 2026-12-28: the owner disabled Real User Monitoring for `collegefbanalytics.com` | Mirror run 52305518218: 333 of 333 files match on both addresses, no beacon in the receipt, AdSense tag present, all live journeys passed |
 
 **Review items**
 
 | ID | Item | Action |
 |---|---|---|
-| R1 | Per-site terms of school athletics feeds | Review before ads |
+| R1 | Per-site terms of school athletics feeds, and of stats.ncaa.org data used through sportsdataverse (`v5_ncaa_schedule_acquire`) | Review before ads |
 | R2 | collegefootballplayoff.com terms (unread) | Read before ads |
 | R3 | Publicly fetchable JSON vs CFBD's "no standalone datasets" clause | Confirm before ads |
 | R4 | No contact page, sitemap or meta description | Add before review |
