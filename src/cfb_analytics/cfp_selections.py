@@ -189,7 +189,11 @@ def acquire(final_rows, resolve, fetch, results=None, champions=None, conference
     """{'seeds', 'first_round', 'verification', 'sources', 'unavailable'}; raises NotSelected or poll_sources.Disputed."""
     from . import poll_sources
     found, unavailable = [], []
+    from .commercial_mode import permitted, refusal
     for publisher, role, url in SOURCES:
+        if not permitted(publisher):
+            unavailable.append({"publisher": publisher, "role": role, "problem": refusal(publisher)})
+            continue
         try:
             page = fetch(url)
             seeds = validate(parse_seeds(page, resolve), final_rows, results, resolve, publisher, champions, conference_of)
