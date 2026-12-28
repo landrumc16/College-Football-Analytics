@@ -1,15 +1,13 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-28T00:15:05.615392+00:00",
+ "retrieved_at": "2026-12-28T00:24:15.286483+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [
-  "Conference USA: RemoteDisconnected"
- ],
+ "unreadable": [],
  "games": [
   {
    "home": "Army",
@@ -54,6 +52,10 @@
     {
      "publisher": "https://theamerican.org",
      "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://conferenceusa.com",
+     "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2"
     }
    ]
   },
@@ -247,6 +249,10 @@
      "url": "https://goblueraiders.com/calendar.ashx/calendar.ics?sport_id=2"
     },
     {
+     "publisher": "https://conferenceusa.com",
+     "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
      "publisher": "https://sunbeltsports.org",
      "url": "https://sunbeltsports.org/calendar.ashx/calendar.ics?sport_id=4"
     }
@@ -310,6 +316,10 @@
     {
      "publisher": "https://miamiredhawks.com",
      "url": "https://miamiredhawks.com/calendar.ashx/calendar.ics?sport_id=4"
+    },
+    {
+     "publisher": "https://conferenceusa.com",
+     "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2"
     }
    ]
   },
@@ -377,6 +387,10 @@
      "url": "https://ragincajuns.com/calendar.ashx/calendar.ics?sport_id=3"
     },
     {
+     "publisher": "https://conferenceusa.com",
+     "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2"
+    },
+    {
      "publisher": "https://sunbeltsports.org",
      "url": "https://sunbeltsports.org/calendar.ashx/calendar.ics?sport_id=4"
     }
@@ -440,6 +454,10 @@
     {
      "publisher": "https://libertyflames.com",
      "url": "https://libertyflames.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
+    {
+     "publisher": "https://conferenceusa.com",
+     "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2"
     },
     {
      "publisher": "https://themw.com",
