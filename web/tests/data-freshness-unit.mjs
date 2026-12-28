@@ -109,7 +109,13 @@ results.push('monitor status: active/interrupted monitoring and critical alerts 
   assert.equal(by(f(ranked, polls, later, undefined, other('South Dakota State', 'South Dakota')))['Scores and records'].state, 'current', 'FCS championship: not recorded by the site')
   assert.equal(by(f(ranked, polls, later, undefined, other('Virginia Tech', 'Army')))['Scores and records'].state, 'delayed', 'an FBS game unrecorded')
   assert.equal(by(f(cfbd, polls, later, undefined, other('South Dakota State', 'South Dakota')))['Scores and records'].state, 'delayed', 'no team list: every game counts')
-  results.push('postseason quiet stretch: current only when every started FBS game is recorded')
+  // A game in progress has nothing to record yet: delayed only once it should have finished (4 hours after kickoff).
+  const kick = '2026-12-28T19:00:00Z', at = h => new Date(Date.parse(kick) + h * 36e5)
+  assert.equal(by(f(cfbd, polls, at(1), undefined, gap([kick])))['Scores and records'].state, 'current', 'in progress at kickoff + 1 h')
+  assert.equal(by(f(cfbd, polls, at(3.9), undefined, gap([kick])))['Scores and records'].state, 'current', 'in progress at kickoff + 3.9 h')
+  assert.equal(by(f(cfbd, polls, at(4), undefined, gap([kick])))['Scores and records'].state, 'delayed', 'should be final at kickoff + 4 h')
+  assert.equal(by(f(cfbd, polls, at(4), undefined, { ...gap([]), games: [{ completed: true, start_date: kick }] }))['Scores and records'].state, 'current', 'recorded final')
+  results.push('postseason quiet stretch: current only when every FBS game that should have finished is recorded')
   // Owner directive (2026-12-23): a newly published score never makes outdated statistics, ratings or forecasts appear
   // current. They are judged by their own data check, whatever the recalculation time or the newest verified score.
   const recalculated = { ...cfbd, generated_at: '2026-12-23T13:00:00Z' }
