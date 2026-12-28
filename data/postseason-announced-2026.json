@@ -1,13 +1,15 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-28T00:24:15.286483+00:00",
+ "retrieved_at": "2026-12-28T02:11:58.369033+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "Air Force: TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
@@ -401,14 +403,10 @@
    "away": "UTSA",
    "neutral_site": true,
    "start_date": "2026-12-23T22:30:00Z",
-   "venue": "Fort Worth, TX",
+   "venue": "Fort Worth, Texas",
    "label": "",
    "status": "verified",
    "sources": [
-    {
-     "publisher": "https://goairforcefalcons.com",
-     "url": "https://goairforcefalcons.com/calendar.ashx/calendar.ics?sport_id=4"
-    },
     {
      "publisher": "https://theamerican.org",
      "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
