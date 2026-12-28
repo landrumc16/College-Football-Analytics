@@ -110,13 +110,24 @@ def head_meta(html, name):
     return parser.found
 
 
+TEXT = {".html", ".js", ".css", ".json", ".webmanifest", ".txt"}
+
+
+def difference(packaged, served, limit=40):
+    """A short unified diff of a mismatched text file (what the host changed), for the receipt."""
+    import difflib
+    split = lambda b: b.decode("utf-8", "replace").replace("><", ">\n<").splitlines()
+    lines = list(difflib.unified_diff(split(packaged.read_bytes()), split(served), "packaged", "served", n=1, lineterm=""))
+    return [line[:300] for line in lines[:limit]]
+
+
 def verify(package_dir, cloudflare, github=None, attempts=6, wait=15, require_meta=None):
     package_dir = Path(package_dir)
     expected = json.loads((package_dir / "package-report.json").read_text())["sha256"]
     served = [p for p in expected if p not in ("_headers", "_redirects")]   # parsed by Cloudflare, never served
     result = {}
     for attempt in range(1, attempts + 1):
-        mismatched, missing, redirected = [], [], {}
+        mismatched, missing, redirected, differences = [], [], {}, {}
         for path in served:
             try:
                 body, served_headers = get(cloudflare + path, f"-{attempt}")
@@ -128,6 +139,8 @@ def verify(package_dir, cloudflare, github=None, attempts=6, wait=15, require_me
                 redirected[path] = served_headers["X-Mirror-Redirected-To"]
             if hashlib.sha256(body).hexdigest() != expected[path]:
                 mismatched.append(path)
+                if len(differences) < 3 and Path(path).suffix in TEXT:
+                    differences[path] = difference(package_dir / "site" / path, body)
         headers = {}
         for path in NO_CACHE:
             try:
@@ -145,7 +158,8 @@ def verify(package_dir, cloudflare, github=None, attempts=6, wait=15, require_me
         root_ok = root == (package_dir / "site" / "index.html").read_bytes()
         meta = {n: head_meta(root, n) for n in (require_meta or {})}
         meta_ok = all(meta[n] == c for n, c in (require_meta or {}).items())
-        result = {"files_checked": len(served), "mismatched": mismatched, "missing": missing, "redirected": redirected,
+        result = {"files_checked": len(served), "mismatched": mismatched, "differences": differences, "missing": missing,
+                  "redirected": redirected,
                   "root_serves_index": root_ok, "required_meta": meta, "required_meta_present": meta_ok,
                   "cache_control": headers,
                   "bad_cache_headers": bad_headers, "cloudflare_deployment": mirror, "packaged_deployment": packaged,
