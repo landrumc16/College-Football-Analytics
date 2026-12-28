@@ -28,8 +28,9 @@ Use Google's **Privacy & messaging** consent message, a Google-certified CMP tha
 3. Under **US state regulations**, create the opt-out message ("Do not sell or share my personal information").
 4. In each message's settings, keep the default floating link, or turn it off once `ads/consentControls.ts` is in the
    About & Privacy panel, so visitors can always revisit their choice.
-5. Leave **ad personalization** off in AdSense (Brand safety → Content → Blocking controls → Ad serving: "Non-personalized
-   ads" for the regions offered), matching `requestNonPersonalizedAds` and the privacy policy.
+5. Set ad personalization to **non-personalized** wherever AdSense offers the choice, matching
+   `requestNonPersonalizedAds` and the privacy policy. Menu locations change, so find the setting in the AdSense
+   account rather than relying on a path recorded here.
 
 The message runs with the AdSense script. The site's own PostHog consent prompt is separate and unchanged.
 
