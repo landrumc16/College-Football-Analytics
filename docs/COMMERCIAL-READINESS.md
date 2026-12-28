@@ -49,14 +49,16 @@ attached it to the `cfb-analytics` Cloudflare Worker.
   - Season Recap;
   - table usability.
 
-**Genuine visitor measurement: prepared, pending review.**
-- Today, consented analytics counts only the GitHub Pages project site as genuine traffic. Visitors on
-  `collegefbanalytics.com` are classified as `test` and are not counted.
-- The one-line correction (count `collegefbanalytics.com` and `www.` as genuine; keep the workers.dev mirror, previews,
-  local builds and automated checks as `test`) is in its own pull request.
-- That pull request is waiting on review of a stale safeguard. The beta-analytics bundle budget compares the whole app
-  against a fixed Nov 25 build (`b204bd6f`), so 56 KB of unrelated feature growth since then now fails any change to
-  `analytics.ts`. Correcting that measurement needs independent review; the limit itself is not to be loosened.
+**Genuine visitor measurement: live (2026-12-28, PR #261, deployed as `d05f9915`).**
+- **Counted as genuine:** consented visitors on `collegefbanalytics.com`, `www.collegefbanalytics.com` and the GitHub
+  Pages project site.
+- **Still `test`:** the workers.dev mirror, look-alike hosts, previews, local builds, `?analytics_test=1` and
+  automated checks.
+- **Bundle-size check corrected:**
+  - pull requests now compare analytics against their own production base, instead of a fixed Nov 26 build;
+  - a new absolute check rebuilds the app with a no-op analytics module, so analytics' total footprint can never pass
+    10,240 gzip bytes. The limit is unchanged. Measured: 2,707 bytes in total; this change added 29.
+- **Independent review:** approved with required changes, then approved after they were applied. Recorded on PR #261.
 
 ## Assessment
 
@@ -105,8 +107,7 @@ only image is its own icon.
 
 ### 3. Genuine visitor traffic measurement
 
-- **Gap:** the commercial domain is classified as test traffic, so real visitors there are not counted yet. The
-  correction is prepared (see above, blocker B4).
+- **Done:** consented visitors on the commercial domain count as genuine traffic (blocker B4, closed).
 - **Limitation:** PostHog counts only visitors who consent. That is a lower bound on real traffic. Cloudflare's
   built-in zone analytics for `collegefbanalytics.com` (requests and unique visitors, collected at the edge from
   server logs, no script) is free in the owner's dashboard and gives the unconsented total.
@@ -170,12 +171,12 @@ destinations.
 | B1 | NCAA.com named as a source in published poll and CFP data; its terms prohibit commercial use | Option B of `docs/knowledge/NCAA-COM-USAGE-REVIEW.md`: AP ranks from CFBD with College Poll Archive confirmation; CFP from collegefootballplayoff.com; no NCAA.com use. Or written NCAA permission | Yes: option B or C; plan and full inventory in `docs/commercial/NCAA-COM-MIGRATION-PLAN.md` |
 | B2 | No AdSense-compliant privacy policy page | Draft ready: `docs/commercial/PRIVACY-POLICY-DRAFT.md` (current practice now; advertising disclosures at activation) | Yes: approve the wording and a contact channel |
 | B3 | No certified consent tool for EEA, UK and Switzerland visitors | Configure AdSense Privacy & messaging (free) at activation | Yes: AdSense account setting |
-| B4 | Commercial-domain visitors are not counted as genuine traffic | Merge the prepared classification PR once its bundle-budget safeguard is corrected under independent review | Independent review of the safeguard change |
 
 ## Closed blockers
 | ID | Blocker | Closed | Evidence |
 |---|---|---|---|
 | B5 | Cloudflare Web Analytics beacon (`static.cloudflareinsights.com/beacon.min.js`) injected into the commercial domain's HTML, outside the site's consent and GPC rules | 2026-12-28: the owner disabled Real User Monitoring for `collegefbanalytics.com` | Mirror run 52305518218: 333 of 333 files match on both addresses, no beacon in the receipt, AdSense tag present, all live journeys passed |
+| B4 | Commercial-domain visitors not counted as genuine traffic | 2026-12-28: PR #261 merged after independent review; deployed as `d05f9915` | The deployed entry script classifies `collegefbanalytics.com` and `www.` as genuine. `privacy-and-browser` passed both bundle checks (per-PR increase and total analytics footprint, each at most 10,240 bytes) |
 
 **Review items**
 
