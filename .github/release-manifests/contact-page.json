@@ -1,0 +1,15 @@
+{
+  "release": "Contact page with contact@collegefbanalytics.com (Cloudflare Email Routing, verified by the owner 2026-12-28) and data credits",
+  "head_ref": "feat/contact-page",
+  "added_files": {
+    "web/public/contact.html": "Contact page: contact@collegefbanalytics.com, data-error reports, data credits; no personal address, no scripts"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "web/public/sitemap.xml": {
+      "sha256": "545ea52c400dc763f8ec0ddd8d18b3577b9370dc697f15952db86f7a36c27f72",
+      "reason": "Adds the contact page"
+    }
+  }
+}
