@@ -168,9 +168,13 @@ destinations.
 
 | ID | Blocker | Remedy | Owner decision? |
 |---|---|---|---|
-| B1 | NCAA.com named as a source in published poll and CFP data; its terms prohibit commercial use | Option B of `docs/knowledge/NCAA-COM-USAGE-REVIEW.md`: AP ranks from CFBD with College Poll Archive confirmation; CFP from collegefootballplayoff.com; no NCAA.com use. Or written NCAA permission | Yes: option B or C; plan and full inventory in `docs/commercial/NCAA-COM-MIGRATION-PLAN.md` |
-| B2 | No AdSense-compliant privacy policy page | Draft ready: `docs/commercial/PRIVACY-POLICY-DRAFT.md` (current practice now; advertising disclosures at activation) | Yes: approve the wording and a contact channel |
-| B3 | No certified consent tool for EEA, UK and Switzerland visitors | Configure AdSense Privacy & messaging (free) at activation | Yes: AdSense account setting |
+| B1 | NCAA.com named as a source in published poll and CFP data; its terms prohibit commercial use | **Prepared (PR #268):** commercial mode stops every NCAA.com read once `advertising_active` is true, unless written permission is recorded. Each acquisition records a parallel test of the permitted-only path. `scripts/commercial_guard.py` runs in CI and fails on restricted provenance once ads are active. Today it lists 18 findings in published data, which must be re-attributed or covered by permission before activation. NCAA request drafted (`docs/commercial/PERMISSION-REQUESTS.md`) | Yes: approve and send the NCAA request; approve re-attributing this season's CFP field |
+| B2 | No AdSense-compliant privacy policy page | **Prepared (PR #269, held):** `privacy.html` (full policy, advertising disclosures included) and `contact.html` | Yes: approve the wording; set up Email Routing (`docs/commercial/EMAIL-ROUTING.md`) |
+| B3 | No certified consent tool for EEA, UK and Switzerland visitors | Configure AdSense Privacy & messaging (free) at activation: `docs/commercial/ADS-ACTIVATION.md` | Yes: AdSense account setting |
+| B6 | About 9 MB of normalized CFBD responses committed to the public repository (81 files in `data/knowledge/acquired/` plus `data/cfbd-2026-{games,postseason}.json`); CFBD terms bar public bulk copies | Ask CFBD (question 9 in `PERMISSION-REQUESTS.md`) and move the files to the private store, with parallel testing of the readers. History needs the owner | Yes: data-permission decision; any history rewrite |
+| B7 | Terms unreadable from automation: Sidearm (school and conference feeds), collegefootballplayoff.com, stats.ncaa.org, College Poll Archive, AP and AFCA | The owner reads each in a browser (`SOURCE-LICENSING-REVIEW.md` §4). Facts only are published; feeds honour `Crawl-delay` (PR #271) | Yes: read and record the terms |
+
+**Prepared, not active:** the advertising loader, placements, `ads.txt` and activation order (PR #270, `docs/commercial/ADS-ACTIVATION.md`). The sitemap, robots.txt, meta description, canonical URL and Open Graph tags are live (PR #266).
 
 ## Closed blockers
 | ID | Blocker | Closed | Evidence |
