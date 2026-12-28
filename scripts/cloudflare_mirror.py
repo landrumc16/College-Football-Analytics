@@ -110,7 +110,7 @@ def head_meta(html, name):
     return parser.found
 
 
-TEXT = {".html", ".js", ".css", ".json", ".webmanifest", ".txt"}
+TEXT = {".html", ".js", ".css", ".json", ".webmanifest", ".txt", ".xml"}
 
 
 def difference(packaged, served, limit=40):

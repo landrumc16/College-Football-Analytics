@@ -36,7 +36,7 @@ DEPLOY_ONLY = ["index.html", "season-report.json", "poll-snapshot.json", "histor
                "team-intelligence.json", "v9-accountability.json", "v10-model-accountability.json", "v10-team-outlook.json",
                "v10-national.json", "v10-playoff-paths.json", "prediction-explanations.json", "monitor-status.json",
                "deploy-version.json"]
-ALLOWED = {".html", ".js", ".css", ".json", ".webmanifest", ".png", ".svg", ".ico", ".jpg", ".webp", ".woff", ".woff2", ".txt"}
+ALLOWED = {".html", ".js", ".css", ".json", ".webmanifest", ".png", ".svg", ".ico", ".jpg", ".webp", ".woff", ".woff2", ".txt", ".xml"}
 FORBIDDEN = re.compile(r"(^|/)(\.|_)|secret|credential|private|\.env|\.key$|\.pem$", re.I)
 ASSET_REF = re.compile(r"""["'(`](?:\./|/)?((?:assets|icons)/[A-Za-z0-9._@/-]+\.[a-z0-9]+)""")
 # Inside a bundle, sibling chunks and workers are named relative to assets/ (e.g. new URL("x.worker-HASH.js", import.meta.url)).
