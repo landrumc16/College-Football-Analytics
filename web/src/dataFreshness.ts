@@ -93,7 +93,7 @@ export const GAME_FINAL_HOURS = 4
  *  progress has nothing to record yet, so it is not a delay until GAME_FINAL_HOURS after kickoff. Games between other
  *  divisions (FCS, Division II and III championships) are outside what the site records. With none, an old check is not
  *  a delay: there was nothing new to record. Without a team list every game counts. */
-function unrecordedGameStarted(now: Date, games: { completed?: boolean; start_date?: string | null; home?: string; away?: string }[], fbs: Set<string>) {
+function unrecordedGameDue(now: Date, games: { completed?: boolean; start_date?: string | null; home?: string; away?: string }[], fbs: Set<string>) {
   return games.some(g => {
     if (g.completed || (fbs.size && !fbs.has(g.home ?? '') && !fbs.has(g.away ?? ''))) return false
     const t = g.start_date ? Date.parse(g.start_date) : NaN
@@ -110,7 +110,7 @@ export function freshness(report: Report, polls: Polls, now: Date, status?: Moni
     const hours = (now.getTime() - new Date(checked).getTime()) / 36e5
     // In the postseason a quiet stretch (every started game recorded) is not a delay; any unrecorded game keeps the rule.
     const quiet = hours > STALE_HOURS && checked !== statisticsCheckedAt(report) && !!postseason?.games?.length &&
-      !unrecordedGameStarted(now, postseason.games, new Set((report.rankings || []).flatMap(r => r.team ? [r.team] : [])))
+      !unrecordedGameDue(now, postseason.games, new Set((report.rankings || []).flatMap(r => r.team ? [r.team] : [])))
     const late = hours > STALE_HOURS && !quiet
     items.push({ area: 'Scores and records', text: `checked ${when(checked)}${late ? ' (update delayed)' : quiet ? ' (no games since)' : ''}`, state: late ? 'delayed' : 'current' })
   }
