@@ -194,3 +194,21 @@ def test_verify_records_what_a_host_changed_in_a_mismatched_page(tmp_path, monke
     sites(monkeypatch, served)
     r = mirror.verify(tmp_path, CF, GH, attempts=1, wait=0)
     assert r["status"] == "failed" and any("injected.js" in line for line in r["differences"]["index.html"])
+
+
+def test_search_readiness_metadata_robots_and_sitemap():
+    import xml.etree.ElementTree as ET
+    head = (ROOT / "web/index.html").read_text().split("</head>")[0]
+    assert head.count('<link rel="canonical" href="https://collegefbanalytics.com/"/>') == 1
+    assert head.count('<meta name="description"') == 1 and 'property="og:url" content="https://collegefbanalytics.com/"' in head
+    robots = (ROOT / "web/public/robots.txt").read_text()
+    assert "Disallow: /\n" not in robots and "Sitemap: https://collegefbanalytics.com/sitemap.xml" in robots
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    locs = [e.text for e in ET.parse(ROOT / "web/public/sitemap.xml").getroot().findall("s:url/s:loc", ns)]
+    assert locs and locs[0] == "https://collegefbanalytics.com/" and all(l.startswith("https://collegefbanalytics.com/") for l in locs)
+    for loc in locs[1:]:
+        assert (ROOT / "web/public" / loc.removeprefix("https://collegefbanalytics.com/")).exists(), loc
+    spec = importlib.util.spec_from_file_location("pkg_search", ROOT / "scripts/package_static_site.py")
+    pkg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pkg)
+    assert pkg.allowed("sitemap.xml") and pkg.allowed("robots.txt")
