@@ -1,0 +1,18 @@
+{
+  "release": "Privacy policy and contact pages (owner-approved wording), listed in the sitemap",
+  "head_ref": "feat/privacy-contact",
+  "added_files": {
+    "web/public/privacy.html": "Privacy policy: current practice and AdSense-required advertising disclosures",
+    "web/public/contact.html": "Contact page: contact@collegefbanalytics.com (Cloudflare Email Routing) and data-error reports",
+    "web/public/robots.txt": "Allows crawling and names the commercial-domain sitemap (stacked on search readiness)",
+    "web/public/sitemap.xml": "Lists the site's public pages on the commercial domain (stacked on search readiness)"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "web/public/sitemap.xml": {
+      "sha256": "3340cb6575f2793628c0326f8d08a24cab79170c120ca07a339413284813f9a5",
+      "reason": "Adds the privacy and contact pages"
+    }
+  }
+}

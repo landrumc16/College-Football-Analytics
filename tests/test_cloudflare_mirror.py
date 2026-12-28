@@ -212,3 +212,20 @@ def test_search_readiness_metadata_robots_and_sitemap():
     pkg = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(pkg)
     assert pkg.allowed("sitemap.xml") and pkg.allowed("robots.txt")
+
+
+def test_privacy_and_contact_pages():
+    privacy = (ROOT / "web/public/privacy.html").read_text()
+    contact = (ROOT / "web/public/contact.html").read_text()
+    # AdSense-required disclosures and the site's real practices.
+    for phrase in ("Third-party vendors, including Google, use cookies", "adssettings.google.com", "aboutads.info",
+                   "policies.google.com/technologies/partner-sites", "Global Privacy Control", "not directed at children",
+                   "PostHog", "Cloudflare", "non-personalized"):
+        assert phrase in privacy, phrase
+    import re
+    emails = set(re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}", privacy + contact))
+    assert emails == {"contact@collegefbanalytics.com"}, emails
+    for page in (privacy, contact):
+        assert "adsbygoogle" not in page and "googlesyndication" not in page and "<script" not in page
+    main = (ROOT / "web/src/main.tsx").read_text()
+    assert 'href="./privacy.html"' in main and 'href="./contact.html"' in main
