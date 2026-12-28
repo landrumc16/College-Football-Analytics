@@ -227,5 +227,5 @@ def test_privacy_and_contact_pages():
     assert emails == {"contact@collegefbanalytics.com"}, emails
     for page in (privacy, contact):
         assert "adsbygoogle" not in page and "googlesyndication" not in page and "<script" not in page
-    main = (ROOT / "web/src/main.tsx").read_text()
-    assert 'href="./privacy.html"' in main and 'href="./contact.html"' in main
+    panel = (ROOT / "web/src/AnalyticsPrivacy.tsx").read_text()
+    assert 'href="./privacy.html"' in panel and 'href="./contact.html"' in panel
