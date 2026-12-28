@@ -1,0 +1,4 @@
+{
+  "advertising_active": false,
+  "note": "Owner-controlled. While false, every existing source keeps operating unchanged. Set true only at owner-approved advertising activation: sources whose terms prohibit commercial use (NCAA.com) then stop unless written permission is recorded with their environment variable, and scripts/commercial_guard.py --require-clean must pass."
+}

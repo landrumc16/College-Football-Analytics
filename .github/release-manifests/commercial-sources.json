@@ -1,0 +1,19 @@
+{
+  "release": "Commercial mode (off): owner switch that stops sources prohibiting commercial use once advertising is active, with a parallel test of the commercial-only path",
+  "head_ref": "feat/commercial-sources",
+  "added_files": {
+    "src/cfb_analytics/commercial_mode.py": "Owner switch (operations/commercial-mode.json, off) and the restricted-publisher registry (NCAA.com)"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/poll_sources.py": {
+      "sha256": "78e30ef9211f69388ba7da11aa0ad4b6c0d31676cc35ebfbff156d785682c0ba",
+      "reason": "Source.authorized also honours commercial mode; each acquisition records commercial_alternative (what the permitted publishers alone would have published)"
+    },
+    "src/cfb_analytics/cfp_selections.py": {
+      "sha256": "4479f4ddbb876f88d174be5812e78d3af48a8297836850c3823aaaa36f7891c9",
+      "reason": "The NCAA.com bracket is skipped when commercial mode forbids it"
+    }
+  }
+}

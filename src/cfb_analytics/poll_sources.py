@@ -285,7 +285,14 @@ class Source:
 
     def authorized(self):
         import os
-        return self.authorization is None or os.environ.get(self.authorization) == 'true'
+        from .commercial_mode import permitted
+        return (self.authorization is None or os.environ.get(self.authorization) == 'true') and permitted(self.publisher)
+
+    def refusal(self):
+        from .commercial_mode import permitted, refusal
+        if not permitted(self.publisher):
+            return refusal(self.publisher)
+        return f'not authorized (terms of use; {self.authorization} not set)'
 
 
 # CBS Sports' terms of use limit its pages to "noncommercial ... personal use" and prohibit republishing without written
@@ -346,6 +353,22 @@ def _settled(found, expected):
     return len(agreeing) >= 2 and (expected is None or week >= expected)
 
 
+def commercial_alternative(found, primary):
+    """Parallel test of the commercial-only path: what publishing would have been without publishers restricted for
+    commercial use. Recorded on every acquisition while they are still used, so their replacement's reliability is
+    measured before it is relied on (none is retired until it matches)."""
+    from .commercial_mode import RESTRICTED
+    allowed = [r for r in found if r['publisher'] not in RESTRICTED]
+    if not any(r['publisher'] in RESTRICTED for r in found):
+        return {'restricted_used': False}
+    if not allowed:
+        return {'restricted_used': True, 'available': False}
+    week = max(r['week'] for r in allowed)
+    best = sorted((r for r in allowed if r['week'] == week), key=lambda r: ROLE_ORDER[r['role']])[0]
+    return {'restricted_used': True, 'available': True, 'publisher': best['publisher'], 'week': week,
+            'same_release': week == primary['week'] and _key(best) == _key(primary)}
+
+
 def acquire(system, games, canonical, fetch=None, now=None, expected=None, results=None, ctx=None):
     """The newest release of `system` ('ap', 'coaches' or 'cfp'): {'week', 'rows', 'released', 'verification',
     'publisher', 'evidence'}.
@@ -362,8 +385,7 @@ def acquire(system, games, canonical, fetch=None, now=None, expected=None, resul
         if _settled(found, expected):
             break
         if not src.authorized():
-            unavailable.append({'publisher': src.publisher, 'role': src.role,
-                                'problem': f'not authorized (terms of use; {src.authorization} not set)'})
+            unavailable.append({'publisher': src.publisher, 'role': src.role, 'problem': src.refusal()})
             continue
         try:
             url, page, parsed = src.load(fetch, ctx or {})
@@ -398,6 +420,7 @@ def acquire(system, games, canonical, fetch=None, now=None, expected=None, resul
                 'sources': sources, 'unavailable': unavailable,
                 'rows': [dict(r, points=p, **({'record': primary['records'][t]} if t in primary['records'] else {}))
                          for r, (_, t, p) in zip(primary['rows'], primary['raw'])]}
+    evidence['commercial_alternative'] = commercial_alternative(found, primary)
     return {'week': week, 'rows': primary['rows'], 'released': released, 'verification': verification,
             'publisher': primary['publisher'], 'confirmed_by': [r['publisher'] for r in confirming], 'evidence': evidence}
 
