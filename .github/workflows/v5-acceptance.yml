@@ -98,6 +98,8 @@ jobs:
         run: node web/tests/prediction-explanations-unit.mjs
       - name: Verify per-area data freshness states (scores, polls, CFP, model)
         run: node web/tests/data-freshness-unit.mjs
+      - name: Prepared (inactive) advertising rules
+        run: node web/tests/ads-prepared-unit.mjs
       - name: Verify statistics takeaways (wording thresholds and agreement with published numbers)
         run: node web/tests/stat-takeaways-unit.mjs
       - name: Verify any-two-schools matchup analysis (incumbent outcome unchanged, published edges only, broad FBS sample)
