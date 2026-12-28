@@ -1,0 +1,11 @@
+{
+  "release": "Search-engine readiness: robots.txt and a sitemap for the commercial domain (static, no data or behaviour change)",
+  "head_ref": "feat/search-readiness",
+  "added_files": {
+    "web/public/robots.txt": "Allows crawling and names the commercial-domain sitemap",
+    "web/public/sitemap.xml": "Lists the site's public pages on the commercial domain"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {}
+}
