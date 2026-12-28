@@ -1,19 +1,36 @@
 # Commercial-use permission requests: drafts for owner approval (NOT SENT)
 
-Both drafts are ready to send from `contact@collegefbanalytics.com` once Email Routing works and the owner approves.
+## How to send: status 2026-12-28
+
+**Incoming mail works.** The owner configured Cloudflare Email Routing for `contact@collegefbanalytics.com`, verified the destination, and received an external test message. Replies to `contact@` reach the owner.
+
+**Outgoing mail is not configured.** Nothing can yet be sent *from* `contact@`. So:
+
+| Request | Channel | Can it be sent now with only the official address shown? |
+|---|---|---|
+| NCAA.com | The NCAA's web contact form (http://www.ncaa.org/about/contact-ncaa) | **Yes.** Enter `contact@collegefbanalytics.com` as the email address on the form. The reply arrives through Email Routing, and no outgoing mail is needed |
+| CollegeFootballData | Email to `admin@collegefootballdata.com` | **Not yet.** Sending from the private mailbox would show the private address to CFBD. Either set up free "send mail as" first (below), or accept that CFBD sees the private address. CFBD's community Discord is the other channel its terms name |
+
+**Free outgoing option (no cost, owner action):** if the destination mailbox is Gmail:
+1. Settings → Accounts → **Send mail as** → add `contact@collegefbanalytics.com`.
+2. Use Gmail's SMTP server (`smtp.gmail.com`, port 587) with a Google app password.
+3. Confirm with the code Gmail sends, which arrives through Email Routing.
+4. Extend the domain's SPF record to `v=spf1 include:_spf.mx.cloudflare.net include:_spf.google.com ~all`.
+
+Other free mailboxes have similar alias features. Details: `EMAIL-ROUTING.md`.
 
 **Rules:**
 - Send nothing without the owner's approval.
-- Never send the owner's personal address.
-- A reply granting permission is saved in the private evidence store, and recorded in `docs/knowledge/PERMISSION-REGISTER.md`.
-- The NCAA permission also takes effect in code: the owner sets `NCAA_COM_AUTHORIZED=true` as a repository variable, and the workflows pass it through. This is an owner security decision, deliberately not pre-wired.
+- Never put the owner's personal address in a public page or file.
+- Save a reply granting permission in the private evidence store, and record it in `docs/knowledge/PERMISSION-REGISTER.md`.
+- The NCAA permission takes effect in code only when the owner sets `NCAA_COM_AUTHORIZED=true` (a repository variable passed to the workflows). This is an owner security decision, deliberately not pre-wired.
 
 ## 1. NCAA.com: written permission for an advertising-supported site (required)
 
 | Field | Value |
 |---|---|
 | To | The contact route named in the NCAA.com Terms of Service: http://www.ncaa.org/about/contact-ncaa. The form is on ncaa.org, which this session's network cannot open, so the owner submits it in a browser. Legal notices: `notice@wbd.com`, the operator's notice address in the same Terms |
-| From | `contact@collegefbanalytics.com` |
+| Reply address on the form | `contact@collegefbanalytics.com` (receiving works) |
 | Basis | NCAA.com Terms of Service, last updated February 21, 2023. They prohibit "use for commercial purposes" of NCAA Content, and bar Commercial Sites from linking without written permission |
 
 > **Subject:** Request for written permission: factual rankings information on an independent, ad-supported college football site
@@ -51,7 +68,7 @@ Both drafts are ready to send from `contact@collegefbanalytics.com` once Email R
 > contact@collegefbanalytics.com
 
 **Owner notes:**
-- **No response, or a refusal, does not block launch.** Commercial mode (`operations/commercial-mode.json`) already stops every NCAA.com read once advertising is active. AP then comes from College Poll Archive with CFBD reconciliation; the CFP rankings from the committee's release and CFBD.
+- **No response, or a refusal, does not block launch.** Commercial mode (`operations/commercial-mode.json`, PR #268) stops every NCAA.com read once advertising is active. AP then comes from College Poll Archive with CFBD reconciliation; the CFP rankings from the committee's release and CFBD.
 - **This season's record.** The 2026 CFP field in `data/cfp-selections-2026.json` names NCAA.com. It was used when the committee's site was behind a bot wall.
   - It stays as an immutable historical record.
   - Before activation its published provenance is re-attributed to the CFBD postseason reconciliation that confirmed it, with the original kept in the private archive. That change is planned in `NCAA-COM-MIGRATION-PLAN.md` and is not yet made.
@@ -59,7 +76,7 @@ Both drafts are ready to send from `contact@collegefbanalytics.com` once Email R
 ## 2. CollegeFootballData: confirmation of scope (advisable)
 
 CFBD's terms (effective August 12, 2026) expressly permit advertising-supported use, so this is confirmation, not permission.
-- **Send as:** one email to `admin@collegefootballdata.com`.
+- **Send as:** one email to `admin@collegefootballdata.com`, from `contact@` once outgoing mail is set up (see above).
 - **Contents:** the existing seven-question draft in `docs/knowledge/CFBD-PERMISSION-REQUEST-DRAFT.md`, plus the two questions below.
 
 > 8. Our site will carry advertising at https://collegefbanalytics.com. Does the written authorization you gave for
