@@ -225,6 +225,8 @@ def test_privacy_and_contact_pages():
     import re
     emails = set(re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}", privacy + contact))
     assert emails == {"contact@collegefbanalytics.com"}, emails
+    assert "Data provided by <a href=\"https://collegefootballdata.com\">CollegeFootballData.com</a>" in contact
+    assert "SportsDataverse</a> (sportsdataverse.org), CC BY 4.0" in contact
     for page in (privacy, contact):
         assert "adsbygoogle" not in page and "googlesyndication" not in page and "<script" not in page
     panel = (ROOT / "web/src/AnalyticsPrivacy.tsx").read_text()
