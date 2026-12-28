@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-28T14:22:19.627987+00:00",
+ "retrieved_at": "2026-12-28T14:52:39.119824+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -8,7 +8,7 @@
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
  "unreadable": [
-  "Arizona: TimeoutError"
+  "Baylor: TimeoutError"
  ],
  "games": [
   {
@@ -656,10 +656,14 @@
    "away": "Duke",
    "neutral_site": true,
    "start_date": "2026-12-28T22:00:00Z",
-   "venue": "San Diego, Calif., Snapdragon Stadium",
-   "label": "",
+   "venue": "San Diego, Calif. / Snapdragon Stadium",
+   "label": "Arizona: #14 AP / #16 CFP",
    "status": "verified",
    "sources": [
+    {
+     "publisher": "https://arizonawildcats.com",
+     "url": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
     {
      "publisher": "https://goduke.com",
      "url": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5"
@@ -835,14 +839,10 @@
    "away": "Missouri",
    "neutral_site": true,
    "start_date": "2027-01-01T00:30:00Z",
-   "venue": "Houston, Texas",
+   "venue": "(Kinder's Texas Bowl) Houston, Texas / Reliant Stadium",
    "label": "",
-   "status": "verified",
+   "status": "pending",
    "sources": [
-    {
-     "publisher": "https://baylorbears.com",
-     "url": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4"
-    },
     {
      "publisher": "https://big12sports.com",
      "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
