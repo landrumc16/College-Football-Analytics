@@ -20,7 +20,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-from .poll_refresh import CFP_DATES
+from .poll_refresh import CFP_DATES, produces_weekly_poll
 
 CENTRAL = ZoneInfo("America/Chicago")
 EARLY_FINISH = timedelta(hours=2, minutes=15)
@@ -83,7 +83,8 @@ def game_status(game, now):
 def expected_poll_week(snapshot, now):
     """Poll week due next. Polls are numbered for the coming week: the poll released after week N's games is week
     N + 1 (the AP poll published 2026-11-16, after week 11, is week 12)."""
-    weeks = [g["week"] for g in snapshot["games"] if (k := parse_time(g.get("start_date"))) and k <= now and isinstance(g.get("week"), int)]
+    weeks = [g["week"] for g in snapshot["games"] if (k := parse_time(g.get("start_date"))) and k <= now and isinstance(g.get("week"), int)
+             and produces_weekly_poll(k)]
     return max(weeks) + 1 if weeks else None
 
 
