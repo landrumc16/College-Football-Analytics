@@ -34,8 +34,23 @@ idle(); assert.equal(appended.length, 1); assert.equal(appended[0].src, AD_SCRIP
 assert.equal(loadAds(live, doc, win), null); assert.equal(appended.length, 1, 'never twice')
 assert.equal(loadAds({ ...live, enabled: false }, doc, { }), 'advertising not activated')
 results.push('one deferred script, never loaded when blocked')
+// Consent controls appear only when Google's CMP offers them, and call Google's own functions.
+{
+  const cm = { exports: {} }
+  vm.runInNewContext(ts.transpileModule(await readFile('ads/consentControls.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, { exports: cm.exports, module: cm, window: {} })
+  const { consentControls, whenConsentReady } = cm.exports
+  assert.equal(consentControls({}).length, 0, 'nothing before Google loads')
+  assert.equal(consentControls({ googlefc: {} }).length, 0, 'nothing if the API is absent')
+  const calls = []
+  const both = consentControls({ googlefc: { showRevocationMessage: () => calls.push('revoke'), usstatesoptout: { openConfirmationDialog: cb => { calls.push('optout'); cb(true) } } } })
+  assert.equal(JSON.stringify(both.map(c => c.label)), JSON.stringify(['Privacy and cookie settings', 'Do not sell or share my personal information']))
+  both.forEach(c => c.open()); assert.equal(calls.join(), 'revoke,optout')
+  const win = {}; let ran = false; whenConsentReady(() => { ran = true }, win)
+  assert.equal(win.googlefc.callbackQueue.length, 1); win.googlefc.callbackQueue[0].CONSENT_API_READY(); assert.ok(ran)
+  results.push('consent controls only when Google offers them; they call Google functions')
+}
 // No coupling: the prepared files import nothing from the site.
-for (const f of ['ads/adsLoader.ts', 'ads/placements.ts', 'ads/AdSlot.tsx']) {
+for (const f of ['ads/adsLoader.ts', 'ads/placements.ts', 'ads/AdSlot.tsx', 'ads/consentControls.ts']) {
   const imports = [...(await readFile(f, 'utf8')).matchAll(/from\s+'([^']+)'/g)].map(x => x[1])
   assert.ok(imports.every(i => i === 'react' || i.startsWith('./')), `${f} imports ${imports}`)
 }
