@@ -144,13 +144,17 @@ jobs:
           python scripts/cloudflare_mirror.py verify --package /tmp/cf-package --cloudflare "$COMMERCIAL_SITE" \
             --require-meta "$ADSENSE_META" --receipt commercial-domain-receipt.json "${github[@]}"
       - name: Install browser verification dependencies
-        if: steps.verify.outputs.status == 'verified' && (github.event_name == 'workflow_dispatch' && inputs.browser_checks || steps.plan.outputs.app_changed == 'true')
+        # The journeys run whenever the publication succeeded, so a parity failure (still failing the run) never hides
+        # whether the site itself works.
+        if: always() && steps.deploy.outcome == 'success' && steps.creds.outputs.configured == 'true' && (github.event_name == 'workflow_dispatch' && inputs.browser_checks || steps.plan.outputs.app_changed == 'true')
         working-directory: web
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium
       - name: Verify live desktop, mobile, recap, table and PWA journeys on the commercial domain
-        if: steps.verify.outputs.status == 'verified' && (github.event_name == 'workflow_dispatch' && inputs.browser_checks || steps.plan.outputs.app_changed == 'true')
+        # The journeys run whenever the publication succeeded, so a parity failure (still failing the run) never hides
+        # whether the site itself works.
+        if: always() && steps.deploy.outcome == 'success' && steps.creds.outputs.configured == 'true' && (github.event_name == 'workflow_dispatch' && inputs.browser_checks || steps.plan.outputs.app_changed == 'true')
         env:
           DASHBOARD_URL: ${{ env.COMMERCIAL_SITE }}
           EVIDENCE: web/mobile-evidence

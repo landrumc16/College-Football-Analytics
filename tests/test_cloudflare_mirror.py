@@ -185,3 +185,12 @@ def test_automatic_deploys_leave_the_dashboard_custom_domain_alone_and_check_bot
     text = (ROOT / ".github/workflows/cloudflare-mirror.yml").read_text()
     assert "COMMERCIAL_SITE: ${{ vars.COMMERCIAL_SITE_URL || 'https://collegefbanalytics.com/' }}" in text
     assert text.count('--require-meta "$ADSENSE_META"') == 2 and 'DASHBOARD_URL: ${{ env.COMMERCIAL_SITE }}' in text
+
+
+def test_verify_records_what_a_host_changed_in_a_mismatched_page(tmp_path, monkeypatch):
+    files = make_package(tmp_path, LIVE)
+    served = served_copy(files, CF) | {GH + "deploy-version.json": (json.dumps(LIVE).encode(), {})}
+    served[CF + "index.html"] = (b"<html><script src='/injected.js'></script></html>", {"Cache-Control": "no-cache"})
+    sites(monkeypatch, served)
+    r = mirror.verify(tmp_path, CF, GH, attempts=1, wait=0)
+    assert r["status"] == "failed" and any("injected.js" in line for line in r["differences"]["index.html"])
