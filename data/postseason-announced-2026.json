@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-27T23:23:08.805935+00:00",
+ "retrieved_at": "2026-12-28T00:07:40.859592+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -8,7 +8,7 @@
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
  "unreadable": [
-  "Coastal Carolina: TimeoutError"
+  "Miami (OH): TimeoutError"
  ],
  "games": [
   {
@@ -314,10 +314,6 @@
     {
      "publisher": "https://bluehens.com",
      "url": "https://bluehens.com/calendar.ashx/calendar.ics?sport_id=3"
-    },
-    {
-     "publisher": "https://miamiredhawks.com",
-     "url": "https://miamiredhawks.com/calendar.ashx/calendar.ics?sport_id=4"
     },
     {
      "publisher": "https://conferenceusa.com",
