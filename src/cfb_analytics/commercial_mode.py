@@ -9,16 +9,22 @@ import json
 import os
 from pathlib import Path
 
-SWITCH = Path(__file__).resolve().parents[2] / "operations" / "commercial-mode.json"
+# CFB_COMMERCIAL_MODE overrides the path (an installed package has no operations/ beside it).
+SWITCH = Path(os.environ.get("CFB_COMMERCIAL_MODE") or Path(__file__).resolve().parents[2] / "operations" / "commercial-mode.json")
 # Publisher name (as recorded in provenance) -> environment variable recording written commercial-use permission.
 RESTRICTED = {"NCAA.com": "NCAA_COM_AUTHORIZED"}
-RESTRICTED_HOSTS = {"ncaa.com": "NCAA.com", "www.ncaa.com": "NCAA.com"}
+RESTRICTED_DOMAINS = {"ncaa.com": "NCAA.com"}        # the domain and every subdomain
 
 
 def advertising_active(path=None):
+    path = Path(path or SWITCH)
     try:
-        return json.loads(Path(path or SWITCH).read_text()).get("advertising_active") is True
-    except (OSError, ValueError):
+        return json.loads(path.read_text()).get("advertising_active") is True
+    except (OSError, ValueError) as error:
+        # Fails toward today's behaviour (advertising is not active), loudly: activation itself runs the guard,
+        # which refuses a missing or unreadable switch.
+        import sys
+        print(f"commercial mode: switch {path} unreadable ({error}); treating advertising as inactive", file=sys.stderr)
         return False
 
 

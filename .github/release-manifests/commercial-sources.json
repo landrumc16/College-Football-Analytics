@@ -14,6 +14,10 @@
     "src/cfb_analytics/cfp_selections.py": {
       "sha256": "4479f4ddbb876f88d174be5812e78d3af48a8297836850c3823aaaa36f7891c9",
       "reason": "The NCAA.com bracket is skipped when commercial mode forbids it"
+    },
+    "src/cfb_analytics/event_watcher.py": {
+      "sha256": "4772c5cd2dbc266bca3ac47f924710a44653689d6e2d35ce1fd45506a6752214",
+      "reason": "The 2-minute AP detection does not read NCAA.com when commercial mode forbids it (paced fallback instead)"
     }
   }
 }

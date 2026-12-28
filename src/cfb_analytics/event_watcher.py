@@ -229,7 +229,9 @@ class Providers:
 
     def ap_page(self):
         """The authoritative NCAA.com AP Top 25 page (robots.txt-checked, crawl delays honoured; no CFBD call)."""
-        from . import poll_sources
+        from . import commercial_mode, poll_sources
+        if not commercial_mode.permitted("NCAA.com"):
+            raise PermissionError(commercial_mode.refusal("NCAA.com"))
         if not hasattr(self, "_ap_fetcher"):
             self._ap_fetcher = poll_sources.Fetcher()
         return self._ap_fetcher.get(poll_sources.NCAA_AP)
@@ -862,6 +864,9 @@ class Watcher:
                 # simulated providers never reach the network. Providers without a page reader use the paced fallback.
                 read = (lambda: self._poll_fetcher.get(poll_sources.NCAA_AP)) if self._poll_fetcher is not None \
                     else getattr(self.p, "ap_page", None)
+                from . import commercial_mode
+                if not commercial_mode.permitted("NCAA.com"):
+                    read = None                         # commercial mode: the paced fallback (permitted publishers)
                 try:
                     if read is None:
                         raise LookupError("no authoritative page reader")

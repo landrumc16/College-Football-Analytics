@@ -88,3 +88,54 @@ def test_guard_finds_restricted_provenance_and_ignores_citations(tmp_path):
     assert run("--require-clean").returncode == 1
     (tmp_path / "a.json").write_text(json.dumps({"ap_publisher": "College Poll Archive"}))
     assert run("--require-clean").returncode == 0
+
+
+def test_guard_catches_lists_prose_subdomains_other_keys_and_capitals(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("guard", ROOT / "scripts/commercial_guard.py")
+    g = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(g)
+    cases = [{"confirmed_by": ["NCAA.com"]}, {"sources": ["College Poll Archive", "NCAA.com"]},
+             {"ap_source": "NCAA.com (authoritative; College Poll Archive agrees)"},
+             {"feed": "https://data.ncaa.com/casablanca/x.json"}, {"link": "https://www.ncaa.com/rankings"},
+             {"record_url": "HTTPS://WWW.NCAA.COM/x", "publisher": "HTTPS://WWW.NCAA.COM/y"}]
+    for case in cases:
+        found = []
+        g.walk(case, "", found)
+        assert [f for f in found if not f["citation"]], case
+    clean = [{"publisher": "College Poll Archive"}, {"note": "NCAA.com is not used"}, {"url": "https://notncaa.com/x"},
+             {"source": "ncaa.org"}]
+    for case in clean:
+        found = []
+        g.walk(case, "", found)
+        assert not found, case
+
+
+def test_guard_fails_whenever_advertising_is_active(tmp_path):
+    (tmp_path / "a.json").write_text(json.dumps({"ap_publisher": "NCAA.com"}))
+    on = tmp_path / "switch.json"
+    on.write_text(json.dumps({"advertising_active": True}))
+    env = {**__import__("os").environ, "CFB_COMMERCIAL_MODE": str(on)}
+    env.pop("NCAA_COM_AUTHORIZED", None)
+    run = subprocess.run([sys.executable, str(ROOT / "scripts/commercial_guard.py"), str(tmp_path)], capture_output=True, text=True, env=env)
+    assert run.returncode == 1 and json.loads(run.stdout)["advertising_active"] is True
+    env["CFB_COMMERCIAL_MODE"] = str(tmp_path / "missing.json")
+    run = subprocess.run([sys.executable, str(ROOT / "scripts/commercial_guard.py"), "--require-clean", str(tmp_path)], capture_output=True, text=True, env=env)
+    assert run.returncode == 1 and "missing" in run.stderr
+
+
+def test_watcher_never_reads_ncaa_in_commercial_mode(monkeypatch, tmp_path):
+    from cfb_analytics import event_watcher
+    switch(monkeypatch, tmp_path, True)
+    monkeypatch.delenv("NCAA_COM_AUTHORIZED", raising=False)
+    src = (ROOT / "src/cfb_analytics/event_watcher.py").read_text()
+    assert src.count('commercial_mode.permitted("NCAA.com")') == 2
+    providers = [v for v in vars(event_watcher).values() if isinstance(v, type) and hasattr(v, "ap_page")]
+    assert providers
+    for cls in providers:
+        obj = cls.__new__(cls)
+        try:
+            obj.ap_page()
+            raise AssertionError("fetched")
+        except PermissionError as error:
+            assert "commercial use" in str(error)
