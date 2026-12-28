@@ -135,7 +135,7 @@ class OfficialFeedResearcher:
         self.conferences = load_conferences() if conferences is None else conferences
         self.members = {c: set(t) for c, t in (members or {}).items()}
         self.fetch = fetch or self._fetch
-        self.pause, self.requests, self._robots = pause, 0, {}
+        self.pause, self.requests, self._robots, self._last = pause, 0, {}, {}
         self._round, self._cache = None, {}
 
     def _allowed(self, url):
@@ -150,9 +150,23 @@ class OfficialFeedResearcher:
         parser = self._robots[site]
         return parser is None or parser.can_fetch(USER_AGENT, url)
 
-    def _fetch(self, url):
+    def crawl_delay(self, url):
+        """The host's robots.txt Crawl-delay in seconds (Sidearm sites ask for 5), or 0."""
+        parser = self._robots.get('/'.join(url.split('/')[:3]))
+        try:
+            delay = parser.crawl_delay(USER_AGENT) if parser else None
+        except Exception:
+            delay = None
+        return float(delay) if delay else 0.0
+
+    def _fetch(self, url, clock=time.monotonic, sleep=time.sleep):
         if not self._allowed(url):
             raise PermissionError('robots.txt disallows ' + url)
+        site = '/'.join(url.split('/')[:3])
+        wait = self._last[site] + self.crawl_delay(url) - clock() if site in self._last else 0
+        if wait > 0:                                    # honour Crawl-delay between requests to the same host
+            sleep(wait)
+        self._last[site] = clock()
         self.requests += 1
         with urlopen(Request(url, headers={'User-Agent': USER_AGENT}), timeout=20) as response:
             body = response.read(2_000_000).decode('utf-8', 'replace')
