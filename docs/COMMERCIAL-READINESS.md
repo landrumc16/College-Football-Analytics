@@ -34,7 +34,12 @@ attached it to the `cfb-analytics` Cloudflare Worker.
 - `cloudflare/wrangler.jsonc` declares none, and a test keeps it that way. So automatic deployments never detach the
   domain, and the API token needs no zone permissions.
 
-**Domain verified on every publication.**
+**Domain verified on every publication.** (Status 2026-12-28:
+- Everything matches except the beacon Cloudflare injects into the two HTML pages (B5).
+- The AdSense tag is present.
+- The live journeys pass on the commercial domain (mirror run 52226515936).)
+
+**What the mirror checks:**
 - The mirror verifies `collegefbanalytics.com` exactly as it verifies workers.dev: every file's SHA-256 hash, no
   redirects, the root serving the app, `no-cache` on data, and the same deployment identity as GitHub Pages.
 - When the application changes, it runs the live journeys on the commercial domain:
@@ -103,8 +108,10 @@ only image is its own icon.
 - **Gap:** the commercial domain is classified as test traffic, so real visitors there are not counted yet. The
   correction is prepared (see above, blocker B4).
 - **Limitation:** PostHog counts only visitors who consent. That is a lower bound on real traffic. Cloudflare's
-  built-in zone analytics for `collegefbanalytics.com` (requests and unique visitors, collected at the edge, no script)
-  is free in the owner's dashboard and gives the unconsented total. Use the two together: Cloudflare for volume,
+  built-in zone analytics for `collegefbanalytics.com` (requests and unique visitors, collected at the edge from
+  server logs, no script) is free in the owner's dashboard and gives the unconsented total.
+- **Do not use the Web Analytics beacon:** it is a client-side script that Cloudflare injects into pages. It is
+  currently on (blocker B5) and must be turned off. Use the two together: Cloudflare for volume,
   PostHog for consented behaviour.
 - **What the AdSense review needs:** real, organic visitors to the commercial domain. Do not drive traffic with paid,
   incentivized or automated visits; automated checks run declined-consent and as test traffic.
@@ -163,6 +170,7 @@ destinations.
 | B1 | NCAA.com named as a source in published poll and CFP data; its terms prohibit commercial use | Option B of `docs/knowledge/NCAA-COM-USAGE-REVIEW.md`: AP ranks from CFBD with College Poll Archive confirmation; CFP from collegefootballplayoff.com; no NCAA.com use. Or written NCAA permission | Yes: a source-policy change |
 | B2 | No AdSense-compliant privacy policy page | Draft for owner approval, linked from every page | Yes: content and legal wording |
 | B3 | No certified consent tool for EEA, UK and Switzerland visitors | Configure AdSense Privacy & messaging (free) at activation | Yes: AdSense account setting |
+| B5 | Cloudflare injects its Web Analytics beacon (`static.cloudflareinsights.com/beacon.min.js`) into every HTML page on `collegefbanalytics.com`. That is a third-party analytics script outside the site's consent and Global Privacy Control rules. It also makes the commercial domain fail byte parity (found in mirror runs 52225111865 and 52225924255) | Owner, in the Cloudflare dashboard, turns off Web Analytics **automatic setup / injection** for the `collegefbanalytics.com` site (Analytics & Logs → Web Analytics → the site → Manage). Zone analytics stays available without any script. The next mirror run then verifies | Yes: a Cloudflare zone setting (the token has no zone permissions, by design) |
 | B4 | Commercial-domain visitors are not counted as genuine traffic | Merge the prepared classification PR once its bundle-budget safeguard is corrected under independent review | Independent review of the safeguard change |
 
 **Review items**
