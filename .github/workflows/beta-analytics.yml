@@ -105,23 +105,36 @@ jobs:
           node web/tests/v6-browser.mjs
           node web/tests/table-usability.mjs
       - name: Compare gzip JavaScript against the current production source
-        # Owner-authorized Option C: current production main b204bd6 (2026-11-26).
+        # Owner-authorized Option C compares against current production main. A pull request measures against its own
+        # base (production at the time of the change), so unrelated features merged since never count as analytics
+        # growth; direct pushes keep the original Nov 26 production baseline b204bd6.
         # Build both revisions with the same environment and dependencies.
         # Preserve the 10,240-byte growth allowance and every privacy/browser safeguard.
+        env:
+          BUNDLE_BASE_SHA: ${{ github.event.pull_request.base.sha || 'b204bd6f38629540d45bfb4a885b20909b7f2c0b' }}
         run: |
           cp -a web/dist /tmp/analytics-dist
-          git worktree add --detach /tmp/cfa-without-analytics b204bd6f38629540d45bfb4a885b20909b7f2c0b
+          git worktree add --detach /tmp/cfa-without-analytics "$BUNDLE_BASE_SHA"
           ln -s "$GITHUB_WORKSPACE/web/node_modules" /tmp/cfa-without-analytics/web/node_modules
           cp web/public/*.json /tmp/cfa-without-analytics/web/public/
           npm --prefix /tmp/cfa-without-analytics/web run build
+          # Absolute bound, independent of the baseline: the candidate rebuilt with a no-op analytics module.
+          git worktree add --detach /tmp/cfa-analytics-stub HEAD
+          ln -s "$GITHUB_WORKSPACE/web/node_modules" /tmp/cfa-analytics-stub/web/node_modules
+          cp web/public/*.json /tmp/cfa-analytics-stub/web/public/
+          cp web/tests/analytics-noop.ts /tmp/cfa-analytics-stub/web/src/analytics.ts
+          npm --prefix /tmp/cfa-analytics-stub/web run build
           python - <<'PY'
-          import gzip,json
+          import gzip,json,os
           from pathlib import Path
           def size(root):return sum(len(gzip.compress(p.read_bytes(),mtime=0)) for p in Path(root).glob('assets/*.js'))
           before=size('/tmp/cfa-without-analytics/web/dist');after=size('/tmp/analytics-dist')
-          proof={'beforeGzipJsBytes':before,'afterGzipJsBytes':after,'increaseBytes':after-before,'limitBytes':10240,'sdkAdded':False}
+          stub=size('/tmp/cfa-analytics-stub/web/dist')
+          proof={'baseSha':os.environ['BUNDLE_BASE_SHA'],'beforeGzipJsBytes':before,'afterGzipJsBytes':after,'increaseBytes':after-before,
+                 'noopAnalyticsGzipJsBytes':stub,'analyticsFootprintBytes':after-stub,'limitBytes':10240,'sdkAdded':False}
           Path('web/analytics-evidence/bundle-size.json').write_text(json.dumps(proof,indent=2))
           assert after-before<=10240,proof
+          assert 0<after-stub<=10240,proof
           PY
       - uses: actions/upload-artifact@v4
         if: always()
