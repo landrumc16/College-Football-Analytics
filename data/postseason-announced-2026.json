@@ -1,13 +1,15 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-28T15:23:28.470601+00:00",
+ "retrieved_at": "2026-12-28T17:26:02.369714+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "Ohio: TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
@@ -931,7 +933,7 @@
    "home": "North Dakota State",
    "away": "Ohio",
    "neutral_site": true,
-   "start_date": "2027-01-02T21:30:00Z",
+   "start_date": "2027-01-02T21:40:00Z",
    "venue": "Tucson, Ariz.",
    "label": "",
    "status": "verified",
@@ -939,10 +941,6 @@
     {
      "publisher": "https://gobison.com",
      "url": "https://gobison.com/calendar.ashx/calendar.ics?sport_id=2"
-    },
-    {
-     "publisher": "https://ohiobobcats.com",
-     "url": "https://ohiobobcats.com/calendar.ashx/calendar.ics?sport_id=3"
     },
     {
      "publisher": "https://getsomemaction.com",
