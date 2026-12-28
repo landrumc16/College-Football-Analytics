@@ -1,0 +1,17 @@
+{
+  "release": "Poll quiet period: no weekly AP/Coaches poll is expected after Selection Sunday, so the refresh, watcher and monitor stop looking for a week 16 poll that cannot exist",
+  "head_ref": "fix/freshness-quiet-periods",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/poll_refresh.py": {
+      "sha256": "4654362987e6c630b31b9f59bb88b463095449836f3695fe87b50160869b0167",
+      "reason": "Adds FINAL_WEEKLY_POLL (Selection Sunday 11:00 CT, from CFP_DATES) and produces_weekly_poll; expected_poll_week ignores games kicked off after it"
+    },
+    "src/cfb_analytics/event_calendar.py": {
+      "sha256": "fb9fa9ef20f04f5ad1fa85ff0bc2c2b7e9e453585b7a7acab46830613afe280b",
+      "reason": "expected_poll_week applies the same Selection Sunday cut-off, so the monitor and watcher agree with the refresh"
+    }
+  }
+}

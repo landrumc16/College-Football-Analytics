@@ -71,6 +71,16 @@ def retained_verified_cfp(existing):
 
 
 RELEASE_HOUR_CT = 11   # AP and Coaches polls are released on the Sunday after each week's games, early afternoon ET
+# Selection Sunday (the last CFP date) carries the last weekly AP and Coaches release of the season; the next poll is
+# the final one after the national championship. Games kicked off after it (Army-Navy week, FCS and the postseason)
+# produce no weekly poll, so they never make a poll due: from Dec 13 a "week 16" poll that cannot exist kept the
+# refresh and the monitor looking for it (critical alerts, repeated source and CFBD requests).
+FINAL_WEEKLY_POLL = datetime(2026, *max(CFP_DATES), RELEASE_HOUR_CT, tzinfo=ZoneInfo("America/Chicago"))
+
+
+def produces_weekly_poll(kickoff):
+    """Whether a game kicked off at `kickoff` is covered by a weekly AP/Coaches poll (before Selection Sunday)."""
+    return kickoff < FINAL_WEEKLY_POLL
 
 
 def poll_due_at(kickoff):
@@ -90,7 +100,7 @@ def expected_poll_week(now, games):
     for g in games.get("games", []):
         if isinstance(g.get("week"), int) and g.get("start_date"):
             kickoff = datetime.fromisoformat(str(g["start_date"]).replace("Z", "+00:00"))
-            if kickoff <= now:
+            if kickoff <= now and produces_weekly_poll(kickoff):
                 last[g["week"]] = max(last.get(g["week"], kickoff), kickoff)
     released = [week for week, kickoff in last.items() if poll_due_at(kickoff) <= now]
     return max(released) + 1 if released else None
