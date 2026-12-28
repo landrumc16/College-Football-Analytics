@@ -140,6 +140,12 @@ because the redirect target serves the same bytes.
   journeys under Cloudflare's own asset handling (`wrangler dev`). It reproduced the exact failure with the old
   configuration and passes with the new one.
 
+**Follow-up (run 52188905638).** The first automatic run after the fix published correctly. On its first parity pass,
+three just-changed files still served the previous bytes, which looks like propagation across Cloudflare. A newer GitHub
+Pages deployment had also landed meanwhile. `verify` treated that combination as final after one attempt. It now keeps
+retrying until the files match, and reports `superseded` only once Cloudflare exactly serves what was published.
+Files that never converge still fail.
+
 **Note for an app installed earlier.** An app installed from the Cloudflare copy before the fix keeps the redirected
 offline page until the service worker's shell cache next changes, at the next application release. Clearing the site's
 data or reinstalling fixes it sooner. GitHub Pages installs were never affected.
