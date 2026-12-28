@@ -114,19 +114,27 @@ jobs:
           BUNDLE_BASE_SHA: ${{ github.event.pull_request.base.sha || 'b204bd6f38629540d45bfb4a885b20909b7f2c0b' }}
         run: |
           cp -a web/dist /tmp/analytics-dist
-          git fetch --no-tags --depth=1 origin "$BUNDLE_BASE_SHA"
           git worktree add --detach /tmp/cfa-without-analytics "$BUNDLE_BASE_SHA"
           ln -s "$GITHUB_WORKSPACE/web/node_modules" /tmp/cfa-without-analytics/web/node_modules
           cp web/public/*.json /tmp/cfa-without-analytics/web/public/
           npm --prefix /tmp/cfa-without-analytics/web run build
+          # Absolute bound, independent of the baseline: the candidate rebuilt with a no-op analytics module.
+          git worktree add --detach /tmp/cfa-analytics-stub HEAD
+          ln -s "$GITHUB_WORKSPACE/web/node_modules" /tmp/cfa-analytics-stub/web/node_modules
+          cp web/public/*.json /tmp/cfa-analytics-stub/web/public/
+          cp web/tests/analytics-noop.ts /tmp/cfa-analytics-stub/web/src/analytics.ts
+          npm --prefix /tmp/cfa-analytics-stub/web run build
           python - <<'PY'
           import gzip,json,os
           from pathlib import Path
           def size(root):return sum(len(gzip.compress(p.read_bytes(),mtime=0)) for p in Path(root).glob('assets/*.js'))
           before=size('/tmp/cfa-without-analytics/web/dist');after=size('/tmp/analytics-dist')
-          proof={'baseSha':os.environ['BUNDLE_BASE_SHA'],'beforeGzipJsBytes':before,'afterGzipJsBytes':after,'increaseBytes':after-before,'limitBytes':10240,'sdkAdded':False}
+          stub=size('/tmp/cfa-analytics-stub/web/dist')
+          proof={'baseSha':os.environ['BUNDLE_BASE_SHA'],'beforeGzipJsBytes':before,'afterGzipJsBytes':after,'increaseBytes':after-before,
+                 'noopAnalyticsGzipJsBytes':stub,'analyticsFootprintBytes':after-stub,'limitBytes':10240,'sdkAdded':False}
           Path('web/analytics-evidence/bundle-size.json').write_text(json.dumps(proof,indent=2))
           assert after-before<=10240,proof
+          assert 0<after-stub<=10240,proof
           PY
       - uses: actions/upload-artifact@v4
         if: always()
