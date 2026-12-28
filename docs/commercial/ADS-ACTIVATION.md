@@ -12,6 +12,7 @@
 | `ads/adsLoader.ts` | Loads AdSense once, after the page is idle, and only under all of these conditions:<br>• on `collegefbanalytics.com` or `www.collegefbanalytics.com`;<br>• in a build with `VITE_ADS_ENABLED=true`;<br>• never for `navigator.webdriver`, headless, Lighthouse or crawler user agents, `?analytics_test=1`, or test builds.<br>Ads are non-personalized (`requestNonPersonalizedAds = 1`) unless the owner later approves personalized ads. Global Privacy Control always keeps them non-personalized. |
 | `ads/placements.ts` | Four slots, at most one per view. Each sits between complete sections and reserves its height, so nothing shifts.<br>Never inside or next to tables, navigation, My Teams, the consent prompt, scenarios, forecasts, market comparisons, or the install, update and offline screens. |
 | `ads/AdSlot.tsx` | A labelled "Advertisement" unit with a fixed minimum height. It renders nothing when ads are blocked. |
+| `ads/consentControls.ts` | "Privacy and cookie settings" (reopens the EEA/UK/CH consent message) and "Do not sell or share my personal information" (US state opt-out) for the About & Privacy panel. They show only when Google's script offers those functions. Confirm the function names against Google's documentation at activation |
 | `ads/ads.txt` | `google.com, pub-2940814737914585, DIRECT, f08c47fec0942fa0` |
 
 ## Guarantees and the tests that enforce them
@@ -24,7 +25,11 @@
 Use Google's **Privacy & messaging** consent message, a Google-certified CMP that is free in the AdSense account:
 1. AdSense → **Privacy & messaging** → **European regulations** → create a message for the site. Choose "Consent" with the "Do not consent" and "Manage options" buttons.
 2. Add the privacy policy URL: `https://collegefbanalytics.com/privacy.html`.
-3. Under **US state regulations**, create the opt-out message.
+3. Under **US state regulations**, create the opt-out message ("Do not sell or share my personal information").
+4. In each message's settings, keep the default floating link, or turn it off once `ads/consentControls.ts` is in the
+   About & Privacy panel, so visitors can always revisit their choice.
+5. Leave **ad personalization** off in AdSense (Brand safety → Content → Blocking controls → Ad serving: "Non-personalized
+   ads" for the regions offered), matching `requestNonPersonalizedAds` and the privacy policy.
 
 The message runs with the AdSense script. The site's own PostHog consent prompt is separate and unchanged.
 
@@ -35,7 +40,7 @@ The message runs with the AdSense script. The site's own PostHog consent prompt 
    - Then set `"advertising_active": true` in `operations/commercial-mode.json`. CI then requires a clean guard.
 3. **Review submission:** the owner submits the site in AdSense, which checks the existing `google-adsense-account` meta tag.
 4. **Code activation (after approval):**
-   - copy `ads/adsLoader.ts`, `ads/AdSlot.tsx` and `ads/placements.ts` into `web/src`, and `ads/ads.txt` into `web/public`;
+   - copy `ads/adsLoader.ts`, `ads/AdSlot.tsx`, `ads/placements.ts` and `ads/consentControls.ts` into `web/src` (consent controls into About & Privacy), and `ads/ads.txt` into `web/public`;
    - set `VITE_ADS_ENABLED=true` in the production build only;
    - update `tests/test_ads_prepared.py` deliberately, in the same reviewed PR;
    - create ad units and fill in the slot IDs.
