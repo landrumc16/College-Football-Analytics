@@ -15,6 +15,19 @@ import { knowledgeGeneration, legacyOnly, serveKnowledge } from './knowledge-fix
 
 const PORT = 4397, base = `http://127.0.0.1:${PORT}/`, file = 'web/dist/season-report.json';
 const original = await readFile(file, 'utf8');
+// Measure Home at a fixed moment: just before the first FBS postseason game the built data has not recorded. The built
+// data's scores are days old, so once such a game kicks off the footer correctly reports a scores delay (dataFreshness
+// tests cover that); measured then, this selections check would depend on the wall-clock time of the CI run.
+const clockFor = async () => {
+  const fbs = new Set(JSON.parse(original).rankings.map(t => t.team));
+  const games = JSON.parse(await readFile('web/dist/postseason-2026.json', 'utf8')).games || [];
+  const kick = g => Date.parse(g.start_date);
+  const fbsGames = games.filter(g => (fbs.has(g.home) || fbs.has(g.away)) && Number.isFinite(kick(g)));
+  const lastFinal = Math.max(0, ...fbsGames.filter(g => g.completed).map(kick));
+  const nextUnrecorded = Math.min(...fbsGames.filter(g => !g.completed && kick(g) > lastFinal).map(kick));
+  return Math.min(Date.now(), Number.isFinite(nextUnrecorded) ? nextUnrecorded - 60_000 : Date.now());
+};
+const fixedNow = await clockFor();
 // Works before and after Selection Sunday: start from the pre-selection shape whichever the staged report holds.
 const staged = JSON.parse(original);
 const { official_cfp_selections: _o, archived_projected_bracket: archivedBracket, ...report } = staged;
@@ -50,6 +63,7 @@ try {
     if (mode === 'Records Room') await serveKnowledge(context, () => GEN[phase]); else await legacyOnly(context);
     // Saved teams: a top seed (bye), the projected No. 12 that is not selected, and the team selected in its place.
     await context.addInitScript(f => localStorage.setItem('cfba-favorites-v1', JSON.stringify(f)), favorites);
+    await context.clock.install({ time: fixedNow });
     const page = await context.newPage();
     const errors = []; page.on('pageerror', e => errors.push(e.message));
     const watch = page.locator('.editorial-playoffs');
