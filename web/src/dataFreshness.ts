@@ -4,7 +4,7 @@
 
 export type FreshnessState = 'current' | 'delayed' | 'awaiting' | 'unavailable'
 export type FreshnessItem = { area: string; text: string; state: FreshnessState }
-type Report = { retrieved_at?: string | null; generated_at?: string | null; data_freshness?: { retrieved_at?: string | null; source?: string; official_finals_applied?: number; ratings_inputs_verified_at?: string | null; ratings_inputs_status?: string | null }
+type Report = { rankings?: { team?: string }[]; retrieved_at?: string | null; generated_at?: string | null; data_freshness?: { retrieved_at?: string | null; source?: string; official_finals_applied?: number; ratings_inputs_verified_at?: string | null; ratings_inputs_status?: string | null }
   summary?: { upcoming_games?: number } }
 type Polls = { poll_weeks?: Record<string, number>; ap_published_at?: string; coaches_published_at?: string
   cfp_published_at?: string; cfp_week?: number } | null
@@ -86,14 +86,29 @@ export function monitoringItem(status: MonitorStatus | undefined): FreshnessItem
   return null
 }
 
+/** Whether any FBS game that has started by `now` is still unrecorded (not marked complete). Games between other
+ *  divisions (FCS, Division II and III championships) are outside what the site records. With none, an old check is not
+ *  a delay: there was nothing new to record. Without a team list every game counts. */
+function unrecordedGameStarted(now: Date, games: { completed?: boolean; start_date?: string | null; home?: string; away?: string }[], fbs: Set<string>) {
+  return games.some(g => {
+    if (g.completed || (fbs.size && !fbs.has(g.home ?? '') && !fbs.has(g.away ?? ''))) return false
+    const t = g.start_date ? Date.parse(g.start_date) : NaN
+    return Number.isFinite(t) && t <= now.getTime()
+  })
+}
+
 export function freshness(report: Report, polls: Polls, now: Date, status?: MonitorStatus,
-  postseason?: { verified_at?: string; games?: { completed?: boolean }[] } | null): FreshnessItem[] {
+  postseason?: { verified_at?: string; games?: { completed?: boolean; start_date?: string | null; home?: string; away?: string }[] } | null): FreshnessItem[] {
   const items: FreshnessItem[] = []
   const checked = scoresCheckedAt(report, postseason)
   if (!checked) items.push({ area: 'Scores and records', text: 'not published', state: 'unavailable' })
   else {
     const hours = (now.getTime() - new Date(checked).getTime()) / 36e5
-    items.push({ area: 'Scores and records', text: `checked ${when(checked)}${hours > STALE_HOURS ? ' (update delayed)' : ''}`, state: hours > STALE_HOURS ? 'delayed' : 'current' })
+    // In the postseason a quiet stretch (every started game recorded) is not a delay; any unrecorded game keeps the rule.
+    const quiet = hours > STALE_HOURS && checked !== statisticsCheckedAt(report) && !!postseason?.games?.length &&
+      !unrecordedGameStarted(now, postseason.games, new Set((report.rankings || []).flatMap(r => r.team ? [r.team] : [])))
+    const late = hours > STALE_HOURS && !quiet
+    items.push({ area: 'Scores and records', text: `checked ${when(checked)}${late ? ' (update delayed)' : quiet ? ' (no games since)' : ''}`, state: late ? 'delayed' : 'current' })
   }
   const stats = statisticsCheckedAt(report)
   const inputs = ratingsInputsAt(report)
