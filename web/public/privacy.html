@@ -38,17 +38,20 @@ account. We never ask for your name, email address or other contact details to u
 <tr><td>What you last saw for your saved teams</td><td>Your browser's local and session storage</td><td>Shows what changed since your last visit</td></tr>
 <tr><td>Your Team Briefing preference</td><td>Your browser's local storage</td><td>Remembers whether to brief all your teams or the first</td></tr>
 <tr><td>Your measurement choice</td><td>Your browser's local storage</td><td>Remembers whether you allowed measurement</td></tr>
+<tr><td>Measurement IDs, only if you allow measurement</td><td>Your browser's session storage (visit ID) and, for repeat-visit measurement, local storage for up to 30 days</td><td>Groups the measurement events of one visit, or of repeat visits</td></tr>
 <tr><td>An offline copy of the site</td><td>Your browser's cache</td><td>Lets the app open without a connection</td></tr>
 </table>
-<p>These stay on your device and are not sent to us. You can remove them by clearing this site's data in your browser or
+<p>Apart from the measurement IDs, which are sent only with measurement you allow, these stay on your device and are not
+sent to us. You can remove them by clearing this site's data in your browser or
 uninstalling the app.</p>
 
 <h2>Optional measurement (analytics)</h2>
 <p>We measure how the site is used only if you choose to allow it. Measurement is off until you turn it on, and it
 stays off if your browser sends a Global Privacy Control or Do Not Track signal.</p>
 <p>When it is on, we record which section you viewed; which school pages, comparisons or scenarios you opened (school
-names only); your device type (phone, tablet or desktop); whether the site is installed as an app; and whether the app
-hit an error.</p>
+names only), the section you came from and the number of picks in a scenario; your device type (phone, tablet or
+desktop, judged from the window width); whether the site is installed as an app; whether this is a repeat visit; and
+whether the app hit an error (its kind only, never its text).</p>
 <p>A visit uses a random ID that changes after 30 minutes of inactivity. If you choose repeat-visit measurement, a
 separate random browser ID is kept for up to 30 days. Neither ID is linked to an account or used to identify you.</p>
 <p>We do not record your location, the pages' addresses, referrers, what you type, or screen recordings, and the
@@ -57,7 +60,8 @@ to store your IP address or derive a location from it; like any web service, it 
 when your browser sends events. Measurement events are used only to understand and improve the site. They are not sold,
 and they are not shared with or used for advertising.</p>
 <p>You can change or turn off measurement at any time under <strong>About &amp; Privacy</strong> in the app. Turning it
-off deletes the IDs on your device and stops collection; it does not erase events already received.
+off deletes the IDs on your device and stops collection; it does not erase events already received, which carry no
+name or contact details, so we cannot link them to you.
 <a href="https://posthog.com/privacy">PostHog's privacy policy</a>.</p>
 
 <h2>Advertising</h2>
@@ -73,28 +77,29 @@ use cookies or similar technologies for frequency capping, aggregated ad reporti
 <li>You can opt out of personalized advertising in Google's <a href="https://adssettings.google.com/">Ads Settings</a>,
 and opt out of some third-party vendors' use of cookies for personalized advertising at
 <a href="https://www.aboutads.info/choices/">www.aboutads.info/choices</a>.</li>
-<li>Visitors in the European Economic Area, the United Kingdom and Switzerland are asked for their choice through a
-consent message from a Google-certified consent management platform before any advertising cookies are used. You can
+<li>Visitors in the European Economic Area, the United Kingdom and Switzerland are asked for their choice through
+Google's consent message, from a Google-certified consent management platform, before advertising cookies are used for
+them. You can
 change that choice at any time through the "Privacy and cookie settings" link the message provides.</li>
-<li>Residents of US states with consumer privacy laws can opt out of the use of their information for targeted
-advertising through the same settings and links above.</li>
+<li>Residents of US states with consumer privacy laws can opt out of the sale or sharing of their information for
+targeted advertising through the "Do not sell or share my personal information" link shown with ads, or through the
+settings and links above.</li>
 <li>Learn more in <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from
 sites or apps that use its services</a>.</li>
 </ul>
-<p>Our own measurement (above) is never combined with advertising data, and ads are not shown to automated test
-traffic.</p>
+<p>Our own measurement (above) is never combined with advertising data.</p>
 
 <h2>Hosting</h2>
 <p>The site is served by GitHub Pages and Cloudflare. Like any web host, they process your IP address and request
 details to deliver pages and protect against abuse, under their own privacy policies
 (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>,
-<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>). We do not receive or keep those logs; we see only
+<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>). We do not keep those logs; we see only
 aggregate counts, such as daily requests, in the hosts' dashboards.</p>
 
 <h2>Emails you send us</h2>
 <p>Mail to <a href="mailto:contact@collegefbanalytics.com">contact@collegefbanalytics.com</a> is received by Cloudflare
-Email Routing and forwarded to the private mailbox of the person who runs the site. Cloudflare processes each message
-only to deliver it. Your message and email address are used only to answer you and to correct any data you report; they
+Email Routing and forwarded to the private mailbox of the person who runs the site, where it is stored by that
+mailbox's provider. Cloudflare handles each message to deliver it, under its privacy policy linked above. Your message and email address are used only to answer you and to correct any data you report; they
 are not added to any mailing list, shared or used for advertising. Replies may come from that mailbox's own address. We
 keep correspondence only as long as it is useful for that purpose, and will delete it on request.</p>
 

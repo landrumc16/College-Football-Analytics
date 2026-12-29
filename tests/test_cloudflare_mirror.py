@@ -235,7 +235,8 @@ def test_privacy_page():
     for phrase in ("Third-party vendors, including Google, use cookies", "adssettings.google.com", "aboutads.info",
                    "policies.google.com/technologies/partner-sites", "Global Privacy Control", "not directed at children",
                    "PostHog", "Cloudflare", "non-personalized", "Team Briefing", "Cloudflare\nEmail Routing",
-                   "delete it on request", "Your choices"):
+                   "delete it on request", "Your choices", "Measurement IDs, only if you allow measurement",
+                   "Do not sell or share my personal information"):
         assert phrase in privacy, phrase
     import re
     emails = set(re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}", privacy + contact))
