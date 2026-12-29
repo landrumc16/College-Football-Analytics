@@ -1,0 +1,45 @@
+{
+  "batch_id": "ai-20261229T013933Z-d132ec63087c",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Duke",
+        "away_score": 14,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "goduke.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://goduke.com",
+            "url": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5",
+            "vetted": true
+          },
+          {
+            "family": "theacc.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theacc.com",
+            "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401915453,
+        "home": "Arizona",
+        "home_score": 24,
+        "independent_families": [
+          "goduke.com",
+          "theacc.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-29T01:39:33.229606+00:00",
+        "overtime": false,
+        "published_at": "2026-12-29T01:39:33.229606+00:00",
+        "source": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5",
+        "status": "final"
+      }
+    }
+  ]
+}
