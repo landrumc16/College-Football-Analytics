@@ -1,0 +1,12 @@
+{
+  "release": "College Football Journal: audience research collector (Wikipedia pageviews)",
+  "head_ref": "feat/journal-audience",
+  "added_files": {
+    "src/cfb_journal/__init__.py": "Journal package marker",
+    "src/cfb_journal/audience.py": "Wikipedia pageviews collector and ranking (CC0 public data)",
+    "research/journal/audience/wikipedia-titles.json": "Wikipedia article title for each 2026 FBS program"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {}
+}
