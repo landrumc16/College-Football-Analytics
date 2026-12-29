@@ -1,0 +1,13 @@
+{
+  "release": "2026 preseason polls corroborated by CFBD's week-1 rankings (owner option C, 2026-12-29)",
+  "head_ref": "feat/preseason-cfbd",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/poll_refresh.py": {
+      "sha256": "0bed4e01ff2eea3b7d7b627b64a4a3798332fc92e07154eb7ec49a73a15d47a2",
+      "reason": "Records CFBD's week-1 AP and Coaches polls from the rankings response it already retrieves (no extra request) as a commercially authorized corroboration of the two-source preseason archive; written once, archive untouched"
+    }
+  }
+}
