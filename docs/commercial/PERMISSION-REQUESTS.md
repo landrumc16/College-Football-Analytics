@@ -69,9 +69,11 @@ Other free mailboxes have similar alias features. Details: `EMAIL-ROUTING.md`.
 
 **Owner notes:**
 - **No response, or a refusal, does not block launch.** Commercial mode (`operations/commercial-mode.json`, PR #268) stops every NCAA.com read once advertising is active. AP then comes from College Poll Archive with CFBD reconciliation; the CFP rankings from the committee's release and CFBD.
-- **This season's record.** The 2026 CFP field in `data/cfp-selections-2026.json` names NCAA.com. It was used when the committee's site was behind a bot wall.
-  - It stays as an immutable historical record.
-  - Before activation its published provenance is re-attributed to the CFBD postseason reconciliation that confirmed it, with the original kept in the private archive. That change is planned in `NCAA-COM-MIGRATION-PLAN.md` and is not yet made.
+- **This season's record: resolved (PR #279).** The 2026 CFP Rankings and the official field were acquired from NCAA.com while the committee's site was unreadable.
+  - On 2026-12-29 both were checked against collegefootballplayoff.com: 25 of 25 positions and 12 of 12 seeds match.
+  - The published attribution is now the College Football Playoff. The original NCAA.com provenance is preserved in `operations/commercial-alternatives/cfp-2026-final.json`.
+  - Research records that only cite NCAA.com articles are registered citations (`operations/commercial-citations.json`).
+  - The only remaining restricted entry is the AP Top 25 publisher. It depends on this request, the CFBD confirmation (§2) or the College Poll Archive terms.
 
 ## 2. CollegeFootballData: confirmation of scope (advisable)
 
@@ -91,4 +93,4 @@ CFBD's terms (effective August 12, 2026) expressly permit advertising-supported 
 - **Moving the files.** Whatever CFBD answers, the lowest-risk course is to move those 81 files and the two season files to the private store (`cfb-analytics-private-data`). Public copies would keep only receipts, hashes and derived outputs.
   - The code reading them must switch to the private store first, with parallel testing.
 - **History.** Past commits would still hold the files. Rewriting public history needs a force-push, which the rules forbid without the owner.
-- **Attribution.** "Data provided by CollegeFootballData.com" now appears on the contact page (PR #269). CFBD's terms recommend it.
+- **Attribution.** "Data provided by CollegeFootballData.com" appears on the live contact page (PR #273). CFBD's terms recommend it.
