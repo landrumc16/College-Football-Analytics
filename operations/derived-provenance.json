@@ -1,0 +1,19 @@
+{
+  "purpose": "Published views derived from Institute archives that carry no provenance fields of their own. The commercial gateway treats each view as carrying its archive's publishers: a view from an ineligible publisher is withheld from the commercial copy (withhold: true) or, where it cannot be removed cleanly, reported as unhandled, so advertising activation fails closed. A view is released automatically when its corroboration record exists and agrees on every position.",
+  "reviewed": "2026-12-29",
+  "archives": {
+    "cpa-weekly-ap": {"path": "research/archive/polls/cpa-weekly-ap.json", "publishers": ["College Poll Archive"], "note": "Weekly AP releases, 2016-2026, read from College Poll Archive pages"},
+    "independent-polls": {"path": "research/archive/verified/independent-polls.json", "publishers": ["College Poll Archive"], "note": "2016-2025 preseason and final AP and Coaches polls: 39 of 40 snapshots cite College Poll Archive"}
+  },
+  "corroboration": {
+    "record": "research/archive/polls/historical-cfbd-corroboration.json",
+    "how": "CFBD's rankings for 2016-2026, acquired through the existing CFBD acquisition within its quota, compared position by position with these archives; agrees_with_archives must be true. Not yet acquired: the CFBD monthly quota was exhausted on 2026-12-29 (resets 2027-01-01)."
+  },
+  "views": [
+    {"file": "v10-national.json", "path": "history.ranking_movement", "archive": "cpa-weekly-ap", "withhold": true},
+    {"file": "v10-national.json", "path": "history.comparisons", "archive": "independent-polls", "withhold": true},
+    {"file": "hype-ranking-depth.json", "path": "", "archive": "cpa-weekly-ap", "withhold": false},
+    {"file": "v5-program-report-cards.json", "path": "programs[].categories.hype (and the overall grades that include it)", "archive": "independent-polls", "withhold": false},
+    {"file": "v10-research.json", "path": "studies[R4, R11, R12]", "archive": "cpa-weekly-ap", "withhold": false}
+  ]
+}

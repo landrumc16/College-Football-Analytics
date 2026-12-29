@@ -146,14 +146,16 @@ def test_uncorroborated_preseason_withholds_only_the_current_season_views(tmp_pa
     (site / "v10-national.json").write_text(json.dumps({"history": {"ranking_movement": {"teams": []}, "other": {"teams": []}}}))
     (site / "season-report.json").write_text(json.dumps({"rankings": [1]}))
     report = gw.run(site, apply=True)
-    assert report["current_season_withheld"] and report["clean"]
+    assert report["current_season_withheld"]
+    # The views derived from the College Poll Archive history fail closed until corroborated (derived provenance).
+    assert {x["file"] for x in report["unhandled"]} == {"hype-ranking-depth.json", "v5-program-report-cards.json"}
     cards = json.loads((site / "v5-program-report-cards.json").read_text())
     assert "current_season" not in cards and "current" not in cards["programs"][0] and cards["current_season_withheld"]
     assert cards["programs"][0]["overall_grade"] == "B"                         # completed seasons stay
     depth = json.loads((site / "hype-ranking-depth.json").read_text())
     assert list(depth["views"]) == ["completed"]
     national = json.loads((site / "v10-national.json").read_text())
-    assert "ranking_movement" not in national["history"] and "other" in national["history"]
+    assert "ranking_movement" not in national["history"] and "other" in national["history"]    # derived provenance
     assert "season-report.json" not in report["files"]
 
 
@@ -163,3 +165,27 @@ def test_an_eligible_preseason_source_keeps_the_current_season():
                                 BLOCKED, gw.eligible_domains(RIGHTS))
     assert "current_season" in out and out["current_season"]["preseason"]["AP"]["sources"][-1].startswith("https://api.")
     assert all(a["rule"] != "uncorroborated-preseason" for a in actions)
+
+
+def test_views_derived_from_an_unresolved_archive_are_withheld_or_fail_closed(tmp_path):
+    site = tmp_path / "site"
+    site.mkdir()
+    (site / "v10-national.json").write_text(json.dumps({"history": {"ranking_movement": {}, "comparisons": {}, "conference_strength": {}}}))
+    (site / "hype-ranking-depth.json").write_text(json.dumps({"views": {"completed": {}}}))
+    report = gw.run(site, apply=True)
+    national = json.loads((site / "v10-national.json").read_text())["history"]
+    assert set(national) == {"conference_strength", "ranking_movement_withheld", "comparisons_withheld"}
+    assert [u["file"] for u in report["unhandled"]] == ["hype-ranking-depth.json"] and not report["clean"]
+
+
+def test_an_agreeing_corroboration_releases_every_derived_view(tmp_path, monkeypatch):
+    registry = json.loads((ROOT / "operations/derived-provenance.json").read_text())
+    assert {v["archive"] for v in registry["views"]} <= set(registry["archives"])
+    record = tmp_path / "corroboration.json"
+    registry["corroboration"]["record"] = str(record)
+    (tmp_path / "registry.json").write_text(json.dumps(registry))
+    assert gw.load_derived(tmp_path / "registry.json")
+    record.write_text(json.dumps({"agrees_with_archives": False}))
+    assert gw.load_derived(tmp_path / "registry.json")                      # a disagreeing record releases nothing
+    record.write_text(json.dumps({"agrees_with_archives": True}))
+    assert gw.load_derived(tmp_path / "registry.json") == []

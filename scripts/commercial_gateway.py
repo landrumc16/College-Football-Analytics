@@ -136,6 +136,37 @@ def preseason_uncorroborated(doc, blocked, eligible):
     return False
 
 
+DERIVED = ROOT / "operations/derived-provenance.json"
+DERIVED_WITHHELD = ("Not shown in this edition until its historical poll source is verified for commercial publication; "
+                    "the Institute's research edition shows it.")
+
+
+def load_derived(path=None):
+    """Derived views with their archives' publishers, minus everything released by an agreeing corroboration."""
+    registry = json.loads((path or DERIVED).read_text())
+    record = ROOT / registry["corroboration"]["record"]
+    if record.exists() and json.loads(record.read_text()).get("agrees_with_archives") is True:
+        return []
+    return [dict(v, publishers=registry["archives"][v["archive"]]["publishers"]) for v in registry["views"]]
+
+
+def derived_views(views, rel, blocked):
+    return [v for v in views if v["file"] == rel and set(v["publishers"]) & set(blocked)]
+
+
+def _withhold_path(doc, dotted):
+    """Remove one dotted dict path (e.g. history.ranking_movement), leaving a note beside it; False if absent."""
+    *parents, leaf = dotted.split(".")
+    node = doc
+    for key in parents:
+        node = node.get(key) if isinstance(node, dict) else None
+    if not isinstance(node, dict) or leaf not in node:
+        return False
+    node.pop(leaf)
+    node[f"{leaf}_withheld"] = DERIVED_WITHHELD
+    return True
+
+
 def has_current_view(doc):
     return isinstance(doc, dict) and isinstance(doc.get("views"), dict) and "current" in doc["views"]
 
@@ -154,11 +185,6 @@ def transform(doc, blocked, eligible=(), withhold_current=False):
                 program.pop("current", None)
         out["current_season_withheld"] = CURRENT_WITHHELD
         actions.append({"rule": "uncorroborated-preseason", "action": "withhold", "fields": ["current_season", "programs[].current"]})
-    movement = (out.get("history") or {}).get("ranking_movement") if isinstance(out, dict) and isinstance(out.get("history"), dict) else None
-    if withhold_current and isinstance(movement, dict):            # its preseason column comes from the same polls
-        out["history"].pop("ranking_movement")
-        out["history"]["ranking_movement_withheld"] = CURRENT_WITHHELD
-        actions.append({"rule": "uncorroborated-preseason", "action": "withhold", "fields": ["history.ranking_movement"]})
     if withhold_current and has_current_view(out):
         out["views"].pop("current")
         out["current_withheld"] = CURRENT_WITHHELD
@@ -274,15 +300,23 @@ def run(site, rights=None, apply=False, package_report=None, exclude=()):
         except (OSError, ValueError):
             continue
     withhold_current = any(preseason_uncorroborated(doc, blocked, eligible) for _, _, doc in documents)
+    views = load_derived()
     report["current_season_withheld"] = withhold_current
     for path, raw, doc in documents:
         unregistered |= unregistered_hosts(doc, known)
         before = findings(doc, blocked)
-        dependent = has_current_view(doc) or (isinstance(doc, dict) and isinstance(doc.get("history"), dict)
-                                              and "ranking_movement" in doc["history"])
-        if not before and not (withhold_current and dependent):
+        derived = derived_views(views, str(path.relative_to(site)), blocked)
+        if not before and not (withhold_current and has_current_view(doc)) and not derived:
             continue
         out, actions = transform(doc, blocked, eligible, withhold_current)
+        for view in derived:
+            if view["withhold"]:                     # an absent view publishes nothing and needs no action
+                if _withhold_path(out, view["path"]):
+                    actions.append({"rule": "derived-provenance", "action": "withhold", "fields": [view["path"]],
+                                    "archive": view["archive"]})
+            else:
+                report["unhandled"].append({"file": str(path.relative_to(site)), "path": view["path"],
+                                            "publisher": ", ".join(view["publishers"]), "derived_from": view["archive"]})
         after = findings(out, blocked)
         rel = str(path.relative_to(site))
         report["files"][rel] = {"findings": [p for p, _ in before], "actions": actions}
