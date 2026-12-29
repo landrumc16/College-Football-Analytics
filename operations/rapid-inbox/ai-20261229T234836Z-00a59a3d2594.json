@@ -1,0 +1,45 @@
+{
+  "batch_id": "ai-20261229T234836Z-00a59a3d2594",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "East Carolina",
+        "away_score": 27,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "ecupirates.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://ecupirates.com",
+            "url": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "theamerican.org",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theamerican.org",
+            "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874424,
+        "home": "South Carolina",
+        "home_score": 35,
+        "independent_families": [
+          "ecupirates.com",
+          "theamerican.org"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-29T23:48:36.228333+00:00",
+        "overtime": false,
+        "published_at": "2026-12-29T23:48:36.228333+00:00",
+        "source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      }
+    }
+  ]
+}
