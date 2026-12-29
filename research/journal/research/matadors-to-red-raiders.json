@@ -1,7 +1,7 @@
 {
  "subject": "matadors-to-red-raiders",
  "question": "How did Texas Tech's teams become the Red Raiders?",
- "researched_at": "2026-12-29",
+ "researched_at": "2026-12-31",
  "method": "Sources located by web search and read in the search service's extracts (the source register's manual_study use), unless a source's access says 'direct read'. Official and archival sources were sought first; every claim records which sources bear on it.",
  "sources": {
   "media-guide-2005": {
@@ -203,11 +203,41 @@
     12,
     7
    ]
+  },
+  "dogies": {
+   "text": "A February 1925 Fort Worth Star-Telegram article proposed Dogies, a range term for an orphaned calf, before Matadors was chosen; the athletics department's history also reports the suggestion.",
+   "status": "established",
+   "sources": [
+    "wiki-ttu-football",
+    "media-guide-2005"
+   ],
+   "values": [
+    1925
+   ],
+   "basis": "corroborated"
+  },
+  "colors-garb": {
+   "text": "Red and black are said to have been chosen to represent a matador's traditional dress.",
+   "status": "unresolved",
+   "sources": [
+    "wiki-ttu-football"
+   ],
+   "values": []
   }
  },
  "open_questions": [
   "The exact date and newspaper of Parrish's 1932 story.",
-  "Which university action, if any, formally adopted Red Raiders."
+  "Which university action, if any, formally adopted Red Raiders.",
+  "The February 1925 Star-Telegram article proposing Dogies.",
+  "A university source for why red and black were chosen."
  ],
- "set_aside": []
+ "set_aside": [],
+ "library": {
+  "topic": "names",
+  "type": "contested_origin",
+  "schools": [
+   "Texas Tech"
+  ],
+  "period": "1925-1937"
+ }
 }

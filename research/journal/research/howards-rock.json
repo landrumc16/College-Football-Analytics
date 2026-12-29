@@ -1,0 +1,253 @@
+{
+ "subject": "howards-rock",
+ "question": "Where did Clemson's Howard's Rock come from, and how did rubbing it become a ritual?",
+ "researched_at": "2026-12-31",
+ "method": "Sources located by web search and read in the search service's extracts (the source register's manual_study use). Official and archival sources were sought first; every claim records which sources bear on it.",
+ "sources": {
+  "clemson-traditions": {
+   "institution": "Clemson University",
+   "title": "Traditions",
+   "date": "n.d.",
+   "url": "https://www.clemson.edu/about/traditions.html",
+   "locator": "article",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "Clemson University",
+   "access": "search extract (manual study)"
+  },
+  "tigers-rock": {
+   "institution": "Clemson Athletics",
+   "title": "Clemson Howard's Rock",
+   "date": "n.d.",
+   "url": "https://clemsontigers.com/clemson-howards-rock/",
+   "locator": "article",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "Clemson University",
+   "access": "search extract (manual study)"
+  },
+  "tigers-traditions": {
+   "institution": "Clemson Athletics",
+   "title": "Clemson Traditions",
+   "date": "n.d.",
+   "url": "https://clemsontigers.com/clemson-traditions/",
+   "locator": "article",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "Clemson University",
+   "access": "search extract (manual study)"
+  },
+  "clemson-world-2022": {
+   "institution": "Clemson World",
+   "title": "Landmarks and Legends",
+   "date": "2022",
+   "url": "https://clemson.world/archive/landmarks-legends-summer-2022/",
+   "locator": "article",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "Clemson University",
+   "access": "search extract (manual study)"
+  },
+  "tigers-program": {
+   "institution": "Clemson Athletics",
+   "title": "Game Program Feature: The Last Word",
+   "date": "n.d.",
+   "url": "https://clemsontigers.com/clemson-football-game-program-feature-the-last-word-2/",
+   "locator": "article",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "Clemson University",
+   "access": "search extract (manual study)"
+  },
+  "wiki-rock": {
+   "institution": "Wikipedia",
+   "title": "Howard's Rock",
+   "date": "accessed 2026-12-31",
+   "url": "https://en.wikipedia.org/wiki/Howard's_Rock",
+   "locator": "article",
+   "kind": "reference",
+   "restriction": "WIKI",
+   "publisher": "Wikipedia",
+   "access": "search extract (manual study)"
+  },
+  "insider-2015": {
+   "institution": "The Clemson Insider",
+   "title": "Setting the record straight",
+   "date": "2015-01-07",
+   "url": "https://www.theclemsoninsider.com/2015/01/07/setting-the-record-straight/",
+   "locator": "article",
+   "kind": "news",
+   "restriction": "NEWS",
+   "publisher": "The Clemson Insider",
+   "access": "search extract (manual study)"
+  }
+ },
+ "claims": {
+  "origin": {
+   "text": "Samuel Columbus Jones, a Clemson alumnus, picked up a rock beside the road in Death Valley, California, and gave it to coach Frank Howard as a joke on the stadium's nickname.",
+   "status": "established",
+   "sources": [
+    "clemson-traditions",
+    "wiki-rock"
+   ],
+   "values": [],
+   "basis": "corroborated"
+  },
+  "when-given": {
+   "text": "The gift is dated to the early 1960s by one account and the mid-1960s by another.",
+   "status": "disputed",
+   "sources": [
+    "wiki-rock",
+    "tigers-rock"
+   ],
+   "values": [
+    1960
+   ],
+   "variants": [
+    {
+     "source": "wiki-rock",
+     "says": "early 1960s"
+    },
+    {
+     "source": "tigers-rock",
+     "says": "mid-1960s"
+    }
+   ]
+  },
+  "doorstop": {
+   "text": "Howard used the rock as a doorstop until 1966, when he told booster Gene Willimon to get it out of his office; Willimon set it on a pedestal at the top of the hill in the east end zone.",
+   "status": "established",
+   "sources": [
+    "tigers-rock",
+    "wiki-rock"
+   ],
+   "values": [
+    1966
+   ],
+   "basis": "corroborated"
+  },
+  "debut": {
+   "text": "The rock was first in place on September 24, 1966, when Clemson came back from 18 points down to beat Virginia 40-35; the players did not rub it that day.",
+   "status": "established",
+   "sources": [
+    "tigers-rock",
+    "wiki-rock"
+   ],
+   "values": [
+    24,
+    1966,
+    18,
+    40,
+    35
+   ],
+   "basis": "corroborated"
+  },
+  "rubbing": {
+   "text": "Rubbing the rock began before the Wake Forest game of September 23, 1967, which Clemson won 23-6, after Howard said players could rub it only if they would give 110 percent.",
+   "status": "established",
+   "sources": [
+    "tigers-rock",
+    "wiki-rock"
+   ],
+   "values": [
+    23,
+    1967,
+    6,
+    110
+   ],
+   "basis": "corroborated"
+  },
+  "interruption": {
+   "text": "When Hootie Ingram became coach in 1970 he moved the entrance to the west end zone; after about two and a half seasons the players voted to return to the hill before the 1972 South Carolina game.",
+   "status": "established",
+   "sources": [
+    "wiki-rock",
+    "tigers-rock"
+   ],
+   "values": [
+    1970,
+    1972
+   ],
+   "basis": "corroborated"
+  },
+  "vandalism": {
+   "text": "The rock was vandalized in June 2013, with damage valued at more than $10,000.",
+   "status": "established",
+   "sources": [
+    "wiki-rock",
+    "tigers-rock"
+   ],
+   "values": [
+    2013,
+    10000
+   ],
+   "basis": "corroborated"
+  },
+  "two-rocks": {
+   "text": "One university magazine account says Jones brought back two rocks, and the whereabouts of the second is unknown.",
+   "status": "unresolved",
+   "sources": [
+    "clemson-world-2022"
+   ],
+   "values": []
+  },
+  "death-valley-name": {
+   "text": "Clemson's athletics department credits the Death Valley name to Lonnie McMillian, Presbyterian College's coach in the 1940s, whose teams opened their seasons at Clemson.",
+   "status": "established",
+   "sources": [
+    "tigers-traditions",
+    "tigers-program"
+   ],
+   "values": [
+    1940
+   ],
+   "basis": "official_record"
+  },
+  "name-why": {
+   "text": "Why McMillian used the name is told two ways: his teams' beatings there, or the early-season heat; Presbyterian College's account gives the heat.",
+   "status": "disputed",
+   "sources": [
+    "tigers-traditions",
+    "tigers-program"
+   ],
+   "values": [],
+   "variants": [
+    {
+     "source": "tigers-traditions",
+     "says": "his teams were beaten there"
+    },
+    {
+     "source": "tigers-program",
+     "says": "the heat of early-season games, in Presbyterian College's account"
+    }
+   ]
+  },
+  "cemetery": {
+   "text": "The popular belief that the name comes from the cemetery behind the stadium is not supported by Clemson's own accounts.",
+   "status": "folklore",
+   "sources": [
+    "insider-2015",
+    "tigers-traditions"
+   ],
+   "values": []
+  }
+ },
+ "open_questions": [
+  "The 1967 newspaper reporting of Howard's '110 percent' remark.",
+  "The second rock."
+ ],
+ "set_aside": [
+  {
+   "url": "https://grokipedia.com/page/Howard's_Rock",
+   "reason": "AI-generated encyclopedia; not a source"
+  }
+ ],
+ "library": {
+  "topic": "traditions",
+  "type": "program_history",
+  "schools": [
+   "Clemson"
+  ],
+  "period": "1940s-2013"
+ }
+}

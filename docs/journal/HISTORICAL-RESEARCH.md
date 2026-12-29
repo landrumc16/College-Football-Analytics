@@ -79,3 +79,52 @@ One subject took about ten searches and one research record. The ten subjects in
 roughly a hundred searches, which is within free use. One original article per FBS school per day is not reachable
 at this depth without automated reading of primary sources. That path is the owner-gated discovery workflow and
 the register review above.
+
+
+## Permanent historical classification (2026-12-31)
+
+**Where history is filed.** The Library already has a history cabinet: **HI, Football History & Evolution**, with three drawers:
+- `eras_and_timelines`
+- `histories_and_lineages`
+- `historical_sources_and_disputes`
+
+The Journal's historical research files there. No new cabinet, department or store is created.
+
+**Classification of each research record.** Every record carries a `library` block with:
+- *topic*: one of mascots and live animals; names and nicknames; traditions and songs; stadiums and places; historic games and seasons; coaches and players; rivalries; forgotten programs; rules and strategic evolution; regional culture;
+- *Library type*: `historical_event`, `program_history`, `contested_origin`, `innovation_claim` or `historical_gap`;
+- *schools*;
+- *period*.
+
+Topic, schools and period are facets. A fact is filed once and found many ways.
+
+**Individual evaluation.** `research.register()` evaluates every established claim on its own:
+
+| Verdict | Meaning |
+|---|---|
+| `ready_on_host_approval` | Corroborated by two or more publishers other than an encyclopedia wiki, or resting on the institution's own official record. It can be filed once its hosts pass the owner's register review. |
+| `needs_independent_source` | Its corroboration depends on a wiki or a single publisher. It remains a Journal citation until a second independent source is found. |
+| `fileable_now` | Every host is already approved. |
+
+Interpretations, folklore and disputes are never filed as facts. A dispute may later be filed as a `contested_origin` record describing the competing accounts.
+
+**Results (2026-12-31).**
+- 90 established claims from 15 research records.
+- 45 are ready on host approval; 45 need an independent source.
+- Classified into HI as 40 histories and lineages, 38 eras and timelines, and 12 sources and disputes.
+
+**Host evaluations.** `python -m cfb_journal.host_review` writes `_host-evaluations.json`, a separate recommendation for each of the 64 proposed hosts:
+
+| Recommendation | Hosts |
+|---|---|
+| Approve | 34 (institutions' own records, archives, state encyclopedias, scholarly sources) |
+| Citation only | 26 (news organizations, student newspapers, popular magazines) |
+| Hold | 1 (the NCAA News archive, pending its terms) |
+| Decline | 3 (a commercial newspaper archive, a fan blog, an aggregator) |
+
+Each host also records how many candidates it alone holds back. **These are recommendations; approval is the owner's DR-11 decision.**
+
+**Resolved this pass.**
+- The NCAA founding dates no longer rest on the NCAA News archive alone. They also cite ncaa.org's history page, an approved host.
+- The Dogies proposal is corroborated by the 2005 Texas Tech media guide.
+- The first-live-horse claim for the Masked Rider is downgraded to unresolved.

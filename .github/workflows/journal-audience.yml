@@ -1,7 +1,8 @@
 name: Journal audience research (Wikipedia pageviews)
 
 # Dispatch-only (no schedule). Public Wikimedia metrics API (CC0): one pageviews request per FBS program for the
-# 12-month ranking; with history, one long-run pageviews request and two edits requests per program.
+# 12-month ranking; with history, one long-run pageviews request and two edits requests per program; with
+# clickstream, one public monthly dump file per month requested (dumps.wikimedia.org, CC0).
 on:
   workflow_dispatch:
     inputs:
@@ -9,6 +10,9 @@ on:
         description: 'Also collect ten-year pageviews and article edits'
         type: boolean
         default: false
+      clickstream:
+        description: 'Also read the Wikimedia clickstream for these months (e.g. 2026-11,2026-06); blank to skip'
+        default: ''
 
 permissions:
   contents: read
@@ -34,10 +38,16 @@ jobs:
       - name: Ten-year history and durability
         if: inputs.history
         run: python -m cfb_journal.audience history
+      - name: Clickstream (search arrivals and reader paths)
+        if: inputs.clickstream != ''
+        env:
+          MONTHS: ${{ inputs.clickstream }}
+        run: python -m cfb_journal.audience clickstream "$MONTHS"
       - uses: actions/upload-artifact@v4
         with:
           name: journal-audience
           path: |
             research/journal/audience/wikipedia-pageviews.json
             research/journal/audience/wikipedia-history.json
+            research/journal/audience/wikipedia-clickstream.json
           if-no-files-found: ignore

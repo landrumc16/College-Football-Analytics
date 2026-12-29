@@ -25,8 +25,8 @@ jobs:
       - name: Install open-source speech tools
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q espeak-ng ffmpeg
-          python -m pip install -q torch --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install -q -e . kokoro soundfile
+          python -m pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q -e . "kokoro==0.9.4" "transformers==4.51.3" soundfile "torch==2.6.0" --extra-index-url https://download.pytorch.org/whl/cpu
       - name: Synthesize
         env:
           SCRIPT: ${{ inputs.script }}

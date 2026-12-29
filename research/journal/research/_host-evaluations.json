@@ -1,0 +1,1257 @@
+{
+ "schema": "cfb-journal-host-evaluations/1",
+ "generated": "2026-12-31",
+ "decision": "owner (DR-11). Recommendations only; nothing here changes data/knowledge/public/discovery-sources.json.",
+ "method": "Each host judged individually by what it is and what the Journal used it for; holds_back_candidates counts the corroborated knowledge candidates that cannot be filed until this host is approved.",
+ "summary": {
+  "approve": 34,
+  "citation_only": 26,
+  "hold": 1,
+  "decline": 3
+ },
+ "hosts": [
+  {
+   "host": "ncaanewsarchive.s3.amazonaws.com",
+   "publishers": [
+    "NCAA"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "hold",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": false,
+    "citation": false,
+    "reproduction": false
+   },
+   "rationale": "Official NCAA News archive, but NCAA.com's terms forbid commercial use and whether they extend to this archive is not established. Read the archive's own terms first. Since 2026-12-31 the founding dates (White House meeting, the two December 1905 meetings, the 1906 constitution, the 1905 casualty figures) also cite ncaa.org's history page, an already approved host; only the 1906 rule changes and the 1909 membership figure still rest on the archive alone.",
+   "used_by_claims": 10,
+   "holds_back_candidates": 7,
+   "sole_blocker_for": [
+    "reform-1905/toll",
+    "reform-1905/white-house",
+    "reform-1905/meetings",
+    "reform-1905/rules-1906",
+    "reform-1905/constitution",
+    "reform-1905/rename"
+   ],
+   "priority": "n/a"
+  },
+  {
+   "host": "alcalde.texasexes.org",
+   "publishers": [
+    "Texas Exes"
+   ],
+   "category": "NEWS",
+   "recommendation": "citation_only",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "Established news organisation or student newspaper of record: cite for reported facts, restate in the Journal's words, never reproduce text.",
+   "used_by_claims": 4,
+   "holds_back_candidates": 4,
+   "sole_blocker_for": [],
+   "priority": "high"
+  },
+  {
+   "host": "history.com",
+   "publishers": [
+    "A&E Television Networks"
+   ],
+   "category": "NEWS",
+   "recommendation": "citation_only",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "Popular secondary history from a commercial broadcaster; acceptable as corroboration, never as the sole source. Lower priority: the NCAA and scholarly sources cover the same facts.",
+   "used_by_claims": 6,
+   "holds_back_candidates": 4,
+   "sole_blocker_for": [],
+   "priority": "high"
+  },
+  {
+   "host": "kut.org",
+   "publishers": [
+    "KUT"
+   ],
+   "category": "NEWS",
+   "recommendation": "citation_only",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "Established news organisation or student newspaper of record: cite for reported facts, restate in the Journal's words, never reproduce text.",
+   "used_by_claims": 8,
+   "holds_back_candidates": 4,
+   "sole_blocker_for": [],
+   "priority": "high"
+  },
+  {
+   "host": "texastech.com",
+   "publishers": [
+    "Texas Tech Athletics"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "The institution's own published record about itself (university, athletics, alumni or library page). Facts about the institution's own history; cite with a link, restate in the Journal's words.",
+   "used_by_claims": 8,
+   "holds_back_candidates": 4,
+   "sole_blocker_for": [
+    "matadors-to-red-raiders/freeland-credit",
+    "matadors-to-red-raiders/colors",
+    "matadors-to-red-raiders/loyola-1934"
+   ],
+   "priority": "high"
+  },
+  {
+   "host": "depts.ttu.edu",
+   "publishers": [
+    "Texas Tech University"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "The institution's own published record about itself (university, athletics, alumni or library page). Facts about the institution's own history; cite with a link, restate in the Journal's words.",
+   "used_by_claims": 7,
+   "holds_back_candidates": 3,
+   "sole_blocker_for": [
+    "masked-rider/sixty-fourth"
+   ],
+   "priority": "medium"
+  },
+  {
+   "host": "11alive.com",
+   "publishers": [
+    "TEGNA"
+   ],
+   "category": "NEWS",
+   "recommendation": "citation_only",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "Established news organisation or student newspaper of record: cite for reported facts, restate in the Journal's words, never reproduce text.",
+   "used_by_claims": 2,
+   "holds_back_candidates": 2,
+   "sole_blocker_for": [],
+   "priority": "medium"
+  },
+  {
+   "host": "alumni.uga.edu",
+   "publishers": [
+    "University of Georgia"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "The institution's own published record about itself (university, athletics, alumni or library page). Facts about the institution's own history; cite with a link, restate in the Journal's words.",
+   "used_by_claims": 5,
+   "holds_back_candidates": 2,
+   "sole_blocker_for": [],
+   "priority": "medium"
+  },
+  {
+   "host": "bentley.umich.edu",
+   "publishers": [
+    "University of Michigan"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "University of Michigan's Bentley Historical Library: archival primary record.",
+   "used_by_claims": 4,
+   "holds_back_candidates": 2,
+   "sole_blocker_for": [
+    "rose-bowl-1902/why-dropped"
+   ],
+   "priority": "medium"
+  },
+  {
+   "host": "centre.edu",
+   "publishers": [
+    "Centre College"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "The institution's own published record about itself (university, athletics, alumni or library page). Facts about the institution's own history; cite with a link, restate in the Journal's words.",
+   "used_by_claims": 2,
+   "holds_back_candidates": 2,
+   "sole_blocker_for": [
+    "centre-harvard-1921/c6h0"
+   ],
+   "priority": "medium"
+  },
+  {
+   "host": "fightingirish.com",
+   "publishers": [
+    "University of Notre Dame"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "The institution's own published record about itself (university, athletics, alumni or library page). Facts about the institution's own history; cite with a link, restate in the Journal's words.",
+   "used_by_claims": 3,
+   "holds_back_candidates": 2,
+   "sole_blocker_for": [],
+   "priority": "medium"
+  },
+  {
+   "host": "georgiaencyclopedia.org",
+   "publishers": [
+    "Georgia Humanities"
+   ],
+   "category": "BOOK",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "State encyclopedia or historical association reference work: edited, sourced, non-commercial.",
+   "used_by_claims": 3,
+   "holds_back_candidates": 2,
+   "sole_blocker_for": [],
+   "priority": "medium"
+  },
+  {
+   "host": "livinghistory.gatech.edu",
+   "publishers": [
+    "Georgia Tech Alumni Association"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "The institution's own published record about itself (university, athletics, alumni or library page). Facts about the institution's own history; cite with a link, restate in the Journal's words.",
+   "used_by_claims": 2,
+   "holds_back_candidates": 2,
+   "sole_blocker_for": [
+    "cumberland-222/never-again"
+   ],
+   "priority": "medium"
+  },
+  {
+   "host": "ohiostatebuckeyes.com",
+   "publishers": [
+    "The Ohio State University"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "The institution's own published record about itself (university, athletics, alumni or library page). Facts about the institution's own history; cite with a link, restate in the Journal's words.",
+   "used_by_claims": 4,
+   "holds_back_candidates": 2,
+   "sole_blocker_for": [],
+   "priority": "medium"
+  },
+  {
+   "host": "thecrimson.com",
+   "publishers": [
+    "The Harvard Crimson"
+   ],
+   "category": "NEWS",
+   "recommendation": "citation_only",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "Established news organisation or student newspaper of record: cite for reported facts, restate in the Journal's words, never reproduce text.",
+   "used_by_claims": 5,
+   "holds_back_candidates": 2,
+   "sole_blocker_for": [],
+   "priority": "medium"
+  },
+  {
+   "host": "ttu.edu",
+   "publishers": [
+    "Texas Tech University"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "The institution's own published record about itself (university, athletics, alumni or library page). Facts about the institution's own history; cite with a link, restate in the Journal's words.",
+   "used_by_claims": 5,
+   "holds_back_candidates": 2,
+   "sole_blocker_for": [
+    "masked-rider/weaver-chose"
+   ],
+   "priority": "medium"
+  },
+  {
+   "host": "volopedia.lib.utk.edu",
+   "publishers": [
+    "University of Tennessee"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "University of Tennessee Libraries' reference work: archival-quality institutional history.",
+   "used_by_claims": 5,
+   "holds_back_candidates": 2,
+   "sole_blocker_for": [],
+   "priority": "medium"
+  },
+  {
+   "host": "1011now.com",
+   "publishers": [
+    "Gray Media"
+   ],
+   "category": "NEWS",
+   "recommendation": "citation_only",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "Established news organisation or student newspaper of record: cite for reported facts, restate in the Journal's words, never reproduce text.",
+   "used_by_claims": 1,
+   "holds_back_candidates": 1,
+   "sole_blocker_for": [],
+   "priority": "medium"
+  },
+  {
+   "host": "al.com",
+   "publishers": [
+    "Alabama Media Group"
+   ],
+   "category": "NEWS",
+   "recommendation": "citation_only",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "Established news organisation or student newspaper of record: cite for reported facts, restate in the Journal's words, never reproduce text.",
+   "used_by_claims": 6,
+   "holds_back_candidates": 1,
+   "sole_blocker_for": [],
+   "priority": "medium"
+  },
+  {
+   "host": "americanheritage.com",
+   "publishers": [
+    "American Heritage"
+   ],
+   "category": "NEWS",
+   "recommendation": "citation_only",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "History magazine; corroboration only.",
+   "used_by_claims": 1,
+   "holds_back_candidates": 1,
+   "sole_blocker_for": [],
+   "priority": "medium"
+  },
+  {
+   "host": "centrecolonels.com",
+   "publishers": [
+    "Centre College"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "The institution's own published record about itself (university, athletics, alumni or library page). Facts about the institution's own history; cite with a link, restate in the Journal's words.",
+   "used_by_claims": 2,
+   "holds_back_candidates": 1,
+   "sole_blocker_for": [
+    "centre-harvard-1921/billing"
+   ],
+   "priority": "medium"
+  },
+  {
+   "host": "clemsontigers.com",
+   "publishers": [
+    "Clemson University"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "The institution's own published record about itself (university, athletics, alumni or library page). Facts about the institution's own history; cite with a link, restate in the Journal's words.",
+   "used_by_claims": 9,
+   "holds_back_candidates": 1,
+   "sole_blocker_for": [
+    "howards-rock/death-valley-name"
+   ],
+   "priority": "medium"
+  },
+  {
+   "host": "dataomaha.com",
+   "publishers": [
+    "Omaha World-Herald"
+   ],
+   "category": "NEWS",
+   "recommendation": "citation_only",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "Established news organisation or student newspaper of record: cite for reported facts, restate in the Journal's words, never reproduce text.",
+   "used_by_claims": 4,
+   "holds_back_candidates": 1,
+   "sole_blocker_for": [],
+   "priority": "medium"
+  },
+  {
+   "host": "encyclopediaofalabama.org",
+   "publishers": [
+    "Encyclopedia of Alabama"
+   ],
+   "category": "BOOK",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "State encyclopedia or historical association reference work: edited, sourced, non-commercial.",
+   "used_by_claims": 2,
+   "holds_back_candidates": 1,
+   "sole_blocker_for": [],
+   "priority": "medium"
+  },
+  {
+   "host": "huskers.com",
+   "publishers": [
+    "University of Nebraska"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "The institution's own published record about itself (university, athletics, alumni or library page). Facts about the institution's own history; cite with a link, restate in the Journal's words.",
+   "used_by_claims": 1,
+   "holds_back_candidates": 1,
+   "sole_blocker_for": [],
+   "priority": "medium"
+  },
+  {
+   "host": "klkntv.com",
+   "publishers": [
+    "KLKN-TV"
+   ],
+   "category": "NEWS",
+   "recommendation": "citation_only",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "Established news organisation or student newspaper of record: cite for reported facts, restate in the Journal's words, never reproduce text.",
+   "used_by_claims": 1,
+   "holds_back_candidates": 1,
+   "sole_blocker_for": [],
+   "priority": "medium"
+  },
+  {
+   "host": "kvue.com",
+   "publishers": [
+    "TEGNA"
+   ],
+   "category": "NEWS",
+   "recommendation": "citation_only",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "Established news organisation or student newspaper of record: cite for reported facts, restate in the Journal's words, never reproduce text.",
+   "used_by_claims": 1,
+   "holds_back_candidates": 1,
+   "sole_blocker_for": [],
+   "priority": "medium"
+  },
+  {
+   "host": "landgrantholyland.com",
+   "publishers": [
+    "Vox Media"
+   ],
+   "category": "BLOG",
+   "recommendation": "decline",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": false,
+    "citation": false,
+    "reproduction": false
+   },
+   "rationale": "Fan blog (SB Nation); replaceable by the Ohio State University Libraries record already cited.",
+   "used_by_claims": 1,
+   "holds_back_candidates": 1,
+   "sole_blocker_for": [],
+   "priority": "n/a"
+  },
+  {
+   "host": "mgoblue.com",
+   "publishers": [
+    "University of Michigan"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "The institution's own published record about itself (university, athletics, alumni or library page). Facts about the institution's own history; cite with a link, restate in the Journal's words.",
+   "used_by_claims": 2,
+   "holds_back_candidates": 1,
+   "sole_blocker_for": [
+    "rose-bowl-1902/invitation"
+   ],
+   "priority": "medium"
+  },
+  {
+   "host": "mlive.com",
+   "publishers": [
+    "Advance Local"
+   ],
+   "category": "NEWS",
+   "recommendation": "citation_only",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "Established news organisation or student newspaper of record: cite for reported facts, restate in the Journal's words, never reproduce text.",
+   "used_by_claims": 2,
+   "holds_back_candidates": 1,
+   "sole_blocker_for": [],
+   "priority": "medium"
+  },
+  {
+   "host": "nebraskapublicmedia.org",
+   "publishers": [
+    "Nebraska Public Media"
+   ],
+   "category": "NEWS",
+   "recommendation": "citation_only",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "Established news organisation or student newspaper of record: cite for reported facts, restate in the Journal's words, never reproduce text.",
+   "used_by_claims": 1,
+   "holds_back_candidates": 1,
+   "sole_blocker_for": [],
+   "priority": "medium"
+  },
+  {
+   "host": "newspapers.com",
+   "publishers": [
+    "Newspapers.com"
+   ],
+   "category": "NEWS",
+   "recommendation": "decline",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": false,
+    "citation": false,
+    "reproduction": false
+   },
+   "rationale": "Commercial subscription archive; its terms govern clippings. Find the 1937 byline in a public-domain newspaper archive instead, or accept one citation-only link by owner decision.",
+   "used_by_claims": 1,
+   "holds_back_candidates": 1,
+   "sole_blocker_for": [],
+   "priority": "n/a"
+  },
+  {
+   "host": "redandblack.com",
+   "publishers": [
+    "The Red & Black"
+   ],
+   "category": "NEWS",
+   "recommendation": "citation_only",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "Established news organisation or student newspaper of record: cite for reported facts, restate in the Journal's words, never reproduce text.",
+   "used_by_claims": 5,
+   "holds_back_candidates": 1,
+   "sole_blocker_for": [],
+   "priority": "medium"
+  },
+  {
+   "host": "scholar.lib.vt.edu",
+   "publishers": [
+    "The Roanoke Times"
+   ],
+   "category": "NEWS",
+   "recommendation": "citation_only",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "Established news organisation or student newspaper of record: cite for reported facts, restate in the Journal's words, never reproduce text.",
+   "used_by_claims": 1,
+   "holds_back_candidates": 1,
+   "sole_blocker_for": [],
+   "priority": "medium"
+  },
+  {
+   "host": "si.com",
+   "publishers": [
+    "Sports Illustrated"
+   ],
+   "category": "NEWS",
+   "recommendation": "citation_only",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "On SI pages are team-site columns of mixed provenance; cite for opinion and reported practice (ticket definitions), not as an archival record.",
+   "used_by_claims": 4,
+   "holds_back_candidates": 1,
+   "sole_blocker_for": [],
+   "priority": "medium"
+  },
+  {
+   "host": "sports.yahoo.com",
+   "publishers": [
+    "Yahoo"
+   ],
+   "category": "NEWS",
+   "recommendation": "decline",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": false,
+    "citation": false,
+    "reproduction": false
+   },
+   "rationale": "Aggregator that republishes others' work; cite the originating publisher instead. The hedge removal history it reports is also in the Red & Black.",
+   "used_by_claims": 1,
+   "holds_back_candidates": 1,
+   "sole_blocker_for": [],
+   "priority": "n/a"
+  },
+  {
+   "host": "statesman.com",
+   "publishers": [
+    "Austin American-Statesman"
+   ],
+   "category": "NEWS",
+   "recommendation": "citation_only",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "Established news organisation or student newspaper of record: cite for reported facts, restate in the Journal's words, never reproduce text.",
+   "used_by_claims": 2,
+   "holds_back_candidates": 1,
+   "sole_blocker_for": [],
+   "priority": "medium"
+  },
+  {
+   "host": "swco-ir.tdl.org",
+   "publishers": [
+    "Texas Tech University"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "Texas Tech's Southwest Collection institutional repository: archival primary record.",
+   "used_by_claims": 2,
+   "holds_back_candidates": 1,
+   "sole_blocker_for": [],
+   "priority": "medium"
+  },
+  {
+   "host": "tennesseeencyclopedia.net",
+   "publishers": [
+    "Tennessee Historical Society"
+   ],
+   "category": "BOOK",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "State encyclopedia or historical association reference work: edited, sourced, non-commercial.",
+   "used_by_claims": 1,
+   "holds_back_candidates": 1,
+   "sole_blocker_for": [],
+   "priority": "medium"
+  },
+  {
+   "host": "torchbearer.utk.edu",
+   "publishers": [
+    "University of Tennessee"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "The institution's own published record about itself (university, athletics, alumni or library page). Facts about the institution's own history; cite with a link, restate in the Journal's words.",
+   "used_by_claims": 2,
+   "holds_back_candidates": 1,
+   "sole_blocker_for": [],
+   "priority": "medium"
+  },
+  {
+   "host": "tournamentofroses.com",
+   "publishers": [
+    "Pasadena Tournament of Roses"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "The institution's own published record about itself (university, athletics, alumni or library page). Facts about the institution's own history; cite with a link, restate in the Journal's words.",
+   "used_by_claims": 2,
+   "holds_back_candidates": 1,
+   "sole_blocker_for": [],
+   "priority": "medium"
+  },
+  {
+   "host": "wbir.com",
+   "publishers": [
+    "TEGNA"
+   ],
+   "category": "NEWS",
+   "recommendation": "citation_only",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "Established news organisation or student newspaper of record: cite for reported facts, restate in the Journal's words, never reproduce text.",
+   "used_by_claims": 2,
+   "holds_back_candidates": 1,
+   "sole_blocker_for": [],
+   "priority": "medium"
+  },
+  {
+   "host": "125.nd.edu",
+   "publishers": [
+    "University of Notre Dame"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "The institution's own published record about itself (university, athletics, alumni or library page). Facts about the institution's own history; cite with a link, restate in the Journal's words.",
+   "used_by_claims": 2,
+   "holds_back_candidates": 0,
+   "sole_blocker_for": [],
+   "priority": "low"
+  },
+  {
+   "host": "ajc.com",
+   "publishers": [
+    "Atlanta Journal-Constitution"
+   ],
+   "category": "NEWS",
+   "recommendation": "citation_only",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "Major newspaper; paywalled pages cannot always be re-read. Cite, but do not rely on it alone.",
+   "used_by_claims": 1,
+   "holds_back_candidates": 0,
+   "sole_blocker_for": [],
+   "priority": "low"
+  },
+  {
+   "host": "clemson.edu",
+   "publishers": [
+    "Clemson University"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "The institution's own published record about itself (university, athletics, alumni or library page). Facts about the institution's own history; cite with a link, restate in the Journal's words.",
+   "used_by_claims": 1,
+   "holds_back_candidates": 0,
+   "sole_blocker_for": [],
+   "priority": "low"
+  },
+  {
+   "host": "clemson.world",
+   "publishers": [
+    "Clemson University"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "The institution's own published record about itself (university, athletics, alumni or library page). Facts about the institution's own history; cite with a link, restate in the Journal's words.",
+   "used_by_claims": 1,
+   "holds_back_candidates": 0,
+   "sole_blocker_for": [],
+   "priority": "low"
+  },
+  {
+   "host": "digital.la84.org",
+   "publishers": [
+    "North American Society for Sport History"
+   ],
+   "category": "RESEARCH",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "LA84 Foundation digital library hosting the Journal of Sport History (NASSH): scholarly, peer-reviewed; the strongest secondary source for 1905-1906 and 1913.",
+   "used_by_claims": 4,
+   "holds_back_candidates": 0,
+   "sole_blocker_for": [],
+   "priority": "low"
+  },
+  {
+   "host": "georgiadogs.com",
+   "publishers": [
+    "University of Georgia"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "The institution's own published record about itself (university, athletics, alumni or library page). Facts about the institution's own history; cite with a link, restate in the Journal's words.",
+   "used_by_claims": 1,
+   "holds_back_candidates": 0,
+   "sole_blocker_for": [],
+   "priority": "low"
+  },
+  {
+   "host": "harvardmagazine.com",
+   "publishers": [
+    "Harvard Magazine"
+   ],
+   "category": "NEWS",
+   "recommendation": "citation_only",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "Established news organisation or student newspaper of record: cite for reported facts, restate in the Journal's words, never reproduce text.",
+   "used_by_claims": 1,
+   "holds_back_candidates": 0,
+   "sole_blocker_for": [],
+   "priority": "low"
+  },
+  {
+   "host": "library.osu.edu",
+   "publishers": [
+    "The Ohio State University"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "Ohio State University Libraries: archival record of Ohio Stadium.",
+   "used_by_claims": 1,
+   "holds_back_candidates": 0,
+   "sole_blocker_for": [],
+   "priority": "low"
+  },
+  {
+   "host": "lsureveille.com",
+   "publishers": [
+    "LSU Student Media"
+   ],
+   "category": "NEWS",
+   "recommendation": "citation_only",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "Established news organisation or student newspaper of record: cite for reported facts, restate in the Journal's words, never reproduce text.",
+   "used_by_claims": 3,
+   "holds_back_candidates": 0,
+   "sole_blocker_for": [],
+   "priority": "low"
+  },
+  {
+   "host": "lsusports.net",
+   "publishers": [
+    "Louisiana State University"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "The institution's own published record about itself (university, athletics, alumni or library page). Facts about the institution's own history; cite with a link, restate in the Journal's words.",
+   "used_by_claims": 5,
+   "holds_back_candidates": 0,
+   "sole_blocker_for": [],
+   "priority": "low"
+  },
+  {
+   "host": "michiganintheworld.history.lsa.umich.edu",
+   "publishers": [
+    "University of Michigan"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "University of Michigan history department project: scholarly.",
+   "used_by_claims": 1,
+   "holds_back_candidates": 0,
+   "sole_blocker_for": [],
+   "priority": "low"
+  },
+  {
+   "host": "npr.org",
+   "publishers": [
+    "NPR"
+   ],
+   "category": "NEWS",
+   "recommendation": "citation_only",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "Established news organisation or student newspaper of record: cite for reported facts, restate in the Journal's words, never reproduce text.",
+   "used_by_claims": 1,
+   "holds_back_candidates": 0,
+   "sole_blocker_for": [],
+   "priority": "low"
+  },
+  {
+   "host": "parade.com",
+   "publishers": [
+    "Parade"
+   ],
+   "category": "NEWS",
+   "recommendation": "citation_only",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "General-interest magazine; corroborates chart positions only. Prefer the Volopedia record.",
+   "used_by_claims": 2,
+   "holds_back_candidates": 0,
+   "sole_blocker_for": [],
+   "priority": "low"
+  },
+  {
+   "host": "sc.centre.edu",
+   "publishers": [
+    "Centre College"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "Centre College special collections: archival record.",
+   "used_by_claims": 1,
+   "holds_back_candidates": 0,
+   "sole_blocker_for": [],
+   "priority": "low"
+  },
+  {
+   "host": "scholarship.law.gwu.edu",
+   "publishers": [
+    "George Washington University"
+   ],
+   "category": "RESEARCH",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "University scholarly repository (Watterson's history of the 1905 crisis).",
+   "used_by_claims": 1,
+   "holds_back_candidates": 0,
+   "sole_blocker_for": [],
+   "priority": "low"
+  },
+  {
+   "host": "sites.nd.edu",
+   "publishers": [
+    "University of Notre Dame"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "The institution's own published record about itself (university, athletics, alumni or library page). Facts about the institution's own history; cite with a link, restate in the Journal's words.",
+   "used_by_claims": 1,
+   "holds_back_candidates": 0,
+   "sole_blocker_for": [],
+   "priority": "low"
+  },
+  {
+   "host": "stanford_ftp.sidearmsports.com",
+   "publishers": [
+    "Stanford University"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "The institution's own published record about itself (university, athletics, alumni or library page). Facts about the institution's own history; cite with a link, restate in the Journal's words.",
+   "used_by_claims": 1,
+   "holds_back_candidates": 0,
+   "sole_blocker_for": [],
+   "priority": "low"
+  },
+  {
+   "host": "theadvocate.com",
+   "publishers": [
+    "The Advocate"
+   ],
+   "category": "NEWS",
+   "recommendation": "citation_only",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "Established news organisation or student newspaper of record: cite for reported facts, restate in the Journal's words, never reproduce text.",
+   "used_by_claims": 1,
+   "holds_back_candidates": 0,
+   "sole_blocker_for": [],
+   "priority": "low"
+  },
+  {
+   "host": "theclemsoninsider.com",
+   "publishers": [
+    "The Clemson Insider"
+   ],
+   "category": "NEWS",
+   "recommendation": "citation_only",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "Independent team-news site; used only for the cemetery explanation, which Clemson's own pages also address.",
+   "used_by_claims": 1,
+   "holds_back_candidates": 0,
+   "sole_blocker_for": [],
+   "priority": "low"
+  },
+  {
+   "host": "tshaonline.org",
+   "publishers": [
+    "Texas State Historical Association"
+   ],
+   "category": "BOOK",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "State encyclopedia or historical association reference work: edited, sourced, non-commercial.",
+   "used_by_claims": 2,
+   "holds_back_candidates": 0,
+   "sole_blocker_for": [],
+   "priority": "low"
+  },
+  {
+   "host": "wbrz.com",
+   "publishers": [
+    "WBRZ"
+   ],
+   "category": "NEWS",
+   "recommendation": "citation_only",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "Established news organisation or student newspaper of record: cite for reported facts, restate in the Journal's words, never reproduce text.",
+   "used_by_claims": 1,
+   "holds_back_candidates": 0,
+   "sole_blocker_for": [],
+   "priority": "low"
+  },
+  {
+   "host": "wvusports.com",
+   "publishers": [
+    "West Virginia University"
+   ],
+   "category": "OFFICIAL",
+   "recommendation": "approve",
+   "recommended_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   },
+   "rationale": "The institution's own published record about itself (university, athletics, alumni or library page). Facts about the institution's own history; cite with a link, restate in the Journal's words.",
+   "used_by_claims": 1,
+   "holds_back_candidates": 0,
+   "sole_blocker_for": [],
+   "priority": "low"
+  }
+ ]
+}

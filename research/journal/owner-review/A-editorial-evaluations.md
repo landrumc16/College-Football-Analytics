@@ -8,6 +8,28 @@ the articles.
 The full records are in `research/journal/reviews/`. Scores below are for the **first drafts**. Every finding was
 applied, and the revisions are recorded as later versions in `research/journal/catalog.json`.
 
+## Media pass (2026-12-31): five brand Daily Features and two Texas Tech rewrites
+
+Five new Daily Features on standing national brands chosen from the audience research: Clemson, Nebraska, Tennessee, LSU and Georgia. The two Texas Tech histories were extended with newly researched material and rewritten.
+
+**Research volume:** five new research records, all on subjects not in the Library. Seven claims were added to the two Texas Tech records.
+
+| Article | Voice | Blind score (/30) | Voice identified? | Fact-check, first pass | Second pass |
+|---|---|---|---|---|---|
+| A Doorstop From California (Howard's Rock) | Old Sportswriter | 27 | Yes (95%) | Pass with corrections (attributions; cemetery stated as fact) | Pass |
+| Written in a Hotel Room (Rocky Top) | Bard | 23 | Yes (95%) | **Material:** who chose the song in 1972 is disputed | Pass with corrections (MacDonald spelling) |
+| What the Needle Recorded (Earthquake Game) | Investigator | 23 | Yes (90%) | **Material:** "two independent accounts" overstated; clock time disputed | **Material:** the duration was wrongly called apocryphal |
+| They Planted Privet (Georgia's hedges) | Folklorist | 22 | Yes (65%) | **Material:** Rose Bowl year disputed; privet species; later removals omitted | **Material:** 1927 cited to the wrong article; a third year (1929) found |
+| The Streak Counts Tickets (Nebraska) | Chronicler | 21 | Yes (85%) | **Material:** "every home game sold out" is false for fanless 2020 | **Material:** the dek still carried the error |
+| The Rider Before the Rider (extended) | Folklorist | 18 → rewritten | No (house style) | First-live-horse claim not traceable | Pass |
+| Before They Were Red Raiders (extended) | Chronicler | 15 → rewritten | Weakly (70%) | Pass (Dogies corroborated by the media guide) | Pass |
+
+**After review.** Every material finding was applied. The Rider and Red Raiders pieces were rewritten after the blind review: the Rider in the Folklorist's voice ending on its image, the Red Raiders in chronological order. Research narration and phrases repeated across articles were removed from the set.
+
+**Lesson, confirmed for the third collection running.** Each round of revision introduced new errors that only a second independent pass caught: the Nebraska dek, the misattributed 1927 source and the duration. Two passes remain the minimum.
+
+**Formats.** All five new pieces are Daily Features (about 450–650 words, a 2–3 minute read), as is the extended Rider. The rest of the second collection remains Quick Reads (150–300 words), which suits their material. The preview labels each piece's format and reading time.
+
 ## Second collection: history, traditions and forgotten events
 
 These ten subjects are not in the Master Knowledge Library, which covers 2016 onwards. Each was researched from

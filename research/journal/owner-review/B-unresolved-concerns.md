@@ -1,5 +1,28 @@
 # Appendix B — Unresolved factual and source-rights concerns
 
+## Update for the media pass (2026-12-31)
+
+**Resolved or reduced this pass:**
+- **NCAA material.** The founding dates and the 1905 casualty figures now also cite ncaa.org's history page, a host already approved. Only the 1906 rule changes and the 1909 membership figure still rest on the NCAA News archive alone. The archive is recommended for *hold* until its terms are read.
+- **Hosts not in the register.** Each of the now 64 proposed hosts has an individual recommendation (`research/journal/research/_host-evaluations.json`): approve 34, citation only 26, hold 1, decline 3. Newspapers.com is recommended for decline, with the Parris spelling to be confirmed from a public-domain archive. Approval remains the owner's.
+- **Knowledge filing.** Program history now has a permanent classification in the Library's existing history cabinet (HI). Each of the 90 established claims was evaluated individually: 45 are ready to file once their hosts are approved, and 45 need an independent second source.
+- **Dogies** is corroborated by the 2005 Texas Tech media guide. The **first-live-horse** claim is downgraded to unresolved.
+
+**New open questions (printed as disputed or unresolved in the footnotes):**
+- *Rocky Top:* who chose the song in 1972, Julian or MacDonald.
+- *Earthquake Game:* 1:47 or 1:41; 79,431 or 79,341; the seismogram itself has never been published.
+- *Hedges:* 1926, 1927 or 1929; English or Chinese privet; the nematode story.
+- *Nebraska:* the current official count.
+- *Howard's Rock:* the second rock; contemporary 1967 reporting of the "110 percent" remark.
+
+**Still requires the owner:**
+- publication approval;
+- a rights decision on unassessed publishers (or the general rule proposed below);
+- the register decisions;
+- the AI-disclosure wording;
+- the synthetic-voice disclosure for audio.
+
+
 Nothing in this document is published. Public publication remains pending the owner's approval. The concerns below
 would need resolving, or accepting, before any article is published.
 

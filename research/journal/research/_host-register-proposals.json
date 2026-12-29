@@ -1,8 +1,47 @@
 {
  "schema": "cfb-journal-host-proposals/1",
- "generated": "2026-12-30",
+ "generated": "2026-12-31",
  "note": "Proposed for the owner's DR-11 review. Nothing here approves a host.",
  "hosts": [
+  {
+   "host": "1011now.com",
+   "status": "proposed",
+   "publishers": [
+    "Gray Media"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "nebraska-sellouts/fanless-2020"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "11alive.com",
+   "status": "proposed",
+   "publishers": [
+    "TEGNA"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "sanford-hedges/martin",
+    "sanford-hedges/privet"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
   {
    "host": "125.nd.edu",
    "status": "proposed",
@@ -15,6 +54,25 @@
    "used_by": [
     "forward-pass-1913/result",
     "forward-pass-1913/significance"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "ajc.com",
+   "status": "proposed",
+   "publishers": [
+    "Atlanta Journal-Constitution"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "sanford-hedges/phrase"
    ],
    "requested_use": {
     "automated_fetch": false,
@@ -61,6 +119,29 @@
     "bevo/debut",
     "bevo/named-in-print",
     "bevo/pinckney"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "alumni.uga.edu",
+   "status": "proposed",
+   "publishers": [
+    "University of Georgia"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "sanford-hedges/martin",
+    "sanford-hedges/martin-year",
+    "sanford-hedges/opening",
+    "sanford-hedges/privet",
+    "sanford-hedges/which-privet"
    ],
    "requested_use": {
     "automated_fetch": false,
@@ -142,6 +223,93 @@
    "used_by": [
     "centre-harvard-1921/billing",
     "centre-harvard-1921/crowd"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "clemson.edu",
+   "status": "proposed",
+   "publishers": [
+    "Clemson University"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "howards-rock/origin"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "clemson.world",
+   "status": "proposed",
+   "publishers": [
+    "Clemson University"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "howards-rock/two-rocks"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "clemsontigers.com",
+   "status": "proposed",
+   "publishers": [
+    "Clemson University"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "howards-rock/cemetery",
+    "howards-rock/death-valley-name",
+    "howards-rock/debut",
+    "howards-rock/doorstop",
+    "howards-rock/interruption",
+    "howards-rock/name-why",
+    "howards-rock/rubbing",
+    "howards-rock/vandalism",
+    "howards-rock/when-given"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "dataomaha.com",
+   "status": "proposed",
+   "publishers": [
+    "Omaha World-Herald"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "nebraska-sellouts/crowd-1962",
+    "nebraska-sellouts/devaney",
+    "nebraska-sellouts/homecoming",
+    "nebraska-sellouts/start"
    ],
    "requested_use": {
     "automated_fetch": false,
@@ -240,6 +408,25 @@
    }
   },
   {
+   "host": "georgiadogs.com",
+   "status": "proposed",
+   "publishers": [
+    "University of Georgia"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "sanford-hedges/phrase"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
    "host": "georgiaencyclopedia.org",
    "status": "proposed",
    "publishers": [
@@ -295,6 +482,44 @@
     "cumberland-222/lebanon",
     "cumberland-222/motive",
     "cumberland-222/result"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "huskers.com",
+   "status": "proposed",
+   "publishers": [
+    "University of Nebraska"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "nebraska-sellouts/start"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "klkntv.com",
+   "status": "proposed",
+   "publishers": [
+    "KLKN-TV"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "nebraska-sellouts/fanless-2020"
    ],
    "requested_use": {
     "automated_fetch": false,
@@ -407,6 +632,50 @@
    }
   },
   {
+   "host": "lsureveille.com",
+   "status": "proposed",
+   "publishers": [
+    "LSU Student Media"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "earthquake-game/crowd",
+    "earthquake-game/down-distance",
+    "earthquake-game/lore"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "lsusports.net",
+   "status": "proposed",
+   "publishers": [
+    "Louisiana State University"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "earthquake-game/clock",
+    "earthquake-game/milner",
+    "earthquake-game/play",
+    "earthquake-game/result",
+    "earthquake-game/seismograph"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
    "host": "mgoblue.com",
    "status": "proposed",
    "publishers": [
@@ -494,6 +763,25 @@
    }
   },
   {
+   "host": "nebraskapublicmedia.org",
+   "status": "proposed",
+   "publishers": [
+    "Nebraska Public Media"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "nebraska-sellouts/400th"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
    "host": "newspapers.com",
    "status": "proposed",
    "publishers": [
@@ -545,6 +833,49 @@
     "ohio-stadium/dedication",
     "ohio-stadium/first-game",
     "ohio-stadium/groundbreaking"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "parade.com",
+   "status": "proposed",
+   "publishers": [
+    "Parade"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "rocky-top/anderson",
+    "rocky-top/minutes"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "redandblack.com",
+   "status": "proposed",
+   "publishers": [
+    "The Red & Black"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "sanford-hedges/diseased",
+    "sanford-hedges/later-removals",
+    "sanford-hedges/martin-year",
+    "sanford-hedges/nurseries",
+    "sanford-hedges/olympics"
    ],
    "requested_use": {
     "automated_fetch": false,
@@ -611,6 +942,28 @@
    }
   },
   {
+   "host": "si.com",
+   "status": "proposed",
+   "publishers": [
+    "Sports Illustrated"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "nebraska-sellouts/400th",
+    "nebraska-sellouts/bulk",
+    "nebraska-sellouts/definition",
+    "nebraska-sellouts/record"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
    "host": "sites.nd.edu",
    "status": "proposed",
    "publishers": [
@@ -621,6 +974,25 @@
    ],
    "used_by": [
     "forward-pass-1913/passing-line"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "sports.yahoo.com",
+   "status": "proposed",
+   "publishers": [
+    "Yahoo"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "sanford-hedges/later-removals"
    ],
    "requested_use": {
     "automated_fetch": false,
@@ -719,11 +1091,50 @@
    "used_by": [
     "matadors-to-red-raiders/chronology",
     "matadors-to-red-raiders/colors",
+    "matadors-to-red-raiders/dogies",
     "matadors-to-red-raiders/freeland-credit",
     "matadors-to-red-raiders/loyola-1934",
     "matadors-to-red-raiders/matadors",
     "matadors-to-red-raiders/origin",
     "matadors-to-red-raiders/parrish-1932"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "theadvocate.com",
+   "status": "proposed",
+   "publishers": [
+    "The Advocate"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "earthquake-game/clock"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "theclemsoninsider.com",
+   "status": "proposed",
+   "publishers": [
+    "The Clemson Insider"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "howards-rock/cemetery"
    ],
    "requested_use": {
     "automated_fetch": false,
@@ -747,6 +1158,26 @@
     "centre-harvard-1921/result",
     "centre-harvard-1921/touchdown",
     "forward-pass-1913/rules-1912"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "torchbearer.utk.edu",
+   "status": "proposed",
+   "publishers": [
+    "University of Tennessee"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "rocky-top/band-1972",
+    "rocky-top/rights"
    ],
    "requested_use": {
     "automated_fetch": false,
@@ -807,7 +1238,71 @@
    "used_by": [
     "masked-rider/costume",
     "masked-rider/first-official-ride",
+    "masked-rider/first-woman",
+    "masked-rider/lynch-spelling",
     "masked-rider/weaver-chose"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "volopedia.lib.utk.edu",
+   "status": "proposed",
+   "publishers": [
+    "University of Tennessee"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "rocky-top/band-1972",
+    "rocky-top/not-about-ut",
+    "rocky-top/state-song",
+    "rocky-top/who-chose",
+    "rocky-top/written"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "wbir.com",
+   "status": "proposed",
+   "publishers": [
+    "TEGNA"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "rocky-top/osborne",
+    "rocky-top/written"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "wbrz.com",
+   "status": "proposed",
+   "publishers": [
+    "WBRZ"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "earthquake-game/not-quake"
    ],
    "requested_use": {
     "automated_fetch": false,

@@ -32,3 +32,34 @@ The full analysis is in `docs/journal/AUDIENCE-RESEARCH.md`. The data is in `res
 - attendance.
 
 The proxies used are article edits for engagement and share of conference attention for competition.
+
+
+## Third pass (2026-12-31): search demand and the first twenty brands
+
+- **Search demand.** Measured by search-engine arrivals at each program's Wikipedia article, from the free CC0 Wikimedia clickstream. June (offseason) is used as the sustained level and November as the event level. November search was 27 times June's for Wake Forest, 16 times for Utah and 12 times for UCLA, all coaching changes and therefore temporary.
+- **First twenty brands** (ten-year pageview rank averaged with June search rank):
+  1. Alabama
+  2. Notre Dame
+  3. Ohio State
+  4. Michigan
+  5. Texas
+  6. Georgia
+  7. Florida
+  8. Miami
+  9. Oklahoma
+  10. LSU
+  11. Clemson
+  12. Auburn
+  13. Tennessee
+  14. Nebraska
+  15. Florida State
+  16. USC
+  17. Penn State
+  18. North Dakota State
+  19. Texas A&M
+  20. Oregon
+
+  Texas Tech is 22nd.
+- **Texas Tech** is 7th of 137 for offseason search arrivals, with the steadiest November-to-June ratio of any top-25 program: a loyal audience, not a spike.
+- **Reader curiosity.** For LSU, Nebraska, Miami, Alabama, Michigan, Ohio State, Tennessee and Clemson, more than 40% of onward clicks go to past seasons, the stadium or rivalries. This is evidence of an underserved interest in history, which the five new features target.
+- **Still unmeasured:** social following (only free route: Wikidata, which needs a register decision), fan communities (API terms) and media competition. Website readership is defined in the preview but not collected until publication.

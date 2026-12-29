@@ -224,3 +224,50 @@ As a founding audience, it is loyal and consistent rather than large. The low ed
 2. **Treat surges as news.** Indiana and James Madison warrant coverage now, but not a standing allocation until a fourth year confirms them.
 3. **Treat Texas Tech as a loyal mid-table audience.** It is a fit for depth: traditions and program history, which its thinly maintained public record does not already supply.
 4. **Rank stability is a better guide than a single season's total.** Indiana's twelve-month total ranks first; its ten-year median rank is 80.5.
+
+## Third pass (2026-12-31): search demand, reader curiosity and the first twenty brands
+
+**New measure.** Wikimedia's monthly clickstream (CC0) records how readers arrive at each program's Wikipedia article: from an external search engine, from another article, or directly. It also records which article they open next. It is collected by the existing dispatch-only `journal-audience.yml` (input `clickstream`): one public file per month, no schedule, no cost. Run 52615291502 read November 2026 (playoffs and coaching changes) and June 2026 (the offseason). The results are in `research/journal/audience/wikipedia-clickstream-2026.json`, transcribed from the job log, and are combined with the ten-year durability data in `research/journal/audience/brand-opportunity-2026.json`.
+
+**Search arrivals are the free, permitted proxy for search demand.** About half of all arrivals at a program article come from search engines (median share 48% in November).
+
+**Temporary versus sustained search interest.** November search arrivals were 27 times June's for Wake Forest, 16 times for Utah and 12 times for UCLA, all programs with coaching changes. Those are news spikes, not audiences. June, a month with no games, measures the standing level of curiosity. The opportunity rank therefore averages two measures:
+- the ten-year median pageview rank;
+- the June search-arrival rank.
+
+**The first twenty brands for the Journal (opportunity rank):**
+1. Alabama
+2. Notre Dame
+3. Ohio State
+4. Michigan
+5. Texas
+6. Georgia
+7. Florida
+8. Miami
+9. Oklahoma
+10. LSU
+11. Clemson
+12. Auburn
+13. Tennessee
+14. Nebraska
+15. Florida State
+16. USC
+17. Penn State
+18. North Dakota State (see note)
+19. Texas A&M
+20. Oregon
+
+Ole Miss is 21st and **Texas Tech 22nd**. North Dakota State's high June search rank and almost no interest in history pages suggest a news-driven audience. It is kept on the list but ranked below the standing brands for history coverage.
+
+**Texas Tech.** Texas Tech has the 7th-highest June search arrivals of all 137 programs, well above its ten-year pageview rank (40th). Its November figure is only 1.5 times June's, the steadiest ratio of any top-25 program. That pattern points to a loyal audience that keeps searching in the offseason, rather than a spike. It supports keeping Texas Tech as the founding audience.
+
+**Reader curiosity (what readers open next).** For LSU (54%), Nebraska (52%), Miami, Alabama, Michigan, Ohio State, Tennessee and Clemson, more than 40% of onward clicks go to past seasons, the stadium or rivalries. For Texas Tech in November, the five rivalry articles (TCU, Baylor, Texas, Texas A&M, Houston) together drew 1,191 onward clicks, nearly as many as the head coach's article (1,327). This is direct evidence of an underserved interest in history, rivalries and place, which the Journal's historical features are built for. All five new Daily Features (Clemson, Nebraska, Tennessee, LSU, Georgia) target programs in this group.
+
+**Still not measured, and why:**
+
+| Measure | Status |
+|---|---|
+| Social following and engagement | Wikidata's CC0 follower counts (property P8687) are the only free, permitted route found. The host is not in the source register, so it is left to the owner. Platform APIs need accounts and agreements. |
+| Fan community activity | Forum and Reddit data need API agreements whose terms restrict commercial use. Not pursued. |
+| Media competition | No permitted measure found. Wikipedia edit activity (pass 2) is the proxy for how well each program's history is already served. |
+| Existing website readership | The beta's PostHog analytics are consent-based and owner-controlled. The Journal preview defines its events (see `docs/journal/PREVIEW.md`), but nothing is sent until publication is approved. |

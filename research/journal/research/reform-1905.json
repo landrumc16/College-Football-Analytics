@@ -1,7 +1,7 @@
 {
  "subject": "reform-1905",
  "question": "What actually happened in college football's 1905 crisis, and what is legend?",
- "researched_at": "2026-12-29",
+ "researched_at": "2026-12-31",
  "method": "Sources located by web search and read in the search service's extracts (the source register's manual_study use), unless a source's access says 'direct read'. Official and archival sources were sought first; every claim records which sources bear on it.",
  "sources": {
   "ncaa-news-1999": {
@@ -60,6 +60,17 @@
    "restriction": "NEWS",
    "publisher": "NPR",
    "access": "search extract (independent fact-check, 2026-12-30)"
+  },
+  "ncaa-org-history": {
+   "institution": "NCAA",
+   "title": "The History of the NCAA",
+   "date": "accessed 2026-12-31",
+   "url": "https://www.ncaa.org/about-us/history/",
+   "locator": "history page",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "NCAA",
+   "access": "search extract (manual study)"
   }
  },
  "claims": {
@@ -68,7 +79,8 @@
    "status": "established",
    "basis": "official_record",
    "sources": [
-    "ncaa-news-1999"
+    "ncaa-news-1999",
+    "ncaa-org-history"
    ],
    "values": [
     1905,
@@ -111,7 +123,8 @@
    "status": "established",
    "basis": "official_record",
    "sources": [
-    "ncaa-news-1999"
+    "ncaa-news-1999",
+    "ncaa-org-history"
    ],
    "values": [
     9,
@@ -142,7 +155,8 @@
    "status": "established",
    "basis": "official_record",
    "sources": [
-    "ncaa-news-1999"
+    "ncaa-news-1999",
+    "ncaa-org-history"
    ],
    "values": [
     9,
@@ -174,7 +188,8 @@
    "status": "established",
    "basis": "official_record",
    "sources": [
-    "ncaa-news-1999"
+    "ncaa-news-1999",
+    "ncaa-org-history"
    ],
    "values": [
     31,
@@ -252,5 +267,13 @@
    "url": "https://grokipedia.com/page/1905_in_sports",
    "reason": "AI-generated encyclopedia; not a source"
   }
- ]
+ ],
+ "library": {
+  "topic": "rules-and-strategy",
+  "type": "historical_event",
+  "schools": [
+   "NCAA"
+  ],
+  "period": "1905-1910"
+ }
 }

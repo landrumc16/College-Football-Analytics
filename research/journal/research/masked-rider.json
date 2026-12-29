@@ -1,7 +1,7 @@
 {
  "subject": "masked-rider",
  "question": "How did Texas Tech's Masked Rider begin, and what is documented versus told?",
- "researched_at": "2026-12-29",
+ "researched_at": "2026-12-31",
  "method": "Sources located by web search and read in the search service's extracts (the source register's manual_study use), unless a source's access says 'direct read'. Official and archival sources were sought first; every claim records which sources bear on it.",
  "sources": {
   "ttu-traditions": {
@@ -204,6 +204,45 @@
     }
    ],
    "values": []
+  },
+  "live-horse-first": {
+   "text": "The Masked Rider is often described as the first mascot in major college sports to feature a live horse; the claim has not been traced to an original record.",
+   "status": "unresolved",
+   "sources": [
+    "wiki-mr"
+   ],
+   "values": []
+  },
+  "first-woman": {
+   "text": "In 1974 Anne Lynch became the first woman chosen as the Masked Rider, and her selection was controversial at the university.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "ttu-now-2023",
+    "wiki-mr"
+   ],
+   "values": [
+    1974
+   ]
+  },
+  "lynch-spelling": {
+   "text": "Her first name is spelled Anne in the university's history and Ann in other accounts.",
+   "status": "disputed",
+   "sources": [
+    "ttu-now-2023",
+    "wiki-mr"
+   ],
+   "variants": [
+    {
+     "source": "ttu-now-2023",
+     "says": "Anne"
+    },
+    {
+     "source": "wiki-mr",
+     "says": "Ann"
+    }
+   ],
+   "values": []
   }
  },
  "open_questions": [
@@ -223,5 +262,13 @@
    "url": "https://grokipedia.com/page/The_Masked_Rider",
    "reason": "AI-generated encyclopedia; not used (the name Silver is sourced to the university's program history instead)"
   }
- ]
+ ],
+ "library": {
+  "topic": "mascots",
+  "type": "program_history",
+  "schools": [
+   "Texas Tech"
+  ],
+  "period": "1936-2025"
+ }
 }
