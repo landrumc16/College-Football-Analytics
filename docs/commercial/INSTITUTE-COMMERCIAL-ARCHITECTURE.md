@@ -35,16 +35,20 @@ Original provenance, acquisition method, evidence and restrictions stay in the I
 - **Scanning:** it reuses the commercial guard's provenance scanner and the registry. A provenance value naming a `research_only` or `unresolved` publisher is ineligible, unless that publisher's permission variable is `true`.
 - **Rules:** each rule moves restricted material out of the commercial copy; none hides it.
   - `poll-reconciled-by-cfbd`: when a poll's verification is `cfbd_reconciled`, its ranks are exactly CFBD's (`poll_refresh.reconcile_with_cfbd`), so the commercial copy credits CollegeFootballData. Otherwise that poll alone is withheld: an empty list plus `{poll}_withheld`. The rest of the site is unaffected.
-  - `corroborated-links`: a list of corroborating links drops ineligible links only while another source still supports the fact.
+  - `corroborated-links`: a list of corroborating links drops ineligible links only while a link to an **eligible, registered** publisher still supports the fact. An unassessed host never becomes the commercial authority for a fact by elimination.
+  - When a poll is withheld, the snapshot's overall `source` description is rebuilt from the commercial fields.
 - **Fail-closed:** anything no rule handles is `unhandled`. Once advertising is active, that fails the mirror run before deployment.
 - **Never changes Institute data.** It edits only the commercial package and updates its hashes, so the parity verification still compares exact bytes.
 - **While advertising is off:** it writes `commercial-gateway-receipt.json` and changes nothing.
 - **Commercial guard:** when advertising is active, `scripts/commercial_guard.py` judges the commercial copy of the published data (and the gateway's unhandled findings), not the Institute's own records. Research records stay covered by the citation register.
-- **Parallel test (2026-12-29):** run on a package of the live GitHub Pages site.
+- **Parallel test (2026-12-29),** run on a fresh package of the live GitHub Pages site:
   - `poll-snapshot.json`: AP re-credited to CFBD.
-  - `v5-program-report-cards.json`: the two College Poll Archive preseason links dropped; fbschedules.com corroboration remains.
-  - No unhandled findings.
-  - Unregistered hosts reported: `fbschedules.com`, `github.com` and `raw.githubusercontent.com`.
+  - **One item is unhandled, so the gateway fails closed:** `v5-program-report-cards.json` `current_season.preseason` cites the 2026 preseason AP and Coaches polls only to College Poll Archive (`unresolved`) and fbschedules.com (not assessed). The Institute holds no CFBD copy of the 2026 preseason polls.
+  - Resolution, either of:
+    - the owner assesses fbschedules.com (a cited news report) or College Poll Archive (Q2);
+    - the Institute adds a commercially authorized corroboration of the 2026 preseason polls through its normal acquisition.
+  - Until then, advertising activation would fail before deployment, by design.
+  - Unregistered hosts reported: `fbschedules.com`, `github.com`, `raw.githubusercontent.com`.
 
 ## Reassessment of the commercial blockers
 | Blocker | Facts | Expression | Automated acquisition | Contract | Database | Precaution | Conclusion |

@@ -20,7 +20,7 @@ ROWS = [{"team": "Georgia", "rank": 1}, {"team": "Utah", "rank": 2}]
 
 
 def snapshot(verification):
-    return {"season": 2026, "poll_weeks": {"ap_top25": 15}, "ap_top25": list(ROWS), "ap_publisher": "NCAA.com",
+    return {"season": 2026, "poll_weeks": {"ap_top25": 15, "coaches_top25": 15}, "ap_top25": list(ROWS), "ap_publisher": "NCAA.com",
             "ap_verification": verification, "ap_source": "CFBD rankings endpoint (reconciled the free publishers)",
             "coaches_top25": list(ROWS), "cfp_top25": list(ROWS), "cfp_publisher": "College Football Playoff",
             "cfp_source": "https://collegefootballplayoff.com/rankings"}
@@ -53,13 +53,23 @@ def test_a_poll_only_a_restricted_publisher_supplied_is_withheld_not_the_site():
     assert gw.findings(out, BLOCKED) == [] and actions[0]["action"] == "withhold"
 
 
-def test_corroborating_links_drop_only_while_another_source_remains():
-    doc = {"preseason": {"AP": {"sources": ["https://www.collegepollarchive.com/x", "https://fbschedules.com/y"]},
-                         "Coaches": {"sources": ["https://www.collegepollarchive.com/z"]}}}
-    out, actions = gw.transform(doc, BLOCKED)
-    assert out["preseason"]["AP"]["sources"] == ["https://fbschedules.com/y"]
-    assert out["preseason"]["Coaches"]["sources"] == ["https://www.collegepollarchive.com/z"]   # nothing else: unhandled
+def test_corroborating_links_drop_only_while_an_eligible_registered_source_remains():
+    doc = {"preseason": {"AP": {"sources": ["https://www.collegepollarchive.com/x", "https://collegefootballdata.com/y"]},
+                         "Coaches": {"sources": ["https://www.collegepollarchive.com/z", "https://fbschedules.com/w"]}}}
+    out, actions = gw.transform(doc, BLOCKED, gw.eligible_domains(RIGHTS))
+    assert out["preseason"]["AP"]["sources"] == ["https://collegefootballdata.com/y"]
+    # An unassessed host never becomes the commercial authority by elimination: the list stays and is unhandled.
+    assert out["preseason"]["Coaches"]["sources"] == doc["preseason"]["Coaches"]["sources"]
     assert [p for p, _ in gw.findings(out, BLOCKED)] == [".preseason.Coaches.sources[0]"]
+
+
+def test_a_withheld_poll_leaves_no_restricted_description():
+    doc = snapshot("two_publisher_verified")
+    doc["source"] = "AP Top 25 week 15: NCAA.com and College Poll Archive (two-publisher verified); Coaches Poll week 15: CFBD"
+    doc["coaches_source"] = "CFBD rankings endpoint"
+    out, _ = gw.transform(doc, BLOCKED)
+    assert out["ap_top25"] == [] and gw.findings(out, BLOCKED) == []
+    assert out["source"] == "AP Top 25: not shown; Coaches Poll week 15: CFBD rankings endpoint"
 
 
 def test_recorded_permission_makes_a_publisher_eligible(monkeypatch):
@@ -112,3 +122,12 @@ def test_active_guard_judges_the_commercial_copy_of_institute_data(tmp_path):
     report = json.loads(run.stdout)
     assert run.returncode == 0 and report["judged"] == "commercial copy" and report["restricted_provenance"] == 0
     assert report["register_problems"] == [] and report["registered_citations"] == 6 and report["gateway_unhandled"] == []
+
+
+def test_active_guard_checks_published_knowledge_files_with_the_registry(tmp_path):
+    site = tmp_path / "public"
+    (site / "knowledge").mkdir(parents=True)
+    (site / "knowledge" / "facts.json").write_text(json.dumps({"source": "College Poll Archive"}))
+    run = subprocess.run([sys.executable, str(ROOT / "scripts/commercial_guard.py"), str(site)],
+                         capture_output=True, text=True, env=_switch(tmp_path, True))
+    assert run.returncode == 1 and json.loads(run.stdout)["gateway_unhandled"][0]["file"] == "knowledge/facts.json"

@@ -115,7 +115,10 @@ def _poll_provenance(doc, poll):
     return [k for k in keys if k in doc]
 
 
-def transform(doc, blocked):
+LABELS = {"ap": "AP Top 25", "coaches": "Coaches Poll", "cfp": "CFP Rankings"}
+
+
+def transform(doc, blocked, eligible=()):
     """(commercial copy, actions) for one published document. The input is never modified."""
     out, actions = copy.deepcopy(doc), []
     if isinstance(out, dict) and isinstance(out.get("poll_weeks"), dict):
@@ -137,29 +140,51 @@ def transform(doc, blocked):
                 out[f"{poll}_withheld"] = ("Not shown on this site: this poll's only current source does not permit "
                                            "commercial use. It remains in the Institute's research record.")
                 actions.append({"rule": "poll-reconciled-by-cfbd", "action": "withhold", "poll": poll, "fields": [*bad, rows]})
-    _drop_corroborated_links(out, "", blocked, actions)
+        # The snapshot-level description names each poll's source; rebuild it from the commercial fields.
+        if any(a.get("poll") for a in actions) and names_ineligible(out.get("source"), blocked):
+            weeks = out["poll_weeks"]
+            def week(poll):
+                w = weeks.get(f"{poll}_top25") or out.get("week")
+                return f" week {w}" if w else ""
+            parts = [f"{LABELS[p]}: not shown" if out.get(f"{p}_withheld") else
+                     f"{LABELS[p]}{week(p)}: {out.get(f'{p}_source') or out.get(f'{p}_publisher') or 'source not stated'}"
+                     for p in ("ap", "coaches") if f"{p}_top25" in out]
+            out["source"] = "; ".join(parts)
+            actions.append({"rule": "poll-reconciled-by-cfbd", "action": "describe", "fields": ["source"]})
+    _drop_corroborated_links(out, "", blocked, actions, eligible)
     return out, actions
 
 
-def _drop_corroborated_links(node, path, blocked, actions):
-    """A list of corroborating source links under a provenance key keeps its eligible links: ineligible ones are
-    dropped only when another source still supports the fact; a list with nothing else is left for 'unhandled'."""
+def _drop_corroborated_links(node, path, blocked, actions, eligible_domains=()):
+    """A list of corroborating source links under a provenance key drops its ineligible links only when a link to an
+    eligible, registered publisher still supports the fact. Otherwise the list is left for 'unhandled': an
+    unassessed host never becomes the commercial authority for a fact by elimination."""
     if isinstance(node, dict):
         for key, value in node.items():
             here = f"{path}.{key}"
             if (guard.provenance_key(key) and isinstance(value, list) and value
                     and all(isinstance(v, str) and guard.HOST.search(v) for v in value)):
                 keep = [v for v in value if not names_ineligible(v, blocked)]
-                if keep and len(keep) < len(value):
+                supported = any(_host_in(v, eligible_domains) for v in keep)
+                if supported and len(keep) < len(value):
                     node[key] = keep
                     actions.append({"rule": "corroborated-links", "action": "drop-links", "path": here,
                                     "dropped": [names_ineligible(v, blocked) for v in value if v not in keep],
                                     "remaining": len(keep)})
             else:
-                _drop_corroborated_links(value, here, blocked, actions)
+                _drop_corroborated_links(value, here, blocked, actions, eligible_domains)
     elif isinstance(node, list):
         for i, value in enumerate(node):
-            _drop_corroborated_links(value, f"{path}[{i}]", blocked, actions)
+            _drop_corroborated_links(value, f"{path}[{i}]", blocked, actions, eligible_domains)
+
+
+def _host_in(value, domains):
+    return any(h.lower() == d or h.lower().endswith("." + d) for h in guard.HOST.findall(value) for d in domains)
+
+
+def eligible_domains(rights):
+    """Domains of publishers whose class permits commercial publication."""
+    return {d for e in rights["publishers"].values() if e["class"] in ELIGIBLE for d in e.get("domains", [])}
 
 
 def registered_domains(rights):
@@ -186,9 +211,10 @@ def unregistered_hosts(doc, known):
     return hosts
 
 
-def run(site, rights=None, apply=False, package_report=None):
+def run(site, rights=None, apply=False, package_report=None, exclude=()):
     rights = rights or load_rights()
     blocked = ineligible_publishers(rights)
+    eligible = eligible_domains(rights)
     site = Path(site)
     report = {"site": str(site), "ineligible_publishers": sorted(blocked), "files": {}, "unhandled": []}
     known, unregistered = registered_domains(rights), set()
@@ -197,6 +223,8 @@ def run(site, rights=None, apply=False, package_report=None):
         package = json.loads(Path(package_report).read_text())
         sha = package.get("sha256", {})
     for path in sorted(site.rglob("*.json")):
+        if exclude and any(part in exclude for part in path.relative_to(site).parts):
+            continue
         try:
             raw = path.read_bytes()
             doc = json.loads(raw)
@@ -206,7 +234,7 @@ def run(site, rights=None, apply=False, package_report=None):
         before = findings(doc, blocked)
         if not before:
             continue
-        out, actions = transform(doc, blocked)
+        out, actions = transform(doc, blocked, eligible)
         after = findings(out, blocked)
         rel = str(path.relative_to(site))
         report["files"][rel] = {"findings": [p for p, _ in before], "actions": actions}

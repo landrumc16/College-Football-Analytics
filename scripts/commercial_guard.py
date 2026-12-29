@@ -70,7 +70,8 @@ def scan(dirs, transform=None):
                 data = json.loads(f.read_text())
             except (OSError, ValueError):
                 continue
-            if transform and "knowledge" not in f.parts:     # research records are judged as the Institute holds them
+            institute_record = (ROOT / "data" / "knowledge") in f.resolve().parents
+            if transform and not institute_record:            # research records are judged as the Institute holds them
                 data = transform(data)
             hits = []
             walk(data, "", hits)
@@ -124,17 +125,20 @@ def main(argv=None):
     args.require_clean = args.require_clean or active     # once advertising is active, a finding always fails
     # Institute-first architecture (owner-approved 2026-12-29): the Institute keeps original provenance; what must be
     # clean once advertising is active is the commercial copy, which the commercial gateway produces at the commercial
-    # boundary. The gateway's own unhandled findings (every publisher in operations/source-rights.json) also fail.
+    # boundary. The gateway's unhandled findings (every ineligible publisher in operations/source-rights.json) also
+    # fail, for every scanned file except Institute research records under data/knowledge/.
     transform, gateway_unhandled = None, []
     if active:
         import commercial_gateway as gateway
         rights = gateway.load_rights()
         blocked = gateway.ineligible_publishers(rights)
-        transform = lambda doc: gateway.transform(doc, blocked)[0]  # noqa: E731
+        eligible = gateway.eligible_domains(rights)
+        transform = lambda doc: gateway.transform(doc, blocked, eligible)[0]  # noqa: E731
         for d in args.dirs:
-            if (Path(d).resolve() / "knowledge").exists():
-                continue    # Institute research records are not published as such; the register covers their citations
-            gateway_unhandled += gateway.run(d, rights=rights)["unhandled"]
+            # Institute research records (data/knowledge/) are judged as held, through the citation register; every
+            # other file, including the published web/public/knowledge/, is judged by the gateway's registry.
+            institute = Path(d).resolve() == (ROOT / "data").resolve()
+            gateway_unhandled += gateway.run(d, rights=rights, exclude=("knowledge",) if institute else ())["unhandled"]
     findings = scan(args.dirs, transform)
     scanned_root = any(Path(d).resolve() == (ROOT / "data").resolve() for d in args.dirs)
     findings, problems = apply_register(findings) if scanned_root else (findings, [])
