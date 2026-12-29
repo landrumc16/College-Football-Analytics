@@ -33,6 +33,15 @@ jobs:
         run: python -m pip install -e '.[dev]'
       - name: Historical provenance and evaluation tests
         run: python -m pytest -q tests/test_historical_schema.py tests/test_historical_adapter.py tests/test_historical_evaluation.py tests/test_historical_cli.py
+      - name: Restore normalized CFBD responses from the private store when the repository copy is absent (B6)
+        env:
+          TOKEN: ${{ secrets.CFBD_SNAPSHOT_TOKEN }}
+          SNAPSHOT_REPO: ${{ vars.CFBD_SNAPSHOT_REPO || 'landrumc16/cfb-analytics-private-data' }}
+        run: |
+          if [ -d data/knowledge/acquired ]; then exit 0; fi
+          if [ -z "$TOKEN" ]; then echo 'Private store not configured: cannot restore data/knowledge/acquired'; exit 1; fi
+          git clone -q --depth 1 "https://x-access-token:${TOKEN}@github.com/${SNAPSHOT_REPO}.git" "$RUNNER_TEMP/acquired-store" 2>&1 | sed "s/${TOKEN}/***/g"
+          python scripts/private_store.py restore --store "$RUNNER_TEMP/acquired-store"
       - name: Full Python regression suite
         run: python -m pytest -q --junitxml=v2-pytest-results.xml
       - uses: actions/setup-node@v4

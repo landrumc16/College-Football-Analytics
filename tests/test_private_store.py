@@ -82,7 +82,7 @@ def test_every_full_suite_run_restores_the_private_copy_first():
     for path in sorted((ROOT / ".github/workflows").glob("*.yml")):
         jobs = re.split(r"\n  [A-Za-z0-9_-]+:\n", path.read_text())
         for job in jobs:
-            full = re.search(r"pytest -q(\s*$| -k)", job, re.M)
+            full = re.search(r"pytest -q(\s+tests/?)?(\s+-[-\w]+(=\S+)?|\s+-k\s+\"[^\"]*\")*\s*($|\|)", job, re.M)
             if full:
                 restore = job.find("python scripts/private_store.py restore")
                 assert 0 <= restore < full.start(), f"{path.name}: full pytest without a prior private-store restore"
