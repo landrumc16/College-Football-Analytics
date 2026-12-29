@@ -9,10 +9,11 @@ export type Depth = { method: string; copy: Copy; views: Record<string, { progra
 
 export const useDepth = () => usePublished<Depth>('hype-ranking-depth.json', d => !!d?.copy)[0]
 export const Guide = ({ g, vars }: { g: string[]; vars: Record<string, string | number> }) => <div className="table-guide"><p>{rich(g[0], vars)}</p><details><summary>{g[1]}</summary><p>{rich(g[2], vars)}</p></details></div>
-export const depthCells = (depth: Depth, mode: string, team: string, poll: string) => (depth.views[mode]?.programs[team]?.show[poll]?.cells ?? ['N/A', 'N/A', 'N/A']).map((c, i) => <td key={i}>{c}</td>)
+export const depthCells = (depth: Depth, mode: string, team: string, poll: string) => ((depth.views[mode] ?? depth.views.completed)?.programs[team]?.show[poll]?.cells ?? ['N/A', 'N/A', 'N/A']).map((c, i) => <td key={i}>{c}</td>)
 
 export function DepthPanel({ team, depth, mode, poll }: { team: string; depth: Depth; mode: string; poll: string }) {
-  const d = depth.views[mode]?.programs[team]?.show[poll]
+  // A view the commercial gateway withheld falls back to completed seasons (scripts/commercial_gateway.py).
+  const d = (depth.views[mode] ?? depth.views.completed)?.programs[team]?.show[poll]
   if (!d) return null
   const c = depth.copy
   return <section className="accuracy-summary" aria-label={`Ranking depth for ${team}`}>
