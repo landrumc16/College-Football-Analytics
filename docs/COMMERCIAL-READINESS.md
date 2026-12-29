@@ -176,7 +176,8 @@ destinations.
 - Its parallel catalog build from the restored copy matched the repository copy (fingerprint `75c09b0d…`); the build without the files differed.
 - The working-tree copy is removed and ignored; history is not rewritten. The catalog's evidence records still name the repository path, and the bytes remain in Git history.
 - CI restores the files by hash before using them. Pull requests from forks and Dependabot have no access to the store, so their test jobs fail closed: the Institute accepts none of those.
-- Acquisition workflows store new files privately and commit only the manifest.
+- Normalized CFBD acquisition is paused: both workflows stop before acquiring. The store folder is shared and verified strictly against main's manifest, so a new acquisition needs a versioned store first (commit-pinned or content-addressed). That is a follow-up before the next normalized acquisition.
+- The catalog's custody text still reads "public Git repository" and is a tracked follow-up. Correcting it re-versions every evidence record.
 - `data/cfbd-2026-{games,postseason}.json` remain. | Yes: data-permission decision; any history rewrite |
 | B7 | Terms unreadable from automation: Sidearm (school and conference feeds), collegefootballplayoff.com, stats.ncaa.org, College Poll Archive, AP and AFCA | Classified in `operations/source-rights.json`. College Poll Archive is `unresolved`: its links are dropped where another source corroborates. CFP and the Sidearm feeds are `unrestricted_fact` with precautionary questions Q3 and Q4. Q1 (AP and Coaches Poll rights) is escalated. None blocks AdSense | Yes: read and record the terms |
 

@@ -32,6 +32,15 @@ jobs:
           python -m scripts.evaluate_v6_prediction --check
           cp research/v6/prediction-research.json research/v6/challenger-model.json research/v6/research-paired-predictions.json.gz /tmp/v6-evidence/
           python -m scripts.build_v6_product --check
+      - name: Restore normalized CFBD responses from the private store when the repository copy is absent (B6)
+        env:
+          TOKEN: ${{ secrets.CFBD_SNAPSHOT_TOKEN }}
+          SNAPSHOT_REPO: ${{ vars.CFBD_SNAPSHOT_REPO || 'landrumc16/cfb-analytics-private-data' }}
+        run: |
+          if [ -d data/knowledge/acquired ]; then exit 0; fi
+          if [ -z "$TOKEN" ]; then echo 'Private store not configured: cannot restore data/knowledge/acquired'; exit 1; fi
+          git clone -q --depth 1 "https://x-access-token:${TOKEN}@github.com/${SNAPSHOT_REPO}.git" "$RUNNER_TEMP/acquired-store" 2>&1 | sed "s/${TOKEN}/***/g"
+          python scripts/private_store.py restore --store "$RUNNER_TEMP/acquired-store"
       - name: Run complete model and data regressions
         run: python -m pytest -q
       - name: Verify retained V5 historical publication

@@ -5,7 +5,8 @@ Each reviewed release has its own manifest in .github/release-manifests/. Only a
 request whose head branch equals a manifest's head_ref may carry that manifest's explicitly listed additions, and additive-only edits to the listed existing files.
 Reviewed edits to protected files are pinned by the exact SHA-256 of their committed content ("modified_exact"):
 any further change to such a file fails until the manifest is re-reviewed.
-Deletions, renames, mode changes and any other modification still fail.
+Deletions pass only when a manifest lists the path in removed_exact with the base bytes' sha256; renames (reported as
+D+A), mode changes and any other modification still fail.
 """
 import hashlib
 import json

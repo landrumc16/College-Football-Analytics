@@ -38,10 +38,13 @@ jobs:
           if [ "$visibility" != "private" ] && [ "$visibility" != "internal" ]; then echo "snapshot store not private ($visibility)"; exit 1; fi
           git clone -q "https://x-access-token:${TOKEN}@github.com/${SNAPSHOT_REPO}.git" "$RUNNER_TEMP/private-store" 2>&1 | sed "s/${TOKEN}/***/g"
           echo "RAW_STORE=$RUNNER_TEMP/private-store/foundation-team-acquisition" >> "$GITHUB_ENV"
-      - name: Restore the normalized files from the private store (fail closed)
+      - name: Normalized acquisition needs a versioned private store (B6 follow-up; fail closed)
         run: |
-          if [ -z "${RAW_STORE:-}" ]; then echo 'Private store not configured: normalized files cannot be kept privately'; exit 1; fi
-          python scripts/private_store.py restore --store "$RUNNER_TEMP/private-store"
+          # The store's normalized-acquired/ folder is shared by every restore on main and verified strictly against
+          # main's manifest; pushing new files there before the manifest merges would break those restores. A
+          # versioned (commit-pinned or content-addressed) store is required before the next normalized acquisition.
+          echo 'Normalized CFBD acquisition is paused until the private store is versioned (docs/COMMERCIAL-READINESS.md B6)'
+          exit 1
       - name: Acquire (shared quota ledger, supplemental level)
         env:
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
