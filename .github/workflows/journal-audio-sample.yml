@@ -1,0 +1,44 @@
+name: Journal audio sample (experimental, zero cost)
+
+# Dispatch-only (no schedule). Synthesizes one College Football Storybook script and a six-voice palette with the
+# open-source Kokoro-82M model (Apache-2.0) on the free GitHub-hosted runner. Nothing is published or distributed:
+# the audio is an artifact for owner review. No paid service, account or key is used.
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: 'Script to narrate'
+        default: 'research/journal/audio/storybook-001-the-brand-came-second.md'
+
+permissions:
+  contents: read
+
+jobs:
+  synthesize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install open-source speech tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q espeak-ng ffmpeg
+          python -m pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q -e . kokoro soundfile
+      - name: Synthesize
+        env:
+          SCRIPT: ${{ inputs.script }}
+        run: python -m cfb_journal.narration sample "$SCRIPT" audio-sample
+      - name: Encode MP3 and report
+        run: |
+          cd audio-sample
+          for f in *.wav; do ffmpeg -loglevel error -y -i "$f" -codec:a libmp3lame -b:a 96k "${f%.wav}.mp3"; done
+          ls -la
+          cat receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: journal-audio-sample
+          path: audio-sample/
+          retention-days: 90
