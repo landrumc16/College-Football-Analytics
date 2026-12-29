@@ -27,6 +27,10 @@
    "source": "ohio-stadium/cost",
    "supports": "The stadium cost about $1.3 million"
   },
+  "doubt": {
+   "source": "ohio-stadium/doubt",
+   "supports": "Doubt that so large a stadium could be filled"
+  },
   "first": {
    "source": "ohio-stadium/first-game",
    "supports": "Ohio State won the first game, 5-0 against Ohio Wesleyan, on October 7, 1922"
@@ -61,7 +65,7 @@
 ---
 Sixty-six thousand, two hundred and ten seats.[^capacity]
 
-That was the size of the promise Ohio State began to keep when it broke ground on August 3, 1921, at a cost of about $1.3 million.[^ground][^cost] A university building for a crowd it did not yet have.
+That was the size of the promise Ohio State began to keep when it broke ground on August 3, 1921, at a cost of about $1.3 million.[^ground][^cost] A university building for a crowd it did not yet have.[^doubt]
 
 October 7, 1922. The first game. Ohio Wesleyan came, and Ohio State won, 5-0.[^first]
 

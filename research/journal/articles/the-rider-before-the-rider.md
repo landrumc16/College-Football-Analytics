@@ -16,7 +16,11 @@
  "citations": {
   "ghost": {
    "source": "masked-rider/ghost-rider-1936",
-   "supports": "George Tate rode the palomino Tony as an unsanctioned Ghost Rider at the TCU game on September 26, 1936"
+   "supports": "George Tate, masked and caped, rode a palomino as an unsanctioned Ghost Rider at the TCU game on September 26, 1936"
+  },
+  "hname": {
+   "source": "masked-rider/horse-name",
+   "supports": "The palomino's name in the two accounts"
   },
   "lamb": {
    "source": "masked-rider/lamb-idea",
@@ -66,12 +70,12 @@
  ]
 }
 ---
-On September 26, 1936, at a home game against TCU, a Texas Tech student named George Tate rode a borrowed palomino called Tony onto the field ahead of the football team. Nobody in authority had asked him to. The university's archive records him as the first Ghost Rider.[^ghost]
+On September 26, 1936, at a home game against TCU, a Texas Tech student named George Tate, in cowboy boots, a mask and a scarlet cape, rode a borrowed palomino onto the field ahead of the football team. Nobody in authority had asked him to. The university's archive records him as the first Ghost Rider.[^ghost] The horse was Tony in the archive's record and Tony or Silver in the program history.[^hname]
 
 Tate later gave the credit for the idea to Arch Lamb, head yell leader of the Saddle Tramps spirit group, and the university's own program history tells it the same way, as a prank the two of them carried out together.[^lamb] Where the horse came from depends on who is telling it: the college dairy barn in one version, the Tech barn in another.[^horse]
 
 Nearly two decades passed before the rider became official. Head coach DeWitt Weaver wanted a symbol for his team and, in the fall of 1953, turned to a student named Joe Kirk Fulton.[^weaver] On January 1, 1954, at the Gator Bowl, Fulton rode a black horse called Blackie onto the field ahead of the team, and Texas Tech beat Auburn 35-13.[^fulton]
 
-Fulton rode in Levi's, a red shirt, a black cowboy hat and a red and black cape.[^costume] Between the two rides, the palomino had become a black horse, the prank had acquired a costume, and the Ghost Rider had become the Masked Rider, a post the university now fills by naming each new rider.[^now]
+Fulton rode in Levi's, a red shirt, a black cowboy hat and a red and black cape.[^costume] Between the two rides, the palomino had become a black horse, the borrowed boots and cape had become an approved costume, and the Ghost Rider had become the Masked Rider, a post the university now fills by naming each new rider.[^now]
 
-In May 2025 the university named its 64th Masked Rider.[^now] Each of them descends from a dare carried out at a game against TCU in 1936, on a horse that belonged to somebody else. That first ride rests on the archive's record and on Tate's own memory; no newspaper report from the game has yet been found.[^ghost]
+In May 2025 the university named its 64th Masked Rider.[^now] Each of them descends from a prank carried out at a game against TCU in 1936, on a horse that belonged to somebody else. That first ride rests on the archive's record and on Tate's own memory; no newspaper report from the game has yet been found.[^ghost]

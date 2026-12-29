@@ -1,0 +1,101 @@
+{
+  "release": "College Football Journal second pass: historical research process, ten historical articles, ten-year audience research, portable owner review copy",
+  "head_ref": "feat/college-football-journal-v2",
+  "added_files": {
+    "research/journal/articles/before-they-were-red-raiders.md": "Journal article (Markdown with JSON header)",
+    "research/journal/articles/give-or-take.md": "Journal article (Markdown with JSON header)",
+    "research/journal/articles/six-to-nothing.md": "Journal article (Markdown with JSON header)",
+    "research/journal/articles/the-brand-came-second.md": "Journal article (Markdown with JSON header)",
+    "research/journal/articles/the-crisis-counted.md": "Journal article (Markdown with JSON header)",
+    "research/journal/articles/the-margin-nobody-needed.md": "Journal article (Markdown with JSON header)",
+    "research/journal/articles/the-pass-was-already-legal.md": "Journal article (Markdown with JSON header)",
+    "research/journal/articles/the-rider-before-the-rider.md": "Journal article (Markdown with JSON header)",
+    "research/journal/articles/then-the-chariots.md": "Journal article (Markdown with JSON header)",
+    "research/journal/articles/twelve-points-down-in-pasadena.md": "Journal article (Markdown with JSON header)",
+    "research/journal/audience/wikipedia-durability-2016-2026.json": "Ten-year audience durability, transcribed from workflow run 52594374894",
+    "research/journal/owner-review/A-editorial-evaluations.md": "Owner review copy and appendices (noindex, not deployed)",
+    "research/journal/owner-review/B-unresolved-concerns.md": "Owner review copy and appendices (noindex, not deployed)",
+    "research/journal/owner-review/C-audience-research.md": "Owner review copy and appendices (noindex, not deployed)",
+    "research/journal/owner-review/college-football-journal-owner-review.html": "Owner review copy and appendices (noindex, not deployed)",
+    "research/journal/prototype/before-they-were-red-raiders.html": "Rendered prototype page (noindex, not deployed)",
+    "research/journal/prototype/give-or-take.html": "Rendered prototype page (noindex, not deployed)",
+    "research/journal/prototype/six-to-nothing.html": "Rendered prototype page (noindex, not deployed)",
+    "research/journal/prototype/the-brand-came-second.html": "Rendered prototype page (noindex, not deployed)",
+    "research/journal/prototype/the-crisis-counted.html": "Rendered prototype page (noindex, not deployed)",
+    "research/journal/prototype/the-margin-nobody-needed.html": "Rendered prototype page (noindex, not deployed)",
+    "research/journal/prototype/the-pass-was-already-legal.html": "Rendered prototype page (noindex, not deployed)",
+    "research/journal/prototype/the-rider-before-the-rider.html": "Rendered prototype page (noindex, not deployed)",
+    "research/journal/prototype/then-the-chariots.html": "Rendered prototype page (noindex, not deployed)",
+    "research/journal/prototype/twelve-points-down-in-pasadena.html": "Rendered prototype page (noindex, not deployed)",
+    "research/journal/research/_citation-request-responses.json": "Historical research record",
+    "research/journal/research/_host-register-proposals.json": "Historical research record",
+    "research/journal/research/_knowledge-candidates.json": "Historical research record",
+    "research/journal/research/bevo.json": "Historical research record",
+    "research/journal/research/centre-harvard-1921.json": "Historical research record",
+    "research/journal/research/cumberland-222.json": "Historical research record",
+    "research/journal/research/forward-pass-1913.json": "Historical research record",
+    "research/journal/research/masked-rider.json": "Historical research record",
+    "research/journal/research/matadors-to-red-raiders.json": "Historical research record",
+    "research/journal/research/ohio-stadium.json": "Historical research record",
+    "research/journal/research/reform-1905.json": "Historical research record",
+    "research/journal/research/rose-bowl-1902.json": "Historical research record",
+    "research/journal/research/rose-bowl-1926.json": "Historical research record",
+    "research/journal/reviews/2026-12-30-blind-evaluation.md": "Independent review record",
+    "research/journal/reviews/2026-12-30-blind-key.json": "Independent review record",
+    "research/journal/reviews/2026-12-30-fact-check.md": "Independent review record",
+    "src/cfb_journal/collection.py": "Journal module: historical research and portable collection",
+    "src/cfb_journal/research.py": "Journal module: historical research and portable collection"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "research/journal/catalog.json": {
+      "sha256": "662152f7e79c04961981ff4fbd0a487f8e59c332d74d94c3d092ad6018d0f88d",
+      "reason": "Catalog versions for the second collection (drafts and revisions)"
+    },
+    "research/journal/prototype/how-utah-closed.html": {
+      "sha256": "97eef7f296f5ef2438d737ec8906f39ef9d1c0c90f4afeb7d3f377ff5cf9a28a",
+      "reason": "Re-rendered prototype page (footnote list styles only)"
+    },
+    "research/journal/prototype/index.html": {
+      "sha256": "b912eca2bc2a66e635c20f7dfed3e974cf3944255fc4d5dcd4e5feb8b11805bf",
+      "reason": "Re-rendered prototype page (footnote list styles only)"
+    },
+    "research/journal/prototype/one-chance-in-ten-thousand.html": {
+      "sha256": "e7a0b25451fad1291e4b9813cc99b9d3e8766a918715d63a62e009e09c7da9ae",
+      "reason": "Re-rendered prototype page (footnote list styles only)"
+    },
+    "research/journal/prototype/the-games-realignment-moved.html": {
+      "sha256": "349d5e3a6d282913176696e82703ee2ecf08871d73ce185df4cd1aeb2372d102",
+      "reason": "Re-rendered prototype page (footnote list styles only)"
+    },
+    "research/journal/prototype/the-long-way-to-december.html": {
+      "sha256": "4ae8994b4c54c90eff718b3e347efac11bbd501b7fce06a6a5e15968600038a5",
+      "reason": "Re-rendered prototype page (footnote list styles only)"
+    },
+    "research/journal/prototype/the-preseason-was-very-sure.html": {
+      "sha256": "75ee84718d7019c427e123c3054962a09b8e55b505663999bd84f26c5bf6c1e0",
+      "reason": "Re-rendered prototype page (footnote list styles only)"
+    },
+    "research/journal/prototype/thirty-three-twice.html": {
+      "sha256": "7976e4a35b12c836bbe1b7003405682a1154b15810ab6f0199cc4bc73e1b6c9d",
+      "reason": "Re-rendered prototype page (footnote list styles only)"
+    },
+    "research/journal/prototype/three-points-of-evidence.html": {
+      "sha256": "fda5bbd28f2e2d495bbc817bb84f397f852b255724deccd7f23a19eea41ba450",
+      "reason": "Re-rendered prototype page (footnote list styles only)"
+    },
+    "src/cfb_journal/audience.py": {
+      "sha256": "3fd6b0ccaf812fea2ce4eb2e28888d2e7b014fe09c786f988b5143438dd5445c",
+      "reason": "Ten-year pageview and article-edit history, durability analysis, retried requests"
+    },
+    "src/cfb_journal/gates.py": {
+      "sha256": "e2ba6d3df556bb238ed6da9830bb26f04555978f7956767ac7fe9f005f006bb8",
+      "reason": "Research-claim citations: status consistency, excluded and rights-pending sources"
+    },
+    "src/cfb_journal/render.py": {
+      "sha256": "38e7572f0da4526ae94817f6dc9ee49da2ba0ae26eca58ba95c9da22769a9b61",
+      "reason": "Research footnotes with sources, status and variants; slug-prefixed anchors for the portable collection"
+    }
+  }
+}

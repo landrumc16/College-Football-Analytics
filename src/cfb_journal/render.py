@@ -62,7 +62,7 @@ REGISTER_NOTE = {"approved": "", "not_in_register": " (host awaiting the owner's
 
 
 def _source_line(s):
-    return (f'{html.escape(s["institution"])}, <cite>{html.escape(s["title"])}</cite>'
+    return (f'{html.escape(s["institution"])}, <cite>{html.escape(s["title"].rstrip("."))}</cite>'
             f'{", " + html.escape(s["author"]) if s.get("author") else ""}, {html.escape(str(s["date"]))}. '
             f'<a href="{html.escape(s["url"])}">{html.escape(s["url"])}</a>, {html.escape(s["locator"])}'
             f'{html.escape(REGISTER_NOTE.get(s.get("register"), ""))}.')

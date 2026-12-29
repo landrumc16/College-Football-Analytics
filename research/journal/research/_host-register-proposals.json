@@ -164,6 +164,7 @@
     "masked-rider/costume",
     "masked-rider/first-official-ride",
     "masked-rider/ghost-rider-1936",
+    "masked-rider/horse-name",
     "masked-rider/horse-variants",
     "masked-rider/lamb-idea",
     "masked-rider/sixty-fourth"
@@ -677,7 +678,8 @@
     "OFFICIAL"
    ],
    "used_by": [
-    "masked-rider/ghost-rider-1936"
+    "masked-rider/ghost-rider-1936",
+    "masked-rider/horse-name"
    ],
    "requested_use": {
     "automated_fetch": false,
@@ -718,6 +720,7 @@
     "matadors-to-red-raiders/chronology",
     "matadors-to-red-raiders/colors",
     "matadors-to-red-raiders/freeland-credit",
+    "matadors-to-red-raiders/loyola-1934",
     "matadors-to-red-raiders/matadors",
     "matadors-to-red-raiders/origin",
     "matadors-to-red-raiders/parrish-1932"
@@ -805,6 +808,25 @@
     "masked-rider/costume",
     "masked-rider/first-official-ride",
     "masked-rider/weaver-chose"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "wvusports.com",
+   "status": "proposed",
+   "publishers": [
+    "West Virginia University"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "forward-pass-1913/cochems"
    ],
    "requested_use": {
     "automated_fetch": false,

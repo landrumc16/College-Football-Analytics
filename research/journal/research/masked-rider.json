@@ -163,7 +163,7 @@
    ]
   },
   "ghost-rider-1936": {
-   "text": "By the university archive's record, George Tate rode a palomino named Tony ahead of the team as an unsanctioned Ghost Rider at the home game against TCU on September 26, 1936.",
+   "text": "By the university archive's record, George Tate, in cowboy boots, a mask and a scarlet cape, rode a palomino ahead of the team as an unsanctioned Ghost Rider at the home game against TCU on September 26, 1936.",
    "status": "established",
    "basis": "official_record",
    "sources": [
@@ -185,6 +185,25 @@
     "agriculturist-2001"
    ],
    "values": []
+  },
+  "horse-name": {
+   "text": "The palomino is Tony in the archive's record; the university's program history gives Tony or Silver.",
+   "status": "disputed",
+   "sources": [
+    "swc-record",
+    "mr-history"
+   ],
+   "variants": [
+    {
+     "source": "swc-record",
+     "says": "Tony"
+    },
+    {
+     "source": "mr-history",
+     "says": "Tony or Silver, depending on where you look"
+    }
+   ],
+   "values": []
   }
  },
  "open_questions": [
@@ -202,7 +221,7 @@
   },
   {
    "url": "https://grokipedia.com/page/The_Masked_Rider",
-   "reason": "AI-generated encyclopedia; its horse name 'Silver' has no other source and is not used"
+   "reason": "AI-generated encyclopedia; not used (the name Silver is sourced to the university's program history instead)"
   }
  ]
 }

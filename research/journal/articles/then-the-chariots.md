@@ -75,15 +75,15 @@
  ]
 }
 ---
-The first Rose Bowl was such a mismatch that the people running it decided not to have another one.[^why]
+The first Rose Bowl was such a mismatch that the people running it decided not to hold another for fourteen years.[^why]
 
 On January 1, 1902, Michigan played Stanford at Tournament Park in Pasadena. Michigan won 49-0.[^result] One Michigan athletics page dates the game January 2. The score is not in dispute.[^date]
 
 The Tournament's president, James Wagner, had started the correspondence that brought Michigan to Pasadena.[^invite] He got the Point-a-Minute team. It had outscored its regular-season opponents 501-0. After Pasadena the season total stood at 550-0, a number that ought to come with a warning label.[^pam]
 
-A Michigan history exhibit puts the figure at 555-0.[^pam555] Nobody has reconciled the extra five points, and Stanford is not asking for them.
+A Michigan history exhibit puts the figure at 555-0.[^pam555] The extra five points have not been reconciled with the season record, and Stanford is not asking for them.
 
-Stanford conceded with about eight minutes left, according to the usual account.[^conceded] Michigan's records count 8,000 people in the stands. Stanford's count 8,500.[^crowd] Even the attendance figures could not agree on a margin.
+Stanford conceded with about eight minutes left, according to one account.[^conceded] Michigan's records count 8,000 people in the stands. Stanford's count 8,500.[^crowd] Even the attendance figures could not agree on a margin.
 
 Michigan's own athletics history explains what came next. The Tournament association decided that a score that wide would not draw spectators to an annual game.[^why] It replaced football with other attractions, including Roman-style chariot races.[^chariots]
 

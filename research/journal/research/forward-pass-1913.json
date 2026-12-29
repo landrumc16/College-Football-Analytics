@@ -114,6 +114,28 @@
    "restriction": "WIKI",
    "publisher": "Wikipedia",
    "access": "search extract (independent fact-check, 2026-12-30)"
+  },
+  "wvu-2019": {
+   "institution": "West Virginia University Athletics",
+   "title": "Football CFB150: the history of the forward pass",
+   "date": "2019-07-05",
+   "url": "https://wvusports.com/news/2019/7/5/football-cfb150-the-history-of-the-forward-pass",
+   "locator": "article",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "West Virginia University",
+   "access": "search extract (independent fact-check, second pass, 2026-12-30)"
+  },
+  "wiki-cochems": {
+   "institution": "Wikipedia",
+   "title": "Eddie Cochems",
+   "date": "current revision, read 2026-12-30",
+   "url": "https://en.wikipedia.org/wiki/Eddie_Cochems",
+   "locator": "article",
+   "kind": "tertiary",
+   "restriction": "WIKI",
+   "publisher": "Wikipedia",
+   "access": "search extract (independent fact-check, second pass, 2026-12-30)"
   }
  },
  "claims": {
@@ -212,10 +234,13 @@
    ]
   },
   "cochems": {
-   "text": "Saint Louis University under Eddie Cochems threw forward passes as part of its regular offense from 1906, and Dorais himself credited Cochems as the better claimant to the pass's paternity.",
-   "status": "unresolved",
+   "text": "Saint Louis University under Eddie Cochems threw forward passes as part of its regular offense from 1906, and Dorais himself later said Cochems deserved the credit.",
+   "status": "established",
+   "basis": "corroborated",
    "sources": [
-    "wiki-dorais"
+    "wiki-dorais",
+    "wiki-cochems",
+    "wvu-2019"
    ],
    "values": [
     1906

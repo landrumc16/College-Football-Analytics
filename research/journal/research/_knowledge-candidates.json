@@ -574,6 +574,43 @@
    "filing": "held: one or more hosts await the owner's source-register review"
   },
   {
+   "id": "forward-pass-1913/cochems",
+   "claim": "Saint Louis University under Eddie Cochems threw forward passes as part of its regular offense from 1906, and Dorais himself later said Cochems deserved the credit.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "wiki-dorais",
+     "institution": "Wikipedia",
+     "title": "Gus Dorais",
+     "date": "current revision, read 2026-12-30",
+     "url": "https://en.wikipedia.org/wiki/Gus_Dorais",
+     "locator": "article",
+     "restriction": "WIKI"
+    },
+    {
+     "id": "wiki-cochems",
+     "institution": "Wikipedia",
+     "title": "Eddie Cochems",
+     "date": "current revision, read 2026-12-30",
+     "url": "https://en.wikipedia.org/wiki/Eddie_Cochems",
+     "locator": "article",
+     "restriction": "WIKI"
+    },
+    {
+     "id": "wvu-2019",
+     "institution": "West Virginia University Athletics",
+     "title": "Football CFB150: the history of the forward pass",
+     "date": "2019-07-05",
+     "url": "https://wvusports.com/news/2019/7/5/football-cfb150-the-history-of-the-forward-pass",
+     "locator": "article",
+     "restriction": "OFFICIAL"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review"
+  },
+  {
    "id": "masked-rider/first-official-ride",
    "claim": "Joe Kirk Fulton, a Texas Tech student, rode a black horse named Blackie onto the field ahead of the team at the Gator Bowl on January 1, 1954, the Masked Rider's first official appearance; Texas Tech beat Auburn 35-13.",
    "status": "corroborated",
@@ -678,7 +715,7 @@
   },
   {
    "id": "masked-rider/ghost-rider-1936",
-   "claim": "By the university archive's record, George Tate rode a palomino named Tony ahead of the team as an unsanctioned Ghost Rider at the home game against TCU on September 26, 1936.",
+   "claim": "By the university archive's record, George Tate, in cowboy boots, a mask and a scarlet cape, rode a palomino ahead of the team as an unsanctioned Ghost Rider at the home game against TCU on September 26, 1936.",
    "status": "single_source",
    "basis": "official_record",
    "evidence_quality": "moderate",
@@ -859,6 +896,34 @@
      "url": "https://en.wikipedia.org/wiki/Texas_Tech_Red_Raiders_football",
      "locator": "article",
      "restriction": "WIKI"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review"
+  },
+  {
+   "id": "matadors-to-red-raiders/loyola-1934",
+   "claim": "Texas Tech's own records list the October 26, 1934 game at Loyola, in Los Angeles, as a 12-7 loss.",
+   "status": "single_source",
+   "basis": "official_record",
+   "evidence_quality": "moderate",
+   "sources": [
+    {
+     "id": "tt-1934",
+     "institution": "Texas Tech Athletics",
+     "title": "Game center: Texas Tech at Loyola, October 26, 1934",
+     "date": "1934-10-26",
+     "url": "https://texastech.com/game-center/2521",
+     "locator": "game record",
+     "restriction": "OFFICIAL"
+    },
+    {
+     "id": "media-guide-2005",
+     "institution": "Texas Tech Athletics",
+     "title": "History (2005 Texas Tech football media guide)",
+     "date": "2005-08",
+     "url": "https://texastech.com/documents/download/2005/8/29/05mediaguide-history.pdf",
+     "locator": "History section",
+     "restriction": "OFFICIAL"
     }
    ],
    "filing": "held: one or more hosts await the owner's source-register review"

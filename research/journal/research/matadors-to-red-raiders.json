@@ -69,6 +69,17 @@
    "restriction": "WIKI",
    "publisher": "Wikipedia",
    "access": "search extract (independent fact-check, 2026-12-30)"
+  },
+  "tt-1934": {
+   "institution": "Texas Tech Athletics",
+   "title": "Game center: Texas Tech at Loyola, October 26, 1934",
+   "date": "1934-10-26",
+   "url": "https://texastech.com/game-center/2521",
+   "locator": "game record",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "Texas Tech Athletics",
+   "access": "search extract (independent fact-check, second pass, 2026-12-30)"
   }
  },
  "claims": {
@@ -157,7 +168,7 @@
    ]
   },
   "origin": {
-   "text": "Two origins are recorded for the name: Parris's newspaper usage, and a Los Angeles writer who called Tech a red raiding team after it beat Loyola in its scarlet uniforms on October 26, 1934.",
+   "text": "Two origins are recorded for the name: Parris's newspaper usage, and a Los Angeles writer who called Tech a red raiding team after its game against Loyola on October 26, 1934.",
    "status": "disputed",
    "sources": [
     "media-guide-2005",
@@ -170,12 +181,27 @@
     },
     {
      "source": "wiki-ttu-raiders",
-     "says": "a Los Angeles writer's description after the 26 October 1934 win over Loyola"
+     "says": "a Los Angeles writer's description after the 26 October 1934 game against Loyola (the source reports it as a Tech win; Tech's records list a loss)"
     }
    ],
    "values": [
     26,
     1934
+   ]
+  },
+  "loyola-1934": {
+   "text": "Texas Tech's own records list the October 26, 1934 game at Loyola, in Los Angeles, as a 12-7 loss.",
+   "status": "established",
+   "basis": "official_record",
+   "sources": [
+    "tt-1934",
+    "media-guide-2005"
+   ],
+   "values": [
+    26,
+    1934,
+    12,
+    7
    ]
   }
  },

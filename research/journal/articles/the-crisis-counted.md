@@ -93,7 +93,7 @@ On October 9, 1905, Theodore Roosevelt called representatives of Harvard, Yale a
 
 The most famous detail has the thinnest support. A popular story holds that a photograph or report of the Swarthmore lineman Bob Maxwell's injuries, from a 1905 game against Penn, moved Roosevelt to act, and Watterson questions it.[^maxwell]
 
-The reorganization that followed is well documented. Henry MacCracken, chancellor of New York University, convened 13 schools on December 9, 1905, and 62 on December 28, when they formed the Intercollegiate Athletic Association of the United States.[^meetings] Its rules committee approved the forward pass, required six men on the offensive line and set a first down at 10 yards; its constitution followed on March 31, 1906.[^rules][^const]
+The reorganization that followed is well documented. Henry MacCracken, chancellor of New York University, convened 13 schools on December 9, 1905, and 62 on December 28, when they formed the Intercollegiate Athletic Association of the United States.[^meetings] The combined rules committee approved the forward pass, required six men on the offensive line and set a first down at 10 yards; its constitution followed on March 31, 1906.[^rules][^const]
 
 The association had 67 members by 1909 and took the name National Collegiate Athletic Association in 1910.[^rename] The deaths had not stopped. The NCAA's history counts 33 football deaths in 1909, other tallies count 26 to 32, and the rules were changed again.[^deaths1909]
 

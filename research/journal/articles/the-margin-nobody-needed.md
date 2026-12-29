@@ -75,7 +75,7 @@ The background is baseball. John Heisman coached Tech's baseball team as well as
 
 Cumberland University, of Lebanon, Tennessee, had by then dropped football.[^lebanon][^contract] It had not, however, dropped the contract. Rather than pay a reported $3,000 forfeit, it sent a team of students to Atlanta and accepted a $500 guarantee.[^contract] On paper, the college came out ahead. The accounting on the field went the other way.
 
-Tech led 63-0 after the first quarter, according to the usual account, and the later quarters were shortened.[^q1] The shortened quarters were the game's one concession, and the clock was the only party that received it.
+Tech led 63-0 after the first quarter, according to one account, and the later quarters were shortened.[^q1] The shortened quarters were the game's one concession, and the clock was the only party that received it.
 
 Why Heisman kept scoring is the question that made the game famous. The baseball grudge is the usual answer. Another account says he wanted to show how silly it was to rank teams by points scored. Heisman's own reasoning is not documented, so both remain explanations rather than findings.[^motive]
 

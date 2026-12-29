@@ -41,6 +41,10 @@
   "origin": {
    "source": "matadors-to-red-raiders/origin",
    "supports": "Two origins are recorded for the name"
+  },
+  "loyola": {
+   "source": "matadors-to-red-raiders/loyola-1934",
+   "supports": "Tech's records list the October 26, 1934 game at Loyola as a 12-7 loss"
   }
  },
  "research_requests": [
@@ -76,6 +80,6 @@ The athletics department's own history spells him Parrish and credits him with t
 
 The school's colors were settled in 1926, and for the first years of Pete Cawthon's tenure as head coach and athletic director, which ran from 1930 to 1940, the ledger shows a team in those colors playing under a Spanish name.[^colors][^cawthon]
 
-Cawthon's teams travelled. The Handbook of Texas records that in the fall of 1934 he dressed them in red satin uniforms and scheduled games across the nation, and that sportswriters began calling the Matadors the Red Raiders.[^chronology] A second origin belongs to that same season: after Texas Tech beat Loyola on October 26, 1934, a Los Angeles writer described a red raiding team, and some accounts credit the name to that phrase.[^origin]
+Cawthon's teams travelled. The Handbook of Texas records that in the fall of 1934 he dressed them in red satin uniforms and scheduled games across the nation, and that sportswriters began calling the Matadors the Red Raiders.[^chronology] A second origin belongs to that same season: after Texas Tech played Loyola in Los Angeles on October 26, 1934, a Los Angeles writer described a red raiding team, and some accounts credit the name to that phrase.[^origin] Tech's own records list that game as a 12-7 loss, so whatever the writer saw, it was not a win.[^loyola]
 
-The date of the formal change is as unsettled as the origin, with the athletics history giving 1936 and other published accounts 1937.[^chronology] The ledger is clearer about the order of events than about the dates. The name was in print by 1932 and on red satin by 1934, and both came before either of the years given for the change.[^parris][^chronology]
+The date of the formal change is as unsettled as the origin, with the athletics history giving 1936 and other published accounts 1937.[^chronology] The ledger is clearer about the order of events than about the dates. The name was in print by 1932, and the team was in red satin by 1934, both before either of the years given for the change.[^parris][^chronology]

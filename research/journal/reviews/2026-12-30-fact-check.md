@@ -61,3 +61,33 @@ These are carried as research requests in the article headers.
 ## Second pass
 
 The revised articles were re-checked by a separate independent agent. The results are below.
+
+**Reviewer:** a separate independent agent. It compared each revision with its first draft and with the research
+records, and checked new facts through search extracts.
+
+**Verdicts:**
+- PASS: *Twelve Points Down in Pasadena*, *Seventy-One Thousand*, *The Brand Came Second*, *The Crisis, Counted*.
+- PASS WITH CORRECTIONS: the other six.
+
+All 23 first-pass findings were confirmed as reflected in the article text. The second-pass findings were all
+applied, and the catalog records them as version 3 of the affected articles.
+
+| Article | Finding | Disposition |
+|---|---|---|
+| The Rider Before the Rider | "The prank had acquired a costume" is contradicted by the archive record: Tate rode in 1936 in boots, a mask and a scarlet cape. | `ghost-rider-1936` now records the costume, and the article says the borrowed boots and cape became an approved costume. |
+| The Rider Before the Rider | The program history itself gives "Tony or Silver". | Added as the disputed claim `horse-name`, and the set-aside note was corrected. "Dare" became "prank", matching the sources. |
+| Before They Were Red Raiders | **Error:** Tech *lost* the 26 Oct 1934 game at Loyola, 12-7, by its own records. The Wikipedia variant said it won. | Added `loyola-1934` (Texas Tech game record and media guide). The article gives the loss, and the variant notes the discrepancy. |
+| Before They Were Red Raiders | "On red satin by 1934" read as if the name was on the uniforms. | Reworded. |
+| The Pass Was Already Legal | **Error:** 1913 was the *second* season under the 1912 rules, not the first. The yards-per-completion arithmetic was cited to the rules rather than the passing line. | Both corrected. |
+| The Pass Was Already Legal | The Cochems precedent was stated flatly while the claim was single-source. | Corroborated: Wikipedia's Cochems and Dorais articles and West Virginia University's CFB150 history, with Dorais in 1952 saying Cochems deserved the credit. Now established. |
+| Forty-Nine to Nothing | "Decided not to have another one" overclaimed. "The usual account" upgraded a single-source claim. | "Not to hold another for fourteen years"; "according to one account". |
+| Six to Nothing | "The Crimson counted" implied a contemporary count. | Now "The Harvard Crimson has put the crowd at…", since the source is a 2011 retrospective. |
+| The Margin Nobody Needed | "The usual account" upgraded a single-source claim. | Now "according to one account". |
+| The Crisis, Counted | The 1906 changes came from the amalgamated committee. | Now "the combined rules committee". |
+| Seventy-One Thousand | Optional: one sentence was uncited. | Cited to `doubt`. |
+
+**Not independently confirmed by either reviewer**, and relied on from the research records:
+- the Birmingham News's 60 yards;
+- the 1902 crowd figures;
+- the 26–32 range for 1909 deaths;
+- Notre Dame's 13 of 17.

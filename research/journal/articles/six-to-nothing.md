@@ -75,7 +75,7 @@ Six to nothing.[^result]
 
 October 29, 1921. Harvard Stadium. Centre College, of Danville, Kentucky, against Harvard.[^result] One year earlier the same two teams had met, and Harvard had won 31-14.[^r1920]
 
-Centre's own records say the Associated Press billed the rematch as the Game of the Century.[^billing] The Crimson counted more than forty thousand in the stands, and Centre counted forty-five thousand.[^crowd]
+Centre's own records say the Associated Press billed the rematch as the Game of the Century.[^billing] The Harvard Crimson has put the crowd at more than forty thousand; Centre's records say forty-five thousand.[^crowd]
 
 One run settled it. Bo McMillin, 32 yards, early in the second half.[^td] Nothing else crossed the line, for either side, all day.
 
