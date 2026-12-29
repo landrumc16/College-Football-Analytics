@@ -53,12 +53,11 @@ def test_committed_manifest_matches_the_files_while_they_are_in_the_repository()
 
 
 def test_migration_workflow_is_manual_and_verifies_before_any_removal():
-    import yaml
-    wf = yaml.safe_load((ROOT / ".github/workflows/knowledge-private-migration.yml").read_text())
-    assert list(wf[True]) == ["workflow_dispatch"]                 # no schedule
     text = (ROOT / ".github/workflows/knowledge-private-migration.yml").read_text()
+    trigger = text.split("\non:\n", 1)[1].split("\n\n", 1)[0]
+    assert trigger.strip() == "workflow_dispatch:"                    # manual only: no schedule, push or pull_request
     assert "must be private" in text and "verify --dir" in text and "Catalogs identical" in text
-    assert wf["defaults"]["run"]["shell"] == "bash"                # pipefail: a failed copy or check fails the job
+    assert "defaults:\n  run:\n    shell: bash" in text              # pipefail: a failed copy or check fails the job
     assert '"fingerprint"' in text and "kb-without.json differ" in text   # content comparison with a negative control
 
 
