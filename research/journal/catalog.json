@@ -488,6 +488,26 @@
       "costume": "masked-rider/costume",
       "now": "masked-rider/sixty-fourth"
      }
+    },
+    {
+     "version": 4,
+     "date": "2026-12-30",
+     "sha256": "d6c686536351da3df84c573b91c6c53f2b53e83a5afad5043caab91a5616affd",
+     "digest": "content",
+     "note": "Extended and rewritten on 2026-12-31 (media pass) with newly researched material, after two independent fact-check passes and a blind editorial evaluation (research/journal/reviews/2026-12-31-*).",
+     "citations": {
+      "ghost": "masked-rider/ghost-rider-1936",
+      "hname": "masked-rider/horse-name",
+      "lamb": "masked-rider/lamb-idea",
+      "horse": "masked-rider/horse-variants",
+      "weaver": "masked-rider/weaver-chose",
+      "fulton": "masked-rider/first-official-ride",
+      "costume": "masked-rider/costume",
+      "now": "masked-rider/sixty-fourth",
+      "livehorse": "masked-rider/live-horse-first",
+      "lynch": "masked-rider/first-woman",
+      "lynchname": "masked-rider/lynch-spelling"
+     }
     }
    ],
    "title": "The Rider Before the Rider",
@@ -496,7 +516,7 @@
     "Texas Tech"
    ],
    "angle": "mascot origins and the line between record and legend",
-   "opening": "on september at a home",
+   "opening": "somebody had to borrow the",
    "status": "accepted_by_gates",
    "research_requests": [
     {
@@ -516,6 +536,14 @@
     {
      "kind": "independent fact and citation check",
      "record": "research/journal/reviews/2026-12-30-fact-check.md"
+    },
+    {
+     "kind": "independent fact and citation check, two passes (media pass)",
+     "record": "research/journal/reviews/2026-12-31-fact-check.md"
+    },
+    {
+     "kind": "blind editorial evaluation (media pass)",
+     "record": "research/journal/reviews/2026-12-31-blind-evaluation.md"
     }
    ]
   },
@@ -568,6 +596,25 @@
       "origin": "matadors-to-red-raiders/origin",
       "loyola": "matadors-to-red-raiders/loyola-1934"
      }
+    },
+    {
+     "version": 4,
+     "date": "2026-12-30",
+     "sha256": "96adc7a7265e540928ec19d3f37f10746bb1600298aa4bca4079d508ab044f81",
+     "digest": "content",
+     "note": "Extended and rewritten on 2026-12-31 (media pass) with newly researched material, after two independent fact-check passes and a blind editorial evaluation (research/journal/reviews/2026-12-31-*).",
+     "citations": {
+      "parris": "matadors-to-red-raiders/parrish-1932",
+      "matadors": "matadors-to-red-raiders/matadors",
+      "freeland": "matadors-to-red-raiders/freeland-credit",
+      "colors": "matadors-to-red-raiders/colors",
+      "cawthon": "matadors-to-red-raiders/cawthon-tenure",
+      "chronology": "matadors-to-red-raiders/chronology",
+      "origin": "matadors-to-red-raiders/origin",
+      "loyola": "matadors-to-red-raiders/loyola-1934",
+      "dogies": "matadors-to-red-raiders/dogies",
+      "garb": "matadors-to-red-raiders/colors-garb"
+     }
     }
    ],
    "title": "Before They Were Red Raiders",
@@ -576,7 +623,7 @@
     "Texas Tech"
    ],
    "angle": "nickname origins",
-   "opening": "in a lubbock sports editor",
+   "opening": "in texas tech was a",
    "status": "accepted_by_gates",
    "research_requests": [
     {
@@ -600,6 +647,14 @@
     {
      "kind": "independent fact and citation check",
      "record": "research/journal/reviews/2026-12-30-fact-check.md"
+    },
+    {
+     "kind": "independent fact and citation check, two passes (media pass)",
+     "record": "research/journal/reviews/2026-12-31-fact-check.md"
+    },
+    {
+     "kind": "blind editorial evaluation (media pass)",
+     "record": "research/journal/reviews/2026-12-31-blind-evaluation.md"
     }
    ]
   },
@@ -1229,6 +1284,260 @@
     {
      "kind": "independent fact and citation check",
      "record": "research/journal/reviews/2026-12-30-fact-check.md"
+    }
+   ]
+  },
+  "a-doorstop-from-california": {
+   "versions": [
+    {
+     "version": 1,
+     "date": "2026-12-31",
+     "sha256": "636c3a5dffc5125454cbe6eb62f58906a2edbc0dc57ea6b768643e881865a11f",
+     "digest": "content",
+     "note": "First catalogued version, already revised after two independent fact-check passes and a blind editorial evaluation (research/journal/reviews/2026-12-31-*); an intermediate version is preserved in commit e2852397 (the text after the first fact-check pass; the unreviewed first drafts were not committed).",
+     "citations": {
+      "origin": "howards-rock/origin",
+      "when": "howards-rock/when-given",
+      "door": "howards-rock/doorstop",
+      "debut": "howards-rock/debut",
+      "rub": "howards-rock/rubbing",
+      "ingram": "howards-rock/interruption",
+      "vandal": "howards-rock/vandalism",
+      "two": "howards-rock/two-rocks",
+      "mcmillian": "howards-rock/death-valley-name",
+      "why": "howards-rock/name-why",
+      "cemetery": "howards-rock/cemetery"
+     }
+    }
+   ],
+   "title": "A Doorstop From California",
+   "voice": "old_sportswriter",
+   "subjects": [
+    "Clemson"
+   ],
+   "angle": "traditions; stadiums",
+   "opening": "every great religion needs a",
+   "status": "accepted_by_gates",
+   "research_requests": [
+    {
+     "question": "What did newspapers report of Howard's 110 percent remark in 1967?",
+     "why": "The condition is quoted from later accounts, not a contemporary one."
+    },
+    {
+     "question": "What became of the second rock?",
+     "why": "One university account says there were two."
+    }
+   ],
+   "independent_reviews": [
+    {
+     "kind": "independent fact and citation check, two passes",
+     "record": "research/journal/reviews/2026-12-31-fact-check.md"
+    },
+    {
+     "kind": "blind editorial evaluation",
+     "record": "research/journal/reviews/2026-12-31-blind-evaluation.md"
+    }
+   ]
+  },
+  "the-streak-counts-tickets": {
+   "versions": [
+    {
+     "version": 1,
+     "date": "2026-12-31",
+     "sha256": "88eef4e1ee3e4bb16853479a060dd7e3321584f6e7b806e4209a18734946242f",
+     "digest": "content",
+     "note": "First catalogued version, already revised after two independent fact-check passes and a blind editorial evaluation (research/journal/reviews/2026-12-31-*); an intermediate version is preserved in commit e2852397 (the text after the first fact-check pass; the unreviewed first drafts were not committed).",
+     "citations": {
+      "start": "nebraska-sellouts/start",
+      "crowd": "nebraska-sellouts/crowd-1962",
+      "devaney": "nebraska-sellouts/devaney",
+      "def": "nebraska-sellouts/definition",
+      "bulk": "nebraska-sellouts/bulk",
+      "record": "nebraska-sellouts/record",
+      "400": "nebraska-sellouts/400th",
+      "count": "nebraska-sellouts/count-varies",
+      "fanless": "nebraska-sellouts/fanless-2020",
+      "homecoming": "nebraska-sellouts/homecoming"
+     }
+    }
+   ],
+   "title": "The Streak Counts Tickets",
+   "voice": "chronicler",
+   "subjects": [
+    "Nebraska"
+   ],
+   "angle": "traditions; stadiums; fan culture",
+   "opening": "on november missouri came to",
+   "status": "accepted_by_gates",
+   "research_requests": [
+    {
+     "question": "What is Nebraska's own current official count?",
+     "why": "Published totals differ by source and date."
+    },
+    {
+     "question": "What was Memorial Stadium's capacity in 1962, from a university source?",
+     "why": "It would show how the streak grew with the building."
+    }
+   ],
+   "independent_reviews": [
+    {
+     "kind": "independent fact and citation check, two passes",
+     "record": "research/journal/reviews/2026-12-31-fact-check.md"
+    },
+    {
+     "kind": "blind editorial evaluation",
+     "record": "research/journal/reviews/2026-12-31-blind-evaluation.md"
+    }
+   ]
+  },
+  "they-planted-privet": {
+   "versions": [
+    {
+     "version": 1,
+     "date": "2026-12-31",
+     "sha256": "fb43250a0aa9a726c4693027cc89bb0085256699e3e8bbe0ee900612de679548",
+     "digest": "content",
+     "note": "First catalogued version, already revised after two independent fact-check passes and a blind editorial evaluation (research/journal/reviews/2026-12-31-*); an intermediate version is preserved in commit e2852397 (the text after the first fact-check pass; the unreviewed first drafts were not committed).",
+     "citations": {
+      "martin": "sanford-hedges/martin",
+      "martinyear": "sanford-hedges/martin-year",
+      "later": "sanford-hedges/later-removals",
+      "privet": "sanford-hedges/privet",
+      "which": "sanford-hedges/which-privet",
+      "opening": "sanford-hedges/opening",
+      "phrase": "sanford-hedges/phrase",
+      "olympics": "sanford-hedges/olympics",
+      "nurseries": "sanford-hedges/nurseries",
+      "diseased": "sanford-hedges/diseased"
+     }
+    }
+   ],
+   "title": "They Planted Privet",
+   "voice": "folklorist",
+   "subjects": [
+    "Georgia",
+    "Yale"
+   ],
+   "angle": "traditions; stadiums",
+   "opening": "georgia's hedges began somewhere else",
+   "status": "accepted_by_gates",
+   "research_requests": [
+    {
+     "question": "Where does the phrase between the hedges first appear in print?",
+     "why": "Grantland Rice is often credited; no primary document has been cited."
+    },
+    {
+     "question": "When was the current generation of hedges planted?",
+     "why": "Accounts of recent replantings differ."
+    }
+   ],
+   "independent_reviews": [
+    {
+     "kind": "independent fact and citation check, two passes",
+     "record": "research/journal/reviews/2026-12-31-fact-check.md"
+    },
+    {
+     "kind": "blind editorial evaluation",
+     "record": "research/journal/reviews/2026-12-31-blind-evaluation.md"
+    }
+   ]
+  },
+  "what-the-needle-recorded": {
+   "versions": [
+    {
+     "version": 1,
+     "date": "2026-12-31",
+     "sha256": "cd7873b2fea3115591e663e1101e532e92ccd3c5d2b4ebf0c6a4869bc1ed0a72",
+     "digest": "content",
+     "note": "First catalogued version, already revised after two independent fact-check passes and a blind editorial evaluation (research/journal/reviews/2026-12-31-*); an intermediate version is preserved in commit e2852397 (the text after the first fact-check pass; the unreviewed first drafts were not committed).",
+     "citations": {
+      "result": "earthquake-game/result",
+      "play": "earthquake-game/play",
+      "clock": "earthquake-game/clock",
+      "dd": "earthquake-game/down-distance",
+      "crowd": "earthquake-game/crowd",
+      "seis": "earthquake-game/seismograph",
+      "milner": "earthquake-game/milner",
+      "noquake": "earthquake-game/not-quake",
+      "lore": "earthquake-game/lore",
+      "duration": "earthquake-game/duration"
+     }
+    }
+   ],
+   "title": "What the Needle Recorded",
+   "voice": "investigator",
+   "subjects": [
+    "LSU",
+    "Auburn"
+   ],
+   "angle": "historic games; stadiums",
+   "opening": "the claim is that a",
+   "status": "accepted_by_gates",
+   "research_requests": [
+    {
+     "question": "Can the seismogram, or a Louisiana Geological Survey description of it, be located?",
+     "why": "The trace itself is the primary evidence; every account relies on retellings of it."
+    },
+    {
+     "question": "What does the official play-by-play give as the down and distance?",
+     "why": "Accounts disagree."
+    }
+   ],
+   "independent_reviews": [
+    {
+     "kind": "independent fact and citation check, two passes",
+     "record": "research/journal/reviews/2026-12-31-fact-check.md"
+    },
+    {
+     "kind": "blind editorial evaluation",
+     "record": "research/journal/reviews/2026-12-31-blind-evaluation.md"
+    }
+   ]
+  },
+  "written-in-a-hotel-room": {
+   "versions": [
+    {
+     "version": 1,
+     "date": "2026-12-31",
+     "sha256": "f973542f54814c202eef73a80cf949f71114182a6709361e81fce851602df856",
+     "digest": "content",
+     "note": "First catalogued version, already revised after two independent fact-check passes and a blind editorial evaluation (research/journal/reviews/2026-12-31-*); an intermediate version is preserved in commit e2852397 (the text after the first fact-check pass; the unreviewed first drafts were not committed).",
+     "citations": {
+      "written": "rocky-top/written",
+      "minutes": "rocky-top/minutes",
+      "osborne": "rocky-top/osborne",
+      "anderson": "rocky-top/anderson",
+      "band": "rocky-top/band-1972",
+      "chose": "rocky-top/who-chose",
+      "state": "rocky-top/state-song",
+      "rights": "rocky-top/rights",
+      "about": "rocky-top/not-about-ut"
+     }
+    }
+   ],
+   "title": "Written in a Hotel Room",
+   "voice": "bard",
+   "subjects": [
+    "Tennessee",
+    "Alabama"
+   ],
+   "angle": "traditions; music; regional culture",
+   "opening": "a hotel room in gatlinburg",
+   "status": "accepted_by_gates",
+   "research_requests": [
+    {
+     "question": "How did newspapers report the band's first performance in 1972?",
+     "why": "A contemporary account would date and describe the moment."
+    }
+   ],
+   "independent_reviews": [
+    {
+     "kind": "independent fact and citation check, two passes",
+     "record": "research/journal/reviews/2026-12-31-fact-check.md"
+    },
+    {
+     "kind": "blind editorial evaluation",
+     "record": "research/journal/reviews/2026-12-31-blind-evaluation.md"
     }
    ]
   }

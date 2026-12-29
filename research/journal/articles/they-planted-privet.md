@@ -65,21 +65,30 @@
    "question": "When was the current generation of hedges planted?",
    "why": "Accounts of recent replantings differ."
   }
+ ],
+ "revision_note": "First catalogued version, already revised after two independent fact-check passes and a blind editorial evaluation (research/journal/reviews/2026-12-31-*); an intermediate version is preserved in commit e2852397 (the text after the first fact-check pass; the unreviewed first drafts were not committed).",
+ "reviews": [
+  {
+   "kind": "independent fact and citation check, two passes",
+   "record": "research/journal/reviews/2026-12-31-fact-check.md"
+  },
+  {
+   "kind": "blind editorial evaluation",
+   "record": "research/journal/reviews/2026-12-31-blind-evaluation.md"
+  }
  ]
 }
 ---
-Most college football traditions are local to the bone. Georgia's hedges began somewhere else entirely, in Pasadena, beside a field ringed with roses.
+Georgia's hedges began somewhere else entirely: in Pasadena, beside a field ringed with roses.
 
-The man credited with the idea is Charlie Martin, who worked for Georgia's athletic department and saw the rosebushes around the field at the Rose Bowl.[^martin] Most accounts date that visit to 1926; one says 1927.[^martinyear] He wanted the same thing for the stadium Georgia was about to build. The horticulturists in Athens told him, in effect, that Georgia was not California. Roses would not thrive there. So the university planted privet instead.[^privet] The most famous plants in Southern football are, in origin, a substitution.
+The man credited with the idea is Charlie Martin, who worked for Georgia's athletic department and saw the rosebushes around the field at the Rose Bowl.[^martin] Accounts date that visit to 1926, to 1927, or, in one groundskeeper's memory, to 1929.[^martinyear] He wanted the same thing for the stadium Georgia was about to build. The horticulturists in Athens told him, in effect, that Georgia was not California. Roses would not thrive there. So the university planted privet instead.[^privet] The most famous plants in Southern football are, in origin, a substitution.
 
-Even the substitute is argued over. The football media guide calls it English privet. The university's own alumni association, and a county extension agent, say Chinese privet.[^which] It is a small dispute, but a characteristic one. Traditions gather certainty in the telling, and the details underneath them often stay loose.
+Even the substitute is argued over. The football media guide calls it English privet. The university's own alumni association, and a county extension agent, say Chinese privet.[^which] For a plant that has stood at the edge of a famous field for nearly a century, it is remarkably hard to name.
 
-The hedges were in the ground for the stadium's first game, on October 12, 1929, when Georgia beat Yale 15-0.[^opening] The visitors from New Haven matter to the story. Yale, in this reading, stood for football's old order, and bringing them south to open a stadium looks like a statement about where the sport was headed. The privet stood at the edge of the field for it.
+The hedges were in the ground for the stadium's first game, on October 12, 1929, when Georgia beat Yale 15-0.[^opening] The phrase came later. A sportswriter previewing a home game wrote that Georgia would have its opponent between the hedges, and the words stuck. Who that writer was is not settled. Grantland Rice is the name most often given, but no one has produced the original column, and the attribution is better treated as a good story than a documented one.[^phrase]
 
-The phrase came later. A sportswriter previewing a home game wrote that Georgia would have its opponent between the hedges, and the words stuck. Who that writer was is not settled. Grantland Rice is the name most often given, but no one has produced the original column, and the attribution is better treated as a good story than a documented one.[^phrase]
+The strangest chapter came in 1996. Sanford Stadium hosted Olympic soccer, and soccer needed a wider field than football. The hedges had to go. Many fans had not been told, and when they found out, they were not pleased.[^olympics] What they did not know was that cuttings had already been taken and grown at two off-campus nurseries, both run by alumni. After the Games, the young hedges came home and were planted where the old ones had stood.[^nurseries] It was not the last move. The hedges came out again during stadium construction in 2017, and in 2024 restored plants from the same line went back in.[^later]
 
-The strangest chapter came in 1996. Sanford Stadium hosted Olympic soccer, and soccer needed a wider field than football. The hedges had to go. Many fans had not been told, and when they found out, they were not pleased.[^olympics] What they did not know was that cuttings had already been taken and grown at two off-campus nurseries, both run by alumni. After the Games, the young hedges came home and were planted where the old ones had stood.[^nurseries] It was not the last move. The hedges came out again during a renovation in 2017 and 2018, and a new generation went in in 2024.[^later]
+There is a coda that may or may not be true. Several accounts say the original hedges were infested with nematodes, microscopic worms, so their removal for the Olympics was timely anyway.[^diseased] None of them shows the evidence, and the story has the shape of something told afterward to make a loss easier.
 
-There is a coda that may or may not be true. One account says the original hedges were infested with nematodes, microscopic worms, so their removal was timely anyway.[^diseased] No second source confirms it, and it has the shape of a story told afterward to make a loss easier.
-
-What is recorded is enough. A man saw roses in California, was told they would fail in Georgia, and planted the next best thing. The next best thing became the name of the place.
+A man saw roses in California, was told they would fail in Georgia, and planted the next best thing. The next best thing became the name of the place.

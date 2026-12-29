@@ -69,7 +69,7 @@
    "why": "A competing origin, known here only from a tertiary source."
   }
  ],
- "revision_note": "Extended on 2026-12-31 with newly researched material (media pass); the 2026-12-30 text was revised after the independent fact-check and blind editorial evaluation (research/journal/reviews/2026-12-30-*).",
+ "revision_note": "Extended and rewritten on 2026-12-31 (media pass) with newly researched material, after two independent fact-check passes and a blind editorial evaluation (research/journal/reviews/2026-12-31-*).",
  "reviews": [
   {
    "kind": "blind editorial evaluation (first draft)",
@@ -78,18 +78,24 @@
   {
    "kind": "independent fact and citation check",
    "record": "research/journal/reviews/2026-12-30-fact-check.md"
+  },
+  {
+   "kind": "independent fact and citation check, two passes (media pass)",
+   "record": "research/journal/reviews/2026-12-31-fact-check.md"
+  },
+  {
+   "kind": "blind editorial evaluation (media pass)",
+   "record": "research/journal/reviews/2026-12-31-blind-evaluation.md"
   }
  ]
 }
 ---
-In 1932 a Lubbock sports editor named Collier Parris called the football team the Red Raiders from Texas Tech, and in doing so gave a name to a program that officially had another one.[^parris]
+In 1925 Texas Tech was a new college on the South Plains with a football team and no name for it. A Fort Worth Star-Telegram writer suggested Dogies, the range word for an orphaned calf, a name with a certain West Texas candor about a young school fending for itself, and the athletics department's own history repeats the story.[^dogies] The name the college took instead was Spanish. The same history credits it to the wife of Ewing Young Freeland, the first head coach, who chose Matadors to match the Spanish style of the new campus buildings.[^freeland][^matadors]
 
-The athletics department's own history spells him Parrish and credits him with the change, although his bylines in the Avalanche-Journal read Parris.[^parris] The team he was writing about had been the Matadors since its first seasons, a name the same history credits to the wife of Ewing Young Freeland, the first head coach, who preferred it because of the Spanish influence in the campus architecture.[^matadors][^freeland]
+The colors followed in 1926.[^colors] Red and black, it is said, were picked to suit a matador's traditional dress, though that explanation rests on one source.[^garb] For a few seasons the name, the colors and the architecture all told the same story.
 
-Matadors was not the only candidate. One account records that a Fort Worth Star-Telegram article in February 1925 proposed Dogies, the range word for an orphaned calf, a name with a certain West Texas candour about a new college fending for itself; the athletics department's own history repeats the story, though the 1925 article itself has not been examined for this account.[^dogies] The red and black are said to have been chosen to match a matador's traditional dress, which would tie the colors to the name they outlived, though that explanation also rests on a single source.[^garb]
+Then came Pete Cawthon, head coach and athletic director from 1930 to 1940, whose teams would not stay home.[^cawthon] In 1932 Collier Parris, the Lubbock sports editor, wrote of the Red Raiders from Texas Tech; the athletics history spells him Parrish and credits him with the name.[^parris] Two years later Cawthon put his teams in red satin uniforms and scheduled them across the country, and sportswriters picked up the new name, by the Handbook of Texas's account.[^chronology]
 
-The school's colors were settled in 1926, and for the first years of Pete Cawthon's tenure as head coach and athletic director, which ran from 1930 to 1940, the ledger shows a team in those colors playing under a Spanish name.[^colors][^cawthon]
+The 1934 schedule supplies a second origin story. On October 26 Texas Tech played Loyola in Los Angeles and lost 12-7.[^loyola] Some accounts say a Los Angeles writer called the visitors a red raiding team, and that the phrase stuck.[^origin] Whether the name came from Lubbock or from Los Angeles, it was in print before anyone made it official.
 
-Cawthon's teams travelled. The Handbook of Texas records that in the fall of 1934 he dressed them in red satin uniforms and scheduled games across the nation, and that sportswriters began calling the Matadors the Red Raiders.[^chronology] A second origin belongs to that same season: after Texas Tech played Loyola in Los Angeles on October 26, 1934, a Los Angeles writer described a red raiding team, and some accounts credit the name to that phrase.[^origin] Tech's own records list that game as a 12-7 loss, so whatever the writer saw, it was not a win.[^loyola]
-
-The date of the formal change is as unsettled as the origin, with the athletics history giving 1936 and other published accounts 1937.[^chronology] The ledger is clearer about the order of events than about the dates. The name was in print by 1932, and the team was in red satin by 1934, both before either of the years given for the change.[^parris][^chronology]
+When the college did make it official is itself disputed: 1936 in the athletics history, 1937 elsewhere.[^chronology] By then the Matadors had gone west in red satin and come home with someone else's name for them.

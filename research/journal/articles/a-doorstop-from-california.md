@@ -68,12 +68,23 @@
    "question": "What became of the second rock?",
    "why": "One university account says there were two."
   }
+ ],
+ "revision_note": "First catalogued version, already revised after two independent fact-check passes and a blind editorial evaluation (research/journal/reviews/2026-12-31-*); an intermediate version is preserved in commit e2852397 (the text after the first fact-check pass; the unreviewed first drafts were not committed).",
+ "reviews": [
+  {
+   "kind": "independent fact and citation check, two passes",
+   "record": "research/journal/reviews/2026-12-31-fact-check.md"
+  },
+  {
+   "kind": "blind editorial evaluation",
+   "record": "research/journal/reviews/2026-12-31-blind-evaluation.md"
+  }
  ]
 }
 ---
 Every great religion needs a relic, and every great relic needs a humble beginning. Clemson's came from the shoulder of a road in California.
 
-The name of the stadium came first. Clemson's athletics department credits it to Lonnie McMillian, who coached Presbyterian College in the 1940s and brought his team to Clemson to open the season, year after year.[^mcmillian] Why he called the place Death Valley depends on whom you ask. One Clemson account says it was the beatings. Presbyterian College's version, which Clemson has also printed, says it was the heat.[^why] Both are entirely plausible for an early-September afternoon in the South Carolina upstate. The popular story that the cemetery behind the stands supplied the name is just that, a story, and Clemson's own accounts do not support it.[^cemetery]
+The name of the stadium came first. Clemson's athletics department credits it to Lonnie McMillian, who coached Presbyterian College in the 1940s and brought his team to Clemson to open the season, year after year.[^mcmillian] Why he called the place Death Valley is told two ways. One Clemson account says it was the beatings. Presbyterian College's version, which Clemson has also printed, says it was the heat.[^why] Both are entirely plausible for an early-September afternoon in the South Carolina upstate. The popular story that the cemetery behind the stands supplied the name is just that, a story, and Clemson's own accounts do not support it.[^cemetery]
 
 Some years later a Clemson alumnus named Samuel Columbus Jones was driving through the real Death Valley, the one in California, and did what any loyal graduate with a sense of humor and a trunk would do. He picked up a rock. He gave it to Frank Howard, the Clemson coach, as a joke on the name.[^origin] The joke is dated to the early 1960s by one account and the mid-1960s by another, which is the usual fate of jokes.[^when]
 

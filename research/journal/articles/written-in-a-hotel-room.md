@@ -37,7 +37,7 @@
   },
   "chose": {
    "source": "rocky-top/who-chose",
-   "supports": "Who chose it: Julian, or his assistant Barry McDonald"
+   "supports": "Who chose it: Julian, or his assistant Barry MacDonald"
   },
   "state": {
    "source": "rocky-top/state-song",
@@ -57,6 +57,17 @@
    "question": "How did newspapers report the band's first performance in 1972?",
    "why": "A contemporary account would date and describe the moment."
   }
+ ],
+ "revision_note": "First catalogued version, already revised after two independent fact-check passes and a blind editorial evaluation (research/journal/reviews/2026-12-31-*); an intermediate version is preserved in commit e2852397 (the text after the first fact-check pass; the unreviewed first drafts were not committed).",
+ "reviews": [
+  {
+   "kind": "independent fact and citation check, two passes",
+   "record": "research/journal/reviews/2026-12-31-fact-check.md"
+  },
+  {
+   "kind": "blind editorial evaluation",
+   "record": "research/journal/reviews/2026-12-31-blind-evaluation.md"
+  }
  ]
 }
 ---
@@ -68,7 +79,7 @@ They needed a break.
 
 So they wrote a fast one.
 
-Ten minutes, by one account. Fifteen, by another.[^minutes] Not long enough to finish a cup of coffee. Long enough to write a song about a mountain, and a hideaway, and a life simpler than the one down the hill. Not a word about football. Not one.[^about]
+Ten minutes, by one account. Fifteen, by another.[^minutes] Not long enough to finish a cup of coffee. Long enough to write Rocky Top, a song about a mountain, and a hideaway, and a life simpler than the one down the hill. Not a word about football. Not one.[^about]
 
 That was the first verse of its life.
 
@@ -76,11 +87,9 @@ The second was bluegrass. The Osborne Brothers recorded it before the year was o
 
 Waiting for an autumn afternoon.
 
-1972. Alabama on the schedule. The Pride of the Southland Band, playing something new.[^band] Whose idea it was depends on the telling. The university credits its director, W. J. Julian. A newspaper account says Julian was reluctant, his assistant Barry McDonald insisted, and the song slipped in during a halftime drill.[^chose] Either way, a stadium heard a fast song about a mountain and decided it was about them.
+1972. Alabama on the schedule. The Pride of the Southland Band, playing something new.[^band] Whose idea it was depends on the telling. The university credits its director, W. J. Julian. A newspaper account says Julian was reluctant, his assistant Barry MacDonald insisted, and the song slipped in during a halftime drill.[^chose] Either way, a stadium heard a fast song about a mountain and decided it was about them.
 
-It was not. It still is not. It is about a hideaway in the hills.[^about]
-
-It did not matter.
+It is about a hideaway in the hills.[^about] It did not matter.
 
 In 1982, Tennessee made it a state song.[^state] The university plays it under license from the House of Bryant, the songwriters' family, who still hold the rights.[^rights] And on a fall Saturday in Knoxville the band plays it again, and again, and again: after a first down, after a stop, after a score, until the visitors know every bar of it whether they want to or not.
 
@@ -88,4 +97,4 @@ Two writers. One hotel room. A break between sad songs.
 
 Ten minutes, or fifteen.[^minutes]
 
-That was all it took to give a state its loudest afternoon.
+That was all it took to give Knoxville its Saturday song.

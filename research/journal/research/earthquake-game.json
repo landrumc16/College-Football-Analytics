@@ -37,6 +37,17 @@
    "publisher": "Wikipedia",
    "access": "search extract (manual study)"
   },
+  "lsu-tiger-stadium": {
+   "institution": "LSU Athletics",
+   "title": "Tiger Stadium 100",
+   "date": "n.d.",
+   "url": "https://lsusports.net/tigerstadium100",
+   "locator": "article",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "Louisiana State University",
+   "access": "search extract (manual study)"
+  },
   "advocate": {
    "institution": "The Advocate",
    "title": "There's more to LSU's Earthquake Game than Hodson-to-Fuller",
@@ -88,16 +99,18 @@
    "basis": "corroborated"
   },
   "clock": {
-   "text": "The time left is given as 1:47 by LSU and as 1:41 by The Advocate.",
+   "text": "The time left is given as 1:47 in a 2008 LSU Athletics account and as 1:41 by The Advocate and LSU's Tiger Stadium history.",
    "status": "disputed",
    "sources": [
     "lsu-2008",
-    "advocate"
+    "advocate",
+    "lsu-tiger-stadium"
    ],
    "values": [
     1,
     47,
-    41
+    41,
+    2008
    ],
    "variants": [
     {
@@ -107,8 +120,26 @@
     {
      "source": "advocate",
      "says": "1:41"
+    },
+    {
+     "source": "lsu-tiger-stadium",
+     "says": "1:41"
     }
    ]
+  },
+  "duration": {
+   "text": "LSU's 2008 account quotes Milner saying the trace showed 15 to 20 minutes of recorded ground shaking.",
+   "status": "established",
+   "sources": [
+    "lsu-2008",
+    "wbrz-2018"
+   ],
+   "values": [
+    2008,
+    15,
+    20
+   ],
+   "basis": "corroborated"
   },
   "down-distance": {
    "text": "The play is described as fourth-and-10 by one account and fourth-and-goal by another.",
@@ -184,7 +215,7 @@
    "basis": "corroborated"
   },
   "lore": {
-   "text": "Later retellings enlarge the event, for example into a measured earthquake; much of that lore is apocryphal.",
+   "text": "Later retellings enlarge the event into a measured earthquake with a magnitude; much of that lore is apocryphal.",
    "status": "folklore",
    "sources": [
     "wiki-quake",
