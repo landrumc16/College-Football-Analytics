@@ -1,0 +1,334 @@
+{
+  "release": "B6 step 2: remove the public working-tree copy of the normalized CFBD files",
+  "head_ref": "feat/private-acquired-removal",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {},
+  "removed_exact": {
+    "data/knowledge/acquired/advanced_stats-2014.json": {
+      "sha256": "0b4eca01730cd8e52f3e7dc1209c31f92fa06d1d87efca450960208afa84e8d3",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/advanced_stats-2015.json": {
+      "sha256": "528ef16c967490f35a871c5b8ebcf5b5193a528639a8533407b6b5e55bb63924",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/advanced_stats-2016.json": {
+      "sha256": "344a4613dda8f756696ab34f6eecc90de6d87cb27a3e26efad2eee721ad40875",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/advanced_stats-2017.json": {
+      "sha256": "099ec71977b6d477e31a5084202292e2936704858b20872096a9b7666b504d75",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/advanced_stats-2018.json": {
+      "sha256": "f5734a1b4d1a818396a19f579bf192bf48a237cc52bb31c602cacc17dbe85ebc",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/advanced_stats-2019.json": {
+      "sha256": "bac3f22f13ded8d300d3d048d4348efce0250119529c16c473c4d65ea60d4ea6",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/advanced_stats-2020.json": {
+      "sha256": "37d1820746cb382872e3e2f1aa253bebfb6c8bfb092a1fb5a5cbbf08a42e908b",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/advanced_stats-2021.json": {
+      "sha256": "29ae3c41ffd94aa3ba9ffe1775dbb21b7879c347480d12efb988319447334a44",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/advanced_stats-2022.json": {
+      "sha256": "d7f7910919bc7d2212f389e02402a6881828b30f2926ff91c18a6ec14faa7c18",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/advanced_stats-2023.json": {
+      "sha256": "5680931fa9eb82dd5f61ac701690ce2341e09d83c950d898f9e0f6fcf5e4ec48",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/advanced_stats-2024.json": {
+      "sha256": "f86bf38049ba3e90f9c760b3a6fb8a65262cbc48402daeb23bc1d5fa20331904",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/advanced_stats-2025.json": {
+      "sha256": "4f7b45160a87c92f43d193618190e2a72644181dfd8ceb30a262c25ae7ddf10f",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/fbs_teams-2014.json": {
+      "sha256": "2ac1d3119f8eee0e4dde389a2018721c2b2c114c9f89a01c10b585fe9f8857b7",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/fbs_teams-2015.json": {
+      "sha256": "8e54193c4acfbb68f7f623c697f472c55dd8cffff9c4e6e5ef35dc469fb58d00",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/games-2014.json": {
+      "sha256": "bbef639bf987ce4d2cde901d021d6920823138d1329c8ec27dddb1c2cdb610bc",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/games-2015.json": {
+      "sha256": "18a162fd6f6a100258231c8e517af46e07cf0881eadd6007b3189c276edab544",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/games_post-2014.json": {
+      "sha256": "d4f62199bb66b16d43aaba59c500ca688056d652a159d7bf344435ffb19d688d",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/games_post-2015.json": {
+      "sha256": "fa02a25577e7b9dbba6abf2d4b71558a7daa7aaab6b97d33171f1cf8a1dafbcb",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/home_field.json": {
+      "sha256": "bd62a2503a8e33e46d8cf46d003771335c8e90690e5315f31122a08d6b12d84e",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/plays_per_game.json": {
+      "sha256": "82a5d211da3d3fac381cd6e628989777ef906d6514bbd95249b8661378959fa9",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/portal-2021.json": {
+      "sha256": "33c3f0f072868221346d8da95b370cb435e66b0b4ae1da76290bcdafbe57b4d8",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/portal-2022.json": {
+      "sha256": "145f345ef3792c26bf991d3f9a4f179b7c12dd838c8b616df0415aae7b9e3449",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/portal-2023.json": {
+      "sha256": "22f5b3cbbe46ad4e217912b9aae1eb676f630a183f1c609dd4c2e6cf575996b4",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/portal-2024.json": {
+      "sha256": "575b73089b23dfd3972b7645518bff8ce5d7e21e82657b9863c7230606010f96",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/portal-2025.json": {
+      "sha256": "057fbf740c705c4c4856ccb81e894201726eb4b60dbf3e44b9ff3ffe6c15e60c",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/portal-2026.json": {
+      "sha256": "8e5dd781359fae076be1d8d625d86506d25355d488f168b1677826fa6687c74b",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/rankings-2014.json": {
+      "sha256": "98110b9ac221f0738be44443fd3fa176dd8a5375bbcd7e6de4416b49ca831321",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/rankings-2015.json": {
+      "sha256": "9d98c74fb6315d82865e53c16f7c225d7f189e002e6e7e2619533aea72a36dd1",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/rankings_post-2014.json": {
+      "sha256": "618812ef3c529b8c5ed5d39bdc82ce4fe4e8ba9f332ad33174553547e0bfe439",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/rankings_post-2015.json": {
+      "sha256": "42cada79a6542acaa979db7147220cc1ed4126c66476bc730e88ce634af47c82",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/receipt.json": {
+      "sha256": "2d1e352560335fe88415683d7dedabc75bda3aae4e5987455f6309da861b29ae",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/records-2014.json": {
+      "sha256": "42671626c6d21307f8cd035474a464aae8fa79efdfa1e68c4e30f4ae3a73e135",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/records-2015.json": {
+      "sha256": "58c7527f460910aeaf4aa740986b4101efb15a2f22e06add2874eab2211c3cec",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/returning-2014.json": {
+      "sha256": "a5a99c4a826551450af9e4ebfaca9df9fe0ec687f446b867924ac92141de5bc8",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/returning-2015.json": {
+      "sha256": "bc39eee4babf4590d1e8c7fec35531987d2d8b13b62a7f5503235555e2990a0e",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/returning-2016.json": {
+      "sha256": "c4ea8f9f41935e9395e115f6147f4e5559f1050339a2929cb9f5e01c94975399",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/returning-2017.json": {
+      "sha256": "8bacde761d15496f64326799523b1b8ac8b559ced4ae34899bc21d946620ae11",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/returning-2018.json": {
+      "sha256": "451d6a3f52b9304587d6e8c9c35b20ed67c65d282b6b8abf1faab6445a682aa6",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/returning-2019.json": {
+      "sha256": "eaeff455fa9878485eaaf09d1626113e47fb1c6f164dadbd1574451afeaba179",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/returning-2020.json": {
+      "sha256": "28c56247b10a8b33c57b12938abcc2342d48a4f24aee78be6ed79c31490ed3a6",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/returning-2021.json": {
+      "sha256": "063166f8442f546f0dd2bfe042d5a7fe8586b78e00060d64295dbc1deb44be28",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/returning-2022.json": {
+      "sha256": "ac8bfaba61d59bab0de23ef9648f08a33a0a6ce947ac3797b39424d2db57276c",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/returning-2023.json": {
+      "sha256": "d0f9df4a3d936d9867d186a412315c995e06436341a61b2ea934c3512ecb6172",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/returning-2024.json": {
+      "sha256": "9931ce654932d60b9f674c9f9e54633097a63c5f0b69cd4b0e412b10c82aee78",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/returning-2025.json": {
+      "sha256": "bbe06787e1722026f162ef4f3d2250708cb5b29095ad25f0a2fca33d38691a33",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/season_stats-2014.json": {
+      "sha256": "72ff5107755829de844e6b463fac5f8b092463db9e2596cbc94df4869823e78c",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/season_stats-2015.json": {
+      "sha256": "6fd7a909c4603c36520069d07a8a4e282d484b63b7835c094205e986231fcc0b",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/season_stats-2016.json": {
+      "sha256": "c4ebcef775f26eab2f9240f611cc60e9ef2ac4035e038c6d1ecdeb3d6ac7e66f",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/season_stats-2017.json": {
+      "sha256": "c71cd6cfcae790090ead8a55d0694c8cdcda75e1bb3f9a523f405c1855779ec1",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/season_stats-2018.json": {
+      "sha256": "1bfd54141c77aa9de9677ad50acbb42d7ed214e65bb0ff67e77b585098faa574",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/season_stats-2019.json": {
+      "sha256": "9db343e17b6de4ac29dd4f6b5a61112a7f63f93bada5f70b6c1baa200b438125",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/season_stats-2020.json": {
+      "sha256": "6ef6ac3134671fe90198874a504f1fdc6aadecef0d39ae458edd42fcc373a0ae",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/season_stats-2021.json": {
+      "sha256": "45ac00db481595ae5e4a158973a8dd729d386ac1a6015400bd15b76dffa40f67",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/season_stats-2022.json": {
+      "sha256": "fdaa838f8355d5e2efe4eaf88b12834fc560882692f1cba82b0f16c0ec9a7700",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/season_stats-2023.json": {
+      "sha256": "e552f2c5743d7bcb575d538a0e931bcabd572c8bda6cb77fcf9424af2d755e15",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/season_stats-2024.json": {
+      "sha256": "b38e6c0458b5fca3e2bd08ba6b2717a09ebfe0cb27e77b39227787011ae0d6a4",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/season_stats-2025.json": {
+      "sha256": "cb76fce0af3847193ba13eb5577c01e7c4283e1494ff5979432c36c1d6f10bd3",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/special_teams-2014.json": {
+      "sha256": "3b6a381975035682dff2c016b5c001a272912ce449f88eae41b73713c6a31265",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/special_teams-2015.json": {
+      "sha256": "9bf2eec4b679e8658b95e3da642191e0208166829acb51de200a5bc7be2059bb",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/special_teams-2016.json": {
+      "sha256": "9984b163afc823baefed3bd4b22b073574fb43d63acc98e6bb60cab7803b9b48",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/special_teams-2017.json": {
+      "sha256": "7dda295734db29cab5d0ea227300aa68e9eb91710ed8683892b581f0f453f022",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/special_teams-2018.json": {
+      "sha256": "966721923834cda0724c8d4eb83f6faa056d2c1d34fdac0ee8d6d3eb92c1b868",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/special_teams-2019.json": {
+      "sha256": "1f6c7fc32d16ed7d8e469fab9dcde33a0075c1bba64ce4e29424e2a525779783",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/special_teams-2020.json": {
+      "sha256": "fac371f26bdb08b3a40c9d9dc4406686e9de5649af483c575ecb43222901d63c",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/special_teams-2021.json": {
+      "sha256": "b70f381f302c03370d609d871748b112ae9b7e207d793994a2a5fba39ff10041",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/special_teams-2022.json": {
+      "sha256": "e7d43719444b38361d84bedd89c5533ca75426c7ce8a26c1893ac1bf6eb29e29",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/special_teams-2023.json": {
+      "sha256": "d973742079caa799d2ab5a27cca5e42f9ff59d5c53a03c3e85062bd0be2afc5f",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/special_teams-2024.json": {
+      "sha256": "0d84e94de17cff71497e0891d4e91455dfcd9faea41256e9fb914bedf6959457",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/special_teams-2025.json": {
+      "sha256": "fac23a82a974a0e0011bfb3b7f7506a90c524ef5d5da83a03f14034a62d33045",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/special_teams_plays-2016.json": {
+      "sha256": "2b665e45e87208066f54b6401ecb1f42cad5aa1cc40ff7f877e2bd76426d8044",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/special_teams_plays-2017.json": {
+      "sha256": "0847f257bf42fb6c0fe9d594189cf2e9225feda3f536d463f1aa5d6e8b6dd160",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/special_teams_plays-2018.json": {
+      "sha256": "5283ffe7a0a542bd162927bf2b936abe6e12463eadfa0bb8f9adfb8e774e5039",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/special_teams_plays-2019.json": {
+      "sha256": "a4364cfd083e068e466fd580a9770337fd843eb949bfa2c36ea98d76fd0c2d48",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/special_teams_plays-2020.json": {
+      "sha256": "0daadf16f1b049135b34e2cecb9f7201e5e50e474f88d6938db38bb9dfbc0a51",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/special_teams_plays-2021.json": {
+      "sha256": "2932a82ba4bc7fc133658c595e380e36924ae16d3c30f81b951c1bee9fbe2db9",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/special_teams_plays-2022.json": {
+      "sha256": "76a6d4de799f75fa4b5c64e0d3c39e30706088c2dbfcad4c1629149ea16b1bee",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/special_teams_plays-2023.json": {
+      "sha256": "71c5d05f4e80fb49f3999bfbff2cd0b236c270cc0c1c52a4b1b769189071da13",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/special_teams_plays-2024.json": {
+      "sha256": "a9ee62fd4fcadf994df40875862fe7d1cbb1d941a75eebd104cc8b7f1eeda8af",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/special_teams_plays-2025.json": {
+      "sha256": "904c249d0d6585145dce6997d654e766497b21fe169910e914e27112a86fe6a8",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/special_teams_plays-2026.json": {
+      "sha256": "d610c812ffd377f50536880fc935a9129f14b2c544a9a78d7bc200c6d27a4e27",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    },
+    "data/knowledge/acquired/special_teams_plays-receipt.json": {
+      "sha256": "c809c34e32bdd51a9faa933a7a5e10750211a3e49ea3d5e93c5d78b9ab2fd2f4",
+      "reason": "Normalized CFBD response moved to the private store (B6); verified copy and parallel catalog test in run 52454803276"
+    }
+  }
+}
