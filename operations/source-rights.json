@@ -1,0 +1,122 @@
+{
+  "purpose": "Institute-first commercial architecture (owner-approved 2026-12-29). The Institute keeps every record with its original provenance. The Commercial Division (the advertising-supported commercial domain) publishes only what the commercial gateway (src/cfb_analytics/commercial_gateway.py) finds eligible here. The assessment for each publisher separates six questions: publicly known facts, copyrighted expression, automated-acquisition restrictions, contractual obligations, database-redistribution restrictions and precautionary internal policy. It records the information class that follows and any legal question escalated to the owner. This is a working assessment, not legal advice; the escalated questions need appropriate review.",
+  "reviewed": "2026-12-29",
+  "classes": {
+    "unrestricted_fact": "Publicly known factual information (scores, schedules, announced rankings or seeds) that we publish in our own words and presentation. No expression is copied, and no contract restricts how we acquired it.",
+    "commercially_authorized": "The source's terms or licence expressly permit advertising-supported use; attribution is given where it is asked for.",
+    "research_only": "Institute research and verification may use it, but commercial publication may not: a contract or terms restrict its commercial use, or it is internal analysis input. The Institute keeps it; the Commercial Division never publishes material that depends on it alone.",
+    "unresolved": "Its usage restrictions are not yet established. The Institute keeps it; it is withheld from commercial publication until the owner records a decision."
+  },
+  "publishers": {
+    "CollegeFootballData": {
+      "class": "commercially_authorized",
+      "facts": "Scores, schedules, poll ranks and statistics: factual data",
+      "expression": "None used: we publish no CFBD text",
+      "automated_acquisition": "API access with our own key, the intended use",
+      "contract": "CFBD terms (effective 2026-08-12) expressly permit advertising-supported display; attribution 'Data provided by CollegeFootballData.com' is shown on the contact page",
+      "database_redistribution": "Bulk redistribution is not offered. Raw normalized responses committed to the public repository are blocker B6 (owner decision: move them to the private store)",
+      "internal_policy": "Scope confirmation request prepared (docs/commercial/PERMISSION-REQUESTS.md section 2)",
+      "domains": [
+        "collegefootballdata.com"
+      ]
+    },
+    "College Football Playoff": {
+      "class": "unrestricted_fact",
+      "facts": "The committee's announced rankings and the selected field and seeds: public announcements reported nationally",
+      "expression": "None used: no text, logos or layout copied",
+      "automated_acquisition": "Pages read at release times with an identified client; no robots or terms restriction found",
+      "contract": "No terms of use page located (collegefootballplayoff.com/terms is 404)",
+      "database_redistribution": "Not applicable: 25 ranks and 12 seeds",
+      "internal_policy": "Precautionary: owner to confirm the footer terms",
+      "legal_question": "Q3",
+      "domains": [
+        "collegefootballplayoff.com"
+      ]
+    },
+    "Official athletics calendars": {
+      "class": "unrestricted_fact",
+      "facts": "Final scores and kickoff times of public games",
+      "expression": "None used: we publish the score and a link to the school's own page",
+      "automated_acquisition": "Public ICS/RSS calendar feeds, published for automated subscription; robots.txt checked, paced reads (operations/official-feeds.json)",
+      "contract": "Site terms (most are Sidearm Sports sites) not read; not reachable from the review environment",
+      "database_redistribution": "Not applicable: individual results",
+      "internal_policy": "Provisional until CFBD confirms; precautionary review of the Sidearm terms",
+      "legal_question": "Q4"
+    },
+    "SportsDataverse": {
+      "class": "commercially_authorized",
+      "facts": "Historical play and game data",
+      "expression": "None",
+      "automated_acquisition": "Public release files",
+      "contract": "CC BY 4.0: commercial use permitted with attribution (shown on the contact page)",
+      "database_redistribution": "Permitted under CC BY 4.0 with attribution",
+      "internal_policy": "None"
+    },
+    "NCAA.com": {
+      "class": "research_only",
+      "facts": "The rankings and brackets it shows are public facts, also available from their originators",
+      "expression": "Not used",
+      "automated_acquisition": "Pages read with an identified client; robots.txt allows them",
+      "contract": "NCAA.com Terms of Service (2023-02-21) prohibit 'use for commercial purposes' of NCAA Content and linking by Commercial Sites without written permission. Acquiring from NCAA.com binds us to them",
+      "database_redistribution": "Not applicable",
+      "internal_policy": "Commercial mode stops all NCAA.com reads once advertising is active. Facts that a permitted source independently supplied are published under that source",
+      "permission": "NCAA_COM_AUTHORIZED (written permission requested; docs/commercial/PERMISSION-REQUESTS.md section 1)",
+      "domains": [
+        "ncaa.com"
+      ]
+    },
+    "College Poll Archive": {
+      "class": "unresolved",
+      "facts": "Weekly poll ranks: facts",
+      "expression": "Not used",
+      "automated_acquisition": "Host not reachable from the review environment; terms unread",
+      "contract": "Unknown",
+      "database_redistribution": "Unknown",
+      "internal_policy": "Withheld from commercial publication until the terms are read",
+      "legal_question": "Q2",
+      "domains": [
+        "collegepollarchive.com"
+      ]
+    },
+    "CBS Sports": {
+      "class": "research_only",
+      "facts": "Poll ranks",
+      "expression": "Not used",
+      "automated_acquisition": "robots.txt allows; adapters inactive",
+      "contract": "Terms limit use to 'noncommercial ... personal use' and prohibit republishing without written consent (reviewed 2026-11-30)",
+      "database_redistribution": "Prohibited without consent",
+      "internal_policy": "CBS_POLLS_AUTHORIZED unset; no workflow sets it",
+      "permission": "CBS_POLLS_AUTHORIZED",
+      "domains": [
+        "cbssports.com"
+      ]
+    }
+  },
+  "products": {
+    "AP Top 25": {
+      "class": "unrestricted_fact",
+      "facts": "The weekly ranks are reported nationally as news; we publish ranks only, acquired through CFBD (commercially authorized)",
+      "expression": "No AP text, voter ballots, graphics or marks; we name the poll",
+      "legal_question": "Q1"
+    },
+    "Coaches Poll": {
+      "class": "unrestricted_fact",
+      "facts": "The weekly ranks, reported nationally; acquired through CFBD",
+      "expression": "No USA TODAY or AFCA text, ballots, graphics or marks",
+      "legal_question": "Q1"
+    }
+  },
+  "legal_questions": {
+    "Q1": "Do the AP and the USA TODAY/AFCA owners claim rights in the published poll ranks (as distinct from their articles) that would restrict an advertising-supported site from showing ranks acquired through a licensed data provider? Industry practice is wide republication with attribution; this is a working assumption, not a confirmed position.",
+    "Q2": "Do College Poll Archive's terms permit automated reading and commercial display of factual poll ranks?",
+    "Q3": "Does the College Football Playoff restrict automated reading of its rankings and bracket pages, or commercial reporting of the announced results?",
+    "Q4": "Do the Sidearm Sports terms on school athletics sites restrict automated reading of public calendar feeds for factual scores on an advertising-supported site?"
+  },
+  "publication_rules": [
+    {
+      "id": "poll-reconciled-by-cfbd",
+      "applies_to": "poll snapshot (a JSON object with poll_weeks)",
+      "rule": "For each poll (ap, coaches, cfp): if its {poll}_publisher is not commercially eligible and {poll}_verification is cfbd_reconciled, the published ranks are exactly CFBD's (poll_refresh.reconcile_with_cfbd keeps a free publication only when every row agrees, and otherwise replaces it with CFBD's), so the commercial copy credits CollegeFootballData. Otherwise the commercial copy withholds that poll: its list becomes empty and {poll}_withheld gives the reason. Institute data is never changed."
+    }
+  ]
+}

@@ -113,6 +113,18 @@ jobs:
             echo "::warning::Pages artifact unavailable; mirroring the live GitHub Pages files instead"
             python scripts/cloudflare_mirror.py package --mirror-live "$GITHUB_SITE" --out /tmp/cf-package
           fi
+      - id: gateway
+        name: Commercial gateway (the commercial domain receives only commercially eligible Institute information)
+        # Institute-first architecture (owner-approved 2026-12-29; docs/commercial/INSTITUTE-COMMERCIAL-ARCHITECTURE.md).
+        # While advertising is off this only writes a receipt of what the commercial copy would hold, so the commercial
+        # domain stays identical to GitHub Pages. Once advertising is active it applies the rules of
+        # operations/source-rights.json to the package (and its hashes), and any ineligible provenance no rule handles
+        # fails the run before anything is deployed.
+        if: steps.plan.outputs.action == 'publish'
+        run: |
+          python scripts/commercial_gateway.py --site /tmp/cf-package/site --package-report /tmp/cf-package/package-report.json \
+            --receipt commercial-gateway-receipt.json > /dev/null
+          python3 -c 'import json; r = json.load(open("commercial-gateway-receipt.json")); print("applied:", r["applied"], "clean:", r["clean"], "files:", sorted(r["files"]), "unregistered hosts:", r["unregistered_hosts"])'
       - uses: actions/setup-node@v4
         if: steps.plan.outputs.action == 'publish'
         with:
@@ -188,6 +200,7 @@ jobs:
             cloudflare-mirror-summary.json
             cloudflare-mirror-receipt.json
             commercial-domain-receipt.json
+            commercial-gateway-receipt.json
             /tmp/cf-package/package-report.json
             web/mobile-evidence/
           if-no-files-found: ignore

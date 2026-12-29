@@ -36,9 +36,10 @@ The message runs with the AdSense script. The site's own PostHog consent prompt 
 
 ## Activation, in order (each step needs the owner)
 1. **Prerequisites:** the privacy policy (PR #269) is approved and live, with its date filled in, and Email Routing delivers to `contact@`.
-2. **Restricted sources:**
-   - Clear the commercial guard's findings, or record written NCAA permission (`NCAA_COM_AUTHORIZED`, a repository secret or variable set by the owner).
-   - Then set `"advertising_active": true` in `operations/commercial-mode.json`. CI then requires a clean guard.
+2. **Restricted sources (Institute-first architecture):**
+   - The commercial gateway (`scripts/commercial_gateway.py`, run by the Cloudflare mirror) re-credits or withholds ineligible material in the commercial copy. Its receipt `commercial-gateway-receipt.json` must show `"unhandled": []`.
+   - Then set `"advertising_active": true` in `operations/commercial-mode.json`. CI then requires the commercial copy to be clean, and the mirror fails before deployment if anything is unhandled.
+   - Written NCAA permission (`NCAA_COM_AUTHORIZED`) is optional: without it, NCAA.com is simply not used commercially.
 3. **Review submission:** the owner submits the site in AdSense, which checks the existing `google-adsense-account` meta tag.
 4. **Code activation (after approval):**
    - copy `ads/adsLoader.ts`, `ads/AdSlot.tsx`, `ads/placements.ts` and `ads/consentControls.ts` into `web/src` (consent controls into About & Privacy), and `ads/ads.txt` into `web/public`;
