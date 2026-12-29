@@ -140,3 +140,75 @@ def test_active_guard_checks_published_knowledge_files_with_the_registry(tmp_pat
     run = subprocess.run([sys.executable, str(ROOT / "scripts/commercial_guard.py"), str(site)],
                          capture_output=True, text=True, env=_switch(tmp_path, True))
     assert run.returncode == 1 and json.loads(run.stdout)["gateway_unhandled"][0]["file"] == "knowledge/facts.json"
+
+
+def _cards(sources):
+    return {"current_season": {"season": 2026, "preseason": {"AP": {"sources": sources}, "Coaches": {"sources": sources}}},
+            "programs": [{"team": "Utah", "overall_grade": "B", "current": {"overall_grade": "A"}}]}
+
+
+def test_uncorroborated_preseason_withholds_only_the_current_season_views(tmp_path):
+    site = tmp_path / "site"
+    site.mkdir()
+    (site / "v5-program-report-cards.json").write_text(json.dumps(_cards(["https://www.collegepollarchive.com/a", "https://fbschedules.com/b"])))
+    (site / "hype-ranking-depth.json").write_text(json.dumps({"views": {"completed": {"p": 1}, "current": {"p": 2}}}))
+    (site / "v10-national.json").write_text(json.dumps({"history": {"ranking_movement": {"teams": []}, "other": {"teams": []}}}))
+    (site / "season-report.json").write_text(json.dumps({"rankings": [1]}))
+    report = gw.run(site, apply=True)
+    assert report["current_season_withheld"]
+    # The views derived from the College Poll Archive history fail closed until corroborated (derived provenance).
+    assert {x["file"] for x in report["unhandled"]} == {"hype-ranking-depth.json", "v5-program-report-cards.json"}
+    cards = json.loads((site / "v5-program-report-cards.json").read_text())
+    assert "current_season" not in cards and "current" not in cards["programs"][0] and cards["current_season_withheld"]
+    assert cards["programs"][0]["overall_grade"] == "B"                         # completed seasons stay
+    depth = json.loads((site / "hype-ranking-depth.json").read_text())
+    assert list(depth["views"]) == ["completed"]
+    national = json.loads((site / "v10-national.json").read_text())
+    assert "ranking_movement" not in national["history"] and "other" in national["history"]    # derived provenance
+    assert "season-report.json" not in report["files"]
+
+
+def test_an_eligible_preseason_source_keeps_the_current_season():
+    out, actions = gw.transform(_cards(["https://www.collegepollarchive.com/a",
+                                        "https://api.collegefootballdata.com/rankings?year=2026&seasonType=regular"]),
+                                BLOCKED, gw.eligible_domains(RIGHTS))
+    assert "current_season" in out and out["current_season"]["preseason"]["AP"]["sources"][-1].startswith("https://api.")
+    assert all(a["rule"] != "uncorroborated-preseason" for a in actions)
+
+
+def test_views_derived_from_an_unresolved_archive_are_withheld_or_fail_closed(tmp_path):
+    site = tmp_path / "site"
+    site.mkdir()
+    (site / "v10-national.json").write_text(json.dumps({"history": {"ranking_movement": {}, "comparisons": {}, "conference_strength": {}}}))
+    (site / "hype-ranking-depth.json").write_text(json.dumps({"views": {"completed": {}}}))
+    report = gw.run(site, apply=True)
+    national = json.loads((site / "v10-national.json").read_text())["history"]
+    assert set(national) == {"conference_strength", "ranking_movement_withheld", "comparisons_withheld"}
+    assert [u["file"] for u in report["unhandled"]] == ["hype-ranking-depth.json"] and not report["clean"]
+
+
+def test_a_corroboration_releases_only_archives_it_matched_byte_for_byte(tmp_path):
+    registry = json.loads((ROOT / "operations/derived-provenance.json").read_text())
+    assert {v["archive"] for v in registry["views"]} <= set(registry["archives"])
+    record = tmp_path / "corroboration.json"
+    registry["corroboration"]["record"] = str(record)
+    (tmp_path / "registry.json").write_text(json.dumps(registry))
+    load = lambda: {v["archive"] for v in gw.load_derived(tmp_path / "registry.json")}
+    assert load() == {"cpa-weekly-ap", "independent-polls"}
+    digest = hashlib.sha256((ROOT / registry["archives"]["cpa-weekly-ap"]["path"]).read_bytes()).hexdigest()
+    record.write_text(json.dumps({"archives": {"cpa-weekly-ap": {"sha256": "0" * 64, "agrees": True}}}))
+    assert load() == {"cpa-weekly-ap", "independent-polls"}                 # a stale hash releases nothing
+    record.write_text(json.dumps({"archives": {"cpa-weekly-ap": {"sha256": digest, "agrees": False}}}))
+    assert load() == {"cpa-weekly-ap", "independent-polls"}                 # disagreement releases nothing
+    record.write_text(json.dumps({"archives": {"cpa-weekly-ap": {"sha256": digest, "agrees": True}}}))
+    assert load() == {"independent-polls"}                                  # only the matched archive is released
+
+
+def test_knowledge_releases_verified_from_ncaa_are_withheld_so_the_app_uses_the_credited_snapshot():
+    facts = {"rankings": {"latest": {
+        "AP Top 25": {"verification_note": "authoritative_secondary_pending", "entries": []},
+        "CFP Rankings": {"verification_note": "Published from NCAA.com while the official page was unavailable", "entries": []},
+        "Coaches Poll": {"verification_note": "current snapshot", "entries": []}}, "history": []}}
+    out, actions = gw.transform(facts, BLOCKED)
+    assert list(out["rankings"]["latest"]) == ["Coaches Poll"]
+    assert out["rankings"]["latest_withheld"] == ["AP Top 25", "CFP Rankings"] and gw.findings(out, BLOCKED) == []

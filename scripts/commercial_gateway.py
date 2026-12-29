@@ -118,9 +118,94 @@ def _poll_provenance(doc, poll):
 LABELS = {"ap": "AP Top 25", "coaches": "Coaches Poll", "cfp": "CFP Rankings"}
 
 
-def transform(doc, blocked, eligible=()):
-    """(commercial copy, actions) for one published document. The input is never modified."""
+CURRENT_WITHHELD = ("The current-season view (including the 2026 preseason polls) is not shown here until its sources are "
+                    "verified for this edition; completed seasons 2016–2025 are shown.")
+
+
+def preseason_uncorroborated(doc, blocked, eligible):
+    """True for a report-card document whose current-season preseason polls cite an ineligible source and no
+    eligible, registered one (owner fallback, 2026-12-29: withhold, never re-attribute)."""
+    season = doc.get("current_season") if isinstance(doc, dict) else None
+    preseason = season.get("preseason") if isinstance(season, dict) else None
+    if not isinstance(preseason, dict):
+        return False
+    for poll in preseason.values():
+        sources = [s for s in (poll or {}).get("sources", []) if isinstance(s, str)]
+        if any(names_ineligible(s, blocked) for s in sources) and not any(_host_in(s, eligible) for s in sources):
+            return True
+    return False
+
+
+# poll_refresh statuses whose source text is the NCAA.com free publication (poll_refresh.AP_SOURCE). The app then
+# falls back to the poll snapshot, which the gateway has already credited to an eligible source.
+NCAA_STATUSES = {"authoritative_secondary_pending", "disputed", "two_publisher_verified"}
+DERIVED = ROOT / "operations/derived-provenance.json"
+DERIVED_WITHHELD = ("Not shown in this edition until its historical poll source is verified for commercial publication; "
+                    "the Institute's research edition shows it.")
+
+
+def load_derived(path=None):
+    """Derived views with their archives' publishers, minus everything released by an agreeing corroboration."""
+    registry = json.loads((path or DERIVED).read_text())
+    record = ROOT / registry["corroboration"]["record"]
+    checked = json.loads(record.read_text()).get("archives", {}) if record.exists() else {}
+
+    def released(name):         # agreement recorded for exactly the archive bytes now held
+        entry, archive = checked.get(name) or {}, ROOT / registry["archives"][name]["path"]
+        return (entry.get("agrees") is True and archive.exists()
+                and entry.get("sha256") == hashlib.sha256(archive.read_bytes()).hexdigest())
+    return [dict(v, publishers=registry["archives"][v["archive"]]["publishers"]) for v in registry["views"]
+            if not released(v["archive"])]
+
+
+def derived_views(views, rel, blocked):
+    return [v for v in views if v["file"] == rel and set(v["publishers"]) & set(blocked)]
+
+
+def _withhold_path(doc, dotted):
+    """Remove one dotted dict path (e.g. history.ranking_movement), leaving a note beside it; False if absent."""
+    *parents, leaf = dotted.split(".")
+    node = doc
+    for key in parents:
+        node = node.get(key) if isinstance(node, dict) else None
+    if not isinstance(node, dict) or leaf not in node:
+        return False
+    node.pop(leaf)
+    node[f"{leaf}_withheld"] = DERIVED_WITHHELD
+    return True
+
+
+def has_current_view(doc):
+    return isinstance(doc, dict) and isinstance(doc.get("views"), dict) and "current" in doc["views"]
+
+
+def transform(doc, blocked, eligible=(), withhold_current=False):
+    """(commercial copy, actions) for one published document. The input is never modified. withhold_current: the
+    current-season preseason polls lack an eligible source somewhere in the package, so every current-season view
+    derived from them is withheld from the commercial copy (the Institute records are unchanged)."""
     out, actions = copy.deepcopy(doc), []
+    season = out.get("current_season") if isinstance(out, dict) else None
+    if preseason_uncorroborated(out, blocked, eligible) or (withhold_current and isinstance(season, dict)
+                                                            and "preseason" in season):
+        out.pop("current_season")
+        for program in out.get("programs", []):
+            if isinstance(program, dict):
+                program.pop("current", None)
+        out["current_season_withheld"] = CURRENT_WITHHELD
+        actions.append({"rule": "uncorroborated-preseason", "action": "withhold", "fields": ["current_season", "programs[].current"]})
+    latest = (out.get("rankings") or {}).get("latest") if isinstance(out, dict) and isinstance(out.get("rankings"), dict) else None
+    if isinstance(latest, dict):                 # Records Room facts: releases whose verification names NCAA.com
+        held = [name for name, rel in latest.items() if isinstance(rel, dict) and
+                (names_ineligible(rel.get("verification_note"), blocked) or rel.get("verification_note") in NCAA_STATUSES)]
+        for name in held:
+            latest.pop(name)
+        if held:
+            out["rankings"]["latest_withheld"] = held
+            actions.append({"rule": "knowledge-latest-release", "action": "withhold", "fields": [f"rankings.latest.{n}" for n in held]})
+    if withhold_current and has_current_view(out):
+        out["views"].pop("current")
+        out["current_withheld"] = CURRENT_WITHHELD
+        actions.append({"rule": "uncorroborated-preseason", "action": "withhold", "fields": ["views.current"]})
     if isinstance(out, dict) and isinstance(out.get("poll_weeks"), dict):
         for poll in POLLS:
             bad = [k for k in _poll_provenance(out, poll) if names_ineligible(out[k], blocked)]
@@ -222,19 +307,33 @@ def run(site, rights=None, apply=False, package_report=None, exclude=()):
     if package_report:
         package = json.loads(Path(package_report).read_text())
         sha = package.get("sha256", {})
+    documents = []
     for path in sorted(site.rglob("*.json")):
         if exclude and any(part in exclude for part in path.relative_to(site).parts):
             continue
         try:
             raw = path.read_bytes()
-            doc = json.loads(raw)
+            documents.append((path, raw, json.loads(raw)))
         except (OSError, ValueError):
             continue
+    withhold_current = any(preseason_uncorroborated(doc, blocked, eligible) for _, _, doc in documents)
+    views = load_derived()
+    report["current_season_withheld"] = withhold_current
+    for path, raw, doc in documents:
         unregistered |= unregistered_hosts(doc, known)
         before = findings(doc, blocked)
-        if not before:
+        derived = derived_views(views, str(path.relative_to(site)), blocked)
+        out, actions = transform(doc, blocked, eligible, withhold_current)
+        if not before and not actions and not derived:
             continue
-        out, actions = transform(doc, blocked, eligible)
+        for view in derived:
+            if view["withhold"]:                     # an absent view publishes nothing and needs no action
+                if _withhold_path(out, view["path"]):
+                    actions.append({"rule": "derived-provenance", "action": "withhold", "fields": [view["path"]],
+                                    "archive": view["archive"]})
+            else:
+                report["unhandled"].append({"file": str(path.relative_to(site)), "path": view["path"],
+                                            "publisher": ", ".join(view["publishers"]), "derived_from": view["archive"]})
         after = findings(out, blocked)
         rel = str(path.relative_to(site))
         report["files"][rel] = {"findings": [p for p, _ in before], "actions": actions}
