@@ -47,7 +47,8 @@
     "ai-20261227T015528Z-2472e06eea56": "e59a074fa4a6e76df8afb669bc5359baeeb604fddc75b7b6b7ecb61025bb84a8",
     "ai-20261227T034938Z-37bada76967d": "b37ae21ea2f4259ca1db6cf310878b7b1335e00f3216b87c00b2892585150e00",
     "ai-20261228T224825Z-634072d75897": "432cc4b162a7e10523a3438dc8c487b3287993be7819fa3d06f98da350a6c0d6",
-    "ai-20261229T013933Z-d132ec63087c": "5571cb6af640201f45df311cb446d9b2259f5d696a082a8b400c5c5489f9a0a4"
+    "ai-20261229T013933Z-d132ec63087c": "5571cb6af640201f45df311cb446d9b2259f5d696a082a8b400c5c5489f9a0a4",
+    "ai-20261229T234836Z-00a59a3d2594": "d99c9754ba172c3b6c2e5a8267c4f06d2e3ce156735068da26024a52fb3d0a89"
   },
   "events": [
     {
@@ -753,9 +754,25 @@
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
+    },
+    {
+      "away": "East Carolina",
+      "away_score": 27,
+      "basic_stats": {},
+      "game_id": 401874424,
+      "home": "South Carolina",
+      "home_score": 35,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-29T23:48:36.228333+00:00",
+      "source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2026-12-29T01:39:33.229606+00:00",
+  "generated_at": "2026-12-29T23:48:36.228333+00:00",
   "history": [
     {
       "authoritative": false,
@@ -26963,6 +26980,65 @@
         "verified_at": null
       },
       "revision": 688
+    },
+    {
+      "authoritative": false,
+      "id": "d8cb37423f9360652ed519db7b3aa4419db645e379ac17a6cad7b4f663d9d7bf",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "East Carolina",
+        "away_score": 27,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "ecupirates.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://ecupirates.com",
+            "url": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "theamerican.org",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theamerican.org",
+            "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874424,
+        "home": "South Carolina",
+        "home_score": 35,
+        "independent_families": [
+          "ecupirates.com",
+          "theamerican.org"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-29T23:48:36.228333+00:00",
+        "overtime": false,
+        "published_at": "2026-12-29T23:48:36.228333+00:00",
+        "source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      },
+      "result": {
+        "away": "East Carolina",
+        "away_score": 27,
+        "basic_stats": {},
+        "game_id": 401874424,
+        "home": "South Carolina",
+        "home_score": 35,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-29T23:48:36.228333+00:00",
+        "source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_pending": true,
+        "statistics_source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 689
     }
   ],
   "processed_batch_ids": [
@@ -27013,8 +27089,9 @@
     "ai-20261227T015528Z-2472e06eea56",
     "ai-20261227T034938Z-37bada76967d",
     "ai-20261228T224825Z-634072d75897",
-    "ai-20261229T013933Z-d132ec63087c"
+    "ai-20261229T013933Z-d132ec63087c",
+    "ai-20261229T234836Z-00a59a3d2594"
   ],
-  "revision": 688,
+  "revision": 689,
   "schema_version": 1
 }

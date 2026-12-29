@@ -47,7 +47,8 @@
     "ai-20261227T015528Z-2472e06eea56": "e59a074fa4a6e76df8afb669bc5359baeeb604fddc75b7b6b7ecb61025bb84a8",
     "ai-20261227T034938Z-37bada76967d": "b37ae21ea2f4259ca1db6cf310878b7b1335e00f3216b87c00b2892585150e00",
     "ai-20261228T224825Z-634072d75897": "432cc4b162a7e10523a3438dc8c487b3287993be7819fa3d06f98da350a6c0d6",
-    "ai-20261229T013933Z-d132ec63087c": "5571cb6af640201f45df311cb446d9b2259f5d696a082a8b400c5c5489f9a0a4"
+    "ai-20261229T013933Z-d132ec63087c": "5571cb6af640201f45df311cb446d9b2259f5d696a082a8b400c5c5489f9a0a4",
+    "ai-20261229T234836Z-00a59a3d2594": "d99c9754ba172c3b6c2e5a8267c4f06d2e3ce156735068da26024a52fb3d0a89"
   },
   "events": [
     {
@@ -1061,9 +1062,32 @@
           "Duke: 7\u20136, postseason 0\u20131 (provisional) \u00b7 Arizona: 10\u20133, postseason 1\u20130 (provisional)"
         ]
       }
+    },
+    {
+      "game_id": 401874424,
+      "home": "South Carolina",
+      "away": "East Carolina",
+      "home_score": 35,
+      "away_score": 27,
+      "source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+      "observed_at": "2026-12-29T23:48:36.228333+00:00",
+      "status": "provisional",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+      "verified_at": null,
+      "statistics_pending": true,
+      "model_ingestion_allowed": false,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "East Carolina: 7\u20136, postseason 0\u20131 (provisional) \u00b7 South Carolina: 7\u20136, postseason 1\u20130 (provisional)"
+        ]
+      }
     }
   ],
-  "generated_at": "2026-12-29T01:39:33.229606+00:00",
+  "generated_at": "2026-12-29T23:48:36.228333+00:00",
   "processed_batch_ids": [
     "ai-20261129T060959Z-93eec732b262",
     "ai-20261129T062005Z-367427e7861b",
@@ -1112,9 +1136,10 @@
     "ai-20261227T015528Z-2472e06eea56",
     "ai-20261227T034938Z-37bada76967d",
     "ai-20261228T224825Z-634072d75897",
-    "ai-20261229T013933Z-d132ec63087c"
+    "ai-20261229T013933Z-d132ec63087c",
+    "ai-20261229T234836Z-00a59a3d2594"
   ],
-  "revision": 688,
+  "revision": 689,
   "schema_version": 1,
   "records": {
     "Alabama": {
@@ -1126,8 +1151,10 @@
     },
     "East Carolina": {
       "wins": 7,
-      "losses": 5,
-      "provisional_games": 0
+      "losses": 6,
+      "provisional_games": 1,
+      "postseason_wins": 0,
+      "postseason_losses": 1
     },
     "Arkansas": {
       "wins": 4,
@@ -1232,9 +1259,11 @@
       "provisional_games": 0
     },
     "South Carolina": {
-      "wins": 6,
+      "wins": 7,
       "losses": 6,
-      "provisional_games": 0
+      "provisional_games": 1,
+      "postseason_wins": 1,
+      "postseason_losses": 0
     },
     "Kent State": {
       "wins": 3,
