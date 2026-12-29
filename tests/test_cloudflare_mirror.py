@@ -226,3 +226,24 @@ def test_contact_page():
     for href in re.findall(r'href="\./([^"#]*)"', contact):           # every local link resolves
         assert href == "" or (ROOT / "web/public" / href).exists(), href
     assert 'href="./contact.html"' in (ROOT / "web/src/AnalyticsPrivacy.tsx").read_text()
+
+
+def test_privacy_page():
+    privacy = (ROOT / "web/public/privacy.html").read_text()
+    contact = (ROOT / "web/public/contact.html").read_text()
+    # AdSense-required disclosures and the site's real practices.
+    for phrase in ("Third-party vendors, including Google, use cookies", "adssettings.google.com", "aboutads.info",
+                   "policies.google.com/technologies/partner-sites", "Global Privacy Control", "not directed at children",
+                   "PostHog", "Cloudflare", "non-personalized", "Team Briefing", "Cloudflare\nEmail Routing",
+                   "delete it on request", "Your choices", "Measurement IDs, only if you allow measurement",
+                   "Do not sell or share my personal information"):
+        assert phrase in privacy, phrase
+    import re
+    emails = set(re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}", privacy + contact))
+    assert emails == {"contact@collegefbanalytics.com"}, emails
+    assert "Data provided by <a href=\"https://collegefootballdata.com\">CollegeFootballData.com</a>" in contact
+    assert "SportsDataverse</a> (sportsdataverse.org), CC BY 4.0" in contact
+    for page in (privacy, contact):
+        assert "adsbygoogle" not in page and "googlesyndication" not in page and "<script" not in page
+    panel = (ROOT / "web/src/AnalyticsPrivacy.tsx").read_text()
+    assert 'href="./privacy.html"' in panel and 'href="./contact.html"' in panel

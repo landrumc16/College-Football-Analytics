@@ -26,6 +26,6 @@ export default function AnalyticsPrivacy(){
       <p>School names come only from published football data. PostHog receives normal network connection information. Counts cover consenting browsers, not every fan.</p>
       <p><a href="https://posthog.com/privacy" target="_blank" rel="noopener noreferrer">PostHog privacy policy</a></p>
     </details>
-    <p className="site-links"><a href="./contact.html">Contact</a></p>
+    <p className="site-links"><a href="./privacy.html">Privacy Policy</a> · <a href="./contact.html">Contact</a></p>
   </div></details></>
 }

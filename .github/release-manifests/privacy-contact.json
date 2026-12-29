@@ -1,0 +1,19 @@
+{
+  "release": "Privacy policy (owner-approved wording required before merge) and its links",
+  "head_ref": "feat/privacy-contact",
+  "added_files": {
+    "web/public/privacy.html": "Privacy policy: current practice and AdSense-required advertising disclosures"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "web/public/contact.html": {
+      "sha256": "c9d9874e0e7a72879c5556d1234c10a75137aa205f215a43c8ffab2efc8567fa",
+      "reason": "Links the privacy policy"
+    },
+    "web/public/sitemap.xml": {
+      "sha256": "3340cb6575f2793628c0326f8d08a24cab79170c120ca07a339413284813f9a5",
+      "reason": "Adds the privacy policy"
+    }
+  }
+}
