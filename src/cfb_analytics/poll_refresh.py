@@ -306,6 +306,69 @@ def reconcile_with_cfbd(output, existing, system, cfbd_week):
     return output
 
 
+PRESEASON_ARCHIVE = Path("research/archive/polls/poll-2026-preseason.json")
+PRESEASON_CFBD = Path("research/archive/polls/poll-2026-preseason-cfbd.json")
+RANKINGS_URL = "https://api.collegefootballdata.com/rankings?year=2026&seasonType=regular"
+
+
+def _competition_ranks(ranks):
+    """25 rows ranked 1-25 with standard tie handling (two schools tied at 14 are followed by 16)."""
+    ranks = sorted(ranks)
+    return len(ranks) == 25 and all(r == ranks.index(r) + 1 for r in ranks)
+
+
+def _week_one_polls(entries):
+    """AP and Coaches top 25 of CFBD's week-1 records, allowing tied ranks (choose_polls requires 25 distinct ranks)."""
+    found = {}
+    for entry in entries:
+        for poll in entry.get("polls", []):
+            name = str(poll.get("poll", "")).lower()
+            key = "ap_top25" if name in ("ap top 25", "ap") else "coaches_top25" if "coaches" in name else None
+            rows = [{"team": r["school"].strip(), "rank": r["rank"]} for r in poll.get("ranks", [])
+                    if isinstance(r.get("rank"), int) and isinstance(r.get("school"), str) and r["school"].strip()]
+            if key and len(rows) == len(poll.get("ranks", [])) and _competition_ranks([r["rank"] for r in rows]):
+                found[key] = (1, rows)
+    return found
+
+
+def capture_preseason(weeks, archive_path=PRESEASON_ARCHIVE, out_path=PRESEASON_CFBD, now=None):
+    """Record CFBD's week-1 (preseason) AP and Coaches polls from a rankings response already retrieved, as a
+    commercially authorized corroboration of the two-source preseason archive. No extra request; written once; the
+    archive itself is never modified. A poll that differs from the archive is recorded as differing and never cited."""
+    import hashlib
+    import sys
+    if out_path.exists() or not archive_path.exists():
+        return None
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from scripts.reconcile_v5_historical_sources import canonical
+    first = [e for e in weeks if isinstance(e, dict) and e.get("week") == 1 and e.get("season") in (None, 2026)
+             and e.get("seasonType", "regular") == "regular"]
+    found = _week_one_polls(first)
+    if not {"ap_top25", "coaches_top25"} <= set(found):
+        print("CFBD rankings response has no complete week-1 AP and Coaches polls; preseason corroboration not recorded")
+        return None
+    archive = json.loads(archive_path.read_text())
+    polls = {}
+    for label, key in (("AP", "ap_top25"), ("Coaches", "coaches_top25")):
+        rows = site_names(found[key][1])
+        held = {canonical(r["team"]): r["rank"] for r in archive["polls"][label]["rows"]}
+        got = {canonical(r["team"]): r["rank"] for r in rows}
+        differences = sorted({t for t in held.keys() | got.keys() if held.get(t) != got.get(t)})
+        polls[label] = {"rows": sorted(rows, key=lambda r: r["rank"]), "agrees_with_archive": not differences,
+                        "differences": differences}
+    run = os.environ.get("GITHUB_RUN_ID")
+    record = {"season": 2026, "phase": "preseason", "week": 1, "publisher": "CollegeFootballData",
+              "source_url": RANKINGS_URL, "selection": "week 1 of the 2026 regular-season rankings response",
+              "retrieved_at": (now or datetime.now(timezone.utc)).isoformat(timespec="seconds"),
+              "response_sha256": hashlib.sha256(json.dumps(first, sort_keys=True).encode()).hexdigest(),
+              "evidence_run": f"https://github.com/{os.environ.get('GITHUB_REPOSITORY')}/actions/runs/{run}" if run else None,
+              "corroborates": str(archive_path), "polls": polls}
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(record, indent=2) + "\n")
+    print("CFBD preseason corroboration recorded:", {k: v["agrees_with_archive"] for k, v in polls.items()})
+    return record
+
+
 def main():
     now = datetime.now(timezone.utc)
     games_path, snapshot_path = Path("data/cfbd-2026-games.json"), Path("data/poll-2026-snapshot.json")
@@ -326,7 +389,7 @@ def main():
                               else publish_free(system, snapshot_path, games_path)) or published_free
     current = json.loads(snapshot_path.read_text()) if snapshot_path.exists() else {}
     api_key = os.environ["CFBD_API_KEY"]
-    req = Request("https://api.collegefootballdata.com/rankings?year=2026&seasonType=regular",
+    req = Request(RANKINGS_URL,
                   headers={"Authorization": f"Bearer {api_key}", "Accept": "application/json"})
     try:
         with urlopen(req, timeout=45) as response:
@@ -339,6 +402,10 @@ def main():
         return
     if not isinstance(weeks, list):
         raise ValueError("Unexpected rankings response")
+    try:
+        capture_preseason(weeks)
+    except Exception as error:      # a corroboration record never interrupts poll publication
+        print(f"Preseason corroboration not recorded ({str(error)[:120]})")
     found = choose_polls(weeks)
     path = Path("data/poll-2026-snapshot.json")
     existing = json.loads(path.read_text()) if path.exists() else {}

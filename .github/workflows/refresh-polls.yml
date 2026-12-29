@@ -86,6 +86,7 @@ jobs:
           git add data/poll-2026-snapshot.json
           git add docs/evidence/cfp-publication-*.json 2>/dev/null || true
           git add docs/evidence/polls 2>/dev/null || true
+          git add research/archive/polls/poll-2026-preseason-cfbd.json 2>/dev/null || true
           for official in data/cfp-selections-2026.json docs/evidence/cfp-selections-2026.json data/postseason-announced-2026.json \
                           web/public/postseason-2026.json research/archive/cfp-projections; do
             if [ -e "$official" ]; then git add "$official"; fi
