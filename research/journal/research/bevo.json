@@ -1,0 +1,149 @@
+{
+ "subject": "bevo",
+ "question": "How did the Texas longhorn mascot get the name Bevo, and how much of the famous story is true?",
+ "researched_at": "2026-12-29",
+ "method": "Sources located by web search and read in the search service's extracts (the source register's manual_study use), unless a source's access says 'direct read'. Official and archival sources were sought first; every claim records which sources bear on it.",
+ "sources": {
+  "alcalde-2011": {
+   "institution": "The Alcalde (Texas Exes)",
+   "title": "Thanksgiving 1916: the Bevo Tradition is Born",
+   "date": "2011-11",
+   "url": "https://alcalde.texasexes.org/2011/11/thanksgiving-1916-the-bevo-tradition-is-born",
+   "locator": "article",
+   "kind": "official",
+   "restriction": "NEWS",
+   "publisher": "Texas Exes",
+   "access": "search extract (manual study)"
+  },
+  "kut-2016": {
+   "institution": "KUT (Austin's NPR station)",
+   "title": "A century ago, Longhorn fans hated Bevo and, eventually, barbecued him.",
+   "date": "2016-08-31",
+   "url": "https://www.kut.org/austin/2016-08-31/a-century-ago-longhorn-fans-hated-bevo-and-eventually-barbecued-him",
+   "locator": "article",
+   "kind": "news",
+   "restriction": "NEWS",
+   "publisher": "KUT",
+   "access": "search extract (manual study)"
+  },
+  "statesman-2024": {
+   "institution": "Austin American-Statesman",
+   "title": "This date in Texas history: Bevo makes his first appearance as UT beats Texas A&M",
+   "date": "2024-11-30",
+   "url": "https://www.statesman.com/story/sports/college/longhorns/2024/11/30/texas-football-mascot-bevo-debuted-during-1916-texas-am-game/76664014007/",
+   "locator": "article",
+   "kind": "news",
+   "restriction": "NEWS",
+   "publisher": "Austin American-Statesman",
+   "access": "search extract (manual study)"
+  }
+ },
+ "claims": {
+  "pinckney": {
+   "text": "The idea came from Stephen Pinckney, a 1911 law graduate, who collected one dollar each from fellow alumni to buy a longhorn steer as a live mascot.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "alcalde-2011",
+    "kut-2016"
+   ],
+   "values": [
+    1911
+   ]
+  },
+  "debut": {
+   "text": "The steer first appeared at the Thanksgiving Day game against Texas A&M on November 30, 1916, which Texas won.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "alcalde-2011",
+    "statesman-2024"
+   ],
+   "values": [
+    30,
+    1916
+   ]
+  },
+  "named-in-print": {
+   "text": "Ben Dyer, editor of the alumni magazine The Alcalde, named the steer in the December 1916 issue.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "kut-2016",
+    "alcalde-2011"
+   ],
+   "values": [
+    1916
+   ]
+  },
+  "why-bevo": {
+   "text": "Why Dyer chose the name is unknown; he never explained it, and suggestions such as a near-beer of the time or the word beeves are unconfirmed.",
+   "status": "unresolved",
+   "sources": [
+    "kut-2016"
+   ],
+   "values": []
+  },
+  "branding": {
+   "text": "In February 1917 students from Texas A&M broke into the steer's pen and branded it 13-0, the score of A&M's win over Texas in 1915.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "kut-2016",
+    "alcalde-2011"
+   ],
+   "values": [
+    1917,
+    13,
+    0,
+    1915
+   ]
+  },
+  "legend": {
+   "text": "The popular story says Texas students turned the 13-0 brand into the word BEVO and named the steer from it.",
+   "status": "folklore",
+   "sources": [
+    "kut-2016",
+    "statesman-2024"
+   ],
+   "values": [
+    13,
+    0
+   ]
+  },
+  "chronology-test": {
+   "text": "Because the name appeared in print in December 1916 and the branding came in February 1917, the brand cannot be how the name began; the university historian Jim Nicar, who traced the first use in 1999, has said the final proof is still missing.",
+   "status": "interpretation",
+   "sources": [
+    "kut-2016"
+   ],
+   "values": [
+    1916,
+    1917,
+    1999
+   ]
+  },
+  "fate": {
+   "text": "By KUT's account, the first Bevo was unpopular with fans and was eventually barbecued.",
+   "status": "unresolved",
+   "sources": [
+    "kut-2016"
+   ],
+   "values": []
+  }
+ },
+ "open_questions": [
+  "The December 1916 Alcalde page itself, from a public-domain scan.",
+  "Contemporary 1917 reporting of the branding."
+ ],
+ "set_aside": [
+  {
+   "url": "https://grokipedia.com/page/Bevo_(mascot)",
+   "reason": "AI-generated encyclopedia; not a source"
+  },
+  {
+   "url": "https://mascots.fandom.com/wiki/Bevo/History",
+   "reason": "fan wiki; not a source"
+  }
+ ]
+}

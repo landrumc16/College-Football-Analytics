@@ -1,0 +1,142 @@
+{
+ "subject": "rose-bowl-1926",
+ "question": "What happened when Alabama went to the Rose Bowl in January 1926, and what did it mean?",
+ "researched_at": "2026-12-29",
+ "method": "Sources located by web search and read in the search service's extracts (the source register's manual_study use), unless a source's access says 'direct read'. Official and archival sources were sought first; every claim records which sources bear on it.",
+ "sources": {
+  "eoa": {
+   "institution": "Encyclopedia of Alabama",
+   "title": "Rose Bowl of 1926",
+   "date": "n.d. (current entry)",
+   "url": "https://encyclopediaofalabama.org/article/rose-bowl-of-1926/",
+   "locator": "encyclopedia entry",
+   "kind": "reference",
+   "restriction": "BOOK",
+   "publisher": "Encyclopedia of Alabama",
+   "access": "search extract (manual study)"
+  },
+  "wiki-1926": {
+   "institution": "Wikipedia",
+   "title": "1926 Rose Bowl",
+   "date": "current revision, read 2026-12-29",
+   "url": "https://en.wikipedia.org/wiki/1926_Rose_Bowl",
+   "locator": "article",
+   "kind": "tertiary",
+   "restriction": "WIKI",
+   "publisher": "Wikipedia",
+   "access": "search extract (manual study)"
+  },
+  "wiki-1925": {
+   "institution": "Wikipedia",
+   "title": "1925 Alabama Crimson Tide football team",
+   "date": "current revision, read 2026-12-29",
+   "url": "https://en.wikipedia.org/wiki/1925_Alabama_Crimson_Tide_football_team",
+   "locator": "article",
+   "kind": "tertiary",
+   "restriction": "WIKI",
+   "publisher": "Wikipedia",
+   "access": "search extract (manual study)"
+  },
+  "alcom-2016": {
+   "institution": "AL.com",
+   "title": "Remember the Rose Bowl: Alabama's 1926 win vs. Washington put Southern football on national map",
+   "date": "2016-12",
+   "url": "https://www.al.com/sports/2016/12/remember_the_rose_bowl_1926_wi.html",
+   "locator": "article",
+   "kind": "news",
+   "restriction": "NEWS",
+   "publisher": "Alabama Media Group",
+   "access": "search extract (manual study)"
+  },
+  "alcom-2025": {
+   "institution": "AL.com",
+   "title": "How Johnny Mack Brown went from the 1926 Rose Bowl to Hollywood star",
+   "date": "2025-12",
+   "url": "https://www.al.com/life/2025/12/how-this-crimson-tide-standout-went-from-alabamas-1926-rose-bowl-to-hollywood-star.html",
+   "locator": "article",
+   "kind": "news",
+   "restriction": "NEWS",
+   "publisher": "Alabama Media Group",
+   "access": "search extract (manual study)"
+  }
+ },
+ "claims": {
+  "result": {
+   "text": "Alabama, coached by Wallace Wade, beat Washington 20-19 in the Rose Bowl in Pasadena on January 1, 1926.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "eoa",
+    "wiki-1926",
+    "alcom-2016"
+   ],
+   "values": [
+    20,
+    19,
+    1,
+    1926
+   ]
+  },
+  "comeback": {
+   "text": "Washington led 12-0 at halftime; Alabama scored three touchdowns in less than seven minutes of the third quarter to lead 20-12, and Washington's late touchdown left it one point short.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "wiki-1926",
+    "alcom-2016"
+   ],
+   "values": [
+    12,
+    0,
+    20
+   ]
+  },
+  "brown": {
+   "text": "Johnny Mack Brown scored two of Alabama's touchdowns, one on a 59-yard pass from Grant Gillis, and later became a Hollywood Western star.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "wiki-1926",
+    "alcom-2025"
+   ],
+   "values": [
+    59
+   ]
+  },
+  "first-southern": {
+   "text": "Alabama was the first Southern team to play in the Rose Bowl.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "wiki-1925",
+    "alcom-2016"
+   ],
+   "values": []
+  },
+  "unbeaten": {
+   "text": "The win completed an unbeaten 10-0 season.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "wiki-1925",
+    "alcom-2016"
+   ],
+   "values": [
+    10,
+    0
+   ]
+  },
+  "meaning": {
+   "text": "The Encyclopedia of Alabama writes that many Alabamians and Southerners remember the game as restoring a measure of pride to the region.",
+   "status": "interpretation",
+   "sources": [
+    "eoa"
+   ],
+   "values": []
+  }
+ },
+ "open_questions": [
+  "Contemporary Southern newspaper coverage of the team's return, from a public-domain archive."
+ ],
+ "set_aside": []
+}

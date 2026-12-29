@@ -1,0 +1,182 @@
+{
+ "subject": "masked-rider",
+ "question": "How did Texas Tech's Masked Rider begin, and what is documented versus told?",
+ "researched_at": "2026-12-29",
+ "method": "Sources located by web search and read in the search service's extracts (the source register's manual_study use), unless a source's access says 'direct read'. Official and archival sources were sought first; every claim records which sources bear on it.",
+ "sources": {
+  "ttu-traditions": {
+   "institution": "Texas Tech University",
+   "title": "Masked Rider",
+   "date": "n.d. (current page)",
+   "url": "https://www.ttu.edu/traditions/masked.php",
+   "locator": "Traditions: Masked Rider",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "Texas Tech University",
+   "access": "search extract (manual study)"
+  },
+  "ttu-now-2023": {
+   "institution": "Texas Tech University (TTU Now)",
+   "title": "The Masked Rider: History, Mystery & Legends",
+   "date": "2023-12",
+   "url": "https://www.ttu.edu/now/posts/2023/12/the-masked-rider-history-mystery-legends.php",
+   "locator": "article",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "Texas Tech University",
+   "access": "search extract (manual study)"
+  },
+  "mr-history": {
+   "institution": "Texas Tech University Spirit Program",
+   "title": "Texas Tech Masked Rider Program History",
+   "date": "n.d. (current page)",
+   "url": "https://www.depts.ttu.edu/provost/studentlife/spiritsquads/MR_history.php",
+   "locator": "program history page",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "Texas Tech University",
+   "access": "search extract (manual study)"
+  },
+  "agriculturist-2001": {
+   "institution": "Texas Tech University, Department of Agricultural Education and Communications (The Agriculturist)",
+   "title": "Masked Rider: A Tradition All Its Own",
+   "date": "Fall 2001",
+   "url": "https://www.depts.ttu.edu/aged/agriculturist/fall2001/maskedrider_story.html",
+   "locator": "article",
+   "kind": "news",
+   "restriction": "NEWS",
+   "publisher": "Texas Tech University",
+   "access": "search extract (manual study)"
+  },
+  "afs-2025": {
+   "institution": "Texas Tech University, Davis College of Agricultural Sciences",
+   "title": "AFS's Rose Rosas Takes the Reins as Texas Tech's Masked Rider",
+   "date": "2025-05",
+   "url": "https://www.depts.ttu.edu/agriculturalsciences/news/posts/2025/05/afs-ttu-names-rose-rosas-as-64-masked-rider.php",
+   "locator": "news release",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "Texas Tech University",
+   "access": "search extract (manual study)"
+  },
+  "wiki-mr": {
+   "institution": "Wikipedia",
+   "title": "The Masked Rider",
+   "date": "current revision, read 2026-12-29",
+   "url": "https://en.wikipedia.org/wiki/The_Masked_Rider",
+   "locator": "article",
+   "kind": "tertiary",
+   "restriction": "WIKI",
+   "publisher": "Wikipedia",
+   "access": "search extract (manual study)"
+  }
+ },
+ "claims": {
+  "first-official-ride": {
+   "text": "Joe Kirk Fulton, a Texas Tech student, rode a black horse named Blackie onto the field ahead of the team at the Gator Bowl on January 1, 1954, the Masked Rider's first official appearance; Texas Tech beat Auburn 35-13.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "mr-history",
+    "ttu-now-2023",
+    "wiki-mr"
+   ],
+   "values": [
+    1,
+    1954,
+    35,
+    13
+   ]
+  },
+  "weaver-chose": {
+   "text": "Head coach DeWitt Weaver, wanting a symbol for the team, turned to Fulton in the fall of 1953.",
+   "status": "established",
+   "basis": "official_record",
+   "sources": [
+    "ttu-now-2023"
+   ],
+   "values": [
+    1953
+   ]
+  },
+  "costume": {
+   "text": "Fulton rode in Levi's, a red shirt, a red and black cape and a black cowboy hat.",
+   "status": "established",
+   "basis": "official_record",
+   "sources": [
+    "ttu-now-2023",
+    "mr-history"
+   ],
+   "values": []
+  },
+  "prank-origin": {
+   "text": "The university's own accounts tell the earlier story as a prank or dare: in 1936 two members of the Saddle Tramps spirit group, Arch Lamb and George Tate, had a rider, Tate by most accounts, lead the team onto the field on a borrowed horse, and the early riders were called Ghost Riders.",
+   "status": "folklore",
+   "sources": [
+    "mr-history",
+    "agriculturist-2001",
+    "ttu-now-2023"
+   ],
+   "values": [
+    1936
+   ]
+  },
+  "horse-variants": {
+   "text": "The accounts disagree on the early horse: a palomino called Tony in one telling and Silver in another, borrowed from the college's dairy barn or simply the Tech barn.",
+   "status": "disputed",
+   "sources": [
+    "agriculturist-2001",
+    "mr-history"
+   ],
+   "variants": [
+    {
+     "source": "agriculturist-2001",
+     "says": "a palomino borrowed from the college dairy barn"
+    },
+    {
+     "source": "mr-history",
+     "says": "a palomino from the Tech barn"
+    }
+   ],
+   "values": []
+  },
+  "start-year": {
+   "text": "University pages differ on whether the unofficial rider began in 1936 or 1937; the later year may be George Tate's class year rather than a separate event.",
+   "status": "unresolved",
+   "sources": [
+    "mr-history",
+    "ttu-traditions"
+   ],
+   "values": [
+    1936,
+    1937
+   ]
+  },
+  "sixty-fourth": {
+   "text": "In May 2025 the university named its 64th Masked Rider.",
+   "status": "established",
+   "basis": "official_record",
+   "sources": [
+    "afs-2025"
+   ],
+   "values": [
+    2025,
+    64
+   ]
+  }
+ },
+ "open_questions": [
+  "Which contemporary Lubbock newspaper report first describes a rider at a game in the 1930s?",
+  "Whether the first unofficial ride was in 1936 or 1937."
+ ],
+ "set_aside": [
+  {
+   "url": "https://www.cbsnews.com/texas/news/texas-techs-first-masked-rider-dead-at-81",
+   "reason": "news obituary; not needed for the claims used"
+  },
+  {
+   "url": "lubbockonline.com",
+   "reason": "the publisher blocks the search crawler; not used"
+  }
+ ]
+}

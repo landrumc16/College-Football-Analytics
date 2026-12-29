@@ -1,0 +1,142 @@
+{
+ "subject": "matadors-to-red-raiders",
+ "question": "How did Texas Tech's teams become the Red Raiders?",
+ "researched_at": "2026-12-29",
+ "method": "Sources located by web search and read in the search service's extracts (the source register's manual_study use), unless a source's access says 'direct read'. Official and archival sources were sought first; every claim records which sources bear on it.",
+ "sources": {
+  "media-guide-2005": {
+   "institution": "Texas Tech Athletics",
+   "title": "History (2005 Texas Tech football media guide)",
+   "date": "2005-08",
+   "url": "https://texastech.com/documents/download/2005/8/29/05mediaguide-history.pdf",
+   "locator": "History section",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "Texas Tech Athletics",
+   "access": "search extract (manual study)"
+  },
+  "tsha-cawthon": {
+   "institution": "Texas State Historical Association",
+   "title": "Cawthon, Peter Willis (Handbook of Texas)",
+   "date": "n.d. (current entry)",
+   "url": "https://www.tshaonline.org/handbook/entries/cawthon-peter-willis",
+   "locator": "Handbook of Texas entry",
+   "kind": "reference",
+   "restriction": "BOOK",
+   "publisher": "Texas State Historical Association",
+   "access": "search extract (manual study)"
+  },
+  "wiki-ttu-football": {
+   "institution": "Wikipedia",
+   "title": "Texas Tech Red Raiders football",
+   "date": "current revision, read 2026-12-29",
+   "url": "https://en.wikipedia.org/wiki/Texas_Tech_Red_Raiders_football",
+   "locator": "article",
+   "kind": "tertiary",
+   "restriction": "WIKI",
+   "publisher": "Wikipedia",
+   "access": "search extract (manual study)"
+  },
+  "wiki-1936": {
+   "institution": "Wikipedia",
+   "title": "1936 Texas Tech Matadors football team",
+   "date": "current revision, read 2026-12-29",
+   "url": "https://en.wikipedia.org/wiki/1936_Texas_Tech_Matadors_football_team",
+   "locator": "article",
+   "kind": "tertiary",
+   "restriction": "WIKI",
+   "publisher": "Wikipedia",
+   "access": "search extract (manual study)"
+  }
+ },
+ "claims": {
+  "matadors": {
+   "text": "Texas Tech's first football teams were called the Matadors.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "media-guide-2005",
+    "wiki-ttu-football"
+   ],
+   "values": []
+  },
+  "freeland-credit": {
+   "text": "The athletics department's history credits the name to the wife of the first head coach, Ewing Young Freeland, who preferred it because of the Spanish influence in the campus architecture.",
+   "status": "established",
+   "basis": "official_record",
+   "sources": [
+    "media-guide-2005"
+   ],
+   "values": []
+  },
+  "colors": {
+   "text": "The school colors were adopted in 1926.",
+   "status": "established",
+   "basis": "official_record",
+   "sources": [
+    "media-guide-2005"
+   ],
+   "values": [
+    1926
+   ]
+  },
+  "parrish-1932": {
+   "text": "A 1932 game story by the Lubbock sportswriter Collier Parrish (spelled Parris in one Tech document) called the team the Red Raiders from Texas Tech.",
+   "status": "established",
+   "basis": "official_record",
+   "sources": [
+    "media-guide-2005"
+   ],
+   "values": [
+    1932
+   ]
+  },
+  "cawthon-tenure": {
+   "text": "Pete Cawthon was Texas Tech's head football coach and athletic director from 1930 to 1940.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "tsha-cawthon",
+    "wiki-ttu-football"
+   ],
+   "values": [
+    1930,
+    1940
+   ]
+  },
+  "chronology": {
+   "text": "The sources date the change differently: a 1932 newspaper use, red satin uniforms and a national schedule from the fall of 1934, and a formal change in 1936 or 1937.",
+   "status": "disputed",
+   "sources": [
+    "media-guide-2005",
+    "tsha-cawthon",
+    "wiki-ttu-football"
+   ],
+   "variants": [
+    {
+     "source": "media-guide-2005",
+     "says": "the phrase appears in a 1932 game story; the athletics history gives 1936 for the change"
+    },
+    {
+     "source": "tsha-cawthon",
+     "says": "sportswriters took up the name after Cawthon dressed the team in red satin uniforms in the fall of 1934 and scheduled games across the nation"
+    },
+    {
+     "source": "wiki-ttu-football",
+     "says": "the Matadors name was officially replaced in 1937"
+    }
+   ],
+   "values": [
+    1932,
+    1934,
+    1936,
+    1937
+   ]
+  }
+ },
+ "open_questions": [
+  "The exact date and newspaper of Parrish's 1932 story.",
+  "Which university action, if any, formally adopted Red Raiders."
+ ],
+ "set_aside": []
+}

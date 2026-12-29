@@ -1,0 +1,160 @@
+{
+ "subject": "centre-harvard-1921",
+ "question": "How did Centre College beat Harvard in 1921?",
+ "researched_at": "2026-12-29",
+ "method": "Sources located by web search and read in the search service's extracts (the source register's manual_study use), unless a source's access says 'direct read'. Official and archival sources were sought first; every claim records which sources bear on it.",
+ "sources": {
+  "centre-c6h0": {
+   "institution": "Centre College",
+   "title": "C6H0",
+   "date": "n.d. (current page)",
+   "url": "https://www.centre.edu/c6h0",
+   "locator": "C6H0",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "Centre College",
+   "access": "search extract (manual study)"
+  },
+  "centre-hof": {
+   "institution": "Centre College Athletics",
+   "title": "1921 Centre Football (1998) - Hall of Fame",
+   "date": "n.d.",
+   "url": "https://centrecolonels.com/honors/hall-of-fame/1921-centre-football/109",
+   "locator": "Hall of Fame: 1921 Centre Football",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "Centre College",
+   "access": "search extract (manual study)"
+  },
+  "centre-ganfield": {
+   "institution": "Centre College (CentreCyclopedia)",
+   "title": "William A. Ganfield",
+   "date": "n.d.",
+   "url": "https://sc.centre.edu/ency/g/ganfield.html",
+   "locator": "CentreCyclopedia: Ganfield",
+   "kind": "archival",
+   "restriction": "OFFICIAL",
+   "publisher": "Centre College",
+   "access": "search extract (manual study)"
+  },
+  "crimson-2011": {
+   "institution": "The Harvard Crimson",
+   "title": "Remembering a Forgotten Upset",
+   "date": "2011-10-28",
+   "url": "https://www.thecrimson.com/article/2011/10/28/centre-harvard-1921/",
+   "locator": "article",
+   "kind": "news",
+   "restriction": "NEWS",
+   "publisher": "The Harvard Crimson",
+   "access": "search extract (manual study)"
+  },
+  "wiki-game": {
+   "institution": "Wikipedia",
+   "title": "1921 Centre vs. Harvard football game",
+   "date": "current revision, read 2026-12-29",
+   "url": "https://en.wikipedia.org/wiki/1921_Centre_vs._Harvard_football_game",
+   "locator": "article",
+   "kind": "tertiary",
+   "restriction": "WIKI",
+   "publisher": "Wikipedia",
+   "access": "search extract (manual study)"
+  }
+ },
+ "claims": {
+  "result": {
+   "text": "Centre College, of Danville, Kentucky, beat Harvard 6-0 at Harvard Stadium on October 29, 1921.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "centre-c6h0",
+    "crimson-2011",
+    "wiki-game"
+   ],
+   "values": [
+    6,
+    0,
+    29,
+    1921
+   ]
+  },
+  "touchdown": {
+   "text": "Bo McMillin scored the only touchdown on a 32-yard run early in the second half.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "wiki-game",
+    "crimson-2011"
+   ],
+   "values": [
+    32
+   ]
+  },
+  "billing": {
+   "text": "Centre's Hall of Fame record says the Associated Press billed the game as the Game of the Century.",
+   "status": "established",
+   "basis": "official_record",
+   "sources": [
+    "centre-hof"
+   ],
+   "values": []
+  },
+  "crowd": {
+   "text": "The crowd is given as more than 40,000 by the Crimson and as 45,000 by Centre.",
+   "status": "disputed",
+   "sources": [
+    "crimson-2011",
+    "centre-hof"
+   ],
+   "variants": [
+    {
+     "source": "crimson-2011",
+     "says": "more than 40,000"
+    },
+    {
+     "source": "centre-hof",
+     "says": "45,000"
+    }
+   ],
+   "values": [
+    40000,
+    45000
+   ]
+  },
+  "c6h0": {
+   "text": "Centre students celebrated by painting C6H0 across Danville, a formula that has stayed with the college ever since.",
+   "status": "established",
+   "basis": "official_record",
+   "sources": [
+    "centre-c6h0"
+   ],
+   "values": [
+    6,
+    0
+   ]
+  },
+  "poison-joke": {
+   "text": "The story told about the formula is that a Centre professor joked Harvard had been poisoned by an impossible chemical compound.",
+   "status": "folklore",
+   "sources": [
+    "wiki-game"
+   ],
+   "values": []
+  },
+  "ganfield": {
+   "text": "In December 1921 the college president who had championed the team, William Ganfield, resigned.",
+   "status": "established",
+   "basis": "official_record",
+   "sources": [
+    "centre-ganfield"
+   ],
+   "values": [
+    1921
+   ]
+  }
+ },
+ "open_questions": [
+  "Contemporary Boston newspaper accounts of the crowd and the touchdown.",
+  "Harvard's winning streak before the game."
+ ],
+ "set_aside": []
+}

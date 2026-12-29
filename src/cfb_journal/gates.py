@@ -14,12 +14,12 @@ import json
 import re
 from pathlib import Path
 
-from . import article, dossier
+from . import article, dossier, research
 
 ROOT = Path(__file__).resolve().parents[2]
 VOICES = json.loads((ROOT / "operations/journal/voices.json").read_text())
 REQUIRED_EXTERNAL = ("institution", "title", "date", "url", "locator")
-NUMBER = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)(?![\w])")
+NUMBER = re.compile(r"(?<![\w.,])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?![\w])")
 QUOTE = re.compile(r"[\"“]([^\"”]+)[\"”]")
 # Proper names that contain digits are names, not figures.
 NAMED = re.compile(r"\b(Big 12|Big Ten|Pac-12|Mountain West|Charlotte 49ers|49ers)\b")
@@ -55,6 +55,8 @@ def sources_for(meta, cache=None):
     for school, opponent in meta.get("series", []):
         src = dossier.series_source(school, opponent)
         pool[src["id"]] = src
+    for subject in meta.get("research", []):
+        pool.update(research.pool(subject))
     for key, src in (meta.get("external_sources") or {}).items():
         pool[key] = dict(src, id=key, kind="external", record_id=src.get("record_id"))
     return pool
@@ -99,6 +101,20 @@ def check(meta, catalog_openings=(), cache=None):
         if not src:
             failures.append(f"citation {key}: source {cite.get('source')!r} is not in the dossier or external sources")
             continue
+        if src["kind"] == "research_claim":
+            if cite.get("status", src["status"]) != src["status"]:
+                failures.append(f"citation {key}: status {cite.get('status')!r} contradicts the research claim's {src['status']!r}")
+            for s in src["sources"]:
+                if s["register"] == "excluded" or s["rights"] == "blocked":
+                    failures.append(f"citation {key}: source {s['id']} is excluded or not eligible for publication")
+                elif s["rights"] == "unassessed" or s["register"] != "approved":
+                    # Recorded, not failed: publication is not authorized, and these await the owner's review.
+                    pending = notes.setdefault("rights_pending", {})
+                    pending.setdefault(s["publisher"], set()).add(s["register"])
+            if cite.get("supports"):
+                continue
+            failures.append(f"citation {key}: states no claim it supports")
+            continue
         if src["kind"] == "external":
             missing = [f for f in REQUIRED_EXTERNAL if not src.get(f)]
             if missing:
@@ -123,6 +139,7 @@ def check(meta, catalog_openings=(), cache=None):
             src = pool.get(citations.get(key, {}).get("source"), {})
             allowed += src.get("values", [])
         for num in NUMBER.findall(NAMED.sub("", _plain(para))):
+            num = num.replace(",", "")
             if not _numbers_ok(num, allowed):
                 failures.append(f"paragraph {n}: the number {num} is not a value of a source cited in it")
         for q in QUOTE.findall(para):
@@ -151,9 +168,12 @@ def check(meta, catalog_openings=(), cache=None):
     mean = sum(len(s.split()) for s in sents) / max(len(sents), 1)
     lo, hi = voice["sentence_words"]
     figurative = 100 * len(FIGURATIVE.findall(_plain(body))) / max(len(words), 1)
+    pending = {p: sorted(r) for p, r in sorted(notes.get("rights_pending", {}).items())}
     notes = {"words": len(words), "sentences": len(sents), "mean_sentence_words": round(mean, 1),
              "voice_range": [lo, hi], "figurative_per_100": round(figurative, 2), "opening": opening,
              "footnotes": len(used), "sources": len({citations[k]["source"] for k in used if k in citations})}
+    if pending:
+        notes["rights_pending"] = pending
     if not lo - 4 <= mean <= hi + 4:
         failures.append(f"mean sentence length {mean:.1f} is far outside {voice['name']}'s range {lo}-{hi}")
     return failures, notes
