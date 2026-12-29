@@ -1,0 +1,48 @@
+{
+  "purpose": "Reviewed research citations for scripts/commercial_guard.py. Each entry is an institutional research record that cites a restricted publisher only as the reference for a fact restated in our own words. Entries may name only files under data/knowledge/; a stale entry fails the guard. Each entry records the exact cited value, so an entry cannot silently move to a different citation.",
+  "reviewed": "2026-12-29",
+  "entries": [
+    {
+      "file": "data/knowledge/public-knowledge.json",
+      "path": ".sources[32].url",
+      "publisher": "NCAA.com",
+      "reason": "Research record: NCAA.com is the reference for a fact restated in our own words; no NCAA.com text or data is republished.",
+      "value": "https://www.ncaa.com/news/football/article/2024-11-27/how-college-football-playoff-works"
+    },
+    {
+      "file": "data/knowledge/public-knowledge.json",
+      "path": ".sources[32].publisher",
+      "publisher": "NCAA.com",
+      "reason": "Research record: NCAA.com is the reference for a fact restated in our own words; no NCAA.com text or data is republished.",
+      "value": "NCAA.com"
+    },
+    {
+      "file": "data/knowledge/library/librarian-review.json",
+      "path": ".entry_corrections[0].add_sources[0].url",
+      "publisher": "NCAA.com",
+      "reason": "Research record: NCAA.com is the reference for a fact restated in our own words; no NCAA.com text or data is republished.",
+      "value": "https://www.ncaa.com/news/football/article/2017-04-14/college-football-di-council-adopts-new-recruiting-model"
+    },
+    {
+      "file": "data/knowledge/library/librarian-review.json",
+      "path": ".entry_corrections[0].add_sources[0].publisher",
+      "publisher": "NCAA.com",
+      "reason": "Research record: NCAA.com is the reference for a fact restated in our own words; no NCAA.com text or data is republished.",
+      "value": "NCAA.com"
+    },
+    {
+      "file": "data/knowledge/library/blind-review/responses/chatgpt-work-20261211.json",
+      "path": ".verdicts[15].sources[0]",
+      "publisher": "NCAA.com",
+      "reason": "Research record: NCAA.com is the reference for a fact restated in our own words; no NCAA.com text or data is republished.",
+      "value": "https://www.ncaa.com/news/ncaa/article/2021-06-30/ncaa-adopts-interim-name-image-and-likeness-policy"
+    },
+    {
+      "file": "data/knowledge/library/blind-review/responses/chatgpt-work-20261211.json",
+      "path": ".verdicts[58].sources[0]",
+      "publisher": "NCAA.com",
+      "reason": "Research record: NCAA.com is the reference for a fact restated in our own words; no NCAA.com text or data is republished.",
+      "value": "https://www.ncaa.com/news/football/2025-01-01/how-college-football-overtime-works"
+    }
+  ]
+}

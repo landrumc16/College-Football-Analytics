@@ -1,0 +1,29 @@
+{
+  "release": "Commercial data protection: the 2026 CFP Rankings and the official field are credited to the College Football Playoff after verification against its own pages; research citations registered; official CFP rankings page readable again",
+  "head_ref": "feat/commercial-alternatives",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/cfp_publish.py": {
+      "sha256": "19155a1ca4690b2ed531f8623fae878d905fdd2bc781d9a791ce3c75f4883e63",
+      "reason": "Reads the committee's standing rankings page (current layout) when the dated release URL fails; same date, completeness and team checks"
+    },
+    "src/cfb_analytics/poll_sources.py": {
+      "sha256": "fdbe9e9274c45ab9cb4ebb9b0ca32de4fc6c90bfda0d16a8c3461a663037e70a",
+      "reason": "The official CFP source tries the dated release, then the standing rankings page"
+    },
+    "data/poll-2026-snapshot.json": {
+      "sha256": "cad745739c0ba055d576c77b331814088952ab5eb60902cb0a8ca2f894d6d43f",
+      "reason": "CFP Rankings credited to the College Football Playoff: 25 of 25 positions verified against its page (original provenance in operations/commercial-alternatives/)"
+    },
+    "data/cfp-selections-2026.json": {
+      "sha256": "aee7c180a1756af2d6d340c3a6eabb12707e82b932fbbb0fb77e0126868f0223",
+      "reason": "Official field credited to the College Football Playoff: 12 of 12 seeds verified against its bracket"
+    },
+    "data/season-2026-report.json": {
+      "sha256": "eb66c8903529403096877cb4ffe7954e44f7ec8184ab3f383d9ae1ba63d35799",
+      "reason": "Same attribution for the report's official_cfp_selections; no figure changed"
+    }
+  }
+}
