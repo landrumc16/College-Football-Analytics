@@ -131,9 +131,16 @@ def _head(title, description, depth, canonical=None, extra=""):
     return "".join(tags) + extra
 
 
+CURRENT = ' aria-current="page"'
+
+
+def _ld_json(ld):
+    return json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
+
+
 def _shell(title, description, body, depth=0, canonical=None, extra="", page="home"):
     up = "../" * depth
-    nav = "".join(f'<a href="{up}{href}"{" aria-current=\"page\"" if key == page else ""}>{label}</a>'
+    nav = "".join(f'<a href="{up}{href}"{CURRENT if key == page else ""}>{label}</a>'
                   for key, href, label in [("home", "index.html", "Journal"), ("schools", "schools.html", "Schools"),
                                            ("topics", "topics.html", "Topics"), ("voices", "voices.html", "Voices"),
                                            ("search", "search.html", "Search")])
@@ -173,7 +180,7 @@ def article_page(item, items, base):
     extra = (f'<meta property="og:type" content="article"><meta property="og:title" content="{html.escape(plain(m["title"]))}">'
              f'<meta property="og:description" content="{html.escape(description)}"><meta property="og:url" content="{canonical}">'
              f'<meta property="og:site_name" content="The College Football Journal"><meta name="twitter:card" content="summary">'
-             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>')
+             f'<script type="application/ld+json">{_ld_json(ld)}</script>')
     speech = PERSONA_SPEECH[m["voice"]]
     toolbar = (f'<div class="readbar"><span>{item["minutes"]} min read · {item["format"]} · {item["words"]} words</span>'
                f'<button type="button" class="share" data-url="{canonical}" data-title="{html.escape(plain(m["title"]))}">Share</button></div>'
