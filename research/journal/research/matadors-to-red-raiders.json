@@ -47,6 +47,28 @@
    "restriction": "WIKI",
    "publisher": "Wikipedia",
    "access": "search extract (manual study)"
+  },
+  "aj-1937": {
+   "institution": "Lubbock Avalanche-Journal (page image at Newspapers.com)",
+   "title": "Sports page, byline of Collier Parris, Avalanche-Journal sports editor",
+   "date": "1937-09-19",
+   "url": "https://www.newspapers.com/newspage/6762055/",
+   "locator": "sports page byline",
+   "kind": "contemporary",
+   "restriction": "NEWS",
+   "publisher": "Newspapers.com",
+   "access": "search extract (independent fact-check, 2026-12-30)"
+  },
+  "wiki-ttu-raiders": {
+   "institution": "Wikipedia",
+   "title": "Texas Tech Red Raiders",
+   "date": "current revision, read 2026-12-30",
+   "url": "https://en.wikipedia.org/wiki/Texas_Tech_Red_Raiders",
+   "locator": "article",
+   "kind": "tertiary",
+   "restriction": "WIKI",
+   "publisher": "Wikipedia",
+   "access": "search extract (independent fact-check, 2026-12-30)"
   }
  },
  "claims": {
@@ -81,11 +103,12 @@
    ]
   },
   "parrish-1932": {
-   "text": "A 1932 game story by the Lubbock sportswriter Collier Parrish (spelled Parris in one Tech document) called the team the Red Raiders from Texas Tech.",
+   "text": "A 1932 game story by Collier Parris, the Lubbock sports editor (spelled Parrish in the athletics history), called the team the Red Raiders from Texas Tech.",
    "status": "established",
    "basis": "official_record",
    "sources": [
-    "media-guide-2005"
+    "media-guide-2005",
+    "aj-1937"
    ],
    "values": [
     1932
@@ -131,6 +154,28 @@
     1934,
     1936,
     1937
+   ]
+  },
+  "origin": {
+   "text": "Two origins are recorded for the name: Parris's newspaper usage, and a Los Angeles writer who called Tech a red raiding team after it beat Loyola in its scarlet uniforms on October 26, 1934.",
+   "status": "disputed",
+   "sources": [
+    "media-guide-2005",
+    "wiki-ttu-raiders"
+   ],
+   "variants": [
+    {
+     "source": "media-guide-2005",
+     "says": "credited to Collier Parris, whose 1932 game story used the phrase"
+    },
+    {
+     "source": "wiki-ttu-raiders",
+     "says": "a Los Angeles writer's description after the 26 October 1934 win over Loyola"
+    }
+   ],
+   "values": [
+    26,
+    1934
    ]
   }
  },

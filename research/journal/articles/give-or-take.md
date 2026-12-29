@@ -3,7 +3,7 @@
  "slug": "give-or-take",
  "title": "Seventy-One Thousand, Give or Take",
  "voice": "bard",
- "dek": "Ohio Stadium opened in 1922 to doubts that it could ever be filled. Michigan spoiled the dedication. Nobody is sure how many people saw it.",
+ "dek": "Ohio Stadium opened in 1922 with 66,210 seats. Ohio State won the first game there. Michigan spoiled the dedication, in front of more people than the seats could hold.",
  "subjects": [
   "Ohio State",
   "Michigan"
@@ -15,6 +15,10 @@
  "date": "2026-12-30",
  "angle": "historic stadiums",
  "citations": {
+  "capacity": {
+   "source": "ohio-stadium/capacity",
+   "supports": "Original capacity 66,210"
+  },
   "ground": {
    "source": "ohio-stadium/groundbreaking",
    "supports": "Construction began on August 3, 1921"
@@ -23,17 +27,9 @@
    "source": "ohio-stadium/cost",
    "supports": "The stadium cost about $1.3 million"
   },
-  "capacity": {
-   "source": "ohio-stadium/capacity",
-   "supports": "Original capacity 66,210"
-  },
-  "doubt": {
-   "source": "ohio-stadium/doubt",
-   "supports": "Doubt that the stadium could be filled"
-  },
   "first": {
    "source": "ohio-stadium/first-game",
-   "supports": "The first game, against Ohio Wesleyan, on October 7, 1922"
+   "supports": "Ohio State won the first game, 5-0 against Ohio Wesleyan, on October 7, 1922"
   },
   "dedication": {
    "source": "ohio-stadium/dedication",
@@ -41,33 +37,42 @@
   },
   "crowd": {
    "source": "ohio-stadium/crowd",
-   "supports": "The dedication crowd is reported differently"
+   "supports": "The dedication crowd: 71,385 in the university libraries' record, an announced 72,000 elsewhere"
   }
  },
  "research_requests": [
   {
-   "question": "What attendance does the Ohio State University Archives record for the dedication game?",
+   "question": "What attendance does the Ohio State University Archives record for the dedication game, and from what count?",
    "why": "Published figures differ."
+  }
+ ],
+ "revision_note": "Revised after the independent fact-check and blind editorial evaluation (research/journal/reviews/2026-12-30-*).",
+ "reviews": [
+  {
+   "kind": "blind editorial evaluation (first draft)",
+   "record": "research/journal/reviews/2026-12-30-blind-evaluation.md"
+  },
+  {
+   "kind": "independent fact and citation check",
+   "record": "research/journal/reviews/2026-12-30-fact-check.md"
   }
  ]
 }
 ---
-A stadium is a wager poured in concrete.
+Sixty-six thousand, two hundred and ten seats.[^capacity]
 
-Ohio State broke ground on its new one on August 3, 1921.[^ground] The wager came to about $1.3 million.[^cost]
+That was the size of the promise Ohio State began to keep when it broke ground on August 3, 1921, at a cost of about $1.3 million.[^ground][^cost] A university building for a crowd it did not yet have.
 
-It would seat 66,210.[^capacity] There were people who said it would never be full.[^doubt]
+October 7, 1922. The first game. Ohio Wesleyan came, and Ohio State won, 5-0.[^first]
 
-October 7, 1922. Ohio Wesleyan. The first game.[^first]
+October 21, 1922. The dedication. Michigan came, and Michigan won, 19-0.[^dedication]
 
-October 21, 1922. Michigan. The dedication.[^dedication]
+The home side had the first win in the new house. The rival from the north had the day the house was named for.
 
-Michigan won, 19-0.[^dedication]
+Now count the people who came to watch the rival win. The university libraries record 71,385. Other accounts give an announced 72,000.[^crowd]
 
-So the house was christened by the visitors. The rival from the north took the first great afternoon and carried it home, and left the home side the stadium.
+Either number is larger than the first one.[^capacity][^crowd]
 
-Now count the people. No one agrees on the number. Seventy-one thousand and some, in the published tallies. Seventy-two thousand, as announced that day. The university itself says no one is really sure how many got in.[^crowd]
+More people than seats. The stadium had been built for a crowd, and the crowd arrived already too big for it, on the day its visitors took the dedication home.[^dedication][^crowd]
 
-That is the right kind of uncertainty. A crowd too large to count is an answer, and it answered the doubters with a body that would not hold still for the census.[^doubt][^crowd]
-
-The wager was paid. The first winner was the visitor. The stadium kept the crowd.
+Sixty-six thousand, two hundred and ten seats. Seventy-one thousand people, give or take.[^capacity][^crowd]

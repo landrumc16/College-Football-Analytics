@@ -3,7 +3,7 @@
  "slug": "the-rider-before-the-rider",
  "title": "The Rider Before the Rider",
  "voice": "folklorist",
- "dek": "Texas Tech's Masked Rider became official at a bowl game in 1954. The university's own accounts say the tradition began earlier, as a dare. What is documented, and what is told.",
+ "dek": "Texas Tech's Masked Rider became official at the 1954 Gator Bowl. The university's archive dates the first, unsanctioned ride to 1936: a student, a borrowed palomino and an idea from the yell leader.",
  "subjects": [
   "Texas Tech"
  ],
@@ -14,29 +14,29 @@
  "date": "2026-12-30",
  "angle": "mascot origins and the line between record and legend",
  "citations": {
-  "fulton": {
-   "source": "masked-rider/first-official-ride",
-   "supports": "Joe Kirk Fulton rode Blackie ahead of the team at the Gator Bowl on January 1, 1954, the first official ride; Texas Tech beat Auburn 35-13"
+  "ghost": {
+   "source": "masked-rider/ghost-rider-1936",
+   "supports": "George Tate rode the palomino Tony as an unsanctioned Ghost Rider at the TCU game on September 26, 1936"
+  },
+  "lamb": {
+   "source": "masked-rider/lamb-idea",
+   "supports": "Tate credited the idea to Arch Lamb, head yell leader of the Saddle Tramps"
+  },
+  "horse": {
+   "source": "masked-rider/horse-variants",
+   "supports": "The accounts differ on where the borrowed palomino came from"
   },
   "weaver": {
    "source": "masked-rider/weaver-chose",
-   "supports": "Coach DeWitt Weaver turned to Fulton in the fall of 1953"
+   "supports": "Coach DeWitt Weaver turned to Joe Kirk Fulton in the fall of 1953"
+  },
+  "fulton": {
+   "source": "masked-rider/first-official-ride",
+   "supports": "Fulton rode Blackie ahead of the team at the Gator Bowl on January 1, 1954, the first official ride; Texas Tech beat Auburn 35-13"
   },
   "costume": {
    "source": "masked-rider/costume",
    "supports": "Fulton's costume"
-  },
-  "prank": {
-   "source": "masked-rider/prank-origin",
-   "supports": "The university's accounts of the 1936 prank by Arch Lamb and George Tate and the Ghost Riders"
-  },
-  "horse": {
-   "source": "masked-rider/horse-variants",
-   "supports": "The accounts differ on the early horse and where it came from"
-  },
-  "year": {
-   "source": "masked-rider/start-year",
-   "supports": "University pages give both 1936 and 1937 for the first unofficial ride"
   },
   "now": {
    "source": "masked-rider/sixty-fourth",
@@ -45,24 +45,33 @@
  },
  "research_requests": [
   {
-   "question": "Which contemporary Lubbock newspaper report first describes a rider at a Texas Tech game in the 1930s?",
-   "why": "Would move the Ghost Riders from folklore toward documented history."
+   "question": "Which 1936 newspaper, if any, reported the Ghost Rider at the TCU game?",
+   "why": "The first ride rests on the archive's record and Tate's later recollection."
   },
   {
-   "question": "Was the first unofficial ride in 1936 or 1937?",
-   "why": "University pages disagree."
+   "question": "What exactly did Tate say in his 1984 Dallas Morning News interview?",
+   "why": "It is known here only through a secondary citation."
+  }
+ ],
+ "revision_note": "Revised after the independent fact-check and blind editorial evaluation (research/journal/reviews/2026-12-30-*).",
+ "reviews": [
+  {
+   "kind": "blind editorial evaluation (first draft)",
+   "record": "research/journal/reviews/2026-12-30-blind-evaluation.md"
+  },
+  {
+   "kind": "independent fact and citation check",
+   "record": "research/journal/reviews/2026-12-30-fact-check.md"
   }
  ]
 }
 ---
-On New Year's Day 1954, at the Gator Bowl, a Texas Tech student named Joe Kirk Fulton rode a black horse called Blackie onto the field ahead of the team. Texas Tech beat Auburn 35-13, and the Masked Rider has been an official part of the program ever since.[^fulton]
+On September 26, 1936, at a home game against TCU, a Texas Tech student named George Tate rode a borrowed palomino called Tony onto the field ahead of the football team. Nobody in authority had asked him to. The university's archive records him as the first Ghost Rider.[^ghost]
 
-That is the documented part, and the university tells it plainly. Head coach DeWitt Weaver wanted a symbol for his team and, in the fall of 1953, turned to Fulton.[^weaver] Fulton rode in Levi's, a red shirt, a black cowboy hat and a red and black cape.[^costume]
+Tate later gave the credit for the idea to Arch Lamb, head yell leader of the Saddle Tramps spirit group, and the university's own program history tells it the same way, as a prank the two of them carried out together.[^lamb] Where the horse came from depends on who is telling it: the college dairy barn in one version, the Tech barn in another.[^horse]
 
-The told part is older, and it sounds the way traditions usually sound before anyone writes them down. The university's own accounts describe a prank, or a dare, from 1936. Two members of the Saddle Tramps spirit group, Arch Lamb and George Tate, had a rider lead the team onto the field on a borrowed horse, with Tate in the saddle by most accounts. Those early riders were known as the Ghost Riders.[^prank]
+Nearly two decades passed before the rider became official. Head coach DeWitt Weaver wanted a symbol for his team and, in the fall of 1953, turned to a student named Joe Kirk Fulton.[^weaver] On January 1, 1954, at the Gator Bowl, Fulton rode a black horse called Blackie onto the field ahead of the team, and Texas Tech beat Auburn 35-13.[^fulton]
 
-The details wobble the way handed-down details do. The horse was a palomino, named Tony in one telling and Silver in another, and it came from the college dairy barn or simply from the Tech barn, depending on the page.[^horse] Even the year is unsettled. University pages give both 1936 and 1937, and the later year may be nothing more than George Tate's class year, remembered as an event.[^year]
+Fulton rode in Levi's, a red shirt, a black cowboy hat and a red and black cape.[^costume] Between the two rides, the palomino had become a black horse, the prank had acquired a costume, and the Ghost Rider had become the Masked Rider, a post the university now fills by naming each new rider.[^now]
 
-What a folklorist notices is the order of things. The dare came first and the office came later. Nearly two decades separate a student prank from a rider chosen by the university. In May 2025 the university named its 64th Masked Rider.[^now]
-
-One thing the record does not yet hold is a newspaper report of a rider at a game in the 1930s. Until one turns up, the Ghost Riders stay in the told part of the story. They are carried by the university's own memory, and they are labelled here as legend, which is no insult. Plenty of traditions began as a dare that nobody stopped.
+In May 2025 the university named its 64th Masked Rider.[^now] Each of them descends from a dare carried out at a game against TCU in 1936, on a horse that belonged to somebody else. That first ride rests on the archive's record and on Tate's own memory; no newspaper report from the game has yet been found.[^ghost]

@@ -3,7 +3,7 @@
  "slug": "then-the-chariots",
  "title": "Forty-Nine to Nothing, and Then the Chariots",
  "voice": "old_sportswriter",
- "dek": "The first Rose Bowl, Michigan against Stanford in 1902, went so well that Pasadena replaced football with chariot races. A short history of the sport's first invitation.",
+ "dek": "The first Rose Bowl, Michigan against Stanford in 1902, was so one-sided that Pasadena replaced football with chariot races. A short history of the sport's first invitation.",
  "subjects": [
   "Michigan",
   "Stanford"
@@ -15,9 +15,9 @@
  "date": "2026-12-30",
  "angle": "historic games; the evolution of college football",
  "citations": {
-  "chariots": {
-   "source": "rose-bowl-1902/chariots",
-   "supports": "The Tournament replaced football with other events, including chariot races; football returned on January 1, 1916"
+  "why": {
+   "source": "rose-bowl-1902/why-dropped",
+   "supports": "The Tournament association judged that so wide a score would not draw spectators to an annual game"
   },
   "result": {
    "source": "rose-bowl-1902/result",
@@ -32,8 +32,12 @@
    "supports": "James Wagner began the correspondence that brought Michigan to Pasadena"
   },
   "pam": {
-   "source": "rose-bowl-1902/point-a-minute",
-   "supports": "The 1901 Point-a-Minute team; Michigan sources give different points totals"
+   "source": "rose-bowl-1902/pam-totals",
+   "supports": "The 1901 team's points: 501-0 before Pasadena, 550-0 after"
+  },
+  "pam555": {
+   "source": "rose-bowl-1902/pam-555",
+   "supports": "A Michigan exhibit's 555-0 figure"
   },
   "conceded": {
    "source": "rose-bowl-1902/conceded",
@@ -41,31 +45,46 @@
   },
   "crowd": {
    "source": "rose-bowl-1902/crowd",
-   "supports": "Attendance is usually given as about 8,500"
+   "supports": "Attendance: 8,000 in Michigan's records, 8,500 by Stanford"
+  },
+  "chariots": {
+   "source": "rose-bowl-1902/chariots",
+   "supports": "The Tournament replaced football with other events, including chariot races; football returned on January 1, 1916"
   }
  },
  "research_requests": [
   {
-   "question": "What did a 1902 Los Angeles or Pasadena newspaper report about the game and the crowd?",
+   "question": "What did a 1902 Los Angeles or Pasadena newspaper report about the game, the concession and the crowd?",
    "why": "Attendance and Stanford's concession rest on later accounts."
   },
   {
-   "question": "What does Michigan's official record book give for the 1901 team's points?",
-   "why": "Michigan sources give 501 and 555."
+   "question": "Where does the 555-0 figure come from?",
+   "why": "It does not match the 1901 season record."
+  }
+ ],
+ "revision_note": "Revised after the independent fact-check and blind editorial evaluation (research/journal/reviews/2026-12-30-*).",
+ "reviews": [
+  {
+   "kind": "blind editorial evaluation (first draft)",
+   "record": "research/journal/reviews/2026-12-30-blind-evaluation.md"
+  },
+  {
+   "kind": "independent fact and citation check",
+   "record": "research/journal/reviews/2026-12-30-fact-check.md"
   }
  ]
 }
 ---
-The first Rose Bowl went so well that Pasadena gave up football for fourteen years.[^chariots]
+The first Rose Bowl was such a mismatch that the people running it decided not to have another one.[^why]
 
-Here is what happened. On January 1, 1902, Michigan played Stanford at Tournament Park in Pasadena. Michigan won 49-0.[^result] One Michigan athletics page dates the game January 2. The score, at least, nobody disputes.[^date]
+On January 1, 1902, Michigan played Stanford at Tournament Park in Pasadena. Michigan won 49-0.[^result] One Michigan athletics page dates the game January 2. The score is not in dispute.[^date]
 
-The Tournament of Roses wanted a football game. Its president, James Wagner, began the correspondence that brought Michigan to Pasadena.[^invite] This is the founding act of the bowl invitation, and it went about as well as many since.
+The Tournament's president, James Wagner, had started the correspondence that brought Michigan to Pasadena.[^invite] He got the Point-a-Minute team. It had outscored its regular-season opponents 501-0. After Pasadena the season total stood at 550-0, a number that ought to come with a warning label.[^pam]
 
-Michigan arrived with a nickname that doubled as a scouting report: the Point-a-Minute team.[^pam] Even the nickname comes with an accounting dispute. One Michigan source says the 1901 team outscored its opponents 501-0. Another says 555-0.[^pam] Either way, the zero is the number that holds up.
+A Michigan history exhibit puts the figure at 555-0.[^pam555] Nobody has reconciled the extra five points, and Stanford is not asking for them.
 
-Stanford, by one account, conceded with about eight minutes left.[^conceded] The crowd is usually given as about 8,500. The newsroom has not yet matched that figure to a newspaper of the day.[^crowd]
+Stanford conceded with about eight minutes left, according to the usual account.[^conceded] Michigan's records count 8,000 people in the stands. Stanford's count 8,500.[^crowd] Even the attendance figures could not agree on a margin.
 
-The Tournament then made a decision that bowl committees have admired from a safe distance ever since. It replaced the football game with other attractions, including Roman-style chariot races.[^chariots] Football did not return until January 1, 1916.[^chariots]
+Michigan's own athletics history explains what came next. The Tournament association decided that a score that wide would not draw spectators to an annual game.[^why] It replaced football with other attractions, including Roman-style chariot races.[^chariots]
 
-So the first Rose Bowl set two precedents at once. A team from far away could be invited to Pasadena. And if it won by 49, the hosts might take a while to ask again.[^result][^chariots]
+Football came back on January 1, 1916.[^chariots] The chariots have not been invited back since.

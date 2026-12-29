@@ -58,6 +58,17 @@
    "restriction": "WIKI",
    "publisher": "Wikipedia",
    "access": "search extract (manual study)"
+  },
+  "wiki-ganfield": {
+   "institution": "Wikipedia",
+   "title": "William Arthur Ganfield",
+   "date": "current revision, read 2026-12-30",
+   "url": "https://en.wikipedia.org/wiki/William_Arthur_Ganfield",
+   "locator": "article",
+   "kind": "tertiary",
+   "restriction": "WIKI",
+   "publisher": "Wikipedia",
+   "access": "search extract (independent fact-check, 2026-12-30)"
   }
  },
  "claims": {
@@ -141,14 +152,30 @@
    "values": []
   },
   "ganfield": {
-   "text": "In December 1921 the college president who had championed the team, William Ganfield, resigned.",
+   "text": "William Ganfield, Centre's president, had announced weeks before the Harvard game that he was leaving to become president of Carroll College, and left Centre on December 1, 1921.",
    "status": "established",
-   "basis": "official_record",
+   "basis": "corroborated",
    "sources": [
-    "centre-ganfield"
+    "centre-ganfield",
+    "wiki-ganfield"
    ],
    "values": [
+    1,
     1921
+   ]
+  },
+  "1920": {
+   "text": "Harvard had beaten Centre 31-14 in their 1920 meeting.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "wiki-game",
+    "crimson-2011"
+   ],
+   "values": [
+    31,
+    14,
+    1920
    ]
   }
  },

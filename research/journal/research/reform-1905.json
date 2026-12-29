@@ -38,6 +38,28 @@
    "restriction": "NEWS",
    "publisher": "Harvard Magazine",
    "access": "search extract (manual study)"
+  },
+  "gwu": {
+   "institution": "George Washington University Law School, Scholarly Commons",
+   "title": "Faculty publication on the history of football safety (article 1425)",
+   "date": "n.d.",
+   "url": "https://scholarship.law.gwu.edu/cgi/viewcontent.cgi?article=1425&context=faculty_publications",
+   "locator": "article",
+   "kind": "scholarly",
+   "restriction": "RESEARCH",
+   "publisher": "George Washington University",
+   "access": "search extract (independent fact-check, 2026-12-30)"
+  },
+  "npr-2009": {
+   "institution": "NPR",
+   "title": "When Football's Deadly Brutality Outraged America",
+   "date": "2009-11-18",
+   "url": "https://www.npr.org/2009/11/18/120502601/when-footballs-deadly-brutality-outraged-america",
+   "locator": "article",
+   "kind": "news",
+   "restriction": "NEWS",
+   "publisher": "NPR",
+   "access": "search extract (independent fact-check, 2026-12-30)"
   }
  },
  "claims": {
@@ -55,11 +77,12 @@
    ]
   },
   "toll-variants": {
-   "text": "Other counts differ on the injuries: Harvard Magazine's summary of Watterson's history gives 18 killed and 159 seriously injured.",
+   "text": "Other counts differ: Harvard Magazine's summary gives 18 killed and 159 seriously injured, and contemporary newspaper tallies of deaths ranged from 19 to 25.",
    "status": "disputed",
    "sources": [
     "ncaa-news-1999",
-    "harvard-mag-2003"
+    "harvard-mag-2003",
+    "watterson-2000"
    ],
    "variants": [
     {
@@ -69,12 +92,18 @@
     {
      "source": "harvard-mag-2003",
      "says": "18 killed and 159 seriously injured"
+    },
+    {
+     "source": "watterson-2000",
+     "says": "contemporary newspaper tallies of 1905 deaths ranged from 19 to 25"
     }
    ],
    "values": [
     18,
     149,
-    159
+    159,
+    19,
+    25
    ]
   },
   "white-house": {
@@ -169,15 +198,28 @@
    ]
   },
   "deaths-1909": {
-   "text": "In 1909, 33 players were killed, and the association's rules committee made further changes quickly.",
-   "status": "established",
-   "basis": "official_record",
+   "text": "Counts of football deaths in 1909 differ: the NCAA's history gives 33, other tallies 26 to 32; the rules changed again soon after.",
+   "status": "disputed",
    "sources": [
-    "ncaa-news-1999"
+    "ncaa-news-1999",
+    "gwu",
+    "npr-2009"
+   ],
+   "variants": [
+    {
+     "source": "ncaa-news-1999",
+     "says": "33 players killed"
+    },
+    {
+     "source": "gwu",
+     "says": "lower contemporary tallies, from 26 to 32"
+    }
    ],
    "values": [
     1909,
-    33
+    33,
+    26,
+    32
    ]
   },
   "maxwell-legend": {

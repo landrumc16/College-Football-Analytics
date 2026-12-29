@@ -36,6 +36,17 @@
    "restriction": "NEWS",
    "publisher": "Austin American-Statesman",
    "access": "search extract (manual study)"
+  },
+  "kvue": {
+   "institution": "KVUE (Austin)",
+   "title": "Texas Longhorns: the history of Bevo",
+   "date": "n.d.",
+   "url": "https://www.kvue.com/article/sports/ncaa/longhorns/texas-longhorns-the-history-of-bevo/269-688c8842-8989-46a4-97ba-f4b84b85f950",
+   "locator": "article",
+   "kind": "news",
+   "restriction": "NEWS",
+   "publisher": "TEGNA",
+   "access": "search extract (independent fact-check, 2026-12-30)"
   }
  },
  "claims": {
@@ -77,7 +88,7 @@
    ]
   },
   "why-bevo": {
-   "text": "Why Dyer chose the name is unknown; he never explained it, and suggestions such as a near-beer of the time or the word beeves are unconfirmed.",
+   "text": "Why Dyer chose the name is unknown; he never explained it, suggestions such as a near-beer of the time are unconfirmed, and Nicar has said the evidence that would settle it has not been found.",
    "status": "unresolved",
    "sources": [
     "kut-2016"
@@ -112,7 +123,7 @@
    ]
   },
   "chronology-test": {
-   "text": "Because the name appeared in print in December 1916 and the branding came in February 1917, the brand cannot be how the name began; the university historian Jim Nicar, who traced the first use in 1999, has said the final proof is still missing.",
+   "text": "The name appeared in print in December 1916 and the branding came in February 1917, so the brand cannot be how the name began; the university historian Jim Nicar traced the first printed use in 1999.",
    "status": "interpretation",
    "sources": [
     "kut-2016"
@@ -130,6 +141,19 @@
     "kut-2016"
    ],
    "values": []
+  },
+  "no-rebrand": {
+   "text": "Nicar says the brand was never altered: no contemporary record mentions a rebranding, and half of the hide, later sent to A&M, still read 13-0.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "kvue",
+    "kut-2016"
+   ],
+   "values": [
+    13,
+    0
+   ]
   }
  },
  "open_questions": [

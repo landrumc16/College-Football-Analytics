@@ -3,7 +3,7 @@
  "slug": "the-crisis-counted",
  "title": "The Crisis, Counted",
  "voice": "investigator",
- "dek": "College football's founding story has a president, a body count and a threat. Checked one part at a time, the evidence is strongest for what happened after 1905, not for what caused it.",
+ "dek": "College football's founding story has deaths on the field and a president who demanded reform. Checked part by part, the evidence is strongest for what happened after 1905 and weakest for what caused it.",
  "subjects": [
   "NCAA",
   "Harvard",
@@ -23,7 +23,7 @@
   },
   "tollv": {
    "source": "reform-1905/toll-variants",
-   "supports": "Other counts differ on the injuries"
+   "supports": "Other counts differ"
   },
   "college": {
    "source": "reform-1905/college-deaths",
@@ -59,7 +59,7 @@
   },
   "deaths1909": {
    "source": "reform-1905/deaths-1909",
-   "supports": "33 players killed in 1909"
+   "supports": "Counts of football deaths in 1909 differ"
   }
  },
  "research_requests": [
@@ -68,26 +68,33 @@
    "why": "His article was read here only in search extracts."
   },
   {
-   "question": "What did 1905 newspapers count as football deaths, and of whom?",
+   "question": "What did 1905 and 1909 newspapers count as football deaths, and of whom?",
    "why": "The tallies differ and their composition is disputed."
+  }
+ ],
+ "revision_note": "Revised after the independent fact-check and blind editorial evaluation (research/journal/reviews/2026-12-30-*).",
+ "reviews": [
+  {
+   "kind": "blind editorial evaluation (first draft)",
+   "record": "research/journal/reviews/2026-12-30-blind-evaluation.md"
+  },
+  {
+   "kind": "independent fact and citation check",
+   "record": "research/journal/reviews/2026-12-30-fact-check.md"
   }
  ]
 }
 ---
-The founding story of the NCAA has three parts: a body count, a president and a threat. Each deserves a separate check, because the sources do not hold them with equal confidence.
+The NCAA tells its own founding as a story about deaths on the field and a president who demanded reform. The evidence for those two parts is not equally strong.
 
-Start with the count. The NCAA's own history says the 1905 season produced 18 deaths and 149 serious injuries.[^toll] Harvard Magazine's summary of the period gives 18 killed and 159 seriously injured.[^tollv] The deaths agree and the injuries do not. The historian John Watterson adds a sharper objection: by his reading, the 1905 tallies were not limited to college players, and few of the dead played for colleges.[^college]
+The NCAA's history says the 1905 season produced 18 deaths and 149 serious injuries.[^toll] Harvard Magazine's summary gives 18 killed and 159 seriously injured, and contemporary newspaper tallies of deaths ran from 19 to 25.[^tollv] The historian John Watterson argues further that the 1905 tallies were not limited to college players, and that few of the dead played for colleges.[^college]
 
-Next, the meeting. On October 9, 1905, Theodore Roosevelt called representatives of Harvard, Yale and Princeton to the White House to discuss the game.[^wh] That much is not in dispute.
+On October 9, 1905, Theodore Roosevelt called representatives of Harvard, Yale and Princeton to the White House to discuss the game.[^wh] The NCAA's history has him telling the schools to reform football or see it outlawed. Watterson argues that the episode was not a national political crisis in which the president threatened to shut the game down.[^threat] The two accounts agree that the meeting happened and that Roosevelt wanted reform; they conflict on whether he threatened abolition.
 
-The threat is. The NCAA's history says Roosevelt told the schools to reform the game or see it outlawed. Watterson argues the opposite: that this was not a national political crisis in which the president threatened to shut football down.[^threat] Both accounts cannot be right, and this article does not choose between them.
+The most famous detail has the thinnest support. A popular story holds that a photograph or report of the Swarthmore lineman Bob Maxwell's injuries, from a 1905 game against Penn, moved Roosevelt to act, and Watterson questions it.[^maxwell]
 
-The most vivid detail is the least supported. A popular story holds that a photograph or report of the Swarthmore lineman Bob Maxwell's injuries, from a 1905 game against Penn, moved Roosevelt to act.[^maxwell] Watterson questions it, and it is labelled here as folklore.
+The reorganization that followed is well documented. Henry MacCracken, chancellor of New York University, convened 13 schools on December 9, 1905, and 62 on December 28, when they formed the Intercollegiate Athletic Association of the United States.[^meetings] Its rules committee approved the forward pass, required six men on the offensive line and set a first down at 10 yards; its constitution followed on March 31, 1906.[^rules][^const]
 
-What followed is far better documented than what caused it. New York University's chancellor, Henry MacCracken, called a meeting on December 9, 1905, attended by 13 schools. At a second meeting on December 28, with 62 schools represented, they formed the Intercollegiate Athletic Association of the United States.[^meetings]
+The association had 67 members by 1909 and took the name National Collegiate Athletic Association in 1910.[^rename] The deaths had not stopped. The NCAA's history counts 33 football deaths in 1909, other tallies count 26 to 32, and the rules were changed again.[^deaths1909]
 
-The rules committee then approved the forward pass, required at least six men on the offensive line to end mass-momentum plays, and raised the distance for a first down to 10 yards.[^rules] The association's constitution followed on March 31, 1906.[^const]
-
-By 1909 it had 67 members, and in 1910 it took the name it still uses.[^rename] The safety problem had not been solved. In 1909, 33 players were killed, and the rules changed again.[^deaths1909]
-
-The defensible version is narrower than the legend. A violent season was counted and publicized, a president convened three schools, and dozens of colleges reorganized the game's governance within three months.[^wh][^meetings] Whether the threat was real, and whether one injured lineman moved a president, remain open questions.
+The documented sequence runs from a White House meeting to a new governing body in less than three months.[^wh][^meetings] The size of the toll, the reality of the threat and the role of one injured lineman are all less certain than the founding story makes them sound.

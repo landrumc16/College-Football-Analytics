@@ -108,11 +108,11 @@ def validate(doc, register=None):
         if status not in STATUSES:
             problems.append(f"claim {cid}: status must be one of {sorted(STATUSES)}")
         if status == "established":
-            publishers = {sources[s]["publisher"] for s in cited}
+            publishers = {sources[s].get("publisher") for s in cited} - {None}
             basis = c.get("basis")
             if basis == "corroborated" and len(publishers) < 2:
                 problems.append(f"claim {cid}: corroborated needs two or more distinct publishers")
-            elif basis == "official_record" and not any(sources[s]["kind"] in {"official", "archival"} for s in cited):
+            elif basis == "official_record" and not any(sources[s].get("kind") in {"official", "archival"} for s in cited):
                 problems.append(f"claim {cid}: official_record needs an official or archival source")
             elif basis not in {"corroborated", "official_record"}:
                 problems.append(f"claim {cid}: established needs basis corroborated or official_record")

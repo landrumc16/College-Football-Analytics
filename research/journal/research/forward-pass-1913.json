@@ -70,6 +70,50 @@
    "publisher": "NCAA",
    "access": "direct read",
    "author": "Kay Hawes"
+  },
+  "crimson-1912": {
+   "institution": "The Harvard Crimson",
+   "title": "Changes in Football Rules",
+   "date": "1912-02-05",
+   "url": "https://www.thecrimson.com/article/1912/2/5/changes-in-football-rules-pthe-following/",
+   "locator": "article",
+   "kind": "contemporary",
+   "restriction": "NEWS",
+   "publisher": "The Harvard Crimson",
+   "access": "search extract (independent fact-check, 2026-12-30)"
+  },
+  "amheritage": {
+   "institution": "American Heritage",
+   "title": "Inventing Modern Football",
+   "date": "n.d.",
+   "url": "https://www.americanheritage.com/inventing-modern-football",
+   "locator": "article",
+   "kind": "news",
+   "restriction": "NEWS",
+   "publisher": "American Heritage",
+   "access": "search extract (independent fact-check, 2026-12-30)"
+  },
+  "nd-archives-1913": {
+   "institution": "University of Notre Dame Archives",
+   "title": "Notre Dame Football 1913",
+   "date": "n.d.",
+   "url": "https://sites.nd.edu/ndarchives/notre-dame-football-1913/",
+   "locator": "archives page",
+   "kind": "archival",
+   "restriction": "OFFICIAL",
+   "publisher": "University of Notre Dame",
+   "access": "search extract (independent fact-check, 2026-12-30)"
+  },
+  "wiki-dorais": {
+   "institution": "Wikipedia",
+   "title": "Gus Dorais",
+   "date": "current revision, read 2026-12-30",
+   "url": "https://en.wikipedia.org/wiki/Gus_Dorais",
+   "locator": "article",
+   "kind": "tertiary",
+   "restriction": "WIKI",
+   "publisher": "Wikipedia",
+   "access": "search extract (independent fact-check, 2026-12-30)"
   }
  },
  "claims": {
@@ -121,7 +165,7 @@
    "values": []
   },
   "significance": {
-   "text": "The game is better understood as the first major contest in which a team used the pass as a central weapon throughout, which drew national attention to it.",
+   "text": "Historians often describe the game as the first major contest in which a team used the pass as a central weapon throughout, which drew national attention to it.",
    "status": "interpretation",
    "sources": [
     "wiki-rockne",
@@ -130,15 +174,51 @@
    "values": []
   },
   "passing-line": {
-   "text": "Accounts credit Dorais with about 14 completions in 17 attempts for 243 yards.",
-   "status": "unresolved",
+   "text": "The passing line credited to Dorais is 14 completions in 17 attempts in some accounts and 13 of 17 in Notre Dame's archives, for 243 yards.",
+   "status": "disputed",
    "sources": [
-    "wiki-nd"
+    "wiki-nd",
+    "nd-archives-1913"
+   ],
+   "variants": [
+    {
+     "source": "wiki-nd",
+     "says": "14 of 17 for 243 yards"
+    },
+    {
+     "source": "nd-archives-1913",
+     "says": "13 of 17 for 243 yards"
+    }
    ],
    "values": [
     14,
+    13,
     17,
     243
+   ]
+  },
+  "rules-1912": {
+   "text": "The rules of 1912 removed the 20-yard limit on forward passes, created 10-yard end zones in which passes could be caught for touchdowns, and raised the touchdown to six points.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "crimson-1912",
+    "amheritage"
+   ],
+   "values": [
+    1912,
+    20,
+    10
+   ]
+  },
+  "cochems": {
+   "text": "Saint Louis University under Eddie Cochems threw forward passes as part of its regular offense from 1906, and Dorais himself credited Cochems as the better claimant to the pass's paternity.",
+   "status": "unresolved",
+   "sources": [
+    "wiki-dorais"
+   ],
+   "values": [
+    1906
    ]
   }
  },

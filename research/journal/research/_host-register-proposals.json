@@ -1,0 +1,817 @@
+{
+ "schema": "cfb-journal-host-proposals/1",
+ "generated": "2026-12-30",
+ "note": "Proposed for the owner's DR-11 review. Nothing here approves a host.",
+ "hosts": [
+  {
+   "host": "125.nd.edu",
+   "status": "proposed",
+   "publishers": [
+    "University of Notre Dame"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "forward-pass-1913/result",
+    "forward-pass-1913/significance"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "al.com",
+   "status": "proposed",
+   "publishers": [
+    "Alabama Media Group"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "rose-bowl-1926/brown",
+    "rose-bowl-1926/comeback",
+    "rose-bowl-1926/first-southern",
+    "rose-bowl-1926/pass-length",
+    "rose-bowl-1926/result",
+    "rose-bowl-1926/unbeaten"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "alcalde.texasexes.org",
+   "status": "proposed",
+   "publishers": [
+    "Texas Exes"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "bevo/branding",
+    "bevo/debut",
+    "bevo/named-in-print",
+    "bevo/pinckney"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "americanheritage.com",
+   "status": "proposed",
+   "publishers": [
+    "American Heritage"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "forward-pass-1913/rules-1912"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "bentley.umich.edu",
+   "status": "proposed",
+   "publishers": [
+    "University of Michigan"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "rose-bowl-1902/crowd",
+    "rose-bowl-1902/pam-totals",
+    "rose-bowl-1902/result",
+    "rose-bowl-1902/why-dropped"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "centre.edu",
+   "status": "proposed",
+   "publishers": [
+    "Centre College"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "centre-harvard-1921/c6h0",
+    "centre-harvard-1921/result"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "centrecolonels.com",
+   "status": "proposed",
+   "publishers": [
+    "Centre College"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "centre-harvard-1921/billing",
+    "centre-harvard-1921/crowd"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "depts.ttu.edu",
+   "status": "proposed",
+   "publishers": [
+    "Texas Tech University"
+   ],
+   "restriction": [
+    "NEWS",
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "masked-rider/costume",
+    "masked-rider/first-official-ride",
+    "masked-rider/ghost-rider-1936",
+    "masked-rider/horse-variants",
+    "masked-rider/lamb-idea",
+    "masked-rider/sixty-fourth"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "digital.la84.org",
+   "status": "proposed",
+   "publishers": [
+    "North American Society for Sport History"
+   ],
+   "restriction": [
+    "RESEARCH"
+   ],
+   "used_by": [
+    "reform-1905/college-deaths",
+    "reform-1905/maxwell-legend",
+    "reform-1905/threat",
+    "reform-1905/toll-variants"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "encyclopediaofalabama.org",
+   "status": "proposed",
+   "publishers": [
+    "Encyclopedia of Alabama"
+   ],
+   "restriction": [
+    "BOOK"
+   ],
+   "used_by": [
+    "rose-bowl-1926/meaning",
+    "rose-bowl-1926/result"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "fightingirish.com",
+   "status": "proposed",
+   "publishers": [
+    "University of Notre Dame"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "forward-pass-1913/not-invented",
+    "forward-pass-1913/pass-already-legal",
+    "forward-pass-1913/summer-practice"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "georgiaencyclopedia.org",
+   "status": "proposed",
+   "publishers": [
+    "Georgia Humanities"
+   ],
+   "restriction": [
+    "BOOK"
+   ],
+   "used_by": [
+    "cumberland-222/baseball",
+    "cumberland-222/motive",
+    "cumberland-222/result"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "harvardmagazine.com",
+   "status": "proposed",
+   "publishers": [
+    "Harvard Magazine"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "reform-1905/toll-variants"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "history.com",
+   "status": "proposed",
+   "publishers": [
+    "A&E Television Networks"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "cumberland-222/baseball",
+    "cumberland-222/contract",
+    "cumberland-222/first-quarter",
+    "cumberland-222/lebanon",
+    "cumberland-222/motive",
+    "cumberland-222/result"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "kut.org",
+   "status": "proposed",
+   "publishers": [
+    "KUT"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "bevo/branding",
+    "bevo/chronology-test",
+    "bevo/fate",
+    "bevo/legend",
+    "bevo/named-in-print",
+    "bevo/no-rebrand",
+    "bevo/pinckney",
+    "bevo/why-bevo"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "kvue.com",
+   "status": "proposed",
+   "publishers": [
+    "TEGNA"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "bevo/no-rebrand"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "landgrantholyland.com",
+   "status": "proposed",
+   "publishers": [
+    "Vox Media"
+   ],
+   "restriction": [
+    "BLOG"
+   ],
+   "used_by": [
+    "ohio-stadium/first-game"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "library.osu.edu",
+   "status": "proposed",
+   "publishers": [
+    "The Ohio State University"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "ohio-stadium/crowd"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "livinghistory.gatech.edu",
+   "status": "proposed",
+   "publishers": [
+    "Georgia Tech Alumni Association"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "cumberland-222/contract",
+    "cumberland-222/never-again"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "mgoblue.com",
+   "status": "proposed",
+   "publishers": [
+    "University of Michigan"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "rose-bowl-1902/date-variant",
+    "rose-bowl-1902/invitation"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "michiganintheworld.history.lsa.umich.edu",
+   "status": "proposed",
+   "publishers": [
+    "University of Michigan"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "rose-bowl-1902/pam-555"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "mlive.com",
+   "status": "proposed",
+   "publishers": [
+    "Advance Local"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "ohio-stadium/cost",
+    "ohio-stadium/dedication"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "ncaanewsarchive.s3.amazonaws.com",
+   "status": "proposed",
+   "publishers": [
+    "NCAA"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "forward-pass-1913/pass-already-legal",
+    "reform-1905/constitution",
+    "reform-1905/deaths-1909",
+    "reform-1905/meetings",
+    "reform-1905/rename",
+    "reform-1905/rules-1906",
+    "reform-1905/threat",
+    "reform-1905/toll",
+    "reform-1905/toll-variants",
+    "reform-1905/white-house"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "newspapers.com",
+   "status": "proposed",
+   "publishers": [
+    "Newspapers.com"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "matadors-to-red-raiders/parrish-1932"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "npr.org",
+   "status": "proposed",
+   "publishers": [
+    "NPR"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "reform-1905/deaths-1909"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "ohiostatebuckeyes.com",
+   "status": "proposed",
+   "publishers": [
+    "The Ohio State University"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "ohio-stadium/capacity",
+    "ohio-stadium/dedication",
+    "ohio-stadium/first-game",
+    "ohio-stadium/groundbreaking"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "sc.centre.edu",
+   "status": "proposed",
+   "publishers": [
+    "Centre College"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "centre-harvard-1921/ganfield"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "scholar.lib.vt.edu",
+   "status": "proposed",
+   "publishers": [
+    "The Roanoke Times"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "forward-pass-1913/summer-practice"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "scholarship.law.gwu.edu",
+   "status": "proposed",
+   "publishers": [
+    "George Washington University"
+   ],
+   "restriction": [
+    "RESEARCH"
+   ],
+   "used_by": [
+    "reform-1905/deaths-1909"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "sites.nd.edu",
+   "status": "proposed",
+   "publishers": [
+    "University of Notre Dame"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "forward-pass-1913/passing-line"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "stanford_ftp.sidearmsports.com",
+   "status": "proposed",
+   "publishers": [
+    "Stanford University"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "rose-bowl-1902/crowd"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "statesman.com",
+   "status": "proposed",
+   "publishers": [
+    "Austin American-Statesman"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "bevo/debut",
+    "bevo/legend"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "swco-ir.tdl.org",
+   "status": "proposed",
+   "publishers": [
+    "Texas Tech University"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "masked-rider/ghost-rider-1936"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "tennesseeencyclopedia.net",
+   "status": "proposed",
+   "publishers": [
+    "Tennessee Historical Society"
+   ],
+   "restriction": [
+    "BOOK"
+   ],
+   "used_by": [
+    "cumberland-222/lebanon"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "texastech.com",
+   "status": "proposed",
+   "publishers": [
+    "Texas Tech Athletics"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "matadors-to-red-raiders/chronology",
+    "matadors-to-red-raiders/colors",
+    "matadors-to-red-raiders/freeland-credit",
+    "matadors-to-red-raiders/matadors",
+    "matadors-to-red-raiders/origin",
+    "matadors-to-red-raiders/parrish-1932"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "thecrimson.com",
+   "status": "proposed",
+   "publishers": [
+    "The Harvard Crimson"
+   ],
+   "restriction": [
+    "NEWS"
+   ],
+   "used_by": [
+    "centre-harvard-1921/1920",
+    "centre-harvard-1921/crowd",
+    "centre-harvard-1921/result",
+    "centre-harvard-1921/touchdown",
+    "forward-pass-1913/rules-1912"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "tournamentofroses.com",
+   "status": "proposed",
+   "publishers": [
+    "Pasadena Tournament of Roses"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "rose-bowl-1902/chariots",
+    "rose-bowl-1902/result"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "tshaonline.org",
+   "status": "proposed",
+   "publishers": [
+    "Texas State Historical Association"
+   ],
+   "restriction": [
+    "BOOK"
+   ],
+   "used_by": [
+    "matadors-to-red-raiders/cawthon-tenure",
+    "matadors-to-red-raiders/chronology"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  },
+  {
+   "host": "ttu.edu",
+   "status": "proposed",
+   "publishers": [
+    "Texas Tech University"
+   ],
+   "restriction": [
+    "OFFICIAL"
+   ],
+   "used_by": [
+    "masked-rider/costume",
+    "masked-rider/first-official-ride",
+    "masked-rider/weaver-chose"
+   ],
+   "requested_use": {
+    "automated_fetch": false,
+    "manual_study": true,
+    "citation": true,
+    "reproduction": false
+   }
+  }
+ ]
+}

@@ -48,13 +48,18 @@ HISTORY_START, HISTORY_END = "2015070100", "2026113000"     # pageview data begi
 YEARS = tuple(str(y) for y in range(2016, 2026))           # complete calendar years
 
 
-def _get(url, opener):
+def _get(url, opener, attempts=4, backoff=5.0):
+    """One GET; rate-limited (429) and server errors are retried with growing pauses, others returned as-is."""
     request = urllib.request.Request(url, headers={"User-Agent": AGENT})
-    try:
-        with opener(request, timeout=30) as response:
-            return 200, response.read()
-    except urllib.error.HTTPError as error:
-        return error.code, None
+    for attempt in range(attempts):
+        try:
+            with opener(request, timeout=30) as response:
+                return 200, response.read()
+        except urllib.error.HTTPError as error:
+            if error.code != 429 and error.code < 500 or attempt == attempts - 1:
+                return error.code, None
+            time.sleep(backoff * (attempt + 1))
+    return None, None
 
 
 def fetch(title, opener=urllib.request.urlopen, start=START, end=END):
@@ -77,6 +82,7 @@ def fetch_edits(title, opener=urllib.request.urlopen):
     for editor in ("user", "anonymous"):
         status, body = _get(EDITS_API.format(page, editor, "2016010100", HISTORY_END), opener)
         if status != 200:
+            print(f"edits {title} {editor}: HTTP {status}", file=sys.stderr)
             return {"status": status, "months": None}
         for result in json.loads(body)["items"][0]["results"]:
             key = result["timestamp"][:7].replace("-", "")
@@ -90,7 +96,7 @@ def history(opener=urllib.request.urlopen, pause=0.2):
     for school, title in sorted(titles.items()):
         views = fetch(title, opener, HISTORY_START, HISTORY_END)
         rows[school] = {"title": title, "views": views, "edits": fetch_edits(title, opener)}
-        time.sleep(pause)
+        time.sleep(pause * 5)
     return {"source": "Wikimedia Foundation, Pageviews API and Edits API (en.wikipedia; pageviews all-access, "
                       "agent=user; edits by registered and anonymous editors, bots excluded), CC0",
             "window": [HISTORY_START[:8], HISTORY_END[:8]],

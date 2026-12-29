@@ -87,3 +87,21 @@ def test_durability_separates_standing_rising_event_driven_and_fading():
 def test_durability_leaves_short_histories_unknown():
     result = audience.durability(_history({"New": {"2025": 10, "2026": 10}}), {"New": "X"})["programs"]
     assert result["New"]["status"] == "insufficient history"
+
+
+def test_rate_limited_requests_are_retried_then_reported(monkeypatch):
+    monkeypatch.setattr(audience.time, "sleep", lambda s: None)
+    calls = []
+
+    def opener(request, timeout):
+        calls.append(1)
+        if len(calls) < 3:
+            raise urllib.error.HTTPError(request.full_url, 429, "slow down", {}, None)
+        return Response(b"ok")
+
+    assert audience._get("https://x", opener) == (200, b"ok") and len(calls) == 3
+
+    def gone(request, timeout):
+        raise urllib.error.HTTPError(request.full_url, 404, "missing", {}, None)
+
+    assert audience._get("https://x", gone) == (404, None)

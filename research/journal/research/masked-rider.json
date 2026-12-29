@@ -69,6 +69,28 @@
    "restriction": "WIKI",
    "publisher": "Wikipedia",
    "access": "search extract (manual study)"
+  },
+  "swc-record": {
+   "institution": "Texas Tech University, Southwest Collection/Special Collections Library",
+   "title": "Digital repository item record: George Tate and the first Ghost Rider",
+   "date": "n.d.",
+   "url": "https://swco-ir.tdl.org/items/72c4253e-411f-46c4-99e7-98955440b33a",
+   "locator": "item record",
+   "kind": "archival",
+   "restriction": "OFFICIAL",
+   "publisher": "Texas Tech University",
+   "access": "search extract (independent fact-check, 2026-12-30)"
+  },
+  "wiki-traditions": {
+   "institution": "Wikipedia",
+   "title": "Texas Tech University traditions",
+   "date": "current revision, read 2026-12-30",
+   "url": "https://en.wikipedia.org/wiki/Texas_Tech_University_traditions",
+   "locator": "article",
+   "kind": "tertiary",
+   "restriction": "WIKI",
+   "publisher": "Wikipedia",
+   "access": "search extract (independent fact-check, 2026-12-30)"
   }
  },
  "claims": {
@@ -109,20 +131,8 @@
    ],
    "values": []
   },
-  "prank-origin": {
-   "text": "The university's own accounts tell the earlier story as a prank or dare: in 1936 two members of the Saddle Tramps spirit group, Arch Lamb and George Tate, had a rider, Tate by most accounts, lead the team onto the field on a borrowed horse, and the early riders were called Ghost Riders.",
-   "status": "folklore",
-   "sources": [
-    "mr-history",
-    "agriculturist-2001",
-    "ttu-now-2023"
-   ],
-   "values": [
-    1936
-   ]
-  },
   "horse-variants": {
-   "text": "The accounts disagree on the early horse: a palomino called Tony in one telling and Silver in another, borrowed from the college's dairy barn or simply the Tech barn.",
+   "text": "The accounts differ on where the borrowed palomino came from: the college dairy barn or the Tech barn.",
    "status": "disputed",
    "sources": [
     "agriculturist-2001",
@@ -131,26 +141,14 @@
    "variants": [
     {
      "source": "agriculturist-2001",
-     "says": "a palomino borrowed from the college dairy barn"
+     "says": "borrowed from the college dairy barn"
     },
     {
      "source": "mr-history",
-     "says": "a palomino from the Tech barn"
+     "says": "from the Tech barn"
     }
    ],
    "values": []
-  },
-  "start-year": {
-   "text": "University pages differ on whether the unofficial rider began in 1936 or 1937; the later year may be George Tate's class year rather than a separate event.",
-   "status": "unresolved",
-   "sources": [
-    "mr-history",
-    "ttu-traditions"
-   ],
-   "values": [
-    1936,
-    1937
-   ]
   },
   "sixty-fourth": {
    "text": "In May 2025 the university named its 64th Masked Rider.",
@@ -163,11 +161,35 @@
     2025,
     64
    ]
+  },
+  "ghost-rider-1936": {
+   "text": "By the university archive's record, George Tate rode a palomino named Tony ahead of the team as an unsanctioned Ghost Rider at the home game against TCU on September 26, 1936.",
+   "status": "established",
+   "basis": "official_record",
+   "sources": [
+    "swc-record",
+    "mr-history"
+   ],
+   "values": [
+    26,
+    1936
+   ]
+  },
+  "lamb-idea": {
+   "text": "Tate later said the idea came from Arch Lamb, head yell leader of the Saddle Tramps spirit group; the university's program history tells the same story as a prank by the two of them.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "wiki-traditions",
+    "mr-history",
+    "agriculturist-2001"
+   ],
+   "values": []
   }
  },
  "open_questions": [
-  "Which contemporary Lubbock newspaper report first describes a rider at a game in the 1930s?",
-  "Whether the first unofficial ride was in 1936 or 1937."
+  "A contemporary 1936 newspaper report of the Ghost Rider at the TCU game.",
+  "Tate's 1984 Dallas Morning News interview, read in full."
  ],
  "set_aside": [
   {
@@ -177,6 +199,10 @@
   {
    "url": "lubbockonline.com",
    "reason": "the publisher blocks the search crawler; not used"
+  },
+  {
+   "url": "https://grokipedia.com/page/The_Masked_Rider",
+   "reason": "AI-generated encyclopedia; its horse name 'Silver' has no other source and is not used"
   }
  ]
 }

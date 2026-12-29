@@ -3,7 +3,7 @@
  "slug": "twelve-points-down-in-pasadena",
  "title": "Twelve Points Down in Pasadena",
  "voice": "chronicler",
- "dek": "In January 1926 Alabama became the first team from the South to play in the Rose Bowl. It trailed at halftime, scored three touchdowns in under seven minutes, and finished a perfect season.",
+ "dek": "Before Johnny Mack Brown was a Hollywood cowboy, he scored twice in the first Rose Bowl ever played by a Southern team. Alabama trailed Washington 12-0 at halftime and won by one.",
  "subjects": [
   "Alabama"
  ],
@@ -14,13 +14,17 @@
  "date": "2026-12-30",
  "angle": "historic games; regional history",
  "citations": {
-  "result": {
-   "source": "rose-bowl-1926/result",
-   "supports": "Alabama, coached by Wallace Wade, beat Washington 20-19 in the Rose Bowl in Pasadena on January 1, 1926"
+  "brown": {
+   "source": "rose-bowl-1926/brown",
+   "supports": "Johnny Mack Brown scored two touchdowns, one on a pass from Grant Gillis, and later became a Western film star"
   },
   "first": {
    "source": "rose-bowl-1926/first-southern",
    "supports": "Alabama was the first Southern team to play in the Rose Bowl"
+  },
+  "result": {
+   "source": "rose-bowl-1926/result",
+   "supports": "Alabama, coached by Wallace Wade, beat Washington 20-19 in the Rose Bowl in Pasadena on January 1, 1926"
   },
   "unbeaten": {
    "source": "rose-bowl-1926/unbeaten",
@@ -30,9 +34,9 @@
    "source": "rose-bowl-1926/comeback",
    "supports": "Washington led 12-0 at halftime; Alabama scored three third-quarter touchdowns in under seven minutes"
   },
-  "brown": {
-   "source": "rose-bowl-1926/brown",
-   "supports": "Johnny Mack Brown scored two touchdowns, one on a 59-yard pass from Grant Gillis, and later became a Western film star"
+  "passlen": {
+   "source": "rose-bowl-1926/pass-length",
+   "supports": "The length of the Gillis-to-Brown touchdown pass"
   },
   "meaning": {
    "source": "rose-bowl-1926/meaning",
@@ -42,19 +46,30 @@
  "research_requests": [
   {
    "question": "How did Southern newspapers report the team's return in January 1926?",
-   "why": "Contemporary coverage from a public-domain archive would document the reception the Encyclopedia describes."
+   "why": "Contemporary coverage would document the reception the Encyclopedia describes."
+  }
+ ],
+ "revision_note": "Revised after the independent fact-check and blind editorial evaluation (research/journal/reviews/2026-12-30-*).",
+ "reviews": [
+  {
+   "kind": "blind editorial evaluation (first draft)",
+   "record": "research/journal/reviews/2026-12-30-blind-evaluation.md"
+  },
+  {
+   "kind": "independent fact and citation check",
+   "record": "research/journal/reviews/2026-12-30-fact-check.md"
   }
  ]
 }
 ---
-On the first day of 1926, Alabama played Washington in the Rose Bowl in Pasadena, and in doing so became the first team from the South ever to appear in the game.[^result][^first]
+Long before Johnny Mack Brown made his living as a Hollywood Western star, he scored two touchdowns in the Rose Bowl, one of them on a long pass from Grant Gillis, in the first game a team from the South ever played there.[^brown][^first]
 
-Wallace Wade's team came west without a loss, and by the end of the afternoon its record stood at 10-0.[^unbeaten][^result]
+The game was played in Pasadena on January 1, 1926, between Washington and Wallace Wade's Alabama team, which arrived without a loss and went home with its record at 10-0.[^result][^unbeaten]
 
-The game did not begin like the start of an inheritance. Washington led 12-0 at halftime, and for a half the long trip west looked like an expensive way to learn a lesson about Pacific Coast football.[^comeback] Then, in less than seven minutes of the third quarter, Alabama scored three touchdowns and took a 20-12 lead.[^comeback]
+Washington led 12-0 at halftime.[^comeback] Then, in less than seven minutes of the third quarter, Alabama scored three touchdowns and took a 20-12 lead, and the game that had looked settled for a half was settled the other way.[^comeback]
 
-Johnny Mack Brown scored two of those touchdowns, one of them on a 59-yard pass from Grant Gillis.[^brown] Washington answered with a late touchdown and finished one point short, and the final score, 20-19, has been part of Alabama's ledger ever since.[^comeback][^result]
+Brown's catch from Gillis is measured at 59 yards in later accounts and at 60 in the Birmingham News report of the game, a discrepancy of one yard that has survived a century of retellings without anyone needing to resolve it.[^passlen]
 
-What the game meant is a larger question than the score, and the Encyclopedia of Alabama records the way it has been remembered: as a victory that restored a measure of pride to Alabamians and to Southerners more broadly.[^meaning] That is an interpretation, and it is labelled as one here; the facts underneath it are simply that a Southern team was invited, trailed by two scores, and won.[^first][^comeback]
+Washington scored once more and finished one point short, and the final score, 20-19, entered Alabama's ledger as the margin by which a perfect season was completed.[^comeback][^result][^unbeaten]
 
-Brown went on to a second career as a Hollywood Western star, which is the kind of epilogue a football ledger rarely records.[^brown] The rest of the inheritance is easier to measure. Alabama had gone to Pasadena as the first team from its region and come home with a perfect season, and the standard it set that day is the one later Alabama teams were measured against.[^first][^unbeaten]
+The Encyclopedia of Alabama records how the result came to be remembered: as a victory that restored a measure of pride to Alabamians and to Southerners more broadly.[^meaning] That memory belongs to the region. The record beneath it is narrower and sturdier, a Southern team invited west for the first time, two scores down at halftime, and a winner by a single point.[^first][^comeback][^result]

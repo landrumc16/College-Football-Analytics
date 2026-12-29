@@ -36,18 +36,54 @@
    "restriction": "NEWS",
    "publisher": "Advance Local",
    "access": "search extract (manual study)"
+  },
+  "osu-library": {
+   "institution": "The Ohio State University Libraries",
+   "title": "Stadium dedications: shared moments (Ohio State vs. Michigan exhibit)",
+   "date": "n.d.",
+   "url": "https://library.osu.edu/site/osuvsmichigan/stadium-dedications-shared-moments/",
+   "locator": "exhibit page",
+   "kind": "archival",
+   "restriction": "OFFICIAL",
+   "publisher": "The Ohio State University",
+   "access": "search extract (independent fact-check, 2026-12-30)"
+  },
+  "osu-fields": {
+   "institution": "Ohio State Athletics",
+   "title": "History of Ohio State Football fields",
+   "date": "2020-11-16",
+   "url": "https://ohiostatebuckeyes.com/sports/2020/11/16/ohio-state-football-field-history",
+   "locator": "article",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "The Ohio State University",
+   "access": "search extract (independent fact-check, 2026-12-30)"
+  },
+  "lgh-2014": {
+   "institution": "Land-Grant Holy Land (SB Nation)",
+   "title": "Ohio State football history: Oct. 7, 1922",
+   "date": "2014-10-09",
+   "url": "https://www.landgrantholyland.com/2014/10/9/6934745/ohio-stadium-history-ohio-wesleyan",
+   "locator": "article",
+   "kind": "news",
+   "restriction": "BLOG",
+   "publisher": "Vox Media",
+   "access": "search extract (independent fact-check, 2026-12-30)"
   }
  },
  "claims": {
   "first-game": {
-   "text": "The first game in the stadium was against Ohio Wesleyan on October 7, 1922.",
+   "text": "Ohio State won the stadium's first game, 5-0 against Ohio Wesleyan, on October 7, 1922.",
    "status": "established",
    "basis": "corroborated",
    "sources": [
-    "wiki-ohio-stadium",
-    "osu-stadium"
+    "osu-fields",
+    "lgh-2014",
+    "wiki-ohio-stadium"
    ],
    "values": [
+    5,
+    0,
     7,
     1922
    ]
@@ -77,26 +113,26 @@
    "values": []
   },
   "crowd": {
-   "text": "The dedication crowd is reported differently: about 71,000 in published counts, and 72,000 as announced at the game, with the university saying no one is sure how many got in.",
+   "text": "The dedication crowd is recorded as 71,385 by the university libraries and as an announced 72,000 in other accounts; either figure exceeds the 66,210 seats.",
    "status": "disputed",
    "sources": [
-    "wiki-ohio-stadium",
-    "osu-stadium"
+    "osu-library",
+    "wiki-ohio-stadium"
    ],
    "variants": [
     {
-     "source": "wiki-ohio-stadium",
+     "source": "osu-library",
      "says": "71,385"
     },
     {
-     "source": "osu-stadium",
-     "says": "announced as 72,000; no one is really sure how many entered"
+     "source": "wiki-ohio-stadium",
+     "says": "announced as 72,000"
     }
    ],
    "values": [
-    71000,
+    71385,
     72000,
-    71385
+    66210
    ]
   },
   "capacity": {

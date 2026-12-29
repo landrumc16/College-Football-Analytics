@@ -58,6 +58,17 @@
    "restriction": "NEWS",
    "publisher": "Alabama Media Group",
    "access": "search extract (manual study)"
+  },
+  "bham-news": {
+   "institution": "AL.com (reprinting The Birmingham News)",
+   "title": "Read the original Birmingham News story of Alabama's 1926 Rose Bowl win",
+   "date": "2016-12",
+   "url": "https://www.al.com/sports/2016/12/read_the_original_birmingham_n.html",
+   "locator": "reprinted game story",
+   "kind": "contemporary",
+   "restriction": "NEWS",
+   "publisher": "Alabama Media Group",
+   "access": "search extract (independent fact-check, 2026-12-30)"
   }
  },
  "claims": {
@@ -92,16 +103,14 @@
    ]
   },
   "brown": {
-   "text": "Johnny Mack Brown scored two of Alabama's touchdowns, one on a 59-yard pass from Grant Gillis, and later became a Hollywood Western star.",
+   "text": "Johnny Mack Brown scored two of Alabama's touchdowns, one on a long pass from Grant Gillis, and later became a Hollywood Western star.",
    "status": "established",
    "basis": "corroborated",
    "sources": [
     "wiki-1926",
     "alcom-2025"
    ],
-   "values": [
-    59
-   ]
+   "values": []
   },
   "first-southern": {
    "text": "Alabama was the first Southern team to play in the Rose Bowl.",
@@ -133,6 +142,28 @@
     "eoa"
    ],
    "values": []
+  },
+  "pass-length": {
+   "text": "The Gillis-to-Brown touchdown pass is given as 59 yards in later accounts and 60 in the Birmingham News report of the game.",
+   "status": "disputed",
+   "sources": [
+    "wiki-1926",
+    "bham-news"
+   ],
+   "variants": [
+    {
+     "source": "wiki-1926",
+     "says": "59 yards"
+    },
+    {
+     "source": "bham-news",
+     "says": "60 yards"
+    }
+   ],
+   "values": [
+    59,
+    60
+   ]
   }
  },
  "open_questions": [

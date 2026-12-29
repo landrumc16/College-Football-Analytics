@@ -80,6 +80,50 @@
    "restriction": "WIKI",
    "publisher": "Wikipedia",
    "access": "search extract (manual study)"
+  },
+  "bentley-1902": {
+   "institution": "Bentley Historical Library, University of Michigan",
+   "title": "1902 Rose Bowl",
+   "date": "n.d. (archived athletics history)",
+   "url": "https://bentley.umich.edu/athdept/football/bowls/1902rose.htm",
+   "locator": "1902 Rose Bowl page",
+   "kind": "archival",
+   "restriction": "OFFICIAL",
+   "publisher": "University of Michigan",
+   "access": "search extract (independent fact-check, 2026-12-30)"
+  },
+  "bentley-1901": {
+   "institution": "Bentley Historical Library, University of Michigan",
+   "title": "1901 Football Team",
+   "date": "n.d. (archived athletics history)",
+   "url": "https://bentley.umich.edu/athdept/football/fbteam/1901fbt.htm",
+   "locator": "1901 team page",
+   "kind": "archival",
+   "restriction": "OFFICIAL",
+   "publisher": "University of Michigan",
+   "access": "search extract (independent fact-check, 2026-12-30)"
+  },
+  "wiki-1901": {
+   "institution": "Wikipedia",
+   "title": "1901 Michigan Wolverines football team",
+   "date": "current revision, read 2026-12-30",
+   "url": "https://en.wikipedia.org/wiki/1901_Michigan_Wolverines_football_team",
+   "locator": "article",
+   "kind": "tertiary",
+   "restriction": "WIKI",
+   "publisher": "Wikipedia",
+   "access": "search extract (independent fact-check, 2026-12-30)"
+  },
+  "stanford-guide": {
+   "institution": "Stanford Athletics",
+   "title": "Stanford football media guide, bowl history",
+   "date": "n.d.",
+   "url": "https://stanford_ftp.sidearmsports.com/custompages/old_site/pdf/m-footbl/fb-media-guide-155-166.pdf",
+   "locator": "media guide pp. 155-166",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "Stanford University",
+   "access": "search extract (independent fact-check, 2026-12-30)"
   }
  },
  "claims": {
@@ -131,31 +175,6 @@
    ],
    "values": []
   },
-  "point-a-minute": {
-   "text": "The 1901 Michigan team came to Pasadena known as the Point-a-Minute team; Michigan sources give different totals for its points.",
-   "status": "disputed",
-   "sources": [
-    "um-record",
-    "goblue-exhibit",
-    "wiki-1902"
-   ],
-   "variants": [
-    {
-     "source": "um-record",
-     "says": "outscored opponents 501-0"
-    },
-    {
-     "source": "goblue-exhibit",
-     "says": "his point-a-minute teams outscored opponents 555-0"
-    }
-   ],
-   "values": [
-    1901,
-    501,
-    555,
-    0
-   ]
-  },
   "chariots": {
    "text": "After the lopsided game the Tournament replaced football with other events, including Roman-style chariot races, and football did not return until January 1, 1916.",
    "status": "established",
@@ -178,14 +197,62 @@
    "values": []
   },
   "crowd": {
-   "text": "Attendance is usually given as about 8,500.",
-   "status": "unresolved",
+   "text": "Attendance is given as 8,000 in Michigan's records and 8,500 by Stanford.",
+   "status": "disputed",
    "sources": [
-    "wiki-1902"
+    "bentley-1902",
+    "stanford-guide"
+   ],
+   "variants": [
+    {
+     "source": "bentley-1902",
+     "says": "8,000"
+    },
+    {
+     "source": "stanford-guide",
+     "says": "8,500"
+    }
    ],
    "values": [
+    8000,
     8500
    ]
+  },
+  "pam-totals": {
+   "text": "The 1901 Point-a-Minute team arrived having outscored its regular-season opponents 501-0 and finished the season 550-0 after the 49-0 Rose Bowl.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "wiki-1901",
+    "bentley-1901"
+   ],
+   "values": [
+    1901,
+    501,
+    550,
+    0,
+    49
+   ]
+  },
+  "pam-555": {
+   "text": "A Michigan history exhibit gives Yost's point-a-minute teams 555-0, a figure not reconciled with the season record.",
+   "status": "unresolved",
+   "sources": [
+    "goblue-exhibit"
+   ],
+   "values": [
+    555,
+    0
+   ]
+  },
+  "why-dropped": {
+   "text": "Michigan's athletics history says the Tournament association concluded that so wide a score would make an annual game unappealing to spectators.",
+   "status": "established",
+   "basis": "official_record",
+   "sources": [
+    "bentley-1902"
+   ],
+   "values": []
   }
  },
  "open_questions": [
