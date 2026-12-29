@@ -18,7 +18,12 @@
       "internal_policy": "Scope confirmation request prepared (docs/commercial/PERMISSION-REQUESTS.md section 2)",
       "domains": [
         "collegefootballdata.com"
-      ]
+      ],
+      "terms": {
+        "status": "read",
+        "note": "Terms of service read 2026-08-12: ad-supported use permitted with attribution"
+      },
+      "eligibility_basis": "verified_terms"
     },
     "College Football Playoff": {
       "class": "unrestricted_fact",
@@ -31,7 +36,12 @@
       "legal_question": "Q3",
       "domains": [
         "collegefootballplayoff.com"
-      ]
+      ],
+      "terms": {
+        "status": "unreadable",
+        "note": "2026-12-29: the terms page returned no text to automated reading (scripted page); no terms text has been read"
+      },
+      "eligibility_basis": "public_fact_terms_unread"
     },
     "Official athletics calendars": {
       "class": "unrestricted_fact",
@@ -41,7 +51,12 @@
       "contract": "Site terms (most are Sidearm Sports sites) not read; not reachable from the review environment",
       "database_redistribution": "Not applicable: individual results",
       "internal_policy": "Provisional until CFBD confirms; precautionary review of the Sidearm terms",
-      "legal_question": "Q4"
+      "legal_question": "Q4",
+      "terms": {
+        "status": "unreadable",
+        "note": "2026-12-29: sidearmsports.com does not resolve from this environment; no terms text has been read"
+      },
+      "eligibility_basis": "public_fact_terms_unread"
     },
     "SportsDataverse": {
       "class": "commercially_authorized",
@@ -50,7 +65,12 @@
       "automated_acquisition": "Public release files",
       "contract": "CC BY 4.0: commercial use permitted with attribution (shown on the contact page)",
       "database_redistribution": "Permitted under CC BY 4.0 with attribution",
-      "internal_policy": "None"
+      "internal_policy": "None",
+      "terms": {
+        "status": "read",
+        "note": "CC BY 4.0 licence read"
+      },
+      "eligibility_basis": "verified_terms"
     },
     "NCAA.com": {
       "class": "research_only",
@@ -63,7 +83,12 @@
       "permission": "NCAA_COM_AUTHORIZED (written permission requested; docs/commercial/PERMISSION-REQUESTS.md section 1)",
       "domains": [
         "ncaa.com"
-      ]
+      ],
+      "terms": {
+        "status": "read",
+        "note": "Terms of Service (updated 2023-02-21) read: commercial use and Commercial Site linking prohibited"
+      },
+      "eligibility_basis": "research_only"
     },
     "College Poll Archive": {
       "class": "unresolved",
@@ -76,7 +101,12 @@
       "legal_question": "Q2",
       "domains": [
         "collegepollarchive.com"
-      ]
+      ],
+      "terms": {
+        "status": "unreadable",
+        "note": "2026-12-29: collegepollarchive.com does not resolve from this environment"
+      },
+      "eligibility_basis": "unresolved"
     },
     "CBS Sports": {
       "class": "research_only",
@@ -89,7 +119,12 @@
       "permission": "CBS_POLLS_AUTHORIZED",
       "domains": [
         "cbssports.com"
-      ]
+      ],
+      "terms": {
+        "status": "read",
+        "note": "Terms read: noncommercial use only"
+      },
+      "eligibility_basis": "research_only"
     }
   },
   "products": {
@@ -118,5 +153,11 @@
       "applies_to": "poll snapshot (a JSON object with poll_weeks)",
       "rule": "For each poll (ap, coaches, cfp): if its {poll}_publisher is not commercially eligible and {poll}_verification is cfbd_reconciled, the published ranks are exactly CFBD's (poll_refresh.reconcile_with_cfbd keeps a free publication only when every row agrees, and otherwise replaces it with CFBD's), so the commercial copy credits CollegeFootballData. Otherwise the commercial copy withholds that poll: its list becomes empty and {poll}_withheld gives the reason. Institute data is never changed."
     }
-  ]
+  ],
+  "eligibility_bases": {
+    "verified_terms": "Commercial eligibility verified: the publisher's terms or licence were read and permit advertising-supported use.",
+    "public_fact_terms_unread": "Working classification only, by owner direction: public facts reported in our own presentation. The publisher's terms have NOT been read, and their inaccessibility or the publisher's silence is not treated as permission. The linked legal question stays open; a reading that finds a restriction changes the class.",
+    "research_only": "Terms read and restrictive: Institute research only.",
+    "unresolved": "Terms unread and no fact basis relied on: not published commercially."
+  }
 }

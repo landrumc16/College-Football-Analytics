@@ -37,6 +37,15 @@ def test_registry_classes_and_the_guard_restrictions_agree():
     assert "goairforcefalcons.com" in RIGHTS["publishers"]["Official athletics calendars"]["domains"]
 
 
+def test_unread_terms_are_never_recorded_as_verified_permission():
+    for name, entry in RIGHTS["publishers"].items():
+        assert entry["eligibility_basis"] in RIGHTS["eligibility_bases"], name
+        if entry["terms"]["status"] != "read":                   # inaccessible terms or silence are not permission
+            assert entry["eligibility_basis"] != "verified_terms" and entry.get("legal_question"), name
+        if entry["eligibility_basis"] == "verified_terms":
+            assert entry["class"] == "commercially_authorized", name
+
+
 def test_a_cfbd_reconciled_poll_is_credited_to_cfbd_and_institute_data_is_unchanged():
     doc = snapshot("cfbd_reconciled")
     out, actions = gw.transform(doc, BLOCKED)
