@@ -91,6 +91,6 @@ Guardrails are unchanged:
 |---|---|---|---|
 | D1 | Authorize 2027 season rollover in `report.py`, `pipeline.py`, workflows and poll sources, with the methodology unchanged (same prior formula and settings) | Feb 28 | Approve |
 | D2 | DR-1, factual coach names from official sources (coaches first, adults only) | Mar 31 | Approve coaches |
-| D3 | DR-2, send the drafted CFBD permission request from the owner's address | Jan 31 | Send |
+| D3 | DR-2, send the drafted CFBD permission request from the owner's address | Optional (off the launch path, 2026-12-29) | Optional: CFBD's published terms already permit ad-supported use |
 | D4 | Regenerate special-teams counts from the existing private snapshot, regular season only (desk A escalation, 2026-12-16; no CFBD call) | Mar 31 | Approve |
 | D5 | Confirm this directive authorizes launch-necessary development beyond the V10 roadmap gate (merges still need approval) | Now | Confirm |

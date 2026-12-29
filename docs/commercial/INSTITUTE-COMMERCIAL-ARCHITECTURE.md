@@ -50,6 +50,27 @@ Original provenance, acquisition method, evidence and restrictions stay in the I
   - Until then, advertising activation would fail before deployment, by design.
   - Unregistered hosts reported: `fbschedules.com`, `github.com`, `raw.githubusercontent.com`.
 
+## Verified eligibility and unread terms (2026-12-29)
+Each publisher records `terms.status` (`read` or `unreadable`) and an `eligibility_basis`.
+
+| Basis | Publishers |
+|---|---|
+| `verified_terms`: terms or licence read and permitting ad-supported use | CollegeFootballData, SportsDataverse |
+| `public_fact_terms_unread`: a working classification only, by owner direction | College Football Playoff, Official athletics calendars |
+| `research_only`: terms read and restrictive | NCAA.com, CBS Sports |
+| `unresolved`: terms unread | College Poll Archive |
+
+Inaccessible terms and publisher silence are **never** recorded as permission; a test enforces this.
+
+Terms reading on 2026-12-29 failed for every site still to be assessed:
+- DNS failure from this environment: fbschedules.com, collegepollarchive.com and sidearmsports.com.
+- Automated fetching refused: usatoday.com, apnews.com and ap.org.
+- No text returned: the CFP terms page, which is a scripted page.
+
+The questions stay open for a reading in a browser.
+
+The CFP Rankings also have a verified-eligible corroboration: `cfp_publish` publishes them only when they match CFBD's committee poll for the same week.
+
 ## Reassessment of the commercial blockers
 | Blocker | Facts | Expression | Automated acquisition | Contract | Database | Precaution | Conclusion |
 |---|---|---|---|---|---|---|---|

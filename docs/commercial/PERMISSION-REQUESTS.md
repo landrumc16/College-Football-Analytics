@@ -1,5 +1,13 @@
 # Commercial-use permission requests: drafts for owner approval (NOT SENT)
 
+> **Off the critical launch path (owner direction, 2026-12-29).** Neither request below is required for the AdSense
+> review or for advertising. Under the Institute-first architecture
+> (`INSTITUTE-COMMERCIAL-ARCHITECTURE.md`), NCAA.com is simply not used commercially. The CFP results are credited to
+> the College Football Playoff, the AP ranks to CFBD, and the commercial gateway withholds anything ineligible.
+> CFBD's published terms already permit ad-supported use with attribution. The drafts are kept as optional
+> improvements: written NCAA permission would let NCAA.com corroborate commercially, and a CFBD reply would confirm
+> scope. Sending either is the owner's choice.
+
 ## How to send: status 2026-12-28
 
 **Incoming mail works.** The owner configured Cloudflare Email Routing for `contact@collegefbanalytics.com`, verified the destination, and received an external test message. Replies to `contact@` reach the owner.
@@ -25,7 +33,7 @@ Other free mailboxes have similar alias features. Details: `EMAIL-ROUTING.md`.
 - Save a reply granting permission in the private evidence store, and record it in `docs/knowledge/PERMISSION-REGISTER.md`.
 - The NCAA permission takes effect in code only when the owner sets `NCAA_COM_AUTHORIZED=true` (a repository variable passed to the workflows). This is an owner security decision, deliberately not pre-wired.
 
-## 1. NCAA.com: written permission for an advertising-supported site (required)
+## 1. NCAA.com: written permission for an advertising-supported site (optional; not required for launch)
 
 | Field | Value |
 |---|---|
@@ -75,7 +83,7 @@ Other free mailboxes have similar alias features. Details: `EMAIL-ROUTING.md`.
   - Research records that only cite NCAA.com articles are registered citations (`operations/commercial-citations.json`).
   - The only remaining restricted entry is the AP Top 25 publisher. It depends on this request, the CFBD confirmation (§2) or the College Poll Archive terms.
 
-## 2. CollegeFootballData: confirmation of scope (advisable)
+## 2. CollegeFootballData: confirmation of scope (optional; the published terms already permit ad-supported use)
 
 CFBD's terms (effective August 12, 2026) expressly permit advertising-supported use, so this is confirmation, not permission.
 - **Send as:** one email to `admin@collegefootballdata.com`, from `contact@` once outgoing mail is set up (see above).
