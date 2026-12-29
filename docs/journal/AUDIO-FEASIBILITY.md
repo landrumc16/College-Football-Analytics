@@ -37,7 +37,7 @@ Where a device offers several voices, each writer defaults to a different one, a
 
 ## 2. Storybook sample: offline open-source synthesis (experiment)
 
-**Script.** `research/journal/audio/storybook-001-the-brand-came-second.md` is about 3½ minutes. It was written for listening, not read from the article: short sentences, spoken numbers, the dispute told as a story, and no footnote markers. Its show notes cite the same research claims as the article. It ends with an AI and synthetic-voice disclosure.
+**Script.** `research/journal/audio/storybook-001-the-brand-came-second.md` runs 2 minutes 47 seconds as synthesized. It was written for listening, not read from the article: short sentences, spoken numbers, the dispute told as a story, and no footnote markers. Its show notes cite the same research claims as the article. It ends with an AI and synthetic-voice disclosure.
 
 **Synthesis.**
 - *Model:* Kokoro-82M, open weights under Apache-2.0, which permits commercial use.
@@ -45,6 +45,12 @@ Where a device offers several voices, each writer defaults to a different one, a
 - *How:* `python -m cfb_journal.narration sample`.
 - *Output:* the episode in the Folklorist's voice, plus six short clips, one per writer voice. Encoded as MP3, uploaded as a 90-day artifact, and also printed to the run log so a reviewer without artifact access can rebuild the files.
 - *Pronunciation:* the same lexicon as the browser.
+
+**Result.** Run 52619498380 succeeded on the free runner. It produced:
+- the episode, 167 seconds;
+- six clips of 8–10 seconds, one per writer, each using a different Kokoro voice at a different pace.
+
+The receipt, with file hashes, is in `research/journal/audio/storybook-001-receipt.json`. The levels are normal (mean −26 dB, peak −3 dB) with no gaps longer than 2 seconds. Listening quality has **not** been judged by ear in the development environment; the owner review package includes the MP3s for that. The MP3s are not committed to the repository.
 
 **Cost.** Zero. Public-repository Actions minutes are free, the model is downloaded at run time, and nothing is stored beyond the artifact.
 

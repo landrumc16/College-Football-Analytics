@@ -1,0 +1,68 @@
+{
+ "script": "research/journal/audio/storybook-001-the-brand-came-second.md",
+ "model": "hexgrad/Kokoro-82M (Apache-2.0)",
+ "files": [
+  {
+   "file": "storybook-001.wav",
+   "persona": "folklorist",
+   "voice": "af_heart",
+   "speed": 0.97,
+   "seconds": 166.9,
+   "sha256": "22721acc58c8c97e7bc96043ad9c6fed2522dd5e5443f4a1e8666d814d4f7cec"
+  },
+  {
+   "file": "voice-chronicler.wav",
+   "persona": "chronicler",
+   "voice": "bm_george",
+   "speed": 0.92,
+   "seconds": 9.0,
+   "sha256": "0d094aad19b3f8183724f9d93c1c159b4d0f615528c8669ad1f20fe3e28ed923"
+  },
+  {
+   "file": "voice-bard.wav",
+   "persona": "bard",
+   "voice": "am_michael",
+   "speed": 0.85,
+   "seconds": 9.5,
+   "sha256": "1f0f06ba78cb6200260cb156d07a10c5c8144c1c07f23bf4a3405edea373e45c"
+  },
+  {
+   "file": "voice-old_sportswriter.wav",
+   "persona": "old_sportswriter",
+   "voice": "am_puck",
+   "speed": 1.08,
+   "seconds": 7.9,
+   "sha256": "cc4918cad22854bbb0436794c927ed058f1a59c17aa9d207b095e4b596e9ade4"
+  },
+  {
+   "file": "voice-folklorist.wav",
+   "persona": "folklorist",
+   "voice": "af_heart",
+   "speed": 0.97,
+   "seconds": 8.0,
+   "sha256": "5f2ec6eeb56a111d1a95d8b794f698023d2f0d747fd2a94aa0da36e6fd90118b"
+  },
+  {
+   "file": "voice-strategist.wav",
+   "persona": "strategist",
+   "voice": "am_fenrir",
+   "speed": 1.02,
+   "seconds": 7.7,
+   "sha256": "e2d099239a7a2925a0904dbf6e4eddb3864c4edddf1f1b91eabe4c89039f44bc"
+  },
+  {
+   "file": "voice-investigator.wav",
+   "persona": "investigator",
+   "voice": "bf_emma",
+   "speed": 1.0,
+   "seconds": 8.0,
+   "sha256": "8dca3e8a9c659d7360a18235d00d4e0a1a5577c7c7133a4a38dbf5c0d7713874"
+  }
+ ],
+ "run": "GitHub Actions run 52619498380 (journal-audio-sample.yml), free hosted runner",
+ "review_copies": {
+  "review-episode.mp3": "mono 48 kbps, 167.0 s",
+  "voice-*.mp3": "96 kbps clips"
+ },
+ "status": "experimental sample for owner review; not published or distributed"
+}
