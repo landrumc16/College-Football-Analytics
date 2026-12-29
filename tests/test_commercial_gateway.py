@@ -178,14 +178,28 @@ def test_views_derived_from_an_unresolved_archive_are_withheld_or_fail_closed(tm
     assert [u["file"] for u in report["unhandled"]] == ["hype-ranking-depth.json"] and not report["clean"]
 
 
-def test_an_agreeing_corroboration_releases_every_derived_view(tmp_path, monkeypatch):
+def test_a_corroboration_releases_only_archives_it_matched_byte_for_byte(tmp_path):
     registry = json.loads((ROOT / "operations/derived-provenance.json").read_text())
     assert {v["archive"] for v in registry["views"]} <= set(registry["archives"])
     record = tmp_path / "corroboration.json"
     registry["corroboration"]["record"] = str(record)
     (tmp_path / "registry.json").write_text(json.dumps(registry))
-    assert gw.load_derived(tmp_path / "registry.json")
-    record.write_text(json.dumps({"agrees_with_archives": False}))
-    assert gw.load_derived(tmp_path / "registry.json")                      # a disagreeing record releases nothing
-    record.write_text(json.dumps({"agrees_with_archives": True}))
-    assert gw.load_derived(tmp_path / "registry.json") == []
+    load = lambda: {v["archive"] for v in gw.load_derived(tmp_path / "registry.json")}
+    assert load() == {"cpa-weekly-ap", "independent-polls"}
+    digest = hashlib.sha256((ROOT / registry["archives"]["cpa-weekly-ap"]["path"]).read_bytes()).hexdigest()
+    record.write_text(json.dumps({"archives": {"cpa-weekly-ap": {"sha256": "0" * 64, "agrees": True}}}))
+    assert load() == {"cpa-weekly-ap", "independent-polls"}                 # a stale hash releases nothing
+    record.write_text(json.dumps({"archives": {"cpa-weekly-ap": {"sha256": digest, "agrees": False}}}))
+    assert load() == {"cpa-weekly-ap", "independent-polls"}                 # disagreement releases nothing
+    record.write_text(json.dumps({"archives": {"cpa-weekly-ap": {"sha256": digest, "agrees": True}}}))
+    assert load() == {"independent-polls"}                                  # only the matched archive is released
+
+
+def test_knowledge_releases_verified_from_ncaa_are_withheld_so_the_app_uses_the_credited_snapshot():
+    facts = {"rankings": {"latest": {
+        "AP Top 25": {"verification_note": "authoritative_secondary_pending", "entries": []},
+        "CFP Rankings": {"verification_note": "Published from NCAA.com while the official page was unavailable", "entries": []},
+        "Coaches Poll": {"verification_note": "current snapshot", "entries": []}}, "history": []}}
+    out, actions = gw.transform(facts, BLOCKED)
+    assert list(out["rankings"]["latest"]) == ["Coaches Poll"]
+    assert out["rankings"]["latest_withheld"] == ["AP Top 25", "CFP Rankings"] and gw.findings(out, BLOCKED) == []

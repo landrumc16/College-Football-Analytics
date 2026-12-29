@@ -136,6 +136,9 @@ def preseason_uncorroborated(doc, blocked, eligible):
     return False
 
 
+# poll_refresh statuses whose source text is the NCAA.com free publication (poll_refresh.AP_SOURCE). The app then
+# falls back to the poll snapshot, which the gateway has already credited to an eligible source.
+NCAA_STATUSES = {"authoritative_secondary_pending", "disputed", "two_publisher_verified"}
 DERIVED = ROOT / "operations/derived-provenance.json"
 DERIVED_WITHHELD = ("Not shown in this edition until its historical poll source is verified for commercial publication; "
                     "the Institute's research edition shows it.")
@@ -145,9 +148,14 @@ def load_derived(path=None):
     """Derived views with their archives' publishers, minus everything released by an agreeing corroboration."""
     registry = json.loads((path or DERIVED).read_text())
     record = ROOT / registry["corroboration"]["record"]
-    if record.exists() and json.loads(record.read_text()).get("agrees_with_archives") is True:
-        return []
-    return [dict(v, publishers=registry["archives"][v["archive"]]["publishers"]) for v in registry["views"]]
+    checked = json.loads(record.read_text()).get("archives", {}) if record.exists() else {}
+
+    def released(name):         # agreement recorded for exactly the archive bytes now held
+        entry, archive = checked.get(name) or {}, ROOT / registry["archives"][name]["path"]
+        return (entry.get("agrees") is True and archive.exists()
+                and entry.get("sha256") == hashlib.sha256(archive.read_bytes()).hexdigest())
+    return [dict(v, publishers=registry["archives"][v["archive"]]["publishers"]) for v in registry["views"]
+            if not released(v["archive"])]
 
 
 def derived_views(views, rel, blocked):
@@ -185,6 +193,15 @@ def transform(doc, blocked, eligible=(), withhold_current=False):
                 program.pop("current", None)
         out["current_season_withheld"] = CURRENT_WITHHELD
         actions.append({"rule": "uncorroborated-preseason", "action": "withhold", "fields": ["current_season", "programs[].current"]})
+    latest = (out.get("rankings") or {}).get("latest") if isinstance(out, dict) and isinstance(out.get("rankings"), dict) else None
+    if isinstance(latest, dict):                 # Records Room facts: releases whose verification names NCAA.com
+        held = [name for name, rel in latest.items() if isinstance(rel, dict) and
+                (names_ineligible(rel.get("verification_note"), blocked) or rel.get("verification_note") in NCAA_STATUSES)]
+        for name in held:
+            latest.pop(name)
+        if held:
+            out["rankings"]["latest_withheld"] = held
+            actions.append({"rule": "knowledge-latest-release", "action": "withhold", "fields": [f"rankings.latest.{n}" for n in held]})
     if withhold_current and has_current_view(out):
         out["views"].pop("current")
         out["current_withheld"] = CURRENT_WITHHELD
@@ -306,9 +323,9 @@ def run(site, rights=None, apply=False, package_report=None, exclude=()):
         unregistered |= unregistered_hosts(doc, known)
         before = findings(doc, blocked)
         derived = derived_views(views, str(path.relative_to(site)), blocked)
-        if not before and not (withhold_current and has_current_view(doc)) and not derived:
-            continue
         out, actions = transform(doc, blocked, eligible, withhold_current)
+        if not before and not actions and not derived:
+            continue
         for view in derived:
             if view["withhold"]:                     # an absent view publishes nothing and needs no action
                 if _withhold_path(out, view["path"]):
