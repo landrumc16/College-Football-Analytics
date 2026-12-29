@@ -153,6 +153,42 @@ def pool(subject, directory=DIR, register=None, rights=None):
     return out
 
 
+# The permanent historical classification: Journal research topics file into the Library's existing Football History
+# & Evolution cabinet (HI); no new cabinet, department or store. School, period and topic are facets, not copies.
+HISTORY_TOPICS = {
+    "mascots": "Mascots and live animals", "names": "Names and nicknames", "traditions": "Traditions and songs",
+    "stadiums": "Stadiums and places", "historic-games": "Historic games and seasons",
+    "people": "Coaches and players", "rivalries": "Rivalries", "forgotten-programs": "Forgotten programs",
+    "rules-and-strategy": "Rules and strategic evolution", "regional": "Regional culture and circumstances",
+}
+LIBRARY_TYPES = {  # filing-standards.json types in cabinet HI, by their drawer
+    "historical_event": "HI/eras_and_timelines", "program_history": "HI/histories_and_lineages",
+    "contested_origin": "HI/historical_sources_and_disputes", "innovation_claim": "HI/eras_and_timelines",
+    "historical_gap": "HI/historical_sources_and_disputes",
+}
+TERTIARY = {"WIKI"}
+
+
+def evaluate(claim, srcs, library, register_doc):
+    """An individual filing decision for one established claim.
+
+    ready_on_host_approval: independently corroborated (two or more publishers other than an encyclopedia wiki) or
+    resting on the institution's own record, so it can be filed once its hosts pass the owner's register review.
+    needs_independent_source: the corroboration depends on a wiki or on one publisher; it stays a Journal citation
+    until a second independent source is found. Interpretations, folklore and disputes are never filed as facts."""
+    independent = {s["publisher"] for s in srcs if s["restriction"] not in TERTIARY}
+    official = claim.get("basis") == "official_record" and any(s.get("kind") in {"official", "archival"} for s in srcs)
+    blocking = sorted({_host(s["url"]) for s in srcs if register_status(s["url"], register_doc) != "approved"})
+    verdict = "ready_on_host_approval" if (len(independent) >= 2 or official) else "needs_independent_source"
+    if verdict == "ready_on_host_approval" and not blocking:
+        verdict = "fileable_now"
+    typ = (library or {}).get("type", "historical_event")
+    return {"verdict": verdict, "independent_publishers": sorted(independent), "blocking_hosts": blocking,
+            "library_type": typ, "classification": LIBRARY_TYPES.get(typ, "HI/eras_and_timelines"),
+            "facets": {"topic": HISTORY_TOPICS.get((library or {}).get("topic"), "unclassified"),
+                       "schools": (library or {}).get("schools", []), "period": (library or {}).get("period")}}
+
+
 def _quality(claim, n_publishers):
     if claim["status"] == "established":
         return "strong" if n_publishers >= 2 else "moderate"
@@ -188,7 +224,9 @@ def register(directory=DIR, today=None):
                     "sources": [{k: s[k] for k in ("id", "institution", "title", "date", "url", "locator", "restriction")}
                                 for s in srcs],
                     "filing": "fileable: every host approved in the source register" if fileable else
-                              "held: one or more hosts await the owner's source-register review"})
+                              "held: one or more hosts await the owner's source-register review",
+                    "evaluation": evaluate(c, [dict(doc["sources"][s]) for s in c.get("sources", [])],
+                                           doc.get("library"), register_doc)})
             for entry_id in c.get("answers_request", []):
                 if entry_id in pending:
                     responses.append({

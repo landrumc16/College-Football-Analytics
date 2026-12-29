@@ -1,6 +1,6 @@
 {
  "schema": "cfb-journal-knowledge-candidates/1",
- "generated": "2026-12-30",
+ "generated": "2026-12-31",
  "rule": "Corroborated means two or more distinct publishers; one is single-source.",
  "candidates": [
   {
@@ -29,7 +29,28 @@
      "restriction": "NEWS"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "KUT",
+     "Texas Exes"
+    ],
+    "blocking_hosts": [
+     "alcalde.texasexes.org",
+     "kut.org"
+    ],
+    "library_type": "contested_origin",
+    "classification": "HI/historical_sources_and_disputes",
+    "facets": {
+     "topic": "Mascots and live animals",
+     "schools": [
+      "Texas",
+      "Texas A&M"
+     ],
+     "period": "1916-1917"
+    }
+   }
   },
   {
    "id": "bevo/debut",
@@ -57,7 +78,28 @@
      "restriction": "NEWS"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "Austin American-Statesman",
+     "Texas Exes"
+    ],
+    "blocking_hosts": [
+     "alcalde.texasexes.org",
+     "statesman.com"
+    ],
+    "library_type": "contested_origin",
+    "classification": "HI/historical_sources_and_disputes",
+    "facets": {
+     "topic": "Mascots and live animals",
+     "schools": [
+      "Texas",
+      "Texas A&M"
+     ],
+     "period": "1916-1917"
+    }
+   }
   },
   {
    "id": "bevo/named-in-print",
@@ -85,7 +127,28 @@
      "restriction": "NEWS"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "KUT",
+     "Texas Exes"
+    ],
+    "blocking_hosts": [
+     "alcalde.texasexes.org",
+     "kut.org"
+    ],
+    "library_type": "contested_origin",
+    "classification": "HI/historical_sources_and_disputes",
+    "facets": {
+     "topic": "Mascots and live animals",
+     "schools": [
+      "Texas",
+      "Texas A&M"
+     ],
+     "period": "1916-1917"
+    }
+   }
   },
   {
    "id": "bevo/branding",
@@ -113,7 +176,28 @@
      "restriction": "NEWS"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "KUT",
+     "Texas Exes"
+    ],
+    "blocking_hosts": [
+     "alcalde.texasexes.org",
+     "kut.org"
+    ],
+    "library_type": "contested_origin",
+    "classification": "HI/historical_sources_and_disputes",
+    "facets": {
+     "topic": "Mascots and live animals",
+     "schools": [
+      "Texas",
+      "Texas A&M"
+     ],
+     "period": "1916-1917"
+    }
+   }
   },
   {
    "id": "bevo/no-rebrand",
@@ -141,7 +225,28 @@
      "restriction": "NEWS"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "KUT",
+     "TEGNA"
+    ],
+    "blocking_hosts": [
+     "kut.org",
+     "kvue.com"
+    ],
+    "library_type": "contested_origin",
+    "classification": "HI/historical_sources_and_disputes",
+    "facets": {
+     "topic": "Mascots and live animals",
+     "schools": [
+      "Texas",
+      "Texas A&M"
+     ],
+     "period": "1916-1917"
+    }
+   }
   },
   {
    "id": "centre-harvard-1921/result",
@@ -178,7 +283,28 @@
      "restriction": "WIKI"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "Centre College",
+     "The Harvard Crimson"
+    ],
+    "blocking_hosts": [
+     "centre.edu",
+     "thecrimson.com"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Forgotten programs",
+     "schools": [
+      "Centre College",
+      "Harvard"
+     ],
+     "period": "1920-1921"
+    }
+   }
   },
   {
    "id": "centre-harvard-1921/touchdown",
@@ -206,7 +332,26 @@
      "restriction": "NEWS"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "The Harvard Crimson"
+    ],
+    "blocking_hosts": [
+     "thecrimson.com"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Forgotten programs",
+     "schools": [
+      "Centre College",
+      "Harvard"
+     ],
+     "period": "1920-1921"
+    }
+   }
   },
   {
    "id": "centre-harvard-1921/billing",
@@ -225,7 +370,26 @@
      "restriction": "OFFICIAL"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "Centre College"
+    ],
+    "blocking_hosts": [
+     "centrecolonels.com"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Forgotten programs",
+     "schools": [
+      "Centre College",
+      "Harvard"
+     ],
+     "period": "1920-1921"
+    }
+   }
   },
   {
    "id": "centre-harvard-1921/c6h0",
@@ -244,7 +408,26 @@
      "restriction": "OFFICIAL"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "Centre College"
+    ],
+    "blocking_hosts": [
+     "centre.edu"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Forgotten programs",
+     "schools": [
+      "Centre College",
+      "Harvard"
+     ],
+     "period": "1920-1921"
+    }
+   }
   },
   {
    "id": "centre-harvard-1921/ganfield",
@@ -272,7 +455,26 @@
      "restriction": "WIKI"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Centre College"
+    ],
+    "blocking_hosts": [
+     "sc.centre.edu"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Forgotten programs",
+     "schools": [
+      "Centre College",
+      "Harvard"
+     ],
+     "period": "1920-1921"
+    }
+   }
   },
   {
    "id": "centre-harvard-1921/1920",
@@ -300,7 +502,26 @@
      "restriction": "NEWS"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "The Harvard Crimson"
+    ],
+    "blocking_hosts": [
+     "thecrimson.com"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Forgotten programs",
+     "schools": [
+      "Centre College",
+      "Harvard"
+     ],
+     "period": "1920-1921"
+    }
+   }
   },
   {
    "id": "cumberland-222/result",
@@ -328,7 +549,28 @@
      "restriction": "NEWS"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "A&E Television Networks",
+     "Georgia Humanities"
+    ],
+    "blocking_hosts": [
+     "georgiaencyclopedia.org",
+     "history.com"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Forgotten programs",
+     "schools": [
+      "Georgia Tech",
+      "Cumberland"
+     ],
+     "period": "1916"
+    }
+   }
   },
   {
    "id": "cumberland-222/baseball",
@@ -356,7 +598,28 @@
      "restriction": "NEWS"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "A&E Television Networks",
+     "Georgia Humanities"
+    ],
+    "blocking_hosts": [
+     "georgiaencyclopedia.org",
+     "history.com"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Forgotten programs",
+     "schools": [
+      "Georgia Tech",
+      "Cumberland"
+     ],
+     "period": "1916"
+    }
+   }
   },
   {
    "id": "cumberland-222/contract",
@@ -384,7 +647,28 @@
      "restriction": "NEWS"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "A&E Television Networks",
+     "Georgia Tech Alumni Association"
+    ],
+    "blocking_hosts": [
+     "history.com",
+     "livinghistory.gatech.edu"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Forgotten programs",
+     "schools": [
+      "Georgia Tech",
+      "Cumberland"
+     ],
+     "period": "1916"
+    }
+   }
   },
   {
    "id": "cumberland-222/lebanon",
@@ -412,7 +696,28 @@
      "restriction": "NEWS"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "A&E Television Networks",
+     "Tennessee Historical Society"
+    ],
+    "blocking_hosts": [
+     "history.com",
+     "tennesseeencyclopedia.net"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Forgotten programs",
+     "schools": [
+      "Georgia Tech",
+      "Cumberland"
+     ],
+     "period": "1916"
+    }
+   }
   },
   {
    "id": "cumberland-222/never-again",
@@ -431,7 +736,261 @@
      "restriction": "OFFICIAL"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "Georgia Tech Alumni Association"
+    ],
+    "blocking_hosts": [
+     "livinghistory.gatech.edu"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Forgotten programs",
+     "schools": [
+      "Georgia Tech",
+      "Cumberland"
+     ],
+     "period": "1916"
+    }
+   }
+  },
+  {
+   "id": "earthquake-game/result",
+   "claim": "LSU beat No. 4 Auburn 7-6 at Tiger Stadium on October 8, 1988.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "wiki-quake",
+     "institution": "Wikipedia",
+     "title": "Earthquake Game",
+     "date": "accessed 2026-12-31",
+     "url": "https://en.wikipedia.org/wiki/Earthquake_Game",
+     "locator": "article",
+     "restriction": "WIKI"
+    },
+    {
+     "id": "lsu-2008",
+     "institution": "LSU Athletics",
+     "title": "After 20 Years, LSU-Auburn Game Still An Earthshaking Experience",
+     "date": "2008-09-17",
+     "url": "https://lsusports.net/news/2008/09/17/164367",
+     "locator": "article",
+     "restriction": "OFFICIAL"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Louisiana State University"
+    ],
+    "blocking_hosts": [
+     "lsusports.net"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Historic games and seasons",
+     "schools": [
+      "LSU",
+      "Auburn"
+     ],
+     "period": "1988"
+    }
+   }
+  },
+  {
+   "id": "earthquake-game/play",
+   "claim": "Tommy Hodson threw the touchdown pass to Eddie Fuller on fourth down in the final two minutes; David Browndyke's extra point won it.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "wiki-quake",
+     "institution": "Wikipedia",
+     "title": "Earthquake Game",
+     "date": "accessed 2026-12-31",
+     "url": "https://en.wikipedia.org/wiki/Earthquake_Game",
+     "locator": "article",
+     "restriction": "WIKI"
+    },
+    {
+     "id": "lsu-2008",
+     "institution": "LSU Athletics",
+     "title": "After 20 Years, LSU-Auburn Game Still An Earthshaking Experience",
+     "date": "2008-09-17",
+     "url": "https://lsusports.net/news/2008/09/17/164367",
+     "locator": "article",
+     "restriction": "OFFICIAL"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Louisiana State University"
+    ],
+    "blocking_hosts": [
+     "lsusports.net"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Historic games and seasons",
+     "schools": [
+      "LSU",
+      "Auburn"
+     ],
+     "period": "1988"
+    }
+   }
+  },
+  {
+   "id": "earthquake-game/seismograph",
+   "claim": "A demonstration seismograph in the Howe-Russell Geoscience Complex, kept for visitors and school groups, recorded ground motion at the moment of the touchdown.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "lsu-2008",
+     "institution": "LSU Athletics",
+     "title": "After 20 Years, LSU-Auburn Game Still An Earthshaking Experience",
+     "date": "2008-09-17",
+     "url": "https://lsusports.net/news/2008/09/17/164367",
+     "locator": "article",
+     "restriction": "OFFICIAL"
+    },
+    {
+     "id": "wiki-quake",
+     "institution": "Wikipedia",
+     "title": "Earthquake Game",
+     "date": "accessed 2026-12-31",
+     "url": "https://en.wikipedia.org/wiki/Earthquake_Game",
+     "locator": "article",
+     "restriction": "WIKI"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Louisiana State University"
+    ],
+    "blocking_hosts": [
+     "lsusports.net"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Historic games and seasons",
+     "schools": [
+      "LSU",
+      "Auburn"
+     ],
+     "period": "1988"
+    }
+   }
+  },
+  {
+   "id": "earthquake-game/milner",
+   "claim": "Riley Milner, a research associate with the Louisiana Geological Survey, noticed the reading and took it to Donald Stevenson; the timing was matched to the touchdown.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "lsu-2008",
+     "institution": "LSU Athletics",
+     "title": "After 20 Years, LSU-Auburn Game Still An Earthshaking Experience",
+     "date": "2008-09-17",
+     "url": "https://lsusports.net/news/2008/09/17/164367",
+     "locator": "article",
+     "restriction": "OFFICIAL"
+    },
+    {
+     "id": "wiki-quake",
+     "institution": "Wikipedia",
+     "title": "Earthquake Game",
+     "date": "accessed 2026-12-31",
+     "url": "https://en.wikipedia.org/wiki/Earthquake_Game",
+     "locator": "article",
+     "restriction": "WIKI"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Louisiana State University"
+    ],
+    "blocking_hosts": [
+     "lsusports.net"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Historic games and seasons",
+     "schools": [
+      "LSU",
+      "Auburn"
+     ],
+     "period": "1988"
+    }
+   }
+  },
+  {
+   "id": "earthquake-game/not-quake",
+   "claim": "The U.S. Geological Survey has no record of an earthquake in Louisiana that day; the reading was vibration from the crowd, not seismic activity.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "wiki-quake",
+     "institution": "Wikipedia",
+     "title": "Earthquake Game",
+     "date": "accessed 2026-12-31",
+     "url": "https://en.wikipedia.org/wiki/Earthquake_Game",
+     "locator": "article",
+     "restriction": "WIKI"
+    },
+    {
+     "id": "wbrz-2018",
+     "institution": "WBRZ",
+     "title": "It's been 30 years since LSU's famous 'Earthquake Game'",
+     "date": "2018",
+     "url": "https://www.wbrz.com/news/it-s-been-30-years-since-lsu-s-famous-earthquake-game-/",
+     "locator": "article",
+     "restriction": "NEWS"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "WBRZ"
+    ],
+    "blocking_hosts": [
+     "wbrz.com"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Historic games and seasons",
+     "schools": [
+      "LSU",
+      "Auburn"
+     ],
+     "period": "1988"
+    }
+   }
   },
   {
    "id": "forward-pass-1913/result",
@@ -459,7 +1018,26 @@
      "restriction": "WIKI"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "University of Notre Dame"
+    ],
+    "blocking_hosts": [
+     "125.nd.edu"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Rules and strategic evolution",
+     "schools": [
+      "Notre Dame",
+      "Army"
+     ],
+     "period": "1906-1913"
+    }
+   }
   },
   {
    "id": "forward-pass-1913/summer-practice",
@@ -487,7 +1065,28 @@
      "restriction": "NEWS"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "The Roanoke Times",
+     "University of Notre Dame"
+    ],
+    "blocking_hosts": [
+     "fightingirish.com",
+     "scholar.lib.vt.edu"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Rules and strategic evolution",
+     "schools": [
+      "Notre Dame",
+      "Army"
+     ],
+     "period": "1906-1913"
+    }
+   }
   },
   {
    "id": "forward-pass-1913/pass-already-legal",
@@ -515,7 +1114,28 @@
      "restriction": "OFFICIAL"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "NCAA",
+     "University of Notre Dame"
+    ],
+    "blocking_hosts": [
+     "fightingirish.com",
+     "ncaanewsarchive.s3.amazonaws.com"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Rules and strategic evolution",
+     "schools": [
+      "Notre Dame",
+      "Army"
+     ],
+     "period": "1906-1913"
+    }
+   }
   },
   {
    "id": "forward-pass-1913/not-invented",
@@ -543,7 +1163,26 @@
      "restriction": "WIKI"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "University of Notre Dame"
+    ],
+    "blocking_hosts": [
+     "fightingirish.com"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Rules and strategic evolution",
+     "schools": [
+      "Notre Dame",
+      "Army"
+     ],
+     "period": "1906-1913"
+    }
+   }
   },
   {
    "id": "forward-pass-1913/rules-1912",
@@ -571,7 +1210,28 @@
      "restriction": "NEWS"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "American Heritage",
+     "The Harvard Crimson"
+    ],
+    "blocking_hosts": [
+     "americanheritage.com",
+     "thecrimson.com"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Rules and strategic evolution",
+     "schools": [
+      "Notre Dame",
+      "Army"
+     ],
+     "period": "1906-1913"
+    }
+   }
   },
   {
    "id": "forward-pass-1913/cochems",
@@ -608,7 +1268,348 @@
      "restriction": "OFFICIAL"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "West Virginia University"
+    ],
+    "blocking_hosts": [
+     "wvusports.com"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Rules and strategic evolution",
+     "schools": [
+      "Notre Dame",
+      "Army"
+     ],
+     "period": "1906-1913"
+    }
+   }
+  },
+  {
+   "id": "howards-rock/origin",
+   "claim": "Samuel Columbus Jones, a Clemson alumnus, picked up a rock beside the road in Death Valley, California, and gave it to coach Frank Howard as a joke on the stadium's nickname.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "clemson-traditions",
+     "institution": "Clemson University",
+     "title": "Traditions",
+     "date": "n.d.",
+     "url": "https://www.clemson.edu/about/traditions.html",
+     "locator": "article",
+     "restriction": "OFFICIAL"
+    },
+    {
+     "id": "wiki-rock",
+     "institution": "Wikipedia",
+     "title": "Howard's Rock",
+     "date": "accessed 2026-12-31",
+     "url": "https://en.wikipedia.org/wiki/Howard's_Rock",
+     "locator": "article",
+     "restriction": "WIKI"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Clemson University"
+    ],
+    "blocking_hosts": [
+     "clemson.edu"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Traditions and songs",
+     "schools": [
+      "Clemson"
+     ],
+     "period": "1940s-2013"
+    }
+   }
+  },
+  {
+   "id": "howards-rock/doorstop",
+   "claim": "Howard used the rock as a doorstop until 1966, when he told booster Gene Willimon to get it out of his office; Willimon set it on a pedestal at the top of the hill in the east end zone.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "tigers-rock",
+     "institution": "Clemson Athletics",
+     "title": "Clemson Howard's Rock",
+     "date": "n.d.",
+     "url": "https://clemsontigers.com/clemson-howards-rock/",
+     "locator": "article",
+     "restriction": "OFFICIAL"
+    },
+    {
+     "id": "wiki-rock",
+     "institution": "Wikipedia",
+     "title": "Howard's Rock",
+     "date": "accessed 2026-12-31",
+     "url": "https://en.wikipedia.org/wiki/Howard's_Rock",
+     "locator": "article",
+     "restriction": "WIKI"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Clemson University"
+    ],
+    "blocking_hosts": [
+     "clemsontigers.com"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Traditions and songs",
+     "schools": [
+      "Clemson"
+     ],
+     "period": "1940s-2013"
+    }
+   }
+  },
+  {
+   "id": "howards-rock/debut",
+   "claim": "The rock was first in place on September 24, 1966, when Clemson came back from 18 points down to beat Virginia 40-35; the players did not rub it that day.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "tigers-rock",
+     "institution": "Clemson Athletics",
+     "title": "Clemson Howard's Rock",
+     "date": "n.d.",
+     "url": "https://clemsontigers.com/clemson-howards-rock/",
+     "locator": "article",
+     "restriction": "OFFICIAL"
+    },
+    {
+     "id": "wiki-rock",
+     "institution": "Wikipedia",
+     "title": "Howard's Rock",
+     "date": "accessed 2026-12-31",
+     "url": "https://en.wikipedia.org/wiki/Howard's_Rock",
+     "locator": "article",
+     "restriction": "WIKI"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Clemson University"
+    ],
+    "blocking_hosts": [
+     "clemsontigers.com"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Traditions and songs",
+     "schools": [
+      "Clemson"
+     ],
+     "period": "1940s-2013"
+    }
+   }
+  },
+  {
+   "id": "howards-rock/rubbing",
+   "claim": "Rubbing the rock began before the Wake Forest game of September 23, 1967, which Clemson won 23-6, after Howard said players could rub it only if they would give 110 percent.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "tigers-rock",
+     "institution": "Clemson Athletics",
+     "title": "Clemson Howard's Rock",
+     "date": "n.d.",
+     "url": "https://clemsontigers.com/clemson-howards-rock/",
+     "locator": "article",
+     "restriction": "OFFICIAL"
+    },
+    {
+     "id": "wiki-rock",
+     "institution": "Wikipedia",
+     "title": "Howard's Rock",
+     "date": "accessed 2026-12-31",
+     "url": "https://en.wikipedia.org/wiki/Howard's_Rock",
+     "locator": "article",
+     "restriction": "WIKI"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Clemson University"
+    ],
+    "blocking_hosts": [
+     "clemsontigers.com"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Traditions and songs",
+     "schools": [
+      "Clemson"
+     ],
+     "period": "1940s-2013"
+    }
+   }
+  },
+  {
+   "id": "howards-rock/interruption",
+   "claim": "When Hootie Ingram became coach in 1970 he moved the entrance to the west end zone; after about two and a half seasons the players voted to return to the hill before the 1972 South Carolina game.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "wiki-rock",
+     "institution": "Wikipedia",
+     "title": "Howard's Rock",
+     "date": "accessed 2026-12-31",
+     "url": "https://en.wikipedia.org/wiki/Howard's_Rock",
+     "locator": "article",
+     "restriction": "WIKI"
+    },
+    {
+     "id": "tigers-rock",
+     "institution": "Clemson Athletics",
+     "title": "Clemson Howard's Rock",
+     "date": "n.d.",
+     "url": "https://clemsontigers.com/clemson-howards-rock/",
+     "locator": "article",
+     "restriction": "OFFICIAL"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Clemson University"
+    ],
+    "blocking_hosts": [
+     "clemsontigers.com"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Traditions and songs",
+     "schools": [
+      "Clemson"
+     ],
+     "period": "1940s-2013"
+    }
+   }
+  },
+  {
+   "id": "howards-rock/vandalism",
+   "claim": "The rock was vandalized in June 2013, with damage valued at more than $10,000.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "wiki-rock",
+     "institution": "Wikipedia",
+     "title": "Howard's Rock",
+     "date": "accessed 2026-12-31",
+     "url": "https://en.wikipedia.org/wiki/Howard's_Rock",
+     "locator": "article",
+     "restriction": "WIKI"
+    },
+    {
+     "id": "tigers-rock",
+     "institution": "Clemson Athletics",
+     "title": "Clemson Howard's Rock",
+     "date": "n.d.",
+     "url": "https://clemsontigers.com/clemson-howards-rock/",
+     "locator": "article",
+     "restriction": "OFFICIAL"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Clemson University"
+    ],
+    "blocking_hosts": [
+     "clemsontigers.com"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Traditions and songs",
+     "schools": [
+      "Clemson"
+     ],
+     "period": "1940s-2013"
+    }
+   }
+  },
+  {
+   "id": "howards-rock/death-valley-name",
+   "claim": "Clemson's athletics department credits the Death Valley name to Lonnie McMillian, Presbyterian College's coach in the 1940s, whose teams opened their seasons at Clemson.",
+   "status": "single_source",
+   "basis": "official_record",
+   "evidence_quality": "moderate",
+   "sources": [
+    {
+     "id": "tigers-traditions",
+     "institution": "Clemson Athletics",
+     "title": "Clemson Traditions",
+     "date": "n.d.",
+     "url": "https://clemsontigers.com/clemson-traditions/",
+     "locator": "article",
+     "restriction": "OFFICIAL"
+    },
+    {
+     "id": "tigers-program",
+     "institution": "Clemson Athletics",
+     "title": "Game Program Feature: The Last Word",
+     "date": "n.d.",
+     "url": "https://clemsontigers.com/clemson-football-game-program-feature-the-last-word-2/",
+     "locator": "article",
+     "restriction": "OFFICIAL"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "Clemson University"
+    ],
+    "blocking_hosts": [
+     "clemsontigers.com"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Traditions and songs",
+     "schools": [
+      "Clemson"
+     ],
+     "period": "1940s-2013"
+    }
+   }
   },
   {
    "id": "masked-rider/first-official-ride",
@@ -645,7 +1646,26 @@
      "restriction": "WIKI"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Texas Tech University"
+    ],
+    "blocking_hosts": [
+     "depts.ttu.edu",
+     "ttu.edu"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Mascots and live animals",
+     "schools": [
+      "Texas Tech"
+     ],
+     "period": "1936-2025"
+    }
+   }
   },
   {
    "id": "masked-rider/weaver-chose",
@@ -664,7 +1684,25 @@
      "restriction": "OFFICIAL"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "Texas Tech University"
+    ],
+    "blocking_hosts": [
+     "ttu.edu"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Mascots and live animals",
+     "schools": [
+      "Texas Tech"
+     ],
+     "period": "1936-2025"
+    }
+   }
   },
   {
    "id": "masked-rider/costume",
@@ -692,7 +1730,26 @@
      "restriction": "OFFICIAL"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "Texas Tech University"
+    ],
+    "blocking_hosts": [
+     "depts.ttu.edu",
+     "ttu.edu"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Mascots and live animals",
+     "schools": [
+      "Texas Tech"
+     ],
+     "period": "1936-2025"
+    }
+   }
   },
   {
    "id": "masked-rider/sixty-fourth",
@@ -711,7 +1768,25 @@
      "restriction": "OFFICIAL"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "Texas Tech University"
+    ],
+    "blocking_hosts": [
+     "depts.ttu.edu"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Mascots and live animals",
+     "schools": [
+      "Texas Tech"
+     ],
+     "period": "1936-2025"
+    }
+   }
   },
   {
    "id": "masked-rider/ghost-rider-1936",
@@ -739,7 +1814,26 @@
      "restriction": "OFFICIAL"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "Texas Tech University"
+    ],
+    "blocking_hosts": [
+     "depts.ttu.edu",
+     "swco-ir.tdl.org"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Mascots and live animals",
+     "schools": [
+      "Texas Tech"
+     ],
+     "period": "1936-2025"
+    }
+   }
   },
   {
    "id": "masked-rider/lamb-idea",
@@ -776,7 +1870,71 @@
      "restriction": "NEWS"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Texas Tech University"
+    ],
+    "blocking_hosts": [
+     "depts.ttu.edu"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Mascots and live animals",
+     "schools": [
+      "Texas Tech"
+     ],
+     "period": "1936-2025"
+    }
+   }
+  },
+  {
+   "id": "masked-rider/first-woman",
+   "claim": "In 1974 Anne Lynch became the first woman chosen as the Masked Rider, and her selection was controversial at the university.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "ttu-now-2023",
+     "institution": "Texas Tech University (TTU Now)",
+     "title": "The Masked Rider: History, Mystery & Legends",
+     "date": "2023-12",
+     "url": "https://www.ttu.edu/now/posts/2023/12/the-masked-rider-history-mystery-legends.php",
+     "locator": "article",
+     "restriction": "OFFICIAL"
+    },
+    {
+     "id": "wiki-mr",
+     "institution": "Wikipedia",
+     "title": "The Masked Rider",
+     "date": "current revision, read 2026-12-29",
+     "url": "https://en.wikipedia.org/wiki/The_Masked_Rider",
+     "locator": "article",
+     "restriction": "WIKI"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Texas Tech University"
+    ],
+    "blocking_hosts": [
+     "ttu.edu"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Mascots and live animals",
+     "schools": [
+      "Texas Tech"
+     ],
+     "period": "1936-2025"
+    }
+   }
   },
   {
    "id": "matadors-to-red-raiders/matadors",
@@ -804,7 +1962,25 @@
      "restriction": "WIKI"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Texas Tech Athletics"
+    ],
+    "blocking_hosts": [
+     "texastech.com"
+    ],
+    "library_type": "contested_origin",
+    "classification": "HI/historical_sources_and_disputes",
+    "facets": {
+     "topic": "Names and nicknames",
+     "schools": [
+      "Texas Tech"
+     ],
+     "period": "1925-1937"
+    }
+   }
   },
   {
    "id": "matadors-to-red-raiders/freeland-credit",
@@ -823,7 +1999,25 @@
      "restriction": "OFFICIAL"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "Texas Tech Athletics"
+    ],
+    "blocking_hosts": [
+     "texastech.com"
+    ],
+    "library_type": "contested_origin",
+    "classification": "HI/historical_sources_and_disputes",
+    "facets": {
+     "topic": "Names and nicknames",
+     "schools": [
+      "Texas Tech"
+     ],
+     "period": "1925-1937"
+    }
+   }
   },
   {
    "id": "matadors-to-red-raiders/colors",
@@ -842,7 +2036,25 @@
      "restriction": "OFFICIAL"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "Texas Tech Athletics"
+    ],
+    "blocking_hosts": [
+     "texastech.com"
+    ],
+    "library_type": "contested_origin",
+    "classification": "HI/historical_sources_and_disputes",
+    "facets": {
+     "topic": "Names and nicknames",
+     "schools": [
+      "Texas Tech"
+     ],
+     "period": "1925-1937"
+    }
+   }
   },
   {
    "id": "matadors-to-red-raiders/parrish-1932",
@@ -870,7 +2082,27 @@
      "restriction": "NEWS"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "Newspapers.com",
+     "Texas Tech Athletics"
+    ],
+    "blocking_hosts": [
+     "newspapers.com",
+     "texastech.com"
+    ],
+    "library_type": "contested_origin",
+    "classification": "HI/historical_sources_and_disputes",
+    "facets": {
+     "topic": "Names and nicknames",
+     "schools": [
+      "Texas Tech"
+     ],
+     "period": "1925-1937"
+    }
+   }
   },
   {
    "id": "matadors-to-red-raiders/cawthon-tenure",
@@ -898,7 +2130,25 @@
      "restriction": "WIKI"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Texas State Historical Association"
+    ],
+    "blocking_hosts": [
+     "tshaonline.org"
+    ],
+    "library_type": "contested_origin",
+    "classification": "HI/historical_sources_and_disputes",
+    "facets": {
+     "topic": "Names and nicknames",
+     "schools": [
+      "Texas Tech"
+     ],
+     "period": "1925-1937"
+    }
+   }
   },
   {
    "id": "matadors-to-red-raiders/loyola-1934",
@@ -926,7 +2176,500 @@
      "restriction": "OFFICIAL"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "Texas Tech Athletics"
+    ],
+    "blocking_hosts": [
+     "texastech.com"
+    ],
+    "library_type": "contested_origin",
+    "classification": "HI/historical_sources_and_disputes",
+    "facets": {
+     "topic": "Names and nicknames",
+     "schools": [
+      "Texas Tech"
+     ],
+     "period": "1925-1937"
+    }
+   }
+  },
+  {
+   "id": "matadors-to-red-raiders/dogies",
+   "claim": "A February 1925 Fort Worth Star-Telegram article proposed Dogies, a range term for an orphaned calf, before Matadors was chosen; the athletics department's history also reports the suggestion.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "wiki-ttu-football",
+     "institution": "Wikipedia",
+     "title": "Texas Tech Red Raiders football",
+     "date": "current revision, read 2026-12-29",
+     "url": "https://en.wikipedia.org/wiki/Texas_Tech_Red_Raiders_football",
+     "locator": "article",
+     "restriction": "WIKI"
+    },
+    {
+     "id": "media-guide-2005",
+     "institution": "Texas Tech Athletics",
+     "title": "History (2005 Texas Tech football media guide)",
+     "date": "2005-08",
+     "url": "https://texastech.com/documents/download/2005/8/29/05mediaguide-history.pdf",
+     "locator": "History section",
+     "restriction": "OFFICIAL"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Texas Tech Athletics"
+    ],
+    "blocking_hosts": [
+     "texastech.com"
+    ],
+    "library_type": "contested_origin",
+    "classification": "HI/historical_sources_and_disputes",
+    "facets": {
+     "topic": "Names and nicknames",
+     "schools": [
+      "Texas Tech"
+     ],
+     "period": "1925-1937"
+    }
+   }
+  },
+  {
+   "id": "nebraska-sellouts/start",
+   "claim": "The streak began on November 3, 1962, when Missouri beat Nebraska 16-7 in Lincoln.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "wiki-streak",
+     "institution": "Wikipedia",
+     "title": "Nebraska Cornhuskers football sellout streak",
+     "date": "accessed 2026-12-31",
+     "url": "https://en.wikipedia.org/wiki/Nebraska_Cornhuskers_football_sellout_streak",
+     "locator": "article",
+     "restriction": "WIKI"
+    },
+    {
+     "id": "huskers-2011",
+     "institution": "Nebraska Athletics",
+     "title": "Memorial Stadium: Home of the Greatest Fans in College Football",
+     "date": "2011-10-10",
+     "url": "https://huskers.com/news/2011/10/10/memorial-stadium-home-of-the-greatest-fans-in-college-football",
+     "locator": "article",
+     "restriction": "OFFICIAL"
+    },
+    {
+     "id": "owh-sellouts",
+     "institution": "Omaha World-Herald",
+     "title": "Nebraska football sellout streak",
+     "date": "n.d.",
+     "url": "https://dataomaha.com/huskers/history/sellouts",
+     "locator": "article",
+     "restriction": "NEWS"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "Omaha World-Herald",
+     "University of Nebraska"
+    ],
+    "blocking_hosts": [
+     "dataomaha.com",
+     "huskers.com"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Traditions and songs",
+     "schools": [
+      "Nebraska"
+     ],
+     "period": "1962-2024"
+    }
+   }
+  },
+  {
+   "id": "nebraska-sellouts/crowd-1962",
+   "claim": "The first game of the streak drew 36,501.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "wiki-streak",
+     "institution": "Wikipedia",
+     "title": "Nebraska Cornhuskers football sellout streak",
+     "date": "accessed 2026-12-31",
+     "url": "https://en.wikipedia.org/wiki/Nebraska_Cornhuskers_football_sellout_streak",
+     "locator": "article",
+     "restriction": "WIKI"
+    },
+    {
+     "id": "owh-sellouts",
+     "institution": "Omaha World-Herald",
+     "title": "Nebraska football sellout streak",
+     "date": "n.d.",
+     "url": "https://dataomaha.com/huskers/history/sellouts",
+     "locator": "article",
+     "restriction": "NEWS"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Omaha World-Herald"
+    ],
+    "blocking_hosts": [
+     "dataomaha.com"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Traditions and songs",
+     "schools": [
+      "Nebraska"
+     ],
+     "period": "1962-2024"
+    }
+   }
+  },
+  {
+   "id": "nebraska-sellouts/devaney",
+   "claim": "It was Bob Devaney's first season as coach; Nebraska had won its first six games.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "wiki-streak",
+     "institution": "Wikipedia",
+     "title": "Nebraska Cornhuskers football sellout streak",
+     "date": "accessed 2026-12-31",
+     "url": "https://en.wikipedia.org/wiki/Nebraska_Cornhuskers_football_sellout_streak",
+     "locator": "article",
+     "restriction": "WIKI"
+    },
+    {
+     "id": "owh-sellouts",
+     "institution": "Omaha World-Herald",
+     "title": "Nebraska football sellout streak",
+     "date": "n.d.",
+     "url": "https://dataomaha.com/huskers/history/sellouts",
+     "locator": "article",
+     "restriction": "NEWS"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Omaha World-Herald"
+    ],
+    "blocking_hosts": [
+     "dataomaha.com"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Traditions and songs",
+     "schools": [
+      "Nebraska"
+     ],
+     "period": "1962-2024"
+    }
+   }
+  },
+  {
+   "id": "nebraska-sellouts/400th",
+   "claim": "The 400th consecutive sellout was the September 20, 2024 game against Illinois, an overtime loss.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "npm-2024",
+     "institution": "Nebraska Public Media",
+     "title": "Husker football will celebrate 400th consecutive sellout Friday night",
+     "date": "2024-09",
+     "url": "https://nebraskapublicmedia.org/en/news/news-articles/husker-football-will-celebrate-400th-consecutive-sellout-friday-night/",
+     "locator": "article",
+     "restriction": "NEWS"
+    },
+    {
+     "id": "si-feit",
+     "institution": "Sports Illustrated (On SI)",
+     "title": "Dave Feit: The Nebraska Football Sellout Streak at 400",
+     "date": "2024",
+     "url": "https://www.si.com/college/nebraska/football/dave-feit-the-huskers-home-sellout-streak-at-400-memorial-stadium",
+     "locator": "article",
+     "restriction": "NEWS"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "Nebraska Public Media",
+     "Sports Illustrated"
+    ],
+    "blocking_hosts": [
+     "nebraskapublicmedia.org",
+     "si.com"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Traditions and songs",
+     "schools": [
+      "Nebraska"
+     ],
+     "period": "1962-2024"
+    }
+   }
+  },
+  {
+   "id": "nebraska-sellouts/definition",
+   "claim": "A game counts as a sellout when every available ticket is sold, whether or not it is used; the streak has never measured attendance.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "si-feit",
+     "institution": "Sports Illustrated (On SI)",
+     "title": "Dave Feit: The Nebraska Football Sellout Streak at 400",
+     "date": "2024",
+     "url": "https://www.si.com/college/nebraska/football/dave-feit-the-huskers-home-sellout-streak-at-400-memorial-stadium",
+     "locator": "article",
+     "restriction": "NEWS"
+    },
+    {
+     "id": "wiki-streak",
+     "institution": "Wikipedia",
+     "title": "Nebraska Cornhuskers football sellout streak",
+     "date": "accessed 2026-12-31",
+     "url": "https://en.wikipedia.org/wiki/Nebraska_Cornhuskers_football_sellout_streak",
+     "locator": "article",
+     "restriction": "WIKI"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Sports Illustrated"
+    ],
+    "blocking_hosts": [
+     "si.com"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Traditions and songs",
+     "schools": [
+      "Nebraska"
+     ],
+     "period": "1962-2024"
+    }
+   }
+  },
+  {
+   "id": "nebraska-sellouts/bulk",
+   "claim": "Nebraska has at times kept the streak alive by selling blocks of tickets in bulk, and scanned-ticket counts in some recent seasons ran well below capacity.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "wiki-streak",
+     "institution": "Wikipedia",
+     "title": "Nebraska Cornhuskers football sellout streak",
+     "date": "accessed 2026-12-31",
+     "url": "https://en.wikipedia.org/wiki/Nebraska_Cornhuskers_football_sellout_streak",
+     "locator": "article",
+     "restriction": "WIKI"
+    },
+    {
+     "id": "si-feit",
+     "institution": "Sports Illustrated (On SI)",
+     "title": "Dave Feit: The Nebraska Football Sellout Streak at 400",
+     "date": "2024",
+     "url": "https://www.si.com/college/nebraska/football/dave-feit-the-huskers-home-sellout-streak-at-400-memorial-stadium",
+     "locator": "article",
+     "restriction": "NEWS"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Sports Illustrated"
+    ],
+    "blocking_hosts": [
+     "si.com"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Traditions and songs",
+     "schools": [
+      "Nebraska"
+     ],
+     "period": "1962-2024"
+    }
+   }
+  },
+  {
+   "id": "nebraska-sellouts/fanless-2020",
+   "claim": "The 2020 home games, played without fans during the pandemic, sold no tickets; Nebraska set that season aside rather than count it as breaking the streak.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "klkn-2020",
+     "institution": "KLKN-TV",
+     "title": "Moos: Huskers sellout streak will remain intact for 2020 season",
+     "date": "2020-09",
+     "url": "https://www.klkntv.com/moos-huskers-sellout-streak-will-remain-intact-for-2020-season/",
+     "locator": "article",
+     "restriction": "NEWS"
+    },
+    {
+     "id": "1011-2020",
+     "institution": "10/11 NOW",
+     "title": "Moos: Sellout streak will continue",
+     "date": "2020-09-23",
+     "url": "https://www.1011now.com/2020/09/23/moos-sellout-streak-will-continue/",
+     "locator": "article",
+     "restriction": "NEWS"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "Gray Media",
+     "KLKN-TV"
+    ],
+    "blocking_hosts": [
+     "1011now.com",
+     "klkntv.com"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Traditions and songs",
+     "schools": [
+      "Nebraska"
+     ],
+     "period": "1962-2024"
+    }
+   }
+  },
+  {
+   "id": "nebraska-sellouts/homecoming",
+   "claim": "The November 3, 1962 game was Nebraska's homecoming.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "wiki-streak",
+     "institution": "Wikipedia",
+     "title": "Nebraska Cornhuskers football sellout streak",
+     "date": "accessed 2026-12-31",
+     "url": "https://en.wikipedia.org/wiki/Nebraska_Cornhuskers_football_sellout_streak",
+     "locator": "article",
+     "restriction": "WIKI"
+    },
+    {
+     "id": "owh-sellouts",
+     "institution": "Omaha World-Herald",
+     "title": "Nebraska football sellout streak",
+     "date": "n.d.",
+     "url": "https://dataomaha.com/huskers/history/sellouts",
+     "locator": "article",
+     "restriction": "NEWS"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Omaha World-Herald"
+    ],
+    "blocking_hosts": [
+     "dataomaha.com"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Traditions and songs",
+     "schools": [
+      "Nebraska"
+     ],
+     "period": "1962-2024"
+    }
+   }
+  },
+  {
+   "id": "nebraska-sellouts/record",
+   "claim": "The streak is described as an NCAA record for any sport.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "wiki-stadium",
+     "institution": "Wikipedia",
+     "title": "Memorial Stadium (Lincoln)",
+     "date": "accessed 2026-12-31",
+     "url": "https://en.wikipedia.org/wiki/Memorial_Stadium_(Lincoln)",
+     "locator": "article",
+     "restriction": "WIKI"
+    },
+    {
+     "id": "si-feit",
+     "institution": "Sports Illustrated (On SI)",
+     "title": "Dave Feit: The Nebraska Football Sellout Streak at 400",
+     "date": "2024",
+     "url": "https://www.si.com/college/nebraska/football/dave-feit-the-huskers-home-sellout-streak-at-400-memorial-stadium",
+     "locator": "article",
+     "restriction": "NEWS"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Sports Illustrated"
+    ],
+    "blocking_hosts": [
+     "si.com"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Traditions and songs",
+     "schools": [
+      "Nebraska"
+     ],
+     "period": "1962-2024"
+    }
+   }
   },
   {
    "id": "ohio-stadium/first-game",
@@ -963,7 +2706,28 @@
      "restriction": "WIKI"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "The Ohio State University",
+     "Vox Media"
+    ],
+    "blocking_hosts": [
+     "landgrantholyland.com",
+     "ohiostatebuckeyes.com"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Stadiums and places",
+     "schools": [
+      "Ohio State",
+      "Michigan"
+     ],
+     "period": "1920-1922"
+    }
+   }
   },
   {
    "id": "ohio-stadium/dedication",
@@ -1000,7 +2764,28 @@
      "restriction": "NEWS"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "Advance Local",
+     "The Ohio State University"
+    ],
+    "blocking_hosts": [
+     "mlive.com",
+     "ohiostatebuckeyes.com"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Stadiums and places",
+     "schools": [
+      "Ohio State",
+      "Michigan"
+     ],
+     "period": "1920-1922"
+    }
+   }
   },
   {
    "id": "ohio-stadium/capacity",
@@ -1028,7 +2813,26 @@
      "restriction": "OFFICIAL"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "The Ohio State University"
+    ],
+    "blocking_hosts": [
+     "ohiostatebuckeyes.com"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Stadiums and places",
+     "schools": [
+      "Ohio State",
+      "Michigan"
+     ],
+     "period": "1920-1922"
+    }
+   }
   },
   {
    "id": "ohio-stadium/cost",
@@ -1056,7 +2860,26 @@
      "restriction": "NEWS"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Advance Local"
+    ],
+    "blocking_hosts": [
+     "mlive.com"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Stadiums and places",
+     "schools": [
+      "Ohio State",
+      "Michigan"
+     ],
+     "period": "1920-1922"
+    }
+   }
   },
   {
    "id": "ohio-stadium/groundbreaking",
@@ -1084,7 +2907,26 @@
      "restriction": "OFFICIAL"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "The Ohio State University"
+    ],
+    "blocking_hosts": [
+     "ohiostatebuckeyes.com"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Stadiums and places",
+     "schools": [
+      "Ohio State",
+      "Michigan"
+     ],
+     "period": "1920-1922"
+    }
+   }
   },
   {
    "id": "reform-1905/toll",
@@ -1101,9 +2943,36 @@
      "url": "https://ncaanewsarchive.s3.amazonaws.com/1999/19991108/active/3623n27.html",
      "locator": "sections: 'One human life is too big a price' and 'Taking control of college sports'",
      "restriction": "OFFICIAL"
+    },
+    {
+     "id": "ncaa-org-history",
+     "institution": "NCAA",
+     "title": "The History of the NCAA",
+     "date": "accessed 2026-12-31",
+     "url": "https://www.ncaa.org/about-us/history/",
+     "locator": "history page",
+     "restriction": "OFFICIAL"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "NCAA"
+    ],
+    "blocking_hosts": [
+     "ncaanewsarchive.s3.amazonaws.com"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Rules and strategic evolution",
+     "schools": [
+      "NCAA"
+     ],
+     "period": "1905-1910"
+    }
+   }
   },
   {
    "id": "reform-1905/white-house",
@@ -1120,9 +2989,36 @@
      "url": "https://ncaanewsarchive.s3.amazonaws.com/1999/19991108/active/3623n27.html",
      "locator": "sections: 'One human life is too big a price' and 'Taking control of college sports'",
      "restriction": "OFFICIAL"
+    },
+    {
+     "id": "ncaa-org-history",
+     "institution": "NCAA",
+     "title": "The History of the NCAA",
+     "date": "accessed 2026-12-31",
+     "url": "https://www.ncaa.org/about-us/history/",
+     "locator": "history page",
+     "restriction": "OFFICIAL"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "NCAA"
+    ],
+    "blocking_hosts": [
+     "ncaanewsarchive.s3.amazonaws.com"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Rules and strategic evolution",
+     "schools": [
+      "NCAA"
+     ],
+     "period": "1905-1910"
+    }
+   }
   },
   {
    "id": "reform-1905/meetings",
@@ -1139,9 +3035,36 @@
      "url": "https://ncaanewsarchive.s3.amazonaws.com/1999/19991108/active/3623n27.html",
      "locator": "sections: 'One human life is too big a price' and 'Taking control of college sports'",
      "restriction": "OFFICIAL"
+    },
+    {
+     "id": "ncaa-org-history",
+     "institution": "NCAA",
+     "title": "The History of the NCAA",
+     "date": "accessed 2026-12-31",
+     "url": "https://www.ncaa.org/about-us/history/",
+     "locator": "history page",
+     "restriction": "OFFICIAL"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "NCAA"
+    ],
+    "blocking_hosts": [
+     "ncaanewsarchive.s3.amazonaws.com"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Rules and strategic evolution",
+     "schools": [
+      "NCAA"
+     ],
+     "period": "1905-1910"
+    }
+   }
   },
   {
    "id": "reform-1905/rules-1906",
@@ -1160,7 +3083,25 @@
      "restriction": "OFFICIAL"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "NCAA"
+    ],
+    "blocking_hosts": [
+     "ncaanewsarchive.s3.amazonaws.com"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Rules and strategic evolution",
+     "schools": [
+      "NCAA"
+     ],
+     "period": "1905-1910"
+    }
+   }
   },
   {
    "id": "reform-1905/constitution",
@@ -1177,9 +3118,36 @@
      "url": "https://ncaanewsarchive.s3.amazonaws.com/1999/19991108/active/3623n27.html",
      "locator": "sections: 'One human life is too big a price' and 'Taking control of college sports'",
      "restriction": "OFFICIAL"
+    },
+    {
+     "id": "ncaa-org-history",
+     "institution": "NCAA",
+     "title": "The History of the NCAA",
+     "date": "accessed 2026-12-31",
+     "url": "https://www.ncaa.org/about-us/history/",
+     "locator": "history page",
+     "restriction": "OFFICIAL"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "NCAA"
+    ],
+    "blocking_hosts": [
+     "ncaanewsarchive.s3.amazonaws.com"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Rules and strategic evolution",
+     "schools": [
+      "NCAA"
+     ],
+     "period": "1905-1910"
+    }
+   }
   },
   {
    "id": "reform-1905/rename",
@@ -1198,7 +3166,313 @@
      "restriction": "OFFICIAL"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "NCAA"
+    ],
+    "blocking_hosts": [
+     "ncaanewsarchive.s3.amazonaws.com"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Rules and strategic evolution",
+     "schools": [
+      "NCAA"
+     ],
+     "period": "1905-1910"
+    }
+   }
+  },
+  {
+   "id": "rocky-top/written",
+   "claim": "Felice and Boudleaux Bryant wrote the song in 1967 at the Gatlinburg Inn, as a break from writing slow songs for an Archie Campbell project.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "wiki-rocky",
+     "institution": "Wikipedia",
+     "title": "Rocky Top",
+     "date": "accessed 2026-12-31",
+     "url": "https://en.wikipedia.org/wiki/Rocky_Top",
+     "locator": "article",
+     "restriction": "WIKI"
+    },
+    {
+     "id": "wbir",
+     "institution": "WBIR",
+     "title": "58 years of 'Rocky Top'",
+     "date": "2025",
+     "url": "https://www.wbir.com/article/sports/college/vols/rocky-top-58-anniversary-song-vols-tennessee/51-587f52b0-26f7-420d-a1b8-cff3c3ca7ff0",
+     "locator": "article",
+     "restriction": "NEWS"
+    },
+    {
+     "id": "volopedia",
+     "institution": "University of Tennessee Libraries",
+     "title": "Rocky Top (Volopedia)",
+     "date": "n.d.",
+     "url": "https://volopedia.lib.utk.edu/entries/rocky-top/",
+     "locator": "article",
+     "restriction": "OFFICIAL"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "TEGNA",
+     "University of Tennessee"
+    ],
+    "blocking_hosts": [
+     "volopedia.lib.utk.edu",
+     "wbir.com"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Traditions and songs",
+     "schools": [
+      "Tennessee"
+     ],
+     "period": "1967-1982"
+    }
+   }
+  },
+  {
+   "id": "rocky-top/osborne",
+   "claim": "The Osborne Brothers recorded it first, late in 1967; their version peaked at No. 33 on the country chart.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "wiki-rocky",
+     "institution": "Wikipedia",
+     "title": "Rocky Top",
+     "date": "accessed 2026-12-31",
+     "url": "https://en.wikipedia.org/wiki/Rocky_Top",
+     "locator": "article",
+     "restriction": "WIKI"
+    },
+    {
+     "id": "wbir",
+     "institution": "WBIR",
+     "title": "58 years of 'Rocky Top'",
+     "date": "2025",
+     "url": "https://www.wbir.com/article/sports/college/vols/rocky-top-58-anniversary-song-vols-tennessee/51-587f52b0-26f7-420d-a1b8-cff3c3ca7ff0",
+     "locator": "article",
+     "restriction": "NEWS"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "TEGNA"
+    ],
+    "blocking_hosts": [
+     "wbir.com"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Traditions and songs",
+     "schools": [
+      "Tennessee"
+     ],
+     "period": "1967-1982"
+    }
+   }
+  },
+  {
+   "id": "rocky-top/anderson",
+   "claim": "Lynn Anderson's 1970 recording reached No. 17 on the country chart.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "wiki-rocky",
+     "institution": "Wikipedia",
+     "title": "Rocky Top",
+     "date": "accessed 2026-12-31",
+     "url": "https://en.wikipedia.org/wiki/Rocky_Top",
+     "locator": "article",
+     "restriction": "WIKI"
+    },
+    {
+     "id": "parade",
+     "institution": "Parade",
+     "title": "1967 Country Song, Written in 15 Minutes in a Tennessee Inn, Is Still a Beloved Hit",
+     "date": "2026",
+     "url": "https://parade.com/entertainment/1967-country-song-written-in-15-minutes-in-a-tennessee-inn-is-still-a-beloved-hit-59-years-later",
+     "locator": "article",
+     "restriction": "NEWS"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Parade"
+    ],
+    "blocking_hosts": [
+     "parade.com"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Traditions and songs",
+     "schools": [
+      "Tennessee"
+     ],
+     "period": "1967-1982"
+    }
+   }
+  },
+  {
+   "id": "rocky-top/band-1972",
+   "claim": "The Pride of the Southland Band first played it at the 1972 Alabama game.",
+   "status": "single_source",
+   "basis": "official_record",
+   "evidence_quality": "moderate",
+   "sources": [
+    {
+     "id": "volopedia",
+     "institution": "University of Tennessee Libraries",
+     "title": "Rocky Top (Volopedia)",
+     "date": "n.d.",
+     "url": "https://volopedia.lib.utk.edu/entries/rocky-top/",
+     "locator": "article",
+     "restriction": "OFFICIAL"
+    },
+    {
+     "id": "torchbearer-2022",
+     "institution": "Torchbearer (University of Tennessee)",
+     "title": "50 Years of 'Rocky Top'",
+     "date": "2022-10",
+     "url": "https://torchbearer.utk.edu/2022/10/50-years-of-rocky-top/",
+     "locator": "article",
+     "restriction": "OFFICIAL"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "University of Tennessee"
+    ],
+    "blocking_hosts": [
+     "torchbearer.utk.edu",
+     "volopedia.lib.utk.edu"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Traditions and songs",
+     "schools": [
+      "Tennessee"
+     ],
+     "period": "1967-1982"
+    }
+   }
+  },
+  {
+   "id": "rocky-top/state-song",
+   "claim": "Tennessee made it an official state song in 1982.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "wiki-rocky",
+     "institution": "Wikipedia",
+     "title": "Rocky Top",
+     "date": "accessed 2026-12-31",
+     "url": "https://en.wikipedia.org/wiki/Rocky_Top",
+     "locator": "article",
+     "restriction": "WIKI"
+    },
+    {
+     "id": "volopedia",
+     "institution": "University of Tennessee Libraries",
+     "title": "Rocky Top (Volopedia)",
+     "date": "n.d.",
+     "url": "https://volopedia.lib.utk.edu/entries/rocky-top/",
+     "locator": "article",
+     "restriction": "OFFICIAL"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "University of Tennessee"
+    ],
+    "blocking_hosts": [
+     "volopedia.lib.utk.edu"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Traditions and songs",
+     "schools": [
+      "Tennessee"
+     ],
+     "period": "1967-1982"
+    }
+   }
+  },
+  {
+   "id": "rocky-top/rights",
+   "claim": "The Bryant family's House of Bryant holds the rights and licenses the song to the university.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "wiki-rocky",
+     "institution": "Wikipedia",
+     "title": "Rocky Top",
+     "date": "accessed 2026-12-31",
+     "url": "https://en.wikipedia.org/wiki/Rocky_Top",
+     "locator": "article",
+     "restriction": "WIKI"
+    },
+    {
+     "id": "torchbearer-2022",
+     "institution": "Torchbearer (University of Tennessee)",
+     "title": "50 Years of 'Rocky Top'",
+     "date": "2022-10",
+     "url": "https://torchbearer.utk.edu/2022/10/50-years-of-rocky-top/",
+     "locator": "article",
+     "restriction": "OFFICIAL"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "University of Tennessee"
+    ],
+    "blocking_hosts": [
+     "torchbearer.utk.edu"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Traditions and songs",
+     "schools": [
+      "Tennessee"
+     ],
+     "period": "1967-1982"
+    }
+   }
   },
   {
    "id": "rose-bowl-1902/result",
@@ -1235,7 +3509,28 @@
      "restriction": "WIKI"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "Pasadena Tournament of Roses",
+     "University of Michigan"
+    ],
+    "blocking_hosts": [
+     "bentley.umich.edu",
+     "tournamentofroses.com"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Historic games and seasons",
+     "schools": [
+      "Michigan",
+      "Stanford"
+     ],
+     "period": "1902"
+    }
+   }
   },
   {
    "id": "rose-bowl-1902/invitation",
@@ -1254,7 +3549,26 @@
      "restriction": "OFFICIAL"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "University of Michigan"
+    ],
+    "blocking_hosts": [
+     "mgoblue.com"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Historic games and seasons",
+     "schools": [
+      "Michigan",
+      "Stanford"
+     ],
+     "period": "1902"
+    }
+   }
   },
   {
    "id": "rose-bowl-1902/chariots",
@@ -1282,7 +3596,26 @@
      "restriction": "WIKI"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Pasadena Tournament of Roses"
+    ],
+    "blocking_hosts": [
+     "tournamentofroses.com"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Historic games and seasons",
+     "schools": [
+      "Michigan",
+      "Stanford"
+     ],
+     "period": "1902"
+    }
+   }
   },
   {
    "id": "rose-bowl-1902/pam-totals",
@@ -1310,7 +3643,26 @@
      "restriction": "OFFICIAL"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "University of Michigan"
+    ],
+    "blocking_hosts": [
+     "bentley.umich.edu"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Historic games and seasons",
+     "schools": [
+      "Michigan",
+      "Stanford"
+     ],
+     "period": "1902"
+    }
+   }
   },
   {
    "id": "rose-bowl-1902/why-dropped",
@@ -1329,7 +3681,26 @@
      "restriction": "OFFICIAL"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "University of Michigan"
+    ],
+    "blocking_hosts": [
+     "bentley.umich.edu"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Historic games and seasons",
+     "schools": [
+      "Michigan",
+      "Stanford"
+     ],
+     "period": "1902"
+    }
+   }
   },
   {
    "id": "rose-bowl-1926/result",
@@ -1366,7 +3737,28 @@
      "restriction": "NEWS"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "Alabama Media Group",
+     "Encyclopedia of Alabama"
+    ],
+    "blocking_hosts": [
+     "al.com",
+     "encyclopediaofalabama.org"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Historic games and seasons",
+     "schools": [
+      "Alabama",
+      "Washington"
+     ],
+     "period": "1926"
+    }
+   }
   },
   {
    "id": "rose-bowl-1926/comeback",
@@ -1394,7 +3786,26 @@
      "restriction": "NEWS"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Alabama Media Group"
+    ],
+    "blocking_hosts": [
+     "al.com"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Historic games and seasons",
+     "schools": [
+      "Alabama",
+      "Washington"
+     ],
+     "period": "1926"
+    }
+   }
   },
   {
    "id": "rose-bowl-1926/brown",
@@ -1422,7 +3833,26 @@
      "restriction": "NEWS"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Alabama Media Group"
+    ],
+    "blocking_hosts": [
+     "al.com"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Historic games and seasons",
+     "schools": [
+      "Alabama",
+      "Washington"
+     ],
+     "period": "1926"
+    }
+   }
   },
   {
    "id": "rose-bowl-1926/first-southern",
@@ -1450,7 +3880,26 @@
      "restriction": "NEWS"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Alabama Media Group"
+    ],
+    "blocking_hosts": [
+     "al.com"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Historic games and seasons",
+     "schools": [
+      "Alabama",
+      "Washington"
+     ],
+     "period": "1926"
+    }
+   }
   },
   {
    "id": "rose-bowl-1926/unbeaten",
@@ -1478,7 +3927,308 @@
      "restriction": "NEWS"
     }
    ],
-   "filing": "held: one or more hosts await the owner's source-register review"
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "Alabama Media Group"
+    ],
+    "blocking_hosts": [
+     "al.com"
+    ],
+    "library_type": "historical_event",
+    "classification": "HI/eras_and_timelines",
+    "facets": {
+     "topic": "Historic games and seasons",
+     "schools": [
+      "Alabama",
+      "Washington"
+     ],
+     "period": "1926"
+    }
+   }
+  },
+  {
+   "id": "sanford-hedges/martin",
+   "claim": "The idea is credited to Charlie Martin of the athletic department, who had seen rosebushes around the field at the Rose Bowl.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "uga-alumni-2024",
+     "institution": "UGA Alumni Association",
+     "title": "About, Behind and Between the Hedges",
+     "date": "2024-03-20",
+     "url": "https://alumni.uga.edu/2024/03/20/about-behind-and-between-the-hedges/",
+     "locator": "article",
+     "restriction": "OFFICIAL"
+    },
+    {
+     "id": "11alive",
+     "institution": "11Alive",
+     "title": "Why do the Bulldogs play 'between the hedges'?",
+     "date": "n.d.",
+     "url": "https://www.11alive.com/article/news/local/outreach/why-guy/why-does-the-georgia-football-team-play-between-the-hedges/85-10412283-f0f0-429c-baf8-b5e2a090dd46",
+     "locator": "article",
+     "restriction": "NEWS"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "TEGNA",
+     "University of Georgia"
+    ],
+    "blocking_hosts": [
+     "11alive.com",
+     "alumni.uga.edu"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Stadiums and places",
+     "schools": [
+      "Georgia"
+     ],
+     "period": "1926-2024"
+    }
+   }
+  },
+  {
+   "id": "sanford-hedges/privet",
+   "claim": "Told that roses would not thrive in Athens, the university planted privet instead.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "11alive",
+     "institution": "11Alive",
+     "title": "Why do the Bulldogs play 'between the hedges'?",
+     "date": "n.d.",
+     "url": "https://www.11alive.com/article/news/local/outreach/why-guy/why-does-the-georgia-football-team-play-between-the-hedges/85-10412283-f0f0-429c-baf8-b5e2a090dd46",
+     "locator": "article",
+     "restriction": "NEWS"
+    },
+    {
+     "id": "uga-alumni-2024",
+     "institution": "UGA Alumni Association",
+     "title": "About, Behind and Between the Hedges",
+     "date": "2024-03-20",
+     "url": "https://alumni.uga.edu/2024/03/20/about-behind-and-between-the-hedges/",
+     "locator": "article",
+     "restriction": "OFFICIAL"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "TEGNA",
+     "University of Georgia"
+    ],
+    "blocking_hosts": [
+     "11alive.com",
+     "alumni.uga.edu"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Stadiums and places",
+     "schools": [
+      "Georgia"
+     ],
+     "period": "1926-2024"
+    }
+   }
+  },
+  {
+   "id": "sanford-hedges/later-removals",
+   "claim": "The hedges have been removed or replaced more than once since 1996, including during a renovation in 2017 and 2018, with a replanting in 2024.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "yahoo-hedges",
+     "institution": "Yahoo Sports",
+     "title": "The Story Behind College Football's Most Famous Hedges",
+     "date": "n.d.",
+     "url": "https://sports.yahoo.com/articles/story-behind-college-football-most-181000736.html",
+     "locator": "article",
+     "restriction": "NEWS"
+    },
+    {
+     "id": "redandblack-2024",
+     "institution": "The Red & Black",
+     "title": "Behind the hedges: a history of Sanford Stadium's greenery",
+     "date": "2024",
+     "url": "https://www.redandblack.com/sports/behind-the-hedges-a-history-of-sanford-stadium-s-greenery/article_29500e1c-4ac1-11ef-87cb-1737be4ba2bb.html",
+     "locator": "article",
+     "restriction": "NEWS"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "ready_on_host_approval",
+    "independent_publishers": [
+     "The Red & Black",
+     "Yahoo"
+    ],
+    "blocking_hosts": [
+     "redandblack.com",
+     "sports.yahoo.com"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Stadiums and places",
+     "schools": [
+      "Georgia"
+     ],
+     "period": "1926-2024"
+    }
+   }
+  },
+  {
+   "id": "sanford-hedges/opening",
+   "claim": "The hedges were in place for the stadium's first game, Georgia's 15-0 win over Yale on October 12, 1929.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "wiki-sanford",
+     "institution": "Wikipedia",
+     "title": "Sanford Stadium",
+     "date": "accessed 2026-12-31",
+     "url": "https://en.wikipedia.org/wiki/Sanford_Stadium",
+     "locator": "article",
+     "restriction": "WIKI"
+    },
+    {
+     "id": "uga-alumni-2024",
+     "institution": "UGA Alumni Association",
+     "title": "About, Behind and Between the Hedges",
+     "date": "2024-03-20",
+     "url": "https://alumni.uga.edu/2024/03/20/about-behind-and-between-the-hedges/",
+     "locator": "article",
+     "restriction": "OFFICIAL"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "University of Georgia"
+    ],
+    "blocking_hosts": [
+     "alumni.uga.edu"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Stadiums and places",
+     "schools": [
+      "Georgia"
+     ],
+     "period": "1926-2024"
+    }
+   }
+  },
+  {
+   "id": "sanford-hedges/olympics",
+   "claim": "For the 1996 Olympic soccer tournament the field was widened and the hedges removed, which upset fans who had not been told.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "wiki-sanford",
+     "institution": "Wikipedia",
+     "title": "Sanford Stadium",
+     "date": "accessed 2026-12-31",
+     "url": "https://en.wikipedia.org/wiki/Sanford_Stadium",
+     "locator": "article",
+     "restriction": "WIKI"
+    },
+    {
+     "id": "redandblack",
+     "institution": "The Red & Black",
+     "title": "Timeless trademark: 80 years of famed hedges",
+     "date": "2009",
+     "url": "https://www.redandblack.com/news/timeless-trademark-80-years-of-famed-hedges/article_f2f0c40e-9584-5522-bf70-6726f79a56bd.html",
+     "locator": "article",
+     "restriction": "NEWS"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "The Red & Black"
+    ],
+    "blocking_hosts": [
+     "redandblack.com"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Stadiums and places",
+     "schools": [
+      "Georgia"
+     ],
+     "period": "1926-2024"
+    }
+   }
+  },
+  {
+   "id": "sanford-hedges/nurseries",
+   "claim": "Cuttings had been grown at two off-campus nurseries run by alumni and were transplanted to the stadium after the Games.",
+   "status": "corroborated",
+   "basis": "corroborated",
+   "evidence_quality": "strong",
+   "sources": [
+    {
+     "id": "wiki-sanford",
+     "institution": "Wikipedia",
+     "title": "Sanford Stadium",
+     "date": "accessed 2026-12-31",
+     "url": "https://en.wikipedia.org/wiki/Sanford_Stadium",
+     "locator": "article",
+     "restriction": "WIKI"
+    },
+    {
+     "id": "redandblack",
+     "institution": "The Red & Black",
+     "title": "Timeless trademark: 80 years of famed hedges",
+     "date": "2009",
+     "url": "https://www.redandblack.com/news/timeless-trademark-80-years-of-famed-hedges/article_f2f0c40e-9584-5522-bf70-6726f79a56bd.html",
+     "locator": "article",
+     "restriction": "NEWS"
+    }
+   ],
+   "filing": "held: one or more hosts await the owner's source-register review",
+   "evaluation": {
+    "verdict": "needs_independent_source",
+    "independent_publishers": [
+     "The Red & Black"
+    ],
+    "blocking_hosts": [
+     "redandblack.com"
+    ],
+    "library_type": "program_history",
+    "classification": "HI/histories_and_lineages",
+    "facets": {
+     "topic": "Stadiums and places",
+     "schools": [
+      "Georgia"
+     ],
+     "period": "1926-2024"
+    }
+   }
   }
  ]
 }
