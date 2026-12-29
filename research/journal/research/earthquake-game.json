@@ -1,0 +1,206 @@
+{
+ "subject": "earthquake-game",
+ "question": "Did the crowd at LSU's 1988 win over Auburn really register on a seismograph, and what does that reading mean?",
+ "researched_at": "2026-12-31",
+ "method": "Sources located by web search and read in the search service's extracts (the source register's manual_study use). Official and archival sources were sought first; every claim records which sources bear on it.",
+ "sources": {
+  "lsu-2008": {
+   "institution": "LSU Athletics",
+   "title": "After 20 Years, LSU-Auburn Game Still An Earthshaking Experience",
+   "date": "2008-09-17",
+   "url": "https://lsusports.net/news/2008/09/17/164367",
+   "locator": "article",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "Louisiana State University",
+   "access": "search extract (manual study)"
+  },
+  "reveille-2024": {
+   "institution": "The Reveille",
+   "title": "'It was like an explosion': Looking back on the Earthquake Game, 36 years later",
+   "date": "2024",
+   "url": "https://lsureveille.com/240718/sports/it-was-like-an-explosion-looking-back-on-the-earthquake-game-36-years-later/",
+   "locator": "article",
+   "kind": "news",
+   "restriction": "NEWS",
+   "publisher": "LSU Student Media",
+   "access": "search extract (manual study)"
+  },
+  "wiki-quake": {
+   "institution": "Wikipedia",
+   "title": "Earthquake Game",
+   "date": "accessed 2026-12-31",
+   "url": "https://en.wikipedia.org/wiki/Earthquake_Game",
+   "locator": "article",
+   "kind": "reference",
+   "restriction": "WIKI",
+   "publisher": "Wikipedia",
+   "access": "search extract (manual study)"
+  },
+  "advocate": {
+   "institution": "The Advocate",
+   "title": "There's more to LSU's Earthquake Game than Hodson-to-Fuller",
+   "date": "n.d.",
+   "url": "https://www.theadvocate.com/baton_rouge/sports/lsu/article_70876e08-ff4f-5b81-9840-829e9c7e5f7c.html",
+   "locator": "article",
+   "kind": "news",
+   "restriction": "NEWS",
+   "publisher": "The Advocate",
+   "access": "search extract (manual study)"
+  },
+  "wbrz-2018": {
+   "institution": "WBRZ",
+   "title": "It's been 30 years since LSU's famous 'Earthquake Game'",
+   "date": "2018",
+   "url": "https://www.wbrz.com/news/it-s-been-30-years-since-lsu-s-famous-earthquake-game-/",
+   "locator": "article",
+   "kind": "news",
+   "restriction": "NEWS",
+   "publisher": "WBRZ",
+   "access": "search extract (manual study)"
+  }
+ },
+ "claims": {
+  "result": {
+   "text": "LSU beat No. 4 Auburn 7-6 at Tiger Stadium on October 8, 1988.",
+   "status": "established",
+   "sources": [
+    "wiki-quake",
+    "lsu-2008"
+   ],
+   "values": [
+    4,
+    7,
+    6,
+    8,
+    1988
+   ],
+   "basis": "corroborated"
+  },
+  "play": {
+   "text": "Tommy Hodson threw the touchdown pass to Eddie Fuller on fourth down in the final two minutes; David Browndyke's extra point won it.",
+   "status": "established",
+   "sources": [
+    "wiki-quake",
+    "lsu-2008"
+   ],
+   "values": [],
+   "basis": "corroborated"
+  },
+  "clock": {
+   "text": "The time left is given as 1:47 by LSU and as 1:41 by The Advocate.",
+   "status": "disputed",
+   "sources": [
+    "lsu-2008",
+    "advocate"
+   ],
+   "values": [
+    1,
+    47,
+    41
+   ],
+   "variants": [
+    {
+     "source": "lsu-2008",
+     "says": "1:47"
+    },
+    {
+     "source": "advocate",
+     "says": "1:41"
+    }
+   ]
+  },
+  "down-distance": {
+   "text": "The play is described as fourth-and-10 by one account and fourth-and-goal by another.",
+   "status": "disputed",
+   "sources": [
+    "wiki-quake",
+    "reveille-2024"
+   ],
+   "values": [
+    10
+   ],
+   "variants": [
+    {
+     "source": "wiki-quake",
+     "says": "fourth-and-10"
+    },
+    {
+     "source": "reveille-2024",
+     "says": "fourth-and-goal"
+    }
+   ]
+  },
+  "crowd": {
+   "text": "The attendance is given as 79,431 and as 79,341.",
+   "status": "disputed",
+   "sources": [
+    "wiki-quake",
+    "reveille-2024"
+   ],
+   "values": [
+    79431,
+    79341
+   ],
+   "variants": [
+    {
+     "source": "wiki-quake",
+     "says": "79,431"
+    },
+    {
+     "source": "reveille-2024",
+     "says": "79,341"
+    }
+   ]
+  },
+  "seismograph": {
+   "text": "A demonstration seismograph in the Howe-Russell Geoscience Complex, kept for visitors and school groups, recorded ground motion at the moment of the touchdown.",
+   "status": "established",
+   "sources": [
+    "lsu-2008",
+    "wiki-quake"
+   ],
+   "values": [],
+   "basis": "corroborated"
+  },
+  "milner": {
+   "text": "Riley Milner, a research associate with the Louisiana Geological Survey, noticed the reading and took it to Donald Stevenson; the timing was matched to the touchdown.",
+   "status": "established",
+   "sources": [
+    "lsu-2008",
+    "wiki-quake"
+   ],
+   "values": [],
+   "basis": "corroborated"
+  },
+  "not-quake": {
+   "text": "The U.S. Geological Survey has no record of an earthquake in Louisiana that day; the reading was vibration from the crowd, not seismic activity.",
+   "status": "established",
+   "sources": [
+    "wiki-quake",
+    "wbrz-2018"
+   ],
+   "values": [],
+   "basis": "corroborated"
+  },
+  "lore": {
+   "text": "Later retellings enlarge the event, for example into a measured earthquake; much of that lore is apocryphal.",
+   "status": "folklore",
+   "sources": [
+    "wiki-quake",
+    "reveille-2024"
+   ],
+   "values": []
+  }
+ },
+ "open_questions": [
+  "The seismogram itself, or a Louisiana Geological Survey description of it.",
+  "The official play-by-play down and distance."
+ ],
+ "set_aside": [
+  {
+   "url": "https://grokipedia.com/page/Earthquake_Game",
+   "reason": "AI-generated encyclopedia; not a source"
+  }
+ ]
+}

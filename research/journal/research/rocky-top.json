@@ -1,0 +1,195 @@
+{
+ "subject": "rocky-top",
+ "question": "How did a 1967 country song written in a hotel room become Tennessee's football anthem?",
+ "researched_at": "2026-12-31",
+ "method": "Sources located by web search and read in the search service's extracts (the source register's manual_study use). Official and archival sources were sought first; every claim records which sources bear on it.",
+ "sources": {
+  "volopedia": {
+   "institution": "University of Tennessee Libraries",
+   "title": "Rocky Top (Volopedia)",
+   "date": "n.d.",
+   "url": "https://volopedia.lib.utk.edu/entries/rocky-top/",
+   "locator": "article",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "University of Tennessee",
+   "access": "search extract (manual study)"
+  },
+  "torchbearer-2022": {
+   "institution": "Torchbearer (University of Tennessee)",
+   "title": "50 Years of 'Rocky Top'",
+   "date": "2022-10",
+   "url": "https://torchbearer.utk.edu/2022/10/50-years-of-rocky-top/",
+   "locator": "article",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "University of Tennessee",
+   "access": "search extract (manual study)"
+  },
+  "wiki-rocky": {
+   "institution": "Wikipedia",
+   "title": "Rocky Top",
+   "date": "accessed 2026-12-31",
+   "url": "https://en.wikipedia.org/wiki/Rocky_Top",
+   "locator": "article",
+   "kind": "reference",
+   "restriction": "WIKI",
+   "publisher": "Wikipedia",
+   "access": "search extract (manual study)"
+  },
+  "wbir": {
+   "institution": "WBIR",
+   "title": "58 years of 'Rocky Top'",
+   "date": "2025",
+   "url": "https://www.wbir.com/article/sports/college/vols/rocky-top-58-anniversary-song-vols-tennessee/51-587f52b0-26f7-420d-a1b8-cff3c3ca7ff0",
+   "locator": "article",
+   "kind": "news",
+   "restriction": "NEWS",
+   "publisher": "TEGNA",
+   "access": "search extract (manual study)"
+  },
+  "parade": {
+   "institution": "Parade",
+   "title": "1967 Country Song, Written in 15 Minutes in a Tennessee Inn, Is Still a Beloved Hit",
+   "date": "2026",
+   "url": "https://parade.com/entertainment/1967-country-song-written-in-15-minutes-in-a-tennessee-inn-is-still-a-beloved-hit-59-years-later",
+   "locator": "article",
+   "kind": "news",
+   "restriction": "NEWS",
+   "publisher": "Parade",
+   "access": "search extract (manual study)"
+  }
+ },
+ "claims": {
+  "written": {
+   "text": "Felice and Boudleaux Bryant wrote the song in 1967 at the Gatlinburg Inn, as a break from writing slow songs for an Archie Campbell project.",
+   "status": "established",
+   "sources": [
+    "wiki-rocky",
+    "wbir",
+    "volopedia"
+   ],
+   "values": [
+    1967
+   ],
+   "basis": "corroborated"
+  },
+  "minutes": {
+   "text": "Accounts of how long it took range from about ten minutes to fifteen.",
+   "status": "disputed",
+   "sources": [
+    "wiki-rocky",
+    "parade"
+   ],
+   "values": [],
+   "variants": [
+    {
+     "source": "wiki-rocky",
+     "says": "about ten minutes"
+    },
+    {
+     "source": "parade",
+     "says": "fifteen minutes"
+    }
+   ]
+  },
+  "osborne": {
+   "text": "The Osborne Brothers recorded it first, late in 1967; their version peaked at No. 33 on the country chart.",
+   "status": "established",
+   "sources": [
+    "wiki-rocky",
+    "wbir"
+   ],
+   "values": [
+    1967,
+    33
+   ],
+   "basis": "corroborated"
+  },
+  "anderson": {
+   "text": "Lynn Anderson's 1970 recording reached No. 17 on the country chart.",
+   "status": "established",
+   "sources": [
+    "wiki-rocky",
+    "parade"
+   ],
+   "values": [
+    1970,
+    17
+   ],
+   "basis": "corroborated"
+  },
+  "band-1972": {
+   "text": "The Pride of the Southland Band first played it at the 1972 Alabama game.",
+   "status": "established",
+   "sources": [
+    "volopedia",
+    "torchbearer-2022"
+   ],
+   "values": [
+    1972
+   ],
+   "basis": "official_record"
+  },
+  "who-chose": {
+   "text": "University accounts credit band director W. J. Julian; a newspaper account says Julian was reluctant and his assistant, Barry McDonald, insisted, and that it was first played within a halftime drill.",
+   "status": "disputed",
+   "sources": [
+    "volopedia",
+    "wiki-rocky"
+   ],
+   "values": [],
+   "variants": [
+    {
+     "source": "volopedia",
+     "says": "director W. J. Julian introduced it"
+    },
+    {
+     "source": "wiki-rocky",
+     "says": "assistant Barry McDonald insisted over Julian's reluctance, per the Knoxville News Sentinel"
+    }
+   ]
+  },
+  "state-song": {
+   "text": "Tennessee made it an official state song in 1982.",
+   "status": "established",
+   "sources": [
+    "wiki-rocky",
+    "volopedia"
+   ],
+   "values": [
+    1982
+   ],
+   "basis": "corroborated"
+  },
+  "rights": {
+   "text": "The Bryant family's House of Bryant holds the rights and licenses the song to the university.",
+   "status": "established",
+   "sources": [
+    "wiki-rocky",
+    "torchbearer-2022"
+   ],
+   "values": [],
+   "basis": "corroborated"
+  },
+  "not-about-ut": {
+   "text": "The song is about a mountain hideaway, not the university; nothing in it mentions football.",
+   "status": "interpretation",
+   "sources": [
+    "wiki-rocky",
+    "volopedia"
+   ],
+   "values": []
+  }
+ },
+ "open_questions": [
+  "Contemporary 1972 reporting of the band's first performance."
+ ],
+ "set_aside": [
+  {
+   "url": "https://grokipedia.com/page/Rocky_Top",
+   "reason": "AI-generated encyclopedia; not a source"
+  }
+ ],
+ "rights_note": "Song lyrics are copyrighted: no lyric is quoted in any article."
+}

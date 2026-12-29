@@ -45,6 +45,14 @@
   "loyola": {
    "source": "matadors-to-red-raiders/loyola-1934",
    "supports": "Tech's records list the October 26, 1934 game at Loyola as a 12-7 loss"
+  },
+  "dogies": {
+   "source": "matadors-to-red-raiders/dogies",
+   "supports": "The 1925 Star-Telegram proposal of Dogies"
+  },
+  "garb": {
+   "source": "matadors-to-red-raiders/colors-garb",
+   "supports": "Red and black as a matador's dress (one source)"
   }
  },
  "research_requests": [
@@ -61,7 +69,7 @@
    "why": "A competing origin, known here only from a tertiary source."
   }
  ],
- "revision_note": "Revised after the independent fact-check and blind editorial evaluation (research/journal/reviews/2026-12-30-*).",
+ "revision_note": "Extended on 2026-12-31 with newly researched material (media pass); the 2026-12-30 text was revised after the independent fact-check and blind editorial evaluation (research/journal/reviews/2026-12-30-*).",
  "reviews": [
   {
    "kind": "blind editorial evaluation (first draft)",
@@ -77,6 +85,8 @@
 In 1932 a Lubbock sports editor named Collier Parris called the football team the Red Raiders from Texas Tech, and in doing so gave a name to a program that officially had another one.[^parris]
 
 The athletics department's own history spells him Parrish and credits him with the change, although his bylines in the Avalanche-Journal read Parris.[^parris] The team he was writing about had been the Matadors since its first seasons, a name the same history credits to the wife of Ewing Young Freeland, the first head coach, who preferred it because of the Spanish influence in the campus architecture.[^matadors][^freeland]
+
+Matadors was not the only candidate. One account records that a Fort Worth Star-Telegram article in February 1925 proposed Dogies, the range word for an orphaned calf, a name with a certain West Texas candour about a new college fending for itself; the athletics department's own history repeats the story, though the 1925 article itself has not been examined for this account.[^dogies] The red and black are said to have been chosen to match a matador's traditional dress, which would tie the colors to the name they outlived, though that explanation also rests on a single source.[^garb]
 
 The school's colors were settled in 1926, and for the first years of Pete Cawthon's tenure as head coach and athletic director, which ran from 1930 to 1940, the ledger shows a team in those colors playing under a Spanish name.[^colors][^cawthon]
 

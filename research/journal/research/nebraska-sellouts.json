@@ -1,0 +1,241 @@
+{
+ "subject": "nebraska-sellouts",
+ "question": "How did Nebraska's home sellout streak begin, and what exactly does it count?",
+ "researched_at": "2026-12-31",
+ "method": "Sources located by web search and read in the search service's extracts (the source register's manual_study use). Official and archival sources were sought first; every claim records which sources bear on it.",
+ "sources": {
+  "wiki-streak": {
+   "institution": "Wikipedia",
+   "title": "Nebraska Cornhuskers football sellout streak",
+   "date": "accessed 2026-12-31",
+   "url": "https://en.wikipedia.org/wiki/Nebraska_Cornhuskers_football_sellout_streak",
+   "locator": "article",
+   "kind": "reference",
+   "restriction": "WIKI",
+   "publisher": "Wikipedia",
+   "access": "search extract (manual study)"
+  },
+  "wiki-stadium": {
+   "institution": "Wikipedia",
+   "title": "Memorial Stadium (Lincoln)",
+   "date": "accessed 2026-12-31",
+   "url": "https://en.wikipedia.org/wiki/Memorial_Stadium_(Lincoln)",
+   "locator": "article",
+   "kind": "reference",
+   "restriction": "WIKI",
+   "publisher": "Wikipedia",
+   "access": "search extract (manual study)"
+  },
+  "huskers-2011": {
+   "institution": "Nebraska Athletics",
+   "title": "Memorial Stadium: Home of the Greatest Fans in College Football",
+   "date": "2011-10-10",
+   "url": "https://huskers.com/news/2011/10/10/memorial-stadium-home-of-the-greatest-fans-in-college-football",
+   "locator": "article",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "University of Nebraska",
+   "access": "search extract (manual study)"
+  },
+  "owh-sellouts": {
+   "institution": "Omaha World-Herald",
+   "title": "Nebraska football sellout streak",
+   "date": "n.d.",
+   "url": "https://dataomaha.com/huskers/history/sellouts",
+   "locator": "article",
+   "kind": "news",
+   "restriction": "NEWS",
+   "publisher": "Omaha World-Herald",
+   "access": "search extract (manual study)"
+  },
+  "npm-2024": {
+   "institution": "Nebraska Public Media",
+   "title": "Husker football will celebrate 400th consecutive sellout Friday night",
+   "date": "2024-09",
+   "url": "https://nebraskapublicmedia.org/en/news/news-articles/husker-football-will-celebrate-400th-consecutive-sellout-friday-night/",
+   "locator": "article",
+   "kind": "news",
+   "restriction": "NEWS",
+   "publisher": "Nebraska Public Media",
+   "access": "search extract (manual study)"
+  },
+  "si-feit": {
+   "institution": "Sports Illustrated (On SI)",
+   "title": "Dave Feit: The Nebraska Football Sellout Streak at 400",
+   "date": "2024",
+   "url": "https://www.si.com/college/nebraska/football/dave-feit-the-huskers-home-sellout-streak-at-400-memorial-stadium",
+   "locator": "article",
+   "kind": "news",
+   "restriction": "NEWS",
+   "publisher": "Sports Illustrated",
+   "access": "search extract (manual study)"
+  },
+  "klkn-2020": {
+   "institution": "KLKN-TV",
+   "title": "Moos: Huskers sellout streak will remain intact for 2020 season",
+   "date": "2020-09",
+   "url": "https://www.klkntv.com/moos-huskers-sellout-streak-will-remain-intact-for-2020-season/",
+   "locator": "article",
+   "kind": "news",
+   "restriction": "NEWS",
+   "publisher": "KLKN-TV",
+   "access": "search extract (manual study)"
+  },
+  "1011-2020": {
+   "institution": "10/11 NOW",
+   "title": "Moos: Sellout streak will continue",
+   "date": "2020-09-23",
+   "url": "https://www.1011now.com/2020/09/23/moos-sellout-streak-will-continue/",
+   "locator": "article",
+   "kind": "news",
+   "restriction": "NEWS",
+   "publisher": "Gray Media",
+   "access": "search extract (manual study)"
+  },
+  "unl-century": {
+   "institution": "University of Nebraska-Lincoln",
+   "title": "In the deed: Looking back on a century of Memorial Stadium",
+   "date": "2023",
+   "url": "https://news.unl.edu/article/in-the-deed-looking-back-on-a-century-of-memorial-stadium",
+   "locator": "article",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "University of Nebraska",
+   "access": "search extract (manual study)"
+  }
+ },
+ "claims": {
+  "start": {
+   "text": "The streak began on November 3, 1962, when Missouri beat Nebraska 16-7 in Lincoln.",
+   "status": "established",
+   "sources": [
+    "wiki-streak",
+    "huskers-2011",
+    "owh-sellouts"
+   ],
+   "values": [
+    3,
+    1962,
+    16,
+    7
+   ],
+   "basis": "corroborated"
+  },
+  "crowd-1962": {
+   "text": "The first game of the streak drew 36,501.",
+   "status": "established",
+   "sources": [
+    "wiki-streak",
+    "owh-sellouts"
+   ],
+   "values": [
+    36501
+   ],
+   "basis": "corroborated"
+  },
+  "devaney": {
+   "text": "It was Bob Devaney's first season as coach; Nebraska had won its first six games.",
+   "status": "established",
+   "sources": [
+    "wiki-streak",
+    "owh-sellouts"
+   ],
+   "values": [],
+   "basis": "corroborated"
+  },
+  "400th": {
+   "text": "The 400th consecutive sellout was the September 20, 2024 game against Illinois, an overtime loss.",
+   "status": "established",
+   "sources": [
+    "npm-2024",
+    "si-feit"
+   ],
+   "values": [
+    400,
+    20,
+    2024
+   ],
+   "basis": "corroborated"
+  },
+  "count-varies": {
+   "text": "Running totals differ by source and date of writing, so the current count is given here only as more than 400.",
+   "status": "interpretation",
+   "sources": [
+    "wiki-stadium",
+    "wiki-streak"
+   ],
+   "values": [
+    400
+   ]
+  },
+  "definition": {
+   "text": "A game counts as a sellout when every available ticket is sold, whether or not it is used; the streak has never measured attendance.",
+   "status": "established",
+   "sources": [
+    "si-feit",
+    "wiki-streak"
+   ],
+   "values": [],
+   "basis": "corroborated"
+  },
+  "bulk": {
+   "text": "Nebraska has at times kept the streak alive by selling blocks of tickets in bulk, and scanned-ticket counts in some recent seasons ran well below capacity.",
+   "status": "established",
+   "sources": [
+    "wiki-streak",
+    "si-feit"
+   ],
+   "values": [],
+   "basis": "corroborated"
+  },
+  "fanless-2020": {
+   "text": "The 2020 home games, played without fans during the pandemic, sold no tickets; Nebraska set that season aside rather than count it as breaking the streak.",
+   "status": "established",
+   "sources": [
+    "klkn-2020",
+    "1011-2020"
+   ],
+   "values": [
+    2020
+   ],
+   "basis": "corroborated"
+  },
+  "homecoming": {
+   "text": "The November 3, 1962 game was Nebraska's homecoming.",
+   "status": "established",
+   "sources": [
+    "wiki-streak",
+    "owh-sellouts"
+   ],
+   "values": [
+    3,
+    1962
+   ],
+   "basis": "corroborated"
+  },
+  "record": {
+   "text": "The streak is described as an NCAA record for any sport.",
+   "status": "established",
+   "sources": [
+    "wiki-stadium",
+    "si-feit"
+   ],
+   "values": [],
+   "basis": "corroborated"
+  }
+ },
+ "open_questions": [
+  "Nebraska's own current official count.",
+  "The 1962 capacity of Memorial Stadium from a university source."
+ ],
+ "set_aside": [
+  {
+   "url": "https://grokipedia.com/page/nebraska_cornhuskers_football_sellout_streak",
+   "reason": "AI-generated encyclopedia; not a source"
+  },
+  {
+   "url": "https://americanfootball.fandom.com/wiki/Nebraska_Cornhuskers_football_sellout_streak",
+   "reason": "fan wiki; not a source"
+  }
+ ]
+}
