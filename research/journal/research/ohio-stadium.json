@@ -1,0 +1,180 @@
+{
+ "subject": "ohio-stadium",
+ "question": "How was Ohio Stadium opened in 1922?",
+ "researched_at": "2026-12-29",
+ "method": "Sources located by web search and read in the search service's extracts (the source register's manual_study use), unless a source's access says 'direct read'. Official and archival sources were sought first; every claim records which sources bear on it.",
+ "sources": {
+  "osu-stadium": {
+   "institution": "Ohio State Athletics",
+   "title": "Ohio Stadium",
+   "date": "2023-06-02",
+   "url": "https://ohiostatebuckeyes.com/sports/2023/6/2/ohio-stadium",
+   "locator": "facility page: history",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "The Ohio State University",
+   "access": "search extract (manual study)"
+  },
+  "wiki-ohio-stadium": {
+   "institution": "Wikipedia",
+   "title": "Ohio Stadium",
+   "date": "current revision, read 2026-12-29",
+   "url": "https://en.wikipedia.org/wiki/Ohio_Stadium",
+   "locator": "article",
+   "kind": "tertiary",
+   "restriction": "WIKI",
+   "publisher": "Wikipedia",
+   "access": "search extract (manual study)"
+  },
+  "mlive-2017": {
+   "institution": "MLive",
+   "title": "Ohio State 'Horseshoe' one of college football's iconic stadiums",
+   "date": "2017-11",
+   "url": "https://www.mlive.com/sports/2017/11/filling_a_big_shoe_ohio_stadiu.html",
+   "locator": "article",
+   "kind": "news",
+   "restriction": "NEWS",
+   "publisher": "Advance Local",
+   "access": "search extract (manual study)"
+  },
+  "osu-library": {
+   "institution": "The Ohio State University Libraries",
+   "title": "Stadium dedications: shared moments (Ohio State vs. Michigan exhibit)",
+   "date": "n.d.",
+   "url": "https://library.osu.edu/site/osuvsmichigan/stadium-dedications-shared-moments/",
+   "locator": "exhibit page",
+   "kind": "archival",
+   "restriction": "OFFICIAL",
+   "publisher": "The Ohio State University",
+   "access": "search extract (independent fact-check, 2026-12-30)"
+  },
+  "osu-fields": {
+   "institution": "Ohio State Athletics",
+   "title": "History of Ohio State Football fields",
+   "date": "2020-11-16",
+   "url": "https://ohiostatebuckeyes.com/sports/2020/11/16/ohio-state-football-field-history",
+   "locator": "article",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "The Ohio State University",
+   "access": "search extract (independent fact-check, 2026-12-30)"
+  },
+  "lgh-2014": {
+   "institution": "Land-Grant Holy Land (SB Nation)",
+   "title": "Ohio State football history: Oct. 7, 1922",
+   "date": "2014-10-09",
+   "url": "https://www.landgrantholyland.com/2014/10/9/6934745/ohio-stadium-history-ohio-wesleyan",
+   "locator": "article",
+   "kind": "news",
+   "restriction": "BLOG",
+   "publisher": "Vox Media",
+   "access": "search extract (independent fact-check, 2026-12-30)"
+  }
+ },
+ "claims": {
+  "first-game": {
+   "text": "Ohio State won the stadium's first game, 5-0 against Ohio Wesleyan, on October 7, 1922.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "osu-fields",
+    "lgh-2014",
+    "wiki-ohio-stadium"
+   ],
+   "values": [
+    5,
+    0,
+    7,
+    1922
+   ]
+  },
+  "dedication": {
+   "text": "The stadium was formally dedicated on October 21, 1922, against Michigan, which won 19-0.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "wiki-ohio-stadium",
+    "osu-stadium",
+    "mlive-2017"
+   ],
+   "values": [
+    21,
+    1922,
+    19,
+    0
+   ]
+  },
+  "doubt": {
+   "text": "There had been doubt that so large a stadium could be filled; the dedication crowd answered it.",
+   "status": "interpretation",
+   "sources": [
+    "wiki-ohio-stadium"
+   ],
+   "values": []
+  },
+  "crowd": {
+   "text": "The dedication crowd is recorded as 71,385 by the university libraries and as an announced 72,000 in other accounts; either figure exceeds the 66,210 seats.",
+   "status": "disputed",
+   "sources": [
+    "osu-library",
+    "wiki-ohio-stadium"
+   ],
+   "variants": [
+    {
+     "source": "osu-library",
+     "says": "71,385"
+    },
+    {
+     "source": "wiki-ohio-stadium",
+     "says": "announced as 72,000"
+    }
+   ],
+   "values": [
+    71385,
+    72000,
+    66210
+   ]
+  },
+  "capacity": {
+   "text": "The stadium opened with a capacity of 66,210.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "wiki-ohio-stadium",
+    "osu-stadium"
+   ],
+   "values": [
+    66210
+   ]
+  },
+  "cost": {
+   "text": "It cost about $1.3 million to build.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "wiki-ohio-stadium",
+    "mlive-2017"
+   ],
+   "values": [
+    1.3
+   ]
+  },
+  "groundbreaking": {
+   "text": "Construction began on August 3, 1921.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "wiki-ohio-stadium",
+    "osu-stadium"
+   ],
+   "values": [
+    3,
+    1921
+   ]
+  }
+ },
+ "open_questions": [
+  "The Ohio State University Archives' record of the dedication attendance."
+ ],
+ "set_aside": []
+}

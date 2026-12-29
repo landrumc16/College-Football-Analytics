@@ -437,6 +437,800 @@
      "record": "research/journal/reviews/2026-12-29-fact-check.md"
     }
    ]
+  },
+  "the-rider-before-the-rider": {
+   "versions": [
+    {
+     "version": 1,
+     "date": "2026-12-30",
+     "sha256": "61b15398b7e21daea5f39ef232e3429d009631fb80de33849859ff5247ce7498",
+     "digest": "content",
+     "note": "First draft, before independent review (commit 25ae1fc0).",
+     "citations": {
+      "fulton": "masked-rider/first-official-ride",
+      "weaver": "masked-rider/weaver-chose",
+      "costume": "masked-rider/costume",
+      "prank": "masked-rider/prank-origin",
+      "horse": "masked-rider/horse-variants",
+      "year": "masked-rider/start-year",
+      "now": "masked-rider/sixty-fourth"
+     }
+    },
+    {
+     "version": 2,
+     "date": "2026-12-30",
+     "sha256": "146b90baac08ec5f3b3348aba71a1f3ffa10c5e2b2edf6e1770cc1c42f93cd40",
+     "digest": "content",
+     "note": "Revised after the independent fact-check and blind editorial evaluation (research/journal/reviews/2026-12-30-*).",
+     "citations": {
+      "ghost": "masked-rider/ghost-rider-1936",
+      "lamb": "masked-rider/lamb-idea",
+      "horse": "masked-rider/horse-variants",
+      "weaver": "masked-rider/weaver-chose",
+      "fulton": "masked-rider/first-official-ride",
+      "costume": "masked-rider/costume",
+      "now": "masked-rider/sixty-fourth"
+     }
+    },
+    {
+     "version": 3,
+     "date": "2026-12-30",
+     "sha256": "ffe5f732359c75c4d8ffe762ad7114d5dc82f2e4d90556c58996fab1e2416a25",
+     "digest": "content",
+     "note": "Corrected after the second independent fact-check: costume, horse name, Loyola result, 1912-rules season count, attribution and single-source wording (research/journal/reviews/2026-12-30-fact-check.md).",
+     "citations": {
+      "ghost": "masked-rider/ghost-rider-1936",
+      "hname": "masked-rider/horse-name",
+      "lamb": "masked-rider/lamb-idea",
+      "horse": "masked-rider/horse-variants",
+      "weaver": "masked-rider/weaver-chose",
+      "fulton": "masked-rider/first-official-ride",
+      "costume": "masked-rider/costume",
+      "now": "masked-rider/sixty-fourth"
+     }
+    }
+   ],
+   "title": "The Rider Before the Rider",
+   "voice": "folklorist",
+   "subjects": [
+    "Texas Tech"
+   ],
+   "angle": "mascot origins and the line between record and legend",
+   "opening": "on september at a home",
+   "status": "accepted_by_gates",
+   "research_requests": [
+    {
+     "question": "Which 1936 newspaper, if any, reported the Ghost Rider at the TCU game?",
+     "why": "The first ride rests on the archive's record and Tate's later recollection."
+    },
+    {
+     "question": "What exactly did Tate say in his 1984 Dallas Morning News interview?",
+     "why": "It is known here only through a secondary citation."
+    }
+   ],
+   "independent_reviews": [
+    {
+     "kind": "blind editorial evaluation (first draft)",
+     "record": "research/journal/reviews/2026-12-30-blind-evaluation.md"
+    },
+    {
+     "kind": "independent fact and citation check",
+     "record": "research/journal/reviews/2026-12-30-fact-check.md"
+    }
+   ]
+  },
+  "before-they-were-red-raiders": {
+   "versions": [
+    {
+     "version": 1,
+     "date": "2026-12-30",
+     "sha256": "ae8a6000a1c23a8294a1c6801c9711b0cfab337bf39173e6a17c80fd9bfdaf6c",
+     "digest": "content",
+     "note": "First draft, before independent review (commit 25ae1fc0).",
+     "citations": {
+      "matadors": "matadors-to-red-raiders/matadors",
+      "freeland": "matadors-to-red-raiders/freeland-credit",
+      "colors": "matadors-to-red-raiders/colors",
+      "cawthon": "matadors-to-red-raiders/cawthon-tenure",
+      "parrish": "matadors-to-red-raiders/parrish-1932",
+      "chronology": "matadors-to-red-raiders/chronology"
+     }
+    },
+    {
+     "version": 2,
+     "date": "2026-12-30",
+     "sha256": "9c25afe2623be8b157e3d929bd73408cdaf46d81168ff538689a4156c8ecfbb8",
+     "digest": "content",
+     "note": "Revised after the independent fact-check and blind editorial evaluation (research/journal/reviews/2026-12-30-*).",
+     "citations": {
+      "parris": "matadors-to-red-raiders/parrish-1932",
+      "matadors": "matadors-to-red-raiders/matadors",
+      "freeland": "matadors-to-red-raiders/freeland-credit",
+      "colors": "matadors-to-red-raiders/colors",
+      "cawthon": "matadors-to-red-raiders/cawthon-tenure",
+      "chronology": "matadors-to-red-raiders/chronology",
+      "origin": "matadors-to-red-raiders/origin"
+     }
+    },
+    {
+     "version": 3,
+     "date": "2026-12-30",
+     "sha256": "58a2d290bdf3078db8c764f3f1ab585539b3a669864514fe5a3a4384477cd274",
+     "digest": "content",
+     "note": "Corrected after the second independent fact-check: costume, horse name, Loyola result, 1912-rules season count, attribution and single-source wording (research/journal/reviews/2026-12-30-fact-check.md).",
+     "citations": {
+      "parris": "matadors-to-red-raiders/parrish-1932",
+      "matadors": "matadors-to-red-raiders/matadors",
+      "freeland": "matadors-to-red-raiders/freeland-credit",
+      "colors": "matadors-to-red-raiders/colors",
+      "cawthon": "matadors-to-red-raiders/cawthon-tenure",
+      "chronology": "matadors-to-red-raiders/chronology",
+      "origin": "matadors-to-red-raiders/origin",
+      "loyola": "matadors-to-red-raiders/loyola-1934"
+     }
+    }
+   ],
+   "title": "Before They Were Red Raiders",
+   "voice": "chronicler",
+   "subjects": [
+    "Texas Tech"
+   ],
+   "angle": "nickname origins",
+   "opening": "in a lubbock sports editor",
+   "status": "accepted_by_gates",
+   "research_requests": [
+    {
+     "question": "What were the exact date and newspaper of Collier Parris's 1932 story?",
+     "why": "The athletics history quotes it without a full citation."
+    },
+    {
+     "question": "Which university action, if any, formally adopted the name Red Raiders, and when?",
+     "why": "Sources give 1936 and 1937."
+    },
+    {
+     "question": "Who was the Los Angeles writer of 1934, and what exactly did he write?",
+     "why": "A competing origin, known here only from a tertiary source."
+    }
+   ],
+   "independent_reviews": [
+    {
+     "kind": "blind editorial evaluation (first draft)",
+     "record": "research/journal/reviews/2026-12-30-blind-evaluation.md"
+    },
+    {
+     "kind": "independent fact and citation check",
+     "record": "research/journal/reviews/2026-12-30-fact-check.md"
+    }
+   ]
+  },
+  "twelve-points-down-in-pasadena": {
+   "versions": [
+    {
+     "version": 1,
+     "date": "2026-12-30",
+     "sha256": "d65ec3c4f9168d70b3f601e240110673ac1e7bae23ce6aefadcb3604585882e3",
+     "digest": "content",
+     "note": "First draft, before independent review (commit 25ae1fc0).",
+     "citations": {
+      "result": "rose-bowl-1926/result",
+      "first": "rose-bowl-1926/first-southern",
+      "unbeaten": "rose-bowl-1926/unbeaten",
+      "comeback": "rose-bowl-1926/comeback",
+      "brown": "rose-bowl-1926/brown",
+      "meaning": "rose-bowl-1926/meaning"
+     }
+    },
+    {
+     "version": 2,
+     "date": "2026-12-30",
+     "sha256": "d0e4094a2a20e0dc8817c1130dfe104b198fdb207e48ceb5ee828d3c6cd85387",
+     "digest": "content",
+     "note": "Revised after the independent fact-check and blind editorial evaluation (research/journal/reviews/2026-12-30-*).",
+     "citations": {
+      "brown": "rose-bowl-1926/brown",
+      "first": "rose-bowl-1926/first-southern",
+      "result": "rose-bowl-1926/result",
+      "unbeaten": "rose-bowl-1926/unbeaten",
+      "comeback": "rose-bowl-1926/comeback",
+      "passlen": "rose-bowl-1926/pass-length",
+      "meaning": "rose-bowl-1926/meaning"
+     }
+    }
+   ],
+   "title": "Twelve Points Down in Pasadena",
+   "voice": "chronicler",
+   "subjects": [
+    "Alabama"
+   ],
+   "angle": "historic games; regional history",
+   "opening": "long before johnny mack brown",
+   "status": "accepted_by_gates",
+   "research_requests": [
+    {
+     "question": "How did Southern newspapers report the team's return in January 1926?",
+     "why": "Contemporary coverage would document the reception the Encyclopedia describes."
+    }
+   ],
+   "independent_reviews": [
+    {
+     "kind": "blind editorial evaluation (first draft)",
+     "record": "research/journal/reviews/2026-12-30-blind-evaluation.md"
+    },
+    {
+     "kind": "independent fact and citation check",
+     "record": "research/journal/reviews/2026-12-30-fact-check.md"
+    }
+   ]
+  },
+  "the-pass-was-already-legal": {
+   "versions": [
+    {
+     "version": 1,
+     "date": "2026-12-30",
+     "sha256": "d455e763ce9fdcd0ad1e3ad93c95a5e29dd3db3fd9cafc183e35e6b0cbb27a18",
+     "digest": "content",
+     "note": "First draft, before independent review (commit 25ae1fc0).",
+     "citations": {
+      "result": "forward-pass-1913/result",
+      "legal": "forward-pass-1913/pass-already-legal",
+      "notinvented": "forward-pass-1913/not-invented",
+      "summer": "forward-pass-1913/summer-practice",
+      "significance": "forward-pass-1913/significance",
+      "line": "forward-pass-1913/passing-line"
+     }
+    },
+    {
+     "version": 2,
+     "date": "2026-12-30",
+     "sha256": "a8f5cdf1f4d58c08d76006a2dfdec49281c9064257c65c59b9cdb2590ffb6c15",
+     "digest": "content",
+     "note": "Revised after the independent fact-check and blind editorial evaluation (research/journal/reviews/2026-12-30-*).",
+     "citations": {
+      "result": "forward-pass-1913/result",
+      "legal": "forward-pass-1913/pass-already-legal",
+      "rules1912": "forward-pass-1913/rules-1912",
+      "summer": "forward-pass-1913/summer-practice",
+      "line": "forward-pass-1913/passing-line",
+      "cochems": "forward-pass-1913/cochems",
+      "notinvented": "forward-pass-1913/not-invented",
+      "significance": "forward-pass-1913/significance"
+     }
+    },
+    {
+     "version": 3,
+     "date": "2026-12-30",
+     "sha256": "0f69e85d9bcae5009378f9d442b527155bf35717f2a5cc785c1ccd082927da85",
+     "digest": "content",
+     "note": "Corrected after the second independent fact-check: costume, horse name, Loyola result, 1912-rules season count, attribution and single-source wording (research/journal/reviews/2026-12-30-fact-check.md).",
+     "citations": {
+      "result": "forward-pass-1913/result",
+      "legal": "forward-pass-1913/pass-already-legal",
+      "rules1912": "forward-pass-1913/rules-1912",
+      "summer": "forward-pass-1913/summer-practice",
+      "line": "forward-pass-1913/passing-line",
+      "cochems": "forward-pass-1913/cochems",
+      "notinvented": "forward-pass-1913/not-invented",
+      "significance": "forward-pass-1913/significance"
+     }
+    }
+   ],
+   "title": "The Pass Was Already Legal",
+   "voice": "strategist",
+   "subjects": [
+    "Notre Dame",
+    "Army"
+   ],
+   "angle": "the evolution of college football; historic games",
+   "opening": "notre dame beat army at",
+   "status": "accepted_by_gates",
+   "research_requests": [
+    {
+     "question": "What does a contemporary 1913 newspaper box score give for Dorais's passing?",
+     "why": "Accounts give 13 or 14 completions."
+    },
+    {
+     "question": "What is the primary evidence for Cochems's 1906 passing offense and Dorais's credit to him?",
+     "why": "Known here from a single tertiary source."
+    }
+   ],
+   "independent_reviews": [
+    {
+     "kind": "blind editorial evaluation (first draft)",
+     "record": "research/journal/reviews/2026-12-30-blind-evaluation.md"
+    },
+    {
+     "kind": "independent fact and citation check",
+     "record": "research/journal/reviews/2026-12-30-fact-check.md"
+    }
+   ]
+  },
+  "then-the-chariots": {
+   "versions": [
+    {
+     "version": 1,
+     "date": "2026-12-30",
+     "sha256": "e8b95e4e0e8de81c082c2f0d9e5e696f0c34c3d14e49e3cfe92c7690207f8a8e",
+     "digest": "content",
+     "note": "First draft, before independent review (commit 25ae1fc0).",
+     "citations": {
+      "chariots": "rose-bowl-1902/chariots",
+      "result": "rose-bowl-1902/result",
+      "date": "rose-bowl-1902/date-variant",
+      "invite": "rose-bowl-1902/invitation",
+      "pam": "rose-bowl-1902/point-a-minute",
+      "conceded": "rose-bowl-1902/conceded",
+      "crowd": "rose-bowl-1902/crowd"
+     }
+    },
+    {
+     "version": 2,
+     "date": "2026-12-30",
+     "sha256": "9fb8984744636a3d2432de1604a7da3992a561c6ec1a4c8977be1e7cf6ebb555",
+     "digest": "content",
+     "note": "Revised after the independent fact-check and blind editorial evaluation (research/journal/reviews/2026-12-30-*).",
+     "citations": {
+      "why": "rose-bowl-1902/why-dropped",
+      "result": "rose-bowl-1902/result",
+      "date": "rose-bowl-1902/date-variant",
+      "invite": "rose-bowl-1902/invitation",
+      "pam": "rose-bowl-1902/pam-totals",
+      "pam555": "rose-bowl-1902/pam-555",
+      "conceded": "rose-bowl-1902/conceded",
+      "crowd": "rose-bowl-1902/crowd",
+      "chariots": "rose-bowl-1902/chariots"
+     }
+    },
+    {
+     "version": 3,
+     "date": "2026-12-30",
+     "sha256": "413f36199aa22e344492884648bb5b2427373b21f279401df0c190220045d225",
+     "digest": "content",
+     "note": "Corrected after the second independent fact-check: costume, horse name, Loyola result, 1912-rules season count, attribution and single-source wording (research/journal/reviews/2026-12-30-fact-check.md).",
+     "citations": {
+      "why": "rose-bowl-1902/why-dropped",
+      "result": "rose-bowl-1902/result",
+      "date": "rose-bowl-1902/date-variant",
+      "invite": "rose-bowl-1902/invitation",
+      "pam": "rose-bowl-1902/pam-totals",
+      "pam555": "rose-bowl-1902/pam-555",
+      "conceded": "rose-bowl-1902/conceded",
+      "crowd": "rose-bowl-1902/crowd",
+      "chariots": "rose-bowl-1902/chariots"
+     }
+    }
+   ],
+   "title": "Forty-Nine to Nothing, and Then the Chariots",
+   "voice": "old_sportswriter",
+   "subjects": [
+    "Michigan",
+    "Stanford"
+   ],
+   "angle": "historic games; the evolution of college football",
+   "opening": "the first rose bowl was",
+   "status": "accepted_by_gates",
+   "research_requests": [
+    {
+     "question": "What did a 1902 Los Angeles or Pasadena newspaper report about the game, the concession and the crowd?",
+     "why": "Attendance and Stanford's concession rest on later accounts."
+    },
+    {
+     "question": "Where does the 555-0 figure come from?",
+     "why": "It does not match the 1901 season record."
+    }
+   ],
+   "independent_reviews": [
+    {
+     "kind": "blind editorial evaluation (first draft)",
+     "record": "research/journal/reviews/2026-12-30-blind-evaluation.md"
+    },
+    {
+     "kind": "independent fact and citation check",
+     "record": "research/journal/reviews/2026-12-30-fact-check.md"
+    }
+   ]
+  },
+  "give-or-take": {
+   "versions": [
+    {
+     "version": 1,
+     "date": "2026-12-30",
+     "sha256": "78c1823a32b0f930de6710f9bab7a32df3a523e1e73acee072e71c6aa243b707",
+     "digest": "content",
+     "note": "First draft, before independent review (commit 25ae1fc0).",
+     "citations": {
+      "ground": "ohio-stadium/groundbreaking",
+      "cost": "ohio-stadium/cost",
+      "capacity": "ohio-stadium/capacity",
+      "doubt": "ohio-stadium/doubt",
+      "first": "ohio-stadium/first-game",
+      "dedication": "ohio-stadium/dedication",
+      "crowd": "ohio-stadium/crowd"
+     }
+    },
+    {
+     "version": 2,
+     "date": "2026-12-30",
+     "sha256": "c138a89d4a7fcb6b78d7518e5760c06fdfccb72410ef675111d4a07ed12a6c0b",
+     "digest": "content",
+     "note": "Revised after the independent fact-check and blind editorial evaluation (research/journal/reviews/2026-12-30-*).",
+     "citations": {
+      "capacity": "ohio-stadium/capacity",
+      "ground": "ohio-stadium/groundbreaking",
+      "cost": "ohio-stadium/cost",
+      "first": "ohio-stadium/first-game",
+      "dedication": "ohio-stadium/dedication",
+      "crowd": "ohio-stadium/crowd"
+     }
+    },
+    {
+     "version": 3,
+     "date": "2026-12-30",
+     "sha256": "5ff5d278e35ee93069afcec21a6a6cfb2d41a1d1c97d47ebf7e99448ed9a97f9",
+     "digest": "content",
+     "note": "Corrected after the second independent fact-check: costume, horse name, Loyola result, 1912-rules season count, attribution and single-source wording (research/journal/reviews/2026-12-30-fact-check.md).",
+     "citations": {
+      "capacity": "ohio-stadium/capacity",
+      "ground": "ohio-stadium/groundbreaking",
+      "cost": "ohio-stadium/cost",
+      "doubt": "ohio-stadium/doubt",
+      "first": "ohio-stadium/first-game",
+      "dedication": "ohio-stadium/dedication",
+      "crowd": "ohio-stadium/crowd"
+     }
+    }
+   ],
+   "title": "Seventy-One Thousand, Give or Take",
+   "voice": "bard",
+   "subjects": [
+    "Ohio State",
+    "Michigan"
+   ],
+   "angle": "historic stadiums",
+   "opening": "sixty six thousand two hundred",
+   "status": "accepted_by_gates",
+   "research_requests": [
+    {
+     "question": "What attendance does the Ohio State University Archives record for the dedication game, and from what count?",
+     "why": "Published figures differ."
+    }
+   ],
+   "independent_reviews": [
+    {
+     "kind": "blind editorial evaluation (first draft)",
+     "record": "research/journal/reviews/2026-12-30-blind-evaluation.md"
+    },
+    {
+     "kind": "independent fact and citation check",
+     "record": "research/journal/reviews/2026-12-30-fact-check.md"
+    }
+   ]
+  },
+  "the-brand-came-second": {
+   "versions": [
+    {
+     "version": 1,
+     "date": "2026-12-30",
+     "sha256": "b5d637fb7d1870ed3d739b7a248f99a47f757d81ce50a38f7bd738cbb71c4208",
+     "digest": "content",
+     "note": "First draft, before independent review (commit 25ae1fc0).",
+     "citations": {
+      "legend": "bevo/legend",
+      "pinckney": "bevo/pinckney",
+      "debut": "bevo/debut",
+      "named": "bevo/named-in-print",
+      "why": "bevo/why-bevo",
+      "branding": "bevo/branding",
+      "test": "bevo/chronology-test",
+      "fate": "bevo/fate"
+     }
+    },
+    {
+     "version": 2,
+     "date": "2026-12-30",
+     "sha256": "7baa1f93e671ff130ce099e900791b1d76feab1d1110250fa4d7f8f7d96243d3",
+     "digest": "content",
+     "note": "Revised after the independent fact-check and blind editorial evaluation (research/journal/reviews/2026-12-30-*).",
+     "citations": {
+      "legend": "bevo/legend",
+      "pinckney": "bevo/pinckney",
+      "debut": "bevo/debut",
+      "named": "bevo/named-in-print",
+      "why": "bevo/why-bevo",
+      "branding": "bevo/branding",
+      "test": "bevo/chronology-test",
+      "norebrand": "bevo/no-rebrand",
+      "fate": "bevo/fate"
+     }
+    }
+   ],
+   "title": "The Brand Came Second",
+   "voice": "folklorist",
+   "subjects": [
+    "Texas",
+    "Texas A&M"
+   ],
+   "angle": "mascot origins; rivalries",
+   "opening": "the best known story about",
+   "status": "accepted_by_gates",
+   "research_requests": [
+    {
+     "question": "What does the December 1916 Alcalde page itself say?",
+     "why": "A public-domain scan would let the naming be quoted exactly."
+    },
+    {
+     "question": "How did 1917 newspapers report the branding?",
+     "why": "Contemporary reports would document the brand's wording and date."
+    }
+   ],
+   "independent_reviews": [
+    {
+     "kind": "blind editorial evaluation (first draft)",
+     "record": "research/journal/reviews/2026-12-30-blind-evaluation.md"
+    },
+    {
+     "kind": "independent fact and citation check",
+     "record": "research/journal/reviews/2026-12-30-fact-check.md"
+    }
+   ]
+  },
+  "six-to-nothing": {
+   "versions": [
+    {
+     "version": 1,
+     "date": "2026-12-30",
+     "sha256": "ca8bd3040557844b32916359be4b4ae068f8b1a9cb03a8254a86d1b0285cf01d",
+     "digest": "content",
+     "note": "First draft, before independent review (commit 25ae1fc0).",
+     "citations": {
+      "result": "centre-harvard-1921/result",
+      "billing": "centre-harvard-1921/billing",
+      "crowd": "centre-harvard-1921/crowd",
+      "td": "centre-harvard-1921/touchdown",
+      "c6h0": "centre-harvard-1921/c6h0",
+      "joke": "centre-harvard-1921/poison-joke",
+      "ganfield": "centre-harvard-1921/ganfield"
+     }
+    },
+    {
+     "version": 2,
+     "date": "2026-12-30",
+     "sha256": "15ea41d80a0d5776b60268e261f66f90d65c78733b64204380d2c3bd1fa9d83b",
+     "digest": "content",
+     "note": "Revised after the independent fact-check and blind editorial evaluation (research/journal/reviews/2026-12-30-*).",
+     "citations": {
+      "result": "centre-harvard-1921/result",
+      "r1920": "centre-harvard-1921/1920",
+      "billing": "centre-harvard-1921/billing",
+      "crowd": "centre-harvard-1921/crowd",
+      "td": "centre-harvard-1921/touchdown",
+      "c6h0": "centre-harvard-1921/c6h0",
+      "joke": "centre-harvard-1921/poison-joke",
+      "ganfield": "centre-harvard-1921/ganfield"
+     }
+    },
+    {
+     "version": 3,
+     "date": "2026-12-30",
+     "sha256": "c37bf76539c7c64c35d721fe1e6ebee13101aa864d998e1de75bd1e9c0263d0f",
+     "digest": "content",
+     "note": "Corrected after the second independent fact-check: costume, horse name, Loyola result, 1912-rules season count, attribution and single-source wording (research/journal/reviews/2026-12-30-fact-check.md).",
+     "citations": {
+      "result": "centre-harvard-1921/result",
+      "r1920": "centre-harvard-1921/1920",
+      "billing": "centre-harvard-1921/billing",
+      "crowd": "centre-harvard-1921/crowd",
+      "td": "centre-harvard-1921/touchdown",
+      "c6h0": "centre-harvard-1921/c6h0",
+      "joke": "centre-harvard-1921/poison-joke",
+      "ganfield": "centre-harvard-1921/ganfield"
+     }
+    }
+   ],
+   "title": "Six to Nothing",
+   "voice": "bard",
+   "subjects": [
+    "Centre College",
+    "Harvard"
+   ],
+   "angle": "forgotten programs; historic games",
+   "opening": "six to nothing october harvard",
+   "status": "accepted_by_gates",
+   "research_requests": [
+    {
+     "question": "How did contemporary Boston newspapers report the crowd and the touchdown?",
+     "why": "The crowd figure is disputed between Centre and the Crimson."
+    },
+    {
+     "question": "Did the Associated Press itself use the phrase Game of the Century in 1921?",
+     "why": "The billing rests on Centre's Hall of Fame record."
+    }
+   ],
+   "independent_reviews": [
+    {
+     "kind": "blind editorial evaluation (first draft)",
+     "record": "research/journal/reviews/2026-12-30-blind-evaluation.md"
+    },
+    {
+     "kind": "independent fact and citation check",
+     "record": "research/journal/reviews/2026-12-30-fact-check.md"
+    }
+   ]
+  },
+  "the-crisis-counted": {
+   "versions": [
+    {
+     "version": 1,
+     "date": "2026-12-30",
+     "sha256": "ec9f26cb82e75d27bdb34641f4be4a0779ce2a9605f578c8033ef964d424490d",
+     "digest": "content",
+     "note": "First draft, before independent review (commit 25ae1fc0).",
+     "citations": {
+      "toll": "reform-1905/toll",
+      "tollv": "reform-1905/toll-variants",
+      "college": "reform-1905/college-deaths",
+      "wh": "reform-1905/white-house",
+      "threat": "reform-1905/threat",
+      "maxwell": "reform-1905/maxwell-legend",
+      "meetings": "reform-1905/meetings",
+      "rules": "reform-1905/rules-1906",
+      "const": "reform-1905/constitution",
+      "rename": "reform-1905/rename",
+      "deaths1909": "reform-1905/deaths-1909"
+     }
+    },
+    {
+     "version": 2,
+     "date": "2026-12-30",
+     "sha256": "707bfc17386029d59c3f4451a359cb37f032170ad16ca08c626fe413c8d16a1c",
+     "digest": "content",
+     "note": "Revised after the independent fact-check and blind editorial evaluation (research/journal/reviews/2026-12-30-*).",
+     "citations": {
+      "toll": "reform-1905/toll",
+      "tollv": "reform-1905/toll-variants",
+      "college": "reform-1905/college-deaths",
+      "wh": "reform-1905/white-house",
+      "threat": "reform-1905/threat",
+      "maxwell": "reform-1905/maxwell-legend",
+      "meetings": "reform-1905/meetings",
+      "rules": "reform-1905/rules-1906",
+      "const": "reform-1905/constitution",
+      "rename": "reform-1905/rename",
+      "deaths1909": "reform-1905/deaths-1909"
+     }
+    },
+    {
+     "version": 3,
+     "date": "2026-12-30",
+     "sha256": "ea8bd1973138aa0f70d9153b2e3c68b3dc4ce07c4aadf704f79b079079ddedb3",
+     "digest": "content",
+     "note": "Corrected after the second independent fact-check: costume, horse name, Loyola result, 1912-rules season count, attribution and single-source wording (research/journal/reviews/2026-12-30-fact-check.md).",
+     "citations": {
+      "toll": "reform-1905/toll",
+      "tollv": "reform-1905/toll-variants",
+      "college": "reform-1905/college-deaths",
+      "wh": "reform-1905/white-house",
+      "threat": "reform-1905/threat",
+      "maxwell": "reform-1905/maxwell-legend",
+      "meetings": "reform-1905/meetings",
+      "rules": "reform-1905/rules-1906",
+      "const": "reform-1905/constitution",
+      "rename": "reform-1905/rename",
+      "deaths1909": "reform-1905/deaths-1909"
+     }
+    }
+   ],
+   "title": "The Crisis, Counted",
+   "voice": "investigator",
+   "subjects": [
+    "NCAA",
+    "Harvard",
+    "Yale",
+    "Princeton"
+   ],
+   "angle": "the evolution of college football",
+   "opening": "the ncaa tells its own",
+   "status": "accepted_by_gates",
+   "research_requests": [
+    {
+     "question": "What evidence does Watterson give on the Maxwell legend and the death counts?",
+     "why": "His article was read here only in search extracts."
+    },
+    {
+     "question": "What did 1905 and 1909 newspapers count as football deaths, and of whom?",
+     "why": "The tallies differ and their composition is disputed."
+    }
+   ],
+   "independent_reviews": [
+    {
+     "kind": "blind editorial evaluation (first draft)",
+     "record": "research/journal/reviews/2026-12-30-blind-evaluation.md"
+    },
+    {
+     "kind": "independent fact and citation check",
+     "record": "research/journal/reviews/2026-12-30-fact-check.md"
+    }
+   ]
+  },
+  "the-margin-nobody-needed": {
+   "versions": [
+    {
+     "version": 1,
+     "date": "2026-12-30",
+     "sha256": "c47b2b5331cad6f33cee01a0a5d65c8202fa249528dd333ac402f78fd9d03015",
+     "digest": "content",
+     "note": "First draft, before independent review (commit 25ae1fc0).",
+     "citations": {
+      "result": "cumberland-222/result",
+      "baseball": "cumberland-222/baseball",
+      "lebanon": "cumberland-222/lebanon",
+      "contract": "cumberland-222/contract",
+      "q1": "cumberland-222/first-quarter",
+      "motive": "cumberland-222/motive",
+      "never": "cumberland-222/never-again"
+     }
+    },
+    {
+     "version": 2,
+     "date": "2026-12-30",
+     "sha256": "1f5a5fe6088ddc74f64556deaa56655b3d1c52c06397f9256581b87dcc77b091",
+     "digest": "content",
+     "note": "Revised after the independent fact-check and blind editorial evaluation (research/journal/reviews/2026-12-30-*).",
+     "citations": {
+      "result": "cumberland-222/result",
+      "baseball": "cumberland-222/baseball",
+      "lebanon": "cumberland-222/lebanon",
+      "contract": "cumberland-222/contract",
+      "q1": "cumberland-222/first-quarter",
+      "motive": "cumberland-222/motive",
+      "never": "cumberland-222/never-again"
+     }
+    },
+    {
+     "version": 3,
+     "date": "2026-12-30",
+     "sha256": "630abc8b3618e09ea3031340695893e38c89c8daed36de2939460c2ba148b568",
+     "digest": "content",
+     "note": "Corrected after the second independent fact-check: costume, horse name, Loyola result, 1912-rules season count, attribution and single-source wording (research/journal/reviews/2026-12-30-fact-check.md).",
+     "citations": {
+      "result": "cumberland-222/result",
+      "baseball": "cumberland-222/baseball",
+      "lebanon": "cumberland-222/lebanon",
+      "contract": "cumberland-222/contract",
+      "q1": "cumberland-222/first-quarter",
+      "motive": "cumberland-222/motive",
+      "never": "cumberland-222/never-again"
+     }
+    }
+   ],
+   "title": "The Margin Nobody Needed",
+   "voice": "old_sportswriter",
+   "subjects": [
+    "Georgia Tech",
+    "Cumberland"
+   ],
+   "angle": "forgotten programs; historic games",
+   "opening": "every few seasons somebody runs",
+   "status": "accepted_by_gates",
+   "research_requests": [
+    {
+     "question": "How did a 1916 Atlanta newspaper report the game and Cumberland's travelling squad?",
+     "why": "Quarter scores and squad details rest on later accounts."
+    },
+    {
+     "question": "Why do some Georgia Tech pages date the game October 17?",
+     "why": "The date varies across official pages."
+    }
+   ],
+   "independent_reviews": [
+    {
+     "kind": "blind editorial evaluation (first draft)",
+     "record": "research/journal/reviews/2026-12-30-blind-evaluation.md"
+    },
+    {
+     "kind": "independent fact and citation check",
+     "record": "research/journal/reviews/2026-12-30-fact-check.md"
+    }
+   ]
   }
  }
 }

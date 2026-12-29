@@ -31,6 +31,7 @@ section.notes{border-top:2px solid var(--navy);margin-top:2.5em;font:15px/1.5 sy
 section.notes h2{font:700 1rem system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--navy)}
 section.notes li{margin:0 0 .8em}.back{text-decoration:none;margin-left:.3em}
 .meta{color:#555}.rid{font-family:ui-monospace,monospace;font-size:.85em;word-break:break-all}
+.srcs,.variants{margin:.2em 0 .3em 1.2em;padding:0}.srcs li,.variants li{margin:.1em 0}
 .disclosure{font:14px/1.5 system-ui,sans-serif;background:#eef1f6;border-left:4px solid var(--navy);padding:10px 12px;margin-top:2em}
 .history{font:14px/1.5 system-ui,sans-serif;color:#555}
 .card{display:block;border-top:1px solid var(--rule);padding:16px 0;color:inherit;text-decoration:none}
@@ -56,16 +57,45 @@ def _derived(ids):
     return ", ".join(ids) if len(ids) <= 3 else f"{len(ids)} Library records: {ids[0]} … {ids[-1]}"
 
 
-def render(meta, pool, history=()):
+REGISTER_NOTE = {"approved": "", "not_in_register": " (host awaiting the owner's source-register review)",
+                 "proposed": " (host awaiting the owner's source-register review)"}
+
+
+def _source_line(s):
+    return (f'{html.escape(s["institution"])}, <cite>{html.escape(s["title"].rstrip("."))}</cite>'
+            f'{", " + html.escape(s["author"]) if s.get("author") else ""}, {html.escape(str(s["date"]))}. '
+            f'<a href="{html.escape(s["url"])}">{html.escape(s["url"])}</a>, {html.escape(s["locator"])}'
+            f'{html.escape(REGISTER_NOTE.get(s.get("register"), ""))}.')
+
+
+def _research_note(n, cite, src, backs, prefix=""):
+    """A footnote for a researched claim: its status, every source that bears on it, and any recorded variants."""
+    status = src["status"]
+    label = "" if status == "established" else f'<strong class="status">{html.escape(status.capitalize())}:</strong> '
+    basis = {"corroborated": "Established by two or more independent publishers.",
+             "official_record": "Established from the institution's own record of its history."}.get(src.get("basis"), "")
+    many = len(src["sources"]) > 1
+    lines = "".join(f"<li>{_source_line(s)}</li>" for s in src["sources"])
+    by_id = {s["id"]: i for i, s in enumerate(src["sources"], 1)}
+    variants = "".join(f'<li>{html.escape(v["says"])} (source {by_id.get(v["source"], "?")})</li>' for v in src["variants"])
+    return (f'<li id="{prefix}note-{n}">{label}{html.escape(cite["supports"])}. '
+            + (f'<span class="meta">{html.escape(basis)}</span>' if basis else "")
+            + f'<span class="meta"> {"Sources" if many else "Source"}:</span><ol class="srcs">{lines}</ol>'
+            + (f'<span class="meta">The accounts differ:</span><ul class="variants">{variants}</ul>' if variants else "")
+            + f'<span class="meta">Research record:</span> <span class="rid">{html.escape(src["record_id"])}</span> {backs}</li>')
+
+
+def article_html(meta, pool, history=(), prefix=""):
+    """The article, its notes and history, with every anchor id prefixed so several articles can share one page."""
     numbers = {k: n for n, k in enumerate(article.order(meta["body"]), 1)}
     counts, backrefs = {}, {k: [] for k in numbers}
 
     def marker(match):
         key = match.group(1)
         counts[key] = counts.get(key, 0) + 1
-        ref = f"ref-{numbers[key]}-{counts[key]}"
+        ref = f"{prefix}ref-{numbers[key]}-{counts[key]}"
         backrefs[key].append(ref)
-        return (f'<sup><a id="{ref}" href="#note-{numbers[key]}" role="doc-noteref" '
+        return (f'<sup><a id="{ref}" href="#{prefix}note-{numbers[key]}" role="doc-noteref" '
                 f'aria-label="Note {numbers[key]}">{numbers[key]}</a></sup>')
 
     paras = []
@@ -82,6 +112,9 @@ def render(meta, pool, history=()):
         backs = " ".join(f'<a class="back" href="#{r}" role="doc-backlink" aria-label="Back to reference {n}'
                          f'{"" if len(backrefs[key]) == 1 else f" ({i})"}">↩{"" if len(backrefs[key]) == 1 else i}</a>'
                          for i, r in enumerate(backrefs[key], 1))
+        if src["kind"] == "research_claim":
+            notes.append(_research_note(n, cite, src, backs, prefix))
+            continue
         rid = f'<br><span class="meta">Knowledge record:</span> <span class="rid">{html.escape(src["record_id"])}</span>' \
             if src.get("record_id") else (f'<br><span class="meta">Derived from:</span> <span class="rid">'
                                           f'{html.escape(_derived(src["derived_from"]))}</span>' if src.get("derived_from") else "")
@@ -91,22 +124,27 @@ def render(meta, pool, history=()):
         method = (prov.get("method") or {}).get(prov.get("preseason") or "")
         caveat = f'<br><span class="meta">Preseason figures:</span> {html.escape(method)}' if method else ""
         notes.append(
-            f'<li id="note-{n}">{label}{html.escape(cite["supports"])}. '
+            f'<li id="{prefix}note-{n}">{label}{html.escape(cite["supports"])}. '
             f'<span class="meta">Source:</span> {html.escape(src["institution"])}, <cite>{html.escape(src["title"])}</cite>, '
             f'{html.escape(str(src.get("date") or "n.d."))}. <a href="{html.escape(src["url"])}">{html.escape(src["url"])}</a>, '
             f'{html.escape(src["locator"])}.{rid}{caveat} {backs}</li>')
     voice = VOICES["voices"][meta["voice"]]
-    disclosure = VOICES["rules"]["disclosure"].format(voice=voice["name"])
+    rule = "disclosure_research" if meta.get("research") else "disclosure"
+    disclosure = VOICES["rules"][rule].format(voice=voice["name"])
     hist = "".join(f"<li>Version {h['version']}, {h['date']}: {html.escape(h['note'])}</li>" for h in history)
     inner = (f'<p class="kicker">{html.escape(voice["name"])} · {html.escape(", ".join(meta["subjects"]))}</p>'
              f'<h1>{_inline(meta["title"])}</h1><p class="dek">{_inline(meta.get("dek", ""))}</p>'
              f'<p class="byline">By {html.escape(voice["name"])}, the College Football Journal · {html.escape(meta["date"])}</p>'
              f'<article>{"".join(paras)}</article>'
              f'<p class="disclosure"><strong>How this was written.</strong> {html.escape(disclosure)}</p>'
-             f'<section class="notes" aria-labelledby="notes-label"><h2 id="notes-label">Notes and sources</h2>'
+             f'<section class="notes" aria-labelledby="{prefix}notes-label"><h2 id="{prefix}notes-label">Notes and sources</h2>'
              f'<ol>{"".join(notes)}</ol></section>'
              + (f'<section class="history"><h2>Revision history</h2><ul>{hist}</ul></section>' if hist else ""))
-    return _page(meta["title"], inner)
+    return inner
+
+
+def render(meta, pool, history=()):
+    return _page(meta["title"], article_html(meta, pool, history))
 
 
 def index(entries):

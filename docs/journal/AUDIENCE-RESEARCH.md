@@ -91,3 +91,136 @@ All 138 programs are in the data file. Programs from the first proof set:
 ## Limitation of this record
 
 The ranking was transcribed from the run's log. The run's raw-response artifact holds each title's response sha256. This session could not download it, because the artifact storage host is outside the session's network allowlist. The artifact stays attached to run 52574694242 for its retention period. A future collection can commit the raw file directly.
+
+
+---
+
+# Second pass (2026-12-30): sustained versus temporary audience
+
+**Question:** which audiences are lasting brands, and which arrived with one season? The first pass measured a single year, in which a national championship run (Indiana) or a transition season (James Madison) can look like a standing audience.
+
+**Data:**
+- **Pageviews.** Ten complete years of English Wikipedia pageviews, 2016–2025, plus 2026 to date. Data starts in July 2015.
+- **Edits.** Monthly article edits by registered and anonymous editors, with bots excluded, 2016 to 2026, for all 138 programs.
+
+**Collection:**
+- **Source.** The same Wikimedia metrics API as the first pass: CC0, no account, no cost.
+- **How it ran.** The existing dispatch-only `journal-audience.yml`, with its new `history` input, on run 52594374894. There was no new workflow and no schedule.
+- **Coverage.** Every program returned both series.
+- **Rate limit.** A first run, 52592243819, lost the edit series for about half the programs to rate limiting. Requests are now retried with backoff.
+
+**Files:**
+- `research/journal/audience/wikipedia-durability-2016-2026.json` holds the derived analysis. Its method is in the file.
+- `cfb_journal.audience.durability` is the computation, and it is tested.
+
+## Measures
+
+| Measure | What it separates |
+|---|---|
+| **Yearly rank among FBS programs, 2016–2025** | Median, best and worst. A standing brand holds its rank through bad seasons. |
+| **Best year's share of ten years' views** | Concentration. A share of 25% or more means one year carries the audience. |
+| **2024–2026 mean rank against the 2016–2023 median** | The direction of travel: rising or fading. |
+| **Median annual article edits** | Engagement. This counts the people who keep a program's record current. It is the only free, permitted proxy for fan-community activity found. |
+| **Share of 2026 conference attention** | Competition for attention inside a program's own league. |
+
+**Classes.** These are descriptive labels, not forecasts:
+- **standing**: median rank 25 or better, and never outside the top 40;
+- **rising** or **fading**: at least 15 places of movement;
+- **event-driven**: one year holds 25% or more of the views;
+- **steady**: none of these.
+
+**Counts:**
+- 21 standing;
+- 19 rising;
+- 17 fading;
+- 2 event-driven;
+- 78 steady;
+- 1 with too little history (Sam Houston, which joined FBS in 2023).
+
+## Standing brands
+
+These 21 programs have audiences that held for a decade:
+
+Alabama, Notre Dame, Ohio State, Michigan, Clemson, Georgia, Miami, LSU, Texas, Florida, Florida State, USC, Tennessee, Oklahoma, Auburn, Nebraska, Penn State, California, Ole Miss, Texas A&M, Oregon.
+
+Ten-year medians run from Alabama (1st) to Oregon (24.5th). Concentration is low across the group: no program's best year holds more than 18% of its ten years' views. These are the Journal's safest national subjects.
+
+| Program | Median rank 2016–25 | Best–worst | 2024–26 mean rank | Median annual views | Best year (share of ten years) | Median annual edits | 2026 share of conference attention |
+|---|---|---|---|---|---|---|---|
+| Alabama | 1 | 1–4 | 2.7 | 727,155 | 2018 (14%) | 342 | 13.0% of SEC |
+| Notre Dame | 3 | 1–7 | 2.7 | 537,690 | 2018 (16%) | 297 | 84.5% of FBS Independents |
+| Ohio State | 4 | 2–6 | 4.3 | 467,984 | 2025 (16%) | 378 | 9.8% of Big Ten |
+| Michigan | 4.5 | 1–6 | 3.7 | 515,276 | 2024 (17%) | 312 | 9.6% of Big Ten |
+| Clemson | 7 | 1–22 | 20 | 423,422 | 2019 (17%) | 234 | 8.5% of ACC |
+| Georgia | 7.5 | 2–18 | 11.3 | 378,708 | 2018 (15%) | 102 | 7.5% of SEC |
+| Miami | 9.5 | 3–13 | 6.3 | 389,340 | 2018 (12%) | 150 | 18.1% of ACC |
+| LSU | 10 | 3–17 | 11.3 | 344,972 | 2020 (15%) | 188 | 8.0% of SEC |
+| Texas | 10 | 4–18 | 6 | 331,690 | 2024 (15%) | 206 | 9.6% of SEC |
+
+## Rising audiences: temporary or sustained?
+
+| Program | Median rank 2016–25 | Best–worst | 2024–26 mean rank | Median annual views | Best year (share of ten years) | Median annual edits | 2026 share of conference attention |
+|---|---|---|---|---|---|---|---|
+| Indiana | 80.5 | 14–97 | 13.7 | 93,474 | 2025 (27%) | 98 | 18.5% of Big Ten |
+| James Madison | 71.5 | 13–105 | 23.3 | 94,458 | 2025 (29%) | 96 | 26.7% of Sun Belt |
+| Colorado | 34 | 2–62 | 15.7 | 174,442 | 2023 (25%) | 63 | 9.6% of Big 12 |
+| North Carolina | 54.5 | 18–71 | 24.3 | 116,194 | 2025 (22%) | 94 | 7.4% of ACC |
+| Vanderbilt | 67 | 26–81 | 36.7 | 103,754 | 2025 (19%) | 69 | 2.9% of SEC |
+| Cincinnati | 46 | 16–78 | 42 | 152,354 | 2021 (16%) | 90 | 6.0% of Big 12 |
+| Tulane | 77 | 32–105 | 57 | 94,782 | 2025 (19%) | 34 | 8.3% of American Athletic |
+
+**Indiana and James Madison are the clearest cases of new attention.**
+- **Indiana:** a median rank of 80.5 over ten years, against 1st in 2026.
+- **James Madison:** 71.5 against 13th.
+
+Their best years hold about 27–29% of ten years' views, the concentration of a surge. This is the attention that the first pass's twelve-month window rewarded. Three seasons is too short to call it a standing brand. Re-measure each year.
+
+**Colorado is different.** Its peak year (2023, 2nd) holds about a quarter of its views, but it has stayed in the top 30 since. That is a surge that has partly held.
+
+**Some "rising" programs moved up a division.** Programs that joined FBS recently (Kennesaw State, Sacramento State, Delaware, Jacksonville State) rise partly because they now have FBS seasons to read about.
+
+## Fading audiences
+
+| Program | Median rank 2016–25 | Best–worst | 2024–26 mean rank | Median annual views | Best year (share of ten years) | Median annual edits | 2026 share of conference attention |
+|---|---|---|---|---|---|---|---|
+| Wisconsin | 35 | 19–49 | 50 | 160,882 | 2019 (15%) | 124 | 3.0% of Big Ten |
+| Baylor | 64.5 | 41–91 | 81.7 | 109,302 | 2019 (12%) | 76 | 5.0% of Big 12 |
+| Kansas | 66.5 | 35–94 | 85.3 | 103,952 | 2022 (14%) | 121 | 4.3% of Big 12 |
+| NC State | 70.5 | 35–84 | 78.3 | 100,730 | 2018 (20%) | 98 | 3.3% of ACC |
+| Kansas State | 75.5 | 55–95 | 90.3 | 102,226 | 2018 (16%) | 89 | 3.5% of Big 12 |
+| App State | 68 | 30–95 | 94.7 | 101,198 | 2022 (16%) | 86 | 6.5% of Sun Belt |
+
+## Texas Tech, Utah and Wake Forest
+
+| Program | Median rank 2016–25 | Best–worst | 2024–26 mean rank | Median annual views | Best year (share of ten years) | Median annual edits | 2026 share of conference attention |
+|---|---|---|---|---|---|---|---|
+| Texas Tech | 40 | 28–73 | 35.3 | 147,274 | 2025 (15%) | 52 | 8.2% of Big 12 |
+| Utah | 60.5 | 35–76 | 54 | 138,221 | 2022 (12%) | 94 | 7.3% of Big 12 |
+| Wake Forest | 91 | 60–111 | 83 | 79,458 | 2018 (14%) | 42 | 4.9% of ACC |
+| Miami | 9.5 | 3–13 | 6.3 | 389,340 | 2018 (12%) | 150 | 18.1% of ACC |
+
+**Texas Tech** is a steady, mid-table brand:
+- a ten-year median of 40th, improving to about 35th in 2024–2026;
+- a best year (2025, 28th) holding only 15% of its views;
+- 8.2% of Big 12 attention in 2026, the league's third-largest share;
+- comparatively little article editing (a median of 52 edits a year, 92nd).
+
+As a founding audience, it is loyal and consistent rather than large. The low edit count means its online record is maintained by few people, which is an opening for the Journal.
+
+## What could not be measured, and why
+
+| Asked for | Investigated | Result |
+|---|---|---|
+| **Search demand** | Google Trends has no official API, and its terms forbid automated access. Paid keyword tools cost money. | **Not measured.** Pageviews are the nearest permitted proxy, because much Wikipedia traffic arrives from search engines. |
+| **Social media following** | X, Instagram, TikTok and Facebook: the APIs are paid or require approved developer access, and the terms forbid scraping. Wikidata records follower counts (property P8687, CC0) for some accounts, but sporadically and with dates. wikidata.org is not in the source register. | **Not measured.** A Wikidata collection is proposed for owner review. It would measure the accounts Wikidata happens to record, not every program's. |
+| **Engagement and fan community** | Reddit's Data API requires registration and is governed by terms for commercial use. Fan message boards forbid scraping. | **Measured by proxy:** article edits (above). |
+| **Media competition** | No permitted source of media-volume data. Professional-team competition in a market would need location data the Library does not hold. | **Measured by proxy:** share of conference attention (above). Market competition is not measured. |
+| **Long-term brand strength** | | **Measured:** ten-year rank, its range and concentration (above). |
+| **Attendance** | CFBD data in the Library has no attendance. The acquisition workflows fail closed. | **Not measured.** |
+
+## Implications for coverage
+
+1. **National subjects come from the 21 standing brands.** The second collection's subjects were Alabama, Notre Dame, Michigan, Ohio State and Texas, all of them standing brands. Each has a decade of steady attention, so history and tradition pieces about them should find readers in any season.
+2. **Treat surges as news.** Indiana and James Madison warrant coverage now, but not a standing allocation until a fourth year confirms them.
+3. **Treat Texas Tech as a loyal mid-table audience.** It is a fit for depth: traditions and program history, which its thinly maintained public record does not already supply.
+4. **Rank stability is a better guide than a single season's total.** Indiana's twelve-month total ranks first; its ten-year median rank is 80.5.

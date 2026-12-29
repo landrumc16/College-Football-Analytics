@@ -1,0 +1,263 @@
+{
+ "subject": "rose-bowl-1902",
+ "question": "What was the first Rose Bowl, and why did Pasadena stop playing football for fourteen years?",
+ "researched_at": "2026-12-29",
+ "method": "Sources located by web search and read in the search service's extracts (the source register's manual_study use), unless a source's access says 'direct read'. Official and archival sources were sought first; every claim records which sources bear on it.",
+ "sources": {
+  "tor": {
+   "institution": "Pasadena Tournament of Roses",
+   "title": "Rose Bowl Game History",
+   "date": "n.d. (current page)",
+   "url": "https://tournamentofroses.com/about/rose-bowl-game-history/",
+   "locator": "About: Rose Bowl Game History",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "Pasadena Tournament of Roses",
+   "access": "search extract (manual study)"
+  },
+  "bentley-bowls": {
+   "institution": "Bentley Historical Library, University of Michigan",
+   "title": "Michigan's Bowl Game History",
+   "date": "n.d. (archived athletics history)",
+   "url": "https://bentley.umich.edu/athdept/football/bowls/index.html",
+   "locator": "Bowl games: 1902",
+   "kind": "archival",
+   "restriction": "OFFICIAL",
+   "publisher": "University of Michigan",
+   "access": "search extract (manual study)"
+  },
+  "um-record": {
+   "institution": "The University Record, University of Michigan",
+   "title": "First athletic championship",
+   "date": "n.d.",
+   "url": "https://record.umich.edu/articles/first-athletic-championship/",
+   "locator": "article",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "University of Michigan",
+   "access": "search extract (manual study)"
+  },
+  "mgoblue-2026": {
+   "institution": "Michigan Athletics",
+   "title": "Michigan's Bowl History (2026 football media guide)",
+   "date": "2026-09-18",
+   "url": "https://mgoblue.com/documents/download/2026/9/18/2026-fbl-media-guide-bowl-history.pdf",
+   "locator": "Bowl history: 1902 Rose Bowl",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "University of Michigan",
+   "access": "search extract (manual study)"
+  },
+  "mgoblue-2019": {
+   "institution": "Michigan Athletics",
+   "title": "150 Years of College Football: Choosing the Best of the Leaders and Best",
+   "date": "2019-09-27",
+   "url": "https://mgoblue.com/news/2019/9/27/150-years-of-college-football-choosing-the-best-of-the-leaders-and-best",
+   "locator": "article",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "University of Michigan",
+   "access": "search extract (manual study)"
+  },
+  "goblue-exhibit": {
+   "institution": "University of Michigan, Department of History (Go Blue exhibit)",
+   "title": "Fielding Harris Yost",
+   "date": "n.d.",
+   "url": "https://michiganintheworld.history.lsa.umich.edu/michiganathletics/exhibits/show/key-players/fielding-harris-yost",
+   "locator": "Key Players: Fielding Harris Yost",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "University of Michigan",
+   "access": "search extract (manual study)"
+  },
+  "wiki-1902": {
+   "institution": "Wikipedia",
+   "title": "1902 Rose Bowl",
+   "date": "current revision, read 2026-12-29",
+   "url": "https://en.wikipedia.org/wiki/1902_Rose_Bowl",
+   "locator": "article",
+   "kind": "tertiary",
+   "restriction": "WIKI",
+   "publisher": "Wikipedia",
+   "access": "search extract (manual study)"
+  },
+  "bentley-1902": {
+   "institution": "Bentley Historical Library, University of Michigan",
+   "title": "1902 Rose Bowl",
+   "date": "n.d. (archived athletics history)",
+   "url": "https://bentley.umich.edu/athdept/football/bowls/1902rose.htm",
+   "locator": "1902 Rose Bowl page",
+   "kind": "archival",
+   "restriction": "OFFICIAL",
+   "publisher": "University of Michigan",
+   "access": "search extract (independent fact-check, 2026-12-30)"
+  },
+  "bentley-1901": {
+   "institution": "Bentley Historical Library, University of Michigan",
+   "title": "1901 Football Team",
+   "date": "n.d. (archived athletics history)",
+   "url": "https://bentley.umich.edu/athdept/football/fbteam/1901fbt.htm",
+   "locator": "1901 team page",
+   "kind": "archival",
+   "restriction": "OFFICIAL",
+   "publisher": "University of Michigan",
+   "access": "search extract (independent fact-check, 2026-12-30)"
+  },
+  "wiki-1901": {
+   "institution": "Wikipedia",
+   "title": "1901 Michigan Wolverines football team",
+   "date": "current revision, read 2026-12-30",
+   "url": "https://en.wikipedia.org/wiki/1901_Michigan_Wolverines_football_team",
+   "locator": "article",
+   "kind": "tertiary",
+   "restriction": "WIKI",
+   "publisher": "Wikipedia",
+   "access": "search extract (independent fact-check, 2026-12-30)"
+  },
+  "stanford-guide": {
+   "institution": "Stanford Athletics",
+   "title": "Stanford football media guide, bowl history",
+   "date": "n.d.",
+   "url": "https://stanford_ftp.sidearmsports.com/custompages/old_site/pdf/m-footbl/fb-media-guide-155-166.pdf",
+   "locator": "media guide pp. 155-166",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "Stanford University",
+   "access": "search extract (independent fact-check, 2026-12-30)"
+  }
+ },
+ "claims": {
+  "result": {
+   "text": "Michigan, coached by Fielding Yost, beat Stanford 49-0 at Tournament Park in Pasadena on January 1, 1902, in the game now counted as the first Rose Bowl.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "tor",
+    "bentley-bowls",
+    "wiki-1902"
+   ],
+   "values": [
+    49,
+    0,
+    1,
+    1902
+   ]
+  },
+  "date-variant": {
+   "text": "One Michigan athletics page dates the game January 2, 1902.",
+   "status": "disputed",
+   "sources": [
+    "wiki-1902",
+    "mgoblue-2019"
+   ],
+   "variants": [
+    {
+     "source": "wiki-1902",
+     "says": "January 1, 1902"
+    },
+    {
+     "source": "mgoblue-2019",
+     "says": "January 2, 1902"
+    }
+   ],
+   "values": [
+    2,
+    1902,
+    1
+   ]
+  },
+  "invitation": {
+   "text": "The Tournament's president, James Wagner, began the correspondence that brought Michigan to Pasadena.",
+   "status": "established",
+   "basis": "official_record",
+   "sources": [
+    "mgoblue-2026"
+   ],
+   "values": []
+  },
+  "chariots": {
+   "text": "After the lopsided game the Tournament replaced football with other events, including Roman-style chariot races, and football did not return until January 1, 1916.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "tor",
+    "wiki-1902"
+   ],
+   "values": [
+    1,
+    1916
+   ]
+  },
+  "conceded": {
+   "text": "By one account Stanford conceded with about eight minutes left to play.",
+   "status": "unresolved",
+   "sources": [
+    "wiki-1902"
+   ],
+   "values": []
+  },
+  "crowd": {
+   "text": "Attendance is given as 8,000 in Michigan's records and 8,500 by Stanford.",
+   "status": "disputed",
+   "sources": [
+    "bentley-1902",
+    "stanford-guide"
+   ],
+   "variants": [
+    {
+     "source": "bentley-1902",
+     "says": "8,000"
+    },
+    {
+     "source": "stanford-guide",
+     "says": "8,500"
+    }
+   ],
+   "values": [
+    8000,
+    8500
+   ]
+  },
+  "pam-totals": {
+   "text": "The 1901 Point-a-Minute team arrived having outscored its regular-season opponents 501-0 and finished the season 550-0 after the 49-0 Rose Bowl.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "wiki-1901",
+    "bentley-1901"
+   ],
+   "values": [
+    1901,
+    501,
+    550,
+    0,
+    49
+   ]
+  },
+  "pam-555": {
+   "text": "A Michigan history exhibit gives Yost's point-a-minute teams 555-0, a figure not reconciled with the season record.",
+   "status": "unresolved",
+   "sources": [
+    "goblue-exhibit"
+   ],
+   "values": [
+    555,
+    0
+   ]
+  },
+  "why-dropped": {
+   "text": "Michigan's athletics history says the Tournament association concluded that so wide a score would make an annual game unappealing to spectators.",
+   "status": "established",
+   "basis": "official_record",
+   "sources": [
+    "bentley-1902"
+   ],
+   "values": []
+  }
+ },
+ "open_questions": [
+  "A 1902 Los Angeles or Pasadena newspaper report of the game and crowd.",
+  "Michigan's 1901 points total in an official record book."
+ ],
+ "set_aside": []
+}

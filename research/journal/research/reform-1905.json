@@ -1,0 +1,256 @@
+{
+ "subject": "reform-1905",
+ "question": "What actually happened in college football's 1905 crisis, and what is legend?",
+ "researched_at": "2026-12-29",
+ "method": "Sources located by web search and read in the search service's extracts (the source register's manual_study use), unless a source's access says 'direct read'. Official and archival sources were sought first; every claim records which sources bear on it.",
+ "sources": {
+  "ncaa-news-1999": {
+   "institution": "NCAA (The NCAA News)",
+   "title": "NCAA born from need to bridge football and higher education (The NCAA Century Series, Part I: 1900-39)",
+   "date": "1999-11-08",
+   "url": "https://ncaanewsarchive.s3.amazonaws.com/1999/19991108/active/3623n27.html",
+   "locator": "sections: 'One human life is too big a price' and 'Taking control of college sports'",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "NCAA",
+   "access": "direct read",
+   "author": "Kay Hawes"
+  },
+  "watterson-2000": {
+   "institution": "North American Society for Sport History (Journal of Sport History, vol. 27, no. 2)",
+   "title": "The Gridiron Crisis of 1905: Was It Really a Crisis?",
+   "date": "Summer 2000",
+   "url": "https://digital.la84.org/digital/api/collection/p17103coll10/id/1554/download",
+   "locator": "pp. 291-298 (research note)",
+   "kind": "scholarly",
+   "restriction": "RESEARCH",
+   "publisher": "North American Society for Sport History",
+   "access": "search extract (manual study)",
+   "author": "John S. Watterson"
+  },
+  "harvard-mag-2003": {
+   "institution": "Harvard Magazine",
+   "title": "First and 100",
+   "date": "2003-09",
+   "url": "https://www.harvardmagazine.com/2003/09/first-and-100-html",
+   "locator": "article",
+   "kind": "news",
+   "restriction": "NEWS",
+   "publisher": "Harvard Magazine",
+   "access": "search extract (manual study)"
+  },
+  "gwu": {
+   "institution": "George Washington University Law School, Scholarly Commons",
+   "title": "Faculty publication on the history of football safety (article 1425)",
+   "date": "n.d.",
+   "url": "https://scholarship.law.gwu.edu/cgi/viewcontent.cgi?article=1425&context=faculty_publications",
+   "locator": "article",
+   "kind": "scholarly",
+   "restriction": "RESEARCH",
+   "publisher": "George Washington University",
+   "access": "search extract (independent fact-check, 2026-12-30)"
+  },
+  "npr-2009": {
+   "institution": "NPR",
+   "title": "When Football's Deadly Brutality Outraged America",
+   "date": "2009-11-18",
+   "url": "https://www.npr.org/2009/11/18/120502601/when-footballs-deadly-brutality-outraged-america",
+   "locator": "article",
+   "kind": "news",
+   "restriction": "NEWS",
+   "publisher": "NPR",
+   "access": "search extract (independent fact-check, 2026-12-30)"
+  }
+ },
+ "claims": {
+  "toll": {
+   "text": "The NCAA's own history says the 1905 season produced 18 deaths and 149 serious injuries.",
+   "status": "established",
+   "basis": "official_record",
+   "sources": [
+    "ncaa-news-1999"
+   ],
+   "values": [
+    1905,
+    18,
+    149
+   ]
+  },
+  "toll-variants": {
+   "text": "Other counts differ: Harvard Magazine's summary gives 18 killed and 159 seriously injured, and contemporary newspaper tallies of deaths ranged from 19 to 25.",
+   "status": "disputed",
+   "sources": [
+    "ncaa-news-1999",
+    "harvard-mag-2003",
+    "watterson-2000"
+   ],
+   "variants": [
+    {
+     "source": "ncaa-news-1999",
+     "says": "18 deaths and 149 serious injuries"
+    },
+    {
+     "source": "harvard-mag-2003",
+     "says": "18 killed and 159 seriously injured"
+    },
+    {
+     "source": "watterson-2000",
+     "says": "contemporary newspaper tallies of 1905 deaths ranged from 19 to 25"
+    }
+   ],
+   "values": [
+    18,
+    149,
+    159,
+    19,
+    25
+   ]
+  },
+  "white-house": {
+   "text": "On October 9, 1905, President Theodore Roosevelt called representatives of Harvard, Yale and Princeton to the White House to discuss the game.",
+   "status": "established",
+   "basis": "official_record",
+   "sources": [
+    "ncaa-news-1999"
+   ],
+   "values": [
+    9,
+    1905
+   ]
+  },
+  "threat": {
+   "text": "Whether Roosevelt threatened to outlaw football is disputed: the NCAA's history says he did, while the historian John Watterson argues the episode was not a national political crisis in which the president threatened to shut the game down.",
+   "status": "disputed",
+   "sources": [
+    "ncaa-news-1999",
+    "watterson-2000"
+   ],
+   "variants": [
+    {
+     "source": "ncaa-news-1999",
+     "says": "reform the game or it will be outlawed, perhaps by executive order"
+    },
+    {
+     "source": "watterson-2000",
+     "says": "not a national political crisis in which Roosevelt threatened to shut down college football"
+    }
+   ],
+   "values": []
+  },
+  "meetings": {
+   "text": "New York University's chancellor, Henry MacCracken, called a meeting on December 9, 1905, attended by 13 schools; at a second meeting on December 28, with 62 schools represented, the schools formed the Intercollegiate Athletic Association of the United States.",
+   "status": "established",
+   "basis": "official_record",
+   "sources": [
+    "ncaa-news-1999"
+   ],
+   "values": [
+    9,
+    1905,
+    13,
+    28,
+    62
+   ],
+   "answers_request": [
+    "event/1906-governing-body"
+   ]
+  },
+  "rules-1906": {
+   "text": "The reformed rules committee approved the forward pass, required at least six men on the offensive line to end mass-momentum plays, and raised the distance for a first down to 10 yards.",
+   "status": "established",
+   "basis": "official_record",
+   "sources": [
+    "ncaa-news-1999"
+   ],
+   "values": [
+    10
+   ],
+   "answers_request": [
+    "event/1906-forward-pass"
+   ]
+  },
+  "constitution": {
+   "text": "The association's constitution and bylaws were issued on March 31, 1906, the date the NCAA gives as its birth.",
+   "status": "established",
+   "basis": "official_record",
+   "sources": [
+    "ncaa-news-1999"
+   ],
+   "values": [
+    31,
+    1906
+   ],
+   "answers_request": [
+    "event/1906-governing-body"
+   ]
+  },
+  "rename": {
+   "text": "By 1909 the association had 67 members, and in 1910 it renamed itself the National Collegiate Athletic Association.",
+   "status": "established",
+   "basis": "official_record",
+   "sources": [
+    "ncaa-news-1999"
+   ],
+   "values": [
+    1909,
+    67,
+    1910
+   ]
+  },
+  "deaths-1909": {
+   "text": "Counts of football deaths in 1909 differ: the NCAA's history gives 33, other tallies 26 to 32; the rules changed again soon after.",
+   "status": "disputed",
+   "sources": [
+    "ncaa-news-1999",
+    "gwu",
+    "npr-2009"
+   ],
+   "variants": [
+    {
+     "source": "ncaa-news-1999",
+     "says": "33 players killed"
+    },
+    {
+     "source": "gwu",
+     "says": "lower contemporary tallies, from 26 to 32"
+    }
+   ],
+   "values": [
+    1909,
+    33,
+    26,
+    32
+   ]
+  },
+  "maxwell-legend": {
+   "text": "A popular legend holds that a photograph or report of the Swarthmore lineman Bob Maxwell's injuries in a 1905 game against Penn moved Roosevelt to act.",
+   "status": "folklore",
+   "sources": [
+    "watterson-2000"
+   ],
+   "values": [
+    1905
+   ]
+  },
+  "college-deaths": {
+   "text": "Watterson argues that the 1905 death tallies were not limited to college players, and that few of the dead played for colleges.",
+   "status": "interpretation",
+   "sources": [
+    "watterson-2000"
+   ],
+   "values": [
+    1905
+   ]
+  }
+ },
+ "open_questions": [
+  "Watterson's full evidence on the Maxwell legend and the death counts (the article text was read only in search extracts).",
+  "Contemporary 1905 newspaper tallies of deaths."
+ ],
+ "set_aside": [
+  {
+   "url": "https://grokipedia.com/page/1905_in_sports",
+   "reason": "AI-generated encyclopedia; not a source"
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "subject": "cumberland-222",
+ "question": "Why did Georgia Tech beat Cumberland 222-0 in 1916?",
+ "researched_at": "2026-12-29",
+ "method": "Sources located by web search and read in the search service's extracts (the source register's manual_study use), unless a source's access says 'direct read'. Official and archival sources were sought first; every claim records which sources bear on it.",
+ "sources": {
+  "nge-gt": {
+   "institution": "New Georgia Encyclopedia",
+   "title": "Georgia Tech Football",
+   "date": "n.d. (current entry)",
+   "url": "https://www.georgiaencyclopedia.org/articles/sports-outdoor-recreation/georgia-tech-football/",
+   "locator": "encyclopedia entry",
+   "kind": "reference",
+   "restriction": "BOOK",
+   "publisher": "Georgia Humanities",
+   "access": "search extract (manual study)"
+  },
+  "nge-heisman": {
+   "institution": "New Georgia Encyclopedia",
+   "title": "John Heisman (1869-1936)",
+   "date": "n.d. (current entry)",
+   "url": "https://www.georgiaencyclopedia.org/articles/sports-outdoor-recreation/john-heisman-1869-1936/",
+   "locator": "encyclopedia entry",
+   "kind": "reference",
+   "restriction": "BOOK",
+   "publisher": "Georgia Humanities",
+   "access": "search extract (manual study)"
+  },
+  "gt-living-history": {
+   "institution": "Georgia Tech Alumni Association",
+   "title": "Living History - 1900-1919",
+   "date": "n.d.",
+   "url": "https://www.livinghistory.gatech.edu/s/1481/45-lh/index.aspx?sid=1481&gid=45&pgid=9968",
+   "locator": "1900-1919",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "Georgia Tech Alumni Association",
+   "access": "search extract (manual study)"
+  },
+  "tn-encyclopedia": {
+   "institution": "Tennessee Encyclopedia (Tennessee Historical Society)",
+   "title": "College Football",
+   "date": "n.d. (current entry)",
+   "url": "https://tennesseeencyclopedia.net/entries/college-football/",
+   "locator": "encyclopedia entry",
+   "kind": "reference",
+   "restriction": "BOOK",
+   "publisher": "Tennessee Historical Society",
+   "access": "search extract (manual study)"
+  },
+  "history-com": {
+   "institution": "HISTORY (A&E Television Networks)",
+   "title": "Georgia Tech shuts out Cumberland, 222-0, in most lopsided college football game",
+   "date": "n.d. (This Day in History, October 7)",
+   "url": "https://www.history.com/this-day-in-history/october-7/lopsided-college-football-games-georgia-tech-cumberland",
+   "locator": "This Day in History",
+   "kind": "news",
+   "restriction": "NEWS",
+   "publisher": "A&E Television Networks",
+   "access": "search extract (manual study)"
+  }
+ },
+ "claims": {
+  "result": {
+   "text": "Georgia Tech beat Cumberland University 222-0 at Grant Field in Atlanta on October 7, 1916, the most lopsided score in college football history.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "nge-gt",
+    "history-com"
+   ],
+   "values": [
+    222,
+    0,
+    7,
+    1916
+   ]
+  },
+  "baseball": {
+   "text": "John Heisman coached Georgia Tech's baseball team as well as its football team, and Cumberland had beaten Tech at baseball 22-0 amid complaints that it used professional players.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "nge-gt",
+    "history-com"
+   ],
+   "values": [
+    22,
+    0
+   ]
+  },
+  "contract": {
+   "text": "Cumberland had dropped football but had not cancelled the game, and it sent a team of students rather than pay a reported $3,000 forfeit; it was guaranteed $500 for playing.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "gt-living-history",
+    "history-com"
+   ],
+   "values": [
+    3000,
+    500
+   ]
+  },
+  "motive": {
+   "text": "The baseball grudge is the usual explanation for the margin; Heisman's own reasoning is not documented, and another account says he wanted to show the folly of ranking teams by points scored.",
+   "status": "interpretation",
+   "sources": [
+    "history-com",
+    "nge-heisman"
+   ],
+   "values": []
+  },
+  "first-quarter": {
+   "text": "By one account Tech led 63-0 after the first quarter and the later quarters were shortened.",
+   "status": "unresolved",
+   "sources": [
+    "history-com"
+   ],
+   "values": [
+    63,
+    0
+   ]
+  },
+  "lebanon": {
+   "text": "Cumberland University is in Lebanon, Tennessee.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "tn-encyclopedia",
+    "history-com"
+   ],
+   "values": []
+  },
+  "never-again": {
+   "text": "The Georgia Tech Alumni Association says the two schools have never met again in any sport.",
+   "status": "established",
+   "basis": "official_record",
+   "sources": [
+    "gt-living-history"
+   ],
+   "values": []
+  }
+ },
+ "open_questions": [
+  "A 1916 Atlanta newspaper account of the game and of Cumberland's travelling squad.",
+  "Why some Georgia Tech pages date the game October 17."
+ ],
+ "set_aside": []
+}

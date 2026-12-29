@@ -168,3 +168,23 @@ Articles are Markdown files in `research/journal/articles/`. Each starts with a 
 - citations, research_requests, reviews and revision_note.
 
 The prototype pages are marked `noindex` and are not deployed.
+
+## Historical articles (second pass, 2026-12-30)
+
+Articles on subjects outside the Library follow `docs/journal/HISTORICAL-RESEARCH.md`.
+
+**Before writing:** a graded research record comes first. Every claim must be established, disputed,
+interpretation, folklore or unresolved, under the rules that `cfb_journal.research.validate` enforces.
+
+**In the text:**
+- Each footnote prints its claim's status and every source that bears on it.
+- The prose does not narrate the newsroom's own process. Open questions go in the article header's research requests.
+- No "So …" summing-up paragraphs.
+- At most two legend-versus-record pieces in one issue.
+
+**Review:** two independent fact-check passes are required.
+- The first runs on the drafts.
+- The second runs on the revisions. In both collections, revisions introduced new errors that only the second pass caught.
+
+**Rights:** publishers not yet assessed for commercial use are recorded as `rights_pending`. They block
+publication until the owner resolves them; they do not block drafting.

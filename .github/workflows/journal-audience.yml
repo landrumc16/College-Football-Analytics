@@ -1,8 +1,14 @@
 name: Journal audience research (Wikipedia pageviews)
 
-# Dispatch-only (no schedule). One request per FBS program to the public Wikimedia Pageviews API (CC0).
+# Dispatch-only (no schedule). Public Wikimedia metrics API (CC0): one pageviews request per FBS program for the
+# 12-month ranking; with history, one long-run pageviews request and two edits requests per program.
 on:
   workflow_dispatch:
+    inputs:
+      history:
+        description: 'Also collect ten-year pageviews and article edits'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -25,7 +31,13 @@ jobs:
         run: python -m cfb_journal.audience collect
       - name: Ranking
         run: python -m cfb_journal.audience rank
+      - name: Ten-year history and durability
+        if: inputs.history
+        run: python -m cfb_journal.audience history
       - uses: actions/upload-artifact@v4
         with:
           name: journal-audience
-          path: research/journal/audience/wikipedia-pageviews.json
+          path: |
+            research/journal/audience/wikipedia-pageviews.json
+            research/journal/audience/wikipedia-history.json
+          if-no-files-found: ignore

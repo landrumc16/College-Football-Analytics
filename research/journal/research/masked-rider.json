@@ -1,0 +1,227 @@
+{
+ "subject": "masked-rider",
+ "question": "How did Texas Tech's Masked Rider begin, and what is documented versus told?",
+ "researched_at": "2026-12-29",
+ "method": "Sources located by web search and read in the search service's extracts (the source register's manual_study use), unless a source's access says 'direct read'. Official and archival sources were sought first; every claim records which sources bear on it.",
+ "sources": {
+  "ttu-traditions": {
+   "institution": "Texas Tech University",
+   "title": "Masked Rider",
+   "date": "n.d. (current page)",
+   "url": "https://www.ttu.edu/traditions/masked.php",
+   "locator": "Traditions: Masked Rider",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "Texas Tech University",
+   "access": "search extract (manual study)"
+  },
+  "ttu-now-2023": {
+   "institution": "Texas Tech University (TTU Now)",
+   "title": "The Masked Rider: History, Mystery & Legends",
+   "date": "2023-12",
+   "url": "https://www.ttu.edu/now/posts/2023/12/the-masked-rider-history-mystery-legends.php",
+   "locator": "article",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "Texas Tech University",
+   "access": "search extract (manual study)"
+  },
+  "mr-history": {
+   "institution": "Texas Tech University Spirit Program",
+   "title": "Texas Tech Masked Rider Program History",
+   "date": "n.d. (current page)",
+   "url": "https://www.depts.ttu.edu/provost/studentlife/spiritsquads/MR_history.php",
+   "locator": "program history page",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "Texas Tech University",
+   "access": "search extract (manual study)"
+  },
+  "agriculturist-2001": {
+   "institution": "Texas Tech University, Department of Agricultural Education and Communications (The Agriculturist)",
+   "title": "Masked Rider: A Tradition All Its Own",
+   "date": "Fall 2001",
+   "url": "https://www.depts.ttu.edu/aged/agriculturist/fall2001/maskedrider_story.html",
+   "locator": "article",
+   "kind": "news",
+   "restriction": "NEWS",
+   "publisher": "Texas Tech University",
+   "access": "search extract (manual study)"
+  },
+  "afs-2025": {
+   "institution": "Texas Tech University, Davis College of Agricultural Sciences",
+   "title": "AFS's Rose Rosas Takes the Reins as Texas Tech's Masked Rider",
+   "date": "2025-05",
+   "url": "https://www.depts.ttu.edu/agriculturalsciences/news/posts/2025/05/afs-ttu-names-rose-rosas-as-64-masked-rider.php",
+   "locator": "news release",
+   "kind": "official",
+   "restriction": "OFFICIAL",
+   "publisher": "Texas Tech University",
+   "access": "search extract (manual study)"
+  },
+  "wiki-mr": {
+   "institution": "Wikipedia",
+   "title": "The Masked Rider",
+   "date": "current revision, read 2026-12-29",
+   "url": "https://en.wikipedia.org/wiki/The_Masked_Rider",
+   "locator": "article",
+   "kind": "tertiary",
+   "restriction": "WIKI",
+   "publisher": "Wikipedia",
+   "access": "search extract (manual study)"
+  },
+  "swc-record": {
+   "institution": "Texas Tech University, Southwest Collection/Special Collections Library",
+   "title": "Digital repository item record: George Tate and the first Ghost Rider",
+   "date": "n.d.",
+   "url": "https://swco-ir.tdl.org/items/72c4253e-411f-46c4-99e7-98955440b33a",
+   "locator": "item record",
+   "kind": "archival",
+   "restriction": "OFFICIAL",
+   "publisher": "Texas Tech University",
+   "access": "search extract (independent fact-check, 2026-12-30)"
+  },
+  "wiki-traditions": {
+   "institution": "Wikipedia",
+   "title": "Texas Tech University traditions",
+   "date": "current revision, read 2026-12-30",
+   "url": "https://en.wikipedia.org/wiki/Texas_Tech_University_traditions",
+   "locator": "article",
+   "kind": "tertiary",
+   "restriction": "WIKI",
+   "publisher": "Wikipedia",
+   "access": "search extract (independent fact-check, 2026-12-30)"
+  }
+ },
+ "claims": {
+  "first-official-ride": {
+   "text": "Joe Kirk Fulton, a Texas Tech student, rode a black horse named Blackie onto the field ahead of the team at the Gator Bowl on January 1, 1954, the Masked Rider's first official appearance; Texas Tech beat Auburn 35-13.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "mr-history",
+    "ttu-now-2023",
+    "wiki-mr"
+   ],
+   "values": [
+    1,
+    1954,
+    35,
+    13
+   ]
+  },
+  "weaver-chose": {
+   "text": "Head coach DeWitt Weaver, wanting a symbol for the team, turned to Fulton in the fall of 1953.",
+   "status": "established",
+   "basis": "official_record",
+   "sources": [
+    "ttu-now-2023"
+   ],
+   "values": [
+    1953
+   ]
+  },
+  "costume": {
+   "text": "Fulton rode in Levi's, a red shirt, a red and black cape and a black cowboy hat.",
+   "status": "established",
+   "basis": "official_record",
+   "sources": [
+    "ttu-now-2023",
+    "mr-history"
+   ],
+   "values": []
+  },
+  "horse-variants": {
+   "text": "The accounts differ on where the borrowed palomino came from: the college dairy barn or the Tech barn.",
+   "status": "disputed",
+   "sources": [
+    "agriculturist-2001",
+    "mr-history"
+   ],
+   "variants": [
+    {
+     "source": "agriculturist-2001",
+     "says": "borrowed from the college dairy barn"
+    },
+    {
+     "source": "mr-history",
+     "says": "from the Tech barn"
+    }
+   ],
+   "values": []
+  },
+  "sixty-fourth": {
+   "text": "In May 2025 the university named its 64th Masked Rider.",
+   "status": "established",
+   "basis": "official_record",
+   "sources": [
+    "afs-2025"
+   ],
+   "values": [
+    2025,
+    64
+   ]
+  },
+  "ghost-rider-1936": {
+   "text": "By the university archive's record, George Tate, in cowboy boots, a mask and a scarlet cape, rode a palomino ahead of the team as an unsanctioned Ghost Rider at the home game against TCU on September 26, 1936.",
+   "status": "established",
+   "basis": "official_record",
+   "sources": [
+    "swc-record",
+    "mr-history"
+   ],
+   "values": [
+    26,
+    1936
+   ]
+  },
+  "lamb-idea": {
+   "text": "Tate later said the idea came from Arch Lamb, head yell leader of the Saddle Tramps spirit group; the university's program history tells the same story as a prank by the two of them.",
+   "status": "established",
+   "basis": "corroborated",
+   "sources": [
+    "wiki-traditions",
+    "mr-history",
+    "agriculturist-2001"
+   ],
+   "values": []
+  },
+  "horse-name": {
+   "text": "The palomino is Tony in the archive's record; the university's program history gives Tony or Silver.",
+   "status": "disputed",
+   "sources": [
+    "swc-record",
+    "mr-history"
+   ],
+   "variants": [
+    {
+     "source": "swc-record",
+     "says": "Tony"
+    },
+    {
+     "source": "mr-history",
+     "says": "Tony or Silver, depending on where you look"
+    }
+   ],
+   "values": []
+  }
+ },
+ "open_questions": [
+  "A contemporary 1936 newspaper report of the Ghost Rider at the TCU game.",
+  "Tate's 1984 Dallas Morning News interview, read in full."
+ ],
+ "set_aside": [
+  {
+   "url": "https://www.cbsnews.com/texas/news/texas-techs-first-masked-rider-dead-at-81",
+   "reason": "news obituary; not needed for the claims used"
+  },
+  {
+   "url": "lubbockonline.com",
+   "reason": "the publisher blocks the search crawler; not used"
+  },
+  {
+   "url": "https://grokipedia.com/page/The_Masked_Rider",
+   "reason": "AI-generated encyclopedia; not used (the name Silver is sourced to the university's program history instead)"
+  }
+ ]
+}
