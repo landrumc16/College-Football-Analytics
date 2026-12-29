@@ -2,7 +2,7 @@ import { titleCase } from './titleCase'
 type PollEntry = { team: string; rank: number }
 import { StatExplain, Takeaway } from './StatExplain'
 import { pollTakeaway } from './statTakeaways'
-type Snapshot = { season: number; week: number; source: string; ap_top25: PollEntry[]; coaches_top25: PollEntry[] }
+type Snapshot = { season: number; week: number; source: string; ap_top25: PollEntry[]; coaches_top25: PollEntry[]; ap_withheld?: string; coaches_withheld?: string }
 export type PollSortKey = 'ap' | 'coaches'
 
 // Poll feeds use CFBD school names; match them to the app's canonical names (same verified aliases as the pipeline).
@@ -25,8 +25,10 @@ export default function PollRankings({ snapshot, conferenceTeams, search, onSear
   }
   const tied = (key: PollSortKey, rank: number | null) =>
     rank != null && (key === 'ap' ? snapshot.ap_top25 : snapshot.coaches_top25).filter(e => e.rank === rank).length > 1
-  const display = (key: PollSortKey, rank: number | null) => rank == null ? 'NR' : `${tied(key, rank) ? 'T-' : ''}${rank}`
-  const spoken = (key: PollSortKey, rank: number | null) => rank == null ? 'not ranked' : `${tied(key, rank) ? 'tied ' : ''}${rank}`
+  // A poll the commercial gateway withheld is not shown as "not ranked" (scripts/commercial_gateway.py).
+  const withheld = (key: PollSortKey) => key === 'ap' ? snapshot.ap_withheld : snapshot.coaches_withheld
+  const display = (key: PollSortKey, rank: number | null) => withheld(key) ? '—' : rank == null ? 'NR' : `${tied(key, rank) ? 'T-' : ''}${rank}`
+  const spoken = (key: PollSortKey, rank: number | null) => withheld(key) ? 'not shown' : rank == null ? 'not ranked' : `${tied(key, rank) ? 'tied ' : ''}${rank}`
   const other: PollSortKey = sort === 'ap' ? 'coaches' : 'ap'
   const members = conference === 'all' ? null : new Set(conferenceTeams[conference] || [])
   const query = search.trim().toLowerCase()
@@ -46,6 +48,7 @@ export default function PollRankings({ snapshot, conferenceTeams, search, onSear
     <h2>Poll Rankings</h2>
     <p>AP and Coaches Top 25 side by side. NR means the school is not ranked in that poll. These are the published polls, not predictions.</p>
     <p>Poll season {snapshot.season} · Week {snapshot.week} · Source: {snapshot.source}.</p>
+    {(['ap', 'coaches'] as const).filter(withheld).map(key => <p key={key}>{LABELS[key]} Poll: {withheld(key)}</p>)}
     {pollTakeaway(snapshot.ap_top25, snapshot.coaches_top25) && <Takeaway>{pollTakeaway(snapshot.ap_top25, snapshot.coaches_top25)}</Takeaway>}
     <div className="poll-filters">
       <label>Search Teams <input aria-label="Search poll teams" placeholder="Search teams…" value={search} onChange={e => onSearch(e.target.value)} /></label>

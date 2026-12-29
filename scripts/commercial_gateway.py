@@ -1,0 +1,281 @@
+"""Commercial publication gateway: the Commercial Division publishes only what the Institute's records make eligible.
+
+The Institute (GitHub Pages and the repository) keeps every record with its original provenance. The commercial domain
+receives a copy of that publication, passed through this gateway when its files are packaged
+(.github/workflows/cloudflare-mirror.yml). The gateway never collects anything and never changes Institute data.
+
+For every published JSON file, the gateway scans the provenance keys. It uses the commercial guard's scanner, so the
+same keys count, and the publishers in operations/source-rights.json. Any value naming a publisher whose class is
+research_only or unresolved (and whose permission variable is not "true") is ineligible. It then applies the
+registry's publication rules:
+  - re-credit: a poll whose ranks are exactly those of a commercially authorized source (cfbd_reconciled) is credited
+    to that source;
+  - withhold: otherwise that poll's list is emptied in the commercial copy, and {poll}_withheld says why.
+Any ineligible provenance that no rule handles is "unhandled". With --require-clean, or once advertising is active,
+an unhandled finding fails, so nothing restricted reaches the commercial domain.
+
+    python scripts/commercial_gateway.py --site DIR [--package-report FILE] [--receipt FILE] [--apply] [--require-clean]
+
+Without --apply (and while advertising is off) it only reports what the commercial copy would contain.
+"""
+import argparse
+import copy
+import hashlib
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "src"))
+import commercial_guard as guard  # noqa: E402
+from cfb_analytics import commercial_mode  # noqa: E402
+
+RIGHTS = ROOT / "operations/source-rights.json"
+ELIGIBLE = {"unrestricted_fact", "commercially_authorized"}
+POLLS = ("ap", "coaches", "cfp")
+AUTHORIZED_RECONCILER = "CollegeFootballData"
+
+
+OFFICIAL_FEEDS = ROOT / "operations/official-feeds.json"
+
+
+def _official_domains(path=OFFICIAL_FEEDS):
+    """Hosts of the verified official athletics feeds (the registry's 'Official athletics calendars')."""
+    if not Path(path).exists():
+        return []
+    feeds = json.loads(Path(path).read_text())
+    sites = [v.get("site", "") for group in ("teams", "conferences") for v in (feeds.get(group) or {}).values()]
+    return sorted({h.lower().removeprefix("www.") for s in sites for h in guard.HOST.findall(s)})
+
+
+def load_rights(path=RIGHTS):
+    rights = json.loads(Path(path).read_text())
+    official = rights["publishers"].get("Official athletics calendars")
+    if official is not None:
+        official["domains"] = sorted(set(official.get("domains", [])) | set(_official_domains()))
+    for name, entry in rights["publishers"].items():
+        if entry["class"] not in rights["classes"]:
+            raise ValueError(f"{name}: unknown class {entry['class']}")
+    # The guard's restricted publishers can never be eligible here (the registry may not loosen the guard).
+    for name in commercial_mode.RESTRICTED:
+        if rights["publishers"].get(name, {}).get("class") in ELIGIBLE:
+            raise ValueError(f"{name} is restricted by commercial_mode and cannot be commercially eligible")
+    return rights
+
+
+def ineligible_publishers(rights):
+    """{name: [domains]} for publishers that may not be published commercially (permission not on record)."""
+    out = {}
+    for name, entry in rights["publishers"].items():
+        permitted = entry.get("permission") and os.environ.get(entry["permission"].split()[0]) == "true"
+        if entry["class"] not in ELIGIBLE and not permitted:
+            out[name] = entry.get("domains", [])
+    return out
+
+
+def names_ineligible(value, blocked):
+    """The ineligible publisher a provenance string names (exact name within text, or URL host), else None."""
+    if not isinstance(value, str):
+        return None
+    for name in blocked:
+        if re.search(r"(?<![\w.])" + re.escape(name) + r"(?![\w])", value, re.I):
+            return name
+    for host in guard.HOST.findall(value):
+        host = host.lower()
+        for name, domains in blocked.items():
+            if any(host == d or host.endswith("." + d) for d in domains):
+                return name
+    return None
+
+
+def findings(doc, blocked):
+    """[(path, publisher)] of ineligible provenance in a document (citations are links, not republication)."""
+    out = []
+
+    def walk(node, path, citation=False, provenance=False):
+        if isinstance(node, dict):
+            for key, value in node.items():
+                walk(value, f"{path}.{key}", citation or key in guard.CITATION_KEYS, provenance or guard.provenance_key(key))
+        elif isinstance(node, list):
+            for i, value in enumerate(node):
+                walk(value, f"{path}[{i}]", citation, provenance)
+        elif provenance and not citation:
+            hit = names_ineligible(node, blocked)
+            if hit:
+                out.append((path, hit))
+    walk(doc, "")
+    return out
+
+
+def _poll_provenance(doc, poll):
+    keys = [f"{poll}_publisher", f"{poll}_source"]
+    return [k for k in keys if k in doc]
+
+
+LABELS = {"ap": "AP Top 25", "coaches": "Coaches Poll", "cfp": "CFP Rankings"}
+
+
+def transform(doc, blocked, eligible=()):
+    """(commercial copy, actions) for one published document. The input is never modified."""
+    out, actions = copy.deepcopy(doc), []
+    if isinstance(out, dict) and isinstance(out.get("poll_weeks"), dict):
+        for poll in POLLS:
+            bad = [k for k in _poll_provenance(out, poll) if names_ineligible(out[k], blocked)]
+            if not bad:
+                continue
+            if out.get(f"{poll}_verification") == "cfbd_reconciled":
+                out[f"{poll}_publisher"] = AUTHORIZED_RECONCILER
+                out[f"{poll}_source"] = "CFBD rankings endpoint"
+                actions.append({"rule": "poll-reconciled-by-cfbd", "action": "recredit", "poll": poll,
+                                "fields": bad, "credited": AUTHORIZED_RECONCILER})
+            else:
+                rows = f"{poll}_top25"
+                for k in bad:
+                    out.pop(k, None)
+                if rows in out:
+                    out[rows] = []
+                out[f"{poll}_withheld"] = ("Not shown on this site: this poll's only current source does not permit "
+                                           "commercial use. It remains in the Institute's research record.")
+                actions.append({"rule": "poll-reconciled-by-cfbd", "action": "withhold", "poll": poll, "fields": [*bad, rows]})
+        # The snapshot-level description names each poll's source; rebuild it from the commercial fields.
+        if any(a.get("poll") for a in actions) and names_ineligible(out.get("source"), blocked):
+            weeks = out["poll_weeks"]
+            def week(poll):
+                w = weeks.get(f"{poll}_top25") or out.get("week")
+                return f" week {w}" if w else ""
+            parts = [f"{LABELS[p]}: not shown" if out.get(f"{p}_withheld") else
+                     f"{LABELS[p]}{week(p)}: {out.get(f'{p}_source') or out.get(f'{p}_publisher') or 'CFBD rankings endpoint'}"
+                     for p in ("ap", "coaches") if f"{p}_top25" in out]
+            out["source"] = "; ".join(parts)
+            actions.append({"rule": "poll-reconciled-by-cfbd", "action": "describe", "fields": ["source"]})
+    _drop_corroborated_links(out, "", blocked, actions, eligible)
+    return out, actions
+
+
+def _drop_corroborated_links(node, path, blocked, actions, eligible_domains=()):
+    """A list of corroborating source links under a provenance key drops its ineligible links only when a link to an
+    eligible, registered publisher still supports the fact. Otherwise the list is left for 'unhandled': an
+    unassessed host never becomes the commercial authority for a fact by elimination."""
+    if isinstance(node, dict):
+        for key, value in node.items():
+            here = f"{path}.{key}"
+            if (guard.provenance_key(key) and isinstance(value, list) and value
+                    and all(isinstance(v, str) and guard.HOST.search(v) for v in value)):
+                keep = [v for v in value if not names_ineligible(v, blocked)]
+                supported = any(_host_in(v, eligible_domains) for v in keep)
+                if supported and len(keep) < len(value):
+                    node[key] = keep
+                    actions.append({"rule": "corroborated-links", "action": "drop-links", "path": here,
+                                    "dropped": [names_ineligible(v, blocked) for v in value if v not in keep],
+                                    "remaining": len(keep)})
+            else:
+                _drop_corroborated_links(value, here, blocked, actions, eligible_domains)
+    elif isinstance(node, list):
+        for i, value in enumerate(node):
+            _drop_corroborated_links(value, f"{path}[{i}]", blocked, actions, eligible_domains)
+
+
+def _host_in(value, domains):
+    return any(h.lower() == d or h.lower().endswith("." + d) for h in guard.HOST.findall(value) for d in domains)
+
+
+def eligible_domains(rights):
+    """Domains of publishers whose class permits commercial publication."""
+    return {d for e in rights["publishers"].values() if e["class"] in ELIGIBLE for d in e.get("domains", [])}
+
+
+def registered_domains(rights):
+    return {d for e in rights["publishers"].values() for d in e.get("domains", [])}
+
+
+def unregistered_hosts(doc, known):
+    """Hosts named in provenance that the rights registry does not cover yet (reported for review, not blocked)."""
+    hosts = set()
+
+    def walk(node, provenance=False):
+        if isinstance(node, dict):
+            for key, value in node.items():
+                walk(value, provenance or guard.provenance_key(key))
+        elif isinstance(node, list):
+            for value in node:
+                walk(value, provenance)
+        elif provenance and isinstance(node, str):
+            for host in guard.HOST.findall(node):
+                host = host.lower()
+                if not any(host == d or host.endswith("." + d) for d in known):
+                    hosts.add(host)
+    walk(doc)
+    return hosts
+
+
+def run(site, rights=None, apply=False, package_report=None, exclude=()):
+    rights = rights or load_rights()
+    blocked = ineligible_publishers(rights)
+    eligible = eligible_domains(rights)
+    site = Path(site)
+    report = {"site": str(site), "ineligible_publishers": sorted(blocked), "files": {}, "unhandled": []}
+    known, unregistered = registered_domains(rights), set()
+    sha = None
+    if package_report:
+        package = json.loads(Path(package_report).read_text())
+        sha = package.get("sha256", {})
+    for path in sorted(site.rglob("*.json")):
+        if exclude and any(part in exclude for part in path.relative_to(site).parts):
+            continue
+        try:
+            raw = path.read_bytes()
+            doc = json.loads(raw)
+        except (OSError, ValueError):
+            continue
+        unregistered |= unregistered_hosts(doc, known)
+        before = findings(doc, blocked)
+        if not before:
+            continue
+        out, actions = transform(doc, blocked, eligible)
+        after = findings(out, blocked)
+        rel = str(path.relative_to(site))
+        report["files"][rel] = {"findings": [p for p, _ in before], "actions": actions}
+        report["unhandled"] += [{"file": rel, "path": p, "publisher": n} for p, n in after]
+        if apply and actions:
+            text = raw.decode()
+            indent = 2 if text.startswith("{\n  ") else None
+            body = (json.dumps(out, indent=indent, ensure_ascii="\\u" in text) + ("\n" if text.endswith("\n") else "")).encode()
+            path.write_bytes(body)
+            if sha is not None and rel in sha:
+                sha[rel] = hashlib.sha256(body).hexdigest()
+    if apply and sha is not None:
+        package["sha256"] = sha
+        package["commercial_gateway"] = {f: v["actions"] for f, v in report["files"].items() if v["actions"]}
+        Path(package_report).write_text(json.dumps(package, indent=2) + "\n")
+    report["unregistered_hosts"] = sorted(unregistered)
+    report["applied"] = bool(apply)
+    report["clean"] = not report["unhandled"]
+    return report
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--site", required=True)
+    parser.add_argument("--package-report")
+    parser.add_argument("--receipt")
+    parser.add_argument("--apply", action="store_true")
+    parser.add_argument("--require-clean", action="store_true")
+    args = parser.parse_args(argv)
+    active = commercial_mode.advertising_active()
+    report = run(args.site, apply=args.apply or active, package_report=args.package_report)
+    report["advertising_active"] = active
+    text = json.dumps(report, indent=2)
+    if args.receipt:
+        Path(args.receipt).write_text(text + "\n")
+    print(text)
+    if report["unhandled"] and (args.require_clean or active):
+        print("::error::commercial gateway: ineligible provenance that no rule handles", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
