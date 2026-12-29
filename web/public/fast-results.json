@@ -46,7 +46,8 @@
     "ai-20261227T011829Z-411e329d3932": "571581482a7767d6505a7139890b7bc7294d7b5ec3241dc2c48416b0a603554f",
     "ai-20261227T015528Z-2472e06eea56": "e59a074fa4a6e76df8afb669bc5359baeeb604fddc75b7b6b7ecb61025bb84a8",
     "ai-20261227T034938Z-37bada76967d": "b37ae21ea2f4259ca1db6cf310878b7b1335e00f3216b87c00b2892585150e00",
-    "ai-20261228T224825Z-634072d75897": "432cc4b162a7e10523a3438dc8c487b3287993be7819fa3d06f98da350a6c0d6"
+    "ai-20261228T224825Z-634072d75897": "432cc4b162a7e10523a3438dc8c487b3287993be7819fa3d06f98da350a6c0d6",
+    "ai-20261229T013933Z-d132ec63087c": "5571cb6af640201f45df311cb446d9b2259f5d696a082a8b400c5c5489f9a0a4"
   },
   "events": [
     {
@@ -68,7 +69,7 @@
         "label": "Verified Final",
         "note": "Statistics pending.",
         "lines": [
-          "Arizona State: 6\u20137, postseason 0\u20131 (provisional) \u00b7 Arizona: 9\u20133"
+          "Arizona State: 6\u20137, postseason 0\u20131 (provisional) \u00b7 Arizona: 10\u20133, postseason 1\u20130 (provisional)"
         ]
       }
     },
@@ -1016,20 +1017,20 @@
       }
     },
     {
+      "away": "Army",
+      "away_score": 34,
+      "basic_stats": {},
       "game_id": 401874423,
       "home": "Virginia Tech",
-      "away": "Army",
       "home_score": 18,
-      "away_score": 34,
-      "source": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
-      "observed_at": "2026-12-28T22:48:25.942562+00:00",
-      "status": "provisional",
-      "basic_stats": {},
-      "statistics_verified": false,
-      "statistics_source": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
-      "verified_at": null,
-      "statistics_pending": true,
       "model_ingestion_allowed": false,
+      "observed_at": "2026-12-28T22:48:25.942562+00:00",
+      "source": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
       "display": {
         "label": "Provisional Final",
         "note": "Statistics pending.",
@@ -1037,9 +1038,32 @@
           "Army: 8\u20135, postseason 1\u20130 (provisional) \u00b7 Virginia Tech: 6\u20137, postseason 0\u20131 (provisional)"
         ]
       }
+    },
+    {
+      "game_id": 401915453,
+      "home": "Arizona",
+      "away": "Duke",
+      "home_score": 24,
+      "away_score": 14,
+      "source": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5",
+      "observed_at": "2026-12-29T01:39:33.229606+00:00",
+      "status": "provisional",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5",
+      "verified_at": null,
+      "statistics_pending": true,
+      "model_ingestion_allowed": false,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Duke: 7\u20136, postseason 0\u20131 (provisional) \u00b7 Arizona: 10\u20133, postseason 1\u20130 (provisional)"
+        ]
+      }
     }
   ],
-  "generated_at": "2026-12-28T22:48:25.942562+00:00",
+  "generated_at": "2026-12-29T01:39:33.229606+00:00",
   "processed_batch_ids": [
     "ai-20261129T060959Z-93eec732b262",
     "ai-20261129T062005Z-367427e7861b",
@@ -1087,9 +1111,10 @@
     "ai-20261227T011829Z-411e329d3932",
     "ai-20261227T015528Z-2472e06eea56",
     "ai-20261227T034938Z-37bada76967d",
-    "ai-20261228T224825Z-634072d75897"
+    "ai-20261228T224825Z-634072d75897",
+    "ai-20261229T013933Z-d132ec63087c"
   ],
-  "revision": 687,
+  "revision": 688,
   "schema_version": 1,
   "records": {
     "Alabama": {
@@ -1341,9 +1366,11 @@
       "provisional_games": 0
     },
     "Arizona": {
-      "wins": 9,
+      "wins": 10,
       "losses": 3,
-      "provisional_games": 0
+      "provisional_games": 1,
+      "postseason_wins": 1,
+      "postseason_losses": 0
     },
     "Northern Arizona": {
       "wins": 0,
@@ -1495,8 +1522,10 @@
     },
     "Duke": {
       "wins": 7,
-      "losses": 5,
-      "provisional_games": 0
+      "losses": 6,
+      "provisional_games": 1,
+      "postseason_wins": 0,
+      "postseason_losses": 1
     },
     "Tulane": {
       "wins": 6,

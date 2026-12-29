@@ -46,7 +46,8 @@
     "ai-20261227T011829Z-411e329d3932": "571581482a7767d6505a7139890b7bc7294d7b5ec3241dc2c48416b0a603554f",
     "ai-20261227T015528Z-2472e06eea56": "e59a074fa4a6e76df8afb669bc5359baeeb604fddc75b7b6b7ecb61025bb84a8",
     "ai-20261227T034938Z-37bada76967d": "b37ae21ea2f4259ca1db6cf310878b7b1335e00f3216b87c00b2892585150e00",
-    "ai-20261228T224825Z-634072d75897": "432cc4b162a7e10523a3438dc8c487b3287993be7819fa3d06f98da350a6c0d6"
+    "ai-20261228T224825Z-634072d75897": "432cc4b162a7e10523a3438dc8c487b3287993be7819fa3d06f98da350a6c0d6",
+    "ai-20261229T013933Z-d132ec63087c": "5571cb6af640201f45df311cb446d9b2259f5d696a082a8b400c5c5489f9a0a4"
   },
   "events": [
     {
@@ -736,9 +737,25 @@
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
+    },
+    {
+      "away": "Duke",
+      "away_score": 14,
+      "basic_stats": {},
+      "game_id": 401915453,
+      "home": "Arizona",
+      "home_score": 24,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-29T01:39:33.229606+00:00",
+      "source": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5",
+      "statistics_pending": true,
+      "statistics_source": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2026-12-28T22:48:25.942562+00:00",
+  "generated_at": "2026-12-29T01:39:33.229606+00:00",
   "history": [
     {
       "authoritative": false,
@@ -26887,6 +26904,65 @@
         "verified_at": null
       },
       "revision": 687
+    },
+    {
+      "authoritative": false,
+      "id": "9ed6e62fd6c84728a07f76d0f0bc64b8e7c14668574b5f8069d621b6d0f4294d",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Duke",
+        "away_score": 14,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "goduke.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://goduke.com",
+            "url": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5",
+            "vetted": true
+          },
+          {
+            "family": "theacc.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theacc.com",
+            "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401915453,
+        "home": "Arizona",
+        "home_score": 24,
+        "independent_families": [
+          "goduke.com",
+          "theacc.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-29T01:39:33.229606+00:00",
+        "overtime": false,
+        "published_at": "2026-12-29T01:39:33.229606+00:00",
+        "source": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5",
+        "status": "final"
+      },
+      "result": {
+        "away": "Duke",
+        "away_score": 14,
+        "basic_stats": {},
+        "game_id": 401915453,
+        "home": "Arizona",
+        "home_score": 24,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-29T01:39:33.229606+00:00",
+        "source": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5",
+        "statistics_pending": true,
+        "statistics_source": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 688
     }
   ],
   "processed_batch_ids": [
@@ -26936,8 +27012,9 @@
     "ai-20261227T011829Z-411e329d3932",
     "ai-20261227T015528Z-2472e06eea56",
     "ai-20261227T034938Z-37bada76967d",
-    "ai-20261228T224825Z-634072d75897"
+    "ai-20261228T224825Z-634072d75897",
+    "ai-20261229T013933Z-d132ec63087c"
   ],
-  "revision": 687,
+  "revision": 688,
   "schema_version": 1
 }
