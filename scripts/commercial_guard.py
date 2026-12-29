@@ -75,6 +75,34 @@ def scan(dirs):
     return findings
 
 
+# Reviewed research citations (operations/commercial-citations.json): an institutional research record that names a
+# restricted publisher only as the reference for a fact restated in our own words. Entries may name only research
+# records under data/knowledge/, never published site data, and each must still match a finding (no stale entries).
+REGISTER = ROOT / "operations/commercial-citations.json"
+REGISTER_SCOPE = "data/knowledge/"
+
+
+def apply_register(findings, register=REGISTER):
+    """Marks registered research citations; returns (findings, problems)."""
+    if not register.exists():
+        return findings, []
+    entries = json.loads(register.read_text()).get("entries", [])
+    problems, keys = [], set()
+    for e in entries:
+        if not str(e.get("file", "")).startswith(REGISTER_SCOPE) or not e.get("reason"):
+            problems.append(f"register entry outside {REGISTER_SCOPE} or without a reason: {e.get('file')} {e.get('path')}")
+            continue
+        keys.add((e["file"], e["path"], e.get("publisher")))
+    matched = set()
+    for f in findings:
+        key = (f["file"], f["path"], f["publisher"])
+        if key in keys:
+            f["citation"], f["registered"] = True, True
+            matched.add(key)
+    problems += [f"stale register entry (no such finding): {k[0]} {k[1]}" for k in sorted(keys - matched)]
+    return findings, problems
+
+
 def blocking(findings):
     return [f for f in findings if not f["citation"] and os.environ.get(RESTRICTED[f["publisher"]]) != "true"]
 
@@ -91,11 +119,14 @@ def main(argv=None):
         return 1
     args.require_clean = args.require_clean or active     # once advertising is active, a finding always fails
     findings = scan(args.dirs)
+    scanned_root = any(Path(d).resolve() == (ROOT / "data").resolve() for d in args.dirs)
+    findings, problems = apply_register(findings) if scanned_root else (findings, [])
     block = blocking(findings)
     files = sorted({f["file"] for f in block})
-    print(json.dumps({"advertising_active": active, "restricted_provenance": len(block), "citations": len(findings) - len(block), "files": files,
-                      "examples": block[:10]}, indent=2))
-    return 1 if args.require_clean and block else 0
+    print(json.dumps({"advertising_active": active, "restricted_provenance": len(block), "citations": len(findings) - len(block),
+                      "registered_citations": sum(1 for f in findings if f.get("registered")), "register_problems": problems,
+                      "files": files, "examples": block[:10]}, indent=2))
+    return 1 if (args.require_clean and block) or problems else 0
 
 
 if __name__ == "__main__":

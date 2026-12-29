@@ -1,0 +1,48 @@
+{
+  "purpose": "Commercial data protection (blocker B1): the 2026 CFP Rankings and the official 12-team field were acquired from NCAA.com while the committee's own pages were unreadable. Both were later checked against the committee's own publication and matched exactly, so the published attribution moved to the College Football Playoff. The figures were not changed. The original acquisition provenance is preserved here.",
+  "verified_at": "2026-12-29T01:40:43+00:00",
+  "rankings": {
+    "release": "2026-12-06",
+    "official_url": "https://collegefootballplayoff.com/rankings",
+    "sha256": "93c55cbeff3c66e851ae87ae35d0f06677a97a1f1c480ae2a8bd7a4cd3999148",
+    "matched_positions": 25,
+    "method": "cfp_publish.parse_official on the standing rankings page (first week tab Dec. 6), compared rank by rank with data/poll-2026-snapshot.json cfp_top25"
+  },
+  "selections": {
+    "announced": "2026-12-06",
+    "official_url": "https://collegefootballplayoff.com/sports/2026/8/9/bracket",
+    "sha256": "b4223941319137a854fe5496061c9aa1c021b3007b3cc7d31b43c72adfa657cd",
+    "matched_seeds": 12,
+    "method": "each seed '#N Team' found on the official bracket page, compared with data/cfp-selections-2026.json seeds"
+  },
+  "original_provenance": {
+    "data/poll-2026-snapshot.json": {
+      "cfp_source": "https://www.ncaa.com/rankings/football/fbs/college-football-playoff",
+      "cfp_publisher": "NCAA.com",
+      "cfp_verification": "alternate_source_pending"
+    },
+    "data/cfp-selections-2026.json": {
+      "verification": "alternate_source_pending",
+      "sources": [
+        {
+          "publisher": "NCAA.com",
+          "role": "secondary",
+          "url": "https://www.ncaa.com/brackets/football/fbs/2026",
+          "sha256": "04044a04bd5b75955e7b359e1c56d9b71efee8cf33430c6265fd42088898ebcf"
+        }
+      ]
+    },
+    "data/season-2026-report.json": {
+      "official_cfp_selections.verification": "alternate_source_pending",
+      "official_cfp_selections.sources": [
+        {
+          "publisher": "NCAA.com",
+          "role": "secondary",
+          "url": "https://www.ncaa.com/brackets/football/fbs/2026",
+          "sha256": "04044a04bd5b75955e7b359e1c56d9b71efee8cf33430c6265fd42088898ebcf"
+        }
+      ]
+    }
+  },
+  "not_resolved": "AP Top 25 publisher (ap_publisher NCAA.com; ranks via CFBD): no permitted alternative is verified yet. It depends on the CFBD permission or College Poll Archive terms (owner decisions)."
+}
