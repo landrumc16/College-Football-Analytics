@@ -1,16 +1,13 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-29T01:31:41.587770+00:00",
+ "retrieved_at": "2026-12-29T02:01:49.792344+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [
-  "Houston: TimeoutError",
-  "Kansas State: RemoteDisconnected"
- ],
+ "unreadable": [],
  "games": [
   {
    "home": "Army",
@@ -726,10 +723,14 @@
    "away": "Oregon",
    "neutral_site": true,
    "start_date": "2026-12-30T02:00:00Z",
-   "venue": "(Valero Alamo Bowl) San Antonio, Texas / Alamodome",
+   "venue": "San Antonio, Texas, Alamodome",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
+    {
+     "publisher": "https://uhcougars.com",
+     "url": "https://uhcougars.com/calendar.ashx/calendar.ics?sport_id=3"
+    },
     {
      "publisher": "https://big12sports.com",
      "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
