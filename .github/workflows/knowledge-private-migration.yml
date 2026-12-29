@@ -1,0 +1,79 @@
+name: Move normalized CFBD responses to the private store
+
+# Owner-approved B6 migration (2026-12-29): copies data/knowledge/acquired/ into the existing private snapshot store,
+# verifies every hash from a fresh clone, and parallel-tests that the knowledge catalog built from the restored copy is
+# identical to the one built from the repository copy. Manual only (no schedule); uses the existing private-store token.
+# Repository history is not rewritten; removing the public copy is a separate pull request after this run passes.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: knowledge-private-migration
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      SNAPSHOT_REPO: ${{ vars.CFBD_SNAPSHOT_REPO || 'landrumc16/cfb-analytics-private-data' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -q -e .
+      - name: Clone the private store (must be private)
+        env:
+          TOKEN: ${{ secrets.CFBD_SNAPSHOT_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo 'No private store configured'; exit 1; fi
+          visibility=$(curl -sS -H "Authorization: Bearer $TOKEN" -H 'Accept: application/vnd.github+json' \
+            "https://api.github.com/repos/$SNAPSHOT_REPO" | python -c "import json,sys; print(json.load(sys.stdin).get('visibility'))")
+          if [ "$visibility" != "private" ] && [ "$visibility" != "internal" ]; then echo "snapshot store not private ($visibility)"; exit 1; fi
+          git clone -q "https://x-access-token:${TOKEN}@github.com/${SNAPSHOT_REPO}.git" "$RUNNER_TEMP/store" 2>&1 | sed "s/${TOKEN}/***/g"
+      - name: Copy and verify (when the repository still holds the files)
+        id: copy
+        env:
+          TOKEN: ${{ secrets.CFBD_SNAPSHOT_TOKEN }}
+        run: |
+          if [ ! -d data/knowledge/acquired ]; then echo 'Repository copy already removed; verification only'; exit 0; fi
+          python scripts/private_store.py copy --store "$RUNNER_TEMP/store" | tee copy-receipt.json
+          cd "$RUNNER_TEMP/store"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add normalized-acquired
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Normalized CFBD responses moved from the public repository (run ${GITHUB_RUN_ID})"
+            git push -q origin HEAD:main 2>&1 | sed "s/${TOKEN}/***/g"
+          fi
+      - name: Verify from a fresh clone
+        env:
+          TOKEN: ${{ secrets.CFBD_SNAPSHOT_TOKEN }}
+        run: |
+          git clone -q "https://x-access-token:${TOKEN}@github.com/${SNAPSHOT_REPO}.git" "$RUNNER_TEMP/fresh" 2>&1 | sed "s/${TOKEN}/***/g"
+          python scripts/private_store.py verify --dir "$RUNNER_TEMP/fresh/normalized-acquired" | tee verify-receipt.json
+      - name: Parallel test - catalog from the repository copy and from the restored copy
+        if: hashFiles('data/knowledge/acquired-manifest.json') != ''
+        run: |
+          if [ ! -d data/knowledge/acquired ]; then echo 'Repository copy removed; restore check only'; \
+            python scripts/private_store.py restore --store "$RUNNER_TEMP/fresh" | tee restore-receipt.json; exit $?; fi
+          python -m cfa_knowledge build --root "$RUNNER_TEMP/kb-repository" > /dev/null
+          mv data/knowledge/acquired "$RUNNER_TEMP/repository-copy"
+          python scripts/private_store.py restore --store "$RUNNER_TEMP/fresh" | tee restore-receipt.json
+          python -m cfa_knowledge build --root "$RUNNER_TEMP/kb-restored" > /dev/null
+          diff -r "$RUNNER_TEMP/kb-repository" "$RUNNER_TEMP/kb-restored" && echo 'Catalogs identical' | tee parallel-receipt.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: private-migration-receipts
+          path: |
+            copy-receipt.json
+            verify-receipt.json
+            restore-receipt.json
+            parallel-receipt.txt
+          if-no-files-found: ignore
+          retention-days: 90

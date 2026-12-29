@@ -1,0 +1,10 @@
+{
+  "release": "B6 migration, step 1: public manifest of the normalized CFBD responses before they move to the private store (owner-approved 2026-12-29)",
+  "head_ref": "feat/private-acquired",
+  "added_files": {
+    "data/knowledge/acquired-manifest.json": "Names, sizes and hashes only of the 81 normalized CFBD files; written from the files themselves"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {}
+}
