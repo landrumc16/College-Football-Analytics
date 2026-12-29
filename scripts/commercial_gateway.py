@@ -147,7 +147,7 @@ def transform(doc, blocked, eligible=()):
                 w = weeks.get(f"{poll}_top25") or out.get("week")
                 return f" week {w}" if w else ""
             parts = [f"{LABELS[p]}: not shown" if out.get(f"{p}_withheld") else
-                     f"{LABELS[p]}{week(p)}: {out.get(f'{p}_source') or out.get(f'{p}_publisher') or 'source not stated'}"
+                     f"{LABELS[p]}{week(p)}: {out.get(f'{p}_source') or out.get(f'{p}_publisher') or 'CFBD rankings endpoint'}"
                      for p in ("ap", "coaches") if f"{p}_top25" in out]
             out["source"] = "; ".join(parts)
             actions.append({"rule": "poll-reconciled-by-cfbd", "action": "describe", "fields": ["source"]})
