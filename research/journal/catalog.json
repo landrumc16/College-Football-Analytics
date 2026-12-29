@@ -1,0 +1,442 @@
+{
+ "articles": {
+  "how-utah-closed": {
+   "versions": [
+    {
+     "version": 1,
+     "date": "2026-12-29",
+     "sha256": "579327353a90940b0aa69799907d848dd40fd4adef5e1c9e786b8607306572c6",
+     "note": "First version.",
+     "citations": {
+      "recap": "recap-2026-Utah",
+      "champ": "championship-2026-Utah",
+      "stats": "stats-2026-Utah",
+      "col": "game-401856833-Utah",
+      "hou": "game-401856837-Utah",
+      "ari": "game-401856864-Utah",
+      "ttu": "game-401869533-Utah"
+     },
+     "digest": "file (first-draft file bytes)"
+    },
+    {
+     "version": 2,
+     "date": "2026-12-29",
+     "sha256": "bcd33807b6ea213abe4ffc1fc4e030128db11ffbacedccbc17ade9fc77358a98",
+     "note": "Corrected after independent fact-check: five wins by eight points or fewer (BYU added), not four; causal and game-plan claims recast as description. Wording tightened after the second-pass fact-check.",
+     "citations": {
+      "recap": "recap-2026-Utah",
+      "champ": "championship-2026-Utah",
+      "stats": "stats-2026-Utah",
+      "col": "game-401856833-Utah",
+      "hou": "game-401856837-Utah",
+      "ari": "game-401856864-Utah",
+      "ttu": "game-401869533-Utah",
+      "byu": "game-401856849-Utah"
+     },
+     "digest": "content"
+    }
+   ],
+   "title": "How Utah Closed: An Explosive Run Game and a Defense at Its Best Late",
+   "voice": "strategist",
+   "subjects": [
+    "Utah",
+    "Texas Tech"
+   ],
+   "angle": "schematic profile from team statistics",
+   "opening": "utah finished the regular season",
+   "status": "accepted_by_gates",
+   "research_requests": [],
+   "independent_reviews": [
+    {
+     "kind": "blind editorial evaluation (first draft)",
+     "record": "research/journal/reviews/2026-12-29-blind-evaluation.md"
+    },
+    {
+     "kind": "independent fact and citation check, two passes",
+     "record": "research/journal/reviews/2026-12-29-fact-check.md"
+    }
+   ]
+  },
+  "one-chance-in-ten-thousand": {
+   "versions": [
+    {
+     "version": 1,
+     "date": "2026-12-29",
+     "sha256": "23d06b9221c7668e6b878b2c34e54b55eaf726355180da11aa17da3460b91a0b",
+     "note": "First version.",
+     "citations": {
+      "recap": "recap-2026-Wake Forest",
+      "s23": "season-2023-Wake Forest",
+      "s24": "season-2024-Wake Forest",
+      "s25": "season-2025-Wake Forest",
+      "miami1": "game-401858226-Wake Forest",
+      "miami2": "game-401858318-Wake Forest",
+      "champ": "championship-2026-Wake Forest"
+     },
+     "digest": "file (first-draft file bytes)"
+    },
+    {
+     "version": 2,
+     "date": "2026-12-29",
+     "sha256": "8a5bbb216e424878fcc8ba911ecd21dd0c581ffb2f57288d51de7346f7017da0",
+     "note": "Corrected after independent fact-check: preseason expectation labelled as recalculated, not archived; unsupported claims about how the rating was built removed; comparison with the five-season standard corrected; remaining game described as the recap records it. Wording tightened after the second-pass fact-check.",
+     "citations": {
+      "recap": "recap-2026-Wake Forest",
+      "s23": "season-2023-Wake Forest",
+      "s24": "season-2024-Wake Forest",
+      "s25": "season-2025-Wake Forest",
+      "miami1": "game-401858226-Wake Forest",
+      "miami2": "game-401858318-Wake Forest",
+      "champ": "championship-2026-Wake Forest"
+     },
+     "digest": "content"
+    }
+   ],
+   "title": "One Chance in Ten Thousand: How Far Wake Forest Outran Its Preseason Rating",
+   "voice": "investigator",
+   "subjects": [
+    "Wake Forest",
+    "Miami (FL)"
+   ],
+   "angle": "forecast versus result: the largest overperformance among major-conference champions",
+   "opening": "the model's preseason ratings put",
+   "status": "accepted_by_gates",
+   "research_requests": [],
+   "independent_reviews": [
+    {
+     "kind": "blind editorial evaluation (first draft)",
+     "record": "research/journal/reviews/2026-12-29-blind-evaluation.md"
+    },
+    {
+     "kind": "independent fact and citation check, two passes",
+     "record": "research/journal/reviews/2026-12-29-fact-check.md"
+    }
+   ]
+  },
+  "the-games-realignment-moved": {
+   "versions": [
+    {
+     "version": 1,
+     "date": "2026-12-29",
+     "sha256": "f6bd2389a43c320bdacabe39ac4ab8253b17c5dd9c7fd56144be8add0e98665c",
+     "note": "First version.",
+     "citations": {
+      "mtex": "membership-Texas",
+      "mou": "membership-Oklahoma",
+      "mtam": "membership-Texas A&M",
+      "mosu": "membership-Oklahoma State",
+      "tt": "series-Texas-Texas A&M",
+      "oo": "series-Oklahoma-Oklahoma State"
+     },
+     "digest": "file (first-draft file bytes)"
+    },
+    {
+     "version": 2,
+     "date": "2026-12-29",
+     "sha256": "45333ca8e18bcb0bc25286dde4dde2bd36f385181e1ba47eb960f0a321836c50",
+     "note": "Corrected after independent fact-check: no claim about meetings before 2016; the schedule change described as coinciding with the conference move, not caused by it; margins stated. Wording tightened after the second-pass fact-check.",
+     "citations": {
+      "mtex": "membership-Texas",
+      "mou": "membership-Oklahoma",
+      "mtam": "membership-Texas A&M",
+      "mosu": "membership-Oklahoma State",
+      "tt": "series-Texas-Texas A&M",
+      "oo": "series-Oklahoma-Oklahoma State"
+     },
+     "digest": "content"
+    }
+   ],
+   "title": "The Games Realignment Moved",
+   "voice": "folklorist",
+   "subjects": [
+    "Texas",
+    "Texas A&M",
+    "Oklahoma",
+    "Oklahoma State"
+   ],
+   "angle": "realignment and in-state rivalries",
+   "opening": "a conference is drawn on",
+   "status": "accepted_by_gates",
+   "research_requests": [
+    {
+     "question": "The first meeting, the series record and the traditional names of Texas-Texas A&M and Oklahoma-Oklahoma State before 2016",
+     "why": "The Library's game record starts in 2016; the rivalries' origins and traditions need official university or conference records before the Journal states them."
+    },
+    {
+     "question": "Whether either series has a contract or announced date to resume or continue",
+     "why": "Future scheduling is outside the Library; an official athletics release would settle it."
+    }
+   ],
+   "independent_reviews": [
+    {
+     "kind": "blind editorial evaluation (first draft)",
+     "record": "research/journal/reviews/2026-12-29-blind-evaluation.md"
+    },
+    {
+     "kind": "independent fact and citation check, two passes",
+     "record": "research/journal/reviews/2026-12-29-fact-check.md"
+    }
+   ]
+  },
+  "the-long-way-to-december": {
+   "versions": [
+    {
+     "version": 1,
+     "date": "2026-12-29",
+     "sha256": "0712b8e1cd0355b4de3ad62a0600cfaabca70d1dc7e35df6cc618ce773f59a24",
+     "note": "First version.",
+     "citations": {
+      "m": "membership-Texas Tech",
+      "s16": "season-2016-Texas Tech",
+      "s17": "season-2017-Texas Tech",
+      "s18": "season-2018-Texas Tech",
+      "s19": "season-2019-Texas Tech",
+      "s20": "season-2020-Texas Tech",
+      "s21": "season-2021-Texas Tech",
+      "s22": "season-2022-Texas Tech",
+      "s23": "season-2023-Texas Tech",
+      "b21": "game-401331223-Texas Tech",
+      "b22": "game-401442031-Texas Tech",
+      "b23": "game-401551753-Texas Tech",
+      "s24": "season-2024-Texas Tech",
+      "s25": "season-2025-Texas Tech",
+      "or25": "game-401769071-Texas Tech",
+      "utah": "game-401869533-Texas Tech",
+      "miami": "library-322654c4-6c06-5b63-b17d-d7338ff378dd-Texas Tech",
+      "recap": "recap-2026-Texas Tech"
+     },
+     "digest": "file (first-draft file bytes)"
+    },
+    {
+     "version": 2,
+     "date": "2026-12-29",
+     "sha256": "01652b0e0aa6934c521eeb3e618539697c036587b00b60d585d1c18c453ecc19",
+     "note": "Corrected after independent fact-check: points allowed in 2025 specified as regular-season; dek limited to regular-season wins; the five-season comparison now cites every season it compares; personification and implied causes removed.",
+     "citations": {
+      "m": "membership-Texas Tech",
+      "s16": "season-2016-Texas Tech",
+      "s17": "season-2017-Texas Tech",
+      "s18": "season-2018-Texas Tech",
+      "s19": "season-2019-Texas Tech",
+      "s20": "season-2020-Texas Tech",
+      "s21": "season-2021-Texas Tech",
+      "s22": "season-2022-Texas Tech",
+      "s23": "season-2023-Texas Tech",
+      "b21": "game-401331223-Texas Tech",
+      "b22": "game-401442031-Texas Tech",
+      "b23": "game-401551753-Texas Tech",
+      "s24": "season-2024-Texas Tech",
+      "s25": "season-2025-Texas Tech",
+      "or25": "game-401769071-Texas Tech",
+      "utah": "game-401869533-Texas Tech",
+      "miami": "library-322654c4-6c06-5b63-b17d-d7338ff378dd-Texas Tech",
+      "recap": "recap-2026-Texas Tech"
+     },
+     "digest": "content"
+    }
+   ],
+   "title": "The Long Way to December",
+   "voice": "chronicler",
+   "subjects": [
+    "Texas Tech"
+   ],
+   "angle": "same-subject set: Texas Tech's December (voice 3 of 3)",
+   "opening": "the record the library keeps",
+   "status": "accepted_by_gates",
+   "research_requests": [
+    {
+     "question": "Texas Tech's conference titles and postseason record before 2016",
+     "why": "The Library's verified game record begins in 2016; earlier history is cited nowhere in this article and should be acquired from official records before any article relies on it."
+    }
+   ],
+   "independent_reviews": [
+    {
+     "kind": "blind editorial evaluation (first draft)",
+     "record": "research/journal/reviews/2026-12-29-blind-evaluation.md"
+    },
+    {
+     "kind": "independent fact and citation check, two passes",
+     "record": "research/journal/reviews/2026-12-29-fact-check.md"
+    }
+   ]
+  },
+  "the-preseason-was-very-sure": {
+   "versions": [
+    {
+     "version": 1,
+     "date": "2026-12-29",
+     "sha256": "03e863ca9da38e4bd14019674c315b53e4d255cb078d7c545d21a47ceaa889cb",
+     "note": "First version.",
+     "citations": {
+      "osu": "recap-2026-Ohio State",
+      "ore": "recap-2026-Oregon",
+      "uga": "recap-2026-Georgia",
+      "tex": "game-401856682-Ohio State",
+      "usc": "game-401858509-Ohio State",
+      "oreosu": "game-401858514-Ohio State",
+      "neb": "game-401858531-Ohio State",
+      "mich": "game-401858540-Ohio State",
+      "okst": "game-401856782-Oregon",
+      "ucla": "game-401858484-Oregon",
+      "ill": "game-401858495-Oregon",
+      "wash": "game-401858541-Oregon"
+     },
+     "digest": "file (first-draft file bytes)"
+    },
+    {
+     "version": 2,
+     "date": "2026-12-29",
+     "sha256": "1b2f16118604bcdc0a549d71c4baf21069b82b59717330ac327a6a501ad31b2f",
+     "note": "Rebuilt after blind evaluation and fact-check: one running figure instead of stock lines; preseason expectations labelled as recalculated; claims about feelings and causes removed. Wording tightened after the second-pass fact-check.",
+     "citations": {
+      "osu": "recap-2026-Ohio State",
+      "ore": "recap-2026-Oregon",
+      "uga": "recap-2026-Georgia",
+      "tex": "game-401856682-Ohio State",
+      "usc": "game-401858509-Ohio State",
+      "oreosu": "game-401858514-Ohio State",
+      "neb": "game-401858531-Ohio State",
+      "mich": "game-401858540-Ohio State",
+      "okst": "game-401856782-Oregon",
+      "ucla": "game-401858484-Oregon",
+      "ill": "game-401858495-Oregon",
+      "wash": "game-401858541-Oregon"
+     },
+     "digest": "content"
+    }
+   ],
+   "title": "Thirteen Percent",
+   "voice": "old_sportswriter",
+   "subjects": [
+    "Ohio State",
+    "Oregon",
+    "Georgia"
+   ],
+   "angle": "the season against the preseason ratings, top of the board",
+   "opening": "thirteen percent is a respectable",
+   "status": "accepted_by_gates",
+   "research_requests": [],
+   "independent_reviews": [
+    {
+     "kind": "blind editorial evaluation (first draft)",
+     "record": "research/journal/reviews/2026-12-29-blind-evaluation.md"
+    },
+    {
+     "kind": "independent fact and citation check, two passes",
+     "record": "research/journal/reviews/2026-12-29-fact-check.md"
+    }
+   ]
+  },
+  "thirty-three-twice": {
+   "versions": [
+    {
+     "version": 1,
+     "date": "2026-12-29",
+     "sha256": "d2b6e754f789c0fad0551a18c4b4d9d671be67f6a392a124fd4821ba6b9f4a11",
+     "note": "First version.",
+     "citations": {
+      "utah": "game-401869533-Texas Tech",
+      "champ": "championship-2026-Utah",
+      "miami": "library-322654c4-6c06-5b63-b17d-d7338ff378dd-Texas Tech",
+      "recap": "recap-2026-Texas Tech",
+      "s25": "season-2025-Texas Tech",
+      "oregon": "game-401769071-Texas Tech"
+     },
+     "digest": "file (first-draft file bytes)"
+    },
+    {
+     "version": 2,
+     "date": "2026-12-29",
+     "sha256": "f824002d5fd37b815d18d1b955072417df5218f73fdc3d466890180323591cdb",
+     "note": "Revised after blind evaluation and fact-check: the season-opening 33 added as the piece's own fact; the strawman and two metaphors cut; the preseason expectation labelled as recalculated. Wording tightened after the second-pass fact-check.",
+     "citations": {
+      "utah": "game-401869533-Texas Tech",
+      "champ": "championship-2026-Utah",
+      "miami": "library-322654c4-6c06-5b63-b17d-d7338ff378dd-Texas Tech",
+      "recap": "recap-2026-Texas Tech",
+      "s25": "season-2025-Texas Tech",
+      "oregon": "game-401769071-Texas Tech",
+      "acu": "game-401856770-Texas Tech"
+     },
+     "digest": "content"
+    }
+   ],
+   "title": "Thirty-Three, Twice",
+   "voice": "bard",
+   "subjects": [
+    "Texas Tech",
+    "Miami (FL)",
+    "Utah"
+   ],
+   "angle": "same-subject set: Texas Tech's December (voice 1 of 3)",
+   "opening": "in september thirty three was",
+   "status": "accepted_by_gates",
+   "research_requests": [],
+   "independent_reviews": [
+    {
+     "kind": "blind editorial evaluation (first draft)",
+     "record": "research/journal/reviews/2026-12-29-blind-evaluation.md"
+    },
+    {
+     "kind": "independent fact and citation check, two passes",
+     "record": "research/journal/reviews/2026-12-29-fact-check.md"
+    }
+   ]
+  },
+  "three-points-of-evidence": {
+   "versions": [
+    {
+     "version": 1,
+     "date": "2026-12-29",
+     "sha256": "61f16507fe4dd0a2140717141776360c04c88abf6a32d2ed8365396f4f8c2293",
+     "note": "First version.",
+     "citations": {
+      "utah": "game-401869533-Texas Tech",
+      "miami": "library-322654c4-6c06-5b63-b17d-d7338ff378dd-Texas Tech",
+      "houston": "game-401856811-Texas Tech",
+      "wvu": "game-401856856-Texas Tech",
+      "arizona": "game-401856842-Texas Tech",
+      "cincy": "game-401856840-Texas Tech",
+      "recap": "recap-2026-Texas Tech"
+     },
+     "digest": "file (first-draft file bytes)"
+    },
+    {
+     "version": 2,
+     "date": "2026-12-29",
+     "sha256": "e38bae81510cf9e37285de59a018af2bac0da3897a440b2a0d5303938e0aa7bf",
+     "note": "Corrected after independent fact-check: the model's rating of Texas Tech rose while its rank fell (the first version said it slipped); close games defined once as one-score games and the postseason game counted separately; causal phrasing removed.",
+     "citations": {
+      "utah": "game-401869533-Texas Tech",
+      "miami": "library-322654c4-6c06-5b63-b17d-d7338ff378dd-Texas Tech",
+      "houston": "game-401856811-Texas Tech",
+      "wvu": "game-401856856-Texas Tech",
+      "arizona": "game-401856842-Texas Tech",
+      "cincy": "game-401856840-Texas Tech",
+      "recap": "recap-2026-Texas Tech"
+     },
+     "digest": "content"
+    }
+   ],
+   "title": "Was Texas Tech Unlucky? What Three Points Can and Cannot Tell You",
+   "voice": "investigator",
+   "subjects": [
+    "Texas Tech"
+   ],
+   "angle": "same-subject set: Texas Tech's December (voice 2 of 3)",
+   "opening": "texas tech lost its last",
+   "status": "accepted_by_gates",
+   "research_requests": [],
+   "independent_reviews": [
+    {
+     "kind": "blind editorial evaluation (first draft)",
+     "record": "research/journal/reviews/2026-12-29-blind-evaluation.md"
+    },
+    {
+     "kind": "independent fact and citation check, two passes",
+     "record": "research/journal/reviews/2026-12-29-fact-check.md"
+    }
+   ]
+  }
+ }
+}
