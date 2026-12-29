@@ -139,3 +139,46 @@ def test_watcher_never_reads_ncaa_in_commercial_mode(monkeypatch, tmp_path):
             raise AssertionError("fetched")
         except PermissionError as error:
             assert "commercial use" in str(error)
+
+
+def test_citation_register_only_covers_research_records_and_never_goes_stale(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("guard_register", ROOT / "scripts/commercial_guard.py")
+    guard = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(guard)
+    finding = lambda file, path, value="https://www.ncaa.com/a": {"file": file, "path": path, "publisher": "NCAA.com",
+                                                                   "citation": False, "value": value}
+    register = tmp_path / "register.json"
+    entry = {"file": "data/knowledge/x.json", "path": ".sources[0].url", "publisher": "NCAA.com", "reason": "cited fact",
+             "value": "https://www.ncaa.com/a"}
+    register.write_text(json.dumps({"entries": [entry]}))
+    found, problems = guard.apply_register([finding("data/knowledge/x.json", ".sources[0].url"),
+                                            finding("data/poll-2026-snapshot.json", ".cfp_publisher")], register)
+    assert problems == [] and found[0]["citation"] and not found[1]["citation"]
+    assert guard.blocking(found) == [found[1]]                       # published data is never covered
+    _, problems = guard.apply_register([], register)
+    assert problems and "stale" in problems[0]                       # entry without a finding fails
+    _, problems = guard.apply_register([finding("data/knowledge/x.json", ".sources[0].url", "https://www.ncaa.com/b")], register)
+    assert problems and "stale" in problems[0]                       # same path, different citation: not covered
+    for bad in ({k: v for k, v in entry.items() if k != "path"}, dict(entry, file="data/knowledge/../poll-2026-snapshot.json")):
+        register.write_text(json.dumps({"entries": [bad]}))
+        assert guard.apply_register([], register)[1]                 # reported, never a crash or an exemption
+    register.write_text(json.dumps({"entries": [entry]}))
+    register.write_text(json.dumps({"entries": [dict(entry, file="data/poll-2026-snapshot.json", path=".cfp_publisher")]}))
+    found, problems = guard.apply_register([finding("data/poll-2026-snapshot.json", ".cfp_publisher")], register)
+    assert problems and "outside data/knowledge/" in problems[0] and not found[0]["citation"]
+
+
+def test_committed_register_matches_the_repository():
+    run = subprocess.run([sys.executable, str(ROOT / "scripts/commercial_guard.py"), str(ROOT / "data")],
+                         capture_output=True, text=True)
+    report = json.loads(run.stdout)
+    assert run.returncode == 0 and report["register_problems"] == [] and report["registered_citations"] == 6
+
+
+def test_verified_cfp_attribution_keeps_its_original_provenance():
+    evidence = json.loads((ROOT / "operations/commercial-alternatives/cfp-2026-final.json").read_text())
+    snap = json.loads((ROOT / "data/poll-2026-snapshot.json").read_text())
+    assert snap["cfp_publisher"] == "College Football Playoff" and evidence["rankings"]["matched_positions"] == 25
+    assert evidence["selections"]["matched_seeds"] == 12
+    assert evidence["original_provenance"]["data/poll-2026-snapshot.json"]["cfp_publisher"] == "NCAA.com"

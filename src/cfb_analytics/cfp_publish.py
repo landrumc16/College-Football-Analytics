@@ -30,7 +30,7 @@ SNAPSHOT = Path("data/poll-2026-snapshot.json")
 EVIDENCE_DIR = Path("docs/evidence")
 REPORT = Path("data/season-2026-report.json")
 SEASON = 2026
-ALIASES = {"Miami": "Miami (FL)", "App State": "Appalachian State", "Sam Houston": "Sam Houston State", "UL Monroe": "ULM"}
+ALIASES = {"Miami": "Miami (FL)", "Southern California": "USC", "App State": "Appalachian State", "Sam Houston": "Sam Houston State", "UL Monroe": "ULM"}
 ROW = re.compile(r"(?<!\d)(\d{1,2}) (?:--|–|—|-|NEW|▲ ?\d{1,2}|▼ ?\d{1,2}) (?:\d{1,2}|NR) (.+?) (\d{1,2}-\d{1,2})(?=\s|$)")
 
 
@@ -44,6 +44,38 @@ def release_dates(season=SEASON):
 
 def official_url(day):
     return f"https://collegefootballplayoff.com/news/{day.year}/{day.month:02d}/{day.day:02d}/rankings"
+
+
+# The committee's standing rankings page. Since December 2026 the dated release URL above can redirect to itself, so the
+# official release is also read here: its first week tab names the release (e.g. "Dec. 6"), then "Full Rankings".
+CURRENT_URL = "https://collegefootballplayoff.com/rankings"
+MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+_MON = "|".join(MONTHS)
+# The week tabs follow the season selector directly ("... 2015 2014 Dec. 6 Dec. 1 ..."); the first tab is the newest.
+TAB = re.compile(r"(?:\b20\d\d ){2,}(" + _MON + r")\. (\d{1,2}) (?:" + _MON + r")\. \d{1,2}\b")
+
+
+def official_urls(day):
+    """Official pages that can carry the `day` release, dated release first."""
+    return [official_url(day), CURRENT_URL]
+
+
+def _parse_rankings_page(text, day, known_teams):
+    """[{rank, team, record}] from the standing rankings page, or NotPublishable."""
+    tab = TAB.search(text)
+    if not tab or (MONTHS.index(tab.group(1)) + 1, int(tab.group(2))) != (day.month, day.day) or str(day.year) not in tab.group(0):
+        raise NotPublishable(f"official page does not state the {day.isoformat()} release date")
+    start = text.find("Full Rankings", tab.end())
+    if start < 0:
+        raise NotPublishable("official rankings table not found")
+    rows, pos = [], start
+    for rank in range(1, 26):
+        m = re.compile(rf"(?<!\d){rank} (.+?) (\d{{1,2}}-\d{{1,2}})(?=\s|$)").search(text, pos)
+        if not m:
+            break
+        rows.append({"rank": rank, "team": canonical(m.group(1)), "record": m.group(2)})
+        pos = m.end()
+    return rows
 
 
 def due_release(now, published, season=SEASON):
@@ -68,22 +100,25 @@ def canonical(name):
 def parse_official(html, day, known_teams):
     """[{rank, team, record}] for ranks 1-25 from the official page, or NotPublishable."""
     text = page_text(html)
-    if f"{day.month}/{day.day}/{day.year}" not in text and f"{day.month:02d}/{day.day:02d}/{day.year}" not in text:
-        raise NotPublishable(f"official page does not state the {day.isoformat()} release date")
-    start = text.find("TEAM OVERALL RECORD")
-    if start < 0:
-        raise NotPublishable("official rankings table not found")
-    rows, expected = [], 1
-    for m in ROW.finditer(text, start):
-        rank = int(m.group(1))
-        if rank != expected:
-            if rows:
+    if "Full Rankings" in text and "TEAM OVERALL RECORD" not in text:
+        rows = _parse_rankings_page(text, day, known_teams)
+    else:
+        if f"{day.month}/{day.day}/{day.year}" not in text and f"{day.month:02d}/{day.day:02d}/{day.year}" not in text:
+            raise NotPublishable(f"official page does not state the {day.isoformat()} release date")
+        start = text.find("TEAM OVERALL RECORD")
+        if start < 0:
+            raise NotPublishable("official rankings table not found")
+        rows, expected = [], 1
+        for m in ROW.finditer(text, start):
+            rank = int(m.group(1))
+            if rank != expected:
+                if rows:
+                    break
+                continue
+            rows.append({"rank": rank, "team": canonical(m.group(2)), "record": m.group(3)})
+            expected += 1
+            if expected > 25:
                 break
-            continue
-        rows.append({"rank": rank, "team": canonical(m.group(2)), "record": m.group(3)})
-        expected += 1
-        if expected > 25:
-            break
     if [r["rank"] for r in rows] != list(range(1, 26)):
         raise NotPublishable(f"official page parsed {len(rows)} of 25 ranks")
     teams = [r["team"] for r in rows]

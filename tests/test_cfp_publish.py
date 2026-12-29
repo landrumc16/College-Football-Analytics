@@ -132,3 +132,40 @@ def test_published_snapshot_is_retained_by_poll_refresh():
 def test_committed_snapshot_names_are_app_identities():
     report = {t["team"] for t in json.loads(Path("data/season-2026-report.json").read_text())["rankings"]}
     assert set(OFFICIAL) <= report
+
+
+# The committee's standing rankings page (layout of December 2026): week tabs, then "Full Rankings"; the trailing number
+# after a record is the change marker.
+STANDING = ("CFP Selection Committee Rankings Rankings 2026 2026 2025 2024 Dec. 6 Dec. 1 Nov. 24 Top 4 Seeds #1 Seed Georgia "
+            "12-1 Full Rankings " + " ".join(f"{i} {t} {'9-3' if i > 1 else '12-1'}" + (" 1" if i % 3 == 0 else "")
+                                             for i, t in enumerate(["Georgia", "Utah", "Notre Dame", "Wake Forest", "Texas",
+                                                                    "Tennessee", "Miami", "BYU", "Indiana", "Texas Tech",
+                                                                    "Iowa", "Southern California", "Alabama", "Oklahoma",
+                                                                    "UCLA", "Arizona", "Oregon", "Houston", "Florida",
+                                                                    "Ohio State", "Ole Miss", "Washington", "Auburn",
+                                                                    "Kentucky", "Wisconsin"], 1))
+            + " Boise State is the highest ranked team from the Group of Six.")
+STANDING_KNOWN = KNOWN | {"Utah", "Notre Dame", "Wake Forest", "UCLA", "Washington", "Auburn", "Wisconsin", "Oklahoma"}
+
+
+def test_reads_the_standing_rankings_page_for_its_first_week_tab_only():
+    rows = cp.parse_official(f"<div>{STANDING}</div>", date(2026, 12, 6), STANDING_KNOWN)
+    assert [r["rank"] for r in rows] == list(range(1, 26))
+    assert rows[6]["team"] == "Miami (FL)" and rows[11]["team"] == "USC" and rows[24]["team"] == "Wisconsin"
+    with pytest.raises(cp.NotPublishable, match="release date"):          # Dec. 1 is an older tab, not the release
+        cp.parse_official(f"<div>{STANDING}</div>", date(2026, 12, 1), STANDING_KNOWN)
+    # A teaser naming the due day elsewhere on the page must not pass while the first tab is the previous week.
+    with pytest.raises(cp.NotPublishable, match="release date"):
+        cp.parse_official(f"<div>{STANDING.replace('2024 Dec. 6', '2024 Dec. 1').replace('Top 4', 'Next release Dec. 6 Top 4')}</div>", date(2026, 12, 6), STANDING_KNOWN)
+    with pytest.raises(cp.NotPublishable, match="24 of 25"):
+        cp.parse_official(f"<div>{STANDING.replace('25 Wisconsin 9-3', '')}</div>", date(2026, 12, 6), STANDING_KNOWN)
+
+
+def test_acquisition_falls_back_to_the_standing_page_when_the_dated_release_fails():
+    from cfb_analytics import poll_sources as ps
+    def fetch(url):
+        if url == cp.CURRENT_URL:
+            return f"<div>{STANDING}</div>"
+        raise OSError("redirect loop")
+    url, _, parsed = ps.SOURCES["cfp"][0].load(fetch, {"cfp_day": date(2026, 12, 6), "known_teams": STANDING_KNOWN})
+    assert url == cp.CURRENT_URL and len(parsed["rows"]) == 25

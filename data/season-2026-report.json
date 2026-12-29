@@ -17579,7 +17579,7 @@
     "season": 2026,
     "status": "official",
     "announced": "2026-12-06",
-    "verification": "alternate_source_pending",
+    "verification": "two_publisher_verified",
     "retrieved_at": "2026-12-06T19:18:40+00:00",
     "format": "12-team: seeds 1-4 receive first-round byes; No. 5-8 host No. 12-9 on campus",
     "rules": "validated against the official field rules",
@@ -17698,10 +17698,11 @@
     ],
     "sources": [
       {
-        "publisher": "NCAA.com",
-        "role": "secondary",
-        "url": "https://www.ncaa.com/brackets/football/fbs/2026",
-        "sha256": "04044a04bd5b75955e7b359e1c56d9b71efee8cf33430c6265fd42088898ebcf"
+        "publisher": "College Football Playoff",
+        "role": "authoritative",
+        "url": "https://collegefootballplayoff.com/sports/2026/8/9/bracket",
+        "sha256": "b4223941319137a854fe5496061c9aa1c021b3007b3cc7d31b43c72adfa657cd",
+        "verified_at": "2026-12-29T01:40:43+00:00"
       }
     ],
     "unavailable": [
@@ -17710,7 +17711,8 @@
         "role": "authoritative",
         "problem": "College Football Playoff lists 0 of 12 seeds"
       }
-    ]
+    ],
+    "verification_record": "operations/commercial-alternatives/cfp-2026-final.json"
   },
   "archived_projected_bracket": {
     "methodology": "Verified scheduled conference championship games decide those titles (higher-rated team favored until final); otherwise projected top-two conference finishers play a neutral-site title game, with the higher-rated finalist favored. Official 2026 CFP rules applied to the model ranking: ACC, Big Ten, Big 12 and SEC champions, the highest-ranked American, Conference USA, MAC, Mountain West, Pac-12 or Sun Belt team and Notre Dame if in the top 12 receive automatic bids; the rest at-large; committee selections not modeled.",

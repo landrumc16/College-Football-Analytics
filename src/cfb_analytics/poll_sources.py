@@ -271,9 +271,16 @@ def _cfp_official(fetch, ctx):
     day = ctx.get('cfp_day')
     if day is None:
         raise ValueError('no CFP release is due')
-    url = cfp_publish.official_url(day)
-    page = fetch(url)
-    rows = cfp_publish.parse_official(page, day, ctx.get('known_teams') or set())
+    first = None
+    for url in cfp_publish.official_urls(day):
+        try:
+            page = fetch(url)
+            rows = cfp_publish.parse_official(page, day, ctx.get('known_teams') or set())
+            break
+        except Exception as error:          # the dated page can redirect to itself; the standing page then has it
+            first = first or error
+    else:
+        raise first                         # report the dated release's failure, as before
     return url, page, {'released': day, 'rows': [(r['rank'], r['team'], None) for r in rows],
                        'records': {r['team']: r['record'] for r in rows}}
 
