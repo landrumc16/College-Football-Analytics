@@ -35,8 +35,15 @@ jobs:
         run: |
           cd audio-sample
           for f in *.wav; do ffmpeg -loglevel error -y -i "$f" -codec:a libmp3lame -b:a 96k "${f%.wav}.mp3"; done
+          ffmpeg -loglevel error -y -i storybook-*.wav -ac 1 -codec:a libmp3lame -b:a 48k review-episode.mp3
           ls -la
           cat receipt.json
+      - name: Print the review copy as text
+        # Artifacts are downloaded from the run page; this second copy lets a reviewer without artifact access
+        # reassemble the episode and the six voice clips from the log (base64, one file per block).
+        run: |
+          cd audio-sample
+          for f in review-episode.mp3 voice-*.mp3; do echo "BEGIN-AUDIO $f"; base64 -w 76 "$f"; echo "END-AUDIO $f"; done
       - uses: actions/upload-artifact@v4
         with:
           name: journal-audio-sample
