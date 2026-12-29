@@ -50,7 +50,9 @@ def official_url(day):
 # official release is also read here: its first week tab names the release (e.g. "Dec. 6"), then "Full Rankings".
 CURRENT_URL = "https://collegefootballplayoff.com/rankings"
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
-TAB = re.compile(r"\b(" + "|".join(MONTHS) + r")\. (\d{1,2}) ")
+_MON = "|".join(MONTHS)
+# The week tabs follow the season selector directly ("... 2015 2014 Dec. 6 Dec. 1 ..."); the first tab is the newest.
+TAB = re.compile(r"(?:\b20\d\d ){2,}(" + _MON + r")\. (\d{1,2}) (?:" + _MON + r")\. \d{1,2}\b")
 
 
 def official_urls(day):
@@ -61,7 +63,7 @@ def official_urls(day):
 def _parse_rankings_page(text, day, known_teams):
     """[{rank, team, record}] from the standing rankings page, or NotPublishable."""
     tab = TAB.search(text)
-    if not tab or (MONTHS.index(tab.group(1)) + 1, int(tab.group(2))) != (day.month, day.day) or str(day.year) not in text[:tab.start()]:
+    if not tab or (MONTHS.index(tab.group(1)) + 1, int(tab.group(2))) != (day.month, day.day) or str(day.year) not in tab.group(0):
         raise NotPublishable(f"official page does not state the {day.isoformat()} release date")
     start = text.find("Full Rankings", tab.end())
     if start < 0:

@@ -58,7 +58,7 @@ def walk(node, path, out, citation=False, provenance=False):
     elif provenance:
         hit = restricted_in(node)
         if hit:
-            out.append({"path": path, "publisher": hit, "citation": citation})
+            out.append({"path": path, "publisher": hit, "citation": citation, "value": node})
 
 
 def scan(dirs):
@@ -89,17 +89,18 @@ def apply_register(findings, register=REGISTER):
     entries = json.loads(register.read_text()).get("entries", [])
     problems, keys = [], set()
     for e in entries:
-        if not str(e.get("file", "")).startswith(REGISTER_SCOPE) or not e.get("reason"):
-            problems.append(f"register entry outside {REGISTER_SCOPE} or without a reason: {e.get('file')} {e.get('path')}")
+        file = str(e.get("file", ""))
+        if not file.startswith(REGISTER_SCOPE) or ".." in file or not e.get("reason") or not e.get("path") or "value" not in e:
+            problems.append(f"register entry outside {REGISTER_SCOPE}, or without a path, value or reason: {file} {e.get('path')}")
             continue
-        keys.add((e["file"], e["path"], e.get("publisher")))
+        keys.add((file, e["path"], e.get("publisher"), e["value"]))
     matched = set()
     for f in findings:
-        key = (f["file"], f["path"], f["publisher"])
+        key = (f["file"], f["path"], f["publisher"], f.get("value"))
         if key in keys:
             f["citation"], f["registered"] = True, True
             matched.add(key)
-    problems += [f"stale register entry (no such finding): {k[0]} {k[1]}" for k in sorted(keys - matched)]
+    problems += [f"stale register entry (no such finding with that value): {k[0]} {k[1]}" for k in sorted(keys - matched)]
     return findings, problems
 
 
@@ -125,7 +126,7 @@ def main(argv=None):
     files = sorted({f["file"] for f in block})
     print(json.dumps({"advertising_active": active, "restricted_provenance": len(block), "citations": len(findings) - len(block),
                       "registered_citations": sum(1 for f in findings if f.get("registered")), "register_problems": problems,
-                      "files": files, "examples": block[:10]}, indent=2))
+                      "files": files, "examples": [{k: v for k, v in f.items() if k != "value"} for f in block[:10]]}, indent=2))
     return 1 if (args.require_clean and block) or problems else 0
 
 

@@ -6,7 +6,7 @@
   "modified_additive_only": {},
   "modified_exact": {
     "src/cfb_analytics/cfp_publish.py": {
-      "sha256": "aa467f8e4b195d825b7be4eb8e388fd6f12deb463fb7399cdd7a2e3623a46dff",
+      "sha256": "19155a1ca4690b2ed531f8623fae878d905fdd2bc781d9a791ce3c75f4883e63",
       "reason": "Reads the committee's standing rankings page (current layout) when the dated release URL fails; same date, completeness and team checks"
     },
     "src/cfb_analytics/poll_sources.py": {
@@ -18,11 +18,11 @@
       "reason": "CFP Rankings credited to the College Football Playoff: 25 of 25 positions verified against its page (original provenance in operations/commercial-alternatives/)"
     },
     "data/cfp-selections-2026.json": {
-      "sha256": "8b0ec2c17689d50ee5b780ca5aeb4434f59fe2cd4cdff69c60eccb59e9f84211",
+      "sha256": "aee7c180a1756af2d6d340c3a6eabb12707e82b932fbbb0fb77e0126868f0223",
       "reason": "Official field credited to the College Football Playoff: 12 of 12 seeds verified against its bracket"
     },
     "data/season-2026-report.json": {
-      "sha256": "3ff2424484d58508566af22dc9b8b2ca95685e66073c4b224239d34e034bedc8",
+      "sha256": "eb66c8903529403096877cb4ffe7954e44f7ec8184ab3f383d9ae1ba63d35799",
       "reason": "Same attribution for the report's official_cfp_selections; no figure changed"
     }
   }

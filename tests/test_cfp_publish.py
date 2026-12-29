@@ -154,6 +154,9 @@ def test_reads_the_standing_rankings_page_for_its_first_week_tab_only():
     assert rows[6]["team"] == "Miami (FL)" and rows[11]["team"] == "USC" and rows[24]["team"] == "Wisconsin"
     with pytest.raises(cp.NotPublishable, match="release date"):          # Dec. 1 is an older tab, not the release
         cp.parse_official(f"<div>{STANDING}</div>", date(2026, 12, 1), STANDING_KNOWN)
+    # A teaser naming the due day elsewhere on the page must not pass while the first tab is the previous week.
+    with pytest.raises(cp.NotPublishable, match="release date"):
+        cp.parse_official(f"<div>{STANDING.replace('2024 Dec. 6', '2024 Dec. 1').replace('Top 4', 'Next release Dec. 6 Top 4')}</div>", date(2026, 12, 6), STANDING_KNOWN)
     with pytest.raises(cp.NotPublishable, match="24 of 25"):
         cp.parse_official(f"<div>{STANDING.replace('25 Wisconsin 9-3', '')}</div>", date(2026, 12, 6), STANDING_KNOWN)
 
