@@ -118,9 +118,51 @@ def _poll_provenance(doc, poll):
 LABELS = {"ap": "AP Top 25", "coaches": "Coaches Poll", "cfp": "CFP Rankings"}
 
 
-def transform(doc, blocked, eligible=()):
-    """(commercial copy, actions) for one published document. The input is never modified."""
+CURRENT_WITHHELD = ("The current-season view (including the 2026 preseason polls) is not shown here until its sources are "
+                    "verified for this edition; completed seasons 2016–2025 are shown.")
+
+
+def preseason_uncorroborated(doc, blocked, eligible):
+    """True for a report-card document whose current-season preseason polls cite an ineligible source and no
+    eligible, registered one (owner fallback, 2026-12-29: withhold, never re-attribute)."""
+    season = doc.get("current_season") if isinstance(doc, dict) else None
+    preseason = season.get("preseason") if isinstance(season, dict) else None
+    if not isinstance(preseason, dict):
+        return False
+    for poll in preseason.values():
+        sources = [s for s in (poll or {}).get("sources", []) if isinstance(s, str)]
+        if any(names_ineligible(s, blocked) for s in sources) and not any(_host_in(s, eligible) for s in sources):
+            return True
+    return False
+
+
+def has_current_view(doc):
+    return isinstance(doc, dict) and isinstance(doc.get("views"), dict) and "current" in doc["views"]
+
+
+def transform(doc, blocked, eligible=(), withhold_current=False):
+    """(commercial copy, actions) for one published document. The input is never modified. withhold_current: the
+    current-season preseason polls lack an eligible source somewhere in the package, so every current-season view
+    derived from them is withheld from the commercial copy (the Institute records are unchanged)."""
     out, actions = copy.deepcopy(doc), []
+    season = out.get("current_season") if isinstance(out, dict) else None
+    if preseason_uncorroborated(out, blocked, eligible) or (withhold_current and isinstance(season, dict)
+                                                            and "preseason" in season):
+        out.pop("current_season")
+        for program in out.get("programs", []):
+            if isinstance(program, dict):
+                program.pop("current", None)
+        out["current_season_withheld"] = CURRENT_WITHHELD
+        actions.append({"rule": "uncorroborated-preseason", "action": "withhold", "fields": ["current_season", "programs[].current"]})
+    movement = (out.get("history") or {}).get("ranking_movement") if isinstance(out, dict) and isinstance(out.get("history"), dict) else None
+    if withhold_current and isinstance(movement, dict):            # its preseason column comes from the same polls
+        out["history"].pop("ranking_movement")
+        out["history"]["ranking_movement_withheld"] = CURRENT_WITHHELD
+        actions.append({"rule": "uncorroborated-preseason", "action": "withhold", "fields": ["history.ranking_movement"]})
+    if withhold_current and has_current_view(out):
+        out["views"].pop("current")
+        out["current_withheld"] = CURRENT_WITHHELD
+        actions.append({"rule": "uncorroborated-preseason", "action": "withhold", "fields": ["views.current"]})
     if isinstance(out, dict) and isinstance(out.get("poll_weeks"), dict):
         for poll in POLLS:
             bad = [k for k in _poll_provenance(out, poll) if names_ineligible(out[k], blocked)]
@@ -222,19 +264,25 @@ def run(site, rights=None, apply=False, package_report=None, exclude=()):
     if package_report:
         package = json.loads(Path(package_report).read_text())
         sha = package.get("sha256", {})
+    documents = []
     for path in sorted(site.rglob("*.json")):
         if exclude and any(part in exclude for part in path.relative_to(site).parts):
             continue
         try:
             raw = path.read_bytes()
-            doc = json.loads(raw)
+            documents.append((path, raw, json.loads(raw)))
         except (OSError, ValueError):
             continue
+    withhold_current = any(preseason_uncorroborated(doc, blocked, eligible) for _, _, doc in documents)
+    report["current_season_withheld"] = withhold_current
+    for path, raw, doc in documents:
         unregistered |= unregistered_hosts(doc, known)
         before = findings(doc, blocked)
-        if not before:
+        dependent = has_current_view(doc) or (isinstance(doc, dict) and isinstance(doc.get("history"), dict)
+                                              and "ranking_movement" in doc["history"])
+        if not before and not (withhold_current and dependent):
             continue
-        out, actions = transform(doc, blocked, eligible)
+        out, actions = transform(doc, blocked, eligible, withhold_current)
         after = findings(out, blocked)
         rel = str(path.relative_to(site))
         report["files"][rel] = {"findings": [p for p, _ in before], "actions": actions}

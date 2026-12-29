@@ -38,16 +38,18 @@ export default function NationalIntelligence() {
   const [key, setKey] = useState(views[0].key)
   useEffect(() => { let active = true; load().then(p => { if (active) setData(p) }).catch(() => undefined); return () => { active = false } }, [])
   if (!data) return null
-  const view = views.find(v => v.key === key)!
+  // Only views present in the payload are offered (the commercial gateway may withhold one: scripts/commercial_gateway.py).
+  const available = views.filter(v => data[v.group]?.[v.key])
+  const view = available.find(v => v.key === key) ?? available[0]
+  if (!view) return null
   const section = data[view.group][view.key]
-  if (!section) return null
   const rows = (section[view.list] || []) as Row[]
   const evidence = Array.isArray(section.evidence) ? section.evidence : [section.evidence]
   const level = (status: string) => status.startsWith('supported historical finding') ? 'Supported Historical Finding (Reused Holdout)' : status === 'independently confirmed' ? 'Independently Confirmed' : 'Descriptive'
   const supported = evidence.some(e => e.status.startsWith('supported historical finding'))
   return <section className="notice national-intelligence" aria-label="National Intelligence">
     <h3>National Intelligence</h3>
-    <label>View <select aria-label="National intelligence view" value={key} onChange={e => setKey(e.target.value)}>{views.map(v => <option key={v.key} value={v.key}>{v.label}</option>)}</select></label>
+    <label>View <select aria-label="National intelligence view" value={view.key} onChange={e => setKey(e.target.value)}>{available.map(v => <option key={v.key} value={v.key}>{v.label}</option>)}</select></label>
     <p><strong>{supported ? 'Supported Historical Finding (Reused Holdout)' : 'Descriptive'}{section.threshold_status === 'untested threshold' ? ' · Untested Threshold' : ''}</strong> · {section.rule}.</p>
     {rows.length ? <div className="table-wrap" tabIndex={0} role="region" aria-label={view.label}><table><thead><tr>{view.columns.map(c => <th key={c}>{c}</th>)}</tr></thead><tbody>{rows.map((r, i) => { const cells = view.row(r); return <tr key={i}><th scope="row">{cells[0]}</th>{cells.slice(1).map((c, j) => <td key={j}>{c}</td>)}</tr> })}</tbody></table></div> : <p role="status">No teams meet this rule right now.</p>}
     <StatExplain label="Evidence Behind This View">{evidence.map((e, i) => <p key={i}><strong>{e.study ? `${e.study}${e.title ? ` ${e.title}` : ''}` : 'Context'} · {level(e.status)}:</strong> {e.finding}</p>)}{section.note && <p>{section.note}</p>}<p>{data.policy}</p><p>Win chances shown elsewhere in the app are the Official model’s prospective predictions; these views describe teams and do not predict.</p></StatExplain>

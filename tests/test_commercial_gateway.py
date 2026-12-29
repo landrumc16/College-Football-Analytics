@@ -131,3 +131,35 @@ def test_active_guard_checks_published_knowledge_files_with_the_registry(tmp_pat
     run = subprocess.run([sys.executable, str(ROOT / "scripts/commercial_guard.py"), str(site)],
                          capture_output=True, text=True, env=_switch(tmp_path, True))
     assert run.returncode == 1 and json.loads(run.stdout)["gateway_unhandled"][0]["file"] == "knowledge/facts.json"
+
+
+def _cards(sources):
+    return {"current_season": {"season": 2026, "preseason": {"AP": {"sources": sources}, "Coaches": {"sources": sources}}},
+            "programs": [{"team": "Utah", "overall_grade": "B", "current": {"overall_grade": "A"}}]}
+
+
+def test_uncorroborated_preseason_withholds_only_the_current_season_views(tmp_path):
+    site = tmp_path / "site"
+    site.mkdir()
+    (site / "v5-program-report-cards.json").write_text(json.dumps(_cards(["https://www.collegepollarchive.com/a", "https://fbschedules.com/b"])))
+    (site / "hype-ranking-depth.json").write_text(json.dumps({"views": {"completed": {"p": 1}, "current": {"p": 2}}}))
+    (site / "v10-national.json").write_text(json.dumps({"history": {"ranking_movement": {"teams": []}, "other": {"teams": []}}}))
+    (site / "season-report.json").write_text(json.dumps({"rankings": [1]}))
+    report = gw.run(site, apply=True)
+    assert report["current_season_withheld"] and report["clean"]
+    cards = json.loads((site / "v5-program-report-cards.json").read_text())
+    assert "current_season" not in cards and "current" not in cards["programs"][0] and cards["current_season_withheld"]
+    assert cards["programs"][0]["overall_grade"] == "B"                         # completed seasons stay
+    depth = json.loads((site / "hype-ranking-depth.json").read_text())
+    assert list(depth["views"]) == ["completed"]
+    national = json.loads((site / "v10-national.json").read_text())
+    assert "ranking_movement" not in national["history"] and "other" in national["history"]
+    assert "season-report.json" not in report["files"]
+
+
+def test_an_eligible_preseason_source_keeps_the_current_season():
+    out, actions = gw.transform(_cards(["https://www.collegepollarchive.com/a",
+                                        "https://api.collegefootballdata.com/rankings?year=2026&seasonType=regular"]),
+                                BLOCKED, gw.eligible_domains(RIGHTS))
+    assert "current_season" in out and out["current_season"]["preseason"]["AP"]["sources"][-1].startswith("https://api.")
+    assert all(a["rule"] != "uncorroborated-preseason" for a in actions)
