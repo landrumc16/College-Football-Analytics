@@ -61,7 +61,8 @@ def walk(node, path, out, citation=False, provenance=False):
             out.append({"path": path, "publisher": hit, "citation": citation, "value": node})
 
 
-def scan(dirs):
+def scan(dirs, transform=None):
+    """Findings in every JSON file under dirs; with transform, in the commercial copy of each file instead."""
     findings = []
     for d in dirs:
         for f in sorted(Path(d).rglob("*.json")):
@@ -69,6 +70,8 @@ def scan(dirs):
                 data = json.loads(f.read_text())
             except (OSError, ValueError):
                 continue
+            if transform and "knowledge" not in f.parts:     # research records are judged as the Institute holds them
+                data = transform(data)
             hits = []
             walk(data, "", hits)
             findings += [dict(h, file=str(f.relative_to(ROOT) if f.is_absolute() and ROOT in f.parents else f)) for h in hits]
@@ -119,15 +122,29 @@ def main(argv=None):
         print(f"commercial guard: switch {switch} missing", file=sys.stderr)
         return 1
     args.require_clean = args.require_clean or active     # once advertising is active, a finding always fails
-    findings = scan(args.dirs)
+    # Institute-first architecture (owner-approved 2026-12-29): the Institute keeps original provenance; what must be
+    # clean once advertising is active is the commercial copy, which the commercial gateway produces at the commercial
+    # boundary. The gateway's own unhandled findings (every publisher in operations/source-rights.json) also fail.
+    transform, gateway_unhandled = None, []
+    if active:
+        import commercial_gateway as gateway
+        rights = gateway.load_rights()
+        blocked = gateway.ineligible_publishers(rights)
+        transform = lambda doc: gateway.transform(doc, blocked)[0]  # noqa: E731
+        for d in args.dirs:
+            if (Path(d).resolve() / "knowledge").exists():
+                continue    # Institute research records are not published as such; the register covers their citations
+            gateway_unhandled += gateway.run(d, rights=rights)["unhandled"]
+    findings = scan(args.dirs, transform)
     scanned_root = any(Path(d).resolve() == (ROOT / "data").resolve() for d in args.dirs)
     findings, problems = apply_register(findings) if scanned_root else (findings, [])
     block = blocking(findings)
     files = sorted({f["file"] for f in block})
-    print(json.dumps({"advertising_active": active, "restricted_provenance": len(block), "citations": len(findings) - len(block),
+    print(json.dumps({"advertising_active": active, "judged": "commercial copy" if active else "Institute data", "restricted_provenance": len(block), "citations": len(findings) - len(block),
                       "registered_citations": sum(1 for f in findings if f.get("registered")), "register_problems": problems,
-                      "files": files, "examples": [{k: v for k, v in f.items() if k != "value"} for f in block[:10]]}, indent=2))
-    return 1 if (args.require_clean and block) or problems else 0
+                      "files": files, "examples": [{k: v for k, v in f.items() if k != "value"} for f in block[:10]],
+                      **({"gateway_unhandled": gateway_unhandled[:20]} if active else {})}, indent=2))
+    return 1 if (args.require_clean and block) or problems or gateway_unhandled else 0
 
 
 if __name__ == "__main__":
