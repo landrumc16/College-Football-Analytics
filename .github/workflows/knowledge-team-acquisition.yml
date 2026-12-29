@@ -38,6 +38,10 @@ jobs:
           if [ "$visibility" != "private" ] && [ "$visibility" != "internal" ]; then echo "snapshot store not private ($visibility)"; exit 1; fi
           git clone -q "https://x-access-token:${TOKEN}@github.com/${SNAPSHOT_REPO}.git" "$RUNNER_TEMP/private-store" 2>&1 | sed "s/${TOKEN}/***/g"
           echo "RAW_STORE=$RUNNER_TEMP/private-store/foundation-team-acquisition" >> "$GITHUB_ENV"
+      - name: Restore the normalized files from the private store (fail closed)
+        run: |
+          if [ -z "${RAW_STORE:-}" ]; then echo 'Private store not configured: normalized files cannot be kept privately'; exit 1; fi
+          python scripts/private_store.py restore --store "$RUNNER_TEMP/private-store"
       - name: Acquire (shared quota ledger, supplemental level)
         env:
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
@@ -59,10 +63,20 @@ jobs:
             git push -q origin HEAD:main 2>&1 | sed "s/${TOKEN}/***/g"
           fi
       - name: Commit derived team-level files to the foundation branch
+        shell: bash
+        env:
+          TOKEN: ${{ secrets.CFBD_SNAPSHOT_TOKEN }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/knowledge/acquired
+          # CFBD normalized responses stay private (docs/COMMERCIAL-READINESS.md B6): store first, then commit the manifest.
+          python scripts/private_store.py manifest
+          python scripts/private_store.py copy --store "$RUNNER_TEMP/private-store"
+          (cd "$RUNNER_TEMP/private-store" && git config user.name 'github-actions[bot]' \
+            && git config user.email '41898282+github-actions[bot]@users.noreply.github.com' \
+            && git add normalized-acquired && { git diff --cached --quiet || git commit -q -m "Normalized acquisition files (run ${GITHUB_RUN_ID})"; } \
+            && git push -q origin HEAD:main 2>&1 | sed "s/${TOKEN}/***/g")
+          git add data/knowledge/acquired-manifest.json
           if git diff --cached --quiet; then echo 'Nothing acquired'; exit 1; fi
           git commit -q -m "Approved team-level acquisition: derived files and receipt (run ${GITHUB_RUN_ID})"
           for attempt in 1 2 3 4; do

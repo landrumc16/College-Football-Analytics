@@ -26,3 +26,5 @@ build/knowledge/
 web/public/knowledge/*
 !web/public/knowledge/manifest.json
 !web/public/knowledge/facts.json
+# CFBD normalized responses: private snapshot store only (B6); restored by CI from the manifest
+data/knowledge/acquired/
