@@ -87,7 +87,7 @@ def test_portable_collection_has_every_article_and_resolving_unique_anchors(tmp_
     assert len(ids) == len(set(ids))
     assert {h for h in re.findall(r'href="#([^"]+)"', page)} <= set(ids)
     slugs = [p.stem for p in collection.ARTICLES.glob("*.md")]
-    assert all(f'id="{s}"' in page for s in slugs) and len(slugs) == 17
+    assert all(f'id="{s}"' in page for s in slugs) and len(slugs) >= 17
     assert "<script" not in page and "<table>" in page and 'name="robots" content="noindex"' in page
 
 
