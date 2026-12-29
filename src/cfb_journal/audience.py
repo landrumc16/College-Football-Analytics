@@ -9,6 +9,8 @@ interest that never reaches Wikipedia. Automated agents are excluded (agent=user
   python -m cfb_journal.audience history             fetch monthly pageviews (2015-07 on) and article edits by
                                                      registered and anonymous users (2016 on) for every program
   python -m cfb_journal.audience durability FILE     sustained-versus-temporary analysis of a history file
+  python -m cfb_journal.audience clickstream MONTHS  search-engine arrivals and reader paths from the Wikimedia
+                                                     clickstream dumps (e.g. 2026-11,2026-06)
 
 History separates a standing audience from a passing one: a brand whose yearly rank holds for a decade is not the same
 asset as one whose views arrived with a single postseason. Article edits measure a different thing, the size of the
@@ -105,6 +107,57 @@ def history(opener=urllib.request.urlopen, pause=0.2):
             "programs": rows}
 
 
+CLICKSTREAM = "https://dumps.wikimedia.org/other/clickstream/{m}/clickstream-enwiki-{m}.tsv.gz"
+
+
+def clickstream_counts(lines, titles):
+    """From clickstream rows (prev, curr, type, n), per program article: arrivals by referrer class and the articles
+    readers go to next. Wikimedia publishes only pairs seen more than ten times in the month, so small flows are absent.
+
+    other-search is arrivals from external search engines: the only free, permitted measure of search demand found."""
+    wanted = {t.replace(" ", "_"): s for s, t in titles.items()}
+    out = {s: {"arrivals": {}, "next": {}, "from": {}} for s in titles}
+    for line in lines:
+        parts = line.rstrip("\n").split("\t")
+        if len(parts) != 4:
+            continue
+        prev, curr, kind, n = parts
+        n = int(n)
+        if curr in wanted:
+            row = out[wanted[curr]]
+            key = prev if prev.startswith("other-") else "wikipedia-link"
+            row["arrivals"][key] = row["arrivals"].get(key, 0) + n
+            if not prev.startswith("other-"):
+                row["from"][prev] = n
+        if prev in wanted and kind == "link":
+            out[wanted[prev]]["next"][curr] = n
+    for row in out.values():
+        row["arrivals_total"] = sum(row["arrivals"].values())
+        row["search_share"] = round(row["arrivals"].get("other-search", 0) / row["arrivals_total"], 3) if row["arrivals_total"] else None
+        row["next"] = dict(sorted(row["next"].items(), key=lambda kv: -kv[1])[:15])
+        row["from"] = dict(sorted(row["from"].items(), key=lambda kv: -kv[1])[:8])
+    return out
+
+
+def clickstream(months, opener=urllib.request.urlopen):
+    import gzip
+    import io
+    titles = json.loads(TITLES.read_text())["titles"]
+    result = {}
+    for month in months:
+        url = CLICKSTREAM.format(m=month)
+        request = urllib.request.Request(url, headers={"User-Agent": AGENT})
+        try:
+            with opener(request, timeout=120) as response:
+                lines = io.TextIOWrapper(gzip.GzipFile(fileobj=response), encoding="utf-8", errors="replace")
+                result[month] = {"url": url, "status": 200, "programs": clickstream_counts(lines, titles)}
+        except urllib.error.HTTPError as error:
+            result[month] = {"url": url, "status": error.code, "programs": None}
+    return {"source": "Wikimedia Foundation, English Wikipedia clickstream (monthly, pairs with more than 10 "
+                      "transitions), CC0", "retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "months": result}
+
+
 def _ranks(values):
     known = sorted((s for s, v in values.items() if v is not None), key=lambda s: -values[s])
     return {s: n for n, s in enumerate(known, 1)}
@@ -199,7 +252,7 @@ def rank(doc):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("action", choices=["collect", "rank", "history", "durability"])
+    ap.add_argument("action", choices=["collect", "rank", "history", "durability", "clickstream"])
     ap.add_argument("file", nargs="?", type=Path)
     args = ap.parse_args(argv)
     if args.action == "history":
@@ -210,6 +263,14 @@ def main(argv=None):
         # Artifacts cannot be downloaded from every review environment, so the log carries the derived analysis.
         for school, row in durability(doc)["programs"].items():
             print("DURABILITY\t" + json.dumps({"school": school, **row}, separators=(",", ":")))
+        return 0
+    if args.action == "clickstream":
+        doc = clickstream([m.strip() for m in str(args.file).split(",") if m.strip()])
+        (ROOT / "research/journal/audience/wikipedia-clickstream.json").write_text(json.dumps(doc, indent=1) + "\n")
+        for month, block in doc["months"].items():
+            print(json.dumps({"month": month, "status": block["status"]}))
+            for school, row in (block["programs"] or {}).items():
+                print("CLICKSTREAM\t" + json.dumps({"month": month, "school": school, **row}, separators=(",", ":")))
         return 0
     if args.action == "durability":
         print(json.dumps(durability(json.loads((args.file or HISTORY_OUT).read_text())), indent=1))

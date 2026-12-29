@@ -1,0 +1,40 @@
+{
+ "version": 1,
+ "purpose": "Spoken forms for narration (browser speech and offline synthesis). Applied as whole-word replacements before text reaches a voice. Entries marked verify are best available guesses and are listed as limitations.",
+ "replacements": [
+  {"text": "Texas A&M", "say": "Texas A and M"},
+  {"text": "A&M", "say": "A and M"},
+  {"text": "C6H0", "say": "C six H zero"},
+  {"text": "IAAUS", "say": "I triple A U S"},
+  {"text": "NCAA", "say": "N C double A"},
+  {"text": "TCU", "say": "T C U"},
+  {"text": "LSU", "say": "L S U"},
+  {"text": "USC", "say": "U S C"},
+  {"text": "UCF", "say": "U C F"},
+  {"text": "BYU", "say": "B Y U"},
+  {"text": "SMU", "say": "S M U"},
+  {"text": "UTEP", "say": "you-tep"},
+  {"text": "UTSA", "say": "U T S A"},
+  {"text": "UNLV", "say": "U N L V"},
+  {"text": "UConn", "say": "you-con"},
+  {"text": "CFP", "say": "College Football Playoff"},
+  {"text": "Bevo", "say": "Bee-voh"},
+  {"text": "Alcalde", "say": "al-KAHL-day"},
+  {"text": "Rockne", "say": "ROCK-nee"},
+  {"text": "Dorais", "say": "dor-AY", "verify": true},
+  {"text": "Cochems", "say": "KOH-chems", "verify": true},
+  {"text": "Cawthon", "say": "CAW-thun", "verify": true},
+  {"text": "Heisman", "say": "HIZE-man"},
+  {"text": "Ganfield", "say": "GAN-feeld"},
+  {"text": "Matadors", "say": "MAT-uh-dors"},
+  {"text": "Ole Miss", "say": "Ole Miss"},
+  {"text": "Hawai'i", "say": "Hawaii"},
+  {"text": "San José", "say": "San Hosay"}
+ ],
+ "patterns": [
+  {"pattern": "\\b(\\d{1,3})-(\\d{1,3})\\b", "say": "\\1 to \\2", "note": "scores and records: 35-13 is read 35 to 13"},
+  {"pattern": "\\b(\\d+)-yard\\b", "say": "\\1 yard", "note": "59-yard pass"},
+  {"pattern": "\\$([\\d,]+)", "say": "\\1 dollars"},
+  {"pattern": "\\bNo\\. (\\d+)\\b", "say": "number \\1"}
+ ]
+}

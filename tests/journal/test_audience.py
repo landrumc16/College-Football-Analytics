@@ -105,3 +105,17 @@ def test_rate_limited_requests_are_retried_then_reported(monkeypatch):
         raise urllib.error.HTTPError(request.full_url, 404, "missing", {}, None)
 
     assert audience._get("https://x", gone) == (404, None)
+
+
+def test_clickstream_counts_search_arrivals_and_next_articles():
+    rows = ["other-search\tTexas_Tech_Red_Raiders_football\texternal\t600\n",
+            "other-empty\tTexas_Tech_Red_Raiders_football\texternal\t300\n",
+            "Big_12_Conference\tTexas_Tech_Red_Raiders_football\tlink\t100\n",
+            "Texas_Tech_Red_Raiders_football\tMasked_Rider\tlink\t40\n",
+            "Texas_Tech_Red_Raiders_football\tJones_AT&T_Stadium\tlink\t55\n",
+            "malformed line\n"]
+    out = audience.clickstream_counts(rows, {"Texas Tech": "Texas Tech Red Raiders football", "Utah": "Utah Utes football"})
+    tt = out["Texas Tech"]
+    assert tt["arrivals_total"] == 1000 and tt["search_share"] == 0.6
+    assert list(tt["next"]) == ["Jones_AT&T_Stadium", "Masked_Rider"] and tt["from"] == {"Big_12_Conference": 100}
+    assert out["Utah"]["arrivals_total"] == 0 and out["Utah"]["search_share"] is None
