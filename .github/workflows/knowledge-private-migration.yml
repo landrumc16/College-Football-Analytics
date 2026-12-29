@@ -14,6 +14,10 @@ concurrency:
   group: knowledge-private-migration
   cancel-in-progress: false
 
+defaults:
+  run:
+    shell: bash      # -eo pipefail: a failed command before a pipe fails the step
+
 jobs:
   migrate:
     runs-on: ubuntu-24.04
@@ -56,16 +60,24 @@ jobs:
         run: |
           git clone -q "https://x-access-token:${TOKEN}@github.com/${SNAPSHOT_REPO}.git" "$RUNNER_TEMP/fresh" 2>&1 | sed "s/${TOKEN}/***/g"
           python scripts/private_store.py verify --dir "$RUNNER_TEMP/fresh/normalized-acquired" | tee verify-receipt.json
-      - name: Parallel test - catalog from the repository copy and from the restored copy
-        if: hashFiles('data/knowledge/acquired-manifest.json') != ''
+      - name: Parallel test - catalog from the repository copy, from the restored copy, and without the files
+        # Catalog files carry build timestamps, so the comparison is the content fingerprint (every record's id,
+        # version, hash and kind) and the verified counts. A build without the files must differ (the build reads them).
         run: |
-          if [ ! -d data/knowledge/acquired ]; then echo 'Repository copy removed; restore check only'; \
-            python scripts/private_store.py restore --store "$RUNNER_TEMP/fresh" | tee restore-receipt.json; exit $?; fi
-          python -m cfa_knowledge build --root "$RUNNER_TEMP/kb-repository" > /dev/null
+          compare='import json,sys; a,b=(json.load(open(f)) for f in sys.argv[1:3]); same=(a["fingerprint"],a["counts"])==(b["fingerprint"],b["counts"]); print(json.dumps({"same": same, "fingerprints": [a["fingerprint"], b["fingerprint"]]})); sys.exit(0 if same == (sys.argv[3] == "same") else 1)'
+          if [ ! -d data/knowledge/acquired ]; then
+            echo 'Repository copy removed; restore check only'
+            python scripts/private_store.py restore --store "$RUNNER_TEMP/fresh" | tee restore-receipt.json
+            exit 0
+          fi
+          python -m cfa_knowledge build --root "$RUNNER_TEMP/kb-repository" > kb-repository.json
           mv data/knowledge/acquired "$RUNNER_TEMP/repository-copy"
+          python -m cfa_knowledge build --root "$RUNNER_TEMP/kb-without" > kb-without.json
           python scripts/private_store.py restore --store "$RUNNER_TEMP/fresh" | tee restore-receipt.json
-          python -m cfa_knowledge build --root "$RUNNER_TEMP/kb-restored" > /dev/null
-          diff -r "$RUNNER_TEMP/kb-repository" "$RUNNER_TEMP/kb-restored" && echo 'Catalogs identical' | tee parallel-receipt.txt
+          python -m cfa_knowledge build --root "$RUNNER_TEMP/kb-restored" > kb-restored.json
+          python -c "$compare" kb-repository.json kb-without.json differ | tee control-receipt.json
+          python -c "$compare" kb-repository.json kb-restored.json same | tee parallel-receipt.json
+          echo 'Catalogs identical'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -74,6 +86,7 @@ jobs:
             copy-receipt.json
             verify-receipt.json
             restore-receipt.json
-            parallel-receipt.txt
+            control-receipt.json
+            parallel-receipt.json
           if-no-files-found: ignore
           retention-days: 90
