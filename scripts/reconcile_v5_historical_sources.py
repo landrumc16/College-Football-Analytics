@@ -215,6 +215,8 @@ def hype_counts(poll_history, team, seasons):
 CURRENT_SEASON = 2026
 PRESEASON_2026 = ROOT / 'research/archive/polls/poll-2026-preseason.json'
 FINAL_2026 = ROOT / 'research/archive/polls/poll-snapshots-2026.json'
+# CFBD's week-1 polls, recorded by poll_refresh.capture_preseason: cited only for a poll that agrees on every rank.
+PRESEASON_2026_CFBD = ROOT / 'research/archive/polls/poll-2026-preseason-cfbd.json'
 LATEST_POLLS = ROOT / 'data/poll-2026-snapshot.json'
 LATEST_POLLS_SOURCE = 'https://api.collegefootballdata.com/rankings?year=2026&seasonType=regular'
 REPORT_SOURCE = 'https://github.com/landrumc16/College-Football-Analytics/blob/main/data/season-2026-report.json'
@@ -256,9 +258,16 @@ def current_season_polls(eligible):
         ending_source, digest_path = LATEST_POLLS_SOURCE, LATEST_POLLS
     ending = {label: _top25(rows, eligible, f'2026 {label} {status}') for label, rows in ending.items()}
     digest = hashlib.sha256(PRESEASON_2026.read_bytes() + digest_path.read_bytes()).hexdigest()
+    corroboration = read(PRESEASON_2026_CFBD) if PRESEASON_2026_CFBD.exists() else {'polls': {}}
+    if corroboration['polls']:
+        digest = hashlib.sha256(digest.encode() + PRESEASON_2026_CFBD.read_bytes()).hexdigest()
+    def preseason_sources(label):
+        urls = [s['url'] for s in archive['polls'][label]['sources']]
+        agreed = (corroboration['polls'].get(label) or {}).get('agrees_with_archive') is True
+        return urls + [corroboration['source_url']] if agreed else urls
     meta = {'season': CURRENT_SEASON, 'status': status, 'hype_period': [2016, CURRENT_SEASON],
             'preseason': {label: {'released': archive['polls'][label]['released'],
-                                  'sources': [s['url'] for s in archive['polls'][label]['sources']]} for label in ('AP', 'Coaches')},
+                                  'sources': preseason_sources(label)} for label in ('AP', 'Coaches')},
             'season_ending': latest, 'season_ending_source': ending_source}
     # Reporting-period labels shown above the tables (data, not page code).
     meta['labels'] = {'completed': f'Completed seasons 2016–{CURRENT_SEASON - 1}.',
