@@ -1,0 +1,36 @@
+{
+  "batch_id": "ai-20261230T053929Z-bfecf7f12022",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Houston",
+        "away_score": 16,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "big12sports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://big12sports.com",
+            "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874426,
+        "home": "Oregon",
+        "home_score": 38,
+        "independent_families": [
+          "big12sports.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-30T05:39:29.447308+00:00",
+        "overtime": false,
+        "published_at": "2026-12-30T05:39:29.447308+00:00",
+        "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      }
+    }
+  ]
+}
