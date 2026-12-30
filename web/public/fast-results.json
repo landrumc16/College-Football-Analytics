@@ -50,7 +50,8 @@
     "ai-20261229T013933Z-d132ec63087c": "5571cb6af640201f45df311cb446d9b2259f5d696a082a8b400c5c5489f9a0a4",
     "ai-20261229T234836Z-00a59a3d2594": "d99c9754ba172c3b6c2e5a8267c4f06d2e3ce156735068da26024a52fb3d0a89",
     "ai-20261230T020936Z-a42ce2ff13af": "ff576d9493f0ad84776c858ed7b6bb33e8beb46cc751e2243c2a098b1899a017",
-    "ai-20261230T053929Z-bfecf7f12022": "544ab98560d445aced4043b625c951b233ce17a211c55f311de4ea22ce7265f7"
+    "ai-20261230T053929Z-bfecf7f12022": "544ab98560d445aced4043b625c951b233ce17a211c55f311de4ea22ce7265f7",
+    "ai-20261230T204617Z-461e4a2dcda9": "b28cd4818fa02dc52173c285a8ccadc2814bc51e139c3b48ac1650b454118e47"
   },
   "events": [
     {
@@ -1112,20 +1113,20 @@
       }
     },
     {
+      "away": "Houston",
+      "away_score": 16,
+      "basic_stats": {},
       "game_id": 401874426,
       "home": "Oregon",
-      "away": "Houston",
       "home_score": 38,
-      "away_score": 16,
-      "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
-      "observed_at": "2026-12-30T05:39:29.447308+00:00",
-      "status": "provisional",
-      "basic_stats": {},
-      "statistics_verified": false,
-      "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
-      "verified_at": null,
-      "statistics_pending": true,
       "model_ingestion_allowed": false,
+      "observed_at": "2026-12-30T05:39:29.447308+00:00",
+      "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
       "display": {
         "label": "Provisional Final",
         "note": "Statistics pending.",
@@ -1133,9 +1134,44 @@
           "Houston: 9\u20134, postseason 0\u20131 (provisional) \u00b7 Oregon: 9\u20134, postseason 1\u20130 (provisional)"
         ]
       }
+    },
+    {
+      "game_id": 401874427,
+      "home": "Auburn",
+      "away": "Louisville",
+      "home_score": 61,
+      "away_score": 17,
+      "source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+      "observed_at": "2026-12-30T20:46:17.959811+00:00",
+      "status": "confirmed",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+      "verified_at": "2026-12-30T20:46:17.959811+00:00",
+      "statistics_pending": true,
+      "model_ingestion_allowed": true,
+      "score_confirmation": {
+        "tier": "two_official_sources",
+        "publishers": [
+          "gocards.com",
+          "theacc.com"
+        ],
+        "confirmed_at": "2026-12-30T20:46:17.959811+00:00"
+      },
+      "verified_by": "two_official_sources",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "display": {
+        "label": "Verified Final \u2014 Two Official Sources",
+        "note": "Statistics await CFBD.",
+        "lines": [
+          "Louisville: 8\u20135, postseason 0\u20131 \u00b7 Auburn: 9\u20134, postseason 1\u20130"
+        ]
+      }
     }
   ],
-  "generated_at": "2026-12-30T05:39:29.447308+00:00",
+  "generated_at": "2026-12-30T20:46:17.959811+00:00",
   "processed_batch_ids": [
     "ai-20261129T060959Z-93eec732b262",
     "ai-20261129T062005Z-367427e7861b",
@@ -1187,9 +1223,10 @@
     "ai-20261229T013933Z-d132ec63087c",
     "ai-20261229T234836Z-00a59a3d2594",
     "ai-20261230T020936Z-a42ce2ff13af",
-    "ai-20261230T053929Z-bfecf7f12022"
+    "ai-20261230T053929Z-bfecf7f12022",
+    "ai-20261230T204617Z-461e4a2dcda9"
   ],
-  "revision": 691,
+  "revision": 692,
   "schema_version": 1,
   "records": {
     "Alabama": {
@@ -1217,9 +1254,11 @@
       "provisional_games": 0
     },
     "Auburn": {
-      "wins": 8,
+      "wins": 9,
       "losses": 4,
-      "provisional_games": 0
+      "provisional_games": 0,
+      "postseason_wins": 1,
+      "postseason_losses": 0
     },
     "Baylor": {
       "wins": 6,
@@ -1277,8 +1316,10 @@
     },
     "Louisville": {
       "wins": 8,
-      "losses": 4,
-      "provisional_games": 0
+      "losses": 5,
+      "provisional_games": 0,
+      "postseason_wins": 0,
+      "postseason_losses": 1
     },
     "Mississippi State": {
       "wins": 5,

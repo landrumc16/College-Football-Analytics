@@ -50,7 +50,8 @@
     "ai-20261229T013933Z-d132ec63087c": "5571cb6af640201f45df311cb446d9b2259f5d696a082a8b400c5c5489f9a0a4",
     "ai-20261229T234836Z-00a59a3d2594": "d99c9754ba172c3b6c2e5a8267c4f06d2e3ce156735068da26024a52fb3d0a89",
     "ai-20261230T020936Z-a42ce2ff13af": "ff576d9493f0ad84776c858ed7b6bb33e8beb46cc751e2243c2a098b1899a017",
-    "ai-20261230T053929Z-bfecf7f12022": "544ab98560d445aced4043b625c951b233ce17a211c55f311de4ea22ce7265f7"
+    "ai-20261230T053929Z-bfecf7f12022": "544ab98560d445aced4043b625c951b233ce17a211c55f311de4ea22ce7265f7",
+    "ai-20261230T204617Z-461e4a2dcda9": "b28cd4818fa02dc52173c285a8ccadc2814bc51e139c3b48ac1650b454118e47"
   },
   "events": [
     {
@@ -804,9 +805,37 @@
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
+    },
+    {
+      "away": "Louisville",
+      "away_score": 17,
+      "basic_stats": {},
+      "game_id": 401874427,
+      "home": "Auburn",
+      "home_score": 61,
+      "model_ingestion_allowed": true,
+      "observed_at": "2026-12-30T20:46:17.959811+00:00",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "score_confirmation": {
+        "confirmed_at": "2026-12-30T20:46:17.959811+00:00",
+        "publishers": [
+          "gocards.com",
+          "theacc.com"
+        ],
+        "tier": "two_official_sources"
+      },
+      "source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_pending": true,
+      "statistics_source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_verified": false,
+      "status": "confirmed",
+      "verified_at": "2026-12-30T20:46:17.959811+00:00",
+      "verified_by": "two_official_sources"
     }
   ],
-  "generated_at": "2026-12-30T05:39:29.447308+00:00",
+  "generated_at": "2026-12-30T20:46:17.959811+00:00",
   "history": [
     {
       "authoritative": false,
@@ -27182,6 +27211,77 @@
         "verified_at": null
       },
       "revision": 691
+    },
+    {
+      "authoritative": false,
+      "id": "45e6dd25dcd82ce3321d5504e7d6cea6ee767c60ddf396d7678a08f3790a7d24",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Louisville",
+        "away_score": 17,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "gocards.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://gocards.com",
+            "url": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "theacc.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theacc.com",
+            "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874427,
+        "home": "Auburn",
+        "home_score": 61,
+        "independent_families": [
+          "gocards.com",
+          "theacc.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-30T20:46:17.959811+00:00",
+        "overtime": false,
+        "published_at": "2026-12-30T20:46:17.959811+00:00",
+        "source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+        "status": "final"
+      },
+      "result": {
+        "away": "Louisville",
+        "away_score": 17,
+        "basic_stats": {},
+        "game_id": 401874427,
+        "home": "Auburn",
+        "home_score": 61,
+        "model_ingestion_allowed": true,
+        "observed_at": "2026-12-30T20:46:17.959811+00:00",
+        "reconciliation": {
+          "status": "awaiting_cfbd_statistics"
+        },
+        "score_confirmation": {
+          "confirmed_at": "2026-12-30T20:46:17.959811+00:00",
+          "publishers": [
+            "gocards.com",
+            "theacc.com"
+          ],
+          "tier": "two_official_sources"
+        },
+        "source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_pending": true,
+        "statistics_source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_verified": false,
+        "status": "confirmed",
+        "verified_at": "2026-12-30T20:46:17.959811+00:00",
+        "verified_by": "two_official_sources"
+      },
+      "revision": 692
     }
   ],
   "processed_batch_ids": [
@@ -27235,8 +27335,9 @@
     "ai-20261229T013933Z-d132ec63087c",
     "ai-20261229T234836Z-00a59a3d2594",
     "ai-20261230T020936Z-a42ce2ff13af",
-    "ai-20261230T053929Z-bfecf7f12022"
+    "ai-20261230T053929Z-bfecf7f12022",
+    "ai-20261230T204617Z-461e4a2dcda9"
   ],
-  "revision": 691,
+  "revision": 692,
   "schema_version": 1
 }
