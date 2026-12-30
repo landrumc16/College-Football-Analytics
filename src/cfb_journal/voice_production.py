@@ -12,6 +12,7 @@ Maya1 runs in llama.cpp (converted from the same weights) because it is several 
 """
 from __future__ import annotations
 
+import gc
 import hashlib
 import json
 import os
@@ -228,6 +229,12 @@ def revisions(names):
     return out
 
 
+def memory(label):
+    rows = dict(line.split(":") for line in Path("/proc/meminfo").read_text().splitlines())
+    free, swap = (round(int(rows[k].split()[0]) / 1e6, 1) for k in ("MemAvailable", "SwapFree"))
+    print(f"MEMORY\t{label}: {free} GB available, {swap} GB swap free", flush=True)
+
+
 def take(voice, judge, text, seed, **kw):
     start = time.time()
     wav, info = voice.speak(text, seed, **kw)
@@ -258,6 +265,7 @@ def experiment(persona, reference_dir, out_dir):
     results = {"persona": persona, "audition_self_similarity": judge.self_similarity, "models": revisions(names), "takes": []}
     for name, make, kw in plans:
         voice = make()
+        memory(name)
         for n, text in enumerate(texts):
             try:
                 wav, rec = take(voice, judge, text, 100 + n, **kw)
@@ -269,6 +277,7 @@ def experiment(persona, reference_dir, out_dir):
             if wav is not None:
                 sf.write(out / f"{persona}--{name}--{n}.flac", wav, SR)
         del voice
+        gc.collect()  # two 1.7B models at once exhaust the runner's memory
     (out / f"{persona}--experiment.json").write_text(json.dumps(results, indent=1))
 
 
@@ -289,6 +298,7 @@ def article(persona, reference_dir, out_dir, takes=3):
         source = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
         voice, names = Qwen3(persona, reference, source), [source]
     ready = time.time()
+    memory("models loaded")
     floor = min(judge.self_similarity) - 0.12
     path = ROOT / f"research/journal/articles/{spec['article']}.md"
     audio, records, clock = [], [], 0.0

@@ -237,7 +237,10 @@ jobs:
           PY
           ls -l "$MAYA_GGUF_DIR"
       - name: Synthesize
-        run: /usr/bin/time -v python -m cfb_journal.voice_production "${MODE#voice-}" "$PERSONA" reference out
+        run: |
+          sudo fallocate -l 12G /voice-swap && sudo chmod 600 /voice-swap && sudo mkswap /voice-swap && sudo swapon /voice-swap || true
+          free -g
+          /usr/bin/time -v python -m cfb_journal.voice_production "${MODE#voice-}" "$PERSONA" reference out
       - name: Print the sealed review copy
         if: always()
         run: |
