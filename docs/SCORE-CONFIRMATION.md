@@ -13,7 +13,7 @@ later and reconciles. The goal is independence from any single data provider.
 | 3. Publish | Two independent official publishers stating the same final, with no conflict, make it **authoritative**: status `confirmed`, `verified_by: two_official_sources`, `verified_at`, publishers kept in `score_confirmation`. Labelled "Verified Final — Two Official Sources". A final with one official publisher stays `provisional`. | `rapid_results.transition` |
 | 4. Update | Team records, standings and the postseason bracket move at once. For a regular-season final, the rapid publication dispatches a refresh with `independent_results=true`. That refresh makes **no CFBD request**: it applies the verified official finals to the retained snapshot and recalculates ratings and forecasts with the unchanged methodology, but only when every FBS game due a result has one. | `independent_results due`, `refresh.py` (`CFBD_WITHHOLD`), `official_results.py` |
 | 5. Statistics | CFBD's comprehensive statistics come with the daily baseline refresh, not per game. The watcher spends no CFBD calls detecting an independently verified final. | `Watcher.adopt_independent_finals` |
-| 6. Reconcile | CFBD's score is compared with the independent one. Agreement is recorded as `reconciliation.status: cfbd_agreed`. A difference becomes `corrected`, shows CFBD's score, and keeps the independent score in `independent_verification`. The watcher also raises a correction when a CFBD check shows a different score. Both the independent verification and the CFBD reconciliation are archived permanently in `research/archive/rapid-confirmed`. | `rapid_results.transition`, `export_confirmed` |
+| 6. Reconcile | CFBD's score is compared with the independent one. Agreement is recorded (`reconciliation.status: cfbd_agreed`). A difference is **not assumed correct**: the final becomes `disputed` (`cfbd_disagrees_under_review`, "Final Under Review — Sources Disagree"). The independently verified score stays shown, and every report is kept in `competing_evidence`. The official calendars are re-read on the same bounded schedule. The review closes only when the sources agree: CFBD reports the independent score (`cfbd_revised_to_independent`), or two official publishers report CFBD's score (`official_sources_agree_with_cfbd`, shown as corrected). Independent verifications, reconciliations and review evidence are archived permanently in `research/archive/rapid-confirmed`. | `rapid_results.review`, `export_confirmed` |
 
 `python -m cfb_analytics.independent_results status` counts the published finals at each stage.
 
@@ -37,6 +37,7 @@ later and reconciles. The goal is independence from any single data provider.
 - A score that differs from one already shown is not verified in the same step; corroboration re-reads it.
 - Ratings recalculate from official finals only under the existing `official_results.py` rules, and
   `model.py`, `pipeline.py` and `predictions.py` are unchanged.
+- CFBD is never assumed correct against an independent verification; a disagreement is reviewed (step 6).
 - A result never changes a pregame forecast (`postseason.preserve_forecasts`, the V9/V10 forecast archives).
 
 ## Evidence
@@ -48,20 +49,34 @@ later and reconciles. The goal is independence from any single data provider.
 - In a watcher simulation, a game due a result costs 10 CFBD detection calls over 20 minutes. Once it is independently
   verified, it costs none (`tests/test_independent_results.py`).
 
-## Detailed statistics: alternatives investigated (2026-12-30)
+## The recalculation rule
 
-- Official school and conference calendars (`calendar.ashx/calendar.ics`) state the result and score only. The
-  American's calendar, for example, carries "W 39-38" and a TV line, with no box score.
-- Conference HTML schedule and box-score pages returned HTTP 403 to the Institute's declared crawler. That is not
-  bypassed.
-- The robots.txt files of several official hosts permit `/boxscore.aspx` paths for that crawler: the Mountain West,
-  the Sun Belt, the American, the MAC and the Big Ten. The pages exist on Sidearm-hosted school and conference sites.
-  Using them would add a new source type and new hosts, which is an owner decision on source restrictions. Nothing
-  was acquired.
-- NCAA.com is research-only, because its terms forbid commercial use. stats.ncaa.org is not an approved source.
+`official_results.py` does not wait for every game of a week. It blocks only while an FBS game is **more than 5 hours
+past kickoff** without a verified result, a CFBD disagreement, or a publisher conflict.
+- Games still in progress or not yet started do not block.
+- A slate's early games are therefore recalculated as soon as no kicked-off game is overdue.
+- In weeks 12–15, the last regular-season final of each week came 7–10 hours (median) after the others, but those
+  later games never blocked earlier recalculations unless one went unreported for 5 hours.
+- On the Nov 28 slate, every one of the 35 finals had an official result, so nothing was blocked.
 
-Until the owner approves a box-score source, CFBD remains the only source of comprehensive statistics. It is no
-longer a dependency for final scores, team records or the ratings that use them.
+The remaining delay is a game without any verified official result, typically a team whose calendar is not verified.
+Recalculating while leaving such a game out would publish ratings that omit a played game. That changes the inputs
+of the protected methodology, so it is **not implemented**. It is presented for owner decision instead, with two
+safe options:
+- improve calendar coverage (no protected change);
+- publish provisional recalculations labelled as missing named games (needs approval).
+
+## In a dispute, ratings
+
+Ratings refreshed from CFBD (the normal path) use CFBD's score, including for a game under review. Using the
+independent score, or holding the game out, until the review closes would change a protected input. That is also
+left for owner decision.
+
+## Detailed statistics
+
+See `docs/BOX-SCORE-SOURCES.md`, the owner-authorized investigation of official conference box scores. Until the
+owner approves a box-score source, CFBD remains the only source of comprehensive statistics. It is no longer a
+dependency for final scores, team records or the ratings that use them.
 
 Tests: `tests/test_independent_results.py`, `tests/test_score_corroboration.py`, `tests/test_rapid_acceptance.py`,
 `tests/test_rapid_production_replay.py`.

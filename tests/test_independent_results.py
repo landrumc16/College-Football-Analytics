@@ -62,10 +62,16 @@ def test_lifecycle_stages_distinguish_score_verification_from_statistics():
         event(2, verified_by=INDEPENDENT, reconciliation={'status': 'awaiting_cfbd_statistics'}),
         event(3, reconciliation={'status': 'cfbd_agreed'}, independent_verification={}),
         event(4, 'corrected', reconciliation={'status': 'cfbd_corrected'}),
-        event(5, 'disputed'), event(6)]}
+        event(5, 'disputed'), event(6),
+        event(7, 'disputed', verified_by=INDEPENDENT, reconciliation={'status': 'cfbd_disagrees_under_review'}),
+        event(8, verified_by=INDEPENDENT, reconciliation={'status': 'cfbd_revised_to_independent'}),
+        event(9, 'corrected', verified_by=INDEPENDENT, reconciliation={'status': 'official_sources_agree_with_cfbd'})]}
     assert ir.summary(results) == {'awaiting_second_official_source': 1, 'cfbd_corrected': 1, 'cfbd_verified': 1,
-                                   'disputed': 1, 'independently_verified_awaiting_cfbd_statistics': 1,
-                                   'independently_verified_cfbd_agreed': 1}
+                                   'cfbd_disagreement_under_review': 1, 'disputed': 1,
+                                   'independently_verified_awaiting_cfbd_statistics': 1,
+                                   'independently_verified_cfbd_agreed': 1,
+                                   'review_closed_cfbd_revised_to_independent': 1,
+                                   'review_closed_official_sources_agree_with_cfbd': 1}
 
 
 def test_watcher_spends_no_cfbd_calls_detecting_an_independently_verified_final():

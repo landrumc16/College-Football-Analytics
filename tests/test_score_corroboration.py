@@ -117,12 +117,71 @@ def test_cfbd_reconciliation_supersedes_the_official_confirmation():
     assert event['reconciliation'] == {'status': 'cfbd_agreed', 'reconciled_at': cfbd['observed_at']}
     assert event['independent_verification'] == {'home_score': 24, 'away_score': 14, 'verified_at': later.isoformat(),
                                                  'source': DUKE, 'publishers': ['goduke.com', 'theacc.com']}
-    # A CFBD score that differs is a discrepancy: CFBD's score is shown as corrected and the independent one is kept.
-    corrected = transition(state, dict(cfbd, home_score=27), SCHEDULE, {cfbd['source']: 'cfbd'}, authoritative=True)
+    assert event['verified_by'] == 'two_official_sources'           # so a later CFBD change is reviewed, not applied
+    assert public_snapshot(agreed, SCHEDULE)['events'][0]['display']['label'] == 'Verified Final'
+
+
+def verified_state():
+    state, attempts = single_source_state()
+    later = FIRST + timedelta(hours=4)
+    rows, _, _ = ar.research_round(SCHEDULE, state, researcher(official(DUKE, 24, 14), official(ACC, 24, 14)), later,
+                                   attempts=attempts, adapter='official_feeds')
+    return publish(state, rows), later
+
+
+def cfbd_row(at, home=24, away=14):
+    return {'kind': 'game_final', 'status': 'final', 'game_id': GAME['game_id'], 'home': 'Arizona', 'away': 'Duke',
+            'home_score': home, 'away_score': away, 'source': 'https://api.collegefootballdata.com/games',
+            'observed_at': at.isoformat(), 'published_at': at.isoformat()}
+
+
+CFBD_SOURCES = {'https://api.collegefootballdata.com/games': 'cfbd'}
+
+
+def test_cfbd_disagreement_is_reviewed_not_assumed_correct():
+    state, later = verified_state()
+    # CFBD reports 27-14 against the two official publishers' 24-14: the shown score does not change.
+    review = transition(state, cfbd_row(later + timedelta(days=1), 27), SCHEDULE, CFBD_SOURCES, authoritative=True)
+    event = review['events'][0]
+    assert (event['status'], event['home_score'], event['away_score']) == ('disputed', 24, 14)
+    assert event['model_ingestion_allowed'] is False and event['source'] == DUKE
+    assert event['reconciliation']['status'] == 'cfbd_disagrees_under_review'
+    assert [(e['source'], e['home_score']) for e in event['competing_evidence']] == [('cfbd', 27)]
+    assert event['independent_verification']['publishers'] == ['goduke.com', 'theacc.com']
+    public = public_snapshot(review, SCHEDULE)
+    assert public['events'][0]['display']['label'] == 'Final Under Review — Sources Disagree'
+    assert 'CFBD reports 14–27' in public['events'][0]['display']['note']
+    assert public['records']['Duke']['provisional_games'] == 1          # the record is marked until the review closes
+    # CFBD repeating its score is not new evidence: the review stays open, with both reports kept.
+    again = transition(review, cfbd_row(later + timedelta(days=2), 27), SCHEDULE, CFBD_SOURCES, authoritative=True)
+    assert again['events'][0]['status'] == 'disputed' and len(again['events'][0]['competing_evidence']) == 2
+    # A lone official re-read is kept as evidence and settles nothing.
+    lone = {**cfbd_row(later + timedelta(days=3), 27), 'source': ACC, 'confirmation_tier': 'official'}
+    sources = {ACC: 'official_feed', **CFBD_SOURCES}
+    lone_state = transition(again, lone, [dict(GAME, completed=True, home_score=27, away_score=14)], sources)
+    assert lone_state['events'][0]['status'] == 'disputed' and lone_state['events'][0]['home_score'] == 24
+    assert lone_state['events'][0]['competing_evidence'][-1]['source'] == 'official'
+
+
+def test_review_closes_only_when_the_sources_agree():
+    state, later = verified_state()
+    review = transition(state, cfbd_row(later + timedelta(days=1), 27), SCHEDULE, CFBD_SOURCES, authoritative=True)
+    # CFBD revises to the independently verified score.
+    revised = transition(review, cfbd_row(later + timedelta(days=2)), SCHEDULE, CFBD_SOURCES, authoritative=True)
+    event = revised['events'][0]
+    assert (event['status'], event['home_score'], event['model_ingestion_allowed']) == ('confirmed', 24, True)
+    assert event['reconciliation']['status'] == 'cfbd_revised_to_independent'
+    assert [e['home_score'] for e in event['competing_evidence']] == [27, 24]
+    # Or two official publishers revise to CFBD's score: CFBD's score becomes the authoritative correction.
+    two = {**cfbd_row(later + timedelta(days=2), 27), 'source': ACC, 'confirmation_tier': 'two_source',
+           'evidence': [{'family': f, 'official_final': True, 'vetted': True} for f in ('goduke.com', 'theacc.com')]}
+    sources = {ACC: 'official_feed', **CFBD_SOURCES}
+    corrected = transition(review, two, [dict(GAME, completed=True, home_score=27, away_score=14)], sources)
     event = corrected['events'][0]
-    assert (event['status'], event['home_score'], event['reconciliation']['status']) == ('corrected', 27, 'cfbd_corrected')
-    assert event['independent_verification']['home_score'] == 24
-    assert any(h['result'].get('verified_by') == 'two_official_sources' for h in corrected['history'])   # kept forever
+    assert (event['status'], event['home_score'], event['model_ingestion_allowed']) == ('corrected', 27, True)
+    assert event['reconciliation']['status'] == 'official_sources_agree_with_cfbd'
+    assert event['independent_verification']['home_score'] == 24       # the original verification is kept
+    assert all(h['result'].get('competing_evidence') is not None for h in corrected['history'][-2:])
 
 
 def test_a_later_disagreeing_official_report_disputes_but_never_replaces_a_verified_final():
@@ -146,3 +205,32 @@ def test_feed_contract_accepts_the_independently_verified_final():
     shown = json.loads(json.dumps(public_snapshot(publish(state, rows), SCHEDULE)))['events'][0]
     assert shown['status'] == 'confirmed' and shown['verified_at'] and shown['model_ingestion_allowed'] is True
     assert isinstance(shown['statistics_pending'], bool)
+
+
+def test_a_final_under_cfbd_review_is_re_read_within_the_same_bounds():
+    state, later = verified_state()
+    review = transition(state, cfbd_row(later + timedelta(days=1), 27), SCHEDULE, CFBD_SOURCES, authoritative=True)
+    completed = [dict(GAME, completed=True, home_score=27, away_score=14)]
+    at = later + timedelta(days=1, hours=1)
+    assert [g['game_id'] for g in ar.corroboration_due(completed, review, at)] == [GAME['game_id']]
+    key = 'corroborate:' + str(GAME['game_id'])
+    assert ar.corroboration_due(completed, review, at, {key: {'last': at.isoformat(), 'count': 1}}) == []
+    assert ar.corroboration_due(completed, state, at) == []            # a verified final without a dispute is not
+
+
+def test_under_review_two_official_publishers_revising_to_cfbd_are_published_as_evidence():
+    state, later = verified_state()
+    review = transition(state, cfbd_row(later + timedelta(days=1), 27), SCHEDULE, CFBD_SOURCES, authoritative=True)
+    completed = [dict(GAME, completed=True, home_score=27, away_score=14)]
+    at = later + timedelta(days=1, hours=1)
+    rows, ledger, _ = ar.research_round(completed, review, researcher(official(DUKE, 27, 14), official(ACC, 27, 14)), at,
+                                        adapter='official_feeds')
+    assert [(d['decision'], d['corroboration']) for d in ledger] == [('publish', True)]
+    sources = {**ar.authorized_sources({'enabled': True, 'adapters': {'official_feeds': True}}, rows), **CFBD_SOURCES}
+    event = transition(review, rows[0], completed, sources)['events'][0]
+    assert (event['status'], event['home_score']) == ('corrected', 27)
+    assert event['reconciliation']['status'] == 'official_sources_agree_with_cfbd'
+    # A third score from the officials is neither the shown score nor CFBD's: not published.
+    rows, ledger, _ = ar.research_round(completed, review, researcher(official(DUKE, 30, 14), official(ACC, 30, 14)), at,
+                                        adapter='official_feeds')
+    assert rows == [] and ledger[0]['decision'] == 'corroboration_pending'
