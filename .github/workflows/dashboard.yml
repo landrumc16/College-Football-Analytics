@@ -769,6 +769,15 @@ jobs:
           else
             echo "::warning::prediction explanations not refreshed; keeping the committed file"
           fi
+      - name: Publish school intelligence pages from the final deployed data
+        run: |
+          # Crawlable per-school pages built only from files already in web/dist plus the forecast ledger (no new data or
+          # model). A failure withholds the pages and never blocks the core publication.
+          if ! python -m cfb_analytics.school_pages --site web/dist; then
+            rm -rf web/dist/schools web/dist/schools.html
+            cp web/public/sitemap.xml web/dist/sitemap.xml
+            echo "::warning::school pages unavailable; core report publication remains independent"
+          fi
       - name: Preserve V2 research summary for deployment verification
         uses: actions/upload-artifact@v4
         with:

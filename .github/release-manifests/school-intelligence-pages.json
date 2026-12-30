@@ -1,0 +1,10 @@
+{
+  "release": "Standing development authority (AGENTS.md, 2026-12-24) and the owner's commercial direction (2026-12-30): crawlable school intelligence pages generated at deploy from already-published files and the pregame forecast ledger; no engine, prediction, rating, data or methodology change",
+  "head_ref": "feat/school-intelligence-pages",
+  "added_files": {
+    "src/cfb_analytics/school_pages.py": "Generator for schools.html and schools/<slug>.html from the deployed site's files and the existing ledger selection (model_accountability.ledger_rows); writes only into the deploy output"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {}
+}
