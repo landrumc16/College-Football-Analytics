@@ -465,12 +465,28 @@ def archive(season, data):
     return data
 
 
-def publish_index():
+def verified_current_snapshot(snapshot, roster, inbox, *, now=None):
+    """Reuse the same official-results readiness gate as the season report, without provider calls."""
+    from .official_results import apply, eligible_finals
+    finals, disputed = eligible_finals(inbox)
+    return apply(snapshot, finals, {t["name"] for t in roster}, now=now, disputed=disputed)
+
+
+def publish_index(input_updates=None):
+    # Keep the latest input-status receipt separately from the assessment: an incomplete
+    # input must not rewrite an existing recap or advance its generated_at.
+    index = PUBLIC / "index.json"
+    prior = json.loads(index.read_text()) if index.exists() else {}
+    statuses = {s["season"]: s["input_status"] for s in prior.get("seasons", []) if "input_status" in s}
+    statuses.update(input_updates or {})
     seasons = []
     for p in sorted(PUBLIC.glob("[0-9][0-9][0-9][0-9].json")):
         d = json.loads(p.read_text())
-        seasons.append({"season": d["season"], "status": d["status"], "archived_at": d.get("archived_at"),
-                        "generated_at": d["generated_at"], "withheld": d.get("withheld")})
+        entry = {"season": d["season"], "status": d["status"], "archived_at": d.get("archived_at"),
+                 "generated_at": d["generated_at"], "withheld": d.get("withheld")}
+        if d["season"] in statuses:
+            entry["input_status"] = statuses[d["season"]]
+        seasons.append(entry)
     _write(PUBLIC / "index.json", {"schema_version": 1, "seasons": sorted(seasons, key=lambda s: -s["season"])})
 
 
@@ -482,6 +498,7 @@ def main(argv=None):
     if a.history:
         for season, data in build_history().items():
             archive(season, data)
+    input_updates = {}
     if a.season:
         season = a.season
         existing = PUBLIC / f"{season}.json"
@@ -494,14 +511,25 @@ def main(argv=None):
             post_path = ROOT / "web" / "public" / f"postseason-{season}.json"
             postseason = json.loads(post_path.read_text()) if post_path.exists() else None
             roster = load_baseline()[0]
+            snapshot = verified_current_snapshot(snapshot, roster, ROOT / "operations" / "rapid-inbox")
+            receipt = snapshot["official_results"]
+            if not receipt["ready"]:
+                print("::warning::Season recap retained: " + "; ".join(receipt["reasons"]))
+                publish_index({season: {"state": "incomplete", "reasons": receipt["reasons"]}})
+                return
+            input_updates[season] = {"state": "verified"}
             members_by = membership()
             records = {s: regular_records(s, members_by[str(s)]) for s in HISTORY_SEASONS if s < season}
             ledger = append_ledger(LEDGER / f"ledger-{season}.jsonl", report)
             data = build_current(season, report, snapshot, postseason, roster, records, ledger=ledger)
+            data["regular_season_inputs"] = {
+                "cfbd_retrieved_at": receipt["cfbd_retrieved_at"],
+                "official_finals": receipt["applied"],
+            }
             if data["status"] == "final":
                 data = archive(season, data)
         publish(season, data)
-    publish_index()
+    publish_index(input_updates)
 
 
 def publish(season, data):

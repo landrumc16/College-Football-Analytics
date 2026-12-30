@@ -23,7 +23,7 @@ export type Recap = {
 }
 type SeasonFile = { season: number; status: 'final' | 'in_progress'; archived_at: string | null; generated_at: string; withheld: string | null
   provenance: Record<string, string>; tail_probability: number; schools: Record<string, Recap> }
-type Index = { seasons: { season: number; status: string }[] }
+type Index = { seasons: { season: number; status: string; input_status?: { state: 'verified' | 'incomplete'; reasons?: string[] } }[] }
 
 const cache = new Map<number, Promise<SeasonFile | null>>()
 function loadSeason(season: number): Promise<SeasonFile | null> {
@@ -58,6 +58,7 @@ export default function SeasonRecap({ team }: { team: string }) {
   }, [chosen])
   if (failed) return <section className="season-recap" aria-labelledby={id}><h3 id={id}>Season Recap</h3><p role="status">Season recaps are not available right now.</p></section>
   if (!index || chosen == null) return null
+  const inputStatus = index.seasons.find(s => s.season === chosen)?.input_status
   const r = file?.schools[team]
   const pre = r?.preseason, hist = r?.history
   return <section className="season-recap" aria-labelledby={id}>
@@ -65,6 +66,7 @@ export default function SeasonRecap({ team }: { team: string }) {
       <label>Season <select aria-label="Recap Season" value={chosen} onChange={e => setSeason(Number(e.target.value))}>
         {index.seasons.map(s => <option key={s.season} value={s.season}>{s.season}{s.status === 'in_progress' ? ' (In Progress)' : ''}</option>)}
       </select></label></div>
+    {inputStatus?.state === 'incomplete' && <p role="status" className="season-recap-note">Regular-season inputs are awaiting verification. The last published recap is shown if available.</p>}
     {file === undefined ? <p role="status">Loading the {chosen} recap…</p>
       : !file ? <p role="status">The {chosen} recap is not available right now.</p>
       : !r ? <p role="status">{team} has no {chosen} recap: it was not an FBS program that season.</p>

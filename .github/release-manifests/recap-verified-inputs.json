@@ -1,0 +1,13 @@
+{
+  "release": "Issue #251 bounded regular-season verified-input integration; same official readiness rules, unchanged model and reserved sample",
+  "head_ref": "chatgpt/251-verified-recap-inputs",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/season_recap.py": {
+      "sha256": "5ded006ba5997ad1f9a206f71871cc8df866457e0348d209b14efb26fa52583f",
+      "reason": "Reuse the existing official-results readiness gate and preserve last published assessment on incomplete inputs."
+    }
+  }
+}
