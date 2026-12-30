@@ -193,7 +193,6 @@ jobs:
           github-token: ${{ github.token }}
           path: reference
       - name: Fetch the other auditions for comparison
-        if: inputs.mode == 'voice-experiment'
         uses: actions/download-artifact@v4
         with:
           pattern: casting-*-*

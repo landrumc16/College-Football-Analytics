@@ -281,6 +281,13 @@ def take(voice, judge, text, seed):
     return wav, record
 
 
+def peer_similarity(judge, embedding):
+    """Similarity means something only next to what the other characters' auditions score."""
+    import soundfile as sf
+    return {path.stem: round(float(judge.embed(sf.read(path, dtype="float32")[0]) @ embedding), 3)
+            for path in sorted(Path("peers").glob("*/*--*.wav")) if "--take" not in path.stem}
+
+
 def experiment(persona, reference_dir, out_dir):
     import soundfile as sf
     out = Path(out_dir)
@@ -298,10 +305,7 @@ def experiment(persona, reference_dir, out_dir):
     else:
         names = ["Qwen/Qwen3-TTS-12Hz-1.7B-Base", "Qwen/Qwen3-TTS-12Hz-0.6B-Base", "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"]
         plans = [(n.split("12Hz-")[1], lambda n=n: Qwen3(persona, reference, n)) for n in names[:2]]
-    # The similarity measure means something only if the other voices score lower.
-    peers = {}
-    for peer in sorted(Path("peers").glob("*/*--*.wav")):
-        peers[peer.stem] = round(float(judge.embed(sf.read(peer, dtype="float32")[0]) @ judge.reference), 3)
+    peers = peer_similarity(judge, judge.reference)
     print("PEERS\t" + json.dumps(peers), flush=True)
     results = {"persona": persona, "audition_self_similarity": judge.self_similarity, "models": revisions(names),
                "other_auditions": peers, "takes": []}
@@ -342,7 +346,9 @@ def article(persona, reference_dir, out_dir, takes=3):
         voice, names = Qwen3(persona, reference, source), [source]
     ready = time.time()
     memory("models loaded")
-    floor = min(judge.self_similarity) - 0.12
+    # Other Maya1 characters score 0.67-0.87 against each other (run 52771230950), so the bar sits just below what the
+    # audition's own thirds score.
+    floor = min(judge.self_similarity) - 0.06
     path = ROOT / f"research/journal/articles/{spec['article']}.md"
     audio, records, clock = [], [], 0.0
     for n, (text, pause) in enumerate(passages(path, **spec.get("narration", {}))):
@@ -380,6 +386,7 @@ def article(persona, reference_dir, out_dir, takes=3):
                "seconds": round(len(full) / SR, 1), "synthesizer": source, "models": revisions(names),
                "audition_self_similarity": judge.self_similarity, "similarity_floor": round(floor, 3),
                "whole_recording_similarity": round(float(judge.embed(full) @ judge.reference), 3),
+               "similarity_to_all_auditions": peer_similarity(judge, judge.embed(full)),
                "model_load_seconds": round(ready - began), "generation_seconds": round(generation),
                "real_time_factor": round(generation / (len(full) / SR), 2), "total_seconds": round(time.time() - began),
                "peak_memory_gb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 1),
