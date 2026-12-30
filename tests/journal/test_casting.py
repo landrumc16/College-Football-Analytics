@@ -10,7 +10,7 @@ def test_every_personality_has_one_passage_for_all_auditions_and_a_male_american
     assert set(specs) == set(casting.PERSONA_NAMES)
     for persona, spec in specs.items():
         assert 80 <= spec["words"] == len(spec["passage"].split()) <= 130, persona  # roughly 30 to 60 seconds
-        for key in ("description", "maya1", "parler"):
+        for key in ("description", "maya1", "qwen3alt"):
             text = spec[key].lower()
             assert ("man" in text or "male" in text) and "american" in text, (persona, key)
             assert "british" not in text and "young" not in text

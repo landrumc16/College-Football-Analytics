@@ -1,6 +1,6 @@
 """Voice casting auditions for the six Journal personalities (experimental; owner decides the cast).
 
-    python -m cfb_journal.casting audition ENGINE PERSONA OUT_DIR   synthesize one audition (maya1, qwen3, parler)
+    python -m cfb_journal.casting audition ENGINE PERSONA OUT_DIR   synthesize one audition (maya1, qwen3, qwen3alt)
     python -m cfb_journal.casting roster OUT_DIR                    Kokoro's American male voices, one identical line
     python -m cfb_journal.casting analyze WAV TEXT                  duration, median pitch, transcript accuracy
     python -m cfb_journal.casting page AUDITION_DIR OUT.html [--embed]   owner listening page
@@ -29,7 +29,7 @@ AUDITIONS = ROOT / "research/journal/audio/casting/auditions.json"
 ENGINES = {
     "maya1": {"model": "maya-research/maya1", "license": "Apache-2.0", "params": "3B"},
     "qwen3": {"model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", "license": "Apache-2.0", "params": "1.7B"},
-    "parler": {"model": "parler-tts/parler-tts-large-v1", "license": "Apache-2.0", "params": "2.2B"},
+    "qwen3alt": {"model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", "license": "Apache-2.0", "params": "1.7B"},
     "kokoro": {"model": "hexgrad/Kokoro-82M", "license": "Apache-2.0", "params": "82M"},
 }
 KOKORO_AMERICAN_MEN = ["am_adam", "am_echo", "am_eric", "am_fenrir", "am_liam", "am_michael", "am_onyx", "am_puck",
@@ -100,33 +100,7 @@ def _qwen3(description, text, seed):
     return wavs[0], sr, {}
 
 
-def _parler(description, text, seed):
-    import numpy as np
-    import torch
-    from parler_tts import ParlerTTSForConditionalGeneration
-    from transformers import AutoTokenizer
-
-    name = ENGINES["parler"]["model"]
-    model = ParlerTTSForConditionalGeneration.from_pretrained(name, attn_implementation="eager").eval()
-    tok = AutoTokenizer.from_pretrained(name)
-    sr = model.config.sampling_rate
-    desc = tok(description, return_tensors="pt")
-    pieces = []
-    chunks = sentences(text, 32)  # the model was trained on clips of up to about 30 seconds
-    for chunk in chunks:
-        torch.manual_seed(seed)  # the same seed for every chunk keeps the designed voice as steady as the model allows
-        prompt = tok(chunk, return_tensors="pt")
-        with torch.inference_mode():
-            gen = model.generate(input_ids=desc.input_ids, attention_mask=desc.attention_mask,
-                                 prompt_input_ids=prompt.input_ids, prompt_attention_mask=prompt.attention_mask)
-        wave = gen.cpu().float().numpy().squeeze()
-        print(f"parler chunk: {wave.size} samples, peak {np.nanmax(np.abs(wave)) if wave.size else 0}, "
-              f"nan {int(np.isnan(wave).sum())}", flush=True)
-        pieces += [np.nan_to_num(wave), np.zeros(int(sr * 0.3), dtype="float32")]
-    return np.concatenate(pieces), sr, {"chunks": len(chunks)}
-
-
-RUN = {"maya1": _maya1, "qwen3": _qwen3, "parler": _parler}
+RUN = {"maya1": _maya1, "qwen3": _qwen3, "qwen3alt": _qwen3}
 
 
 # --- analysis ------------------------------------------------------------------------------------------------
@@ -263,7 +237,7 @@ def page(audition_dir, embed=False):
            ".note{font:13px system-ui;color:#4a5466}.roster audio{margin:.2rem 0 .6rem}")
     body = []
     for n, (persona, spec) in enumerate(specs.items()):
-        engines = ["maya1", "qwen3", "parler"]
+        engines = ["maya1", "qwen3", "qwen3alt"]
         engines = engines[n % 3:] + engines[:n % 3]
         cands = []
         for letter, engine in zip("ABC", engines):
@@ -275,7 +249,8 @@ def page(audition_dir, embed=False):
                 continue
             meta = json.loads(meta_path.read_text())
             src = ("data:audio/mpeg;base64," + base64.b64encode(mp3.read_bytes()).decode()) if embed else mp3.name
-            facts = (f"{ENGINES[engine]['model']} ({ENGINES[engine]['license']}), {meta['seconds']} s, "
+            accent = spec["alternate_accent"] if engine == "qwen3alt" else spec["primary_accent"]
+            facts = (f"{ENGINES[engine]['model']} ({ENGINES[engine]['license']}), accent asked for: {accent}, {meta['seconds']} s, "
                      f"median pitch {meta.get('median_pitch_hz')} Hz, transcript error "
                      f"{meta.get('word_error_rate', 'n/a')}, {meta.get('words_per_minute')} words a minute, "
                      f"generated in {meta['generation_seconds']} s on a free CPU runner")

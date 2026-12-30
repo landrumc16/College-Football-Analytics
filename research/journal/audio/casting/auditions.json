@@ -8,7 +8,9 @@
    "words": 104,
    "description": "A man in his late sixties to early seventies with a light Southern American accent. His voice is low, naturally weathered and slightly gravelly from age, never forced. He speaks relaxed and conversational, unhurried, with a dry, understated humor. Natural, unhurried narration of a true story; not an announcer, not a caricature.",
    "maya1": "Realistic male voice, late sixties to early seventies, with a light Southern American accent. Low, naturally weathered and slightly gravelly from age, never forced timbre. Relaxed and conversational, unhurried, with a dry, understated humor. Storytelling narration, natural delivery, not an announcer, not a caricature.",
-   "parler": "A mature man in his late sixties to early seventies speaks with a light Southern American accent and a low voice, relaxed and conversational. The recording is very clear and close-sounding, with no background noise."
+   "alternate_accent": "West Texas",
+   "qwen3alt": "A man in his early seventies with a soft West Texas accent. His voice is deep, dry and lived-in, a little rough at the edges from age. He speaks slowly and plainly, like an old newspaperman telling a story at the end of a long day, with understated, dry humor. Natural and conversational; not an announcer, not a caricature.",
+   "primary_accent": "light Southern"
   },
   "chronicler": {
    "profile": "Perceived age 55-70. Distinguished American historian with a rich, mature, measured voice and quiet authority.",
@@ -17,7 +19,9 @@
    "words": 112,
    "description": "A man in his early sixties with a neutral General American accent. His voice is rich, mature and warm. He speaks measured and deliberate, with quiet authority, like a historian lecturing to a small room. Natural, unhurried narration of a true story; not theatrical, not an announcer.",
    "maya1": "Realistic male voice, early sixties, with a neutral General American accent. Rich, mature and warm timbre. Measured and deliberate, with quiet authority, like a historian lecturing to a small room. Storytelling narration, natural delivery, not theatrical, not an announcer.",
-   "parler": "A mature man in his early sixties speaks with a neutral General American accent and a rich voice, measured and deliberate. The recording is very clear and close-sounding, with no background noise."
+   "alternate_accent": "Midwestern",
+   "qwen3alt": "A man in his late sixties with a mild Midwestern American accent. His voice is low, rich and steady, with the calm authority of a senior history professor. He speaks in measured, well-shaped sentences, unhurried and precise. Natural narration of a true story; not theatrical, not an announcer.",
+   "primary_accent": "neutral General American"
   },
   "bard": {
    "profile": "Perceived age 50-65. Deep, resonant American storyteller with cinematic delivery, emotional range and deliberate pacing.",
@@ -26,7 +30,9 @@
    "words": 85,
    "description": "A man in his late fifties with a General American accent with a faint warmth of the South. His voice is deep, resonant and full. He speaks slow and deliberate, with cinematic pauses and real emotional range. Natural, unhurried narration of a true story; not a movie-trailer announcer, not melodramatic.",
    "maya1": "Realistic male voice, late fifties, with a General American accent with a faint warmth of the South. Deep, resonant and full timbre. Slow and deliberate, with cinematic pauses and real emotional range. Storytelling narration, natural delivery, not a movie-trailer announcer, not melodramatic.",
-   "parler": "A mature man in his late fifties speaks with a General American accent with a faint warmth of the South and a deep voice, slow and deliberate. The recording is very clear and close-sounding, with no background noise."
+   "alternate_accent": "Southern",
+   "qwen3alt": "A man in his early sixties with a warm, unexaggerated Southern American accent, from Tennessee. His voice is deep and resonant. He tells the story slowly, letting each line land, with quiet emotion that builds and softens. Natural, cinematic storytelling; not a movie-trailer announcer, not melodramatic.",
+   "primary_accent": "General American, faint Southern warmth"
   },
   "folklorist": {
    "profile": "Perceived age 50-65. Warm, mature American storyteller with regional character, approachability and an appreciation for tradition.",
@@ -35,7 +41,9 @@
    "words": 103,
    "description": "A man in his late fifties to early sixties with a gentle West Texas, Southwestern American accent. His voice is warm, mature and friendly. He speaks easy and approachable, like telling a story on a front porch, with affection for the tradition. Natural, unhurried narration of a true story; not a cowboy caricature, no exaggerated drawl.",
    "maya1": "Realistic male voice, late fifties to early sixties, with a gentle West Texas, Southwestern American accent. Warm, mature and friendly timbre. Easy and approachable, like telling a story on a front porch, with affection for the tradition. Storytelling narration, natural delivery, not a cowboy caricature, no exaggerated drawl.",
-   "parler": "A mature man in his late fifties to early sixties speaks with a gentle West Texas, Southwestern American accent and a warm voice, easy and approachable. The recording is very clear and close-sounding, with no background noise."
+   "alternate_accent": "Southern hill country",
+   "qwen3alt": "A man in his early sixties with a gentle Southern hill-country American accent. His voice is warm, mature and a little husky. He speaks easily and kindly, like a grandfather passing down a family story, with affection for old traditions. Natural and approachable; no exaggerated drawl.",
+   "primary_accent": "gentle West Texas (Southwestern)"
   },
   "strategist": {
    "profile": "Perceived age 45-60. Experienced American football coach with confidence, clarity and practical authority.",
@@ -44,7 +52,9 @@
    "words": 115,
    "description": "A man in his early fifties with a plain Midwestern American accent. His voice is firm, clear and grounded, slightly low. He speaks confident and direct, steady pace, explaining a game plan to his staff. Natural, unhurried narration of a true story; not shouting, not a hype announcer.",
    "maya1": "Realistic male voice, early fifties, with a plain Midwestern American accent. Firm, clear and grounded, slightly low timbre. Confident and direct, steady pace, explaining a game plan to his staff. Storytelling narration, natural delivery, not shouting, not a hype announcer.",
-   "parler": "A mature man in his early fifties speaks with a plain Midwestern American accent and a firm voice, confident and direct. The recording is very clear and close-sounding, with no background noise."
+   "alternate_accent": "Texas",
+   "qwen3alt": "A man in his mid-fifties with a light Texas accent. His voice is firm, low and confident, a veteran football coach. He speaks clearly and directly, breaking a play down for his assistants, practical and sure of himself. Natural and grounded; not shouting, not a hype announcer.",
+   "primary_accent": "plain Midwestern"
   },
   "investigator": {
    "profile": "Perceived age 40-55. Seasoned American investigative journalist with intellectual curiosity, precision and credibility.",
@@ -53,7 +63,14 @@
    "words": 119,
    "description": "A man in his around fifty with a neutral American accent. His voice is clear, focused, mid-low. He speaks precise and curious, careful emphasis on facts, natural and credible. Natural, unhurried narration of a true story; not a news anchor, not dramatic.",
    "maya1": "Realistic male voice, around fifty, with a neutral American accent. Clear, focused, mid-low timbre. Precise and curious, careful emphasis on facts, natural and credible. Storytelling narration, natural delivery, not a news anchor, not dramatic.",
-   "parler": "A mature man in his around fifty speaks with a neutral American accent and a clear voice, precise and curious. The recording is very clear and close-sounding, with no background noise."
+   "alternate_accent": "Midwestern",
+   "qwen3alt": "A man in his early fifties with a neutral Midwestern American accent. His voice is clear, focused and slightly low. He speaks precisely and thoughtfully, a veteran investigative reporter weighing evidence, curious and credible. Natural; not a news anchor, not dramatic.",
+   "primary_accent": "neutral American"
   }
+ },
+ "candidates": {
+  "maya1": "Maya1 voice design, primary accent",
+  "qwen3": "Qwen3-TTS voice design, primary accent",
+  "qwen3alt": "Qwen3-TTS voice design, alternate regional accent"
  }
 }

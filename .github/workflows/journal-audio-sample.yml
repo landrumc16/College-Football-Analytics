@@ -17,7 +17,7 @@ on:
         default: 'sample'
       engines:
         description: 'Casting engines to run, comma-separated'
-        default: 'maya1,qwen3,parler,kokoro'
+        default: 'maya1,qwen3,qwen3alt,kokoro'
 
 permissions:
   contents: read
@@ -67,7 +67,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [maya1, qwen3, parler]
+        engine: [maya1, qwen3, qwen3alt]
         persona: [old_sportswriter, chronicler, bard, folklorist, strategist, investigator]
     steps:
       - uses: actions/checkout@v4
@@ -81,17 +81,16 @@ jobs:
           ENGINE: ${{ matrix.engine }}
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg sox
-          # The SNAC and DAC audio codecs still call torch.jit.script, which newer PyTorch removed: pin 2.6 for them.
+          # The SNAC audio codec still calls torch.jit.script, which newer PyTorch removed: pin 2.6 for them.
           case "$ENGINE" in
-            maya1|parler) TORCH='torch==2.6.0 torchaudio==2.6.0' ;;
+            maya1) TORCH='torch==2.6.0 torchaudio==2.6.0' ;;
             *) TORCH='torch torchaudio' ;;
           esac
           python -m pip install -q $TORCH --index-url https://download.pytorch.org/whl/cpu
           X="--extra-index-url https://download.pytorch.org/whl/cpu"
           case "$ENGINE" in
             maya1) python -m pip install -q -e . "transformers==4.51.3" accelerate snac soundfile $TORCH $X ;;
-            qwen3) python -m pip install -q -e . qwen-tts soundfile $X ;;
-            parler) python -m pip install -q -e . "git+https://github.com/huggingface/parler-tts.git" soundfile $TORCH $X ;;
+            qwen3|qwen3alt) python -m pip install -q -e . qwen-tts soundfile $X ;;
           esac
           python -m pip install -q librosa openai-whisper $TORCH $X
           python -m pip list 2>/dev/null | grep -iE "^(torch|transformers|qwen|parler|snac|openai-whisper|librosa) " || true
