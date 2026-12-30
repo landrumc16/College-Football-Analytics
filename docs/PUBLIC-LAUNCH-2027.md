@@ -40,6 +40,21 @@ Guardrails are unchanged:
 | L8 | Reliable autonomous operations | In acceptance to 2026-12-22 | Weekly report; escalate only real failures |
 | L9 | Public-use basics | Partial | Analytics privacy notice exists. Add a plain disclaimer (not betting advice, model limits) where missing |
 | L10 | School season recaps (owner requirement, 2026-12-24) | First release built: 2017–2026 | Every FBS school's season against its preseason expectation, in-season expectations, recent program standard and actual results, on the Teams page. Updated each refresh, archived once complete; method in `docs/SEASON-RECAPS.md`. Sequenced behind L1 and L8: it reuses their outputs and never delays them. July dry run includes a 2027 recap from real early results |
+| L11 | Search-friendly school pages (commercial direction review, 2026-12-30) | First release built: Texas Tech + 20 brands | Crawlable `schools/<slug>.html` per program, generated at deploy from the deployed files and the pregame ledger only, listed in the sitemap. Method and maintenance in `docs/SCHOOL-PAGES.md`. Extend to every FBS program once search traffic is measured |
+
+### Commercial direction review (2026-12-30)
+
+An outside review (Grok) was checked against the live site rather than adopted wholesale. The results fold into the
+requirements above; there is no separate roadmap.
+
+| Recommendation | Evidence on the live site | Disposition |
+|---|---|---|
+| Reliability and freshness | The CFBD shared quota is exhausted (monitor alert, issue #207). Statistics behind the ratings date from Dec 15. 30 postseason finals from official calendars stay "provisional" until CFBD confirms them. Home discloses all of this ("Scores checked Dec 30 · Statistics Dec 15") | L2/L8. No change to validation or quotas. Finals stay provisional until confirmed; the stamp on every school page carries the same dates. The quota reset is the only fix |
+| Discoverability | The sitemap listed 3 URLs; every view is a hash route, so no school was crawlable | L11 (built) |
+| Analytical differentiation | Ranking components, opponent-adjusted units, record against expectation and direction were already published, but only inside the app | Shown on each school page from the same files (L4, L11). No methodology change |
+| Public accountability | Ledger metrics were app-only. Retrospective replays are kept separate | Each school page scores every ledger forecast for that school, hits and misses alike, next to the national ledger figures. It names the ledger's start date and leaves replays out |
+| Journal and audience | Journal, audio and cards are prepared but unreleased | Public Journal and audio release stay with the owner (`docs/journal/MEDIA-ROADMAP.md`). Shareable cards follow after the school pages show search demand |
+| Program health | Grades, win-rate windows, coaching continuity, recruiting and roster context, and 2016–2025 records were already published | Combined on each school page; the app's Program views are unchanged |
 
 ### Enhancements (may continue after launch)
 
