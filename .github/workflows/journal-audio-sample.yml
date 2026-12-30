@@ -15,6 +15,9 @@ on:
       mode:
         description: 'sample, casting, or casting-smoke (one sentence per audition)'
         default: 'sample'
+      engines:
+        description: 'Casting engines to run, comma-separated'
+        default: 'maya1,qwen3,parler,kokoro'
 
 permissions:
   contents: read
@@ -69,9 +72,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
+        if: contains(format(',{0},', inputs.engines), format(',{0},', matrix.engine))
         with:
           python-version: '3.11'
       - name: Install the open-weight model for ${{ matrix.engine }}
+        if: contains(format(',{0},', inputs.engines), format(',{0},', matrix.engine))
         env:
           ENGINE: ${{ matrix.engine }}
         run: |
@@ -91,12 +96,14 @@ jobs:
           python -m pip install -q librosa openai-whisper $TORCH $X
           python -m pip list 2>/dev/null | grep -iE "^(torch|transformers|qwen|parler|snac|openai-whisper|librosa) " || true
       - name: Audition
+        if: contains(format(',{0},', inputs.engines), format(',{0},', matrix.engine))
         env:
           ENGINE: ${{ matrix.engine }}
           PERSONA: ${{ matrix.persona }}
           CASTING_SMOKE: ${{ inputs.mode == 'casting-smoke' && '1' || '' }}
         run: python -m cfb_journal.casting audition "$ENGINE" "$PERSONA" casting
       - name: Encode and print the review copy
+        if: contains(format(',{0},', inputs.engines), format(',{0},', matrix.engine))
         env:
           ENGINE: ${{ matrix.engine }}
           PERSONA: ${{ matrix.persona }}
@@ -107,13 +114,14 @@ jobs:
           echo "BEGIN-JSON $f.json"; cat "$f.json"; echo; echo "END-JSON $f.json"
           echo "BEGIN-AUDIO $f.mp3"; base64 -w 76 "$f.mp3"; echo "END-AUDIO $f.mp3"
       - uses: actions/upload-artifact@v4
+        if: contains(format(',{0},', inputs.engines), format(',{0},', matrix.engine))
         with:
           name: casting-${{ matrix.persona }}-${{ matrix.engine }}
           path: casting/
           retention-days: 90
 
   kokoro-roster:
-    if: startsWith(inputs.mode, 'casting')
+    if: startsWith(inputs.mode, 'casting') && contains(inputs.engines, 'kokoro')
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:

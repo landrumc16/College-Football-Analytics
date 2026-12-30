@@ -107,7 +107,7 @@ def _parler(description, text, seed):
     from transformers import AutoTokenizer
 
     name = ENGINES["parler"]["model"]
-    model = ParlerTTSForConditionalGeneration.from_pretrained(name).eval()
+    model = ParlerTTSForConditionalGeneration.from_pretrained(name, attn_implementation="eager").eval()
     tok = AutoTokenizer.from_pretrained(name)
     sr = model.config.sampling_rate
     desc = tok(description, return_tensors="pt")
@@ -119,7 +119,10 @@ def _parler(description, text, seed):
         with torch.inference_mode():
             gen = model.generate(input_ids=desc.input_ids, attention_mask=desc.attention_mask,
                                  prompt_input_ids=prompt.input_ids, prompt_attention_mask=prompt.attention_mask)
-        pieces += [gen.cpu().numpy().squeeze(), np.zeros(int(sr * 0.3), dtype="float32")]
+        wave = gen.cpu().float().numpy().squeeze()
+        print(f"parler chunk: {wave.size} samples, peak {np.nanmax(np.abs(wave)) if wave.size else 0}, "
+              f"nan {int(np.isnan(wave).sum())}", flush=True)
+        pieces += [np.nan_to_num(wave), np.zeros(int(sr * 0.3), dtype="float32")]
     return np.concatenate(pieces), sr, {"chunks": len(chunks)}
 
 
@@ -174,7 +177,9 @@ def _write(path, audio, sr):
     import soundfile as sf
 
     audio = np.asarray(audio, dtype="float32")
-    peak = float(np.max(np.abs(audio))) or 1.0
+    if not np.isfinite(audio).all() or not np.abs(audio).max() > 1e-4:
+        raise RuntimeError("synthesis produced silence or invalid samples")
+    peak = float(np.max(np.abs(audio)))
     sf.write(path, audio / peak * 0.89, sr)  # normalized to about -1 dBFS so auditions compare at equal loudness
 
 
