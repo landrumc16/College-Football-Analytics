@@ -13,11 +13,17 @@ on:
         description: 'Script to narrate (mode=sample)'
         default: 'research/journal/audio/storybook-001-the-brand-came-second.md'
       mode:
-        description: 'sample, casting, or casting-smoke (one sentence per audition)'
+        description: 'sample, casting, casting-smoke (one sentence per audition), voice-experiment or voice-article'
         default: 'sample'
       engines:
         description: 'Casting engines to run, comma-separated'
         default: 'maya1,qwen3,qwen3alt,kokoro'
+      personas:
+        description: 'JSON list of cast members (voice-experiment, voice-article)'
+        default: '["old_sportswriter","chronicler","bard","folklorist","strategist","investigator"]'
+      maya_gguf:
+        description: 'Maya1 precision for voice-article: q4_k_m, q8_0 or f16'
+        default: 'q8_0'
 
 permissions:
   contents: read
@@ -146,3 +152,94 @@ jobs:
           name: casting-kokoro-roster
           path: casting/
           retention-days: 90
+
+  # The owner-selected cast (operations/journal/voice-cast.json). Audio leaves the runner only encrypted.
+  voice:
+    if: startsWith(inputs.mode, 'voice-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: read
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        persona: ${{ fromJSON(inputs.personas) }}
+    env:
+      PERSONA: ${{ matrix.persona }}
+      MODE: ${{ inputs.mode }}
+      MAYA_GGUF: ${{ inputs.maya_gguf }}
+      MAYA_GGUF_DIR: /home/runner/gguf
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Read the cast
+        id: cast
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          c = json.load(open("operations/journal/voice-cast.json"))["cast"][os.environ["PERSONA"]]
+          print("engine=" + ("maya1" if c["engine"] == "maya1" else "qwen3"))
+          print("run=" + str(c["reference"]["run"]))
+          print("artifact=" + c["reference"]["artifact"])
+          PY
+      - name: Fetch the selected audition
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.cast.outputs.artifact }}
+          run-id: ${{ steps.cast.outputs.run }}
+          github-token: ${{ github.token }}
+          path: reference
+      - name: Install open-weight tools
+        env:
+          ENGINE: ${{ steps.cast.outputs.engine }}
+        run: |
+          lscpu | grep -E 'Model name|^CPU\(s\)|Thread'; free -g | sed -n 2p
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg sox
+          T='torch==2.6.0 torchaudio==2.6.0'
+          X='--extra-index-url https://download.pytorch.org/whl/cpu'
+          python -m pip install -q $T --index-url https://download.pytorch.org/whl/cpu
+          if [ "$ENGINE" = maya1 ]; then
+            python -m pip install -q -e . "transformers==4.51.3" snac==1.2.1 sentencepiece protobuf llama-cpp-python $T $X
+          else
+            python -m pip install -q -e . qwen-tts $T $X
+          fi
+          python -m pip install -q librosa==0.11.0 openai-whisper==20250625 speechbrain==1.0.3 soundfile $T $X
+          python -m pip list 2>/dev/null | grep -iE "^(torch|torchaudio|transformers|qwen|snac|llama|speechbrain|numpy|huggingface)" || true
+      - name: Convert Maya1 for llama.cpp
+        if: steps.cast.outputs.engine == 'maya1'
+        run: |
+          mkdir -p "$MAYA_GGUF_DIR"
+          git clone -q --depth 1 https://github.com/ggml-org/llama.cpp /home/runner/llama.cpp
+          git -C /home/runner/llama.cpp log -1 --format='llama.cpp %H'
+          python - <<'PY'
+          from huggingface_hub import snapshot_download
+          snapshot_download("maya-research/maya1", local_dir="/home/runner/maya1",
+                            allow_patterns=["*.json", "*.safetensors", "*.txt", "*.jinja"])
+          PY
+          df -h / | tail -1
+          PYTHONPATH=/home/runner/llama.cpp/gguf-py python /home/runner/llama.cpp/convert_hf_to_gguf.py /home/runner/maya1 \
+            --outtype f16 --outfile "$MAYA_GGUF_DIR/f16.gguf" 2>&1 | tail -5
+          python - <<'PY'
+          import os
+          import llama_cpp as L
+          d = os.environ["MAYA_GGUF_DIR"]
+          want = ["q8_0", "q4_k_m"] if os.environ["MODE"] == "voice-experiment" else [os.environ["MAYA_GGUF"]]
+          for q in want:
+              if q == "f16":
+                  continue
+              p = L.llama_model_quantize_default_params()
+              p.ftype = {"q8_0": L.LLAMA_FTYPE_MOSTLY_Q8_0, "q4_k_m": L.LLAMA_FTYPE_MOSTLY_Q4_K_M}[q]
+              p.nthread = 4
+              assert L.llama_model_quantize(f"{d}/f16.gguf".encode(), f"{d}/{q}.gguf".encode(), p) == 0
+          PY
+          ls -l "$MAYA_GGUF_DIR"
+      - name: Synthesize
+        run: /usr/bin/time -v python -m cfb_journal.voice_production "${MODE#voice-}" "$PERSONA" reference out
+      - name: Print the sealed review copy
+        if: always()
+        run: |
+          mkdir -p out/original && cp reference/*.wav reference/*.json out/original/ && (cd out/original && for f in *.wav; do ffmpeg -loglevel error -y -i "$f" "${f%.wav}.flac" && sha256sum "$f" >> wav.sha256 && rm "$f"; done)
+          scripts/seal_audio_review.sh out operations/journal/audio-review-public-key.pem "$PERSONA"

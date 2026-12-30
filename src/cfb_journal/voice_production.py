@@ -1,0 +1,344 @@
+"""Long-form narration in the owner-selected voices (operations/journal/voice-cast.json). Dispatch-only, never public.
+
+    python -m cfb_journal.voice_production experiment PERSONA REFERENCE_DIR OUT_DIR   compare ways to hold a voice
+    python -m cfb_journal.voice_production article PERSONA REFERENCE_DIR OUT_DIR      one complete article
+
+Neither model has a named, fixed voice: the same description gives a new speaker on every call. Every passage here is
+therefore conditioned on the selected audition itself, which is the Institute's own synthetic recording:
+- Maya1 continues from the audition's text and audio codes, so new speech carries on in that voice. Each passage
+  restarts from the same audition, never from the previous passage, so drift cannot accumulate.
+- Qwen3 uses its documented design-then-reuse route: the audition is the voice prompt for the Base model.
+Maya1 runs in llama.cpp (converted from the same weights) because it is several times faster on a CPU.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import resource
+import sys
+import time
+from pathlib import Path
+
+from . import article as article_source
+from .casting import ROOT, auditions, sentences, wer
+from .narration import spoken
+
+CAST = json.loads((ROOT / "operations/journal/voice-cast.json").read_text())
+SR = 24000
+FRAME = 2048  # samples per SNAC frame; seven codes each
+SOH, EOH, SOA, SOS, EOT, CODE_END, OFFSET = 128259, 128260, 128261, 128257, 128009, 128258, 128266
+MAX_WORDS = 70
+CLOSING = "From the College Football Journal. This narration was made with a synthetic voice."
+
+
+def passages(path):
+    """(spoken text, pause after in seconds) for the title, every paragraph and the closing disclosure."""
+    meta = article_source.load(path)
+    out = [(spoken(meta["title"]).rstrip(".") + ".", 1.0)]
+    for para in article_source.paragraphs(meta["body"]):
+        chunks = sentences(spoken(re.sub(r"\s+", " ", para)), MAX_WORDS)
+        out += [(c, 0.35) for c in chunks[:-1]] + [(chunks[-1], 0.75)]
+    out[-1] = (out[-1][0], 1.2)
+    # A few words alone are too short to hold a voice, so they are spoken together with the passage that follows.
+    joined = []
+    for text, pause in out:
+        if joined and len(joined[-1][0].split()) < 12:
+            joined[-1] = (joined[-1][0] + " " + text, pause)
+        else:
+            joined.append((text, pause))
+    return joined + [(CLOSING, 0.0)]
+
+
+# --- Maya1 ---------------------------------------------------------------------------------------------------
+class Maya1:
+    def __init__(self, persona, reference, gguf):
+        import numpy as np
+        import soundfile as sf
+        import torch
+        from llama_cpp import Llama
+        from snac import SNAC
+        from transformers import AutoTokenizer
+
+        self.np, self.torch = np, torch
+        self.tok = AutoTokenizer.from_pretrained("maya-research/maya1")
+        self.llm = Llama(model_path=gguf, n_ctx=8192, n_batch=512, n_threads=os.cpu_count(), verbose=False)
+        self.snac = SNAC.from_pretrained("hubertsiuzdak/snac_24khz").eval()
+        self.description = CAST["cast"][persona]["description"]
+        self.ref_text = spoken(auditions()[persona]["passage"])
+        wav, _ = sf.read(reference, dtype="float32")
+        wav = wav[:len(wav) // FRAME * FRAME]
+        with torch.inference_mode():
+            levels = self.snac.encode(torch.from_numpy(wav)[None, None])
+        a, b, c = (level[0].tolist() for level in levels)
+        self.ref_codes = []
+        for i in range(len(a)):
+            frame = [a[i], b[2 * i], c[4 * i], c[4 * i + 1], b[2 * i + 1], c[4 * i + 2], c[4 * i + 3]]
+            self.ref_codes += [code + OFFSET + 4096 * slot for slot, code in enumerate(frame)]
+
+    def speak(self, text, seed, anchored=True):
+        import ctypes
+
+        import llama_cpp
+
+        np = self.np
+        rng = np.random.default_rng(seed)
+        tok = self.tok
+        words = f"{self.ref_text} {text}" if anchored else text
+        prompt = (tok.decode([SOH]) + tok.bos_token + f'<description="{self.description}"> {words}' + tok.decode([EOT])
+                  + tok.decode([EOH]) + tok.decode([SOA]) + tok.decode([SOS]))
+        ids = tok(prompt, add_special_tokens=False)["input_ids"] + (self.ref_codes if anchored else [])
+        self.llm.reset()
+        self.llm.eval(ids)
+        seen = np.zeros(OFFSET + 7 * 4096, dtype=bool)
+        seen[[i for i in ids if i < len(seen)]] = True
+        codes, budget = [], int(len(text.split()) / 1.5 * 84) + 500
+        budget = min(budget, 8192 - len(ids) - 8)
+        n_vocab = self.llm.n_vocab()
+        while len(codes) < budget:
+            slot = len(codes) % 7
+            pointer = llama_cpp.llama_get_logits_ith(self.llm.ctx, -1)
+            logits = np.ctypeslib.as_array(ctypes.cast(pointer, ctypes.POINTER(ctypes.c_float)), (n_vocab,))
+            allowed = np.arange(OFFSET + slot * 4096, OFFSET + (slot + 1) * 4096)  # only codes valid at this slot
+            if slot == 0 and len(codes) > 40:
+                allowed = np.append(allowed, CODE_END)
+            s = logits[allowed].astype("float64")
+            # Same order and values as the audition: repetition penalty, temperature, top-k, top-p.
+            s = np.where(seen[allowed], np.where(s > 0, s / 1.1, s * 1.1), s) / 0.4
+            order = np.argsort(-s)[:50]
+            p = np.exp(s[order] - s[order[0]])
+            p /= p.sum()
+            keep = np.cumsum(p) - p < 0.9
+            token = int(allowed[rng.choice(order[keep], p=p[keep] / p[keep].sum())])
+            if token == CODE_END:
+                break
+            codes.append(token)
+            seen[token] = True
+            self.llm.eval([token])
+        return self.decode(codes), {"codes": len(codes), "hit_budget": len(codes) >= budget}
+
+    def decode(self, codes):
+        torch = self.torch
+        # Decode after the audition's last frames so the codec starts warm, then drop them.
+        warm = self.ref_codes[-7 * 4:]
+        full = warm + codes[:len(codes) // 7 * 7]
+        l1, l2, l3 = [], [], []
+        for i in range(0, len(full), 7):
+            s = [(c - OFFSET) % 4096 for c in full[i:i + 7]]
+            l1.append(s[0])
+            l2 += [s[1], s[4]]
+            l3 += [s[2], s[3], s[5], s[6]]
+        with torch.inference_mode():
+            z = self.snac.quantizer.from_codes([torch.tensor(x)[None] for x in (l1, l2, l3)])
+            return self.snac.decoder(z)[0, 0].float().numpy()[4 * FRAME:]
+
+
+# --- Qwen3 ---------------------------------------------------------------------------------------------------
+class Qwen3:
+    def __init__(self, persona, reference, model):
+        import torch
+        from qwen_tts import Qwen3TTSModel
+
+        self.torch = torch
+        self.model = Qwen3TTSModel.from_pretrained(model, device_map="cpu", dtype=torch.float32)
+        self.prompt = self.model.create_voice_clone_prompt(
+            ref_audio=str(reference), ref_text=spoken(auditions()[persona]["passage"]))
+
+    def speak(self, text, seed):
+        self.torch.manual_seed(seed)
+        wavs, sr = self.model.generate_voice_clone(text=text, language="English", voice_clone_prompt=self.prompt)
+        assert sr == SR
+        return wavs[0], {}
+
+
+# --- measurement ---------------------------------------------------------------------------------------------
+class Judge:
+    """Objective checks: does it say the words, and is it the same speaker as the selected audition?"""
+
+    def __init__(self, reference):
+        import soundfile as sf
+        import torch
+        import whisper
+        from speechbrain.inference.speaker import EncoderClassifier
+
+        self.torch = torch
+        self.asr = whisper.load_model("small.en")
+        self.encoder = EncoderClassifier.from_hparams("speechbrain/spkrec-ecapa-voxceleb", savedir="/tmp/ecapa")
+        wav, _ = sf.read(reference, dtype="float32")
+        self.reference = self.embed(wav)
+        third = len(wav) // 3
+        parts = [self.embed(wav[i * third:(i + 1) * third]) for i in range(3)]
+        self.self_similarity = [round(float(p @ self.reference), 3) for p in parts]  # the audition against itself
+
+    def embed(self, wav):
+        import librosa
+        w = librosa.resample(wav, orig_sr=SR, target_sr=16000)
+        with self.torch.inference_mode():
+            e = self.encoder.encode_batch(self.torch.from_numpy(w)[None])[0, 0]
+        return e / e.norm()
+
+    def __call__(self, wav, text):
+        import librosa
+        import numpy as np
+        w = librosa.resample(wav, orig_sr=SR, target_sr=16000)
+        heard = self.asr.transcribe(w.astype("float32"), language="en", fp16=False, temperature=0.0)["text"].strip()
+        f0, voiced, _ = librosa.pyin(w, fmin=50, fmax=300, sr=16000)
+        f0 = f0[voiced]
+        seconds = len(wav) / SR
+        return {"seconds": round(seconds, 2), "word_error_rate": wer(text, heard), "transcript": heard,
+                "voice_similarity": round(float(self.embed(wav) @ self.reference), 3),
+                "median_pitch_hz": round(float(np.median(f0)), 1) if f0.size else None,
+                "pitch_range_semitones": round(float(12 * np.log2(np.percentile(f0, 95) / np.percentile(f0, 5))), 1)
+                if f0.size else None,
+                "words_per_minute": round(len(text.split()) / seconds * 60)}
+
+
+def tidy(wav):
+    """Trim edge silence and match loudness, so passages join evenly."""
+    import librosa
+    import numpy as np
+    _, (a, b) = librosa.effects.trim(wav, top_db=38)
+    wav = np.array(wav[max(0, a - 960):b + 1920], dtype="float32")
+    level = np.sqrt(np.mean(wav[np.abs(wav) > 0.01] ** 2)) if (np.abs(wav) > 0.01).any() else 0
+    if level < 1e-3:
+        raise RuntimeError("synthesis produced silence")
+    wav *= 0.1 / level
+    fade = np.linspace(0, 1, 240, dtype="float32")
+    wav[:240] *= fade
+    wav[-240:] *= fade[::-1]
+    return wav
+
+
+def checked_reference(persona, directory):
+    ref = CAST["cast"][persona]["reference"]
+    path = Path(directory) / ref["file"]
+    if hashlib.sha256(path.read_bytes()).hexdigest() != ref["wav_sha256"]:
+        raise SystemExit(f"{path} is not the recording the owner selected")
+    return path
+
+
+def revisions(names):
+    from huggingface_hub import HfApi
+    out = {}
+    for name in names:
+        info = HfApi().model_info(name)
+        out[name] = {"revision": info.sha, "last_modified": str(info.last_modified),
+                     "license": (info.card_data or {}).get("license"), "base_model": (info.card_data or {}).get("base_model")}
+    return out
+
+
+def take(voice, judge, text, seed, **kw):
+    start = time.time()
+    wav, info = voice.speak(text, seed, **kw)
+    elapsed = time.time() - start
+    wav = tidy(wav)
+    record = {"seed": seed, "generation_seconds": round(elapsed, 1), **info, **judge(wav, text)}
+    record["real_time_factor"] = round(elapsed / record["seconds"], 2)
+    return wav, record
+
+
+def experiment(persona, reference_dir, out_dir):
+    import soundfile as sf
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    reference = checked_reference(persona, reference_dir)
+    judge = Judge(reference)
+    engine = CAST["cast"][persona]["engine"]
+    texts = [t for t, _ in passages(ROOT / f"research/journal/articles/{CAST['cast'][persona]['article']}.md")]
+    texts = [t for t in texts if len(t.split()) >= 35][1:4:2]
+    if engine == "maya1":
+        gguf = os.environ["MAYA_GGUF_DIR"]
+        plans = [(f"{q}-{'anchored' if a else 'description-only'}", lambda q=q: Maya1(persona, reference, f"{gguf}/{q}.gguf"), {"anchored": a})
+                 for q, a in [("q8_0", False), ("q8_0", True), ("q4_k_m", True), ("f16", True)]]
+        names = ["maya-research/maya1", "hubertsiuzdak/snac_24khz"]
+    else:
+        names = ["Qwen/Qwen3-TTS-12Hz-1.7B-Base", "Qwen/Qwen3-TTS-12Hz-0.6B-Base", "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"]
+        plans = [(n.split("12Hz-")[1], lambda n=n: Qwen3(persona, reference, n), {}) for n in names[:2]]
+    results = {"persona": persona, "audition_self_similarity": judge.self_similarity, "models": revisions(names), "takes": []}
+    for name, make, kw in plans:
+        voice = make()
+        for n, text in enumerate(texts):
+            try:
+                wav, rec = take(voice, judge, text, 100 + n, **kw)
+            except Exception as error:  # one failed condition must not lose the others
+                rec, wav = {"error": repr(error)}, None
+            rec = {"condition": name, "passage": n, **rec}
+            print("RESULT\t" + json.dumps(rec), flush=True)
+            results["takes"].append(rec)
+            if wav is not None:
+                sf.write(out / f"{persona}--{name}--{n}.flac", wav, SR)
+        del voice
+    (out / f"{persona}--experiment.json").write_text(json.dumps(results, indent=1))
+
+
+def article(persona, reference_dir, out_dir, takes=3):
+    import numpy as np
+    import soundfile as sf
+    began = time.time()
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    spec = CAST["cast"][persona]
+    reference = checked_reference(persona, reference_dir)
+    judge = Judge(reference)
+    if spec["engine"] == "maya1":
+        source = os.environ.get("MAYA_GGUF", "q8_0")
+        voice = Maya1(persona, reference, f"{os.environ['MAYA_GGUF_DIR']}/{source}.gguf")
+        names = ["maya-research/maya1", "hubertsiuzdak/snac_24khz"]
+    else:
+        source = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+        voice, names = Qwen3(persona, reference, source), [source]
+    ready = time.time()
+    floor = min(judge.self_similarity) - 0.12
+    path = ROOT / f"research/journal/articles/{spec['article']}.md"
+    audio, records, clock = [], [], 0.0
+    for n, (text, pause) in enumerate(passages(path)):
+        tried = []
+        for attempt in range(takes):
+            try:
+                wav, rec = take(voice, judge, text, 1936 + 100 * n + attempt)
+            except RuntimeError as error:
+                print("FAILED\t" + repr(error), flush=True)
+                continue
+            tried.append((rec["word_error_rate"] - rec["voice_similarity"] + bool(rec.get("hit_budget")), attempt, wav, rec))
+            print("TAKE\t" + json.dumps({"passage": n, **rec}), flush=True)
+            # Under six seconds a speaker measurement is unreliable, and one misheard word is a large rate.
+            clear = rec["word_error_rate"] <= max(0.08, 1.5 / len(text.split()))
+            if clear and (rec["voice_similarity"] >= floor or rec["seconds"] < 6) and not rec.get("hit_budget"):
+                break
+        if not tried:
+            raise SystemExit(f"passage {n} could not be synthesized")
+        _, _, wav, rec = min(tried, key=lambda t: t[:2])
+        records.append({"passage": n, "text": text, "starts_at": round(clock, 2), "takes_used": len(tried),
+                        "all_generation_seconds": round(sum(t[3]["generation_seconds"] for t in tried), 1), **rec})
+        audio += [wav, np.zeros(int(pause * SR), dtype="float32")]
+        clock += len(wav) / SR + pause
+    full = np.concatenate(audio)
+    full = full / np.abs(full).max() * 0.89
+    target = out / f"{persona}--{spec['article']}.flac"
+    sf.write(target, full, SR)
+    generation = sum(r["all_generation_seconds"] for r in records)
+    receipt = {"persona": persona, "article": spec["article"], "article_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+               "file": target.name, "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
+               "seconds": round(len(full) / SR, 1), "synthesizer": source, "models": revisions(names),
+               "audition_self_similarity": judge.self_similarity, "similarity_floor": round(floor, 3),
+               "whole_recording_similarity": round(float(judge.embed(full) @ judge.reference), 3),
+               "model_load_seconds": round(ready - began), "generation_seconds": round(generation),
+               "real_time_factor": round(generation / (len(full) / SR), 2), "total_seconds": round(time.time() - began),
+               "peak_memory_gb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 1),
+               "flac_bytes": target.stat().st_size, "passages": records}
+    (out / f"{persona}--article.json").write_text(json.dumps(receipt, indent=1))
+    return receipt
+
+
+def main(argv=None):
+    args = list(sys.argv[1:] if argv is None else argv)
+    if len(args) == 4 and args[0] in ("experiment", "article"):
+        {"experiment": experiment, "article": article}[args[0]](*args[1:])
+        return 0
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

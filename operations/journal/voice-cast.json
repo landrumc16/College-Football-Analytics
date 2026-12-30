@@ -1,0 +1,151 @@
+{
+ "version": 1,
+ "status": "Selected by the owner on 2026-12-30, subject to technical production validation. No voice may be substituted without owner approval.",
+ "audio_storage": "Audio is not committed (this repository is public). Original WAVs: workflow artifacts of the listed runs, expiring 2027-03-30, and the owner's delivered archive.",
+ "maya1_settings": {
+  "temperature": 0.4,
+  "top_p": 0.9,
+  "top_k": 50,
+  "repetition_penalty": 1.1,
+  "dtype": "bfloat16",
+  "torch": "2.6.0+cpu",
+  "transformers": "4.51.3",
+  "snac": "1.2.1",
+  "codec": "hubertsiuzdak/snac_24khz",
+  "note": "top_k 50 is the transformers default that applied; it was not set explicitly"
+ },
+ "qwen3_settings": {
+  "dtype": "float32",
+  "torch": "2.16.0+cpu",
+  "transformers": "4.57.3",
+  "note": "model default sampling settings"
+ },
+ "cast": {
+  "old_sportswriter": {
+   "audition": "A",
+   "engine": "maya1",
+   "model": "maya-research/maya1",
+   "license": "Apache-2.0",
+   "description": "Realistic male voice, late sixties to early seventies, with a light Southern American accent. Low, naturally weathered and slightly gravelly from age, never forced timbre. Relaxed and conversational, unhurried, with a dry, understated humor. Storytelling narration, natural delivery, not an announcer, not a caricature.",
+   "accent": "light Southern",
+   "seed": 1936,
+   "take": 1,
+   "reference": {
+    "run": 52667233807,
+    "artifact": "casting-old_sportswriter-maya1",
+    "file": "old_sportswriter--maya1.wav",
+    "wav_sha256": "df198efa5be1a3c9181b72f2e540a01605c9ad4abb946f08d6294bb1469ff2fe",
+    "mp3_sha256": "f00f4d8be79697ff89ef2c389ea1eb3b9163bcd4d24b4c975185289112d300eb",
+    "seconds": 40.4,
+    "median_pitch_hz": 78.5,
+    "words_per_minute": 154
+   },
+   "article": "a-doorstop-from-california"
+  },
+  "chronicler": {
+   "audition": "C",
+   "engine": "maya1",
+   "model": "maya-research/maya1",
+   "license": "Apache-2.0",
+   "description": "Realistic male voice, early sixties, with a neutral General American accent. Rich, mature and warm timbre. Measured and deliberate, with quiet authority, like a historian lecturing to a small room. Storytelling narration, natural delivery, not theatrical, not an announcer.",
+   "accent": "neutral General American",
+   "seed": 1936,
+   "take": 1,
+   "reference": {
+    "run": 52667233807,
+    "artifact": "casting-chronicler-maya1",
+    "file": "chronicler--maya1.wav",
+    "wav_sha256": "6d92a7df4d96bbe62d550a59962601baeac903f6795d61f167a6999791286bec",
+    "mp3_sha256": "080813026f711f810513609652724ea8dd278f4f280d7176e0036791fe4dd7d4",
+    "seconds": 43.8,
+    "median_pitch_hz": 83.6,
+    "words_per_minute": 153
+   },
+   "article": "twelve-points-down-in-pasadena"
+  },
+  "bard": {
+   "audition": "A",
+   "engine": "qwen3alt",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+   "license": "Apache-2.0",
+   "description": "A man in his early sixties with a warm, unexaggerated Southern American accent, from Tennessee. His voice is deep and resonant. He tells the story slowly, letting each line land, with quiet emotion that builds and softens. Natural, cinematic storytelling; not a movie-trailer announcer, not melodramatic.",
+   "accent": "Southern",
+   "seed": 1936,
+   "take": 1,
+   "reference": {
+    "run": 52668435486,
+    "artifact": "casting-bard-qwen3alt",
+    "file": "bard--qwen3alt.wav",
+    "wav_sha256": "aac5b229db05496e21e29b768ac46d7136acdd24b5060e29c3c8456d5404afbd",
+    "mp3_sha256": "ad6d8c93d859929d584c80c80ca6155e50bf624877daebbc064c85497531878f",
+    "seconds": 39.8,
+    "median_pitch_hz": 99.4,
+    "words_per_minute": 128
+   },
+   "article": "written-in-a-hotel-room"
+  },
+  "folklorist": {
+   "audition": "A",
+   "engine": "maya1",
+   "model": "maya-research/maya1",
+   "license": "Apache-2.0",
+   "description": "Realistic male voice, late fifties to early sixties, with a gentle West Texas, Southwestern American accent. Warm, mature and friendly timbre. Easy and approachable, like telling a story on a front porch, with affection for the tradition. Storytelling narration, natural delivery, not a cowboy caricature, no exaggerated drawl.",
+   "accent": "gentle West Texas (Southwestern)",
+   "seed": 1936,
+   "take": 1,
+   "reference": {
+    "run": 52667233807,
+    "artifact": "casting-folklorist-maya1",
+    "file": "folklorist--maya1.wav",
+    "wav_sha256": "516e65a37ab733e7156f82d02aa10a9177528f483d02b4cae6c2fb6a5efad827",
+    "mp3_sha256": "d666b2c6945fe46facfa98bcf6fa1bf7871b20d4b66c06cc7ec4c85e23cbfca0",
+    "seconds": 39.3,
+    "median_pitch_hz": 101.2,
+    "words_per_minute": 157
+   },
+   "article": "the-rider-before-the-rider"
+  },
+  "strategist": {
+   "audition": "C",
+   "engine": "maya1",
+   "model": "maya-research/maya1",
+   "license": "Apache-2.0",
+   "description": "Realistic male voice, early fifties, with a plain Midwestern American accent. Firm, clear and grounded, slightly low timbre. Confident and direct, steady pace, explaining a game plan to his staff. Storytelling narration, natural delivery, not shouting, not a hype announcer.",
+   "accent": "plain Midwestern",
+   "seed": 1936,
+   "take": 1,
+   "reference": {
+    "run": 52667233807,
+    "artifact": "casting-strategist-maya1",
+    "file": "strategist--maya1.wav",
+    "wav_sha256": "66e328e89581ab1957e0876b104c7aceb1342e850793487f934589adf37a0533",
+    "mp3_sha256": "3096515796bb1d45e2ec466815c9a885a34f4b5b825715b5fad6917415ac5a4e",
+    "seconds": 41.0,
+    "median_pitch_hz": 93.8,
+    "words_per_minute": 168
+   },
+   "article": "the-pass-was-already-legal"
+  },
+  "investigator": {
+   "audition": "C",
+   "engine": "qwen3",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+   "license": "Apache-2.0",
+   "description": "A man in his around fifty with a neutral American accent. His voice is clear, focused, mid-low. He speaks precise and curious, careful emphasis on facts, natural and credible. Natural, unhurried narration of a true story; not a news anchor, not dramatic.",
+   "accent": "neutral American",
+   "seed": 1936,
+   "take": 1,
+   "reference": {
+    "run": 52667233807,
+    "artifact": "casting-investigator-qwen3",
+    "file": "investigator--qwen3.wav",
+    "wav_sha256": "d8e9f28438d2725a0c2114e98f176df2bc8748c260f79030decb0304544af7d7",
+    "mp3_sha256": "40c7a3b83431eda4b952f555a5f433e622ca5f536496d998a06dbcea27eafe24",
+    "seconds": 50.6,
+    "median_pitch_hz": 119.6,
+    "words_per_minute": 141
+   },
+   "article": "what-the-needle-recorded"
+  }
+ }
+}
