@@ -223,8 +223,10 @@ jobs:
           git clone -q --depth 1 https://github.com/ggml-org/llama.cpp /home/runner/llama.cpp
           git -C /home/runner/llama.cpp log -1 --format='llama.cpp %H'
           python - <<'PY'
+          import json
           from huggingface_hub import snapshot_download
-          snapshot_download("maya-research/maya1", local_dir="/home/runner/maya1",
+          pin = json.load(open("operations/journal/voice-cast.json"))["revisions"]["maya-research/maya1"]
+          snapshot_download("maya-research/maya1", revision=pin, local_dir="/home/runner/maya1",
                             allow_patterns=["*.json", "*.safetensors", "*.txt", "*.jinja"])
           PY
           df -h / | tail -1

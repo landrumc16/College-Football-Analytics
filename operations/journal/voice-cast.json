@@ -82,7 +82,12 @@
     "median_pitch_hz": 99.4,
     "words_per_minute": 128
    },
-   "article": "written-in-a-hotel-room"
+   "article": "written-in-a-hotel-room",
+   "narration": {
+    "max_words": 36,
+    "pause_between_sentences": 0.6,
+    "pause_between_paragraphs": 1.0
+   }
   },
   "folklorist": {
    "audition": "A",
@@ -147,5 +152,12 @@
    },
    "article": "what-the-needle-recorded"
   }
- }
+ },
+ "revisions": {
+  "maya-research/maya1": "b1b9b38ca9decbfcfd6c98ea93dd502bfd0f9572",
+  "hubertsiuzdak/snac_24khz": "d73ad176a12188fcf4f360ba3bf2c2fbbe8f58ec",
+  "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign": "5ecdb67327fd37bb2e042aab12ff7391903235d3",
+  "Qwen/Qwen3-TTS-12Hz-1.7B-Base": "fd4b254389122332181a7c3db7f27e918eec64e3"
+ },
+ "revisions_note": "Each repository was last modified before the auditions ran (2026-12-30), so these are the audition versions. The Base model carries a designed Qwen3 voice into new passages."
 }

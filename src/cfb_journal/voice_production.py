@@ -36,13 +36,13 @@ ANCHOR_SECONDS = 8
 CLOSING = "From the College Football Journal. This narration was made with a synthetic voice."
 
 
-def passages(path):
+def passages(path, max_words=MAX_WORDS, pause_between_sentences=0.35, pause_between_paragraphs=0.75):
     """(spoken text, pause after in seconds) for the title, every paragraph and the closing disclosure."""
     meta = article_source.load(path)
     out = [(spoken(meta["title"]).rstrip(".") + ".", 1.0)]
     for para in article_source.paragraphs(meta["body"]):
-        chunks = sentences(spoken(re.sub(r"\s+", " ", para)), MAX_WORDS)
-        out += [(c, 0.35) for c in chunks[:-1]] + [(chunks[-1], 0.75)]
+        chunks = sentences(spoken(re.sub(r"\s+", " ", para)), max_words)
+        out += [(c, pause_between_sentences) for c in chunks[:-1]] + [(chunks[-1], pause_between_paragraphs)]
     out[-1] = (out[-1][0], 1.2)
     # A few words alone are too short to hold a voice, so they are spoken together with the passage that follows.
     joined = []
@@ -65,7 +65,7 @@ class Maya1:
         from transformers import AutoTokenizer
 
         self.np, self.torch = np, torch
-        self.tok = AutoTokenizer.from_pretrained("maya-research/maya1")
+        self.tok = AutoTokenizer.from_pretrained("maya-research/maya1", revision=CAST["revisions"]["maya-research/maya1"])
         self.llm = Llama(model_path=gguf, n_ctx=8192, n_batch=512, n_threads=os.cpu_count(), verbose=False)
         self.snac = SNAC.from_pretrained("hubertsiuzdak/snac_24khz").eval()
         self.description = CAST["cast"][persona]["description"]
@@ -145,7 +145,8 @@ class Qwen3:
         from qwen_tts import Qwen3TTSModel
 
         self.torch = torch
-        self.model = Qwen3TTSModel.from_pretrained(model, device_map="cpu", dtype=torch.float32)
+        self.model = Qwen3TTSModel.from_pretrained(
+            model, revision=CAST["revisions"].get(model), device_map="cpu", dtype=torch.float32)
         self.prompt = self.model.create_voice_clone_prompt(
             ref_audio=str(reference), ref_text=spoken(auditions()[persona]["passage"]))
 
@@ -344,7 +345,7 @@ def article(persona, reference_dir, out_dir, takes=3):
     floor = min(judge.self_similarity) - 0.12
     path = ROOT / f"research/journal/articles/{spec['article']}.md"
     audio, records, clock = [], [], 0.0
-    for n, (text, pause) in enumerate(passages(path)):
+    for n, (text, pause) in enumerate(passages(path, **spec.get("narration", {}))):
         tried = []
         for attempt in range(takes):
             try:
@@ -352,11 +353,15 @@ def article(persona, reference_dir, out_dir, takes=3):
             except RuntimeError as error:
                 print("FAILED\t" + repr(error), flush=True)
                 continue
-            tried.append((rec["word_error_rate"] - rec["voice_similarity"] + bool(rec.get("hit_budget")), attempt, wav, rec))
+            # How far the pace strays from the audition the owner chose, beyond a natural 20 percent.
+            pace = max(0, abs(np.log(rec["words_per_minute"] / spec["reference"]["words_per_minute"])) - 0.2)
+            rec["pace_excess"] = round(float(pace), 3)
+            score = rec["word_error_rate"] - rec["voice_similarity"] + pace + bool(rec.get("hit_budget"))
+            tried.append((score, attempt, wav, rec))
             print("TAKE\t" + json.dumps({"passage": n, **rec}), flush=True)
             # Under six seconds a speaker measurement is unreliable, and one misheard word is a large rate.
             clear = rec["word_error_rate"] <= max(0.08, 1.5 / len(text.split()))
-            if clear and (rec["voice_similarity"] >= floor or rec["seconds"] < 6) and not rec.get("hit_budget"):
+            if clear and pace == 0 and (rec["voice_similarity"] >= floor or rec["seconds"] < 6) and not rec.get("hit_budget"):
                 break
         if not tried:
             raise SystemExit(f"passage {n} could not be synthesized")
