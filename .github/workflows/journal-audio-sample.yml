@@ -76,13 +76,19 @@ jobs:
           ENGINE: ${{ matrix.engine }}
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg sox
-          python -m pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          # The SNAC and DAC audio codecs still call torch.jit.script, which newer PyTorch removed: pin 2.6 for them.
           case "$ENGINE" in
-            maya1) python -m pip install -q -e . "transformers>=4.51" accelerate snac soundfile ;;
-            qwen3) python -m pip install -q -e . qwen-tts soundfile --extra-index-url https://download.pytorch.org/whl/cpu ;;
-            parler) python -m pip install -q -e . "git+https://github.com/huggingface/parler-tts.git" soundfile --extra-index-url https://download.pytorch.org/whl/cpu ;;
+            maya1|parler) TORCH='torch==2.6.0 torchaudio==2.6.0' ;;
+            *) TORCH='torch torchaudio' ;;
           esac
-          python -m pip install -q librosa openai-whisper --extra-index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q $TORCH --index-url https://download.pytorch.org/whl/cpu
+          X="--extra-index-url https://download.pytorch.org/whl/cpu"
+          case "$ENGINE" in
+            maya1) python -m pip install -q -e . "transformers==4.51.3" accelerate snac soundfile $TORCH $X ;;
+            qwen3) python -m pip install -q -e . qwen-tts soundfile $X ;;
+            parler) python -m pip install -q -e . "git+https://github.com/huggingface/parler-tts.git" soundfile $TORCH $X ;;
+          esac
+          python -m pip install -q librosa openai-whisper $TORCH $X
           python -m pip list 2>/dev/null | grep -iE "^(torch|transformers|qwen|parler|snac|openai-whisper|librosa) " || true
       - name: Audition
         env:

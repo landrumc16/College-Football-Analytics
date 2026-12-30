@@ -167,6 +167,7 @@
     let at = 0, playing = false, generation = 0, started = false
 
     const ORDER = ['chronicler', 'bard', 'old_sportswriter', 'folklorist', 'strategist', 'investigator']
+    const MALE = /\b(Guy|Davis|Christopher|Eric|Roger|Steffan|Andrew|Brian|Tony|Jason|David|Mark|Alex|Fred|Aaron|Evan|Nathan|Tom|Reed|Ralph)\b/
     function voices() { return synth.getVoices().filter(v => /^en(-|_|$)/i.test(v.lang)) }
     function fillVoices() {
       const list = voices()
@@ -174,9 +175,13 @@
       $('.voice-pick', box).hidden = false
       let saved = {}
       try { saved = JSON.parse(store.get(VOICE_KEY) || '{}') } catch { /* ignore */ }
-      // Each writer gets a different default voice where the device offers several, preferring on-device voices.
-      const ranked = [...list].sort((a, b) => (b.localService - a.localService) || a.name.localeCompare(b.name))
-      const fallback = ranked[ORDER.indexOf(persona) % ranked.length]
+      // Casting rule (owner, 2026-12-30): the six writers are mature American men. Browsers do not report a voice's
+      // gender, so American English voices whose names are known male device voices rank first, then other American
+      // voices, then on-device voices. Each writer gets a different default where the device offers several.
+      const score = v => (MALE.test(v.name) ? 4 : 0) + (/en[-_]US/i.test(v.lang) ? 2 : 0) + (v.localService ? 1 : 0)
+      const ranked = [...list].sort((a, b) => (score(b) - score(a)) || a.name.localeCompare(b.name))
+      const top = ranked.filter(v => score(v) === score(ranked[0]))  // never rotate into a lower tier
+      const fallback = top[ORDER.indexOf(persona) % top.length]
       const chosen = list.find(v => v.voiceURI === saved[persona]) || fallback
       pick.innerHTML = list.map(v => `<option value="${esc(v.voiceURI)}"${v === chosen ? ' selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')
     }
