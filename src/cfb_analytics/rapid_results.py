@@ -79,11 +79,27 @@ def transition(state, observation, schedule, authorized_sources, *, authoritativ
             # Verified when observed: the score matched the retained CFBD final at that moment. The site requires a
             # verification time for every confirmed result and rejects the whole feed without one.
             event['confirmed_by'] = 'retained CFBD schedule'
+    if not event.get('model_ingestion_allowed'):
+        confirmation = score_confirmation(row) or (prior.get('score_confirmation') if prior and not changed else None)
+        if confirmation and event['status'] == 'provisional':
+            event['score_confirmation'] = confirmation
+        else:
+            event.pop('score_confirmation', None)
     out['events'] = [e for e in out['events'] if str(e['game_id']) != str(row['game_id'])] + [event]
     out['revision'] += 1
     out['history'].append({'id': identity, 'revision': out['revision'], 'observation': row, 'authoritative': authoritative, 'result': event})
     out['generated_at'] = row['observed_at']
     return out
+
+
+def score_confirmation(row):
+    """Two independent official publishers stating this final score (owner direction, 2026-12-30). This confirms the
+    score only; the status stays provisional for statistics and model ingestion until CFBD reconciles the game."""
+    families = sorted({e.get('family') for e in row.get('evidence') or [] if isinstance(e, dict)
+                       and e.get('official_final') is True and e.get('vetted') is True and e.get('family')})
+    if row.get('confirmation_tier') != 'two_source' or len(families) < 2 or row.get('conflicts'):
+        return None
+    return {'tier': 'two_official_sources', 'publishers': families, 'confirmed_at': row['observed_at']}
 
 
 def public_snapshot(state, schedule):
@@ -98,7 +114,7 @@ def public_snapshot(state, schedule):
             r = records.setdefault(game[side], {'wins': 0, 'losses': 0, 'provisional_games': 0})
             won = game[side+'_score'] > game[other+'_score']
             r['wins' if won else 'losses'] += 1
-            r['provisional_games'] += game.get('status') == 'provisional'
+            r['provisional_games'] += game.get('status') == 'provisional' and not game.get('score_confirmation')
             if key in postseason:
                 r['postseason_wins'] = r.get('postseason_wins', 0) + won
                 r['postseason_losses'] = r.get('postseason_losses', 0) + (not won)
@@ -113,8 +129,11 @@ def display(event, records):
     """Presentation strings for the page (rendered as text; the page keeps its own fail-closed validation)."""
     status = event['status']
     label = STATUS_LABELS.get(status) or ('Verified Final — Update Disputed' if event.get('model_ingestion_allowed') else 'Disputed — Pending')
+    confirmed = status == 'provisional' and event.get('score_confirmation')
+    if confirmed:
+        label = 'Final — Score Confirmed by Two Official Sources'
     stats = event.get('basic_stats') or {}
-    note = ('Statistics pending. ' if event.get('statistics_pending') else 'Advanced stats separate. ') + (
+    note = ('Statistics await CFBD. ' if confirmed else 'Statistics pending. ' if event.get('statistics_pending') else 'Advanced stats separate. ') + (
         'Provisional statistics.' if stats and not event.get('statistics_verified') else '')
     lines = [f"{event[side]} · " + ' · '.join(f"{k.replace('_', ' ')}: {v if isinstance(v, int) else 'Pending'}" for k, v in stats[side].items())
              for side in ('away', 'home') if side in stats]

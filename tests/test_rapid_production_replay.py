@@ -68,7 +68,12 @@ def test_nov29_window_publishes_provisionally_then_reconciles_from_retained_cfbd
     for home, (away, away_score, home_score) in EXPECTED.items():
         e = events[home]
         assert (e['away'], e['away_score'], e['home_score'], e['status']) == (away, away_score, home_score, 'provisional')
-        assert e['model_ingestion_allowed'] is False and e['display']['label'] == 'Provisional Final'
+        assert e['model_ingestion_allowed'] is False
+        # Finals both a school and a conference calendar stated are score-confirmed (two official publishers); the
+        # rest stay plainly provisional. Either way statistics and model ingestion wait for CFBD.
+        confirmation = e.get('score_confirmation')
+        assert (confirmation is None and e['display']['label'] == 'Provisional Final') or (
+            len(confirmation['publishers']) >= 2 and e['display']['label'] == 'Final — Score Confirmed by Two Official Sources')
 
     # Re-dispatching a published batch changes nothing (idempotent recovery).
     before = provider.live_fast_results()

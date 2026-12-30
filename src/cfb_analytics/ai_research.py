@@ -332,6 +332,44 @@ def due_games(schedule, state, now, attempts=None, *, settle=ADAPTIVE_SETTLE, ho
     return sorted(due, key=lambda g: (g['start_date'], str(g['game_id'])))
 
 
+# Score corroboration (owner direction, 2026-12-30). A provisional final first seen on one official publisher is re-read,
+# from the same free official calendars, until a second independent official publisher states the same score. That
+# confirms the score only: comprehensive statistics still wait for CFBD, and model ingestion is unchanged.
+CORROBORATION_WINDOW = timedelta(days=7)
+CORROBORATION_INTERVAL = timedelta(hours=3)
+CORROBORATION_MAX_ATTEMPTS = 16
+
+
+def official_families(decision):
+    """Independent official publishers (school, conference or NCAA) that state the decision's final score."""
+    return sorted({e['family'] for e in decision.get('evidence', []) if e.get('official_final') is True and e.get('vetted')})
+
+
+def corroboration_due(schedule, state, now, attempts=None, *, window=CORROBORATION_WINDOW, interval=CORROBORATION_INTERVAL,
+                      max_attempts=CORROBORATION_MAX_ATTEMPTS):
+    """Provisional, single-source finals to re-read for an independent official confirmation of the same score."""
+    attempts = attempts or {}
+    games = {str(g['game_id']): g for g in schedule}
+    queued = {str(e.get('game_id')) for e in (state or {}).get('events', []) if 'status' not in e}
+    due = []
+    for event in (state or {}).get('events', []):
+        gid = str(event.get('game_id'))
+        game = games.get(gid)
+        if (not game or gid in queued or event.get('status') != 'provisional' or event.get('score_confirmation')
+                or event.get('model_ingestion_allowed') or game.get('completed') or not game.get('start_date')):
+            continue
+        kickoff = _parse(game['start_date'])
+        if kickoff is None or not kickoff <= now <= kickoff + window:
+            continue
+        previous = attempts.get('corroborate:' + gid)
+        if previous:
+            last, count = _attempt(previous)
+            if count >= max_attempts or now - last < interval:
+                continue
+        due.append(game)
+    return sorted(due, key=lambda g: (g['start_date'], str(g['game_id'])))
+
+
 def _parse(value):
     try:
         moment = datetime.fromisoformat(value.replace('Z', '+00:00'))
@@ -354,18 +392,31 @@ def research_round(schedule, state, researcher, now, *, attempts=None, batch_siz
     """One adapter pass: research due games, verify, and return publishable observations plus a ledger."""
     attempts = dict(attempts or {})
     due = due_games(schedule, state, now, attempts, settle=settle, retry=retry)[:max_games]
+    again = corroboration_due(schedule, state, now, attempts)[:max(0, max_games - len(due))]
+    known = {str(e.get('game_id')): (e.get('home_score'), e.get('away_score')) for e in (state or {}).get('events', [])}
+    recheck = {str(g['game_id']) for g in again}
     observations, ledger = [], []
-    for group in batches(due, batch_size):
+    for group in batches(due + again, batch_size):
         try:
             reports = researcher(group, now)
         except Exception as error:  # a research failure must never break the watcher or publication path
             ledger.extend({'game_id': g['game_id'], 'decision': 'research_error', 'error': str(error)[:200]} for g in group)
             continue
         for game in group:
-            previous = attempts.get(str(game['game_id']))
-            attempts[str(game['game_id'])] = {'last': now.isoformat(), 'count': (_attempt(previous)[1] + 1) if previous else 1}
-            report = reports.get(str(game['game_id']), {'status': 'unknown', 'claims': []})
+            gid = str(game['game_id'])
+            key = 'corroborate:' + gid if gid in recheck else gid
+            previous = attempts.get(key)
+            attempts[key] = {'last': now.isoformat(), 'count': (_attempt(previous)[1] + 1) if previous else 1}
+            report = reports.get(gid, {'status': 'unknown', 'claims': []})
             decision = verify(game, report)
+            if gid in recheck:
+                # Publish only a confirmation of the score already shown; anything else leaves the provisional final as is.
+                confirmed = (decision['decision'] == 'publish' and decision.get('tier') == 'two_source'
+                             and (decision['home_score'], decision['away_score']) == known.get(gid)
+                             and len(official_families(decision)) >= 2)
+                decision = dict(decision, corroboration=True,
+                                decision='publish' if confirmed else ('conflict' if decision['decision'] == 'conflict'
+                                                                      else 'corroboration_pending'))
             ledger.append(decision)
             if decision['decision'] == 'publish':
                 observations.append(observation(game, decision, now, adapter))
@@ -575,7 +626,8 @@ class ResearchStep:
             live = self.p.live_fast_results()
             known = [e for e in live.get('events', []) if isinstance(e, dict)]
             state = {'events': known + [{'game_id': gid} for gid in self.queued]}
-            if not due_games(self.schedule, state, now, self.attempts, settle=self.settle, retry=self.retry):
+            if not (due_games(self.schedule, state, now, self.attempts, settle=self.settle, retry=self.retry)
+                    or corroboration_due(self.schedule, state, now, self.attempts)):
                 return
             rows, ledger, self.attempts = research_round(self.schedule, state, self._counting, now,
                                                          attempts=self.attempts, batch_size=self.batch_size, adapter=self.adapter,
