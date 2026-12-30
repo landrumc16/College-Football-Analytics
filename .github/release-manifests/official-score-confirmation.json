@@ -1,0 +1,21 @@
+{
+  "release": "Standing development authority (AGENTS.md, 2026-12-24) and owner direction (2026-12-30): independent confirmation of completed-game scores by two official publishers without CFBD; score confirmation only, no change to statistics, model ingestion, ratings, predictions or methodology",
+  "head_ref": "feat/official-score-confirmation",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/ai_research.py": {
+      "sha256": "67f4fbd1f93dfe7202275545d004d0c2dcf9c59cf8b6b0c0b756954ef2a8a1e1",
+      "reason": "Re-reads single-publisher provisional finals through the same free official calendars (bounded: 3-hour interval, 7 days, 16 reads) and publishes only a same-score confirmation by two independent official publishers"
+    },
+    "src/cfb_analytics/rapid_results.py": {
+      "sha256": "a0cf565bdb75fd5e592b52acec04cc31f3e194734b1adc49b0fd9e5700731fdb",
+      "reason": "Records score_confirmation (two independent official publishers, same score) on a provisional final; status, statistics and model ingestion unchanged; CFBD reconciliation still supersedes"
+    },
+    "src/cfb_analytics/postseason.py": {
+      "sha256": "fba9c7c1d123caed45e6a1be8c6632bf646e799647df23eb29a48d225271cdd1",
+      "reason": "Carries score_confirmation onto the postseason game result for display"
+    }
+  }
+}

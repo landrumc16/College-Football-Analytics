@@ -15,11 +15,13 @@ export default function FastResults({ schedule }: { schedule: FastScheduleGame[]
     return () => { active = false; window.clearInterval(timer) }
   }, [identity])
   if (!feed?.events.length) return null
-  const pending = feed.events.filter(g => g.status === 'provisional').length
+  // A score two independent official publishers state is confirmed; only its statistics still wait for CFBD.
+  const pending = feed.events.filter(g => g.status === 'provisional' && !g.score_confirmation).length
+  const confirmed = feed.events.filter(g => g.status === 'provisional' && g.score_confirmation).length
   // Collapsed by default: on game days the list grows past the two-phone-screen homepage (Nov 29 production).
   return <section aria-label="Rapid game results"><details className="stat-explain" >
     <summary>Game Results · {feed.events.length} finals{pending ? ` (${pending} provisional)` : ''}</summary>
-    <div className="stat-explain-body"><p>Provisional scores await CFBD verification.</p>
+    <div className="stat-explain-body"><p>Provisional scores await CFBD verification.{confirmed ? ` ${confirmed} ${confirmed === 1 ? 'score is' : 'scores are'} confirmed by two independent official sources; ${confirmed === 1 ? 'its' : 'their'} statistics await CFBD.` : ''}</p>
     <p><small>Updated: {feed.generated_at}</small></p>
     {feed.events.map(g => <div key={g.game_id}>
       <h3>{g.away} {g.away_score} · {g.home} {g.home_score}</h3>
