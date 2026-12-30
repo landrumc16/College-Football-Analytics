@@ -249,9 +249,19 @@ jobs:
         run: |
           sudo fallocate -l 12G /voice-swap && sudo chmod 600 /voice-swap && sudo mkswap /voice-swap && sudo swapon /voice-swap || true
           free -g
-          /usr/bin/time -v python -m cfb_journal.voice_production "${MODE#voice-}" "$PERSONA" reference out
+          # Passages are saved as they finish. If the process is stopped (75) or killed, it resumes; the kernel is told to
+          # stop it before the runner itself.
+          failures=0
+          while true; do
+            code=0
+            (echo 1000 > /proc/self/oom_score_adj; exec nice -n 10 /usr/bin/time -v python -m cfb_journal.voice_production "${MODE#voice-}" "$PERSONA" reference out) || code=$?
+            [ "$code" = 0 ] && break
+            [ "$code" = 75 ] || failures=$((failures + 1))
+            [ "$failures" -lt 3 ] || exit "$code"
+          done
       - name: Print the sealed review copy
         if: always()
         run: |
+          [ -f "out/$PERSONA--article.json" ] || cp -r parts out/ 2>/dev/null || true
           mkdir -p out/original && cp reference/*.wav reference/*.json out/original/ && (cd out/original && for f in *.wav; do ffmpeg -loglevel error -y -i "$f" "${f%.wav}.flac" && sha256sum "$f" >> wav.sha256 && rm "$f"; done)
           scripts/seal_audio_review.sh out operations/journal/audio-review-public-key.pem "$PERSONA"

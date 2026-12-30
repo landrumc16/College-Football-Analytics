@@ -33,6 +33,8 @@ FRAME = 2048  # samples per SNAC frame; seven codes each
 SOH, EOH, SOA, SOS, EOT, CODE_END, OFFSET = 128259, 128260, 128261, 128257, 128009, 128258, 128266
 MAX_WORDS = 70
 ANCHOR_SECONDS = 8
+PASSAGES_PER_PROCESS = 5
+CONTINUE = 75  # exit status: run the same command again for the remaining passages
 CLOSING = "From the College Football Journal. This narration was made with a synthetic voice."
 
 
@@ -152,9 +154,12 @@ class Qwen3:
 
     def speak(self, text, seed):
         self.torch.manual_seed(seed)
-        wavs, sr = self.model.generate_voice_clone(text=text, language="English", voice_clone_prompt=self.prompt)
+        # 12.5 frames a second. Without a limit, a take that never ends runs until the machine fails.
+        budget = int((len(text.split()) / 1.3 + 4) * 12.5)
+        wavs, sr = self.model.generate_voice_clone(text=text, language="English", voice_clone_prompt=self.prompt,
+                                                   max_new_tokens=budget)
         assert sr == SR
-        return wavs[0], {}
+        return wavs[0], {"hit_budget": len(wavs[0]) / SR * 12.5 >= budget - 2}
 
 
 # --- measurement ---------------------------------------------------------------------------------------------
@@ -332,7 +337,9 @@ def article(persona, reference_dir, out_dir, takes=3):
     import soundfile as sf
     began = time.time()
     out = Path(out_dir)
-    out.mkdir(parents=True, exist_ok=True)
+    parts = out.parent / "parts"  # finished passages, so an interrupted recording resumes
+    for folder in (out, parts):
+        folder.mkdir(parents=True, exist_ok=True)
     spec = CAST["cast"][persona]
     reference = checked_reference(persona, reference_dir)
     judge = Judge(reference)
@@ -350,9 +357,10 @@ def article(persona, reference_dir, out_dir, takes=3):
     # audition's own thirds score.
     floor = min(judge.self_similarity) - 0.06
     path = ROOT / f"research/journal/articles/{spec['article']}.md"
-    audio, records, clock = [], [], 0.0
-    for n, (text, pause) in enumerate(passages(path, **spec.get("narration", {}))):
-        tried = []
+    script = passages(path, **spec.get("narration", {}))
+    todo = [n for n in range(len(script)) if not (parts / f"{n}.json").exists()]
+    for n in todo[:PASSAGES_PER_PROCESS]:
+        text, tried = script[n][0], []
         for attempt in range(takes):
             try:
                 wav, rec = take(voice, judge, text, 1936 + 100 * n + attempt)
@@ -372,8 +380,17 @@ def article(persona, reference_dir, out_dir, takes=3):
         if not tried:
             raise SystemExit(f"passage {n} could not be synthesized")
         _, _, wav, rec = min(tried, key=lambda t: t[:2])
-        records.append({"passage": n, "text": text, "starts_at": round(clock, 2), "takes_used": len(tried),
-                        "all_generation_seconds": round(sum(t[3]["generation_seconds"] for t in tried), 1), **rec})
+        np.save(parts / f"{n}.npy", wav)
+        (parts / f"{n}.json").write_text(json.dumps({
+            "passage": n, "text": text, "takes_used": len(tried),
+            "all_generation_seconds": round(sum(t[3]["generation_seconds"] for t in tried), 1), **rec}))
+        memory(f"passage {n} done")
+    if len(todo) > PASSAGES_PER_PROCESS:
+        return CONTINUE
+    audio, records, clock = [], [], 0.0
+    for n, (_, pause) in enumerate(script):
+        wav = np.load(parts / f"{n}.npy")
+        records.append({"starts_at": round(clock, 2), **json.loads((parts / f"{n}.json").read_text())})
         audio += [wav, np.zeros(int(pause * SR), dtype="float32")]
         clock += len(wav) / SR + pause
     full = np.concatenate(audio)
@@ -388,18 +405,17 @@ def article(persona, reference_dir, out_dir, takes=3):
                "whole_recording_similarity": round(float(judge.embed(full) @ judge.reference), 3),
                "similarity_to_all_auditions": peer_similarity(judge, judge.embed(full)),
                "model_load_seconds": round(ready - began), "generation_seconds": round(generation),
-               "real_time_factor": round(generation / (len(full) / SR), 2), "total_seconds": round(time.time() - began),
+               "real_time_factor": round(generation / (len(full) / SR), 2), "final_process_seconds": round(time.time() - began),
                "peak_memory_gb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 1),
                "flac_bytes": target.stat().st_size, "passages": records}
     (out / f"{persona}--article.json").write_text(json.dumps(receipt, indent=1))
-    return receipt
+    return 0
 
 
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
     if len(args) == 4 and args[0] in ("experiment", "article"):
-        {"experiment": experiment, "article": article}[args[0]](*args[1:])
-        return 0
+        return {"experiment": experiment, "article": article}[args[0]](*args[1:]) or 0
     print(__doc__)
     return 2
 
