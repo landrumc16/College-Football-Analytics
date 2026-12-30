@@ -5,8 +5,9 @@
 
 Neither model has a named, fixed voice: the same description gives a new speaker on every call. Every passage here is
 therefore conditioned on the selected audition itself, which is the Institute's own synthetic recording:
-- Maya1 continues from the audition's text and audio codes, so new speech carries on in that voice. Each passage
-  restarts from the same audition, never from the previous passage, so drift cannot accumulate.
+- Maya1 continues from a short excerpt of the audition (its text and audio codes), so new speech carries on in that
+  voice. Each passage restarts from the same excerpt, never from the previous passage, so drift cannot accumulate.
+  The excerpt is short because continuing from the full 40-second audition garbled the ends of passages (run 52760191648).
 - Qwen3 uses its documented design-then-reuse route: the audition is the voice prompt for the Base model.
 Maya1 runs in llama.cpp (converted from the same weights) because it is several times faster on a CPU.
 """
@@ -23,7 +24,7 @@ import time
 from pathlib import Path
 
 from . import article as article_source
-from .casting import ROOT, auditions, sentences, wer
+from .casting import ROOT, _words, auditions, sentences, wer
 from .narration import spoken
 
 CAST = json.loads((ROOT / "operations/journal/voice-cast.json").read_text())
@@ -31,6 +32,7 @@ SR = 24000
 FRAME = 2048  # samples per SNAC frame; seven codes each
 SOH, EOH, SOA, SOS, EOT, CODE_END, OFFSET = 128259, 128260, 128261, 128257, 128009, 128258, 128266
 MAX_WORDS = 70
+ANCHOR_SECONDS = 8
 CLOSING = "From the College Football Journal. This narration was made with a synthetic voice."
 
 
@@ -54,9 +56,9 @@ def passages(path):
 
 # --- Maya1 ---------------------------------------------------------------------------------------------------
 class Maya1:
-    def __init__(self, persona, reference, gguf):
+    def __init__(self, persona, gguf, anchor):
+        """`anchor` is (spoken text, audio) from the selected audition, or None to use the description alone."""
         import numpy as np
-        import soundfile as sf
         import torch
         from llama_cpp import Llama
         from snac import SNAC
@@ -67,18 +69,18 @@ class Maya1:
         self.llm = Llama(model_path=gguf, n_ctx=8192, n_batch=512, n_threads=os.cpu_count(), verbose=False)
         self.snac = SNAC.from_pretrained("hubertsiuzdak/snac_24khz").eval()
         self.description = CAST["cast"][persona]["description"]
-        self.ref_text = spoken(auditions()[persona]["passage"])
-        wav, _ = sf.read(reference, dtype="float32")
-        wav = wav[:len(wav) // FRAME * FRAME]
+        self.ref_text, self.ref_codes = "", []
+        if anchor is None:
+            return
+        self.ref_text, wav = anchor
         with torch.inference_mode():
             levels = self.snac.encode(torch.from_numpy(wav)[None, None])
         a, b, c = (level[0].tolist() for level in levels)
-        self.ref_codes = []
         for i in range(len(a)):
             frame = [a[i], b[2 * i], c[4 * i], c[4 * i + 1], b[2 * i + 1], c[4 * i + 2], c[4 * i + 3]]
             self.ref_codes += [code + OFFSET + 4096 * slot for slot, code in enumerate(frame)]
 
-    def speak(self, text, seed, anchored=True):
+    def speak(self, text, seed):
         import ctypes
 
         import llama_cpp
@@ -86,10 +88,10 @@ class Maya1:
         np = self.np
         rng = np.random.default_rng(seed)
         tok = self.tok
-        words = f"{self.ref_text} {text}" if anchored else text
+        words = f"{self.ref_text} {text}".strip()
         prompt = (tok.decode([SOH]) + tok.bos_token + f'<description="{self.description}"> {words}' + tok.decode([EOT])
                   + tok.decode([EOH]) + tok.decode([SOA]) + tok.decode([SOS]))
-        ids = tok(prompt, add_special_tokens=False)["input_ids"] + (self.ref_codes if anchored else [])
+        ids = tok(prompt, add_special_tokens=False)["input_ids"] + self.ref_codes
         self.llm.reset()
         self.llm.eval(ids)
         seen = np.zeros(OFFSET + 7 * 4096, dtype=bool)
@@ -123,6 +125,7 @@ class Maya1:
         torch = self.torch
         # Decode after the audition's last frames so the codec starts warm, then drop them.
         warm = self.ref_codes[-7 * 4:]
+        skip = len(warm) // 7 or 1  # without an anchor, drop one start-up frame, as the auditions did
         full = warm + codes[:len(codes) // 7 * 7]
         l1, l2, l3 = [], [], []
         for i in range(0, len(full), 7):
@@ -132,7 +135,7 @@ class Maya1:
             l3 += [s[2], s[3], s[5], s[6]]
         with torch.inference_mode():
             z = self.snac.quantizer.from_codes([torch.tensor(x)[None] for x in (l1, l2, l3)])
-            return self.snac.decoder(z)[0, 0].float().numpy()[4 * FRAME:]
+            return self.snac.decoder(z)[0, 0].float().numpy()[skip * FRAME:]
 
 
 # --- Qwen3 ---------------------------------------------------------------------------------------------------
@@ -195,6 +198,38 @@ class Judge:
                 "words_per_minute": round(len(text.split()) / seconds * 60)}
 
 
+def excerpt(judge, reference, persona, target):
+    """Whole consecutive sentences of the audition lasting about `target` seconds, cut in the pauses around them."""
+    import difflib
+
+    import numpy as np
+    import soundfile as sf
+    wav, _ = sf.read(reference, dtype="float32")
+    heard = [w for seg in judge.asr.transcribe(str(reference), language="en", fp16=False, word_timestamps=True)["segments"]
+             for w in seg["words"]]
+    said = sentences(spoken(auditions()[persona]["passage"]), 1)
+    tokens = [(t, n) for n, s in enumerate(said) for t in _words(s)]
+    heard_tokens = [(t, k) for k, w in enumerate(heard) for t in _words(w["word"])]
+    match = {}
+    for a, b, size in difflib.SequenceMatcher(None, [t for t, _ in tokens], [t for t, _ in heard_tokens],
+                                              autojunk=False).get_matching_blocks():
+        match.update({a + i: heard_tokens[b + i][1] for i in range(size)})
+    cuts = {0: 0, len(said): len(wav)}
+    for n in range(1, len(said)):
+        first = next(i for i, (_, s) in enumerate(tokens) if s == n)
+        if first - 1 in match and first in match:  # both words beside the boundary were recognized
+            lo, hi = int((heard[match[first - 1]]["end"] - 0.1) * SR), int((heard[match[first]]["start"] + 0.1) * SR)
+            energy = [np.abs(wav[i:i + 960]).sum() for i in range(lo, max(lo + 1, hi - 960), 240)]
+            cuts[n] = lo + 240 * int(np.argmin(energy)) + 480
+    spans = [(a, b) for a in cuts for b in cuts if a < b and (cuts[b] - cuts[a]) / SR >= 5]
+    a, b = min(spans, key=lambda s: abs((cuts[s[1]] - cuts[s[0]]) / SR - target))
+    audio = wav[cuts[a]:cuts[b]]
+    audio = audio[:len(audio) // FRAME * FRAME]
+    text = " ".join(said[a:b])
+    print("ANCHOR\t" + json.dumps({"seconds": round(len(audio) / SR, 1), "text": text}), flush=True)
+    return text, audio
+
+
 def tidy(wav):
     """Trim edge silence and match loudness, so passages join evenly."""
     import librosa
@@ -235,9 +270,9 @@ def memory(label):
     print(f"MEMORY\t{label}: {free} GB available, {swap} GB swap free", flush=True)
 
 
-def take(voice, judge, text, seed, **kw):
+def take(voice, judge, text, seed):
     start = time.time()
-    wav, info = voice.speak(text, seed, **kw)
+    wav, info = voice.speak(text, seed)
     elapsed = time.time() - start
     wav = tidy(wav)
     record = {"seed": seed, "generation_seconds": round(elapsed, 1), **info, **judge(wav, text)}
@@ -253,22 +288,28 @@ def experiment(persona, reference_dir, out_dir):
     judge = Judge(reference)
     engine = CAST["cast"][persona]["engine"]
     texts = [t for t, _ in passages(ROOT / f"research/journal/articles/{CAST['cast'][persona]['article']}.md")]
-    texts = [t for t in texts if len(t.split()) >= 35][1:4:2]
+    texts = [t for t in texts if len(t.split()) >= 35][1:4]
     if engine == "maya1":
-        gguf = os.environ["MAYA_GGUF_DIR"]
-        plans = [(f"{q}-{'anchored' if a else 'description-only'}", lambda q=q: Maya1(persona, reference, f"{gguf}/{q}.gguf"), {"anchored": a})
-                 for q, a in [("q8_0", False), ("q8_0", True), ("q4_k_m", True), ("f16", True)]]
+        gguf = os.environ["MAYA_GGUF_DIR"] + "/q8_0.gguf"
+        plans = [("description-only", lambda: Maya1(persona, gguf, None))]
+        plans += [(f"anchor-{n}s", lambda n=n: Maya1(persona, gguf, excerpt(judge, reference, persona, n))) for n in (8, 16)]
         names = ["maya-research/maya1", "hubertsiuzdak/snac_24khz"]
     else:
         names = ["Qwen/Qwen3-TTS-12Hz-1.7B-Base", "Qwen/Qwen3-TTS-12Hz-0.6B-Base", "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"]
-        plans = [(n.split("12Hz-")[1], lambda n=n: Qwen3(persona, reference, n), {}) for n in names[:2]]
-    results = {"persona": persona, "audition_self_similarity": judge.self_similarity, "models": revisions(names), "takes": []}
-    for name, make, kw in plans:
+        plans = [(n.split("12Hz-")[1], lambda n=n: Qwen3(persona, reference, n)) for n in names[:2]]
+    # The similarity measure means something only if the other voices score lower.
+    peers = {}
+    for peer in sorted(Path("peers").glob("*/*--*.wav")):
+        peers[peer.stem] = round(float(judge.embed(sf.read(peer, dtype="float32")[0]) @ judge.reference), 3)
+    print("PEERS\t" + json.dumps(peers), flush=True)
+    results = {"persona": persona, "audition_self_similarity": judge.self_similarity, "models": revisions(names),
+               "other_auditions": peers, "takes": []}
+    for name, make in plans:
         voice = make()
         memory(name)
         for n, text in enumerate(texts):
             try:
-                wav, rec = take(voice, judge, text, 100 + n, **kw)
+                wav, rec = take(voice, judge, text, 100 + n)
             except Exception as error:  # one failed condition must not lose the others
                 rec, wav = {"error": repr(error)}, None
             rec = {"condition": name, "passage": n, **rec}
@@ -292,7 +333,8 @@ def article(persona, reference_dir, out_dir, takes=3):
     judge = Judge(reference)
     if spec["engine"] == "maya1":
         source = os.environ.get("MAYA_GGUF", "q8_0")
-        voice = Maya1(persona, reference, f"{os.environ['MAYA_GGUF_DIR']}/{source}.gguf")
+        anchor = excerpt(judge, reference, persona, ANCHOR_SECONDS)
+        voice = Maya1(persona, f"{os.environ['MAYA_GGUF_DIR']}/{source}.gguf", anchor)
         names = ["maya-research/maya1", "hubertsiuzdak/snac_24khz"]
     else:
         source = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"

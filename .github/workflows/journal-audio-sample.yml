@@ -192,6 +192,14 @@ jobs:
           run-id: ${{ steps.cast.outputs.run }}
           github-token: ${{ github.token }}
           path: reference
+      - name: Fetch the other auditions for comparison
+        if: inputs.mode == 'voice-experiment'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: casting-*-*
+          run-id: ${{ steps.cast.outputs.run }}
+          github-token: ${{ github.token }}
+          path: peers
       - name: Install open-weight tools
         env:
           ENGINE: ${{ steps.cast.outputs.engine }}
@@ -226,7 +234,7 @@ jobs:
           import os
           import llama_cpp as L
           d = os.environ["MAYA_GGUF_DIR"]
-          want = ["q8_0", "q4_k_m"] if os.environ["MODE"] == "voice-experiment" else [os.environ["MAYA_GGUF"]]
+          want = [os.environ["MAYA_GGUF"]]
           for q in want:
               if q == "f16":
                   continue
