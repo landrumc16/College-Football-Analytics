@@ -48,7 +48,8 @@
     "ai-20261227T034938Z-37bada76967d": "b37ae21ea2f4259ca1db6cf310878b7b1335e00f3216b87c00b2892585150e00",
     "ai-20261228T224825Z-634072d75897": "432cc4b162a7e10523a3438dc8c487b3287993be7819fa3d06f98da350a6c0d6",
     "ai-20261229T013933Z-d132ec63087c": "5571cb6af640201f45df311cb446d9b2259f5d696a082a8b400c5c5489f9a0a4",
-    "ai-20261229T234836Z-00a59a3d2594": "d99c9754ba172c3b6c2e5a8267c4f06d2e3ce156735068da26024a52fb3d0a89"
+    "ai-20261229T234836Z-00a59a3d2594": "d99c9754ba172c3b6c2e5a8267c4f06d2e3ce156735068da26024a52fb3d0a89",
+    "ai-20261230T020936Z-a42ce2ff13af": "ff576d9493f0ad84776c858ed7b6bb33e8beb46cc751e2243c2a098b1899a017"
   },
   "events": [
     {
@@ -1064,20 +1065,20 @@
       }
     },
     {
+      "away": "East Carolina",
+      "away_score": 27,
+      "basic_stats": {},
       "game_id": 401874424,
       "home": "South Carolina",
-      "away": "East Carolina",
       "home_score": 35,
-      "away_score": 27,
-      "source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
-      "observed_at": "2026-12-29T23:48:36.228333+00:00",
-      "status": "provisional",
-      "basic_stats": {},
-      "statistics_verified": false,
-      "statistics_source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
-      "verified_at": null,
-      "statistics_pending": true,
       "model_ingestion_allowed": false,
+      "observed_at": "2026-12-29T23:48:36.228333+00:00",
+      "source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
       "display": {
         "label": "Provisional Final",
         "note": "Statistics pending.",
@@ -1085,9 +1086,32 @@
           "East Carolina: 7\u20136, postseason 0\u20131 (provisional) \u00b7 South Carolina: 7\u20136, postseason 1\u20130 (provisional)"
         ]
       }
+    },
+    {
+      "game_id": 401874425,
+      "home": "Clemson",
+      "away": "Oklahoma State",
+      "home_score": 21,
+      "away_score": 44,
+      "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "observed_at": "2026-12-30T02:09:36.412042+00:00",
+      "status": "provisional",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "verified_at": null,
+      "statistics_pending": true,
+      "model_ingestion_allowed": false,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Oklahoma State: 9\u20134, postseason 1\u20130 (provisional) \u00b7 Clemson: 8\u20135, postseason 0\u20131 (provisional)"
+        ]
+      }
     }
   ],
-  "generated_at": "2026-12-29T23:48:36.228333+00:00",
+  "generated_at": "2026-12-30T02:09:36.412042+00:00",
   "processed_batch_ids": [
     "ai-20261129T060959Z-93eec732b262",
     "ai-20261129T062005Z-367427e7861b",
@@ -1137,9 +1161,10 @@
     "ai-20261227T034938Z-37bada76967d",
     "ai-20261228T224825Z-634072d75897",
     "ai-20261229T013933Z-d132ec63087c",
-    "ai-20261229T234836Z-00a59a3d2594"
+    "ai-20261229T234836Z-00a59a3d2594",
+    "ai-20261230T020936Z-a42ce2ff13af"
   ],
-  "revision": 689,
+  "revision": 690,
   "schema_version": 1,
   "records": {
     "Alabama": {
@@ -1215,8 +1240,10 @@
     },
     "Clemson": {
       "wins": 8,
-      "losses": 4,
-      "provisional_games": 0
+      "losses": 5,
+      "provisional_games": 1,
+      "postseason_wins": 0,
+      "postseason_losses": 1
     },
     "Ole Miss": {
       "wins": 8,
@@ -1390,9 +1417,11 @@
       "postseason_losses": 0
     },
     "Oklahoma State": {
-      "wins": 8,
+      "wins": 9,
       "losses": 4,
-      "provisional_games": 0
+      "provisional_games": 1,
+      "postseason_wins": 1,
+      "postseason_losses": 0
     },
     "Arizona": {
       "wins": 10,

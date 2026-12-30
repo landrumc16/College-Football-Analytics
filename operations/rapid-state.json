@@ -48,7 +48,8 @@
     "ai-20261227T034938Z-37bada76967d": "b37ae21ea2f4259ca1db6cf310878b7b1335e00f3216b87c00b2892585150e00",
     "ai-20261228T224825Z-634072d75897": "432cc4b162a7e10523a3438dc8c487b3287993be7819fa3d06f98da350a6c0d6",
     "ai-20261229T013933Z-d132ec63087c": "5571cb6af640201f45df311cb446d9b2259f5d696a082a8b400c5c5489f9a0a4",
-    "ai-20261229T234836Z-00a59a3d2594": "d99c9754ba172c3b6c2e5a8267c4f06d2e3ce156735068da26024a52fb3d0a89"
+    "ai-20261229T234836Z-00a59a3d2594": "d99c9754ba172c3b6c2e5a8267c4f06d2e3ce156735068da26024a52fb3d0a89",
+    "ai-20261230T020936Z-a42ce2ff13af": "ff576d9493f0ad84776c858ed7b6bb33e8beb46cc751e2243c2a098b1899a017"
   },
   "events": [
     {
@@ -770,9 +771,25 @@
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
+    },
+    {
+      "away": "Oklahoma State",
+      "away_score": 44,
+      "basic_stats": {},
+      "game_id": 401874425,
+      "home": "Clemson",
+      "home_score": 21,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-30T02:09:36.412042+00:00",
+      "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2026-12-29T23:48:36.228333+00:00",
+  "generated_at": "2026-12-30T02:09:36.412042+00:00",
   "history": [
     {
       "authoritative": false,
@@ -27039,6 +27056,65 @@
         "verified_at": null
       },
       "revision": 689
+    },
+    {
+      "authoritative": false,
+      "id": "3662384eb2fff626712aa46a132e1e44e0d534dad041b1af106cde6446e60402",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Oklahoma State",
+        "away_score": 44,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "okstate.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://okstate.com",
+            "url": "https://okstate.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "big12sports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://big12sports.com",
+            "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874425,
+        "home": "Clemson",
+        "home_score": 21,
+        "independent_families": [
+          "big12sports.com",
+          "okstate.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-30T02:09:36.412042+00:00",
+        "overtime": false,
+        "published_at": "2026-12-30T02:09:36.412042+00:00",
+        "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      },
+      "result": {
+        "away": "Oklahoma State",
+        "away_score": 44,
+        "basic_stats": {},
+        "game_id": 401874425,
+        "home": "Clemson",
+        "home_score": 21,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-30T02:09:36.412042+00:00",
+        "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_pending": true,
+        "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 690
     }
   ],
   "processed_batch_ids": [
@@ -27090,8 +27166,9 @@
     "ai-20261227T034938Z-37bada76967d",
     "ai-20261228T224825Z-634072d75897",
     "ai-20261229T013933Z-d132ec63087c",
-    "ai-20261229T234836Z-00a59a3d2594"
+    "ai-20261229T234836Z-00a59a3d2594",
+    "ai-20261230T020936Z-a42ce2ff13af"
   ],
-  "revision": 689,
+  "revision": 690,
   "schema_version": 1
 }
