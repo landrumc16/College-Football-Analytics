@@ -605,6 +605,7 @@ class ResearchStep:
         self.requests, self.attempts, self.queued = 0, {}, set()
         self.next_run, self.ledger, self.batches, self.alerts = None, [], [], []
         self.settle, self.retry = settle, retry
+        self.live_events = []
 
     def _counting(self, games, now):
         if self.requests >= self.max_requests:
@@ -625,6 +626,7 @@ class ResearchStep:
                 return
             live = self.p.live_fast_results()
             known = [e for e in live.get('events', []) if isinstance(e, dict)]
+            self.live_events = known          # the watcher stops CFBD final detection for independently verified games
             state = {'events': known + [{'game_id': gid} for gid in self.queued]}
             if not (due_games(self.schedule, state, now, self.attempts, settle=self.settle, retry=self.retry)
                     or corroboration_due(self.schedule, state, now, self.attempts)):

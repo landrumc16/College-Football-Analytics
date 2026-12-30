@@ -81,10 +81,25 @@ def transition(state, observation, schedule, authorized_sources, *, authoritativ
             event['confirmed_by'] = 'retained CFBD schedule'
     if not event.get('model_ingestion_allowed'):
         confirmation = score_confirmation(row) or (prior.get('score_confirmation') if prior and not changed else None)
-        if confirmation and event['status'] == 'provisional':
-            event['score_confirmation'] = confirmation
+        if confirmation and event['status'] == 'provisional' and not changed:
+            # A score that differs from one already shown is never confirmed in the same step (corroboration re-reads it).
+            # Independent verification (owner direction, 2026-12-30): two independent official publishers stating the
+            # same final for a game whose identity matched the retained schedule, observed after kickoff, with no
+            # conflict, is an authoritative final score without CFBD. Statistics stay pending: CFBD supplies them
+            # later and reconciles the score (a disagreement becomes 'corrected', with both scores kept).
+            event.update(status='confirmed', score_confirmation=confirmation, verified_by=INDEPENDENT,
+                         verified_at=confirmation['confirmed_at'], model_ingestion_allowed=True,
+                         statistics_verified=False, reconciliation={'status': 'awaiting_cfbd_statistics'})
         else:
             event.pop('score_confirmation', None)
+    elif authoritative and prior and prior.get('verified_by') == INDEPENDENT:
+        # CFBD reconciliation of an independently verified final: keep the independent record and state the outcome.
+        event['independent_verification'] = {k: prior[k] for k in ('home_score', 'away_score', 'verified_at', 'source')}
+        event['independent_verification']['publishers'] = (prior.get('score_confirmation') or {}).get('publishers', [])
+        event['reconciliation'] = {'status': 'cfbd_corrected' if changed else 'cfbd_agreed', 'reconciled_at': row['observed_at']}
+    elif authoritative and prior and prior.get('independent_verification'):
+        event['independent_verification'] = prior['independent_verification']
+        event['reconciliation'] = dict(prior.get('reconciliation') or {}, **({'status': 'cfbd_corrected'} if changed else {}))
     out['events'] = [e for e in out['events'] if str(e['game_id']) != str(row['game_id'])] + [event]
     out['revision'] += 1
     out['history'].append({'id': identity, 'revision': out['revision'], 'observation': row, 'authoritative': authoritative, 'result': event})
@@ -92,9 +107,12 @@ def transition(state, observation, schedule, authorized_sources, *, authoritativ
     return out
 
 
+INDEPENDENT = 'two_official_sources'
+
+
 def score_confirmation(row):
-    """Two independent official publishers stating this final score (owner direction, 2026-12-30). This confirms the
-    score only; the status stays provisional for statistics and model ingestion until CFBD reconciles the game."""
+    """Two independent official publishers stating this final score (owner direction, 2026-12-30). ``transition`` makes
+    such a final authoritative without CFBD; comprehensive statistics still come from CFBD, which then reconciles."""
     families = sorted({e.get('family') for e in row.get('evidence') or [] if isinstance(e, dict)
                        and e.get('official_final') is True and e.get('vetted') is True and e.get('family')})
     if row.get('confirmation_tier') != 'two_source' or len(families) < 2 or row.get('conflicts'):
@@ -129,9 +147,9 @@ def display(event, records):
     """Presentation strings for the page (rendered as text; the page keeps its own fail-closed validation)."""
     status = event['status']
     label = STATUS_LABELS.get(status) or ('Verified Final — Update Disputed' if event.get('model_ingestion_allowed') else 'Disputed — Pending')
-    confirmed = status == 'provisional' and event.get('score_confirmation')
+    confirmed = status == 'confirmed' and event.get('verified_by') == INDEPENDENT
     if confirmed:
-        label = 'Final — Score Confirmed by Two Official Sources'
+        label = 'Verified Final — Two Official Sources'
     stats = event.get('basic_stats') or {}
     note = ('Statistics await CFBD. ' if confirmed else 'Statistics pending. ' if event.get('statistics_pending') else 'Advanced stats separate. ') + (
         'Provisional statistics.' if stats and not event.get('statistics_verified') else '')
@@ -172,7 +190,8 @@ def export_confirmed(state, directory):
     """Content-addressed evidence; existing bytes are never replaced."""
     root = Path(directory); root.mkdir(parents=True, exist_ok=True)
     for item in state['history']:
-        if not item['authoritative']:
+        # CFBD reconciliations and independent verifications are both permanent records of a final.
+        if not (item['authoritative'] or (item.get('result') or {}).get('verified_by') == INDEPENDENT):
             continue
         path = root / (item['id']+'.json')
         data = _bytes(item)

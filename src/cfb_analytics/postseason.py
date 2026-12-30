@@ -182,7 +182,8 @@ def apply_rapid(doc, fast):
                      result={"status": e["status"], "label": (e.get("display") or {}).get("label"),
                              "source": e.get("source"), "observed_at": e.get("observed_at"),
                              "verified": bool(e.get("model_ingestion_allowed")),
-                             "score_confirmation": e.get("score_confirmation")})
+                             "score_confirmation": e.get("score_confirmation"), "verified_by": e.get("verified_by"),
+                             "statistics_pending": e.get("statistics_pending")})
         games.append(g)
     return dict(doc, games=games, cfp_advancement=cfp_advancement(games, _load(REPORT)))
 

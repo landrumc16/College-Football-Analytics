@@ -1,8 +1,9 @@
 """Score confirmation by two independent official publishers (owner direction, 2026-12-30).
 
 A provisional final seen on one official calendar is re-read until a second independent official publisher states the
-same score. That confirms the score only: the status stays provisional, statistics wait for CFBD and model ingestion
-is unchanged. A disagreement never replaces the shown score."""
+same score. That makes it an authoritative final without CFBD (owner correction, 2026-12-30): status confirmed, team
+records final, statistics pending until CFBD supplies them and reconciles the score. A disagreement never replaces the
+shown score, and a CFBD correction keeps the independent record."""
 import json
 from datetime import datetime, timedelta, timezone
 
@@ -46,7 +47,7 @@ def single_source_state():
     return state, attempts
 
 
-def test_second_official_publisher_confirms_the_score_only():
+def test_second_official_publisher_makes_the_final_authoritative_without_cfbd():
     state, attempts = single_source_state()
     later = FIRST + timedelta(hours=4)
     assert [g['game_id'] for g in ar.corroboration_due(SCHEDULE, state, later, attempts)] == [GAME['game_id']]
@@ -56,12 +57,15 @@ def test_second_official_publisher_confirms_the_score_only():
     assert attempts['corroborate:' + str(GAME['game_id'])]['count'] == 1
     state = publish(state, rows)
     event = state['events'][0]
-    assert event['status'] == 'provisional' and event['model_ingestion_allowed'] is False
+    assert event['status'] == 'confirmed' and event['model_ingestion_allowed'] is True
+    assert event['verified_by'] == 'two_official_sources' and event['verified_at'] == later.isoformat()
+    assert event['statistics_verified'] is False and event['statistics_pending'] is True
+    assert event['reconciliation'] == {'status': 'awaiting_cfbd_statistics'}
     assert event['score_confirmation'] == {'tier': 'two_official_sources', 'publishers': ['goduke.com', 'theacc.com'],
                                            'confirmed_at': later.isoformat()}
     public = public_snapshot(state, SCHEDULE)
     shown = public['events'][0]
-    assert shown['display']['label'] == 'Final — Score Confirmed by Two Official Sources'
+    assert shown['display']['label'] == 'Verified Final — Two Official Sources'
     assert shown['display']['note'].startswith('Statistics await CFBD')
     assert public['records']['Duke']['provisional_games'] == 0
     # Once confirmed, it is not re-read again.
@@ -107,15 +111,38 @@ def test_cfbd_reconciliation_supersedes_the_official_confirmation():
     cfbd = {'kind': 'game_final', 'status': 'final', 'game_id': GAME['game_id'], 'home': 'Arizona', 'away': 'Duke',
             'home_score': 24, 'away_score': 14, 'source': 'https://api.collegefootballdata.com/games',
             'observed_at': (later + timedelta(days=1)).isoformat(), 'published_at': (later + timedelta(days=1)).isoformat()}
-    state = transition(state, cfbd, SCHEDULE, {cfbd['source']: 'cfbd'}, authoritative=True)
-    event = state['events'][0]
+    agreed = transition(state, cfbd, SCHEDULE, {cfbd['source']: 'cfbd'}, authoritative=True)
+    event = agreed['events'][0]
     assert event['status'] == 'confirmed' and event['model_ingestion_allowed'] is True and 'score_confirmation' not in event
+    assert event['reconciliation'] == {'status': 'cfbd_agreed', 'reconciled_at': cfbd['observed_at']}
+    assert event['independent_verification'] == {'home_score': 24, 'away_score': 14, 'verified_at': later.isoformat(),
+                                                 'source': DUKE, 'publishers': ['goduke.com', 'theacc.com']}
+    # A CFBD score that differs is a discrepancy: CFBD's score is shown as corrected and the independent one is kept.
+    corrected = transition(state, dict(cfbd, home_score=27), SCHEDULE, {cfbd['source']: 'cfbd'}, authoritative=True)
+    event = corrected['events'][0]
+    assert (event['status'], event['home_score'], event['reconciliation']['status']) == ('corrected', 27, 'cfbd_corrected')
+    assert event['independent_verification']['home_score'] == 24
+    assert any(h['result'].get('verified_by') == 'two_official_sources' for h in corrected['history'])   # kept forever
 
 
-def test_feed_status_contract_is_unchanged_for_confirmed_scores():
+def test_a_later_disagreeing_official_report_disputes_but_never_replaces_a_verified_final():
     state, attempts = single_source_state()
     later = FIRST + timedelta(hours=4)
     rows, _, _ = ar.research_round(SCHEDULE, state, researcher(official(DUKE, 24, 14), official(ACC, 24, 14)), later,
                                    attempts=attempts, adapter='official_feeds')
-    public = public_snapshot(publish(state, rows), SCHEDULE)
-    assert json.loads(json.dumps(public))['events'][0]['status'] == 'provisional'     # unchanged contract for older clients
+    state = publish(state, rows)
+    other = dict(rows[0], home_score=24, away_score=17, observed_at=(later + timedelta(hours=1)).isoformat())
+    state = publish(state, [other])
+    event = state['events'][0]
+    assert (event['status'], event['away_score']) == ('disputed', 14)
+
+
+def test_feed_contract_accepts_the_independently_verified_final():
+    """The page's fail-closed parser accepts 'confirmed' only with a verification time; the event carries one."""
+    state, attempts = single_source_state()
+    later = FIRST + timedelta(hours=4)
+    rows, _, _ = ar.research_round(SCHEDULE, state, researcher(official(DUKE, 24, 14), official(ACC, 24, 14)), later,
+                                   attempts=attempts, adapter='official_feeds')
+    shown = json.loads(json.dumps(public_snapshot(publish(state, rows), SCHEDULE)))['events'][0]
+    assert shown['status'] == 'confirmed' and shown['verified_at'] and shown['model_ingestion_allowed'] is True
+    assert isinstance(shown['statistics_pending'], bool)

@@ -520,6 +520,8 @@ class Watcher:
             has_score = src["home_score"] is not None and src["away_score"] is not None
             if game.get("completed"):
                 if not src["completed"] or not has_score:   # a final game reported as not final: stale, never regress
+                    if game.get("independent_final"):
+                        continue                           # CFBD has not caught up with an independently verified final
                     self.stale_signals.append({"at": now.isoformat(), "source": "games", "game_id": gid, "reason": "final game reported incomplete"})
                 elif (src["home_score"], src["away_score"]) != (game.get("home_score"), game.get("away_score")):
                     e = self._add("correction", f"correction:{gid}:{src['home_score']}-{src['away_score']}",
@@ -732,9 +734,33 @@ class Watcher:
             return max(0.0, ((st["next_confirm"] or now) - now).total_seconds())
         return None
 
+    def adopt_independent_finals(self, events):
+        """Finals verified by two independent official publishers are authoritative without CFBD (owner direction,
+        2026-12-30). The watcher stops spending CFBD calls to detect them; a later CFBD check of other games that shows
+        a different score for one of them still raises a correction (reconciliation), and the daily baseline brings
+        CFBD's statistics."""
+        from .rapid_results import INDEPENDENT
+        adopted = []
+        for e in events or []:
+            try:
+                gid = int(e.get("game_id"))
+            except (TypeError, ValueError):
+                continue
+            game = self.games.get(gid)
+            if (game is None or game.get("completed") or e.get("status") != "confirmed" or e.get("verified_by") != INDEPENDENT
+                    or (e.get("home"), e.get("away")) != (game.get("home"), game.get("away"))
+                    or not isinstance(e.get("home_score"), int) or not isinstance(e.get("away_score"), int)):
+                continue
+            game.update(completed=True, home_score=e["home_score"], away_score=e["away_score"], independent_final=True)
+            adopted.append(gid)
+        if adopted:
+            self.log(f"independently verified finals (no CFBD detection needed): {adopted}")
+        return adopted
+
     def step(self):
         if self.research is not None:
             self.research.step()
+            self.adopt_independent_finals(getattr(self.research, "live_events", None))
             for alert in self.research.alerts:
                 self._alert(alert)
         self.rapid.step()

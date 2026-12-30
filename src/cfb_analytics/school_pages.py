@@ -184,8 +184,9 @@ def _games(team, inp):
             result = f"{'W' if us > them else 'L'} {us}\u2013{them}"
             res = g.get("result") or {}
             if res.get("status") == "provisional":
-                result += (" <span class=\"tag ok\">score confirmed by two official sources</span>" if res.get("score_confirmation")
-                           else " <span class=\"tag\">provisional</span>")
+                result += " <span class=\"tag\">provisional</span>"
+            elif res.get("status") == "confirmed" and res.get("verified_by") == "two_official_sources":
+                result += " <span class=\"tag ok\">verified by two official sources</span>"
         else:
             result = "Upcoming"
         f = by_id.get(str(g["game_id"]))
@@ -384,7 +385,7 @@ def school_page(team, inp, base=BASE):
     stamp = (f"<p class=\"stamp\">Season data: regular-season results verified {esc(_date(fresh.get('ratings_inputs_verified_at') or report.get('retrieved_at')))}; "
              f"detailed statistics behind the ratings checked {esc(_date(fresh.get('retrieved_at') or report.get('retrieved_at')))}"
              + ("; postseason finals marked provisional await independent verification" if any(
-                 (g.get('result') or {}).get('status') == 'provisional' and not (g.get('result') or {}).get('score_confirmation')
+                 (g.get('result') or {}).get('status') == 'provisional'
                  and team in (g['home'], g['away']) for g in post.get('games', [])) else "")
              + f". Page built {esc(_date(report.get('generated_at')))}.</p>")
     rank = next(r for r in report["rankings"] if r["team"] == team)

@@ -1,0 +1,35 @@
+{
+  "release": "Owner direction (2026-12-30, Essential Information correction): independent final-score authority. Verified official finals are authoritative without CFBD; records and ratings update without CFBD through the existing official_results path; CFBD supplies statistics later and reconciles. model.py, pipeline.py and predictions.py unchanged",
+  "head_ref": "feat/independent-final-authority",
+  "added_files": {
+    "src/cfb_analytics/independent_results.py": "Lifecycle stages and the decision to dispatch a CFBD-free recalculation for new independently verified regular-season finals; reads published files only"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/rapid_results.py": {
+      "sha256": "821d00d580d0f46195fbf47db1de4d8f599fb07bb4361c61ab1e7be39fd76184",
+      "reason": "Two independent official publishers stating the same final (identity matched, after kickoff, no conflict) make it authoritative without CFBD: confirmed, verified_by two_official_sources, statistics pending; CFBD later reconciles (agreed or corrected, independent score kept); both records archived"
+    },
+    "src/cfb_analytics/ai_research.py": {
+      "sha256": "af609d8d20bb8f74fce20270066d346db04764e1db34bc7a6b27180fd97cad75",
+      "reason": "Keeps the live published finals it already reads so the watcher can stop CFBD detection for independently verified games"
+    },
+    "src/cfb_analytics/event_watcher.py": {
+      "sha256": "7a0893e2f398ee0e9fc3d4171214f750339a6648ccb34d7870a8204d586a282f",
+      "reason": "adopt_independent_finals: no CFBD calls spent detecting an independently verified final; a different CFBD score still raises a correction"
+    },
+    "src/cfb_analytics/postseason.py": {
+      "sha256": "b2b541c6306f5dde4aa48eb5671975a77ed2d1407ead85ee02fbbf848b41ba71",
+      "reason": "Carries verified_by and statistics_pending onto the postseason game result for display"
+    },
+    "src/cfb_analytics/refresh.py": {
+      "sha256": "ad5ef9ddb96717c56e922effd56c175cedc519666a2f60849096c22c8fe3e568",
+      "reason": "CFBD_WITHHOLD: an independent-results refresh makes no CFBD request and completes the retained snapshot (the approved official_results path)"
+    },
+    "src/cfb_analytics/school_pages.py": {
+      "sha256": "a78fe1a39ea4854837b4ee08174036caccf548ec7dd39b8d4504f6926ecbf854",
+      "reason": "Labels independently verified finals; provisional means one official publisher"
+    }
+  }
+}
