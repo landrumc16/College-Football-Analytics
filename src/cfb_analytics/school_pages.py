@@ -23,8 +23,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "https://collegefbanalytics.com"
-# Texas Tech, the founding audience, then the first twenty brands of the audience research
-# (research/journal/audience/brand-opportunity-2026.json). Extend this list to publish more programs.
+# Featured programs (listed first, and the priority for original editorial work): Texas Tech, the founding audience,
+# then the first twenty brands of the audience research (research/journal/audience/brand-opportunity-2026.json).
+# Every other program in the season report is published too (all_schools).
 SCHOOLS = ["Texas Tech", "Alabama", "Notre Dame", "Ohio State", "Michigan", "Texas", "Georgia", "Florida", "Miami (FL)",
            "Oklahoma", "LSU", "Clemson", "Auburn", "Tennessee", "Nebraska", "Florida State", "USC", "Penn State",
            "North Dakota State", "Texas A&M", "Oregon"]
@@ -163,6 +164,7 @@ def _games(team, inp):
     aliases = (ledger or {}).get("aliases", {})
     kickoffs = (ledger or {}).get("kickoffs", {})
     rows, scored = [], []
+    ranked = {r["team"] for r in report.get("rankings", [])}
     games = [g for g in report.get("schedule", []) if team in (g["home"], g["away"])]
     games.sort(key=lambda g: (kickoffs.get(str(g["game_id"])) or "", g.get("week") or 0))
     seen = {str(g["game_id"]) for g in games}
@@ -176,9 +178,10 @@ def _games(team, inp):
         if g.get("completed"):
             us, them = (g["home_score"], g["away_score"]) if home else (g["away_score"], g["home_score"])
             result = f"{'W' if us > them else 'L'} {us}\u2013{them}"
-            status = (g.get("result") or {}).get("status")
-            if status == "provisional":
-                result += " <span class=\"tag\">provisional</span>"
+            res = g.get("result") or {}
+            if res.get("status") == "provisional":
+                result += (" <span class=\"tag ok\">score confirmed by two official sources</span>" if res.get("score_confirmation")
+                           else " <span class=\"tag\">provisional</span>")
         else:
             result = "Upcoming"
         f = by_id.get(str(g["game_id"]))
@@ -198,7 +201,9 @@ def _games(team, inp):
             pr = g["prediction"]
             p = pr["home_win_probability"] if home else 1 - pr["home_win_probability"]
             forecast = f"{_pct(p)} to win (published forecast; scored once final)"
-        opp_name = esc(opp) + (f"<br><small>{esc(label)}</small>" if label else "")
+        linked = ranked is not None and opp in ranked
+        opp_name = ((f"<a href=\"{slug(opp)}.html\">{esc(opp)}</a>" if linked else esc(opp))
+                    + (f"<br><small>{esc(label)}</small>" if label else ""))
         rows.append(f"<tr><td>{esc(when)}</td><td>{where} {opp_name}</td><td>{result}</td><td>{forecast}</td></tr>")
     if not rows:
         return "", []
@@ -318,16 +323,41 @@ caption{text-align:left;font-weight:600;padding:8px}td:first-child{white-space:n
 .tag{display:inline-block;font-size:.72rem;padding:1px 6px;border-radius:9px;background:#eee;color:#333;white-space:nowrap}.tag.ok{background:#e3f1e6;color:#1d5b2c}.tag.miss{background:#f8e5e3;color:#8a2a1f}
 .cta{display:inline-block;background:#0f2340;color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0}
 ul.schools{columns:2;padding-left:18px}footer{max-width:880px;margin:0 auto;padding:0 16px 40px;font-size:.85rem;color:#5a6473}
+figure{display:inline-block;margin:6px 12px 12px 0;max-width:100%}figure img{max-width:100%;height:auto;border-radius:8px;border:1px solid #e4dfd0}
+figcaption{font-size:.85rem}h3{font:700 1rem Georgia,serif;margin:14px 0 4px}
 @media(min-width:700px){ul.schools{columns:3}}"""
 
 
-def _shell(title, description, canonical, body, depth, ld):
+def _app_link(team, view):
+    """Into the app with this school selected; `from` lets the app's consented analytics attribute the visit."""
+    from urllib.parse import quote
+    return f"../?from=school_page&amp;school={quote(team)}#/{view}"
+
+
+def _share(team, inp, base, canonical):
+    cards = inp.get("share_cards", set())
+    if slug(team) not in cards:
+        return ""
+    from .share_cards import matchup_name, upcoming_matchups
+    games = [g for g in upcoming_matchups(inp) if team in (g["home"], g["away"]) and matchup_name(g) in cards]
+    figs = [(f"../cards/{slug(team)}.jpg", f"{SCHOOL_NAMES.get(team, team)} 2026 intelligence card")]
+    figs += [(f"../cards/{matchup_name(g)}.jpg", f"{g['away']} vs. {g['home']} forecast card") for g in games]
+    imgs = "".join(f"<figure><a href=\"{src}\"><img src=\"{src}\" alt=\"{esc(alt)}\" width=\"600\" height=\"315\" loading=\"lazy\"></a>"
+                   f"<figcaption><a href=\"{src}\" download>Download</a></figcaption></figure>" for src, alt in figs)
+    return (f"<section id=\"share\"><h2>Share</h2><p>Link: <a href=\"{esc(canonical)}\">{esc(canonical.split('://', 1)[-1])}</a>. "
+            "Shared links show the first card as their preview.</p>" + imgs + "</section>")
+
+
+def _shell(title, description, canonical, body, depth, ld, image=None):
     up = "../" * depth
+    preview = (f"<meta property=\"og:image\" content=\"{esc(image)}\"><meta property=\"og:image:width\" content=\"1200\">"
+               "<meta property=\"og:image:height\" content=\"630\"><meta name=\"twitter:card\" content=\"summary_large_image\">"
+               f"<meta name=\"twitter:image\" content=\"{esc(image)}\">" if image else "")
     return ("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
             f"<title>{esc(title)}</title><meta name=\"description\" content=\"{esc(description)}\">"
             f"<link rel=\"canonical\" href=\"{esc(canonical)}\"><meta property=\"og:title\" content=\"{esc(title)}\">"
             f"<meta property=\"og:description\" content=\"{esc(description)}\"><meta property=\"og:url\" content=\"{esc(canonical)}\">"
-            "<meta property=\"og:type\" content=\"website\"><meta name=\"theme-color\" content=\"#0f2340\">"
+            "<meta property=\"og:type\" content=\"website\"><meta name=\"theme-color\" content=\"#0f2340\">" + preview +
             f"<link rel=\"stylesheet\" href=\"{up}schools/schools.css\"><link rel=\"icon\" href=\"{up}icons/icon-192.png\">"
             f"<script type=\"application/ld+json\">{json.dumps(ld, ensure_ascii=False).replace('</', '<' + chr(92) + '/')}</script></head><body>"
             f"<header class=\"site\"><div class=\"in\"><a href=\"{up}\">College Football Analytics</a><nav aria-label=\"Site\">"
@@ -350,7 +380,8 @@ def school_page(team, inp, base=BASE):
     stamp = (f"<p class=\"stamp\">Season data: regular-season results verified {esc(_date(fresh.get('ratings_inputs_verified_at') or report.get('retrieved_at')))}; "
              f"detailed statistics behind the ratings checked {esc(_date(fresh.get('retrieved_at') or report.get('retrieved_at')))}"
              + ("; postseason finals marked provisional await independent verification" if any(
-                 (g.get('result') or {}).get('status') == 'provisional' and team in (g['home'], g['away']) for g in post.get('games', [])) else "")
+                 (g.get('result') or {}).get('status') == 'provisional' and not (g.get('result') or {}).get('score_confirmation')
+                 and team in (g['home'], g['away']) for g in post.get('games', [])) else "")
              + f". Page built {esc(_date(report.get('generated_at')))}.</p>")
     rank = next(r for r in report["rankings"] if r["team"] == team)
     description = (f"{name} football 2026: No. {rank['rank']} in the College Football Analytics model, "
@@ -359,27 +390,36 @@ def school_page(team, inp, base=BASE):
     canonical = f"{base}/schools/{slug(team)}.html"
     body = (f"<h1>{esc(name)} football</h1><p class=\"dek\">{esc(conf or '')} \u00b7 2026 season intelligence</p>{stamp}"
             + glance + _analysis(team, inp) + games + _accountability(team, inp, scored) + _history(team, inp)
-            + "<section id=\"explore\"><h2>Explore further</h2><p><a class=\"cta\" href=\"../#/profile\">Team profile in the app</a>"
-            "<a class=\"cta\" href=\"../#/compare\">Compare with any school</a><a class=\"cta\" href=\"../#/predictions\">Upcoming forecasts</a></p>"
-            "<p class=\"note\">The app's profile follows the school saved as your favorite.</p></section>")
+            + _share(team, inp, base, canonical)
+            + f"<section id=\"explore\"><h2>Explore further</h2><p><a class=\"cta\" href=\"{_app_link(team, 'profile')}\">{esc(name)} in the app</a>"
+            f"<a class=\"cta\" href=\"{_app_link(team, 'compare')}\">Compare {esc(name)} with any school</a>"
+            f"<a class=\"cta\" href=\"{_app_link(team, 'predictions')}\">Upcoming forecasts</a></p></section>")
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": f"{name} football 2026", "url": canonical,
           "description": description, "dateModified": report.get("generated_at"),
           "about": {"@type": "SportsTeam", "name": f"{name} football", "sport": "American football",
                     **({"memberOf": {"@type": "SportsOrganization", "name": conf}} if conf else {})},
           "isPartOf": {"@type": "WebSite", "name": "College Football Analytics", "url": base + "/"}}
+    image = f"{base}/cards/{slug(team)}.jpg" if slug(team) in inp.get("share_cards", set()) else None
     return _shell(f"{name} Football 2026: Ranking, Forecasts and Program History | College Football Analytics",
-                  description, canonical, body, 1, ld)
+                  description, canonical, body, 1, ld, image=image)
 
 
 def index_page(teams, inp, base=BASE):
     report = inp["report"] or {}
     ranks = {r["team"]: r for r in report.get("rankings", [])}
-    items = "".join(f"<li><a href=\"schools/{slug(t)}.html\">{esc(SCHOOL_NAMES.get(t, t))}</a> <small>No. {ranks[t]['rank']}, "
-                    f"{_record(ranks[t]['wins'], ranks[t]['losses'])}</small></li>" for t in sorted(teams, key=lambda t: SCHOOL_NAMES.get(t, t)))
+    item = lambda t: (f"<li><a href=\"schools/{slug(t)}.html\">{esc(SCHOOL_NAMES.get(t, t))}</a> <small>No. {ranks[t]['rank']}, "
+                      f"{_record(ranks[t]['wins'], ranks[t]['losses'])}</small></li>")
+    published = set(teams)
+    featured = "".join(item(t) for t in SCHOOLS if t in published)
+    groups = []
+    for conf, rows in sorted((report.get("conference_standings") or {}).items()):
+        members = sorted((r["team"] for r in rows if r["team"] in published), key=lambda t: SCHOOL_NAMES.get(t, t))
+        if members:
+            groups.append(f"<h3>{esc(conf)}</h3><ul class=\"schools\">{''.join(item(t) for t in members)}</ul>")
     body = ("<h1>School intelligence</h1><p class=\"dek\">A permanent page for each program: where it ranks and why, every "
             "game with our pregame forecast, how those forecasts did, and program history since 2016.</p>"
-            f"<section><h2>Programs</h2><ul class=\"schools\">{items}</ul><p class=\"note\">More programs are added over time; "
-            "every FBS team is available in the app.</p></section>")
+            f"<section><h2>Featured programs</h2><ul class=\"schools\">{featured}</ul></section>"
+            f"<section><h2>Every program, by conference</h2>{''.join(groups)}</section>")
     canonical = f"{base}/schools.html"
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "School intelligence", "url": canonical}
     return _shell("School Intelligence: College Football Program Pages | College Football Analytics",
@@ -398,16 +438,23 @@ def add_to_sitemap(path, urls):
     return len(new)
 
 
-def build(site, base=BASE, root=ROOT, schools=SCHOOLS):
+def all_schools(inp):
+    """Featured programs first, then every other program in the season report's rankings (every FBS team)."""
+    ranked = [r["team"] for r in (inp["report"] or {}).get("rankings", [])]
+    return [t for t in SCHOOLS if t in ranked] + sorted(t for t in ranked if t not in SCHOOLS)
+
+
+def build(site, base=BASE, root=ROOT, schools=None):
     site = Path(site)
     inp = load_inputs(site, root)
+    inp["share_cards"] = {p.stem for p in (site / "cards").glob("*.jpg")} if (site / "cards").is_dir() else set()
     if not (inp["report"] or {}).get("rankings"):
         raise SystemExit("school pages: no season report rankings in the site; nothing written")
     out = site / "schools"
     out.mkdir(parents=True, exist_ok=True)
     (out / "schools.css").write_text(CSS)
     written = []
-    for team in schools:
+    for team in schools or all_schools(inp):
         page = school_page(team, inp, base)
         if page is None:
             continue
@@ -415,7 +462,8 @@ def build(site, base=BASE, root=ROOT, schools=SCHOOLS):
         written.append(team)
     (site / "schools.html").write_text(index_page(written, inp, base))
     added = add_to_sitemap(site / "sitemap.xml", [f"{base}/schools.html"] + [f"{base}/schools/{slug(t)}.html" for t in written])
-    return {"pages": len(written), "schools": written, "sitemap_added": added, "ledger": inp["ledger"] is not None,
+    return {"pages": len(written), "schools": written, "sitemap_added": added, "share_cards": len(inp["share_cards"]),
+            "ledger": inp["ledger"] is not None,
             "ledger_error": inp.get("ledger_error")}
 
 

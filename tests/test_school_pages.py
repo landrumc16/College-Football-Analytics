@@ -25,8 +25,9 @@ def site(tmp_path_factory):
 
 def test_pages_index_and_sitemap(site):
     d, result = site
-    assert result["ledger"] and result["pages"] == len(result["schools"]) >= 15
-    assert "Texas Tech" in result["schools"] and result["schools"][0] == "Texas Tech"
+    report = json.loads((d / "season-report.json").read_text())
+    assert result["ledger"] and result["pages"] == len(result["schools"]) == len(report["rankings"])   # every FBS program
+    assert result["schools"][:len(sp.SCHOOLS)] == sp.SCHOOLS                                         # featured first
     index = (d / "schools.html").read_text()
     for team in result["schools"]:
         page = d / "schools" / f"{sp.slug(team)}.html"
@@ -101,3 +102,41 @@ def test_text_is_escaped():
     html = sp._shell("t", "d", "https://collegefbanalytics.com/x", "", 1, {"name": "</script><b>"})
     assert "</script><b>" not in html
     assert not re.search(r"https?://(?!collegefbanalytics\.com|schema\.org|collegefootballdata\.com)[^\"' <]+", html)
+
+
+def test_app_links_open_this_school_and_carry_only_our_label(site):
+    d, _ = site
+    page = (d / "schools/texas-tech.html").read_text()
+    assert 'href="../?from=school_page&amp;school=Texas%20Tech#/profile"' in page
+    assert 'href="../?from=school_page&amp;school=Texas%20Tech#/compare"' in page
+    assert '<a href="oregon-state.html">Oregon State</a>' in page                      # opponents link to their pages
+
+
+def test_share_cards_are_referenced_only_when_rendered(tmp_path):
+    for name in ("postseason-2026.json", "v5-program-report-cards.json", "v6-program-context.json", "sitemap.xml"):
+        shutil.copy(ROOT / "web/public" / name, tmp_path / name)
+    shutil.copy(ROOT / "data/season-2026-report.json", tmp_path / "season-report.json")
+    (tmp_path / "cards").mkdir()
+    (tmp_path / "cards" / "texas-tech.jpg").write_bytes(b"\xff\xd8")
+    result = sp.build(tmp_path, schools=["Texas Tech", "Alabama"])
+    assert result["share_cards"] == 1
+    ttu = (tmp_path / "schools/texas-tech.html").read_text()
+    assert '<meta property="og:image" content="https://collegefbanalytics.com/cards/texas-tech.jpg">' in ttu
+    assert 'name="twitter:card" content="summary_large_image"' in ttu and 'id="share"' in ttu
+    bama = (tmp_path / "schools/alabama.html").read_text()
+    assert "og:image" not in bama and 'id="share"' not in bama
+
+
+def test_score_confirmed_finals_are_labelled_as_such(tmp_path):
+    for name in ("v5-program-report-cards.json", "v6-program-context.json", "sitemap.xml"):
+        shutil.copy(ROOT / "web/public" / name, tmp_path / name)
+    shutil.copy(ROOT / "data/season-2026-report.json", tmp_path / "season-report.json")
+    post = json.loads((ROOT / "web/public/postseason-2026.json").read_text())
+    game = next(g for g in post["games"] if (g.get("result") or {}).get("status") == "provisional")
+    game["result"]["score_confirmation"] = {"tier": "two_official_sources", "publishers": ["a.edu", "b.com"],
+                                            "confirmed_at": "2026-12-30T00:00:00+00:00"}
+    (tmp_path / "postseason-2026.json").write_text(json.dumps(post))
+    team = next(t for t in (game["home"], game["away"]) if t in sp.all_schools(sp.load_inputs(tmp_path)))
+    sp.build(tmp_path, schools=[team])
+    page = (tmp_path / f"schools/{sp.slug(team)}.html").read_text()
+    assert "score confirmed by two official sources" in page

@@ -145,10 +145,13 @@ export function App() {
   // Matchup analysis for a scheduled game (Compare & What If), including bowls and CFP games.
   const openMatchup = (home: string, away: string, neutral: boolean) => { setHomeTeam(home); setAwayTeam(away); setVenue(neutral ? 'neutral' : 'home'); setTab('compare'); window.scrollTo(0, 0) }
   const openComparison = (team: string) => { setHomeTeam(team); setAwayTeam(''); setVenue('neutral'); setTab('compare') }
-  const [homeTeam, setHomeTeam] = useFavoriteSelection({scope:'comparison-first',eligible:schoolNames})
+  // A school page's link (?school=<name>#/profile or #/compare) opens that school; unknown names fall back as usual.
+  const [linkedSchool] = useState(() => { try { return new URLSearchParams(window.location.search).get('school')?.slice(0, 60) || '' } catch { return '' } })
+  const linkedView = linkedSchool ? window.location.hash.replace(/^#\/?/, '') : ''
+  const [homeTeam, setHomeTeam] = useFavoriteSelection({scope:'comparison-first',eligible:schoolNames,initial:linkedView==='compare'?linkedSchool:''})
   const [marketCustom, setMarketCustom] = useState<{ home: string; away: string; neutral: boolean } | null>(null)
   const [awayTeam, setAwayTeam] = useFavoriteSelection({scope:'comparison-second',eligible:schoolNames.filter(t=>t!==homeTeam)})
-  const [scheduleTeam, setScheduleTeam] = useFavoriteSelection({scope:'team-profile',eligible:schoolNames,fallback:schoolNames[0]||''})
+  const [scheduleTeam, setScheduleTeam] = useFavoriteSelection({scope:'team-profile',eligible:schoolNames,fallback:schoolNames[0]||'',initial:linkedView==='profile'?linkedSchool:''})
   const [venue, setVenue] = useState<'home' | 'away' | 'neutral'>('home')
 
   useEffect(() => {

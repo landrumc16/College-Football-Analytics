@@ -1,0 +1,15 @@
+{
+  "release": "Standing development authority (AGENTS.md, 2026-12-24) and owner direction (2026-12-30): school pages for every FBS program, shareable school and matchup cards, and school-page entry attribution in consented analytics; generated only from already-published files and the pregame ledger; no engine, prediction, rating, data or methodology change",
+  "head_ref": "feat/school-pages-cards-measurement",
+  "added_files": {
+    "src/cfb_analytics/share_cards.py": "Writes self-contained 1200x630 card HTML (school and upcoming-matchup) from the same published inputs as the school pages; rendered to JPEG at deploy; writes only into the deploy output"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/school_pages.py": {
+      "sha256": "0b058062c3fdb8bcf9f1d589142fda4b3c320e1225690271db6d45a372327023",
+      "reason": "Every ranked (FBS) program with featured programs first; og:image and share section only for rendered cards; app links that open the named school; opponent links; score-confirmed finals labelled"
+    }
+  }
+}

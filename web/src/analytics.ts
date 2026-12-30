@@ -74,6 +74,15 @@ const COMMERCIAL_HOSTS=['collegefbanalytics.com','www.collegefbanalytics.com']
 function productionSite(){
   return (location.hostname==='landrumc16.github.io' && location.pathname.startsWith('/College-Football-Analytics/')) || COMMERCIAL_HOSTS.includes(location.hostname)
 }
+// How the visit arrived, only when it came through one of our own permanent links: a school page
+// (with the canonical school it named). The privacy notice's "section you came from"; referrers are never read.
+const ENTRIES=['school_page']
+export function entryContext(search:string,known:ReadonlySet<string>){
+  let from='',school=''
+  try{const q=new URLSearchParams(search);from=q.get('from')||'';school=q.get('school')||''}catch{/* No query. */}
+  return ENTRIES.includes(from)?{entry_source:from,...(known.has(school)?{entry_school:school}:{})}:{}
+}
+function entry(){try{return entryContext(location.search,schools)}catch{return {}}}
 function common(){
   const v=identity()
   const test=import.meta.env.VITE_POSTHOG_TRAFFIC==='test' || !productionSite() || new URLSearchParams(location.search).get('analytics_test')==='1'
@@ -89,7 +98,7 @@ function capture(event:EventName,properties:Record<string,unknown>={}){
   try{
     if(!allowed())return
     const v=identity()
-    if(!v.started){v.started=true;put('sessionStorage',VISIT,v);enqueue('cfa_visit_started',{})}
+    if(!v.started){v.started=true;put('sessionStorage',VISIT,v);enqueue('cfa_visit_started',entry())}
     enqueue(event,properties)
   }catch{/* No analytics failure may propagate into football functionality. */}
 }
