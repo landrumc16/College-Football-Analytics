@@ -10,11 +10,56 @@ plan, its status and the financial gates. Operating details live in the pages it
 
 | Division | What it is | Status (2026-12-31) |
 |---|---|---|
-| **College Football Journal** | Original journalism and historical storytelling in six editorial voices | **Built, not published.** 22 reviewed articles; mobile-first preview site (`docs/journal/PREVIEW.md`). Public launch waits for owner approval. |
+| **College Football Journal** | Original journalism and historical storytelling in six editorial voices | **Built, not published.** 22 reviewed articles, all passing the gates; mobile-first preview site (`docs/journal/PREVIEW.md`). A first issue is proposed below and waits for owner approval. |
 | **Journal Audio** | Narrated articles | **Prototype working.** Browser narration in the preview, at zero cost. The first synthesized voices were rejected for production. Mature male American auditions for all six writers await the owner's casting decision (`docs/journal/VOICE-CASTING.md`). |
 | **College Football Storybook** | Factual audio stories written for listening | **Experimental sample only.** One 3–5 minute script with show notes; offline synthesis on the free runner. No regular production. |
 | **College Football Audio Network** | A family of programs and personalized listening | **Future.** Roadmap only. |
 | **Saturday Fireside** | Original historical fiction and audio drama | **Future.** Roadmap only; no resources diverted. |
+
+## Written Journal: proposed first public issue (2026-12-30, for owner approval)
+
+The written Journal is prepared independently of audio. All 22 articles pass every machine gate as of 2026-12-30
+(`python -m cfb_journal`). The proposal separates them by what still stands between each article and publication.
+
+**Ready on approval: seven season articles from the Library.** They cite only the Institute's own verified records
+(memberships, season records, recaps), so they carry no publisher-rights question. Each passed two independent
+fact-check passes after corrections.
+
+| Article | Voice | Blind score (draft, of 20) | Notes |
+|---|---|---|---|
+| The Games Realignment Moved | Folklorist | 18 | Lead piece. Evergreen, and covers several schools |
+| One Chance in Ten Thousand (Wake Forest) | Investigator | 18 | |
+| The Long Way to December (Texas Tech) | Chronicler | 17 | The founding audience |
+| How Utah Closed | Strategist | 16 | Refresh against final postseason data before release |
+| Three Points of Evidence (Texas Tech) | Investigator | 14 | |
+| Thirty-Three, Twice | Bard | 13 | Optional |
+| The Preseason Was Very Sure | Old Sportswriter | 12 | Optional; weakest |
+
+**Ready once the source-rights rule is decided: the 15 historical articles.** They cite outside publishers that the
+rights register has not assessed (`research/journal/owner-review/B-unresolved-concerns.md`). The strongest are:
+- *A Doorstop From California* (27 of 30 on the 2026-12-31 scale);
+- *Written in a Hotel Room* and *What the Needle Recorded* (23 of 30 each);
+- *The Brand Came Second* and *The Margin Nobody Needed* (17 of 20 each);
+- *Then the Chariots* (16 of 20).
+
+An issue should carry at most two legend-versus-record pieces.
+
+**Recommended first issue:** the first five season articles, plus two historical pieces once the rule allows:
+*A Doorstop From California* and *The Brand Came Second*. Each article links to the school pages
+(`docs/SCHOOL-PAGES.md`), which gives the Journal permanent, school-specific entry points.
+
+**Owner decisions still open (nothing is published until they are made):**
+1. Publication approval for the issue, and for each article in it.
+2. The AI-authorship disclosure wording printed on every article.
+3. The source-rights rule. Either assess each publisher, or adopt the proposed rule: facts cited with a link need no
+   per-publisher assessment when no expression is reproduced. The historical articles need this.
+4. Register decisions for the proposed hosts (34 approve, 26 citation only, 1 hold, 3 decline) and the NCAA News terms.
+5. Before release, a person, or an approved automated route, reads each historical article's key sources in full.
+   Research read search extracts; the season articles are exempt.
+
+**Technical path:** the existing renderer (`src/cfb_journal/render.py`, the preview site) already produces the
+article pages. Publishing means adding approved articles to the deployed site behind a catalog status of owner
+approval. No new service or cost is involved.
 
 ## Stages and financial gates
 
