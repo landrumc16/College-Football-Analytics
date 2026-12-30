@@ -18,6 +18,7 @@ import argparse
 import html
 import json
 import re
+import unicodedata
 from datetime import datetime
 from pathlib import Path
 
@@ -33,7 +34,10 @@ SCHOOL_NAMES = {"Miami (FL)": "Miami", "USC": "USC", "LSU": "LSU"}
 
 
 def slug(team):
-    return re.sub(r"[^a-z0-9]+", "-", team.lower().replace("&", "").replace("(fl)", "")).strip("-")
+    # Accents fold to ASCII (San José -> san-jose); apostrophes and the okina join (Hawaiʻi -> hawaii).
+    text = unicodedata.normalize("NFKD", team).encode("ascii", "ignore").decode().lower()
+    text = re.sub(r"['\u2019]", "", text.replace("&", "").replace("(fl)", ""))
+    return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
 
 
 def esc(value):

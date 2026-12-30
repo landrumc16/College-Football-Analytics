@@ -140,3 +140,13 @@ def test_score_confirmed_finals_are_labelled_as_such(tmp_path):
     sp.build(tmp_path, schools=[team])
     page = (tmp_path / f"schools/{sp.slug(team)}.html").read_text()
     assert "score confirmed by two official sources" in page
+
+
+def test_slugs_are_plain_ascii_and_stable():
+    assert sp.slug("San José State") == "san-jose-state"
+    assert sp.slug("Hawaiʻi") == "hawaii" and sp.slug("Hawai'i") == "hawaii"
+    assert [sp.slug(t) for t in ("Texas Tech", "Texas A&M", "Miami", "Miami (OH)", "Miami (FL)")] == [
+        "texas-tech", "texas-am", "miami", "miami-oh", "miami"]
+    report = json.loads((ROOT / "data/season-2026-report.json").read_text())
+    slugs = [sp.slug(r["team"]) for r in report["rankings"]]
+    assert all(re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", s) for s in slugs) and len(set(slugs)) == len(slugs)

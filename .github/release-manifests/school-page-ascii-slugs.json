@@ -1,0 +1,13 @@
+{
+  "release": "Standing development authority (AGENTS.md, 2026-12-24): school-page slugs fold accents and drop apostrophes/okina (san-jose-state, hawaii) instead of breaking them (san-jos-state, hawai-i); every other slug is unchanged; no data, engine or methodology change",
+  "head_ref": "fix/school-page-ascii-slugs",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/school_pages.py": {
+      "sha256": "26ee07096eeb52e11045f466c7af99ca1edfaba4c91051aa390337cb384a9426",
+      "reason": "slug() folds accents to ASCII and drops apostrophes and the okina; output for every other program is byte-identical"
+    }
+  }
+}
