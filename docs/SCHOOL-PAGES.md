@@ -95,7 +95,7 @@ Search Console data. Covering every program does not wait, because its cost is n
 ## Adding programs
 
 Every ranked program is already published. To feature a program, add its exact report name to `SCHOOLS`. Slugs are
-stable: lowercase, `&` dropped, `(FL)` dropped, other non-alphanumerics become hyphens. Never rename a published slug,
+stable: accents folded to ASCII, apostrophes and the okina dropped, lowercase, `&` dropped, `(FL)` dropped, other non-alphanumerics become hyphens. Never rename a published slug,
 because search engines and shared links depend on it.
 
 Tests: `tests/test_school_pages.py`, `tests/test_share_cards.py`, and the school-page entry check in `web/tests/analytics-unit.mjs`.
