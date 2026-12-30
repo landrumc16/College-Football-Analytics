@@ -1,5 +1,12 @@
 # Journal Audio and Storybook: zero-cost feasibility (2026-12-31)
 
+> **Update (2026-12-30): voice casting correction.** The owner accepted the Kokoro sample below as a technical proof of
+> concept and rejected its voices for production (too young; lacking maturity, authority and character; British
+> accents; differentiated only by pitch and speed). All six writers are to be mature male American voices.
+> Designed-voice auditions from two open models, Maya1 and Qwen3-TTS (both Apache-2.0, free runner), are in
+> `docs/journal/VOICE-CASTING.md`. Production audio waits for the owner's casting decision and is deferred for any
+> writer for whom no candidate meets the standard.
+
 **Status.**
 - *Completed:* browser narration, built into the preview.
 - *Experiment:* offline synthesis of one Storybook sample.

@@ -20,8 +20,9 @@ from . import article
 
 ROOT = Path(__file__).resolve().parents[2]
 LEXICON = json.loads((ROOT / "operations/journal/pronunciation.json").read_text())
-# Kokoro voices chosen to give each editorial personality a distinct pace and timbre. None imitates a real person:
-# they are the model's own synthetic voices, varied only by speed.
+# The first experimental sample's Kokoro voices. REJECTED for production by the owner (2026-12-30): too young, too
+# little authority and character, partly British. Kept only so the archived sample can be reproduced. Casting for the
+# six writers (mature male American voices) is in docs/journal/VOICE-CASTING.md and cfb_journal.casting.
 PERSONA_VOICES = {
     "chronicler": {"voice": "bm_george", "speed": 0.92},
     "bard": {"voice": "am_michael", "speed": 0.85},

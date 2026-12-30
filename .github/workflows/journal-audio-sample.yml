@@ -1,4 +1,7 @@
 name: Journal audio sample (experimental, zero cost)
+# mode=casting (2026-12-30): voice-casting auditions. Each of the six personalities is voiced by three open-weight,
+# commercially licensed models from a written voice description, plus a re-evaluation of Kokoro's American men.
+# No reference recording of any person is used. One parallel job per model and personality; nothing is published.
 
 # Dispatch-only (no schedule). Synthesizes one College Football Storybook script and a six-voice palette with the
 # open-source Kokoro-82M model (Apache-2.0) on the free GitHub-hosted runner. Nothing is published or distributed:
@@ -7,14 +10,21 @@ on:
   workflow_dispatch:
     inputs:
       script:
-        description: 'Script to narrate'
+        description: 'Script to narrate (mode=sample)'
         default: 'research/journal/audio/storybook-001-the-brand-came-second.md'
+      mode:
+        description: 'sample, casting, or casting-smoke (one sentence per audition)'
+        default: 'sample'
+      engines:
+        description: 'Casting engines to run, comma-separated'
+        default: 'maya1,qwen3,qwen3alt,kokoro'
 
 permissions:
   contents: read
 
 jobs:
   synthesize:
+    if: inputs.mode == 'sample' || inputs.mode == ''
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -48,4 +58,91 @@ jobs:
         with:
           name: journal-audio-sample
           path: audio-sample/
+          retention-days: 90
+
+  audition:
+    if: startsWith(inputs.mode, 'casting')
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [maya1, qwen3, qwen3alt]
+        persona: [old_sportswriter, chronicler, bard, folklorist, strategist, investigator]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        if: contains(format(',{0},', inputs.engines), format(',{0},', matrix.engine))
+        with:
+          python-version: '3.11'
+      - name: Install the open-weight model for ${{ matrix.engine }}
+        if: contains(format(',{0},', inputs.engines), format(',{0},', matrix.engine))
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg sox
+          # The SNAC audio codec still calls torch.jit.script, which newer PyTorch removed: pin 2.6 for them.
+          case "$ENGINE" in
+            maya1) TORCH='torch==2.6.0 torchaudio==2.6.0' ;;
+            *) TORCH='torch torchaudio' ;;
+          esac
+          python -m pip install -q $TORCH --index-url https://download.pytorch.org/whl/cpu
+          X="--extra-index-url https://download.pytorch.org/whl/cpu"
+          case "$ENGINE" in
+            maya1) python -m pip install -q -e . "transformers==4.51.3" accelerate snac soundfile $TORCH $X ;;
+            qwen3|qwen3alt) python -m pip install -q -e . qwen-tts soundfile $X ;;
+          esac
+          python -m pip install -q librosa openai-whisper $TORCH $X
+          python -m pip list 2>/dev/null | grep -iE "^(torch|transformers|qwen|parler|snac|openai-whisper|librosa) " || true
+      - name: Audition
+        if: contains(format(',{0},', inputs.engines), format(',{0},', matrix.engine))
+        env:
+          ENGINE: ${{ matrix.engine }}
+          PERSONA: ${{ matrix.persona }}
+          CASTING_SMOKE: ${{ inputs.mode == 'casting-smoke' && '1' || '' }}
+        run: python -m cfb_journal.casting audition "$ENGINE" "$PERSONA" casting
+      - name: Encode and print the review copy
+        if: contains(format(',{0},', inputs.engines), format(',{0},', matrix.engine))
+        env:
+          ENGINE: ${{ matrix.engine }}
+          PERSONA: ${{ matrix.persona }}
+        run: |
+          cd casting
+          f="$PERSONA--$ENGINE"
+          ffmpeg -loglevel error -y -i "$f.wav" -ac 1 -codec:a libmp3lame -b:a 64k "$f.mp3"
+          echo "BEGIN-JSON $f.json"; cat "$f.json"; echo; echo "END-JSON $f.json"
+          echo "BEGIN-AUDIO $f.mp3"; base64 -w 76 "$f.mp3"; echo "END-AUDIO $f.mp3"
+      - uses: actions/upload-artifact@v4
+        if: contains(format(',{0},', inputs.engines), format(',{0},', matrix.engine))
+        with:
+          name: casting-${{ matrix.persona }}-${{ matrix.engine }}
+          path: casting/
+          retention-days: 90
+
+  kokoro-roster:
+    if: startsWith(inputs.mode, 'casting') && contains(inputs.engines, 'kokoro')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Kokoro
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q espeak-ng ffmpeg
+          python -m pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q -e . "kokoro==0.9.4" "transformers==4.51.3" soundfile librosa openai-whisper "torch==2.6.0" --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: Roster
+        run: python -m cfb_journal.casting roster casting
+      - name: Encode and print the review copy
+        run: |
+          cd casting
+          echo "BEGIN-JSON kokoro-roster.json"; cat kokoro-roster.json; echo; echo "END-JSON kokoro-roster.json"
+          for f in kokoro-*.wav; do ffmpeg -loglevel error -y -i "$f" -ac 1 -codec:a libmp3lame -b:a 64k "${f%.wav}.mp3"
+            echo "BEGIN-AUDIO ${f%.wav}.mp3"; base64 -w 76 "${f%.wav}.mp3"; echo "END-AUDIO ${f%.wav}.mp3"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: casting-kokoro-roster
+          path: casting/
           retention-days: 90

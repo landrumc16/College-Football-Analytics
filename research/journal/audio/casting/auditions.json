@@ -1,0 +1,76 @@
+{
+ "purpose": "Voice casting auditions for the six Journal editorial personalities. Owner directive (2026-12-30): male American voices, mature, authoritative, distinctive; no British accents, no cloning or impersonation, no caricature. Each personality's three auditions read the identical passage so they can be compared directly.",
+ "personas": {
+  "old_sportswriter": {
+   "profile": "Perceived age 65-75. Gravelly, weathered, experienced American sportswriter with subtle Southern characteristics, dry humor and natural conversational delivery.",
+   "source_article": "a-doorstop-from-california",
+   "passage": "Every great religion needs a relic, and every great relic needs a humble beginning. Clemson's came from the shoulder of a road in California. Some years later a Clemson alumnus named Samuel Columbus Jones was driving through the real Death Valley, the one in California, and did what any loyal graduate with a sense of humor and a trunk would do. He picked up a rock. He gave it to Frank Howard, the Clemson coach, as a joke on the name. The joke is dated to the early 1960s by one account and the mid-1960s by another, which is the usual fate of jokes.",
+   "words": 104,
+   "description": "A man in his late sixties to early seventies with a light Southern American accent. His voice is low, naturally weathered and slightly gravelly from age, never forced. He speaks relaxed and conversational, unhurried, with a dry, understated humor. Natural, unhurried narration of a true story; not an announcer, not a caricature.",
+   "maya1": "Realistic male voice, late sixties to early seventies, with a light Southern American accent. Low, naturally weathered and slightly gravelly from age, never forced timbre. Relaxed and conversational, unhurried, with a dry, understated humor. Storytelling narration, natural delivery, not an announcer, not a caricature.",
+   "alternate_accent": "West Texas",
+   "qwen3alt": "A man in his early seventies with a soft West Texas American accent. His voice is deep, dry and lived-in, a little rough at the edges from age. He speaks slowly and plainly, like an old newspaperman telling a story at the end of a long day, with understated, dry humor. Natural and conversational; not an announcer, not a caricature.",
+   "primary_accent": "light Southern"
+  },
+  "chronicler": {
+   "profile": "Perceived age 55-70. Distinguished American historian with a rich, mature, measured voice and quiet authority.",
+   "source_article": "twelve-points-down-in-pasadena",
+   "passage": "Long before Johnny Mack Brown made his living as a Hollywood Western star, he scored two touchdowns in the Rose Bowl, one of them on a long pass from Grant Gillis, in the first game a team from the South ever played there. The game was played in Pasadena on January 1, 1926, between Washington and Wallace Wade's Alabama team, which arrived without a loss and went home with its record at 10-0. Washington led 12-0 at halftime. Then, in less than seven minutes of the third quarter, Alabama scored three touchdowns and took a 20-12 lead, and the game that had looked settled for a half was settled the other way.",
+   "words": 112,
+   "description": "A man in his early sixties with a neutral General American accent. His voice is rich, mature and warm. He speaks measured and deliberate, with quiet authority, like a historian lecturing to a small room. Natural, unhurried narration of a true story; not theatrical, not an announcer.",
+   "maya1": "Realistic male voice, early sixties, with a neutral General American accent. Rich, mature and warm timbre. Measured and deliberate, with quiet authority, like a historian lecturing to a small room. Storytelling narration, natural delivery, not theatrical, not an announcer.",
+   "alternate_accent": "Midwestern",
+   "qwen3alt": "A man in his late sixties with a mild Midwestern American accent. His voice is low, rich and steady, with the calm authority of a senior history professor. He speaks in measured, well-shaped sentences, unhurried and precise. Natural narration of a true story; not theatrical, not an announcer.",
+   "primary_accent": "neutral General American"
+  },
+  "bard": {
+   "profile": "Perceived age 50-65. Deep, resonant American storyteller with cinematic delivery, emotional range and deliberate pacing.",
+   "source_article": "written-in-a-hotel-room",
+   "passage": "Waiting for an autumn afternoon. 1972. Alabama on the schedule. The Pride of the Southland Band, playing something new. Whose idea it was depends on the telling. The university credits its director, W. J. Julian. A newspaper account says Julian was reluctant, his assistant Barry MacDonald insisted, and the song slipped in during a halftime drill. Either way, a stadium heard a fast song about a mountain and decided it was about them. It is about a hideaway in the hills. It did not matter.",
+   "words": 85,
+   "description": "A man in his late fifties with a General American accent with a faint warmth of the South. His voice is deep, resonant and full. He speaks slow and deliberate, with cinematic pauses and real emotional range. Natural, unhurried narration of a true story; not a movie-trailer announcer, not melodramatic.",
+   "maya1": "Realistic male voice, late fifties, with a General American accent with a faint warmth of the South. Deep, resonant and full timbre. Slow and deliberate, with cinematic pauses and real emotional range. Storytelling narration, natural delivery, not a movie-trailer announcer, not melodramatic.",
+   "alternate_accent": "Southern",
+   "qwen3alt": "A man in his early sixties with a warm, unexaggerated Southern American accent, from Tennessee. His voice is deep and resonant. He tells the story slowly, letting each line land, with quiet emotion that builds and softens. Natural, cinematic storytelling; not a movie-trailer announcer, not melodramatic.",
+   "primary_accent": "General American, faint Southern warmth"
+  },
+  "folklorist": {
+   "profile": "Perceived age 50-65. Warm, mature American storyteller with regional character, approachability and an appreciation for tradition.",
+   "source_article": "the-rider-before-the-rider",
+   "passage": "Somebody had to borrow the horse first. On September 26, 1936, at a home game against TCU, a Texas Tech student named George Tate pulled on cowboy boots, a mask and a scarlet cape, climbed onto a palomino that did not belong to him, and rode onto the field ahead of the football team. Nobody in authority had asked him to. The university's archive records him as the first Ghost Rider. The horse was Tony in the archive's record and Tony or Silver in the program history, and it came from the college dairy barn or the Tech barn, depending on the account.",
+   "words": 103,
+   "description": "A man in his late fifties to early sixties with a gentle West Texas, Southwestern American accent. His voice is warm, mature and friendly. He speaks easy and approachable, like telling a story on a front porch, with affection for the tradition. Natural, unhurried narration of a true story; not a cowboy caricature, no exaggerated drawl.",
+   "maya1": "Realistic male voice, late fifties to early sixties, with a gentle West Texas, Southwestern American accent. Warm, mature and friendly timbre. Easy and approachable, like telling a story on a front porch, with affection for the tradition. Storytelling narration, natural delivery, not a cowboy caricature, no exaggerated drawl.",
+   "alternate_accent": "Southern hill country",
+   "qwen3alt": "A man in his early sixties with a gentle Southern hill-country American accent. His voice is warm, mature and a little husky. He speaks easily and kindly, like a grandfather passing down a family story, with affection for old traditions. Natural and approachable; no exaggerated drawl.",
+   "primary_accent": "gentle West Texas (Southwestern)"
+  },
+  "strategist": {
+   "profile": "Perceived age 45-60. Experienced American football coach with confidence, clarity and practical authority.",
+   "source_article": "the-pass-was-already-legal",
+   "passage": "Before 1912 the forward pass was a restricted weapon. A pass could not be thrown more than 20 yards, and there was no end zone in which to catch one for a score. The rules of 1912 removed the distance limit, created 10-yard end zones where passes could be caught for touchdowns, and raised the touchdown to six points. Those changes were one season old when Notre Dame went east. They turned the long pass from a way of gaining ground into a way of scoring, and the summer before, Gus Dorais and Knute Rockne had spent their spare time throwing and catching while working at Cedar Point, a resort on Lake Erie in Ohio.",
+   "words": 115,
+   "description": "A man in his early fifties with a plain Midwestern American accent. His voice is firm, clear and grounded, slightly low. He speaks confident and direct, steady pace, explaining a game plan to his staff. Natural, unhurried narration of a true story; not shouting, not a hype announcer.",
+   "maya1": "Realistic male voice, early fifties, with a plain Midwestern American accent. Firm, clear and grounded, slightly low timbre. Confident and direct, steady pace, explaining a game plan to his staff. Storytelling narration, natural delivery, not shouting, not a hype announcer.",
+   "alternate_accent": "Texas",
+   "qwen3alt": "A man in his mid-fifties with a light Texas American accent. His voice is firm, low and confident, a veteran football coach. He speaks clearly and directly, breaking a play down for his assistants, practical and sure of himself. Natural and grounded; not shouting, not a hype announcer.",
+   "primary_accent": "plain Midwestern"
+  },
+  "investigator": {
+   "profile": "Perceived age 40-55. Seasoned American investigative journalist with intellectual curiosity, precision and credibility.",
+   "source_article": "what-the-needle-recorded",
+   "passage": "The claim is that a football crowd caused an earthquake. The evidence supports something smaller and more precise: a football crowd moved a needle. Now the instrument. In the Howe-Russell Geoscience Complex on LSU's campus there was a seismograph kept for demonstration, so that visitors and school groups could watch it work. After the game, Riley Milner, a research associate with the Louisiana Geological Survey, noticed a disturbance on its record and took it to a colleague, Donald Stevenson; the timing matched the touchdown. That is the core of the story, as LSU's own account tells it and as later accounts repeat it: an instrument designed to detect ground motion recorded ground motion at the moment the crowd reacted.",
+   "words": 119,
+   "description": "A man in his around fifty with a neutral American accent. His voice is clear, focused, mid-low. He speaks precise and curious, careful emphasis on facts, natural and credible. Natural, unhurried narration of a true story; not a news anchor, not dramatic.",
+   "maya1": "Realistic male voice, around fifty, with a neutral American accent. Clear, focused, mid-low timbre. Precise and curious, careful emphasis on facts, natural and credible. Storytelling narration, natural delivery, not a news anchor, not dramatic.",
+   "alternate_accent": "Midwestern",
+   "qwen3alt": "A man in his early fifties with a neutral Midwestern American accent. His voice is clear, focused and slightly low. He speaks precisely and thoughtfully, a veteran investigative reporter weighing evidence, curious and credible. Natural; not a news anchor, not dramatic.",
+   "primary_accent": "neutral American"
+  }
+ },
+ "candidates": {
+  "maya1": "Maya1 voice design, primary accent",
+  "qwen3": "Qwen3-TTS voice design, primary accent",
+  "qwen3alt": "Qwen3-TTS voice design, alternate regional accent"
+ }
+}

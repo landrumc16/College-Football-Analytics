@@ -13,7 +13,8 @@ const STUB = () => {
   const spoken = []; window.__spoken = spoken
   class U { constructor(t) { this.text = t } }
   Object.defineProperty(window, 'SpeechSynthesisUtterance', { value: U, configurable: true })
-  const voices = ['Alpha', 'Bravo', 'Charlie'].map((n, i) => ({ name: n, lang: 'en-US', voiceURI: 'v' + i, localService: i < 2 }))
+  const voices = [['Daniel', 'en-GB', true], ['Microsoft Guy Online', 'en-US', false], ['Samantha', 'en-US', true]]
+    .map(([name, lang, localService], i) => ({ name, lang, voiceURI: 'v' + i, localService }))
   let cur = null
   Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: {
     getVoices: () => voices, addEventListener() {},
@@ -94,6 +95,8 @@ for (const width of [375, 390, 768, 1280]) {
   check((await page.textContent('.listen-status')) === 'Reading the headline', 'restart begins at the headline')
   const voices = await page.locator('.voice option').count()
   check(voices === 3, 'device voices listed for selection')
+  const chosen = await page.locator('.voice option:checked').textContent()
+  check(chosen.startsWith('Microsoft Guy'), 'default voice prefers an American male device voice, never a British one: ' + chosen)
   await ctx.close()
 }
 await browser.close()

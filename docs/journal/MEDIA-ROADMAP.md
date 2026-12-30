@@ -11,7 +11,7 @@ plan, its status and the financial gates. Operating details live in the pages it
 | Division | What it is | Status (2026-12-31) |
 |---|---|---|
 | **College Football Journal** | Original journalism and historical storytelling in six editorial voices | **Built, not published.** 22 reviewed articles; mobile-first preview site (`docs/journal/PREVIEW.md`). Public launch waits for owner approval. |
-| **Journal Audio** | Narrated articles | **Prototype working.** Browser narration in the preview, at zero cost. An offline synthesized sample is an experiment (`docs/journal/AUDIO-FEASIBILITY.md`). |
+| **Journal Audio** | Narrated articles | **Prototype working.** Browser narration in the preview, at zero cost. The first synthesized voices were rejected for production. Mature male American auditions for all six writers await the owner's casting decision (`docs/journal/VOICE-CASTING.md`). |
 | **College Football Storybook** | Factual audio stories written for listening | **Experimental sample only.** One 3–5 minute script with show notes; offline synthesis on the free runner. No regular production. |
 | **College Football Audio Network** | A family of programs and personalized listening | **Future.** Roadmap only. |
 | **Saturday Fireside** | Original historical fiction and audio drama | **Future.** Roadmap only; no resources diverted. |
