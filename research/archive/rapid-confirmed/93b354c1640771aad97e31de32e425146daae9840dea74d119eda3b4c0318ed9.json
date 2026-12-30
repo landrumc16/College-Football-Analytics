@@ -1,0 +1,71 @@
+{
+  "authoritative": false,
+  "id": "93b354c1640771aad97e31de32e425146daae9840dea74d119eda3b4c0318ed9",
+  "observation": {
+    "adapter": "official_feeds",
+    "away": "East Carolina",
+    "away_score": 27,
+    "confirmation_tier": "two_source",
+    "conflicts": [],
+    "evidence": [
+      {
+        "family": "ecupirates.com",
+        "official_final": true,
+        "published_at": null,
+        "publisher": "https://ecupirates.com",
+        "url": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+        "vetted": true
+      },
+      {
+        "family": "theamerican.org",
+        "official_final": true,
+        "published_at": null,
+        "publisher": "https://theamerican.org",
+        "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+        "vetted": true
+      }
+    ],
+    "game_id": 401874424,
+    "home": "South Carolina",
+    "home_score": 35,
+    "independent_families": [
+      "ecupirates.com",
+      "theamerican.org"
+    ],
+    "kind": "game_final",
+    "observed_at": "2026-12-30T22:43:23.114351+00:00",
+    "overtime": false,
+    "published_at": "2026-12-30T22:43:23.114351+00:00",
+    "source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+    "status": "final"
+  },
+  "result": {
+    "away": "East Carolina",
+    "away_score": 27,
+    "basic_stats": {},
+    "game_id": 401874424,
+    "home": "South Carolina",
+    "home_score": 35,
+    "model_ingestion_allowed": true,
+    "observed_at": "2026-12-30T22:43:23.114351+00:00",
+    "reconciliation": {
+      "status": "awaiting_cfbd_statistics"
+    },
+    "score_confirmation": {
+      "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+      "publishers": [
+        "ecupirates.com",
+        "theamerican.org"
+      ],
+      "tier": "two_official_sources"
+    },
+    "source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+    "statistics_pending": true,
+    "statistics_source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+    "statistics_verified": false,
+    "status": "confirmed",
+    "verified_at": "2026-12-30T22:43:23.114351+00:00",
+    "verified_by": "two_official_sources"
+  },
+  "revision": 703
+}

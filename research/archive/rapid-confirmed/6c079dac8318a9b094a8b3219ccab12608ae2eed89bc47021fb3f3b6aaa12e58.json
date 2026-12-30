@@ -1,0 +1,81 @@
+{
+  "authoritative": false,
+  "id": "6c079dac8318a9b094a8b3219ccab12608ae2eed89bc47021fb3f3b6aaa12e58",
+  "observation": {
+    "adapter": "official_feeds",
+    "away": "Houston",
+    "away_score": 16,
+    "confirmation_tier": "two_source",
+    "conflicts": [],
+    "evidence": [
+      {
+        "family": "goducks.com",
+        "official_final": true,
+        "published_at": null,
+        "publisher": "https://goducks.com",
+        "url": "https://goducks.com/calendar.ashx/calendar.ics?sport_id=3",
+        "vetted": true
+      },
+      {
+        "family": "uhcougars.com",
+        "official_final": true,
+        "published_at": null,
+        "publisher": "https://uhcougars.com",
+        "url": "https://uhcougars.com/calendar.ashx/calendar.ics?sport_id=3",
+        "vetted": true
+      },
+      {
+        "family": "big12sports.com",
+        "official_final": true,
+        "published_at": null,
+        "publisher": "https://big12sports.com",
+        "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "vetted": true
+      }
+    ],
+    "game_id": 401874426,
+    "home": "Oregon",
+    "home_score": 38,
+    "independent_families": [
+      "big12sports.com",
+      "goducks.com",
+      "uhcougars.com"
+    ],
+    "kind": "game_final",
+    "observed_at": "2026-12-30T22:43:23.114351+00:00",
+    "overtime": false,
+    "published_at": "2026-12-30T22:43:23.114351+00:00",
+    "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+    "status": "final"
+  },
+  "result": {
+    "away": "Houston",
+    "away_score": 16,
+    "basic_stats": {},
+    "game_id": 401874426,
+    "home": "Oregon",
+    "home_score": 38,
+    "model_ingestion_allowed": true,
+    "observed_at": "2026-12-30T22:43:23.114351+00:00",
+    "reconciliation": {
+      "status": "awaiting_cfbd_statistics"
+    },
+    "score_confirmation": {
+      "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+      "publishers": [
+        "big12sports.com",
+        "goducks.com",
+        "uhcougars.com"
+      ],
+      "tier": "two_official_sources"
+    },
+    "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+    "statistics_pending": true,
+    "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+    "statistics_verified": false,
+    "status": "confirmed",
+    "verified_at": "2026-12-30T22:43:23.114351+00:00",
+    "verified_by": "two_official_sources"
+  },
+  "revision": 705
+}

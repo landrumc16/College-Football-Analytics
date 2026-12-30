@@ -51,7 +51,8 @@
     "ai-20261229T234836Z-00a59a3d2594": "d99c9754ba172c3b6c2e5a8267c4f06d2e3ce156735068da26024a52fb3d0a89",
     "ai-20261230T020936Z-a42ce2ff13af": "ff576d9493f0ad84776c858ed7b6bb33e8beb46cc751e2243c2a098b1899a017",
     "ai-20261230T053929Z-bfecf7f12022": "544ab98560d445aced4043b625c951b233ce17a211c55f311de4ea22ce7265f7",
-    "ai-20261230T204617Z-461e4a2dcda9": "b28cd4818fa02dc52173c285a8ccadc2814bc51e139c3b48ac1650b454118e47"
+    "ai-20261230T204617Z-461e4a2dcda9": "b28cd4818fa02dc52173c285a8ccadc2814bc51e139c3b48ac1650b454118e47",
+    "ai-20261230T224323Z-3a93790c0bbf": "526c75ee219135d7414809dce4d8c3d6dc27884c4490e39c63fc38542683e4b5"
   },
   "events": [
     {
@@ -73,7 +74,7 @@
         "label": "Verified Final",
         "note": "Statistics pending.",
         "lines": [
-          "Arizona State: 6\u20137, postseason 0\u20131 (provisional) \u00b7 Arizona: 10\u20133, postseason 1\u20130 (provisional)"
+          "Arizona State: 6\u20137, postseason 0\u20131 (provisional) \u00b7 Arizona: 10\u20133, postseason 1\u20130"
         ]
       }
     },
@@ -96,7 +97,7 @@
         "label": "Verified Final",
         "note": "Statistics pending.",
         "lines": [
-          "Baylor: 6\u20136 \u00b7 Houston: 9\u20134, postseason 0\u20131 (provisional)"
+          "Baylor: 6\u20136 \u00b7 Houston: 9\u20134, postseason 0\u20131"
         ]
       }
     },
@@ -119,7 +120,7 @@
         "label": "Verified Final",
         "note": "Statistics pending.",
         "lines": [
-          "Oregon State: 7\u20136, postseason 0\u20131 (provisional) \u00b7 Fresno State: 7\u20136, postseason 1\u20130 (provisional)"
+          "Oregon State: 7\u20136, postseason 0\u20131 \u00b7 Fresno State: 7\u20136, postseason 1\u20130 (provisional)"
         ]
       }
     },
@@ -188,7 +189,7 @@
         "label": "Verified Final",
         "note": "Statistics pending.",
         "lines": [
-          "Nevada: 5\u20137 \u00b7 UNLV: 9\u20134, postseason 1\u20130 (provisional)"
+          "Nevada: 5\u20137 \u00b7 UNLV: 9\u20134, postseason 1\u20130"
         ]
       }
     },
@@ -303,7 +304,7 @@
         "label": "Verified Final",
         "note": "Statistics pending.",
         "lines": [
-          "Jacksonville State: 10\u20134, postseason 0\u20131 (provisional) \u00b7 Liberty: 11\u20133, postseason 0\u20131 (provisional)"
+          "Jacksonville State: 10\u20134, postseason 0\u20131 (provisional) \u00b7 Liberty: 11\u20133, postseason 0\u20131"
         ]
       }
     },
@@ -349,7 +350,7 @@
         "label": "Verified Final",
         "note": "Statistics pending.",
         "lines": [
-          "San Diego State: 6\u20138, postseason 0\u20131 (provisional) \u00b7 Boise State: 11\u20133, postseason 0\u20131 (provisional)"
+          "San Diego State: 6\u20138, postseason 0\u20131 \u00b7 Boise State: 11\u20133, postseason 0\u20131 (provisional)"
         ]
       }
     },
@@ -418,7 +419,7 @@
         "label": "Verified Final",
         "note": "Statistics pending.",
         "lines": [
-          "North Dakota State: 10\u20133 \u00b7 New Mexico: 12\u20132, postseason 1\u20130 (provisional)"
+          "North Dakota State: 10\u20133 \u00b7 New Mexico: 12\u20132, postseason 1\u20130"
         ]
       }
     },
@@ -441,7 +442,7 @@
         "label": "Verified Final",
         "note": "Statistics pending.",
         "lines": [
-          "Navy: 5\u20137 \u00b7 Army: 8\u20135, postseason 1\u20130 (provisional)"
+          "Navy: 5\u20137 \u00b7 Army: 8\u20135, postseason 1\u20130"
         ]
       }
     },
@@ -814,144 +815,6 @@
       }
     },
     {
-      "away": "Stanford",
-      "away_score": 50,
-      "basic_stats": {},
-      "game_id": 401915245,
-      "home": "Oregon State",
-      "home_score": 35,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-24T04:09:40.981378+00:00",
-      "source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
-      "statistics_pending": true,
-      "statistics_source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
-      "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null,
-      "display": {
-        "label": "Provisional Final",
-        "note": "Statistics pending.",
-        "lines": [
-          "Stanford: 8\u20135, postseason 1\u20130 (provisional) \u00b7 Oregon State: 7\u20136, postseason 0\u20131 (provisional)"
-        ]
-      }
-    },
-    {
-      "away": "Liberty",
-      "away_score": 20,
-      "basic_stats": {},
-      "game_id": 401874414,
-      "home": "New Mexico",
-      "home_score": 34,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-24T05:44:33.465290+00:00",
-      "source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
-      "statistics_pending": true,
-      "statistics_source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
-      "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null,
-      "display": {
-        "label": "Provisional Final",
-        "note": "Statistics pending.",
-        "lines": [
-          "Liberty: 11\u20133, postseason 0\u20131 (provisional) \u00b7 New Mexico: 12\u20132, postseason 1\u20130 (provisional)"
-        ]
-      }
-    },
-    {
-      "away": "Wyoming",
-      "away_score": 34,
-      "basic_stats": {},
-      "game_id": 401874415,
-      "home": "Tulane",
-      "home_score": 26,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-24T23:00:38.555635+00:00",
-      "source": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
-      "statistics_pending": true,
-      "statistics_source": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
-      "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null,
-      "display": {
-        "label": "Provisional Final",
-        "note": "Statistics pending.",
-        "lines": [
-          "Wyoming: 8\u20135, postseason 1\u20130 (provisional) \u00b7 Tulane: 6\u20137, postseason 0\u20131 (provisional)"
-        ]
-      }
-    },
-    {
-      "away": "San Diego State",
-      "away_score": 25,
-      "basic_stats": {},
-      "game_id": 401874416,
-      "home": "UNLV",
-      "home_score": 47,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-25T03:29:47.457718+00:00",
-      "source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
-      "statistics_pending": true,
-      "statistics_source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
-      "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null,
-      "display": {
-        "label": "Provisional Final",
-        "note": "Statistics pending.",
-        "lines": [
-          "San Diego State: 6\u20138, postseason 0\u20131 (provisional) \u00b7 UNLV: 9\u20134, postseason 1\u20130 (provisional)"
-        ]
-      }
-    },
-    {
-      "away": "James Madison",
-      "away_score": 31,
-      "basic_stats": {},
-      "game_id": 401874418,
-      "home": "Pittsburgh",
-      "home_score": 17,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-26T22:50:44.506341+00:00",
-      "source": "https://jmusports.com/calendar.ashx/calendar.ics?sport_id=3",
-      "statistics_pending": true,
-      "statistics_source": "https://jmusports.com/calendar.ashx/calendar.ics?sport_id=3",
-      "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null,
-      "display": {
-        "label": "Provisional Final",
-        "note": "Statistics pending.",
-        "lines": [
-          "James Madison: 10\u20133, postseason 1\u20130 (provisional) \u00b7 Pittsburgh: 6\u20137, postseason 0\u20131 (provisional)"
-        ]
-      }
-    },
-    {
-      "away": "Illinois",
-      "away_score": 35,
-      "basic_stats": {},
-      "game_id": 401874419,
-      "home": "North Carolina",
-      "home_score": 14,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-26T23:43:38.246617+00:00",
-      "source": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3",
-      "statistics_pending": true,
-      "statistics_source": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3",
-      "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null,
-      "display": {
-        "label": "Provisional Final",
-        "note": "Statistics pending.",
-        "lines": [
-          "Illinois: 7\u20136, postseason 1\u20130 (provisional) \u00b7 North Carolina: 6\u20137, postseason 0\u20131 (provisional)"
-        ]
-      }
-    },
-    {
       "away": "Virginia",
       "away_score": 14,
       "basic_stats": {},
@@ -975,188 +838,63 @@
       }
     },
     {
-      "away": "Marshall",
-      "away_score": 41,
+      "away": "Louisville",
+      "away_score": 17,
       "basic_stats": {},
-      "game_id": 401874420,
-      "home": "Central Michigan",
-      "home_score": 24,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-27T01:55:28.334033+00:00",
-      "source": "https://herdzone.com/calendar.ashx/calendar.ics?sport_id=4",
-      "statistics_pending": true,
-      "statistics_source": "https://herdzone.com/calendar.ashx/calendar.ics?sport_id=4",
-      "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null,
-      "display": {
-        "label": "Provisional Final",
-        "note": "Statistics pending.",
-        "lines": [
-          "Marshall: 8\u20135, postseason 1\u20130 (provisional) \u00b7 Central Michigan: 6\u20137, postseason 0\u20131 (provisional)"
-        ]
-      }
-    },
-    {
-      "away": "Minnesota",
-      "away_score": 3,
-      "basic_stats": {},
-      "game_id": 401874422,
-      "home": "UCF",
-      "home_score": 24,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-27T03:49:38.883821+00:00",
-      "source": "https://gophersports.com/calendar.ashx/calendar.ics?sport_id=2",
-      "statistics_pending": true,
-      "statistics_source": "https://gophersports.com/calendar.ashx/calendar.ics?sport_id=2",
-      "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null,
-      "display": {
-        "label": "Provisional Final",
-        "note": "Statistics pending.",
-        "lines": [
-          "Minnesota: 6\u20137, postseason 0\u20131 (provisional) \u00b7 UCF: 7\u20136, postseason 1\u20130 (provisional)"
-        ]
-      }
-    },
-    {
-      "away": "Army",
-      "away_score": 34,
-      "basic_stats": {},
-      "game_id": 401874423,
-      "home": "Virginia Tech",
-      "home_score": 18,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-28T22:48:25.942562+00:00",
-      "source": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
-      "statistics_pending": true,
-      "statistics_source": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
-      "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null,
-      "display": {
-        "label": "Provisional Final",
-        "note": "Statistics pending.",
-        "lines": [
-          "Army: 8\u20135, postseason 1\u20130 (provisional) \u00b7 Virginia Tech: 6\u20137, postseason 0\u20131 (provisional)"
-        ]
-      }
-    },
-    {
-      "away": "Duke",
-      "away_score": 14,
-      "basic_stats": {},
-      "game_id": 401915453,
-      "home": "Arizona",
-      "home_score": 24,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-29T01:39:33.229606+00:00",
-      "source": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5",
-      "statistics_pending": true,
-      "statistics_source": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5",
-      "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null,
-      "display": {
-        "label": "Provisional Final",
-        "note": "Statistics pending.",
-        "lines": [
-          "Duke: 7\u20136, postseason 0\u20131 (provisional) \u00b7 Arizona: 10\u20133, postseason 1\u20130 (provisional)"
-        ]
-      }
-    },
-    {
-      "away": "East Carolina",
-      "away_score": 27,
-      "basic_stats": {},
-      "game_id": 401874424,
-      "home": "South Carolina",
-      "home_score": 35,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-29T23:48:36.228333+00:00",
-      "source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
-      "statistics_pending": true,
-      "statistics_source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
-      "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null,
-      "display": {
-        "label": "Provisional Final",
-        "note": "Statistics pending.",
-        "lines": [
-          "East Carolina: 7\u20136, postseason 0\u20131 (provisional) \u00b7 South Carolina: 7\u20136, postseason 1\u20130 (provisional)"
-        ]
-      }
-    },
-    {
-      "away": "Oklahoma State",
-      "away_score": 44,
-      "basic_stats": {},
-      "game_id": 401874425,
-      "home": "Clemson",
-      "home_score": 21,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-30T02:09:36.412042+00:00",
-      "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
-      "statistics_pending": true,
-      "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
-      "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null,
-      "display": {
-        "label": "Provisional Final",
-        "note": "Statistics pending.",
-        "lines": [
-          "Oklahoma State: 9\u20134, postseason 1\u20130 (provisional) \u00b7 Clemson: 8\u20135, postseason 0\u20131 (provisional)"
-        ]
-      }
-    },
-    {
-      "away": "Houston",
-      "away_score": 16,
-      "basic_stats": {},
-      "game_id": 401874426,
-      "home": "Oregon",
-      "home_score": 38,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-30T05:39:29.447308+00:00",
-      "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
-      "statistics_pending": true,
-      "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
-      "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null,
-      "display": {
-        "label": "Provisional Final",
-        "note": "Statistics pending.",
-        "lines": [
-          "Houston: 9\u20134, postseason 0\u20131 (provisional) \u00b7 Oregon: 9\u20134, postseason 1\u20130 (provisional)"
-        ]
-      }
-    },
-    {
       "game_id": 401874427,
       "home": "Auburn",
-      "away": "Louisville",
       "home_score": 61,
-      "away_score": 17,
-      "source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+      "model_ingestion_allowed": true,
       "observed_at": "2026-12-30T20:46:17.959811+00:00",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "score_confirmation": {
+        "confirmed_at": "2026-12-30T20:46:17.959811+00:00",
+        "publishers": [
+          "gocards.com",
+          "theacc.com"
+        ],
+        "tier": "two_official_sources"
+      },
+      "source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_pending": true,
+      "statistics_source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_verified": false,
+      "status": "confirmed",
+      "verified_at": "2026-12-30T20:46:17.959811+00:00",
+      "verified_by": "two_official_sources",
+      "display": {
+        "label": "Verified Final \u2014 Two Official Sources",
+        "note": "Statistics await CFBD.",
+        "lines": [
+          "Louisville: 8\u20135, postseason 0\u20131 \u00b7 Auburn: 9\u20134, postseason 1\u20130"
+        ]
+      }
+    },
+    {
+      "game_id": 401915245,
+      "home": "Oregon State",
+      "away": "Stanford",
+      "home_score": 35,
+      "away_score": 50,
+      "source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+      "observed_at": "2026-12-30T22:43:23.114351+00:00",
       "status": "confirmed",
       "basic_stats": {},
       "statistics_verified": false,
-      "statistics_source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
-      "verified_at": "2026-12-30T20:46:17.959811+00:00",
+      "statistics_source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+      "verified_at": "2026-12-30T22:43:23.114351+00:00",
       "statistics_pending": true,
       "model_ingestion_allowed": true,
       "score_confirmation": {
         "tier": "two_official_sources",
         "publishers": [
-          "gocards.com",
+          "osubeavers.com",
+          "pac-12.com",
           "theacc.com"
         ],
-        "confirmed_at": "2026-12-30T20:46:17.959811+00:00"
+        "confirmed_at": "2026-12-30T22:43:23.114351+00:00"
       },
       "verified_by": "two_official_sources",
       "reconciliation": {
@@ -1166,12 +904,442 @@
         "label": "Verified Final \u2014 Two Official Sources",
         "note": "Statistics await CFBD.",
         "lines": [
-          "Louisville: 8\u20135, postseason 0\u20131 \u00b7 Auburn: 9\u20134, postseason 1\u20130"
+          "Stanford: 8\u20135, postseason 1\u20130 \u00b7 Oregon State: 7\u20136, postseason 0\u20131"
+        ]
+      }
+    },
+    {
+      "game_id": 401874414,
+      "home": "New Mexico",
+      "away": "Liberty",
+      "home_score": 34,
+      "away_score": 20,
+      "source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+      "observed_at": "2026-12-30T22:43:23.114351+00:00",
+      "status": "confirmed",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+      "verified_at": "2026-12-30T22:43:23.114351+00:00",
+      "statistics_pending": true,
+      "model_ingestion_allowed": true,
+      "score_confirmation": {
+        "tier": "two_official_sources",
+        "publishers": [
+          "conferenceusa.com",
+          "libertyflames.com"
+        ],
+        "confirmed_at": "2026-12-30T22:43:23.114351+00:00"
+      },
+      "verified_by": "two_official_sources",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "display": {
+        "label": "Verified Final \u2014 Two Official Sources",
+        "note": "Statistics await CFBD.",
+        "lines": [
+          "Liberty: 11\u20133, postseason 0\u20131 \u00b7 New Mexico: 12\u20132, postseason 1\u20130"
+        ]
+      }
+    },
+    {
+      "game_id": 401874415,
+      "home": "Tulane",
+      "away": "Wyoming",
+      "home_score": 26,
+      "away_score": 34,
+      "source": "https://gowyo.com/calendar.ashx/calendar.ics?sport_id=2",
+      "observed_at": "2026-12-30T22:43:23.114351+00:00",
+      "status": "confirmed",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+      "verified_at": "2026-12-30T22:43:23.114351+00:00",
+      "statistics_pending": true,
+      "model_ingestion_allowed": true,
+      "score_confirmation": {
+        "tier": "two_official_sources",
+        "publishers": [
+          "gowyo.com",
+          "theamerican.org",
+          "tulanegreenwave.com"
+        ],
+        "confirmed_at": "2026-12-30T22:43:23.114351+00:00"
+      },
+      "verified_by": "two_official_sources",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "display": {
+        "label": "Verified Final \u2014 Two Official Sources",
+        "note": "Statistics await CFBD.",
+        "lines": [
+          "Wyoming: 8\u20135, postseason 1\u20130 \u00b7 Tulane: 6\u20137, postseason 0\u20131"
+        ]
+      }
+    },
+    {
+      "game_id": 401874416,
+      "home": "UNLV",
+      "away": "San Diego State",
+      "home_score": 47,
+      "away_score": 25,
+      "source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+      "observed_at": "2026-12-30T22:43:23.114351+00:00",
+      "status": "confirmed",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+      "verified_at": "2026-12-30T22:43:23.114351+00:00",
+      "statistics_pending": true,
+      "model_ingestion_allowed": true,
+      "score_confirmation": {
+        "tier": "two_official_sources",
+        "publishers": [
+          "pac-12.com",
+          "unlvrebels.com"
+        ],
+        "confirmed_at": "2026-12-30T22:43:23.114351+00:00"
+      },
+      "verified_by": "two_official_sources",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "display": {
+        "label": "Verified Final \u2014 Two Official Sources",
+        "note": "Statistics await CFBD.",
+        "lines": [
+          "San Diego State: 6\u20138, postseason 0\u20131 \u00b7 UNLV: 9\u20134, postseason 1\u20130"
+        ]
+      }
+    },
+    {
+      "game_id": 401874418,
+      "home": "Pittsburgh",
+      "away": "James Madison",
+      "home_score": 17,
+      "away_score": 31,
+      "source": "https://jmusports.com/calendar.ashx/calendar.ics?sport_id=3",
+      "observed_at": "2026-12-30T22:43:23.114351+00:00",
+      "status": "confirmed",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://jmusports.com/calendar.ashx/calendar.ics?sport_id=3",
+      "verified_at": "2026-12-30T22:43:23.114351+00:00",
+      "statistics_pending": true,
+      "model_ingestion_allowed": true,
+      "score_confirmation": {
+        "tier": "two_official_sources",
+        "publishers": [
+          "jmusports.com",
+          "pittsburghpanthers.com",
+          "theacc.com"
+        ],
+        "confirmed_at": "2026-12-30T22:43:23.114351+00:00"
+      },
+      "verified_by": "two_official_sources",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "display": {
+        "label": "Verified Final \u2014 Two Official Sources",
+        "note": "Statistics await CFBD.",
+        "lines": [
+          "James Madison: 10\u20133, postseason 1\u20130 \u00b7 Pittsburgh: 6\u20137, postseason 0\u20131"
+        ]
+      }
+    },
+    {
+      "game_id": 401874419,
+      "home": "North Carolina",
+      "away": "Illinois",
+      "home_score": 14,
+      "away_score": 35,
+      "source": "https://fightingillini.com/calendar.ashx/calendar.ics?sport_id=2",
+      "observed_at": "2026-12-30T22:43:23.114351+00:00",
+      "status": "confirmed",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3",
+      "verified_at": "2026-12-30T22:43:23.114351+00:00",
+      "statistics_pending": true,
+      "model_ingestion_allowed": true,
+      "score_confirmation": {
+        "tier": "two_official_sources",
+        "publishers": [
+          "fightingillini.com",
+          "goheels.com",
+          "theacc.com"
+        ],
+        "confirmed_at": "2026-12-30T22:43:23.114351+00:00"
+      },
+      "verified_by": "two_official_sources",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "display": {
+        "label": "Verified Final \u2014 Two Official Sources",
+        "note": "Statistics await CFBD.",
+        "lines": [
+          "Illinois: 7\u20136, postseason 1\u20130 \u00b7 North Carolina: 6\u20137, postseason 0\u20131"
+        ]
+      }
+    },
+    {
+      "game_id": 401874420,
+      "home": "Central Michigan",
+      "away": "Marshall",
+      "home_score": 24,
+      "away_score": 41,
+      "source": "https://cmuchippewas.com/calendar.ashx/calendar.ics?sport_id=3",
+      "observed_at": "2026-12-30T22:43:23.114351+00:00",
+      "status": "confirmed",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://herdzone.com/calendar.ashx/calendar.ics?sport_id=4",
+      "verified_at": "2026-12-30T22:43:23.114351+00:00",
+      "statistics_pending": true,
+      "model_ingestion_allowed": true,
+      "score_confirmation": {
+        "tier": "two_official_sources",
+        "publishers": [
+          "cmuchippewas.com",
+          "getsomemaction.com",
+          "herdzone.com",
+          "sunbeltsports.org"
+        ],
+        "confirmed_at": "2026-12-30T22:43:23.114351+00:00"
+      },
+      "verified_by": "two_official_sources",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "display": {
+        "label": "Verified Final \u2014 Two Official Sources",
+        "note": "Statistics await CFBD.",
+        "lines": [
+          "Marshall: 8\u20135, postseason 1\u20130 \u00b7 Central Michigan: 6\u20137, postseason 0\u20131"
+        ]
+      }
+    },
+    {
+      "game_id": 401874422,
+      "home": "UCF",
+      "away": "Minnesota",
+      "home_score": 24,
+      "away_score": 3,
+      "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "observed_at": "2026-12-30T22:43:23.114351+00:00",
+      "status": "confirmed",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://gophersports.com/calendar.ashx/calendar.ics?sport_id=2",
+      "verified_at": "2026-12-30T22:43:23.114351+00:00",
+      "statistics_pending": true,
+      "model_ingestion_allowed": true,
+      "score_confirmation": {
+        "tier": "two_official_sources",
+        "publishers": [
+          "big12sports.com",
+          "gophersports.com"
+        ],
+        "confirmed_at": "2026-12-30T22:43:23.114351+00:00"
+      },
+      "verified_by": "two_official_sources",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "display": {
+        "label": "Verified Final \u2014 Two Official Sources",
+        "note": "Statistics await CFBD.",
+        "lines": [
+          "Minnesota: 6\u20137, postseason 0\u20131 \u00b7 UCF: 7\u20136, postseason 1\u20130"
+        ]
+      }
+    },
+    {
+      "game_id": 401874423,
+      "home": "Virginia Tech",
+      "away": "Army",
+      "home_score": 18,
+      "away_score": 34,
+      "source": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
+      "observed_at": "2026-12-30T22:43:23.114351+00:00",
+      "status": "confirmed",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
+      "verified_at": "2026-12-30T22:43:23.114351+00:00",
+      "statistics_pending": true,
+      "model_ingestion_allowed": true,
+      "score_confirmation": {
+        "tier": "two_official_sources",
+        "publishers": [
+          "goarmywestpoint.com",
+          "theacc.com",
+          "theamerican.org"
+        ],
+        "confirmed_at": "2026-12-30T22:43:23.114351+00:00"
+      },
+      "verified_by": "two_official_sources",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "display": {
+        "label": "Verified Final \u2014 Two Official Sources",
+        "note": "Statistics await CFBD.",
+        "lines": [
+          "Army: 8\u20135, postseason 1\u20130 \u00b7 Virginia Tech: 6\u20137, postseason 0\u20131"
+        ]
+      }
+    },
+    {
+      "game_id": 401915453,
+      "home": "Arizona",
+      "away": "Duke",
+      "home_score": 24,
+      "away_score": 14,
+      "source": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3",
+      "observed_at": "2026-12-30T22:43:23.114351+00:00",
+      "status": "confirmed",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5",
+      "verified_at": "2026-12-30T22:43:23.114351+00:00",
+      "statistics_pending": true,
+      "model_ingestion_allowed": true,
+      "score_confirmation": {
+        "tier": "two_official_sources",
+        "publishers": [
+          "arizonawildcats.com",
+          "big12sports.com",
+          "goduke.com",
+          "theacc.com"
+        ],
+        "confirmed_at": "2026-12-30T22:43:23.114351+00:00"
+      },
+      "verified_by": "two_official_sources",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "display": {
+        "label": "Verified Final \u2014 Two Official Sources",
+        "note": "Statistics await CFBD.",
+        "lines": [
+          "Duke: 7\u20136, postseason 0\u20131 \u00b7 Arizona: 10\u20133, postseason 1\u20130"
+        ]
+      }
+    },
+    {
+      "game_id": 401874424,
+      "home": "South Carolina",
+      "away": "East Carolina",
+      "home_score": 35,
+      "away_score": 27,
+      "source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+      "observed_at": "2026-12-30T22:43:23.114351+00:00",
+      "status": "confirmed",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+      "verified_at": "2026-12-30T22:43:23.114351+00:00",
+      "statistics_pending": true,
+      "model_ingestion_allowed": true,
+      "score_confirmation": {
+        "tier": "two_official_sources",
+        "publishers": [
+          "ecupirates.com",
+          "theamerican.org"
+        ],
+        "confirmed_at": "2026-12-30T22:43:23.114351+00:00"
+      },
+      "verified_by": "two_official_sources",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "display": {
+        "label": "Verified Final \u2014 Two Official Sources",
+        "note": "Statistics await CFBD.",
+        "lines": [
+          "East Carolina: 7\u20136, postseason 0\u20131 \u00b7 South Carolina: 7\u20136, postseason 1\u20130"
+        ]
+      }
+    },
+    {
+      "game_id": 401874425,
+      "home": "Clemson",
+      "away": "Oklahoma State",
+      "home_score": 21,
+      "away_score": 44,
+      "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "observed_at": "2026-12-30T22:43:23.114351+00:00",
+      "status": "confirmed",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "verified_at": "2026-12-30T22:43:23.114351+00:00",
+      "statistics_pending": true,
+      "model_ingestion_allowed": true,
+      "score_confirmation": {
+        "tier": "two_official_sources",
+        "publishers": [
+          "big12sports.com",
+          "okstate.com",
+          "theacc.com"
+        ],
+        "confirmed_at": "2026-12-30T22:43:23.114351+00:00"
+      },
+      "verified_by": "two_official_sources",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "display": {
+        "label": "Verified Final \u2014 Two Official Sources",
+        "note": "Statistics await CFBD.",
+        "lines": [
+          "Oklahoma State: 9\u20134, postseason 1\u20130 \u00b7 Clemson: 8\u20135, postseason 0\u20131"
+        ]
+      }
+    },
+    {
+      "game_id": 401874426,
+      "home": "Oregon",
+      "away": "Houston",
+      "home_score": 38,
+      "away_score": 16,
+      "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "observed_at": "2026-12-30T22:43:23.114351+00:00",
+      "status": "confirmed",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "verified_at": "2026-12-30T22:43:23.114351+00:00",
+      "statistics_pending": true,
+      "model_ingestion_allowed": true,
+      "score_confirmation": {
+        "tier": "two_official_sources",
+        "publishers": [
+          "big12sports.com",
+          "goducks.com",
+          "uhcougars.com"
+        ],
+        "confirmed_at": "2026-12-30T22:43:23.114351+00:00"
+      },
+      "verified_by": "two_official_sources",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "display": {
+        "label": "Verified Final \u2014 Two Official Sources",
+        "note": "Statistics await CFBD.",
+        "lines": [
+          "Houston: 9\u20134, postseason 0\u20131 \u00b7 Oregon: 9\u20134, postseason 1\u20130"
         ]
       }
     }
   ],
-  "generated_at": "2026-12-30T20:46:17.959811+00:00",
+  "generated_at": "2026-12-30T22:43:23.114351+00:00",
   "processed_batch_ids": [
     "ai-20261129T060959Z-93eec732b262",
     "ai-20261129T062005Z-367427e7861b",
@@ -1224,9 +1392,10 @@
     "ai-20261229T234836Z-00a59a3d2594",
     "ai-20261230T020936Z-a42ce2ff13af",
     "ai-20261230T053929Z-bfecf7f12022",
-    "ai-20261230T204617Z-461e4a2dcda9"
+    "ai-20261230T204617Z-461e4a2dcda9",
+    "ai-20261230T224323Z-3a93790c0bbf"
   ],
-  "revision": 692,
+  "revision": 705,
   "schema_version": 1,
   "records": {
     "Alabama": {
@@ -1239,7 +1408,7 @@
     "East Carolina": {
       "wins": 7,
       "losses": 6,
-      "provisional_games": 1,
+      "provisional_games": 0,
       "postseason_wins": 0,
       "postseason_losses": 1
     },
@@ -1305,7 +1474,7 @@
     "Clemson": {
       "wins": 8,
       "losses": 5,
-      "provisional_games": 1,
+      "provisional_games": 0,
       "postseason_wins": 0,
       "postseason_losses": 1
     },
@@ -1354,7 +1523,7 @@
     "South Carolina": {
       "wins": 7,
       "losses": 6,
-      "provisional_games": 1,
+      "provisional_games": 0,
       "postseason_wins": 1,
       "postseason_losses": 0
     },
@@ -1417,14 +1586,14 @@
     "North Carolina": {
       "wins": 6,
       "losses": 7,
-      "provisional_games": 1,
+      "provisional_games": 0,
       "postseason_wins": 0,
       "postseason_losses": 1
     },
     "UCF": {
       "wins": 7,
       "losses": 6,
-      "provisional_games": 1,
+      "provisional_games": 0,
       "postseason_wins": 1,
       "postseason_losses": 0
     },
@@ -1485,14 +1654,14 @@
     "Oklahoma State": {
       "wins": 9,
       "losses": 4,
-      "provisional_games": 1,
+      "provisional_games": 0,
       "postseason_wins": 1,
       "postseason_losses": 0
     },
     "Arizona": {
       "wins": 10,
       "losses": 3,
-      "provisional_games": 1,
+      "provisional_games": 0,
       "postseason_wins": 1,
       "postseason_losses": 0
     },
@@ -1550,14 +1719,14 @@
     "Houston": {
       "wins": 9,
       "losses": 4,
-      "provisional_games": 1,
+      "provisional_games": 0,
       "postseason_wins": 0,
       "postseason_losses": 1
     },
     "Oregon State": {
       "wins": 7,
       "losses": 6,
-      "provisional_games": 1,
+      "provisional_games": 0,
       "postseason_wins": 0,
       "postseason_losses": 1
     },
@@ -1584,7 +1753,7 @@
     "Stanford": {
       "wins": 8,
       "losses": 5,
-      "provisional_games": 1,
+      "provisional_games": 0,
       "postseason_wins": 1,
       "postseason_losses": 0
     },
@@ -1625,7 +1794,7 @@
     "Pittsburgh": {
       "wins": 6,
       "losses": 7,
-      "provisional_games": 1,
+      "provisional_games": 0,
       "postseason_wins": 0,
       "postseason_losses": 1
     },
@@ -1649,14 +1818,14 @@
     "Duke": {
       "wins": 7,
       "losses": 6,
-      "provisional_games": 1,
+      "provisional_games": 0,
       "postseason_wins": 0,
       "postseason_losses": 1
     },
     "Tulane": {
       "wins": 6,
       "losses": 7,
-      "provisional_games": 1,
+      "provisional_games": 0,
       "postseason_wins": 0,
       "postseason_losses": 1
     },
@@ -1673,7 +1842,7 @@
     "Virginia Tech": {
       "wins": 6,
       "losses": 7,
-      "provisional_games": 1,
+      "provisional_games": 0,
       "postseason_wins": 0,
       "postseason_losses": 1
     },
@@ -1695,7 +1864,7 @@
     "Minnesota": {
       "wins": 6,
       "losses": 7,
-      "provisional_games": 1,
+      "provisional_games": 0,
       "postseason_wins": 0,
       "postseason_losses": 1
     },
@@ -1717,7 +1886,7 @@
     "Illinois": {
       "wins": 7,
       "losses": 6,
-      "provisional_games": 1,
+      "provisional_games": 0,
       "postseason_wins": 1,
       "postseason_losses": 0
     },
@@ -1821,7 +1990,7 @@
     "Oregon": {
       "wins": 9,
       "losses": 4,
-      "provisional_games": 1,
+      "provisional_games": 0,
       "postseason_wins": 1,
       "postseason_losses": 0
     },
@@ -1840,7 +2009,7 @@
     "Marshall": {
       "wins": 8,
       "losses": 5,
-      "provisional_games": 1,
+      "provisional_games": 0,
       "postseason_wins": 1,
       "postseason_losses": 0
     },
@@ -1896,14 +2065,14 @@
     "Wyoming": {
       "wins": 8,
       "losses": 5,
-      "provisional_games": 1,
+      "provisional_games": 0,
       "postseason_wins": 1,
       "postseason_losses": 0
     },
     "San Diego State": {
       "wins": 6,
       "losses": 8,
-      "provisional_games": 1,
+      "provisional_games": 0,
       "postseason_wins": 0,
       "postseason_losses": 1
     },
@@ -1937,7 +2106,7 @@
     "UNLV": {
       "wins": 9,
       "losses": 4,
-      "provisional_games": 1,
+      "provisional_games": 0,
       "postseason_wins": 1,
       "postseason_losses": 0
     },
@@ -2016,7 +2185,7 @@
     "Army": {
       "wins": 8,
       "losses": 5,
-      "provisional_games": 1,
+      "provisional_games": 0,
       "postseason_wins": 1,
       "postseason_losses": 0
     },
@@ -2084,14 +2253,14 @@
     "New Mexico": {
       "wins": 12,
       "losses": 2,
-      "provisional_games": 1,
+      "provisional_games": 0,
       "postseason_wins": 1,
       "postseason_losses": 0
     },
     "Central Michigan": {
       "wins": 6,
       "losses": 7,
-      "provisional_games": 1,
+      "provisional_games": 0,
       "postseason_wins": 0,
       "postseason_losses": 1
     },
@@ -2257,14 +2426,14 @@
     "James Madison": {
       "wins": 10,
       "losses": 3,
-      "provisional_games": 1,
+      "provisional_games": 0,
       "postseason_wins": 1,
       "postseason_losses": 0
     },
     "Liberty": {
       "wins": 11,
       "losses": 3,
-      "provisional_games": 1,
+      "provisional_games": 0,
       "postseason_wins": 0,
       "postseason_losses": 1
     },
