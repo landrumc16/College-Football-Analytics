@@ -58,4 +58,8 @@ def archive_pending(history, report, snapshot):
             "model_id": model_id,
             "source": "generated_before_kickoff",
         }
+        if (report.get("data_freshness") or {}).get("ratings_inputs_provisional"):
+            # Issued from provisional ratings inputs (a missing or disputed result, analytical_inputs.py): kept as the
+            # forecast actually published, and marked so accountability can separate it.
+            result[key]["ratings_inputs_provisional"] = True
     return result

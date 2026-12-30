@@ -4,8 +4,10 @@
 
 export type FreshnessState = 'current' | 'delayed' | 'awaiting' | 'unavailable'
 export type FreshnessItem = { area: string; text: string; state: FreshnessState }
-type Report = { rankings?: { team?: string }[]; retrieved_at?: string | null; generated_at?: string | null; data_freshness?: { retrieved_at?: string | null; source?: string; official_finals_applied?: number; ratings_inputs_verified_at?: string | null; ratings_inputs_status?: string | null }
+type Report = { rankings?: { team?: string }[]; retrieved_at?: string | null; generated_at?: string | null; data_freshness?: { retrieved_at?: string | null; source?: string; official_finals_applied?: number; ratings_inputs_verified_at?: string | null; ratings_inputs_status?: string | null
+    ratings_inputs_provisional?: boolean; missing_games?: GameRef[]; disputed_scores?: (GameRef & { cfbd?: number[]; used?: number[] })[]; unresolved_conflicts?: GameRef[] }
   summary?: { upcoming_games?: number } }
+type GameRef = { game_id?: number | string; home?: string; away?: string }
 type Polls = { poll_weeks?: Record<string, number>; ap_published_at?: string; coaches_published_at?: string
   cfp_published_at?: string; cfp_week?: number } | null
 export type MonitorAlert = { key?: string; area: string; severity: 'critical' | 'warning'; text: string }
@@ -66,6 +68,19 @@ export function freshnessWarningText(report: Report, scoresAt: string | null, no
   return `${scores} Rankings, team statistics and forecasts use data checked ${at(stats as string)} and may be outdated.`
 }
 
+/** Disclosure of provisional ratings inputs (owner decisions, 2026-12-30): games left out while their result is
+ *  unreported, and finals where CFBD disagrees with two official sources (the verified official score is used). */
+export function provisionalInputsText(report: Report): string | null {
+  const f = report.data_freshness
+  if (!f?.ratings_inputs_provisional) return null
+  const name = (g: GameRef) => `${g.away ?? '?'} at ${g.home ?? '?'}`
+  const parts: string[] = []
+  if (f.missing_games?.length) parts.push(`recalculated without ${f.missing_games.length} unreported game${f.missing_games.length > 1 ? 's' : ''} (${f.missing_games.map(name).join(', ')}); included automatically once verified`)
+  if (f.disputed_scores?.length) parts.push(`${f.disputed_scores.length} final${f.disputed_scores.length > 1 ? 's' : ''} under review use the score two official sources verified, not CFBD's (${f.disputed_scores.map(name).join(', ')})`)
+  if (f.unresolved_conflicts?.length) parts.push(`${f.unresolved_conflicts.length} final${f.unresolved_conflicts.length > 1 ? 's' : ''} with conflicting official reports (${f.unresolved_conflicts.map(name).join(', ')})`)
+  return parts.length ? `Provisional: ${parts.join('; ')}.` : null
+}
+
 /** When a CFP release counts as overdue if it is still not published (release time + grace). */
 export function cfpOverdueAt(release: string): number {
   const d = new Date(`${release}T00:00:00Z`)
@@ -123,7 +138,8 @@ export function freshness(report: Report, polls: Polls, now: Date, status?: Moni
     // complete; the detailed statistics are a separate row with their own (older) date.
     const late = lateAt(inputs)
     const season = report.data_freshness.ratings_inputs_status === 'complete_regular_season' ? ', complete regular season' : ''
-    items.push({ area: 'Model rankings and projections', text: `game results verified complete ${when(inputs)} (official finals, ${report.data_freshness.official_finals_applied ?? 0} applied to the retained CFBD results${season})${late ? ' (update delayed)' : ''}; recalculated ${when(report.generated_at)}`,
+    const complete = report.data_freshness.ratings_inputs_status === 'provisional_missing_games' ? 'verified' : 'verified complete'
+    items.push({ area: 'Model rankings and projections', text: `game results ${complete} ${when(inputs)} (official finals, ${report.data_freshness.official_finals_applied ?? 0} applied to the retained CFBD results${season})${late ? ' (update delayed)' : ''}; recalculated ${when(report.generated_at)}`,
       state: late ? 'delayed' : 'current' })
     items.push({ area: 'Detailed team statistics', text: `data checked ${when(stats)}${lateAt(stats) ? ' (update delayed)' : ''}`, state: lateAt(stats) ? 'delayed' : 'current' })
   } else {
@@ -132,6 +148,8 @@ export function freshness(report: Report, polls: Polls, now: Date, status?: Moni
     items.push({ area: 'Model rankings and projections', text: `based on data checked ${when(stats)}${late ? ' (update delayed)' : ''}; recalculated ${when(report.generated_at)}`,
       state: late ? 'delayed' : 'current' })
   }
+  const provisional = provisionalInputsText(report)
+  if (provisional) items.push({ area: 'Provisional rating inputs', text: provisional, state: 'delayed' })
   for (const [area, key, published] of [['AP Poll', 'ap_top25', polls?.ap_published_at], ['Coaches Poll', 'coaches_top25', polls?.coaches_published_at]] as const) {
     const week = polls?.poll_weeks?.[key]
     items.push(week ? { area, text: `week ${week}${published ? `, published ${day(published)}` : ''}`, state: 'current' }

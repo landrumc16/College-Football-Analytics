@@ -74,12 +74,19 @@ jobs:
         run: |
           python -m cfb_analytics.v8_publish --season "$SEASON"
           python -m pytest -q tests/test_v8_sources.py tests/test_v8_stats.py
+      - name: Check the integrity of the historical game records (no provider call)
+        # Owner direction (2026-12-30): missing plays and drives, inconsistent scoring, definition differences and
+        # source conflicts, classified (data_integrity.py). Raw play-by-play is read from the private store; only counts
+        # and game references are written. A failure never blocks the statistics refresh.
+        continue-on-error: true
+        run: python -m cfb_analytics.data_integrity --seasons 2016-"$SEASON" --cache "$STORE"
       - name: Commit derived files only
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add research/v8/team-games/"$SEASON".json.gz research/v8/fbs-membership.json research/v8/sources-receipt.json web/public/v8-team-stats.json
-          if git status --porcelain | grep -vE '^(M |A ) (research/v8/(team-games/[0-9]{4}\.json\.gz|fbs-membership\.json|sources-receipt\.json)|web/public/v8-team-stats\.json)$'; then
+          [ -f research/retrospective/data-integrity.json ] && git add research/retrospective/data-integrity.json
+          if git status --porcelain | grep -vE '^(M |A ) (research/v8/(team-games/[0-9]{4}\.json\.gz|fbs-membership\.json|sources-receipt\.json)|web/public/v8-team-stats\.json|research/retrospective/data-integrity\.json)$'; then
             echo "unexpected files changed; refusing to commit"; exit 1
           fi
           # The season's derived counts are unchanged (only timestamps moved): nothing new to publish.

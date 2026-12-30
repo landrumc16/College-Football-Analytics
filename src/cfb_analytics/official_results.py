@@ -18,6 +18,8 @@ Rules:
      says nothing about games added or moved since the schedule was retrieved;
   3. no unresolved discrepancy: no official final disagrees with a CFBD result, and no scheduled FBS game has
      verified finals that disagree with each other.
+  With ``allow_missing`` (``operations/analytical-inputs.json``), rule 1 alone no longer blocks: the unreported games
+  are left out, listed in ``missing_games``, and the status is ``provisional_missing_games``.
   ``verified_at`` is then the time these checks passed. It dates the ratings inputs (results) only: the comprehensive
   statistics remain as of the CFBD retrieval, and the report keeps that date separately.
 The methodology is unchanged; CFBD's next snapshot replaces this input entirely.
@@ -69,7 +71,7 @@ def eligible_finals(inbox_dir) -> tuple[dict, list]:
     return finals, sorted(disputed, key=str)
 
 
-def apply(snapshot: dict, finals: dict, fbs: set, now: datetime | None = None, disputed=()) -> dict:
+def apply(snapshot: dict, finals: dict, fbs: set, now: datetime | None = None, disputed=(), allow_missing=False) -> dict:
     """The snapshot with verified official finals on its pending games, and an ``official_results`` receipt."""
     now = now or datetime.now(timezone.utc)
     out = copy.deepcopy(snapshot)
@@ -110,11 +112,22 @@ def apply(snapshot: dict, finals: dict, fbs: set, now: datetime | None = None, d
         reasons.append(f"{len(disputed_fbs)} scheduled FBS game(s) with conflicting verified finals")
     ready = not reasons
     status = ("complete_regular_season" if season_complete else "current") if ready else "incomplete"
+    missing = []
+    if not ready and allow_missing and overdue and reasons == [f"{len(overdue)} FBS game(s) past kickoff without a verified result"]:
+        # Owner decision (2026-12-30), validated in research/retrospective/incremental-recalculation-2017-2025.json:
+        # the only blocker is unreported games, so recalculate without them, name them, and mark the outputs
+        # provisional. Each arrives later as a verified final and the next refresh includes it.
+        by_id = {g["game_id"]: g for g in out["games"]}
+        missing = [{"game_id": gid, "home": by_id[gid]["home"], "away": by_id[gid]["away"],
+                    "start_date": by_id[gid].get("start_date")} for gid in overdue]
+        ready, status, reasons = True, "provisional_missing_games", []
     out["official_results"] = {
         "cfbd_retrieved_at": snapshot.get("retrieved_at"), "applied": applied, "disputed": list(disputed),
         "cfbd_disagreements": disagreements, "overdue_fbs_games": overdue, "schedule_current": schedule_current,
         "season_complete": season_complete, "status": status, "reasons": reasons, "ready": ready,
-        "verified_at": now.isoformat() if ready else None}
+        "verified_at": now.isoformat() if ready else None, "missing_games": missing}
+    if missing:
+        out["analytical_inputs"] = {**out.get("analytical_inputs", {}), "missing_games": missing, "provisional": True}
     if applied:
         out["summary"] = {**out.get("summary", {}), "completed": sum(1 for g in out["games"] if g["completed"]),
                           "pending": sum(1 for g in out["games"] if not g["completed"])}
@@ -130,7 +143,10 @@ def main():
     from .parity import load_baseline
     roster, _ = load_baseline()
     finals, disputed = eligible_finals(args.inbox)
-    result = apply(json.loads(args.snapshot.read_text()), finals, {t["name"] for t in roster}, disputed=disputed)
+    from .analytical_inputs import config
+    allow = config().get("incremental_recalculation", {}).get("enabled") is True
+    result = apply(json.loads(args.snapshot.read_text()), finals, {t["name"] for t in roster}, disputed=disputed,
+                   allow_missing=allow)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + "\n")
     receipt = {k: (len(v) if isinstance(v, list) else v) for k, v in result["official_results"].items()}

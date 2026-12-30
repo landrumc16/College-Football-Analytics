@@ -49,28 +49,11 @@ later and reconciles. The goal is independence from any single data provider.
 - In a watcher simulation, a game due a result costs 10 CFBD detection calls over 20 minutes. Once it is independently
   verified, it costs none (`tests/test_independent_results.py`).
 
-## The recalculation rule
+## Ratings during a dispute and with a missing result
 
-`official_results.py` does not wait for every game of a week. It blocks only while an FBS game is **more than 5 hours
-past kickoff** without a verified result, a CFBD disagreement, or a publisher conflict.
-- Games still in progress or not yet started do not block.
-- A slate's early games are therefore recalculated as soon as no kicked-off game is overdue.
-- In weeks 12–15, the last regular-season final of each week came 7–10 hours (median) after the others, but those
-  later games never blocked earlier recalculations unless one went unreported for 5 hours.
-- On the Nov 28 slate, every one of the 35 finals had an official result, so nothing was blocked.
-
-The remaining delay is a game without any verified official result, typically a team whose calendar is not verified.
-Recalculating while leaving such a game out would publish ratings that omit a played game. That changes the inputs
-of the protected methodology, so it is **not implemented**. It is presented for owner decision instead, with two
-safe options:
-- improve calendar coverage (no protected change);
-- publish provisional recalculations labelled as missing named games (needs approval).
-
-## In a dispute, ratings
-
-Ratings refreshed from CFBD (the normal path) use CFBD's score, including for a game under review. Using the
-independent score, or holding the game out, until the review closes would change a protected input. That is also
-left for owner decision.
+Both are owner-approved as of 2026-12-30, and activated after validation. See `docs/ANALYTICAL-INPUTS.md`:
+- while CFBD disagrees with an undisputed independent verification, the ratings read the verified score, disclosed as provisional;
+- an unreported game no longer blocks recalculation: it is named and left out until it arrives.
 
 ## Detailed statistics
 

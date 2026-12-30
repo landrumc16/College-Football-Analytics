@@ -1,0 +1,13 @@
+{
+  "purpose": "Owner decisions of 2026-12-30 on the results the ratings read (src/cfb_analytics/analytical_inputs.py). Each is activated only after its validation passes.",
+  "disputed_scores": {
+    "enabled": true,
+    "rule": "While CFBD disagrees with an undisputed independently verified official final, the ratings read the independently verified score and the game is disclosed as provisional; the next refresh after the review closes reads the agreed score.",
+    "validation": "tests/test_analytical_inputs.py (complete lifecycle: verification, CFBD disagreement, ratings input, both resolutions, recalculation)"
+  },
+  "incremental_recalculation": {
+    "enabled": true,
+    "rule": "An FBS game more than five hours past kickoff without a verified result no longer blocks the official-results recalculation: it is left out, named, and the outputs are marked provisional until it arrives.",
+    "validation": "research/retrospective/incremental-recalculation-2017-2025.json (540 sampled omissions, 2017-2025, all three pre-declared criteria passed)"
+  }
+}

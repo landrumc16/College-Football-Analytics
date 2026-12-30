@@ -112,6 +112,15 @@ def main():
                                             ratings_inputs_verified_at=official["verified_at"],
                                             ratings_inputs_status=official.get("status"),
                                             official_finals_applied=len(official.get("applied", [])))
+        inputs = snapshot_data.get("analytical_inputs")
+        if inputs and inputs.get("provisional"):
+            # Owner decisions (2026-12-30, analytical_inputs.py): the ratings read verified official scores where CFBD
+            # disagrees, and may leave out an unreported game. Both are disclosed and the outputs marked provisional.
+            result["data_freshness"].update(
+                ratings_inputs_provisional=True,
+                missing_games=[{k: g.get(k) for k in ("game_id", "home", "away")} for g in inputs.get("missing_games", [])],
+                disputed_scores=[{k: g.get(k) for k in ("game_id", "home", "away", "cfbd", "used")} for g in inputs.get("disputed_scores", [])],
+                unresolved_conflicts=[{k: g.get(k) for k in ("game_id", "home", "away")} for g in inputs.get("unresolved_conflicts", [])])
         history = archive_pending(history, result, snapshot_data)
         result["performance"] = build_performance_against_expectations(
             snapshot_data, roster, history)
