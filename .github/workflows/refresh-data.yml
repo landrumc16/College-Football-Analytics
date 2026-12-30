@@ -26,6 +26,10 @@ on:
         description: Keep the retained postseason snapshot (saves one CFBD call when the quota is nearly exhausted)
         type: boolean
         default: false
+      independent_results:
+        description: Recalculate from independently verified official finals without any CFBD request
+        type: boolean
+        default: false
       season:
         description: Season to refresh
         required: true
@@ -110,6 +114,7 @@ jobs:
           # Issue #207: a withheld quota keeps the retained snapshot (warning) instead of stopping recalculation and
           # publication of verified official results; every other refresh failure still fails this run.
           CFBD_RETAIN_ON_QUOTA: 'true'
+          CFBD_WITHHOLD: ${{ inputs.independent_results == true && 'true' || '' }}   # no CFBD request at all
           GITHUB_TOKEN: ${{ github.token }}
           SEASON: ${{ github.event.inputs.season || '2026' }}
         run: python -m cfb_analytics.refresh --season "$SEASON"
@@ -405,6 +410,22 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RECORDS_ROOM_STAGE: ${{ vars.RECORDS_ROOM_STAGE }}
         run: bash scripts/dispatch_stage2.sh
+      - name: Recalculate ratings from independently verified regular-season finals (no CFBD request)
+        # Owner direction (2026-12-30): an authoritative final verified by two independent official publishers updates
+        # ratings and forecasts without waiting for CFBD. The refresh completes the retained snapshot with the verified
+        # official finals (official_results.py, the approved quota-fallback path) and recalculates only when every FBS
+        # game due a result has one. CFBD's statistics and reconciliation follow with the daily baseline.
+        if: steps.scores.outputs.pushed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RAPID_BATCH: ${{ inputs.rapid_batch }}
+        run: |
+          if python -m cfb_analytics.independent_results due --inbox "operations/rapid-inbox/${RAPID_BATCH}.json" \
+               --results web/public/fast-results.json --snapshot data/cfbd-2026-games.json; then
+            gh workflow run refresh-data.yml --ref main --repo "$GITHUB_REPOSITORY" \
+              -f season=2026 -f independent_results=true -f essential_only=true -f skip_postseason=true
+          fi
       - name: Apply the verified finals to the postseason bracket (calculation; tested before it is published)
         id: bracket
         run: |

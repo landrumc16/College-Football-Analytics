@@ -3,7 +3,7 @@ export type FastEvent = {
   game_id: string | number; home: string; away: string; home_score: number; away_score: number
   status: 'provisional' | 'confirmed' | 'corrected' | 'disputed'
   observed_at: string; verified_at?: string | null; statistics_pending: boolean
-  source: string; score_confirmation?: { tier: 'two_official_sources'; publishers: string[]; confirmed_at: string } | null; statistics_verified?: boolean; statistics_source?: string; basic_stats?: Record<string, unknown>; model_ingestion_allowed: boolean
+  source: string; score_confirmation?: { tier: 'two_official_sources'; publishers: string[]; confirmed_at: string } | null; verified_by?: 'two_official_sources' | null; statistics_verified?: boolean; statistics_source?: string; basic_stats?: Record<string, unknown>; model_ingestion_allowed: boolean
   display: { label: string; note: string; lines: string[] }
 }
 export type FastResults = {

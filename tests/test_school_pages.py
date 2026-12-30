@@ -127,19 +127,20 @@ def test_share_cards_are_referenced_only_when_rendered(tmp_path):
     assert "og:image" not in bama and 'id="share"' not in bama
 
 
-def test_score_confirmed_finals_are_labelled_as_such(tmp_path):
+def test_independently_verified_finals_are_labelled_as_such(tmp_path):
     for name in ("v5-program-report-cards.json", "v6-program-context.json", "sitemap.xml"):
         shutil.copy(ROOT / "web/public" / name, tmp_path / name)
     shutil.copy(ROOT / "data/season-2026-report.json", tmp_path / "season-report.json")
     post = json.loads((ROOT / "web/public/postseason-2026.json").read_text())
     game = next(g for g in post["games"] if (g.get("result") or {}).get("status") == "provisional")
-    game["result"]["score_confirmation"] = {"tier": "two_official_sources", "publishers": ["a.edu", "b.com"],
-                                            "confirmed_at": "2026-12-30T00:00:00+00:00"}
+    game["result"].update(status="confirmed", verified_by="two_official_sources", statistics_pending=True,
+                          score_confirmation={"tier": "two_official_sources", "publishers": ["a.edu", "b.com"],
+                                              "confirmed_at": "2026-12-30T00:00:00+00:00"})
     (tmp_path / "postseason-2026.json").write_text(json.dumps(post))
     team = next(t for t in (game["home"], game["away"]) if t in sp.all_schools(sp.load_inputs(tmp_path)))
     sp.build(tmp_path, schools=[team])
     page = (tmp_path / f"schools/{sp.slug(team)}.html").read_text()
-    assert "score confirmed by two official sources" in page
+    assert "verified by two official sources" in page
 
 
 def test_slugs_are_plain_ascii_and_stable():

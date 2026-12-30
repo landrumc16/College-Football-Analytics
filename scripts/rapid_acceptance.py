@@ -134,15 +134,18 @@ def replay(workdir: Path):
         else:
             pending += 1
     base = {t['team']: (t['wins'], t['losses']) for t in pre['rankings']}
-    # Records moved by rapid finals the model has not ingested (provisional, or score-confirmed by two official sources).
-    rapid = {e[side] for e in public['events'] if not e['model_ingestion_allowed'] for side in ('home', 'away')}
+    # Records moved by rapid finals before any CFBD reconciliation (provisional, or independently verified by two
+    # official sources).
+    rapid = {e[side] for e in public['events'] if e['status'] == 'provisional' or e.get('verified_by') == 'two_official_sources'
+             for side in ('home', 'away')}
     moved = sum(1 for t, r in public['records'].items() if t in base and (r['wins'], r['losses']) != base[t] and t in rapid)
     report['provisional'] = {'events': len(public['events']), 'statuses': sorted({e['status'] for e in public['events']}),
                              'model_ingestion_allowed': sum(e['model_ingestion_allowed'] for e in public['events']),
                              'agree_with_cfbd': agree, 'disagree_with_cfbd': disagree, 'cfbd_not_final_yet': pending,
                              'fbs_records_updated_provisionally': moved,
                              'statistics_pending': sum(e['statistics_pending'] for e in public['events']),
-                             'score_confirmed_by_two_official_sources': sum(bool(e.get('score_confirmation')) for e in public['events'])}
+                             'score_confirmed_by_two_official_sources': sum(bool(e.get('score_confirmation')) for e in public['events']),
+                             'independently_verified': sum(e.get('verified_by') == 'two_official_sources' for e in public['events'])}
 
     # 4. CFBD reconciliation (the refresh workflow's --reconcile-only step) and permanent archive.
     confirmed_path = workdir / 'confirmed-games.json'
