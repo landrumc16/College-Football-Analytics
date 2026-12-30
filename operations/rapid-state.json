@@ -49,7 +49,8 @@
     "ai-20261228T224825Z-634072d75897": "432cc4b162a7e10523a3438dc8c487b3287993be7819fa3d06f98da350a6c0d6",
     "ai-20261229T013933Z-d132ec63087c": "5571cb6af640201f45df311cb446d9b2259f5d696a082a8b400c5c5489f9a0a4",
     "ai-20261229T234836Z-00a59a3d2594": "d99c9754ba172c3b6c2e5a8267c4f06d2e3ce156735068da26024a52fb3d0a89",
-    "ai-20261230T020936Z-a42ce2ff13af": "ff576d9493f0ad84776c858ed7b6bb33e8beb46cc751e2243c2a098b1899a017"
+    "ai-20261230T020936Z-a42ce2ff13af": "ff576d9493f0ad84776c858ed7b6bb33e8beb46cc751e2243c2a098b1899a017",
+    "ai-20261230T053929Z-bfecf7f12022": "544ab98560d445aced4043b625c951b233ce17a211c55f311de4ea22ce7265f7"
   },
   "events": [
     {
@@ -787,9 +788,25 @@
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
+    },
+    {
+      "away": "Houston",
+      "away_score": 16,
+      "basic_stats": {},
+      "game_id": 401874426,
+      "home": "Oregon",
+      "home_score": 38,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-30T05:39:29.447308+00:00",
+      "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2026-12-30T02:09:36.412042+00:00",
+  "generated_at": "2026-12-30T05:39:29.447308+00:00",
   "history": [
     {
       "authoritative": false,
@@ -27115,6 +27132,56 @@
         "verified_at": null
       },
       "revision": 690
+    },
+    {
+      "authoritative": false,
+      "id": "b674f1dc2ccf320a5a1b86d06dc2d45545db4afea0d99d27cf6d2edca80c35e0",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Houston",
+        "away_score": 16,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "big12sports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://big12sports.com",
+            "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874426,
+        "home": "Oregon",
+        "home_score": 38,
+        "independent_families": [
+          "big12sports.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-30T05:39:29.447308+00:00",
+        "overtime": false,
+        "published_at": "2026-12-30T05:39:29.447308+00:00",
+        "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      },
+      "result": {
+        "away": "Houston",
+        "away_score": 16,
+        "basic_stats": {},
+        "game_id": 401874426,
+        "home": "Oregon",
+        "home_score": 38,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-30T05:39:29.447308+00:00",
+        "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_pending": true,
+        "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 691
     }
   ],
   "processed_batch_ids": [
@@ -27167,8 +27234,9 @@
     "ai-20261228T224825Z-634072d75897",
     "ai-20261229T013933Z-d132ec63087c",
     "ai-20261229T234836Z-00a59a3d2594",
-    "ai-20261230T020936Z-a42ce2ff13af"
+    "ai-20261230T020936Z-a42ce2ff13af",
+    "ai-20261230T053929Z-bfecf7f12022"
   ],
-  "revision": 690,
+  "revision": 691,
   "schema_version": 1
 }
