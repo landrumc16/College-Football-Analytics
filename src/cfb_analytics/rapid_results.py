@@ -18,6 +18,9 @@ def _bytes(value):
     return (json.dumps(value, sort_keys=True, indent=2) + '\n').encode()
 
 
+STAT_KEYS = ('total_yards', 'passing_yards', 'rushing_yards', 'turnovers', 'first_downs')
+
+
 def transition(state, observation, schedule, authorized_sources, *, authoritative=False):
     """Apply one observation, preserving history and allowing CFBD corrections.
 
@@ -41,7 +44,9 @@ def transition(state, observation, schedule, authorized_sources, *, authoritativ
     kickoff = expected.get('start_date')
     if kickoff and observed < _timestamp(kickoff):
         raise ValueError('Final observed before kickoff')
-    if expected.get('completed') and not authoritative and any(expected.get(k) != row.get(k) for k in ('home_score', 'away_score')):
+    under_review = any(str(e['game_id']) == str(row['game_id']) and (e.get('reconciliation') or {}).get('status') == CFBD_DISPUTE
+                       for e in (state or {}).get('events', []))
+    if expected.get('completed') and not authoritative and not under_review and any(expected.get(k) != row.get(k) for k in ('home_score', 'away_score')):
         raise ValueError('Secondary result conflicts with retained confirmed final')
     if row.get('home_score') == row.get('away_score'):
         raise ValueError('Final game cannot be tied')
@@ -49,7 +54,7 @@ def transition(state, observation, schedule, authorized_sources, *, authoritativ
     if not isinstance(stats, dict) or any(side not in ('home', 'away') for side in stats):
         raise ValueError('Invalid basic statistics')
     for values in stats.values():
-        if not isinstance(values, dict) or any(k not in ('total_yards', 'passing_yards', 'rushing_yards', 'turnovers', 'first_downs') or type(v) is not int or v < 0 for k, v in values.items()):
+        if not isinstance(values, dict) or any(k not in STAT_KEYS or type(v) is not int or v < 0 for k, v in values.items()):
             raise ValueError('Invalid basic statistics')
     # Reuse the V5 validation and conservative upstream confirmation policy.
     checked = publish([row])
@@ -61,7 +66,12 @@ def transition(state, observation, schedule, authorized_sources, *, authoritativ
     if prior and _timestamp(row['observed_at']) < _timestamp(prior['observed_at']):
         raise ValueError('Refusing stale observation')
     changed = prior and (prior['home_score'], prior['away_score']) != (row['home_score'], row['away_score'])
-    if prior and prior['model_ingestion_allowed'] and not authoritative:
+    reviewed = False
+    if prior and prior.get('verified_by') == INDEPENDENT and ((authoritative and changed) or under_review):
+        # Owner direction (2026-12-30): CFBD is not assumed correct when it disagrees with an independently verified
+        # final. The disagreement is kept as competing evidence; the shown score changes only once the sources agree.
+        event, reviewed = review(prior, row, authoritative, stats), True
+    elif prior and prior['model_ingestion_allowed'] and not authoritative:
         # A secondary feed cannot displace a verified final.
         status = 'disputed' if changed else prior['status']
         event = copy.deepcopy(prior)
@@ -79,7 +89,9 @@ def transition(state, observation, schedule, authorized_sources, *, authoritativ
             # Verified when observed: the score matched the retained CFBD final at that moment. The site requires a
             # verification time for every confirmed result and rejects the whole feed without one.
             event['confirmed_by'] = 'retained CFBD schedule'
-    if not event.get('model_ingestion_allowed'):
+    if reviewed:
+        pass                                              # a review step: its record is complete
+    elif not event.get('model_ingestion_allowed'):
         confirmation = score_confirmation(row) or (prior.get('score_confirmation') if prior and not changed else None)
         if confirmation and event['status'] == 'provisional' and not changed:
             # A score that differs from one already shown is never confirmed in the same step (corroboration re-reads it).
@@ -96,10 +108,13 @@ def transition(state, observation, schedule, authorized_sources, *, authoritativ
         # CFBD reconciliation of an independently verified final: keep the independent record and state the outcome.
         event['independent_verification'] = {k: prior[k] for k in ('home_score', 'away_score', 'verified_at', 'source')}
         event['independent_verification']['publishers'] = (prior.get('score_confirmation') or {}).get('publishers', [])
-        event['reconciliation'] = {'status': 'cfbd_corrected' if changed else 'cfbd_agreed', 'reconciled_at': row['observed_at']}
+        event['reconciliation'] = {'status': 'cfbd_agreed', 'reconciled_at': row['observed_at']}
+        event['verified_by'] = INDEPENDENT                # a later CFBD disagreement is reviewed, never applied
     elif authoritative and prior and prior.get('independent_verification'):
         event['independent_verification'] = prior['independent_verification']
         event['reconciliation'] = dict(prior.get('reconciliation') or {}, **({'status': 'cfbd_corrected'} if changed else {}))
+        if prior.get('competing_evidence'):
+            event['competing_evidence'] = prior['competing_evidence']
     out['events'] = [e for e in out['events'] if str(e['game_id']) != str(row['game_id'])] + [event]
     out['revision'] += 1
     out['history'].append({'id': identity, 'revision': out['revision'], 'observation': row, 'authoritative': authoritative, 'result': event})
@@ -108,6 +123,42 @@ def transition(state, observation, schedule, authorized_sources, *, authoritativ
 
 
 INDEPENDENT = 'two_official_sources'
+CFBD_DISPUTE = 'cfbd_disagrees_under_review'
+
+
+def review(prior, row, authoritative, stats):
+    """One step of a disagreement between CFBD and an independently verified final.
+
+    The independently verified score stays shown, and every report is kept in ``competing_evidence``. The review closes
+    only when the sources agree: CFBD reports the independent score (``cfbd_revised_to_independent``), or two official
+    publishers report CFBD's score (``official_sources_agree_with_cfbd``, shown as corrected).
+    """
+    independent = prior.get('independent_verification') or {k: prior[k] for k in ('home_score', 'away_score', 'verified_at', 'source')}
+    independent = dict(independent, publishers=independent.get('publishers') or (prior.get('score_confirmation') or {}).get('publishers', []))
+    score = (row['home_score'], row['away_score'])
+    confirmation = None if authoritative else score_confirmation(row)
+    evidence = list(prior.get('competing_evidence') or []) + [dict(
+        home_score=score[0], away_score=score[1], source='cfbd' if authoritative else 'official', url=row['source'],
+        observed_at=row['observed_at'], **({} if authoritative else {'publishers': (confirmation or {}).get('publishers', [])}))]
+    cfbd = [e for e in evidence if e['source'] == 'cfbd']
+    opened = (prior.get('reconciliation') or {}).get('opened_at') or row['observed_at']
+    event = copy.deepcopy(prior)
+    event.update(independent_verification=independent, competing_evidence=evidence, observed_at=row['observed_at'])
+    if authoritative and score == (independent['home_score'], independent['away_score']):
+        retained = stats or prior.get('basic_stats', {})
+        event.update(status='confirmed', model_ingestion_allowed=True, source=row['source'], verified_at=row['observed_at'],
+                     basic_stats=retained, statistics_verified=bool(stats), statistics_source=row['source'] if stats else prior.get('statistics_source'),
+                     statistics_pending=not all(set(retained.get(s, {})) >= set(STAT_KEYS) for s in ('home', 'away')),
+                     reconciliation={'status': 'cfbd_revised_to_independent', 'opened_at': opened, 'resolved_at': row['observed_at']})
+    elif confirmation and cfbd and score == (cfbd[-1]['home_score'], cfbd[-1]['away_score']):
+        event.update(status='corrected', home_score=score[0], away_score=score[1], model_ingestion_allowed=True,
+                     source=cfbd[-1]['url'], verified_at=row['observed_at'],
+                     reconciliation={'status': 'official_sources_agree_with_cfbd', 'opened_at': opened, 'resolved_at': row['observed_at']})
+    else:
+        event.update(status='disputed', model_ingestion_allowed=False, home_score=independent['home_score'],
+                     away_score=independent['away_score'], source=independent['source'], verified_at=independent['verified_at'],
+                     reconciliation={'status': CFBD_DISPUTE, 'opened_at': opened})
+    return event
 
 
 def score_confirmation(row):
@@ -132,7 +183,8 @@ def public_snapshot(state, schedule):
             r = records.setdefault(game[side], {'wins': 0, 'losses': 0, 'provisional_games': 0})
             won = game[side+'_score'] > game[other+'_score']
             r['wins' if won else 'losses'] += 1
-            r['provisional_games'] += game.get('status') == 'provisional' and not game.get('score_confirmation')
+            r['provisional_games'] += (game.get('status') == 'provisional' and not game.get('score_confirmation')
+                                       or (game.get('reconciliation') or {}).get('status') == CFBD_DISPUTE)
             if key in postseason:
                 r['postseason_wins'] = r.get('postseason_wins', 0) + won
                 r['postseason_losses'] = r.get('postseason_losses', 0) + (not won)
@@ -146,8 +198,14 @@ STATUS_LABELS = {'provisional': 'Provisional Final', 'corrected': 'Corrected —
 def display(event, records):
     """Presentation strings for the page (rendered as text; the page keeps its own fail-closed validation)."""
     status = event['status']
+    if (event.get('reconciliation') or {}).get('status') == CFBD_DISPUTE:
+        cfbd = [e for e in event['competing_evidence'] if e['source'] == 'cfbd'][-1]
+        return {'label': 'Final Under Review — Sources Disagree',
+                'note': (f"Two official sources report {event['away']} {event['away_score']}, {event['home']} {event['home_score']}; "
+                         f"CFBD reports {cfbd['away_score']}–{cfbd['home_score']}. Under review."), 'lines': []}
     label = STATUS_LABELS.get(status) or ('Verified Final — Update Disputed' if event.get('model_ingestion_allowed') else 'Disputed — Pending')
-    confirmed = status == 'confirmed' and event.get('verified_by') == INDEPENDENT
+    confirmed = (status == 'confirmed' and event.get('verified_by') == INDEPENDENT
+                 and (event.get('reconciliation') or {}).get('status') == 'awaiting_cfbd_statistics')
     if confirmed:
         label = 'Verified Final — Two Official Sources'
     stats = event.get('basic_stats') or {}

@@ -50,7 +50,7 @@
       "automated_acquisition": "Public ICS/RSS calendar feeds, published for automated subscription; robots.txt checked, paced reads (operations/official-feeds.json)",
       "contract": "Site terms (most are Sidearm Sports sites) not read; not reachable from the review environment",
       "database_redistribution": "Not applicable: individual results",
-      "internal_policy": "Provisional until CFBD confirms; precautionary review of the Sidearm terms",
+      "internal_policy": "A final stated by two independent official publishers is authoritative (docs/SCORE-CONFIRMATION.md); one publisher stays provisional. Precautionary review of the Sidearm terms",
       "legal_question": "Q4",
       "terms": {
         "status": "unreadable",
@@ -125,6 +125,23 @@
         "note": "Terms read: noncommercial use only"
       },
       "eligibility_basis": "research_only"
+    },
+    "Official conference box scores": {
+      "class": "unresolved",
+      "facts": "Team and individual game statistics, scoring summaries, drive charts and play-by-play",
+      "expression": "None used: nothing has been acquired for use or published",
+      "automated_acquisition": "Investigation only (owner-authorized, 2026-12-30): robots.txt permits /boxscore.aspx with a 5-second crawl delay on themw.com, sunbeltsports.org and getsomemaction.com; theamerican.org and bigten.org returned HTTP 403 to the declared crawler, and the MAC calendar page did too. Not bypassed. Not enabled for automated acquisition",
+      "contract": "Sidearm Sports terms not read: sidearmsports.com is not reachable from the review environment",
+      "database_redistribution": "Unknown: a compiled statistics database may carry its own rights; no bulk copy is kept",
+      "internal_policy": "Investigation samples stay outside the repository. Individual player statistics are person-level information and are not acquired until the owner rules on them (docs/BOX-SCORE-SOURCES.md)",
+      "legal_question": "Q5",
+      "domains": [],
+      "terms": {
+        "status": "unreadable",
+        "note": "2026-12-30: sidearmsports.com does not resolve from this environment; no terms text has been read"
+      },
+      "eligibility_basis": "unresolved",
+      "scope": "Box-score pages (/boxscore.aspx) on themw.com, sunbeltsports.org, getsomemaction.com, theamerican.org and bigten.org; their calendar feeds stay under 'Official athletics calendars'"
     }
   },
   "products": {
@@ -145,7 +162,8 @@
     "Q1": "Do the AP and the USA TODAY/AFCA owners claim rights in the published poll ranks (as distinct from their articles) that would restrict an advertising-supported site from showing ranks acquired through a licensed data provider? Industry practice is wide republication with attribution; this is a working assumption, not a confirmed position.",
     "Q2": "Do College Poll Archive's terms permit automated reading and commercial display of factual poll ranks?",
     "Q3": "Does the College Football Playoff restrict automated reading of its rankings and bracket pages, or commercial reporting of the announced results?",
-    "Q4": "Do the Sidearm Sports terms on school athletics sites restrict automated reading of public calendar feeds for factual scores on an advertising-supported site?"
+    "Q4": "Do the Sidearm Sports terms on school athletics sites restrict automated reading of public calendar feeds for factual scores on an advertising-supported site?",
+    "Q5": "Do the Sidearm Sports terms and the conferences permit automated reading of public box-score pages for Institute research, and separately for advertising-supported display of the team statistics (and, if ever, individual statistics) derived from them?"
   },
   "publication_rules": [
     {

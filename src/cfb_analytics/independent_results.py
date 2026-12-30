@@ -29,12 +29,18 @@ def stage(event: dict) -> str:
     """Where one published final is in the lifecycle."""
     status = event.get("status")
     reconciliation = (event.get("reconciliation") or {}).get("status")
+    if reconciliation == "cfbd_disagrees_under_review":
+        return "cfbd_disagreement_under_review"
     if status == "disputed":
         return "disputed"
     if status == "provisional":
         return "awaiting_second_official_source"
-    if event.get("verified_by") == INDEPENDENT:
+    if reconciliation == "awaiting_cfbd_statistics":
         return "independently_verified_awaiting_cfbd_statistics"
+    if reconciliation == "official_sources_agree_with_cfbd":
+        return "review_closed_official_sources_agree_with_cfbd"
+    if reconciliation == "cfbd_revised_to_independent":
+        return "review_closed_cfbd_revised_to_independent"
     if reconciliation == "cfbd_corrected" or status == "corrected":
         return "cfbd_corrected"
     if reconciliation == "cfbd_agreed":

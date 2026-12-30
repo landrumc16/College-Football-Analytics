@@ -347,7 +347,7 @@ def official_families(decision):
 
 def corroboration_due(schedule, state, now, attempts=None, *, window=CORROBORATION_WINDOW, interval=CORROBORATION_INTERVAL,
                       max_attempts=CORROBORATION_MAX_ATTEMPTS):
-    """Provisional, single-source finals to re-read for an independent official confirmation of the same score."""
+    """Provisional single-source finals, and finals under CFBD review, to re-read on the official calendars."""
     attempts = attempts or {}
     games = {str(g['game_id']): g for g in schedule}
     queued = {str(e.get('game_id')) for e in (state or {}).get('events', []) if 'status' not in e}
@@ -355,8 +355,12 @@ def corroboration_due(schedule, state, now, attempts=None, *, window=CORROBORATI
     for event in (state or {}).get('events', []):
         gid = str(event.get('game_id'))
         game = games.get(gid)
-        if (not game or gid in queued or event.get('status') != 'provisional' or event.get('score_confirmation')
-                or event.get('model_ingestion_allowed') or game.get('completed') or not game.get('start_date')):
+        # A final whose independent verification CFBD disputes is re-read too: its official publishers either repeat
+        # their score or revise it (rapid_results.review), on the same bounded schedule.
+        review = (event.get('reconciliation') or {}).get('status') == 'cfbd_disagrees_under_review'
+        if not game or gid in queued or not game.get('start_date') or not review and (
+                event.get('status') != 'provisional' or event.get('score_confirmation')
+                or event.get('model_ingestion_allowed') or game.get('completed')):
             continue
         kickoff = _parse(game['start_date'])
         if kickoff is None or not kickoff <= now <= kickoff + window:
@@ -395,6 +399,10 @@ def research_round(schedule, state, researcher, now, *, attempts=None, batch_siz
     again = corroboration_due(schedule, state, now, attempts)[:max(0, max_games - len(due))]
     known = {str(e.get('game_id')): (e.get('home_score'), e.get('away_score')) for e in (state or {}).get('events', [])}
     recheck = {str(g['game_id']) for g in again}
+    # Under a CFBD review, two official publishers stating CFBD's score are evidence too (rapid_results.review).
+    cfbd_scores = {str(e.get('game_id')): (c[-1]['home_score'], c[-1]['away_score'])
+                   for e in (state or {}).get('events', [])
+                   if (c := [x for x in e.get('competing_evidence') or [] if x.get('source') == 'cfbd'])}
     observations, ledger = [], []
     for group in batches(due + again, batch_size):
         try:
@@ -412,7 +420,7 @@ def research_round(schedule, state, researcher, now, *, attempts=None, batch_siz
             if gid in recheck:
                 # Publish only a confirmation of the score already shown; anything else leaves the provisional final as is.
                 confirmed = (decision['decision'] == 'publish' and decision.get('tier') == 'two_source'
-                             and (decision['home_score'], decision['away_score']) == known.get(gid)
+                             and (decision['home_score'], decision['away_score']) in (known.get(gid), cfbd_scores.get(gid))
                              and len(official_families(decision)) >= 2)
                 decision = dict(decision, corroboration=True,
                                 decision='publish' if confirmed else ('conflict' if decision['decision'] == 'conflict'
