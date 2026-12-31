@@ -1,0 +1,39 @@
+name: Preserve the source discovery result
+
+# Copies the metadata-only summary of a discovery run (operations/source-discovery-preserve.json names the run) into
+# research/discovery/ on this branch before the artifact expires. Makes no request to any website; no schedule.
+on:
+  push:
+    branches: ['discovery/**']
+    paths: [operations/source-discovery-preserve.json]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  preserve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the run to preserve
+        id: req
+        run: echo "run=$(python3 -c "import json;print(json.load(open('operations/source-discovery-preserve.json'))['run_id'])")" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: source-discovery
+          run-id: ${{ steps.req.outputs.run }}
+          github-token: ${{ github.token }}
+          path: build/previous
+      - name: Commit the summary (metadata only) to this branch
+        env:
+          RUN: ${{ steps.req.outputs.run }}
+        run: |
+          ls -R build/previous
+          cp build/previous/summary.json "research/discovery/run-$RUN-summary.json"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "research/discovery/run-$RUN-summary.json"
+          git commit -m "Preserve discovery run $RUN summary (metadata only)"
+          git push origin "HEAD:$GITHUB_REF_NAME"
