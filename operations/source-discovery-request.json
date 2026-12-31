@@ -1,0 +1,66 @@
+{
+ "id": "uncovered-programs-2026-12-31",
+ "authorized_by": "owner",
+ "authorization": "Owner directive 2026-12-31 (Independent Acquisition — Coverage Completion and Operational Acceptance): one bounded production discovery run for the remaining uncovered schools; check access rules first; no bypassing robots.txt, HTTP 403 or other controls; honest crawler identity.",
+ "max_requests": 180,
+ "max_requests_per_site": 6,
+ "schools": {
+  "Arkansas": "arkansasrazorbacks.com",
+  "Auburn": "auburntigers.com",
+  "Kentucky": "ukathletics.com",
+  "LSU": "lsusports.net",
+  "Missouri": "mutigers.com",
+  "South Carolina": "gamecocksonline.com",
+  "Texas A&M": "12thman.com",
+  "Vanderbilt": "vucommodores.com",
+  "Notre Dame": "fightingirish.com",
+  "Iowa": "hawkeyesports.com",
+  "Nebraska": "huskers.com",
+  "Northwestern": "nusports.com",
+  "Penn State": "gopsusports.com",
+  "Purdue": "purduesports.com",
+  "UCLA": "uclabruins.com",
+  "New Mexico": "golobos.com",
+  "San José State": "sjsuspartans.com"
+ },
+ "conferences": {
+  "Big Ten": {
+   "calendar": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+   "members": [
+    "Iowa",
+    "Nebraska",
+    "Northwestern",
+    "Penn State",
+    "Purdue",
+    "UCLA"
+   ]
+  },
+  "Mountain West": {
+   "calendar": "https://themw.com/calendar.ashx/calendar.ics?sport_id=4",
+   "members": [
+    "New Mexico",
+    "San Jose State",
+    "San José State"
+   ]
+  }
+ },
+ "private_pages": [
+  "https://sidearmsports.com/terms-of-service",
+  "https://themw.com/staff-directory",
+  "https://sunbeltsports.org/staff-directory",
+  "https://getsomemaction.com/staff-directory",
+  "https://theamerican.org/staff-directory",
+  "https://bigten.org/staff-directory"
+ ],
+ "poll_feeds": [
+  "https://theacc.com/rss.aspx?path=football",
+  "https://theamerican.org/rss.aspx?path=football",
+  "https://big12sports.com/rss.aspx?path=football",
+  "https://bigten.org/rss.aspx?path=football",
+  "https://conferenceusa.com/rss.aspx?path=football",
+  "https://getsomemaction.com/rss.aspx?path=football",
+  "https://themw.com/rss.aspx?path=football",
+  "https://pac-12.com/rss.aspx?path=football",
+  "https://sunbeltsports.org/rss.aspx?path=football"
+ ]
+}
