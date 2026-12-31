@@ -1,0 +1,13 @@
+{
+  "release": "Fix (2026-12-31): date-dependent publication checks. A dataset rebuilt after an article no longer changes that article's citation date, so recap rebuilds stop failing the refresh; no published page changes",
+  "head_ref": "fix/date-dependent-publication-checks",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_journal/render.py": {
+      "sha256": "8778456c637c1b185f856c258b45a80eb8ddf3e6e0a897d305dd3e58230fa4be",
+      "reason": "Citation date of a living dataset capped at the citing article's date; renders every committed article unchanged"
+    }
+  }
+}

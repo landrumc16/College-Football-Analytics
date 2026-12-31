@@ -138,3 +138,11 @@ def test_commercial_gateway_and_claim_labels():
     meta = _sample()
     meta["citations"]["utah"]["status"] = "disputed"
     assert any("label only external" in f for f in gates.check(meta)[0])
+
+
+def test_a_dataset_rebuilt_after_an_article_keeps_the_articles_citation():
+    """Production, 2026-12-31: a season-recap rebuild dated the citations of six accepted articles with the rebuild's
+    date, so the refresh's publication check failed. An article cites the version it could have consulted."""
+    assert render.consulted("2026-12-31", "2026-12-29") == "2026-12-29"
+    assert render.consulted("2026-12-06", "2026-12-29") == "2026-12-06"
+    assert render.consulted("2026", "2026-12-29") == "2026" and render.consulted(None, "2026-12-29") == "n.d."
