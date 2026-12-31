@@ -44,13 +44,26 @@ def game_source(row, school, season):
                                                    "points_for": us, "points_against": them}}
 
 
+def result_institution(game):
+    """Who stated the result a Library game record carries: CFBD, or the official athletics calendar the Institute
+    verified it from before CFBD had it (result_source). A citation never credits CFBD for a result CFBD did not give."""
+    source = game.get("result_source") or ""
+    if source and "collegefootballdata.com" not in source:
+        host = source.split("/")[2] if "//" in source else source
+        return (f"Official athletics calendar ({host}), verified independently by the Institute; filed in the "
+                "Institute's Master Knowledge Library")
+    return CFBD
+
+
 def library_game_source(game, school):
     """A 2026 game record from the Library's published generation (knowledge/facts.json), with its versioned ref."""
     home = game["home"] == school
     us, them = (game["home_score"], game["away_score"]) if home else (game["away_score"], game["home_score"])
     opp = game["away"] if home else game["home"]
     label = game.get("display_label") or game.get("label") or game.get("season_type")
-    return {"id": f"library-{game['id'].rsplit(':', 1)[-1]}-{school}", "kind": "game", "institution": CFBD,
+    return {"id": f"library-{game['id'].rsplit(':', 1)[-1]}-{school}", "kind": "game",
+            "institution": result_institution(game),
+            **({"result_source": game["result_source"]} if game.get("result_source") else {}),
             "title": f"Game record, {game['start_date'][:10]}: {game['away']} {game['away_score']}, "
                      f"{game['home']} {game['home_score']} ({label})",
             "date": game["start_date"][:10], "url": f"{SITE}/knowledge/facts.json",

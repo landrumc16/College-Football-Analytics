@@ -41,3 +41,16 @@ def test_a_new_version_reads_live_data_and_snapshots_are_never_rewritten(tmp_pat
     assert citations.frozen(meta2, tmp_path) is None                    # a new version is researched against live data
     with pytest.raises(ValueError):
         citations.freeze(dict(meta2, citations={"a": {"source": "gone"}}), pool, 2, "2027-01-01", directory=tmp_path)
+
+
+def test_a_library_result_is_credited_to_the_source_that_stated_it():
+    from cfb_journal import dossier
+    game = {"id": "urn:cfa:game:x", "home": "Miami (FL)", "away": "Texas Tech", "home_score": 35, "away_score": 33,
+            "start_date": "2026-12-20T00:30:00Z", "display_label": "CFP First Round",
+            "result_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=2"}
+    official = dossier.library_game_source(game, "Texas Tech")
+    assert official["institution"].startswith("Official athletics calendar (big12sports.com)")
+    assert "CollegeFootballData" not in official["institution"] and official["result_source"] == game["result_source"]
+    cfbd = dossier.library_game_source({**game, "result_source": "https://api.collegefootballdata.com/games"}, "Texas Tech")
+    assert cfbd["institution"] == dossier.CFBD
+    assert dossier.library_game_source({**game, "result_source": None}, "Texas Tech")["institution"] == dossier.CFBD

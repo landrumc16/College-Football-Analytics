@@ -1,0 +1,15 @@
+{
+  "release": "Owner directive 2026-12-31 (Commercial Publication and Operational Transition), item 3: first Journal issue package for owner review; citation provenance credits the source that stated a result. No article published; frozen citations unchanged",
+  "head_ref": "feat/journal-first-issue",
+  "added_files": {
+    "research/journal/owner-review/E-first-issue.md": "First-issue package: article-level recommendations, proposed disclosure, historical source review"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_journal/dossier.py": {
+      "sha256": "b22d2fd529f6cb688188862f736d34796725d68fab10b58401859827127fe0fa",
+      "reason": "A Library game citation credits the source that stated the result (official calendar or CFBD)"
+    }
+  }
+}
