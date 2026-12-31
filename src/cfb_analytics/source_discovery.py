@@ -359,6 +359,62 @@ def run_2(request, **kw):
     return out
 
 
+# Phase 3 (owner directive 2026-12-31, Operational Transition): the omitted Coaches Poll feed check, verified general
+# contact routes, and the SEC's full terms. Same access rule as phase 2.
+CONTACT_LINK = re.compile(r'contact', re.I)
+
+
+def probe_contact(name, info, budget, **kw):
+    """A conference's general contact route: its contact page URL and any role mailbox on it. No personal address."""
+    site = Site(info['site'], budget, **kw)
+    out = {'conference': name, 'site': site.base}
+    if not site.open():
+        out.update(status=site.status, requests=site.log)
+        return out
+    entry, home = site.get(site.base + '/')
+    hrefs = [urljoin(site.base + '/', h) for h in LINK.findall(home or '')]
+    contact = next((h for h in hrefs if CONTACT_LINK.search(urlparse(h).path) and urlparse(h).netloc == urlparse(site.base).netloc), None)
+    mails = set(re.findall(r'mailto:(' + STOP + r'+?)(?=[?"\'\s<>]|$)', home or '', re.I))
+    page = None
+    if contact:
+        entry, page = site.get(contact)
+        mails |= set(re.findall(r'mailto:(' + STOP + r'+?)(?=[?"\'\s<>]|$)', page or '', re.I))
+    out.update(status='probed', contact_page=contact if page else None,
+               contact_page_has_form=bool(page and re.search(r'<form\b', page, re.I)),
+               role_mailboxes=sorted({m.lower() for m in mails if ROLE_MAILBOX.match(m.split('@')[0])}),
+               mailboxes_seen=len(mails), requests=site.log)
+    return out
+
+
+def probe_terms_page(name, url, budget, follow=None, **kw):
+    base = '/'.join(url.split('/')[:3])
+    site = Site(base, budget, **kw)
+    out = {'name': name, 'terms_url': url}
+    if not site.open():
+        out.update(status=site.status, robots=site.robots, requests=site.log)
+        return out
+    entry, page = site.get(url)
+    if follow and page:
+        hrefs = [urljoin(url, h) for h in LINK.findall(page)]
+        target = next((h for h in hrefs if re.search(follow, h, re.I)), None)
+        if target:
+            out['followed'] = target
+            entry, page = site.get(target) if urlparse(target).netloc == urlparse(base).netloc else (None, page)
+    out.update(status='probed', terms=terms_review(page) if page else None, robots=site.robots, requests=site.log)
+    return out
+
+
+def run_3(request, **kw):
+    budget = Budget(request['max_requests'], request['max_requests_per_site'])
+    out = {'schema': 'source-discovery/3', 'request': request['id'], 'user_agent': USER_AGENT,
+           'access_rule': request['access_rule'],
+           'poll_feeds': [dict(probe_feed(u, budget, **kw), robots_checked=True) for u in request['poll_feeds']],
+           'contacts': [probe_contact(n, i, budget, **kw) for n, i in request['contacts'].items()],
+           'terms': [probe_terms_page(n, i['url'], budget, i.get('follow'), **kw) for n, i in request['terms'].items()]}
+    out['requests_made'] = budget.used
+    return out
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--request', type=Path, required=True)
@@ -369,6 +425,17 @@ def main(argv=None):
         raise SystemExit('discovery request is not owner-authorized')
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / 'private').mkdir(exist_ok=True)
+    if request.get('phase') == 3:
+        result = run_3(request)
+        (args.output / 'summary.json').write_text(json.dumps(result, indent=1, ensure_ascii=False) + '\n')
+        for f in result['poll_feeds']:
+            print(f"{f['feed']}: {f['status']}; coaches items {f.get('coaches_poll_items')}")
+        for c in result['contacts']:
+            print(f"{c['conference']}: {c['status']}; contact {c.get('contact_page')}")
+        for t in result['terms']:
+            print(f"{t['name']}: {t['status']}")
+        print(f"requests made: {result['requests_made']}")
+        return 0
     if request.get('phase') == 2:
         result = run_2(request)
         (args.output / 'summary.json').write_text(json.dumps(result, indent=1, ensure_ascii=False) + '\n')

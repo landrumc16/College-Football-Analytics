@@ -1,161 +1,43 @@
 {
- "id": "uncovered-programs-2026-12-31-phase-2",
- "phase": 2,
+ "id": "operational-transition-2026-12-31-phase-3",
+ "phase": 3,
  "authorized_by": "owner",
- "authorization": "Owner directive 2026-12-31 (Source Access Clarification and Operational Closure): complete the previously authorized investigation where access is permitted, evaluated under the collector's actual declared identity and purpose.",
+ "authorization": "Owner directive 2026-12-31 (Operational Transition and Continued Development): investigate the omitted Coaches Poll RSS check through existing authorized infrastructure; prepare the five conference permission requests using verified general contact routes; investigate the applicable SEC and Sidearm terms.",
  "access_rule": "robots.txt groups naming this collector, else the general * group, govern; groups naming AI training or search agents are recorded, not applied to this conventional collector. Unreadable robots, 401/403/429/5xx or a bot-challenge page: no request. Conference terms are read first; a clause restricting automated access stops the site before any content request. HTTP 403 and other refusals are recorded, never retried.",
- "max_requests": 160,
+ "max_requests": 60,
  "max_requests_per_site": 6,
- "conferences": {
-  "ACC": {
-   "site": "https://theacc.com",
-   "content": [
-    "https://theacc.com/rss.aspx?path=football"
-   ],
-   "staff": "https://theacc.com/staff-directory"
-  },
-  "American": {
-   "site": "https://theamerican.org",
-   "content": [
-    "https://theamerican.org/rss.aspx?path=football"
-   ],
-   "staff": "https://theamerican.org/staff-directory"
-  },
-  "Big 12": {
-   "site": "https://big12sports.com",
-   "content": [
-    "https://big12sports.com/rss.aspx?path=football"
-   ],
-   "staff": "https://big12sports.com/staff-directory"
-  },
-  "Big Ten": {
-   "site": "https://bigten.org",
-   "content": [
-    "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
-    "https://bigten.org/rss.aspx?path=football"
-   ],
-   "staff": "https://bigten.org/staff-directory"
-  },
-  "Conference USA": {
-   "site": "https://conferenceusa.com",
-   "content": [
-    "https://conferenceusa.com/rss.aspx?path=football"
-   ],
-   "staff": "https://conferenceusa.com/staff-directory"
-  },
-  "MAC": {
-   "site": "https://getsomemaction.com",
-   "content": [
-    "https://getsomemaction.com/rss.aspx?path=football"
-   ],
-   "staff": "https://getsomemaction.com/staff-directory"
-  },
+ "poll_feeds": [
+  "https://theacc.com/rss.aspx?path=football",
+  "https://theamerican.org/rss.aspx?path=football",
+  "https://big12sports.com/rss.aspx?path=football",
+  "https://bigten.org/rss.aspx?path=football",
+  "https://conferenceusa.com/rss.aspx?path=football",
+  "https://getsomemaction.com/rss.aspx?path=football",
+  "https://themw.com/rss.aspx?path=football",
+  "https://pac-12.com/rss.aspx?path=football",
+  "https://sunbeltsports.org/rss.aspx?path=football"
+ ],
+ "contacts": {
   "Mountain West": {
-   "site": "https://themw.com",
-   "content": [
-    "https://themw.com/calendar.ashx/calendar.ics?sport_id=4",
-    "https://themw.com/rss.aspx?path=football"
-   ],
-   "staff": "https://themw.com/staff-directory"
-  },
-  "Pac-12": {
-   "site": "https://pac-12.com",
-   "content": [
-    "https://pac-12.com/rss.aspx?path=football"
-   ],
-   "staff": "https://pac-12.com/staff-directory"
+   "site": "https://themw.com"
   },
   "Sun Belt": {
-   "site": "https://sunbeltsports.org",
-   "content": [
-    "https://sunbeltsports.org/rss.aspx?path=football"
-   ],
-   "staff": "https://sunbeltsports.org/staff-directory"
+   "site": "https://sunbeltsports.org"
   },
-  "Sidearm Sports (platform)": {
-   "site": "https://sidearmsports.com",
-   "terms": "https://sidearmsports.com/terms-of-service",
-   "content": []
+  "MAC": {
+   "site": "https://getsomemaction.com"
   },
-  "SEC": {
-   "site": "https://www.secsports.com",
-   "content": []
+  "American": {
+   "site": "https://theamerican.org"
+  },
+  "Big Ten": {
+   "site": "https://bigten.org"
   }
  },
- "schools": {
-  "Arkansas": {
-   "domain": "arkansasrazorbacks.com",
-   "schedule": "https://arkansasrazorbacks.com/sports/m-footbl/schedule/"
-  },
-  "Auburn": {
-   "domain": "auburntigers.com",
-   "schedule": "https://auburntigers.com/sports/football/schedule"
-  },
-  "Kentucky": {
-   "domain": "ukathletics.com",
-   "schedule": "https://ukathletics.com/sports/football/schedule/",
-   "feeds": [
-    "https://ukathletics.com/boxscore/?feed=rss2"
-   ]
-  },
-  "LSU": {
-   "domain": "lsusports.net",
-   "schedule": "https://lsusports.net/sports/football/schedule"
-  },
-  "Missouri": {
-   "domain": "mutigers.com",
-   "schedule": "https://mutigers.com/sports/football/schedule"
-  },
-  "South Carolina": {
-   "domain": "gamecocksonline.com",
-   "schedule": "https://gamecocksonline.com/sports/football/schedule/",
-   "feeds": [
-    "https://gamecocksonline.com/boxscore/?feed=rss2"
-   ]
-  },
-  "Texas A&M": {
-   "domain": "12thman.com",
-   "schedule": "https://12thman.com/sports/football/schedule"
-  },
-  "Vanderbilt": {
-   "domain": "vucommodores.com",
-   "schedule": "https://vucommodores.com/sports/football/schedule"
-  },
-  "Notre Dame": {
-   "domain": "fightingirish.com",
-   "schedule": "https://fightingirish.com/sports/football/schedule"
-  },
-  "Iowa": {
-   "domain": "hawkeyesports.com",
-   "schedule": "https://hawkeyesports.com/sports/football/schedule"
-  },
-  "Nebraska": {
-   "domain": "huskers.com",
-   "schedule": "https://huskers.com/sports/football/schedule"
-  },
-  "Northwestern": {
-   "domain": "nusports.com",
-   "schedule": "https://nusports.com/sports/football/schedule"
-  },
-  "Penn State": {
-   "domain": "gopsusports.com",
-   "schedule": "https://gopsusports.com/sports/football/schedule"
-  },
-  "Purdue": {
-   "domain": "purduesports.com",
-   "schedule": "https://purduesports.com/sports/football/schedule"
-  },
-  "UCLA": {
-   "domain": "uclabruins.com",
-   "schedule": "https://uclabruins.com/sports/football/schedule"
-  },
-  "New Mexico": {
-   "domain": "golobos.com",
-   "schedule": "https://golobos.com/sports/football/schedule"
-  },
-  "San José State": {
-   "domain": "sjsuspartans.com",
-   "schedule": "https://sjsuspartans.com/sports/football/schedule"
+ "terms": {
+  "SEC (Disney terms of use)": {
+   "url": "https://disneytermsofuse.com/",
+   "follow": "english|general|full"
   }
  }
 }

@@ -86,8 +86,8 @@ def test_a_403_is_recorded_and_never_retried_and_budgets_hold():
 
 def test_the_committed_request_is_bounded_and_owner_authorized():
     req = json.loads(open('operations/source-discovery-request.json').read())
-    assert req['authorized_by'] == 'owner' and req['max_requests'] <= 180 and req['max_requests_per_site'] <= 6 and req.get('phase') == 2
-    assert len(req['schools']) == 17 and len(req['conferences']) == 11
+    assert req['authorized_by'] == 'owner' and req['max_requests'] <= 180 and req['max_requests_per_site'] <= 6 and req.get('phase') == 3
+    assert len(req['poll_feeds']) == 9 and len(req['contacts']) == 5
 
 
 def test_poll_feed_probe_counts_coaches_items_and_ranks_without_keeping_text():
@@ -145,3 +145,11 @@ def test_school_probe_finds_calendar_ids_in_page_source():
     out = SD.probe_school_2('S', {'domain': 's.example', 'schedule': 'https://s.example/sched'},
                             SD.Budget(10, 6), opener=opener_for(pages, []), sleep=lambda s: None)
     assert out['sport_ids_in_page'] == [7] and out['calendars'][0]['with_result'] == 1
+
+
+def test_contact_probe_keeps_the_route_and_role_mailboxes_only():
+    pages = {'https://c.example/robots.txt': '', 'https://c.example/': '<a href="/contact-us">Contact</a>',
+             'https://c.example/contact-us': '<form></form><a href="mailto:info@c.example">i</a><a href="mailto:j.doe@c.example">j</a>'}
+    out = SD.probe_contact('C', {'site': 'https://c.example'}, SD.Budget(10, 6), opener=opener_for(pages, []), sleep=lambda s: None)
+    assert out['contact_page'] == 'https://c.example/contact-us' and out['contact_page_has_form']
+    assert out['role_mailboxes'] == ['info@c.example'] and 'doe' not in json.dumps(out)
