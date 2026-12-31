@@ -1,0 +1,448 @@
+{
+ "slug": "before-they-were-red-raiders",
+ "versions": {
+  "4": {
+   "sha256": "96adc7a7265e540928ec19d3f37f10746bb1600298aa4bca4079d508ab044f81",
+   "frozen_at": "2026-12-30",
+   "note": "Frozen 2026-12-31 from commit dd85d5b6bd7e, where this version entered the catalog",
+   "sources": {
+    "matadors-to-red-raiders/cawthon-tenure": {
+     "id": "matadors-to-red-raiders/cawthon-tenure",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Pete Cawthon was Texas Tech's head football coach and athletic director from 1930 to 1940.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1930,
+      1940
+     ],
+     "sources": [
+      {
+       "institution": "Texas State Historical Association",
+       "title": "Cawthon, Peter Willis (Handbook of Texas)",
+       "date": "n.d. (current entry)",
+       "url": "https://www.tshaonline.org/handbook/entries/cawthon-peter-willis",
+       "locator": "Handbook of Texas entry",
+       "kind": "reference",
+       "restriction": "BOOK",
+       "publisher": "Texas State Historical Association",
+       "access": "search extract (manual study)",
+       "id": "tsha-cawthon",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Wikipedia",
+       "title": "Texas Tech Red Raiders football",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/Texas_Tech_Red_Raiders_football",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-ttu-football",
+       "register": "approved",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:matadors-to-red-raiders#cawthon-tenure",
+     "record": "research/journal/research/matadors-to-red-raiders.json"
+    },
+    "matadors-to-red-raiders/chronology": {
+     "id": "matadors-to-red-raiders/chronology",
+     "kind": "research_claim",
+     "status": "disputed",
+     "basis": null,
+     "text": "The sources date the change differently: a 1932 newspaper use, red satin uniforms and a national schedule from the fall of 1934, and a formal change in 1936 or 1937.",
+     "variants": [
+      {
+       "source": "media-guide-2005",
+       "says": "the phrase appears in a 1932 game story; the athletics history gives 1936 for the change"
+      },
+      {
+       "source": "tsha-cawthon",
+       "says": "sportswriters took up the name after Cawthon dressed the team in red satin uniforms in the fall of 1934 and scheduled games across the nation"
+      },
+      {
+       "source": "wiki-ttu-football",
+       "says": "the Matadors name was officially replaced in 1937"
+      }
+     ],
+     "quote": null,
+     "values": [
+      1932,
+      1934,
+      1936,
+      1937
+     ],
+     "sources": [
+      {
+       "institution": "Texas Tech Athletics",
+       "title": "History (2005 Texas Tech football media guide)",
+       "date": "2005-08",
+       "url": "https://texastech.com/documents/download/2005/8/29/05mediaguide-history.pdf",
+       "locator": "History section",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Texas Tech Athletics",
+       "access": "search extract (manual study)",
+       "id": "media-guide-2005",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Texas State Historical Association",
+       "title": "Cawthon, Peter Willis (Handbook of Texas)",
+       "date": "n.d. (current entry)",
+       "url": "https://www.tshaonline.org/handbook/entries/cawthon-peter-willis",
+       "locator": "Handbook of Texas entry",
+       "kind": "reference",
+       "restriction": "BOOK",
+       "publisher": "Texas State Historical Association",
+       "access": "search extract (manual study)",
+       "id": "tsha-cawthon",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Wikipedia",
+       "title": "Texas Tech Red Raiders football",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/Texas_Tech_Red_Raiders_football",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-ttu-football",
+       "register": "approved",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:matadors-to-red-raiders#chronology",
+     "record": "research/journal/research/matadors-to-red-raiders.json"
+    },
+    "matadors-to-red-raiders/colors": {
+     "id": "matadors-to-red-raiders/colors",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "official_record",
+     "text": "The school colors were adopted in 1926.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1926
+     ],
+     "sources": [
+      {
+       "institution": "Texas Tech Athletics",
+       "title": "History (2005 Texas Tech football media guide)",
+       "date": "2005-08",
+       "url": "https://texastech.com/documents/download/2005/8/29/05mediaguide-history.pdf",
+       "locator": "History section",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Texas Tech Athletics",
+       "access": "search extract (manual study)",
+       "id": "media-guide-2005",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:matadors-to-red-raiders#colors",
+     "record": "research/journal/research/matadors-to-red-raiders.json"
+    },
+    "matadors-to-red-raiders/colors-garb": {
+     "id": "matadors-to-red-raiders/colors-garb",
+     "kind": "research_claim",
+     "status": "unresolved",
+     "basis": null,
+     "text": "Red and black are said to have been chosen to represent a matador's traditional dress.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Texas Tech Red Raiders football",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/Texas_Tech_Red_Raiders_football",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-ttu-football",
+       "register": "approved",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:matadors-to-red-raiders#colors-garb",
+     "record": "research/journal/research/matadors-to-red-raiders.json"
+    },
+    "matadors-to-red-raiders/dogies": {
+     "id": "matadors-to-red-raiders/dogies",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "A February 1925 Fort Worth Star-Telegram article proposed Dogies, a range term for an orphaned calf, before Matadors was chosen; the athletics department's history also reports the suggestion.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1925
+     ],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Texas Tech Red Raiders football",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/Texas_Tech_Red_Raiders_football",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-ttu-football",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Texas Tech Athletics",
+       "title": "History (2005 Texas Tech football media guide)",
+       "date": "2005-08",
+       "url": "https://texastech.com/documents/download/2005/8/29/05mediaguide-history.pdf",
+       "locator": "History section",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Texas Tech Athletics",
+       "access": "search extract (manual study)",
+       "id": "media-guide-2005",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:matadors-to-red-raiders#dogies",
+     "record": "research/journal/research/matadors-to-red-raiders.json"
+    },
+    "matadors-to-red-raiders/freeland-credit": {
+     "id": "matadors-to-red-raiders/freeland-credit",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "official_record",
+     "text": "The athletics department's history credits the name to the wife of the first head coach, Ewing Young Freeland, who preferred it because of the Spanish influence in the campus architecture.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Texas Tech Athletics",
+       "title": "History (2005 Texas Tech football media guide)",
+       "date": "2005-08",
+       "url": "https://texastech.com/documents/download/2005/8/29/05mediaguide-history.pdf",
+       "locator": "History section",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Texas Tech Athletics",
+       "access": "search extract (manual study)",
+       "id": "media-guide-2005",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:matadors-to-red-raiders#freeland-credit",
+     "record": "research/journal/research/matadors-to-red-raiders.json"
+    },
+    "matadors-to-red-raiders/loyola-1934": {
+     "id": "matadors-to-red-raiders/loyola-1934",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "official_record",
+     "text": "Texas Tech's own records list the October 26, 1934 game at Loyola, in Los Angeles, as a 12-7 loss.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      26,
+      1934,
+      12,
+      7
+     ],
+     "sources": [
+      {
+       "institution": "Texas Tech Athletics",
+       "title": "Game center: Texas Tech at Loyola, October 26, 1934",
+       "date": "1934-10-26",
+       "url": "https://texastech.com/game-center/2521",
+       "locator": "game record",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Texas Tech Athletics",
+       "access": "search extract (independent fact-check, second pass, 2026-12-30)",
+       "id": "tt-1934",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Texas Tech Athletics",
+       "title": "History (2005 Texas Tech football media guide)",
+       "date": "2005-08",
+       "url": "https://texastech.com/documents/download/2005/8/29/05mediaguide-history.pdf",
+       "locator": "History section",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Texas Tech Athletics",
+       "access": "search extract (manual study)",
+       "id": "media-guide-2005",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:matadors-to-red-raiders#loyola-1934",
+     "record": "research/journal/research/matadors-to-red-raiders.json"
+    },
+    "matadors-to-red-raiders/matadors": {
+     "id": "matadors-to-red-raiders/matadors",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Texas Tech's first football teams were called the Matadors.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Texas Tech Athletics",
+       "title": "History (2005 Texas Tech football media guide)",
+       "date": "2005-08",
+       "url": "https://texastech.com/documents/download/2005/8/29/05mediaguide-history.pdf",
+       "locator": "History section",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Texas Tech Athletics",
+       "access": "search extract (manual study)",
+       "id": "media-guide-2005",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Wikipedia",
+       "title": "Texas Tech Red Raiders football",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/Texas_Tech_Red_Raiders_football",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-ttu-football",
+       "register": "approved",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:matadors-to-red-raiders#matadors",
+     "record": "research/journal/research/matadors-to-red-raiders.json"
+    },
+    "matadors-to-red-raiders/origin": {
+     "id": "matadors-to-red-raiders/origin",
+     "kind": "research_claim",
+     "status": "disputed",
+     "basis": null,
+     "text": "Two origins are recorded for the name: Parris's newspaper usage, and a Los Angeles writer who called Tech a red raiding team after its game against Loyola on October 26, 1934.",
+     "variants": [
+      {
+       "source": "media-guide-2005",
+       "says": "credited to Collier Parris, whose 1932 game story used the phrase"
+      },
+      {
+       "source": "wiki-ttu-raiders",
+       "says": "a Los Angeles writer's description after the 26 October 1934 game against Loyola (the source reports it as a Tech win; Tech's records list a loss)"
+      }
+     ],
+     "quote": null,
+     "values": [
+      26,
+      1934
+     ],
+     "sources": [
+      {
+       "institution": "Texas Tech Athletics",
+       "title": "History (2005 Texas Tech football media guide)",
+       "date": "2005-08",
+       "url": "https://texastech.com/documents/download/2005/8/29/05mediaguide-history.pdf",
+       "locator": "History section",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Texas Tech Athletics",
+       "access": "search extract (manual study)",
+       "id": "media-guide-2005",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Wikipedia",
+       "title": "Texas Tech Red Raiders",
+       "date": "current revision, read 2026-12-30",
+       "url": "https://en.wikipedia.org/wiki/Texas_Tech_Red_Raiders",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (independent fact-check, 2026-12-30)",
+       "id": "wiki-ttu-raiders",
+       "register": "approved",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:matadors-to-red-raiders#origin",
+     "record": "research/journal/research/matadors-to-red-raiders.json"
+    },
+    "matadors-to-red-raiders/parrish-1932": {
+     "id": "matadors-to-red-raiders/parrish-1932",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "official_record",
+     "text": "A 1932 game story by Collier Parris, the Lubbock sports editor (spelled Parrish in the athletics history), called the team the Red Raiders from Texas Tech.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1932
+     ],
+     "sources": [
+      {
+       "institution": "Texas Tech Athletics",
+       "title": "History (2005 Texas Tech football media guide)",
+       "date": "2005-08",
+       "url": "https://texastech.com/documents/download/2005/8/29/05mediaguide-history.pdf",
+       "locator": "History section",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Texas Tech Athletics",
+       "access": "search extract (manual study)",
+       "id": "media-guide-2005",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Lubbock Avalanche-Journal (page image at Newspapers.com)",
+       "title": "Sports page, byline of Collier Parris, Avalanche-Journal sports editor",
+       "date": "1937-09-19",
+       "url": "https://www.newspapers.com/newspage/6762055/",
+       "locator": "sports page byline",
+       "kind": "contemporary",
+       "restriction": "NEWS",
+       "publisher": "Newspapers.com",
+       "access": "search extract (independent fact-check, 2026-12-30)",
+       "id": "aj-1937",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:matadors-to-red-raiders#parrish-1932",
+     "record": "research/journal/research/matadors-to-red-raiders.json"
+    }
+   }
+  }
+ }
+}

@@ -14,7 +14,7 @@ import json
 import re
 from pathlib import Path
 
-from . import article, dossier, research
+from . import article, dossier, research, citations
 
 ROOT = Path(__file__).resolve().parents[2]
 VOICES = json.loads((ROOT / "operations/journal/voices.json").read_text())
@@ -45,7 +45,13 @@ def sentences(text):
     return [s for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9“\"])", text) if s.strip()]
 
 
-def sources_for(meta, cache=None):
+def sources_for(meta, cache=None, live=False):
+    """The sources an article version may cite: the frozen snapshot of that exact version (citations.py), or, for a
+    version not yet frozen (or live=True), its dossiers built from current data."""
+    if not live:
+        snapshot = citations.frozen(meta)
+        if snapshot is not None:
+            return snapshot
     cache = {} if cache is None else cache
     pool = {}
     for school in meta.get("dossiers", []):

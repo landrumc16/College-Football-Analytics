@@ -1,0 +1,497 @@
+{
+ "slug": "what-the-needle-recorded",
+ "versions": {
+  "1": {
+   "sha256": "cd7873b2fea3115591e663e1101e532e92ccd3c5d2b4ebf0c6a4869bc1ed0a72",
+   "frozen_at": "2026-12-31",
+   "note": "Frozen 2026-12-31 from commit dd85d5b6bd7e, where this version entered the catalog",
+   "sources": {
+    "earthquake-game/clock": {
+     "id": "earthquake-game/clock",
+     "kind": "research_claim",
+     "status": "disputed",
+     "basis": null,
+     "text": "The time left is given as 1:47 in a 2008 LSU Athletics account and as 1:41 by The Advocate and LSU's Tiger Stadium history.",
+     "variants": [
+      {
+       "source": "lsu-2008",
+       "says": "1:47"
+      },
+      {
+       "source": "advocate",
+       "says": "1:41"
+      },
+      {
+       "source": "lsu-tiger-stadium",
+       "says": "1:41"
+      }
+     ],
+     "quote": null,
+     "values": [
+      1,
+      47,
+      41,
+      2008
+     ],
+     "sources": [
+      {
+       "institution": "LSU Athletics",
+       "title": "After 20 Years, LSU-Auburn Game Still An Earthshaking Experience",
+       "date": "2008-09-17",
+       "url": "https://lsusports.net/news/2008/09/17/164367",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Louisiana State University",
+       "access": "search extract (manual study)",
+       "id": "lsu-2008",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "The Advocate",
+       "title": "There's more to LSU's Earthquake Game than Hodson-to-Fuller",
+       "date": "n.d.",
+       "url": "https://www.theadvocate.com/baton_rouge/sports/lsu/article_70876e08-ff4f-5b81-9840-829e9c7e5f7c.html",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "The Advocate",
+       "access": "search extract (manual study)",
+       "id": "advocate",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "LSU Athletics",
+       "title": "Tiger Stadium 100",
+       "date": "n.d.",
+       "url": "https://lsusports.net/tigerstadium100",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Louisiana State University",
+       "access": "search extract (manual study)",
+       "id": "lsu-tiger-stadium",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:earthquake-game#clock",
+     "record": "research/journal/research/earthquake-game.json"
+    },
+    "earthquake-game/crowd": {
+     "id": "earthquake-game/crowd",
+     "kind": "research_claim",
+     "status": "disputed",
+     "basis": null,
+     "text": "The attendance is given as 79,431 and as 79,341.",
+     "variants": [
+      {
+       "source": "wiki-quake",
+       "says": "79,431"
+      },
+      {
+       "source": "reveille-2024",
+       "says": "79,341"
+      }
+     ],
+     "quote": null,
+     "values": [
+      79431,
+      79341
+     ],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Earthquake Game",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Earthquake_Game",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-quake",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "The Reveille",
+       "title": "'It was like an explosion': Looking back on the Earthquake Game, 36 years later",
+       "date": "2024",
+       "url": "https://lsureveille.com/240718/sports/it-was-like-an-explosion-looking-back-on-the-earthquake-game-36-years-later/",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "LSU Student Media",
+       "access": "search extract (manual study)",
+       "id": "reveille-2024",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:earthquake-game#crowd",
+     "record": "research/journal/research/earthquake-game.json"
+    },
+    "earthquake-game/down-distance": {
+     "id": "earthquake-game/down-distance",
+     "kind": "research_claim",
+     "status": "disputed",
+     "basis": null,
+     "text": "The play is described as fourth-and-10 by one account and fourth-and-goal by another.",
+     "variants": [
+      {
+       "source": "wiki-quake",
+       "says": "fourth-and-10"
+      },
+      {
+       "source": "reveille-2024",
+       "says": "fourth-and-goal"
+      }
+     ],
+     "quote": null,
+     "values": [
+      10
+     ],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Earthquake Game",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Earthquake_Game",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-quake",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "The Reveille",
+       "title": "'It was like an explosion': Looking back on the Earthquake Game, 36 years later",
+       "date": "2024",
+       "url": "https://lsureveille.com/240718/sports/it-was-like-an-explosion-looking-back-on-the-earthquake-game-36-years-later/",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "LSU Student Media",
+       "access": "search extract (manual study)",
+       "id": "reveille-2024",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:earthquake-game#down-distance",
+     "record": "research/journal/research/earthquake-game.json"
+    },
+    "earthquake-game/duration": {
+     "id": "earthquake-game/duration",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "LSU's 2008 account quotes Milner saying the trace showed 15 to 20 minutes of recorded ground shaking.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      2008,
+      15,
+      20
+     ],
+     "sources": [
+      {
+       "institution": "LSU Athletics",
+       "title": "After 20 Years, LSU-Auburn Game Still An Earthshaking Experience",
+       "date": "2008-09-17",
+       "url": "https://lsusports.net/news/2008/09/17/164367",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Louisiana State University",
+       "access": "search extract (manual study)",
+       "id": "lsu-2008",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "WBRZ",
+       "title": "It's been 30 years since LSU's famous 'Earthquake Game'",
+       "date": "2018",
+       "url": "https://www.wbrz.com/news/it-s-been-30-years-since-lsu-s-famous-earthquake-game-/",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "WBRZ",
+       "access": "search extract (manual study)",
+       "id": "wbrz-2018",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:earthquake-game#duration",
+     "record": "research/journal/research/earthquake-game.json"
+    },
+    "earthquake-game/lore": {
+     "id": "earthquake-game/lore",
+     "kind": "research_claim",
+     "status": "folklore",
+     "basis": null,
+     "text": "Later retellings enlarge the event into a measured earthquake with a magnitude; much of that lore is apocryphal.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Earthquake Game",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Earthquake_Game",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-quake",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "The Reveille",
+       "title": "'It was like an explosion': Looking back on the Earthquake Game, 36 years later",
+       "date": "2024",
+       "url": "https://lsureveille.com/240718/sports/it-was-like-an-explosion-looking-back-on-the-earthquake-game-36-years-later/",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "LSU Student Media",
+       "access": "search extract (manual study)",
+       "id": "reveille-2024",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:earthquake-game#lore",
+     "record": "research/journal/research/earthquake-game.json"
+    },
+    "earthquake-game/milner": {
+     "id": "earthquake-game/milner",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Riley Milner, a research associate with the Louisiana Geological Survey, noticed the reading and took it to Donald Stevenson; the timing was matched to the touchdown.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "LSU Athletics",
+       "title": "After 20 Years, LSU-Auburn Game Still An Earthshaking Experience",
+       "date": "2008-09-17",
+       "url": "https://lsusports.net/news/2008/09/17/164367",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Louisiana State University",
+       "access": "search extract (manual study)",
+       "id": "lsu-2008",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Wikipedia",
+       "title": "Earthquake Game",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Earthquake_Game",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-quake",
+       "register": "approved",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:earthquake-game#milner",
+     "record": "research/journal/research/earthquake-game.json"
+    },
+    "earthquake-game/not-quake": {
+     "id": "earthquake-game/not-quake",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "The U.S. Geological Survey has no record of an earthquake in Louisiana that day; the reading was vibration from the crowd, not seismic activity.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Earthquake Game",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Earthquake_Game",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-quake",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "WBRZ",
+       "title": "It's been 30 years since LSU's famous 'Earthquake Game'",
+       "date": "2018",
+       "url": "https://www.wbrz.com/news/it-s-been-30-years-since-lsu-s-famous-earthquake-game-/",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "WBRZ",
+       "access": "search extract (manual study)",
+       "id": "wbrz-2018",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:earthquake-game#not-quake",
+     "record": "research/journal/research/earthquake-game.json"
+    },
+    "earthquake-game/play": {
+     "id": "earthquake-game/play",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Tommy Hodson threw the touchdown pass to Eddie Fuller on fourth down in the final two minutes; David Browndyke's extra point won it.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Earthquake Game",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Earthquake_Game",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-quake",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "LSU Athletics",
+       "title": "After 20 Years, LSU-Auburn Game Still An Earthshaking Experience",
+       "date": "2008-09-17",
+       "url": "https://lsusports.net/news/2008/09/17/164367",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Louisiana State University",
+       "access": "search extract (manual study)",
+       "id": "lsu-2008",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:earthquake-game#play",
+     "record": "research/journal/research/earthquake-game.json"
+    },
+    "earthquake-game/result": {
+     "id": "earthquake-game/result",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "LSU beat No. 4 Auburn 7-6 at Tiger Stadium on October 8, 1988.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      4,
+      7,
+      6,
+      8,
+      1988
+     ],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Earthquake Game",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Earthquake_Game",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-quake",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "LSU Athletics",
+       "title": "After 20 Years, LSU-Auburn Game Still An Earthshaking Experience",
+       "date": "2008-09-17",
+       "url": "https://lsusports.net/news/2008/09/17/164367",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Louisiana State University",
+       "access": "search extract (manual study)",
+       "id": "lsu-2008",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:earthquake-game#result",
+     "record": "research/journal/research/earthquake-game.json"
+    },
+    "earthquake-game/seismograph": {
+     "id": "earthquake-game/seismograph",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "A demonstration seismograph in the Howe-Russell Geoscience Complex, kept for visitors and school groups, recorded ground motion at the moment of the touchdown.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "LSU Athletics",
+       "title": "After 20 Years, LSU-Auburn Game Still An Earthshaking Experience",
+       "date": "2008-09-17",
+       "url": "https://lsusports.net/news/2008/09/17/164367",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Louisiana State University",
+       "access": "search extract (manual study)",
+       "id": "lsu-2008",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Wikipedia",
+       "title": "Earthquake Game",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Earthquake_Game",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-quake",
+       "register": "approved",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:earthquake-game#seismograph",
+     "record": "research/journal/research/earthquake-game.json"
+    }
+   }
+  }
+ }
+}

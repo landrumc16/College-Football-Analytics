@@ -1,12 +1,11 @@
 """python -m cfb_journal check|build  - validate every article, update the catalog, render the prototype."""
 from __future__ import annotations
 
-import hashlib
 import json
 import sys
 from pathlib import Path
 
-from . import article, gates, render
+from . import article, citations, gates, render
 
 ROOT = Path(__file__).resolve().parents[2]
 ARTICLES = ROOT / "research/journal/articles"
@@ -14,10 +13,7 @@ CATALOG = ROOT / "research/journal/catalog.json"
 PROTOTYPE = ROOT / "research/journal/prototype"
 
 
-def content_digest(meta):
-    """A version is the article's text and its citations; editorial metadata (reviews, notes) does not make one."""
-    content = {"title": meta["title"], "dek": meta.get("dek", ""), "body": meta["body"], "citations": meta["citations"]}
-    return hashlib.sha256(json.dumps(content, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+content_digest = citations.digest
 
 
 def run(build=False, today=None):
@@ -43,6 +39,8 @@ def run(build=False, today=None):
                                       "citations": {k: v["source"] for k, v in meta["citations"].items()}})
         if build and not failures:
             pool = gates.sources_for(meta, cache)
+            # A new version is frozen with the sources it was written from; existing snapshots are never rewritten.
+            citations.freeze(meta, pool, entry["versions"][-1]["version"], entry["versions"][-1]["date"])
             PROTOTYPE.mkdir(parents=True, exist_ok=True)
             history = entry["versions"] if len(entry["versions"]) > 1 else ()
             (PROTOTYPE / f"{meta['slug']}.html").write_text(render.render(meta, pool, history))

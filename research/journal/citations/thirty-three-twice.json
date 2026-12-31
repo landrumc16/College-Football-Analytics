@@ -1,0 +1,320 @@
+{
+ "slug": "thirty-three-twice",
+ "versions": {
+  "2": {
+   "sha256": "f824002d5fd37b815d18d1b955072417df5218f73fdc3d466890180323591cdb",
+   "frozen_at": "2026-12-29",
+   "note": "Frozen 2026-12-31 from commit b20afdd79927, where this version entered the catalog",
+   "sources": {
+    "championship-2026-Utah": {
+     "id": "championship-2026-Utah",
+     "kind": "championship",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "2026 Big 12 championship: Utah",
+     "date": "2026",
+     "url": "https://landrumc16.github.io/College-Football-Analytics/knowledge/facts.json",
+     "locator": "championships[conference=Big 12]",
+     "record_id": "urn:cfa:championship:05aae85c-735d-570b-8a2b-28d728055ae1@1",
+     "values": [
+      2026
+     ],
+     "facts": {
+      "champion": "Utah",
+      "champion_id": "urn:cfa:organization:19b104bd-82fb-5626-8227-c41730132ac0",
+      "conference": "Big 12",
+      "conference_id": "urn:cfa:organization:c6f3ed0f-a99d-5e39-bda4-dc4de6797589",
+      "ref": "urn:cfa:championship:05aae85c-735d-570b-8a2b-28d728055ae1@1",
+      "season": 2026,
+      "title_game": {
+       "away": "Texas Tech",
+       "home": "Utah"
+      }
+     }
+    },
+    "game-401769071-Texas Tech": {
+     "id": "game-401769071-Texas Tech",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2025: Texas Tech 0, Oregon 23",
+     "date": "2026-01-01",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2025.json.gz",
+     "locator": "rows[game_id=401769071, team=Texas Tech]",
+     "record_id": "urn:cfa:game:5c9f44df-32f8-5acc-96d5-24d6eeae4c26",
+     "values": [
+      0,
+      23,
+      2025,
+      23
+     ],
+     "facts": {
+      "opponent": "Oregon",
+      "result": "L",
+      "site": "neutral site",
+      "week": 1,
+      "season_type": "postseason",
+      "points_for": 0,
+      "points_against": 23
+     }
+    },
+    "game-401856770-Texas Tech": {
+     "id": "game-401856770-Texas Tech",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Texas Tech 33, Abilene Christian 10",
+     "date": "2026-09-05",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401856770, team=Texas Tech]",
+     "record_id": "urn:cfa:game:8cfc535f-dbb7-54d8-8a36-003b4629518c",
+     "values": [
+      33,
+      10,
+      2026,
+      23
+     ],
+     "facts": {
+      "opponent": "Abilene Christian",
+      "result": "W",
+      "site": "home",
+      "week": 1,
+      "season_type": "regular",
+      "points_for": 33,
+      "points_against": 10
+     }
+    },
+    "game-401869533-Texas Tech": {
+     "id": "game-401869533-Texas Tech",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Texas Tech 33, Utah 34",
+     "date": "2026-12-05",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401869533, team=Texas Tech]",
+     "record_id": "urn:cfa:game:1713a5a7-4fd0-50a0-b737-a97bf6a09228",
+     "values": [
+      33,
+      34,
+      2026,
+      1
+     ],
+     "facts": {
+      "opponent": "Utah",
+      "result": "L",
+      "site": "neutral site",
+      "week": 14,
+      "season_type": "regular",
+      "points_for": 33,
+      "points_against": 34
+     }
+    },
+    "library-322654c4-6c06-5b63-b17d-d7338ff378dd-Texas Tech": {
+     "id": "library-322654c4-6c06-5b63-b17d-d7338ff378dd-Texas Tech",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "Game record, 2026-12-20: Texas Tech 33, Miami (FL) 35 (CFP First Round)",
+     "date": "2026-12-20",
+     "url": "https://landrumc16.github.io/College-Football-Analytics/knowledge/facts.json",
+     "locator": "games[id=urn:cfa:game:322654c4-6c06-5b63-b17d-d7338ff378dd]",
+     "record_id": "urn:cfa:game:322654c4-6c06-5b63-b17d-d7338ff378dd@2",
+     "values": [
+      33,
+      35,
+      2026,
+      2,
+      7,
+      10
+     ],
+     "facts": {
+      "opponent": "Miami (FL)",
+      "result": "L",
+      "label": "CFP First Round",
+      "round": "first_round",
+      "seeds": {
+       "home": 7,
+       "away": 10
+      },
+      "site": "away",
+      "points_for": 33,
+      "points_against": 35
+     }
+    },
+    "recap-2026-Texas Tech": {
+     "id": "recap-2026-Texas Tech",
+     "kind": "season_recap",
+     "institution": "College Football Analytics Institute",
+     "title": "Season Recap 2026: Texas Tech",
+     "date": "2026-12-29",
+     "url": "https://landrumc16.github.io/College-Football-Analytics/season-recaps/2026.json",
+     "locator": "schools[Texas Tech]",
+     "record_id": "season-recap:2026:Texas Tech",
+     "values": [
+      0,
+      0.0988,
+      0.1,
+      0.4,
+      0.44,
+      0.4436,
+      0.5,
+      0.53,
+      0.534,
+      0.56,
+      0.5625,
+      0.6,
+      0.8,
+      0.83,
+      0.8324,
+      1,
+      1.1,
+      2,
+      3,
+      3.36,
+      3.4,
+      4,
+      5,
+      7,
+      8,
+      8.3,
+      8.31,
+      9.9,
+      10,
+      11,
+      11.5,
+      11.54,
+      12,
+      13.5,
+      14,
+      17,
+      17.4,
+      17.43,
+      18.87,
+      18.9,
+      19,
+      19.6,
+      20,
+      22,
+      23,
+      39,
+      40,
+      44,
+      44.4,
+      50,
+      51,
+      53,
+      53.4,
+      56,
+      56.2,
+      60,
+      64,
+      80,
+      83,
+      83.2,
+      100,
+      138,
+      315,
+      491,
+      2026
+     ],
+     "facts": {
+      "summary": [
+       "The 11-2 regular season was in line with the preseason expectation of 11.5 wins (rated No. 7 before the season).",
+       "Against the program's previous 5 seasons (64% of regular-season games won), the record was better than its recent standard of 8.3 wins.",
+       "Relative team quality declined: No. 7 of 138 by model rating before the season, No. 14 at the end of the regular season.",
+       "Schedule difficulty: No. 51 of 138 by average opponent rating.",
+       "Postseason, counted separately: 0-1 (L 33-35 vs. Miami (FL) (College Football Playoff First Round Game))."
+      ],
+      "headline": "Successful: better than the program's recent standard.",
+      "context": {
+       "head_coach": "continuing",
+       "head_coaches_in_season": 1,
+       "returning_production": 0.534,
+       "roster_retention": 0.5625,
+       "transfers_in": 23,
+       "transfers_out": 20
+      },
+      "provenance": {
+       "preseason": "current_preseason",
+       "method": {
+        "current_preseason": "Calculated from the model's preseason ratings (the published season's priors) with the unchanged prediction function. It was not archived as a forecast before the season.",
+        "history_preseason": "Retrospective: preseason rating = 0.9847 + 0.4569 x the previous season's final rating, the carry-over prior of the historical walk-forward replay. Talent, returning-production and coaching terms were not part of that replay. No forecast was published for this season.",
+        "in_season": "Recalculated after each week from the results available at that point, with the unchanged rating and prediction functions. These are not archived forecasts."
+       }
+      },
+      "postseason": {
+       "games": [
+        {
+         "date": "2026-12-20T00:30:00.000Z",
+         "label": "College Football Playoff First Round Game",
+         "opponent": "Miami (FL)",
+         "result": "L",
+         "score": "33-35"
+        }
+       ],
+       "losses": 1,
+       "pending": 0,
+       "wins": 0
+      },
+      "context_notes": [
+       "The same head coach as the previous season (verified continuity record).",
+       "Returning production: 53% of the previous season's (PPA share).",
+       "Transfer portal: 23 in, 20 out.",
+       "These are context, not causes: no study here attributes the result to them. Injuries and availability are not recorded."
+      ]
+     }
+    },
+    "season-2025-Texas Tech": {
+     "id": "season-2025-Texas Tech",
+     "kind": "season_tally",
+     "institution": "College Football Analytics Institute (tally of CFBD game records)",
+     "title": "2025 season record from the Library's game records: Texas Tech",
+     "date": "2025",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2025.json.gz",
+     "locator": "rows[team=Texas Tech, season=2025]",
+     "record_id": null,
+     "derived_from": [
+      "urn:cfa:game:f937d0af-33cc-5914-bbdc-0c33efd24511",
+      "urn:cfa:game:83e341cd-a0d4-54af-913d-8214811bd13c",
+      "urn:cfa:game:d3cb101e-9445-5004-9c0d-4fbcfc468f53",
+      "urn:cfa:game:782f7ac6-f7bd-5733-b2fe-c74cfa5f796a",
+      "urn:cfa:game:207c6a6d-6562-5abb-92af-1ef70891946c",
+      "urn:cfa:game:79b03aaa-b049-53b3-a57f-d01008eb06aa",
+      "urn:cfa:game:637967d3-e6a6-5cd7-a71a-bb1ff3c29a9b",
+      "urn:cfa:game:68b11a89-ae0d-54f5-bc6d-ce27b5900b83",
+      "urn:cfa:game:5fdad6c0-53c6-5318-887e-b3217bebd3b9",
+      "urn:cfa:game:10686dde-b6de-5e2e-bc6d-16600f992b71",
+      "urn:cfa:game:abc9c3c2-3bff-5ae0-8323-4059bcad5342",
+      "urn:cfa:game:cda81169-d63a-5cc9-9f3c-a2f3fca5e960",
+      "urn:cfa:game:c476d249-9d29-54dc-b5a9-9667620a6b84",
+      "urn:cfa:game:5c9f44df-32f8-5acc-96d5-24d6eeae4c26"
+     ],
+     "values": [
+      2025,
+      12,
+      1,
+      552,
+      142,
+      0,
+      1,
+      12,
+      2,
+      14
+     ],
+     "facts": {
+      "regular": [
+       12,
+       1
+      ],
+      "postseason": [
+       0,
+       1
+      ],
+      "points": [
+       552,
+       142
+      ],
+      "games": 14,
+      "conference": "Big 12"
+     }
+    }
+   }
+  }
+ }
+}

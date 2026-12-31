@@ -1,0 +1,390 @@
+{
+ "slug": "the-pass-was-already-legal",
+ "versions": {
+  "3": {
+   "sha256": "0f69e85d9bcae5009378f9d442b527155bf35717f2a5cc785c1ccd082927da85",
+   "frozen_at": "2026-12-30",
+   "note": "Frozen 2026-12-31 from commit c11ffdb1a1bc, where this version entered the catalog",
+   "sources": {
+    "forward-pass-1913/cochems": {
+     "id": "forward-pass-1913/cochems",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Saint Louis University under Eddie Cochems threw forward passes as part of its regular offense from 1906, and Dorais himself later said Cochems deserved the credit.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1906
+     ],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Gus Dorais",
+       "date": "current revision, read 2026-12-30",
+       "url": "https://en.wikipedia.org/wiki/Gus_Dorais",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (independent fact-check, 2026-12-30)",
+       "id": "wiki-dorais",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Wikipedia",
+       "title": "Eddie Cochems",
+       "date": "current revision, read 2026-12-30",
+       "url": "https://en.wikipedia.org/wiki/Eddie_Cochems",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (independent fact-check, second pass, 2026-12-30)",
+       "id": "wiki-cochems",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "West Virginia University Athletics",
+       "title": "Football CFB150: the history of the forward pass",
+       "date": "2019-07-05",
+       "url": "https://wvusports.com/news/2019/7/5/football-cfb150-the-history-of-the-forward-pass",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "West Virginia University",
+       "access": "search extract (independent fact-check, second pass, 2026-12-30)",
+       "id": "wvu-2019",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:forward-pass-1913#cochems",
+     "record": "research/journal/research/forward-pass-1913.json"
+    },
+    "forward-pass-1913/not-invented": {
+     "id": "forward-pass-1913/not-invented",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Notre Dame's own account says the forward pass did not begin with Dorais and Rockne, and the game has been wrongly credited as its invention.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Notre Dame Athletics",
+       "title": "And It Came To Pass",
+       "date": "2013-10-17",
+       "url": "https://fightingirish.com/news/2013/10/17/and-it-came-to-pass",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Notre Dame",
+       "access": "search extract (manual study)",
+       "id": "nd-2013",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Wikipedia",
+       "title": "Notre Dame Fighting Irish football",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/Notre_Dame_Fighting_Irish_football",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-nd",
+       "register": "approved",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:forward-pass-1913#not-invented",
+     "record": "research/journal/research/forward-pass-1913.json"
+    },
+    "forward-pass-1913/pass-already-legal": {
+     "id": "forward-pass-1913/pass-already-legal",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "The forward pass had been legal since the rules reforms of 1906, seven seasons before the game.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1906
+     ],
+     "sources": [
+      {
+       "institution": "NCAA (The NCAA News)",
+       "title": "NCAA born from need to bridge football and higher education (The NCAA Century Series, Part I: 1900-39)",
+       "date": "1999-11-08",
+       "url": "https://ncaanewsarchive.s3.amazonaws.com/1999/19991108/active/3623n27.html",
+       "locator": "section: Football -- the father of the NCAA",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "NCAA",
+       "access": "direct read",
+       "author": "Kay Hawes",
+       "id": "ncaa-news-1999",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Notre Dame Athletics",
+       "title": "And It Came To Pass",
+       "date": "2013-10-17",
+       "url": "https://fightingirish.com/news/2013/10/17/and-it-came-to-pass",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Notre Dame",
+       "access": "search extract (manual study)",
+       "id": "nd-2013",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:forward-pass-1913#pass-already-legal",
+     "record": "research/journal/research/forward-pass-1913.json"
+    },
+    "forward-pass-1913/passing-line": {
+     "id": "forward-pass-1913/passing-line",
+     "kind": "research_claim",
+     "status": "disputed",
+     "basis": null,
+     "text": "The passing line credited to Dorais is 14 completions in 17 attempts in some accounts and 13 of 17 in Notre Dame's archives, for 243 yards.",
+     "variants": [
+      {
+       "source": "wiki-nd",
+       "says": "14 of 17 for 243 yards"
+      },
+      {
+       "source": "nd-archives-1913",
+       "says": "13 of 17 for 243 yards"
+      }
+     ],
+     "quote": null,
+     "values": [
+      14,
+      13,
+      17,
+      243
+     ],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Notre Dame Fighting Irish football",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/Notre_Dame_Fighting_Irish_football",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-nd",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "University of Notre Dame Archives",
+       "title": "Notre Dame Football 1913",
+       "date": "n.d.",
+       "url": "https://sites.nd.edu/ndarchives/notre-dame-football-1913/",
+       "locator": "archives page",
+       "kind": "archival",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Notre Dame",
+       "access": "search extract (independent fact-check, 2026-12-30)",
+       "id": "nd-archives-1913",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:forward-pass-1913#passing-line",
+     "record": "research/journal/research/forward-pass-1913.json"
+    },
+    "forward-pass-1913/result": {
+     "id": "forward-pass-1913/result",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Notre Dame beat Army 35-13 at West Point on November 1, 1913.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      35,
+      13,
+      1,
+      1913
+     ],
+     "sources": [
+      {
+       "institution": "University of Notre Dame",
+       "title": "This Day In History: The Forward Pass (1913 vs. Army)",
+       "date": "n.d. (125 Football)",
+       "url": "https://125.nd.edu/moments/this-day-in-history-the-forward-pass-1913-vs-army/",
+       "locator": "125 Football: Moments",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Notre Dame",
+       "access": "search extract (manual study)",
+       "id": "nd-125",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Wikipedia",
+       "title": "Notre Dame Fighting Irish football",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/Notre_Dame_Fighting_Irish_football",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-nd",
+       "register": "approved",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:forward-pass-1913#result",
+     "record": "research/journal/research/forward-pass-1913.json"
+    },
+    "forward-pass-1913/rules-1912": {
+     "id": "forward-pass-1913/rules-1912",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "The rules of 1912 removed the 20-yard limit on forward passes, created 10-yard end zones in which passes could be caught for touchdowns, and raised the touchdown to six points.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1912,
+      20,
+      10
+     ],
+     "sources": [
+      {
+       "institution": "The Harvard Crimson",
+       "title": "Changes in Football Rules",
+       "date": "1912-02-05",
+       "url": "https://www.thecrimson.com/article/1912/2/5/changes-in-football-rules-pthe-following/",
+       "locator": "article",
+       "kind": "contemporary",
+       "restriction": "NEWS",
+       "publisher": "The Harvard Crimson",
+       "access": "search extract (independent fact-check, 2026-12-30)",
+       "id": "crimson-1912",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "American Heritage",
+       "title": "Inventing Modern Football",
+       "date": "n.d.",
+       "url": "https://www.americanheritage.com/inventing-modern-football",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "American Heritage",
+       "access": "search extract (independent fact-check, 2026-12-30)",
+       "id": "amheritage",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:forward-pass-1913#rules-1912",
+     "record": "research/journal/research/forward-pass-1913.json"
+    },
+    "forward-pass-1913/significance": {
+     "id": "forward-pass-1913/significance",
+     "kind": "research_claim",
+     "status": "interpretation",
+     "basis": null,
+     "text": "Historians often describe the game as the first major contest in which a team used the pass as a central weapon throughout, which drew national attention to it.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Knute Rockne",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/Knute_Rockne",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-rockne",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "University of Notre Dame",
+       "title": "This Day In History: The Forward Pass (1913 vs. Army)",
+       "date": "n.d. (125 Football)",
+       "url": "https://125.nd.edu/moments/this-day-in-history-the-forward-pass-1913-vs-army/",
+       "locator": "125 Football: Moments",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Notre Dame",
+       "access": "search extract (manual study)",
+       "id": "nd-125",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:forward-pass-1913#significance",
+     "record": "research/journal/research/forward-pass-1913.json"
+    },
+    "forward-pass-1913/summer-practice": {
+     "id": "forward-pass-1913/summer-practice",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Gus Dorais and Knute Rockne practiced throwing and catching the previous summer while working at Cedar Point, an Ohio resort on Lake Erie.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Notre Dame Athletics",
+       "title": "And It Came To Pass",
+       "date": "2013-10-17",
+       "url": "https://fightingirish.com/news/2013/10/17/and-it-came-to-pass",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Notre Dame",
+       "access": "search extract (manual study)",
+       "id": "nd-2013",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "The Roanoke Times (archived by Virginia Tech University Libraries)",
+       "title": "Passing game started on beach with Rockne",
+       "date": "1994-09-07",
+       "url": "https://scholar.lib.vt.edu/VA-news/ROA-Times/issues/1994/rt0994/940906/09070105.htm",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "The Roanoke Times",
+       "access": "search extract (manual study)",
+       "id": "roanoke-1994",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:forward-pass-1913#summer-practice",
+     "record": "research/journal/research/forward-pass-1913.json"
+    }
+   }
+  }
+ }
+}
