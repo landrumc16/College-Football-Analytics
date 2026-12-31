@@ -92,3 +92,34 @@ the calendar is unreadable, so the cause stays open.
 
 **During the CFBD outage** (quota exhausted, 0 calls remaining, through 2026-12-31), the daily refresh kept the
 retained snapshot and published. The independent verifications came from official entries alone.
+
+## Bounded discovery run (2026-12-31)
+
+The owner authorized a single run, and it was made: GitHub Actions run 52987147150 on branch
+`discovery/uncovered-programs-2026-12-31`, which holds the code, the request and its tests.
+- 70 requests were made, against a budget of 180.
+- robots.txt was read first on every site, and every request used one honest identity (`cfb-analytics-discovery/1.0`).
+- Nothing was retried or worked around.
+
+**Conference sites: none was read past robots.txt.** All nine conference sites returned a robots.txt group that
+disallows at least one named AI agent from the whole site: the ACC, American, Big 12, Big Ten, C-USA, MAC, Mountain
+West, Pac-12 and Sun Belt sites, and sidearmsports.com. The run therefore skipped, pending an owner decision:
+- the Big Ten and Mountain West calendars (the 8 unobserved conference copies stay unvalidated);
+- the nine football RSS feeds (no Coaches Poll check was made);
+- the Sidearm terms page;
+- the staff directories for permission-request recipients.
+
+The run did not record which agents are named. Read from this session, the same address returns a bot-challenge page,
+not the file.
+
+**School sites.** All 17 uncovered schools allowed the run past robots.txt. No calendar feed or football RSS feed was
+found within the six-request limit per site. Request-level detail (HTTP status, sizes) is in the run's artifact
+`source-discovery`, retained until 2027-01-07; this session's network cannot download it. Demonstrated coverage is
+unchanged: 106 school calendars, 15 observed conference copies, 26 without one. The potential coverage figures above
+still depend on the unobserved copies.
+
+**Owner decision.** Production already reads the conference calendars named above, with its own identity
+(`cfb-analytics-results/1.0`) under robots.txt's general rule. Whether a robots.txt that names AI agents governs an
+automated reader that AI agents operate is a source-permission question. It is not settled here:
+- production collection is unchanged;
+- no discovery request will go to those sites until the owner decides.

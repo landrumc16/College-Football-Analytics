@@ -75,19 +75,43 @@ def load_results():
     return {p.stem: json.loads(p.read_text()) for p in sorted(OUT.glob('R*.json'))}
 
 
+def data_quality_notes():
+    """The material data-quality limitation of each exposed study (lab/data_quality.py), stated wherever its conclusion
+    is published. Read from the committed exposure review and sensitivity versions; nothing is recomputed here."""
+    path = ROOT / 'research' / 'v10' / 'data-quality-exposure.json'
+    if not path.exists():
+        return {}
+    notes = {}
+    for s in json.loads(path.read_text())['studies']:
+        if not s['material']:
+            continue
+        text = (f"Data quality: {s['material_size_team_games']:,} of {s['team_games']:,} team-games "
+                f"({s['material_size_share']:.1%}) carry a material-size record discrepancy in the measures this study uses.")
+        sens = s.get('sensitivity')
+        if sens:
+            version = json.loads((ROOT / sens['file']).read_text())
+            text += (f" Re-run without the {sens['rows_excluded']:,} affected games: the conclusion "
+                     f"{'changes' if sens['conclusion_changed'] else 'holds'}")
+            text += (f"; the detail changes ({version['finding']})" if sens['finding_changed'] else '') + '.'
+            text += ' Fewer games lower statistical power, so this shows sensitivity, not error.'
+        notes[s['id']] = [text]
+    return notes
+
+
 def publish(reg=None):
     """App summary for Research -> Historical Research: every registered study, its verdict and evidence, null results
     included, plus the agenda. Built only from committed result files."""
     from . import agenda
     reg = reg or registry()
     results = load_results()
+    quality = data_quality_notes()
     rows = []
     for s in reg['studies']:
         r = results.get(s['id'])
         rows.append({'id': s['id'], 'title': s['title'], 'question': s['question'], 'hypothesis': s['hypothesis'],
                      'kind': s['kind'], 'decision_rule': s['decision_rule'], 'baseline': s['baseline'],
                      'conclusion': r['conclusion'] if r else 'not run', 'finding': r['finding'] if r else '',
-                     'alternatives': r.get('alternatives', []) if r else [], 'limitations': s['limitations'],
+                     'alternatives': r.get('alternatives', []) if r else [], 'limitations': s['limitations'] + quality.get(s['id'], []),
                      'next_research': r.get('next_research', []) if r else [], 'data': s['data'],
                      'holdout_status': r.get('holdout_status') if r else None,
                      'evidence_level': EVIDENCE_LEVELS.get(r['conclusion'] if r else 'not run'), 'table': summary_table(s['id'], r) if r else None})
