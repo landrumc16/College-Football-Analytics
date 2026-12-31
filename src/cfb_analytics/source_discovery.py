@@ -365,18 +365,40 @@ CONTACT_LINK = re.compile(r'contact', re.I)
 
 
 def probe_contact(name, info, budget, **kw):
-    """A conference's general contact route: its contact page URL and any role mailbox on it. No personal address."""
+    """A general contact route: the contact page URL and any role mailbox on it (no personal address is kept). The
+    home page's own contact link is used; without one, the platform's standard pages in info['paths'], in order."""
     site = Site(info['site'], budget, **kw)
     out = {'conference': name, 'site': site.base}
     if not site.open():
         out.update(status=site.status, requests=site.log)
         return out
+    mail = lambda text: set(re.findall(r'mailto:(' + STOP + r'+?)(?=[?"\'\s<>]|$)', text or '', re.I))
+    entry, home = site.get(site.base + '/')
+    hrefs = [urljoin(site.base + '/', h) for h in LINK.findall(home or '')]
+    linked = next((h for h in hrefs if CONTACT_LINK.search(urlparse(h).path) and urlparse(h).netloc == urlparse(site.base).netloc), None)
+    contact, page = None, None
+    for url in ([linked] if linked else [site.base + p for p in info.get('paths', [])]):
+        entry, page = site.get(url)
+        if page:
+            contact = url
+            break
+    mails = mail(home) | mail(page)
+    out.update(status='probed', contact_page=contact, contact_found_by='home page link' if linked else 'standard page' if contact else None,
+               contact_page_has_form=bool(page and re.search(r'<form\b', page, re.I)),
+               role_mailboxes=sorted({m.lower() for m in mails if ROLE_MAILBOX.match(m.split('@')[0])}),
+               mailboxes_seen=len(mails), requests=site.log)
+    return out
     entry, home = site.get(site.base + '/')
     hrefs = [urljoin(site.base + '/', h) for h in LINK.findall(home or '')]
     contact = next((h for h in hrefs if CONTACT_LINK.search(urlparse(h).path) and urlparse(h).netloc == urlparse(site.base).netloc), None)
+    for path in ([] if contact else info.get('paths', [])):        # a standard page of the platform, when no link is found
+        entry, page = site.get(site.base + path)
+        if page:
+            contact = site.base + path
+            break
     mails = set(re.findall(r'mailto:(' + STOP + r'+?)(?=[?"\'\s<>]|$)', home or '', re.I))
-    page = None
-    if contact:
+    page = locals().get('page') if contact and not CONTACT_LINK.search(urlparse(contact).path) else None
+    if contact and page is None:
         entry, page = site.get(contact)
         mails |= set(re.findall(r'mailto:(' + STOP + r'+?)(?=[?"\'\s<>]|$)', page or '', re.I))
     out.update(status='probed', contact_page=contact if page else None,
@@ -425,6 +447,17 @@ def main(argv=None):
         raise SystemExit('discovery request is not owner-authorized')
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / 'private').mkdir(exist_ok=True)
+    if request.get('phase') == 4:
+        budget = Budget(request['max_requests'], request['max_requests_per_site'])
+        result = {'schema': 'source-discovery/4', 'request': request['id'], 'user_agent': USER_AGENT,
+                  'access_rule': request['access_rule'],
+                  'contacts': [probe_contact(n, i, budget) for n, i in request['contacts'].items()]}
+        result['requests_made'] = budget.used
+        (args.output / 'summary.json').write_text(json.dumps(result, indent=1, ensure_ascii=False) + '\n')
+        for c in result['contacts']:
+            print(f"{c['conference']}: {c['status']}; contact {c.get('contact_page')} ({c.get('contact_found_by')}); role mailboxes {c.get('role_mailboxes')}")
+        print(f"requests made: {result['requests_made']}")
+        return 0
     if request.get('phase') == 3:
         result = run_3(request)
         (args.output / 'summary.json').write_text(json.dumps(result, indent=1, ensure_ascii=False) + '\n')

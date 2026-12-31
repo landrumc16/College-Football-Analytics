@@ -1,43 +1,46 @@
 {
- "id": "operational-transition-2026-12-31-phase-3",
- "phase": 3,
+ "id": "commercial-publication-2026-12-31-phase-4",
+ "phase": 4,
  "authorized_by": "owner",
- "authorization": "Owner directive 2026-12-31 (Operational Transition and Continued Development): investigate the omitted Coaches Poll RSS check through existing authorized infrastructure; prepare the five conference permission requests using verified general contact routes; investigate the applicable SEC and Sidearm terms.",
+ "authorization": "Owner directive 2026-12-31 (Commercial Publication and Operational Transition): prepare a direct permission request to Sidearm Sports; continue preparing the five conference requests (verified general contact routes); through authorized means.",
  "access_rule": "robots.txt groups naming this collector, else the general * group, govern; groups naming AI training or search agents are recorded, not applied to this conventional collector. Unreadable robots, 401/403/429/5xx or a bot-challenge page: no request. Conference terms are read first; a clause restricting automated access stops the site before any content request. HTTP 403 and other refusals are recorded, never retried.",
- "max_requests": 60,
- "max_requests_per_site": 6,
- "poll_feeds": [
-  "https://theacc.com/rss.aspx?path=football",
-  "https://theamerican.org/rss.aspx?path=football",
-  "https://big12sports.com/rss.aspx?path=football",
-  "https://bigten.org/rss.aspx?path=football",
-  "https://conferenceusa.com/rss.aspx?path=football",
-  "https://getsomemaction.com/rss.aspx?path=football",
-  "https://themw.com/rss.aspx?path=football",
-  "https://pac-12.com/rss.aspx?path=football",
-  "https://sunbeltsports.org/rss.aspx?path=football"
- ],
+ "max_requests": 24,
+ "max_requests_per_site": 4,
  "contacts": {
+  "Sidearm Sports": {
+   "site": "https://sidearmsports.com",
+   "paths": [
+    "/contact",
+    "/contact-us"
+   ]
+  },
   "Mountain West": {
-   "site": "https://themw.com"
+   "site": "https://themw.com",
+   "paths": [
+    "/staff-directory.aspx",
+    "/staff-directory"
+   ]
   },
   "Sun Belt": {
-   "site": "https://sunbeltsports.org"
+   "site": "https://sunbeltsports.org",
+   "paths": [
+    "/staff-directory.aspx",
+    "/staff-directory"
+   ]
   },
   "MAC": {
-   "site": "https://getsomemaction.com"
-  },
-  "American": {
-   "site": "https://theamerican.org"
+   "site": "https://getsomemaction.com",
+   "paths": [
+    "/staff-directory.aspx",
+    "/staff-directory"
+   ]
   },
   "Big Ten": {
-   "site": "https://bigten.org"
-  }
- },
- "terms": {
-  "SEC (Disney terms of use)": {
-   "url": "https://disneytermsofuse.com/",
-   "follow": "english|general|full"
+   "site": "https://bigten.org",
+   "paths": [
+    "/staff-directory.aspx",
+    "/staff-directory"
+   ]
   }
  }
 }

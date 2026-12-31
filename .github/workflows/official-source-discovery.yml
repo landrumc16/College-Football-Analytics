@@ -39,7 +39,7 @@ jobs:
       - name: Commit the metadata-only summary to this branch (phases 2 and 3)
         if: success()
         run: |
-          id=$(python3 -c "import json;r=json.load(open('operations/source-discovery-request.json'));print(r['id'] if r.get('phase') in (2, 3) else '')")
+          id=$(python3 -c "import json;r=json.load(open('operations/source-discovery-request.json'));print(r['id'] if r.get('phase') in (2, 3, 4) else '')")
           [ -n "$id" ] || exit 0
           mkdir -p research/discovery
           cp "$RUNNER_TEMP/discovery/summary.json" "research/discovery/$id.json"

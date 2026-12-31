@@ -86,8 +86,8 @@ def test_a_403_is_recorded_and_never_retried_and_budgets_hold():
 
 def test_the_committed_request_is_bounded_and_owner_authorized():
     req = json.loads(open('operations/source-discovery-request.json').read())
-    assert req['authorized_by'] == 'owner' and req['max_requests'] <= 180 and req['max_requests_per_site'] <= 6 and req.get('phase') == 3
-    assert len(req['poll_feeds']) == 9 and len(req['contacts']) == 5
+    assert req['authorized_by'] == 'owner' and req['max_requests'] <= 180 and req['max_requests_per_site'] <= 6 and req.get('phase') == 4
+    assert len(req['contacts']) == 5 and 'Sidearm Sports' in req['contacts']
 
 
 def test_poll_feed_probe_counts_coaches_items_and_ranks_without_keeping_text():
@@ -153,3 +153,12 @@ def test_contact_probe_keeps_the_route_and_role_mailboxes_only():
     out = SD.probe_contact('C', {'site': 'https://c.example'}, SD.Budget(10, 6), opener=opener_for(pages, []), sleep=lambda s: None)
     assert out['contact_page'] == 'https://c.example/contact-us' and out['contact_page_has_form']
     assert out['role_mailboxes'] == ['info@c.example'] and 'doe' not in json.dumps(out)
+
+
+def test_contact_probe_falls_back_to_a_standard_page_without_a_home_page_link():
+    pages = {'https://d.example/robots.txt': '', 'https://d.example/': '<div id="app"></div>',
+             'https://d.example/staff-directory.aspx': '<a href="mailto:media@d.example">m</a><a href="mailto:a.person@d.example">p</a>'}
+    out = SD.probe_contact('D', {'site': 'https://d.example', 'paths': ['/staff-directory.aspx']}, SD.Budget(10, 6),
+                           opener=opener_for(pages, []), sleep=lambda s: None)
+    assert out['contact_page'] == 'https://d.example/staff-directory.aspx' and out['contact_found_by'] == 'standard page'
+    assert out['role_mailboxes'] == ['media@d.example'] and 'person' not in json.dumps(out)
