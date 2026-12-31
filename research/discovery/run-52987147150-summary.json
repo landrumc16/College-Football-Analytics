@@ -1,0 +1,1235 @@
+{
+ "schema": "source-discovery/1",
+ "request": "uncovered-programs-2026-12-31",
+ "user_agent": "cfb-analytics-discovery/1.0 (+https://github.com/landrumc16/College-Football-Analytics)",
+ "schools": [
+  {
+   "team": "Arkansas",
+   "site": "https://arkansasrazorbacks.com",
+   "status": "probed",
+   "links": {
+    "calendar": [],
+    "rss": [],
+    "football_schedule": [
+     "https://arkansasrazorbacks.com/sports/m-footbl/schedule/"
+    ],
+    "game_notes": [
+     "https://arkansasrazorbacks.com/sport/w-baskbl/game-notes/",
+     "https://arkansasrazorbacks.com/sports/m-footbl/game-notes/"
+    ],
+    "download": [],
+    "statistics": [
+     "https://arkansasrazorbacks.com/sports/m-basebl/statistics",
+     "https://arkansasrazorbacks.com/sports/m-baskbl/statistics",
+     "https://arkansasrazorbacks.com/sports/m-footbl/statistics",
+     "https://arkansasrazorbacks.com/sports/m-golf/statistics",
+     "https://arkansasrazorbacks.com/sports/w-baskbl/statistics",
+     "https://arkansasrazorbacks.com/sports/w-golf/statistics",
+     "https://arkansasrazorbacks.com/sports/w-soccer/statistics",
+     "https://arkansasrazorbacks.com/sports/w-softbl/statistics",
+     "https://arkansasrazorbacks.com/sports/w-tennis/statistics",
+     "http://www.statbroadcast.com/events/statbroadcast.php?gid=ark",
+     "https://www.secsports.com/sport/football/stats",
+     "http://www.ncaa.com/stats/football/fbs"
+    ]
+   },
+   "calendars": [],
+   "rss": [],
+   "requests": [
+    {
+     "url": "https://arkansasrazorbacks.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1202,
+     "sha256": "b0679a2f76249a2b6b17c3bdc544963c1ffd0ee38b031b9bffde8856d5ebc17d"
+    },
+    {
+     "url": "https://arkansasrazorbacks.com/",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 481428,
+     "sha256": "1fb9f4ca4750f8fc75057017623e2a492d7a55cb3ee6772143fe1fcd7fb99415"
+    },
+    {
+     "url": "https://arkansasrazorbacks.com/sports/m-footbl/schedule/",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 491781,
+     "sha256": "86ae3abb20d10c2fa34057b13ff0a6ed19777f294470a72d4b551307de36cb7a"
+    }
+   ]
+  },
+  {
+   "team": "Auburn",
+   "site": "https://auburntigers.com",
+   "status": "probed",
+   "links": {
+    "calendar": [
+     "https://www.ncaa.org/news/2021/12/10/general-former-auburn-associate-head-coach-violated-ethical-conduct-rules.aspx"
+    ],
+    "rss": [],
+    "football_schedule": [
+     "https://auburntigers.com/sports/football/schedule"
+    ],
+    "game_notes": [],
+    "download": [
+     "https://auburntigers.com/documents/f369f0d6-8310-4919-9ccb-63ef01c0acde.pdf",
+     "https://auburntigers.com/documents/fc710c66-6ba7-4a9f-b914-b0ab2c5a6bfc.pdf",
+     "https://storage.googleapis.com/auburn-prod/2026/08/07/ERkK3gsehzdpZV0TiDOjWlxxdVUQF50Z5mPC9Kdk.pdf",
+     "https://storage.googleapis.com/auburn-prod/2026/03/17/oolkjCFLCW4lilN0ufZ4gXGdfb0u8nIqnIi0scwk.pdf",
+     "https://auburntigers.com/documents/9224819e-26f8-4ddd-874a-6410219fe454.pdf",
+     "https://auburntigers.com/documents/08923ffa-a944-45cb-a334-6ea22cd29a83.pdf",
+     "https://auburntigers.com/documents/fd0317aa-18a7-4ac2-b03a-9395134dce55.pdf",
+     "https://auburntigers.com/documents/e5efe3ad-2d3e-49a2-87be-295da5cafc80.pdf",
+     "https://auburntigers.com/documents/d2685e05-f218-440a-b211-4c219d1c4023.pdf",
+     "https://auburntigers.com/documents/383045ec-fcb9-4fab-8c61-dd7343e4a651.pdf",
+     "https://auburntigers.com/documents/07e54236-cf2c-4e9f-babc-530d00160a98.pdf",
+     "https://auburntigers.com/documents/b19f0c5e-2478-41e5-ba18-ba7555eaed59.pdf"
+    ],
+    "statistics": [
+     "https://auburntigers.com/sports/football/stats/season/2026",
+     "https://auburntigers.com/boxscore/30648",
+     "https://auburntigers.com/boxscore/30649",
+     "https://auburntigers.com/boxscore/30650",
+     "https://auburntigers.com/boxscore/30651",
+     "https://auburntigers.com/boxscore/30652",
+     "https://auburntigers.com/boxscore/30653",
+     "https://auburntigers.com/boxscore/30654",
+     "https://auburntigers.com/boxscore/30655",
+     "https://auburntigers.com/boxscore/30656",
+     "https://auburntigers.com/boxscore/30657",
+     "https://auburntigers.com/boxscore/30658"
+    ]
+   },
+   "calendars": [],
+   "rss": [],
+   "requests": [
+    {
+     "url": "https://auburntigers.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1190,
+     "sha256": "7a85e5030a1092936d30c64b413b4f188b964f0e47a56f630cc7c0291b13ed90"
+    },
+    {
+     "url": "https://auburntigers.com/",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 548498,
+     "sha256": "03ee216c5dce24c9ab5ac015233b007dd46d4d9c99c6c3356dd9130b6fe42d41"
+    },
+    {
+     "url": "https://auburntigers.com/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 584505,
+     "sha256": "9977e3590e6dc6d8c2fb7e38339344e39b9bba2b0f8b0af1f683087103f136bc"
+    }
+   ]
+  },
+  {
+   "team": "Kentucky",
+   "site": "https://ukathletics.com",
+   "status": "probed",
+   "links": {
+    "calendar": [
+     "https://storage.googleapis.com/ukathletics-com/2026/09/4834b61d-2026-university-of-kentucky-football-numerical-roster.pdf",
+     "https://storage.googleapis.com/ukathletics-com/2026/09/fd07debe-2026-university-of-kentucky-football-alphabetical-roster.pdf"
+    ],
+    "rss": [],
+    "football_schedule": [
+     "https://ukathletics.com/sports/football/schedule/"
+    ],
+    "game_notes": [
+     "https://ukathletics.com/2026-football-game-notes/",
+     "https://ukathletics.com/news/2026/09/05/kentucky-youngstown-state-postgame-notes-2/",
+     "https://ukathletics.com/news/2026/09/12/kentucky-alabama-postgame-notes-11/",
+     "https://ukathletics.com/news/2026/09/19/kentucky-texas-am-postgame-notes-7/",
+     "https://ukathletics.com/news/2026/09/26/kentucky-south-alabama-postgame-notes/",
+     "https://ukathletics.com/news/2026/10/03/kentucky-south-carolina-postgame-notes-13/",
+     "https://ukathletics.com/news/2026/10/11/kentucky-lsu-postgame-notes-8/",
+     "https://ukathletics.com/news/2026/10/18/kentucky-oklahoma-postgame-notes-7/",
+     "https://ukathletics.com/news/2026/10/25/kentucky-vanderbilt-postgame-notes-16/",
+     "https://ukathletics.com/news/2026/11/07/kentucky-tennessee-postgame-notes-15/",
+     "https://ukathletics.com/news/2026/11/14/kentucky-florida-postgame-notes-16/",
+     "https://ukathletics.com/news/2026/11/21/kentucky-missouri-postgame-notes-12/"
+    ],
+    "download": [
+     "https://storage.googleapis.com/ukathletics-com/2026/09/4834b61d-2026-university-of-kentucky-football-numerical-roster.pdf",
+     "https://storage.googleapis.com/ukathletics-com/2026/12/b900faaa-kentucky-football-season-stats-dec.-30-2026.pdf",
+     "https://storage.googleapis.com/ukathletics-com/2026/12/77794673-2026-december-signing-day_120326.pdf",
+     "https://storage.googleapis.com/ukathletics-com/2026/08/f83e3785-2026-kentucky-fact-book.pdf",
+     "https://storage.googleapis.com/ukathletics-com/2026/09/fd07debe-2026-university-of-kentucky-football-alphabetical-roster.pdf",
+     "https://storage.googleapis.com/ukathletics-com/2026/04/331f3b80-2026-spring-football-media-preview.pdf",
+     "https://storage.googleapis.com/ukathletics-com/2026/09/489374d6-kentucky_ysu_finalbook_09052026.pdf",
+     "https://storage.googleapis.com/ukathletics-com/2026/09/b3fd786d-kentucky_alabama_finalbook_09122026.pdf",
+     "https://storage.googleapis.com/ukathletics-com/2026/09/389276e0-kentucky_texasam_9212026.pdf",
+     "https://storage.googleapis.com/ukathletics-com/2026/09/b0b923e1-kentucky_south-alabama_9262026.pdf",
+     "https://storage.googleapis.com/ukathletics-com/2026/10/03201fac-kentucky_south-carolina_10032026.pdf",
+     "https://storage.googleapis.com/ukathletics-com/2026/10/724590b0-10-10-26_lsu-box.pdf"
+    ],
+    "statistics": [
+     "https://ukathletics.com/boxscore/?feed=rss2"
+    ]
+   },
+   "calendars": [],
+   "rss": [],
+   "requests": [
+    {
+     "url": "https://ukathletics.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 276,
+     "sha256": "5d828dd4bbda068164cdca7cee5e884a2232605c34ceba5d0722d0ed9ff1e777"
+    },
+    {
+     "url": "https://ukathletics.com/",
+     "status": 200,
+     "content_type": "text/html; charset=UTF-8",
+     "bytes": 237013,
+     "sha256": "4f86b000c9c7a3fe139f831f97e4b6ecbbcd34d42e20f44da5b91859ddaaf687"
+    },
+    {
+     "url": "https://ukathletics.com/sports/football/schedule/",
+     "status": 200,
+     "content_type": "text/html; charset=UTF-8",
+     "bytes": 273356,
+     "sha256": "ea3574471d1e513e139c1453cc721bf25bd1bad5c58f97b089b045b395a3edeb"
+    },
+    {
+     "url": "https://storage.googleapis.com/ukathletics-com/2026/09/4834b61d-2026-university-of-kentucky-football-numerical-roster.pdf",
+     "status": 200,
+     "content_type": "application/pdf",
+     "bytes": 173145,
+     "sha256": "5bc7954ea733bdcf09414098cc117ad15241aca71e50981e0b3c13cc01febda3"
+    },
+    {
+     "url": "https://storage.googleapis.com/ukathletics-com/2026/09/fd07debe-2026-university-of-kentucky-football-alphabetical-roster.pdf",
+     "status": 200,
+     "content_type": "application/pdf",
+     "bytes": 174578,
+     "sha256": "ac779c1a6704624bdb99b2a8dbe70569eec57754e4ed5a577cf9e53489fa6212"
+    }
+   ]
+  },
+  {
+   "team": "LSU",
+   "site": "https://lsusports.net",
+   "status": "probed",
+   "links": {
+    "calendar": [],
+    "rss": [],
+    "football_schedule": [],
+    "game_notes": [],
+    "download": [],
+    "statistics": []
+   },
+   "calendars": [],
+   "rss": [],
+   "requests": [
+    {
+     "url": "https://lsusports.net/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1184,
+     "sha256": "ab773b4f0f945065f216a346a108b8d6656d0fa6ccf66e7a0b8d7c6eabc07d0f"
+    },
+    {
+     "url": "https://lsusports.net/",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 118457,
+     "sha256": "d9d96f6ef10f2fc5ad31e34c17f0649b52d5c100249b1cf46ba23fa30a1c0faa"
+    },
+    {
+     "url": "https://lsusports.net/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 111730,
+     "sha256": "feaad60e2952c410f99ccefc1828e7fc88315af02dd1a74c9585de0e30b68204"
+    }
+   ]
+  },
+  {
+   "team": "Missouri",
+   "site": "https://mutigers.com",
+   "status": "probed",
+   "links": {
+    "calendar": [],
+    "rss": [],
+    "football_schedule": [
+     "https://mutigers.com/sports/football/schedule"
+    ],
+    "game_notes": [],
+    "download": [
+     "https://mutigers.com/documents/c5eb61c5-88b5-4fd8-89e0-fbbb14e2d4fd.pdf",
+     "https://mutigers.com/documents/f6e860d0-fd38-427c-a955-b9582710f525.pdf",
+     "https://mutigers.com/documents/98d17ea7-d6cb-482b-a240-e7ed3b684ddf.pdf",
+     "https://mutigers.com/documents/f3d49e42-8b3d-45a5-bf24-39d1a740fad5.pdf",
+     "https://mutigers.com/documents/0acd64d9-a570-447c-b751-a1c9d4f075f3.pdf",
+     "https://mutigers.com/documents/e2200aec-2d86-44fd-a4ac-72b4e5ae9917.pdf",
+     "https://mutigers.com/documents/3c87d19b-4b82-45f9-b9b5-dbbcedc7eae3.pdf",
+     "https://mutigers.com/documents/3cbe9e0d-c2c5-445c-94db-f8758f917540.pdf",
+     "https://storage.googleapis.com/mutigers-com-prod/2026/09/27/4nb60DG6ms6qvpXbGxq407F492jq8EyqppRal2TB.pdf",
+     "https://storage.googleapis.com/mutigers-com-prod/2026/09/27/Ynzz1RRjrjLZHUjFgOndPcSvOWz4rytc4n47aUPd.pdf",
+     "https://mutigers.com/documents/4a5953e7-7458-4b85-915c-7040aa44f187.pdf",
+     "https://mutigers.com/documents/95acf6eb-496f-433a-bc93-c01fc8729b85.pdf"
+    ],
+    "statistics": [
+     "https://mutigers.com/sports/football/stats/2026",
+     "https://mutigers.com/boxscore/4413",
+     "https://mutigers.com/boxscore/4433",
+     "https://mutigers.com/boxscore/4409",
+     "https://mutigers.com/boxscore/4412",
+     "https://mutigers.com/boxscore/4411",
+     "https://mutigers.com/boxscore/4415",
+     "https://mutigers.com/boxscore/4414",
+     "https://mutigers.com/boxscore/4416",
+     "https://mutigers.com/boxscore/4417",
+     "https://mutigers.com/boxscore/4418",
+     "https://mutigers.com/boxscore/4419"
+    ]
+   },
+   "calendars": [],
+   "rss": [],
+   "requests": [
+    {
+     "url": "https://mutigers.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1182,
+     "sha256": "2d7359ea219e12d46cd1159e8bab590ad0baeae97adf4d79c141fdaaad7e52b7"
+    },
+    {
+     "url": "https://mutigers.com/",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 73828,
+     "sha256": "0a972e076d970f7b4ab9aff33e690f0ae00846a243c5ab68b376039962215c90"
+    },
+    {
+     "url": "https://mutigers.com/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 548436,
+     "sha256": "2adada3ca517a93a5ad965b32234775c2ec569d5f0311fe458babae0c74ec832"
+    }
+   ]
+  },
+  {
+   "team": "South Carolina",
+   "site": "https://gamecocksonline.com",
+   "status": "probed",
+   "links": {
+    "calendar": [],
+    "rss": [],
+    "football_schedule": [
+     "https://gamecocksonline.com/sports/football/schedule/"
+    ],
+    "game_notes": [],
+    "download": [
+     "https://storage.googleapis.com/gamecocksonline-com/2026/12/684bdd81-2026-south-carolina-football-stats-2026-12.pdf",
+     "https://storage.googleapis.com/gamecocksonline-com/2026/02/73879f43-2025-south-carolina-stats-46.pdf",
+     "https://storage.googleapis.com/gamecocksonline-com/2024/12/ad98eba1-2024-south-carolina-stats-21.pdf",
+     "https://storage.googleapis.com/gamecocksonline-com/2023/12/a44d2796-report-book-12.pdf",
+     "https://storage.googleapis.com/gamecocksonline-com/2023/01/1d9ed4e9-2022-south-carolina-stats-18.pdf",
+     "https://storage.googleapis.com/gamecocksonline-com/2026/07/021d9bb1-2026fbmediaguide.pdf",
+     "https://storage.googleapis.com/gamecocksonline-com/2026/12/5b5dd97e-122926game13vsecu_final.pdf",
+     "https://storage.googleapis.com/gamecocksonline-com/2026/09/51c06e68-week-5-depth-chart.pdf",
+     "https://storage.googleapis.com/gamecocksonline-com/2026/03/257797c5-2026springguide.pdf",
+     "https://storage.googleapis.com/gamecocksonline-com/2026/09/874d33e4-01_ksu-book.pdf",
+     "https://storage.googleapis.com/gamecocksonline-com/2026/09/f4e78d28-44911-2.pdf",
+     "https://storage.googleapis.com/gamecocksonline-com/2026/09/62461cd6-45672-2.pdf"
+    ],
+    "statistics": [
+     "https://gamecocksonline.com/boxscore/?feed=rss2",
+     "https://gamecocksonline.com/boxscore/football-vs-kent-state-9-5-26/",
+     "https://gamecocksonline.com/boxscore/football-vs-towson-9-12-26/",
+     "https://gamecocksonline.com/boxscore/football-vs-mississippi-state-9-19-26/",
+     "https://gamecocksonline.com/boxscore/football-at-alabama-9-26-26/",
+     "https://gamecocksonline.com/boxscore/football-vs-kentucky-10-3-26/",
+     "https://gamecocksonline.com/boxscore/football-at-florida-10-10-26/",
+     "https://gamecocksonline.com/boxscore/football-vs-tennessee-10-24-26/",
+     "https://gamecocksonline.com/boxscore/football-at-oklahoma-10-31-26/",
+     "https://gamecocksonline.com/boxscore/football-vs-texas-am-11-7-26/",
+     "https://gamecocksonline.com/boxscore/football-at-arkansas-11-14-26/",
+     "https://gamecocksonline.com/boxscore/football-vs-georgia-11-21-26/"
+    ]
+   },
+   "calendars": [],
+   "rss": [],
+   "requests": [
+    {
+     "url": "https://gamecocksonline.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 292,
+     "sha256": "9ecc0dd3c098bab3b5cc6ba92a211587e58751c73a1dd6861bc479f5ce3834a7"
+    },
+    {
+     "url": "https://gamecocksonline.com/",
+     "status": 200,
+     "content_type": "text/html; charset=UTF-8",
+     "bytes": 130237,
+     "sha256": "d66a1f522545fef12645332583dd7bc0df50f6965cc7656e9bc8ea5ce2051511"
+    },
+    {
+     "url": "https://gamecocksonline.com/sports/football/schedule/",
+     "status": 200,
+     "content_type": "text/html; charset=UTF-8",
+     "bytes": 211089,
+     "sha256": "35697f4ff7a60078479ef6c4d61653ffcefa9529912127a87d6ba314352cc07b"
+    }
+   ]
+  },
+  {
+   "team": "Texas A&M",
+   "site": "https://12thman.com",
+   "status": "probed",
+   "links": {
+    "calendar": [],
+    "rss": [],
+    "football_schedule": [
+     "https://12thman.com/sports/football/schedule"
+    ],
+    "game_notes": [],
+    "download": [
+     "https://12thman.com/documents/f3b8d9a8-5f3a-41e2-a470-3dc70ba74de6.pdf",
+     "https://12thman.com/documents/1e5fa003-faaa-46ca-895a-03559fca17f2.pdf"
+    ],
+    "statistics": [
+     "https://12thman.com/sports/football/stats-archive"
+    ]
+   },
+   "calendars": [],
+   "rss": [],
+   "requests": [
+    {
+     "url": "https://12thman.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1180,
+     "sha256": "1fdd5489e569e31ca83ab5e7cf643972dd71acb9b9ce60605b120bb3afa1c116"
+    },
+    {
+     "url": "https://12thman.com/",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 431564,
+     "sha256": "2676bd52aad7f2b087b421c874ba1d7c968e1ad52600e0f13998bd742447ddd4"
+    },
+    {
+     "url": "https://12thman.com/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 481141,
+     "sha256": "0ee47fc41b9919dbe2af1f92d715a0eab88da01211f0e63f17709a6874e5c8ab"
+    }
+   ]
+  },
+  {
+   "team": "Vanderbilt",
+   "site": "https://vucommodores.com",
+   "status": "probed",
+   "links": {
+    "calendar": [],
+    "rss": [],
+    "football_schedule": [
+     "https://vucommodores.com/sports/football/schedule"
+    ],
+    "game_notes": [],
+    "download": [
+     "http://fs.ncaa.org/Docs/eligibility_center/Student_Resources/CBSA.pdf",
+     "https://vucommodores.com/documents/a62be411-a8cf-41ff-a447-0e9b426d8b3e.pdf"
+    ],
+    "statistics": []
+   },
+   "calendars": [],
+   "rss": [],
+   "requests": [
+    {
+     "url": "https://vucommodores.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1190,
+     "sha256": "a2cbc8e677079962f9c55b05b23106d268596d9d8ca772feae1ea0d7951f68d3"
+    },
+    {
+     "url": "https://vucommodores.com/",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 547106,
+     "sha256": "c5c366624b2ee319e86b073d3c498f830abebfd09ae3660a9ec05ead19c650f1"
+    },
+    {
+     "url": "https://vucommodores.com/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 92933,
+     "sha256": "0ffdf5c4c02580dd6b88581bfdb1b175bde4429797ad4ba4424c40a9d7429f99"
+    }
+   ]
+  },
+  {
+   "team": "Notre Dame",
+   "site": "https://fightingirish.com",
+   "status": "probed",
+   "links": {
+    "calendar": [],
+    "rss": [],
+    "football_schedule": [
+     "https://fightingirish.com/sports/football/schedule/"
+    ],
+    "game_notes": [],
+    "download": [
+     "https://storage.googleapis.com/fightingirish-com/2026/10/15/Cvas4yI2cPam9GUQ2S7cbCKzp0LamfzUjhttY6VZ.pdf"
+    ],
+    "statistics": []
+   },
+   "calendars": [],
+   "rss": [],
+   "requests": [
+    {
+     "url": "https://fightingirish.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1192,
+     "sha256": "129246aaeab807acdc970f8b5764f759dacde0e81c4bc2e798eb064892500098"
+    },
+    {
+     "url": "https://fightingirish.com/",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 94280,
+     "sha256": "3a26f91654443aa0e5a152f481fdecf789b80b7c823448aeef533de11bdeb4f8"
+    },
+    {
+     "url": "https://fightingirish.com/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 586715,
+     "sha256": "1f5814eaba1caae171a502e04aa594c55d55be0d333e92d8a3e278660d005732"
+    }
+   ]
+  },
+  {
+   "team": "Iowa",
+   "site": "https://hawkeyesports.com",
+   "status": "probed",
+   "links": {
+    "calendar": [],
+    "rss": [],
+    "football_schedule": [
+     "https://hawkeyesports.com/sports/football/schedule",
+     "https://hawkeyesports.com/sports/football/schedule/"
+    ],
+    "game_notes": [
+     "https://hawkeyesports.com/iowa-football-game-notes-2026"
+    ],
+    "download": [
+     "https://storage.googleapis.com/hawkeyesports-prod/2026/12/19/8IGGpi5sWJ9Ahdp5T1jwWsO1FN4VeZ1pEXCL0qg2.pdf",
+     "https://storage.googleapis.com/hawkeyesports-prod/2026/08/17/mY7U4aafGvGu5XNBhXGcYoKBH4pSLg0EkwJW4nkj.pdf",
+     "https://storage.googleapis.com/hawkeyesports-prod/2026/03/31/XOhAByBhp8Tnsuw58tE132agqF2O30embrwsOrvA.pdf",
+     "https://storage.googleapis.com/hawkeyesports-prod/2026/08/31/r2b4XhCi7gfvdTdLdrF8rdLPY56ngEMiLt7cEyGF.pdf",
+     "https://storage.googleapis.com/hawkeyesports-prod/2026/09/05/gVk6c7g9NmPMUKNS8cYZ1EJYq2VZRIjlz3cJMLdP.pdf",
+     "https://storage.googleapis.com/hawkeyesports-prod/2026/09/13/9lmMh1ecgZK9bIEN65jQ9v5g5LCmLzJproKZ3qst.pdf",
+     "https://storage.googleapis.com/hawkeyesports-prod/2026/10/06/yAE6Hpviytr20aw9dq6ZqpHPWKU0qnrEu6U046Cv.pdf",
+     "https://storage.googleapis.com/hawkeyesports-prod/2026/09/21/DETPMPmVjA7xq0le4S87E3SVy7SWaiGHuNy6wQ1i.pdf",
+     "https://storage.googleapis.com/hawkeyesports-prod/2026/09/14/N1CkJoblS657SEC2o3OYlNHNr8lpxx6TqutICIas.pdf",
+     "https://storage.googleapis.com/hawkeyesports-prod/2026/09/21/jWLkjbaHc1cQXi1TiaHn5iYkXJYgwQUiWpjBoqVZ.pdf",
+     "https://storage.googleapis.com/hawkeyesports-prod/2026/09/28/jhZ5ZkJVV5cMUEul1lhSzpjcIBsweF73kG7UxE3E.pdf",
+     "https://storage.googleapis.com/hawkeyesports-prod/2026/09/28/HJfd8BY7iSdvrg1EXtpV42IuqupGhMXfYpaRmIOr.pdf"
+    ],
+    "statistics": [
+     "http://www.statbroadcast.com/events/statmonitr.php?gid=iowa",
+     "https://hawkeyesports.com/sports/football/stats/season/2026-27",
+     "https://hawkeyesports.com/sports/football/stats/season/2024-25/",
+     "https://hawkeyesports.com/sports/football/stats/season/2023-24/",
+     "https://hawkeyesports.com/sports/football/stats/season/2022-23/",
+     "https://hawkeyesports.com/sports/football/stats/season/2021-22/",
+     "https://hawkeyesports.com/sports/football/stats/season/2020-21/",
+     "https://hawkeyesports.com/sports/football/stats/season/2019-20/",
+     "https://hawkeyesports.com/sports/football/stats/season/2018-19/",
+     "https://hawkeyesports.com/sports/football/stats/season/2017-18/",
+     "https://hawkeyesports.com/sports/football/stats/season/2016-17/",
+     "https://hawkeyesports.com/sports/football/stats/season/2015-16/"
+    ]
+   },
+   "calendars": [],
+   "rss": [],
+   "requests": [
+    {
+     "url": "https://hawkeyesports.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1192,
+     "sha256": "c0498f31e70fa3d406e38e6dff174aeb71c25bcdaa70f730455c6803f5a687ba"
+    },
+    {
+     "url": "https://hawkeyesports.com/",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 1044625,
+     "sha256": "e198c62dce35c5fae8a141d8729e56b3bd3e93c6b24be75fcef89bad0917e2ed"
+    },
+    {
+     "url": "https://hawkeyesports.com/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 1154881,
+     "sha256": "2b8b62acbd498ae83e40fedbc19652bcc3ae618affea30aad01691edea0f26f4"
+    }
+   ]
+  },
+  {
+   "team": "Nebraska",
+   "site": "https://huskers.com",
+   "status": "probed",
+   "links": {
+    "calendar": [
+     "https://huskers.com/_nuxt/nebraska-medical-center.CkYDi2iQ.png"
+    ],
+    "rss": [
+     "https://rss.com/podcasts/huskerpodcasts/"
+    ],
+    "football_schedule": [
+     "https://huskers.com/sports/football/schedule"
+    ],
+    "game_notes": [
+     "https://buygbr.com/huskers-march-madness-game-notes"
+    ],
+    "download": [
+     "https://storage.googleapis.com/huskers-com-prod/2023/06/29/XWwatHhmuOtjVKcW9xy6s7qpzaqZWldLrybJE0q3.pdf",
+     "https://huskers.com/documents/c3d5d17b-ab14-45d5-bdc8-925543a70f54.pdf",
+     "https://storage.googleapis.com/huskers-com-prod/2026/10/15/iKhHPfFSEb9YWpMzv45kBrpSWIblq6McZpz4O7nv.pdf"
+    ],
+    "statistics": []
+   },
+   "calendars": [],
+   "rss": [],
+   "requests": [
+    {
+     "url": "https://huskers.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1180,
+     "sha256": "3f01799c91605a3552ffcf392630677b9b9f3082b7647849927152510eb931cd"
+    },
+    {
+     "url": "https://huskers.com/",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 795224,
+     "sha256": "2c811aa801ccd75b013f6d552b896468d806aca9bb1c32e1d29229149c8b316c"
+    },
+    {
+     "url": "https://huskers.com/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 105500,
+     "sha256": "82250f6ba058098a00ea0b2672896503f4475eaccfe5052710c6fbeb703cad62"
+    }
+   ]
+  },
+  {
+   "team": "Northwestern",
+   "site": "https://nusports.com",
+   "status": "probed",
+   "links": {
+    "calendar": [],
+    "rss": [],
+    "football_schedule": [
+     "https://nusports.com/sports/football/schedule"
+    ],
+    "game_notes": [],
+    "download": [
+     "https://nusports.com/documents/acfecaf7-b7bb-4ed4-8952-e5d8d4ac5036.pdf"
+    ],
+    "statistics": [
+     "https://nusports.com/sports/football/stats/season/2026",
+     "https://nusports.com/boxscore/2079",
+     "https://nusports.com/boxscore/2077",
+     "https://nusports.com/boxscore/2076",
+     "https://nusports.com/boxscore/2082",
+     "https://nusports.com/boxscore/2083",
+     "https://nusports.com/boxscore/2085",
+     "https://nusports.com/boxscore/2090",
+     "https://nusports.com/boxscore/2089",
+     "https://nusports.com/boxscore/2093",
+     "https://nusports.com/boxscore/2091",
+     "https://nusports.com/boxscore/2106"
+    ]
+   },
+   "calendars": [],
+   "rss": [],
+   "requests": [
+    {
+     "url": "https://nusports.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1182,
+     "sha256": "8de1c628306517159609038ca1348adb387b356932db932dacf7ab5551cf14bc"
+    },
+    {
+     "url": "https://nusports.com/",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 465656,
+     "sha256": "1043304cc43a0b5431a876a0d7c34844f352470553c0370eec45d21eed5208fd"
+    },
+    {
+     "url": "https://nusports.com/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 545316,
+     "sha256": "9bf2a2c1348af30530fdde28880034881b5c200ea5442d5936c469d9e4cf35ee"
+    }
+   ]
+  },
+  {
+   "team": "Penn State",
+   "site": "https://gopsusports.com",
+   "status": "probed",
+   "links": {
+    "calendar": [],
+    "rss": [],
+    "football_schedule": [
+     "https://gopsusports.com/sports/football/schedule"
+    ],
+    "game_notes": [],
+    "download": [
+     "https://gopsusports.com/documents/014973f9-98d6-4e29-88e2-0447de962f29.pdf",
+     "https://gopsusports.com/documents/4d144510-9ba5-4b25-bed1-35711e8d460e.pdf",
+     "https://gopsusports.com/documents/6d685818-b8ee-477a-85eb-4bc954db8323.pdf",
+     "https://gopsusports.com/documents/a04a726e-8afd-4451-af29-092d041bd92a.pdf",
+     "https://gopsusports.com/documents/c4f9f9d8-f8b3-4756-822c-df6fa4bc7074.pdf",
+     "https://gopsusports.com/documents/97270afc-f251-4973-86fd-ee10ec3efd2c.pdf",
+     "https://gopsusports.com/documents/8eb19cc7-0000-4595-a765-514c7a79a5c8.pdf",
+     "https://gopsusports.com/documents/713e1080-ebf7-46f2-9d1d-1d49023fbb95.pdf",
+     "https://gopsusports.com/documents/4dbdd967-9bd2-4d65-944a-794fb65d7ee8.pdf",
+     "https://gopsusports.com/documents/5577deff-5dea-49f0-aae5-c90c8c83a420.pdf",
+     "https://gopsusports.com/documents/0ad84cec-952a-445d-8377-5d75e5f05d53.pdf",
+     "https://gopsusports.com/documents/2d779c8b-2102-461d-a892-3ab06e5ea668.pdf"
+    ],
+    "statistics": [
+     "https://gopsusports.com/sports/football/stats",
+     "https://bigten.org/fb/stats/",
+     "https://www.ncaa.com/stats/football/fbs",
+     "https://gopsusports.com/boxscore/19016",
+     "https://gopsusports.com/boxscore/19017",
+     "https://gopsusports.com/boxscore/19018",
+     "https://gopsusports.com/boxscore/19019",
+     "https://gopsusports.com/boxscore/19020",
+     "https://gopsusports.com/boxscore/19021",
+     "https://gopsusports.com/boxscore/19022",
+     "https://gopsusports.com/boxscore/19023",
+     "https://gopsusports.com/boxscore/19024"
+    ]
+   },
+   "calendars": [],
+   "rss": [],
+   "requests": [
+    {
+     "url": "https://gopsusports.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1188,
+     "sha256": "d33dff33faa8f223a435bcd7fa6a4d03b7bd53d23635e60f56b9bc9c59816b11"
+    },
+    {
+     "url": "https://gopsusports.com/",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 74597,
+     "sha256": "3e19a425a211dd5a2c37f010f8a13509d6095a4ba066fb4467162d039c19e1c1"
+    },
+    {
+     "url": "https://gopsusports.com/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 650571,
+     "sha256": "e702c69345db8a17b303ecaeb61e3e8772db2fd4acb4bb4cb34fc46f4b59e929"
+    }
+   ]
+  },
+  {
+   "team": "Purdue",
+   "site": "https://purduesports.com",
+   "status": "probed",
+   "links": {
+    "calendar": [],
+    "rss": [],
+    "football_schedule": [
+     "https://purduesports.com/sports/football/schedule"
+    ],
+    "game_notes": [],
+    "download": [
+     "https://purduesports.com/documents/b77f4a29-9257-410f-b56e-cbde6966c916.pdf",
+     "https://storage.googleapis.com/purduesports-com-prod/2026/08/24/jmcgY6q9niPq9UHF1gjHxBMSvEZTCJZ2Ko5Qb2dg.pdf",
+     "https://storage.googleapis.com/purduesports-com-prod/2026/09/05/1tDchxlpO8GhDWN7uqkuthSg4bazr1ziXcyYqOub.pdf",
+     "https://purduesports.com/documents/d7238b04-b107-41d0-9cec-6a2a4d79215a.pdf",
+     "https://purduesports.com/documents/714476e0-486f-4c44-aa27-714debbbf471.pdf",
+     "https://purduesports.com/documents/0dd84652-09b5-4c1c-9978-0ff1ab3202f6.pdf",
+     "https://purduesports.com/documents/386ad342-1321-4d7c-845a-835e66eff095.pdf",
+     "https://purduesports.com/documents/2522e125-3b40-45b8-b9ca-e1e29a538843.pdf",
+     "https://storage.googleapis.com/purduesports-com-prod/2026/09/26/FnUMWcanhbqyjecrxRGljQO1NAQT2QDKoAP6DvkR.pdf",
+     "https://purduesports.com/documents/ef722503-2073-4cee-a1bc-f1b628a7470a.pdf",
+     "https://purduesports.com/documents/b96e3ff1-267d-4619-879a-9b38af8bdacd.pdf",
+     "https://storage.googleapis.com/purduesports-com-prod/2026/10/04/uOZlA8Dq6hrOcjCzwYh2ZJgQBta2br923iS8JYY8.pdf"
+    ],
+    "statistics": [
+     "https://purduesports.com/sports/football/stats",
+     "https://purduesports.com/seasongame-statistics-1998-2025",
+     "https://purduesports.com/boxscore/16506",
+     "https://purduesports.com/boxscore/16507",
+     "https://purduesports.com/boxscore/16509",
+     "https://purduesports.com/boxscore/16510",
+     "https://purduesports.com/boxscore/16512",
+     "https://purduesports.com/boxscore/16514",
+     "https://purduesports.com/boxscore/16508",
+     "https://purduesports.com/boxscore/16511",
+     "https://purduesports.com/boxscore/16513",
+     "https://purduesports.com/boxscore/16515"
+    ]
+   },
+   "calendars": [],
+   "rss": [],
+   "requests": [
+    {
+     "url": "https://purduesports.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1190,
+     "sha256": "fa6f9d5b68f6f1911aa92f295e22b3565e15d315bc678600a9c36a804c1cb62f"
+    },
+    {
+     "url": "https://purduesports.com/",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 74180,
+     "sha256": "3ef541a665924abb41d42ab1f28a8b62508e699bb64ad9f9e7f94ce97b57254e"
+    },
+    {
+     "url": "https://purduesports.com/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 594995,
+     "sha256": "b542066d13b034d0bb0c9aee06c1af2fb1b15bcbc79b9da47aa37b47bf2ac953"
+    }
+   ]
+  },
+  {
+   "team": "UCLA",
+   "site": "https://uclabruins.com",
+   "status": "probed",
+   "links": {
+    "calendar": [],
+    "rss": [],
+    "football_schedule": [],
+    "game_notes": [],
+    "download": [],
+    "statistics": []
+   },
+   "calendars": [],
+   "rss": [],
+   "requests": [
+    {
+     "url": "https://uclabruins.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1186,
+     "sha256": "837946db20f09458da9b5a969a6b74181994d2cde7f0458e37d37c2b0b96eb37"
+    },
+    {
+     "url": "https://uclabruins.com/",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 72192,
+     "sha256": "7b64be71b8e858f20d47babf0998980c21e660ce1cd881a1953928ba624b1d92"
+    },
+    {
+     "url": "https://uclabruins.com/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 76345,
+     "sha256": "21b141fb191b9cb1560e0f48927b8920d59fe131bb3e184a86bdc6ea0577c2d3"
+    }
+   ]
+  },
+  {
+   "team": "New Mexico",
+   "site": "https://golobos.com",
+   "status": "probed",
+   "links": {
+    "calendar": [],
+    "rss": [],
+    "football_schedule": [
+     "https://golobos.com/sports/football/schedule"
+    ],
+    "game_notes": [],
+    "download": [
+     "https://storage.googleapis.com/golobos-prod/2026/11/25/0E2WiyvM0IiRAaccBCRmZBVvm1WQGS1wbS3lVZQY.pdf",
+     "https://storage.googleapis.com/golobos-prod/2026/10/01/qBSxlEc3ImnkSLmWTAIQmT3MmrTdYkgc1w4o3LD5.pdf",
+     "https://storage.googleapis.com/golobos-prod/2026/10/01/DyQoreac8SRYQXzXKm1KneQjBkRaMEbnvMvtQ0Ff.pdf",
+     "https://storage.googleapis.com/golobos-com/2020/06/22acca50-unm_policy_on_sexual_violence_and_sexual_misconduct38.pdf",
+     "https://storage.googleapis.com/golobos-com/2020/06/b60987c7-unm_title_ix_2016_2017_summary_final.pdf",
+     "https://storage.googleapis.com/golobos-com/2025/04/ca7d7b86-unm-booster-compliance-handout-digital-version.pdf",
+     "https://storage.googleapis.com/golobos-com/2023/06/066a440c-substance-abuse-policy-6.25.23.pdf",
+     "https://storage.googleapis.com/golobos-prod/2026/08/06/yS2Tzim2VfJH9sw6hT2GbjWy4fmVeZQDOmc16YSM.pdf",
+     "https://storage.googleapis.com/golobos-prod/2026/08/05/BJoqS99vMGIKOPtCCH7ep5S8IQjvy2DMpsBnDEpE.pdf",
+     "https://storage.googleapis.com/golobos-prod/2026/11/28/oYBwD4ZN4li5JdZ9TwvT4Q7LGV1PpH4iC0Luyk0D.pdf",
+     "https://storage.googleapis.com/golobos-prod/2026/09/02/s7lwwTTGa3LwemXXxQOxiCwr83MuBRrTrDcv4RRa.pdf",
+     "https://storage.googleapis.com/golobos-prod/2026/09/06/5gnfSv7gW91hdX8ekmFlDh9eJqk8y7ZxGKzbAEGi.pdf"
+    ],
+    "statistics": [
+     "https://golobos.com/sports/football/stats",
+     "https://golobos.com/boxscore/12364",
+     "https://golobos.com/boxscore/12365",
+     "https://golobos.com/boxscore/12366",
+     "https://golobos.com/boxscore/12367",
+     "https://golobos.com/boxscore/12484",
+     "https://golobos.com/boxscore/12485",
+     "https://golobos.com/boxscore/12486",
+     "https://golobos.com/boxscore/12487",
+     "https://golobos.com/boxscore/12488",
+     "https://golobos.com/boxscore/12489",
+     "https://golobos.com/boxscore/12490"
+    ]
+   },
+   "calendars": [],
+   "rss": [],
+   "requests": [
+    {
+     "url": "https://golobos.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1180,
+     "sha256": "fdefa8b5fa580e3f5367d3aa992028b0239d32613d5055ba5d1f5f8dec257707"
+    },
+    {
+     "url": "https://golobos.com/",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 58105,
+     "sha256": "953acf12bf627c06454cc8860c397933a0d7a5360d0b3062c8e91768f9e86147"
+    },
+    {
+     "url": "https://golobos.com/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 524545,
+     "sha256": "70c074d66b3b2eeed1970adec5e51c226a112705193b70ea763a985e49f08fd7"
+    }
+   ]
+  },
+  {
+   "team": "San Jos\u00e9 State",
+   "site": "https://sjsuspartans.com",
+   "status": "probed",
+   "links": {
+    "calendar": [],
+    "rss": [],
+    "football_schedule": [
+     "https://sjsuspartans.com/sports/football/schedule"
+    ],
+    "game_notes": [],
+    "download": [
+     "https://sjsuspartans.com/documents/85bcbb28-1ed4-4e9d-bdd5-b375a1fd6bcf.pdf",
+     "https://sjsuspartans.com/documents/c5e8dd45-aa68-473f-805e-13e382d2083f.pdf",
+     "https://storage.googleapis.com/san-jose-state-prod/2025/01/15/qUnPJxRY8be6cYaTSlHvfmoPa4sNRSPDT6y6kAot.pdf",
+     "https://storage.googleapis.com/san-jose-state-prod/2026/12/29/XNSdABrqRjTVOA45uIH1ZuTssNI3fCagYMIhsmny.pdf",
+     "https://sjsuspartans.com/documents/3088ee6b-0eb7-4030-9a2a-ef19a3d53d35.pdf",
+     "https://sjsuspartans.com/documents/699188be-0fc0-4c4f-b9c9-9580d1000f9d.pdf",
+     "https://sjsuspartans.com/documents/d124de3c-95c2-49c8-b37b-ea05753cbf82.pdf",
+     "https://storage.googleapis.com/san-jose-state-prod/2026/07/13/pHsT3bvewuH7NNk7CDDWNBkdsydCtqySGd7tGbMu.pdf",
+     "https://sjsuspartans.com/documents/ead949db-48c7-4fe6-be1f-935b29db283c.pdf",
+     "https://sjsuspartans.com/documents/35131b87-01cd-4537-bbd7-acff5e34fc4c.pdf",
+     "https://storage.googleapis.com/san-jose-state-prod/2026/09/05/UOWq2GNhEbUBLoMggihMnuInMHkkqqCZQIUfRQm2.pdf",
+     "https://sjsuspartans.com/documents/87485047-4572-42b7-9592-997d143478f1.pdf"
+    ],
+    "statistics": [
+     "https://sjsuspartans.com/sports/football/stats",
+     "https://sjsuspartans.com/boxscore/8432",
+     "https://sjsuspartans.com/boxscore/8433",
+     "https://sjsuspartans.com/boxscore/8434",
+     "https://sjsuspartans.com/boxscore/8435",
+     "https://sjsuspartans.com/boxscore/8476",
+     "https://sjsuspartans.com/boxscore/8477",
+     "https://sjsuspartans.com/boxscore/8478",
+     "https://sjsuspartans.com/boxscore/8479",
+     "https://sjsuspartans.com/boxscore/8480",
+     "https://sjsuspartans.com/boxscore/8481",
+     "https://sjsuspartans.com/boxscore/8482"
+    ]
+   },
+   "calendars": [],
+   "rss": [],
+   "requests": [
+    {
+     "url": "https://sjsuspartans.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1190,
+     "sha256": "ca4a11f3f6521ba511ecd0e3186c7d7cc487a663574d9a8f57b538782b2aa39a"
+    },
+    {
+     "url": "https://sjsuspartans.com/",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 477530,
+     "sha256": "524044daf51911e99a26235b437e502034f542780ece24159dde083eedbe7c6a"
+    },
+    {
+     "url": "https://sjsuspartans.com/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 576437,
+     "sha256": "df0174d8d5d4e072d4073fde6f0272e1be4b3e7baf2f70204f51e3c85867365d"
+    }
+   ]
+  }
+ ],
+ "conferences": [
+  {
+   "conference": "Big Ten",
+   "calendar": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+   "members": [
+    "Iowa",
+    "Nebraska",
+    "Northwestern",
+    "Penn State",
+    "Purdue",
+    "UCLA"
+   ],
+   "status": "robots.txt disallows named AI agents: skipped pending an owner decision",
+   "requests": [
+    {
+     "url": "https://bigten.org/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    }
+   ]
+  },
+  {
+   "conference": "Mountain West",
+   "calendar": "https://themw.com/calendar.ashx/calendar.ics?sport_id=4",
+   "members": [
+    "New Mexico",
+    "San Jose State",
+    "San Jos\u00e9 State"
+   ],
+   "status": "robots.txt disallows named AI agents: skipped pending an owner decision",
+   "requests": [
+    {
+     "url": "https://themw.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    }
+   ]
+  }
+ ],
+ "poll_feeds": [
+  {
+   "feed": "https://theacc.com/rss.aspx?path=football",
+   "status": "robots.txt disallows named AI agents: skipped pending an owner decision",
+   "requests": [
+    {
+     "url": "https://theacc.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    }
+   ]
+  },
+  {
+   "feed": "https://theamerican.org/rss.aspx?path=football",
+   "status": "robots.txt disallows named AI agents: skipped pending an owner decision",
+   "requests": [
+    {
+     "url": "https://theamerican.org/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    }
+   ]
+  },
+  {
+   "feed": "https://big12sports.com/rss.aspx?path=football",
+   "status": "robots.txt disallows named AI agents: skipped pending an owner decision",
+   "requests": [
+    {
+     "url": "https://big12sports.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    }
+   ]
+  },
+  {
+   "feed": "https://bigten.org/rss.aspx?path=football",
+   "status": "robots.txt disallows named AI agents: skipped pending an owner decision",
+   "requests": [
+    {
+     "url": "https://bigten.org/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    }
+   ]
+  },
+  {
+   "feed": "https://conferenceusa.com/rss.aspx?path=football",
+   "status": "robots.txt disallows named AI agents: skipped pending an owner decision",
+   "requests": [
+    {
+     "url": "https://conferenceusa.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    }
+   ]
+  },
+  {
+   "feed": "https://getsomemaction.com/rss.aspx?path=football",
+   "status": "robots.txt disallows named AI agents: skipped pending an owner decision",
+   "requests": [
+    {
+     "url": "https://getsomemaction.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    }
+   ]
+  },
+  {
+   "feed": "https://themw.com/rss.aspx?path=football",
+   "status": "robots.txt disallows named AI agents: skipped pending an owner decision",
+   "requests": [
+    {
+     "url": "https://themw.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    }
+   ]
+  },
+  {
+   "feed": "https://pac-12.com/rss.aspx?path=football",
+   "status": "robots.txt disallows named AI agents: skipped pending an owner decision",
+   "requests": [
+    {
+     "url": "https://pac-12.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    }
+   ]
+  },
+  {
+   "feed": "https://sunbeltsports.org/rss.aspx?path=football",
+   "status": "robots.txt disallows named AI agents: skipped pending an owner decision",
+   "requests": [
+    {
+     "url": "https://sunbeltsports.org/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    }
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "page": "https://sidearmsports.com/terms-of-service",
+   "status": "robots.txt disallows named AI agents: skipped pending an owner decision",
+   "requests": [
+    {
+     "url": "https://sidearmsports.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5957,
+     "sha256": "d20b84bd52eb870e81f9df27aedcc27de764335f949471c2132245ae1f32aadb"
+    }
+   ]
+  },
+  {
+   "page": "https://themw.com/staff-directory",
+   "status": "robots.txt disallows named AI agents: skipped pending an owner decision",
+   "requests": [
+    {
+     "url": "https://themw.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    }
+   ]
+  },
+  {
+   "page": "https://sunbeltsports.org/staff-directory",
+   "status": "robots.txt disallows named AI agents: skipped pending an owner decision",
+   "requests": [
+    {
+     "url": "https://sunbeltsports.org/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    }
+   ]
+  },
+  {
+   "page": "https://getsomemaction.com/staff-directory",
+   "status": "robots.txt disallows named AI agents: skipped pending an owner decision",
+   "requests": [
+    {
+     "url": "https://getsomemaction.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    }
+   ]
+  },
+  {
+   "page": "https://theamerican.org/staff-directory",
+   "status": "robots.txt disallows named AI agents: skipped pending an owner decision",
+   "requests": [
+    {
+     "url": "https://theamerican.org/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    }
+   ]
+  },
+  {
+   "page": "https://bigten.org/staff-directory",
+   "status": "robots.txt disallows named AI agents: skipped pending an owner decision",
+   "requests": [
+    {
+     "url": "https://bigten.org/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    }
+   ]
+  }
+ ],
+ "requests_made": 70
+}

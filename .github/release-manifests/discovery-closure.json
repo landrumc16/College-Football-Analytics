@@ -1,0 +1,16 @@
+{
+  "release": "Owner directive 2026-12-31 (Source Access Clarification and Operational Closure), items 1-2: discovery results preserved; conference calendars read without results count as no entry. Production collection, eligibility rules and prediction methodology unchanged",
+  "head_ref": "feat/discovery-closure",
+  "added_files": {
+    "research/discovery/run-52987147150-summary.json": "Discovery run 1 summary (metadata only), preserved before artifact expiry",
+    "research/discovery/uncovered-programs-2026-12-31-phase-2.json": "Discovery phase 2 summary (metadata, robots.txt files, terms excerpts, role mailboxes only)"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/source_coverage.py": {
+      "sha256": "f4607b31a3b55d0edba03c0b23e784b8817575d2380a1bb6e8ff2bf7c1553de8",
+      "reason": "A conference calendar read by discovery and found without results gives no entry"
+    }
+  }
+}

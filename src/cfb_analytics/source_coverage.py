@@ -71,7 +71,7 @@ def build(feeds, rights, state, report):
             'calendar': (info.get('site', '') + info.get('ics', '')) or None,
             'configured': bool(host),
             'claims_in_current_state': seen.get(host, 0) if host else 0,
-            **{k: note[k] for k in ('technical', 'permission', 'network') if k in note}}
+            **{k: note[k] for k in ('technical', 'permission', 'network', 'calendar_check') if k in note}}
 
     programs = {}
     for team in fbs:
@@ -79,8 +79,10 @@ def build(feeds, rights, state, report):
         name = conf.get(team, 'Independent')
         school = bool(feed.get('ics'))
         row = conference_rows.get(name, {})
+        # A configured calendar that a discovery run read and found to carry no results gives no entry at all.
+        checked_empty = (row.get('calendar_check') or {}).get('results_present') is False
         via_conf = 'conference copy (observed)' if row.get('claims_in_current_state') else (
-            'conference copy (configured, not observed)' if row.get('configured') else None)
+            'conference copy (configured, not observed)' if row.get('configured') and not checked_empty else None)
         note = notes.get('schools', {}).get(team, {})
         programs[team] = {
             'conference': name,

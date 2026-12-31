@@ -111,12 +111,14 @@ records the answer). Research and commercial use are asked separately, and so ar
 **Which terms apply.**
 - The Mountain West, Sun Belt and Pac-12 sites link their "Terms of Service" to `http://sidearmsports.com/terms-of-service`. So Sidearm's terms are the site terms; each conference owns its content.
 - Sidearm's privacy policy says it does not govern how client institutions use or share what they collect.
-- The terms page is still unread. sidearmsports.com does not resolve from this environment, and reading an archived copy was refused here as unauthorized access. **Owner action:** open it in a browser and record what it says about automated access, reuse of statistics and commercial use in `operations/source-rights.json` (entry "Official conference box scores", `terms`).
+- **Terms read 2026-12-31** by the discovery collector (run 52997950161). There is no clause on automated access. The terms say content is for "personal, noncommercial use" (2.1), the "Services shall be used only in a noncommercial manner" (4.2), and content may not be reproduced or distributed. These requests are therefore needed for any commercial use. See `operations/source-rights.json` and `docs/SOURCE-COVERAGE.md`.
 
 **What the sites publish (checked 2026-12-31).**
 - Box-score pages, plus an HTML print version (`/document.aspx?…&type=boxscore`). No PDF, XML or CSV download was found.
 - robots.txt allows box-score pages (it disallows `/services/` and `print=true`).
-- The Big 12, Conference USA and American sites returned HTTP 403 to this check. That was not bypassed.
+- The Big 12, Conference USA and American sites returned HTTP 403 to this check. That was not bypassed. From GitHub Actions on 2026-12-31, all three answered normally.
+
+**Verified recipients (2026-12-31).** American: `info@theamerican.org` (role mailbox in its staff directory). Every other directory lists only individual staff, or no addresses, so no personal address was kept. Use each conference office's general contact route.
 
 **How to send.** One message per conference, to the communications or media-relations contact in each site's staff
 directory, from `contact@` once outgoing mail is set up. The five drafts differ only in the salutation and the site.

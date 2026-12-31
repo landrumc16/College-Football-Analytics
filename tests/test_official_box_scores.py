@@ -65,7 +65,9 @@ def test_individual_rows_only_on_request_without_totals():
 def test_the_current_register_permits_nothing_and_acquisition_makes_no_request():
     for purpose in obs.PURPOSES:
         assert obs.eligibility(purpose)['eligible'] is False
-        assert 'not established' in obs.eligibility(purpose)['reason']
+        # Terms were read 2026-12-31 (no automated-access clause; noncommercial-use clauses); the class stays
+        # unresolved pending the owner decision, so the class is what refuses.
+        assert 'class unresolved' in obs.eligibility(purpose)['reason']
     def opener(*a, **k):
         raise AssertionError('no request may be made')
     with pytest.raises(PermissionError, match='not permitted for research'):
