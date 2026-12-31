@@ -17,13 +17,17 @@ SCHEDULE = [GAME]
 FIRST = KICKOFF + timedelta(hours=4)
 
 
+DUKE = 'https://goduke.com/calendar.ashx/calendar.ics?sport_id=5'
+ACC = 'https://theacc.com/calendar.ashx/calendar.ics?sport_id=3'           # republishes Duke's own entry
+ARIZONA = 'https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3'
+# The original entry behind each calendar, as official_feeds records it (source_independence.py).
+UPSTREAM = {DUKE: 'Duke', ACC: 'Duke', ARIZONA: 'Arizona'}
+
+
 def official(url, home, away):
     return {'url': url, 'publisher': '/'.join(url.split('/')[:3]), 'home_score': home, 'away_score': away,
-            'published_at': None, 'attribution': None, 'overtime': False, 'final_stated': True, 'game_date': '2026-12-26'}
-
-
-DUKE = 'https://goduke.com/calendar.ashx/calendar.ics?sport_id=5'
-ACC = 'https://theacc.com/calendar.ashx/calendar.ics?sport_id=3'
+            'published_at': None, 'attribution': None, 'overtime': False, 'final_stated': True, 'game_date': '2026-12-26',
+            **({'upstream': UPSTREAM[url]} if url in UPSTREAM else {})}
 
 
 def researcher(*claims):
@@ -51,7 +55,7 @@ def test_second_official_publisher_makes_the_final_authoritative_without_cfbd():
     state, attempts = single_source_state()
     later = FIRST + timedelta(hours=4)
     assert [g['game_id'] for g in ar.corroboration_due(SCHEDULE, state, later, attempts)] == [GAME['game_id']]
-    rows, ledger, attempts = ar.research_round(SCHEDULE, state, researcher(official(DUKE, 24, 14), official(ACC, 24, 14)),
+    rows, ledger, attempts = ar.research_round(SCHEDULE, state, researcher(official(DUKE, 24, 14), official(ARIZONA, 24, 14)),
                                                later, attempts=attempts, adapter='official_feeds')
     assert [(d['decision'], d['tier'], d['corroboration']) for d in ledger] == [('publish', 'two_source', True)]
     assert attempts['corroborate:' + str(GAME['game_id'])]['count'] == 1
@@ -61,8 +65,8 @@ def test_second_official_publisher_makes_the_final_authoritative_without_cfbd():
     assert event['verified_by'] == 'two_official_sources' and event['verified_at'] == later.isoformat()
     assert event['statistics_verified'] is False and event['statistics_pending'] is True
     assert event['reconciliation'] == {'status': 'awaiting_cfbd_statistics'}
-    assert event['score_confirmation'] == {'tier': 'two_official_sources', 'publishers': ['goduke.com', 'theacc.com'],
-                                           'confirmed_at': later.isoformat()}
+    assert event['score_confirmation'] == {'tier': 'two_official_sources', 'publishers': ['arizonawildcats.com', 'goduke.com'],
+                                           'entries': ['entry:Arizona', 'entry:Duke'], 'confirmed_at': later.isoformat()}
     public = public_snapshot(state, SCHEDULE)
     shown = public['events'][0]
     assert shown['display']['label'] == 'Verified Final — Two Official Sources'
@@ -75,7 +79,7 @@ def test_second_official_publisher_makes_the_final_authoritative_without_cfbd():
 def test_a_disagreeing_or_lone_second_report_never_replaces_the_shown_score():
     state, attempts = single_source_state()
     later = FIRST + timedelta(hours=4)
-    rows, ledger, _ = ar.research_round(SCHEDULE, state, researcher(official(DUKE, 24, 14), official(ACC, 24, 17)), later,
+    rows, ledger, _ = ar.research_round(SCHEDULE, state, researcher(official(DUKE, 24, 14), official(ARIZONA, 24, 17)), later,
                                         attempts=attempts, adapter='official_feeds')
     assert rows == [] and ledger[0]['decision'] == 'conflict'
     rows, ledger, _ = ar.research_round(SCHEDULE, state, researcher(official(DUKE, 24, 14)), later, attempts=attempts,
@@ -105,7 +109,7 @@ def test_corroboration_is_bounded_and_skips_settled_games():
 def test_cfbd_reconciliation_supersedes_the_official_confirmation():
     state, attempts = single_source_state()
     later = FIRST + timedelta(hours=4)
-    rows, _, _ = ar.research_round(SCHEDULE, state, researcher(official(DUKE, 24, 14), official(ACC, 24, 14)), later,
+    rows, _, _ = ar.research_round(SCHEDULE, state, researcher(official(DUKE, 24, 14), official(ARIZONA, 24, 14)), later,
                                    attempts=attempts, adapter='official_feeds')
     state = publish(state, rows)
     cfbd = {'kind': 'game_final', 'status': 'final', 'game_id': GAME['game_id'], 'home': 'Arizona', 'away': 'Duke',
@@ -116,7 +120,7 @@ def test_cfbd_reconciliation_supersedes_the_official_confirmation():
     assert event['status'] == 'confirmed' and event['model_ingestion_allowed'] is True and 'score_confirmation' not in event
     assert event['reconciliation'] == {'status': 'cfbd_agreed', 'reconciled_at': cfbd['observed_at']}
     assert event['independent_verification'] == {'home_score': 24, 'away_score': 14, 'verified_at': later.isoformat(),
-                                                 'source': DUKE, 'publishers': ['goduke.com', 'theacc.com']}
+                                                 'source': ARIZONA, 'publishers': ['arizonawildcats.com', 'goduke.com']}
     assert event['verified_by'] == 'two_official_sources'           # so a later CFBD change is reviewed, not applied
     assert public_snapshot(agreed, SCHEDULE)['events'][0]['display']['label'] == 'Verified Final'
 
@@ -124,7 +128,7 @@ def test_cfbd_reconciliation_supersedes_the_official_confirmation():
 def verified_state():
     state, attempts = single_source_state()
     later = FIRST + timedelta(hours=4)
-    rows, _, _ = ar.research_round(SCHEDULE, state, researcher(official(DUKE, 24, 14), official(ACC, 24, 14)), later,
+    rows, _, _ = ar.research_round(SCHEDULE, state, researcher(official(DUKE, 24, 14), official(ARIZONA, 24, 14)), later,
                                    attempts=attempts, adapter='official_feeds')
     return publish(state, rows), later
 
@@ -144,10 +148,10 @@ def test_cfbd_disagreement_is_reviewed_not_assumed_correct():
     review = transition(state, cfbd_row(later + timedelta(days=1), 27), SCHEDULE, CFBD_SOURCES, authoritative=True)
     event = review['events'][0]
     assert (event['status'], event['home_score'], event['away_score']) == ('disputed', 24, 14)
-    assert event['model_ingestion_allowed'] is False and event['source'] == DUKE
+    assert event['model_ingestion_allowed'] is False and event['source'] == ARIZONA
     assert event['reconciliation']['status'] == 'cfbd_disagrees_under_review'
     assert [(e['source'], e['home_score']) for e in event['competing_evidence']] == [('cfbd', 27)]
-    assert event['independent_verification']['publishers'] == ['goduke.com', 'theacc.com']
+    assert event['independent_verification']['publishers'] == ['arizonawildcats.com', 'goduke.com']
     public = public_snapshot(review, SCHEDULE)
     assert public['events'][0]['display']['label'] == 'Final Under Review — Sources Disagree'
     assert 'CFBD reports 14–27' in public['events'][0]['display']['note']
@@ -174,7 +178,7 @@ def test_review_closes_only_when_the_sources_agree():
     assert [e['home_score'] for e in event['competing_evidence']] == [27, 24]
     # Or two official publishers revise to CFBD's score: CFBD's score becomes the authoritative correction.
     two = {**cfbd_row(later + timedelta(days=2), 27), 'source': ACC, 'confirmation_tier': 'two_source',
-           'evidence': [{'family': f, 'official_final': True, 'vetted': True} for f in ('goduke.com', 'theacc.com')]}
+           'evidence': [{'family': f, 'official_final': True, 'vetted': True} for f in ('arizonawildcats.com', 'goduke.com')]}
     sources = {ACC: 'official_feed', **CFBD_SOURCES}
     corrected = transition(review, two, [dict(GAME, completed=True, home_score=27, away_score=14)], sources)
     event = corrected['events'][0]
@@ -187,7 +191,7 @@ def test_review_closes_only_when_the_sources_agree():
 def test_a_later_disagreeing_official_report_disputes_but_never_replaces_a_verified_final():
     state, attempts = single_source_state()
     later = FIRST + timedelta(hours=4)
-    rows, _, _ = ar.research_round(SCHEDULE, state, researcher(official(DUKE, 24, 14), official(ACC, 24, 14)), later,
+    rows, _, _ = ar.research_round(SCHEDULE, state, researcher(official(DUKE, 24, 14), official(ARIZONA, 24, 14)), later,
                                    attempts=attempts, adapter='official_feeds')
     state = publish(state, rows)
     other = dict(rows[0], home_score=24, away_score=17, observed_at=(later + timedelta(hours=1)).isoformat())
@@ -200,7 +204,7 @@ def test_feed_contract_accepts_the_independently_verified_final():
     """The page's fail-closed parser accepts 'confirmed' only with a verification time; the event carries one."""
     state, attempts = single_source_state()
     later = FIRST + timedelta(hours=4)
-    rows, _, _ = ar.research_round(SCHEDULE, state, researcher(official(DUKE, 24, 14), official(ACC, 24, 14)), later,
+    rows, _, _ = ar.research_round(SCHEDULE, state, researcher(official(DUKE, 24, 14), official(ARIZONA, 24, 14)), later,
                                    attempts=attempts, adapter='official_feeds')
     shown = json.loads(json.dumps(public_snapshot(publish(state, rows), SCHEDULE)))['events'][0]
     assert shown['status'] == 'confirmed' and shown['verified_at'] and shown['model_ingestion_allowed'] is True
@@ -223,7 +227,7 @@ def test_under_review_two_official_publishers_revising_to_cfbd_are_published_as_
     review = transition(state, cfbd_row(later + timedelta(days=1), 27), SCHEDULE, CFBD_SOURCES, authoritative=True)
     completed = [dict(GAME, completed=True, home_score=27, away_score=14)]
     at = later + timedelta(days=1, hours=1)
-    rows, ledger, _ = ar.research_round(completed, review, researcher(official(DUKE, 27, 14), official(ACC, 27, 14)), at,
+    rows, ledger, _ = ar.research_round(completed, review, researcher(official(DUKE, 27, 14), official(ARIZONA, 27, 14)), at,
                                         adapter='official_feeds')
     assert [(d['decision'], d['corroboration']) for d in ledger] == [('publish', True)]
     sources = {**ar.authorized_sources({'enabled': True, 'adapters': {'official_feeds': True}}, rows), **CFBD_SOURCES}
@@ -231,6 +235,28 @@ def test_under_review_two_official_publishers_revising_to_cfbd_are_published_as_
     assert (event['status'], event['home_score']) == ('corrected', 27)
     assert event['reconciliation']['status'] == 'official_sources_agree_with_cfbd'
     # A third score from the officials is neither the shown score nor CFBD's: not published.
-    rows, ledger, _ = ar.research_round(completed, review, researcher(official(DUKE, 30, 14), official(ACC, 30, 14)), at,
+    rows, ledger, _ = ar.research_round(completed, review, researcher(official(DUKE, 30, 14), official(ARIZONA, 30, 14)), at,
                                         adapter='official_feeds')
     assert rows == [] and ledger[0]['decision'] == 'corroboration_pending'
+
+
+def test_a_conference_copy_of_the_same_schools_entry_is_not_a_second_source():
+    """Production evidence (2026-12-31): the ACC calendar republishes each member's own entry ("[L] Football Louisville
+    vs Auburn", "L 17-61", Louisville's radio and tickets). Duke's calendar and the ACC's copy are one entry."""
+    state, attempts = single_source_state()
+    later = FIRST + timedelta(hours=4)
+    rows, ledger, attempts = ar.research_round(SCHEDULE, state, researcher(official(DUKE, 24, 14), official(ACC, 24, 14)),
+                                               later, attempts=attempts, adapter='official_feeds')
+    assert [(d['decision'], d['tier']) for d in ledger if d['decision'] != 'corroboration_pending'] in ([], [('publish', 'official')])
+    state = publish(state, rows)
+    assert state['events'][0]['status'] == 'provisional' and 'verified_by' not in state['events'][0]
+
+
+def test_a_provisional_final_is_re_read_every_two_minutes_at_first_then_every_three_hours():
+    state, attempts = single_source_state()
+    gid = str(GAME['game_id'])
+    soon = FIRST + timedelta(minutes=3)
+    assert [g['game_id'] for g in ar.corroboration_due(SCHEDULE, state, soon, {'corroborate:' + gid: {'last': FIRST.isoformat(), 'count': 1}})]
+    late = {'corroborate:' + gid: {'last': FIRST.isoformat(), 'count': ar.CORROBORATION_FAST_ATTEMPTS}}
+    assert ar.corroboration_due(SCHEDULE, state, soon, late) == []
+    assert ar.corroboration_due(SCHEDULE, state, FIRST + timedelta(hours=3, minutes=1), late)

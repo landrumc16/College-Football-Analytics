@@ -118,3 +118,16 @@ def test_metrics_are_measured_from_the_production_history_and_label_what_is_not_
     assert m['independent_lead_over_cfbd_minutes'] == {'status': 'measured', 'games': 1, 'median': 720.0}
     assert m['verified_result_to_analytical_update']['status'] == 'not_yet_observed'
     assert m['historical_completeness']['no_drives'] == 2 and 'final_to_publication' not in m
+
+
+def test_verification_speed_excludes_the_activation_backlog_and_withdrawn_verifications():
+    def item(gid, at, verified=None):
+        return {'authoritative': False, 'observation': {'game_id': gid, 'home_score': 1, 'away_score': 0, 'observed_at': at},
+                'result': {'verified_by': verified}}
+    state = {'events': [], 'history': [item(1, '2026-12-20T05:00:00+00:00'), item(1, '2026-12-30T21:00:00+00:00', INDEPENDENT),
+                                       item(2, '2027-09-05T03:00:00+00:00'), item(2, '2027-09-05T03:06:00+00:00', INDEPENDENT),
+                                       item(3, '2027-09-05T03:00:00+00:00', INDEPENDENT)],
+             'independence_reviews': [{'game_id': 3, 'decision': 'withdrawn'}]}
+    m = ir.metrics(state)['first_report_to_independent_verification_minutes']
+    assert (m['games'], m['median'], m['within_10_minutes']) == (1, 6.0, 1)
+    assert ir.metrics(state)['independence']['withdrawn_single_entry'] == 1

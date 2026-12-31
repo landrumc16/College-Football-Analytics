@@ -52,7 +52,8 @@ def test_two_official_publishers_verify_and_one_stays_pending():
     found = by_pair(games)
     assert errors == []
     ttu = found[frozenset(('Texas Tech', 'Utah'))]
-    assert ttu['status'] == 'verified' and len(ttu['sources']) == 3   # both schools and the Big 12 office
+    assert ttu['status'] == 'verified' and len({x['publisher'] for x in ttu['sources']}) == 3   # both schools and the Big 12
+    assert {x['entry'] for x in ttu['sources']} == {'Texas Tech', 'Utah'}       # two independent entries (the Big 12 copies both)
     assert ttu['label'] == 'Edward Jones Big 12 Championship' and ttu['neutral_site']
     assert ttu['start_date'] == '2026-12-05T01:00:00Z' and ttu['venue'].startswith('Arlington, Texas')
     assert found[frozenset(('Georgia', 'Texas'))]['status'] == 'verified'
@@ -97,3 +98,13 @@ def test_outside_bowl_window_makes_no_requests(monkeypatch, capsys):
     monkeypatch.setattr(pf, 'collect', lambda *a, **k: (_ for _ in ()).throw(AssertionError('no requests')))
     assert pf.main(['--start', '2030-12-07', '--end', '2031-01-31']) == 0
     assert 'skipped' in capsys.readouterr().out
+
+
+def test_a_school_and_its_conferences_copy_of_the_same_entry_stay_pending():
+    """A conference calendar republishes its member's own entry (2026-12-31 evidence): one entry, not two sources."""
+    pages = dict(PAGES)
+    del pages['https://utah.example/cal.ics']
+    pages['https://big12.example/cal.ics'] = ics(('20261205T010000Z', 'Football Texas Tech vs  Utah', ''))
+    games, _, _ = pf.collect(TEAMS, feeds=FEEDS, conferences=CONF, fetch=pages.__getitem__,
+                             start=date(2026, 12, 4), end=date(2026, 12, 13))
+    assert by_pair(games)[frozenset(('Texas Tech', 'Utah'))]['status'] == 'pending'

@@ -67,3 +67,31 @@ def test_the_committed_historical_records_have_no_score_inconsistency():
     committed = json.loads((ROOT / 'research/retrospective/data-integrity.json').read_text())
     assert {k: v['findings'] for k, v in committed['summary'].items() if k != 'independent_final_conflict'} == \
            {k: v['findings'] for k, v in doc['summary'].items() if k != 'independent_final_conflict'}
+
+
+def test_findings_are_registered_in_the_library_once_per_check_and_updated_in_place(tmp_path):
+    ledger = tmp_path / 'findings.json'
+    ledger.write_text(json.dumps({'findings': [], 'summary': {}, 'schema': 'cfa-library-findings/1'}))
+    rows = [row('1', 'A', 'B', 21, 14, drive_pts=28), row('1', 'B', 'A', 14, 21)]
+    doc = {'generated_at': '2026-12-31T05:00:00+00:00', 'findings': di.check_rows(rows), 'definitions': di.DEFINITIONS,
+           'summary': {c: {'classification': k, 'ratings_input': r, 'meaning': m,
+                           'findings': sum(f['check'] == c for f in di.check_rows(rows)), 'by_season': {}}
+                       for c, (k, r, m) in di.CHECKS.items()}}
+    first = di.register(doc, ledger)
+    found = {f['id']: f for f in first['findings']}
+    drive = found['LAF-integrity-drive_points_exceed_score']
+    assert drive['status'] == 'classify' and drive['affected_records'] == ['cfa:game:2026:1']
+    assert [h['stage'] for h in drive['history']] == ['detect', 'investigate', 'classify']
+    assert drive['correction_priority'] == 3 and 'points_per_drive' in drive['affected_metrics']
+    assert found['LAF-integrity-definition-sacks']['status'] == 'close'
+    assert first['summary']['findings'] == len(first['findings']) == 5
+    again = di.register(dict(doc, generated_at='2026-12-31T06:00:00+00:00'), ledger)
+    assert len(again['findings']) == 5 and {f['id']: f for f in again['findings']}['LAF-integrity-drive_points_exceed_score']['history'] == drive['history']
+
+
+def test_studies_can_look_up_the_known_limitations_of_a_metric():
+    doc = {'findings': [{'season': 2019, 'game_id': '9', 'team': 'A', 'check': 'possession_implausible'},
+                        {'season': 2019, 'game_id': '8', 'team': 'B', 'check': 'epa_missing'}]}
+    out = di.limitations('possession', doc)
+    assert out['team_games'] == [{'season': 2019, 'game_id': '9', 'team': 'A'}] and 'not proven errors' in out['note']
+    assert [g['game_id'] for g in di.limitations('epa', doc)['team_games']] == ['8']

@@ -1,0 +1,43 @@
+{
+  "release": "Owner directive (2026-12-31, Independent Data Acquisition \u2014 Operational Refinement): evidence-based source independence, faster second-source verification, integrity findings in the library. Prediction methodology unchanged",
+  "head_ref": "feat/source-independence",
+  "added_files": {
+    "src/cfb_analytics/source_independence.py": "Source independence by original entry, with a logged review of published finals (withdraw single-entry verifications; verify from stored two-entry evidence)"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/ai_research.py": {
+      "sha256": "82a5b61bed834ede8282e01119bf67e2ed4114348dfff65477b7efaa5bb9c1ae",
+      "reason": "Independence counts original entries (source_key); a provisional final is re-read at the 2-minute official cadence for two hours, then every 3 hours"
+    },
+    "src/cfb_analytics/official_feeds.py": {
+      "sha256": "19d9b991d7784e1b0c5e4d5aa5421a7d48871aca1e96f39209e77531bb99e5f6",
+      "reason": "Official claims name their upstream entry: the school whose schedule entry it is (a conference calendar copies its member)"
+    },
+    "src/cfb_analytics/rapid_results.py": {
+      "sha256": "98cefe9b8731b9331b8d084e57cc0cf032819a034c3ac81bbb076bf0af576d0f",
+      "reason": "Score confirmation counts independent original entries, not websites"
+    },
+    "src/cfb_analytics/rapid_results_cli.py": {
+      "sha256": "64ed2d779d62552d7872ce41982914da9e6296d996f1ebdf0a8d640dcb7dcaa4",
+      "reason": "Applies the independence review to already-published finals on every publication (no network)"
+    },
+    "src/cfb_analytics/independent_results.py": {
+      "sha256": "092d07816e19649281896cbbed868213aced40831e435a8651b0bc013a1a013e",
+      "reason": "Metrics: independence decisions and first-report-to-verification time, excluding the activation backlog and withdrawn verifications"
+    },
+    "src/cfb_analytics/data_integrity.py": {
+      "sha256": "0cb846a30b59078b9419941a31f38abb77d33db667b205d40513f86594d4a0e4",
+      "reason": "Registers integrity findings in the Master Knowledge Library and gives studies per-metric limitations with correction priorities"
+    },
+    "src/cfb_analytics/postseason_feeds.py": {
+      "sha256": "1fb245bc8a7cab5ca4132d92b29b267572fb9dd78e7d0816224092f8b17ea442",
+      "reason": "Postseason pairings verified by two independent original entries; a conference copy stands in for its member"
+    },
+    "data/knowledge/library/findings.json": {
+      "sha256": "091658cef7c94e67c4f25bea6f32457c8a6ba2998ab416a073bbd01481934366",
+      "reason": "Integrity findings filed in the library lifecycle (classified, awaiting evidence-based correction); definition differences recorded and closed; summary recomputed from the findings"
+    }
+  }
+}
