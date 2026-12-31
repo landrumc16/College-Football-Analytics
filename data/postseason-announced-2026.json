@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-31T10:25:16.868727+00:00",
+ "retrieved_at": "2026-12-31T22:03:40.605184+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -193,6 +193,11 @@
      "publisher": "https://big12sports.com",
      "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
      "entry": "BYU"
+    },
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Indiana"
     }
    ]
   },
@@ -656,6 +661,11 @@
      "publisher": "https://theacc.com",
      "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
      "entry": "North Carolina"
+    },
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Illinois"
     }
    ]
   },
@@ -1021,6 +1031,11 @@
     {
      "publisher": "https://uwbadgers.com",
      "url": "https://uwbadgers.com/calendar.ashx/calendar.ics?sport_id=1",
+     "entry": "Wisconsin"
+    },
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
      "entry": "Wisconsin"
     }
    ]
