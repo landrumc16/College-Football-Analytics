@@ -44,11 +44,11 @@
       "eligibility_basis": "public_fact_terms_unread"
     },
     "Official athletics calendars": {
-      "class": "unrestricted_fact",
+      "class": "research_only",
       "facts": "Final scores and kickoff times of public games",
       "expression": "None used: we publish the score and a link to the school's own page",
       "automated_acquisition": "Public ICS/RSS calendar feeds, published for automated subscription; robots.txt checked, paced reads (operations/official-feeds.json)",
-      "contract": "Site terms (most are Sidearm Sports sites) not read; not reachable from the review environment",
+      "contract": "Sidearm Sports terms of service (read 2026-12-31; every verified school and conference calendar is a Sidearm site): content \"intended for your personal, noncommercial use\" (2.1); \"The Services shall be used only in a noncommercial manner\" (4.2); no reproduction or distribution of content. Game results are facts, and no expression is used, but the contract binds the Institute as the user of the service, and passing a result through the Institute does not lift that restriction.",
       "database_redistribution": "Not applicable: individual results",
       "internal_policy": "A final stated by two independent official publishers is authoritative (docs/SCORE-CONFIRMATION.md); one publisher stays provisional. Precautionary review of the Sidearm terms",
       "legal_question": "Q4",
@@ -61,11 +61,11 @@
           "You may not modify, publish, transmit, participate in the transfer or sale of, reproduce (except as provided in Section 2.3), create new works from, distribute, perform, display, or in any way exploit, any of the Content or the Services (including software) in whole or in part.",
           "4.2 The Services shall be used only in a noncommercial manner."
         ],
-        "consequence": "Collection under robots.txt is not restricted by these terms. Commercial use of the services is: whether stating game results (facts) learned from a Sidearm-hosted site in an advertising-supported product is consistent with 4.2 is an owner/legal decision (Q4). Until decided, the eligibility basis is unchanged and no commercial publication rule is loosened.",
+        "consequence": "Collection under robots.txt is not restricted. Commercial use is: under the eligibility basis \"public_fact_terms_unread\" (\"a reading that finds a restriction changes the class\"), the class became research_only on 2026-12-31. The Institute keeps and uses these results; the commercial copy shows a result only when a commercially authorized source confirms it (publication rule official-result-confirmed-by-cfbd). Q4 stays open: written permission or a legal reading that the clauses do not reach stated facts would change the class back, by owner decision.",
         "excerpts_file": "research/discovery/uncovered-programs-2026-12-31-phase-2.json",
-        "note": "2026-12-31: Sidearm terms read by the discovery collector (run 52997950161). No automated-access clause; personal, noncommercial use and no reproduction or distribution of content (2.1, 4.2). Eligibility basis unchanged pending the owner decision (Q4)."
+        "note": "2026-12-31: Sidearm terms read (run 52997950161): no automated-access clause; noncommercial-use clauses 2.1 and 4.2. Class research_only from 2026-12-31 under the eligibility-basis rule."
       },
-      "eligibility_basis": "public_fact_terms_unread"
+      "eligibility_basis": "research_only"
     },
     "SportsDataverse": {
       "class": "commercially_authorized",
@@ -193,6 +193,11 @@
       "id": "poll-reconciled-by-cfbd",
       "applies_to": "poll snapshot (a JSON object with poll_weeks)",
       "rule": "For each poll (ap, coaches, cfp): if its {poll}_publisher is not commercially eligible and {poll}_verification is cfbd_reconciled, the published ranks are exactly CFBD's (poll_refresh.reconcile_with_cfbd keeps a free publication only when every row agrees, and otherwise replaces it with CFBD's), so the commercial copy credits CollegeFootballData. Otherwise the commercial copy withholds that poll: its list becomes empty and {poll}_withheld gives the reason. Institute data is never changed."
+    },
+    {
+      "id": "official-result-confirmed-by-cfbd",
+      "applies_to": "game results (fast-results events; postseason games[].result)",
+      "rule": "A result whose provenance names an ineligible publisher (official athletics calendars since 2026-12-31) is shown in the commercial copy only when a commercially authorized source confirmed the same score: an event whose source is CFBD, confirmed or corrected, with no statistics taken from the official feed, keeps its score and has its first-report provenance credited to that source. Otherwise the event is withheld (results_withheld lists it), and a postseason result is withheld with its game-level scores. Institute data is never changed."
     }
   ],
   "eligibility_bases": {
@@ -257,7 +262,14 @@
       "SEC": {
         "technical": "No calendar feed configured: secsports.com is not a Sidearm site; an HTML all-teams schedule page exists (/all-teams-schedule), no ICS found.",
         "permission": "robots.txt allows general crawlers (User-agent *) but disallows anthropic-ai, ChatGPT-User, CCBot and other AI agents. This session therefore read no SEC content beyond robots.txt (one home-page request was made before the rule was read; it was discarded). Whether the institution's own identified crawler may read the schedule page is an owner decision.",
-        "network": "Reachable from this session and from GitHub Actions."
+        "network": "Reachable from this session and from GitHub Actions.",
+        "terms": {
+          "status": "read",
+          "read": "2026-12-31, discovery phase 3 (run 53030129336): secsports.com links to https://disneytermsofuse.com/english/",
+          "automated_access": "Prohibited: \"access, monitor, copy or extract the Disney Products using a robot, spider, script, or other automated means, including ... data mining or web scraping\".",
+          "commercial_use": "Prohibited: \"use the Disney Products for any commercial or business-related use\"; \"for your personal, noncommercial use\".",
+          "consequence": "No automated acquisition from SEC Network / secsports.com sites, for any purpose. SEC member schools stay without an own entry unless their own sites (non-Disney) are authorized."
+        }
       },
       "Big Ten": {
         "technical": "Sidearm calendar configured; no Big Ten claims appear in the current production state, even for games that needed one (Iowa at Tennessee, Virginia at Northwestern, Arizona State at Washington).",
@@ -471,6 +483,14 @@
         "requests": 108,
         "summary": "research/discovery/uncovered-programs-2026-12-31-phase-2.json",
         "code": "branch discovery/uncovered-programs-2026-12-31 at 4cae71c3 (src/cfb_analytics/source_discovery.py)"
+      },
+      {
+        "run": "53030129336",
+        "date": "2026-12-31",
+        "rule": "phase 2 rule; Coaches Poll feed check, general contact routes, SEC terms",
+        "requests": 31,
+        "summary": "research/discovery/operational-transition-2026-12-31-phase-3.json",
+        "code": "branch discovery/uncovered-programs-2026-12-31 at f77aff71"
       }
     ]
   }
