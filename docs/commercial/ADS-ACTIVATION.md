@@ -40,6 +40,10 @@ The message runs with the AdSense script. The site's own PostHog consent prompt 
    - The commercial gateway (`scripts/commercial_gateway.py`, run by the Cloudflare mirror) re-credits or withholds ineligible material in the commercial copy. Its receipt `commercial-gateway-receipt.json` must show `"unhandled": []`.
    - Then set `"advertising_active": true` in `operations/commercial-mode.json`. CI then requires the commercial copy to be clean, and the mirror fails before deployment if anything is unhandled.
    - Written NCAA permission (`NCAA_COM_AUTHORIZED`) is optional: without it, NCAA.com is simply not used commercially.
+   - Since 2026-12-31, official-calendar results that CFBD has not confirmed are withheld from the commercial copy:
+     `results_withheld` in `fast-results.json`, and `result_withheld` or `pairings_withheld` in `postseason-2026.json`.
+     Their game-level scores are blanked. **Before activation, check in the browser how the app shows a completed
+     game whose score is withheld** (Home, Playoffs, Teams). The Institute site is unaffected.
 3. **Review submission:** the owner submits the site in AdSense, which checks the existing `google-adsense-account` meta tag.
 4. **Code activation (after approval):**
    - copy `ads/adsLoader.ts`, `ads/AdSlot.tsx`, `ads/placements.ts` and `ads/consentControls.ts` into `web/src` (consent controls into About & Privacy), and `ads/ads.txt` into `web/public`;

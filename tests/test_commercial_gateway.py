@@ -212,3 +212,46 @@ def test_knowledge_releases_verified_from_ncaa_are_withheld_so_the_app_uses_the_
     out, actions = gw.transform(facts, BLOCKED)
     assert list(out["rankings"]["latest"]) == ["Coaches Poll"]
     assert out["rankings"]["latest_withheld"] == ["AP Top 25", "CFP Rankings"] and gw.findings(out, BLOCKED) == []
+
+
+# Sidearm terms read 2026-12-31: noncommercial-use clauses, so official calendars are research_only.
+def test_official_calendars_are_research_only_after_the_terms_reading():
+    entry = RIGHTS["publishers"]["Official athletics calendars"]
+    assert entry["terms"]["status"] == "read" and entry["class"] == "research_only"
+    assert "Official athletics calendars" in BLOCKED
+    assert any(r["id"] == "official-result-confirmed-by-cfbd" for r in RIGHTS["publication_rules"])
+
+
+def test_official_only_results_are_withheld_and_cfbd_confirmed_results_credited():
+    official = "https://goairforcefalcons.com/calendar.ashx/calendar.ics?sport_id=4"
+    cfbd = "https://api.collegefootballdata.com/games"
+    fast = {"events": [
+        {"game_id": 1, "source": cfbd, "statistics_source": official, "status": "confirmed", "model_ingestion_allowed": True,
+         "basic_stats": {}, "home_score": 21, "away_score": 14},
+        {"game_id": 2, "source": official, "statistics_source": official, "status": "confirmed",
+         "verified_by": "two_official_sources", "model_ingestion_allowed": True, "basic_stats": {}},
+        {"game_id": 3, "source": cfbd, "statistics_source": cfbd, "status": "confirmed", "model_ingestion_allowed": True}]}
+    before = json.dumps(fast, sort_keys=True)
+    out, actions = gw.transform(fast, BLOCKED)
+    assert json.dumps(fast, sort_keys=True) == before                      # Institute data is never changed
+    assert [e["game_id"] for e in out["events"]] == [1, 3] and out["events"][0]["statistics_source"] == cfbd
+    assert out["results_withheld"]["games"] == [2] and gw.findings(out, BLOCKED) == []
+    post = {"games": [{"game_id": 9, "home_score": 29, "away_score": 23, "completed": True,
+                       "result": {"status": "confirmed", "source": official}},
+                      {"game_id": 8, "home_score": 30, "away_score": 3, "completed": True}]}
+    out, actions = gw.transform(post, BLOCKED)
+    assert "result" not in out["games"][0] and out["games"][0]["home_score"] is None and out["games"][0]["result_withheld"]
+    assert out["games"][1]["home_score"] == 30 and gw.findings(out, BLOCKED) == []
+
+
+def test_official_only_pairings_are_withheld_from_the_commercial_copy():
+    official = "https://meangreensports.com/calendar.ashx/calendar.ics?sport_id=2"
+    post = {"games": [{"game_id": "calendar-2026-Utah-Miami-(FL)-2026-12-31", "home": "Miami (FL)", "away": "Utah"},
+                      {"game_id": 401, "home": "Tulsa", "away": "Kennesaw State"}]}
+    out, _ = gw.transform(post, BLOCKED)
+    assert [g["game_id"] for g in out["games"]] == [401] and out["pairings_withheld"]["games"]
+    announced = {"window": {}, "games": [{"home": "Buffalo", "away": "North Texas", "sources": [{"url": official}]},
+                                         {"home": "A", "away": "B", "sources": [{"url": official},
+                                                                                 {"url": "https://api.collegefootballdata.com/games"}]}]}
+    out, _ = gw.transform(announced, BLOCKED)
+    assert [g["home"] for g in out["games"]] == ["A"]

@@ -118,7 +118,7 @@ records the answer). Research and commercial use are asked separately, and so ar
 - robots.txt allows box-score pages (it disallows `/services/` and `print=true`).
 - The Big 12, Conference USA and American sites returned HTTP 403 to this check. That was not bypassed. From GitHub Actions on 2026-12-31, all three answered normally.
 
-**Verified recipients (2026-12-31).** American: `info@theamerican.org` (role mailbox in its staff directory). Every other directory lists only individual staff, or no addresses, so no personal address was kept. Use each conference office's general contact route.
+**Verified recipients (2026-12-31).** American: `info@theamerican.org` (role mailbox in its staff directory). Every other directory lists only individual staff, or no addresses, so no personal address was kept. Use each conference office's general contact route. Discovery phase 3 (2026-12-31) found no contact link in the raw HTML of the Mountain West, Sun Belt, MAC or Big Ten home pages, which are rendered by script. Confirm each office's contact page or main line in a browser before sending. These requests are now needed for any commercial use of these conferences' results; until permission is recorded, the commercial copy shows such results only once CFBD confirms them.
 
 **How to send.** One message per conference, to the communications or media-relations contact in each site's staff
 directory, from `contact@` once outgoing mail is set up. The five drafts differ only in the salutation and the site.

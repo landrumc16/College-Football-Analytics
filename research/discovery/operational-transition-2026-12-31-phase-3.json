@@ -1,0 +1,418 @@
+{
+ "schema": "source-discovery/3",
+ "request": "operational-transition-2026-12-31-phase-3",
+ "user_agent": "cfb-analytics-discovery/1.0 (+https://github.com/landrumc16/College-Football-Analytics)",
+ "access_rule": "robots.txt groups naming this collector, else the general * group, govern; groups naming AI training or search agents are recorded, not applied to this conventional collector. Unreadable robots, 401/403/429/5xx or a bot-challenge page: no request. Conference terms are read first; a clause restricting automated access stops the site before any content request. HTTP 403 and other refusals are recorded, never retried.",
+ "poll_feeds": [
+  {
+   "feed": "https://theacc.com/rss.aspx?path=football",
+   "status": "probed",
+   "items": 10,
+   "coaches_poll_items": 0,
+   "ranks_stated": [],
+   "requests": [
+    {
+     "url": "https://theacc.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://theacc.com/rss.aspx?path=football",
+     "status": 200,
+     "content_type": "application/rss+xml; charset=utf-8",
+     "bytes": 16314,
+     "sha256": "7e4365bbe25dee4a2ed037f42da6b4a09e87d528b9b806016b5c9fff2c19e59c"
+    }
+   ],
+   "robots_checked": true
+  },
+  {
+   "feed": "https://theamerican.org/rss.aspx?path=football",
+   "status": "probed",
+   "items": 10,
+   "coaches_poll_items": 0,
+   "ranks_stated": [],
+   "requests": [
+    {
+     "url": "https://theamerican.org/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://theamerican.org/rss.aspx?path=football",
+     "status": 200,
+     "content_type": "application/rss+xml; charset=utf-8",
+     "bytes": 14660,
+     "sha256": "6af9a2185604374ffd5f9be12cdbbb9b2a34bd2a917967c640c89cc9e3938335"
+    }
+   ],
+   "robots_checked": true
+  },
+  {
+   "feed": "https://big12sports.com/rss.aspx?path=football",
+   "status": "probed",
+   "items": 10,
+   "coaches_poll_items": 0,
+   "ranks_stated": [],
+   "requests": [
+    {
+     "url": "https://big12sports.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://big12sports.com/rss.aspx?path=football",
+     "status": 200,
+     "content_type": "application/rss+xml; charset=utf-8",
+     "bytes": 15253,
+     "sha256": "f8662d666be17b79ec67fb4155e42df7f48002b7305536560aa38634593d60ea"
+    }
+   ],
+   "robots_checked": true
+  },
+  {
+   "feed": "https://bigten.org/rss.aspx?path=football",
+   "status": "probed",
+   "items": 10,
+   "coaches_poll_items": 0,
+   "ranks_stated": [],
+   "requests": [
+    {
+     "url": "https://bigten.org/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://bigten.org/rss.aspx?path=football",
+     "status": 200,
+     "content_type": "application/rss+xml; charset=utf-8",
+     "bytes": 14406,
+     "sha256": "1dae816f1063e07aa7d366de5e7c2d9402964cc600223d7f3c72cfbe349cbc60"
+    }
+   ],
+   "robots_checked": true
+  },
+  {
+   "feed": "https://conferenceusa.com/rss.aspx?path=football",
+   "status": "probed",
+   "items": 10,
+   "coaches_poll_items": 0,
+   "ranks_stated": [],
+   "requests": [
+    {
+     "url": "https://conferenceusa.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://conferenceusa.com/rss.aspx?path=football",
+     "status": 200,
+     "content_type": "application/rss+xml; charset=utf-8",
+     "bytes": 15137,
+     "sha256": "847c81ce71354279fc31a106d98cdb0bde47a098f1cde15c88c54621d7953eed"
+    }
+   ],
+   "robots_checked": true
+  },
+  {
+   "feed": "https://getsomemaction.com/rss.aspx?path=football",
+   "status": "probed",
+   "items": 10,
+   "coaches_poll_items": 0,
+   "ranks_stated": [],
+   "requests": [
+    {
+     "url": "https://getsomemaction.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://getsomemaction.com/rss.aspx?path=football",
+     "status": 200,
+     "content_type": "application/rss+xml; charset=utf-8",
+     "bytes": 13958,
+     "sha256": "872d9bb3500744ab4c346a38c3e73dc0ead0d327dc4066dae6b2f877991f0e73"
+    }
+   ],
+   "robots_checked": true
+  },
+  {
+   "feed": "https://themw.com/rss.aspx?path=football",
+   "status": "probed",
+   "items": 10,
+   "coaches_poll_items": 0,
+   "ranks_stated": [],
+   "requests": [
+    {
+     "url": "https://themw.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://themw.com/rss.aspx?path=football",
+     "status": 200,
+     "content_type": "application/rss+xml; charset=utf-8",
+     "bytes": 13715,
+     "sha256": "9dbe92c6672cebc79d68518f686807c046e4518c4512bf35be65d878e78d35e0"
+    }
+   ],
+   "robots_checked": true
+  },
+  {
+   "feed": "https://pac-12.com/rss.aspx?path=football",
+   "status": "probed",
+   "items": 10,
+   "coaches_poll_items": 0,
+   "ranks_stated": [],
+   "requests": [
+    {
+     "url": "https://pac-12.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://pac-12.com/rss.aspx?path=football",
+     "status": 200,
+     "content_type": "application/rss+xml; charset=utf-8",
+     "bytes": 15994,
+     "sha256": "cd3421bb7930dd2ed96d29ced140b26d3d61bd00e5f4f71a48b3cecde76a148b"
+    }
+   ],
+   "robots_checked": true
+  },
+  {
+   "feed": "https://sunbeltsports.org/rss.aspx?path=football",
+   "status": "probed",
+   "items": 10,
+   "coaches_poll_items": 0,
+   "ranks_stated": [],
+   "requests": [
+    {
+     "url": "https://sunbeltsports.org/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://sunbeltsports.org/rss.aspx?path=football",
+     "status": 200,
+     "content_type": "application/rss+xml; charset=utf-8",
+     "bytes": 15899,
+     "sha256": "03f7eee070e163b57e388273c629b15408a8e4ad0a01f247d076b9a2d69fbbff"
+    }
+   ],
+   "robots_checked": true
+  }
+ ],
+ "contacts": [
+  {
+   "conference": "Mountain West",
+   "site": "https://themw.com",
+   "status": "probed",
+   "contact_page": null,
+   "contact_page_has_form": false,
+   "role_mailboxes": [],
+   "mailboxes_seen": 0,
+   "requests": [
+    {
+     "url": "https://themw.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://themw.com/",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 415090,
+     "sha256": "25bb6cb19e7564efdb69f5fac07e68fbe5ab91fe672579e63d605395ca38b96c"
+    }
+   ]
+  },
+  {
+   "conference": "Sun Belt",
+   "site": "https://sunbeltsports.org",
+   "status": "probed",
+   "contact_page": null,
+   "contact_page_has_form": false,
+   "role_mailboxes": [],
+   "mailboxes_seen": 0,
+   "requests": [
+    {
+     "url": "https://sunbeltsports.org/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://sunbeltsports.org/",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 255226,
+     "sha256": "833d29948b061633313d0ab9180d21f656c429cfac201edbb22edf2b360595cc"
+    }
+   ]
+  },
+  {
+   "conference": "MAC",
+   "site": "https://getsomemaction.com",
+   "status": "probed",
+   "contact_page": null,
+   "contact_page_has_form": false,
+   "role_mailboxes": [],
+   "mailboxes_seen": 0,
+   "requests": [
+    {
+     "url": "https://getsomemaction.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://getsomemaction.com/",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 361639,
+     "sha256": "810532e2ae99b066b99453217442dd6a718c1be9d9e287695ee260367efd5a38"
+    }
+   ]
+  },
+  {
+   "conference": "American",
+   "site": "https://theamerican.org",
+   "status": "probed",
+   "contact_page": null,
+   "contact_page_has_form": false,
+   "role_mailboxes": [],
+   "mailboxes_seen": 0,
+   "requests": [
+    {
+     "url": "https://theamerican.org/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://theamerican.org/",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 311462,
+     "sha256": "459f9db63f446cb0d6511811262245cb5d11ceab5af29a340c20033fbae77709"
+    }
+   ]
+  },
+  {
+   "conference": "Big Ten",
+   "site": "https://bigten.org",
+   "status": "probed",
+   "contact_page": null,
+   "contact_page_has_form": false,
+   "role_mailboxes": [],
+   "mailboxes_seen": 0,
+   "requests": [
+    {
+     "url": "https://bigten.org/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://bigten.org/",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 499157,
+     "sha256": "ac8932610f5fd25c4991d37a57d56b6ed028bb47e412e9a507a24e729e01ed66"
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "name": "SEC (Disney terms of use)",
+   "terms_url": "https://disneytermsofuse.com/",
+   "followed": "https://disneytermsofuse.com/english/",
+   "status": "probed",
+   "terms": {
+    "excerpts": [
+     "Searchlight Pictures , 20th Century Studios , National Geographic, or another brand owned or licensed by Disney.&nbsp;",
+     "License Grant and Restrictions 3.",
+     "License Grant and Restrictions The Disney Products, including, but not limited to, movies, television shows, entertainment or informational programming, trailers, bonus material, scripts, code, images and artwork, are our copyrighted, patented or trademarked property or the copyrighted, patented or trademarked property of our licensors and all copyrights, trademarks, service marks, trade names, tr",
+     "Consumer License .",
+     "I f a Disney Product, or third party providing Disney Products subject to this Agreement, is configured to enable the use of software, content, virtual items or other materials owned or licensed by us, we grant you a limited, non-exclusive, non-sublicensable, non-transferable license to access and use in the United States such software, content, virtual item or other material for your personal, no",
+     "AI Tool &rdquo;), in any media format or channel now known or hereafter devised (except as may be expressly described within the Disney Product or used in a Disney Product in the manner for which it was intended).",
+     "This is a license agreement and not an agreement for sale or assignment of any rights in the Disney Products.",
+     "Likewise, the purchase of a license to use any Disney Product does not create an ownership interest in the Disney websites, software, applications, content, virtual items or other materials and/or service s.",
+     "Y ou agree that you will not nor permit another person to do any of the following without our express written permission, and that these restrictions are a condition to your license : i.",
+     "u se the Disney Products for any commercial or business-related use or build a business utilizing the Disney Products, or engage in any activity to enable third parties to engage in any of the foregoing activities, in each case whether or not for profi t;",
+     "a ccess, monitor, copy or extract the Disney Products using a robot, spider, script, or other automated means, including, for the avoidance of doubt, for the purposes of creating or developing any AI Tool, data mining or web scraping or otherwise compiling, building, creating or contributing to any collection of data, data set or database (other than for a public search engine&rsquo;s use of spide",
+     "You understand that the Disney Products are for your personal, noncommercial use and are intended for informational and entertainment purposes only;",
+     "Commercial, Marketing, or Branding Use Prohibited .",
+     "E xcept as expressly licensed, we do not allow uses of the Disney Products, or other Disney intellectual property, that are commercial or business-related, including uses in marketing or branding, or that advertise or offer to sell or promote products or services (whether or not for profit), or that solicit others (including solicitations for contributions or donations) .",
+     "You agree not to use any software or device that allows automated gameplay, expedited gameplay, or other manipulation of gameplay or game client and you agree not to cheat or otherwise modify a Disney Product or game experience to create an advantage for one user over another.",
+     "We may make applications, games, software or other digital content available on the Disney Products or through authorized third parties for you to license for a one-time fee.",
+     "When purchasing a license to access such material from a Disney Product, charges will be disclosed to you before you complete the license purchase.",
+     "Your purchase of a virtual item or in-game currency is a payment for a limited, non-assignable license to access and use such content or functionality as intended by the Disney Products with no right to reproduce, distribute, communicate to the public, make available to the public or transform any Disney Product via any online media, in any media format or channel now known or hereafter devised (e",
+     "You may use digital movie codes to obtain licensed access to digital movies only as specifically authorized under this Agreement and the terms and conditions of the participating provider of digital content through which you access or download the digital movie.",
+     "Digital Content : When you purchase a license to access digital content or virtual items, you will be given an opportunity to consent to delivery at the time of purchase."
+    ],
+    "automated_access_restricted": true,
+    "restricting_clauses": [
+     "a ccess, monitor, copy or extract the Disney Products using a robot, spider, script, or other automated means, including, for the avoidance of doubt, for the purposes of creating or developing any AI Tool, data mining or web scraping or otherwise compiling, building, creating or contributing to any collection of data, data set or database (other than for a public search engine&rsquo;s use of spide"
+    ],
+    "characters": 49389
+   },
+   "robots": {
+    "status": 200,
+    "text": "User-agent: *\nDisallow: /wp/wp-admin/\nAllow: /wp/wp-admin/admin-ajax.php\n\nSitemap: https://disneytermsofuse.com/wp-sitemap.xml\n",
+    "ai_agent_groups_disallow_all": false,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://disneytermsofuse.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 127,
+     "sha256": "e8998f33251eb2154c18d55fe32f3cc151f1547d4bafa9e4e51ea6f85aafe2b1"
+    },
+    {
+     "url": "https://disneytermsofuse.com/",
+     "status": 200,
+     "content_type": "text/html; charset=UTF-8",
+     "bytes": 56789,
+     "sha256": "4f6ba9493bd90e1ff8b5112ebed9137540e860553c5f8872c1623b83c0c1d39a"
+    },
+    {
+     "url": "https://disneytermsofuse.com/english/",
+     "status": 200,
+     "content_type": "text/html; charset=UTF-8",
+     "bytes": 111073,
+     "sha256": "dd11f68fc6204be546a853c6a2d34ed25ffaf562606effee7721df7bd88a8f42"
+    }
+   ]
+  }
+ ],
+ "requests_made": 31
+}

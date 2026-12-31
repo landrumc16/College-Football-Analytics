@@ -122,3 +122,12 @@ Independent score acquisition is part of normal operations. Nothing here needs a
 - Scheduled failures from Dec 19 to 24 were the 72-hour CFBD snapshot limit while the quota was exhausted. Resolved from Dec 25 by publishing from the retained snapshot.
 - The Dec 30 failure was journal citation drift. Journal previews cite Records Room records by their current version. When a cited record gets a new version, the committed previews go stale, and every test run fails until someone re-renders them (`python -m cfb_journal build`, done in #301).
 - **Open.** The fix belongs in the journal, not the release: pin each citation to the record version consulted when the article version was made. The Records Room release may stage only its two facts files, and that safeguard stays. The current articles cite Texas Tech records, and Texas Tech's season is over, so recurrence before the fix is unlikely.
+
+**Bracket result status (fixed 2026-12-31).** `postseason --apply-rapid` updated only games not yet marked completed.
+A bowl's first, provisional application marked it completed, so its later verification never reached the bracket: 30
+results read "Provisional Final" while 20 of them were verified. A result applied by this step now follows its event.
+A final from the retained CFBD calendar is still never replaced. The next refresh run applies the correction to the
+published file.
+
+**Commercial copy (2026-12-31).** Official calendars are `research_only` for commercial use (Sidearm terms). The
+Institute's publication is unchanged; see `docs/commercial/SOURCE-LICENSING-REVIEW.md` §2.3.
