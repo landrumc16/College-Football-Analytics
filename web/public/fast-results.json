@@ -1563,33 +1563,33 @@
       }
     },
     {
+      "away": "East Carolina",
+      "away_score": 27,
+      "basic_stats": {},
       "game_id": 401874424,
       "home": "South Carolina",
-      "away": "East Carolina",
       "home_score": 35,
-      "away_score": 27,
-      "source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
-      "observed_at": "2026-12-31T04:33:21.922622+00:00",
-      "status": "provisional",
-      "basic_stats": {},
-      "statistics_verified": false,
-      "statistics_source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
-      "verified_at": null,
-      "statistics_pending": true,
-      "model_ingestion_allowed": false,
       "independence_review": {
-        "game_id": 401874424,
         "decision": "withdrawn",
-        "reviewed_at": "2026-12-31T04:33:50.070141+00:00",
         "entries": [
           "entry:East Carolina"
         ],
+        "game_id": 401874424,
         "publishers": [
           "ecupirates.com",
           "theamerican.org"
         ],
-        "reason": "the publishers carry one original entry (a school and its conference's copy of it)"
+        "reason": "the publishers carry one original entry (a school and its conference's copy of it)",
+        "reviewed_at": "2026-12-31T04:33:50.070141+00:00"
       },
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-31T04:33:21.922622+00:00",
+      "source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
       "display": {
         "label": "Provisional Final",
         "note": "Statistics pending.",
@@ -1599,33 +1599,33 @@
       }
     },
     {
+      "away": "Louisville",
+      "away_score": 17,
+      "basic_stats": {},
       "game_id": 401874427,
       "home": "Auburn",
-      "away": "Louisville",
       "home_score": 61,
-      "away_score": 17,
-      "source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
-      "observed_at": "2026-12-31T04:33:21.922622+00:00",
-      "status": "provisional",
-      "basic_stats": {},
-      "statistics_verified": false,
-      "statistics_source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
-      "verified_at": null,
-      "statistics_pending": true,
-      "model_ingestion_allowed": false,
       "independence_review": {
-        "game_id": 401874427,
         "decision": "withdrawn",
-        "reviewed_at": "2026-12-31T04:33:50.070141+00:00",
         "entries": [
           "entry:Louisville"
         ],
+        "game_id": 401874427,
         "publishers": [
           "gocards.com",
           "theacc.com"
         ],
-        "reason": "the publishers carry one original entry (a school and its conference's copy of it)"
+        "reason": "the publishers carry one original entry (a school and its conference's copy of it)",
+        "reviewed_at": "2026-12-31T04:33:50.070141+00:00"
       },
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-31T04:33:21.922622+00:00",
+      "source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_pending": true,
+      "statistics_source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null,
       "display": {
         "label": "Provisional Final",
         "note": "Statistics pending.",
@@ -1790,30 +1790,30 @@
       "reviewed_at": "2026-12-31T04:05:18.111766+00:00"
     },
     {
-      "game_id": 401874424,
       "decision": "withdrawn",
-      "reviewed_at": "2026-12-31T04:33:50.070141+00:00",
       "entries": [
         "entry:East Carolina"
       ],
+      "game_id": 401874424,
       "publishers": [
         "ecupirates.com",
         "theamerican.org"
       ],
-      "reason": "the publishers carry one original entry (a school and its conference's copy of it)"
+      "reason": "the publishers carry one original entry (a school and its conference's copy of it)",
+      "reviewed_at": "2026-12-31T04:33:50.070141+00:00"
     },
     {
-      "game_id": 401874427,
       "decision": "withdrawn",
-      "reviewed_at": "2026-12-31T04:33:50.070141+00:00",
       "entries": [
         "entry:Louisville"
       ],
+      "game_id": 401874427,
       "publishers": [
         "gocards.com",
         "theacc.com"
       ],
-      "reason": "the publishers carry one original entry (a school and its conference's copy of it)"
+      "reason": "the publishers carry one original entry (a school and its conference's copy of it)",
+      "reviewed_at": "2026-12-31T04:33:50.070141+00:00"
     }
   ],
   "processed_batch_ids": [
