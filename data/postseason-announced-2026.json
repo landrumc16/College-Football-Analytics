@@ -1,28 +1,25 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-31T04:01:29.702728+00:00",
+ "retrieved_at": "2026-12-31T09:50:21.654912+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
  ],
  "source": "official school and conference football calendars (ICS)",
  "requests": 115,
- "unreadable": [],
+ "unreadable": [
+  "Army: TimeoutError"
+ ],
  "games": [
   {
    "home": "Army",
    "away": "Navy",
    "neutral_site": true,
    "start_date": "2026-12-12T20:00:00Z",
-   "venue": "East Rutherford, N.J., MetLife Stadium",
+   "venue": "East Rutherford, N.J.",
    "label": "",
    "status": "verified",
    "sources": [
-    {
-     "publisher": "https://goarmywestpoint.com",
-     "url": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
-     "entry": "Army"
-    },
     {
      "publisher": "https://navysports.com",
      "url": "https://navysports.com/calendar.ashx/calendar.ics?sport_id=2",
@@ -716,15 +713,10 @@
    "away": "Virginia Tech",
    "neutral_site": true,
    "start_date": "2026-12-28T19:00:00Z",
-   "venue": "Annapolis, Md., Navy-Marine Corps Memorial Stadium",
+   "venue": "Annapolis, Md. / Freedom Mortgage Military Bowl",
    "label": "",
    "status": "verified",
    "sources": [
-    {
-     "publisher": "https://goarmywestpoint.com",
-     "url": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
-     "entry": "Army"
-    },
     {
      "publisher": "https://theacc.com",
      "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
@@ -1095,6 +1087,27 @@
      "publisher": "https://big12sports.com",
      "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
      "entry": "Iowa State"
+    }
+   ]
+  },
+  {
+   "home": "Notre Dame",
+   "away": "Utah",
+   "neutral_site": true,
+   "start_date": "2027-01-16T00:30:00Z",
+   "venue": "New Orleans, La. / Caesars Superdome",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://utahutes.com",
+     "url": "https://utahutes.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Utah"
+    },
+    {
+     "publisher": "https://big12sports.com",
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Utah"
     }
    ]
   }
