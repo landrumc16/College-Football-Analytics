@@ -31,6 +31,7 @@ jobs:
           RUN: ${{ steps.req.outputs.run }}
         run: |
           ls -R build/previous
+          mkdir -p research/discovery
           cp build/previous/summary.json "research/discovery/run-$RUN-summary.json"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

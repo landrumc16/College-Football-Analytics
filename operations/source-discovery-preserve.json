@@ -1,4 +1,6 @@
 {
  "run_id": 52987147150,
- "reason": "Owner directive 2026-12-31 (Source Access Clarification): preserve the discovery-run artifact before its 2027-01-07 expiry"
+ "reason": "Owner directive 2026-12-31 (Source Access Clarification): preserve the discovery-run artifact before its 2027-01-07 expiry",
+ "attempt": 2,
+ "note": "Attempt 1 (run 52996913738) downloaded the artifact but could not write it: research/discovery/ did not exist"
 }
