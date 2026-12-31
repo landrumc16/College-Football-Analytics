@@ -1,0 +1,13 @@
+{
+  "release": "Owner directive 2026-12-31 (Operational Transition and Continued Development), commercial roadmap: the Journal publication gate. The production build publishes only owner-approved article versions under an owner-approved disclosure; nothing is published until the owner approves. Preview output byte-identical",
+  "head_ref": "feat/journal-publication-gate",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_journal/site.py": {
+      "sha256": "618b60ffdee5c73b0371ef555d541bd8d400aeee5e1c78a2f59f3e14e8721f57",
+      "reason": "Publication mode gated by owner approval of the policy and each exact article version; preview unchanged"
+    }
+  }
+}
