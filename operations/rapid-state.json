@@ -52,7 +52,8 @@
     "ai-20261230T020936Z-a42ce2ff13af": "ff576d9493f0ad84776c858ed7b6bb33e8beb46cc751e2243c2a098b1899a017",
     "ai-20261230T053929Z-bfecf7f12022": "544ab98560d445aced4043b625c951b233ce17a211c55f311de4ea22ce7265f7",
     "ai-20261230T204617Z-461e4a2dcda9": "b28cd4818fa02dc52173c285a8ccadc2814bc51e139c3b48ac1650b454118e47",
-    "ai-20261230T224323Z-3a93790c0bbf": "526c75ee219135d7414809dce4d8c3d6dc27884c4490e39c63fc38542683e4b5"
+    "ai-20261230T224323Z-3a93790c0bbf": "526c75ee219135d7414809dce4d8c3d6dc27884c4490e39c63fc38542683e4b5",
+    "ai-20261231T040453Z-77e473ba700b": "bfa187723027da0ba58291e92f32b36d5506ec0ef05d592be8e83c1602dd6fba"
   },
   "events": [
     {
@@ -891,35 +892,6 @@
       "verified_at": null
     },
     {
-      "away": "Louisville",
-      "away_score": 17,
-      "basic_stats": {},
-      "game_id": 401874427,
-      "home": "Auburn",
-      "home_score": 61,
-      "independence_review": {
-        "decision": "withdrawn",
-        "entries": [
-          "entry:Louisville"
-        ],
-        "game_id": 401874427,
-        "publishers": [
-          "gocards.com",
-          "theacc.com"
-        ],
-        "reason": "the publishers carry one original entry (a school and its conference's copy of it)",
-        "reviewed_at": "2026-12-31T03:56:39.817941+00:00"
-      },
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-30T20:46:17.959811+00:00",
-      "source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
-      "statistics_pending": true,
-      "statistics_source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
-      "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null
-    },
-    {
       "away": "Stanford",
       "away_score": 50,
       "basic_stats": {},
@@ -1295,9 +1267,38 @@
       "status": "confirmed",
       "verified_at": "2026-12-30T22:43:23.114351+00:00",
       "verified_by": "two_official_sources"
+    },
+    {
+      "away": "Louisville",
+      "away_score": 17,
+      "basic_stats": {},
+      "game_id": 401874427,
+      "home": "Auburn",
+      "home_score": 61,
+      "independence_review": {
+        "decision": "withdrawn",
+        "entries": [
+          "entry:Louisville"
+        ],
+        "game_id": 401874427,
+        "publishers": [
+          "gocards.com",
+          "theacc.com"
+        ],
+        "reason": "the publishers carry one original entry (a school and its conference's copy of it)",
+        "reviewed_at": "2026-12-31T04:05:18.111766+00:00"
+      },
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-31T04:04:53.611199+00:00",
+      "source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_pending": true,
+      "statistics_source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2026-12-30T22:43:23.114351+00:00",
+  "generated_at": "2026-12-31T04:04:53.611199+00:00",
   "history": [
     {
       "authoritative": false,
@@ -28777,6 +28778,78 @@
         "verified_by": "two_official_sources"
       },
       "revision": 705
+    },
+    {
+      "authoritative": false,
+      "id": "50093b04497b5ee70f944b7e62af301d67f53b932c36cf58511eca1b685cb7d0",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Louisville",
+        "away_score": 17,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "gocards.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://gocards.com",
+            "url": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "theacc.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theacc.com",
+            "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874427,
+        "home": "Auburn",
+        "home_score": 61,
+        "independent_families": [
+          "gocards.com",
+          "theacc.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-31T04:04:53.611199+00:00",
+        "overtime": false,
+        "published_at": "2026-12-31T04:04:53.611199+00:00",
+        "source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+        "status": "final"
+      },
+      "result": {
+        "away": "Louisville",
+        "away_score": 17,
+        "basic_stats": {},
+        "game_id": 401874427,
+        "home": "Auburn",
+        "home_score": 61,
+        "independence_review": {
+          "decision": "withdrawn",
+          "entries": [
+            "entry:Louisville"
+          ],
+          "game_id": 401874427,
+          "publishers": [
+            "gocards.com",
+            "theacc.com"
+          ],
+          "reason": "the publishers carry one original entry (a school and its conference's copy of it)",
+          "reviewed_at": "2026-12-31T04:05:18.111766+00:00"
+        },
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-31T04:04:53.611199+00:00",
+        "source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_pending": true,
+        "statistics_source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 707
     }
   ],
   "independence_reviews": [
@@ -28918,6 +28991,19 @@
       ],
       "reason": "the publishers carry one original entry (a school and its conference's copy of it)",
       "reviewed_at": "2026-12-31T03:56:39.817941+00:00"
+    },
+    {
+      "decision": "withdrawn",
+      "entries": [
+        "entry:Louisville"
+      ],
+      "game_id": 401874427,
+      "publishers": [
+        "gocards.com",
+        "theacc.com"
+      ],
+      "reason": "the publishers carry one original entry (a school and its conference's copy of it)",
+      "reviewed_at": "2026-12-31T04:05:18.111766+00:00"
     }
   ],
   "processed_batch_ids": [
@@ -28973,8 +29059,9 @@
     "ai-20261230T020936Z-a42ce2ff13af",
     "ai-20261230T053929Z-bfecf7f12022",
     "ai-20261230T204617Z-461e4a2dcda9",
-    "ai-20261230T224323Z-3a93790c0bbf"
+    "ai-20261230T224323Z-3a93790c0bbf",
+    "ai-20261231T040453Z-77e473ba700b"
   ],
-  "revision": 706,
+  "revision": 708,
   "schema_version": 1
 }
