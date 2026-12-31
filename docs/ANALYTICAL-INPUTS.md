@@ -78,6 +78,38 @@ game, so those studies can exclude or flag them.
 
 Definition differences, which are not errors, are listed in the report and in `docs/BOX-SCORE-SOURCES.md`.
 
+### Study exposure (2026-12-31)
+
+`python -m cfb_analytics.lab.runner quality` runs in the weekly research laboratory and checks every registered study
+against these findings. For each study it records:
+- the metrics the study relies on;
+- the affected team-games and team-seasons in the seasons it reads;
+- the definition differences that apply;
+- any open score conflict.
+
+Most findings are small: 1,280 of the 1,598 EPA findings are a single play without a value. So each count is given in
+full and at *material size*, meaning at least 5% of a game's plays lack EPA, or drive points exceed the final by a
+touchdown or more. A study is materially exposed when at least 1% of its team-games carry a material-size finding.
+Output: `research/v10/data-quality-exposure.json`.
+
+A materially exposed study gets a versioned sensitivity re-run in `research/v10/sensitivity/`. The re-run excludes
+every game whose pregame features rest on such a finding. The registered result is never changed, and
+`runner check` still reproduces it byte for byte. Each exposed study is also filed in the Knowledge Library.
+
+| Study | Material-size team-games | Sensitivity re-run (1,575 of 5,815 games excluded) |
+|---|---|---|
+| R2 Opponent-adjusted measures | 388 of 19,068 (2.0%) | Still supported. Measures passing: success rate, explosiveness, rush success rate (originally also EPA and pass success rate). 2026 replication: none (originally EPA, success rate, explosiveness) |
+| R3 Upset characteristics | 388 (2.0%) | Still supported. Excess-upset bands 60-90% unchanged; the 50-60% band drops out; "underdog forces more turnovers" joins "underdog more explosive" |
+| R15 Combined measures (prospective) | 388 (2.0%) | Not run: awaiting 2027 data |
+| R1, R4, R6 (EPA-based) | 118 (0.6%) | Below threshold |
+| R5, R7–R14 (results-based) | 0 | Not exposed: no score finding |
+
+**How to read the re-runs.** Excluding 27% of games lowers statistical power. A measure that loses support is
+therefore *sensitive to the affected records*; that does not show the original is wrong. Any study that cites R2's
+EPA or pass-success-rate result, or R3's 50-60% band, should state that dependence.
+
+For a single metric, `data_integrity.limitations(metric, report)` lists the affected team-games to exclude or flag.
+
 ## Independent discovery
 
 The collection order: discover independently, verify, supplement with CFBD, catalog permanently, distribute.

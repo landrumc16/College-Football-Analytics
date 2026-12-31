@@ -108,8 +108,9 @@ def metrics(state: dict, report: dict | None = None, integrity: dict | None = No
         by_game.setdefault(str(item["observation"].get("game_id")), []).append(item)
     games = len(by_game)
     first_official = [g for g, items in by_game.items() if not items[0]["authoritative"]]
-    two_source = [g for g, items in by_game.items()
-                  if any((i.get("result") or {}).get("verified_by") == INDEPENDENT for i in items)]
+    # Current state, not history: the independence review can verify from stored evidence (no new observation) or
+    # withdraw a verification an observation once carried (source_independence.py).
+    two_source = [str(e.get("game_id")) for e in state.get("events", []) if e.get("verified_by") == INDEPENDENT]
     # Agreement: games with an official observation and a later CFBD observation of the same game.
     compared = agreed = 0
     for items in by_game.values():
@@ -158,8 +159,11 @@ def metrics(state: dict, report: dict | None = None, integrity: dict | None = No
             "note": "Measured once a regular-season final is verified independently (the 2026 regular season ended before activation)."},
         "independence": {"status": "measured", "rule": "two original entries (each school's own; a conference copy is its member's)",
                          "verified_now": sum(e.get("verified_by") == INDEPENDENT for e in state.get("events", [])),
-                         "verified_from_stored_evidence": sum(r["decision"] == "verified_from_stored_evidence" for r in reviews),
-                         "withdrawn_single_entry": sum(r["decision"] == "withdrawn" for r in reviews)},
+                         # Distinct games: a watcher still running pre-rule code can re-verify a single-entry final,
+                         # which the review withdraws again in the same publication (logged each time).
+                         "verified_from_stored_evidence": len({r["game_id"] for r in reviews if r["decision"] == "verified_from_stored_evidence"}),
+                         "withdrawn_single_entry": len({r["game_id"] for r in reviews if r["decision"] == "withdrawn"}),
+                         "review_decisions_logged": len(reviews)},
         "first_report_to_independent_verification_minutes": {
             "status": "measured" if second else "not_yet_observed", "games": len(second),
             "median": round(statistics.median(second), 1) if second else None,

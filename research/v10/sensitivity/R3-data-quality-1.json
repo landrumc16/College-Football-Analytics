@@ -1,0 +1,216 @@
+{
+ "schema": "v10-study-sensitivity/1",
+ "study": "R3",
+ "version": "data-quality-1",
+ "original": "research/v10/studies/R3.json",
+ "original_conclusion": "supported",
+ "registration_sha256": "5686ccc737ead6bd15a903f77a3627d40fc1a7c12df89097451feb4af9852d17",
+ "integrity_sha256": "f87edcb234aa92362a22a0c664b3554371eca64abe5fed70faec8ef8ba7f7fbd",
+ "exclusion": "games where either team had a material-size finding (drive_points_exceed_score: drive points exceed the final score by a touchdown or more; epa_missing: at least 5% of the team-game's plays without EPA; independent_final_conflict: any; no_drives: any; no_play_by_play: any; play_by_play_gap: any; score_pair_mismatch: any) in that game or an earlier one that season",
+ "rows": {
+  "all": 5815,
+  "kept": 4240,
+  "excluded": 1575
+ },
+ "conclusion": "supported",
+ "conclusion_changed": false,
+ "finding_changed": true,
+ "original_finding": "Upsets were more or less frequent than stated in: 50%-60% favorites (47.1% observed vs 45.0% stated), 60%-70% favorites (38.6% observed vs 35.0% stated), 70%-80% favorites (29.3% observed vs 25.0% stated), 80%-90% favorites (18.3% observed vs 14.9% stated). Traits marking excess upsets on the reused 2022-2025 holdout: underdog more explosive (pooled 2016-2025 shown as descriptive).",
+ "finding": "Upsets were more or less frequent than stated in: 60%-70% favorites (38.6% observed vs 35.0% stated), 70%-80% favorites (29.4% observed vs 25.0% stated), 80%-90% favorites (18.2% observed vs 14.8% stated). Traits marking excess upsets on the reused 2022-2025 holdout: underdog more explosive, underdog forces more turnovers (pooled 2016-2025 shown as descriptive).",
+ "interpretation": "Fewer games lower statistical power, so a measure that loses support here is sensitive to the affected records, not shown to be wrong; the original result stands as registered.",
+ "result": {
+  "tiers": [
+   {
+    "favorite_probability": "50%-60%",
+    "games": 854,
+    "upset_rate": 0.4637,
+    "expected_rate": 0.45056,
+    "observed_minus_expected": 0.01314,
+    "ci95": [
+     -0.0102,
+     0.03664
+    ]
+   },
+   {
+    "favorite_probability": "60%-70%",
+    "games": 874,
+    "upset_rate": 0.38558,
+    "expected_rate": 0.35006,
+    "observed_minus_expected": 0.03552,
+    "ci95": [
+     0.00468,
+     0.06699
+    ]
+   },
+   {
+    "favorite_probability": "70%-80%",
+    "games": 838,
+    "upset_rate": 0.29356,
+    "expected_rate": 0.24975,
+    "observed_minus_expected": 0.0438,
+    "ci95": [
+     0.01351,
+     0.07042
+    ]
+   },
+   {
+    "favorite_probability": "80%-90%",
+    "games": 787,
+    "upset_rate": 0.1817,
+    "expected_rate": 0.14756,
+    "observed_minus_expected": 0.03415,
+    "ci95": [
+     0.00282,
+     0.06135
+    ]
+   },
+   {
+    "favorite_probability": "90%-100%",
+    "games": 689,
+    "upset_rate": 0.06096,
+    "expected_rate": 0.05594,
+    "observed_minus_expected": 0.00502,
+    "ci95": [
+     -0.01205,
+     0.02106
+    ]
+   }
+  ],
+  "traits": [
+   {
+    "trait": "underdog more volatile",
+    "seasons": [
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "games_with_trait": 565,
+    "games_without": 549,
+    "difference_in_excess_upset_rate": -0.03224,
+    "ci95": [
+     -0.06141,
+     0.02447
+    ],
+    "p_adjusted": 0.14116,
+    "marks_upsets": false
+   },
+   {
+    "trait": "underdog more explosive",
+    "seasons": [
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "games_with_trait": 424,
+    "games_without": 1067,
+    "difference_in_excess_upset_rate": 0.09281,
+    "ci95": [
+     0.06374,
+     0.10725
+    ],
+    "p_adjusted": 0.0,
+    "marks_upsets": true
+   },
+   {
+    "trait": "underdog forces more turnovers",
+    "seasons": [
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "games_with_trait": 958,
+    "games_without": 533,
+    "difference_in_excess_upset_rate": 0.03755,
+    "ci95": [
+     0.00858,
+     0.05586
+    ],
+    "p_adjusted": 0.00277,
+    "marks_upsets": true
+   }
+  ],
+  "traits_pooled_2016_2025_descriptive": [
+   {
+    "trait": "underdog more volatile",
+    "seasons": [
+     2016,
+     2017,
+     2018,
+     2019,
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "games_with_trait": 1437,
+    "games_without": 1370,
+    "difference_in_excess_upset_rate": -0.01101,
+    "ci95": [
+     -0.03735,
+     0.02141
+    ],
+    "p_adjusted": 0.46251,
+    "marks_upsets": false
+   },
+   {
+    "trait": "underdog more explosive",
+    "seasons": [
+     2016,
+     2017,
+     2018,
+     2019,
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "games_with_trait": 1057,
+    "games_without": 2690,
+    "difference_in_excess_upset_rate": 0.08654,
+    "ci95": [
+     0.06394,
+     0.11112
+    ],
+    "p_adjusted": 0.0,
+    "marks_upsets": true
+   },
+   {
+    "trait": "underdog forces more turnovers",
+    "seasons": [
+     2016,
+     2017,
+     2018,
+     2019,
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "games_with_trait": 2350,
+    "games_without": 1397,
+    "difference_in_excess_upset_rate": 0.01924,
+    "ci95": [
+     0.0013,
+     0.03674
+    ],
+    "p_adjusted": 0.04999,
+    "marks_upsets": false
+   }
+  ],
+  "conclusion": "supported",
+  "finding": "Upsets were more or less frequent than stated in: 60%-70% favorites (38.6% observed vs 35.0% stated), 70%-80% favorites (29.4% observed vs 25.0% stated), 80%-90% favorites (18.2% observed vs 14.8% stated). Traits marking excess upsets on the reused 2022-2025 holdout: underdog more explosive, underdog forces more turnovers (pooled 2016-2025 shown as descriptive).",
+  "alternatives": [
+   "Ratings already reflect much of a team’s volatility through its results.",
+   "Upsets are rare within high tiers, limiting power."
+  ],
+  "next_research": [
+   "Examine upsets by kickoff context (rivalry, travel) once a verified context source exists."
+  ]
+ }
+}

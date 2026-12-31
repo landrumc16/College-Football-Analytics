@@ -1,0 +1,267 @@
+{
+ "schema": "v10-study-sensitivity/1",
+ "study": "R2",
+ "version": "data-quality-1",
+ "original": "research/v10/studies/R2.json",
+ "original_conclusion": "supported",
+ "registration_sha256": "f29144910e4cfc68225c2c816211f5759a8e1d93b5c1528359c47d2a81f425c6",
+ "integrity_sha256": "f87edcb234aa92362a22a0c664b3554371eca64abe5fed70faec8ef8ba7f7fbd",
+ "exclusion": "games where either team had a material-size finding (drive_points_exceed_score: drive points exceed the final score by a touchdown or more; epa_missing: at least 5% of the team-game's plays without EPA; independent_final_conflict: any; no_drives: any; no_play_by_play: any; play_by_play_gap: any; score_pair_mismatch: any) in that game or an earlier one that season",
+ "rows": {
+  "all": 5815,
+  "kept": 4240,
+  "excluded": 1575
+ },
+ "conclusion": "supported",
+ "conclusion_changed": false,
+ "finding_changed": true,
+ "original_finding": "Measures adding value beyond the rating gap after false-discovery control: efficiency:epa, efficiency:sr, explosive:expl, rush_pass:rush_sr, rush_pass:pass_sr. Replicated on completed 2026 games: efficiency:epa, efficiency:sr, explosive:expl.",
+ "finding": "Measures adding value beyond the rating gap after false-discovery control: efficiency:sr, explosive:expl, rush_pass:rush_sr. Replicated on completed 2026 games: none.",
+ "interpretation": "Fewer games lower statistical power, so a measure that loses support here is sensitive to the affected records, not shown to be wrong; the original result stands as registered.",
+ "result": {
+  "measures": [
+   {
+    "measure": "efficiency:epa",
+    "rmse_gain_points": 0.041,
+    "diff": -1.30261,
+    "ci95": [
+     -3.50092,
+     -0.13229
+    ],
+    "p_adjusted": 0.18509,
+    "adds_value": false,
+    "coefficient": 24.7896,
+    "replication_2026": {
+     "mean": -8.96514,
+     "ci95": [
+      -18.53872,
+      0.36229
+     ],
+     "n": 198,
+     "excludes_zero": false
+    },
+    "replicated_2026": false
+   },
+   {
+    "measure": "efficiency:sr",
+    "rmse_gain_points": 0.1584,
+    "diff": -5.01276,
+    "ci95": [
+     -8.91554,
+     -2.22965
+    ],
+    "p_adjusted": 0.00658,
+    "adds_value": true,
+    "coefficient": 58.683,
+    "replication_2026": {
+     "mean": -6.33003,
+     "ci95": [
+      -16.43682,
+      3.35216
+     ],
+     "n": 198,
+     "excludes_zero": false
+    },
+    "replicated_2026": false
+   },
+   {
+    "measure": "scoring:ppd",
+    "rmse_gain_points": 0.0451,
+    "diff": -1.4328,
+    "ci95": [
+     -4.23236,
+     -0.10484
+    ],
+    "p_adjusted": 0.21699,
+    "adds_value": false,
+    "coefficient": 5.6513,
+    "replication_2026": {
+     "mean": -10.18831,
+     "ci95": [
+      -21.6479,
+      1.11411
+     ],
+     "n": 198,
+     "excludes_zero": false
+    },
+    "replicated_2026": false
+   },
+   {
+    "measure": "explosive:expl",
+    "rmse_gain_points": 0.1139,
+    "diff": -3.61007,
+    "ci95": [
+     -4.56535,
+     -2.93141
+    ],
+    "p_adjusted": 0.0,
+    "adds_value": true,
+    "coefficient": 74.1687,
+    "replication_2026": {
+     "mean": -5.73614,
+     "ci95": [
+      -14.14782,
+      2.61279
+     ],
+     "n": 198,
+     "excludes_zero": false
+    },
+    "replicated_2026": false
+   },
+   {
+    "measure": "rush_pass:rush_sr",
+    "rmse_gain_points": 0.1348,
+    "diff": -4.27089,
+    "ci95": [
+     -6.11674,
+     -2.65402
+    ],
+    "p_adjusted": 0.0,
+    "adds_value": true,
+    "coefficient": 36.8409,
+    "replication_2026": {
+     "mean": -3.13357,
+     "ci95": [
+      -11.28327,
+      5.20093
+     ],
+     "n": 198,
+     "excludes_zero": false
+    },
+    "replicated_2026": false
+   },
+   {
+    "measure": "rush_pass:pass_sr",
+    "rmse_gain_points": 0.0439,
+    "diff": -1.39352,
+    "ci95": [
+     -3.28679,
+     0.20848
+    ],
+    "p_adjusted": 0.18509,
+    "adds_value": false,
+    "coefficient": 22.6137,
+    "replication_2026": {
+     "mean": -2.96453,
+     "ci95": [
+      -8.28774,
+      2.03482
+     ],
+     "n": 198,
+     "excludes_zero": false
+    },
+    "replicated_2026": false
+   },
+   {
+    "measure": "situational:third",
+    "rmse_gain_points": 0.0141,
+    "diff": -0.44678,
+    "ci95": [
+     -1.58264,
+     0.56656
+    ],
+    "p_adjusted": 0.41513,
+    "adds_value": false,
+    "coefficient": 10.1048,
+    "replication_2026": {
+     "mean": -2.07261,
+     "ci95": [
+      -5.17491,
+      0.88331
+     ],
+     "n": 198,
+     "excludes_zero": false
+    },
+    "replicated_2026": false
+   },
+   {
+    "measure": "situational:rz_td",
+    "rmse_gain_points": 0.0054,
+    "diff": -0.17103,
+    "ci95": [
+     -0.63498,
+     0.16277
+    ],
+    "p_adjusted": 0.41513,
+    "adds_value": false,
+    "coefficient": 7.385,
+    "replication_2026": {
+     "mean": 2.16287,
+     "ci95": [
+      -1.69512,
+      6.21793
+     ],
+     "n": 198,
+     "excludes_zero": false
+    },
+    "replicated_2026": false
+   },
+   {
+    "measure": "situational:to",
+    "rmse_gain_points": -0.05,
+    "diff": 1.59415,
+    "ci95": [
+     0.94614,
+     2.18942
+    ],
+    "p_adjusted": 0.0,
+    "adds_value": false,
+    "coefficient": 11.8763,
+    "replication_2026": {
+     "mean": -0.60129,
+     "ci95": [
+      -3.23322,
+      1.98742
+     ],
+     "n": 198,
+     "excludes_zero": false
+    },
+    "replicated_2026": false
+   },
+   {
+    "measure": "situational:sack",
+    "rmse_gain_points": 0.0118,
+    "diff": -0.3742,
+    "ci95": [
+     -0.54047,
+     -0.25663
+    ],
+    "p_adjusted": 0.0,
+    "adds_value": false,
+    "coefficient": 9.5189,
+    "replication_2026": {
+     "mean": -1.05731,
+     "ci95": [
+      -2.1162,
+      -0.0182
+     ],
+     "n": 198,
+     "excludes_zero": true
+    },
+    "replicated_2026": true
+   }
+  ],
+  "holdout_games": 1491,
+  "early_season_holdout_games": 124,
+  "epa_overall": {
+   "mean": -1.30261,
+   "ci95": [
+    -3.50092,
+    -0.13229
+   ],
+   "n": 1491,
+   "excludes_zero": true,
+   "rmse_base": 15.90621,
+   "rmse_extended": 15.86521
+  },
+  "conclusion": "supported",
+  "finding": "Measures adding value beyond the rating gap after false-discovery control: efficiency:sr, explosive:expl, rush_pass:rush_sr. Replicated on completed 2026 games: none.",
+  "alternatives": [
+   "The rating gap is itself built from margins, which embed offense and defense quality.",
+   "Measures may help in combination (the V8 challenger) while failing individually."
+  ],
+  "next_research": [
+   "Measure the combined block (all measures together) with a ridge penalty."
+  ]
+ }
+}

@@ -1,0 +1,39 @@
+{
+  "release": "Owner directive (2026-12-31, Independent Information Acquisition \u2014 Continued Operational Development): source coverage directory, discovery and upstream review, study data-quality exposure. Prediction methodology unchanged",
+  "head_ref": "feat/coverage-quality",
+  "added_files": {
+    "src/cfb_analytics/lab/data_quality.py": "Study exposure to the historical data-quality findings, with versioned sensitivity re-runs that never change the registered results",
+    "src/cfb_analytics/source_coverage.py": "Permanent source coverage directory built from committed files (no network)",
+    "research/v10/data-quality-exposure.json": "Exposure of every registered study to the integrity findings",
+    "research/v10/sensitivity/R2-data-quality-1.json": "Versioned sensitivity re-run of R2 excluding games resting on material-size findings; the original stands",
+    "research/v10/sensitivity/R3-data-quality-1.json": "Versioned sensitivity re-run of R3 excluding games resting on material-size findings; the original stands"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/lab/runner.py": {
+      "sha256": "2f65eb22b035eb16b036b1dd4681ad10d581941c5fec3f99c6ec6a2b5a2922e0",
+      "reason": "Adds the 'quality' command: data-quality exposure of every registered study, optionally filed in the library. Existing commands and committed results unchanged"
+    },
+    "data/knowledge/library/findings.json": {
+      "sha256": "128c6bab42d3ea42aa22d4b8aa517fc079b1949b4bd1ed778404a612169fc369",
+      "reason": "Files the source coverage gap and each materially exposed study as library findings (lifecycle unchanged; summary recomputed from the findings)"
+    },
+    "research/journal/prototype/the-long-way-to-december.html": {
+      "sha256": "bba094b6420ab5248cfccc04c52217a9015899b7377ee4586b0c2cd4b37abd0e",
+      "reason": "Re-rendered by the journal builder: its citation of the Texas Tech at Miami game record advances from revision 2 to 3 after production verified the final from both schools' entries (score unchanged, 35-33); article text and catalog unchanged"
+    },
+    "research/journal/prototype/thirty-three-twice.html": {
+      "sha256": "77393daf7faeb1d495f1032e05e3ab84bbe43b64559cd549a23f227747cfb21d",
+      "reason": "Re-rendered by the journal builder: its citation of the Texas Tech at Miami game record advances from revision 2 to 3 after production verified the final from both schools' entries (score unchanged, 35-33); article text and catalog unchanged"
+    },
+    "research/journal/prototype/three-points-of-evidence.html": {
+      "sha256": "aeaf40ab2ee3b0ad95f2ccf0069afafce72e038f68e99a259d7c28fad63bb28a",
+      "reason": "Re-rendered by the journal builder: its citation of the Texas Tech at Miami game record advances from revision 2 to 3 after production verified the final from both schools' entries (score unchanged, 35-33); article text and catalog unchanged"
+    },
+    "src/cfb_analytics/independent_results.py": {
+      "sha256": "f1af4d1e2c8d1738d3f20d4b17cda2fbfb19af81b016cd6440882edc15f2671d",
+      "reason": "Independence metrics count distinct games and report current verification (a pre-rule watcher run can re-verify a single-entry final that publication withdraws again)"
+    }
+  }
+}
