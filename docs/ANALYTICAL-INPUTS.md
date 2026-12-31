@@ -1,0 +1,119 @@
+# Analytical inputs, integrity and operational measurement
+
+Owner decisions, 2026-12-30 ("Independent Data Acquisition — Development Authorization"). The rating model, its
+methodology and `model.py`, `pipeline.py` and `predictions.py` are unchanged. These decisions govern which results
+it reads and when.
+
+## Conflicting final scores
+
+CFBD does not decide the ratings score when it disagrees with an independently verified official final.
+
+| Situation | Ratings read | Disclosure |
+|---|---|---|
+| CFBD agrees, or there is no independent verification | CFBD's score | — |
+| CFBD disagrees with an undisputed two-official-source final, under review or not yet recorded | The independently verified score | "Provisional rating inputs" in the data-freshness panel, naming the game; forecasts issued meanwhile are marked `ratings_inputs_provisional` |
+| The independent verification is itself disputed (a later official report differs) | CFBD's score | Listed as an unresolved conflict |
+| Review closed: CFBD revised to the official score | The agreed score | — |
+| Review closed: two official publishers revised to CFBD's score | CFBD's score | — |
+
+- **Code:**
+  - `analytical_inputs.apply_reviews` runs in the refresh just before the build, with no CFBD call.
+  - Activation is in `operations/analytical-inputs.json`.
+- **Automatic recalculation:** the rapid publication dispatches a CFBD-free refresh when a review opens or closes (`independent_results due`).
+- **Validation:** `tests/test_analytical_inputs.py` runs the complete lifecycle. It includes two report rebuilds on production data:
+  - with a disputed final, the ratings change and the game is disclosed;
+  - resolved to CFBD's score, the published ratings are reproduced exactly.
+
+## Incremental recalculation
+
+An FBS game more than five hours past kickoff without a verified result no longer stops the official-results
+recalculation.
+- The game is left out, never invented, and named in `data_freshness.missing_games`.
+- The outputs are marked provisional.
+- The game is included automatically when its verified final arrives: the rapid publication dispatches the refresh.
+
+Every other blocker still blocks: conflicting finals, a CFBD disagreement in the fallback path, an outdated schedule.
+
+**Historical validation before activation** (`scripts/incremental_recalculation_validation.py`, output
+`research/retrospective/incremental-recalculation-2017-2025.json`):
+- **Sample:** 540 sampled omissions, 2017–2025 regular seasons, weeks 3–13 (2025 weeks 1–5 only; R-2025-W6-14 untouched).
+- **Method:** the incumbent's own functions.
+- **Pre-declared criteria:**
+
+| Criterion | Result |
+|---|---|
+| Provisional ratings closer to full-information ratings than keeping the old ratings, in at least 90% of cases | 100% of cases. Mean next-week forecast difference from full: 0.05 points provisional, 1.43 points stale |
+| Provisional accuracy no worse than keeping the old ratings | Next-week MAE: 12.80 provisional, 12.96 stale, 12.80 full |
+| Adding the missing result reproduces the full ratings exactly | Yes |
+
+For the teams in the missing game, the next-week difference from full is 1.07 points provisional against 1.55 stale.
+
+## Score-driven and statistics-driven updates
+
+- **Score-driven:** team records, standings, the bracket, ratings, rankings and projections need only final scores.
+  They update from verified results: independent verification, CFBD-free recalculation, incremental recalculation.
+- **Statistics-driven:** offense and defense statistics, success rate, EPA and drive metrics follow CFBD's statistics.
+  They keep their own date in the data-freshness panel ("Detailed team statistics").
+- Scores published since then never make detailed statistics look current.
+
+## Historical data integrity
+
+`python -m cfb_analytics.data_integrity` runs in the existing statistics refresh. It reads raw play-by-play from the
+private store and writes `research/retrospective/data-integrity.json`. Neither source is assumed correct: each
+finding is classified, and each check says whether it touches a ratings input.
+
+| Check | Classification | Ratings input | 2016–2026 |
+|---|---|---|---|
+| Teams' rows disagree on the score | source inconsistency | yes | 0 |
+| CFBD final differs from an independent official final | conflict | yes | 0 |
+| Drive scoring totals exceed the final score | source inconsistency | no | 475 team-games |
+| Both offenses' drive time under 45 minutes | source inconsistency | no | 320 games, 2019–2020 mostly |
+| No play-by-play / no drives | source inconsistency | no | 50 / 50 team-games |
+| Plays without EPA values | source inconsistency | no | 1,598 team-games |
+| Raw play-by-play at least 5 plays short of CFBD's drive records | source inconsistency | no | checked when the private store is available |
+
+**Effect:** no finding affects a ratings input, so prediction accuracy is not affected. The others affect research
+metrics derived from drives (points per drive, red zone, tempo, possession) and EPA. The integrity report lists every
+game, so those studies can exclude or flag them.
+
+Definition differences, which are not errors, are listed in the report and in `docs/BOX-SCORE-SOURCES.md`.
+
+## Independent discovery
+
+The collection order: discover independently, verify, supplement with CFBD, catalog permanently, distribute.
+
+**Sources today:**
+- free official school and conference calendars;
+- the College Football Playoff;
+- the Records Room's official archives.
+
+**Independence rules** (`ai_research.family`):
+- syndicated copies of one report count once (AP syndicators; ESPN mirrors; CFBD is ESPN-derived);
+- attributed AP stories count as AP.
+
+**Open question:** a school calendar and its conference calendar are both Sidearm-hosted and may share one data
+entry. Their timing will be compared: identical first-appearance times would indicate a shared upstream, and such a
+pair would then count once.
+
+**Other sources investigated:**
+- **Bowl organizations' sites and established news organizations:** outside this session's network allowlist, or reachable only through paid search or LLM services. No expense is authorized, so they are not added.
+- **NCAA.com:** research-only.
+- **collegefootballplayoff.com:** already read for rankings and the bracket.
+
+## Operational measurement
+
+`python -m cfb_analytics.independent_results metrics` reads production records only. Each measure is labelled
+`measured` or `not_yet_observed`.
+
+Measured on December 30, 2026, over the 48 finals in the rapid-results feed:
+
+| Measure | Value | Status |
+|---|---|---|
+| Finals first reported by official sources | 48 of 48 | measured |
+| Independently verified by two official sources | 1 (Louisville at Auburn) | measured |
+| Official and CFBD scores compared | 17 of 17 agree (0% disagreement) | measured |
+| Final whistle to publication (14 days, 5-minute target) | 11 of 29 within 5 minutes, 7 late, 2 unbounded, 9 unmeasured | measured (latency ledger) |
+| Independent lead over CFBD | — | not yet observed |
+| Verified result to analytical update | — | not yet observed: the regular season ended before activation |
+| CFBD quota saving | — | not yet observed: no watcher run since #296 |
+| Historical completeness | see the integrity table | measured |

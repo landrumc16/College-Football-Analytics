@@ -1,0 +1,31 @@
+{
+  "release": "Owner directive (2026-12-30, Independent Data Acquisition \u2014 Development Authorization): analytical inputs during disputes and missing results, integrity checks, metrics, box-score infrastructure behind permission gates. model.py, pipeline.py and predictions.py unchanged",
+  "head_ref": "feat/independent-analytical-inputs",
+  "added_files": {
+    "src/cfb_analytics/analytical_inputs.py": "Owner decision (2026-12-30): the ratings read the undisputed independently verified score while CFBD disagrees, disclosed as provisional; no model change",
+    "src/cfb_analytics/data_integrity.py": "Automated integrity checks of historical game records, classified as source inconsistency, definition or conflict",
+    "src/cfb_analytics/official_box_scores.py": "Box-score parser with official definitions and separate research/commercial/individual permission gates that refuse before any request",
+    "research/retrospective/incremental-recalculation-2017-2025.json": "Historical validation of incremental recalculation (retrospective replay, research only; reserved samples untouched)",
+    "research/retrospective/data-integrity.json": "Integrity report of the historical game records (counts and game references only)"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/official_results.py": {
+      "sha256": "92083389976ff2360b736d440bfefc08df3dcddeda5bee7954b932e9d68e9fa4",
+      "reason": "Owner decision (2026-12-30), validated historically: with incremental recalculation enabled, unreported FBS games alone no longer block the official-results input; they are named and the input is provisional"
+    },
+    "src/cfb_analytics/report.py": {
+      "sha256": "b130e899d43082e060ff9b37f147ea13e8524ecfdd49827aca19ea3354ff695d",
+      "reason": "Publishes provisional ratings inputs (missing games, disputed scores, unresolved conflicts) in data_freshness; methodology unchanged"
+    },
+    "src/cfb_analytics/forecast_ledger.py": {
+      "sha256": "ce8bd5d7e840d514de4c601cb7fcf177c5176ca00c24d79fe386c0447e6b9c48",
+      "reason": "Marks first-observed forecasts issued from provisional inputs; first observations are still never rewritten"
+    },
+    "src/cfb_analytics/independent_results.py": {
+      "sha256": "64952822fdbe361237ec9a6790819b44bb07cea0b1dde7dcd6e6e32366a0ca72",
+      "reason": "Recalculation also due when a CFBD review opens or closes or a missing game arrives; operational metrics from production records"
+    }
+  }
+}

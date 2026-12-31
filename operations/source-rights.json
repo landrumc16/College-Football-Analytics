@@ -133,7 +133,7 @@
       "automated_acquisition": "Investigation only (owner-authorized, 2026-12-30): robots.txt permits /boxscore.aspx with a 5-second crawl delay on themw.com, sunbeltsports.org and getsomemaction.com; theamerican.org and bigten.org returned HTTP 403 to the declared crawler, and the MAC calendar page did too. Not bypassed. Not enabled for automated acquisition",
       "contract": "Sidearm Sports terms not read: sidearmsports.com is not reachable from the review environment",
       "database_redistribution": "Unknown: a compiled statistics database may carry its own rights; no bulk copy is kept",
-      "internal_policy": "Investigation samples stay outside the repository. Individual player statistics are person-level information and are not acquired until the owner rules on them (docs/BOX-SCORE-SOURCES.md)",
+      "internal_policy": "Owner-approved development (2026-12-30): official_box_scores.py parses with official definitions and refuses any acquisition until this entry records read terms and a permitting class. Investigation samples stay outside the repository; individual statistics need their own flags below",
       "legal_question": "Q5",
       "domains": [],
       "terms": {
@@ -141,7 +141,12 @@
         "note": "2026-12-30: sidearmsports.com does not resolve from this environment; no terms text has been read"
       },
       "eligibility_basis": "unresolved",
-      "scope": "Box-score pages (/boxscore.aspx) on themw.com, sunbeltsports.org, getsomemaction.com, theamerican.org and bigten.org; their calendar feeds stay under 'Official athletics calendars'"
+      "scope": "Box-score pages (/boxscore.aspx) on themw.com, sunbeltsports.org, getsomemaction.com, theamerican.org and bigten.org; their calendar feeds stay under 'Official athletics calendars'",
+      "individual_statistics": {
+        "research": false,
+        "commercial": false,
+        "note": "Owner approved future inclusion in the Master Knowledge Library (2026-12-30), subject to source permissions, privacy safeguards and separate research and commercial eligibility; each flag stays false until those are recorded"
+      }
     }
   },
   "products": {

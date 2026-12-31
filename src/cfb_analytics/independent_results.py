@@ -56,13 +56,98 @@ def summary(results: dict) -> dict:
     return dict(sorted(counts.items()))
 
 
-def recalculation_due(batch: dict, results: dict, snapshot: dict) -> list:
-    """Regular-season games in this batch that became independently verified finals CFBD does not have yet."""
+REVIEW_STAGES = ("cfbd_disagrees_under_review", "cfbd_revised_to_independent", "official_sources_agree_with_cfbd")
+
+
+def recalculation_due(batch: dict, results: dict, snapshot: dict, report: dict | None = None) -> list:
+    """Regular-season games in this batch whose arrival should recalculate the ratings without CFBD:
+    - a new independently verified final CFBD does not have yet;
+    - a game whose CFBD disagreement opened or closed (the ratings read the verified or the agreed score);
+    - a game the published ratings left out as missing (``data_freshness.missing_games``) that now has a verified final.
+    """
     batch_ids = {str((o.get("observation") or o).get("game_id")) for o in batch.get("observations", [])}
+    regular = {str(g["game_id"]) for g in snapshot.get("games", [])}
     pending = {str(g["game_id"]) for g in snapshot.get("games", []) if not g.get("completed")}
-    return sorted(str(e["game_id"]) for e in results.get("events", [])
-                  if str(e.get("game_id")) in batch_ids & pending and e.get("verified_by") == INDEPENDENT
-                  and e.get("status") == "confirmed")
+    missing = {str(g.get("game_id")) for g in ((report or {}).get("data_freshness") or {}).get("missing_games", [])}
+    due = set()
+    for e in results.get("events", []):
+        gid = str(e.get("game_id"))
+        if gid not in batch_ids or gid not in regular:
+            continue
+        review = (e.get("reconciliation") or {}).get("status") in REVIEW_STAGES
+        new = gid in pending and e.get("verified_by") == INDEPENDENT and e.get("status") == "confirmed"
+        arrived = gid in missing and e.get("status") in ("provisional", "confirmed", "corrected")
+        if new or review or arrived:
+            due.add(gid)
+    return sorted(due)
+
+
+def _t(value):
+    from datetime import datetime
+    try:
+        return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def metrics(state: dict, report: dict | None = None, integrity: dict | None = None, latency: dict | None = None) -> dict:
+    """Operational measurements from production records, each labelled ``measured`` or ``not_yet_observed``.
+
+    state: operations/rapid-state.json (append-only history of every published observation);
+    report: the published season report; integrity: research/retrospective/data-integrity.json;
+    latency: latency_ledger.window_report() (final whistle and release to publication)."""
+    import statistics
+    history = state.get("history", [])
+    by_game: dict[str, list] = {}
+    for item in history:
+        by_game.setdefault(str(item["observation"].get("game_id")), []).append(item)
+    games = len(by_game)
+    first_official = [g for g, items in by_game.items() if not items[0]["authoritative"]]
+    two_source = [g for g, items in by_game.items()
+                  if any((i.get("result") or {}).get("verified_by") == INDEPENDENT for i in items)]
+    # Agreement: games with an official observation and a later CFBD observation of the same game.
+    compared = agreed = 0
+    for items in by_game.values():
+        official = [i for i in items if not i["authoritative"]]
+        cfbd = [i for i in items if i["authoritative"]]
+        if official and cfbd:
+            compared += 1
+            score = lambda i: (i["observation"]["home_score"], i["observation"]["away_score"])
+            agreed += score(official[0]) == score(cfbd[0])
+    # Independent verification ahead of CFBD: minutes from independent verification to CFBD's first observation.
+    lead = []
+    for items in by_game.values():
+        verified = next((i for i in items if (i.get("result") or {}).get("verified_by") == INDEPENDENT
+                         and not i["authoritative"]), None)
+        cfbd = next((i for i in items if i["authoritative"]), None)
+        if verified and cfbd and _t(verified["observation"]["observed_at"]) and _t(cfbd["observation"]["observed_at"]):
+            lead.append((_t(cfbd["observation"]["observed_at"]) - _t(verified["observation"]["observed_at"])).total_seconds() / 60)
+    fresh = (report or {}).get("data_freshness") or {}
+    regular_independent = [e for e in state.get("events", []) if e.get("verified_by") == INDEPENDENT
+                           and e.get("game_id") in {g.get("game_id") for g in (report or {}).get("schedule", [])}]
+    out = {
+        "discovery": {"status": "measured", "games_published": games,
+                      "first_reported_by_official_sources": len(first_official),
+                      "share_first_reported_independently": round(len(first_official) / games, 4) if games else None,
+                      "independently_verified_two_official_sources": len(two_source)},
+        "source_agreement": {"status": "measured" if compared else "not_yet_observed",
+                             "games_with_official_and_cfbd_reports": compared, "same_final_score": agreed,
+                             "disagreement_rate": round(1 - agreed / compared, 4) if compared else None},
+        "independent_lead_over_cfbd_minutes": {"status": "measured" if lead else "not_yet_observed", "games": len(lead),
+                                                "median": round(statistics.median(lead), 1) if lead else None},
+        "verified_result_to_analytical_update": {
+            "status": "measured" if regular_independent and fresh.get("ratings_inputs_verified_at") else "not_yet_observed",
+            "regular_season_independent_finals": len(regular_independent),
+            "note": "Measured once a regular-season final is verified independently (the 2026 regular season ended before activation)."},
+        "lifecycle": summary({"events": state.get("events", [])}),
+    }
+    if latency is not None:
+        out["final_to_publication"] = {"status": "measured", **{k: latency.get(k) for k in
+                                       ("window_days", "denominator", "counts", "within_share", "target_seconds", "outages", "objective_status")}}
+    if integrity is not None:
+        out["historical_completeness"] = {"status": "measured", "prediction_effect": integrity.get("prediction_effect"),
+                                          **{k: v["findings"] for k, v in integrity.get("summary", {}).items()}}
+    return out
 
 
 def main(argv=None):
@@ -72,15 +157,31 @@ def main(argv=None):
     due.add_argument("--inbox", type=Path, required=True)
     due.add_argument("--results", type=Path, required=True)
     due.add_argument("--snapshot", type=Path, required=True)
+    due.add_argument("--report", type=Path, help="the published season report (its missing games)")
     status = sub.add_parser("status", help="lifecycle stage counts of the published finals")
     status.add_argument("--results", type=Path, default=Path("web/public/fast-results.json"))
+    measure = sub.add_parser("metrics", help="operational measurements from production records")
+    measure.add_argument("--state", type=Path, default=Path("operations/rapid-state.json"))
+    measure.add_argument("--report", type=Path, default=Path("data/season-2026-report.json"))
+    measure.add_argument("--integrity", type=Path, default=Path("research/retrospective/data-integrity.json"))
+    measure.add_argument("--latency-days", type=int, default=14)
     args = parser.parse_args(argv)
+    if args.command == "metrics":
+        read = lambda p: json.loads(p.read_text()) if p.exists() else None
+        try:
+            from .latency_ledger import window_report
+            latency = window_report(args.latency_days)
+        except Exception as error:  # the measurement must never fail for a missing input
+            latency = {"error": str(error)[:200]}
+        print(json.dumps(metrics(read(args.state) or {}, read(args.report), read(args.integrity), latency), indent=2))
+        return 0
     results = json.loads(args.results.read_text()) if args.results.exists() else {}
     if args.command == "status":
         print(json.dumps(summary(results), indent=2))
         return 0
-    games = recalculation_due(json.loads(args.inbox.read_text()), results, json.loads(args.snapshot.read_text()))
-    print(json.dumps({"independently_verified_regular_season_finals": games}))
+    report = json.loads(args.report.read_text()) if args.report and args.report.exists() else None
+    games = recalculation_due(json.loads(args.inbox.read_text()), results, json.loads(args.snapshot.read_text()), report)
+    print(json.dumps({"recalculation_due_for": games}))
     return 0 if games else 1
 
 

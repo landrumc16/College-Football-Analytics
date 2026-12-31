@@ -99,3 +99,22 @@ def test_cfbd_disagreement_with_an_independent_final_raises_a_correction():
         clock.sleep(120)
     assert [e.detail['to'] for e in finals_of(w, 'correction')] == [[24, 14]]
     assert [e.detail['game_id'] for e in finals_of(w)] == [2]
+
+
+def test_metrics_are_measured_from_the_production_history_and_label_what_is_not_yet_observed():
+    def item(gid, authoritative, home, away, at, verified=None):
+        return {'authoritative': authoritative, 'observation': {'game_id': gid, 'home_score': home, 'away_score': away,
+                                                                'observed_at': at}, 'result': {'verified_by': verified}}
+    state = {'events': [event(1, verified_by=INDEPENDENT, reconciliation={'status': 'cfbd_agreed'})],
+             'history': [item(1, False, 24, 14, '2026-12-27T05:00:00+00:00', INDEPENDENT),
+                         item(1, True, 24, 14, '2026-12-27T17:00:00+00:00'),
+                         item(2, False, 10, 3, '2026-12-27T05:00:00+00:00'), item(2, True, 13, 3, '2026-12-28T05:00:00+00:00'),
+                         item(3, True, 7, 0, '2026-12-28T05:00:00+00:00')]}
+    m = ir.metrics(state, {'schedule': []}, {'prediction_effect': 'none', 'summary': {'no_drives': {'findings': 2}}})
+    assert m['discovery'] == {'status': 'measured', 'games_published': 3, 'first_reported_by_official_sources': 2,
+                              'share_first_reported_independently': 0.6667, 'independently_verified_two_official_sources': 1}
+    assert m['source_agreement'] == {'status': 'measured', 'games_with_official_and_cfbd_reports': 2, 'same_final_score': 1,
+                                     'disagreement_rate': 0.5}
+    assert m['independent_lead_over_cfbd_minutes'] == {'status': 'measured', 'games': 1, 'median': 720.0}
+    assert m['verified_result_to_analytical_update']['status'] == 'not_yet_observed'
+    assert m['historical_completeness']['no_drives'] == 2 and 'final_to_publication' not in m

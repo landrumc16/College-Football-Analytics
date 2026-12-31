@@ -102,3 +102,38 @@ CFBD's terms (effective August 12, 2026) expressly permit advertising-supported 
   - The code reading them must switch to the private store first, with parallel testing.
 - **History.** Past commits would still hold the files. Rewriting public history needs a force-push, which the rules forbid without the owner.
 - **Attribution.** "Data provided by CollegeFootballData.com" appears on the live contact page (PR #273). CFBD's terms recommend it.
+
+## 3. Sidearm Sports and the conferences: box-score statistics (owner-approved development, 2026-12-30)
+
+Needed before any box-score acquisition (`src/cfb_analytics/official_box_scores.py`, which refuses until the source
+register records the answer). Research use and commercial use are asked separately, and so are team and individual
+statistics.
+
+**Step 1, no message needed:** read Sidearm's terms at https://sidearmsports.com/terms-of-service in a browser.
+sidearmsports.com does not resolve from this session's network. Record what they say about automated access,
+reuse of statistics and commercial use in `operations/source-rights.json` (entry "Official conference box scores",
+`terms`).
+
+**Step 2, if the terms are silent or restrictive:** send one message per conference. Use the communications or
+media-relations contact on each site: Mountain West (themw.com), Sun Belt (sunbeltsports.org), MAC
+(getsomemaction.com), American (theamerican.org), Big Ten (bigten.org). Send from `contact@` once outgoing mail is set up.
+
+> College Football Analytics (https://collegefbanalytics.com) is a free, independent college football research site.
+> We would like to read the public box-score pages on your website to compile team game statistics: first downs,
+> rushing, passing, turnovers, penalties, third and fourth downs, red zone and time of possession. We would read
+> each game's box score once after the game, identify ourselves, and follow your robots.txt and crawl delay.
+>
+> 1. May we use these team statistics for non-commercial research (our internal analysis and validation)?
+> 2. May we show team statistics derived from them on our advertising-supported website, with credit to the
+>    conference as the source?
+> 3. Individual player statistics: may we include them in our research? May we publish them? (We would show nothing
+>    beyond what your box score publishes, and nothing about any player beyond game statistics.)
+> 4. Some of your pages return HTTP 403 to our crawler. We have not tried to get around that. Is there an approved
+>    way to read them, or do you prefer that we do not?
+
+**On a reply:**
+- Store the reply in the private evidence store.
+- Record each answer separately in the source register:
+  - `class` and `terms` for team statistics;
+  - `individual_statistics.research` and `individual_statistics.commercial` for player statistics.
+- A "no" or no reply leaves the gate closed.

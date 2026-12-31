@@ -60,20 +60,34 @@ derived from CFBD `/plays` and `/drives`).
 | Total plays | 5 of 10 exact, 4 off by 1 | play classification (kneels, spikes, penalties) |
 | Total yards | 2 of 10 exact; most within 5–23 | play-by-play yardage versus official scorer |
 | Red zone | trips 9 of 10 | the box score counts scores (TD or FG) per chance; CFBD-derived counts touchdowns |
-| **Air Force at New Mexico** | plays 74 vs 64, yards 398 vs 347, rushes 46 vs 41 | CFBD play-by-play for this game is about 10 plays short |
+| **Air Force at New Mexico** | plays 74 vs 64, yards 398 vs 347, rushes 46 vs 41 | Not a proven CFBD gap. CFBD's own drive records count 76 Air Force plays, close to the official 74. The gap is in the Institute's derived count, which leaves out garbage time and plays without a down. The raw play-by-play check (`data_integrity.py`, run with the private store) settles it |
 
 ## Findings
 
 - **Reliability:** the box score is the official scorer's record. It agrees with CFBD on every scoring and turnover
   fact checked.
-- **CFBD gaps:** the one large difference, Air Force at New Mexico, points to missing CFBD play-by-play. That kind of
-  gap a second source can detect.
+- **Air Force at New Mexico (corrected 2026-12-30):** this was first read as missing CFBD play-by-play. CFBD's drive
+  records (76 plays) agree with the official count (74). The difference comes from the derived count's definitions:
+  garbage time is excluded, and New Mexico led by more than 22 from 1:58 of the fourth quarter. Plays without a down
+  are excluded too. A raw play-by-play gap check now runs automatically with the private store (`data_integrity.py`).
 - **Definitions:** an official box score cannot replace CFBD-derived counts one for one. Success rate, EPA and
   explosive-play counts need play-level data. Box-score totals are a validation and fallback source for team totals.
 - **Coverage:** one of five conferences served box scores to the declared crawler. Even if enabled, coverage would
   be partial.
 
-## Decision needed before any automated acquisition
+## Development (owner-approved, 2026-12-30)
+
+`src/cfb_analytics/official_box_scores.py` parses a box score. It keeps the official labels and values as the
+original evidence, adds normalized fields that each name their official definition, and keeps the scoring summary.
+Individual rows are parsed only on request.
+
+`eligibility(purpose)` answers separately for research and commercial use, and again for individual statistics,
+from the source register. `acquire` refuses before any request unless eligible. It also requires a readable
+robots.txt (fail closed) and never retries an HTTP 403. With the register as it stands, nothing is permitted.
+
+The requests are drafted in `docs/commercial/PERMISSION-REQUESTS.md`, section 3.
+
+## Before acquisition is enabled
 
 1. The Sidearm terms must be read, from an environment that can reach sidearmsports.com, or the conferences asked.
 2. An owner decision on research use, and separately on commercial use, of team box-score statistics.

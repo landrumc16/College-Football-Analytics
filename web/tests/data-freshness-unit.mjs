@@ -149,4 +149,18 @@ results.push('monitor status: active/interrupted monitoring and critical alerts 
   assert.equal(by(f({ retrieved_at: '2026-11-22T18:34:29Z' }, polls, new Date('2026-11-22T20:00:00Z')))['Model rankings and projections'].state, 'unavailable')
   results.push('scores and statistics are separate: a new score never makes stale ratings or forecasts current')
 }
+// Provisional ratings inputs (owner decisions, 2026-12-30): named missing games and disputed finals, flagged delayed.
+{
+  const provisional = { ...report, data_freshness: { ...report.data_freshness, ratings_inputs_verified_at: '2026-11-22T18:34:29Z',
+    ratings_inputs_status: 'provisional_missing_games', official_finals_applied: 40, ratings_inputs_provisional: true,
+    missing_games: [{ game_id: 1, home: 'Hawai\'i', away: 'UNLV' }],
+    disputed_scores: [{ game_id: 2, home: 'Arizona', away: 'Duke', cfbd: [27, 14], used: [24, 14] }] } }
+  const p = by(f(provisional, polls, new Date('2026-11-22T20:00:00Z')))
+  assert.equal(p['Provisional rating inputs'].state, 'delayed')
+  assert.match(p['Provisional rating inputs'].text, /without 1 unreported game \(UNLV at Hawai'i\); included automatically once verified/)
+  assert.match(p['Provisional rating inputs'].text, /1 final under review use the score two official sources verified, not CFBD's \(Duke at Arizona\)/)
+  assert.match(p['Model rankings and projections'].text, /^game results verified Nov/)
+  assert.equal(by(f(report, polls, new Date('2026-11-22T20:00:00Z')))['Provisional rating inputs'], undefined)
+  results.push('provisional ratings inputs are disclosed by game')
+}
 console.log(JSON.stringify({ status: 'PASS', cases: results.length, results }, null, 2))
