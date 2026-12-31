@@ -29,6 +29,12 @@ jobs:
         run: python -m cfb_analytics.lab.runner check
       - name: Refresh the agenda and run exploratory items within budget
         run: python -m cfb_analytics.lab.runner agenda --execute
+      - name: Review every study's exposure to the historical data-quality findings
+        # Owner direction (2026-12-31): affected records, definition differences and open conflicts per study, with a
+        # versioned sensitivity re-run of each materially exposed study. Committed study results are never changed.
+        run: python -m cfb_analytics.lab.runner quality --library data/knowledge/library/findings.json
+      - name: Rebuild the source coverage directory (committed files only, no network)
+        run: python -m cfb_analytics.source_coverage --library data/knowledge/library/findings.json
       - name: Restore private snapshot store for raw personnel responses (must be private)
         id: store
         continue-on-error: true
@@ -64,7 +70,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add operations/research-registry.json research/v10 web/public/v10-research.json web/public/v10-personnel.json
+          git add operations/research-registry.json operations/source-coverage.json data/knowledge/library/findings.json research/v10 web/public/v10-research.json web/public/v10-personnel.json
           if git diff --cached --quiet; then echo 'No research changes'; exit 0; fi
           git commit -m 'Research laboratory: agenda and personnel coverage update'
           for attempt in 1 2 3 4; do

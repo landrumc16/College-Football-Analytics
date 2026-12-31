@@ -4709,6 +4709,225 @@
    "status": "close",
    "summary": "Definition difference (red_zone): Official 'scores - chances' counts touchdowns and field goals; the derived count reports touchdowns.",
    "verification": null
+  },
+  {
+   "affected_count": 388,
+   "affected_metrics": [
+    "epa",
+    "success_rate",
+    "points_per_drive",
+    "red_zone",
+    "plays",
+    "results"
+   ],
+   "affected_records": [
+    "cfa:study:R2"
+   ],
+   "category": "research",
+   "check": "study_data_quality_exposure",
+   "correction_history": [],
+   "detected_at": "2026-12-30T22:20:51+00:00",
+   "detection_method": "lab.data_quality",
+   "deterministic": true,
+   "evidence": {
+    "exposure": "research/v10/data-quality-exposure.json",
+    "sensitivity": "research/v10/sensitivity/R2-data-quality-1.json"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T22:20:51+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "detect"
+    },
+    {
+     "at": "2026-12-30T22:20:51+00:00",
+     "by": "Research Librarian",
+     "note": "automated exposure review; originals unchanged",
+     "stage": "investigate"
+    },
+    {
+     "at": "2026-12-30T22:20:51+00:00",
+     "by": "Research Librarian",
+     "stage": "classify"
+    }
+   ],
+   "id": "LAF-study-exposure-R2",
+   "last_detected_at": "2026-12-30T22:20:51+00:00",
+   "prevention": null,
+   "proposed_correction": "keep the registered result; publish the sensitivity version beside it and state which measures depend on the affected records",
+   "research_effect": "opponent-adjusted EPA, success rate, points per drive, red zone, sacks",
+   "responsible_function": "Research Librarian",
+   "root_cause": "historical data-quality findings: drive_points_exceed_score, epa_missing, independent_final_conflict, no_drives, no_play_by_play, play_by_play_gap, score_pair_mismatch",
+   "severity": "medium",
+   "status": "classify",
+   "summary": "R2 Opponent-Adjusted Offense and Defense: 388 of 19068 team-games (2.0%) carry a material-size finding in metrics it relies on; sensitivity re-run without 1575 games: conclusion unchanged, detail changed",
+   "verification": null
+  },
+  {
+   "affected_count": 388,
+   "affected_metrics": [
+    "epa",
+    "success_rate",
+    "points_per_drive",
+    "red_zone",
+    "plays",
+    "results"
+   ],
+   "affected_records": [
+    "cfa:study:R3"
+   ],
+   "category": "research",
+   "check": "study_data_quality_exposure",
+   "correction_history": [],
+   "detected_at": "2026-12-30T22:20:51+00:00",
+   "detection_method": "lab.data_quality",
+   "deterministic": true,
+   "evidence": {
+    "exposure": "research/v10/data-quality-exposure.json",
+    "sensitivity": "research/v10/sensitivity/R3-data-quality-1.json"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T22:20:51+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "detect"
+    },
+    {
+     "at": "2026-12-30T22:20:51+00:00",
+     "by": "Research Librarian",
+     "note": "automated exposure review; originals unchanged",
+     "stage": "investigate"
+    },
+    {
+     "at": "2026-12-30T22:20:51+00:00",
+     "by": "Research Librarian",
+     "stage": "classify"
+    }
+   ],
+   "id": "LAF-study-exposure-R3",
+   "last_detected_at": "2026-12-30T22:20:51+00:00",
+   "prevention": null,
+   "proposed_correction": "keep the registered result; publish the sensitivity version beside it and state which measures depend on the affected records",
+   "research_effect": "underdog traits from the adjusted measures",
+   "responsible_function": "Research Librarian",
+   "root_cause": "historical data-quality findings: drive_points_exceed_score, epa_missing, independent_final_conflict, no_drives, no_play_by_play, play_by_play_gap, score_pair_mismatch",
+   "severity": "medium",
+   "status": "classify",
+   "summary": "R3 Upset Characteristics: 388 of 19068 team-games (2.0%) carry a material-size finding in metrics it relies on; sensitivity re-run without 1575 games: conclusion unchanged, detail changed",
+   "verification": null
+  },
+  {
+   "affected_count": 388,
+   "affected_metrics": [
+    "epa",
+    "success_rate",
+    "points_per_drive",
+    "red_zone",
+    "plays",
+    "results"
+   ],
+   "affected_records": [
+    "cfa:study:R15"
+   ],
+   "category": "research",
+   "check": "study_data_quality_exposure",
+   "correction_history": [],
+   "detected_at": "2026-12-30T22:20:51+00:00",
+   "detection_method": "lab.data_quality",
+   "deterministic": true,
+   "evidence": {
+    "exposure": "research/v10/data-quality-exposure.json"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T22:20:51+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "detect"
+    },
+    {
+     "at": "2026-12-30T22:20:51+00:00",
+     "by": "Research Librarian",
+     "note": "automated exposure review; originals unchanged",
+     "stage": "investigate"
+    },
+    {
+     "at": "2026-12-30T22:20:51+00:00",
+     "by": "Research Librarian",
+     "stage": "classify"
+    }
+   ],
+   "id": "LAF-study-exposure-R15",
+   "last_detected_at": "2026-12-30T22:20:51+00:00",
+   "prevention": null,
+   "proposed_correction": "keep the registered result; publish the sensitivity version beside it and state which measures depend on the affected records",
+   "research_effect": "combined adjusted measures (prospective, 2027 rows)",
+   "responsible_function": "Research Librarian",
+   "root_cause": "historical data-quality findings: drive_points_exceed_score, epa_missing, independent_final_conflict, no_drives, no_play_by_play, play_by_play_gap, score_pair_mismatch",
+   "severity": "medium",
+   "status": "classify",
+   "summary": "R15 Combined Opponent-Adjusted Measures (Prospective): 388 of 19068 team-games (2.0%) carry a material-size finding in metrics it relies on; not yet run",
+   "verification": null
+  },
+  {
+   "affected_count": 17,
+   "affected_records": [
+    "cfa:team:Arkansas",
+    "cfa:team:Auburn",
+    "cfa:team:Kentucky",
+    "cfa:team:LSU",
+    "cfa:team:Missouri",
+    "cfa:team:Notre Dame",
+    "cfa:team:South Carolina",
+    "cfa:team:Texas A&M",
+    "cfa:team:Vanderbilt",
+    "cfa:team:Iowa",
+    "cfa:team:Nebraska",
+    "cfa:team:New Mexico",
+    "cfa:team:Northwestern",
+    "cfa:team:Penn State",
+    "cfa:team:Purdue",
+    "cfa:team:San Jos\u00e9 State",
+    "cfa:team:UCLA"
+   ],
+   "category": "source",
+   "check": "source_coverage",
+   "correction_history": [],
+   "detected_at": "2026-12-29T18:55:34.533200+00:00",
+   "detection_method": "source_coverage",
+   "deterministic": true,
+   "evidence": {
+    "directory": "operations/source-coverage.json",
+    "games_by_entries": {
+     "none": 24,
+     "one": 145,
+     "two_independent": 606
+    },
+    "register": "operations/source-rights.json -> coverage"
+   },
+   "history": [
+    {
+     "at": "2026-12-29T18:55:34.533200+00:00",
+     "by": "Independent Library Auditor",
+     "stage": "detect"
+    },
+    {
+     "at": "2026-12-29T18:55:34.533200+00:00",
+     "by": "Research Librarian",
+     "note": "coverage computed from committed files; no site contacted",
+     "stage": "investigate"
+    }
+   ],
+   "id": "LAF-coverage-own-entries",
+   "last_detected_at": "2026-12-31T03:56:37.963606+00:00",
+   "prevention": null,
+   "proposed_correction": "one robots.txt-checked discovery run on GitHub Actions for non-Sidearm calendar paths; owner decision on the SEC schedule page (robots.txt disallows AI agents)",
+   "research_effect": "these programs' finals cannot be independently verified and wait for CFBD",
+   "responsible_function": "Research Librarian",
+   "root_cause": "non-Sidearm school platforms (discovery tried only the Sidearm path), no SEC feed, Big Ten calendar refused (HTTP 403); causes not established stay open",
+   "severity": "medium",
+   "status": "investigate",
+   "summary": "9 programs have no official entry of their own and 8 rely on a conference copy not observed in production; 145 FBS games have one independent entry and 24 have none",
+   "verification": null
   }
  ],
  "generated_from": {
@@ -4719,14 +4938,14 @@
  "schema": "cfa-library-findings/1",
  "summary": {
   "by_status": {
-   "classify": 5,
+   "classify": 8,
    "close": 7,
    "correct": 9,
    "detect": 0,
-   "investigate": 0,
+   "investigate": 1,
    "learn": 5,
    "verify": 4
   },
-  "findings": 30
+  "findings": 34
  }
 }

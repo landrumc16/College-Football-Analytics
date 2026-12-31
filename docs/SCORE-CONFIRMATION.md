@@ -86,3 +86,13 @@ Decisions are logged in `independence_reviews`. History and the immutable archiv
 **First application, from the production state on 2026-12-31:**
 - **Withdrawn (3):** Louisville at Auburn, Liberty at New Mexico, East Carolina at South Carolina. Each school's own calendar plus its conference's copy, so one entry.
 - **Verified from stored evidence (10):** Kennesaw State at Tulsa, Buffalo at North Texas, South Alabama at Fresno State, UConn at Florida Atlantic, Cincinnati at Alabama, Indiana at BYU, Boise State at Texas, Texas Tech at Miami, Appalachian State at Middle Tennessee, Louisiana at Jacksonville State.
+
+**Applied in production (2026-12-31 03:56 UTC, first publication on the #300 code):**
+- the 10 verifications and 3 withdrawals above, exactly as predicted;
+- live afterwards: 21 independently verified, 10 provisional.
+
+**Transitional note.**
+- A watcher run checks out the commit it started on, and lasts up to about six hours.
+- The run started at 21:56 UTC on Dec 30, and the one queued behind it, use pre-rule code, so they still label a school-plus-conference pair as two sources.
+- At 04:04 one did so for Louisville at Auburn. Publication confirmed the game and the review withdrew it again in the same commit, so nothing incorrect was published.
+- Metrics count distinct games, and the log keeps each decision. This stops once a watcher run starts on current code.

@@ -131,3 +131,18 @@ def test_verification_speed_excludes_the_activation_backlog_and_withdrawn_verifi
     m = ir.metrics(state)['first_report_to_independent_verification_minutes']
     assert (m['games'], m['median'], m['within_10_minutes']) == (1, 6.0, 1)
     assert ir.metrics(state)['independence']['withdrawn_single_entry'] == 1
+
+
+def test_a_repeated_withdrawal_counts_one_game_and_verification_counts_the_current_state():
+    """A watcher still on pre-rule code can re-verify a single-entry final; publication withdraws it again."""
+    reviews = [{'game_id': 7, 'decision': 'withdrawn'}, {'game_id': 7, 'decision': 'withdrawn'},
+               {'game_id': 8, 'decision': 'verified_from_stored_evidence'}]
+    item = lambda gid, verified: {'authoritative': False, 'result': {'verified_by': verified},
+                                  'observation': {'game_id': gid, 'home_score': 1, 'away_score': 0,
+                                                  'observed_at': '2026-12-31T04:00:00+00:00'}}
+    state = {'events': [event(7), event(8, verified_by=INDEPENDENT)], 'independence_reviews': reviews,
+             'history': [item(7, INDEPENDENT), item(8, None)]}
+    m = ir.metrics(state)
+    assert m['independence']['withdrawn_single_entry'] == 1 and m['independence']['review_decisions_logged'] == 3
+    assert m['independence']['verified_now'] == 1
+    assert m['discovery']['independently_verified_two_official_sources'] == 1     # game 8 now, not withdrawn game 7

@@ -4,6 +4,7 @@ per study with the exact data receipts and registration hash, and publishes the 
   python -m cfb_analytics.lab.runner run [R1 R2 ...]     # run studies, write research/v10/studies and the publication
   python -m cfb_analytics.lab.runner check               # CI: re-run every study and require identical results
   python -m cfb_analytics.lab.runner agenda [--execute]  # refresh the continuing agenda (optionally run within budget)
+  python -m cfb_analytics.lab.runner quality             # data-quality exposure of every study (lab/data_quality.py)
 
 Results are deterministic (fixed seed, no clock, no network), so `check` proves reproducibility rather than asserting it.
 """
@@ -138,9 +139,10 @@ def check():
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument('command', choices=['run', 'check', 'agenda', 'publish'])
+    ap.add_argument('command', choices=['run', 'check', 'agenda', 'publish', 'quality'])
     ap.add_argument('ids', nargs='*')
     ap.add_argument('--execute', action='store_true')
+    ap.add_argument('--library', help='quality: file materially exposed studies in this library findings ledger')
     args = ap.parse_args(argv)
     if args.command == 'run':
         for k, r in run(args.ids or None).items():
@@ -148,6 +150,18 @@ def main(argv=None):
         return 0
     if args.command == 'publish':
         publish()
+        return 0
+    if args.command == 'quality':
+        from . import data_quality
+        out = data_quality.write()
+        if args.library:
+            data_quality.register(out, args.library)
+        print(f"data-quality exposure: materially exposed {', '.join(out['material']) or 'none'}")
+        for s in out['studies']:
+            if 'sensitivity' in s:
+                print(f"  {s['id']}: sensitivity re-run without {s['sensitivity']['rows_excluded']} games; conclusion "
+                      f"{'changed' if s['sensitivity']['conclusion_changed'] else 'unchanged'}, detail "
+                      f"{'changed' if s['sensitivity']['finding_changed'] else 'unchanged'}")
         return 0
     if args.command == 'check':
         bad = check()

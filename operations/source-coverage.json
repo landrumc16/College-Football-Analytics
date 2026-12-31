@@ -1,0 +1,1030 @@
+{
+ "schema": "source-coverage/1",
+ "purpose": "Which independent official entries exist for every FBS program, and why any are missing. Regenerated from committed files; causes not established stay unknown.",
+ "built_from": [
+  "operations/official-feeds.json",
+  "operations/source-rights.json (coverage)",
+  "operations/rapid-state.json (evidence hosts)",
+  "data/season-2026-report.json"
+ ],
+ "summary": {
+  "programs": 138,
+  "school_calendar": 106,
+  "conference_copy_observed": 15,
+  "conference_copy_not_observed": [
+   "Iowa",
+   "Nebraska",
+   "New Mexico",
+   "Northwestern",
+   "Penn State",
+   "Purdue",
+   "San José State",
+   "UCLA"
+  ],
+  "no_own_entry": [
+   "Arkansas",
+   "Auburn",
+   "Kentucky",
+   "LSU",
+   "Missouri",
+   "Notre Dame",
+   "South Carolina",
+   "Texas A&M",
+   "Vanderbilt"
+  ],
+  "fbs_games_by_entries": {
+   "two_independent": 606,
+   "one": 145,
+   "none": 24
+  },
+  "fbs_games_by_entries_if_unobserved_copies_work": {
+   "two_independent": 691,
+   "one": 68,
+   "none": 16
+  }
+ },
+ "conferences": {
+  "ACC": {
+   "calendar": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+   "configured": true,
+   "claims_in_current_state": 25
+  },
+  "American": {
+   "calendar": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+   "configured": true,
+   "claims_in_current_state": 18
+  },
+  "Big 12": {
+   "calendar": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+   "configured": true,
+   "claims_in_current_state": 112
+  },
+  "Big Ten": {
+   "calendar": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+   "configured": true,
+   "claims_in_current_state": 0,
+   "technical": "Sidearm calendar configured; no Big Ten claims appear in the current production state, even for games that needed one (Iowa at Tennessee, Virginia at Northwestern, Arizona State at Washington).",
+   "permission": "Robots.txt allows the calendar path.",
+   "network": "HTTP 403 to this session and to the box-score investigation (2026-12-30). Whether GitHub Actions is refused too is not established from the logs available. Not bypassed."
+  },
+  "Conference USA": {
+   "calendar": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+   "configured": true,
+   "claims_in_current_state": 46
+  },
+  "Independent": {
+   "calendar": null,
+   "configured": false,
+   "claims_in_current_state": 0,
+   "technical": "Notre Dame has no conference calendar.",
+   "permission": "n/a",
+   "network": "n/a"
+  },
+  "MAC": {
+   "calendar": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+   "configured": true,
+   "claims_in_current_state": 43
+  },
+  "Mountain West": {
+   "calendar": "https://themw.com/calendar.ashx/calendar.ics?sport_id=4",
+   "configured": true,
+   "claims_in_current_state": 0,
+   "technical": "Sidearm calendar configured and readable from this session (2026-12-31); no claims in the current production state, which holds only recent games, none needing it.",
+   "permission": "Robots.txt allows the calendar path.",
+   "network": "Reachable."
+  },
+  "Pac-12": {
+   "calendar": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+   "configured": true,
+   "claims_in_current_state": 35
+  },
+  "SEC": {
+   "calendar": null,
+   "configured": false,
+   "claims_in_current_state": 0,
+   "technical": "No calendar feed configured: secsports.com is not a Sidearm site; an HTML all-teams schedule page exists (/all-teams-schedule), no ICS found.",
+   "permission": "robots.txt allows general crawlers (User-agent *) but disallows anthropic-ai, ChatGPT-User, CCBot and other AI agents. This session therefore read no SEC content beyond robots.txt (one home-page request was made before the rule was read; it was discarded). Whether the institution's own identified crawler may read the schedule page is an owner decision.",
+   "network": "Reachable from this session and from GitHub Actions."
+  },
+  "Sun Belt": {
+   "calendar": "https://sunbeltsports.org/calendar.ashx/calendar.ics?sport_id=4",
+   "configured": true,
+   "claims_in_current_state": 15
+  }
+ },
+ "programs": {
+  "Air Force": {
+   "conference": "Mountain West",
+   "school_calendar": "https://goairforcefalcons.com/calendar.ashx/calendar.ics?sport_id=4",
+   "school_rss": "https://goairforcefalcons.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Akron": {
+   "conference": "MAC",
+   "school_calendar": "https://gozips.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://gozips.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Alabama": {
+   "conference": "SEC",
+   "school_calendar": "https://rolltide.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://rolltide.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Appalachian State": {
+   "conference": "Sun Belt",
+   "school_calendar": "https://appstatesports.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://appstatesports.com/rss.aspx?path=football",
+   "own_entry": "school calendar"
+  },
+  "Arizona": {
+   "conference": "Big 12",
+   "school_calendar": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://arizonawildcats.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Arizona State": {
+   "conference": "Big 12",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": "conference copy (observed)"
+  },
+  "Arkansas": {
+   "conference": "SEC",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": null,
+   "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+   "permission": "Not reviewed for any other feed.",
+   "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+   "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script.",
+   "games_without_own_entry": 11
+  },
+  "Arkansas State": {
+   "conference": "Sun Belt",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": "conference copy (observed)"
+  },
+  "Army": {
+   "conference": "American",
+   "school_calendar": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://goarmywestpoint.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Auburn": {
+   "conference": "SEC",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": null,
+   "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+   "permission": "Not reviewed for any other feed.",
+   "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+   "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script.",
+   "games_without_own_entry": 11
+  },
+  "BYU": {
+   "conference": "Big 12",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": "conference copy (observed)"
+  },
+  "Ball State": {
+   "conference": "MAC",
+   "school_calendar": "https://ballstatesports.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://ballstatesports.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Baylor": {
+   "conference": "Big 12",
+   "school_calendar": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
+   "school_rss": "https://baylorbears.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Boise State": {
+   "conference": "Pac-12",
+   "school_calendar": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://broncosports.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Boston College": {
+   "conference": "ACC",
+   "school_calendar": "https://bceagles.com/calendar.ashx/calendar.ics?sport_id=4",
+   "school_rss": "https://bceagles.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Bowling Green": {
+   "conference": "MAC",
+   "school_calendar": "https://bgsufalcons.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://bgsufalcons.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Buffalo": {
+   "conference": "MAC",
+   "school_calendar": "https://ubbulls.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://ubbulls.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "California": {
+   "conference": "ACC",
+   "school_calendar": "https://calbears.com/calendar.ashx/calendar.ics?sport_id=4",
+   "school_rss": "https://calbears.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Central Michigan": {
+   "conference": "MAC",
+   "school_calendar": "https://cmuchippewas.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://cmuchippewas.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Charlotte": {
+   "conference": "American",
+   "school_calendar": "https://charlotte49ers.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://charlotte49ers.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Cincinnati": {
+   "conference": "Big 12",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": "conference copy (observed)"
+  },
+  "Clemson": {
+   "conference": "ACC",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": "conference copy (observed)"
+  },
+  "Coastal Carolina": {
+   "conference": "Sun Belt",
+   "school_calendar": "https://goccusports.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://goccusports.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Colorado": {
+   "conference": "Big 12",
+   "school_calendar": "https://cubuffs.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://cubuffs.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Colorado State": {
+   "conference": "Pac-12",
+   "school_calendar": "https://csurams.com/calendar.ashx/calendar.ics?sport_id=1",
+   "school_rss": "https://csurams.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Delaware": {
+   "conference": "Conference USA",
+   "school_calendar": "https://bluehens.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://bluehens.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Duke": {
+   "conference": "ACC",
+   "school_calendar": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5",
+   "school_rss": "https://goduke.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "East Carolina": {
+   "conference": "American",
+   "school_calendar": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://ecupirates.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Eastern Michigan": {
+   "conference": "MAC",
+   "school_calendar": "https://emueagles.com/calendar.ashx/calendar.ics?sport_id=7",
+   "school_rss": "https://emueagles.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Florida": {
+   "conference": "SEC",
+   "school_calendar": "https://floridagators.com/calendar.ashx/calendar.ics?sport_id=24",
+   "school_rss": "https://floridagators.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Florida Atlantic": {
+   "conference": "American",
+   "school_calendar": "https://fausports.com/calendar.ashx/calendar.ics?sport_id=5",
+   "school_rss": "https://fausports.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Florida International": {
+   "conference": "Conference USA",
+   "school_calendar": "https://fiusports.com/calendar.ashx/calendar.ics?sport_id=4",
+   "school_rss": "https://fiusports.com/rss.aspx?path=football",
+   "own_entry": "school calendar"
+  },
+  "Florida State": {
+   "conference": "ACC",
+   "school_calendar": "https://seminoles.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://seminoles.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Fresno State": {
+   "conference": "Pac-12",
+   "school_calendar": "https://gobulldogs.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://gobulldogs.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Georgia": {
+   "conference": "SEC",
+   "school_calendar": "https://georgiadogs.com/calendar.ashx/calendar.ics?sport_id=4",
+   "school_rss": "https://georgiadogs.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Georgia Southern": {
+   "conference": "Sun Belt",
+   "school_calendar": "https://gseagles.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://gseagles.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Georgia State": {
+   "conference": "Sun Belt",
+   "school_calendar": "https://georgiastatesports.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://georgiastatesports.com/rss.aspx?path=football",
+   "own_entry": "school calendar"
+  },
+  "Georgia Tech": {
+   "conference": "ACC",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": "conference copy (observed)"
+  },
+  "Hawai'i": {
+   "conference": "Mountain West",
+   "school_calendar": "https://hawaiiathletics.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://hawaiiathletics.com/rss.aspx?path=football",
+   "own_entry": "school calendar"
+  },
+  "Houston": {
+   "conference": "Big 12",
+   "school_calendar": "https://uhcougars.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://uhcougars.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Illinois": {
+   "conference": "Big Ten",
+   "school_calendar": "https://fightingillini.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://fightingillini.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Indiana": {
+   "conference": "Big Ten",
+   "school_calendar": "https://iuhoosiers.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://iuhoosiers.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Iowa": {
+   "conference": "Big Ten",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": "conference copy (configured, not observed)",
+   "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+   "permission": "Not reviewed for any other feed.",
+   "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+   "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script.",
+   "games_without_own_entry": 11
+  },
+  "Iowa State": {
+   "conference": "Big 12",
+   "school_calendar": "https://cyclones.com/calendar.ashx/calendar.ics?sport_id=1",
+   "school_rss": "https://cyclones.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Jacksonville State": {
+   "conference": "Conference USA",
+   "school_calendar": "https://jaxstatesports.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://jaxstatesports.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "James Madison": {
+   "conference": "Sun Belt",
+   "school_calendar": "https://jmusports.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://jmusports.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Kansas": {
+   "conference": "Big 12",
+   "school_calendar": "https://kuathletics.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://kuathletics.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Kansas State": {
+   "conference": "Big 12",
+   "school_calendar": "https://kstatesports.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://kstatesports.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Kennesaw State": {
+   "conference": "Conference USA",
+   "school_calendar": "https://ksuowls.com/calendar.ashx/calendar.ics?sport_id=20",
+   "school_rss": "https://ksuowls.com/rss.aspx?path=football",
+   "own_entry": "school calendar"
+  },
+  "Kent State": {
+   "conference": "MAC",
+   "school_calendar": "https://kentstatesports.com/calendar.ashx/calendar.ics?sport_id=4",
+   "school_rss": "https://kentstatesports.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Kentucky": {
+   "conference": "SEC",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": null,
+   "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+   "permission": "Not reviewed for any other feed.",
+   "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+   "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script.",
+   "games_without_own_entry": 11
+  },
+  "LSU": {
+   "conference": "SEC",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": null,
+   "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+   "permission": "Not reviewed for any other feed.",
+   "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+   "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script.",
+   "games_without_own_entry": 11
+  },
+  "Liberty": {
+   "conference": "Conference USA",
+   "school_calendar": "https://libertyflames.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://libertyflames.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Louisiana": {
+   "conference": "Sun Belt",
+   "school_calendar": "https://ragincajuns.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://ragincajuns.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Louisiana Tech": {
+   "conference": "Sun Belt",
+   "school_calendar": "https://latechsports.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://latechsports.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Louisville": {
+   "conference": "ACC",
+   "school_calendar": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://gocards.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Marshall": {
+   "conference": "Sun Belt",
+   "school_calendar": "https://herdzone.com/calendar.ashx/calendar.ics?sport_id=4",
+   "school_rss": "https://herdzone.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Maryland": {
+   "conference": "Big Ten",
+   "school_calendar": "https://umterps.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://umterps.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Massachusetts": {
+   "conference": "MAC",
+   "school_calendar": "https://umassathletics.com/calendar.ashx/calendar.ics?sport_id=4",
+   "school_rss": "https://umassathletics.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Memphis": {
+   "conference": "American",
+   "school_calendar": "https://gotigersgo.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://gotigersgo.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Miami (FL)": {
+   "conference": "ACC",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": "conference copy (observed)"
+  },
+  "Miami (OH)": {
+   "conference": "MAC",
+   "school_calendar": "https://miamiredhawks.com/calendar.ashx/calendar.ics?sport_id=4",
+   "school_rss": "https://miamiredhawks.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Michigan": {
+   "conference": "Big Ten",
+   "school_calendar": "https://mgoblue.com/calendar.ashx/calendar.ics?sport_id=4",
+   "school_rss": "https://mgoblue.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Michigan State": {
+   "conference": "Big Ten",
+   "school_calendar": "https://msuspartans.com/calendar.ashx/calendar.ics?sport_id=4",
+   "school_rss": "https://msuspartans.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Middle Tennessee": {
+   "conference": "Conference USA",
+   "school_calendar": "https://goblueraiders.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://goblueraiders.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Minnesota": {
+   "conference": "Big Ten",
+   "school_calendar": "https://gophersports.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://gophersports.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Mississippi State": {
+   "conference": "SEC",
+   "school_calendar": "https://hailstate.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://hailstate.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Missouri": {
+   "conference": "SEC",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": null,
+   "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+   "permission": "Not reviewed for any other feed.",
+   "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+   "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script.",
+   "games_without_own_entry": 11
+  },
+  "Missouri State": {
+   "conference": "Conference USA",
+   "school_calendar": "https://missouristatebears.com/calendar.ashx/calendar.ics?sport_id=4",
+   "school_rss": "https://missouristatebears.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "NC State": {
+   "conference": "ACC",
+   "school_calendar": "https://gopack.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://gopack.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Navy": {
+   "conference": "American",
+   "school_calendar": "https://navysports.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://navysports.com/rss.aspx?path=football",
+   "own_entry": "school calendar"
+  },
+  "Nebraska": {
+   "conference": "Big Ten",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": "conference copy (configured, not observed)",
+   "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+   "permission": "Not reviewed for any other feed.",
+   "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+   "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script.",
+   "games_without_own_entry": 11
+  },
+  "Nevada": {
+   "conference": "Mountain West",
+   "school_calendar": "https://nevadawolfpack.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://nevadawolfpack.com/rss.aspx?path=football",
+   "own_entry": "school calendar"
+  },
+  "New Mexico": {
+   "conference": "Mountain West",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": "conference copy (configured, not observed)",
+   "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+   "permission": "Not reviewed for any other feed.",
+   "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+   "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script.",
+   "games_without_own_entry": 12
+  },
+  "New Mexico State": {
+   "conference": "Conference USA",
+   "school_calendar": "https://nmstatesports.com/calendar.ashx/calendar.ics?sport_id=4",
+   "school_rss": "https://nmstatesports.com/rss.aspx?path=football",
+   "own_entry": "school calendar"
+  },
+  "North Carolina": {
+   "conference": "ACC",
+   "school_calendar": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://goheels.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "North Dakota State": {
+   "conference": "Mountain West",
+   "school_calendar": "https://gobison.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://gobison.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "North Texas": {
+   "conference": "American",
+   "school_calendar": "https://meangreensports.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://meangreensports.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Northern Illinois": {
+   "conference": "Mountain West",
+   "school_calendar": "https://niuhuskies.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://niuhuskies.com/rss.aspx?path=football",
+   "own_entry": "school calendar"
+  },
+  "Northwestern": {
+   "conference": "Big Ten",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": "conference copy (configured, not observed)",
+   "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+   "permission": "Not reviewed for any other feed.",
+   "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+   "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script.",
+   "games_without_own_entry": 11
+  },
+  "Notre Dame": {
+   "conference": "Independent",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": null,
+   "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+   "permission": "Not reviewed for any other feed.",
+   "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+   "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script.",
+   "games_without_own_entry": 12
+  },
+  "Ohio": {
+   "conference": "MAC",
+   "school_calendar": "https://ohiobobcats.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://ohiobobcats.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Ohio State": {
+   "conference": "Big Ten",
+   "school_calendar": "https://ohiostatebuckeyes.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://ohiostatebuckeyes.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Oklahoma": {
+   "conference": "SEC",
+   "school_calendar": "https://soonersports.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://soonersports.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Oklahoma State": {
+   "conference": "Big 12",
+   "school_calendar": "https://okstate.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://okstate.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Old Dominion": {
+   "conference": "Sun Belt",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": "conference copy (observed)"
+  },
+  "Ole Miss": {
+   "conference": "SEC",
+   "school_calendar": "https://olemisssports.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://olemisssports.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Oregon": {
+   "conference": "Big Ten",
+   "school_calendar": "https://goducks.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://goducks.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Oregon State": {
+   "conference": "Pac-12",
+   "school_calendar": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://osubeavers.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Penn State": {
+   "conference": "Big Ten",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": "conference copy (configured, not observed)",
+   "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+   "permission": "Not reviewed for any other feed.",
+   "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+   "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script.",
+   "games_without_own_entry": 12
+  },
+  "Pittsburgh": {
+   "conference": "ACC",
+   "school_calendar": "https://pittsburghpanthers.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://pittsburghpanthers.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Purdue": {
+   "conference": "Big Ten",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": "conference copy (configured, not observed)",
+   "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+   "permission": "Not reviewed for any other feed.",
+   "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+   "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script.",
+   "games_without_own_entry": 11
+  },
+  "Rice": {
+   "conference": "American",
+   "school_calendar": "https://riceowls.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://riceowls.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Rutgers": {
+   "conference": "Big Ten",
+   "school_calendar": "https://scarletknights.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://scarletknights.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "SMU": {
+   "conference": "ACC",
+   "school_calendar": "https://smumustangs.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://smumustangs.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Sacramento State": {
+   "conference": "MAC",
+   "school_calendar": "https://hornetsports.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://hornetsports.com/rss.aspx?path=football",
+   "own_entry": "school calendar"
+  },
+  "Sam Houston State": {
+   "conference": "Conference USA",
+   "school_calendar": "https://gobearkats.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://gobearkats.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "San Diego State": {
+   "conference": "Pac-12",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": "conference copy (observed)"
+  },
+  "San José State": {
+   "conference": "Mountain West",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": "conference copy (configured, not observed)",
+   "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+   "permission": "Not reviewed for any other feed.",
+   "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+   "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script.",
+   "games_without_own_entry": 12
+  },
+  "South Alabama": {
+   "conference": "Sun Belt",
+   "school_calendar": "https://usajaguars.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://usajaguars.com/rss.aspx?path=football",
+   "own_entry": "school calendar"
+  },
+  "South Carolina": {
+   "conference": "SEC",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": null,
+   "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+   "permission": "Not reviewed for any other feed.",
+   "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+   "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script.",
+   "games_without_own_entry": 11
+  },
+  "South Florida": {
+   "conference": "American",
+   "school_calendar": "https://gousfbulls.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://gousfbulls.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Southern Miss": {
+   "conference": "Sun Belt",
+   "school_calendar": "https://southernmiss.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://southernmiss.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Stanford": {
+   "conference": "ACC",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": "conference copy (observed)"
+  },
+  "Syracuse": {
+   "conference": "ACC",
+   "school_calendar": "https://cuse.com/calendar.ashx/calendar.ics?sport_id=8",
+   "school_rss": "https://cuse.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "TCU": {
+   "conference": "Big 12",
+   "school_calendar": "https://gofrogs.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://gofrogs.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Temple": {
+   "conference": "American",
+   "school_calendar": "https://owlsports.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://owlsports.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Tennessee": {
+   "conference": "SEC",
+   "school_calendar": "https://utsports.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://utsports.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Texas": {
+   "conference": "SEC",
+   "school_calendar": "https://texaslonghorns.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://texaslonghorns.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Texas A&M": {
+   "conference": "SEC",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": null,
+   "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+   "permission": "Not reviewed for any other feed.",
+   "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+   "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script.",
+   "games_without_own_entry": 11
+  },
+  "Texas State": {
+   "conference": "Pac-12",
+   "school_calendar": "https://txst.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://txst.com/rss.aspx?path=football",
+   "own_entry": "school calendar"
+  },
+  "Texas Tech": {
+   "conference": "Big 12",
+   "school_calendar": "https://texastech.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://texastech.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Toledo": {
+   "conference": "MAC",
+   "school_calendar": "https://utrockets.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://utrockets.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Troy": {
+   "conference": "Sun Belt",
+   "school_calendar": "https://troytrojans.com/calendar.ashx/calendar.ics?sport_id=4",
+   "school_rss": "https://troytrojans.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Tulane": {
+   "conference": "American",
+   "school_calendar": "https://tulanegreenwave.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://tulanegreenwave.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Tulsa": {
+   "conference": "American",
+   "school_calendar": "https://tulsahurricane.com/calendar.ashx/calendar.ics?sport_id=1",
+   "school_rss": "https://tulsahurricane.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "UAB": {
+   "conference": "American",
+   "school_calendar": "https://uabsports.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://uabsports.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "UCF": {
+   "conference": "Big 12",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": "conference copy (observed)"
+  },
+  "UCLA": {
+   "conference": "Big Ten",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": "conference copy (configured, not observed)",
+   "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+   "permission": "Not reviewed for any other feed.",
+   "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+   "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script.",
+   "games_without_own_entry": 13
+  },
+  "UConn": {
+   "conference": "Independent",
+   "school_calendar": "https://uconnhuskies.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://uconnhuskies.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "ULM": {
+   "conference": "Sun Belt",
+   "school_calendar": "https://ulmwarhawks.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://ulmwarhawks.com/rss.aspx?path=football",
+   "own_entry": "school calendar"
+  },
+  "UNLV": {
+   "conference": "Mountain West",
+   "school_calendar": "https://unlvrebels.com/calendar.ashx/calendar.ics?sport_id=4",
+   "school_rss": "https://unlvrebels.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "USC": {
+   "conference": "Big Ten",
+   "school_calendar": "https://usctrojans.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://usctrojans.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "UTEP": {
+   "conference": "Mountain West",
+   "school_calendar": "https://utepminers.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://utepminers.com/rss.aspx?path=football",
+   "own_entry": "school calendar"
+  },
+  "UTSA": {
+   "conference": "American",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": "conference copy (observed)"
+  },
+  "Utah": {
+   "conference": "Big 12",
+   "school_calendar": "https://utahutes.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://utahutes.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Utah State": {
+   "conference": "Pac-12",
+   "school_calendar": "https://utahstateaggies.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://utahstateaggies.com/rss.aspx?path=football",
+   "own_entry": "school calendar"
+  },
+  "Vanderbilt": {
+   "conference": "SEC",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": null,
+   "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+   "permission": "Not reviewed for any other feed.",
+   "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+   "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script.",
+   "games_without_own_entry": 11
+  },
+  "Virginia": {
+   "conference": "ACC",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": "conference copy (observed)"
+  },
+  "Virginia Tech": {
+   "conference": "ACC",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": "conference copy (observed)"
+  },
+  "Wake Forest": {
+   "conference": "ACC",
+   "school_calendar": "https://godeacs.com/calendar.ashx/calendar.ics?sport_id=4",
+   "school_rss": "https://godeacs.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Washington": {
+   "conference": "Big Ten",
+   "school_calendar": "https://gohuskies.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://gohuskies.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Washington State": {
+   "conference": "Pac-12",
+   "school_calendar": null,
+   "school_rss": null,
+   "own_entry": "conference copy (observed)"
+  },
+  "West Virginia": {
+   "conference": "Big 12",
+   "school_calendar": "https://wvusports.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://wvusports.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Western Kentucky": {
+   "conference": "Conference USA",
+   "school_calendar": "https://wkusports.com/calendar.ashx/calendar.ics?sport_id=3",
+   "school_rss": "https://wkusports.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Western Michigan": {
+   "conference": "MAC",
+   "school_calendar": "https://wmubroncos.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://wmubroncos.com/rss.aspx?path=football",
+   "own_entry": "school calendar"
+  },
+  "Wisconsin": {
+   "conference": "Big Ten",
+   "school_calendar": "https://uwbadgers.com/calendar.ashx/calendar.ics?sport_id=1",
+   "school_rss": "https://uwbadgers.com/rss?path=football",
+   "own_entry": "school calendar"
+  },
+  "Wyoming": {
+   "conference": "Mountain West",
+   "school_calendar": "https://gowyo.com/calendar.ashx/calendar.ics?sport_id=2",
+   "school_rss": "https://gowyo.com/rss?path=football",
+   "own_entry": "school calendar"
+  }
+ }
+}
