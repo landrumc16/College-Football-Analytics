@@ -33,6 +33,8 @@ def test_only_the_approved_version_is_published_indexable_with_the_disclosure(tm
     page = (tmp_path / "pub/a/how-utah-closed.html").read_text()
     assert "noindex" not in page and "Preview" not in page and "not published" not in page
     assert "Written with AI assistance (test wording)." in page and '"creativeWorkStatus": "Published"' in page
+    assert page.count("Written with AI assistance (test wording).") == 2                # in the article and the footer
+    assert "AI editorial system in the house voice" not in page                          # the draft wording is gone
     assert (tmp_path / "pub/how-utah-closed/index.html").read_text() == page     # the canonical address exists
     assert "how-utah-closed" in (tmp_path / "pub/index.html").read_text()
     assert "the-crisis-counted" not in (tmp_path / "pub/journal.js").read_text()   # unapproved stories are not indexed

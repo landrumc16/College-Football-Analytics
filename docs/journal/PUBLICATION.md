@@ -36,6 +36,7 @@ not count. Articles waiting for a source-rights decision (`MEDIA-ROADMAP.md`) ar
 | Articles | Every article that passes the gates | Owner-approved versions only (the front page, collections, search and related stories are built from these alone) |
 | Indexing | `noindex,nofollow` | Indexable; canonical `BASE/<slug>/`, which exists |
 | Masthead and footer | "Preview · not published" | The approved disclosure |
+| The article's "How this was written" line | The draft wording (`voices.json` rules) | The approved disclosure |
 | schema.org status | `Draft` | `Published` |
 
 **Independence from data refreshes:**

@@ -213,6 +213,9 @@ def article_page(item, items, base):
                '<p class="listen-status" role="status" aria-live="polite"></p>'
                '<p class="listen-note">Read aloud by your device\'s own speech voice. Footnotes are not read.</p></section>')
     inner = render.article_html(m, item["pool"], item["history"])
+    if MODE["published"]:                              # the owner-approved disclosure replaces the draft wording
+        inner = re.sub(r'(<p class="disclosure"><strong>How this was written\.</strong> ).*?(</p>)',
+                       lambda x: x.group(1) + html.escape(MODE["disclosure"]) + x.group(2), inner, count=1)
     inner = inner.replace('<article>', toolbar + '<article class="story">', 1)
     rel = related(item, items)
     rel_html = ("<section class=\"related\"><h2>Related stories</h2>" + "".join(card(r, 1) for r in rel) + "</section>") if rel else ""
