@@ -54,7 +54,8 @@
     "ai-20261230T204617Z-461e4a2dcda9": "b28cd4818fa02dc52173c285a8ccadc2814bc51e139c3b48ac1650b454118e47",
     "ai-20261230T224323Z-3a93790c0bbf": "526c75ee219135d7414809dce4d8c3d6dc27884c4490e39c63fc38542683e4b5",
     "ai-20261231T040453Z-77e473ba700b": "bfa187723027da0ba58291e92f32b36d5506ec0ef05d592be8e83c1602dd6fba",
-    "ai-20261231T043321Z-fabb58c179b0": "72d5276d8ee8a71d2b9e9abad851405e14268c3ee7cba1abff4c98296e5fb4e0"
+    "ai-20261231T043321Z-fabb58c179b0": "72d5276d8ee8a71d2b9e9abad851405e14268c3ee7cba1abff4c98296e5fb4e0",
+    "ai-20261231T203104Z-1c223498dbea": "4884187c5f80759a2e81acdba9d4b835634f574b156c70988b8eb35c6c5a565d"
   },
   "events": [
     {
@@ -1633,9 +1634,32 @@
           "Louisville: 8\u20135, postseason 0\u20131 (provisional) \u00b7 Auburn: 9\u20134, postseason 1\u20130 (provisional)"
         ]
       }
+    },
+    {
+      "game_id": 401874429,
+      "home": "Nebraska",
+      "away": "Florida",
+      "home_score": 22,
+      "away_score": 18,
+      "source": "https://floridagators.com/calendar.ashx/calendar.ics?sport_id=24",
+      "observed_at": "2026-12-31T20:31:04.772762+00:00",
+      "status": "provisional",
+      "basic_stats": {},
+      "statistics_verified": false,
+      "statistics_source": "https://floridagators.com/calendar.ashx/calendar.ics?sport_id=24",
+      "verified_at": null,
+      "statistics_pending": true,
+      "model_ingestion_allowed": false,
+      "display": {
+        "label": "Provisional Final",
+        "note": "Statistics pending.",
+        "lines": [
+          "Florida: 8\u20135, postseason 0\u20131 (provisional) \u00b7 Nebraska: 8\u20135, postseason 1\u20130 (provisional)"
+        ]
+      }
     }
   ],
-  "generated_at": "2026-12-31T04:33:21.922622+00:00",
+  "generated_at": "2026-12-31T20:31:04.772762+00:00",
   "independence_reviews": [
     {
       "decision": "verified_from_stored_evidence",
@@ -1871,9 +1895,10 @@
     "ai-20261230T204617Z-461e4a2dcda9",
     "ai-20261230T224323Z-3a93790c0bbf",
     "ai-20261231T040453Z-77e473ba700b",
-    "ai-20261231T043321Z-fabb58c179b0"
+    "ai-20261231T043321Z-fabb58c179b0",
+    "ai-20261231T203104Z-1c223498dbea"
   ],
-  "revision": 711,
+  "revision": 712,
   "schema_version": 1,
   "records": {
     "Alabama": {
@@ -1914,8 +1939,10 @@
     },
     "Florida": {
       "wins": 8,
-      "losses": 4,
-      "provisional_games": 0
+      "losses": 5,
+      "provisional_games": 1,
+      "postseason_wins": 0,
+      "postseason_losses": 1
     },
     "Florida Atlantic": {
       "wins": 8,
@@ -2434,9 +2461,11 @@
       "postseason_losses": 1
     },
     "Nebraska": {
-      "wins": 7,
+      "wins": 8,
       "losses": 5,
-      "provisional_games": 0
+      "provisional_games": 1,
+      "postseason_wins": 1,
+      "postseason_losses": 0
     },
     "Ohio": {
       "wins": 8,
