@@ -96,3 +96,29 @@ Decisions are logged in `independence_reviews`. History and the immutable archiv
 - The run started at 21:56 UTC on Dec 30, and the one queued behind it, use pre-rule code, so they still label a school-plus-conference pair as two sources.
 - At 04:04 one did so for Louisville at Auburn. Publication confirmed the game and the review withdrew it again in the same commit, so nothing incorrect was published.
 - Metrics count distinct games, and the log keeps each decision. This stops once a watcher run starts on current code.
+
+## Normal operations (from 2026-12-31)
+
+Independent score acquisition is part of normal operations. Nothing here needs a person during a game.
+
+| Function | Runs in | Evidence it works |
+|---|---|---|
+| First official final, read every 2 minutes from kickoff + 3 h | event watcher | 48 of 48 games first reported by official sources |
+| Second independent entry, every 2 minutes for 2 h, then every 3 h | event watcher | Awaiting a game on current code |
+| Independence review of every published final | each publication (`rapid_results_cli`) | Applied 2026-12-31 03:56 UTC: 10 verified, 3 withdrawn |
+| CFBD reconciliation of statistics | daily refresh, when quota allows | 17 of 17 official and CFBD finals agreed |
+| Coverage directory, study exposure, library findings | weekly research laboratory | First weekly run pending |
+| Metrics | `python -m cfb_analytics.independent_results metrics` | Reported in the weekly operational review |
+
+**Not yet demonstrated; do not call operational independence complete until these exist:**
+- first-report-to-independent-verification latency on current code;
+- verified result to analytical update (first regular-season game of 2027);
+- CFBD quota saved by independent finals (the quota resets in January; compare calls per game day before and after);
+- final whistle to publication at the 5-minute objective (12 of 30 so far).
+
+**Daily refresh timing.** The 11:23 UTC schedule starts late, not never.
+- Every scheduled start from Dec 19 to Dec 30 landed between 15:56 and 21:33 UTC.
+- Results do not wait for it: the watcher publishes finals and dispatches refreshes itself.
+- Scheduled failures from Dec 19 to 24 were the 72-hour CFBD snapshot limit while the quota was exhausted. Resolved from Dec 25 by publishing from the retained snapshot.
+- The Dec 30 failure was journal citation drift. Journal previews cite Records Room records by their current version. When a cited record gets a new version, the committed previews go stale, and every test run fails until someone re-renders them (`python -m cfb_journal build`, done in #301).
+- **Open.** The fix belongs in the journal, not the release: pin each citation to the record version consulted when the article version was made. The Records Room release may stage only its two facts files, and that safeguard stays. The current articles cite Texas Tech records, and Texas Tech's season is over, so recurrence before the fix is unlikely.

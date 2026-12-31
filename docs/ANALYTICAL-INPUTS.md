@@ -110,6 +110,31 @@ EPA or pass-success-rate result, or R3's 50-60% band, should state that dependen
 
 For a single metric, `data_integrity.limitations(metric, report)` lists the affected team-games to exclude or flag.
 
+**Why these thresholds (2026-12-31).** They separate the dominant trivial case from records that can move a game's
+figures. They are not tuned to a study's result.
+- **EPA, 5% of a team-game's plays.** 1,280 of the 1,598 EPA findings are one play, out of roughly 50 to 70 per
+  team-game. One missing value changes a game average by about 1/60 of one play's value, well inside ordinary
+  game-to-game variation. At 5%, three or more plays are missing, and the gap is a pattern rather than an isolated
+  record. 68 team-games meet that rule.
+- **Drive points, a touchdown (7 points).** Smaller excesses are mostly a field goal or a try (1 to 3 points: 162 of
+  475). A touchdown or more means a scoring drive is miscounted, which changes points per drive and red-zone figures
+  for that game.
+- **1% of a study's team-games.** About 190 team-games per study, well above the few games that random record errors
+  could move.
+
+**Robustness, checked at a looser rule (2% of plays, 3 points) and a stricter one (10%, 14 points):**
+- R2, R3 and R15 are materially exposed under all three rules.
+- R1, R4 and R6 become exposed only under the loosest rule (2.9%).
+- At that loose rule, R1 and R6 were re-run without 2,185 games. Both keep their null results: R1's holdout change is
+  -0.012 points RMSE against -0.015 originally; R6 is unchanged.
+- R2 re-run at the loose rule stays supported. Which measures pass shifts between versions, but success rate and rush
+  success rate pass in all three. So "some adjusted measures add value" is robust, and the exact list is not.
+- The standard-rule versions are committed. The loose-rule checks are reproducible with `data_quality.sensitivity`
+  after changing `SEVERE`.
+
+The limitation is published wherever an exposed conclusion appears: in each study's limitations on Research
+(`lab.runner.data_quality_notes`) and with the R3 evidence in national intelligence.
+
 ## Independent discovery
 
 The collection order: discover independently, verify, supplement with CFBD, catalog permanently, distribute.
