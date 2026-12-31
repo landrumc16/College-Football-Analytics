@@ -236,8 +236,76 @@ def transform(doc, blocked, eligible=(), withhold_current=False):
                      for p in ("ap", "coaches") if f"{p}_top25" in out]
             out["source"] = "; ".join(parts)
             actions.append({"rule": "poll-reconciled-by-cfbd", "action": "describe", "fields": ["source"]})
+    _official_results(out, blocked, actions)
     _drop_corroborated_links(out, "", blocked, actions, eligible)
     return out, actions
+
+
+RESULT_WITHHELD = ("Not shown on this site yet: this result's only current sources do not permit commercial use. It is "
+                   "shown once a commercially authorized source confirms it, and remains in the Institute's record.")
+
+
+PAIRING_WITHHELD = ("Not shown on this site yet: this matchup's only current sources do not permit commercial use. It is "
+                    "shown once a commercially authorized source lists it, and remains in the Institute's record.")
+
+
+def _official_results(out, blocked, actions):
+    """Rule official-result-confirmed-by-cfbd (source-rights publication_rules). A game result whose score a
+    commercially authorized source confirmed keeps that score, credited to that source; its first-report provenance
+    (statistics_source, with no statistics taken from it) is re-credited. A result that only ineligible sources state is
+    withheld from the commercial copy."""
+    if not isinstance(out, dict):
+        return
+    events = out.get("events")
+    if isinstance(events, list) and all(isinstance(e, dict) and "game_id" in e for e in events):
+        kept, held, recredited = [], [], []
+        for e in events:
+            if not (names_ineligible(e.get("source"), blocked) or names_ineligible(e.get("statistics_source"), blocked)):
+                kept.append(e)
+            elif (not names_ineligible(e.get("source"), blocked) and e.get("model_ingestion_allowed")
+                  and e.get("status") in ("confirmed", "corrected") and not e.get("basic_stats")):
+                e["statistics_source"] = e["source"]
+                kept.append(e)
+                recredited.append(e["game_id"])
+            else:
+                held.append(e["game_id"])
+        out["events"] = kept
+        if held:
+            out["results_withheld"] = {"games": held, "reason": RESULT_WITHHELD}
+        if recredited or held:
+            actions.append({"rule": "official-result-confirmed-by-cfbd", "action": "recredit/withhold",
+                            "recredited": recredited, "withheld": held, "fields": ["events"]})
+    games = out.get("games")
+    if isinstance(games, list):
+        # A pairing known only from official calendars: a bracket game the official-feed merge created (its id starts
+        # "calendar-"; it carries no provenance key, so the scan cannot see it), or an announced-pairing record whose
+        # every source is ineligible. Withheld until an eligible source (CFBD's calendar, the CFP's release) lists it.
+        def official_only(g):
+            if not isinstance(g, dict):
+                return False
+            if str(g.get("game_id", "")).startswith("calendar-"):
+                return "Official athletics calendars" in blocked
+            sources = g.get("sources")
+            return isinstance(sources, list) and bool(sources) and all(
+                names_ineligible(x.get("url") if isinstance(x, dict) else x, blocked) or
+                names_ineligible(x.get("publisher") if isinstance(x, dict) else x, blocked) for x in sources)
+        pairings = [g.get("game_id") or f"{g.get('away')} at {g.get('home')}" for g in games if official_only(g)]
+        if pairings:
+            games[:] = [g for g in games if not official_only(g)]
+            out["pairings_withheld"] = {"games": pairings, "reason": PAIRING_WITHHELD}
+            actions.append({"rule": "official-result-confirmed-by-cfbd", "action": "withhold", "withheld": pairings,
+                            "fields": ["games[] (official-only pairings)"]})
+        held = []
+        for g in games:
+            result = g.get("result") if isinstance(g, dict) else None
+            if isinstance(result, dict) and names_ineligible(result.get("source"), blocked):
+                g.pop("result")
+                g["home_score"] = g["away_score"] = None      # the same official-only result, at the game level
+                g["result_withheld"] = RESULT_WITHHELD
+                held.append(g.get("game_id") or g.get("id"))
+        if held:
+            actions.append({"rule": "official-result-confirmed-by-cfbd", "action": "withhold", "withheld": held,
+                            "fields": ["games[].result"]})
 
 
 def _drop_corroborated_links(node, path, blocked, actions, eligible_domains=()):

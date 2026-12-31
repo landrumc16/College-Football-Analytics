@@ -170,3 +170,18 @@ members' ranks, so the source could never be more than partial corroboration. CF
   Big Ten and Pac-12 directories list no addresses in their page source.
 - The other drafts therefore need the owner to address them through each conference's general contact form or
   main office.
+
+## Discovery phase 3 (2026-12-31, run 53030129336)
+
+Run 3 made 31 requests under the phase 2 access rule. Its summary is
+`research/discovery/operational-transition-2026-12-31-phase-3.json`.
+- **Coaches Poll:** none of the 90 current items in the nine conference football feeds mentions the Coaches Poll.
+  Even when releases appear, each covers only one conference's members. This route is closed, and CFBD remains the
+  fallback.
+- **General contact routes:** none of the five home pages (Mountain West, Sun Belt, MAC, American, Big Ten) carries a
+  contact link in its raw HTML; the pages are rendered by script. The only verified general route is still the
+  American's `info@theamerican.org`. For the other four, the owner confirms each office's contact page or main line in
+  a browser before sending.
+- **SEC terms:** the SEC site's Disney terms of use forbid automated access, data mining and web scraping, and any
+  commercial use. The SEC is closed to automated acquisition, so its 8 programs keep no own entry unless their own
+  (non-Disney) sites are authorized.

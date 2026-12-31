@@ -270,3 +270,21 @@ def test_official_research_step_uses_the_official_timing():
 
 def test_retry_interval_never_overflows_for_a_long_missed_final():
     assert ar.retry_after(500) == ar.ADAPTIVE_MAX_RETRY and ar.official_retry(500) == ar.ADAPTIVE_MAX_RETRY
+
+
+def test_a_rapid_result_applied_earlier_follows_its_later_verification():
+    game = {'game_id': 7, 'home': 'Tulsa', 'away': 'Kennesaw State', 'completed': False}
+    provisional = {'game_id': 7, 'home': 'Tulsa', 'away': 'Kennesaw State', 'home_score': 29, 'away_score': 23,
+                   'status': 'provisional', 'source': 'https://conferenceusa.com/c.ics', 'observed_at': '2026-12-20T00:00:00+00:00',
+                   'model_ingestion_allowed': False, 'display': {'label': 'Provisional Final'}}
+    first = ps.apply_rapid({'games': [game]}, {'events': [provisional]})
+    assert first['games'][0]['result']['status'] == 'provisional'
+    verified = dict(provisional, status='confirmed', verified_by='two_official_sources', model_ingestion_allowed=True,
+                    display={'label': 'Verified Final — Two Official Sources'})
+    second = ps.apply_rapid(first, {'events': [verified]})
+    r = second['games'][0]['result']
+    assert (r['status'], r['verified'], r['verified_by']) == ('confirmed', True, 'two_official_sources')
+    assert r['label'] == 'Verified Final — Two Official Sources' and second['games'][0]['home_score'] == 29
+    # A final from the retained CFBD calendar (no rapid result) is never replaced by a rapid event.
+    cfbd = {'games': [dict(game, completed=True, home_score=30, away_score=23)]}
+    assert ps.apply_rapid(cfbd, {'events': [verified]})['games'][0] == cfbd['games'][0]

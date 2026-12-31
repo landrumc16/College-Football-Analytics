@@ -54,7 +54,8 @@
     "ai-20261230T204617Z-461e4a2dcda9": "b28cd4818fa02dc52173c285a8ccadc2814bc51e139c3b48ac1650b454118e47",
     "ai-20261230T224323Z-3a93790c0bbf": "526c75ee219135d7414809dce4d8c3d6dc27884c4490e39c63fc38542683e4b5",
     "ai-20261231T040453Z-77e473ba700b": "bfa187723027da0ba58291e92f32b36d5506ec0ef05d592be8e83c1602dd6fba",
-    "ai-20261231T043321Z-fabb58c179b0": "72d5276d8ee8a71d2b9e9abad851405e14268c3ee7cba1abff4c98296e5fb4e0"
+    "ai-20261231T043321Z-fabb58c179b0": "72d5276d8ee8a71d2b9e9abad851405e14268c3ee7cba1abff4c98296e5fb4e0",
+    "ai-20261231T203104Z-1c223498dbea": "4884187c5f80759a2e81acdba9d4b835634f574b156c70988b8eb35c6c5a565d"
   },
   "events": [
     {
@@ -1297,9 +1298,25 @@
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
+    },
+    {
+      "away": "Florida",
+      "away_score": 18,
+      "basic_stats": {},
+      "game_id": 401874429,
+      "home": "Nebraska",
+      "home_score": 22,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-31T20:31:04.772762+00:00",
+      "source": "https://floridagators.com/calendar.ashx/calendar.ics?sport_id=24",
+      "statistics_pending": true,
+      "statistics_source": "https://floridagators.com/calendar.ashx/calendar.ics?sport_id=24",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2026-12-31T04:33:21.922622+00:00",
+  "generated_at": "2026-12-31T20:31:04.772762+00:00",
   "history": [
     {
       "authoritative": false,
@@ -28995,6 +29012,57 @@
         "verified_at": null
       },
       "revision": 710
+    },
+    {
+      "authoritative": false,
+      "id": "9acababad11e976697726b1cc2248cf3d46b6ffb643b861a22c8cda2ebfe4f02",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Florida",
+        "away_score": 18,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "floridagators.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://floridagators.com",
+            "upstream": "Florida",
+            "url": "https://floridagators.com/calendar.ashx/calendar.ics?sport_id=24",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874429,
+        "home": "Nebraska",
+        "home_score": 22,
+        "independent_families": [
+          "entry:Florida"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-31T20:31:04.772762+00:00",
+        "overtime": false,
+        "published_at": "2026-12-31T20:31:04.772762+00:00",
+        "source": "https://floridagators.com/calendar.ashx/calendar.ics?sport_id=24",
+        "status": "final"
+      },
+      "result": {
+        "away": "Florida",
+        "away_score": 18,
+        "basic_stats": {},
+        "game_id": 401874429,
+        "home": "Nebraska",
+        "home_score": 22,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-31T20:31:04.772762+00:00",
+        "source": "https://floridagators.com/calendar.ashx/calendar.ics?sport_id=24",
+        "statistics_pending": true,
+        "statistics_source": "https://floridagators.com/calendar.ashx/calendar.ics?sport_id=24",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 712
     }
   ],
   "independence_reviews": [
@@ -29232,8 +29300,9 @@
     "ai-20261230T204617Z-461e4a2dcda9",
     "ai-20261230T224323Z-3a93790c0bbf",
     "ai-20261231T040453Z-77e473ba700b",
-    "ai-20261231T043321Z-fabb58c179b0"
+    "ai-20261231T043321Z-fabb58c179b0",
+    "ai-20261231T203104Z-1c223498dbea"
   ],
-  "revision": 711,
+  "revision": 712,
   "schema_version": 1
 }

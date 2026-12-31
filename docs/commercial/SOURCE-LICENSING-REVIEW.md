@@ -172,6 +172,29 @@ Out of scope (vendors, not data sources): PostHog (consented analytics), Cloudfl
 2. Keep facts only, with CFBD reconciliation as the publication authority, so school feeds act as speed and confirmation signals.
 3. If the ToS prohibits commercial reuse, switch the feeds to verification-only. Publish from CFBD after reconciliation, and accept the latency.
 
+**Update 2026-12-31: terms read; verdict RESTRICTED for commercial use. Mitigation 3 is applied in the commercial copy.**
+
+Each source has three separate questions, answered differently:
+- **Facts:** final scores, kickoffs, venues and pairings are facts. The Institute copies no expression from these
+  sites: no recap text, logos or photos.
+- **Protected content:** none is used.
+- **Contract:** the Sidearm terms bind the user of the service, which is the Institute. They do not restrict automated
+  access, but they say:
+  - 2.1: content is "intended for your personal, noncommercial use";
+  - 4.2: "The Services shall be used only in a noncommercial manner";
+  - content may not be reproduced or distributed.
+
+Passing a result through the Institute does not lift that restriction. So:
+- `Official athletics calendars` is `research_only`, under the eligibility-basis rule that a reading which finds a
+  restriction changes the class.
+- The Institute keeps using the feeds for research, detection, verification and its own publication.
+- The commercial copy follows the publication rule `official-result-confirmed-by-cfbd`:
+  - a result CFBD confirmed is shown, credited to CFBD;
+  - a result only official calendars state is withheld until CFBD confirms it;
+  - so is a pairing they alone announce (the bracket's `calendar-` games and the announced-pairings record).
+- Legal question Q4 stays open. Written permission (`docs/commercial/PERMISSION-REQUESTS.md` §3), or a legal reading
+  that the clauses do not reach stated facts, would change the class, by owner decision.
+
 ### 2.4 Conference offices
 
 - **Hosts:** ACC, American, Big 12, Big Ten, C-USA, MAC, MW, Pac-12 and Sun Belt composite ICS and RSS feeds (`operations/official-feeds.json` `conferences`). Use is identical to the school feeds.
@@ -179,7 +202,12 @@ Out of scope (vendors, not data sources): PostHog (consented analytics), Cloudfl
   - `bigten.org`, `theacc.com` and `big12sports.com` home pages returned **HTTP 403 bot challenges**. Not worked around.
   - `pac-12.com`, `themw.com`, `conferenceusa.com`, `sunbeltsports.org`, `getsomemaction.com` and `theamerican.org` loaded. Their footers carry only copyright notices (e.g. "© Copyright 2026 Pac-12 Conference.", "© 2026 Mountain West Conference") and link the same Sidearm "Terms of Service" (blocked).
   - `www.secsports.com` (not used for feeds) links "https://disneytermsofuse.com/" (blocked).
-- **Verdict:** **UNVERIFIED.** Mitigation as in §2.3.
+- **Verdict (2026-12-31):**
+  - **Sidearm-hosted conference sites:** as §2.3, research use only, and commercial use through the gateway rule.
+  - **`www.secsports.com`:** it links Disney's terms of use, read 2026-12-31 (discovery phase 3). These forbid
+    accessing or extracting content "using a robot, spider, script, or other automated means … data mining or web
+    scraping" and forbid "any commercial or business-related use". No automated acquisition from SEC/Disney sites, for
+    any purpose.
 
 ### 2.5 stats.ncaa.org via SportsDataverse `ncaa-mfb-football-data`
 
@@ -332,7 +360,7 @@ Out of scope (vendors, not data sources): PostHog (consented analytics), Cloudfl
    - plus the existing seven-question draft.
 
 **Terms to read from an open network before ads (verdicts currently UNVERIFIED):**
-5. Sidearm Sports ToS (school and conference feeds), plus at least the most-used schools' own terms.
+5. ~~Sidearm Sports ToS~~ read 2026-12-31: noncommercial-use clauses (§2.3 update). The schools' own sites that are not on Sidearm (the 17 uncovered programs) remain unread.
 6. collegefootballplayoff.com terms.
 7. stats.ncaa.org / NCAA.org terms (upstream of SportsDataverse NCAA data).
 8. College Poll Archive terms.

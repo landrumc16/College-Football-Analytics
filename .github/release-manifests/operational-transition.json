@@ -1,0 +1,15 @@
+{
+  "release": "Owner directive 2026-12-31 (Operational Transition and Continued Development): Sidearm and SEC terms applied to the commercial copy (official calendars research_only; results and pairings withheld until CFBD confirms), bracket result status follows verification, discovery phase 3 recorded. Institute publication and prediction methodology unchanged",
+  "head_ref": "feat/operational-transition",
+  "added_files": {
+    "research/discovery/operational-transition-2026-12-31-phase-3.json": "Discovery phase 3 summary (metadata, terms excerpts, role mailboxes only)"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/postseason.py": {
+      "sha256": "604a054d2c99e130090293963314ce7cfed70ea38c01b6046e29e64aed756a3c",
+      "reason": "A rapid result applied earlier follows its later verification; a retained CFBD final is never replaced"
+    }
+  }
+}
