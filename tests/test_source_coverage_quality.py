@@ -32,6 +32,15 @@ def test_directory_separates_own_entries_copies_and_gaps():
     assert s['fbs_games_by_entries_if_unobserved_copies_work'] == {'two_independent': 3, 'one': 1, 'none': 0}
 
 
+def test_a_calendar_read_and_found_without_results_gives_no_entry():
+    rights = dict(RIGHTS, coverage=dict(RIGHTS['coverage'], conferences={'West': {'calendar_check': {'results_present': False}}}))
+    doc = SC.build(FEEDS, rights, STATE, REPORT)
+    assert doc['programs']['D']['own_entry'] is None and doc['programs']['B']['own_entry'] == 'school calendar'
+    s = doc['summary']
+    assert s['conference_copy_not_observed'] == [] and s['no_own_entry'] == ['D', 'E']
+    assert s['fbs_games_by_entries'] == s['fbs_games_by_entries_if_unobserved_copies_work']
+
+
 def test_coverage_gap_is_filed_once_and_updated_in_place(tmp_path):
     ledger = tmp_path / 'findings.json'
     ledger.write_text(json.dumps({'findings': [], 'summary': {}}))

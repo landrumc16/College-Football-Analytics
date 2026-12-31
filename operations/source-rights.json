@@ -53,8 +53,17 @@
       "internal_policy": "A final stated by two independent official publishers is authoritative (docs/SCORE-CONFIRMATION.md); one publisher stays provisional. Precautionary review of the Sidearm terms",
       "legal_question": "Q4",
       "terms": {
-        "status": "unreadable",
-        "note": "2026-12-29: sidearmsports.com does not resolve from this environment; no terms text has been read"
+        "status": "read",
+        "read": "2026-12-31, discovery phase 2 (run 52997950161), https://sidearmsports.com/terms-of-service; every Sidearm conference site links to it",
+        "automated_access": "No clause names robots, spiders, scraping, crawling or automated access.",
+        "use_clauses": [
+          "2.1 The contents of the Services, including our Web Sites, are intended for your personal, noncommercial use.",
+          "You may not modify, publish, transmit, participate in the transfer or sale of, reproduce (except as provided in Section 2.3), create new works from, distribute, perform, display, or in any way exploit, any of the Content or the Services (including software) in whole or in part.",
+          "4.2 The Services shall be used only in a noncommercial manner."
+        ],
+        "consequence": "Collection under robots.txt is not restricted by these terms. Commercial use of the services is: whether stating game results (facts) learned from a Sidearm-hosted site in an advertising-supported product is consistent with 4.2 is an owner/legal decision (Q4). Until decided, the eligibility basis is unchanged and no commercial publication rule is loosened.",
+        "excerpts_file": "research/discovery/uncovered-programs-2026-12-31-phase-2.json",
+        "note": "2026-12-31: Sidearm terms read by the discovery collector (run 52997950161). No automated-access clause; personal, noncommercial use and no reproduction or distribution of content (2.1, 4.2). Eligibility basis unchanged pending the owner decision (Q4)."
       },
       "eligibility_basis": "public_fact_terms_unread"
     },
@@ -137,8 +146,17 @@
       "legal_question": "Q5",
       "domains": [],
       "terms": {
-        "status": "unreadable",
-        "note": "2026-12-30: sidearmsports.com does not resolve from this environment; no terms text has been read"
+        "status": "read",
+        "read": "2026-12-31, discovery phase 2 (run 52997950161), https://sidearmsports.com/terms-of-service; every Sidearm conference site links to it",
+        "automated_access": "No clause names robots, spiders, scraping, crawling or automated access.",
+        "use_clauses": [
+          "2.1 The contents of the Services, including our Web Sites, are intended for your personal, noncommercial use.",
+          "You may not modify, publish, transmit, participate in the transfer or sale of, reproduce (except as provided in Section 2.3), create new works from, distribute, perform, display, or in any way exploit, any of the Content or the Services (including software) in whole or in part.",
+          "4.2 The Services shall be used only in a noncommercial manner."
+        ],
+        "consequence": "Collection under robots.txt is not restricted by these terms. Commercial use of the services is: whether stating game results (facts) learned from a Sidearm-hosted site in an advertising-supported product is consistent with 4.2 is an owner/legal decision (Q4). Until decided, the eligibility basis is unchanged and no commercial publication rule is loosened.",
+        "excerpts_file": "research/discovery/uncovered-programs-2026-12-31-phase-2.json",
+        "note": "2026-12-31: Sidearm terms read by the discovery collector (run 52997950161). No automated-access clause; personal, noncommercial use and no reproduction or distribution of content (2.1, 4.2). Eligibility basis unchanged pending the owner decision (Q4)."
       },
       "eligibility_basis": "unresolved",
       "scope": "Box-score pages (/boxscore.aspx) on themw.com, sunbeltsports.org, getsomemaction.com, theamerican.org and bigten.org; their calendar feeds stay under 'Official athletics calendars'",
@@ -244,12 +262,28 @@
       "Big Ten": {
         "technical": "Sidearm calendar configured; no Big Ten claims appear in the current production state, even for games that needed one (Iowa at Tennessee, Virginia at Northwestern, Arizona State at Washington).",
         "permission": "Robots.txt allows the calendar path.",
-        "network": "HTTP 403 to this session and to the box-score investigation (2026-12-30). Whether GitHub Actions is refused too is not established from the logs available. Not bypassed."
+        "network": "HTTP 403 to this session and to the box-score investigation (2026-12-30). Whether GitHub Actions is refused too is not established from the logs available. Not bypassed.",
+        "calendar_check": {
+          "run": "52997950161 (discovery phase 2, 2026-12-31)",
+          "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+          "football_events": 36,
+          "with_result": 0,
+          "results_present": false,
+          "evidence": "research/discovery/uncovered-programs-2026-12-31-phase-2.json"
+        }
       },
       "Mountain West": {
         "technical": "Sidearm calendar configured and readable from this session (2026-12-31); no claims in the current production state, which holds only recent games, none needing it.",
         "permission": "Robots.txt allows the calendar path.",
-        "network": "Reachable."
+        "network": "Reachable.",
+        "calendar_check": {
+          "run": "52997950161 (discovery phase 2, 2026-12-31)",
+          "url": "https://themw.com/calendar.ashx/calendar.ics?sport_id=4",
+          "football_events": 15,
+          "with_result": 0,
+          "results_present": false,
+          "evidence": "research/discovery/uncovered-programs-2026-12-31-phase-2.json"
+        }
       },
       "Independent": {
         "technical": "Notre Dame has no conference calendar.",
@@ -420,6 +454,23 @@
         "technical": "No free automated search API; this session's search tool is interactive",
         "permission": "n/a",
         "network": "n/a"
+      }
+    ],
+    "runs": [
+      {
+        "run": "52987147150",
+        "date": "2026-12-31",
+        "rule": "skipped any site whose robots.txt disallows a named AI agent",
+        "requests": 70,
+        "summary": "research/discovery/run-52987147150-summary.json"
+      },
+      {
+        "run": "52997950161",
+        "date": "2026-12-31",
+        "rule": "owner clarification: the collector's own robots group, else '*'; AI-agent groups recorded; terms read before content",
+        "requests": 108,
+        "summary": "research/discovery/uncovered-programs-2026-12-31-phase-2.json",
+        "code": "branch discovery/uncovered-programs-2026-12-31 at 4cae71c3 (src/cfb_analytics/source_discovery.py)"
       }
     ]
   }

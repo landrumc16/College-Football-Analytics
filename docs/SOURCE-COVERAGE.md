@@ -14,23 +14,19 @@ The reasons live in the source register (`operations/source-rights.json` → `co
 An *entry* is a school's own record of its game. A game can be independently verified only when both schools have one
 (`docs/SCORE-CONFIRMATION.md`, "Source independence").
 
+As of 2026-12-31, after discovery phase 2:
+
 | | Programs |
 |---|---|
 | School calendar (verified) | 106 |
 | Conference copy, observed in production | 15 |
-| Conference copy configured, not observed | 8: Iowa, Nebraska, Northwestern, Penn State, Purdue, UCLA (Big Ten); New Mexico, San José State (Mountain West) |
-| No own entry | 9: Arkansas, Auburn, Kentucky, LSU, Missouri, South Carolina, Texas A&M, Vanderbilt (SEC); Notre Dame |
+| No own entry | 17: Arkansas, Auburn, Kentucky, LSU, Missouri, South Carolina, Texas A&M, Vanderbilt (SEC); Notre Dame; Iowa, Nebraska, Northwestern, Penn State, Purdue, UCLA (Big Ten); New Mexico, San José State (Mountain West) |
 
-FBS-vs-FBS games on the 2026 schedule:
+FBS-vs-FBS games on the 2026 schedule: 606 have two independent entries, 145 have one (CFBD needed to confirm), and
+24 have no official entry (CFBD only).
 
-| Games | Lower bound | If the unobserved copies work |
-|---|---|---|
-| Two independent entries | 606 | 691 |
-| One entry (CFBD needed to confirm) | 145 | 68 |
-| No official entry (CFBD only) | 24 | 16 |
-
-"Not observed" means no claims in the current production state, which holds recent games only. That is not proof
-the calendar is unreadable, so the cause stays open.
+The Big Ten and Mountain West calendars were read on 2026-12-31 and carry no results; see "Discovery phase 2". The
+earlier upper bound (691 / 68 / 16), which assumed those copies worked, is withdrawn.
 
 **Why each group is missing**
 
@@ -82,7 +78,7 @@ the calendar is unreadable, so the cause stays open.
 
 | Information | Independent path | Status |
 |---|---|---|
-| Final scores | School calendars, conference copies, opponent's entry | 606 to 691 games independently verifiable; 24 at most CFBD-only |
+| Final scores | School calendars, conference copies, opponent's entry | 606 games independently verifiable; 24 CFBD-only |
 | Bowl and postseason pairings | `postseason_feeds`, two original entries | Independent |
 | CFP rankings and bracket | `cfp_selections` | Independent |
 | AP poll | Official poll sources (`poll_sources`) | Independent |
@@ -118,8 +114,59 @@ found within the six-request limit per site. Request-level detail (HTTP status, 
 unchanged: 106 school calendars, 15 observed conference copies, 26 without one. The potential coverage figures above
 still depend on the unobserved copies.
 
-**Owner decision.** Production already reads the conference calendars named above, with its own identity
-(`cfb-analytics-results/1.0`) under robots.txt's general rule. Whether a robots.txt that names AI agents governs an
-automated reader that AI agents operate is a source-permission question. It is not settled here:
-- production collection is unchanged;
-- no discovery request will go to those sites until the owner decides.
+**Resolved by the owner (2026-12-31).** Conventional, deterministic football data collection is distinct from AI
+training and AI search crawling. A collector is evaluated under its own honestly declared identity and purpose: the
+robots.txt group naming it, otherwise the general `*` group, plus the site's terms and access controls. A group
+naming an AI agent is recorded, not applied to a conventional collector. Production collection (`cfb-analytics-results`) was
+unchanged throughout.
+
+## Discovery phase 2 (2026-12-31, run 52997950161)
+
+Run 2 used the code at `4cae71c3` on the discovery branch and made 108 requests. Both summaries are kept, metadata
+only, in `research/discovery/`. Run 1's artifact was preserved by run 52997379643.
+
+**Access**
+- Every site read robots.txt first. All eleven conference sites and sidearmsports.com have a group that disallows
+  named AI agents; none names this collector, and every general group allowed it.
+- A bot-challenge page, HTTP 401, 403 or 429, or a 5xx error on robots.txt would have stopped a site. None
+  occurred.
+- Terms were read before any content. Each Sidearm conference site links to
+  `sidearmsports.com/terms-of-service`. It has no clause on robots, crawling or automated access. It does say:
+  - 2.1: content is "intended for your personal, noncommercial use";
+  - 4.2: "The Services shall be used only in a noncommercial manner";
+  - content may not be reproduced or distributed.
+  These clauses bear on commercial use, not collection. They are recorded in `operations/source-rights.json` for
+  the owner and legal decision (Q4); no eligibility rule was loosened, and box-score statistics stay ineligible for
+  every purpose.
+- The SEC site links to Disney's terms of use. The run reached only a summary page, so the SEC stays unresolved
+  and none of its content was read.
+
+**Conference copies: the 8 unvalidated programs have no official entry.**
+- The Big Ten calendar lists 36 football events for its six members, and the Mountain West calendar 15. None
+  carries a result.
+- These programs now count as having no entry of their own, and the upper and lower coverage bounds are equal:
+  606 FBS games with two entries, 145 with one and 24 with none.
+
+**Schools: discovery failed; access was not the problem.**
+- All 17 uncovered schools allowed access, and every schedule page returned HTTP 200.
+- No calendar feed is linked or embedded. The Sidearm calendar endpoint returns 404 on every one of these sites,
+  and the WordPress box-score feeds (Kentucky, South Carolina) return 404.
+- So 17 programs have no official entry of their own: the 9 SEC and independent programs, plus the 8 with empty
+  conference copies.
+- Their games against the 121 covered programs still have one entry, the opponent's. The 24 games with none are
+  between two such programs.
+- **The remaining authorized alternative** is each school's own box-score page, which every one of them publishes.
+  It shares the stat-crew upstream (one source with the conference copy, not two). Reading it would be new
+  acquisition from sites whose terms are unread, so it is not enabled.
+
+**Coaches Poll.** Run 2 did not count Coaches Poll mentions in the nine conference football feeds; that check was
+left out of its code. Each feed holds only its latest 10 items, and a conference release names only its own
+members' ranks, so the source could never be more than partial corroboration. CFBD remains the fallback.
+
+**Permission-request recipients.**
+- The staff directories were read for role mailboxes only; no personal address was kept. Only the American lists
+  one, `info@theamerican.org`.
+- The ACC, C-USA, MAC, Mountain West and Sun Belt directories list only individual staff addresses. The Big 12,
+  Big Ten and Pac-12 directories list no addresses in their page source.
+- The other drafts therefore need the owner to address them through each conference's general contact form or
+  main office.

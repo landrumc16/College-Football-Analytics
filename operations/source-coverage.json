@@ -11,25 +11,24 @@
   "programs": 138,
   "school_calendar": 106,
   "conference_copy_observed": 15,
-  "conference_copy_not_observed": [
-   "Iowa",
-   "Nebraska",
-   "New Mexico",
-   "Northwestern",
-   "Penn State",
-   "Purdue",
-   "San José State",
-   "UCLA"
-  ],
+  "conference_copy_not_observed": [],
   "no_own_entry": [
    "Arkansas",
    "Auburn",
+   "Iowa",
    "Kentucky",
    "LSU",
    "Missouri",
+   "Nebraska",
+   "New Mexico",
+   "Northwestern",
    "Notre Dame",
+   "Penn State",
+   "Purdue",
+   "San José State",
    "South Carolina",
    "Texas A&M",
+   "UCLA",
    "Vanderbilt"
   ],
   "fbs_games_by_entries": {
@@ -38,21 +37,21 @@
    "none": 24
   },
   "fbs_games_by_entries_if_unobserved_copies_work": {
-   "two_independent": 691,
-   "one": 68,
-   "none": 16
+   "two_independent": 606,
+   "one": 145,
+   "none": 24
   }
  },
  "conferences": {
   "ACC": {
    "calendar": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
    "configured": true,
-   "claims_in_current_state": 25
+   "claims_in_current_state": 26
   },
   "American": {
    "calendar": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
    "configured": true,
-   "claims_in_current_state": 18
+   "claims_in_current_state": 19
   },
   "Big 12": {
    "calendar": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
@@ -65,7 +64,15 @@
    "claims_in_current_state": 0,
    "technical": "Sidearm calendar configured; no Big Ten claims appear in the current production state, even for games that needed one (Iowa at Tennessee, Virginia at Northwestern, Arizona State at Washington).",
    "permission": "Robots.txt allows the calendar path.",
-   "network": "HTTP 403 to this session and to the box-score investigation (2026-12-30). Whether GitHub Actions is refused too is not established from the logs available. Not bypassed."
+   "network": "HTTP 403 to this session and to the box-score investigation (2026-12-30). Whether GitHub Actions is refused too is not established from the logs available. Not bypassed.",
+   "calendar_check": {
+    "run": "52997950161 (discovery phase 2, 2026-12-31)",
+    "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+    "football_events": 36,
+    "with_result": 0,
+    "results_present": false,
+    "evidence": "research/discovery/uncovered-programs-2026-12-31-phase-2.json"
+   }
   },
   "Conference USA": {
    "calendar": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
@@ -91,7 +98,15 @@
    "claims_in_current_state": 0,
    "technical": "Sidearm calendar configured and readable from this session (2026-12-31); no claims in the current production state, which holds only recent games, none needing it.",
    "permission": "Robots.txt allows the calendar path.",
-   "network": "Reachable."
+   "network": "Reachable.",
+   "calendar_check": {
+    "run": "52997950161 (discovery phase 2, 2026-12-31)",
+    "url": "https://themw.com/calendar.ashx/calendar.ics?sport_id=4",
+    "football_events": 15,
+    "with_result": 0,
+    "results_present": false,
+    "evidence": "research/discovery/uncovered-programs-2026-12-31-phase-2.json"
+   }
   },
   "Pac-12": {
    "calendar": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
@@ -379,7 +394,7 @@
    "conference": "Big Ten",
    "school_calendar": null,
    "school_rss": null,
-   "own_entry": "conference copy (configured, not observed)",
+   "own_entry": null,
    "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
    "permission": "Not reviewed for any other feed.",
    "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
@@ -573,7 +588,7 @@
    "conference": "Big Ten",
    "school_calendar": null,
    "school_rss": null,
-   "own_entry": "conference copy (configured, not observed)",
+   "own_entry": null,
    "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
    "permission": "Not reviewed for any other feed.",
    "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
@@ -590,7 +605,7 @@
    "conference": "Mountain West",
    "school_calendar": null,
    "school_rss": null,
-   "own_entry": "conference copy (configured, not observed)",
+   "own_entry": null,
    "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
    "permission": "Not reviewed for any other feed.",
    "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
@@ -631,7 +646,7 @@
    "conference": "Big Ten",
    "school_calendar": null,
    "school_rss": null,
-   "own_entry": "conference copy (configured, not observed)",
+   "own_entry": null,
    "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
    "permission": "Not reviewed for any other feed.",
    "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
@@ -701,7 +716,7 @@
    "conference": "Big Ten",
    "school_calendar": null,
    "school_rss": null,
-   "own_entry": "conference copy (configured, not observed)",
+   "own_entry": null,
    "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
    "permission": "Not reviewed for any other feed.",
    "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
@@ -718,7 +733,7 @@
    "conference": "Big Ten",
    "school_calendar": null,
    "school_rss": null,
-   "own_entry": "conference copy (configured, not observed)",
+   "own_entry": null,
    "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
    "permission": "Not reviewed for any other feed.",
    "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
@@ -765,7 +780,7 @@
    "conference": "Mountain West",
    "school_calendar": null,
    "school_rss": null,
-   "own_entry": "conference copy (configured, not observed)",
+   "own_entry": null,
    "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
    "permission": "Not reviewed for any other feed.",
    "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
@@ -900,7 +915,7 @@
    "conference": "Big Ten",
    "school_calendar": null,
    "school_rss": null,
-   "own_entry": "conference copy (configured, not observed)",
+   "own_entry": null,
    "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
    "permission": "Not reviewed for any other feed.",
    "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",

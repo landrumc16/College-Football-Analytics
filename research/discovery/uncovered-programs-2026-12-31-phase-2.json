@@ -1,0 +1,1530 @@
+{
+ "schema": "source-discovery/2",
+ "request": "uncovered-programs-2026-12-31-phase-2",
+ "user_agent": "cfb-analytics-discovery/1.0 (+https://github.com/landrumc16/College-Football-Analytics)",
+ "access_rule": "robots.txt groups naming this collector, else the general * group, govern; groups naming AI training or search agents are recorded, not applied to this conventional collector. Unreadable robots, 401/403/429/5xx or a bot-challenge page: no request. Conference terms are read first; a clause restricting automated access stops the site before any content request. HTTP 403 and other refusals are recorded, never retried.",
+ "conferences": [
+  {
+   "conference": "ACC",
+   "site": "https://theacc.com",
+   "calendars": [],
+   "feeds": [
+    {
+     "url": "https://theacc.com/rss.aspx?path=football",
+     "items": 10,
+     "football_items": 10,
+     "titles_with_score": 2
+    }
+   ],
+   "terms_url": "http://sidearmsports.com/terms-of-service",
+   "terms": {
+    "excerpts": [
+     "CONTENT OF THE SERVICES 2.1 The contents of the Services, including our Web Sites, are intended for your personal, noncommercial use.",
+     "You may not modify, publish, transmit, participate in the transfer or sale of, reproduce (except as provided in Section 2.3 of these Terms of Service), create new works from, distribute, perform, display, or in any way exploit, any of the Content or the Services (including software) in whole or in part.",
+     "2.4 The Content of the Services is owned or licensed to us.",
+     "4.2 The Services shall be used only in a noncommercial manner.",
+     "4.4 You grant SIDEARM Sports a perpetual, nonexclusive, world-wide, royalty free, sub-licensable license to the Submissions, which includes without limitation the right for SIDEARM Sports or any third party it designates, to use, copy, transmit, excerpt, publish, distribute, publicly display, publicly perform, create derivative works of, host, index, cache, tag, encode, modify and adapt (including",
+     "You hereby indemnify, defend and hold harmless SIDEARM Sports and all officers, directors, owners, agents, information providers, affiliates, licensors and licensees (collectively, the “Indemnified Parties”) from and against any and all liability and costs, including, without limitation, reasonable attorneys’ fees, incurred by the Indemnified Parties in connection with any claim arising out of any",
+     "Advertisers and/or Licensees on our Web Sites may collect and share personal information about you only if you indicate your acceptance.",
+     "SOFTWARE LICENSES 9.1 You shall have no rights to the proprietary software and related documentation, or any enhancements or modifications thereto, provided to you in order to access the Services (“Software”).",
+     "You may not sublicense, assign or transfer any licenses granted by our Web sites, and any attempt at such sublicense, assignment or transfer shall be null and void."
+    ],
+    "automated_access_restricted": false,
+    "restricting_clauses": [],
+    "characters": 19832
+   },
+   "staff_directory": {
+    "url": "https://theacc.com/staff-directory",
+    "mailboxes_listed": 42,
+    "role_mailboxes": []
+   },
+   "status": "probed",
+   "robots": {
+    "status": 200,
+    "text": "User-agent: BLP_bbot/0.1\r\nDisallow: /\r\n \r\nUser-agent: BLP_bbot\r\nDisallow: /\r\n\r\nUser-agent: Slurp \r\nDisallow: /\r\n\r\nUser-agent: Spinn3r\r\nDisallow: /\r\n\r\nUser-agent: Baiduspider\r\nDisallow: /\r\n\r\nUser-agent: BaiduImagespider\r\nDisallow: /\r\n\r\nUser-agent: Speedy Spider\r\nDisallow: /\r\n\r\nUser-agent: psbot\r\nDisallow: /\r\n\r\nUser-agent: VoilaBot\r\nDisallow: /\r\n\r\nUser-agent: Ask Jeeves\r\nDisallow: /\r\n\r\nUser-agent: daumoa\r\nDisallow: /\r\n\r\nUser-agent: Jaxified\r\nDisallow: /\r\n\r\nUser-agent: Yeti\r\nDisallow: /\r\n\r\nUser-agent: ICC-Crawler\r\nDisallow: /\r\n\r\nUser-agent: YesupBot\r\nDisallow: /\r\n\r\nUser-agent: Ezooms/1.0\r\nDisallow: /\r\n\r\nUser-agent: DotSpotsBot\r\nDisallow: /\r\n\r\nUser-agent: Twiceler\r\nDisallow: /\r\n\r\nUser-agent: TurnitinBot\r\nDisallow: /\r\n\r\nUser-agent: Willow Internet Crawler by Twotrees\r\nDisallow: /\r\n\r\nUser-agent: LargeSmall Crawler \r\nDisallow: /\r\n\r\nUser-agent: spbot\r\nDisallow: /\r\n\r\nUser-agent: mxbot\r\nDisallow: /\r\n\r\nUser-agent: MJ12bot\r\nDisallow: /\r\n\r\nUser-agent: magpie-crawler\r\nDisallow: /\r\n\r\nUser-agent: Sogou web spider\r\nDisallow: /\r\n\r\nUser-agent: Influencebot/0.9\r\nDisallow: / \r\n\r\nUser-agent: Kwaclebot\r\nDisallow: /\r\n\r\nUser-agent: Sosospider\r\nDisallow: /\r\n\r\nUser-agent: MSRBOT\r\nDisallow: /\r\n\r\nUser-agent: betaBot\r\nDisallow: /\r\n\r\nUser-agent: Yahoo-Newscrawler\r\nDisallow: /\r\n\r\nUser-agent: Lycos_Spider\r\nDisallow: /\r\n\r\nUser-agent: YahooMobile/1.0\r\nDisallow: /\r\n\r\nUser-agent: Domaincrawler 1.0\r\nDisallow: /\r\n\r\nUser-agent: Yahoo Pipes 1.0\r\nDisallow: /\r\n\r\nUser-agent: KSCrawler\r\nDisallow: /\r\n\r\nUser-agent: Synapse\r\nDisallow: /\r\n\r\nUser-agent: Yandex\r\nDisallow: /\r\n\r\nUser-agent: IstellaBot\r\nDisallow: /\r\n\r\nUser-agent: BLEXBot\r\nDisallow: /\r\n\r\nUser-agent: rogerbot\r\nCrawl-delay: 2\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /\r\n\r\nUser-agent: inagist.com url crawler\r\nDisallow: /\r\n\r\nUser-agent: ScoutJet\r\nDisallow: /\r\n\r\nUser-agent: lmspider\r\nDisallow: /\r\n\r\nUser-agent: DotBot\r\nDisallow: /\r\n\r\nUser-agent: R6_CommentReader\r\nDisallow: /\r\n\r\nUser-agent: R6_FeedFetcher\r\nDisallow: /\r\n\r\nUser-agent: nu_tch-princeton\r\nDisallow: /\r\n\r\nUser-agent: SheenBot\r\nDisallow: /\r\n\r\nUser-agent: MSR-ISRCCrawler\r\nDisallow: /\r\n\r\nUser-agent: abby\r\nDisallow: /\r\n\r\nUser-agent: ichiro\r\nDisallow: /\r\n\r\nUser-agent: Gigabot\r\nDisallow: /\r\n\r\nUser-agent: Purebot\r\nDisallow: /\r\n\r\nUser-agent: discobot\r\nDisallow: /\r\n\r\nUser-agent: MSUbot\r\nDisallow: /\r\n\r\nUser-agent: CyberPatrol SiteCat Webbot\r\nDisallow: /\r\n\r\nUser-agent: diribot\r\nDisallow: /\r\n\r\nUser-agent: envolk\r\nDisallow: / \r\n\r\nUser-agent: FAST Enterprise Crawler 6 \r\nDisallow: /\r\n\r\nUser-agent: ShopWiki\r\nDisallow: /\r\n\r\nUser-agent: Jyxobot\r\nDisallow: /\r\n\r\nUser-agent: Exabot\r\nDisallow: /\r\n\r\nUser-agent: PostRank\r\nDisallow: /\r\n\r\nUser-agent: Hailoobot\r\nDisallow: /\r\n\r\nUser-agent: agbot\r\nDisallow: /\r\n\r\nUser-agent: UnwindFetchor/1.0\r\nDisallow: /\r\n\r\nUser-agent: Voyager/1.0\r\nDisallow: /\r\n\r\nUser-agent: 008\r\nDisallow: /\r\n\r\nUser-agent: HuaweiSymantecSpider\r\nDisallow: / \r\n\r\nUser-agent: sitebot\r\nDisallow: /\r\n\r\nUser-agent: AhrefsBot\r\nDisallow: / \r\n\r\nUser-agent: Mozilla/5.0 (compatible; Butterfly/1.0; +http://labs.topsy.com/butterfly/) Gecko/2009032608 Firefox/3.0.8\r\nDisallow: /\r\n\r\nUser-agent: ccbot\r\nDisallow: /\r\n\r\nUser-Agent: suggybot\r\nDisallow: /\r\n\r\nUser-Agent: lemurwebcrawler\r\nDisallow: /\r\n\r\nUser-Agent: Flamingo_SearchEngine\r\nDisallow: /\r\n\r\nUser-Agent: www.integromedb.org/Crawler\r\nDisallow: /\r\n\r\nUser-Agent: sistrix\r\nDisallow: /\r\n\r\nUser-agent: Siteimprove.com \r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\n\r\nUser-agent: PowerMapper\r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\n\r\nUser-agent: Googlebot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nDisAllow: /*print=true*\r\nAllow: /services/podcast_rss.ashx\r\nAllow: /\r\n \r\nUser-agent: bingbot\r\nCrawl-delay: 30\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nAllow: /documents/\r\nAllow: /\r\n\r\nUser-agent: msnbot\r\nCrawl-delay: 30\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nAllow: /documents/\r\nAllow: /\r\n\r\nUser-agent: ltx71\r\nDisallow: /\r\n\r\nUser-agent: archive.org_bot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /\r\n\r\nUser-agent: *\r\nDisallow: /images/\r\nDisallow: /documents/\r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\nCrawl-delay: 5\r\nVisit-time: 0100-0645\r\n\r\nUser-agent: heritrix\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /documents/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 5\r\nAllow: /\r\n\r\nUser-agent: Twitterbot/1.0\r\nAllow: /\r\n\r\nUser-agent: Mozilla/4.0+(compatible;+T-H-U-N-D-E-R-S-T-O-N-E)\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 2\r\nAllow: /\r\n\r\nUser-agent: Swiftbot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 3\r\nAllow: /\r\n\r\nUser-agent: PetalBot\r\nDisallow: /\r\n\r\nUser-agent: gsa-crawler\r\nCrawl-delay: 2\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /",
+    "ai_agent_groups_disallow_all": true,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://theacc.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://theacc.com/",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 584250,
+     "sha256": "e06ff7b209323b0340468546519079c604059f997c49b65d139f88c269a33d15"
+    },
+    {
+     "url": "http://sidearmsports.com/terms-of-service",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 76731,
+     "sha256": "b175095dcf918515e7f5cf29cc21e3229834b6ae840311d0696a904b719d4d90"
+    },
+    {
+     "url": "https://theacc.com/rss.aspx?path=football",
+     "status": 200,
+     "content_type": "application/rss+xml; charset=utf-8",
+     "bytes": 16314,
+     "sha256": "7e4365bbe25dee4a2ed037f42da6b4a09e87d528b9b806016b5c9fff2c19e59c"
+    },
+    {
+     "url": "https://theacc.com/staff-directory",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 557873,
+     "sha256": "bad37ff8b88023426abce77700f4f1912d0733d2df41165aaf39512a9bac9f38"
+    }
+   ]
+  },
+  {
+   "conference": "American",
+   "site": "https://theamerican.org",
+   "calendars": [],
+   "feeds": [
+    {
+     "url": "https://theamerican.org/rss.aspx?path=football",
+     "items": 10,
+     "football_items": 10,
+     "titles_with_score": 1
+    }
+   ],
+   "terms_url": "http://sidearmsports.com/terms-of-service",
+   "terms": {
+    "excerpts": [
+     "CONTENT OF THE SERVICES 2.1 The contents of the Services, including our Web Sites, are intended for your personal, noncommercial use.",
+     "You may not modify, publish, transmit, participate in the transfer or sale of, reproduce (except as provided in Section 2.3 of these Terms of Service), create new works from, distribute, perform, display, or in any way exploit, any of the Content or the Services (including software) in whole or in part.",
+     "2.4 The Content of the Services is owned or licensed to us.",
+     "4.2 The Services shall be used only in a noncommercial manner.",
+     "4.4 You grant SIDEARM Sports a perpetual, nonexclusive, world-wide, royalty free, sub-licensable license to the Submissions, which includes without limitation the right for SIDEARM Sports or any third party it designates, to use, copy, transmit, excerpt, publish, distribute, publicly display, publicly perform, create derivative works of, host, index, cache, tag, encode, modify and adapt (including",
+     "You hereby indemnify, defend and hold harmless SIDEARM Sports and all officers, directors, owners, agents, information providers, affiliates, licensors and licensees (collectively, the “Indemnified Parties”) from and against any and all liability and costs, including, without limitation, reasonable attorneys’ fees, incurred by the Indemnified Parties in connection with any claim arising out of any",
+     "Advertisers and/or Licensees on our Web Sites may collect and share personal information about you only if you indicate your acceptance.",
+     "SOFTWARE LICENSES 9.1 You shall have no rights to the proprietary software and related documentation, or any enhancements or modifications thereto, provided to you in order to access the Services (“Software”).",
+     "You may not sublicense, assign or transfer any licenses granted by our Web sites, and any attempt at such sublicense, assignment or transfer shall be null and void."
+    ],
+    "automated_access_restricted": false,
+    "restricting_clauses": [],
+    "characters": 19832
+   },
+   "staff_directory": {
+    "url": "https://theamerican.org/staff-directory",
+    "mailboxes_listed": 32,
+    "role_mailboxes": [
+     "info@theamerican.org"
+    ]
+   },
+   "status": "probed",
+   "robots": {
+    "status": 200,
+    "text": "User-agent: BLP_bbot/0.1\r\nDisallow: /\r\n \r\nUser-agent: BLP_bbot\r\nDisallow: /\r\n\r\nUser-agent: Slurp \r\nDisallow: /\r\n\r\nUser-agent: Spinn3r\r\nDisallow: /\r\n\r\nUser-agent: Baiduspider\r\nDisallow: /\r\n\r\nUser-agent: BaiduImagespider\r\nDisallow: /\r\n\r\nUser-agent: Speedy Spider\r\nDisallow: /\r\n\r\nUser-agent: psbot\r\nDisallow: /\r\n\r\nUser-agent: VoilaBot\r\nDisallow: /\r\n\r\nUser-agent: Ask Jeeves\r\nDisallow: /\r\n\r\nUser-agent: daumoa\r\nDisallow: /\r\n\r\nUser-agent: Jaxified\r\nDisallow: /\r\n\r\nUser-agent: Yeti\r\nDisallow: /\r\n\r\nUser-agent: ICC-Crawler\r\nDisallow: /\r\n\r\nUser-agent: YesupBot\r\nDisallow: /\r\n\r\nUser-agent: Ezooms/1.0\r\nDisallow: /\r\n\r\nUser-agent: DotSpotsBot\r\nDisallow: /\r\n\r\nUser-agent: Twiceler\r\nDisallow: /\r\n\r\nUser-agent: TurnitinBot\r\nDisallow: /\r\n\r\nUser-agent: Willow Internet Crawler by Twotrees\r\nDisallow: /\r\n\r\nUser-agent: LargeSmall Crawler \r\nDisallow: /\r\n\r\nUser-agent: spbot\r\nDisallow: /\r\n\r\nUser-agent: mxbot\r\nDisallow: /\r\n\r\nUser-agent: MJ12bot\r\nDisallow: /\r\n\r\nUser-agent: magpie-crawler\r\nDisallow: /\r\n\r\nUser-agent: Sogou web spider\r\nDisallow: /\r\n\r\nUser-agent: Influencebot/0.9\r\nDisallow: / \r\n\r\nUser-agent: Kwaclebot\r\nDisallow: /\r\n\r\nUser-agent: Sosospider\r\nDisallow: /\r\n\r\nUser-agent: MSRBOT\r\nDisallow: /\r\n\r\nUser-agent: betaBot\r\nDisallow: /\r\n\r\nUser-agent: Yahoo-Newscrawler\r\nDisallow: /\r\n\r\nUser-agent: Lycos_Spider\r\nDisallow: /\r\n\r\nUser-agent: YahooMobile/1.0\r\nDisallow: /\r\n\r\nUser-agent: Domaincrawler 1.0\r\nDisallow: /\r\n\r\nUser-agent: Yahoo Pipes 1.0\r\nDisallow: /\r\n\r\nUser-agent: KSCrawler\r\nDisallow: /\r\n\r\nUser-agent: Synapse\r\nDisallow: /\r\n\r\nUser-agent: Yandex\r\nDisallow: /\r\n\r\nUser-agent: IstellaBot\r\nDisallow: /\r\n\r\nUser-agent: BLEXBot\r\nDisallow: /\r\n\r\nUser-agent: rogerbot\r\nCrawl-delay: 2\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /\r\n\r\nUser-agent: inagist.com url crawler\r\nDisallow: /\r\n\r\nUser-agent: ScoutJet\r\nDisallow: /\r\n\r\nUser-agent: lmspider\r\nDisallow: /\r\n\r\nUser-agent: DotBot\r\nDisallow: /\r\n\r\nUser-agent: R6_CommentReader\r\nDisallow: /\r\n\r\nUser-agent: R6_FeedFetcher\r\nDisallow: /\r\n\r\nUser-agent: nu_tch-princeton\r\nDisallow: /\r\n\r\nUser-agent: SheenBot\r\nDisallow: /\r\n\r\nUser-agent: MSR-ISRCCrawler\r\nDisallow: /\r\n\r\nUser-agent: abby\r\nDisallow: /\r\n\r\nUser-agent: ichiro\r\nDisallow: /\r\n\r\nUser-agent: Gigabot\r\nDisallow: /\r\n\r\nUser-agent: Purebot\r\nDisallow: /\r\n\r\nUser-agent: discobot\r\nDisallow: /\r\n\r\nUser-agent: MSUbot\r\nDisallow: /\r\n\r\nUser-agent: CyberPatrol SiteCat Webbot\r\nDisallow: /\r\n\r\nUser-agent: diribot\r\nDisallow: /\r\n\r\nUser-agent: envolk\r\nDisallow: / \r\n\r\nUser-agent: FAST Enterprise Crawler 6 \r\nDisallow: /\r\n\r\nUser-agent: ShopWiki\r\nDisallow: /\r\n\r\nUser-agent: Jyxobot\r\nDisallow: /\r\n\r\nUser-agent: Exabot\r\nDisallow: /\r\n\r\nUser-agent: PostRank\r\nDisallow: /\r\n\r\nUser-agent: Hailoobot\r\nDisallow: /\r\n\r\nUser-agent: agbot\r\nDisallow: /\r\n\r\nUser-agent: UnwindFetchor/1.0\r\nDisallow: /\r\n\r\nUser-agent: Voyager/1.0\r\nDisallow: /\r\n\r\nUser-agent: 008\r\nDisallow: /\r\n\r\nUser-agent: HuaweiSymantecSpider\r\nDisallow: / \r\n\r\nUser-agent: sitebot\r\nDisallow: /\r\n\r\nUser-agent: AhrefsBot\r\nDisallow: / \r\n\r\nUser-agent: Mozilla/5.0 (compatible; Butterfly/1.0; +http://labs.topsy.com/butterfly/) Gecko/2009032608 Firefox/3.0.8\r\nDisallow: /\r\n\r\nUser-agent: ccbot\r\nDisallow: /\r\n\r\nUser-Agent: suggybot\r\nDisallow: /\r\n\r\nUser-Agent: lemurwebcrawler\r\nDisallow: /\r\n\r\nUser-Agent: Flamingo_SearchEngine\r\nDisallow: /\r\n\r\nUser-Agent: www.integromedb.org/Crawler\r\nDisallow: /\r\n\r\nUser-Agent: sistrix\r\nDisallow: /\r\n\r\nUser-agent: Siteimprove.com \r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\n\r\nUser-agent: PowerMapper\r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\n\r\nUser-agent: Googlebot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nDisAllow: /*print=true*\r\nAllow: /services/podcast_rss.ashx\r\nAllow: /\r\n \r\nUser-agent: bingbot\r\nCrawl-delay: 30\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nAllow: /documents/\r\nAllow: /\r\n\r\nUser-agent: msnbot\r\nCrawl-delay: 30\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nAllow: /documents/\r\nAllow: /\r\n\r\nUser-agent: ltx71\r\nDisallow: /\r\n\r\nUser-agent: archive.org_bot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /\r\n\r\nUser-agent: *\r\nDisallow: /images/\r\nDisallow: /documents/\r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\nCrawl-delay: 5\r\nVisit-time: 0100-0645\r\n\r\nUser-agent: heritrix\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /documents/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 5\r\nAllow: /\r\n\r\nUser-agent: Twitterbot/1.0\r\nAllow: /\r\n\r\nUser-agent: Mozilla/4.0+(compatible;+T-H-U-N-D-E-R-S-T-O-N-E)\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 2\r\nAllow: /\r\n\r\nUser-agent: Swiftbot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 3\r\nAllow: /\r\n\r\nUser-agent: PetalBot\r\nDisallow: /\r\n\r\nUser-agent: gsa-crawler\r\nCrawl-delay: 2\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /",
+    "ai_agent_groups_disallow_all": true,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://theamerican.org/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://theamerican.org/",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 311491,
+     "sha256": "599daf1978865011941e21028f7e6435d99fdbf93787df1e5b768c9c79b62143"
+    },
+    {
+     "url": "http://sidearmsports.com/terms-of-service",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 76732,
+     "sha256": "0f68cce8f6bc2f044bc4a9e17e70e6b4f909dbe8cf52149c054823d13246d6f2"
+    },
+    {
+     "url": "https://theamerican.org/rss.aspx?path=football",
+     "status": 200,
+     "content_type": "application/rss+xml; charset=utf-8",
+     "bytes": 14660,
+     "sha256": "6af9a2185604374ffd5f9be12cdbbb9b2a34bd2a917967c640c89cc9e3938335"
+    },
+    {
+     "url": "https://theamerican.org/staff-directory",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 177891,
+     "sha256": "c658effefa9fd2db3ad7006decb92ff00a59650da7be5ac272a7d22e7f8f393c"
+    }
+   ]
+  },
+  {
+   "conference": "Big 12",
+   "site": "https://big12sports.com",
+   "calendars": [],
+   "feeds": [
+    {
+     "url": "https://big12sports.com/rss.aspx?path=football",
+     "items": 10,
+     "football_items": 10,
+     "titles_with_score": 4
+    }
+   ],
+   "terms_url": "http://sidearmsports.com/terms-of-service",
+   "terms": {
+    "excerpts": [
+     "CONTENT OF THE SERVICES 2.1 The contents of the Services, including our Web Sites, are intended for your personal, noncommercial use.",
+     "You may not modify, publish, transmit, participate in the transfer or sale of, reproduce (except as provided in Section 2.3 of these Terms of Service), create new works from, distribute, perform, display, or in any way exploit, any of the Content or the Services (including software) in whole or in part.",
+     "2.4 The Content of the Services is owned or licensed to us.",
+     "4.2 The Services shall be used only in a noncommercial manner.",
+     "4.4 You grant SIDEARM Sports a perpetual, nonexclusive, world-wide, royalty free, sub-licensable license to the Submissions, which includes without limitation the right for SIDEARM Sports or any third party it designates, to use, copy, transmit, excerpt, publish, distribute, publicly display, publicly perform, create derivative works of, host, index, cache, tag, encode, modify and adapt (including",
+     "You hereby indemnify, defend and hold harmless SIDEARM Sports and all officers, directors, owners, agents, information providers, affiliates, licensors and licensees (collectively, the “Indemnified Parties”) from and against any and all liability and costs, including, without limitation, reasonable attorneys’ fees, incurred by the Indemnified Parties in connection with any claim arising out of any",
+     "Advertisers and/or Licensees on our Web Sites may collect and share personal information about you only if you indicate your acceptance.",
+     "SOFTWARE LICENSES 9.1 You shall have no rights to the proprietary software and related documentation, or any enhancements or modifications thereto, provided to you in order to access the Services (“Software”).",
+     "You may not sublicense, assign or transfer any licenses granted by our Web sites, and any attempt at such sublicense, assignment or transfer shall be null and void."
+    ],
+    "automated_access_restricted": false,
+    "restricting_clauses": [],
+    "characters": 19832
+   },
+   "staff_directory": {
+    "url": "https://big12sports.com/staff-directory",
+    "mailboxes_listed": 0,
+    "role_mailboxes": []
+   },
+   "status": "probed",
+   "robots": {
+    "status": 200,
+    "text": "User-agent: BLP_bbot/0.1\r\nDisallow: /\r\n \r\nUser-agent: BLP_bbot\r\nDisallow: /\r\n\r\nUser-agent: Slurp \r\nDisallow: /\r\n\r\nUser-agent: Spinn3r\r\nDisallow: /\r\n\r\nUser-agent: Baiduspider\r\nDisallow: /\r\n\r\nUser-agent: BaiduImagespider\r\nDisallow: /\r\n\r\nUser-agent: Speedy Spider\r\nDisallow: /\r\n\r\nUser-agent: psbot\r\nDisallow: /\r\n\r\nUser-agent: VoilaBot\r\nDisallow: /\r\n\r\nUser-agent: Ask Jeeves\r\nDisallow: /\r\n\r\nUser-agent: daumoa\r\nDisallow: /\r\n\r\nUser-agent: Jaxified\r\nDisallow: /\r\n\r\nUser-agent: Yeti\r\nDisallow: /\r\n\r\nUser-agent: ICC-Crawler\r\nDisallow: /\r\n\r\nUser-agent: YesupBot\r\nDisallow: /\r\n\r\nUser-agent: Ezooms/1.0\r\nDisallow: /\r\n\r\nUser-agent: DotSpotsBot\r\nDisallow: /\r\n\r\nUser-agent: Twiceler\r\nDisallow: /\r\n\r\nUser-agent: TurnitinBot\r\nDisallow: /\r\n\r\nUser-agent: Willow Internet Crawler by Twotrees\r\nDisallow: /\r\n\r\nUser-agent: LargeSmall Crawler \r\nDisallow: /\r\n\r\nUser-agent: spbot\r\nDisallow: /\r\n\r\nUser-agent: mxbot\r\nDisallow: /\r\n\r\nUser-agent: MJ12bot\r\nDisallow: /\r\n\r\nUser-agent: magpie-crawler\r\nDisallow: /\r\n\r\nUser-agent: Sogou web spider\r\nDisallow: /\r\n\r\nUser-agent: Influencebot/0.9\r\nDisallow: / \r\n\r\nUser-agent: Kwaclebot\r\nDisallow: /\r\n\r\nUser-agent: Sosospider\r\nDisallow: /\r\n\r\nUser-agent: MSRBOT\r\nDisallow: /\r\n\r\nUser-agent: betaBot\r\nDisallow: /\r\n\r\nUser-agent: Yahoo-Newscrawler\r\nDisallow: /\r\n\r\nUser-agent: Lycos_Spider\r\nDisallow: /\r\n\r\nUser-agent: YahooMobile/1.0\r\nDisallow: /\r\n\r\nUser-agent: Domaincrawler 1.0\r\nDisallow: /\r\n\r\nUser-agent: Yahoo Pipes 1.0\r\nDisallow: /\r\n\r\nUser-agent: KSCrawler\r\nDisallow: /\r\n\r\nUser-agent: Synapse\r\nDisallow: /\r\n\r\nUser-agent: Yandex\r\nDisallow: /\r\n\r\nUser-agent: IstellaBot\r\nDisallow: /\r\n\r\nUser-agent: BLEXBot\r\nDisallow: /\r\n\r\nUser-agent: rogerbot\r\nCrawl-delay: 2\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /\r\n\r\nUser-agent: inagist.com url crawler\r\nDisallow: /\r\n\r\nUser-agent: ScoutJet\r\nDisallow: /\r\n\r\nUser-agent: lmspider\r\nDisallow: /\r\n\r\nUser-agent: DotBot\r\nDisallow: /\r\n\r\nUser-agent: R6_CommentReader\r\nDisallow: /\r\n\r\nUser-agent: R6_FeedFetcher\r\nDisallow: /\r\n\r\nUser-agent: nu_tch-princeton\r\nDisallow: /\r\n\r\nUser-agent: SheenBot\r\nDisallow: /\r\n\r\nUser-agent: MSR-ISRCCrawler\r\nDisallow: /\r\n\r\nUser-agent: abby\r\nDisallow: /\r\n\r\nUser-agent: ichiro\r\nDisallow: /\r\n\r\nUser-agent: Gigabot\r\nDisallow: /\r\n\r\nUser-agent: Purebot\r\nDisallow: /\r\n\r\nUser-agent: discobot\r\nDisallow: /\r\n\r\nUser-agent: MSUbot\r\nDisallow: /\r\n\r\nUser-agent: CyberPatrol SiteCat Webbot\r\nDisallow: /\r\n\r\nUser-agent: diribot\r\nDisallow: /\r\n\r\nUser-agent: envolk\r\nDisallow: / \r\n\r\nUser-agent: FAST Enterprise Crawler 6 \r\nDisallow: /\r\n\r\nUser-agent: ShopWiki\r\nDisallow: /\r\n\r\nUser-agent: Jyxobot\r\nDisallow: /\r\n\r\nUser-agent: Exabot\r\nDisallow: /\r\n\r\nUser-agent: PostRank\r\nDisallow: /\r\n\r\nUser-agent: Hailoobot\r\nDisallow: /\r\n\r\nUser-agent: agbot\r\nDisallow: /\r\n\r\nUser-agent: UnwindFetchor/1.0\r\nDisallow: /\r\n\r\nUser-agent: Voyager/1.0\r\nDisallow: /\r\n\r\nUser-agent: 008\r\nDisallow: /\r\n\r\nUser-agent: HuaweiSymantecSpider\r\nDisallow: / \r\n\r\nUser-agent: sitebot\r\nDisallow: /\r\n\r\nUser-agent: AhrefsBot\r\nDisallow: / \r\n\r\nUser-agent: Mozilla/5.0 (compatible; Butterfly/1.0; +http://labs.topsy.com/butterfly/) Gecko/2009032608 Firefox/3.0.8\r\nDisallow: /\r\n\r\nUser-agent: ccbot\r\nDisallow: /\r\n\r\nUser-Agent: suggybot\r\nDisallow: /\r\n\r\nUser-Agent: lemurwebcrawler\r\nDisallow: /\r\n\r\nUser-Agent: Flamingo_SearchEngine\r\nDisallow: /\r\n\r\nUser-Agent: www.integromedb.org/Crawler\r\nDisallow: /\r\n\r\nUser-Agent: sistrix\r\nDisallow: /\r\n\r\nUser-agent: Siteimprove.com \r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\n\r\nUser-agent: PowerMapper\r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\n\r\nUser-agent: Googlebot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nDisAllow: /*print=true*\r\nAllow: /services/podcast_rss.ashx\r\nAllow: /\r\n \r\nUser-agent: bingbot\r\nCrawl-delay: 30\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nAllow: /documents/\r\nAllow: /\r\n\r\nUser-agent: msnbot\r\nCrawl-delay: 30\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nAllow: /documents/\r\nAllow: /\r\n\r\nUser-agent: ltx71\r\nDisallow: /\r\n\r\nUser-agent: archive.org_bot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /\r\n\r\nUser-agent: *\r\nDisallow: /images/\r\nDisallow: /documents/\r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\nCrawl-delay: 5\r\nVisit-time: 0100-0645\r\n\r\nUser-agent: heritrix\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /documents/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 5\r\nAllow: /\r\n\r\nUser-agent: Twitterbot/1.0\r\nAllow: /\r\n\r\nUser-agent: Mozilla/4.0+(compatible;+T-H-U-N-D-E-R-S-T-O-N-E)\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 2\r\nAllow: /\r\n\r\nUser-agent: Swiftbot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 3\r\nAllow: /\r\n\r\nUser-agent: PetalBot\r\nDisallow: /\r\n\r\nUser-agent: gsa-crawler\r\nCrawl-delay: 2\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /",
+    "ai_agent_groups_disallow_all": true,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://big12sports.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://big12sports.com/",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 569668,
+     "sha256": "5b72925fc2ed6326fadc281c18a348c53ceed01e03703f1a3bc2e03b5f99a49b"
+    },
+    {
+     "url": "http://sidearmsports.com/terms-of-service",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 76731,
+     "sha256": "bc790544ee1703a5ec2a3b3d9383bcd5fd26da9769995d49a1447393985b4538"
+    },
+    {
+     "url": "https://big12sports.com/rss.aspx?path=football",
+     "status": 200,
+     "content_type": "application/rss+xml; charset=utf-8",
+     "bytes": 15253,
+     "sha256": "f8662d666be17b79ec67fb4155e42df7f48002b7305536560aa38634593d60ea"
+    },
+    {
+     "url": "https://big12sports.com/staff-directory",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 366655,
+     "sha256": "71635e22eb99b7798dc52bccaa8291544ab87076efa268b97c964717bb51fbc7"
+    }
+   ]
+  },
+  {
+   "conference": "Big Ten",
+   "site": "https://bigten.org",
+   "calendars": [
+    {
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "events": 36,
+     "football_events": 36,
+     "events_naming_targets": 36,
+     "with_result": 0
+    }
+   ],
+   "feeds": [
+    {
+     "url": "https://bigten.org/rss.aspx?path=football",
+     "items": 10,
+     "football_items": 10,
+     "titles_with_score": 0
+    }
+   ],
+   "terms_url": "http://sidearmsports.com/terms-of-service",
+   "terms": {
+    "excerpts": [
+     "CONTENT OF THE SERVICES 2.1 The contents of the Services, including our Web Sites, are intended for your personal, noncommercial use.",
+     "You may not modify, publish, transmit, participate in the transfer or sale of, reproduce (except as provided in Section 2.3 of these Terms of Service), create new works from, distribute, perform, display, or in any way exploit, any of the Content or the Services (including software) in whole or in part.",
+     "2.4 The Content of the Services is owned or licensed to us.",
+     "4.2 The Services shall be used only in a noncommercial manner.",
+     "4.4 You grant SIDEARM Sports a perpetual, nonexclusive, world-wide, royalty free, sub-licensable license to the Submissions, which includes without limitation the right for SIDEARM Sports or any third party it designates, to use, copy, transmit, excerpt, publish, distribute, publicly display, publicly perform, create derivative works of, host, index, cache, tag, encode, modify and adapt (including",
+     "You hereby indemnify, defend and hold harmless SIDEARM Sports and all officers, directors, owners, agents, information providers, affiliates, licensors and licensees (collectively, the “Indemnified Parties”) from and against any and all liability and costs, including, without limitation, reasonable attorneys’ fees, incurred by the Indemnified Parties in connection with any claim arising out of any",
+     "Advertisers and/or Licensees on our Web Sites may collect and share personal information about you only if you indicate your acceptance.",
+     "SOFTWARE LICENSES 9.1 You shall have no rights to the proprietary software and related documentation, or any enhancements or modifications thereto, provided to you in order to access the Services (“Software”).",
+     "You may not sublicense, assign or transfer any licenses granted by our Web sites, and any attempt at such sublicense, assignment or transfer shall be null and void."
+    ],
+    "automated_access_restricted": false,
+    "restricting_clauses": [],
+    "characters": 19832
+   },
+   "staff_directory": {
+    "url": "https://bigten.org/staff-directory",
+    "mailboxes_listed": 0,
+    "role_mailboxes": []
+   },
+   "status": "probed",
+   "robots": {
+    "status": 200,
+    "text": "User-agent: BLP_bbot/0.1\r\nDisallow: /\r\n \r\nUser-agent: BLP_bbot\r\nDisallow: /\r\n\r\nUser-agent: Slurp \r\nDisallow: /\r\n\r\nUser-agent: Spinn3r\r\nDisallow: /\r\n\r\nUser-agent: Baiduspider\r\nDisallow: /\r\n\r\nUser-agent: BaiduImagespider\r\nDisallow: /\r\n\r\nUser-agent: Speedy Spider\r\nDisallow: /\r\n\r\nUser-agent: psbot\r\nDisallow: /\r\n\r\nUser-agent: VoilaBot\r\nDisallow: /\r\n\r\nUser-agent: Ask Jeeves\r\nDisallow: /\r\n\r\nUser-agent: daumoa\r\nDisallow: /\r\n\r\nUser-agent: Jaxified\r\nDisallow: /\r\n\r\nUser-agent: Yeti\r\nDisallow: /\r\n\r\nUser-agent: ICC-Crawler\r\nDisallow: /\r\n\r\nUser-agent: YesupBot\r\nDisallow: /\r\n\r\nUser-agent: Ezooms/1.0\r\nDisallow: /\r\n\r\nUser-agent: DotSpotsBot\r\nDisallow: /\r\n\r\nUser-agent: Twiceler\r\nDisallow: /\r\n\r\nUser-agent: TurnitinBot\r\nDisallow: /\r\n\r\nUser-agent: Willow Internet Crawler by Twotrees\r\nDisallow: /\r\n\r\nUser-agent: LargeSmall Crawler \r\nDisallow: /\r\n\r\nUser-agent: spbot\r\nDisallow: /\r\n\r\nUser-agent: mxbot\r\nDisallow: /\r\n\r\nUser-agent: MJ12bot\r\nDisallow: /\r\n\r\nUser-agent: magpie-crawler\r\nDisallow: /\r\n\r\nUser-agent: Sogou web spider\r\nDisallow: /\r\n\r\nUser-agent: Influencebot/0.9\r\nDisallow: / \r\n\r\nUser-agent: Kwaclebot\r\nDisallow: /\r\n\r\nUser-agent: Sosospider\r\nDisallow: /\r\n\r\nUser-agent: MSRBOT\r\nDisallow: /\r\n\r\nUser-agent: betaBot\r\nDisallow: /\r\n\r\nUser-agent: Yahoo-Newscrawler\r\nDisallow: /\r\n\r\nUser-agent: Lycos_Spider\r\nDisallow: /\r\n\r\nUser-agent: YahooMobile/1.0\r\nDisallow: /\r\n\r\nUser-agent: Domaincrawler 1.0\r\nDisallow: /\r\n\r\nUser-agent: Yahoo Pipes 1.0\r\nDisallow: /\r\n\r\nUser-agent: KSCrawler\r\nDisallow: /\r\n\r\nUser-agent: Synapse\r\nDisallow: /\r\n\r\nUser-agent: Yandex\r\nDisallow: /\r\n\r\nUser-agent: IstellaBot\r\nDisallow: /\r\n\r\nUser-agent: BLEXBot\r\nDisallow: /\r\n\r\nUser-agent: rogerbot\r\nCrawl-delay: 2\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /\r\n\r\nUser-agent: inagist.com url crawler\r\nDisallow: /\r\n\r\nUser-agent: ScoutJet\r\nDisallow: /\r\n\r\nUser-agent: lmspider\r\nDisallow: /\r\n\r\nUser-agent: DotBot\r\nDisallow: /\r\n\r\nUser-agent: R6_CommentReader\r\nDisallow: /\r\n\r\nUser-agent: R6_FeedFetcher\r\nDisallow: /\r\n\r\nUser-agent: nu_tch-princeton\r\nDisallow: /\r\n\r\nUser-agent: SheenBot\r\nDisallow: /\r\n\r\nUser-agent: MSR-ISRCCrawler\r\nDisallow: /\r\n\r\nUser-agent: abby\r\nDisallow: /\r\n\r\nUser-agent: ichiro\r\nDisallow: /\r\n\r\nUser-agent: Gigabot\r\nDisallow: /\r\n\r\nUser-agent: Purebot\r\nDisallow: /\r\n\r\nUser-agent: discobot\r\nDisallow: /\r\n\r\nUser-agent: MSUbot\r\nDisallow: /\r\n\r\nUser-agent: CyberPatrol SiteCat Webbot\r\nDisallow: /\r\n\r\nUser-agent: diribot\r\nDisallow: /\r\n\r\nUser-agent: envolk\r\nDisallow: / \r\n\r\nUser-agent: FAST Enterprise Crawler 6 \r\nDisallow: /\r\n\r\nUser-agent: ShopWiki\r\nDisallow: /\r\n\r\nUser-agent: Jyxobot\r\nDisallow: /\r\n\r\nUser-agent: Exabot\r\nDisallow: /\r\n\r\nUser-agent: PostRank\r\nDisallow: /\r\n\r\nUser-agent: Hailoobot\r\nDisallow: /\r\n\r\nUser-agent: agbot\r\nDisallow: /\r\n\r\nUser-agent: UnwindFetchor/1.0\r\nDisallow: /\r\n\r\nUser-agent: Voyager/1.0\r\nDisallow: /\r\n\r\nUser-agent: 008\r\nDisallow: /\r\n\r\nUser-agent: HuaweiSymantecSpider\r\nDisallow: / \r\n\r\nUser-agent: sitebot\r\nDisallow: /\r\n\r\nUser-agent: AhrefsBot\r\nDisallow: / \r\n\r\nUser-agent: Mozilla/5.0 (compatible; Butterfly/1.0; +http://labs.topsy.com/butterfly/) Gecko/2009032608 Firefox/3.0.8\r\nDisallow: /\r\n\r\nUser-agent: ccbot\r\nDisallow: /\r\n\r\nUser-Agent: suggybot\r\nDisallow: /\r\n\r\nUser-Agent: lemurwebcrawler\r\nDisallow: /\r\n\r\nUser-Agent: Flamingo_SearchEngine\r\nDisallow: /\r\n\r\nUser-Agent: www.integromedb.org/Crawler\r\nDisallow: /\r\n\r\nUser-Agent: sistrix\r\nDisallow: /\r\n\r\nUser-agent: Siteimprove.com \r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\n\r\nUser-agent: PowerMapper\r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\n\r\nUser-agent: Googlebot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nDisAllow: /*print=true*\r\nAllow: /services/podcast_rss.ashx\r\nAllow: /\r\n \r\nUser-agent: bingbot\r\nCrawl-delay: 30\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nAllow: /documents/\r\nAllow: /\r\n\r\nUser-agent: msnbot\r\nCrawl-delay: 30\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nAllow: /documents/\r\nAllow: /\r\n\r\nUser-agent: ltx71\r\nDisallow: /\r\n\r\nUser-agent: archive.org_bot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /\r\n\r\nUser-agent: *\r\nDisallow: /images/\r\nDisallow: /documents/\r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\nCrawl-delay: 5\r\nVisit-time: 0100-0645\r\n\r\nUser-agent: heritrix\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /documents/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 5\r\nAllow: /\r\n\r\nUser-agent: Twitterbot/1.0\r\nAllow: /\r\n\r\nUser-agent: Mozilla/4.0+(compatible;+T-H-U-N-D-E-R-S-T-O-N-E)\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 2\r\nAllow: /\r\n\r\nUser-agent: Swiftbot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 3\r\nAllow: /\r\n\r\nUser-agent: PetalBot\r\nDisallow: /\r\n\r\nUser-agent: gsa-crawler\r\nCrawl-delay: 2\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /",
+    "ai_agent_groups_disallow_all": true,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://bigten.org/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://bigten.org/",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 498829,
+     "sha256": "4f039ac09ad60ed57533d63ad2e224bd2d41baf1ac6dd34228fb3147f41332a9"
+    },
+    {
+     "url": "http://sidearmsports.com/terms-of-service",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 76732,
+     "sha256": "4444ddb130fd5af41252cb4bebc1b87903e37ba2cc414631f45f7874cb3b6dcc"
+    },
+    {
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "status": 200,
+     "content_type": "text/calendar",
+     "bytes": 11781,
+     "sha256": "c6483660a68488ca4356ea7d40cb2faadc6913105dab9d7fa551f34a45ed3620"
+    },
+    {
+     "url": "https://bigten.org/rss.aspx?path=football",
+     "status": 200,
+     "content_type": "application/rss+xml; charset=utf-8",
+     "bytes": 14406,
+     "sha256": "1dae816f1063e07aa7d366de5e7c2d9402964cc600223d7f3c72cfbe349cbc60"
+    },
+    {
+     "url": "https://bigten.org/staff-directory",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 430278,
+     "sha256": "6b6dea6bea6fb1355a5aa157d1393de44b53b14b7a38687cff09b5d3361d37a7"
+    }
+   ]
+  },
+  {
+   "conference": "Conference USA",
+   "site": "https://conferenceusa.com",
+   "calendars": [],
+   "feeds": [
+    {
+     "url": "https://conferenceusa.com/rss.aspx?path=football",
+     "items": 10,
+     "football_items": 10,
+     "titles_with_score": 0
+    }
+   ],
+   "terms_url": "http://sidearmsports.com/terms-of-service",
+   "terms": {
+    "excerpts": [
+     "CONTENT OF THE SERVICES 2.1 The contents of the Services, including our Web Sites, are intended for your personal, noncommercial use.",
+     "You may not modify, publish, transmit, participate in the transfer or sale of, reproduce (except as provided in Section 2.3 of these Terms of Service), create new works from, distribute, perform, display, or in any way exploit, any of the Content or the Services (including software) in whole or in part.",
+     "2.4 The Content of the Services is owned or licensed to us.",
+     "4.2 The Services shall be used only in a noncommercial manner.",
+     "4.4 You grant SIDEARM Sports a perpetual, nonexclusive, world-wide, royalty free, sub-licensable license to the Submissions, which includes without limitation the right for SIDEARM Sports or any third party it designates, to use, copy, transmit, excerpt, publish, distribute, publicly display, publicly perform, create derivative works of, host, index, cache, tag, encode, modify and adapt (including",
+     "You hereby indemnify, defend and hold harmless SIDEARM Sports and all officers, directors, owners, agents, information providers, affiliates, licensors and licensees (collectively, the “Indemnified Parties”) from and against any and all liability and costs, including, without limitation, reasonable attorneys’ fees, incurred by the Indemnified Parties in connection with any claim arising out of any",
+     "Advertisers and/or Licensees on our Web Sites may collect and share personal information about you only if you indicate your acceptance.",
+     "SOFTWARE LICENSES 9.1 You shall have no rights to the proprietary software and related documentation, or any enhancements or modifications thereto, provided to you in order to access the Services (“Software”).",
+     "You may not sublicense, assign or transfer any licenses granted by our Web sites, and any attempt at such sublicense, assignment or transfer shall be null and void."
+    ],
+    "automated_access_restricted": false,
+    "restricting_clauses": [],
+    "characters": 19832
+   },
+   "staff_directory": {
+    "url": "https://conferenceusa.com/staff-directory",
+    "mailboxes_listed": 20,
+    "role_mailboxes": []
+   },
+   "status": "probed",
+   "robots": {
+    "status": 200,
+    "text": "User-agent: BLP_bbot/0.1\r\nDisallow: /\r\n \r\nUser-agent: BLP_bbot\r\nDisallow: /\r\n\r\nUser-agent: Slurp \r\nDisallow: /\r\n\r\nUser-agent: Spinn3r\r\nDisallow: /\r\n\r\nUser-agent: Baiduspider\r\nDisallow: /\r\n\r\nUser-agent: BaiduImagespider\r\nDisallow: /\r\n\r\nUser-agent: Speedy Spider\r\nDisallow: /\r\n\r\nUser-agent: psbot\r\nDisallow: /\r\n\r\nUser-agent: VoilaBot\r\nDisallow: /\r\n\r\nUser-agent: Ask Jeeves\r\nDisallow: /\r\n\r\nUser-agent: daumoa\r\nDisallow: /\r\n\r\nUser-agent: Jaxified\r\nDisallow: /\r\n\r\nUser-agent: Yeti\r\nDisallow: /\r\n\r\nUser-agent: ICC-Crawler\r\nDisallow: /\r\n\r\nUser-agent: YesupBot\r\nDisallow: /\r\n\r\nUser-agent: Ezooms/1.0\r\nDisallow: /\r\n\r\nUser-agent: DotSpotsBot\r\nDisallow: /\r\n\r\nUser-agent: Twiceler\r\nDisallow: /\r\n\r\nUser-agent: TurnitinBot\r\nDisallow: /\r\n\r\nUser-agent: Willow Internet Crawler by Twotrees\r\nDisallow: /\r\n\r\nUser-agent: LargeSmall Crawler \r\nDisallow: /\r\n\r\nUser-agent: spbot\r\nDisallow: /\r\n\r\nUser-agent: mxbot\r\nDisallow: /\r\n\r\nUser-agent: MJ12bot\r\nDisallow: /\r\n\r\nUser-agent: magpie-crawler\r\nDisallow: /\r\n\r\nUser-agent: Sogou web spider\r\nDisallow: /\r\n\r\nUser-agent: Influencebot/0.9\r\nDisallow: / \r\n\r\nUser-agent: Kwaclebot\r\nDisallow: /\r\n\r\nUser-agent: Sosospider\r\nDisallow: /\r\n\r\nUser-agent: MSRBOT\r\nDisallow: /\r\n\r\nUser-agent: betaBot\r\nDisallow: /\r\n\r\nUser-agent: Yahoo-Newscrawler\r\nDisallow: /\r\n\r\nUser-agent: Lycos_Spider\r\nDisallow: /\r\n\r\nUser-agent: YahooMobile/1.0\r\nDisallow: /\r\n\r\nUser-agent: Domaincrawler 1.0\r\nDisallow: /\r\n\r\nUser-agent: Yahoo Pipes 1.0\r\nDisallow: /\r\n\r\nUser-agent: KSCrawler\r\nDisallow: /\r\n\r\nUser-agent: Synapse\r\nDisallow: /\r\n\r\nUser-agent: Yandex\r\nDisallow: /\r\n\r\nUser-agent: IstellaBot\r\nDisallow: /\r\n\r\nUser-agent: BLEXBot\r\nDisallow: /\r\n\r\nUser-agent: rogerbot\r\nCrawl-delay: 2\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /\r\n\r\nUser-agent: inagist.com url crawler\r\nDisallow: /\r\n\r\nUser-agent: ScoutJet\r\nDisallow: /\r\n\r\nUser-agent: lmspider\r\nDisallow: /\r\n\r\nUser-agent: DotBot\r\nDisallow: /\r\n\r\nUser-agent: R6_CommentReader\r\nDisallow: /\r\n\r\nUser-agent: R6_FeedFetcher\r\nDisallow: /\r\n\r\nUser-agent: nu_tch-princeton\r\nDisallow: /\r\n\r\nUser-agent: SheenBot\r\nDisallow: /\r\n\r\nUser-agent: MSR-ISRCCrawler\r\nDisallow: /\r\n\r\nUser-agent: abby\r\nDisallow: /\r\n\r\nUser-agent: ichiro\r\nDisallow: /\r\n\r\nUser-agent: Gigabot\r\nDisallow: /\r\n\r\nUser-agent: Purebot\r\nDisallow: /\r\n\r\nUser-agent: discobot\r\nDisallow: /\r\n\r\nUser-agent: MSUbot\r\nDisallow: /\r\n\r\nUser-agent: CyberPatrol SiteCat Webbot\r\nDisallow: /\r\n\r\nUser-agent: diribot\r\nDisallow: /\r\n\r\nUser-agent: envolk\r\nDisallow: / \r\n\r\nUser-agent: FAST Enterprise Crawler 6 \r\nDisallow: /\r\n\r\nUser-agent: ShopWiki\r\nDisallow: /\r\n\r\nUser-agent: Jyxobot\r\nDisallow: /\r\n\r\nUser-agent: Exabot\r\nDisallow: /\r\n\r\nUser-agent: PostRank\r\nDisallow: /\r\n\r\nUser-agent: Hailoobot\r\nDisallow: /\r\n\r\nUser-agent: agbot\r\nDisallow: /\r\n\r\nUser-agent: UnwindFetchor/1.0\r\nDisallow: /\r\n\r\nUser-agent: Voyager/1.0\r\nDisallow: /\r\n\r\nUser-agent: 008\r\nDisallow: /\r\n\r\nUser-agent: HuaweiSymantecSpider\r\nDisallow: / \r\n\r\nUser-agent: sitebot\r\nDisallow: /\r\n\r\nUser-agent: AhrefsBot\r\nDisallow: / \r\n\r\nUser-agent: Mozilla/5.0 (compatible; Butterfly/1.0; +http://labs.topsy.com/butterfly/) Gecko/2009032608 Firefox/3.0.8\r\nDisallow: /\r\n\r\nUser-agent: ccbot\r\nDisallow: /\r\n\r\nUser-Agent: suggybot\r\nDisallow: /\r\n\r\nUser-Agent: lemurwebcrawler\r\nDisallow: /\r\n\r\nUser-Agent: Flamingo_SearchEngine\r\nDisallow: /\r\n\r\nUser-Agent: www.integromedb.org/Crawler\r\nDisallow: /\r\n\r\nUser-Agent: sistrix\r\nDisallow: /\r\n\r\nUser-agent: Siteimprove.com \r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\n\r\nUser-agent: PowerMapper\r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\n\r\nUser-agent: Googlebot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nDisAllow: /*print=true*\r\nAllow: /services/podcast_rss.ashx\r\nAllow: /\r\n \r\nUser-agent: bingbot\r\nCrawl-delay: 30\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nAllow: /documents/\r\nAllow: /\r\n\r\nUser-agent: msnbot\r\nCrawl-delay: 30\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nAllow: /documents/\r\nAllow: /\r\n\r\nUser-agent: ltx71\r\nDisallow: /\r\n\r\nUser-agent: archive.org_bot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /\r\n\r\nUser-agent: *\r\nDisallow: /images/\r\nDisallow: /documents/\r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\nCrawl-delay: 5\r\nVisit-time: 0100-0645\r\n\r\nUser-agent: heritrix\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /documents/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 5\r\nAllow: /\r\n\r\nUser-agent: Twitterbot/1.0\r\nAllow: /\r\n\r\nUser-agent: Mozilla/4.0+(compatible;+T-H-U-N-D-E-R-S-T-O-N-E)\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 2\r\nAllow: /\r\n\r\nUser-agent: Swiftbot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 3\r\nAllow: /\r\n\r\nUser-agent: PetalBot\r\nDisallow: /\r\n\r\nUser-agent: gsa-crawler\r\nCrawl-delay: 2\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /",
+    "ai_agent_groups_disallow_all": true,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://conferenceusa.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://conferenceusa.com/",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 304651,
+     "sha256": "05bf3cd174c303fa39cfcfdd8f7a47150898414ae3f9523916759ef42e6c60d1"
+    },
+    {
+     "url": "http://sidearmsports.com/terms-of-service",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 76664,
+     "sha256": "efd7ae86d2a3c370e8e4868c91e284a1a9302a8c4cdf1709549e50a25de511ff"
+    },
+    {
+     "url": "https://conferenceusa.com/rss.aspx?path=football",
+     "status": 200,
+     "content_type": "application/rss+xml; charset=utf-8",
+     "bytes": 15137,
+     "sha256": "847c81ce71354279fc31a106d98cdb0bde47a098f1cde15c88c54621d7953eed"
+    },
+    {
+     "url": "https://conferenceusa.com/staff-directory",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 199779,
+     "sha256": "2bdd892d11c949caa788d10dbebf6e0db73109f17f73bf272fabb08b41299ae4"
+    }
+   ]
+  },
+  {
+   "conference": "MAC",
+   "site": "https://getsomemaction.com",
+   "calendars": [],
+   "feeds": [
+    {
+     "url": "https://getsomemaction.com/rss.aspx?path=football",
+     "items": 10,
+     "football_items": 10,
+     "titles_with_score": 1
+    }
+   ],
+   "terms_url": "http://sidearmsports.com/terms-of-service",
+   "terms": {
+    "excerpts": [
+     "CONTENT OF THE SERVICES 2.1 The contents of the Services, including our Web Sites, are intended for your personal, noncommercial use.",
+     "You may not modify, publish, transmit, participate in the transfer or sale of, reproduce (except as provided in Section 2.3 of these Terms of Service), create new works from, distribute, perform, display, or in any way exploit, any of the Content or the Services (including software) in whole or in part.",
+     "2.4 The Content of the Services is owned or licensed to us.",
+     "4.2 The Services shall be used only in a noncommercial manner.",
+     "4.4 You grant SIDEARM Sports a perpetual, nonexclusive, world-wide, royalty free, sub-licensable license to the Submissions, which includes without limitation the right for SIDEARM Sports or any third party it designates, to use, copy, transmit, excerpt, publish, distribute, publicly display, publicly perform, create derivative works of, host, index, cache, tag, encode, modify and adapt (including",
+     "You hereby indemnify, defend and hold harmless SIDEARM Sports and all officers, directors, owners, agents, information providers, affiliates, licensors and licensees (collectively, the “Indemnified Parties”) from and against any and all liability and costs, including, without limitation, reasonable attorneys’ fees, incurred by the Indemnified Parties in connection with any claim arising out of any",
+     "Advertisers and/or Licensees on our Web Sites may collect and share personal information about you only if you indicate your acceptance.",
+     "SOFTWARE LICENSES 9.1 You shall have no rights to the proprietary software and related documentation, or any enhancements or modifications thereto, provided to you in order to access the Services (“Software”).",
+     "You may not sublicense, assign or transfer any licenses granted by our Web sites, and any attempt at such sublicense, assignment or transfer shall be null and void."
+    ],
+    "automated_access_restricted": false,
+    "restricting_clauses": [],
+    "characters": 19832
+   },
+   "staff_directory": {
+    "url": "https://getsomemaction.com/staff-directory",
+    "mailboxes_listed": 15,
+    "role_mailboxes": []
+   },
+   "status": "probed",
+   "robots": {
+    "status": 200,
+    "text": "User-agent: BLP_bbot/0.1\r\nDisallow: /\r\n \r\nUser-agent: BLP_bbot\r\nDisallow: /\r\n\r\nUser-agent: Slurp \r\nDisallow: /\r\n\r\nUser-agent: Spinn3r\r\nDisallow: /\r\n\r\nUser-agent: Baiduspider\r\nDisallow: /\r\n\r\nUser-agent: BaiduImagespider\r\nDisallow: /\r\n\r\nUser-agent: Speedy Spider\r\nDisallow: /\r\n\r\nUser-agent: psbot\r\nDisallow: /\r\n\r\nUser-agent: VoilaBot\r\nDisallow: /\r\n\r\nUser-agent: Ask Jeeves\r\nDisallow: /\r\n\r\nUser-agent: daumoa\r\nDisallow: /\r\n\r\nUser-agent: Jaxified\r\nDisallow: /\r\n\r\nUser-agent: Yeti\r\nDisallow: /\r\n\r\nUser-agent: ICC-Crawler\r\nDisallow: /\r\n\r\nUser-agent: YesupBot\r\nDisallow: /\r\n\r\nUser-agent: Ezooms/1.0\r\nDisallow: /\r\n\r\nUser-agent: DotSpotsBot\r\nDisallow: /\r\n\r\nUser-agent: Twiceler\r\nDisallow: /\r\n\r\nUser-agent: TurnitinBot\r\nDisallow: /\r\n\r\nUser-agent: Willow Internet Crawler by Twotrees\r\nDisallow: /\r\n\r\nUser-agent: LargeSmall Crawler \r\nDisallow: /\r\n\r\nUser-agent: spbot\r\nDisallow: /\r\n\r\nUser-agent: mxbot\r\nDisallow: /\r\n\r\nUser-agent: MJ12bot\r\nDisallow: /\r\n\r\nUser-agent: magpie-crawler\r\nDisallow: /\r\n\r\nUser-agent: Sogou web spider\r\nDisallow: /\r\n\r\nUser-agent: Influencebot/0.9\r\nDisallow: / \r\n\r\nUser-agent: Kwaclebot\r\nDisallow: /\r\n\r\nUser-agent: Sosospider\r\nDisallow: /\r\n\r\nUser-agent: MSRBOT\r\nDisallow: /\r\n\r\nUser-agent: betaBot\r\nDisallow: /\r\n\r\nUser-agent: Yahoo-Newscrawler\r\nDisallow: /\r\n\r\nUser-agent: Lycos_Spider\r\nDisallow: /\r\n\r\nUser-agent: YahooMobile/1.0\r\nDisallow: /\r\n\r\nUser-agent: Domaincrawler 1.0\r\nDisallow: /\r\n\r\nUser-agent: Yahoo Pipes 1.0\r\nDisallow: /\r\n\r\nUser-agent: KSCrawler\r\nDisallow: /\r\n\r\nUser-agent: Synapse\r\nDisallow: /\r\n\r\nUser-agent: Yandex\r\nDisallow: /\r\n\r\nUser-agent: IstellaBot\r\nDisallow: /\r\n\r\nUser-agent: BLEXBot\r\nDisallow: /\r\n\r\nUser-agent: rogerbot\r\nCrawl-delay: 2\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /\r\n\r\nUser-agent: inagist.com url crawler\r\nDisallow: /\r\n\r\nUser-agent: ScoutJet\r\nDisallow: /\r\n\r\nUser-agent: lmspider\r\nDisallow: /\r\n\r\nUser-agent: DotBot\r\nDisallow: /\r\n\r\nUser-agent: R6_CommentReader\r\nDisallow: /\r\n\r\nUser-agent: R6_FeedFetcher\r\nDisallow: /\r\n\r\nUser-agent: nu_tch-princeton\r\nDisallow: /\r\n\r\nUser-agent: SheenBot\r\nDisallow: /\r\n\r\nUser-agent: MSR-ISRCCrawler\r\nDisallow: /\r\n\r\nUser-agent: abby\r\nDisallow: /\r\n\r\nUser-agent: ichiro\r\nDisallow: /\r\n\r\nUser-agent: Gigabot\r\nDisallow: /\r\n\r\nUser-agent: Purebot\r\nDisallow: /\r\n\r\nUser-agent: discobot\r\nDisallow: /\r\n\r\nUser-agent: MSUbot\r\nDisallow: /\r\n\r\nUser-agent: CyberPatrol SiteCat Webbot\r\nDisallow: /\r\n\r\nUser-agent: diribot\r\nDisallow: /\r\n\r\nUser-agent: envolk\r\nDisallow: / \r\n\r\nUser-agent: FAST Enterprise Crawler 6 \r\nDisallow: /\r\n\r\nUser-agent: ShopWiki\r\nDisallow: /\r\n\r\nUser-agent: Jyxobot\r\nDisallow: /\r\n\r\nUser-agent: Exabot\r\nDisallow: /\r\n\r\nUser-agent: PostRank\r\nDisallow: /\r\n\r\nUser-agent: Hailoobot\r\nDisallow: /\r\n\r\nUser-agent: agbot\r\nDisallow: /\r\n\r\nUser-agent: UnwindFetchor/1.0\r\nDisallow: /\r\n\r\nUser-agent: Voyager/1.0\r\nDisallow: /\r\n\r\nUser-agent: 008\r\nDisallow: /\r\n\r\nUser-agent: HuaweiSymantecSpider\r\nDisallow: / \r\n\r\nUser-agent: sitebot\r\nDisallow: /\r\n\r\nUser-agent: AhrefsBot\r\nDisallow: / \r\n\r\nUser-agent: Mozilla/5.0 (compatible; Butterfly/1.0; +http://labs.topsy.com/butterfly/) Gecko/2009032608 Firefox/3.0.8\r\nDisallow: /\r\n\r\nUser-agent: ccbot\r\nDisallow: /\r\n\r\nUser-Agent: suggybot\r\nDisallow: /\r\n\r\nUser-Agent: lemurwebcrawler\r\nDisallow: /\r\n\r\nUser-Agent: Flamingo_SearchEngine\r\nDisallow: /\r\n\r\nUser-Agent: www.integromedb.org/Crawler\r\nDisallow: /\r\n\r\nUser-Agent: sistrix\r\nDisallow: /\r\n\r\nUser-agent: Siteimprove.com \r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\n\r\nUser-agent: PowerMapper\r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\n\r\nUser-agent: Googlebot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nDisAllow: /*print=true*\r\nAllow: /services/podcast_rss.ashx\r\nAllow: /\r\n \r\nUser-agent: bingbot\r\nCrawl-delay: 30\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nAllow: /documents/\r\nAllow: /\r\n\r\nUser-agent: msnbot\r\nCrawl-delay: 30\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nAllow: /documents/\r\nAllow: /\r\n\r\nUser-agent: ltx71\r\nDisallow: /\r\n\r\nUser-agent: archive.org_bot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /\r\n\r\nUser-agent: *\r\nDisallow: /images/\r\nDisallow: /documents/\r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\nCrawl-delay: 5\r\nVisit-time: 0100-0645\r\n\r\nUser-agent: heritrix\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /documents/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 5\r\nAllow: /\r\n\r\nUser-agent: Twitterbot/1.0\r\nAllow: /\r\n\r\nUser-agent: Mozilla/4.0+(compatible;+T-H-U-N-D-E-R-S-T-O-N-E)\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 2\r\nAllow: /\r\n\r\nUser-agent: Swiftbot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 3\r\nAllow: /\r\n\r\nUser-agent: PetalBot\r\nDisallow: /\r\n\r\nUser-agent: gsa-crawler\r\nCrawl-delay: 2\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /",
+    "ai_agent_groups_disallow_all": true,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://getsomemaction.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://getsomemaction.com/",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 361670,
+     "sha256": "f6fa332d402f37d8817b783d17b1012bd4a5290a615020275bb26f41ba1471d6"
+    },
+    {
+     "url": "http://sidearmsports.com/terms-of-service",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 76665,
+     "sha256": "4e4ac2e37a1f42268c737c76558e0dd5050562da3e24ad505946994ebc65143f"
+    },
+    {
+     "url": "https://getsomemaction.com/rss.aspx?path=football",
+     "status": 200,
+     "content_type": "application/rss+xml; charset=utf-8",
+     "bytes": 13958,
+     "sha256": "872d9bb3500744ab4c346a38c3e73dc0ead0d327dc4066dae6b2f877991f0e73"
+    },
+    {
+     "url": "https://getsomemaction.com/staff-directory",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 260699,
+     "sha256": "189d6b7e1c015c0f870c3f256f123b47e46338c941f7fa5ad0f3b059e775cd04"
+    }
+   ]
+  },
+  {
+   "conference": "Mountain West",
+   "site": "https://themw.com",
+   "calendars": [
+    {
+     "url": "https://themw.com/calendar.ashx/calendar.ics?sport_id=4",
+     "events": 15,
+     "football_events": 15,
+     "events_naming_targets": 15,
+     "with_result": 0
+    }
+   ],
+   "feeds": [
+    {
+     "url": "https://themw.com/rss.aspx?path=football",
+     "items": 10,
+     "football_items": 10,
+     "titles_with_score": 4
+    }
+   ],
+   "terms_url": "http://sidearmsports.com/terms-of-service",
+   "terms": {
+    "excerpts": [
+     "CONTENT OF THE SERVICES 2.1 The contents of the Services, including our Web Sites, are intended for your personal, noncommercial use.",
+     "You may not modify, publish, transmit, participate in the transfer or sale of, reproduce (except as provided in Section 2.3 of these Terms of Service), create new works from, distribute, perform, display, or in any way exploit, any of the Content or the Services (including software) in whole or in part.",
+     "2.4 The Content of the Services is owned or licensed to us.",
+     "4.2 The Services shall be used only in a noncommercial manner.",
+     "4.4 You grant SIDEARM Sports a perpetual, nonexclusive, world-wide, royalty free, sub-licensable license to the Submissions, which includes without limitation the right for SIDEARM Sports or any third party it designates, to use, copy, transmit, excerpt, publish, distribute, publicly display, publicly perform, create derivative works of, host, index, cache, tag, encode, modify and adapt (including",
+     "You hereby indemnify, defend and hold harmless SIDEARM Sports and all officers, directors, owners, agents, information providers, affiliates, licensors and licensees (collectively, the “Indemnified Parties”) from and against any and all liability and costs, including, without limitation, reasonable attorneys’ fees, incurred by the Indemnified Parties in connection with any claim arising out of any",
+     "Advertisers and/or Licensees on our Web Sites may collect and share personal information about you only if you indicate your acceptance.",
+     "SOFTWARE LICENSES 9.1 You shall have no rights to the proprietary software and related documentation, or any enhancements or modifications thereto, provided to you in order to access the Services (“Software”).",
+     "You may not sublicense, assign or transfer any licenses granted by our Web sites, and any attempt at such sublicense, assignment or transfer shall be null and void."
+    ],
+    "automated_access_restricted": false,
+    "restricting_clauses": [],
+    "characters": 19832
+   },
+   "staff_directory": {
+    "url": "https://themw.com/staff-directory",
+    "mailboxes_listed": 26,
+    "role_mailboxes": []
+   },
+   "status": "probed",
+   "robots": {
+    "status": 200,
+    "text": "User-agent: BLP_bbot/0.1\r\nDisallow: /\r\n \r\nUser-agent: BLP_bbot\r\nDisallow: /\r\n\r\nUser-agent: Slurp \r\nDisallow: /\r\n\r\nUser-agent: Spinn3r\r\nDisallow: /\r\n\r\nUser-agent: Baiduspider\r\nDisallow: /\r\n\r\nUser-agent: BaiduImagespider\r\nDisallow: /\r\n\r\nUser-agent: Speedy Spider\r\nDisallow: /\r\n\r\nUser-agent: psbot\r\nDisallow: /\r\n\r\nUser-agent: VoilaBot\r\nDisallow: /\r\n\r\nUser-agent: Ask Jeeves\r\nDisallow: /\r\n\r\nUser-agent: daumoa\r\nDisallow: /\r\n\r\nUser-agent: Jaxified\r\nDisallow: /\r\n\r\nUser-agent: Yeti\r\nDisallow: /\r\n\r\nUser-agent: ICC-Crawler\r\nDisallow: /\r\n\r\nUser-agent: YesupBot\r\nDisallow: /\r\n\r\nUser-agent: Ezooms/1.0\r\nDisallow: /\r\n\r\nUser-agent: DotSpotsBot\r\nDisallow: /\r\n\r\nUser-agent: Twiceler\r\nDisallow: /\r\n\r\nUser-agent: TurnitinBot\r\nDisallow: /\r\n\r\nUser-agent: Willow Internet Crawler by Twotrees\r\nDisallow: /\r\n\r\nUser-agent: LargeSmall Crawler \r\nDisallow: /\r\n\r\nUser-agent: spbot\r\nDisallow: /\r\n\r\nUser-agent: mxbot\r\nDisallow: /\r\n\r\nUser-agent: MJ12bot\r\nDisallow: /\r\n\r\nUser-agent: magpie-crawler\r\nDisallow: /\r\n\r\nUser-agent: Sogou web spider\r\nDisallow: /\r\n\r\nUser-agent: Influencebot/0.9\r\nDisallow: / \r\n\r\nUser-agent: Kwaclebot\r\nDisallow: /\r\n\r\nUser-agent: Sosospider\r\nDisallow: /\r\n\r\nUser-agent: MSRBOT\r\nDisallow: /\r\n\r\nUser-agent: betaBot\r\nDisallow: /\r\n\r\nUser-agent: Yahoo-Newscrawler\r\nDisallow: /\r\n\r\nUser-agent: Lycos_Spider\r\nDisallow: /\r\n\r\nUser-agent: YahooMobile/1.0\r\nDisallow: /\r\n\r\nUser-agent: Domaincrawler 1.0\r\nDisallow: /\r\n\r\nUser-agent: Yahoo Pipes 1.0\r\nDisallow: /\r\n\r\nUser-agent: KSCrawler\r\nDisallow: /\r\n\r\nUser-agent: Synapse\r\nDisallow: /\r\n\r\nUser-agent: Yandex\r\nDisallow: /\r\n\r\nUser-agent: IstellaBot\r\nDisallow: /\r\n\r\nUser-agent: BLEXBot\r\nDisallow: /\r\n\r\nUser-agent: rogerbot\r\nCrawl-delay: 2\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /\r\n\r\nUser-agent: inagist.com url crawler\r\nDisallow: /\r\n\r\nUser-agent: ScoutJet\r\nDisallow: /\r\n\r\nUser-agent: lmspider\r\nDisallow: /\r\n\r\nUser-agent: DotBot\r\nDisallow: /\r\n\r\nUser-agent: R6_CommentReader\r\nDisallow: /\r\n\r\nUser-agent: R6_FeedFetcher\r\nDisallow: /\r\n\r\nUser-agent: nu_tch-princeton\r\nDisallow: /\r\n\r\nUser-agent: SheenBot\r\nDisallow: /\r\n\r\nUser-agent: MSR-ISRCCrawler\r\nDisallow: /\r\n\r\nUser-agent: abby\r\nDisallow: /\r\n\r\nUser-agent: ichiro\r\nDisallow: /\r\n\r\nUser-agent: Gigabot\r\nDisallow: /\r\n\r\nUser-agent: Purebot\r\nDisallow: /\r\n\r\nUser-agent: discobot\r\nDisallow: /\r\n\r\nUser-agent: MSUbot\r\nDisallow: /\r\n\r\nUser-agent: CyberPatrol SiteCat Webbot\r\nDisallow: /\r\n\r\nUser-agent: diribot\r\nDisallow: /\r\n\r\nUser-agent: envolk\r\nDisallow: / \r\n\r\nUser-agent: FAST Enterprise Crawler 6 \r\nDisallow: /\r\n\r\nUser-agent: ShopWiki\r\nDisallow: /\r\n\r\nUser-agent: Jyxobot\r\nDisallow: /\r\n\r\nUser-agent: Exabot\r\nDisallow: /\r\n\r\nUser-agent: PostRank\r\nDisallow: /\r\n\r\nUser-agent: Hailoobot\r\nDisallow: /\r\n\r\nUser-agent: agbot\r\nDisallow: /\r\n\r\nUser-agent: UnwindFetchor/1.0\r\nDisallow: /\r\n\r\nUser-agent: Voyager/1.0\r\nDisallow: /\r\n\r\nUser-agent: 008\r\nDisallow: /\r\n\r\nUser-agent: HuaweiSymantecSpider\r\nDisallow: / \r\n\r\nUser-agent: sitebot\r\nDisallow: /\r\n\r\nUser-agent: AhrefsBot\r\nDisallow: / \r\n\r\nUser-agent: Mozilla/5.0 (compatible; Butterfly/1.0; +http://labs.topsy.com/butterfly/) Gecko/2009032608 Firefox/3.0.8\r\nDisallow: /\r\n\r\nUser-agent: ccbot\r\nDisallow: /\r\n\r\nUser-Agent: suggybot\r\nDisallow: /\r\n\r\nUser-Agent: lemurwebcrawler\r\nDisallow: /\r\n\r\nUser-Agent: Flamingo_SearchEngine\r\nDisallow: /\r\n\r\nUser-Agent: www.integromedb.org/Crawler\r\nDisallow: /\r\n\r\nUser-Agent: sistrix\r\nDisallow: /\r\n\r\nUser-agent: Siteimprove.com \r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\n\r\nUser-agent: PowerMapper\r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\n\r\nUser-agent: Googlebot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nDisAllow: /*print=true*\r\nAllow: /services/podcast_rss.ashx\r\nAllow: /\r\n \r\nUser-agent: bingbot\r\nCrawl-delay: 30\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nAllow: /documents/\r\nAllow: /\r\n\r\nUser-agent: msnbot\r\nCrawl-delay: 30\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nAllow: /documents/\r\nAllow: /\r\n\r\nUser-agent: ltx71\r\nDisallow: /\r\n\r\nUser-agent: archive.org_bot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /\r\n\r\nUser-agent: *\r\nDisallow: /images/\r\nDisallow: /documents/\r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\nCrawl-delay: 5\r\nVisit-time: 0100-0645\r\n\r\nUser-agent: heritrix\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /documents/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 5\r\nAllow: /\r\n\r\nUser-agent: Twitterbot/1.0\r\nAllow: /\r\n\r\nUser-agent: Mozilla/4.0+(compatible;+T-H-U-N-D-E-R-S-T-O-N-E)\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 2\r\nAllow: /\r\n\r\nUser-agent: Swiftbot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 3\r\nAllow: /\r\n\r\nUser-agent: PetalBot\r\nDisallow: /\r\n\r\nUser-agent: gsa-crawler\r\nCrawl-delay: 2\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /",
+    "ai_agent_groups_disallow_all": true,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://themw.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://themw.com/",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 415090,
+     "sha256": "d46b19df52744a3c7f5e4fda009b354a001e2d1a9d5179183afe73626487cf51"
+    },
+    {
+     "url": "http://sidearmsports.com/terms-of-service",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 76666,
+     "sha256": "778c3f496a7e421a81c53ca60a9c432aaf00d13a04632c62f1ab06bd944165e8"
+    },
+    {
+     "url": "https://themw.com/calendar.ashx/calendar.ics?sport_id=4",
+     "status": 200,
+     "content_type": "text/calendar",
+     "bytes": 5299,
+     "sha256": "8c55250877f9628d62543705e7df5b23cdf34acfbc54635b43521c5b9fd724e4"
+    },
+    {
+     "url": "https://themw.com/rss.aspx?path=football",
+     "status": 200,
+     "content_type": "application/rss+xml; charset=utf-8",
+     "bytes": 13715,
+     "sha256": "9dbe92c6672cebc79d68518f686807c046e4518c4512bf35be65d878e78d35e0"
+    },
+    {
+     "url": "https://themw.com/staff-directory",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 324793,
+     "sha256": "e11e8c384f0a97055985feaecd42b37099e9f57f4be545370009436d86f5c451"
+    }
+   ]
+  },
+  {
+   "conference": "Pac-12",
+   "site": "https://pac-12.com",
+   "calendars": [],
+   "feeds": [
+    {
+     "url": "https://pac-12.com/rss.aspx?path=football",
+     "items": 10,
+     "football_items": 10,
+     "titles_with_score": 0
+    }
+   ],
+   "terms_url": "http://sidearmsports.com/terms-of-service",
+   "terms": {
+    "excerpts": [
+     "CONTENT OF THE SERVICES 2.1 The contents of the Services, including our Web Sites, are intended for your personal, noncommercial use.",
+     "You may not modify, publish, transmit, participate in the transfer or sale of, reproduce (except as provided in Section 2.3 of these Terms of Service), create new works from, distribute, perform, display, or in any way exploit, any of the Content or the Services (including software) in whole or in part.",
+     "2.4 The Content of the Services is owned or licensed to us.",
+     "4.2 The Services shall be used only in a noncommercial manner.",
+     "4.4 You grant SIDEARM Sports a perpetual, nonexclusive, world-wide, royalty free, sub-licensable license to the Submissions, which includes without limitation the right for SIDEARM Sports or any third party it designates, to use, copy, transmit, excerpt, publish, distribute, publicly display, publicly perform, create derivative works of, host, index, cache, tag, encode, modify and adapt (including",
+     "You hereby indemnify, defend and hold harmless SIDEARM Sports and all officers, directors, owners, agents, information providers, affiliates, licensors and licensees (collectively, the “Indemnified Parties”) from and against any and all liability and costs, including, without limitation, reasonable attorneys’ fees, incurred by the Indemnified Parties in connection with any claim arising out of any",
+     "Advertisers and/or Licensees on our Web Sites may collect and share personal information about you only if you indicate your acceptance.",
+     "SOFTWARE LICENSES 9.1 You shall have no rights to the proprietary software and related documentation, or any enhancements or modifications thereto, provided to you in order to access the Services (“Software”).",
+     "You may not sublicense, assign or transfer any licenses granted by our Web sites, and any attempt at such sublicense, assignment or transfer shall be null and void."
+    ],
+    "automated_access_restricted": false,
+    "restricting_clauses": [],
+    "characters": 19832
+   },
+   "staff_directory": {
+    "url": "https://pac-12.com/staff-directory",
+    "mailboxes_listed": 0,
+    "role_mailboxes": []
+   },
+   "status": "probed",
+   "robots": {
+    "status": 200,
+    "text": "User-agent: BLP_bbot/0.1\r\nDisallow: /\r\n \r\nUser-agent: BLP_bbot\r\nDisallow: /\r\n\r\nUser-agent: Slurp \r\nDisallow: /\r\n\r\nUser-agent: Spinn3r\r\nDisallow: /\r\n\r\nUser-agent: Baiduspider\r\nDisallow: /\r\n\r\nUser-agent: BaiduImagespider\r\nDisallow: /\r\n\r\nUser-agent: Speedy Spider\r\nDisallow: /\r\n\r\nUser-agent: psbot\r\nDisallow: /\r\n\r\nUser-agent: VoilaBot\r\nDisallow: /\r\n\r\nUser-agent: Ask Jeeves\r\nDisallow: /\r\n\r\nUser-agent: daumoa\r\nDisallow: /\r\n\r\nUser-agent: Jaxified\r\nDisallow: /\r\n\r\nUser-agent: Yeti\r\nDisallow: /\r\n\r\nUser-agent: ICC-Crawler\r\nDisallow: /\r\n\r\nUser-agent: YesupBot\r\nDisallow: /\r\n\r\nUser-agent: Ezooms/1.0\r\nDisallow: /\r\n\r\nUser-agent: DotSpotsBot\r\nDisallow: /\r\n\r\nUser-agent: Twiceler\r\nDisallow: /\r\n\r\nUser-agent: TurnitinBot\r\nDisallow: /\r\n\r\nUser-agent: Willow Internet Crawler by Twotrees\r\nDisallow: /\r\n\r\nUser-agent: LargeSmall Crawler \r\nDisallow: /\r\n\r\nUser-agent: spbot\r\nDisallow: /\r\n\r\nUser-agent: mxbot\r\nDisallow: /\r\n\r\nUser-agent: MJ12bot\r\nDisallow: /\r\n\r\nUser-agent: magpie-crawler\r\nDisallow: /\r\n\r\nUser-agent: Sogou web spider\r\nDisallow: /\r\n\r\nUser-agent: Influencebot/0.9\r\nDisallow: / \r\n\r\nUser-agent: Kwaclebot\r\nDisallow: /\r\n\r\nUser-agent: Sosospider\r\nDisallow: /\r\n\r\nUser-agent: MSRBOT\r\nDisallow: /\r\n\r\nUser-agent: betaBot\r\nDisallow: /\r\n\r\nUser-agent: Yahoo-Newscrawler\r\nDisallow: /\r\n\r\nUser-agent: Lycos_Spider\r\nDisallow: /\r\n\r\nUser-agent: YahooMobile/1.0\r\nDisallow: /\r\n\r\nUser-agent: Domaincrawler 1.0\r\nDisallow: /\r\n\r\nUser-agent: Yahoo Pipes 1.0\r\nDisallow: /\r\n\r\nUser-agent: KSCrawler\r\nDisallow: /\r\n\r\nUser-agent: Synapse\r\nDisallow: /\r\n\r\nUser-agent: Yandex\r\nDisallow: /\r\n\r\nUser-agent: IstellaBot\r\nDisallow: /\r\n\r\nUser-agent: BLEXBot\r\nDisallow: /\r\n\r\nUser-agent: rogerbot\r\nCrawl-delay: 2\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /\r\n\r\nUser-agent: inagist.com url crawler\r\nDisallow: /\r\n\r\nUser-agent: ScoutJet\r\nDisallow: /\r\n\r\nUser-agent: lmspider\r\nDisallow: /\r\n\r\nUser-agent: DotBot\r\nDisallow: /\r\n\r\nUser-agent: R6_CommentReader\r\nDisallow: /\r\n\r\nUser-agent: R6_FeedFetcher\r\nDisallow: /\r\n\r\nUser-agent: nu_tch-princeton\r\nDisallow: /\r\n\r\nUser-agent: SheenBot\r\nDisallow: /\r\n\r\nUser-agent: MSR-ISRCCrawler\r\nDisallow: /\r\n\r\nUser-agent: abby\r\nDisallow: /\r\n\r\nUser-agent: ichiro\r\nDisallow: /\r\n\r\nUser-agent: Gigabot\r\nDisallow: /\r\n\r\nUser-agent: Purebot\r\nDisallow: /\r\n\r\nUser-agent: discobot\r\nDisallow: /\r\n\r\nUser-agent: MSUbot\r\nDisallow: /\r\n\r\nUser-agent: CyberPatrol SiteCat Webbot\r\nDisallow: /\r\n\r\nUser-agent: diribot\r\nDisallow: /\r\n\r\nUser-agent: envolk\r\nDisallow: / \r\n\r\nUser-agent: FAST Enterprise Crawler 6 \r\nDisallow: /\r\n\r\nUser-agent: ShopWiki\r\nDisallow: /\r\n\r\nUser-agent: Jyxobot\r\nDisallow: /\r\n\r\nUser-agent: Exabot\r\nDisallow: /\r\n\r\nUser-agent: PostRank\r\nDisallow: /\r\n\r\nUser-agent: Hailoobot\r\nDisallow: /\r\n\r\nUser-agent: agbot\r\nDisallow: /\r\n\r\nUser-agent: UnwindFetchor/1.0\r\nDisallow: /\r\n\r\nUser-agent: Voyager/1.0\r\nDisallow: /\r\n\r\nUser-agent: 008\r\nDisallow: /\r\n\r\nUser-agent: HuaweiSymantecSpider\r\nDisallow: / \r\n\r\nUser-agent: sitebot\r\nDisallow: /\r\n\r\nUser-agent: AhrefsBot\r\nDisallow: / \r\n\r\nUser-agent: Mozilla/5.0 (compatible; Butterfly/1.0; +http://labs.topsy.com/butterfly/) Gecko/2009032608 Firefox/3.0.8\r\nDisallow: /\r\n\r\nUser-agent: ccbot\r\nDisallow: /\r\n\r\nUser-Agent: suggybot\r\nDisallow: /\r\n\r\nUser-Agent: lemurwebcrawler\r\nDisallow: /\r\n\r\nUser-Agent: Flamingo_SearchEngine\r\nDisallow: /\r\n\r\nUser-Agent: www.integromedb.org/Crawler\r\nDisallow: /\r\n\r\nUser-Agent: sistrix\r\nDisallow: /\r\n\r\nUser-agent: Siteimprove.com \r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\n\r\nUser-agent: PowerMapper\r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\n\r\nUser-agent: Googlebot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nDisAllow: /*print=true*\r\nAllow: /services/podcast_rss.ashx\r\nAllow: /\r\n \r\nUser-agent: bingbot\r\nCrawl-delay: 30\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nAllow: /documents/\r\nAllow: /\r\n\r\nUser-agent: msnbot\r\nCrawl-delay: 30\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nAllow: /documents/\r\nAllow: /\r\n\r\nUser-agent: ltx71\r\nDisallow: /\r\n\r\nUser-agent: archive.org_bot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /\r\n\r\nUser-agent: *\r\nDisallow: /images/\r\nDisallow: /documents/\r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\nCrawl-delay: 5\r\nVisit-time: 0100-0645\r\n\r\nUser-agent: heritrix\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /documents/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 5\r\nAllow: /\r\n\r\nUser-agent: Twitterbot/1.0\r\nAllow: /\r\n\r\nUser-agent: Mozilla/4.0+(compatible;+T-H-U-N-D-E-R-S-T-O-N-E)\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 2\r\nAllow: /\r\n\r\nUser-agent: Swiftbot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 3\r\nAllow: /\r\n\r\nUser-agent: PetalBot\r\nDisallow: /\r\n\r\nUser-agent: gsa-crawler\r\nCrawl-delay: 2\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /",
+    "ai_agent_groups_disallow_all": true,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://pac-12.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://pac-12.com/",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 257016,
+     "sha256": "b41a8eec6d6ccc6af4c2e7ef7afbeff0fc98d2966caa82880374dabf016b300b"
+    },
+    {
+     "url": "http://sidearmsports.com/terms-of-service",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 76598,
+     "sha256": "0a8ca705a75cc8cefe9f1e4ca546c44096497f94c4bad98aeb8ec9180bac6fed"
+    },
+    {
+     "url": "https://pac-12.com/rss.aspx?path=football",
+     "status": 200,
+     "content_type": "application/rss+xml; charset=utf-8",
+     "bytes": 15994,
+     "sha256": "cd3421bb7930dd2ed96d29ced140b26d3d61bd00e5f4f71a48b3cecde76a148b"
+    },
+    {
+     "url": "https://pac-12.com/staff-directory",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 133294,
+     "sha256": "9403a09b72b04fe9048cea5ae526d136e9a62748472bc2c374b17d46a4d5128e"
+    }
+   ]
+  },
+  {
+   "conference": "Sun Belt",
+   "site": "https://sunbeltsports.org",
+   "calendars": [],
+   "feeds": [
+    {
+     "url": "https://sunbeltsports.org/rss.aspx?path=football",
+     "items": 10,
+     "football_items": 10,
+     "titles_with_score": 2
+    }
+   ],
+   "terms_url": "http://sidearmsports.com/terms-of-service",
+   "terms": {
+    "excerpts": [
+     "CONTENT OF THE SERVICES 2.1 The contents of the Services, including our Web Sites, are intended for your personal, noncommercial use.",
+     "You may not modify, publish, transmit, participate in the transfer or sale of, reproduce (except as provided in Section 2.3 of these Terms of Service), create new works from, distribute, perform, display, or in any way exploit, any of the Content or the Services (including software) in whole or in part.",
+     "2.4 The Content of the Services is owned or licensed to us.",
+     "4.2 The Services shall be used only in a noncommercial manner.",
+     "4.4 You grant SIDEARM Sports a perpetual, nonexclusive, world-wide, royalty free, sub-licensable license to the Submissions, which includes without limitation the right for SIDEARM Sports or any third party it designates, to use, copy, transmit, excerpt, publish, distribute, publicly display, publicly perform, create derivative works of, host, index, cache, tag, encode, modify and adapt (including",
+     "You hereby indemnify, defend and hold harmless SIDEARM Sports and all officers, directors, owners, agents, information providers, affiliates, licensors and licensees (collectively, the “Indemnified Parties”) from and against any and all liability and costs, including, without limitation, reasonable attorneys’ fees, incurred by the Indemnified Parties in connection with any claim arising out of any",
+     "Advertisers and/or Licensees on our Web Sites may collect and share personal information about you only if you indicate your acceptance.",
+     "SOFTWARE LICENSES 9.1 You shall have no rights to the proprietary software and related documentation, or any enhancements or modifications thereto, provided to you in order to access the Services (“Software”).",
+     "You may not sublicense, assign or transfer any licenses granted by our Web sites, and any attempt at such sublicense, assignment or transfer shall be null and void."
+    ],
+    "automated_access_restricted": false,
+    "restricting_clauses": [],
+    "characters": 19832
+   },
+   "staff_directory": {
+    "url": "https://sunbeltsports.org/staff-directory",
+    "mailboxes_listed": 15,
+    "role_mailboxes": []
+   },
+   "status": "probed",
+   "robots": {
+    "status": 200,
+    "text": "User-agent: BLP_bbot/0.1\r\nDisallow: /\r\n \r\nUser-agent: BLP_bbot\r\nDisallow: /\r\n\r\nUser-agent: Slurp \r\nDisallow: /\r\n\r\nUser-agent: Spinn3r\r\nDisallow: /\r\n\r\nUser-agent: Baiduspider\r\nDisallow: /\r\n\r\nUser-agent: BaiduImagespider\r\nDisallow: /\r\n\r\nUser-agent: Speedy Spider\r\nDisallow: /\r\n\r\nUser-agent: psbot\r\nDisallow: /\r\n\r\nUser-agent: VoilaBot\r\nDisallow: /\r\n\r\nUser-agent: Ask Jeeves\r\nDisallow: /\r\n\r\nUser-agent: daumoa\r\nDisallow: /\r\n\r\nUser-agent: Jaxified\r\nDisallow: /\r\n\r\nUser-agent: Yeti\r\nDisallow: /\r\n\r\nUser-agent: ICC-Crawler\r\nDisallow: /\r\n\r\nUser-agent: YesupBot\r\nDisallow: /\r\n\r\nUser-agent: Ezooms/1.0\r\nDisallow: /\r\n\r\nUser-agent: DotSpotsBot\r\nDisallow: /\r\n\r\nUser-agent: Twiceler\r\nDisallow: /\r\n\r\nUser-agent: TurnitinBot\r\nDisallow: /\r\n\r\nUser-agent: Willow Internet Crawler by Twotrees\r\nDisallow: /\r\n\r\nUser-agent: LargeSmall Crawler \r\nDisallow: /\r\n\r\nUser-agent: spbot\r\nDisallow: /\r\n\r\nUser-agent: mxbot\r\nDisallow: /\r\n\r\nUser-agent: MJ12bot\r\nDisallow: /\r\n\r\nUser-agent: magpie-crawler\r\nDisallow: /\r\n\r\nUser-agent: Sogou web spider\r\nDisallow: /\r\n\r\nUser-agent: Influencebot/0.9\r\nDisallow: / \r\n\r\nUser-agent: Kwaclebot\r\nDisallow: /\r\n\r\nUser-agent: Sosospider\r\nDisallow: /\r\n\r\nUser-agent: MSRBOT\r\nDisallow: /\r\n\r\nUser-agent: betaBot\r\nDisallow: /\r\n\r\nUser-agent: Yahoo-Newscrawler\r\nDisallow: /\r\n\r\nUser-agent: Lycos_Spider\r\nDisallow: /\r\n\r\nUser-agent: YahooMobile/1.0\r\nDisallow: /\r\n\r\nUser-agent: Domaincrawler 1.0\r\nDisallow: /\r\n\r\nUser-agent: Yahoo Pipes 1.0\r\nDisallow: /\r\n\r\nUser-agent: KSCrawler\r\nDisallow: /\r\n\r\nUser-agent: Synapse\r\nDisallow: /\r\n\r\nUser-agent: Yandex\r\nDisallow: /\r\n\r\nUser-agent: IstellaBot\r\nDisallow: /\r\n\r\nUser-agent: BLEXBot\r\nDisallow: /\r\n\r\nUser-agent: rogerbot\r\nCrawl-delay: 2\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /\r\n\r\nUser-agent: inagist.com url crawler\r\nDisallow: /\r\n\r\nUser-agent: ScoutJet\r\nDisallow: /\r\n\r\nUser-agent: lmspider\r\nDisallow: /\r\n\r\nUser-agent: DotBot\r\nDisallow: /\r\n\r\nUser-agent: R6_CommentReader\r\nDisallow: /\r\n\r\nUser-agent: R6_FeedFetcher\r\nDisallow: /\r\n\r\nUser-agent: nu_tch-princeton\r\nDisallow: /\r\n\r\nUser-agent: SheenBot\r\nDisallow: /\r\n\r\nUser-agent: MSR-ISRCCrawler\r\nDisallow: /\r\n\r\nUser-agent: abby\r\nDisallow: /\r\n\r\nUser-agent: ichiro\r\nDisallow: /\r\n\r\nUser-agent: Gigabot\r\nDisallow: /\r\n\r\nUser-agent: Purebot\r\nDisallow: /\r\n\r\nUser-agent: discobot\r\nDisallow: /\r\n\r\nUser-agent: MSUbot\r\nDisallow: /\r\n\r\nUser-agent: CyberPatrol SiteCat Webbot\r\nDisallow: /\r\n\r\nUser-agent: diribot\r\nDisallow: /\r\n\r\nUser-agent: envolk\r\nDisallow: / \r\n\r\nUser-agent: FAST Enterprise Crawler 6 \r\nDisallow: /\r\n\r\nUser-agent: ShopWiki\r\nDisallow: /\r\n\r\nUser-agent: Jyxobot\r\nDisallow: /\r\n\r\nUser-agent: Exabot\r\nDisallow: /\r\n\r\nUser-agent: PostRank\r\nDisallow: /\r\n\r\nUser-agent: Hailoobot\r\nDisallow: /\r\n\r\nUser-agent: agbot\r\nDisallow: /\r\n\r\nUser-agent: UnwindFetchor/1.0\r\nDisallow: /\r\n\r\nUser-agent: Voyager/1.0\r\nDisallow: /\r\n\r\nUser-agent: 008\r\nDisallow: /\r\n\r\nUser-agent: HuaweiSymantecSpider\r\nDisallow: / \r\n\r\nUser-agent: sitebot\r\nDisallow: /\r\n\r\nUser-agent: AhrefsBot\r\nDisallow: / \r\n\r\nUser-agent: Mozilla/5.0 (compatible; Butterfly/1.0; +http://labs.topsy.com/butterfly/) Gecko/2009032608 Firefox/3.0.8\r\nDisallow: /\r\n\r\nUser-agent: ccbot\r\nDisallow: /\r\n\r\nUser-Agent: suggybot\r\nDisallow: /\r\n\r\nUser-Agent: lemurwebcrawler\r\nDisallow: /\r\n\r\nUser-Agent: Flamingo_SearchEngine\r\nDisallow: /\r\n\r\nUser-Agent: www.integromedb.org/Crawler\r\nDisallow: /\r\n\r\nUser-Agent: sistrix\r\nDisallow: /\r\n\r\nUser-agent: Siteimprove.com \r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\n\r\nUser-agent: PowerMapper\r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\n\r\nUser-agent: Googlebot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nDisAllow: /*print=true*\r\nAllow: /services/podcast_rss.ashx\r\nAllow: /\r\n \r\nUser-agent: bingbot\r\nCrawl-delay: 30\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nAllow: /documents/\r\nAllow: /\r\n\r\nUser-agent: msnbot\r\nCrawl-delay: 30\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nAllow: /documents/\r\nAllow: /\r\n\r\nUser-agent: ltx71\r\nDisallow: /\r\n\r\nUser-agent: archive.org_bot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /\r\n\r\nUser-agent: *\r\nDisallow: /images/\r\nDisallow: /documents/\r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\nCrawl-delay: 5\r\nVisit-time: 0100-0645\r\n\r\nUser-agent: heritrix\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /documents/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 5\r\nAllow: /\r\n\r\nUser-agent: Twitterbot/1.0\r\nAllow: /\r\n\r\nUser-agent: Mozilla/4.0+(compatible;+T-H-U-N-D-E-R-S-T-O-N-E)\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 2\r\nAllow: /\r\n\r\nUser-agent: Swiftbot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 3\r\nAllow: /\r\n\r\nUser-agent: PetalBot\r\nDisallow: /\r\n\r\nUser-agent: gsa-crawler\r\nCrawl-delay: 2\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /",
+    "ai_agent_groups_disallow_all": true,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://sunbeltsports.org/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://sunbeltsports.org/",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 254725,
+     "sha256": "9cdd3f2bbaaf2245450648af24d2c7c9d2b55e7885fadad669f8a32ab80bff00"
+    },
+    {
+     "url": "http://sidearmsports.com/terms-of-service",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 76598,
+     "sha256": "0a8ca705a75cc8cefe9f1e4ca546c44096497f94c4bad98aeb8ec9180bac6fed"
+    },
+    {
+     "url": "https://sunbeltsports.org/rss.aspx?path=football",
+     "status": 200,
+     "content_type": "application/rss+xml; charset=utf-8",
+     "bytes": 15899,
+     "sha256": "03f7eee070e163b57e388273c629b15408a8e4ad0a01f247d076b9a2d69fbbff"
+    },
+    {
+     "url": "https://sunbeltsports.org/staff-directory",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 183713,
+     "sha256": "3cf5ad4dc8a8a26120347ee7423d98cb41dacab247b22a7a7bcdd7ed6c5123cb"
+    }
+   ]
+  },
+  {
+   "conference": "Sidearm Sports (platform)",
+   "site": "https://sidearmsports.com",
+   "calendars": [],
+   "feeds": [],
+   "terms_url": "https://sidearmsports.com/terms-of-service",
+   "terms": {
+    "excerpts": [
+     "CONTENT OF THE SERVICES 2.1 The contents of the Services, including our Web Sites, are intended for your personal, noncommercial use.",
+     "You may not modify, publish, transmit, participate in the transfer or sale of, reproduce (except as provided in Section 2.3 of these Terms of Service), create new works from, distribute, perform, display, or in any way exploit, any of the Content or the Services (including software) in whole or in part.",
+     "2.4 The Content of the Services is owned or licensed to us.",
+     "4.2 The Services shall be used only in a noncommercial manner.",
+     "4.4 You grant SIDEARM Sports a perpetual, nonexclusive, world-wide, royalty free, sub-licensable license to the Submissions, which includes without limitation the right for SIDEARM Sports or any third party it designates, to use, copy, transmit, excerpt, publish, distribute, publicly display, publicly perform, create derivative works of, host, index, cache, tag, encode, modify and adapt (including",
+     "You hereby indemnify, defend and hold harmless SIDEARM Sports and all officers, directors, owners, agents, information providers, affiliates, licensors and licensees (collectively, the “Indemnified Parties”) from and against any and all liability and costs, including, without limitation, reasonable attorneys’ fees, incurred by the Indemnified Parties in connection with any claim arising out of any",
+     "Advertisers and/or Licensees on our Web Sites may collect and share personal information about you only if you indicate your acceptance.",
+     "SOFTWARE LICENSES 9.1 You shall have no rights to the proprietary software and related documentation, or any enhancements or modifications thereto, provided to you in order to access the Services (“Software”).",
+     "You may not sublicense, assign or transfer any licenses granted by our Web sites, and any attempt at such sublicense, assignment or transfer shall be null and void."
+    ],
+    "automated_access_restricted": false,
+    "restricting_clauses": [],
+    "characters": 19832
+   },
+   "status": "probed",
+   "robots": {
+    "status": 200,
+    "text": "User-agent: AmazonAdBot\r\nAllow: /\r\nAllow: /documents/\r\nAllow: /*print=true*\r\nAllow: /hidden/\r\nAllow: /*.jpg$\r\n\r\nUser-agent: BLP_bbot/0.1\r\nDisallow: /\r\n \r\nUser-agent: BLP_bbot\r\nDisallow: /\r\n\r\nUser-agent: Slurp \r\nDisallow: /\r\n\r\nUser-agent: Spinn3r\r\nDisallow: /\r\n\r\nUser-agent: Baiduspider\r\nDisallow: /\r\n\r\nUser-agent: BaiduImagespider\r\nDisallow: /\r\n\r\nUser-agent: Speedy Spider\r\nDisallow: /\r\n\r\nUser-agent: psbot\r\nDisallow: /\r\n\r\nUser-agent: VoilaBot\r\nDisallow: /\r\n\r\nUser-agent: Ask Jeeves\r\nDisallow: /\r\n\r\nUser-agent: daumoa\r\nDisallow: /\r\n\r\nUser-agent: Jaxified\r\nDisallow: /\r\n\r\nUser-agent: Yeti\r\nDisallow: /\r\n\r\nUser-agent: ICC-Crawler\r\nDisallow: /\r\n\r\nUser-agent: YesupBot\r\nDisallow: /\r\n\r\nUser-agent: Ezooms/1.0\r\nDisallow: /\r\n\r\nUser-agent: DotSpotsBot\r\nDisallow: /\r\n\r\nUser-agent: Twiceler\r\nDisallow: /\r\n\r\nUser-agent: TurnitinBot\r\nDisallow: /\r\n\r\nUser-agent: Willow Internet Crawler by Twotrees\r\nDisallow: /\r\n\r\nUser-agent: LargeSmall Crawler \r\nDisallow: /\r\n\r\nUser-agent: spbot\r\nDisallow: /\r\n\r\nUser-agent: mxbot\r\nDisallow: /\r\n\r\nUser-agent: MJ12bot\r\nDisallow: /\r\n\r\nUser-agent: magpie-crawler\r\nDisallow: /\r\n\r\nUser-agent: Sogou web spider\r\nDisallow: /\r\n\r\nUser-agent: Influencebot/0.9\r\nDisallow: / \r\n\r\nUser-agent: Kwaclebot\r\nDisallow: /\r\n\r\nUser-agent: Sosospider\r\nDisallow: /\r\n\r\nUser-agent: MSRBOT\r\nDisallow: /\r\n\r\nUser-agent: betaBot\r\nDisallow: /\r\n\r\nUser-agent: Yahoo-Newscrawler\r\nDisallow: /\r\n\r\nUser-agent: Lycos_Spider\r\nDisallow: /\r\n\r\nUser-agent: YahooMobile/1.0\r\nDisallow: /\r\n\r\nUser-agent: Domaincrawler 1.0\r\nDisallow: /\r\n\r\nUser-agent: Yahoo Pipes 1.0\r\nDisallow: /\r\n\r\nUser-agent: KSCrawler\r\nDisallow: /\r\n\r\nUser-agent: Synapse\r\nDisallow: /\r\n\r\nUser-agent: Yandex\r\nDisallow: /\r\n\r\nUser-agent: IstellaBot\r\nDisallow: /\r\n\r\nUser-agent: BLEXBot\r\nDisallow: /\r\n\r\nUser-agent: rogerbot\r\nCrawl-delay: 2\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /\r\n\r\nUser-agent: inagist.com url crawler\r\nDisallow: /\r\n\r\nUser-agent: ScoutJet\r\nDisallow: /\r\n\r\nUser-agent: lmspider\r\nDisallow: /\r\n\r\nUser-agent: DotBot\r\nDisallow: /\r\n\r\nUser-agent: R6_CommentReader\r\nDisallow: /\r\n\r\nUser-agent: R6_FeedFetcher\r\nDisallow: /\r\n\r\nUser-agent: nu_tch-princeton\r\nDisallow: /\r\n\r\nUser-agent: SheenBot\r\nDisallow: /\r\n\r\nUser-agent: MSR-ISRCCrawler\r\nDisallow: /\r\n\r\nUser-agent: abby\r\nDisallow: /\r\n\r\nUser-agent: ichiro\r\nDisallow: /\r\n\r\nUser-agent: Gigabot\r\nDisallow: /\r\n\r\nUser-agent: Purebot\r\nDisallow: /\r\n\r\nUser-agent: discobot\r\nDisallow: /\r\n\r\nUser-agent: MSUbot\r\nDisallow: /\r\n\r\nUser-agent: CyberPatrol SiteCat Webbot\r\nDisallow: /\r\n\r\nUser-agent: diribot\r\nDisallow: /\r\n\r\nUser-agent: envolk\r\nDisallow: / \r\n\r\nUser-agent: FAST Enterprise Crawler 6 \r\nDisallow: /\r\n\r\nUser-agent: ShopWiki\r\nDisallow: /\r\n\r\nUser-agent: Jyxobot\r\nDisallow: /\r\n\r\nUser-agent: Exabot\r\nDisallow: /\r\n\r\nUser-agent: PostRank\r\nDisallow: /\r\n\r\nUser-agent: Hailoobot\r\nDisallow: /\r\n\r\nUser-agent: agbot\r\nDisallow: /\r\n\r\nUser-agent: UnwindFetchor/1.0\r\nDisallow: /\r\n\r\nUser-agent: Voyager/1.0\r\nDisallow: /\r\n\r\nUser-agent: 008\r\nDisallow: /\r\n\r\nUser-agent: HuaweiSymantecSpider\r\nDisallow: / \r\n\r\nUser-agent: sitebot\r\nDisallow: /\r\n\r\nUser-agent: AhrefsBot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nDisAllow: /*print=true*\r\nDisallow: /common/\r\nCrawl-delay: 2\r\n\r\nUser-agent: AhrefsSiteAudit\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nDisAllow: /*print=true*\r\nDisallow: /common/\r\nCrawl-delay: 2\r\n\r\nUser-agent: Mozilla/5.0 (compatible; Butterfly/1.0; +http://labs.topsy.com/butterfly/) Gecko/2009032608 Firefox/3.0.8\r\nDisallow: /\r\n\r\nUser-agent: ccbot\r\nDisallow: /\r\n\r\nUser-Agent: suggybot\r\nDisallow: /\r\n\r\nUser-Agent: lemurwebcrawler\r\nDisallow: /\r\n\r\nUser-Agent: Flamingo_SearchEngine\r\nDisallow: /\r\n\r\nUser-Agent: www.integromedb.org/Crawler\r\nDisallow: /\r\n\r\nUser-Agent: sistrix\r\nDisallow: /\r\n\r\nUser-agent: SiteimproveBot-Crawler \r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\n\r\nUser-agent: PowerMapper\r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nDisallow: /common/\r\nAllow: /\r\n\r\nUser-agent: Googlebot\r\nDisallow: /admin/\r\nDisallow: /*.axd\r\nDisAllow: /*print=true*\r\nDisallow: /common/\r\nAllow: /services/podcast_rss.ashx\r\nAllow: /\r\n \r\nUser-agent: bingbot\r\nCrawl-delay: 30\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nAllow: /documents/\r\nAllow: /\r\n\r\nUser-agent: msnbot\r\nCrawl-delay: 30\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nAllow: /documents/\r\nAllow: /\r\n\r\nUser-agent: ltx71\r\nDisallow: /\r\n\r\nUser-agent: archive.org_bot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /\r\n\r\nUser-agent: *\r\nDisallow: /common/\r\nDisallow: /images/\r\nDisallow: /documents/\r\nDisallow: /admin/\r\nDisallow: /services/\r\nDisAllow: /site/\r\nDisAllow: /hidden/\r\nDisallow: /*.js$\r\nDisallow: /*.css$\r\nDisallow: /*.jpg$\r\nDisallow: /*.gif$\r\nDisallow: /*.axd\r\nDisallow: /*print=true*\r\nAllow: /\r\nCrawl-delay: 30\r\n\r\nUser-agent: heritrix\r\nDisallow: /admin/\r\nDisallow: /images/\r\nDisallow: /documents/\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisallow: /editor/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 5\r\nAllow: /\r\n\r\nUser-agent: Twitterbot/1.0\r\nAllow: /\r\n\r\nUser-agent: facebookexternalhit/1.1\r\nAllow: /images/\r\nDisallow: /admin/\r\n\r\nUser-agent: Mozilla/4.0+(compatible;+T-H-U-N-D-E-R-S-T-O-N-E)\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /common/\r\nDisallow: /*.axd\r\nCrawl-delay: 2\r\nAllow: /\r\n\r\nUser-agent: Swiftbot\r\nDisallow: /admin/\r\nDisAllow: /services/\r\nDisAllow: /site/\r\nDisallow: /*.axd\r\nCrawl-delay: 3\r\nAllow: /\r\n\r\nUser-agent: gsa-crawler\r\nCrawl-delay: 2\r\nDisallow: /admin/\r\nDisallow: /common/\r\nDisAllow: /services/\r\nDisallow: /*.axd\r\nAllow: /",
+    "ai_agent_groups_disallow_all": true,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://sidearmsports.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5957,
+     "sha256": "d20b84bd52eb870e81f9df27aedcc27de764335f949471c2132245ae1f32aadb"
+    },
+    {
+     "url": "https://sidearmsports.com/terms-of-service",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 76632,
+     "sha256": "1a1a60ca3d085cbd5c7cbf91cb85805487844f0a9a979312cba3af41a770b981"
+    }
+   ]
+  },
+  {
+   "conference": "SEC",
+   "site": "https://www.secsports.com",
+   "calendars": [],
+   "feeds": [],
+   "terms_url": "https://disneytermsofuse.com/",
+   "terms": {
+    "excerpts": [
+     "United States These Terms of Use Are a Contract Between You and Us License Grant and Restrictions Usage Rules Paid Transactions Contests, Sweepstakes and Promotions Disclaimers and Limitation on Liability Submissions, User Generated Content, DMCA Takedown Notices BINDING ARBITRATION AND CLASS ACTION WAIVER Additional Provisions Read the full terms of use (general)."
+    ],
+    "automated_access_restricted": false,
+    "restricting_clauses": [],
+    "characters": 894
+   },
+   "status": "probed",
+   "robots": {
+    "status": 200,
+    "text": "User-agent: CCBot \r\nDisallow: / \r\nUser-agent: ChatGPT-User \r\nDisallow: / \r\nUser-agent: anthropic-ai \r\nDisallow: / \r\nUser-agent: Omgilibot \r\nDisallow: / \r\nUser-agent: Omgili \r\nDisallow: / \r\nUser-agent: FacebookBot \r\nDisallow: / \r\nUser-agent: Bytespider \r\nDisallow: /\r\n\r\nUser-agent: *\r\nDisallow: */cms-wmt\r\nDisallow: */cms-wmt/*\r\nDisallow: */null\r\nDisallow: */null/*\r\nDisallow: */undefined\r\nDisallow: */undefined/*",
+    "ai_agent_groups_disallow_all": true,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://www.secsports.com/robots.txt",
+     "status": 200,
+     "content_type": "text-plain",
+     "bytes": 412,
+     "sha256": "b1b968492c2557a17324112da76b1431cfd2f1d6e1d75e4dd13abd6346c5fda3"
+    },
+    {
+     "url": "https://www.secsports.com/",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 177028,
+     "sha256": "fe9af9329269bdcee312090f19fc17b763d8504a775d3c662ebc47ae535dc966"
+    },
+    {
+     "url": "https://disneytermsofuse.com/",
+     "status": 200,
+     "content_type": "text/html; charset=UTF-8",
+     "bytes": 56789,
+     "sha256": "ef6010d7d17e7e6a08eb1278736d937fe19fd61a43e6587c23ed47871977bd56"
+    }
+   ]
+  }
+ ],
+ "schools": [
+  {
+   "team": "Arkansas",
+   "site": "https://arkansasrazorbacks.com",
+   "calendars": [],
+   "feeds": [],
+   "status": "probed",
+   "calendar_urls_in_page": [],
+   "sport_ids_in_page": [
+    5,
+    10,
+    22,
+    28,
+    31,
+    257
+   ],
+   "robots": {
+    "status": 200,
+    "text": "#  OPENAI\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: ChatGPT-User/2.0\nAllow: /\n\n#  ANTHROPIC / CLAUDE\nUser-agent: anthropic-ai\nUser-agent: ClaudeBot\nUser-agent: claude-web\nAllow: /\n\n#  PERPLEXITY\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nAllow: /\n\n#  GOOGLE GEMINI\nUser-agent: Google-Extended\nAllow: /\n\n#  MICROSOFT BING / COPILOT\nUser-agent: BingBot\nAllow: /\n\n#  AMAZON\nUser-agent: Amazonbot\nAllow: /\n\n#  APPLE\nUser-agent: Applebot\nUser-agent: Applebot-Extended\nAllow: /\n\n#  META / FACEBOOK\nUser-agent: FacebookBot\nUser-agent: meta-externalagent\nAllow: /\n\n#  COMMON CRAWL & RESEARCH\nUser-agent: CCBot\nUser-agent: AI2Bot\nUser-agent: Diffbot\nAllow: /\n\n#  OTHER EMERGING BOTS\nUser-agent: Bytespider          # ByteDance / TikTok\nUser-agent: DuckAssistBot       # DuckDuckGo\nUser-agent: cohere-ai           # Cohere\nUser-agent: TimpiBot\nUser-agent: YouBot\nAllow: /\n\n#####  CATCH-ALL (optional)  ##############################################\nUser-agent: *\nAllow: /\n###########################################################################\n\nSitemap: https://arkansasrazorbacks.com/website-api/sitemap\nSitemap: https://arkansasrazorbacks.com/sitemap.xml\n",
+    "ai_agent_groups_disallow_all": false,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://arkansasrazorbacks.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1202,
+     "sha256": "b0679a2f76249a2b6b17c3bdc544963c1ffd0ee38b031b9bffde8856d5ebc17d"
+    },
+    {
+     "url": "https://arkansasrazorbacks.com/sports/m-footbl/schedule/",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 491781,
+     "sha256": "461e85b3e2cfd14595942c6296dafaf96802a10f545020499bb30e0f2220077f"
+    },
+    {
+     "url": "https://arkansasrazorbacks.com/calendar.ashx/calendar.ics?sport_id=5",
+     "status": 404
+    },
+    {
+     "url": "https://arkansasrazorbacks.com/calendar.ashx/calendar.ics?sport_id=10",
+     "status": 404
+    }
+   ]
+  },
+  {
+   "team": "Auburn",
+   "site": "https://auburntigers.com",
+   "calendars": [],
+   "feeds": [],
+   "status": "probed",
+   "calendar_urls_in_page": [],
+   "sport_ids_in_page": [
+    5,
+    64,
+    378,
+    383,
+    384,
+    387
+   ],
+   "robots": {
+    "status": 200,
+    "text": "#  OPENAI\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: ChatGPT-User/2.0\nAllow: /\n\n#  ANTHROPIC / CLAUDE\nUser-agent: anthropic-ai\nUser-agent: ClaudeBot\nUser-agent: claude-web\nAllow: /\n\n#  PERPLEXITY\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nAllow: /\n\n#  GOOGLE GEMINI\nUser-agent: Google-Extended\nAllow: /\n\n#  MICROSOFT BING / COPILOT\nUser-agent: BingBot\nAllow: /\n\n#  AMAZON\nUser-agent: Amazonbot\nAllow: /\n\n#  APPLE\nUser-agent: Applebot\nUser-agent: Applebot-Extended\nAllow: /\n\n#  META / FACEBOOK\nUser-agent: FacebookBot\nUser-agent: meta-externalagent\nAllow: /\n\n#  COMMON CRAWL & RESEARCH\nUser-agent: CCBot\nUser-agent: AI2Bot\nUser-agent: Diffbot\nAllow: /\n\n#  OTHER EMERGING BOTS\nUser-agent: Bytespider          # ByteDance / TikTok\nUser-agent: DuckAssistBot       # DuckDuckGo\nUser-agent: cohere-ai           # Cohere\nUser-agent: TimpiBot\nUser-agent: YouBot\nAllow: /\n\n#####  CATCH-ALL (optional)  ##############################################\nUser-agent: *\nAllow: /\n###########################################################################\n\nSitemap: https://auburntigers.com/website-api/sitemap\nSitemap: https://auburntigers.com/sitemap.xml\n",
+    "ai_agent_groups_disallow_all": false,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://auburntigers.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1190,
+     "sha256": "7a85e5030a1092936d30c64b413b4f188b964f0e47a56f630cc7c0291b13ed90"
+    },
+    {
+     "url": "https://auburntigers.com/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 584505,
+     "sha256": "6e8796938fe780d5d4f44a3a5ca44dbd00bef7001d3fb84275af36714feb54d6"
+    },
+    {
+     "url": "https://auburntigers.com/calendar.ashx/calendar.ics?sport_id=5",
+     "status": 404
+    },
+    {
+     "url": "https://auburntigers.com/calendar.ashx/calendar.ics?sport_id=64",
+     "status": 404
+    }
+   ]
+  },
+  {
+   "team": "Kentucky",
+   "site": "https://ukathletics.com",
+   "calendars": [],
+   "feeds": [],
+   "status": "probed",
+   "calendar_urls_in_page": [],
+   "sport_ids_in_page": [],
+   "robots": {
+    "status": 200,
+    "text": "Sitemap: https://ukathletics.com/sitemap.xml\nSitemap: https://ukathletics.com/sitemap-news.xml\n\nUser-agent: *\nDisallow: /wp/wp-admin/\nAllow: /wp/wp-admin/admin-ajax.php\nDisallow: /wphttps://ukathletics.com/app/uploads/wpforms/\n\nSitemap: https://ukathletics.com/wp-sitemap.xml\n",
+    "ai_agent_groups_disallow_all": false,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://ukathletics.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 276,
+     "sha256": "5d828dd4bbda068164cdca7cee5e884a2232605c34ceba5d0722d0ed9ff1e777"
+    },
+    {
+     "url": "https://ukathletics.com/sports/football/schedule/",
+     "status": 200,
+     "content_type": "text/html; charset=UTF-8",
+     "bytes": 273356,
+     "sha256": "ea3574471d1e513e139c1453cc721bf25bd1bad5c58f97b089b045b395a3edeb"
+    },
+    {
+     "url": "https://ukathletics.com/boxscore/?feed=rss2",
+     "status": 404
+    }
+   ]
+  },
+  {
+   "team": "LSU",
+   "site": "https://lsusports.net",
+   "calendars": [],
+   "feeds": [],
+   "status": "probed",
+   "calendar_urls_in_page": [],
+   "sport_ids_in_page": [
+    5,
+    51,
+    54,
+    62,
+    78,
+    570
+   ],
+   "robots": {
+    "status": 200,
+    "text": "#  OPENAI\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: ChatGPT-User/2.0\nAllow: /\n\n#  ANTHROPIC / CLAUDE\nUser-agent: anthropic-ai\nUser-agent: ClaudeBot\nUser-agent: claude-web\nAllow: /\n\n#  PERPLEXITY\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nAllow: /\n\n#  GOOGLE GEMINI\nUser-agent: Google-Extended\nAllow: /\n\n#  MICROSOFT BING / COPILOT\nUser-agent: BingBot\nAllow: /\n\n#  AMAZON\nUser-agent: Amazonbot\nAllow: /\n\n#  APPLE\nUser-agent: Applebot\nUser-agent: Applebot-Extended\nAllow: /\n\n#  META / FACEBOOK\nUser-agent: FacebookBot\nUser-agent: meta-externalagent\nAllow: /\n\n#  COMMON CRAWL & RESEARCH\nUser-agent: CCBot\nUser-agent: AI2Bot\nUser-agent: Diffbot\nAllow: /\n\n#  OTHER EMERGING BOTS\nUser-agent: Bytespider          # ByteDance / TikTok\nUser-agent: DuckAssistBot       # DuckDuckGo\nUser-agent: cohere-ai           # Cohere\nUser-agent: TimpiBot\nUser-agent: YouBot\nAllow: /\n\n#####  CATCH-ALL (optional)  ##############################################\nUser-agent: *\nAllow: /\n###########################################################################\n\nSitemap: https://lsusports.net/website-api/sitemap\nSitemap: https://lsusports.net/sitemap.xml\n",
+    "ai_agent_groups_disallow_all": false,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://lsusports.net/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1184,
+     "sha256": "ab773b4f0f945065f216a346a108b8d6656d0fa6ccf66e7a0b8d7c6eabc07d0f"
+    },
+    {
+     "url": "https://lsusports.net/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 873188,
+     "sha256": "23c0425e8a3f4a5cc59ab7f645c57de74026017803149a92005835e3fa5d4224"
+    },
+    {
+     "url": "https://lsusports.net/calendar.ashx/calendar.ics?sport_id=5",
+     "status": 404
+    },
+    {
+     "url": "https://lsusports.net/calendar.ashx/calendar.ics?sport_id=51",
+     "status": 404
+    }
+   ]
+  },
+  {
+   "team": "Missouri",
+   "site": "https://mutigers.com",
+   "calendars": [],
+   "feeds": [],
+   "status": "probed",
+   "calendar_urls_in_page": [],
+   "sport_ids_in_page": [],
+   "robots": {
+    "status": 200,
+    "text": "#  OPENAI\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: ChatGPT-User/2.0\nAllow: /\n\n#  ANTHROPIC / CLAUDE\nUser-agent: anthropic-ai\nUser-agent: ClaudeBot\nUser-agent: claude-web\nAllow: /\n\n#  PERPLEXITY\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nAllow: /\n\n#  GOOGLE GEMINI\nUser-agent: Google-Extended\nAllow: /\n\n#  MICROSOFT BING / COPILOT\nUser-agent: BingBot\nAllow: /\n\n#  AMAZON\nUser-agent: Amazonbot\nAllow: /\n\n#  APPLE\nUser-agent: Applebot\nUser-agent: Applebot-Extended\nAllow: /\n\n#  META / FACEBOOK\nUser-agent: FacebookBot\nUser-agent: meta-externalagent\nAllow: /\n\n#  COMMON CRAWL & RESEARCH\nUser-agent: CCBot\nUser-agent: AI2Bot\nUser-agent: Diffbot\nAllow: /\n\n#  OTHER EMERGING BOTS\nUser-agent: Bytespider          # ByteDance / TikTok\nUser-agent: DuckAssistBot       # DuckDuckGo\nUser-agent: cohere-ai           # Cohere\nUser-agent: TimpiBot\nUser-agent: YouBot\nAllow: /\n\n#####  CATCH-ALL (optional)  ##############################################\nUser-agent: *\nAllow: /\n###########################################################################\n\nSitemap: https://mutigers.com/website-api/sitemap\nSitemap: https://mutigers.com/sitemap.xml\n",
+    "ai_agent_groups_disallow_all": false,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://mutigers.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1182,
+     "sha256": "2d7359ea219e12d46cd1159e8bab590ad0baeae97adf4d79c141fdaaad7e52b7"
+    },
+    {
+     "url": "https://mutigers.com/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 69044,
+     "sha256": "f00c89b6322a617885c2cbfeb6cd22ceec514effa7b1b29e958fcda89c91a8d1"
+    }
+   ]
+  },
+  {
+   "team": "South Carolina",
+   "site": "https://gamecocksonline.com",
+   "calendars": [],
+   "feeds": [],
+   "status": "probed",
+   "calendar_urls_in_page": [],
+   "sport_ids_in_page": [],
+   "robots": {
+    "status": 200,
+    "text": "Sitemap: https://gamecocksonline.com/sitemap.xml\nSitemap: https://gamecocksonline.com/sitemap-news.xml\n\nUser-agent: *\nDisallow: /wp/wp-admin/\nAllow: /wp/wp-admin/admin-ajax.php\nDisallow: /wphttps://gamecocksonline.com/app/uploads/wpforms/\n\nSitemap: https://gamecocksonline.com/wp-sitemap.xml\n",
+    "ai_agent_groups_disallow_all": false,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://gamecocksonline.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 292,
+     "sha256": "9ecc0dd3c098bab3b5cc6ba92a211587e58751c73a1dd6861bc479f5ce3834a7"
+    },
+    {
+     "url": "https://gamecocksonline.com/sports/football/schedule/",
+     "status": 200,
+     "content_type": "text/html; charset=UTF-8",
+     "bytes": 211089,
+     "sha256": "35697f4ff7a60078479ef6c4d61653ffcefa9529912127a87d6ba314352cc07b"
+    },
+    {
+     "url": "https://gamecocksonline.com/boxscore/?feed=rss2",
+     "status": 404
+    }
+   ]
+  },
+  {
+   "team": "Texas A&M",
+   "site": "https://12thman.com",
+   "calendars": [],
+   "feeds": [],
+   "status": "probed",
+   "calendar_urls_in_page": [],
+   "sport_ids_in_page": [],
+   "robots": {
+    "status": 200,
+    "text": "#  OPENAI\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: ChatGPT-User/2.0\nAllow: /\n\n#  ANTHROPIC / CLAUDE\nUser-agent: anthropic-ai\nUser-agent: ClaudeBot\nUser-agent: claude-web\nAllow: /\n\n#  PERPLEXITY\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nAllow: /\n\n#  GOOGLE GEMINI\nUser-agent: Google-Extended\nAllow: /\n\n#  MICROSOFT BING / COPILOT\nUser-agent: BingBot\nAllow: /\n\n#  AMAZON\nUser-agent: Amazonbot\nAllow: /\n\n#  APPLE\nUser-agent: Applebot\nUser-agent: Applebot-Extended\nAllow: /\n\n#  META / FACEBOOK\nUser-agent: FacebookBot\nUser-agent: meta-externalagent\nAllow: /\n\n#  COMMON CRAWL & RESEARCH\nUser-agent: CCBot\nUser-agent: AI2Bot\nUser-agent: Diffbot\nAllow: /\n\n#  OTHER EMERGING BOTS\nUser-agent: Bytespider          # ByteDance / TikTok\nUser-agent: DuckAssistBot       # DuckDuckGo\nUser-agent: cohere-ai           # Cohere\nUser-agent: TimpiBot\nUser-agent: YouBot\nAllow: /\n\n#####  CATCH-ALL (optional)  ##############################################\nUser-agent: *\nAllow: /\n###########################################################################\n\nSitemap: https://12thman.com/website-api/sitemap\nSitemap: https://12thman.com/sitemap.xml\n",
+    "ai_agent_groups_disallow_all": false,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://12thman.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1180,
+     "sha256": "1fdd5489e569e31ca83ab5e7cf643972dd71acb9b9ce60605b120bb3afa1c116"
+    },
+    {
+     "url": "https://12thman.com/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 65095,
+     "sha256": "c33e4451f458e48c2f4d848d4f485c6c92439e3b955aaf5b79a5b7315c7178c7"
+    }
+   ]
+  },
+  {
+   "team": "Vanderbilt",
+   "site": "https://vucommodores.com",
+   "calendars": [],
+   "feeds": [],
+   "status": "probed",
+   "calendar_urls_in_page": [],
+   "sport_ids_in_page": [
+    5,
+    25,
+    44,
+    47,
+    397,
+    403
+   ],
+   "robots": {
+    "status": 200,
+    "text": "#  OPENAI\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: ChatGPT-User/2.0\nAllow: /\n\n#  ANTHROPIC / CLAUDE\nUser-agent: anthropic-ai\nUser-agent: ClaudeBot\nUser-agent: claude-web\nAllow: /\n\n#  PERPLEXITY\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nAllow: /\n\n#  GOOGLE GEMINI\nUser-agent: Google-Extended\nAllow: /\n\n#  MICROSOFT BING / COPILOT\nUser-agent: BingBot\nAllow: /\n\n#  AMAZON\nUser-agent: Amazonbot\nAllow: /\n\n#  APPLE\nUser-agent: Applebot\nUser-agent: Applebot-Extended\nAllow: /\n\n#  META / FACEBOOK\nUser-agent: FacebookBot\nUser-agent: meta-externalagent\nAllow: /\n\n#  COMMON CRAWL & RESEARCH\nUser-agent: CCBot\nUser-agent: AI2Bot\nUser-agent: Diffbot\nAllow: /\n\n#  OTHER EMERGING BOTS\nUser-agent: Bytespider          # ByteDance / TikTok\nUser-agent: DuckAssistBot       # DuckDuckGo\nUser-agent: cohere-ai           # Cohere\nUser-agent: TimpiBot\nUser-agent: YouBot\nAllow: /\n\n#####  CATCH-ALL (optional)  ##############################################\nUser-agent: *\nAllow: /\n###########################################################################\n\nSitemap: https://vucommodores.com/website-api/sitemap\nSitemap: https://vucommodores.com/sitemap.xml\n",
+    "ai_agent_groups_disallow_all": false,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://vucommodores.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1190,
+     "sha256": "a2cbc8e677079962f9c55b05b23106d268596d9d8ca772feae1ea0d7951f68d3"
+    },
+    {
+     "url": "https://vucommodores.com/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 676010,
+     "sha256": "3cfba05e39b1b3fdbc3c898e6312ef64a0ea3ee7dcc171aa397fd25865f987b2"
+    },
+    {
+     "url": "https://vucommodores.com/calendar.ashx/calendar.ics?sport_id=5",
+     "status": 404
+    },
+    {
+     "url": "https://vucommodores.com/calendar.ashx/calendar.ics?sport_id=25",
+     "status": 404
+    }
+   ]
+  },
+  {
+   "team": "Notre Dame",
+   "site": "https://fightingirish.com",
+   "calendars": [],
+   "feeds": [],
+   "status": "probed",
+   "calendar_urls_in_page": [],
+   "sport_ids_in_page": [
+    5,
+    56,
+    82,
+    109,
+    111,
+    117
+   ],
+   "robots": {
+    "status": 200,
+    "text": "#  OPENAI\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: ChatGPT-User/2.0\nAllow: /\n\n#  ANTHROPIC / CLAUDE\nUser-agent: anthropic-ai\nUser-agent: ClaudeBot\nUser-agent: claude-web\nAllow: /\n\n#  PERPLEXITY\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nAllow: /\n\n#  GOOGLE GEMINI\nUser-agent: Google-Extended\nAllow: /\n\n#  MICROSOFT BING / COPILOT\nUser-agent: BingBot\nAllow: /\n\n#  AMAZON\nUser-agent: Amazonbot\nAllow: /\n\n#  APPLE\nUser-agent: Applebot\nUser-agent: Applebot-Extended\nAllow: /\n\n#  META / FACEBOOK\nUser-agent: FacebookBot\nUser-agent: meta-externalagent\nAllow: /\n\n#  COMMON CRAWL & RESEARCH\nUser-agent: CCBot\nUser-agent: AI2Bot\nUser-agent: Diffbot\nAllow: /\n\n#  OTHER EMERGING BOTS\nUser-agent: Bytespider          # ByteDance / TikTok\nUser-agent: DuckAssistBot       # DuckDuckGo\nUser-agent: cohere-ai           # Cohere\nUser-agent: TimpiBot\nUser-agent: YouBot\nAllow: /\n\n#####  CATCH-ALL (optional)  ##############################################\nUser-agent: *\nAllow: /\n###########################################################################\n\nSitemap: https://fightingirish.com/website-api/sitemap\nSitemap: https://fightingirish.com/sitemap.xml\n",
+    "ai_agent_groups_disallow_all": false,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://fightingirish.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1192,
+     "sha256": "129246aaeab807acdc970f8b5764f759dacde0e81c4bc2e798eb064892500098"
+    },
+    {
+     "url": "https://fightingirish.com/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 586715,
+     "sha256": "fe6434a333d4f6c284072e33cf0f61986d1ace5a890be168bcdef4515cc32f2b"
+    },
+    {
+     "url": "https://fightingirish.com/calendar.ashx/calendar.ics?sport_id=5",
+     "status": 404
+    },
+    {
+     "url": "https://fightingirish.com/calendar.ashx/calendar.ics?sport_id=56",
+     "status": 404
+    }
+   ]
+  },
+  {
+   "team": "Iowa",
+   "site": "https://hawkeyesports.com",
+   "calendars": [],
+   "feeds": [],
+   "status": "probed",
+   "calendar_urls_in_page": [],
+   "sport_ids_in_page": [],
+   "robots": {
+    "status": 200,
+    "text": "#  OPENAI\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: ChatGPT-User/2.0\nAllow: /\n\n#  ANTHROPIC / CLAUDE\nUser-agent: anthropic-ai\nUser-agent: ClaudeBot\nUser-agent: claude-web\nAllow: /\n\n#  PERPLEXITY\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nAllow: /\n\n#  GOOGLE GEMINI\nUser-agent: Google-Extended\nAllow: /\n\n#  MICROSOFT BING / COPILOT\nUser-agent: BingBot\nAllow: /\n\n#  AMAZON\nUser-agent: Amazonbot\nAllow: /\n\n#  APPLE\nUser-agent: Applebot\nUser-agent: Applebot-Extended\nAllow: /\n\n#  META / FACEBOOK\nUser-agent: FacebookBot\nUser-agent: meta-externalagent\nAllow: /\n\n#  COMMON CRAWL & RESEARCH\nUser-agent: CCBot\nUser-agent: AI2Bot\nUser-agent: Diffbot\nAllow: /\n\n#  OTHER EMERGING BOTS\nUser-agent: Bytespider          # ByteDance / TikTok\nUser-agent: DuckAssistBot       # DuckDuckGo\nUser-agent: cohere-ai           # Cohere\nUser-agent: TimpiBot\nUser-agent: YouBot\nAllow: /\n\n#####  CATCH-ALL (optional)  ##############################################\nUser-agent: *\nAllow: /\n###########################################################################\n\nSitemap: https://hawkeyesports.com/website-api/sitemap\nSitemap: https://hawkeyesports.com/sitemap.xml\n",
+    "ai_agent_groups_disallow_all": false,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://hawkeyesports.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1192,
+     "sha256": "c0498f31e70fa3d406e38e6dff174aeb71c25bcdaa70f730455c6803f5a687ba"
+    },
+    {
+     "url": "https://hawkeyesports.com/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 156103,
+     "sha256": "43656389f7393308cad8041cf69ae833b1ff30c773606befaf0061ba235b3020"
+    }
+   ]
+  },
+  {
+   "team": "Nebraska",
+   "site": "https://huskers.com",
+   "calendars": [],
+   "feeds": [],
+   "status": "probed",
+   "calendar_urls_in_page": [],
+   "sport_ids_in_page": [
+    5,
+    25,
+    65,
+    372,
+    377,
+    382
+   ],
+   "robots": {
+    "status": 200,
+    "text": "#  OPENAI\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: ChatGPT-User/2.0\nAllow: /\n\n#  ANTHROPIC / CLAUDE\nUser-agent: anthropic-ai\nUser-agent: ClaudeBot\nUser-agent: claude-web\nAllow: /\n\n#  PERPLEXITY\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nAllow: /\n\n#  GOOGLE GEMINI\nUser-agent: Google-Extended\nAllow: /\n\n#  MICROSOFT BING / COPILOT\nUser-agent: BingBot\nAllow: /\n\n#  AMAZON\nUser-agent: Amazonbot\nAllow: /\n\n#  APPLE\nUser-agent: Applebot\nUser-agent: Applebot-Extended\nAllow: /\n\n#  META / FACEBOOK\nUser-agent: FacebookBot\nUser-agent: meta-externalagent\nAllow: /\n\n#  COMMON CRAWL & RESEARCH\nUser-agent: CCBot\nUser-agent: AI2Bot\nUser-agent: Diffbot\nAllow: /\n\n#  OTHER EMERGING BOTS\nUser-agent: Bytespider          # ByteDance / TikTok\nUser-agent: DuckAssistBot       # DuckDuckGo\nUser-agent: cohere-ai           # Cohere\nUser-agent: TimpiBot\nUser-agent: YouBot\nAllow: /\n\n#####  CATCH-ALL (optional)  ##############################################\nUser-agent: *\nAllow: /\n###########################################################################\n\nSitemap: https://huskers.com/website-api/sitemap\nSitemap: https://huskers.com/sitemap.xml\n",
+    "ai_agent_groups_disallow_all": false,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://huskers.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1180,
+     "sha256": "3f01799c91605a3552ffcf392630677b9b9f3082b7647849927152510eb931cd"
+    },
+    {
+     "url": "https://huskers.com/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 829599,
+     "sha256": "472300e04c05702be16f596995783c2ec901bfd80868bebe8683fdf3c617d99b"
+    },
+    {
+     "url": "https://huskers.com/calendar.ashx/calendar.ics?sport_id=5",
+     "status": 404
+    },
+    {
+     "url": "https://huskers.com/calendar.ashx/calendar.ics?sport_id=25",
+     "status": 404
+    }
+   ]
+  },
+  {
+   "team": "Northwestern",
+   "site": "https://nusports.com",
+   "calendars": [],
+   "feeds": [],
+   "status": "probed",
+   "calendar_urls_in_page": [],
+   "sport_ids_in_page": [
+    5,
+    10,
+    27,
+    31,
+    46,
+    72
+   ],
+   "robots": {
+    "status": 200,
+    "text": "#  OPENAI\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: ChatGPT-User/2.0\nAllow: /\n\n#  ANTHROPIC / CLAUDE\nUser-agent: anthropic-ai\nUser-agent: ClaudeBot\nUser-agent: claude-web\nAllow: /\n\n#  PERPLEXITY\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nAllow: /\n\n#  GOOGLE GEMINI\nUser-agent: Google-Extended\nAllow: /\n\n#  MICROSOFT BING / COPILOT\nUser-agent: BingBot\nAllow: /\n\n#  AMAZON\nUser-agent: Amazonbot\nAllow: /\n\n#  APPLE\nUser-agent: Applebot\nUser-agent: Applebot-Extended\nAllow: /\n\n#  META / FACEBOOK\nUser-agent: FacebookBot\nUser-agent: meta-externalagent\nAllow: /\n\n#  COMMON CRAWL & RESEARCH\nUser-agent: CCBot\nUser-agent: AI2Bot\nUser-agent: Diffbot\nAllow: /\n\n#  OTHER EMERGING BOTS\nUser-agent: Bytespider          # ByteDance / TikTok\nUser-agent: DuckAssistBot       # DuckDuckGo\nUser-agent: cohere-ai           # Cohere\nUser-agent: TimpiBot\nUser-agent: YouBot\nAllow: /\n\n#####  CATCH-ALL (optional)  ##############################################\nUser-agent: *\nAllow: /\n###########################################################################\n\nSitemap: https://nusports.com/website-api/sitemap\nSitemap: https://nusports.com/sitemap.xml\n",
+    "ai_agent_groups_disallow_all": false,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://nusports.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1182,
+     "sha256": "8de1c628306517159609038ca1348adb387b356932db932dacf7ab5551cf14bc"
+    },
+    {
+     "url": "https://nusports.com/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 545316,
+     "sha256": "6d242be982584e5a9b7fe42884a5b9e1f4eff4f62f5647271688b17f4705389c"
+    },
+    {
+     "url": "https://nusports.com/calendar.ashx/calendar.ics?sport_id=5",
+     "status": 404
+    },
+    {
+     "url": "https://nusports.com/calendar.ashx/calendar.ics?sport_id=10",
+     "status": 404
+    }
+   ]
+  },
+  {
+   "team": "Penn State",
+   "site": "https://gopsusports.com",
+   "calendars": [],
+   "feeds": [],
+   "status": "probed",
+   "calendar_urls_in_page": [],
+   "sport_ids_in_page": [],
+   "robots": {
+    "status": 200,
+    "text": "#  OPENAI\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: ChatGPT-User/2.0\nAllow: /\n\n#  ANTHROPIC / CLAUDE\nUser-agent: anthropic-ai\nUser-agent: ClaudeBot\nUser-agent: claude-web\nAllow: /\n\n#  PERPLEXITY\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nAllow: /\n\n#  GOOGLE GEMINI\nUser-agent: Google-Extended\nAllow: /\n\n#  MICROSOFT BING / COPILOT\nUser-agent: BingBot\nAllow: /\n\n#  AMAZON\nUser-agent: Amazonbot\nAllow: /\n\n#  APPLE\nUser-agent: Applebot\nUser-agent: Applebot-Extended\nAllow: /\n\n#  META / FACEBOOK\nUser-agent: FacebookBot\nUser-agent: meta-externalagent\nAllow: /\n\n#  COMMON CRAWL & RESEARCH\nUser-agent: CCBot\nUser-agent: AI2Bot\nUser-agent: Diffbot\nAllow: /\n\n#  OTHER EMERGING BOTS\nUser-agent: Bytespider          # ByteDance / TikTok\nUser-agent: DuckAssistBot       # DuckDuckGo\nUser-agent: cohere-ai           # Cohere\nUser-agent: TimpiBot\nUser-agent: YouBot\nAllow: /\n\n#####  CATCH-ALL (optional)  ##############################################\nUser-agent: *\nAllow: /\n###########################################################################\n\nSitemap: https://gopsusports.com/website-api/sitemap\nSitemap: https://gopsusports.com/sitemap.xml\n",
+    "ai_agent_groups_disallow_all": false,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://gopsusports.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1188,
+     "sha256": "d33dff33faa8f223a435bcd7fa6a4d03b7bd53d23635e60f56b9bc9c59816b11"
+    },
+    {
+     "url": "https://gopsusports.com/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 78347,
+     "sha256": "8dd316fc7b09127d7c91bd1c7a9ad054dee953c86107bdd84ee6d20a0bee9fc6"
+    }
+   ]
+  },
+  {
+   "team": "Purdue",
+   "site": "https://purduesports.com",
+   "calendars": [],
+   "feeds": [],
+   "status": "probed",
+   "calendar_urls_in_page": [],
+   "sport_ids_in_page": [
+    5,
+    54,
+    59,
+    63,
+    65,
+    71
+   ],
+   "robots": {
+    "status": 200,
+    "text": "#  OPENAI\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: ChatGPT-User/2.0\nAllow: /\n\n#  ANTHROPIC / CLAUDE\nUser-agent: anthropic-ai\nUser-agent: ClaudeBot\nUser-agent: claude-web\nAllow: /\n\n#  PERPLEXITY\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nAllow: /\n\n#  GOOGLE GEMINI\nUser-agent: Google-Extended\nAllow: /\n\n#  MICROSOFT BING / COPILOT\nUser-agent: BingBot\nAllow: /\n\n#  AMAZON\nUser-agent: Amazonbot\nAllow: /\n\n#  APPLE\nUser-agent: Applebot\nUser-agent: Applebot-Extended\nAllow: /\n\n#  META / FACEBOOK\nUser-agent: FacebookBot\nUser-agent: meta-externalagent\nAllow: /\n\n#  COMMON CRAWL & RESEARCH\nUser-agent: CCBot\nUser-agent: AI2Bot\nUser-agent: Diffbot\nAllow: /\n\n#  OTHER EMERGING BOTS\nUser-agent: Bytespider          # ByteDance / TikTok\nUser-agent: DuckAssistBot       # DuckDuckGo\nUser-agent: cohere-ai           # Cohere\nUser-agent: TimpiBot\nUser-agent: YouBot\nAllow: /\n\n#####  CATCH-ALL (optional)  ##############################################\nUser-agent: *\nAllow: /\n###########################################################################\n\nSitemap: https://purduesports.com/website-api/sitemap\nSitemap: https://purduesports.com/sitemap.xml\n",
+    "ai_agent_groups_disallow_all": false,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://purduesports.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1190,
+     "sha256": "fa6f9d5b68f6f1911aa92f295e22b3565e15d315bc678600a9c36a804c1cb62f"
+    },
+    {
+     "url": "https://purduesports.com/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 594995,
+     "sha256": "882da57e13837ace39f912c279e4826f446c14f01a9e763a561516addca17a7a"
+    },
+    {
+     "url": "https://purduesports.com/calendar.ashx/calendar.ics?sport_id=5",
+     "status": 404
+    },
+    {
+     "url": "https://purduesports.com/calendar.ashx/calendar.ics?sport_id=54",
+     "status": 404
+    }
+   ]
+  },
+  {
+   "team": "UCLA",
+   "site": "https://uclabruins.com",
+   "calendars": [],
+   "feeds": [],
+   "status": "probed",
+   "calendar_urls_in_page": [],
+   "sport_ids_in_page": [
+    5,
+    10,
+    28,
+    46,
+    49,
+    71
+   ],
+   "robots": {
+    "status": 200,
+    "text": "#  OPENAI\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: ChatGPT-User/2.0\nAllow: /\n\n#  ANTHROPIC / CLAUDE\nUser-agent: anthropic-ai\nUser-agent: ClaudeBot\nUser-agent: claude-web\nAllow: /\n\n#  PERPLEXITY\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nAllow: /\n\n#  GOOGLE GEMINI\nUser-agent: Google-Extended\nAllow: /\n\n#  MICROSOFT BING / COPILOT\nUser-agent: BingBot\nAllow: /\n\n#  AMAZON\nUser-agent: Amazonbot\nAllow: /\n\n#  APPLE\nUser-agent: Applebot\nUser-agent: Applebot-Extended\nAllow: /\n\n#  META / FACEBOOK\nUser-agent: FacebookBot\nUser-agent: meta-externalagent\nAllow: /\n\n#  COMMON CRAWL & RESEARCH\nUser-agent: CCBot\nUser-agent: AI2Bot\nUser-agent: Diffbot\nAllow: /\n\n#  OTHER EMERGING BOTS\nUser-agent: Bytespider          # ByteDance / TikTok\nUser-agent: DuckAssistBot       # DuckDuckGo\nUser-agent: cohere-ai           # Cohere\nUser-agent: TimpiBot\nUser-agent: YouBot\nAllow: /\n\n#####  CATCH-ALL (optional)  ##############################################\nUser-agent: *\nAllow: /\n###########################################################################\n\nSitemap: https://uclabruins.com/website-api/sitemap\nSitemap: https://uclabruins.com/sitemap.xml\n",
+    "ai_agent_groups_disallow_all": false,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://uclabruins.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1186,
+     "sha256": "837946db20f09458da9b5a969a6b74181994d2cde7f0458e37d37c2b0b96eb37"
+    },
+    {
+     "url": "https://uclabruins.com/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 628778,
+     "sha256": "a26c78070290dd4913d402d172aaea0479fbf7989eb56a218e4ebfd1b08d0d83"
+    },
+    {
+     "url": "https://uclabruins.com/calendar.ashx/calendar.ics?sport_id=5",
+     "status": 404
+    },
+    {
+     "url": "https://uclabruins.com/calendar.ashx/calendar.ics?sport_id=10",
+     "status": 404
+    }
+   ]
+  },
+  {
+   "team": "New Mexico",
+   "site": "https://golobos.com",
+   "calendars": [],
+   "feeds": [],
+   "status": "probed",
+   "calendar_urls_in_page": [],
+   "sport_ids_in_page": [
+    5,
+    52,
+    322,
+    325,
+    326,
+    330
+   ],
+   "robots": {
+    "status": 200,
+    "text": "#  OPENAI\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: ChatGPT-User/2.0\nAllow: /\n\n#  ANTHROPIC / CLAUDE\nUser-agent: anthropic-ai\nUser-agent: ClaudeBot\nUser-agent: claude-web\nAllow: /\n\n#  PERPLEXITY\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nAllow: /\n\n#  GOOGLE GEMINI\nUser-agent: Google-Extended\nAllow: /\n\n#  MICROSOFT BING / COPILOT\nUser-agent: BingBot\nAllow: /\n\n#  AMAZON\nUser-agent: Amazonbot\nAllow: /\n\n#  APPLE\nUser-agent: Applebot\nUser-agent: Applebot-Extended\nAllow: /\n\n#  META / FACEBOOK\nUser-agent: FacebookBot\nUser-agent: meta-externalagent\nAllow: /\n\n#  COMMON CRAWL & RESEARCH\nUser-agent: CCBot\nUser-agent: AI2Bot\nUser-agent: Diffbot\nAllow: /\n\n#  OTHER EMERGING BOTS\nUser-agent: Bytespider          # ByteDance / TikTok\nUser-agent: DuckAssistBot       # DuckDuckGo\nUser-agent: cohere-ai           # Cohere\nUser-agent: TimpiBot\nUser-agent: YouBot\nAllow: /\n\n#####  CATCH-ALL (optional)  ##############################################\nUser-agent: *\nAllow: /\n###########################################################################\n\nSitemap: https://golobos.com/website-api/sitemap\nSitemap: https://golobos.com/sitemap.xml\n",
+    "ai_agent_groups_disallow_all": false,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://golobos.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1180,
+     "sha256": "fdefa8b5fa580e3f5367d3aa992028b0239d32613d5055ba5d1f5f8dec257707"
+    },
+    {
+     "url": "https://golobos.com/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 524802,
+     "sha256": "f235de6df6516c0b18b248e6645da5077a5c873ba6ecb3742b9f87591f9fe07f"
+    },
+    {
+     "url": "https://golobos.com/calendar.ashx/calendar.ics?sport_id=5",
+     "status": 404
+    },
+    {
+     "url": "https://golobos.com/calendar.ashx/calendar.ics?sport_id=52",
+     "status": 404
+    }
+   ]
+  },
+  {
+   "team": "San José State",
+   "site": "https://sjsuspartans.com",
+   "calendars": [],
+   "feeds": [],
+   "status": "probed",
+   "calendar_urls_in_page": [],
+   "sport_ids_in_page": [],
+   "robots": {
+    "status": 200,
+    "text": "#  OPENAI\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: ChatGPT-User/2.0\nAllow: /\n\n#  ANTHROPIC / CLAUDE\nUser-agent: anthropic-ai\nUser-agent: ClaudeBot\nUser-agent: claude-web\nAllow: /\n\n#  PERPLEXITY\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nAllow: /\n\n#  GOOGLE GEMINI\nUser-agent: Google-Extended\nAllow: /\n\n#  MICROSOFT BING / COPILOT\nUser-agent: BingBot\nAllow: /\n\n#  AMAZON\nUser-agent: Amazonbot\nAllow: /\n\n#  APPLE\nUser-agent: Applebot\nUser-agent: Applebot-Extended\nAllow: /\n\n#  META / FACEBOOK\nUser-agent: FacebookBot\nUser-agent: meta-externalagent\nAllow: /\n\n#  COMMON CRAWL & RESEARCH\nUser-agent: CCBot\nUser-agent: AI2Bot\nUser-agent: Diffbot\nAllow: /\n\n#  OTHER EMERGING BOTS\nUser-agent: Bytespider          # ByteDance / TikTok\nUser-agent: DuckAssistBot       # DuckDuckGo\nUser-agent: cohere-ai           # Cohere\nUser-agent: TimpiBot\nUser-agent: YouBot\nAllow: /\n\n#####  CATCH-ALL (optional)  ##############################################\nUser-agent: *\nAllow: /\n###########################################################################\n\nSitemap: https://sjsuspartans.com/website-api/sitemap\nSitemap: https://sjsuspartans.com/sitemap.xml\n",
+    "ai_agent_groups_disallow_all": false,
+    "own_agent_named": false
+   },
+   "requests": [
+    {
+     "url": "https://sjsuspartans.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 1190,
+     "sha256": "ca4a11f3f6521ba511ecd0e3186c7d7cc487a663574d9a8f57b538782b2aa39a"
+    },
+    {
+     "url": "https://sjsuspartans.com/sports/football/schedule",
+     "status": 200,
+     "content_type": "text/html;charset=utf-8",
+     "bytes": 70638,
+     "sha256": "568f21c6586632b101730bac90324e3cef10be013713729a042bfe1a53b84ae0"
+    }
+   ]
+  }
+ ],
+ "requests_made": 108
+}
