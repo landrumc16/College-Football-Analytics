@@ -8,11 +8,11 @@ name: Official source discovery (owner-authorized, bounded)
 # review, kept 7 days).
 on:
   push:
-    branches-ignore: [main]
+    branches: ['discovery/**']
     paths: [operations/source-discovery-request.json]
 
 permissions:
-  contents: read
+  contents: write   # phase 2 commits its metadata-only summary to this discovery branch (never main)
 
 concurrency:
   group: official-source-discovery
@@ -36,3 +36,15 @@ jobs:
           name: source-discovery
           path: ${{ runner.temp }}/discovery
           retention-days: 7
+      - name: Commit the metadata-only summary to this branch (phase 2)
+        if: success()
+        run: |
+          id=$(python3 -c "import json;r=json.load(open('operations/source-discovery-request.json'));print(r['id'] if r.get('phase')==2 else '')")
+          [ -n "$id" ] || exit 0
+          mkdir -p research/discovery
+          cp "$RUNNER_TEMP/discovery/summary.json" "research/discovery/$id.json"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "research/discovery/$id.json"
+          git commit -m "Discovery $id summary (metadata only)"
+          git push origin "HEAD:$GITHUB_REF_NAME"

@@ -48,8 +48,12 @@ def test_ai_agent_restrictions_are_detected_only_for_whole_site_disallows():
 def test_a_refused_robots_txt_or_ai_restriction_means_no_further_request():
     out, seen = probe({'https://a.example/robots.txt': 403})
     assert [u for u, _ in seen] == ['https://a.example/robots.txt'] and 'no request made' in out['status']
+    # Owner clarification 2026-12-31: a group naming an AI agent is recorded, and the collector's own or the general
+    # rule governs. Run 1 (2026-12-31, run 52987147150) applied the earlier, stricter skip.
     out, seen = probe({'https://a.example/robots.txt': 'User-agent: ClaudeBot\nDisallow: /\n'})
-    assert len(seen) == 1 and 'owner decision' in out['status']
+    assert len(seen) > 1 and out['status'] == 'probed'
+    out, seen = probe({'https://a.example/robots.txt': 'User-agent: *\nDisallow: /\n'})
+    assert len(seen) == 1 and 'disallows this collector' in out['status']
 
 
 def test_probe_follows_robots_identifies_honestly_and_keeps_metadata_only():
@@ -82,8 +86,8 @@ def test_a_403_is_recorded_and_never_retried_and_budgets_hold():
 
 def test_the_committed_request_is_bounded_and_owner_authorized():
     req = json.loads(open('operations/source-discovery-request.json').read())
-    assert req['authorized_by'] == 'owner' and req['max_requests'] <= 180 and req['max_requests_per_site'] <= 6
-    assert len(req['schools']) == 17
+    assert req['authorized_by'] == 'owner' and req['max_requests'] <= 180 and req['max_requests_per_site'] <= 6 and req.get('phase') == 2
+    assert len(req['schools']) == 17 and len(req['conferences']) == 11
 
 
 def test_poll_feed_probe_counts_coaches_items_and_ranks_without_keeping_text():
@@ -93,3 +97,51 @@ def test_poll_feed_probe_counts_coaches_items_and_ranks_without_keeping_text():
     out = SD.probe_feed('https://c.example/rss', SD.Budget(10, 6), opener=opener_for(pages, seen), sleep=lambda s: None)
     assert (out['items'], out['coaches_poll_items'], out['ranks_stated']) == (2, 1, [3, 11])
     assert 'Alpha' not in json.dumps(out)
+
+
+# Phase 2: the collector's own declared identity governs (owner clarification, 2026-12-31).
+def site_open(robots):
+    seen = []
+    site = SD.Site('https://a.example', SD.Budget(10, 6), opener=opener_for({'https://a.example/robots.txt': robots}, seen),
+                   sleep=lambda s: None)
+    return site.open(), site
+
+
+def test_phase_two_applies_own_or_general_rules_and_records_ai_agent_groups():
+    ok, site = site_open('User-agent: GPTBot\nDisallow: /\n\nUser-agent: *\nDisallow: /admin\n')
+    assert ok and site.robots['ai_agent_groups_disallow_all']
+    assert not site_open('User-agent: *\nDisallow: /\n')[0]
+    assert not site_open('User-agent: cfb-analytics-discovery\nDisallow: /\n\nUser-agent: *\nAllow: /\n')[0]
+    assert not site_open('<!DOCTYPE html><html>challenge</html>')[0]            # bot protection is an access control
+    assert not site_open(503)[0] and not site_open(429)[0]
+
+
+def test_terms_that_restrict_automated_access_stop_the_site_before_content():
+    restrictive = '<p>You agree not to use any robot, spider or other automated means to access the Site.</p>'
+    assert SD.terms_review(restrictive)['automated_access_restricted']
+    assert not SD.terms_review('<p>Content is for personal, non-commercial use.</p>')['automated_access_restricted']
+    pages = {'https://c.example/robots.txt': '', 'https://c.example/terms': restrictive, 'https://c.example/cal.ics': ICS}
+    seen = []
+    out = SD.probe_conference_2('C', {'site': 'https://c.example', 'terms': 'https://c.example/terms',
+                                      'content': ['https://c.example/cal.ics']},
+                                SD.Budget(10, 6), opener=opener_for(pages, seen), sleep=lambda s: None)
+    assert 'owner review' in out['status'] and 'https://c.example/cal.ics' not in [u for u, _ in seen]
+
+
+def test_staff_directories_yield_role_mailboxes_only():
+    pages = {'https://c.example/robots.txt': '', 'https://c.example/terms': '<p>Personal use.</p>',
+             'https://c.example/staff': '<a href="mailto:media@c.example">x</a><a href="mailto:jane.doe@c.example">y</a>'}
+    out = SD.probe_conference_2('C', {'site': 'https://c.example', 'terms': 'https://c.example/terms',
+                                      'staff': 'https://c.example/staff'},
+                                SD.Budget(10, 6), opener=opener_for(pages, []), sleep=lambda s: None)
+    assert out['staff_directory'] == {'url': 'https://c.example/staff', 'mailboxes_listed': 2,
+                                      'role_mailboxes': ['media@c.example']}
+    assert 'jane' not in json.dumps(out)
+
+
+def test_school_probe_finds_calendar_ids_in_page_source():
+    pages = {'https://s.example/robots.txt': '', 'https://s.example/sched': '<script>{"sport_id": 7}</script>',
+             'https://s.example/calendar.ashx/calendar.ics?sport_id=7': ICS}
+    out = SD.probe_school_2('S', {'domain': 's.example', 'schedule': 'https://s.example/sched'},
+                            SD.Budget(10, 6), opener=opener_for(pages, []), sleep=lambda s: None)
+    assert out['sport_ids_in_page'] == [7] and out['calendars'][0]['with_result'] == 1

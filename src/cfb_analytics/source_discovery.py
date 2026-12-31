@@ -70,6 +70,7 @@ class Site:
         self.base, self.budget, self.pause = base.rstrip('/'), budget, pause
         self.opener, self.clock, self.sleep = opener, clock, sleep
         self.parser, self.last, self.log, self.status, self.made = None, None, [], 'not_started', 0
+        self.robots = None
 
     def _get(self, url):
         if self.last is not None:
@@ -96,19 +97,32 @@ class Site:
             self.log.append(entry)
 
     def open(self):
-        """Read robots.txt. Returns False when no further request to this site is permitted."""
+        """Read robots.txt and apply it to this collector's own declared identity (owner clarification, 2026-12-31):
+        a group naming this user agent, otherwise the general '*' group. Groups naming AI training or search agents are
+        recorded, not applied to a conventional collector. A robots.txt that cannot be read, a server error, or a page
+        that is not a robots file (a bot challenge) means no further request. Returns False when nothing more may be
+        requested."""
         entry, text = self._get(self.base + '/robots.txt')
-        if entry.get('status') in (401, 403) or (entry.get('status') is None):
-            self.status = f"robots.txt unreadable ({entry.get('status') or entry.get('error')}): no request made"
+        status = entry.get('status')
+        if status is None or status in (401, 403, 429) or status >= 500:
+            self.status = f"robots.txt unreadable ({status or entry.get('error')}): no request made"
             return False
+        if status == 200 and re.search(r'<\s*(html|!doctype)', text or '', re.I):
+            self.status = 'robots.txt answered with a web page (bot protection or challenge): no request made'
+            return False
+        lines = (text or '').splitlines() if status == 200 else []
         parser = urllib.robotparser.RobotFileParser()
-        parser.parse((text or '').splitlines() if entry.get('status') == 200 else [])
-        if entry.get('status') == 200 and ai_agent_restricted(text or ''):
-            self.status = 'robots.txt disallows named AI agents: skipped pending an owner decision'
-            return False
+        parser.parse(lines)
+        self.robots = {'status': status, 'text': (text or '')[:20000] if status == 200 else None,
+                       'ai_agent_groups_disallow_all': status == 200 and ai_agent_restricted(text or ''),
+                       'own_agent_named': any(l.split(':', 1)[-1].strip().lower().startswith('cfb-analytics')
+                                              for l in lines if l.lower().startswith('user-agent'))}
         self.parser = parser
         self.pause = max(self.pause, parser.crawl_delay(USER_AGENT) or 0)
         self.status = 'open'
+        if not parser.can_fetch(USER_AGENT, self.base + '/'):
+            self.status = 'robots.txt disallows this collector (its own or the general rule): no request made'
+            return False
         return True
 
     def get(self, url):
@@ -243,6 +257,108 @@ def run(request, artifacts=None, **kw):
     return out
 
 
+# Phase 2 (owner clarification, 2026-12-31): complete the investigation where access is permitted.
+STOP = r"""[^\s"'<>\\]"""
+RAW_CALENDAR = re.compile(r'(?:https?:|webcal:)?//' + STOP + r'+?(?:\.ics\b' + STOP + r'*|calendar\.ashx' + STOP + r'*)'
+                          r'|/calendar\.ashx/calendar\.ics\?sport_id=\d+', re.I)
+SPORT_ID = re.compile(r'sport_?id["\']?\s*[:=]\s*["\']?(\d{1,3})\b', re.I)
+SCORE = re.compile(r'\b\d{1,3}\s*[-–]\s*\d{1,3}\b')
+TERMS_KEY = re.compile(r'robot|spider|scrap|crawl|automated|data mining|harvest|commercial|reproduc|redistribut|'
+                       r'artificial intelligence|machine learning|\bAI\b|license', re.I)
+AUTOMATION = re.compile(r'robot|spider|scrap|crawl|automated (?:means|device|process|system|software|tool|script|query)|'
+                        r'data mining|harvest', re.I)
+PROHIBIT = re.compile(r"\b(?:not|prohibit\w*|forbid\w*|refrain)\b", re.I)
+ROLE_MAILBOX = re.compile(r'^(?:info|media|communications?|comms|pr|press|publicrelations|licensing|legal|marketing|'
+                          r'digital|stats?|statistics|contact|office|general|tickets?|compliance|sid|mediarelations|'
+                          r'football|webmaster|social)\b[\w.+-]*$', re.I)
+
+
+def _text(html):
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', re.sub(r'(?is)<(script|style)\b.*?</\1>', ' ', html or ''))).strip()
+
+
+def terms_review(html):
+    """Short excerpts of the clauses a source review needs, and whether a clause restricts automated access."""
+    sentences = re.split(r'(?<=[.;])\s+', _text(html))
+    relevant = [x[:400] for x in sentences if TERMS_KEY.search(x)][:20]
+    restricts = [x[:400] for x in sentences if AUTOMATION.search(x) and PROHIBIT.search(x)][:6]
+    return {'excerpts': relevant, 'automated_access_restricted': bool(restricts), 'restricting_clauses': restricts,
+            'characters': len(_text(html))}
+
+
+def _calendar_or_feed(site, url, out):
+    entry, text = site.get(url)
+    if not text:
+        return
+    if 'BEGIN:VCALENDAR' in text:
+        out['calendars'].append({'url': url, **calendar_summary(text, [])})
+    elif '<rss' in text[:2000] or '<feed' in text[:2000]:
+        items = re.findall(r'<item\b.*?</item>', text, re.S | re.I)
+        titles = [re.sub(r'<[^>]+>', '', (re.search(r'<title>(.*?)</title>', i, re.S) or [None, ''])[1]) for i in items]
+        out['feeds'].append({'url': url, 'items': len(items), 'football_items': sum('football' in i.lower() for i in items),
+                             'titles_with_score': sum(bool(SCORE.search(t)) for t in titles)})
+
+
+def probe_school_2(team, info, budget, **kw):
+    site = Site('https://' + info['domain'], budget, **kw)
+    out = {'team': team, 'site': site.base, 'calendars': [], 'feeds': []}
+    if not site.open():
+        out.update(status=site.status, robots=site.robots, requests=site.log)
+        return out
+    entry, page = site.get(info['schedule'])
+    raw = sorted({u for u in RAW_CALENDAR.findall(page or '')})[:12]
+    ids = sorted({int(i) for i in SPORT_ID.findall(page or '')})[:6]
+    candidates = [urljoin(site.base + '/', u.replace('webcal:', 'https:')) for u in raw if 'football' in u.lower() or 'sport_id' in u.lower()]
+    candidates += [f"{site.base}/calendar.ashx/calendar.ics?sport_id={i}" for i in ids]
+    candidates = list(dict.fromkeys(candidates))[:2] + info.get('feeds', [])[:1]
+    for url in candidates:
+        _calendar_or_feed(site, url, out)
+    out.update(status='probed', calendar_urls_in_page=raw, sport_ids_in_page=ids, robots=site.robots, requests=site.log)
+    return out
+
+
+def probe_conference_2(name, info, budget, **kw):
+    site = Site(info['site'], budget, **kw)
+    out = {'conference': name, 'site': site.base, 'calendars': [], 'feeds': []}
+    if not site.open():
+        out.update(status=site.status, robots=site.robots, requests=site.log)
+        return out
+    terms_url = info.get('terms')
+    if not terms_url:
+        entry, home = site.get(site.base + '/')
+        hrefs = [urljoin(site.base + '/', h) for h in LINK.findall(home or '')]
+        terms_url = next((h for h in hrefs if re.search(r'terms', h, re.I)), None)
+    if not terms_url:
+        out.update(status='no terms page found: content not read', robots=site.robots, requests=site.log)
+        return out
+    entry, terms = site.get(terms_url)
+    review = terms_review(terms) if terms else None
+    out.update(terms_url=terms_url, terms=review)
+    if not review or review['automated_access_restricted']:
+        out.update(status=('terms restrict automated access: content not read; owner review' if review else
+                           'terms unreadable: content not read'), robots=site.robots, requests=site.log)
+        return out
+    for url in info.get('content', []):
+        _calendar_or_feed(site, url, out)
+    if info.get('staff'):
+        entry, page = site.get(info['staff'])
+        mails = sorted({m.lower() for m in re.findall(r'mailto:(' + STOP + r'+?)(?=[?"\'\s<>]|$)', page or '', re.I)})
+        out['staff_directory'] = {'url': info['staff'], 'mailboxes_listed': len(mails),
+                                  'role_mailboxes': [m for m in mails if ROLE_MAILBOX.match(m.split('@')[0])]}
+    out.update(status='probed', robots=site.robots, requests=site.log)
+    return out
+
+
+def run_2(request, **kw):
+    budget = Budget(request['max_requests'], request['max_requests_per_site'])
+    out = {'schema': 'source-discovery/2', 'request': request['id'], 'user_agent': USER_AGENT,
+           'access_rule': request['access_rule'],
+           'conferences': [probe_conference_2(n, i, budget, **kw) for n, i in request['conferences'].items()],
+           'schools': [probe_school_2(t, i, budget, **kw) for t, i in request['schools'].items()]}
+    out['requests_made'] = budget.used
+    return out
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--request', type=Path, required=True)
@@ -253,6 +369,13 @@ def main(argv=None):
         raise SystemExit('discovery request is not owner-authorized')
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / 'private').mkdir(exist_ok=True)
+    if request.get('phase') == 2:
+        result = run_2(request)
+        (args.output / 'summary.json').write_text(json.dumps(result, indent=1, ensure_ascii=False) + '\n')
+        for c in result['conferences'] + result['schools']:
+            print(f"{c.get('conference') or c.get('team')}: {c['status']}; calendars {len(c['calendars'])}, feeds {len(c['feeds'])}")
+        print(f"requests made: {result['requests_made']}")
+        return 0
     result = run(request, artifacts=args.output / 'private')
     (args.output / 'summary.json').write_text(json.dumps(result, indent=1) + '\n')
     for s in result['schools']:
