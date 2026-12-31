@@ -1,0 +1,497 @@
+{
+ "slug": "they-planted-privet",
+ "versions": {
+  "1": {
+   "sha256": "fb43250a0aa9a726c4693027cc89bb0085256699e3e8bbe0ee900612de679548",
+   "frozen_at": "2026-12-31",
+   "note": "Frozen 2026-12-31 from commit dd85d5b6bd7e, where this version entered the catalog",
+   "sources": {
+    "sanford-hedges/diseased": {
+     "id": "sanford-hedges/diseased",
+     "kind": "research_claim",
+     "status": "unresolved",
+     "basis": null,
+     "text": "Several accounts say the original hedges were infested with nematodes, which made their replacement timely.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "The Red & Black",
+       "title": "Timeless trademark: 80 years of famed hedges",
+       "date": "2009",
+       "url": "https://www.redandblack.com/news/timeless-trademark-80-years-of-famed-hedges/article_f2f0c40e-9584-5522-bf70-6726f79a56bd.html",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "The Red & Black",
+       "access": "search extract (manual study)",
+       "id": "redandblack",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Yahoo Sports",
+       "title": "The Story Behind College Football's Most Famous Hedges",
+       "date": "n.d.",
+       "url": "https://sports.yahoo.com/articles/story-behind-college-football-most-181000736.html",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "Yahoo",
+       "access": "search extract (manual study)",
+       "id": "yahoo-hedges",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "The Red & Black",
+       "title": "Behind the hedges: a history of Sanford Stadium's greenery",
+       "date": "2024",
+       "url": "https://www.redandblack.com/sports/behind-the-hedges-a-history-of-sanford-stadium-s-greenery/article_29500e1c-4ac1-11ef-87cb-1737be4ba2bb.html",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "The Red & Black",
+       "access": "search extract (manual study)",
+       "id": "redandblack-2024",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:sanford-hedges#diseased",
+     "record": "research/journal/research/sanford-hedges.json"
+    },
+    "sanford-hedges/later-removals": {
+     "id": "sanford-hedges/later-removals",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "The hedges have come out more than once since 1996: during stadium construction in 2017, and again before a 2024 replanting of restored plants from the same line.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1996,
+      2017,
+      2024
+     ],
+     "sources": [
+      {
+       "institution": "Yahoo Sports",
+       "title": "The Story Behind College Football's Most Famous Hedges",
+       "date": "n.d.",
+       "url": "https://sports.yahoo.com/articles/story-behind-college-football-most-181000736.html",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "Yahoo",
+       "access": "search extract (manual study)",
+       "id": "yahoo-hedges",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "The Red & Black",
+       "title": "Behind the hedges: a history of Sanford Stadium's greenery",
+       "date": "2024",
+       "url": "https://www.redandblack.com/sports/behind-the-hedges-a-history-of-sanford-stadium-s-greenery/article_29500e1c-4ac1-11ef-87cb-1737be4ba2bb.html",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "The Red & Black",
+       "access": "search extract (manual study)",
+       "id": "redandblack-2024",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:sanford-hedges#later-removals",
+     "record": "research/journal/research/sanford-hedges.json"
+    },
+    "sanford-hedges/martin": {
+     "id": "sanford-hedges/martin",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "The idea is credited to Charlie Martin of the athletic department, who had seen rosebushes around the field at the Rose Bowl.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "UGA Alumni Association",
+       "title": "About, Behind and Between the Hedges",
+       "date": "2024-03-20",
+       "url": "https://alumni.uga.edu/2024/03/20/about-behind-and-between-the-hedges/",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Georgia",
+       "access": "search extract (manual study)",
+       "id": "uga-alumni-2024",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "11Alive",
+       "title": "Why do the Bulldogs play 'between the hedges'?",
+       "date": "n.d.",
+       "url": "https://www.11alive.com/article/news/local/outreach/why-guy/why-does-the-georgia-football-team-play-between-the-hedges/85-10412283-f0f0-429c-baf8-b5e2a090dd46",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "TEGNA",
+       "access": "search extract (manual study)",
+       "id": "11alive",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:sanford-hedges#martin",
+     "record": "research/journal/research/sanford-hedges.json"
+    },
+    "sanford-hedges/martin-year": {
+     "id": "sanford-hedges/martin-year",
+     "kind": "research_claim",
+     "status": "disputed",
+     "basis": null,
+     "text": "Accounts date his visit to the Rose Bowl to 1926, to 1927 and, in one grounds foreman's recollection, to 1929.",
+     "variants": [
+      {
+       "source": "uga-alumni-2024",
+       "says": "1926"
+      },
+      {
+       "source": "redandblack",
+       "says": "1927"
+      },
+      {
+       "source": "redandblack-2014",
+       "says": "1929"
+      }
+     ],
+     "quote": null,
+     "values": [
+      1926,
+      1927,
+      1929
+     ],
+     "sources": [
+      {
+       "institution": "UGA Alumni Association",
+       "title": "About, Behind and Between the Hedges",
+       "date": "2024-03-20",
+       "url": "https://alumni.uga.edu/2024/03/20/about-behind-and-between-the-hedges/",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Georgia",
+       "access": "search extract (manual study)",
+       "id": "uga-alumni-2024",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "The Red & Black",
+       "title": "Timeless trademark: 80 years of famed hedges",
+       "date": "2009",
+       "url": "https://www.redandblack.com/news/timeless-trademark-80-years-of-famed-hedges/article_f2f0c40e-9584-5522-bf70-6726f79a56bd.html",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "The Red & Black",
+       "access": "search extract (manual study)",
+       "id": "redandblack",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "The Red & Black",
+       "title": "Over the dog years: Sanford's hedges a living relic of football history",
+       "date": "2014",
+       "url": "https://www.redandblack.com/uganews/over-the-dog-years-sanfords-hedges-a-living-relic-of-football-history/article_63aa92e0-7d98-11e4-af6e-abe2a67c69c0.html",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "The Red & Black",
+       "access": "search extract (manual study)",
+       "id": "redandblack-2014",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:sanford-hedges#martin-year",
+     "record": "research/journal/research/sanford-hedges.json"
+    },
+    "sanford-hedges/nurseries": {
+     "id": "sanford-hedges/nurseries",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Cuttings had been grown at two off-campus nurseries run by alumni and were transplanted to the stadium after the Games.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Sanford Stadium",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Sanford_Stadium",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-sanford",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "The Red & Black",
+       "title": "Timeless trademark: 80 years of famed hedges",
+       "date": "2009",
+       "url": "https://www.redandblack.com/news/timeless-trademark-80-years-of-famed-hedges/article_f2f0c40e-9584-5522-bf70-6726f79a56bd.html",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "The Red & Black",
+       "access": "search extract (manual study)",
+       "id": "redandblack",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:sanford-hedges#nurseries",
+     "record": "research/journal/research/sanford-hedges.json"
+    },
+    "sanford-hedges/olympics": {
+     "id": "sanford-hedges/olympics",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "For the 1996 Olympic soccer tournament the field was widened and the hedges removed, which upset fans who had not been told.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1996
+     ],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Sanford Stadium",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Sanford_Stadium",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-sanford",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "The Red & Black",
+       "title": "Timeless trademark: 80 years of famed hedges",
+       "date": "2009",
+       "url": "https://www.redandblack.com/news/timeless-trademark-80-years-of-famed-hedges/article_f2f0c40e-9584-5522-bf70-6726f79a56bd.html",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "The Red & Black",
+       "access": "search extract (manual study)",
+       "id": "redandblack",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:sanford-hedges#olympics",
+     "record": "research/journal/research/sanford-hedges.json"
+    },
+    "sanford-hedges/opening": {
+     "id": "sanford-hedges/opening",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "The hedges were in place for the stadium's first game, Georgia's 15-0 win over Yale on October 12, 1929.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      15,
+      0,
+      12,
+      1929
+     ],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Sanford Stadium",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Sanford_Stadium",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-sanford",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "UGA Alumni Association",
+       "title": "About, Behind and Between the Hedges",
+       "date": "2024-03-20",
+       "url": "https://alumni.uga.edu/2024/03/20/about-behind-and-between-the-hedges/",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Georgia",
+       "access": "search extract (manual study)",
+       "id": "uga-alumni-2024",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:sanford-hedges#opening",
+     "record": "research/journal/research/sanford-hedges.json"
+    },
+    "sanford-hedges/phrase": {
+     "id": "sanford-hedges/phrase",
+     "kind": "research_claim",
+     "status": "unresolved",
+     "basis": null,
+     "text": "The phrase between the hedges is traced to a sportswriter's preview of a home game; Grantland Rice is often named, but no primary document has been cited.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Georgia Athletics",
+       "title": "Georgia Traditions",
+       "date": "n.d.",
+       "url": "https://georgiadogs.com/sports/2017/6/16/traditions",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Georgia",
+       "access": "search extract (manual study)",
+       "id": "georgiadogs",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Atlanta Journal-Constitution",
+       "title": "Georgia football traditions: Sanford Stadium hedges",
+       "date": "n.d.",
+       "url": "https://www.ajc.com/sports/college/georgia-football-traditions-sanford-stadium-hedges/V9YDUkAhidmww45AbDpftO/",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "Atlanta Journal-Constitution",
+       "access": "search extract (manual study)",
+       "id": "ajc",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:sanford-hedges#phrase",
+     "record": "research/journal/research/sanford-hedges.json"
+    },
+    "sanford-hedges/privet": {
+     "id": "sanford-hedges/privet",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Told that roses would not thrive in Athens, the university planted privet instead.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "11Alive",
+       "title": "Why do the Bulldogs play 'between the hedges'?",
+       "date": "n.d.",
+       "url": "https://www.11alive.com/article/news/local/outreach/why-guy/why-does-the-georgia-football-team-play-between-the-hedges/85-10412283-f0f0-429c-baf8-b5e2a090dd46",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "TEGNA",
+       "access": "search extract (manual study)",
+       "id": "11alive",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "UGA Alumni Association",
+       "title": "About, Behind and Between the Hedges",
+       "date": "2024-03-20",
+       "url": "https://alumni.uga.edu/2024/03/20/about-behind-and-between-the-hedges/",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Georgia",
+       "access": "search extract (manual study)",
+       "id": "uga-alumni-2024",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:sanford-hedges#privet",
+     "record": "research/journal/research/sanford-hedges.json"
+    },
+    "sanford-hedges/which-privet": {
+     "id": "sanford-hedges/which-privet",
+     "kind": "research_claim",
+     "status": "disputed",
+     "basis": null,
+     "text": "The species is given as English privet by the football media guide and as Chinese privet by the university's alumni association and a county extension agent.",
+     "variants": [
+      {
+       "source": "wiki-sanford",
+       "says": "English privet, per the media guide"
+      },
+      {
+       "source": "uga-alumni-2024",
+       "says": "Chinese privet"
+      }
+     ],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Sanford Stadium",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Sanford_Stadium",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-sanford",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "UGA Alumni Association",
+       "title": "About, Behind and Between the Hedges",
+       "date": "2024-03-20",
+       "url": "https://alumni.uga.edu/2024/03/20/about-behind-and-between-the-hedges/",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Georgia",
+       "access": "search extract (manual study)",
+       "id": "uga-alumni-2024",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:sanford-hedges#which-privet",
+     "record": "research/journal/research/sanford-hedges.json"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,291 @@
+{
+ "slug": "three-points-of-evidence",
+ "versions": {
+  "2": {
+   "sha256": "e38bae81510cf9e37285de59a018af2bac0da3897a440b2a0d5303938e0aa7bf",
+   "frozen_at": "2026-12-29",
+   "note": "Frozen 2026-12-31 from commit b20afdd79927, where this version entered the catalog",
+   "sources": {
+    "game-401856811-Texas Tech": {
+     "id": "game-401856811-Texas Tech",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Texas Tech 28, Houston 26",
+     "date": "2026-09-19",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401856811, team=Texas Tech]",
+     "record_id": "urn:cfa:game:278c37b6-0766-5822-ae9f-f1fd0b650c23",
+     "values": [
+      28,
+      26,
+      2026,
+      2
+     ],
+     "facts": {
+      "opponent": "Houston",
+      "result": "W",
+      "site": "home",
+      "week": 3,
+      "season_type": "regular",
+      "points_for": 28,
+      "points_against": 26
+     }
+    },
+    "game-401856840-Texas Tech": {
+     "id": "game-401856840-Texas Tech",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Texas Tech 24, Cincinnati 37",
+     "date": "2026-10-24",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401856840, team=Texas Tech]",
+     "record_id": "urn:cfa:game:444c3c81-2042-527a-af46-382febc6f29a",
+     "values": [
+      24,
+      37,
+      2026,
+      13
+     ],
+     "facts": {
+      "opponent": "Cincinnati",
+      "result": "L",
+      "site": "away",
+      "week": 8,
+      "season_type": "regular",
+      "points_for": 24,
+      "points_against": 37
+     }
+    },
+    "game-401856842-Texas Tech": {
+     "id": "game-401856842-Texas Tech",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Texas Tech 34, Arizona 26",
+     "date": "2026-10-31",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401856842, team=Texas Tech]",
+     "record_id": "urn:cfa:game:779f8c8b-4eb6-5482-9621-571075c1919c",
+     "values": [
+      34,
+      26,
+      2026,
+      8
+     ],
+     "facts": {
+      "opponent": "Arizona",
+      "result": "W",
+      "site": "home",
+      "week": 9,
+      "season_type": "regular",
+      "points_for": 34,
+      "points_against": 26
+     }
+    },
+    "game-401856856-Texas Tech": {
+     "id": "game-401856856-Texas Tech",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Texas Tech 53, West Virginia 48",
+     "date": "2026-11-08",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401856856, team=Texas Tech]",
+     "record_id": "urn:cfa:game:2a5f5b20-f28d-5ac5-b4ed-a2021474c358",
+     "values": [
+      53,
+      48,
+      2026,
+      5
+     ],
+     "facts": {
+      "opponent": "West Virginia",
+      "result": "W",
+      "site": "home",
+      "week": 10,
+      "season_type": "regular",
+      "points_for": 53,
+      "points_against": 48
+     }
+    },
+    "game-401869533-Texas Tech": {
+     "id": "game-401869533-Texas Tech",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Texas Tech 33, Utah 34",
+     "date": "2026-12-05",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401869533, team=Texas Tech]",
+     "record_id": "urn:cfa:game:1713a5a7-4fd0-50a0-b737-a97bf6a09228",
+     "values": [
+      33,
+      34,
+      2026,
+      1
+     ],
+     "facts": {
+      "opponent": "Utah",
+      "result": "L",
+      "site": "neutral site",
+      "week": 14,
+      "season_type": "regular",
+      "points_for": 33,
+      "points_against": 34
+     }
+    },
+    "library-322654c4-6c06-5b63-b17d-d7338ff378dd-Texas Tech": {
+     "id": "library-322654c4-6c06-5b63-b17d-d7338ff378dd-Texas Tech",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "Game record, 2026-12-20: Texas Tech 33, Miami (FL) 35 (CFP First Round)",
+     "date": "2026-12-20",
+     "url": "https://landrumc16.github.io/College-Football-Analytics/knowledge/facts.json",
+     "locator": "games[id=urn:cfa:game:322654c4-6c06-5b63-b17d-d7338ff378dd]",
+     "record_id": "urn:cfa:game:322654c4-6c06-5b63-b17d-d7338ff378dd@2",
+     "values": [
+      33,
+      35,
+      2026,
+      2,
+      7,
+      10
+     ],
+     "facts": {
+      "opponent": "Miami (FL)",
+      "result": "L",
+      "label": "CFP First Round",
+      "round": "first_round",
+      "seeds": {
+       "home": 7,
+       "away": 10
+      },
+      "site": "away",
+      "points_for": 33,
+      "points_against": 35
+     }
+    },
+    "recap-2026-Texas Tech": {
+     "id": "recap-2026-Texas Tech",
+     "kind": "season_recap",
+     "institution": "College Football Analytics Institute",
+     "title": "Season Recap 2026: Texas Tech",
+     "date": "2026-12-29",
+     "url": "https://landrumc16.github.io/College-Football-Analytics/season-recaps/2026.json",
+     "locator": "schools[Texas Tech]",
+     "record_id": "season-recap:2026:Texas Tech",
+     "values": [
+      0,
+      0.0988,
+      0.1,
+      0.4,
+      0.44,
+      0.4436,
+      0.5,
+      0.53,
+      0.534,
+      0.56,
+      0.5625,
+      0.6,
+      0.8,
+      0.83,
+      0.8324,
+      1,
+      1.1,
+      2,
+      3,
+      3.36,
+      3.4,
+      4,
+      5,
+      7,
+      8,
+      8.3,
+      8.31,
+      9.9,
+      10,
+      11,
+      11.5,
+      11.54,
+      12,
+      13.5,
+      14,
+      17,
+      17.4,
+      17.43,
+      18.87,
+      18.9,
+      19,
+      19.6,
+      20,
+      22,
+      23,
+      39,
+      40,
+      44,
+      44.4,
+      50,
+      51,
+      53,
+      53.4,
+      56,
+      56.2,
+      60,
+      64,
+      80,
+      83,
+      83.2,
+      100,
+      138,
+      315,
+      491,
+      2026
+     ],
+     "facts": {
+      "summary": [
+       "The 11-2 regular season was in line with the preseason expectation of 11.5 wins (rated No. 7 before the season).",
+       "Against the program's previous 5 seasons (64% of regular-season games won), the record was better than its recent standard of 8.3 wins.",
+       "Relative team quality declined: No. 7 of 138 by model rating before the season, No. 14 at the end of the regular season.",
+       "Schedule difficulty: No. 51 of 138 by average opponent rating.",
+       "Postseason, counted separately: 0-1 (L 33-35 vs. Miami (FL) (College Football Playoff First Round Game))."
+      ],
+      "headline": "Successful: better than the program's recent standard.",
+      "context": {
+       "head_coach": "continuing",
+       "head_coaches_in_season": 1,
+       "returning_production": 0.534,
+       "roster_retention": 0.5625,
+       "transfers_in": 23,
+       "transfers_out": 20
+      },
+      "provenance": {
+       "preseason": "current_preseason",
+       "method": {
+        "current_preseason": "Calculated from the model's preseason ratings (the published season's priors) with the unchanged prediction function. It was not archived as a forecast before the season.",
+        "history_preseason": "Retrospective: preseason rating = 0.9847 + 0.4569 x the previous season's final rating, the carry-over prior of the historical walk-forward replay. Talent, returning-production and coaching terms were not part of that replay. No forecast was published for this season.",
+        "in_season": "Recalculated after each week from the results available at that point, with the unchanged rating and prediction functions. These are not archived forecasts."
+       }
+      },
+      "postseason": {
+       "games": [
+        {
+         "date": "2026-12-20T00:30:00.000Z",
+         "label": "College Football Playoff First Round Game",
+         "opponent": "Miami (FL)",
+         "result": "L",
+         "score": "33-35"
+        }
+       ],
+       "losses": 1,
+       "pending": 0,
+       "wins": 0
+      },
+      "context_notes": [
+       "The same head coach as the previous season (verified continuity record).",
+       "Returning production: 53% of the previous season's (PPA share).",
+       "Transfer portal: 23 in, 20 out.",
+       "These are context, not causes: no study here attributes the result to them. Injuries and availability are not recorded."
+      ]
+     }
+    }
+   }
+  }
+ }
+}

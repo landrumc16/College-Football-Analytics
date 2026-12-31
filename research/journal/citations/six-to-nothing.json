@@ -1,0 +1,349 @@
+{
+ "slug": "six-to-nothing",
+ "versions": {
+  "3": {
+   "sha256": "c37bf76539c7c64c35d721fe1e6ebee13101aa864d998e1de75bd1e9c0263d0f",
+   "frozen_at": "2026-12-30",
+   "note": "Frozen 2026-12-31 from commit c11ffdb1a1bc, where this version entered the catalog",
+   "sources": {
+    "centre-harvard-1921/1920": {
+     "id": "centre-harvard-1921/1920",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Harvard had beaten Centre 31-14 in their 1920 meeting.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      31,
+      14,
+      1920
+     ],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "1921 Centre vs. Harvard football game",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/1921_Centre_vs._Harvard_football_game",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-game",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "The Harvard Crimson",
+       "title": "Remembering a Forgotten Upset",
+       "date": "2011-10-28",
+       "url": "https://www.thecrimson.com/article/2011/10/28/centre-harvard-1921/",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "The Harvard Crimson",
+       "access": "search extract (manual study)",
+       "id": "crimson-2011",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:centre-harvard-1921#1920",
+     "record": "research/journal/research/centre-harvard-1921.json"
+    },
+    "centre-harvard-1921/billing": {
+     "id": "centre-harvard-1921/billing",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "official_record",
+     "text": "Centre's Hall of Fame record says the Associated Press billed the game as the Game of the Century.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Centre College Athletics",
+       "title": "1921 Centre Football (1998) - Hall of Fame",
+       "date": "n.d.",
+       "url": "https://centrecolonels.com/honors/hall-of-fame/1921-centre-football/109",
+       "locator": "Hall of Fame: 1921 Centre Football",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Centre College",
+       "access": "search extract (manual study)",
+       "id": "centre-hof",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:centre-harvard-1921#billing",
+     "record": "research/journal/research/centre-harvard-1921.json"
+    },
+    "centre-harvard-1921/c6h0": {
+     "id": "centre-harvard-1921/c6h0",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "official_record",
+     "text": "Centre students celebrated by painting C6H0 across Danville, a formula that has stayed with the college ever since.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      6,
+      0
+     ],
+     "sources": [
+      {
+       "institution": "Centre College",
+       "title": "C6H0",
+       "date": "n.d. (current page)",
+       "url": "https://www.centre.edu/c6h0",
+       "locator": "C6H0",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Centre College",
+       "access": "search extract (manual study)",
+       "id": "centre-c6h0",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:centre-harvard-1921#c6h0",
+     "record": "research/journal/research/centre-harvard-1921.json"
+    },
+    "centre-harvard-1921/crowd": {
+     "id": "centre-harvard-1921/crowd",
+     "kind": "research_claim",
+     "status": "disputed",
+     "basis": null,
+     "text": "The crowd is given as more than 40,000 by the Crimson and as 45,000 by Centre.",
+     "variants": [
+      {
+       "source": "crimson-2011",
+       "says": "more than 40,000"
+      },
+      {
+       "source": "centre-hof",
+       "says": "45,000"
+      }
+     ],
+     "quote": null,
+     "values": [
+      40000,
+      45000
+     ],
+     "sources": [
+      {
+       "institution": "The Harvard Crimson",
+       "title": "Remembering a Forgotten Upset",
+       "date": "2011-10-28",
+       "url": "https://www.thecrimson.com/article/2011/10/28/centre-harvard-1921/",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "The Harvard Crimson",
+       "access": "search extract (manual study)",
+       "id": "crimson-2011",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Centre College Athletics",
+       "title": "1921 Centre Football (1998) - Hall of Fame",
+       "date": "n.d.",
+       "url": "https://centrecolonels.com/honors/hall-of-fame/1921-centre-football/109",
+       "locator": "Hall of Fame: 1921 Centre Football",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Centre College",
+       "access": "search extract (manual study)",
+       "id": "centre-hof",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:centre-harvard-1921#crowd",
+     "record": "research/journal/research/centre-harvard-1921.json"
+    },
+    "centre-harvard-1921/ganfield": {
+     "id": "centre-harvard-1921/ganfield",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "William Ganfield, Centre's president, had announced weeks before the Harvard game that he was leaving to become president of Carroll College, and left Centre on December 1, 1921.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1,
+      1921
+     ],
+     "sources": [
+      {
+       "institution": "Centre College (CentreCyclopedia)",
+       "title": "William A. Ganfield",
+       "date": "n.d.",
+       "url": "https://sc.centre.edu/ency/g/ganfield.html",
+       "locator": "CentreCyclopedia: Ganfield",
+       "kind": "archival",
+       "restriction": "OFFICIAL",
+       "publisher": "Centre College",
+       "access": "search extract (manual study)",
+       "id": "centre-ganfield",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Wikipedia",
+       "title": "William Arthur Ganfield",
+       "date": "current revision, read 2026-12-30",
+       "url": "https://en.wikipedia.org/wiki/William_Arthur_Ganfield",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (independent fact-check, 2026-12-30)",
+       "id": "wiki-ganfield",
+       "register": "approved",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:centre-harvard-1921#ganfield",
+     "record": "research/journal/research/centre-harvard-1921.json"
+    },
+    "centre-harvard-1921/poison-joke": {
+     "id": "centre-harvard-1921/poison-joke",
+     "kind": "research_claim",
+     "status": "folklore",
+     "basis": null,
+     "text": "The story told about the formula is that a Centre professor joked Harvard had been poisoned by an impossible chemical compound.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "1921 Centre vs. Harvard football game",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/1921_Centre_vs._Harvard_football_game",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-game",
+       "register": "approved",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:centre-harvard-1921#poison-joke",
+     "record": "research/journal/research/centre-harvard-1921.json"
+    },
+    "centre-harvard-1921/result": {
+     "id": "centre-harvard-1921/result",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Centre College, of Danville, Kentucky, beat Harvard 6-0 at Harvard Stadium on October 29, 1921.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      6,
+      0,
+      29,
+      1921
+     ],
+     "sources": [
+      {
+       "institution": "Centre College",
+       "title": "C6H0",
+       "date": "n.d. (current page)",
+       "url": "https://www.centre.edu/c6h0",
+       "locator": "C6H0",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Centre College",
+       "access": "search extract (manual study)",
+       "id": "centre-c6h0",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "The Harvard Crimson",
+       "title": "Remembering a Forgotten Upset",
+       "date": "2011-10-28",
+       "url": "https://www.thecrimson.com/article/2011/10/28/centre-harvard-1921/",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "The Harvard Crimson",
+       "access": "search extract (manual study)",
+       "id": "crimson-2011",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Wikipedia",
+       "title": "1921 Centre vs. Harvard football game",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/1921_Centre_vs._Harvard_football_game",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-game",
+       "register": "approved",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:centre-harvard-1921#result",
+     "record": "research/journal/research/centre-harvard-1921.json"
+    },
+    "centre-harvard-1921/touchdown": {
+     "id": "centre-harvard-1921/touchdown",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Bo McMillin scored the only touchdown on a 32-yard run early in the second half.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      32
+     ],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "1921 Centre vs. Harvard football game",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/1921_Centre_vs._Harvard_football_game",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-game",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "The Harvard Crimson",
+       "title": "Remembering a Forgotten Upset",
+       "date": "2011-10-28",
+       "url": "https://www.thecrimson.com/article/2011/10/28/centre-harvard-1921/",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "The Harvard Crimson",
+       "access": "search extract (manual study)",
+       "id": "crimson-2011",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:centre-harvard-1921#touchdown",
+     "record": "research/journal/research/centre-harvard-1921.json"
+    }
+   }
+  }
+ }
+}

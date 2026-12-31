@@ -1,0 +1,370 @@
+{
+ "slug": "the-brand-came-second",
+ "versions": {
+  "2": {
+   "sha256": "7baa1f93e671ff130ce099e900791b1d76feab1d1110250fa4d7f8f7d96243d3",
+   "frozen_at": "2026-12-30",
+   "note": "Frozen 2026-12-31 from commit 8ab181b795fb, where this version entered the catalog",
+   "sources": {
+    "bevo/branding": {
+     "id": "bevo/branding",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "In February 1917 students from Texas A&M broke into the steer's pen and branded it 13-0, the score of A&M's win over Texas in 1915.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1917,
+      13,
+      0,
+      1915
+     ],
+     "sources": [
+      {
+       "institution": "KUT (Austin's NPR station)",
+       "title": "A century ago, Longhorn fans hated Bevo and, eventually, barbecued him.",
+       "date": "2016-08-31",
+       "url": "https://www.kut.org/austin/2016-08-31/a-century-ago-longhorn-fans-hated-bevo-and-eventually-barbecued-him",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "KUT",
+       "access": "search extract (manual study)",
+       "id": "kut-2016",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "The Alcalde (Texas Exes)",
+       "title": "Thanksgiving 1916: the Bevo Tradition is Born",
+       "date": "2011-11",
+       "url": "https://alcalde.texasexes.org/2011/11/thanksgiving-1916-the-bevo-tradition-is-born",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "NEWS",
+       "publisher": "Texas Exes",
+       "access": "search extract (manual study)",
+       "id": "alcalde-2011",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:bevo#branding",
+     "record": "research/journal/research/bevo.json"
+    },
+    "bevo/chronology-test": {
+     "id": "bevo/chronology-test",
+     "kind": "research_claim",
+     "status": "interpretation",
+     "basis": null,
+     "text": "The name appeared in print in December 1916 and the branding came in February 1917, so the brand cannot be how the name began; the university historian Jim Nicar traced the first printed use in 1999.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1916,
+      1917,
+      1999
+     ],
+     "sources": [
+      {
+       "institution": "KUT (Austin's NPR station)",
+       "title": "A century ago, Longhorn fans hated Bevo and, eventually, barbecued him.",
+       "date": "2016-08-31",
+       "url": "https://www.kut.org/austin/2016-08-31/a-century-ago-longhorn-fans-hated-bevo-and-eventually-barbecued-him",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "KUT",
+       "access": "search extract (manual study)",
+       "id": "kut-2016",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:bevo#chronology-test",
+     "record": "research/journal/research/bevo.json"
+    },
+    "bevo/debut": {
+     "id": "bevo/debut",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "The steer first appeared at the Thanksgiving Day game against Texas A&M on November 30, 1916, which Texas won.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      30,
+      1916
+     ],
+     "sources": [
+      {
+       "institution": "The Alcalde (Texas Exes)",
+       "title": "Thanksgiving 1916: the Bevo Tradition is Born",
+       "date": "2011-11",
+       "url": "https://alcalde.texasexes.org/2011/11/thanksgiving-1916-the-bevo-tradition-is-born",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "NEWS",
+       "publisher": "Texas Exes",
+       "access": "search extract (manual study)",
+       "id": "alcalde-2011",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Austin American-Statesman",
+       "title": "This date in Texas history: Bevo makes his first appearance as UT beats Texas A&M",
+       "date": "2024-11-30",
+       "url": "https://www.statesman.com/story/sports/college/longhorns/2024/11/30/texas-football-mascot-bevo-debuted-during-1916-texas-am-game/76664014007/",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "Austin American-Statesman",
+       "access": "search extract (manual study)",
+       "id": "statesman-2024",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:bevo#debut",
+     "record": "research/journal/research/bevo.json"
+    },
+    "bevo/fate": {
+     "id": "bevo/fate",
+     "kind": "research_claim",
+     "status": "unresolved",
+     "basis": null,
+     "text": "By KUT's account, the first Bevo was unpopular with fans and was eventually barbecued.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "KUT (Austin's NPR station)",
+       "title": "A century ago, Longhorn fans hated Bevo and, eventually, barbecued him.",
+       "date": "2016-08-31",
+       "url": "https://www.kut.org/austin/2016-08-31/a-century-ago-longhorn-fans-hated-bevo-and-eventually-barbecued-him",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "KUT",
+       "access": "search extract (manual study)",
+       "id": "kut-2016",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:bevo#fate",
+     "record": "research/journal/research/bevo.json"
+    },
+    "bevo/legend": {
+     "id": "bevo/legend",
+     "kind": "research_claim",
+     "status": "folklore",
+     "basis": null,
+     "text": "The popular story says Texas students turned the 13-0 brand into the word BEVO and named the steer from it.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      13,
+      0
+     ],
+     "sources": [
+      {
+       "institution": "KUT (Austin's NPR station)",
+       "title": "A century ago, Longhorn fans hated Bevo and, eventually, barbecued him.",
+       "date": "2016-08-31",
+       "url": "https://www.kut.org/austin/2016-08-31/a-century-ago-longhorn-fans-hated-bevo-and-eventually-barbecued-him",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "KUT",
+       "access": "search extract (manual study)",
+       "id": "kut-2016",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Austin American-Statesman",
+       "title": "This date in Texas history: Bevo makes his first appearance as UT beats Texas A&M",
+       "date": "2024-11-30",
+       "url": "https://www.statesman.com/story/sports/college/longhorns/2024/11/30/texas-football-mascot-bevo-debuted-during-1916-texas-am-game/76664014007/",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "Austin American-Statesman",
+       "access": "search extract (manual study)",
+       "id": "statesman-2024",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:bevo#legend",
+     "record": "research/journal/research/bevo.json"
+    },
+    "bevo/named-in-print": {
+     "id": "bevo/named-in-print",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Ben Dyer, editor of the alumni magazine The Alcalde, named the steer in the December 1916 issue.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1916
+     ],
+     "sources": [
+      {
+       "institution": "KUT (Austin's NPR station)",
+       "title": "A century ago, Longhorn fans hated Bevo and, eventually, barbecued him.",
+       "date": "2016-08-31",
+       "url": "https://www.kut.org/austin/2016-08-31/a-century-ago-longhorn-fans-hated-bevo-and-eventually-barbecued-him",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "KUT",
+       "access": "search extract (manual study)",
+       "id": "kut-2016",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "The Alcalde (Texas Exes)",
+       "title": "Thanksgiving 1916: the Bevo Tradition is Born",
+       "date": "2011-11",
+       "url": "https://alcalde.texasexes.org/2011/11/thanksgiving-1916-the-bevo-tradition-is-born",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "NEWS",
+       "publisher": "Texas Exes",
+       "access": "search extract (manual study)",
+       "id": "alcalde-2011",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:bevo#named-in-print",
+     "record": "research/journal/research/bevo.json"
+    },
+    "bevo/no-rebrand": {
+     "id": "bevo/no-rebrand",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Nicar says the brand was never altered: no contemporary record mentions a rebranding, and half of the hide, later sent to A&M, still read 13-0.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      13,
+      0
+     ],
+     "sources": [
+      {
+       "institution": "KVUE (Austin)",
+       "title": "Texas Longhorns: the history of Bevo",
+       "date": "n.d.",
+       "url": "https://www.kvue.com/article/sports/ncaa/longhorns/texas-longhorns-the-history-of-bevo/269-688c8842-8989-46a4-97ba-f4b84b85f950",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "TEGNA",
+       "access": "search extract (independent fact-check, 2026-12-30)",
+       "id": "kvue",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "KUT (Austin's NPR station)",
+       "title": "A century ago, Longhorn fans hated Bevo and, eventually, barbecued him.",
+       "date": "2016-08-31",
+       "url": "https://www.kut.org/austin/2016-08-31/a-century-ago-longhorn-fans-hated-bevo-and-eventually-barbecued-him",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "KUT",
+       "access": "search extract (manual study)",
+       "id": "kut-2016",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:bevo#no-rebrand",
+     "record": "research/journal/research/bevo.json"
+    },
+    "bevo/pinckney": {
+     "id": "bevo/pinckney",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "The idea came from Stephen Pinckney, a 1911 law graduate, who collected one dollar each from fellow alumni to buy a longhorn steer as a live mascot.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1911
+     ],
+     "sources": [
+      {
+       "institution": "The Alcalde (Texas Exes)",
+       "title": "Thanksgiving 1916: the Bevo Tradition is Born",
+       "date": "2011-11",
+       "url": "https://alcalde.texasexes.org/2011/11/thanksgiving-1916-the-bevo-tradition-is-born",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "NEWS",
+       "publisher": "Texas Exes",
+       "access": "search extract (manual study)",
+       "id": "alcalde-2011",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "KUT (Austin's NPR station)",
+       "title": "A century ago, Longhorn fans hated Bevo and, eventually, barbecued him.",
+       "date": "2016-08-31",
+       "url": "https://www.kut.org/austin/2016-08-31/a-century-ago-longhorn-fans-hated-bevo-and-eventually-barbecued-him",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "KUT",
+       "access": "search extract (manual study)",
+       "id": "kut-2016",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:bevo#pinckney",
+     "record": "research/journal/research/bevo.json"
+    },
+    "bevo/why-bevo": {
+     "id": "bevo/why-bevo",
+     "kind": "research_claim",
+     "status": "unresolved",
+     "basis": null,
+     "text": "Why Dyer chose the name is unknown; he never explained it, suggestions such as a near-beer of the time are unconfirmed, and Nicar has said the evidence that would settle it has not been found.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "KUT (Austin's NPR station)",
+       "title": "A century ago, Longhorn fans hated Bevo and, eventually, barbecued him.",
+       "date": "2016-08-31",
+       "url": "https://www.kut.org/austin/2016-08-31/a-century-ago-longhorn-fans-hated-bevo-and-eventually-barbecued-him",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "KUT",
+       "access": "search extract (manual study)",
+       "id": "kut-2016",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:bevo#why-bevo",
+     "record": "research/journal/research/bevo.json"
+    }
+   }
+  }
+ }
+}

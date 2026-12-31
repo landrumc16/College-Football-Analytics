@@ -1,0 +1,559 @@
+{
+ "slug": "the-preseason-was-very-sure",
+ "versions": {
+  "2": {
+   "sha256": "1b2f16118604bcdc0a549d71c4baf21069b82b59717330ac327a6a501ad31b2f",
+   "frozen_at": "2026-12-29",
+   "note": "Frozen 2026-12-31 from commit b20afdd79927, where this version entered the catalog",
+   "sources": {
+    "game-401856682-Ohio State": {
+     "id": "game-401856682-Ohio State",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Ohio State 23, Texas 24",
+     "date": "2026-09-12",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401856682, team=Ohio State]",
+     "record_id": "urn:cfa:game:983e156a-7b00-54ea-9fcf-7f160921d2e8",
+     "values": [
+      23,
+      24,
+      2026,
+      1
+     ],
+     "facts": {
+      "opponent": "Texas",
+      "result": "L",
+      "site": "away",
+      "week": 2,
+      "season_type": "regular",
+      "points_for": 23,
+      "points_against": 24
+     }
+    },
+    "game-401856782-Oregon": {
+     "id": "game-401856782-Oregon",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Oregon 31, Oklahoma State 39",
+     "date": "2026-09-12",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401856782, team=Oregon]",
+     "record_id": "urn:cfa:game:0864d37b-a45b-5b3f-9557-86dcf81aa3d9",
+     "values": [
+      31,
+      39,
+      2026,
+      8
+     ],
+     "facts": {
+      "opponent": "Oklahoma State",
+      "result": "L",
+      "site": "away",
+      "week": 2,
+      "season_type": "regular",
+      "points_for": 31,
+      "points_against": 39
+     }
+    },
+    "game-401858484-Oregon": {
+     "id": "game-401858484-Oregon",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Oregon 15, UCLA 17",
+     "date": "2026-10-10",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401858484, team=Oregon]",
+     "record_id": "urn:cfa:game:c1f0f4d2-c480-55bf-bd14-b0066f777ae3",
+     "values": [
+      15,
+      17,
+      2026,
+      2
+     ],
+     "facts": {
+      "opponent": "UCLA",
+      "result": "L",
+      "site": "home",
+      "week": 6,
+      "season_type": "regular",
+      "points_for": 15,
+      "points_against": 17
+     }
+    },
+    "game-401858495-Oregon": {
+     "id": "game-401858495-Oregon",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Oregon 10, Illinois 21",
+     "date": "2026-10-24",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401858495, team=Oregon]",
+     "record_id": "urn:cfa:game:9544dc68-4b4c-5f39-a090-a2838905f6c9",
+     "values": [
+      10,
+      21,
+      2026,
+      11
+     ],
+     "facts": {
+      "opponent": "Illinois",
+      "result": "L",
+      "site": "away",
+      "week": 8,
+      "season_type": "regular",
+      "points_for": 10,
+      "points_against": 21
+     }
+    },
+    "game-401858509-Ohio State": {
+     "id": "game-401858509-Ohio State",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Ohio State 18, USC 30",
+     "date": "2026-10-31",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401858509, team=Ohio State]",
+     "record_id": "urn:cfa:game:8c909266-922d-5e75-b2c5-cabf5e743dab",
+     "values": [
+      18,
+      30,
+      2026,
+      12
+     ],
+     "facts": {
+      "opponent": "USC",
+      "result": "L",
+      "site": "away",
+      "week": 9,
+      "season_type": "regular",
+      "points_for": 18,
+      "points_against": 30
+     }
+    },
+    "game-401858514-Ohio State": {
+     "id": "game-401858514-Ohio State",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Ohio State 28, Oregon 41",
+     "date": "2026-11-07",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401858514, team=Ohio State]",
+     "record_id": "urn:cfa:game:44728034-8b19-5c7a-87e7-6362fba56c21",
+     "values": [
+      28,
+      41,
+      2026,
+      13
+     ],
+     "facts": {
+      "opponent": "Oregon",
+      "result": "L",
+      "site": "home",
+      "week": 10,
+      "season_type": "regular",
+      "points_for": 28,
+      "points_against": 41
+     }
+    },
+    "game-401858531-Ohio State": {
+     "id": "game-401858531-Ohio State",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Ohio State 28, Nebraska 31",
+     "date": "2026-11-21",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401858531, team=Ohio State]",
+     "record_id": "urn:cfa:game:3d835a00-9736-51e7-af85-9dca9abf430c",
+     "values": [
+      28,
+      31,
+      2026,
+      3
+     ],
+     "facts": {
+      "opponent": "Nebraska",
+      "result": "L",
+      "site": "away",
+      "week": 12,
+      "season_type": "regular",
+      "points_for": 28,
+      "points_against": 31
+     }
+    },
+    "game-401858540-Ohio State": {
+     "id": "game-401858540-Ohio State",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Ohio State 45, Michigan 0",
+     "date": "2026-11-28",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401858540, team=Ohio State]",
+     "record_id": "urn:cfa:game:ce1203a2-0314-5860-a0ce-817b2084ff25",
+     "values": [
+      45,
+      0,
+      2026,
+      45
+     ],
+     "facts": {
+      "opponent": "Michigan",
+      "result": "W",
+      "site": "home",
+      "week": 13,
+      "season_type": "regular",
+      "points_for": 45,
+      "points_against": 0
+     }
+    },
+    "game-401858541-Oregon": {
+     "id": "game-401858541-Oregon",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Oregon 27, Washington 33",
+     "date": "2026-11-29",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401858541, team=Oregon]",
+     "record_id": "urn:cfa:game:c5badf96-981e-5ebc-be35-4d45c037d89a",
+     "values": [
+      27,
+      33,
+      2026,
+      6
+     ],
+     "facts": {
+      "opponent": "Washington",
+      "result": "L",
+      "site": "home",
+      "week": 13,
+      "season_type": "regular",
+      "points_for": 27,
+      "points_against": 33
+     }
+    },
+    "recap-2026-Georgia": {
+     "id": "recap-2026-Georgia",
+     "kind": "season_recap",
+     "institution": "College Football Analytics Institute",
+     "title": "Season Recap 2026: Georgia",
+     "date": "2026-12-29",
+     "url": "https://landrumc16.github.io/College-Football-Analytics/season-recaps/2026.json",
+     "locator": "schools[Georgia]",
+     "record_id": "season-recap:2026:Georgia",
+     "values": [
+      0,
+      0.2,
+      0.21,
+      0.2118,
+      0.6,
+      0.64,
+      0.6439393939393939,
+      0.687,
+      0.69,
+      0.7,
+      0.7361,
+      0.74,
+      0.9563,
+      0.96,
+      1,
+      1.35,
+      1.4,
+      3.78,
+      3.8,
+      4,
+      5,
+      9,
+      10,
+      10.39,
+      10.4,
+      12,
+      14,
+      14.5,
+      16,
+      17,
+      20,
+      20.57,
+      20.6,
+      21,
+      21.2,
+      29,
+      29.2,
+      31.9,
+      32,
+      60,
+      64,
+      64.4,
+      68.7,
+      69,
+      70,
+      73.6,
+      74,
+      92,
+      95.6,
+      96,
+      100,
+      138,
+      170,
+      549,
+      2026
+     ],
+     "facts": {
+      "summary": [
+       "The 12-1 regular season was in line with the preseason expectation of 10.4 wins (rated No. 4 before the season).",
+       "Against the program's previous 5 seasons (92% of regular-season games won), the record was in line with its recent standard of 12.0 wins.",
+       "Relative team quality improved: No. 4 of 138 by model rating before the season, No. 1 at the end of the regular season.",
+       "Schedule difficulty: No. 16 of 138 by average opponent rating."
+      ],
+      "headline": "As expected: in line with the preseason expectation and the program's recent standard.",
+      "context": {
+       "head_coach": "continuing",
+       "head_coaches_in_season": 1,
+       "returning_production": 0.687,
+       "roster_retention": 0.6439393939393939,
+       "transfers_in": 9,
+       "transfers_out": 17
+      },
+      "provenance": {
+       "preseason": "current_preseason",
+       "method": {
+        "current_preseason": "Calculated from the model's preseason ratings (the published season's priors) with the unchanged prediction function. It was not archived as a forecast before the season.",
+        "history_preseason": "Retrospective: preseason rating = 0.9847 + 0.4569 x the previous season's final rating, the carry-over prior of the historical walk-forward replay. Talent, returning-production and coaching terms were not part of that replay. No forecast was published for this season.",
+        "in_season": "Recalculated after each week from the results available at that point, with the unchanged rating and prediction functions. These are not archived forecasts."
+       }
+      },
+      "postseason": {
+       "games": [],
+       "losses": 0,
+       "pending": 0,
+       "wins": 0
+      },
+      "context_notes": [
+       "The same head coach as the previous season (verified continuity record).",
+       "Returning production: 69% of the previous season's (PPA share).",
+       "Transfer portal: 9 in, 17 out.",
+       "These are context, not causes: no study here attributes the result to them. Injuries and availability are not recorded."
+      ]
+     }
+    },
+    "recap-2026-Ohio State": {
+     "id": "recap-2026-Ohio State",
+     "kind": "season_recap",
+     "institution": "College Football Analytics Institute",
+     "title": "Season Recap 2026: Ohio State",
+     "date": "2026-12-29",
+     "url": "https://landrumc16.github.io/College-Football-Analytics/season-recaps/2026.json",
+     "locator": "schools[Ohio State]",
+     "record_id": "season-recap:2026:Ohio State",
+     "values": [
+      0,
+      0.1,
+      0.1257,
+      0.13,
+      0.49,
+      0.49166666666666664,
+      0.5,
+      0.68,
+      0.683,
+      0.7,
+      0.97,
+      0.99,
+      0.9921,
+      1,
+      1.2,
+      1.22,
+      2,
+      3,
+      3.39,
+      3.4,
+      4,
+      5,
+      7,
+      8,
+      9.9,
+      10,
+      10.6,
+      10.62,
+      11,
+      12.6,
+      13,
+      16.9,
+      17,
+      17.2,
+      24.0,
+      24.9,
+      24.94,
+      25,
+      38,
+      49,
+      49.2,
+      50,
+      54,
+      68,
+      68.3,
+      70,
+      89,
+      97,
+      99,
+      99.2,
+      100,
+      138,
+      215,
+      422,
+      2026
+     ],
+     "facts": {
+      "summary": [
+       "The 8-4 regular season was worse than the preseason expectation of 9.9 wins (rated No. 1 before the season).",
+       "Against the program's previous 5 seasons (89% of regular-season games won), the record was worse than its recent standard of 10.6 wins.",
+       "Relative team quality declined: No. 1 of 138 by model rating before the season, No. 4 at the end of the regular season.",
+       "Schedule difficulty: No. 17 of 138 by average opponent rating."
+      ],
+      "headline": "Disappointing: worse than the preseason expectation and the program's recent standard.",
+      "context": {
+       "head_coach": "continuing",
+       "head_coaches_in_season": 1,
+       "returning_production": 0.683,
+       "roster_retention": 0.49166666666666664,
+       "transfers_in": 17,
+       "transfers_out": 38
+      },
+      "provenance": {
+       "preseason": "current_preseason",
+       "method": {
+        "current_preseason": "Calculated from the model's preseason ratings (the published season's priors) with the unchanged prediction function. It was not archived as a forecast before the season.",
+        "history_preseason": "Retrospective: preseason rating = 0.9847 + 0.4569 x the previous season's final rating, the carry-over prior of the historical walk-forward replay. Talent, returning-production and coaching terms were not part of that replay. No forecast was published for this season.",
+        "in_season": "Recalculated after each week from the results available at that point, with the unchanged rating and prediction functions. These are not archived forecasts."
+       }
+      },
+      "postseason": {
+       "games": [],
+       "losses": 0,
+       "pending": 0,
+       "wins": 0
+      },
+      "context_notes": [
+       "The same head coach as the previous season (verified continuity record).",
+       "Returning production: 68% of the previous season's (PPA share).",
+       "Transfer portal: 17 in, 38 out.",
+       "These are context, not causes: no study here attributes the result to them. Injuries and availability are not recorded."
+      ]
+     }
+    },
+    "recap-2026-Oregon": {
+     "id": "recap-2026-Oregon",
+     "kind": "season_recap",
+     "institution": "College Football Analytics Institute",
+     "title": "Season Recap 2026: Oregon",
+     "date": "2026-12-29",
+     "url": "https://landrumc16.github.io/College-Football-Analytics/season-recaps/2026.json",
+     "locator": "schools[Oregon]",
+     "record_id": "season-recap:2026:Oregon",
+     "values": [
+      0,
+      0.05,
+      0.0541,
+      0.1,
+      0.5,
+      0.52,
+      0.5221238938053098,
+      0.75,
+      0.753,
+      0.8,
+      0.98,
+      0.9803,
+      0.99,
+      0.9914,
+      1.0,
+      1.06,
+      1.1,
+      2,
+      2.6,
+      2.63,
+      3,
+      4,
+      5,
+      5.4,
+      8,
+      9,
+      10,
+      10.26,
+      10.29,
+      10.3,
+      13.7,
+      14,
+      15,
+      19.7,
+      20,
+      20.2,
+      20.21,
+      22,
+      23.0,
+      23.04,
+      31,
+      50,
+      52,
+      52.2,
+      54,
+      75,
+      75.3,
+      80,
+      86,
+      98,
+      99,
+      99.1,
+      100,
+      138,
+      246,
+      410,
+      2026
+     ],
+     "facts": {
+      "summary": [
+       "The 8-4 regular season was worse than the preseason expectation of 10.3 wins (rated No. 2 before the season).",
+       "Against the program's previous 5 seasons (86% of regular-season games won), the record was worse than its recent standard of 10.3 wins.",
+       "Relative team quality declined: No. 2 of 138 by model rating before the season, No. 10 at the end of the regular season.",
+       "Schedule difficulty: No. 22 of 138 by average opponent rating.",
+       "Postseason, counted separately: 0-0, 1 game still to play."
+      ],
+      "headline": "Disappointing: worse than the preseason expectation and the program's recent standard.",
+      "context": {
+       "head_coach": "continuing",
+       "head_coaches_in_season": 1,
+       "returning_production": 0.753,
+       "roster_retention": 0.5221238938053098,
+       "transfers_in": 15,
+       "transfers_out": 31
+      },
+      "provenance": {
+       "preseason": "current_preseason",
+       "method": {
+        "current_preseason": "Calculated from the model's preseason ratings (the published season's priors) with the unchanged prediction function. It was not archived as a forecast before the season.",
+        "history_preseason": "Retrospective: preseason rating = 0.9847 + 0.4569 x the previous season's final rating, the carry-over prior of the historical walk-forward replay. Talent, returning-production and coaching terms were not part of that replay. No forecast was published for this season.",
+        "in_season": "Recalculated after each week from the results available at that point, with the unchanged rating and prediction functions. These are not archived forecasts."
+       }
+      },
+      "postseason": {
+       "games": [
+        {
+         "date": "2026-12-30T02:00:00.000Z",
+         "label": "Valero Alamo Bowl",
+         "opponent": "Houston",
+         "result": null
+        }
+       ],
+       "losses": 0,
+       "pending": 1,
+       "wins": 0
+      },
+      "context_notes": [
+       "The same head coach as the previous season (verified continuity record).",
+       "Returning production: 75% of the previous season's (PPA share).",
+       "Transfer portal: 15 in, 31 out.",
+       "These are context, not causes: no study here attributes the result to them. Injuries and availability are not recorded."
+      ]
+     }
+    }
+   }
+  }
+ }
+}

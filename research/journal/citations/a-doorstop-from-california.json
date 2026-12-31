@@ -1,0 +1,501 @@
+{
+ "slug": "a-doorstop-from-california",
+ "versions": {
+  "1": {
+   "sha256": "636c3a5dffc5125454cbe6eb62f58906a2edbc0dc57ea6b768643e881865a11f",
+   "frozen_at": "2026-12-31",
+   "note": "Frozen 2026-12-31 from commit dd85d5b6bd7e, where this version entered the catalog",
+   "sources": {
+    "howards-rock/cemetery": {
+     "id": "howards-rock/cemetery",
+     "kind": "research_claim",
+     "status": "folklore",
+     "basis": null,
+     "text": "The popular belief that the name comes from the cemetery behind the stadium is not supported by Clemson's own accounts.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "The Clemson Insider",
+       "title": "Setting the record straight",
+       "date": "2015-01-07",
+       "url": "https://www.theclemsoninsider.com/2015/01/07/setting-the-record-straight/",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "The Clemson Insider",
+       "access": "search extract (manual study)",
+       "id": "insider-2015",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Clemson Athletics",
+       "title": "Clemson Traditions",
+       "date": "n.d.",
+       "url": "https://clemsontigers.com/clemson-traditions/",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Clemson University",
+       "access": "search extract (manual study)",
+       "id": "tigers-traditions",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:howards-rock#cemetery",
+     "record": "research/journal/research/howards-rock.json"
+    },
+    "howards-rock/death-valley-name": {
+     "id": "howards-rock/death-valley-name",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "official_record",
+     "text": "Clemson's athletics department credits the Death Valley name to Lonnie McMillian, Presbyterian College's coach in the 1940s, whose teams opened their seasons at Clemson.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1940
+     ],
+     "sources": [
+      {
+       "institution": "Clemson Athletics",
+       "title": "Clemson Traditions",
+       "date": "n.d.",
+       "url": "https://clemsontigers.com/clemson-traditions/",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Clemson University",
+       "access": "search extract (manual study)",
+       "id": "tigers-traditions",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Clemson Athletics",
+       "title": "Game Program Feature: The Last Word",
+       "date": "n.d.",
+       "url": "https://clemsontigers.com/clemson-football-game-program-feature-the-last-word-2/",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Clemson University",
+       "access": "search extract (manual study)",
+       "id": "tigers-program",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:howards-rock#death-valley-name",
+     "record": "research/journal/research/howards-rock.json"
+    },
+    "howards-rock/debut": {
+     "id": "howards-rock/debut",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "The rock was first in place on September 24, 1966, when Clemson came back from 18 points down to beat Virginia 40-35; the players did not rub it that day.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      24,
+      1966,
+      18,
+      40,
+      35
+     ],
+     "sources": [
+      {
+       "institution": "Clemson Athletics",
+       "title": "Clemson Howard's Rock",
+       "date": "n.d.",
+       "url": "https://clemsontigers.com/clemson-howards-rock/",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Clemson University",
+       "access": "search extract (manual study)",
+       "id": "tigers-rock",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Wikipedia",
+       "title": "Howard's Rock",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Howard's_Rock",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-rock",
+       "register": "approved",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:howards-rock#debut",
+     "record": "research/journal/research/howards-rock.json"
+    },
+    "howards-rock/doorstop": {
+     "id": "howards-rock/doorstop",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Howard used the rock as a doorstop until 1966, when he told booster Gene Willimon to get it out of his office; Willimon set it on a pedestal at the top of the hill in the east end zone.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1966
+     ],
+     "sources": [
+      {
+       "institution": "Clemson Athletics",
+       "title": "Clemson Howard's Rock",
+       "date": "n.d.",
+       "url": "https://clemsontigers.com/clemson-howards-rock/",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Clemson University",
+       "access": "search extract (manual study)",
+       "id": "tigers-rock",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Wikipedia",
+       "title": "Howard's Rock",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Howard's_Rock",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-rock",
+       "register": "approved",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:howards-rock#doorstop",
+     "record": "research/journal/research/howards-rock.json"
+    },
+    "howards-rock/interruption": {
+     "id": "howards-rock/interruption",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "When Hootie Ingram became coach in 1970 he moved the entrance to the west end zone; after about two and a half seasons the players voted to return to the hill before the 1972 South Carolina game.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1970,
+      1972
+     ],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Howard's Rock",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Howard's_Rock",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-rock",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Clemson Athletics",
+       "title": "Clemson Howard's Rock",
+       "date": "n.d.",
+       "url": "https://clemsontigers.com/clemson-howards-rock/",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Clemson University",
+       "access": "search extract (manual study)",
+       "id": "tigers-rock",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:howards-rock#interruption",
+     "record": "research/journal/research/howards-rock.json"
+    },
+    "howards-rock/name-why": {
+     "id": "howards-rock/name-why",
+     "kind": "research_claim",
+     "status": "disputed",
+     "basis": null,
+     "text": "Why McMillian used the name is told two ways: his teams' beatings there, or the early-season heat; Presbyterian College's account gives the heat.",
+     "variants": [
+      {
+       "source": "tigers-traditions",
+       "says": "his teams were beaten there"
+      },
+      {
+       "source": "tigers-program",
+       "says": "the heat of early-season games, in Presbyterian College's account"
+      }
+     ],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Clemson Athletics",
+       "title": "Clemson Traditions",
+       "date": "n.d.",
+       "url": "https://clemsontigers.com/clemson-traditions/",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Clemson University",
+       "access": "search extract (manual study)",
+       "id": "tigers-traditions",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Clemson Athletics",
+       "title": "Game Program Feature: The Last Word",
+       "date": "n.d.",
+       "url": "https://clemsontigers.com/clemson-football-game-program-feature-the-last-word-2/",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Clemson University",
+       "access": "search extract (manual study)",
+       "id": "tigers-program",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:howards-rock#name-why",
+     "record": "research/journal/research/howards-rock.json"
+    },
+    "howards-rock/origin": {
+     "id": "howards-rock/origin",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Samuel Columbus Jones, a Clemson alumnus, picked up a rock beside the road in Death Valley, California, and gave it to coach Frank Howard as a joke on the stadium's nickname.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Clemson University",
+       "title": "Traditions",
+       "date": "n.d.",
+       "url": "https://www.clemson.edu/about/traditions.html",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Clemson University",
+       "access": "search extract (manual study)",
+       "id": "clemson-traditions",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Wikipedia",
+       "title": "Howard's Rock",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Howard's_Rock",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-rock",
+       "register": "approved",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:howards-rock#origin",
+     "record": "research/journal/research/howards-rock.json"
+    },
+    "howards-rock/rubbing": {
+     "id": "howards-rock/rubbing",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Rubbing the rock began before the Wake Forest game of September 23, 1967, which Clemson won 23-6, after Howard said players could rub it only if they would give 110 percent.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      23,
+      1967,
+      6,
+      110
+     ],
+     "sources": [
+      {
+       "institution": "Clemson Athletics",
+       "title": "Clemson Howard's Rock",
+       "date": "n.d.",
+       "url": "https://clemsontigers.com/clemson-howards-rock/",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Clemson University",
+       "access": "search extract (manual study)",
+       "id": "tigers-rock",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Wikipedia",
+       "title": "Howard's Rock",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Howard's_Rock",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-rock",
+       "register": "approved",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:howards-rock#rubbing",
+     "record": "research/journal/research/howards-rock.json"
+    },
+    "howards-rock/two-rocks": {
+     "id": "howards-rock/two-rocks",
+     "kind": "research_claim",
+     "status": "unresolved",
+     "basis": null,
+     "text": "One university magazine account says Jones brought back two rocks, and the whereabouts of the second is unknown.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Clemson World",
+       "title": "Landmarks and Legends",
+       "date": "2022",
+       "url": "https://clemson.world/archive/landmarks-legends-summer-2022/",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Clemson University",
+       "access": "search extract (manual study)",
+       "id": "clemson-world-2022",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:howards-rock#two-rocks",
+     "record": "research/journal/research/howards-rock.json"
+    },
+    "howards-rock/vandalism": {
+     "id": "howards-rock/vandalism",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "The rock was vandalized in June 2013, with damage valued at more than $10,000.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      2013,
+      10000
+     ],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Howard's Rock",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Howard's_Rock",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-rock",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Clemson Athletics",
+       "title": "Clemson Howard's Rock",
+       "date": "n.d.",
+       "url": "https://clemsontigers.com/clemson-howards-rock/",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Clemson University",
+       "access": "search extract (manual study)",
+       "id": "tigers-rock",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:howards-rock#vandalism",
+     "record": "research/journal/research/howards-rock.json"
+    },
+    "howards-rock/when-given": {
+     "id": "howards-rock/when-given",
+     "kind": "research_claim",
+     "status": "disputed",
+     "basis": null,
+     "text": "The gift is dated to the early 1960s by one account and the mid-1960s by another.",
+     "variants": [
+      {
+       "source": "wiki-rock",
+       "says": "early 1960s"
+      },
+      {
+       "source": "tigers-rock",
+       "says": "mid-1960s"
+      }
+     ],
+     "quote": null,
+     "values": [
+      1960
+     ],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Howard's Rock",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Howard's_Rock",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-rock",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Clemson Athletics",
+       "title": "Clemson Howard's Rock",
+       "date": "n.d.",
+       "url": "https://clemsontigers.com/clemson-howards-rock/",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Clemson University",
+       "access": "search extract (manual study)",
+       "id": "tigers-rock",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:howards-rock#when-given",
+     "record": "research/journal/research/howards-rock.json"
+    }
+   }
+  }
+ }
+}

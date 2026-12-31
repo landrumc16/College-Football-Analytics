@@ -1,0 +1,434 @@
+{
+ "slug": "written-in-a-hotel-room",
+ "versions": {
+  "1": {
+   "sha256": "f973542f54814c202eef73a80cf949f71114182a6709361e81fce851602df856",
+   "frozen_at": "2026-12-31",
+   "note": "Frozen 2026-12-31 from commit dd85d5b6bd7e, where this version entered the catalog",
+   "sources": {
+    "rocky-top/anderson": {
+     "id": "rocky-top/anderson",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Lynn Anderson's 1970 recording reached No. 17 on the country chart.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1970,
+      17
+     ],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Rocky Top",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Rocky_Top",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-rocky",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Parade",
+       "title": "1967 Country Song, Written in 15 Minutes in a Tennessee Inn, Is Still a Beloved Hit",
+       "date": "2026",
+       "url": "https://parade.com/entertainment/1967-country-song-written-in-15-minutes-in-a-tennessee-inn-is-still-a-beloved-hit-59-years-later",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "Parade",
+       "access": "search extract (manual study)",
+       "id": "parade",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:rocky-top#anderson",
+     "record": "research/journal/research/rocky-top.json"
+    },
+    "rocky-top/band-1972": {
+     "id": "rocky-top/band-1972",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "official_record",
+     "text": "The Pride of the Southland Band first played it at the 1972 Alabama game.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1972
+     ],
+     "sources": [
+      {
+       "institution": "University of Tennessee Libraries",
+       "title": "Rocky Top (Volopedia)",
+       "date": "n.d.",
+       "url": "https://volopedia.lib.utk.edu/entries/rocky-top/",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Tennessee",
+       "access": "search extract (manual study)",
+       "id": "volopedia",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Torchbearer (University of Tennessee)",
+       "title": "50 Years of 'Rocky Top'",
+       "date": "2022-10",
+       "url": "https://torchbearer.utk.edu/2022/10/50-years-of-rocky-top/",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Tennessee",
+       "access": "search extract (manual study)",
+       "id": "torchbearer-2022",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:rocky-top#band-1972",
+     "record": "research/journal/research/rocky-top.json"
+    },
+    "rocky-top/minutes": {
+     "id": "rocky-top/minutes",
+     "kind": "research_claim",
+     "status": "disputed",
+     "basis": null,
+     "text": "Accounts of how long it took range from about ten minutes to fifteen.",
+     "variants": [
+      {
+       "source": "wiki-rocky",
+       "says": "about ten minutes"
+      },
+      {
+       "source": "parade",
+       "says": "fifteen minutes"
+      }
+     ],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Rocky Top",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Rocky_Top",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-rocky",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Parade",
+       "title": "1967 Country Song, Written in 15 Minutes in a Tennessee Inn, Is Still a Beloved Hit",
+       "date": "2026",
+       "url": "https://parade.com/entertainment/1967-country-song-written-in-15-minutes-in-a-tennessee-inn-is-still-a-beloved-hit-59-years-later",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "Parade",
+       "access": "search extract (manual study)",
+       "id": "parade",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:rocky-top#minutes",
+     "record": "research/journal/research/rocky-top.json"
+    },
+    "rocky-top/not-about-ut": {
+     "id": "rocky-top/not-about-ut",
+     "kind": "research_claim",
+     "status": "interpretation",
+     "basis": null,
+     "text": "The song is about a mountain hideaway, not the university; nothing in it mentions football.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Rocky Top",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Rocky_Top",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-rocky",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "University of Tennessee Libraries",
+       "title": "Rocky Top (Volopedia)",
+       "date": "n.d.",
+       "url": "https://volopedia.lib.utk.edu/entries/rocky-top/",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Tennessee",
+       "access": "search extract (manual study)",
+       "id": "volopedia",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:rocky-top#not-about-ut",
+     "record": "research/journal/research/rocky-top.json"
+    },
+    "rocky-top/osborne": {
+     "id": "rocky-top/osborne",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "The Osborne Brothers recorded it first, late in 1967; their version peaked at No. 33 on the country chart.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1967,
+      33
+     ],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Rocky Top",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Rocky_Top",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-rocky",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "WBIR",
+       "title": "58 years of 'Rocky Top'",
+       "date": "2025",
+       "url": "https://www.wbir.com/article/sports/college/vols/rocky-top-58-anniversary-song-vols-tennessee/51-587f52b0-26f7-420d-a1b8-cff3c3ca7ff0",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "TEGNA",
+       "access": "search extract (manual study)",
+       "id": "wbir",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:rocky-top#osborne",
+     "record": "research/journal/research/rocky-top.json"
+    },
+    "rocky-top/rights": {
+     "id": "rocky-top/rights",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "The Bryant family's House of Bryant holds the rights and licenses the song to the university.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Rocky Top",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Rocky_Top",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-rocky",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Torchbearer (University of Tennessee)",
+       "title": "50 Years of 'Rocky Top'",
+       "date": "2022-10",
+       "url": "https://torchbearer.utk.edu/2022/10/50-years-of-rocky-top/",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Tennessee",
+       "access": "search extract (manual study)",
+       "id": "torchbearer-2022",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:rocky-top#rights",
+     "record": "research/journal/research/rocky-top.json"
+    },
+    "rocky-top/state-song": {
+     "id": "rocky-top/state-song",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Tennessee made it an official state song in 1982.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1982
+     ],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Rocky Top",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Rocky_Top",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-rocky",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "University of Tennessee Libraries",
+       "title": "Rocky Top (Volopedia)",
+       "date": "n.d.",
+       "url": "https://volopedia.lib.utk.edu/entries/rocky-top/",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Tennessee",
+       "access": "search extract (manual study)",
+       "id": "volopedia",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:rocky-top#state-song",
+     "record": "research/journal/research/rocky-top.json"
+    },
+    "rocky-top/who-chose": {
+     "id": "rocky-top/who-chose",
+     "kind": "research_claim",
+     "status": "disputed",
+     "basis": null,
+     "text": "University accounts credit band director W. J. Julian; a newspaper account says Julian was reluctant and his assistant, Barry MacDonald, insisted, and that it was first played within a halftime drill.",
+     "variants": [
+      {
+       "source": "volopedia",
+       "says": "director W. J. Julian introduced it"
+      },
+      {
+       "source": "wiki-rocky",
+       "says": "assistant Barry MacDonald insisted over Julian's reluctance, per the Knoxville News Sentinel"
+      }
+     ],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "University of Tennessee Libraries",
+       "title": "Rocky Top (Volopedia)",
+       "date": "n.d.",
+       "url": "https://volopedia.lib.utk.edu/entries/rocky-top/",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Tennessee",
+       "access": "search extract (manual study)",
+       "id": "volopedia",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Wikipedia",
+       "title": "Rocky Top",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Rocky_Top",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-rocky",
+       "register": "approved",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:rocky-top#who-chose",
+     "record": "research/journal/research/rocky-top.json"
+    },
+    "rocky-top/written": {
+     "id": "rocky-top/written",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Felice and Boudleaux Bryant wrote the song in 1967 at the Gatlinburg Inn, as a break from writing slow songs for an Archie Campbell project.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1967
+     ],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Rocky Top",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Rocky_Top",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-rocky",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "WBIR",
+       "title": "58 years of 'Rocky Top'",
+       "date": "2025",
+       "url": "https://www.wbir.com/article/sports/college/vols/rocky-top-58-anniversary-song-vols-tennessee/51-587f52b0-26f7-420d-a1b8-cff3c3ca7ff0",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "TEGNA",
+       "access": "search extract (manual study)",
+       "id": "wbir",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "University of Tennessee Libraries",
+       "title": "Rocky Top (Volopedia)",
+       "date": "n.d.",
+       "url": "https://volopedia.lib.utk.edu/entries/rocky-top/",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Tennessee",
+       "access": "search extract (manual study)",
+       "id": "volopedia",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:rocky-top#written",
+     "record": "research/journal/research/rocky-top.json"
+    }
+   }
+  }
+ }
+}
