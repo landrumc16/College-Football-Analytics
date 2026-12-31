@@ -1,0 +1,390 @@
+{
+ "slug": "then-the-chariots",
+ "versions": {
+  "3": {
+   "sha256": "413f36199aa22e344492884648bb5b2427373b21f279401df0c190220045d225",
+   "frozen_at": "2026-12-30",
+   "note": "Frozen 2026-12-31 from commit c11ffdb1a1bc, where this version entered the catalog",
+   "sources": {
+    "rose-bowl-1902/chariots": {
+     "id": "rose-bowl-1902/chariots",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "After the lopsided game the Tournament replaced football with other events, including Roman-style chariot races, and football did not return until January 1, 1916.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1,
+      1916
+     ],
+     "sources": [
+      {
+       "institution": "Pasadena Tournament of Roses",
+       "title": "Rose Bowl Game History",
+       "date": "n.d. (current page)",
+       "url": "https://tournamentofroses.com/about/rose-bowl-game-history/",
+       "locator": "About: Rose Bowl Game History",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Pasadena Tournament of Roses",
+       "access": "search extract (manual study)",
+       "id": "tor",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Wikipedia",
+       "title": "1902 Rose Bowl",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/1902_Rose_Bowl",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-1902",
+       "register": "approved",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:rose-bowl-1902#chariots",
+     "record": "research/journal/research/rose-bowl-1902.json"
+    },
+    "rose-bowl-1902/conceded": {
+     "id": "rose-bowl-1902/conceded",
+     "kind": "research_claim",
+     "status": "unresolved",
+     "basis": null,
+     "text": "By one account Stanford conceded with about eight minutes left to play.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "1902 Rose Bowl",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/1902_Rose_Bowl",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-1902",
+       "register": "approved",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:rose-bowl-1902#conceded",
+     "record": "research/journal/research/rose-bowl-1902.json"
+    },
+    "rose-bowl-1902/crowd": {
+     "id": "rose-bowl-1902/crowd",
+     "kind": "research_claim",
+     "status": "disputed",
+     "basis": null,
+     "text": "Attendance is given as 8,000 in Michigan's records and 8,500 by Stanford.",
+     "variants": [
+      {
+       "source": "bentley-1902",
+       "says": "8,000"
+      },
+      {
+       "source": "stanford-guide",
+       "says": "8,500"
+      }
+     ],
+     "quote": null,
+     "values": [
+      8000,
+      8500
+     ],
+     "sources": [
+      {
+       "institution": "Bentley Historical Library, University of Michigan",
+       "title": "1902 Rose Bowl",
+       "date": "n.d. (archived athletics history)",
+       "url": "https://bentley.umich.edu/athdept/football/bowls/1902rose.htm",
+       "locator": "1902 Rose Bowl page",
+       "kind": "archival",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Michigan",
+       "access": "search extract (independent fact-check, 2026-12-30)",
+       "id": "bentley-1902",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Stanford Athletics",
+       "title": "Stanford football media guide, bowl history",
+       "date": "n.d.",
+       "url": "https://stanford_ftp.sidearmsports.com/custompages/old_site/pdf/m-footbl/fb-media-guide-155-166.pdf",
+       "locator": "media guide pp. 155-166",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Stanford University",
+       "access": "search extract (independent fact-check, 2026-12-30)",
+       "id": "stanford-guide",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:rose-bowl-1902#crowd",
+     "record": "research/journal/research/rose-bowl-1902.json"
+    },
+    "rose-bowl-1902/date-variant": {
+     "id": "rose-bowl-1902/date-variant",
+     "kind": "research_claim",
+     "status": "disputed",
+     "basis": null,
+     "text": "One Michigan athletics page dates the game January 2, 1902.",
+     "variants": [
+      {
+       "source": "wiki-1902",
+       "says": "January 1, 1902"
+      },
+      {
+       "source": "mgoblue-2019",
+       "says": "January 2, 1902"
+      }
+     ],
+     "quote": null,
+     "values": [
+      2,
+      1902,
+      1
+     ],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "1902 Rose Bowl",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/1902_Rose_Bowl",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-1902",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Michigan Athletics",
+       "title": "150 Years of College Football: Choosing the Best of the Leaders and Best",
+       "date": "2019-09-27",
+       "url": "https://mgoblue.com/news/2019/9/27/150-years-of-college-football-choosing-the-best-of-the-leaders-and-best",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Michigan",
+       "access": "search extract (manual study)",
+       "id": "mgoblue-2019",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:rose-bowl-1902#date-variant",
+     "record": "research/journal/research/rose-bowl-1902.json"
+    },
+    "rose-bowl-1902/invitation": {
+     "id": "rose-bowl-1902/invitation",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "official_record",
+     "text": "The Tournament's president, James Wagner, began the correspondence that brought Michigan to Pasadena.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Michigan Athletics",
+       "title": "Michigan's Bowl History (2026 football media guide)",
+       "date": "2026-09-18",
+       "url": "https://mgoblue.com/documents/download/2026/9/18/2026-fbl-media-guide-bowl-history.pdf",
+       "locator": "Bowl history: 1902 Rose Bowl",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Michigan",
+       "access": "search extract (manual study)",
+       "id": "mgoblue-2026",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:rose-bowl-1902#invitation",
+     "record": "research/journal/research/rose-bowl-1902.json"
+    },
+    "rose-bowl-1902/pam-555": {
+     "id": "rose-bowl-1902/pam-555",
+     "kind": "research_claim",
+     "status": "unresolved",
+     "basis": null,
+     "text": "A Michigan history exhibit gives Yost's point-a-minute teams 555-0, a figure not reconciled with the season record.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      555,
+      0
+     ],
+     "sources": [
+      {
+       "institution": "University of Michigan, Department of History (Go Blue exhibit)",
+       "title": "Fielding Harris Yost",
+       "date": "n.d.",
+       "url": "https://michiganintheworld.history.lsa.umich.edu/michiganathletics/exhibits/show/key-players/fielding-harris-yost",
+       "locator": "Key Players: Fielding Harris Yost",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Michigan",
+       "access": "search extract (manual study)",
+       "id": "goblue-exhibit",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:rose-bowl-1902#pam-555",
+     "record": "research/journal/research/rose-bowl-1902.json"
+    },
+    "rose-bowl-1902/pam-totals": {
+     "id": "rose-bowl-1902/pam-totals",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "The 1901 Point-a-Minute team arrived having outscored its regular-season opponents 501-0 and finished the season 550-0 after the 49-0 Rose Bowl.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1901,
+      501,
+      550,
+      0,
+      49
+     ],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "1901 Michigan Wolverines football team",
+       "date": "current revision, read 2026-12-30",
+       "url": "https://en.wikipedia.org/wiki/1901_Michigan_Wolverines_football_team",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (independent fact-check, 2026-12-30)",
+       "id": "wiki-1901",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Bentley Historical Library, University of Michigan",
+       "title": "1901 Football Team",
+       "date": "n.d. (archived athletics history)",
+       "url": "https://bentley.umich.edu/athdept/football/fbteam/1901fbt.htm",
+       "locator": "1901 team page",
+       "kind": "archival",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Michigan",
+       "access": "search extract (independent fact-check, 2026-12-30)",
+       "id": "bentley-1901",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:rose-bowl-1902#pam-totals",
+     "record": "research/journal/research/rose-bowl-1902.json"
+    },
+    "rose-bowl-1902/result": {
+     "id": "rose-bowl-1902/result",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Michigan, coached by Fielding Yost, beat Stanford 49-0 at Tournament Park in Pasadena on January 1, 1902, in the game now counted as the first Rose Bowl.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      49,
+      0,
+      1,
+      1902
+     ],
+     "sources": [
+      {
+       "institution": "Pasadena Tournament of Roses",
+       "title": "Rose Bowl Game History",
+       "date": "n.d. (current page)",
+       "url": "https://tournamentofroses.com/about/rose-bowl-game-history/",
+       "locator": "About: Rose Bowl Game History",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Pasadena Tournament of Roses",
+       "access": "search extract (manual study)",
+       "id": "tor",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Bentley Historical Library, University of Michigan",
+       "title": "Michigan's Bowl Game History",
+       "date": "n.d. (archived athletics history)",
+       "url": "https://bentley.umich.edu/athdept/football/bowls/index.html",
+       "locator": "Bowl games: 1902",
+       "kind": "archival",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Michigan",
+       "access": "search extract (manual study)",
+       "id": "bentley-bowls",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Wikipedia",
+       "title": "1902 Rose Bowl",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/1902_Rose_Bowl",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-1902",
+       "register": "approved",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:rose-bowl-1902#result",
+     "record": "research/journal/research/rose-bowl-1902.json"
+    },
+    "rose-bowl-1902/why-dropped": {
+     "id": "rose-bowl-1902/why-dropped",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "official_record",
+     "text": "Michigan's athletics history says the Tournament association concluded that so wide a score would make an annual game unappealing to spectators.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Bentley Historical Library, University of Michigan",
+       "title": "1902 Rose Bowl",
+       "date": "n.d. (archived athletics history)",
+       "url": "https://bentley.umich.edu/athdept/football/bowls/1902rose.htm",
+       "locator": "1902 Rose Bowl page",
+       "kind": "archival",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Michigan",
+       "access": "search extract (independent fact-check, 2026-12-30)",
+       "id": "bentley-1902",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:rose-bowl-1902#why-dropped",
+     "record": "research/journal/research/rose-bowl-1902.json"
+    }
+   }
+  }
+ }
+}

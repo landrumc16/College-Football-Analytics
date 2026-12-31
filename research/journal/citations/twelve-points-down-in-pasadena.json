@@ -1,0 +1,330 @@
+{
+ "slug": "twelve-points-down-in-pasadena",
+ "versions": {
+  "2": {
+   "sha256": "d0e4094a2a20e0dc8817c1130dfe104b198fdb207e48ceb5ee828d3c6cd85387",
+   "frozen_at": "2026-12-30",
+   "note": "Frozen 2026-12-31 from commit 8ab181b795fb, where this version entered the catalog",
+   "sources": {
+    "rose-bowl-1926/brown": {
+     "id": "rose-bowl-1926/brown",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Johnny Mack Brown scored two of Alabama's touchdowns, one on a long pass from Grant Gillis, and later became a Hollywood Western star.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "1926 Rose Bowl",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/1926_Rose_Bowl",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-1926",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "AL.com",
+       "title": "How Johnny Mack Brown went from the 1926 Rose Bowl to Hollywood star",
+       "date": "2025-12",
+       "url": "https://www.al.com/life/2025/12/how-this-crimson-tide-standout-went-from-alabamas-1926-rose-bowl-to-hollywood-star.html",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "Alabama Media Group",
+       "access": "search extract (manual study)",
+       "id": "alcom-2025",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:rose-bowl-1926#brown",
+     "record": "research/journal/research/rose-bowl-1926.json"
+    },
+    "rose-bowl-1926/comeback": {
+     "id": "rose-bowl-1926/comeback",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Washington led 12-0 at halftime; Alabama scored three touchdowns in less than seven minutes of the third quarter to lead 20-12, and Washington's late touchdown left it one point short.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      12,
+      0,
+      20
+     ],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "1926 Rose Bowl",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/1926_Rose_Bowl",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-1926",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "AL.com",
+       "title": "Remember the Rose Bowl: Alabama's 1926 win vs. Washington put Southern football on national map",
+       "date": "2016-12",
+       "url": "https://www.al.com/sports/2016/12/remember_the_rose_bowl_1926_wi.html",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "Alabama Media Group",
+       "access": "search extract (manual study)",
+       "id": "alcom-2016",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:rose-bowl-1926#comeback",
+     "record": "research/journal/research/rose-bowl-1926.json"
+    },
+    "rose-bowl-1926/first-southern": {
+     "id": "rose-bowl-1926/first-southern",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Alabama was the first Southern team to play in the Rose Bowl.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "1925 Alabama Crimson Tide football team",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/1925_Alabama_Crimson_Tide_football_team",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-1925",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "AL.com",
+       "title": "Remember the Rose Bowl: Alabama's 1926 win vs. Washington put Southern football on national map",
+       "date": "2016-12",
+       "url": "https://www.al.com/sports/2016/12/remember_the_rose_bowl_1926_wi.html",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "Alabama Media Group",
+       "access": "search extract (manual study)",
+       "id": "alcom-2016",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:rose-bowl-1926#first-southern",
+     "record": "research/journal/research/rose-bowl-1926.json"
+    },
+    "rose-bowl-1926/meaning": {
+     "id": "rose-bowl-1926/meaning",
+     "kind": "research_claim",
+     "status": "interpretation",
+     "basis": null,
+     "text": "The Encyclopedia of Alabama writes that many Alabamians and Southerners remember the game as restoring a measure of pride to the region.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Encyclopedia of Alabama",
+       "title": "Rose Bowl of 1926",
+       "date": "n.d. (current entry)",
+       "url": "https://encyclopediaofalabama.org/article/rose-bowl-of-1926/",
+       "locator": "encyclopedia entry",
+       "kind": "reference",
+       "restriction": "BOOK",
+       "publisher": "Encyclopedia of Alabama",
+       "access": "search extract (manual study)",
+       "id": "eoa",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:rose-bowl-1926#meaning",
+     "record": "research/journal/research/rose-bowl-1926.json"
+    },
+    "rose-bowl-1926/pass-length": {
+     "id": "rose-bowl-1926/pass-length",
+     "kind": "research_claim",
+     "status": "disputed",
+     "basis": null,
+     "text": "The Gillis-to-Brown touchdown pass is given as 59 yards in later accounts and 60 in the Birmingham News report of the game.",
+     "variants": [
+      {
+       "source": "wiki-1926",
+       "says": "59 yards"
+      },
+      {
+       "source": "bham-news",
+       "says": "60 yards"
+      }
+     ],
+     "quote": null,
+     "values": [
+      59,
+      60
+     ],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "1926 Rose Bowl",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/1926_Rose_Bowl",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-1926",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "AL.com (reprinting The Birmingham News)",
+       "title": "Read the original Birmingham News story of Alabama's 1926 Rose Bowl win",
+       "date": "2016-12",
+       "url": "https://www.al.com/sports/2016/12/read_the_original_birmingham_n.html",
+       "locator": "reprinted game story",
+       "kind": "contemporary",
+       "restriction": "NEWS",
+       "publisher": "Alabama Media Group",
+       "access": "search extract (independent fact-check, 2026-12-30)",
+       "id": "bham-news",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:rose-bowl-1926#pass-length",
+     "record": "research/journal/research/rose-bowl-1926.json"
+    },
+    "rose-bowl-1926/result": {
+     "id": "rose-bowl-1926/result",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Alabama, coached by Wallace Wade, beat Washington 20-19 in the Rose Bowl in Pasadena on January 1, 1926.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      20,
+      19,
+      1,
+      1926
+     ],
+     "sources": [
+      {
+       "institution": "Encyclopedia of Alabama",
+       "title": "Rose Bowl of 1926",
+       "date": "n.d. (current entry)",
+       "url": "https://encyclopediaofalabama.org/article/rose-bowl-of-1926/",
+       "locator": "encyclopedia entry",
+       "kind": "reference",
+       "restriction": "BOOK",
+       "publisher": "Encyclopedia of Alabama",
+       "access": "search extract (manual study)",
+       "id": "eoa",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Wikipedia",
+       "title": "1926 Rose Bowl",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/1926_Rose_Bowl",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-1926",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "AL.com",
+       "title": "Remember the Rose Bowl: Alabama's 1926 win vs. Washington put Southern football on national map",
+       "date": "2016-12",
+       "url": "https://www.al.com/sports/2016/12/remember_the_rose_bowl_1926_wi.html",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "Alabama Media Group",
+       "access": "search extract (manual study)",
+       "id": "alcom-2016",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:rose-bowl-1926#result",
+     "record": "research/journal/research/rose-bowl-1926.json"
+    },
+    "rose-bowl-1926/unbeaten": {
+     "id": "rose-bowl-1926/unbeaten",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "The win completed an unbeaten 10-0 season.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      10,
+      0
+     ],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "1925 Alabama Crimson Tide football team",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/1925_Alabama_Crimson_Tide_football_team",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-1925",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "AL.com",
+       "title": "Remember the Rose Bowl: Alabama's 1926 win vs. Washington put Southern football on national map",
+       "date": "2016-12",
+       "url": "https://www.al.com/sports/2016/12/remember_the_rose_bowl_1926_wi.html",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "Alabama Media Group",
+       "access": "search extract (manual study)",
+       "id": "alcom-2016",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:rose-bowl-1926#unbeaten",
+     "record": "research/journal/research/rose-bowl-1926.json"
+    }
+   }
+  }
+ }
+}

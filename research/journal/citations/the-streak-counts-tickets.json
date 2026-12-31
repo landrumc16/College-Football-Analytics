@@ -1,0 +1,464 @@
+{
+ "slug": "the-streak-counts-tickets",
+ "versions": {
+  "1": {
+   "sha256": "88eef4e1ee3e4bb16853479a060dd7e3321584f6e7b806e4209a18734946242f",
+   "frozen_at": "2026-12-31",
+   "note": "Frozen 2026-12-31 from commit dd85d5b6bd7e, where this version entered the catalog",
+   "sources": {
+    "nebraska-sellouts/400th": {
+     "id": "nebraska-sellouts/400th",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "The 400th consecutive sellout was the September 20, 2024 game against Illinois, an overtime loss.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      400,
+      20,
+      2024
+     ],
+     "sources": [
+      {
+       "institution": "Nebraska Public Media",
+       "title": "Husker football will celebrate 400th consecutive sellout Friday night",
+       "date": "2024-09",
+       "url": "https://nebraskapublicmedia.org/en/news/news-articles/husker-football-will-celebrate-400th-consecutive-sellout-friday-night/",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "Nebraska Public Media",
+       "access": "search extract (manual study)",
+       "id": "npm-2024",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Sports Illustrated (On SI)",
+       "title": "Dave Feit: The Nebraska Football Sellout Streak at 400",
+       "date": "2024",
+       "url": "https://www.si.com/college/nebraska/football/dave-feit-the-huskers-home-sellout-streak-at-400-memorial-stadium",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "Sports Illustrated",
+       "access": "search extract (manual study)",
+       "id": "si-feit",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:nebraska-sellouts#400th",
+     "record": "research/journal/research/nebraska-sellouts.json"
+    },
+    "nebraska-sellouts/bulk": {
+     "id": "nebraska-sellouts/bulk",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Nebraska has at times kept the streak alive by selling blocks of tickets in bulk, and scanned-ticket counts in some recent seasons ran well below capacity.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Nebraska Cornhuskers football sellout streak",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Nebraska_Cornhuskers_football_sellout_streak",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-streak",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Sports Illustrated (On SI)",
+       "title": "Dave Feit: The Nebraska Football Sellout Streak at 400",
+       "date": "2024",
+       "url": "https://www.si.com/college/nebraska/football/dave-feit-the-huskers-home-sellout-streak-at-400-memorial-stadium",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "Sports Illustrated",
+       "access": "search extract (manual study)",
+       "id": "si-feit",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:nebraska-sellouts#bulk",
+     "record": "research/journal/research/nebraska-sellouts.json"
+    },
+    "nebraska-sellouts/count-varies": {
+     "id": "nebraska-sellouts/count-varies",
+     "kind": "research_claim",
+     "status": "interpretation",
+     "basis": null,
+     "text": "Running totals differ by source and date of writing, so the current count is given here only as more than 400.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      400
+     ],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Memorial Stadium (Lincoln)",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Memorial_Stadium_(Lincoln)",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-stadium",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Wikipedia",
+       "title": "Nebraska Cornhuskers football sellout streak",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Nebraska_Cornhuskers_football_sellout_streak",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-streak",
+       "register": "approved",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:nebraska-sellouts#count-varies",
+     "record": "research/journal/research/nebraska-sellouts.json"
+    },
+    "nebraska-sellouts/crowd-1962": {
+     "id": "nebraska-sellouts/crowd-1962",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "The first game of the streak drew 36,501.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      36501
+     ],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Nebraska Cornhuskers football sellout streak",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Nebraska_Cornhuskers_football_sellout_streak",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-streak",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Omaha World-Herald",
+       "title": "Nebraska football sellout streak",
+       "date": "n.d.",
+       "url": "https://dataomaha.com/huskers/history/sellouts",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "Omaha World-Herald",
+       "access": "search extract (manual study)",
+       "id": "owh-sellouts",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:nebraska-sellouts#crowd-1962",
+     "record": "research/journal/research/nebraska-sellouts.json"
+    },
+    "nebraska-sellouts/definition": {
+     "id": "nebraska-sellouts/definition",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "A game counts as a sellout when every available ticket is sold, whether or not it is used; the streak has never measured attendance.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Sports Illustrated (On SI)",
+       "title": "Dave Feit: The Nebraska Football Sellout Streak at 400",
+       "date": "2024",
+       "url": "https://www.si.com/college/nebraska/football/dave-feit-the-huskers-home-sellout-streak-at-400-memorial-stadium",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "Sports Illustrated",
+       "access": "search extract (manual study)",
+       "id": "si-feit",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Wikipedia",
+       "title": "Nebraska Cornhuskers football sellout streak",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Nebraska_Cornhuskers_football_sellout_streak",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-streak",
+       "register": "approved",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:nebraska-sellouts#definition",
+     "record": "research/journal/research/nebraska-sellouts.json"
+    },
+    "nebraska-sellouts/devaney": {
+     "id": "nebraska-sellouts/devaney",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "It was Bob Devaney's first season as coach; Nebraska had won its first six games.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Nebraska Cornhuskers football sellout streak",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Nebraska_Cornhuskers_football_sellout_streak",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-streak",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Omaha World-Herald",
+       "title": "Nebraska football sellout streak",
+       "date": "n.d.",
+       "url": "https://dataomaha.com/huskers/history/sellouts",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "Omaha World-Herald",
+       "access": "search extract (manual study)",
+       "id": "owh-sellouts",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:nebraska-sellouts#devaney",
+     "record": "research/journal/research/nebraska-sellouts.json"
+    },
+    "nebraska-sellouts/fanless-2020": {
+     "id": "nebraska-sellouts/fanless-2020",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "The 2020 home games, played without fans during the pandemic, sold no tickets; Nebraska set that season aside rather than count it as breaking the streak.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      2020
+     ],
+     "sources": [
+      {
+       "institution": "KLKN-TV",
+       "title": "Moos: Huskers sellout streak will remain intact for 2020 season",
+       "date": "2020-09",
+       "url": "https://www.klkntv.com/moos-huskers-sellout-streak-will-remain-intact-for-2020-season/",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "KLKN-TV",
+       "access": "search extract (manual study)",
+       "id": "klkn-2020",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "10/11 NOW",
+       "title": "Moos: Sellout streak will continue",
+       "date": "2020-09-23",
+       "url": "https://www.1011now.com/2020/09/23/moos-sellout-streak-will-continue/",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "Gray Media",
+       "access": "search extract (manual study)",
+       "id": "1011-2020",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:nebraska-sellouts#fanless-2020",
+     "record": "research/journal/research/nebraska-sellouts.json"
+    },
+    "nebraska-sellouts/homecoming": {
+     "id": "nebraska-sellouts/homecoming",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "The November 3, 1962 game was Nebraska's homecoming.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      3,
+      1962
+     ],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Nebraska Cornhuskers football sellout streak",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Nebraska_Cornhuskers_football_sellout_streak",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-streak",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Omaha World-Herald",
+       "title": "Nebraska football sellout streak",
+       "date": "n.d.",
+       "url": "https://dataomaha.com/huskers/history/sellouts",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "Omaha World-Herald",
+       "access": "search extract (manual study)",
+       "id": "owh-sellouts",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:nebraska-sellouts#homecoming",
+     "record": "research/journal/research/nebraska-sellouts.json"
+    },
+    "nebraska-sellouts/record": {
+     "id": "nebraska-sellouts/record",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "The streak is described as an NCAA record for any sport.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Memorial Stadium (Lincoln)",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Memorial_Stadium_(Lincoln)",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-stadium",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Sports Illustrated (On SI)",
+       "title": "Dave Feit: The Nebraska Football Sellout Streak at 400",
+       "date": "2024",
+       "url": "https://www.si.com/college/nebraska/football/dave-feit-the-huskers-home-sellout-streak-at-400-memorial-stadium",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "Sports Illustrated",
+       "access": "search extract (manual study)",
+       "id": "si-feit",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:nebraska-sellouts#record",
+     "record": "research/journal/research/nebraska-sellouts.json"
+    },
+    "nebraska-sellouts/start": {
+     "id": "nebraska-sellouts/start",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "The streak began on November 3, 1962, when Missouri beat Nebraska 16-7 in Lincoln.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      3,
+      1962,
+      16,
+      7
+     ],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Nebraska Cornhuskers football sellout streak",
+       "date": "accessed 2026-12-31",
+       "url": "https://en.wikipedia.org/wiki/Nebraska_Cornhuskers_football_sellout_streak",
+       "locator": "article",
+       "kind": "reference",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-streak",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Nebraska Athletics",
+       "title": "Memorial Stadium: Home of the Greatest Fans in College Football",
+       "date": "2011-10-10",
+       "url": "https://huskers.com/news/2011/10/10/memorial-stadium-home-of-the-greatest-fans-in-college-football",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "University of Nebraska",
+       "access": "search extract (manual study)",
+       "id": "huskers-2011",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Omaha World-Herald",
+       "title": "Nebraska football sellout streak",
+       "date": "n.d.",
+       "url": "https://dataomaha.com/huskers/history/sellouts",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "Omaha World-Herald",
+       "access": "search extract (manual study)",
+       "id": "owh-sellouts",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:nebraska-sellouts#start",
+     "record": "research/journal/research/nebraska-sellouts.json"
+    }
+   }
+  }
+ }
+}

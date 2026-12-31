@@ -1,0 +1,502 @@
+{
+ "slug": "the-rider-before-the-rider",
+ "versions": {
+  "4": {
+   "sha256": "d6c686536351da3df84c573b91c6c53f2b53e83a5afad5043caab91a5616affd",
+   "frozen_at": "2026-12-30",
+   "note": "Frozen 2026-12-31 from commit dd85d5b6bd7e, where this version entered the catalog",
+   "sources": {
+    "masked-rider/costume": {
+     "id": "masked-rider/costume",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "official_record",
+     "text": "Fulton rode in Levi's, a red shirt, a red and black cape and a black cowboy hat.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Texas Tech University (TTU Now)",
+       "title": "The Masked Rider: History, Mystery & Legends",
+       "date": "2023-12",
+       "url": "https://www.ttu.edu/now/posts/2023/12/the-masked-rider-history-mystery-legends.php",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Texas Tech University",
+       "access": "search extract (manual study)",
+       "id": "ttu-now-2023",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Texas Tech University Spirit Program",
+       "title": "Texas Tech Masked Rider Program History",
+       "date": "n.d. (current page)",
+       "url": "https://www.depts.ttu.edu/provost/studentlife/spiritsquads/MR_history.php",
+       "locator": "program history page",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Texas Tech University",
+       "access": "search extract (manual study)",
+       "id": "mr-history",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:masked-rider#costume",
+     "record": "research/journal/research/masked-rider.json"
+    },
+    "masked-rider/first-official-ride": {
+     "id": "masked-rider/first-official-ride",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Joe Kirk Fulton, a Texas Tech student, rode a black horse named Blackie onto the field ahead of the team at the Gator Bowl on January 1, 1954, the Masked Rider's first official appearance; Texas Tech beat Auburn 35-13.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1,
+      1954,
+      35,
+      13
+     ],
+     "sources": [
+      {
+       "institution": "Texas Tech University Spirit Program",
+       "title": "Texas Tech Masked Rider Program History",
+       "date": "n.d. (current page)",
+       "url": "https://www.depts.ttu.edu/provost/studentlife/spiritsquads/MR_history.php",
+       "locator": "program history page",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Texas Tech University",
+       "access": "search extract (manual study)",
+       "id": "mr-history",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Texas Tech University (TTU Now)",
+       "title": "The Masked Rider: History, Mystery & Legends",
+       "date": "2023-12",
+       "url": "https://www.ttu.edu/now/posts/2023/12/the-masked-rider-history-mystery-legends.php",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Texas Tech University",
+       "access": "search extract (manual study)",
+       "id": "ttu-now-2023",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Wikipedia",
+       "title": "The Masked Rider",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/The_Masked_Rider",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-mr",
+       "register": "approved",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:masked-rider#first-official-ride",
+     "record": "research/journal/research/masked-rider.json"
+    },
+    "masked-rider/first-woman": {
+     "id": "masked-rider/first-woman",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "In 1974 Anne Lynch became the first woman chosen as the Masked Rider, and her selection was controversial at the university.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1974
+     ],
+     "sources": [
+      {
+       "institution": "Texas Tech University (TTU Now)",
+       "title": "The Masked Rider: History, Mystery & Legends",
+       "date": "2023-12",
+       "url": "https://www.ttu.edu/now/posts/2023/12/the-masked-rider-history-mystery-legends.php",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Texas Tech University",
+       "access": "search extract (manual study)",
+       "id": "ttu-now-2023",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Wikipedia",
+       "title": "The Masked Rider",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/The_Masked_Rider",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-mr",
+       "register": "approved",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:masked-rider#first-woman",
+     "record": "research/journal/research/masked-rider.json"
+    },
+    "masked-rider/ghost-rider-1936": {
+     "id": "masked-rider/ghost-rider-1936",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "official_record",
+     "text": "By the university archive's record, George Tate, in cowboy boots, a mask and a scarlet cape, rode a palomino ahead of the team as an unsanctioned Ghost Rider at the home game against TCU on September 26, 1936.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      26,
+      1936
+     ],
+     "sources": [
+      {
+       "institution": "Texas Tech University, Southwest Collection/Special Collections Library",
+       "title": "Digital repository item record: George Tate and the first Ghost Rider",
+       "date": "n.d.",
+       "url": "https://swco-ir.tdl.org/items/72c4253e-411f-46c4-99e7-98955440b33a",
+       "locator": "item record",
+       "kind": "archival",
+       "restriction": "OFFICIAL",
+       "publisher": "Texas Tech University",
+       "access": "search extract (independent fact-check, 2026-12-30)",
+       "id": "swc-record",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Texas Tech University Spirit Program",
+       "title": "Texas Tech Masked Rider Program History",
+       "date": "n.d. (current page)",
+       "url": "https://www.depts.ttu.edu/provost/studentlife/spiritsquads/MR_history.php",
+       "locator": "program history page",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Texas Tech University",
+       "access": "search extract (manual study)",
+       "id": "mr-history",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:masked-rider#ghost-rider-1936",
+     "record": "research/journal/research/masked-rider.json"
+    },
+    "masked-rider/horse-name": {
+     "id": "masked-rider/horse-name",
+     "kind": "research_claim",
+     "status": "disputed",
+     "basis": null,
+     "text": "The palomino is Tony in the archive's record; the university's program history gives Tony or Silver.",
+     "variants": [
+      {
+       "source": "swc-record",
+       "says": "Tony"
+      },
+      {
+       "source": "mr-history",
+       "says": "Tony or Silver, depending on where you look"
+      }
+     ],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Texas Tech University, Southwest Collection/Special Collections Library",
+       "title": "Digital repository item record: George Tate and the first Ghost Rider",
+       "date": "n.d.",
+       "url": "https://swco-ir.tdl.org/items/72c4253e-411f-46c4-99e7-98955440b33a",
+       "locator": "item record",
+       "kind": "archival",
+       "restriction": "OFFICIAL",
+       "publisher": "Texas Tech University",
+       "access": "search extract (independent fact-check, 2026-12-30)",
+       "id": "swc-record",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Texas Tech University Spirit Program",
+       "title": "Texas Tech Masked Rider Program History",
+       "date": "n.d. (current page)",
+       "url": "https://www.depts.ttu.edu/provost/studentlife/spiritsquads/MR_history.php",
+       "locator": "program history page",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Texas Tech University",
+       "access": "search extract (manual study)",
+       "id": "mr-history",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:masked-rider#horse-name",
+     "record": "research/journal/research/masked-rider.json"
+    },
+    "masked-rider/horse-variants": {
+     "id": "masked-rider/horse-variants",
+     "kind": "research_claim",
+     "status": "disputed",
+     "basis": null,
+     "text": "The accounts differ on where the borrowed palomino came from: the college dairy barn or the Tech barn.",
+     "variants": [
+      {
+       "source": "agriculturist-2001",
+       "says": "borrowed from the college dairy barn"
+      },
+      {
+       "source": "mr-history",
+       "says": "from the Tech barn"
+      }
+     ],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Texas Tech University, Department of Agricultural Education and Communications (The Agriculturist)",
+       "title": "Masked Rider: A Tradition All Its Own",
+       "date": "Fall 2001",
+       "url": "https://www.depts.ttu.edu/aged/agriculturist/fall2001/maskedrider_story.html",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "Texas Tech University",
+       "access": "search extract (manual study)",
+       "id": "agriculturist-2001",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Texas Tech University Spirit Program",
+       "title": "Texas Tech Masked Rider Program History",
+       "date": "n.d. (current page)",
+       "url": "https://www.depts.ttu.edu/provost/studentlife/spiritsquads/MR_history.php",
+       "locator": "program history page",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Texas Tech University",
+       "access": "search extract (manual study)",
+       "id": "mr-history",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:masked-rider#horse-variants",
+     "record": "research/journal/research/masked-rider.json"
+    },
+    "masked-rider/lamb-idea": {
+     "id": "masked-rider/lamb-idea",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "corroborated",
+     "text": "Tate later said the idea came from Arch Lamb, head yell leader of the Saddle Tramps spirit group; the university's program history tells the same story as a prank by the two of them.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "Texas Tech University traditions",
+       "date": "current revision, read 2026-12-30",
+       "url": "https://en.wikipedia.org/wiki/Texas_Tech_University_traditions",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (independent fact-check, 2026-12-30)",
+       "id": "wiki-traditions",
+       "register": "approved",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Texas Tech University Spirit Program",
+       "title": "Texas Tech Masked Rider Program History",
+       "date": "n.d. (current page)",
+       "url": "https://www.depts.ttu.edu/provost/studentlife/spiritsquads/MR_history.php",
+       "locator": "program history page",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Texas Tech University",
+       "access": "search extract (manual study)",
+       "id": "mr-history",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Texas Tech University, Department of Agricultural Education and Communications (The Agriculturist)",
+       "title": "Masked Rider: A Tradition All Its Own",
+       "date": "Fall 2001",
+       "url": "https://www.depts.ttu.edu/aged/agriculturist/fall2001/maskedrider_story.html",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "Texas Tech University",
+       "access": "search extract (manual study)",
+       "id": "agriculturist-2001",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:masked-rider#lamb-idea",
+     "record": "research/journal/research/masked-rider.json"
+    },
+    "masked-rider/live-horse-first": {
+     "id": "masked-rider/live-horse-first",
+     "kind": "research_claim",
+     "status": "unresolved",
+     "basis": null,
+     "text": "The Masked Rider is often described as the first mascot in major college sports to feature a live horse; the claim has not been traced to an original record.",
+     "variants": [],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Wikipedia",
+       "title": "The Masked Rider",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/The_Masked_Rider",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-mr",
+       "register": "approved",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:masked-rider#live-horse-first",
+     "record": "research/journal/research/masked-rider.json"
+    },
+    "masked-rider/lynch-spelling": {
+     "id": "masked-rider/lynch-spelling",
+     "kind": "research_claim",
+     "status": "disputed",
+     "basis": null,
+     "text": "Her first name is spelled Anne in the university's history and Ann in other accounts.",
+     "variants": [
+      {
+       "source": "ttu-now-2023",
+       "says": "Anne"
+      },
+      {
+       "source": "wiki-mr",
+       "says": "Ann"
+      }
+     ],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "Texas Tech University (TTU Now)",
+       "title": "The Masked Rider: History, Mystery & Legends",
+       "date": "2023-12",
+       "url": "https://www.ttu.edu/now/posts/2023/12/the-masked-rider-history-mystery-legends.php",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Texas Tech University",
+       "access": "search extract (manual study)",
+       "id": "ttu-now-2023",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Wikipedia",
+       "title": "The Masked Rider",
+       "date": "current revision, read 2026-12-29",
+       "url": "https://en.wikipedia.org/wiki/The_Masked_Rider",
+       "locator": "article",
+       "kind": "tertiary",
+       "restriction": "WIKI",
+       "publisher": "Wikipedia",
+       "access": "search extract (manual study)",
+       "id": "wiki-mr",
+       "register": "approved",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:masked-rider#lynch-spelling",
+     "record": "research/journal/research/masked-rider.json"
+    },
+    "masked-rider/sixty-fourth": {
+     "id": "masked-rider/sixty-fourth",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "official_record",
+     "text": "In May 2025 the university named its 64th Masked Rider.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      2025,
+      64
+     ],
+     "sources": [
+      {
+       "institution": "Texas Tech University, Davis College of Agricultural Sciences",
+       "title": "AFS's Rose Rosas Takes the Reins as Texas Tech's Masked Rider",
+       "date": "2025-05",
+       "url": "https://www.depts.ttu.edu/agriculturalsciences/news/posts/2025/05/afs-ttu-names-rose-rosas-as-64-masked-rider.php",
+       "locator": "news release",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Texas Tech University",
+       "access": "search extract (manual study)",
+       "id": "afs-2025",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:masked-rider#sixty-fourth",
+     "record": "research/journal/research/masked-rider.json"
+    },
+    "masked-rider/weaver-chose": {
+     "id": "masked-rider/weaver-chose",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "official_record",
+     "text": "Head coach DeWitt Weaver, wanting a symbol for the team, turned to Fulton in the fall of 1953.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1953
+     ],
+     "sources": [
+      {
+       "institution": "Texas Tech University (TTU Now)",
+       "title": "The Masked Rider: History, Mystery & Legends",
+       "date": "2023-12",
+       "url": "https://www.ttu.edu/now/posts/2023/12/the-masked-rider-history-mystery-legends.php",
+       "locator": "article",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "Texas Tech University",
+       "access": "search extract (manual study)",
+       "id": "ttu-now-2023",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:masked-rider#weaver-chose",
+     "record": "research/journal/research/masked-rider.json"
+    }
+   }
+  }
+ }
+}
