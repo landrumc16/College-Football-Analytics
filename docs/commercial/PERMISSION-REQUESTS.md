@@ -118,7 +118,21 @@ records the answer). Research and commercial use are asked separately, and so ar
 - robots.txt allows box-score pages (it disallows `/services/` and `print=true`).
 - The Big 12, Conference USA and American sites returned HTTP 403 to this check. That was not bypassed. From GitHub Actions on 2026-12-31, all three answered normally.
 
-**Verified recipients (2026-12-31).** American: `info@theamerican.org` (role mailbox in its staff directory). Every other directory lists only individual staff, or no addresses, so no personal address was kept. Use each conference office's general contact route. Discovery phase 3 (2026-12-31) found no contact link in the raw HTML of the Mountain West, Sun Belt, MAC or Big Ten home pages, which are rendered by script. Confirm each office's contact page or main line in a browser before sending. These requests are now needed for any commercial use of these conferences' results; until permission is recorded, the commercial copy shows such results only once CFBD confirms them.
+**Verified recipients (2026-12-31).**
+- **American:** `info@theamerican.org`, a role mailbox in its staff directory.
+- **Mountain West, Sun Belt, MAC and Big Ten:** each has an official staff directory (discovery phase 4, run 53046423339):
+  - `https://themw.com/staff-directory`
+  - `https://sunbeltsports.org/staff-directory`
+  - `https://getsomemaction.com/staff-directory`
+  - `https://bigten.org/staff-directory`
+
+  None lists a role mailbox. The named staff addresses they list were seen but not kept (phase 3 found no contact link
+  on the home pages).
+- **The recipient is the owner's choice:** the office of communications or media relations listed in each directory,
+  read in a browser at sending time. No personal address is stored in this repository.
+
+These requests are now needed for any commercial use of these conferences' results. Until permission is recorded, the
+commercial copy shows such results only once CFBD confirms them.
 
 **How to send.** One message per conference, to the communications or media-relations contact in each site's staff
 directory, from `contact@` once outgoing mail is set up. The five drafts differ only in the salutation and the site.
@@ -139,8 +153,12 @@ directory, from `contact@` once outgoing mail is set up. The five drafts differ 
 > statistics: first downs, rushing, passing, turnovers, penalties, third and fourth downs, red zone and time of
 > possession. Our crawler identifies itself and follows your robots.txt and crawl delay.
 >
+> We also read your public football calendar (ICS) for schedules, matchups and final scores.
+>
 > 1. May we use these team statistics for non-commercial research (internal analysis and validation)?
 > 2. May we show team statistics derived from them on our advertising-supported website, credited to the Mountain West?
+> 2a. May we show the final scores, schedules and matchups from your calendar on that website, credited to the
+>     Mountain West? We copy no text, logos or photos: only the facts.
 > 3. Individual player statistics: may we include them in our research, and may we publish them? We would show
 >    nothing beyond the game statistics your box score publishes.
 > 4. Your site's terms link to Sidearm Sports' terms of service. Is the Mountain West the right party to grant this,
@@ -170,3 +188,80 @@ The same message as 3c (with the HTTP 403 question), with "theamerican.org" and 
 The same message as 3c (with the HTTP 403 question), with "bigten.org" and "the Big Ten". The Big Ten's calendar is
 also unreadable to our results feed, so add: "Your football calendar returns HTTP 403 as well. Would you allow our
 crawler to read it for final scores?"
+
+## 4. Sidearm Sports: factual data, research and commercial publication (owner directive 2026-12-31; draft for owner review, NOT SENT)
+
+**Why Sidearm.** All 106 school calendars the Institute reads, and the conference sites, run on Sidearm Sports.
+Sidearm's terms of service are the site terms. They say:
+- 2.1: content is "intended for your personal, noncommercial use";
+- 4.2: "The Services shall be used only in a noncommercial manner";
+- content may not be reproduced, distributed or exploited.
+
+One written permission from Sidearm would therefore lift the contractual restriction for every Sidearm site at once.
+Until a permission is recorded, these sources stay `research_only` for commercial use (`operations/source-rights.json`).
+
+**Who can grant what.** This is the reading of the terms. It is not a legal opinion; legal question Q4 stays open.
+
+| Permission | Who can grant it | Basis |
+|---|---|---|
+| Waive the terms' noncommercial-use clauses (2.1, 4.2) for the Institute | **Sidearm Sports.** The terms are Sidearm's contract with the user. | "These Terms of Use … a contract between you and us"; 2.1 and 4.2 |
+| Use of content Sidearm owns (platform software, its own layout and code) | **Sidearm Sports** | 2.4: "The Content of the Services is owned or licensed to us" |
+| Use of content the institutions supply: schedules, results, box scores, statistics and releases | **The institution**, and Sidearm only as far as its client contract lets it sublicense | 2.4 says "owned *or licensed*". The client contracts are not public, so whether Sidearm can sublicense client content is **unknown**. Sidearm's privacy policy also says it does not govern how client institutions use or share what they collect. |
+| Conference-wide schedules and results | **The conference office** for its own site; each school for its own | Each conference publishes its own composite calendar |
+| Person-level player statistics | The institution or conference that publishes them, **and the owner's data-permission decision** | Even with outside permission, the Institute's rule "Do not acquire or publish restricted person-level information" stays in force. Player statistics are acquired only by a separate owner decision. |
+
+**So the request asks Sidearm two things:**
+1. Will Sidearm waive its terms' noncommercial-use restriction for the factual uses below?
+2. For client content, can Sidearm grant permission, or must each institution grant it?
+
+The five conference requests (section 3) go out alongside it. They ask the same factual questions of the content
+owners. A "yes" from Sidearm on question 1 alone would not cover client content if Sidearm answers question 2 with
+"ask the institution".
+
+**Recipient.** Sidearm's contact page, `https://sidearmsports.com/contact` (read 2026-12-31, discovery phase 4, run
+53046423339). The one address on it is not a role mailbox and was not kept. Send through the address or form on that
+page, read in a browser at sending time, from `contact@` once outgoing mail is set up.
+
+> Subject: Permission request: factual football data from Sidearm-hosted athletics sites
+>
+> Hello,
+>
+> College Football Analytics (https://collegefbanalytics.com) is a free, independent college football research site.
+> Our automated reader identifies itself honestly, follows each site's robots.txt and crawl delay, and reads only
+> public pages and calendar feeds.
+>
+> We read the public football calendars (ICS) and box scores on athletics websites hosted on the Sidearm platform. Your
+> terms of service say the content is for personal, noncommercial use (sections 2.1 and 4.2). We are asking for
+> permission for the uses below, each separately. We use only facts. We copy no articles, photos, logos or video, and
+> no site design.
+>
+> 1. **Final scores, schedules and matchups.** May we use them for research, and show them on our
+>    advertising-supported website with credit to the school or conference?
+> 2. **Team game statistics** from box scores (first downs, rushing, passing, turnovers, penalties, third and fourth
+>    downs, red zone, time of possession). May we use them for research, and show them on that website?
+> 3. **Individual player statistics** as published in box scores. May we use them for research, and may we publish
+>    them? We would show nothing beyond what the box score publishes.
+> 4. **Institutional research.** May we keep these facts in our research archive and use them in published analysis?
+> 5. **Authority.** Your terms say the content is "owned or licensed to" Sidearm. For content your client schools and
+>    conferences supply, can Sidearm grant these permissions, or should we ask each institution? If only some, which?
+>
+> Any conditions you set (credit wording, rate limits, a preferred feed or endpoint, exclusions) we will follow. We are
+> not asking for paid data or for access beyond what the public sites offer.
+>
+> Thank you,
+> College Football Analytics — contact@collegefbanalytics.com
+
+**On a reply:**
+- Store it in the private evidence store and record it in `docs/knowledge/PERMISSION-REGISTER.md`.
+- **Score, schedule and matchup permission:** changes the class of "Official athletics calendars" to
+  `commercially_authorized`, with the permission as its basis. The change is an owner decision in a reviewed PR. The
+  commercial gateway then shows those results without waiting for CFBD.
+- **Statistics permission:** recorded separately per question (team, individual, research, commercial).
+  `official_box_scores.py` still refuses until the register records it, and player statistics also need the owner's
+  data-permission decision.
+- **An answer to question 5 that says "ask each institution":** the conference requests (section 3) cover the
+  conference sites. Individual schools are asked only if the owner decides to.
+- **A "no", or no reply:** leaves everything as it is.
+
+**Cost:** none. No paid data, license or legal service is requested. Any offer that carries a cost goes to the owner
+and is not accepted.
