@@ -55,7 +55,8 @@
     "ai-20261230T224323Z-3a93790c0bbf": "526c75ee219135d7414809dce4d8c3d6dc27884c4490e39c63fc38542683e4b5",
     "ai-20261231T040453Z-77e473ba700b": "bfa187723027da0ba58291e92f32b36d5506ec0ef05d592be8e83c1602dd6fba",
     "ai-20261231T043321Z-fabb58c179b0": "72d5276d8ee8a71d2b9e9abad851405e14268c3ee7cba1abff4c98296e5fb4e0",
-    "ai-20261231T203104Z-1c223498dbea": "4884187c5f80759a2e81acdba9d4b835634f574b156c70988b8eb35c6c5a565d"
+    "ai-20261231T203104Z-1c223498dbea": "4884187c5f80759a2e81acdba9d4b835634f574b156c70988b8eb35c6c5a565d",
+    "ai-20261231T223810Z-6157c247d303": "c11b48d89d67acf5758c7a253b051ee38e868241fa77ebc0dab4fbd485c18726"
   },
   "events": [
     {
@@ -1314,9 +1315,25 @@
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
+    },
+    {
+      "away": "SMU",
+      "away_score": 0,
+      "basic_stats": {},
+      "game_id": 401874396,
+      "home": "UCLA",
+      "home_score": 30,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-31T22:38:10.047750+00:00",
+      "source": "https://smumustangs.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_pending": true,
+      "statistics_source": "https://smumustangs.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2026-12-31T20:31:04.772762+00:00",
+  "generated_at": "2026-12-31T22:38:10.047750+00:00",
   "history": [
     {
       "authoritative": false,
@@ -29063,6 +29080,66 @@
         "verified_at": null
       },
       "revision": 712
+    },
+    {
+      "authoritative": false,
+      "id": "428162e9c463a8e9ff84a3757c7e632620d8fdc6c7e8be98c48e384a4c89fb79",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "SMU",
+        "away_score": 0,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "smumustangs.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://smumustangs.com",
+            "upstream": "SMU",
+            "url": "https://smumustangs.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "theacc.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theacc.com",
+            "upstream": "SMU",
+            "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874396,
+        "home": "UCLA",
+        "home_score": 30,
+        "independent_families": [
+          "entry:SMU"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-31T22:38:10.047750+00:00",
+        "overtime": false,
+        "published_at": "2026-12-31T22:38:10.047750+00:00",
+        "source": "https://smumustangs.com/calendar.ashx/calendar.ics?sport_id=3",
+        "status": "final"
+      },
+      "result": {
+        "away": "SMU",
+        "away_score": 0,
+        "basic_stats": {},
+        "game_id": 401874396,
+        "home": "UCLA",
+        "home_score": 30,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-31T22:38:10.047750+00:00",
+        "source": "https://smumustangs.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_pending": true,
+        "statistics_source": "https://smumustangs.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 713
     }
   ],
   "independence_reviews": [
@@ -29301,8 +29378,9 @@
     "ai-20261230T224323Z-3a93790c0bbf",
     "ai-20261231T040453Z-77e473ba700b",
     "ai-20261231T043321Z-fabb58c179b0",
-    "ai-20261231T203104Z-1c223498dbea"
+    "ai-20261231T203104Z-1c223498dbea",
+    "ai-20261231T223810Z-6157c247d303"
   ],
-  "revision": 712,
+  "revision": 713,
   "schema_version": 1
 }
