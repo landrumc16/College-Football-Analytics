@@ -90,6 +90,10 @@ def main():
                    'source':source, 'published_at':at, 'observed_at':at}
             state = transition(state, row, schedule, sources, authoritative=True)
     if state is None: return
+    # Independence counts original entries, applied to finals already published (source_independence.py).
+    from .source_independence import directory, review
+    from datetime import datetime, timezone
+    state = review(state, schedule, directory(report=report), datetime.now(timezone.utc).isoformat())
     if batch_id: state.setdefault('batch_digests', {})[batch_id] = digest
     batches = state.setdefault('processed_batch_ids', [])
     if inbox.get('batch_id') and inbox['batch_id'] not in batches: batches.append(inbox['batch_id'])

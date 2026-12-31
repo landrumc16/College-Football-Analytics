@@ -33,7 +33,7 @@ GAME = {'game_id': 7, 'home': 'Arizona', 'away': 'Duke', 'completed': False, 'ho
 SOURCES = {DUKE: 'official_feed', ACC: 'official_feed', CFBD_URL: 'cfbd'}
 
 
-def official_row(at, home=24, away=14, publishers=('goduke.com', 'theacc.com')):
+def official_row(at, home=24, away=14, publishers=('arizonawildcats.com', 'goduke.com')):
     return {'kind': 'game_final', 'status': 'final', 'game_id': 7, 'home': 'Arizona', 'away': 'Duke', 'home_score': home,
             'away_score': away, 'source': DUKE, 'observed_at': at.isoformat(), 'published_at': at.isoformat(),
             'confirmation_tier': 'two_source' if len(publishers) > 1 else 'official', 'conflicts': [],
@@ -67,7 +67,7 @@ def test_the_ratings_read_the_verified_score_while_cfbd_disagrees_and_the_agreed
     assert inputs['provisional'] is True and inputs['unresolved_conflicts'] == []
     assert inputs['disputed_scores'] == [{'game_id': 7, 'home': 'Arizona', 'away': 'Duke', 'cfbd': [27, 14], 'used': [24, 14],
                                           'verified_at': (KICKOFF + timedelta(hours=4)).isoformat(),
-                                          'publishers': ['goduke.com', 'theacc.com'],
+                                          'publishers': ['arizonawildcats.com', 'goduke.com'],
                                           'reason': 'cfbd_disagrees_with_independent_verification'}]
     assert snapshot(27)['games'][0]['home_score'] == 27                     # the CFBD snapshot itself is not modified
     # Resolution A: CFBD revises to 24-14. Nothing is overridden; the ratings read the agreed score.

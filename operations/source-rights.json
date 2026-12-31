@@ -182,5 +182,47 @@
     "public_fact_terms_unread": "Working classification only, by owner direction: public facts reported in our own presentation. The publisher's terms have NOT been read, and their inaccessibility or the publisher's silence is not treated as permission. The linked legal question stays open; a reading that finds a restriction changes the class.",
     "research_only": "Terms read and restrictive: Institute research only.",
     "unresolved": "Terms unread and no fact basis relied on: not published commercially."
+  },
+  "independence": {
+    "purpose": "Which reports count as independent confirmation of a final score (owner direction, 2026-12-31). Independence counts original data entries, not websites. Applied by ai_research.source_key, rapid_results.score_confirmation and source_independence.py.",
+    "reviewed": "2026-12-31",
+    "classes": {
+      "school_entry": {
+        "independent": true,
+        "counts_as": "entry:<school>",
+        "rule": "A school's own athletics calendar is its own schedule entry, entered by that school. The two opponents' entries are independent of each other."
+      },
+      "conference_copy_of_member_entry": {
+        "independent": false,
+        "counts_as": "entry:<member school>",
+        "rule": "A Sidearm conference calendar republishes each member's own entry. It adds no independence beyond that member's entry; it can stand in for the member when the member's own calendar is not read.",
+        "evidence": [
+          "theacc.com, 2026-12-31: '[L] Football Louisville vs  Auburn', 'L 17-61', with Louisville's radio (93.9 The Ville) and Louisville's ticket link",
+          "sunbeltsports.org: 'Marshall vs Central Michigan W 41-24'; getsomemaction.com: 'Central Michigan vs Marshall L 24-41' (each conference copies its own member)",
+          "Same member-perspective format on themw.com, pac-12.com and getsomemaction.com; big12sports.com, conferenceusa.com and theamerican.org returned HTTP 403 to this check and were not examined"
+        ]
+      },
+      "conference_copy_ambiguous": {
+        "independent": false,
+        "counts_as": null,
+        "rule": "Stored evidence from a conference calendar where both teams are members cannot be attributed to one entry and is not counted."
+      },
+      "news_syndication": {
+        "independent": "one per upstream family",
+        "rule": "Associated Press stories and their syndicators count once (ai_research.AP_SYNDICATORS); attributed AP stories count as AP."
+      },
+      "espn_family": {
+        "independent": "one family",
+        "rule": "ESPN pages, ESPN mirrors and CFBD (ESPN-derived) are one family; CFBD is never an independent confirmation of an ESPN report."
+      },
+      "ncaa": {
+        "independent": "separate family, research use only",
+        "rule": "NCAA.com scores count as their own family for research; not used commercially."
+      }
+    },
+    "open_questions": [
+      "Whether a school's Sidearm schedule entry and CFBD/ESPN share an upstream (for example the official stat-crew file) has not been established; the two are treated as independent families as before.",
+      "School sites on other platforms (WMT and similar) were not examined: they are outside this environment's network and have no verified calendar."
+    ]
   }
 }

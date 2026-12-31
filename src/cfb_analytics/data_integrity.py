@@ -150,6 +150,84 @@ def report(seasons, root: Path = GAMES, results: dict | None = None, cache: Path
             "findings": findings}
 
 
+# What each check can distort, and the correction priority that follows (owner direction, 2026-12-31): ratings inputs
+# first, then findings that change research conclusions across many games, then narrow ones. A finding is a recorded
+# discrepancy to investigate, not a judgement that the source record is wrong.
+EFFECTS = {
+    "score_pair_mismatch": (1, "ratings inputs and every score-based study", ["results"]),
+    "independent_final_conflict": (1, "ratings inputs while the dispute is open", ["results"]),
+    "no_play_by_play": (2, "every play-level study of the game is missing it", ["plays", "epa", "success_rate", "tempo"]),
+    "no_drives": (2, "every drive-level study of the game is missing it", ["points_per_drive", "red_zone", "possession", "tempo"]),
+    "play_by_play_gap": (2, "play-level counts and rates are understated", ["plays", "epa", "success_rate", "tempo"]),
+    "drive_points_exceed_score": (3, "points per drive and red-zone scoring are overstated", ["points_per_drive", "red_zone"]),
+    "possession_implausible": (3, "possession and tempo figures are understated", ["possession", "tempo"]),
+    "epa_missing": (4, "EPA and success-rate averages rest on fewer plays", ["epa", "success_rate"]),
+}
+
+
+def limitations(metric: str, doc: dict) -> dict:
+    """Known-affected games for one research metric, so a study can exclude or flag them and say so."""
+    checks = [c for c, (_, _, metrics) in EFFECTS.items() if metric in metrics]
+    games = sorted({(f.get("season"), str(f["game_id"]), f.get("team")) for f in doc.get("findings", []) if f["check"] in checks},
+                   key=lambda g: (g[0] or 0, g[1], g[2] or ""))
+    return {"metric": metric, "checks": checks, "team_games": [{"season": s, "game_id": g, "team": t} for s, g, t in games],
+            "note": "Recorded discrepancies, not proven errors: exclude or flag these team-games and state the limitation."}
+
+
+LIBRARY_ID = "LAF-integrity-{}"
+
+
+def register(doc: dict, ledger_path: Path) -> dict:
+    """File the findings in the Master Knowledge Library's findings ledger, one finding per check, updated in place.
+
+    Each enters the permanent lifecycle classified (Detect -> Investigate -> Classify) and waits there for a correction
+    that is supported by evidence; definition differences are recorded as conditions and closed. History is kept."""
+    from cfa_knowledge.library import STAGES
+    ledger = json.loads(ledger_path.read_text())
+    by_id = {f["id"]: f for f in ledger["findings"]}
+    at = doc["generated_at"]
+    for check, entry in doc["summary"].items():
+        if not entry["findings"] or check not in EFFECTS:
+            continue
+        priority, effect, metrics = EFFECTS[check]
+        records = sorted({f"cfa:game:{f.get('season', 'current')}:{f['game_id']}" for f in doc["findings"] if f["check"] == check})
+        fid = LIBRARY_ID.format(check)
+        found = by_id.get(fid)
+        if found is None:
+            found = {"id": fid, "category": "source", "check": check, "detection_method": "data_integrity",
+                     "detected_at": at, "deterministic": True, "responsible_function": "Research Librarian",
+                     "correction_history": [], "verification": None, "prevention": None, "status": "classify",
+                     "history": [{"stage": "detect", "at": at, "by": "Independent Library Auditor"},
+                                 {"stage": "investigate", "at": at, "by": "Research Librarian",
+                                  "note": "automated check of the CFBD-derived historical game records; neither source is assumed correct"},
+                                 {"stage": "classify", "at": at, "by": "Research Librarian"}]}
+            ledger["findings"].append(found)
+            by_id[fid] = found
+        found.update(severity="high" if entry["ratings_input"] else "medium", affected_records=records,
+                     affected_count=len(records), summary=f"{entry['findings']} team-game findings: {entry['meaning']}",
+                     root_cause=f"{entry['classification']}: {entry['meaning']}", correction_priority=priority,
+                     research_effect=effect, affected_metrics=metrics, last_detected_at=at,
+                     evidence={"report": "research/retrospective/data-integrity.json", "by_season": entry["by_season"]},
+                     proposed_correction=("compare with an independent official record (box score) before any correction; "
+                                          "until then studies exclude or flag the affected games (data_integrity.limitations)"))
+    for name, text in doc.get("definitions", {}).items():
+        fid = LIBRARY_ID.format("definition-" + name)
+        if fid in by_id:
+            continue
+        ledger["findings"].append({
+            "id": fid, "category": "knowledge", "check": "definition_difference", "detection_method": "data_integrity",
+            "detected_at": at, "deterministic": True, "responsible_function": "Research Librarian", "severity": "info",
+            "summary": f"Definition difference ({name}): {text}", "affected_records": [], "affected_count": 0,
+            "root_cause": "definition difference, not an error", "proposed_correction": None, "correction_history": [],
+            "verification": None, "prevention": None, "evidence": {"report": "docs/BOX-SCORE-SOURCES.md"}, "status": "close",
+            "history": [{"stage": "detect", "at": at, "by": "Independent Library Auditor"},
+                        {"stage": "close", "at": at, "by": "Chief Librarian", "note": "recorded condition, no correction required"}]})
+    ledger["summary"] = {"by_status": {stage: sum(f["status"] == stage for f in ledger["findings"]) for stage in STAGES},
+                         "findings": len(ledger["findings"])}
+    ledger_path.write_text(json.dumps(ledger, indent=1, sort_keys=True) + "\n")
+    return ledger
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--seasons", default="2016-2026")
@@ -157,6 +235,7 @@ def main(argv=None):
     parser.add_argument("--results", type=Path, default=RESULTS)
     parser.add_argument("--cache", type=Path, help="private CFBD store (raw plays and drives), when available")
     parser.add_argument("--output", type=Path, default=Path("research/retrospective/data-integrity.json"))
+    parser.add_argument("--library", type=Path, help="Master Knowledge Library findings ledger to register the findings in")
     args = parser.parse_args(argv)
     first, last = (int(x) for x in args.seasons.split("-"))
     results = json.loads(args.results.read_text()) if args.results.exists() else {}
@@ -164,6 +243,8 @@ def main(argv=None):
     doc = report(range(first, last + 1), args.games, results, cache)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(doc, indent=1) + "\n")
+    if args.library:
+        register(doc, args.library)
     print(json.dumps({k: v["findings"] for k, v in doc["summary"].items()} | {"prediction_effect": doc["prediction_effect"]}))
     return 0
 

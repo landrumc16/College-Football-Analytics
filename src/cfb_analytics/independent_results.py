@@ -90,6 +90,11 @@ def _t(value):
         return None
 
 
+# Independent verification went live with PR #296 (deploy completed 2026-12-30 20:40 UTC); games first reported before
+# then were verified on activation, which measures the backlog, not verification speed.
+VERIFICATION_ACTIVATED = _t("2026-12-30T20:40:00+00:00")
+
+
 def metrics(state: dict, report: dict | None = None, integrity: dict | None = None, latency: dict | None = None) -> dict:
     """Operational measurements from production records, each labelled ``measured`` or ``not_yet_observed``.
 
@@ -122,6 +127,18 @@ def metrics(state: dict, report: dict | None = None, integrity: dict | None = No
         cfbd = next((i for i in items if i["authoritative"]), None)
         if verified and cfbd and _t(verified["observation"]["observed_at"]) and _t(cfbd["observation"]["observed_at"]):
             lead.append((_t(cfbd["observation"]["observed_at"]) - _t(verified["observation"]["observed_at"])).total_seconds() / 60)
+    # First official report to independent verification (live re-reads only; stored-evidence verifications excluded).
+    second = []
+    withdrawn = {str(r["game_id"]) for r in state.get("independence_reviews", []) if r["decision"] == "withdrawn"}
+    for gid, items in by_game.items():
+        if gid in withdrawn:
+            continue
+        first = next((i for i in items if not i["authoritative"]), None)
+        verified = next((i for i in items if not i["authoritative"] and (i.get("result") or {}).get("verified_by") == INDEPENDENT), None)
+        if (first and verified and _t(first["observation"]["observed_at"]) and _t(verified["observation"]["observed_at"])
+                and _t(first["observation"]["observed_at"]) >= VERIFICATION_ACTIVATED):
+            second.append((_t(verified["observation"]["observed_at"]) - _t(first["observation"]["observed_at"])).total_seconds() / 60)
+    reviews = state.get("independence_reviews", [])
     fresh = (report or {}).get("data_freshness") or {}
     regular_independent = [e for e in state.get("events", []) if e.get("verified_by") == INDEPENDENT
                            and e.get("game_id") in {g.get("game_id") for g in (report or {}).get("schedule", [])}]
@@ -139,6 +156,14 @@ def metrics(state: dict, report: dict | None = None, integrity: dict | None = No
             "status": "measured" if regular_independent and fresh.get("ratings_inputs_verified_at") else "not_yet_observed",
             "regular_season_independent_finals": len(regular_independent),
             "note": "Measured once a regular-season final is verified independently (the 2026 regular season ended before activation)."},
+        "independence": {"status": "measured", "rule": "two original entries (each school's own; a conference copy is its member's)",
+                         "verified_now": sum(e.get("verified_by") == INDEPENDENT for e in state.get("events", [])),
+                         "verified_from_stored_evidence": sum(r["decision"] == "verified_from_stored_evidence" for r in reviews),
+                         "withdrawn_single_entry": sum(r["decision"] == "withdrawn" for r in reviews)},
+        "first_report_to_independent_verification_minutes": {
+            "status": "measured" if second else "not_yet_observed", "games": len(second),
+            "median": round(statistics.median(second), 1) if second else None,
+            "within_10_minutes": sum(m <= 10 for m in second)},
         "lifecycle": summary({"events": state.get("events", [])}),
     }
     if latency is not None:

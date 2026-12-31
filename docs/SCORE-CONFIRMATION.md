@@ -9,8 +9,8 @@ later and reconciles. The goal is independence from any single data provider.
 | Step | What happens | Where |
 |---|---|---|
 | 1. Monitor | The event watcher reads the authorized free school, conference and NCAA calendars (robots.txt and crawl delays honoured, one fetch per calendar per round). | `official_feeds.py`, `ai_research.ResearchStep` |
-| 2. Verify | The game identity must match the retained schedule: game ID, home, away, observed after kickoff. `ai_research.verify` grades the score across publishers. A single-publisher final is re-read every 3 hours for up to 7 days (at most 16 re-reads) until a second independent official publisher agrees. | `ai_research.verify`, `corroboration_due` |
-| 3. Publish | Two independent official publishers stating the same final, with no conflict, make it **authoritative**: status `confirmed`, `verified_by: two_official_sources`, `verified_at`, publishers kept in `score_confirmation`. Labelled "Verified Final — Two Official Sources". A final with one official publisher stays `provisional`. | `rapid_results.transition` |
+| 2. Verify | The game identity must match the retained schedule: game ID, home, away, observed after kickoff. `ai_research.verify` grades the score across publishers. A final with one original entry is re-read every 2 minutes for its first two hours (60 reads, sharing each round's calendar reads), then every 3 hours for up to 7 days (16 more), until a second independent entry agrees. | `ai_research.verify`, `corroboration_due` |
+| 3. Publish | Two independent official entries stating the same final, with no conflict, make it **authoritative**. Independence counts original entries, not websites: each school's own calendar is its own entry, and a conference calendar is a copy of its member's entry (see below).: status `confirmed`, `verified_by: two_official_sources`, `verified_at`, publishers kept in `score_confirmation`. Labelled "Verified Final — Two Official Sources". A final with one official publisher stays `provisional`. | `rapid_results.transition` |
 | 4. Update | Team records, standings and the postseason bracket move at once. For a regular-season final, the rapid publication dispatches a refresh with `independent_results=true`. That refresh makes **no CFBD request**: it applies the verified official finals to the retained snapshot and recalculates ratings and forecasts with the unchanged methodology, but only when every FBS game due a result has one. | `independent_results due`, `refresh.py` (`CFBD_WITHHOLD`), `official_results.py` |
 | 5. Statistics | CFBD's comprehensive statistics come with the daily baseline refresh, not per game. The watcher spends no CFBD calls detecting an independently verified final. | `Watcher.adopt_independent_finals` |
 | 6. Reconcile | CFBD's score is compared with the independent one. Agreement is recorded (`reconciliation.status: cfbd_agreed`). A difference is **not assumed correct**: the final becomes `disputed` (`cfbd_disagrees_under_review`, "Final Under Review — Sources Disagree"). The independently verified score stays shown, and every report is kept in `competing_evidence`. The official calendars are re-read on the same bounded schedule. The review closes only when the sources agree: CFBD reports the independent score (`cfbd_revised_to_independent`), or two official publishers report CFBD's score (`official_sources_agree_with_cfbd`, shown as corrected). Independent verifications, reconciliations and review evidence are archived permanently in `research/archive/rapid-confirmed`. | `rapid_results.review`, `export_confirmed` |
@@ -63,3 +63,26 @@ dependency for final scores, team records or the ratings that use them.
 
 Tests: `tests/test_independent_results.py`, `tests/test_score_corroboration.py`, `tests/test_rapid_acceptance.py`,
 `tests/test_rapid_production_replay.py`.
+
+## Source independence (2026-12-31)
+
+**Evidence.** A Sidearm conference calendar republishes each member school's own schedule entry, written from that
+school's side. For example, the ACC lists "[L] Football Louisville vs Auburn", "L 17-61", with Louisville's radio
+station and ticket link. The same format appears on the Mountain West, Sun Belt, Pac-12 and MAC calendars. In
+non-conference games, each conference copies its own member.
+
+**The rule.**
+- A school's calendar and its conference's copy are one entry.
+- Independent confirmation needs both schools' own entries, or one of them plus another independent official publisher.
+- Each official claim carries its `upstream` school. Independence counts those (`ai_research.source_key`, `rapid_results.score_confirmation`, `postseason_feeds.combine`).
+- The classes are in `operations/source-rights.json` → `independence`.
+
+**Applied to finals already published** (`source_independence.review`, on every publication, no network access):
+- a verification resting on one entry is withdrawn: provisional again, not a ratings input;
+- a provisional final whose stored reports already include both schools' entries, agreeing with no conflict, is verified from that stored evidence, dated when the reports were observed.
+
+Decisions are logged in `independence_reviews`. History and the immutable archive are never rewritten.
+
+**First application, from the production state on 2026-12-31:**
+- **Withdrawn (3):** Louisville at Auburn, Liberty at New Mexico, East Carolina at South Carolina. Each school's own calendar plus its conference's copy, so one entry.
+- **Verified from stored evidence (10):** Kennesaw State at Tulsa, Buffalo at North Texas, South Alabama at Fresno State, UConn at Florida Atlantic, Cincinnati at Alabama, Indiana at BYU, Boise State at Texas, Texas Tech at Miami, Appalachian State at Middle Tennessee, Louisiana at Jacksonville State.

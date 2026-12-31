@@ -27,7 +27,7 @@ prerequisite for publishing independently verified facts. Publisher licensing re
 | Coaches Poll | None permitted (see the Dec 1 investigation below) | CFBD | **No** | Publishes when CFBD has the release (the watcher retries every 30 minutes) |
 | CFP rankings | Committee's official release, NCAA.com | Official release; NCAA.com confirms | Yes | None measured |
 | Playoff field, automatic qualifiers, seeds, first round | Official bracket page, NCAA.com bracket | Official 2026-27 rules once all champions are known | Yes | Bracket page layout unseen before Selection Sunday (fails closed, retries) |
-| Bowl assignments, postseason schedule | School and conference calendars (official; `postseason_feeds`), then CFBD | Two independent official publishers list the same pairing within 36 hours; one listing stays pending | Yes (verified games are added until CFBD lists them) | Schools without an official calendar rely on their opponent plus conference calendar, or CFBD |
+| Bowl assignments, postseason schedule | School and conference calendars (official; `postseason_feeds`), then CFBD | Two independent original entries (both schools; a conference calendar is a copy of its member's entry) list the same pairing within 36 hours; one entry stays pending | Yes (verified games are added until CFBD lists them) | Schools without an official calendar rely on their opponent plus conference calendar, or CFBD |
 
 **AI research.** An interactive AI conversation (such as this one, or ChatGPT) can research and cite public facts,
 but it does not run unattended in production, and a subscription does not include free API access. The automated AI

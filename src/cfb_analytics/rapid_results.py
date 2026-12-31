@@ -164,11 +164,15 @@ def review(prior, row, authoritative, stats):
 def score_confirmation(row):
     """Two independent official publishers stating this final score (owner direction, 2026-12-30). ``transition`` makes
     such a final authoritative without CFBD; comprehensive statistics still come from CFBD, which then reconciles."""
-    families = sorted({e.get('family') for e in row.get('evidence') or [] if isinstance(e, dict)
-                       and e.get('official_final') is True and e.get('vetted') is True and e.get('family')})
-    if row.get('confirmation_tier') != 'two_source' or len(families) < 2 or row.get('conflicts'):
+    official = [e for e in row.get('evidence') or [] if isinstance(e, dict)
+                and e.get('official_final') is True and e.get('vetted') is True and e.get('family')]
+    families = sorted({e['family'] for e in official})
+    # Independence counts original entries (owner direction, 2026-12-31): a conference calendar's copy of a school's
+    # entry is that school's entry, not a second source. Evidence without an upstream keeps its publisher family.
+    entries = sorted({'entry:' + e['upstream'] if e.get('upstream') else e['family'] for e in official})
+    if row.get('confirmation_tier') != 'two_source' or len(entries) < 2 or row.get('conflicts'):
         return None
-    return {'tier': 'two_official_sources', 'publishers': families, 'confirmed_at': row['observed_at']}
+    return {'tier': 'two_official_sources', 'publishers': families, 'entries': entries, 'confirmed_at': row['observed_at']}
 
 
 def public_snapshot(state, schedule):

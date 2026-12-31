@@ -111,6 +111,12 @@ def family(url, attribution=None):
     return known if known in {'espn', 'ncaa'} else domain
 
 
+def source_key(claim):
+    """What independence counts: the original entry when an adapter names it (official calendars: the school whose
+    schedule entry it is, source_independence.py), otherwise the upstream publisher family."""
+    return 'entry:' + claim['upstream'] if claim.get('upstream') else claim['family']
+
+
 def _excluded(url):
     return _registrable(_host(url)) in EXCLUDED
 
@@ -177,7 +183,7 @@ def verify(game, report, publishers=None, *, policy='tiered', official=None):
         payloads.setdefault((claim['home_score'], claim['away_score']), []).append(claim)
     if not payloads:
         return {'game_id': game['game_id'], 'decision': 'insufficient', 'status': status, 'families': 0, 'rejected': rejected}
-    count = lambda rows: sorted({c['family'] for c in rows if vetted(c['family'], publishers)})
+    count = lambda rows: sorted({source_key(c) for c in rows if vetted(c['family'], publishers)})
     ranked = sorted(payloads.items(), key=lambda item: (-len(count(item[1])), -len({c['family'] for c in item[1]})))
     (home_score, away_score), support = ranked[0]
     families = count(support)
@@ -198,7 +204,8 @@ def verify(game, report, publishers=None, *, policy='tiered', official=None):
         decision = 'insufficient'
     evidence = [{'url': c['url'], 'family': c['family'], 'publisher': c.get('publisher'),
                  'published_at': c.get('published_at'), 'vetted': vetted(c['family'], publishers),
-                 'official_final': c in official_support} for c in support]
+                 'official_final': c in official_support, **({'upstream': c['upstream']} if c.get('upstream') else {})}
+                for c in support]
     return {'game_id': game['game_id'], 'decision': decision, 'tier': tier, 'status': status, 'home_score': home_score,
             'away_score': away_score, 'families': families, 'evidence': evidence, 'conflicts': alternatives,
             'overtime': any(c.get('overtime') is True for c in support), 'basic_stats': _stats(support),
@@ -251,7 +258,7 @@ def intake_authorized(observation_row):
                          for e in evidence if isinstance(e, dict)])
     official = load_official()
     publishers = load_publishers() | official          # same vetting as verify()
-    families = {c['family'] for c in claims if vetted(c['family'], publishers)}
+    families = {source_key(c) for c in claims if vetted(c['family'], publishers)}
     conflicts = observation_row.get('conflicts') or []
     worst = max((len(set(c.get('families', []))) for c in conflicts if isinstance(c, dict)), default=0)
     if len(families) >= 2 and worst <= 1 and len(families) >= worst + 2:
@@ -335,9 +342,15 @@ def due_games(schedule, state, now, attempts=None, *, settle=ADAPTIVE_SETTLE, ho
 # Score corroboration (owner direction, 2026-12-30). A provisional final first seen on one official publisher is re-read,
 # from the same free official calendars, until a second independent official publisher states the same score. That
 # confirms the score only: comprehensive statistics still wait for CFBD, and model ingestion is unchanged.
+# Event-driven (owner direction, 2026-12-31): the second entry is usually the opponent school updating its own schedule
+# minutes after the first, so a provisional final is re-read at the official 2-minute cadence for its first two hours,
+# then every 3 hours. The reads share each round's calendar cache, so a re-read adds no request for a calendar that
+# round already read.
 CORROBORATION_WINDOW = timedelta(days=7)
+CORROBORATION_FAST_INTERVAL = OFFICIAL_FAST_RETRY
+CORROBORATION_FAST_ATTEMPTS = OFFICIAL_FAST_ATTEMPTS
 CORROBORATION_INTERVAL = timedelta(hours=3)
-CORROBORATION_MAX_ATTEMPTS = 16
+CORROBORATION_MAX_ATTEMPTS = CORROBORATION_FAST_ATTEMPTS + 16
 
 
 def official_families(decision):
@@ -368,7 +381,8 @@ def corroboration_due(schedule, state, now, attempts=None, *, window=CORROBORATI
         previous = attempts.get('corroborate:' + gid)
         if previous:
             last, count = _attempt(previous)
-            if count >= max_attempts or now - last < interval:
+            wait = CORROBORATION_FAST_INTERVAL if count < CORROBORATION_FAST_ATTEMPTS and interval == CORROBORATION_INTERVAL else interval
+            if count >= max_attempts or now - last < wait:
                 continue
         due.append(game)
     return sorted(due, key=lambda g: (g['start_date'], str(g['game_id'])))

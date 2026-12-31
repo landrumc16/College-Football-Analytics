@@ -8,8 +8,9 @@ ICS feed `official_feeds` already reads for results. This module reads those cal
 identified, one request per calendar) and records each postseason game listed inside the window.
 
 Verification: a game is published only when at least two independent official publishers list the same two FBS
-teams within 36 hours of each other: both schools, or a school and its conference office. A single listing is kept
-as `pending` and is not published. Facts only: the teams, kickoff, venue and game name, each with the calendar URL.
+teams within 36 hours of each other, from two independent original entries: both schools' own calendars. A conference
+calendar republishes its member's own entry (source_independence.py), so it stands in for that member but never adds
+a second source. A single entry is kept as `pending` and is not published. Facts only: the teams, kickoff, venue and game name, each with the calendar URL.
 `postseason.merge_announced` adds verified games the site does not list yet; CFBD reconciles them once it lists
 the bowl (it then replaces the calendar row, matched by the two teams).
 """
@@ -87,7 +88,7 @@ def team_claims(ics, team, resolve, start, end):
             continue
         claims.append({'teams': sorted([team, opponent]), 'kickoff': kickoff, 'venue': _clean(event.get('LOCATION')),
                        'label': _label(match.group(2)), 'away': team if match.group(1).lower() == 'at' else None,
-                       'listed_by': team})
+                       'listed_by': team, 'entry': team})
     return claims
 
 
@@ -103,12 +104,13 @@ def conference_claims(ics, resolve, start, end):
             continue
         at = re.search(r'\s+at\s+', _clean(event.get('SUMMARY')), re.I)
         claims.append({'teams': sorted([own, other]), 'kickoff': kickoff, 'venue': _clean(event.get('LOCATION')),
-                       'label': _label(match.group(2)), 'away': own if at else None, 'listed_by': None})
+                       'label': _label(match.group(2)), 'away': own if at else None, 'listed_by': None,
+                       'entry': own})                          # the member's own entry, republished
     return claims
 
 
 def combine(claims_by_publisher):
-    """Group listings of the same pairing; two or more distinct publishers verify it."""
+    """Group listings of the same pairing; two or more independent original entries verify it."""
     games = []
     for publisher, url, claims in claims_by_publisher:
         for claim in claims:
@@ -119,9 +121,9 @@ def combine(claims_by_publisher):
                         'sources': []}
                 games.append(game)
             game['away'] = game['away'] or claim['away']        # any listing may say who is the visitor
-            if any(s['publisher'] == publisher for s in game['sources']):
-                continue                                        # a publisher counts once, however often it lists it
-            game['sources'].append({'publisher': publisher, 'url': url})
+            if any(s['publisher'] == publisher and s.get('entry') == claim.get('entry') for s in game['sources']):
+                continue                                        # an entry counts once per publisher, however often listed
+            game['sources'].append({'publisher': publisher, 'url': url, **({'entry': claim['entry']} if claim.get('entry') else {})})
             if claim['listed_by'] and claim['kickoff'] != game['kickoff'] and 'T' in claim['kickoff'].isoformat():
                 game['kickoff'] = min(game['kickoff'], claim['kickoff'])   # a dated time beats a date-only listing
             game['venue'] = game['venue'] or claim['venue']
@@ -132,7 +134,7 @@ def combine(claims_by_publisher):
         home = next((t for t in g['teams'] if t != away), g['teams'][0]) if away else g['teams'][0]
         out.append({'home': home, 'away': away or g['teams'][1], 'neutral_site': away is None,
                     'start_date': g['kickoff'].isoformat().replace('+00:00', 'Z'), 'venue': g['venue'],
-                    'label': g['label'], 'status': 'verified' if len(g['sources']) >= 2 else 'pending',
+                    'label': g['label'], 'status': 'verified' if len({s.get('entry') or s['publisher'] for s in g['sources']}) >= 2 else 'pending',
                     'sources': g['sources']})
     return out
 

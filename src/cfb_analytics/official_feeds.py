@@ -121,7 +121,7 @@ def conference_result(ics, game, home_names, away_names, *, tolerance=timedelta(
         mine, theirs = (max(a, b), min(a, b)) if outcome == 'W' else (min(a, b), max(a, b)) if outcome == 'L' else (a, b)
         home = team == game['home']
         return {'status': 'final', 'home_score': mine if home else theirs, 'away_score': theirs if home else mine,
-                'overtime': overtime, 'game_date': (kickoff - timedelta(hours=6)).date().isoformat()}
+                'overtime': overtime, 'game_date': (kickoff - timedelta(hours=6)).date().isoformat(), 'member': team}
     return None
 
 
@@ -202,9 +202,11 @@ class OfficialFeedResearcher:
                 except Exception:
                     continue
                 if found and found['status'] == 'final':
+                    # upstream: the original entry (source_independence.py); a school's calendar is its own entry.
                     claims.append({'url': url, 'publisher': feed['site'], 'home_score': found['home_score'],
                                    'away_score': found['away_score'], 'published_at': None, 'attribution': None,
-                                   'overtime': found['overtime'], 'final_stated': True, 'game_date': found['game_date']})
+                                   'overtime': found['overtime'], 'final_stated': True, 'game_date': found['game_date'],
+                                   'upstream': team})
             names = {side: [game[side]] + self.feeds.get(game[side], {}).get('aliases', []) for side in ('home', 'away')}
             for conference, info in sorted(self.conferences.items()):
                 if not ({game['home'], game['away']} & self.members.get(conference, set())) or not info.get('ics'):
@@ -216,8 +218,10 @@ class OfficialFeedResearcher:
                 except Exception:
                     found = None
                 if found and found['status'] == 'final':
+                    # A conference calendar republishes its member's own entry: same upstream as that school.
                     claims.append({'url': url, 'publisher': info['site'], 'home_score': found['home_score'],
                                    'away_score': found['away_score'], 'published_at': None, 'attribution': None,
-                                   'overtime': found['overtime'], 'final_stated': True, 'game_date': found['game_date']})
+                                   'overtime': found['overtime'], 'final_stated': True, 'game_date': found['game_date'],
+                                   'upstream': found['member']})
             reports[str(game['game_id'])] = {'status': 'final' if claims else 'unknown', 'claims': claims}
         return reports

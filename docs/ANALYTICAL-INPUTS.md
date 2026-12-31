@@ -91,9 +91,9 @@ The collection order: discover independently, verify, supplement with CFBD, cata
 - syndicated copies of one report count once (AP syndicators; ESPN mirrors; CFBD is ESPN-derived);
 - attributed AP stories count as AP.
 
-**Open question:** a school calendar and its conference calendar are both Sidearm-hosted and may share one data
-entry. Their timing will be compared: identical first-appearance times would indicate a shared upstream, and such a
-pair would then count once.
+**Answered (2026-12-31):** a school calendar and its conference calendar share one entry. The conference republishes
+the member's own schedule entry. Independence now counts original entries (`docs/SCORE-CONFIRMATION.md`, "Source
+independence"), and the classes are in the source register.
 
 **Other sources investigated:**
 - **Bowl organizations' sites and established news organizations:** outside this session's network allowlist, or reachable only through paid search or LLM services. No expense is authorized, so they are not added.
