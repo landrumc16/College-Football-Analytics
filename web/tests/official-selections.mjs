@@ -25,7 +25,12 @@ const clockFor = async () => {
   const fbsGames = games.filter(g => (fbs.has(g.home) || fbs.has(g.away)) && Number.isFinite(kick(g)));
   const lastFinal = Math.max(0, ...fbsGames.filter(g => g.completed).map(kick));
   const nextUnrecorded = Math.min(...fbsGames.filter(g => !g.completed && kick(g) > lastFinal).map(kick));
-  return Math.min(Date.now(), Number.isFinite(nextUnrecorded) ? nextUnrecorded - 60_000 : Date.now());
+  // Likewise before the staged ratings inputs pass the footer's staleness threshold (dataFreshness.ts STALE_HOURS = 26):
+  // after that the footer correctly reports "Model Rankings and Projections Update Delayed" (2027-01-01: 1,699px once
+  // the inputs verified at 2026-12-31 18:52 UTC were 26 hours old). dataFreshness tests cover that state.
+  const inputs = Date.parse(JSON.parse(original).data_freshness?.ratings_inputs_verified_at || '');
+  const fresh = Number.isFinite(inputs) ? inputs + 26 * 3_600_000 - 60_000 : Date.now();
+  return Math.min(Date.now(), Number.isFinite(nextUnrecorded) ? nextUnrecorded - 60_000 : Date.now(), fresh);
 };
 const fixedNow = await clockFor();
 // Works before and after Selection Sunday: start from the pre-selection shape whichever the staged report holds.
