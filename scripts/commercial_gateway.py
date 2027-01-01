@@ -249,6 +249,11 @@ PAIRING_WITHHELD = ("Not shown on this site yet: this matchup's only current sou
                     "shown once a commercially authorized source lists it, and remains in the Institute's record.")
 
 
+ADVANCEMENT_WITHHELD = ("Not shown on this site yet: the playoff chances fix results whose only current sources do not "
+                        "permit commercial use. They are shown again once a commercially authorized source confirms "
+                        "those results.")
+
+
 def _official_results(out, blocked, actions):
     """Rule official-result-confirmed-by-cfbd (source-rights publication_rules). A game result whose score a
     commercially authorized source confirmed keeps that score, credited to that source; its first-report provenance
@@ -295,17 +300,62 @@ def _official_results(out, blocked, actions):
             out["pairings_withheld"] = {"games": pairings, "reason": PAIRING_WITHHELD}
             actions.append({"rule": "official-result-confirmed-by-cfbd", "action": "withhold", "withheld": pairings,
                             "fields": ["games[] (official-only pairings)"]})
-        held = []
+        held, cfp_held = [], []
         for g in games:
-            result = g.get("result") if isinstance(g, dict) else None
+            if not isinstance(g, dict):
+                continue
+            result = g.get("result")
             if isinstance(result, dict) and names_ineligible(result.get("source"), blocked):
-                g.pop("result")
-                g["home_score"] = g["away_score"] = None      # the same official-only result, at the game level
-                g["result_withheld"] = RESULT_WITHHELD
-                held.append(g.get("game_id") or g.get("id"))
+                g.pop("result")                               # the postseason file's result record
+            elif names_ineligible(g.get("result_source"), blocked):
+                g["result_source"], g["result_status"] = None, "withheld"     # the Records Room catalog's
+            else:
+                continue
+            g["home_score"] = g["away_score"] = None          # the same official-only result, at the game level
+            g["result_withheld"] = RESULT_WITHHELD
+            held.append(g.get("game_id") or g.get("id"))
+            if _is_cfp(g):
+                cfp_held.append(g)
         if held:
             actions.append({"rule": "official-result-confirmed-by-cfbd", "action": "withhold", "withheld": held,
-                            "fields": ["games[].result"]})
+                            "fields": ["games[].result", "games[].home_score", "games[].away_score"]})
+        # Everything a withheld playoff result decides is withheld with it, so the commercial copy never reveals the
+        # result another way: a later playoff game of either team (who advanced), the teams' next-game pointers, and
+        # the later-round chances, whose alive/eliminated statuses fix that result.
+        if cfp_held:
+            unresolved = {t for g in cfp_held for t in (g.get("home"), g.get("away"))}
+            first = min((str(g.get("start_date") or "") for g in cfp_held), default="")
+            removed = []
+            for g in sorted((g for g in games if isinstance(g, dict) and _is_cfp(g) and g not in cfp_held),
+                            key=lambda g: str(g.get("start_date") or "")):
+                if str(g.get("start_date") or "") > first and {g.get("home"), g.get("away")} & unresolved:
+                    unresolved |= {g.get("home"), g.get("away")}
+                    removed.append(g)
+            if removed:
+                ids = {str(g.get("game_id") or g.get("id")) for g in removed}
+                games[:] = [g for g in games if not any(g is r for r in removed)]
+                out["pairings_withheld"] = {"games": [*(out.get("pairings_withheld") or {}).get("games", []), *sorted(ids)],
+                                            "reason": PAIRING_WITHHELD}
+                for entry in (out.get("by_school") or {}).values():
+                    if isinstance(entry, dict) and str(entry.get("next_game")) in ids:
+                        entry["next_game"] = entry["next_game_label"] = None
+                actions.append({"rule": "official-result-confirmed-by-cfbd", "action": "withhold", "withheld": sorted(ids),
+                                "fields": ["games[] (playoff games a withheld result decides)", "by_school[].next_game"]})
+            if out.get("cfp_advancement"):
+                out["cfp_advancement"] = None
+                out["advancement_pending"] = False
+                out["cfp_advancement_withheld"] = ADVANCEMENT_WITHHELD
+                actions.append({"rule": "official-result-confirmed-by-cfbd", "action": "withhold",
+                                "fields": ["cfp_advancement"]})
+
+
+def _is_cfp(g):
+    """A College Football Playoff game, in either the postseason file or the Records Room catalog."""
+    return (str(g.get("competition") or "").startswith("cfp") or g.get("round") in CFP_ROUNDS
+            or any(w in str(g.get(k) or "") for k in ("label", "display_label") for w in ("CFP", "College Football Playoff")))
+
+
+CFP_ROUNDS = {"first_round", "first-round", "quarterfinal", "semifinal", "championship", "national_championship"}
 
 
 def _drop_corroborated_links(node, path, blocked, actions, eligible_domains=()):
@@ -364,6 +414,147 @@ def unregistered_hosts(doc, known):
     return hosts
 
 
+def withheld_results(staged):
+    """Every game result the commercial copy withholds, with the scores the Institute copy states:
+    [(home, away, home_score, away_score)]. Read from each document's withheld games and events."""
+    results = set()
+    for _, _, doc, out, _ in staged:
+        if not isinstance(out, dict):
+            continue
+        lists = lambda d, k: d.get(k) if isinstance(d.get(k), list) else []
+        held = {str(g.get("game_id") or g.get("id")) for g in lists(out, "games") if isinstance(g, dict) and g.get("result_withheld")}
+        record = out.get("results_withheld")
+        held |= {str(i) for i in (record.get("games", []) if isinstance(record, dict) else [])}
+        for g in [*lists(doc, "games"), *lists(doc, "events")]:
+            if isinstance(g, dict) and str(g.get("game_id") or g.get("id")) in held and \
+                    all(isinstance(g.get(k), int) for k in ("home_score", "away_score")) and g.get("home") and g.get("away"):
+                results.add((g["home"], g["away"], g["home_score"], g["away_score"]))
+    return sorted(results)
+
+
+def _patterns(result):
+    home, away, hs, as_ = result
+    scores = [f"{a}{d}{b}" for a, b in ((hs, as_), (as_, hs)) for d in ("-", "\u2013")]
+    return [re.compile(r"(?<![\d.])" + re.escape(x) + r"(?![\d.])") for x in scores] + \
+        [re.compile(re.escape(t) + r",? " + str(n) + r"(?![\d.])") for t, n in ((home, hs), (away, as_))]
+
+
+def _states(text, result, team=None):
+    """Whether a text states this result: a team named with its score, or the score line with both teams named (the
+    text's own team, e.g. the recap it belongs to, counts as named)."""
+    home, away = result[:2]
+    pats = _patterns(result)
+    named = {t for t in (home, away) if t in text or t == team}
+    return any(p.search(text) for p in pats[4:]) or (any(p.search(text) for p in pats[:4]) and named == {home, away})
+
+
+def _scalars(node):
+    return " | ".join(str(v) for v in node.values() if isinstance(v, (str, int)) and not isinstance(v, bool))
+
+
+def _stated_in(node, result, team=None):
+    """A dict that states a withheld result: both teams and both scores as values, or its own text states it."""
+    values = {str(v) for v in node.values() if isinstance(v, (str, int)) and not isinstance(v, bool)}
+    home, away, hs, as_ = result
+    return ({home, away} <= values and {str(hs), str(as_)} <= values) or _states(_scalars(node), result, team)
+
+
+def restated_results(doc, withheld):
+    """[(path, result label)] where the commercial copy still states a withheld result in any form. The provenance
+    scan cannot see a result a derived product restates without a source key (a recap, a bracket packet, a research
+    note), so every withheld result is looked for by its content. Anything found is unhandled: the copy fails closed."""
+    found = []
+
+    def walk(node, path, team):
+        if isinstance(node, dict):
+            team = node["team"] if isinstance(node.get("team"), str) else team
+            for r in withheld:
+                if _stated_in(node, r, team):
+                    found.append((path or ".", f"{r[1]} at {r[0]} {r[3]}-{r[2]}"))
+            for k, v in node.items():
+                walk(v, f"{path}.{k}", team)
+        elif isinstance(node, list):
+            for i, v in enumerate(node):
+                if isinstance(v, str) and any(_states(v, r, team) for r in withheld):
+                    found.append((f"{path}[{i}]", "text"))
+                walk(v, f"{path}[{i}]", team)
+    if withheld:
+        walk(doc, "", None)
+    return found
+
+
+def _withhold_restated(out, withheld, actions):
+    """The derived forms the Institute publishes, each withheld with the result it restates (rule
+    official-result-confirmed-by-cfbd): a bracket packet's matchup result, a recap's postseason games and summary line,
+    and a research note that states the result. The Institute copy is unchanged."""
+    if not withheld or not isinstance(out, dict):
+        return
+    fields = []
+    bracket = out.get("bracket")
+    for m in (bracket.get("matchups") or []) if isinstance(bracket, dict) else []:
+        if isinstance(m, dict) and isinstance(m.get("result"), dict) and any(_stated_in(m["result"], r) for r in withheld):
+            m["result"], m["result_withheld"] = None, RESULT_WITHHELD
+            fields.append("bracket.matchups[].result")
+    schools = out.get("schools")
+    for recap in (schools.values() if isinstance(schools, dict) else []):
+        post = recap.get("postseason") if isinstance(recap, dict) else None
+        if isinstance(post, dict) and any(isinstance(g, dict) and any(_stated_for(recap, g, r) for r in withheld)
+                                          for g in post.get("games") or []):
+            recap["postseason"] = {"games": [], "wins": None, "losses": None, "pending": None, "withheld": RESULT_WITHHELD}
+            recap["summary"] = [x for x in recap.get("summary") or [] if not str(x).startswith("Postseason")]
+            fields.append("schools[].postseason")
+    notes = out.get("notes")
+    if isinstance(notes, list):
+        held = [n.get("id") for n in notes if isinstance(n, dict) and
+                any(_states(t, r) for t in _texts(n) for r in withheld)]
+        if held:
+            out["notes"] = [n for n in notes if not (isinstance(n, dict) and n.get("id") in held)]
+            out["notes_withheld"] = {"notes": held, "reason": RESULT_WITHHELD}
+            fields.append("notes[]")
+    if fields:
+        actions.append({"rule": "official-result-confirmed-by-cfbd", "action": "withhold", "fields": sorted(set(fields)),
+                        "withheld": "derived restatements of withheld results"})
+
+
+def _stated_for(recap, game, result):
+    """A recap's postseason game {opponent, score} that is the withheld result of the recap's team."""
+    team, opponent = recap.get("team"), game.get("opponent")
+    score = str(game.get("score") or "")
+    return {team, opponent} == set(result[:2]) and any(p.fullmatch(score) for p in _patterns(result)[:4])
+
+
+def _texts(node):
+    if isinstance(node, str):
+        yield node
+    elif isinstance(node, dict):
+        for v in node.values():
+            yield from _texts(v)
+    elif isinstance(node, list):
+        for v in node:
+            yield from _texts(v)
+
+
+def _restamp_knowledge(site, report, sha):
+    """The Records Room manifest names each catalog file's bytes and SHA-256, and the app rejects a file that does not
+    match (web/src/knowledge.ts). A catalog file the gateway changed is restamped in the commercial copy's manifest."""
+    manifest_path = site / "knowledge" / "manifest.json"
+    changed = [f for f, v in report["files"].items() if v["actions"] and f.startswith("knowledge/")]
+    if not changed or not manifest_path.is_file():
+        return
+    raw = manifest_path.read_bytes()
+    manifest = json.loads(raw)
+    for rel in changed:
+        name = rel.split("/", 1)[1]
+        if name in manifest.get("files", {}):
+            body = (site / rel).read_bytes()
+            manifest["files"][name].update(bytes=len(body), sha256=hashlib.sha256(body).hexdigest())
+    text = raw.decode()
+    body = (json.dumps(manifest, indent=2 if text.startswith("{\n  ") else None) + ("\n" if text.endswith("\n") else "")).encode()
+    manifest_path.write_bytes(body)
+    if sha is not None and "knowledge/manifest.json" in sha:
+        sha["knowledge/manifest.json"] = hashlib.sha256(body).hexdigest()
+
+
 def run(site, rights=None, apply=False, package_report=None, exclude=()):
     rights = rights or load_rights()
     blocked = ineligible_publishers(rights)
@@ -387,12 +578,18 @@ def run(site, rights=None, apply=False, package_report=None, exclude=()):
     withhold_current = any(preseason_uncorroborated(doc, blocked, eligible) for _, _, doc in documents)
     views = load_derived()
     report["current_season_withheld"] = withhold_current
+    staged = []
     for path, raw, doc in documents:
+        out, actions = transform(doc, blocked, eligible, withhold_current)
+        staged.append((path, raw, doc, out, actions))
+    withheld = withheld_results(staged)
+    for path, raw, doc, out, actions in staged:
         unregistered |= unregistered_hosts(doc, known)
         before = findings(doc, blocked)
         derived = derived_views(views, str(path.relative_to(site)), blocked)
-        out, actions = transform(doc, blocked, eligible, withhold_current)
-        if not before and not actions and not derived:
+        _withhold_restated(out, withheld, actions)
+        leaks = restated_results(out, withheld)
+        if not before and not actions and not derived and not leaks:
             continue
         for view in derived:
             if view["withhold"]:                     # an absent view publishes nothing and needs no action
@@ -406,6 +603,8 @@ def run(site, rights=None, apply=False, package_report=None, exclude=()):
         rel = str(path.relative_to(site))
         report["files"][rel] = {"findings": [p for p, _ in before], "actions": actions}
         report["unhandled"] += [{"file": rel, "path": p, "publisher": n} for p, n in after]
+        report["unhandled"] += [{"file": rel, "path": p, "publisher": "withheld result restated",
+                                 "result": label} for p, label in leaks]
         if apply and actions:
             text = raw.decode()
             indent = 2 if text.startswith("{\n  ") else None
@@ -413,6 +612,8 @@ def run(site, rights=None, apply=False, package_report=None, exclude=()):
             path.write_bytes(body)
             if sha is not None and rel in sha:
                 sha[rel] = hashlib.sha256(body).hexdigest()
+    if apply:
+        _restamp_knowledge(site, report, sha)
     if apply and sha is not None:
         package["sha256"] = sha
         package["commercial_gateway"] = {f: v["actions"] for f, v in report["files"].items() if v["actions"]}
