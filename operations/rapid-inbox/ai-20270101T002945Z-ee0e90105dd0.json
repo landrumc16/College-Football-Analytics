@@ -1,0 +1,56 @@
+{
+  "batch_id": "ai-20270101T002945Z-ee0e90105dd0",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "USC",
+        "away_score": 24,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "olemisssports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://olemisssports.com",
+            "upstream": "Ole Miss",
+            "url": "https://olemisssports.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "usctrojans.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://usctrojans.com",
+            "upstream": "USC",
+            "url": "https://usctrojans.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "bigten.org",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://bigten.org",
+            "upstream": "USC",
+            "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874430,
+        "home": "Ole Miss",
+        "home_score": 35,
+        "independent_families": [
+          "entry:Ole Miss",
+          "entry:USC"
+        ],
+        "kind": "game_final",
+        "observed_at": "2027-01-01T00:29:45.054315+00:00",
+        "overtime": false,
+        "published_at": "2027-01-01T00:29:45.054315+00:00",
+        "source": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+        "status": "final"
+      }
+    }
+  ]
+}
