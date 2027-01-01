@@ -13,7 +13,7 @@ on:
         description: 'Script to narrate (mode=sample)'
         default: 'research/journal/audio/storybook-001-the-brand-came-second.md'
       mode:
-        description: 'sample, casting, casting-smoke (one sentence per audition), voice-experiment, voice-article or voice-archive-check'
+        description: 'sample, casting, casting-smoke (one sentence per audition), voice-experiment, voice-article, voice-archive-check or listening-package'
         default: 'sample'
       reference_source:
         description: 'Where voice-* modes read the selected auditions: archive (private voice archive) or artifacts (until 2027-03-30)'
@@ -173,6 +173,36 @@ jobs:
           git clone -q --depth 1 --branch voice-archive "https://x-access-token:${TOKEN}@github.com/${STORE}.git" "$RUNNER_TEMP/voice-archive" 2>&1 | sed "s/${TOKEN}/***/g"
           python3 -m pip install -q soundfile
           python3 scripts/voice_archive_refs.py "$RUNNER_TEMP/voice-archive"
+
+  listening-package:
+    # The six full-length recordings for the owner, verified by checksum and committed to the PRIVATE store's
+    # listening-package branch. No artifact is uploaded and no audio is printed: nothing reaches this public repository.
+    if: inputs.mode == 'listening-package'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the package from the private voice archive and commit it there
+        env:
+          TOKEN: ${{ secrets.CFBD_SNAPSHOT_TOKEN }}
+          STORE: ${{ vars.CFBD_SNAPSHOT_REPO || 'landrumc16/cfb-analytics-private-data' }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo 'Private store not configured'; exit 1; fi
+          command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
+          url="https://x-access-token:${TOKEN}@github.com/${STORE}.git"
+          git clone -q --depth 1 --branch voice-archive "$url" "$RUNNER_TEMP/voice-archive" 2>&1 | sed "s/${TOKEN}/***/g"
+          pkg="$RUNNER_TEMP/package"
+          git clone -q --depth 1 --branch listening-package "$url" "$pkg" 2>/dev/null || {
+            git init -q -b listening-package "$pkg"; git -C "$pkg" remote add origin "$url"; }
+          find "$pkg" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          python3 scripts/voice_listening_package.py "$RUNNER_TEMP/voice-archive" "$pkg"
+          cd "$pkg"
+          git add -A
+          if git diff --cached --quiet; then echo 'Package unchanged'; exit 0; fi
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com \
+            commit -q -m "Listening package from ${GITHUB_SHA::12} (run ${GITHUB_RUN_ID})"
+          git push -q origin listening-package 2>&1 | sed "s/${TOKEN}/***/g"
+          echo "Committed to the private store's listening-package branch: $(git rev-parse HEAD)"
 
   voice:
     if: startsWith(inputs.mode, 'voice-') && inputs.mode != 'voice-archive-check'
