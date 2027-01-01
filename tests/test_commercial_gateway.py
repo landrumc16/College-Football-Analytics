@@ -255,3 +255,74 @@ def test_official_only_pairings_are_withheld_from_the_commercial_copy():
                                                                                  {"url": "https://api.collegefootballdata.com/games"}]}]}
     out, _ = gw.transform(announced, BLOCKED)
     assert [g["home"] for g in out["games"]] == ["A"]
+
+
+OFFICIAL = "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=2"
+
+
+def _cfp_site(tmp_path):
+    """A small commercial package: a catalog with an official-only CFP result and the game it decides, the postseason
+    file, and three derived products that restate the result without a source key."""
+    site = tmp_path / "site"
+    (site / "knowledge").mkdir(parents=True)
+    (site / "season-recaps").mkdir()
+    first = {"id": "g1", "home": "Miami (FL)", "away": "Texas Tech", "home_score": 35, "away_score": 33, "completed": True,
+             "competition": "cfp-2026", "round": "first_round", "start_date": "2026-12-20T00:30:00Z", "result_source": OFFICIAL}
+    later = {"id": "g2", "home": "Miami (FL)", "away": "Utah", "home_score": None, "away_score": None, "completed": False,
+             "competition": "cfp-2026", "round": "quarterfinal", "start_date": "2026-12-31T00:30:00Z", "result_source": None}
+    other = {"id": "g3", "home": "Indiana", "away": "UCLA", "home_score": 31, "away_score": 21, "completed": True,
+             "competition": "fbs-2026", "start_date": "2026-10-01T00:00:00Z", "result_source": "https://api.collegefootballdata.com/games"}
+    facts = {"games": [first, later, other], "by_school": {"miami": {"next_game": "g2", "next_game_label": "Next Game"}}}
+    raw = json.dumps(facts).encode()
+    (site / "knowledge/facts.json").write_bytes(raw)
+    (site / "knowledge/manifest.json").write_text(json.dumps(
+        {"files": {"facts.json": {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}}}))
+    (site / "postseason-2026.json").write_text(json.dumps({"games": [
+        {"game_id": 7, "home": "Miami (FL)", "away": "Texas Tech", "label": "CFP First Round", "completed": True,
+         "home_score": 35, "away_score": 33, "start_date": "2026-12-20T00:30:00Z", "result": {"source": OFFICIAL, "status": "confirmed"}}],
+        "cfp_advancement": {"results_applied": 1, "teams": {"Texas Tech": {"status": "out"}}}}))
+    (site / "v10-playoff-paths.json").write_text(json.dumps({"bracket": {"matchups": [
+        {"home": "Miami (FL)", "away": "Texas Tech", "result": {"winner": "Miami (FL)", "home": "Miami (FL)", "away": "Texas Tech",
+                                                                "home_score": 35, "away_score": 33}}]},
+        "bubble": {"teams": [{"team": "UCLA", "losses": [{"opponent": "Indiana", "score": "21-31"}]}]}}))
+    (site / "season-recaps/2026.json").write_text(json.dumps({"schools": {"Miami (FL)": {"team": "Miami (FL)",
+        "postseason": {"games": [{"opponent": "Texas Tech", "result": "W", "score": "35-33"}], "wins": 1, "losses": 0, "pending": 1},
+        "summary": ["The 11-2 regular season.", "Postseason, counted separately: 1-0 (W 35-33 vs. Texas Tech)."]}}}))
+    (site / "research-knowledge.json").write_text(json.dumps({"notes": [
+        {"id": "n1", "claims": [{"text": "Final scores: Miami (FL) 35, Texas Tech 33."}]}, {"id": "n2", "claims": [{"text": "Unrelated."}]}]}))
+    return site
+
+
+def test_a_withheld_playoff_result_takes_everything_it_decides_with_it(tmp_path):
+    site = _cfp_site(tmp_path)
+    institute = {p: p.read_bytes() for p in site.rglob("*.json")}
+    report = gw.run(site, apply=False)
+    assert report["clean"] and all(p.read_bytes() == b for p, b in institute.items())   # receipt only; nothing changed
+    report = gw.run(site, apply=True)
+    assert report["clean"], report["unhandled"]
+    facts = json.loads((site / "knowledge/facts.json").read_text())
+    first = next(g for g in facts["games"] if g["id"] == "g1")
+    assert first["completed"] and first["home_score"] is None and first["result_withheld"] and first["result_source"] is None
+    assert [g["id"] for g in facts["games"]] == ["g1", "g3"]          # the quarterfinal it decides is withheld
+    assert facts["by_school"]["miami"]["next_game"] is None
+    manifest = json.loads((site / "knowledge/manifest.json").read_text())["files"]["facts.json"]   # the app still loads it
+    body = (site / "knowledge/facts.json").read_bytes()
+    assert manifest == {"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()}
+    post = json.loads((site / "postseason-2026.json").read_text())
+    assert post["cfp_advancement"] is None and post["cfp_advancement_withheld"]
+    paths = json.loads((site / "v10-playoff-paths.json").read_text())
+    assert paths["bracket"]["matchups"][0]["result"] is None and paths["bracket"]["matchups"][0]["result_withheld"]
+    assert paths["bubble"]["teams"][0]["losses"][0]["score"] == "21-31"   # another game with the same score stays
+    recap = json.loads((site / "season-recaps/2026.json").read_text())["schools"]["Miami (FL)"]
+    assert recap["postseason"]["withheld"] and recap["postseason"]["games"] == []
+    assert recap["summary"] == ["The 11-2 regular season."]
+    notes = json.loads((site / "research-knowledge.json").read_text())
+    assert [n["id"] for n in notes["notes"]] == ["n2"] and notes["notes_withheld"]["notes"] == ["n1"]
+
+
+def test_a_withheld_result_restated_in_an_unknown_form_fails_closed(tmp_path):
+    site = _cfp_site(tmp_path)
+    (site / "new-packet.json").write_text(json.dumps({"items": [{"team": "Miami (FL)", "line": "beat Texas Tech 35-33"}]}))
+    report = gw.run(site, apply=True)
+    assert not report["clean"]
+    assert [(u["file"], u["publisher"]) for u in report["unhandled"]] == [("new-packet.json", "withheld result restated")]

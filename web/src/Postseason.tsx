@@ -29,6 +29,7 @@ export default function PostseasonGames({ data, team, query, onCompare }: { data
       {finals.map(g => <article key={g.game_id} className="prediction-card">
         <div className="prediction-meta">{(g.label || 'Postseason').toUpperCase()} · FINAL</div>
         <div className="prediction-matchup"><span>{g.away} {g.away_score}</span><span className="prediction-at">{g.neutral_site ? 'vs' : '@'}</span><span>{g.home} {g.home_score}</span></div>
+        {(g.home_score == null || g.away_score == null) && <p className="muted">Final. The score is not shown on this site.</p>}
       </article>)}
     </div>
   </section>

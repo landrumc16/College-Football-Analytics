@@ -10,7 +10,7 @@ type PostGame = { label: string | null; opponent: string; result: 'W' | 'L' | nu
 export type Recap = {
   team: string; season: number; conference: string
   regular_season: { wins: number; losses: number; games: number; scheduled: number; average_margin: number | null }
-  postseason: { wins: number; losses: number; pending: number; games: PostGame[] }
+  postseason: { wins: number; losses: number; pending: number; games: PostGame[]; withheld?: string }
   preseason: { withheld?: boolean; provenance?: string; expected_wins?: number; expected_wins_sd?: number; rating_rank?: number;
     expected_margin?: number | null; verdict?: Verdict; chance_at_least_actual?: number | null; chance_at_most_actual?: number | null }
   in_season: { withheld?: boolean; provenance?: string; points?: [number, number, number, number][]
@@ -38,6 +38,7 @@ const record = (w: number, l: number) => `${w}–${l}`
 const range = (s: number[]) => !s.length ? '' : `${s[0]}–${s[s.length - 1]}${s[s.length - 1] - s[0] + 1 === s.length ? '' : ', 2020 excluded'}`
 
 export function postseasonLine(p: Recap['postseason']): string {
+  if (p.withheld) return 'Not shown on this site'
   if (!p.games.length) return 'No postseason games'
   const decided = p.games.filter(g => g.result).map(g => `${g.result} ${g.score?.replace('-', '–')} vs. ${g.opponent}${g.label ? ` (${g.label.replace(/College Football Playoff (.*?) Game$/, 'CFP $1')})` : ''}`)
   return [record(p.wins, p.losses), ...decided].join(' · ') + (p.pending ? ` · ${p.pending} still to play` : '')
