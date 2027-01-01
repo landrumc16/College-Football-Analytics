@@ -186,7 +186,7 @@ def _games(team, inp):
             if res.get("status") == "provisional":
                 result += " <span class=\"tag\">provisional</span>"
             elif res.get("status") == "confirmed" and res.get("verified_by") == "two_official_sources":
-                result += " <span class=\"tag ok\">verified by two official sources</span>"
+                result += " <span class=\"tag verified\">verified by two official sources</span>"   # not a forecast hit
         else:
             result = "Upcoming"
         f = by_id.get(str(g["game_id"]))
@@ -325,7 +325,7 @@ dt{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:#5a6473}
 dl.answers div{padding:8px 0;border-top:1px solid #eee}dl.answers dd{font-weight:400}.why,.note{font-size:.92rem;color:#3d4757}.note{color:#5a6473}
 .table{overflow-x:auto;max-height:70vh;overflow-y:auto;border:1px solid #eee;border-radius:8px}table{border-collapse:collapse;width:100%;font-size:.92rem}
 caption{text-align:left;font-weight:600;padding:8px}td:first-child{white-space:nowrap}th,td{padding:8px;border-top:1px solid #eee;text-align:left;vertical-align:top}thead th{position:sticky;top:0;background:#0f2340;color:#fff}
-.tag{display:inline-block;font-size:.72rem;padding:1px 6px;border-radius:9px;background:#eee;color:#333;white-space:nowrap}.tag.ok{background:#e3f1e6;color:#1d5b2c}.tag.miss{background:#f8e5e3;color:#8a2a1f}
+.tag{display:inline-block;font-size:.72rem;padding:1px 6px;border-radius:9px;background:#eee;color:#333;white-space:nowrap}.tag.ok{background:#e3f1e6;color:#1d5b2c}.tag.verified{background:#e6ecf5;color:#0f2340}.tag.miss{background:#f8e5e3;color:#8a2a1f}
 .cta{display:inline-block;background:#0f2340;color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0}
 ul.schools{columns:2;padding-left:18px}footer{max-width:880px;margin:0 auto;padding:0 16px 40px;font-size:.85rem;color:#5a6473}
 figure{display:inline-block;margin:6px 12px 12px 0;max-width:100%}figure img{max-width:100%;height:auto;border-radius:8px;border:1px solid #e4dfd0}

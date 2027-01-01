@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-31T10:25:16.868727+00:00",
+ "retrieved_at": "2026-12-31T23:53:34.614905+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -193,22 +193,32 @@
      "publisher": "https://big12sports.com",
      "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
      "entry": "BYU"
+    },
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Indiana"
     }
    ]
   },
   {
-   "home": "Iowa",
-   "away": "Tennessee",
-   "neutral_site": true,
+   "home": "Tennessee",
+   "away": "Iowa",
+   "neutral_site": false,
    "start_date": "2026-12-19T17:00:00Z",
    "venue": "Knoxville, Tenn., Neyland Stadium",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://utsports.com",
      "url": "https://utsports.com/calendar.ashx/calendar.ics?sport_id=2",
      "entry": "Tennessee"
+    },
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Iowa"
     }
    ]
   },
@@ -417,6 +427,11 @@
      "publisher": "https://big12sports.com",
      "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
      "entry": "Arizona State"
+    },
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Washington"
     }
    ]
   },
@@ -593,12 +608,17 @@
    "start_date": "2026-12-26T17:00:00Z",
    "venue": "Bronx, N.Y. / Bad Boy Mowers Pinstripe Bowl",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://theacc.com",
      "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
      "entry": "Virginia"
+    },
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Northwestern"
     }
    ]
   },
@@ -656,6 +676,11 @@
      "publisher": "https://theacc.com",
      "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
      "entry": "North Carolina"
+    },
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Illinois"
     }
    ]
   },
@@ -708,6 +733,11 @@
      "publisher": "https://big12sports.com",
      "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
      "entry": "UCF"
+    },
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Minnesota"
     }
    ]
   },
@@ -816,13 +846,29 @@
    ]
   },
   {
+   "home": "Kentucky",
+   "away": "Penn State",
+   "neutral_site": true,
+   "start_date": "2026-12-30T00:00:00Z",
+   "venue": "",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Penn State"
+    }
+   ]
+  },
+  {
    "home": "Houston",
    "away": "Oregon",
    "neutral_site": true,
    "start_date": "2026-12-30T02:00:00Z",
    "venue": "San Antonio, Texas, Alamodome",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://uhcougars.com",
@@ -833,6 +879,11 @@
      "publisher": "https://big12sports.com",
      "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
      "entry": "Houston"
+    },
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Oregon"
     }
    ]
   },
@@ -890,12 +941,17 @@
    "start_date": "2026-12-31T17:00:00Z",
    "venue": "Tampa, Fla. / Raymond James Stadium",
    "label": "ReliaQuest Bowl",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://floridagators.com",
      "url": "https://floridagators.com/calendar.ashx/calendar.ics?sport_id=24",
      "entry": "Florida"
+    },
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Nebraska"
     }
    ]
   },
@@ -906,7 +962,7 @@
    "start_date": "2026-12-31T19:00:00Z",
    "venue": "El Paso, Texas",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://smumustangs.com",
@@ -917,6 +973,11 @@
      "publisher": "https://theacc.com",
      "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
      "entry": "SMU"
+    },
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "UCLA"
     }
    ]
   },
@@ -937,6 +998,11 @@
     {
      "publisher": "https://usctrojans.com",
      "url": "https://usctrojans.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "USC"
+    },
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
      "entry": "USC"
     }
    ]
@@ -959,6 +1025,22 @@
      "publisher": "https://big12sports.com",
      "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
      "entry": "Baylor"
+    }
+   ]
+  },
+  {
+   "home": "Iowa",
+   "away": "Notre Dame",
+   "neutral_site": true,
+   "start_date": "2027-01-01T16:00:00Z",
+   "venue": "AT&T Stadium | Arlington, TX",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Iowa"
     }
    ]
   },
@@ -1021,6 +1103,11 @@
     {
      "publisher": "https://uwbadgers.com",
      "url": "https://uwbadgers.com/calendar.ashx/calendar.ics?sport_id=1",
+     "entry": "Wisconsin"
+    },
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
      "entry": "Wisconsin"
     }
    ]
