@@ -75,8 +75,19 @@ rebuilt all six original WAVs byte for byte without any workflow artifact. Refer
 `voice_production.excerpt`; their texts are in the run logs.
 
 **Public copies still exist.** The audition audio is in artifacts and job logs of runs 52667233807 and 52668435486, and the
-earlier smoke-test and Kokoro runs also hold audio. Removing them needs the owner's approval. The `voice-*` modes read their
-reference from those artifacts, so before removal, or by 2027-03-30 when they expire, that step must read the private archive.
+earlier smoke-test and Kokoro runs also hold audio. Removing them needs the owner's approval.
+
+**The workflow reads the private archive (2027-01-01).**
+- The `voice-*` modes read the selected auditions from the private store's `voice-archive` branch by default
+  (`reference_source: archive`), with the token the site build already uses for the private store.
+- `scripts/voice_archive_refs.py` finds each recording by the file name in `operations/journal/voice-cast.json` and
+  accepts it only if its sha256 matches, so a changed or missing recording stops the run.
+- The similarity comparison is against the other five selected voices. The auditions not selected are archived as
+  MP3 only.
+- `mode: voice-archive-check` verifies all six recordings in the archive, with no model, no audio output and nothing
+  uploaded.
+- The artifact path stays available as `reference_source: artifacts` until the artifacts expire on 2027-03-30. After
+  that, the archive is the only source, and the public audition runs can then be removed with the owner's approval.
 Full recordings were only ever printed encrypted.
 
 ## Pronunciation in the Master Knowledge Library (finding, not built)

@@ -13,8 +13,11 @@ on:
         description: 'Script to narrate (mode=sample)'
         default: 'research/journal/audio/storybook-001-the-brand-came-second.md'
       mode:
-        description: 'sample, casting, casting-smoke (one sentence per audition), voice-experiment or voice-article'
+        description: 'sample, casting, casting-smoke (one sentence per audition), voice-experiment, voice-article or voice-archive-check'
         default: 'sample'
+      reference_source:
+        description: 'Where voice-* modes read the selected auditions: archive (private voice archive) or artifacts (until 2027-03-30)'
+        default: 'archive'
       engines:
         description: 'Casting engines to run, comma-separated'
         default: 'maya1,qwen3,qwen3alt,kokoro'
@@ -154,8 +157,24 @@ jobs:
           retention-days: 90
 
   # The owner-selected cast (operations/journal/voice-cast.json). Audio leaves the runner only encrypted.
+  # Verifies the six selected auditions in the private voice archive: checksums only, no model, no audio output.
+  archive-check:
+    if: inputs.mode == 'voice-archive-check'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the cast in the private voice archive
+        env:
+          TOKEN: ${{ secrets.CFBD_SNAPSHOT_TOKEN }}
+          STORE: ${{ vars.CFBD_SNAPSHOT_REPO || 'landrumc16/cfb-analytics-private-data' }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo 'Private store not configured'; exit 1; fi
+          git clone -q --depth 1 --branch voice-archive "https://x-access-token:${TOKEN}@github.com/${STORE}.git" "$RUNNER_TEMP/voice-archive" 2>&1 | sed "s/${TOKEN}/***/g"
+          python3 scripts/voice_archive_refs.py "$RUNNER_TEMP/voice-archive"
+
   voice:
-    if: startsWith(inputs.mode, 'voice-')
+    if: startsWith(inputs.mode, 'voice-') && inputs.mode != 'voice-archive-check'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     permissions:
@@ -185,7 +204,19 @@ jobs:
           print("run=" + str(c["reference"]["run"]))
           print("artifact=" + c["reference"]["artifact"])
           PY
+      - name: Fetch the cast from the private voice archive
+        if: inputs.reference_source != 'artifacts'
+        env:
+          TOKEN: ${{ secrets.CFBD_SNAPSHOT_TOKEN }}
+          STORE: ${{ vars.CFBD_SNAPSHOT_REPO || 'landrumc16/cfb-analytics-private-data' }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo 'Private store not configured'; exit 1; fi
+          git clone -q --depth 1 --branch voice-archive "https://x-access-token:${TOKEN}@github.com/${STORE}.git" "$RUNNER_TEMP/voice-archive" 2>&1 | sed "s/${TOKEN}/***/g"
+          python scripts/voice_archive_refs.py "$RUNNER_TEMP/voice-archive" "$PERSONA"
+          rm -rf "$RUNNER_TEMP/voice-archive"
+      # Fallback until the artifacts expire (2027-03-30): the audition runs recorded in voice-cast.json.
       - name: Fetch the selected audition
+        if: inputs.reference_source == 'artifacts'
         uses: actions/download-artifact@v4
         with:
           name: ${{ steps.cast.outputs.artifact }}
@@ -193,6 +224,7 @@ jobs:
           github-token: ${{ github.token }}
           path: reference
       - name: Fetch the other auditions for comparison
+        if: inputs.reference_source == 'artifacts'
         uses: actions/download-artifact@v4
         with:
           pattern: casting-*-*
