@@ -57,7 +57,8 @@
     "ai-20261231T043321Z-fabb58c179b0": "72d5276d8ee8a71d2b9e9abad851405e14268c3ee7cba1abff4c98296e5fb4e0",
     "ai-20261231T203104Z-1c223498dbea": "4884187c5f80759a2e81acdba9d4b835634f574b156c70988b8eb35c6c5a565d",
     "ai-20261231T223810Z-6157c247d303": "c11b48d89d67acf5758c7a253b051ee38e868241fa77ebc0dab4fbd485c18726",
-    "ai-20270101T002945Z-ee0e90105dd0": "6edb003017a65d4d2693b7f4a3036c05849c48a9877ec0c256384bd83ff2adcc"
+    "ai-20270101T002945Z-ee0e90105dd0": "6edb003017a65d4d2693b7f4a3036c05849c48a9877ec0c256384bd83ff2adcc",
+    "ai-20270101T040722Z-5c74553a33db": "65130b3cd1f18c79346e0daabaf8747a0a4bb0cb21639a2dd62c3e5a69741f44"
   },
   "events": [
     {
@@ -1365,9 +1366,25 @@
       "status": "confirmed",
       "verified_at": "2027-01-01T00:29:45.054315+00:00",
       "verified_by": "two_official_sources"
+    },
+    {
+      "away": "Baylor",
+      "away_score": 28,
+      "basic_stats": {},
+      "game_id": 401874431,
+      "home": "Missouri",
+      "home_score": 31,
+      "model_ingestion_allowed": false,
+      "observed_at": "2027-01-01T04:07:22.821085+00:00",
+      "source": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
     }
   ],
-  "generated_at": "2027-01-01T00:29:45.054315+00:00",
+  "generated_at": "2027-01-01T04:07:22.821085+00:00",
   "history": [
     {
       "authoritative": false,
@@ -29261,6 +29278,66 @@
         "verified_by": "two_official_sources"
       },
       "revision": 714
+    },
+    {
+      "authoritative": false,
+      "id": "24793908e235817bf928b5f8ae345bff420c8eaa77799cb9bbb8036f5c87a0b0",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Baylor",
+        "away_score": 28,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "baylorbears.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://baylorbears.com",
+            "upstream": "Baylor",
+            "url": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          },
+          {
+            "family": "big12sports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://big12sports.com",
+            "upstream": "Baylor",
+            "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874431,
+        "home": "Missouri",
+        "home_score": 31,
+        "independent_families": [
+          "entry:Baylor"
+        ],
+        "kind": "game_final",
+        "observed_at": "2027-01-01T04:07:22.821085+00:00",
+        "overtime": false,
+        "published_at": "2027-01-01T04:07:22.821085+00:00",
+        "source": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      },
+      "result": {
+        "away": "Baylor",
+        "away_score": 28,
+        "basic_stats": {},
+        "game_id": 401874431,
+        "home": "Missouri",
+        "home_score": 31,
+        "model_ingestion_allowed": false,
+        "observed_at": "2027-01-01T04:07:22.821085+00:00",
+        "source": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_pending": true,
+        "statistics_source": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 715
     }
   ],
   "independence_reviews": [
@@ -29501,8 +29578,9 @@
     "ai-20261231T043321Z-fabb58c179b0",
     "ai-20261231T203104Z-1c223498dbea",
     "ai-20261231T223810Z-6157c247d303",
-    "ai-20270101T002945Z-ee0e90105dd0"
+    "ai-20270101T002945Z-ee0e90105dd0",
+    "ai-20270101T040722Z-5c74553a33db"
   ],
-  "revision": 714,
+  "revision": 715,
   "schema_version": 1
 }
