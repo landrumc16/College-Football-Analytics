@@ -85,7 +85,7 @@ Individual rows are parsed only on request.
 from the source register. `acquire` refuses before any request unless eligible. It also requires a readable
 robots.txt (fail closed) and never retries an HTTP 403. With the register as it stands, nothing is permitted.
 
-The requests are drafted in `docs/commercial/PERMISSION-REQUESTS.md`, section 3.
+The requests are drafted in `docs/commercial/PERMISSION-REQUESTS.md`, section 4 (statistics; the essential-facts requests are section 3).
 
 ## Before acquisition is enabled
 

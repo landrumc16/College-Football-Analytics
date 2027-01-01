@@ -1,0 +1,190 @@
+{
+ "schema": "source-discovery/4",
+ "request": "commercial-publication-2026-12-31-phase-4",
+ "user_agent": "cfb-analytics-discovery/1.0 (+https://github.com/landrumc16/College-Football-Analytics)",
+ "access_rule": "robots.txt groups naming this collector, else the general * group, govern; groups naming AI training or search agents are recorded, not applied to this conventional collector. Unreadable robots, 401/403/429/5xx or a bot-challenge page: no request. Conference terms are read first; a clause restricting automated access stops the site before any content request. HTTP 403 and other refusals are recorded, never retried.",
+ "contacts": [
+  {
+   "conference": "Sidearm Sports",
+   "site": "https://sidearmsports.com",
+   "status": "probed",
+   "contact_page": "https://sidearmsports.com/contact",
+   "contact_found_by": "standard page",
+   "contact_page_has_form": false,
+   "role_mailboxes": [],
+   "mailboxes_seen": 1,
+   "requests": [
+    {
+     "url": "https://sidearmsports.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5957,
+     "sha256": "d20b84bd52eb870e81f9df27aedcc27de764335f949471c2132245ae1f32aadb"
+    },
+    {
+     "url": "https://sidearmsports.com/",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 45928,
+     "sha256": "7d770206fb0cc4f82c78e46e8da871b32d99e2363b283de77dceaceb81f66d81"
+    },
+    {
+     "url": "https://sidearmsports.com/contact",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 34967,
+     "sha256": "7348225af47c04b4d2839136cef27f828a02a46e6e49af7743e1eba99e3977fc"
+    }
+   ]
+  },
+  {
+   "conference": "Mountain West",
+   "site": "https://themw.com",
+   "status": "probed",
+   "contact_page": "https://themw.com/staff-directory",
+   "contact_found_by": "standard page",
+   "contact_page_has_form": true,
+   "role_mailboxes": [],
+   "mailboxes_seen": 26,
+   "requests": [
+    {
+     "url": "https://themw.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://themw.com/",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 415090,
+     "sha256": "dcd7616a8b547ea950def71e459797ac168864fde5f0ff903113cc4570c3a861"
+    },
+    {
+     "url": "https://themw.com/staff-directory.aspx",
+     "status": 500
+    },
+    {
+     "url": "https://themw.com/staff-directory",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 324793,
+     "sha256": "3e10f6d911eec98fe62244599ecfa98003517167fb4627ba84ea1186b9b82005"
+    }
+   ]
+  },
+  {
+   "conference": "Sun Belt",
+   "site": "https://sunbeltsports.org",
+   "status": "probed",
+   "contact_page": "https://sunbeltsports.org/staff-directory",
+   "contact_found_by": "standard page",
+   "contact_page_has_form": true,
+   "role_mailboxes": [],
+   "mailboxes_seen": 15,
+   "requests": [
+    {
+     "url": "https://sunbeltsports.org/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://sunbeltsports.org/",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 255342,
+     "sha256": "b6f345b900c78c502caa031d987ce45d402b90bd545a0334494763676193777f"
+    },
+    {
+     "url": "https://sunbeltsports.org/staff-directory.aspx",
+     "status": 500
+    },
+    {
+     "url": "https://sunbeltsports.org/staff-directory",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 183713,
+     "sha256": "2bfabda653b5bb6c53c927f6ee910acd95e019558199c6b3d5fced25fd7195d9"
+    }
+   ]
+  },
+  {
+   "conference": "MAC",
+   "site": "https://getsomemaction.com",
+   "status": "probed",
+   "contact_page": "https://getsomemaction.com/staff-directory",
+   "contact_found_by": "standard page",
+   "contact_page_has_form": true,
+   "role_mailboxes": [],
+   "mailboxes_seen": 15,
+   "requests": [
+    {
+     "url": "https://getsomemaction.com/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://getsomemaction.com/",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 361944,
+     "sha256": "af2f34ec7540cb93fca59d89353bea0e10354c19de9737097fbd57883bb4c9e5"
+    },
+    {
+     "url": "https://getsomemaction.com/staff-directory.aspx",
+     "status": 500
+    },
+    {
+     "url": "https://getsomemaction.com/staff-directory",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 260853,
+     "sha256": "0a7576edc5bfc1d03ce2929da298b1c2b5baf345dc8319a09b7646b3a38e6b34"
+    }
+   ]
+  },
+  {
+   "conference": "Big Ten",
+   "site": "https://bigten.org",
+   "status": "probed",
+   "contact_page": "https://bigten.org/staff-directory",
+   "contact_found_by": "standard page",
+   "contact_page_has_form": true,
+   "role_mailboxes": [],
+   "mailboxes_seen": 0,
+   "requests": [
+    {
+     "url": "https://bigten.org/robots.txt",
+     "status": 200,
+     "content_type": "text/plain; charset=utf-8",
+     "bytes": 5489,
+     "sha256": "bb01f376f844316fa17dcb1929a91a88ca1c460c18c89d91ebefcb0fea6b92d9"
+    },
+    {
+     "url": "https://bigten.org/",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 497741,
+     "sha256": "5ea2c45d0863b67deec32c0dce5767f4c55ec9e2a43edf2b24026511c43b77a6"
+    },
+    {
+     "url": "https://bigten.org/staff-directory.aspx",
+     "status": 500
+    },
+    {
+     "url": "https://bigten.org/staff-directory",
+     "status": 200,
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 429198,
+     "sha256": "4d8d15bd50907aa0be3d40ab1a25ae50edf14400c10adabb78344abb25b37728"
+    }
+   ]
+  }
+ ],
+ "requests_made": 19
+}

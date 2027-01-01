@@ -103,70 +103,178 @@ CFBD's terms (effective August 12, 2026) expressly permit advertising-supported 
 - **History.** Past commits would still hold the files. Rewriting public history needs a force-push, which the rules forbid without the owner.
 - **Attribution.** "Data provided by CollegeFootballData.com" appears on the live contact page (PR #273). CFBD's terms recommend it.
 
-## 3. Sidearm Sports and the conferences: box-score statistics (owner-approved development, 2026-12-30; drafts for owner review 2026-12-31, NOT SENT)
+## 3. Priority requests: essential football facts (owner directive 2027-01-01; drafts for owner review, NOT SENT)
 
-Needed before any box-score acquisition (`src/cfb_analytics/official_box_scores.py` refuses until the source register
-records the answer). Research and commercial use are asked separately, and so are team and individual statistics.
+**Owner-review package:** all six messages in full, with their verified routes, are in
+`docs/commercial/owner-review/F-essential-facts-permissions.md`.
 
-**Which terms apply.**
-- The Mountain West, Sun Belt and Pac-12 sites link their "Terms of Service" to `http://sidearmsports.com/terms-of-service`. So Sidearm's terms are the site terms; each conference owns its content.
-- Sidearm's privacy policy says it does not govern how client institutions use or share what they collect.
-- **Terms read 2026-12-31** by the discovery collector (run 52997950161). There is no clause on automated access. The terms say content is for "personal, noncommercial use" (2.1), the "Services shall be used only in a noncommercial manner" (4.2), and content may not be reproduced or distributed. These requests are therefore needed for any commercial use. See `operations/source-rights.json` and `docs/SOURCE-COVERAGE.md`.
+**What comes first.** The owner's priority is permission to publish the essential facts: **final scores, schedules,
+matchups and postseason advancement** (who advances in a bracket, and whom they play next). These six messages ask
+only that. Statistics are a separate request (section 4), sent separately, so a slower answer on statistics never
+holds up the facts.
 
-**What the sites publish (checked 2026-12-31).**
-- Box-score pages, plus an HTML print version (`/document.aspx?…&type=boxscore`). No PDF, XML or CSV download was found.
-- robots.txt allows box-score pages (it disallows `/services/` and `print=true`).
-- The Big 12, Conference USA and American sites returned HTTP 403 to this check. That was not bypassed. From GitHub Actions on 2026-12-31, all three answered normally.
+**Why they are needed.** Every athletics calendar the Institute reads (106 schools), and the five conference sites
+below, run on Sidearm Sports. Sidearm's terms of service are the site terms. They say:
+- 2.1: content is "intended for your personal, noncommercial use";
+- 4.2: "The Services shall be used only in a noncommercial manner";
+- content may not be reproduced, distributed or exploited.
 
-**Verified recipients (2026-12-31).** American: `info@theamerican.org` (role mailbox in its staff directory). Every other directory lists only individual staff, or no addresses, so no personal address was kept. Use each conference office's general contact route. Discovery phase 3 (2026-12-31) found no contact link in the raw HTML of the Mountain West, Sun Belt, MAC or Big Ten home pages, which are rendered by script. Confirm each office's contact page or main line in a browser before sending. These requests are now needed for any commercial use of these conferences' results; until permission is recorded, the commercial copy shows such results only once CFBD confirms them.
+Since #305, those calendars are `research_only` for commercial use (`operations/source-rights.json`). The commercial
+copy therefore withholds an official-only result, and everything that result decides, until CFBD confirms it
+(`docs/commercial/ADS-ACTIVATION.md`). The safeguard stays in force whatever the answers are, until a permission is
+recorded by owner decision.
 
-**How to send.** One message per conference, to the communications or media-relations contact in each site's staff
-directory, from `contact@` once outgoing mail is set up. The five drafts differ only in the salutation and the site.
+**Who can grant what.** This is the reading of the terms. It is not a legal opinion; legal question Q4 stays open.
 
-**On a reply:**
-- Store the reply in the private evidence store.
-- Record each answer separately: `class` and `terms` for team statistics, and `individual_statistics.research` and `individual_statistics.commercial` for player statistics.
-- A "no", or no reply, leaves the gate closed.
+| Permission | Who can grant it | Basis |
+|---|---|---|
+| Waive the terms' noncommercial-use clauses (2.1, 4.2) | **Sidearm Sports.** The terms are Sidearm's contract with the user. | "These Terms of Use … a contract between you and us"; 2.1 and 4.2 |
+| Content Sidearm owns (platform software, layout, code) | **Sidearm Sports** | 2.4: "The Content of the Services is owned or licensed to us" |
+| Content the institutions supply: schedules, results, box scores, releases | **The institution**, and Sidearm only as far as its client contract lets it sublicense | 2.4 says "owned *or licensed*". The client contracts are not public, so whether Sidearm can sublicense client content is **unknown**. Sidearm's privacy policy also says it does not govern how client institutions use or share what they collect. |
+| A conference's composite schedules and results | **The conference office** for its own site; each school for its own | Each conference publishes its own calendar |
 
-### 3a. Mountain West Conference (themw.com)
+So the Sidearm message asks for the waiver and asks who holds the authority, and the five conference messages ask the
+content owners directly. A Sidearm waiver alone would not cover client content if Sidearm answers "ask the
+institution".
 
-> Subject: Permission to use football box-score statistics from themw.com
+**Verified recipients (checked 2026-12-31).**
+- **Sidearm Sports:** the contact page `https://sidearmsports.com/contact` (discovery phase 4, run 53046423339). The one
+  address on it is not a role mailbox and was not kept.
+- **American:** `info@theamerican.org`, a role mailbox in its staff directory.
+- **Mountain West, Sun Belt, MAC and Big Ten:** each has an official staff directory (same run):
+  - `https://themw.com/staff-directory`
+  - `https://sunbeltsports.org/staff-directory`
+  - `https://getsomemaction.com/staff-directory`
+  - `https://bigten.org/staff-directory`
+
+  None lists a role mailbox. The named staff addresses they list were seen but not kept.
+- **The recipient is the owner's choice:** the communications or media-relations office, read in a browser at sending
+  time. No personal address is stored in this repository.
+
+**How to send.** From `contact@collegefbanalytics.com` once outgoing mail is set up (see "How to send" above). Send
+the Sidearm message and the five conference messages together.
+
+### 3a. Sidearm Sports
+
+> Subject: Permission request: final scores, schedules and matchups from Sidearm-hosted athletics sites
 >
 > Hello,
 >
 > College Football Analytics (https://collegefbanalytics.com) is a free, independent college football research site.
-> We would like to read the football box scores published on themw.com, once after each game, to compile team game
-> statistics: first downs, rushing, passing, turnovers, penalties, third and fourth downs, red zone and time of
-> possession. Our crawler identifies itself and follows your robots.txt and crawl delay.
+> Our automated reader identifies itself honestly, follows each site's robots.txt and crawl delay, and reads only the
+> public football calendars (ICS) on athletics websites hosted on the Sidearm platform.
 >
-> 1. May we use these team statistics for non-commercial research (internal analysis and validation)?
-> 2. May we show team statistics derived from them on our advertising-supported website, credited to the Mountain West?
-> 3. Individual player statistics: may we include them in our research, and may we publish them? We would show
->    nothing beyond the game statistics your box score publishes.
-> 4. Your site's terms link to Sidearm Sports' terms of service. Is the Mountain West the right party to grant this,
->    or should we also ask Sidearm?
+> Your terms of service say the content is for personal, noncommercial use (sections 2.1 and 4.2). We are asking
+> permission to show four kinds of football facts on our advertising-supported website, credited to the school or
+> conference: **final scores, schedules, matchups and postseason advancement** (which team advances and whom it plays
+> next). We copy no articles, photos, logos or video, and no site design: only the facts.
+>
+> 1. Will Sidearm permit this use of these facts under its terms of service?
+> 2. Your terms say content is "owned or licensed to" Sidearm. For the schedules and results your client schools and
+>    conferences supply, can Sidearm grant this permission, or should we ask each institution?
+>
+> We will follow any conditions you set (credit wording, rate limits, a preferred feed). We are not asking for paid
+> data or for access beyond what the public sites offer. A separate, later request will ask about statistics.
 >
 > Thank you,
 > College Football Analytics — contact@collegefbanalytics.com
 
-### 3b. Sun Belt Conference (sunbeltsports.org)
+### 3b. Mountain West Conference (themw.com)
 
-The same message, with "sunbeltsports.org" and "the Sun Belt Conference". Box scores were not found on this site's
-football pages during the investigation. Add: "If football box scores are published elsewhere on your site, could
-you point us to them?"
+> Subject: Permission to show Mountain West football scores, schedules and matchups
+>
+> Hello,
+>
+> College Football Analytics (https://collegefbanalytics.com) is a free, independent college football research site.
+> We read the public football calendar (ICS) on themw.com. Our reader identifies itself and follows your robots.txt
+> and crawl delay.
+>
+> 1. May we show the **final scores, schedules, matchups and postseason advancement** (which team advances and whom it
+>    plays next) from your calendar on our advertising-supported website, credited to the Mountain West? We copy no
+>    text, logos or photos: only the facts.
+> 2. Your site's terms link to Sidearm Sports' terms of service. Is the Mountain West the right party to grant this,
+>    or should we also ask Sidearm?
+>
+> A separate, later request will ask about statistics.
+>
+> Thank you,
+> College Football Analytics — contact@collegefbanalytics.com
 
-### 3c. Mid-American Conference (getsomemaction.com)
+### 3c. Sun Belt Conference (sunbeltsports.org)
 
-The same message, with "getsomemaction.com" and "the MAC". Its calendar page returned HTTP 403 during the
-investigation. Add question 5: "Some of your pages return HTTP 403 to our crawler. We have not tried to get around
-that. Is there an approved way to read them, or would you prefer we do not?"
+The same message as 3b, with "sunbeltsports.org" and "the Sun Belt Conference".
 
-### 3d. American Athletic Conference (theamerican.org)
+### 3d. Mid-American Conference (getsomemaction.com)
 
-The same message as 3c (with the HTTP 403 question), with "theamerican.org" and "The American".
+The same message as 3b, with "getsomemaction.com" and "the MAC". Its calendar page returned HTTP 403 during the
+investigation, so add question 3: "Some of your pages return HTTP 403 to our reader. We have not tried to get around
+that. Is there an approved way to read your football calendar, or would you prefer we do not?"
 
-### 3e. Big Ten Conference (bigten.org)
+### 3e. American Athletic Conference (theamerican.org)
 
-The same message as 3c (with the HTTP 403 question), with "bigten.org" and "the Big Ten". The Big Ten's calendar is
-also unreadable to our results feed, so add: "Your football calendar returns HTTP 403 as well. Would you allow our
-crawler to read it for final scores?"
+The same message as 3d (with the HTTP 403 question), with "theamerican.org" and "The American". Recipient:
+`info@theamerican.org`.
+
+### 3f. Big Ten Conference (bigten.org)
+
+The same message as 3d (with the HTTP 403 question), with "bigten.org" and "the Big Ten".
+
+**On a reply:**
+- Store it in the private evidence store and record it in `docs/knowledge/PERMISSION-REGISTER.md`.
+- **A permission** is recorded in a reviewed PR, by owner decision, as the basis for `commercially_authorized`: for
+  every Sidearm calendar if Sidearm can grant for its clients, otherwise for the conference that granted. The
+  commercial gateway then shows those results, and the advancement they decide, without waiting for CFBD.
+- **"Ask each institution":** the conference replies cover the conference sites. Individual schools are asked only if
+  the owner decides to.
+- **A "no", or no reply:** leaves everything as it is. Results appear commercially once CFBD confirms them.
+
+**Cost:** none. No paid data, license or legal service is requested. Any offer that carries a cost goes to the owner
+and is not accepted.
+
+## 4. Separate requests: statistics (to send after, or apart from, section 3; drafts for owner review, NOT SENT)
+
+This covers team statistics, individual player statistics and research use. It is needed before any box-score
+acquisition: `src/cfb_analytics/official_box_scores.py` refuses until the source register records the answer. Research
+and commercial use are asked separately, and so are team and individual statistics.
+
+**What the sites publish (checked 2026-12-31).**
+- Box-score pages, plus an HTML print version (`/document.aspx?…&type=boxscore`). No PDF, XML or CSV download was
+  found.
+- robots.txt allows box-score pages (it disallows `/services/` and `print=true`).
+- The Big 12, Conference USA and American sites returned HTTP 403 to this check. That was not bypassed. From GitHub
+  Actions on 2026-12-31, all three answered normally.
+
+**Player statistics need two decisions.** The publishing institution's permission, **and** the owner's
+data-permission decision. The Institute's rule "Do not acquire or publish restricted person-level information"
+stays in force until the owner decides.
+
+### 4a. To Sidearm Sports and each conference (one message each; same recipients as section 3)
+
+> Subject: Permission to use football box-score statistics
+>
+> Hello,
+>
+> Following our earlier request about scores and schedules, College Football Analytics
+> (https://collegefbanalytics.com) would like to read the football box scores published on [site], once after each
+> game. Our reader identifies itself and follows your robots.txt and crawl delay. We would compile team game
+> statistics: first downs, rushing, passing, turnovers, penalties, third and fourth downs, red zone and time of
+> possession.
+>
+> 1. May we use these team statistics for non-commercial research (internal analysis and validation)?
+> 2. May we show team statistics derived from them on our advertising-supported website, credited to [the conference
+>    or school]?
+> 3. Individual player statistics: may we include them in our research, and may we publish them? We would show
+>    nothing beyond the game statistics your box score publishes.
+> 4. May we keep these statistics in our research archive and use them in published analysis?
+>
+> Thank you,
+> College Football Analytics — contact@collegefbanalytics.com
+
+For the Sun Belt, add: "Box scores were not found on your football pages. If they are published elsewhere on your site,
+could you point us to them?"
+
+**On a reply:**
+- Record each answer separately: `class` and `terms` for team statistics, and `individual_statistics.research` and
+  `individual_statistics.commercial` for player statistics.
+- `official_box_scores.py` still refuses until the register records the answer.
+- A "no", or no reply, leaves the gate closed.
