@@ -159,7 +159,7 @@ def test_the_workflow_records_every_refresh_monitors_while_suppressed_and_retain
     flow = (ROOT / ".github/workflows/refresh-data.yml").read_text()
     assert "steps.repeat.outputs.acquire != 'false'" in flow.split("  refresh:\n")[0]
     keep = _step(flow, "Keep monitoring while acquisition is suppressed")
-    assert "if: steps.repeat.outputs.acquire == 'false'" in keep and "cfb_analytics.watch_keeper" in keep
+    assert "if: always() && steps.repeat.outputs.acquire == 'false'" in keep and "cfb_analytics.watch_keeper" in keep
     rec = _step(flow, "Record the refresh outcome in the incident record (plan A2)")
     assert "if: always()" in rec and "refresh_suppression record" in rec and "JOB_STATUS: ${{ job.status }}" in rec
     assert 'pytest -q --junitxml "$RUNNER_TEMP/validate.xml"' in _step(flow, "Validate exactly the data about to be published")

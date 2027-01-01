@@ -91,7 +91,7 @@ jobs:
         run: PYTHONPATH=src python -m cfb_analytics.refresh_suppression || echo "acquire=true" >> "$GITHUB_OUTPUT"
       - name: Keep monitoring while acquisition is suppressed
         # The refresh job (which normally runs the watch keeper) is skipped; freshness monitoring must continue.
-        if: steps.repeat.outputs.acquire == 'false' && github.ref == 'refs/heads/main'
+        if: always() && steps.repeat.outputs.acquire == 'false' && github.ref == 'refs/heads/main'
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
