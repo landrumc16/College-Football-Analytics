@@ -40,3 +40,22 @@ def test_a_changed_or_missing_recording_is_refused(tmp_path, monkeypatch, capsys
     assert refs.main([str(archive), "bard"]) == 1 and not (tmp_path / "reference").exists()
     out = capsys.readouterr().out
     assert "bard: bard--maya1.wav has the wrong checksum" in out and "chronicler: chronicler--maya1.wav is not in the archive" in out
+
+
+def test_a_lossless_copy_is_accepted_when_it_decodes_to_the_selected_wav(tmp_path, monkeypatch):
+    import pytest
+    np = pytest.importorskip("numpy")
+    sf = pytest.importorskip("soundfile")
+    wav = tmp_path / "original.wav"
+    sf.write(wav, (np.sin(np.arange(2400) / 7) * 0.5).astype("float32"), 24000)      # as casting wrote it
+    archive = tmp_path / "archive" / "selected"
+    archive.mkdir(parents=True)
+    audio, rate = sf.read(wav, dtype="int16")
+    sf.write(archive / "bard--qwen3alt.flac", audio, rate)
+    cast = tmp_path / "cast.json"
+    cast.write_text(json.dumps({"cast": {"bard": {"reference": {"file": "bard--qwen3alt.wav",
+                                                               "wav_sha256": hashlib.sha256(wav.read_bytes()).hexdigest()}}}}))
+    monkeypatch.setattr(refs, "CAST", cast)
+    monkeypatch.chdir(tmp_path)
+    assert refs.main([str(tmp_path / "archive"), "bard"]) == 0
+    assert (tmp_path / "reference/bard--qwen3alt.wav").read_bytes() == wav.read_bytes()

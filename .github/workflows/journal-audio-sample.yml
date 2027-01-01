@@ -171,6 +171,7 @@ jobs:
         run: |
           if [ -z "$TOKEN" ]; then echo 'Private store not configured'; exit 1; fi
           git clone -q --depth 1 --branch voice-archive "https://x-access-token:${TOKEN}@github.com/${STORE}.git" "$RUNNER_TEMP/voice-archive" 2>&1 | sed "s/${TOKEN}/***/g"
+          python3 -m pip install -q soundfile
           python3 scripts/voice_archive_refs.py "$RUNNER_TEMP/voice-archive"
 
   voice:
