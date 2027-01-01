@@ -1,0 +1,277 @@
+{
+  "season": 2026,
+  "phase": "preseason",
+  "week": 1,
+  "publisher": "CollegeFootballData",
+  "source_url": "https://api.collegefootballdata.com/rankings?year=2026&seasonType=regular",
+  "selection": "week 1 of the 2026 regular-season rankings response",
+  "retrieved_at": "2027-01-01T03:13:32+00:00",
+  "response_sha256": "11ec9b20cd95d488f6bc713cdfc7d11570c0ff87cc52ba6b904034e535856b18",
+  "evidence_run": "https://github.com/landrumc16/College-Football-Analytics/actions/runs/53080695371",
+  "corroborates": "research/archive/polls/poll-2026-preseason.json",
+  "polls": {
+    "AP": {
+      "rows": [
+        {
+          "team": "Ohio State",
+          "rank": 1
+        },
+        {
+          "team": "Oregon",
+          "rank": 2
+        },
+        {
+          "team": "Georgia",
+          "rank": 3
+        },
+        {
+          "team": "Notre Dame",
+          "rank": 4
+        },
+        {
+          "team": "Texas",
+          "rank": 5
+        },
+        {
+          "team": "Indiana",
+          "rank": 6
+        },
+        {
+          "team": "Miami (FL)",
+          "rank": 7
+        },
+        {
+          "team": "Texas A&M",
+          "rank": 8
+        },
+        {
+          "team": "Ole Miss",
+          "rank": 9
+        },
+        {
+          "team": "Oklahoma",
+          "rank": 10
+        },
+        {
+          "team": "LSU",
+          "rank": 11
+        },
+        {
+          "team": "Texas Tech",
+          "rank": 12
+        },
+        {
+          "team": "Alabama",
+          "rank": 13
+        },
+        {
+          "team": "USC",
+          "rank": 14
+        },
+        {
+          "team": "BYU",
+          "rank": 14
+        },
+        {
+          "team": "Michigan",
+          "rank": 16
+        },
+        {
+          "team": "Washington",
+          "rank": 17
+        },
+        {
+          "team": "Penn State",
+          "rank": 18
+        },
+        {
+          "team": "SMU",
+          "rank": 19
+        },
+        {
+          "team": "Tennessee",
+          "rank": 20
+        },
+        {
+          "team": "Utah",
+          "rank": 21
+        },
+        {
+          "team": "Iowa",
+          "rank": 22
+        },
+        {
+          "team": "Houston",
+          "rank": 23
+        },
+        {
+          "team": "Louisville",
+          "rank": 24
+        },
+        {
+          "team": "Missouri",
+          "rank": 25
+        }
+      ],
+      "agrees_with_archive": true,
+      "differences": []
+    },
+    "Coaches": {
+      "rows": [
+        {
+          "team": "North Central College",
+          "rank": 1
+        },
+        {
+          "team": "Bethel (MN)",
+          "rank": 2
+        },
+        {
+          "team": "Mount Union",
+          "rank": 3
+        },
+        {
+          "team": "Johns Hopkins",
+          "rank": 4
+        },
+        {
+          "team": "Wheaton (IL)",
+          "rank": 5
+        },
+        {
+          "team": "Wisconsin Platteville",
+          "rank": 6
+        },
+        {
+          "team": "Wisconsin River Falls",
+          "rank": 7
+        },
+        {
+          "team": "John Carroll",
+          "rank": 8
+        },
+        {
+          "team": "Wartburg",
+          "rank": 9
+        },
+        {
+          "team": "Wisconsin La Crosse",
+          "rank": 10
+        },
+        {
+          "team": "Saint John's (MN)",
+          "rank": 11
+        },
+        {
+          "team": "Wisconsin Whitewater",
+          "rank": 12
+        },
+        {
+          "team": "DePauw",
+          "rank": 13
+        },
+        {
+          "team": "Trinity (TX)",
+          "rank": 14
+        },
+        {
+          "team": "Berry",
+          "rank": 15
+        },
+        {
+          "team": "Hardin Simmons",
+          "rank": 16
+        },
+        {
+          "team": "Salisbury",
+          "rank": 17
+        },
+        {
+          "team": "Christopher Newport",
+          "rank": 18
+        },
+        {
+          "team": "Hope",
+          "rank": 19
+        },
+        {
+          "team": "Mary Hardin Baylor",
+          "rank": 20
+        },
+        {
+          "team": "Susquehanna",
+          "rank": 21
+        },
+        {
+          "team": "Coe",
+          "rank": 22
+        },
+        {
+          "team": "Randolph Macon",
+          "rank": 23
+        },
+        {
+          "team": "Endicott",
+          "rank": 24
+        },
+        {
+          "team": "SUNY Cortland",
+          "rank": 25
+        }
+      ],
+      "agrees_with_archive": false,
+      "differences": [
+        "Alabama",
+        "BYU",
+        "Berry",
+        "Bethel (MN)",
+        "Christopher Newport",
+        "Clemson",
+        "Coe",
+        "DePauw",
+        "Endicott",
+        "Georgia",
+        "Hardin Simmons",
+        "Hope",
+        "Houston",
+        "Indiana",
+        "Iowa",
+        "John Carroll",
+        "Johns Hopkins",
+        "LSU",
+        "Mary Hardin Baylor",
+        "Miami (FL)",
+        "Michigan",
+        "Missouri",
+        "Mount Union",
+        "North Central College",
+        "Notre Dame",
+        "Ohio State",
+        "Oklahoma",
+        "Ole Miss",
+        "Oregon",
+        "Penn State",
+        "Randolph Macon",
+        "SMU",
+        "SUNY Cortland",
+        "Saint John's (MN)",
+        "Salisbury",
+        "Susquehanna",
+        "Tennessee",
+        "Texas",
+        "Texas A&M",
+        "Texas Tech",
+        "Trinity (TX)",
+        "USC",
+        "Utah",
+        "Wartburg",
+        "Washington",
+        "Wheaton (IL)",
+        "Wisconsin La Crosse",
+        "Wisconsin Platteville",
+        "Wisconsin River Falls",
+        "Wisconsin Whitewater"
+      ]
+    }
+  }
+}
