@@ -13,12 +13,14 @@ import pytest
 
 from cfa_knowledge.conditionals import resolve
 from cfa_knowledge.identity import cfa_id
-from cfa_knowledge.importers import ROOT
 from cfa_knowledge.intake import ARTIFACTS, Intake
 from cfa_knowledge.publish import publish
 
-ANNOUNCED = json.loads((ROOT / "data/postseason-announced-2026.json").read_bytes())
-RESULTS = json.loads((ROOT / "web/public/fast-results.json").read_bytes())
+import scenario
+
+# The December 2026 bracket, frozen (tests/scenario.py): the live files move on as CFBD confirms the games.
+ANNOUNCED = scenario.load("data/postseason-announced-2026.json")
+RESULTS = scenario.load("web/public/fast-results.json")
 TTU_LISTING = {"home": "Texas Tech", "away": "Utah", "neutral_site": True, "start_date": "2026-12-31T00:30:00Z",
                "venue": "Glendale, Ariz. / State Farm Stadium", "label": "", "status": "verified"}
 
@@ -37,9 +39,9 @@ def _quarterfinals(cat, ids, school):
 
 
 @pytest.fixture()
-def cat(tmp_path, populated_root):
+def cat(tmp_path, scenario_populated_root):
     from .conftest import catalog_copy
-    return catalog_copy(populated_root, tmp_path / "catalog")
+    return catalog_copy(scenario_populated_root, tmp_path / "catalog")
 
 
 @pytest.fixture(scope="module")
@@ -100,7 +102,7 @@ def test_before_calendars_name_the_winner_the_pairing_is_derived_from_the_bracke
     assert p["home_seed"] == 7 and p["away_seed"] == 2 and p["resolution"].startswith("Miami (FL) advanced")
     assert qf["verification"] == "verified"
     # When the provider later lists the same game, the observed record is the only record of it.
-    post = json.loads((ROOT / "data/cfbd-2026-postseason.json").read_bytes())
+    post = scenario.load("data/cfbd-2026-postseason.json")
     row = dict(post["games"][0], game_id=990000001, home="Miami (FL)", away="Utah", neutral_site=True,
                start_date=p["start_date"], completed=False, home_score=None, away_score=None)
     now = datetime.now(timezone.utc).isoformat()

@@ -1,0 +1,56 @@
+{
+ "about": "Immutable provenance of the frozen December 31, 2026 scenario (tests/scenario.py). Every fixture is the exact bytes of its repository path at source_commit, a commit on main. tests/test_scenario_provenance.py checks the bytes against sha256 and git_blob, and, where the commit is in the local history, against the commit itself.",
+ "source_commit": "8bf206404dc028de8d3f64fb4f4d4442768caee6",
+ "source_commit_subject": "Publish verified Records Room facts",
+ "source_commit_time": "2027-01-01T04:10:02+00:00",
+ "files": {
+  "data/cfbd-2026-games.json": {
+   "fixture": "tests/fixtures/scenario-2026-12-31/data_cfbd-2026-games.json.gz",
+   "git_blob": "4299b5302162ac637e881959bbe41e2e9192b430",
+   "sha256": "d99ac432494b75202aad92af2c5667098d0c21b21b2df60db3c126ca074a9e85",
+   "bytes": 1094361
+  },
+  "data/cfbd-2026-postseason.json": {
+   "fixture": "tests/fixtures/scenario-2026-12-31/data_cfbd-2026-postseason.json.gz",
+   "git_blob": "8f75e94baa0aec2045897acfdb3039a9df7b45e7",
+   "sha256": "b8bb31bca6acb3fd477e1fad227146c31a9b5cf585e971bb7a3829bb71bf1ec3",
+   "bytes": 13827
+  },
+  "data/postseason-announced-2026.json": {
+   "fixture": "tests/fixtures/scenario-2026-12-31/data_postseason-announced-2026.json.gz",
+   "git_blob": "757dd464a1e81d06868bb8f6c50caa673f0912f4",
+   "sha256": "28cbba5163b240fa4feea583fd80646bd6ef1706cbd70ece3429c6093df9f672",
+   "bytes": 32634
+  },
+  "data/pregame-2026-history.json": {
+   "fixture": "tests/fixtures/scenario-2026-12-31/data_pregame-2026-history.json.gz",
+   "git_blob": "7e3e297416dd83afa3bd54fdf274e4a294eedba0",
+   "sha256": "bc9f0201bcdf85303cd430010ceaa032ab31f6564f678895f380410d181a476b",
+   "bytes": 536521
+  },
+  "data/season-2026-report.json": {
+   "fixture": "tests/fixtures/scenario-2026-12-31/data_season-2026-report.json.gz",
+   "git_blob": "56322df1bc5f8f470763e8eef51e2ee635486c4e",
+   "sha256": "146782fb01d5d1c4b6abb896a8047fefd86d1d4ca7bb5753074aee809272213b",
+   "bytes": 448115
+  },
+  "operations/rapid-state.json": {
+   "fixture": "tests/fixtures/scenario-2026-12-31/operations_rapid-state.json.gz",
+   "git_blob": "f6efc0968d8e31a51309105dc68bd263712e945e",
+   "sha256": "4811b768292361dd114b9e4d11a4597c36d7c4c2dfe35ba4d8319c7ac2c824ac",
+   "bytes": 1043068
+  },
+  "web/public/fast-results.json": {
+   "fixture": "tests/fixtures/scenario-2026-12-31/web_public_fast-results.json.gz",
+   "git_blob": "211660d54b4108de9d261f50d3973af144b7213f",
+   "sha256": "4d6f99c2275cbc675c365d016faae799e546f4f760ca94663d3437385a79ed7a",
+   "bytes": 98354
+  },
+  "web/public/postseason-2026.json": {
+   "fixture": "tests/fixtures/scenario-2026-12-31/web_public_postseason-2026.json.gz",
+   "git_blob": "baf8e70af1b71b46730b36b891aed4e13b93e005",
+   "sha256": "8f0667c01b4a3d668ea17bf750a70920ec81819c2fe90b5a9b2f1358c6a32a7c",
+   "bytes": 31264
+  }
+ }
+}
