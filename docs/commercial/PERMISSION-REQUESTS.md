@@ -105,6 +105,9 @@ CFBD's terms (effective August 12, 2026) expressly permit advertising-supported 
 
 ## 3. Priority requests: essential football facts (owner directive 2027-01-01; drafts for owner review, NOT SENT)
 
+**Owner-review package:** all six messages in full, with their verified routes, are in
+`docs/commercial/owner-review/F-essential-facts-permissions.md`.
+
 **What comes first.** The owner's priority is permission to publish the essential facts: **final scores, schedules,
 matchups and postseason advancement** (who advances in a bracket, and whom they play next). These six messages ask
 only that. Statistics are a separate request (section 4), sent separately, so a slower answer on statistics never
