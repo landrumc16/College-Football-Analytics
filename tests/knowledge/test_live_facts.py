@@ -136,6 +136,32 @@ def test_a_lagging_cfbd_snapshot_does_not_withdraw_an_official_final(cat):
     assert lagging["outcomes"] == {"held_for_review": 1} and game(cat, g)["payload"]["completed"]
 
 
+def test_a_verified_final_is_filed_though_an_incomplete_snapshot_was_retrieved_later(cat):
+    """Owner decision 2027-01-01: retrieval time alone is not superior evidence. An incomplete snapshot retrieved after
+    an official final was observed (the January 1 rebuild refused 35 such finals) does not make the final unfileable."""
+    g, = scheduled(cat)
+    post = scenario.load("data/cfbd-2026-postseason.json")
+    row = next(r for r in post["games"] if r["game_id"] == g["provider_game_id"])
+    later = Intake(cat).games({**post, "retrieved_at": T(30), "games": [dict(row, completed=False, home_score=None,
+                                                                              away_score=None, start_date=row["start_date"][:11] + "23:59:00.000Z")]},
+                              mechanism="cfbd_postseason")
+    assert later["outcomes"] == {"kickoff_change": 1}   # a newer version, still unplayed
+    filed = Intake(cat).fast_results(feed(event(g, 24, 17, T(10), status="confirmed"), at=T(31)))
+    assert filed["outcomes"] == {"result": 1}
+    payload = game(cat, g)["payload"]
+    assert payload["completed"] and (payload["home_score"], payload["away_score"]) == (24, 17)
+    assert any(e["action"] == "older_observation_reports_absent_state" for e in cat.control_events())
+
+
+def test_the_incomplete_snapshot_exception_never_lets_an_older_final_replace_a_newer_final(cat):
+    g, = scheduled(cat)
+    Intake(cat).fast_results(feed(event(g, 31, 21, T(20), status="confirmed")))
+    older = Intake(cat).fast_results(feed(event(g, 30, 21, T(10), status="confirmed"), at=T(21)))
+    assert older["outcomes"] == {"stale_refused": 1}
+    assert (game(cat, g)["payload"]["home_score"], game(cat, g)["payload"]["away_score"]) == (31, 21)
+    assert not any(e["action"] == "older_observation_reports_absent_state" for e in cat.control_events())
+
+
 def _generation(cat, tmp_path, name):
     out = tmp_path / name
     publish(cat, out, season=2026)

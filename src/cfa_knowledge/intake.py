@@ -159,6 +159,9 @@ class Intake:
                                                     if completed else "provisional",
                                     "provenance": "official_reported" if source == "school-calendars" else "observed",
                                     "observed_at": observed, "event_at": core["start_date"],
+                                    # A final for a game the current version still shows unplayed: the current version's
+                                    # later retrieval is not superior evidence of the result (owner decision 2027-01-01).
+                                    "reports_absent_state": bool(completed and old and not old.get("completed")),
                                     "expected_version": current["version"] if old else 0})
         if result:
             return outcome

@@ -296,7 +296,11 @@ class Catalog:
     def put(self, record_id, kind, cabinet, title, payload, source_ids, facets, links=None, epistemic="fact",
             verification="provisional", valid_from=None, event_at=None, observed_at=None, expected_version=0,
             observation_key=None, scope="facts", synthetic=False, fail_before_commit=False, provenance=None,
-            aliases=None):
+            aliases=None, reports_absent_state=False):
+        """`reports_absent_state`: the caller asserts that this version reports a state the current version lacks
+        (a final result for a game the current version, retrieved later, still shows unplayed). Retrieval time alone is
+        not superior evidence (owner decision, 2027-01-01), so the older observation is filed and the exception is recorded
+        as a control entry. It never applies when the current version already holds that state."""
         links = [] if links is None else links
         aliases = [] if aliases is None else aliases
         if not isinstance(record_id, str) or not record_id.startswith("urn:cfa:") or len(record_id) > 200:
@@ -342,6 +346,7 @@ class Catalog:
                     if old["input_hash"] != input_hash:
                         raise ValueError("idempotency key collision")
                     return {"record_id": old["record_id"], "version": old["version"], "duplicate": True}
+            absent_state_exception = None
             old = c.execute("SELECT * FROM records WHERE id=?", (record_id,)).fetchone()
             current = old["current_version"] if old else 0
             if type(expected_version) is not int or expected_version != current:
@@ -354,7 +359,9 @@ class Catalog:
                 prev = c.execute("SELECT observed_at, sha256 FROM versions WHERE record_id=? AND version=?",
                                  (record_id, current)).fetchone()
                 if prev["observed_at"] and observed_at < prev["observed_at"]:
-                    raise ValueError("stale observation cannot overwrite new information")
+                    if not reports_absent_state:
+                        raise ValueError("stale observation cannot overwrite new information")
+                    absent_state_exception = (prev["observed_at"], observed_at)
                 if prev["observed_at"] and observed_at == prev["observed_at"] and kind == "game":
                     prior = json.loads(self._raw(c, record_id, current, prev["sha256"]))
                     if any(prior.get(k) != payload.get(k) for k in ["home_id", "away_id", "home_score", "away_score", "completed"]):
@@ -410,6 +417,10 @@ class Catalog:
                 c.execute("INSERT INTO observations VALUES(?,?,?,?)", (observation_key, input_hash, record_id, version))
             if fail_before_commit:
                 raise RuntimeError("controlled interruption before atomic catalog commit")
+            if absent_state_exception:
+                c.execute("INSERT INTO control(record_id,action,at,reason) VALUES(?,?,?,?)",
+                          (record_id, "older_observation_reports_absent_state", now(),
+                           f"current observed {absent_state_exception[0]}; filed observation {absent_state_exception[1]}"))
             return {"record_id": record_id, "version": version, "sha256": h, "known_at": known, "duplicate": False}
 
     # ------------------------------------------------------------------ retrieval
