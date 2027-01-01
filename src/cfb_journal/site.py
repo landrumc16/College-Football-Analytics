@@ -22,13 +22,15 @@ import re
 import shutil
 from pathlib import Path
 
-from . import article, gates, render
+from . import article, citations, gates, render
 from .__main__ import ARTICLES, CATALOG
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSETS = Path(__file__).with_name("site_assets")
 LEXICON = ROOT / "operations/journal/pronunciation.json"
 BASE = "https://collegefbanalytics.com/journal/"
+# Publication mode (python -m cfb_journal.site OUT --published). Off for the preview; set only by build().
+MODE = {"published": False, "disclosure": None}
 WORDS_PER_MINUTE = 230
 FEATURED = ["the-rider-before-the-rider", "what-the-needle-recorded", "a-doorstop-from-california"]
 TOPICS = [  # (name, slug, keywords matched against the article's angle)
@@ -87,7 +89,21 @@ def plain(text):
     return re.sub(r"\*\*?([^*]+)\*\*?", r"\1", text)
 
 
-def collect():
+def approval(entry, meta):
+    """Whether the owner approved publication of this exact article version (the catalog entry's "publication")."""
+    pub = (entry or {}).get("publication") or {}
+    versions = (entry or {}).get("versions") or []
+    return (pub.get("approved_by") == "owner" and bool(versions) and pub.get("version") == versions[-1]["version"]
+            and versions[-1]["sha256"] == citations.digest(meta))
+
+
+def publication_policy(doc):
+    """The owner-approved publication policy (the catalog's "publication_policy"): the disclosure on every page."""
+    policy = doc.get("publication_policy") or {}
+    return policy if policy.get("approved_by") == "owner" and policy.get("disclosure") else None
+
+
+def collect(published=False):
     catalog = json.loads(CATALOG.read_text())["articles"]
     cache, items = {}, []
     for path in sorted(ARTICLES.glob("*.md")):
@@ -95,12 +111,15 @@ def collect():
         failures, _ = gates.check(meta, cache=cache)
         if failures:
             continue                                   # only articles that pass every gate are previewed
+        if published and not approval(catalog.get(meta["slug"]), meta):
+            continue                                   # publication needs the owner's approval of this exact version
         n = words(meta)
         versions = catalog.get(meta["slug"], {}).get("versions", [])
         items.append({"meta": meta, "pool": gates.sources_for(meta, cache), "words": n,
                       "minutes": reading_minutes(meta), "format": format_name(n), "topics": topics_for(meta),
                       "history": versions if len(versions) > 1 else (),
-                      "kind": "History" if meta.get("research") else "Season analysis"})
+                      "kind": "History" if meta.get("research") else "Season analysis",
+                      "lead": bool(((catalog.get(meta["slug"]) or {}).get("publication") or {}).get("lead"))})
     items.sort(key=lambda i: (i["meta"]["date"], i["meta"]["slug"]), reverse=True)
     return items
 
@@ -123,7 +142,7 @@ def _head(title, description, depth, canonical=None, extra=""):
     tags = [f'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
             f"<title>{html.escape(title)}</title>",
             f'<meta name="description" content="{html.escape(description)}">',
-            '<meta name="robots" content="noindex,nofollow">',
+            *([] if MODE["published"] else ['<meta name="robots" content="noindex,nofollow">']),
             '<meta name="theme-color" content="#0f2340">',
             f'<link rel="stylesheet" href="{up}journal.css">']
     if canonical:
@@ -139,6 +158,8 @@ def _ld_json(ld):
 
 
 def _shell(title, description, body, depth=0, canonical=None, extra="", page="home"):
+    # Published: the owner-approved disclosure ("This article ...") is the footer of each article page only.
+    disclosure = MODE["disclosure"] if page == "article" else None
     up = "../" * depth
     nav = "".join(f'<a href="{up}{href}"{CURRENT if key == page else ""}>{label}</a>'
                   for key, href, label in [("home", "index.html", "Journal"), ("schools", "schools.html", "Schools"),
@@ -148,11 +169,12 @@ def _shell(title, description, body, depth=0, canonical=None, extra="", page="ho
             f'<body data-page="{page}" data-root="{up}"><a class="skip" href="#main">Skip to content</a>'
             f'<header class="mast"><div class="mast-in"><a class="brand" href="{up}index.html">'
             f'<span>The College Football</span> Journal</a>'
-            f'<span class="preview-flag">Preview · not published</span></div><nav aria-label="Journal">{nav}</nav></header>'
-            f'<main id="main">{body}</main>'
-            f'<footer class="foot"><p>The College Football Journal is written by an AI editorial system from researched, '
-            f'footnoted and independently checked sources. Preview for owner review; not published.</p></footer>'
-            f'<script src="{up}journal.js" defer></script></body></html>')
+            + ('' if MODE["published"] else '<span class="preview-flag">Preview · not published</span>')
+            + f'</div><nav aria-label="Journal">{nav}</nav></header><main id="main">{body}</main>'
+            + ((f'<footer class="foot"><p>{html.escape(disclosure)}</p></footer>' if disclosure else '') if MODE["published"] else
+               '<footer class="foot"><p>The College Football Journal is written by an AI editorial system from researched, '
+               'footnoted and independently checked sources. Preview for owner review; not published.</p></footer>')
+            + f'<script src="{up}journal.js" defer></script></body></html>')
 
 
 def card(item, depth=0, lead=False):
@@ -176,7 +198,7 @@ def article_page(item, items, base):
           "author": {"@type": "Organization", "name": f"The College Football Journal ({v['name']})"},
           "publisher": {"@type": "Organization", "name": "College Football Analytics"},
           "mainEntityOfPage": canonical, "wordCount": item["words"], "about": m["subjects"],
-          "isAccessibleForFree": True, "creativeWorkStatus": "Draft"}
+          "isAccessibleForFree": True, "creativeWorkStatus": "Published" if MODE["published"] else "Draft"}
     extra = (f'<meta property="og:type" content="article"><meta property="og:title" content="{html.escape(plain(m["title"]))}">'
              f'<meta property="og:description" content="{html.escape(description)}"><meta property="og:url" content="{canonical}">'
              f'<meta property="og:site_name" content="The College Football Journal"><meta name="twitter:card" content="summary">'
@@ -194,6 +216,9 @@ def article_page(item, items, base):
                '<p class="listen-status" role="status" aria-live="polite"></p>'
                '<p class="listen-note">Read aloud by your device\'s own speech voice. Footnotes are not read.</p></section>')
     inner = render.article_html(m, item["pool"], item["history"])
+    if MODE["published"]:                              # the owner-approved disclosure replaces the draft wording
+        inner = re.sub(r'(<p class="disclosure"><strong>How this was written\.</strong> ).*?(</p>)',
+                       lambda x: x.group(1) + html.escape(MODE["disclosure"]) + x.group(2), inner, count=1)
     inner = inner.replace('<article>', toolbar + '<article class="story">', 1)
     rel = related(item, items)
     rel_html = ("<section class=\"related\"><h2>Related stories</h2>" + "".join(card(r, 1) for r in rel) + "</section>") if rel else ""
@@ -201,17 +226,24 @@ def article_page(item, items, base):
     schools = " ".join(f'<a class="chip" href="../schools.html#{slugify(s)}">{html.escape(s)}</a>' for s in m["subjects"])
     body = (f'<div class="article-wrap" data-slug="{m["slug"]}">{inner}<div class="end-marker" aria-hidden="true"></div>'
             f'<p class="chips">{schools} {topics} <a class="chip" href="../voices.html#{m["voice"]}">{html.escape(v["name"])}</a></p>'
-            f'<p class="permalink">Permanent address at launch: <code>{canonical}</code></p>{rel_html}</div>')
+            + ('' if MODE["published"] else f'<p class="permalink">Permanent address at launch: <code>{canonical}</code></p>')
+            + f'{rel_html}</div>')
     return _shell(f'{plain(m["title"])} · The College Football Journal', description, body, 1, canonical, extra, "article")
 
 
 def front(items):
     by_slug = {i["meta"]["slug"]: i for i in items}
-    featured = [by_slug[s] for s in FEATURED if s in by_slug]
+    featured = [by_slug[s] for s in FEATURED if s in by_slug] or items[:3]   # published issue: newest stories lead
+    if MODE["published"]:                                  # the owner may mark one approved article as the issue's lead
+        featured = ([i for i in items if i["lead"]][:1] + [f for f in featured if not f["lead"]])[:3]
     lead, rest = featured[0], featured[1:]
+    shown = {f["meta"]["slug"] for f in featured} if MODE["published"] else set()
+    latest = [i for i in items if i["meta"]["slug"] not in shown]      # published: no story twice on one page
     schools = sorted({s for i in items for s in i["meta"]["subjects"]})
     topic_counts = [(n, s, sum(1 for i in items if s in {t[1] for t in i["topics"]})) for n, s, _ in TOPICS]
     voices = gates.VOICES["voices"]
+    if MODE["published"]:                                  # only writers with a published article
+        voices = {k: v for k, v in voices.items() if any(i["meta"]["voice"] == k for i in items)}
     body = ('<section class="hero" aria-label="Featured">' + card(lead, lead=True) +
             '<div class="hero-side">' + "".join(card(f) for f in rest) + '</div></section>'
             '<section class="mine" aria-labelledby="mine-h"><div class="mine-head"><h2 id="mine-h">Your school</h2>'
@@ -219,14 +251,14 @@ def front(items):
             + "".join(f'<option>{html.escape(s)}</option>' for s in schools) +
             '</select></label></div><div id="mine-list" class="grid"></div>'
             '<p id="mine-empty" class="muted" hidden>No stories about this school yet. The newsroom adds schools as research is completed.</p></section>'
-            '<section aria-labelledby="latest-h"><h2 id="latest-h">Latest stories</h2><div class="grid">'
-            + "".join(card(i) for i in items) + '</div></section>'
+            + ('<section aria-labelledby="latest-h"><h2 id="latest-h">Latest stories</h2><div class="grid">'
+               + "".join(card(i) for i in latest) + '</div></section>' if latest else '') +
             '<section aria-labelledby="topics-h"><h2 id="topics-h">Topics</h2><p class="chips">'
             + "".join(f'<a class="chip" href="topics.html#{s}">{html.escape(n)} <span>{c}</span></a>' for n, s, c in topic_counts if c) +
             '</p></section><section aria-labelledby="voices-h"><h2 id="voices-h">The writers</h2><div class="voices">'
             + "".join(f'<a class="voice-card" href="voices.html#{k}"><strong>{html.escape(v["name"])}</strong>'
                       f'<span>{html.escape(v["beat"])}</span></a>' for k, v in voices.items()) + '</div></section>')
-    return _shell("The College Football Journal (preview)",
+    return _shell("The College Football Journal" + ("" if MODE["published"] else " (preview)"),
                   "Original college football history and analysis: researched, footnoted and checked.", body)
 
 
@@ -245,14 +277,35 @@ def search_index(items):
              "minutes": i["minutes"], "format": i["format"], "text": plain(i["meta"]["body"])} for i in items]
 
 
-def build(out, base=BASE):
-    out = Path(out)
+def build(out, base=BASE, published=False):
+    """The preview, or (published=True) the public Journal: owner-approved article versions only, under the
+    owner-approved disclosure, indexable. With nothing approved, publication writes nothing."""
+    out, policy = Path(out), None
+    if published:
+        policy = publication_policy(json.loads(CATALOG.read_text()))
+        items = collect(published=True) if policy else []
+        if not items:
+            return {"articles": 0, "out": None, "published": True,
+                    "reason": "no owner-approved publication policy" if not policy else "no owner-approved article version"}
+    else:
+        items = collect()
     if out.exists():
         shutil.rmtree(out)
     (out / "a").mkdir(parents=True)
-    items = collect()
+    MODE.update(published=published, disclosure=policy["disclosure"] if policy else None)
+    try:
+        return _write(out, base, items)
+    finally:
+        MODE.update(published=False, disclosure=None)
+
+
+def _write(out, base, items):
     for item in items:
-        (out / "a" / f"{item['meta']['slug']}.html").write_text(article_page(item, items, base))
+        page = article_page(item, items, base)
+        (out / "a" / f"{item['meta']['slug']}.html").write_text(page)
+        if MODE["published"]:                          # the canonical address BASE/<slug>/ exists (same depth, same links)
+            (out / item["meta"]["slug"]).mkdir()
+            (out / item["meta"]["slug"] / "index.html").write_text(page)
     (out / "index.html").write_text(front(items))
     schools = sorted({s for i in items for s in i["meta"]["subjects"]})
     (out / "schools.html").write_text(grouped(items, "Schools", "schools", [
@@ -279,15 +332,17 @@ def build(out, base=BASE):
     script = script.replace("/*INDEX*/null", json.dumps(search_index(items), ensure_ascii=False))
     (out / "journal.js").write_text(script)
     shutil.copy(ASSETS / "journal.css", out / "journal.css")
-    return {"articles": len(items), "out": str(out)}
+    return {"articles": len(items), "out": str(out), "published": MODE["published"]}
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("out")
     ap.add_argument("--base", default=BASE)
+    ap.add_argument("--published", action="store_true",
+                    help="the public Journal: owner-approved article versions only (writes nothing until then)")
     args = ap.parse_args(argv)
-    print(json.dumps(build(args.out, args.base)))
+    print(json.dumps(build(args.out, args.base, args.published)))
     return 0
 
 
