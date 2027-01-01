@@ -1,0 +1,46 @@
+{
+  "batch_id": "ai-20261231T223810Z-6157c247d303",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "SMU",
+        "away_score": 0,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "smumustangs.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://smumustangs.com",
+            "upstream": "SMU",
+            "url": "https://smumustangs.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "theacc.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theacc.com",
+            "upstream": "SMU",
+            "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874396,
+        "home": "UCLA",
+        "home_score": 30,
+        "independent_families": [
+          "entry:SMU"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-31T22:38:10.047750+00:00",
+        "overtime": false,
+        "published_at": "2026-12-31T22:38:10.047750+00:00",
+        "source": "https://smumustangs.com/calendar.ashx/calendar.ics?sport_id=3",
+        "status": "final"
+      }
+    }
+  ]
+}

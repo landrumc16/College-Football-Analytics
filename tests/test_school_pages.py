@@ -78,6 +78,14 @@ def test_every_ledger_forecast_for_the_team_is_shown_and_scored(site):
         assert page.count('class="tag ok"') == hits
 
 
+def test_a_verified_result_is_not_marked_like_a_forecast_hit(site):
+    """The result-verification badge and the forecast hit/miss tags are distinct, so neither reads as the other."""
+    d, _ = site
+    for page in (d / "schools").glob("*.html"):
+        text = page.read_text()
+        assert '<span class="tag ok">verified' not in text
+
+
 def test_provisional_finals_are_labelled(site):
     d, _ = site
     post = json.loads((d / "postseason-2026.json").read_text())

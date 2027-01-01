@@ -1,0 +1,13 @@
+{
+  "release": "Production recovery 2026-12-31: on the school pages, the result-verification badge no longer shares the forecast-hit class (it was counted and styled as a forecast hit once verified bracket results reached the published file)",
+  "head_ref": "fix/school-pages-verified-tag",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/school_pages.py": {
+      "sha256": "52acd8d41c320561e61d47df82bf1c8bd09af5f415189fb83d8a586f99c7677b",
+      "reason": "Distinct class for the result-verification badge"
+    }
+  }
+}
