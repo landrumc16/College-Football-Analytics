@@ -3,7 +3,7 @@
  "slug": "how-utah-closed",
  "title": "How Utah Closed: An Explosive Run Game and a Defense at Its Best Late",
  "voice": "strategist",
- "dek": "Utah went 13-0 and won the Big 12 in its first season under a new head coach, five times by eight points or fewer. The season statistics show the profile behind the record, and its soft spots.",
+ "dek": "Utah went 13-0 through the Big 12 championship game in its first season under a new head coach, five times by eight points or fewer. The season statistics show the profile behind the record, and its soft spots.",
  "subjects": [
   "Utah",
   "Texas Tech"
@@ -11,7 +11,7 @@
  "dossiers": [
   "Utah"
  ],
- "date": "2026-12-29",
+ "date": "2027-01-01",
  "angle": "schematic profile from team statistics",
  "citations": {
   "recap": {
@@ -47,7 +47,7 @@
    "supports": "Utah 28, BYU 20"
   }
  },
- "revision_note": "Corrected after independent fact-check: five wins by eight points or fewer (BYU added), not four; causal and game-plan claims recast as description. Wording tightened after the second-pass fact-check.",
+ "revision_note": "Made time-neutral for publication: the account is explicitly scoped to the regular season and the Big 12 championship game, the span its statistics cover, so no sentence depends on the postseason.",
  "reviews": [
   {
    "kind": "blind editorial evaluation (first draft)",
@@ -60,9 +60,9 @@
  ]
 }
 ---
-Utah finished the regular season 13-0 and won the Big 12, in its first season under a new head coach.[^recap][^champ] The model's preseason ratings imply 9.18 expected wins for a team ranked No. 21; by the end of the regular season it ranked No. 9.[^recap] Five of the wins came by eight points or fewer: 27-24 over Colorado, 21-13 over Houston, 28-20 over BYU, 40-39 over Arizona and 34-33 over Texas Tech for the championship.[^col][^hou][^byu][^ari][^ttu][^champ]
+Utah went 13-0 through the Big 12 championship game and won the conference, in its first season under a new head coach.[^recap][^champ] The model's preseason ratings imply 9.18 expected wins for a team ranked No. 21; by the end of the regular season it ranked No. 9.[^recap] Five of the wins came by eight points or fewer: 27-24 over Colorado, 21-13 over Houston, 28-20 over BYU, 40-39 over Arizona and 34-33 over Texas Tech for the championship.[^col][^hou][^byu][^ari][^ttu][^champ]
 
-A record full of close wins raises a fair question. Did Utah have a statistical profile suited to tight games, or was its margin thinner than 13-0 suggests?[^recap] The season statistics answer part of it.
+A record full of close wins raises a fair question. Did Utah have a statistical profile suited to tight games, or was its margin thinner than 13-0 suggests?[^recap] The season statistics, which run through the championship game, answer part of it.
 
 **The offense depended on the explosive run.** Utah's runs gained 10 or more yards on 19.5% of carries, third among 138 FBS teams.[^stats] It averaged 6.01 yards per carry, eighth, and its rushing success rate of 49.9% ranked 11th.[^stats] Across all plays, its explosive rate of 15.9% ranked fifth and its expected points added per play ranked seventh.[^stats]
 
@@ -73,3 +73,5 @@ A record full of close wins raises a fair question. Did Utah have a statistical 
 **Against the run and in the pass rush, it was ordinary.** Opponents' rushing success rate against Utah, 41.6%, ranked 60th, and its defensive sack rate ranked 94th.[^stats]
 
 The Library holds play outcomes, not formations, personnel groupings or play calls, so these figures describe what Utah's teams did, not how the staff designed it. Described plainly, the profile is an explosive, boom-or-bust run game and a defense that was at its best against the pass and in close fourth quarters.[^stats][^recap]
+
+This account covers the regular season and the Big 12 championship game. The postseason is not part of it.

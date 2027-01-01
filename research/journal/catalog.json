@@ -34,6 +34,23 @@
       "byu": "game-401856849-Utah"
      },
      "digest": "content"
+    },
+    {
+     "version": 3,
+     "date": "2027-01-01",
+     "sha256": "1853310e9f62b849d62bdf819c0d0e4bd5d604917e06d4f5457661d523a38455",
+     "digest": "content",
+     "note": "Made time-neutral for publication: the account is explicitly scoped to the regular season and the Big 12 championship game, the span its statistics cover, so no sentence depends on the postseason.",
+     "citations": {
+      "recap": "recap-2026-Utah",
+      "champ": "championship-2026-Utah",
+      "stats": "stats-2026-Utah",
+      "col": "game-401856833-Utah",
+      "hou": "game-401856837-Utah",
+      "ari": "game-401856864-Utah",
+      "ttu": "game-401869533-Utah",
+      "byu": "game-401856849-Utah"
+     }
     }
    ],
    "title": "How Utah Closed: An Explosive Run Game and a Defense at Its Best Late",
@@ -43,7 +60,7 @@
     "Texas Tech"
    ],
    "angle": "schematic profile from team statistics",
-   "opening": "utah finished the regular season",
+   "opening": "utah went through the big",
    "status": "accepted_by_gates",
    "research_requests": [],
    "independent_reviews": [
@@ -90,6 +107,22 @@
       "champ": "championship-2026-Wake Forest"
      },
      "digest": "content"
+    },
+    {
+     "version": 3,
+     "date": "2027-01-01",
+     "sha256": "6cbefb7d7610be88432607ac1350c4a84e6e05bbc8f36b4bd6c86d2be8e8fa72",
+     "digest": "content",
+     "note": "Made time-neutral for publication: the account is scoped to the regular season and the ACC championship game, so no sentence depends on the postseason (\"One game remains\" and \"all season\" removed).",
+     "citations": {
+      "recap": "recap-2026-Wake Forest",
+      "s23": "season-2023-Wake Forest",
+      "s24": "season-2024-Wake Forest",
+      "s25": "season-2025-Wake Forest",
+      "miami1": "game-401858226-Wake Forest",
+      "miami2": "game-401858318-Wake Forest",
+      "champ": "championship-2026-Wake Forest"
+     }
     }
    ],
    "title": "One Chance in Ten Thousand: How Far Wake Forest Outran Its Preseason Rating",
@@ -1541,5 +1574,11 @@
     }
    ]
   }
+ },
+ "publication_policy": {
+  "approved_by": "owner",
+  "approved": "2027-01-01",
+  "disclosure": "This article was produced by an AI editorial writer for the College Football Journal, drawing on documented research and verified sources. Supporting references are provided for independent review.",
+  "record": "Owner directive 2027-01-01 (Production Recovery and Commercial Publication), item 2: \"The proposed AI-authorship disclosure is accepted.\""
  }
 }

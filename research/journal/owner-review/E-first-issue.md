@@ -1,57 +1,91 @@
-# Appendix E: the first written issue, for final owner review (2026-12-31)
+# Appendix E: the first written issue, for final publication approval (updated 2027-01-01)
 
 Nothing here is published. Publication happens only through the approval records in `docs/journal/PUBLICATION.md`
-(PR #306): the policy once, then each article version. The Journal is built from its own frozen articles and
-citations. It is independent of audio production and of routine Institute data refreshes.
+(PR #306). The Journal is built from its own frozen articles and citations. It is independent of audio production
+and of routine Institute data refreshes.
 
-## Proposed disclosure (owner wording)
+## The disclosure: accepted and recorded
+
+The owner accepted the AI-authorship disclosure on 2027-01-01. It is recorded as the catalog's `publication_policy`:
 
 > This article was produced by an AI editorial writer for the College Football Journal, drawing on documented
 > research and verified sources. Supporting references are provided for independent review.
 
 In publication mode this sentence replaces the draft "How this was written" line in every article and is printed in
-the footer, so each page carries the one approved wording. To adopt it, add this record to
-`research/journal/catalog.json`:
-```json
-"publication_policy": {"approved_by": "owner", "approved": "<date>", "disclosure": "<the wording above>"}
-```
+the footer. Recording the policy publishes nothing on its own: each article still needs its own approval.
 
-## Article-level recommendations
+## The initial issue: three articles ready for final approval
 
-Every article passes the machine gates (`python -m cfb_journal`, 2026-12-31).
+Each article has completed its final editorial review and its source-eligibility review. Each passes every
+machine gate (`python -m cfb_journal`, 2027-01-01).
 
-| # | Article | Voice | Recommendation | What stands between it and publication |
+| Article | Voice | Version to approve | Digest (first 12) | Sources |
 |---|---|---|---|---|
-| 1 | **The Games Realignment Moved** (lead) | Folklorist | **Publish** | Nothing. It cites only Institute records (memberships, season records) and makes no time-sensitive statement. |
-| 2 | **One Chance in Ten Thousand** (Wake Forest) | Investigator | **Publish before the Rose Bowl quarterfinal, or after a new version** | "One game remains, against Texas at the Rose Bowl Stadium" is true until that game ends (January 1–2). After it, publish a new version that states the result, from a CFBD-confirmed record. |
-| 3 | **The Long Way to December** (Texas Tech) | Chronicler | **Hold for a corrected version (expected in the first days of January)** | It cites the Texas Tech–Miami CFP result. The Records Room has that result only from an official athletics calendar (`big12sports.com`), which is `research_only` for commercial use. The frozen citation also wrongly credits it to "CollegeFootballData.com (game data)". This PR fixes that label for future versions. Once CFBD confirms the result after the January 1 quota reset, rebuild: the new version cites a CFBD-confirmed record, with the correct credit. |
-| 4 | **How Utah Closed** | Strategist | **Publish once refreshed** | It is about the regular season and the title game, and makes no postseason statement. The roadmap asks for a refresh against final postseason data before release, so that no reader expects a postseason account. Confirm in review that the dek and ending read as complete. |
-| 5 | **Three Points of Evidence** (Texas Tech) | Investigator | **Hold for a corrected version**, as #3 | It cites the same Texas Tech–Miami result and counts it in the close-game record. |
-| 6 | **A Doorstop From California** (Clemson) | Old Sportswriter | **Hold for the full source read and the rights rule** | See the historical review below. Four of its seven sources are Clemson's athletics site, `clemsontigers.com`, a Sidearm-hosted site whose terms say content is for "personal, noncommercial use". Citing facts with a link reproduces no expression. Whether citation is a "use" those terms reach is part of the source-rights rule (owner decision 3). |
-| 7 | **The Brand Came Second** (Texas) | Folklorist | **Hold for the full source read and the rights rule** | See below. Its sources are an alumni magazine and three news outlets, none assessed in the rights register. The reason for the name stays printed as unresolved. |
+| **The Games Realignment Moved** (lead) | Folklorist | **2** | `45333ca8e18b` | 4 membership records and 2 series tallies, all from CFBD records |
+| **One Chance in Ten Thousand** | Investigator | **3** (new) | `6cbefb7d7610` | The Institute's season recap; 3 season tallies and 3 game records, all from CFBD records |
+| **How Utah Closed** | Strategist | **3** (new) | `1853310e9f62` | The Institute's season recap; team statistics from CFBD play data; 6 game records from CFBD |
 
-**Recommended first issue:**
-- **Ready now:** #1, #2 (with its timing condition) and #4 (once its ending is confirmed).
-- **In the first days of January:** add #3 and #5 once CFBD confirms the Texas Tech–Miami result and the corrected
-  versions are built.
-- **Later:** add #6 and #7 once the full source read and the rights rule are done.
+**Source eligibility.**
+- Every cited record is from CollegeFootballData.com (`commercially_authorized` in `operations/source-rights.json`)
+  or is the Institute's own analysis of those records.
+- Each cited game was checked in the Records Room: every one carries no official-calendar `result_source`, so each
+  result came from CFBD. The Utah–Texas Tech title game is also confirmed from the CFBD API.
+- No citation depends on an official athletics calendar, NCAA.com, a Sidearm-hosted site or any `research_only` or
+  `unresolved` publisher.
 
-The issue stays within the roadmap's limit of at most two legend-versus-record pieces.
+**Time-sensitive information updated (versions 3).** Both season articles are now scoped explicitly to the regular
+season and the conference championship game, the span their records and statistics cover. No sentence depends on
+the postseason, so neither article goes stale as the playoff continues.
+- *One Chance in Ten Thousand:*
+  - "One game remains, against Texas at the Rose Bowl Stadium" is removed.
+  - "12-1 and won the ACC" now reads "12-1 through the ACC championship game".
+  - "the only team to beat Wake Forest all season" now reads "through the championship game".
+  - It closes with: "This account covers the regular season and the ACC championship game. The postseason is not part
+    of it."
+- *How Utah Closed:*
+  - "13-0 and won the Big 12" now reads "13-0 through the Big 12 championship game".
+  - The statistics are marked as running through the championship game.
+  - It closes with the same scope sentence.
+- *The Games Realignment Moved* needs no change. Its statements ("played every year since: 2024, 2025 and 2026") stay
+  true until the 2027 season is played.
 
-## Historical source review (#6 and #7)
+**Editorial checks.**
+- Versions 2 of all three passed a blind editorial evaluation and an independent fact and citation check in two
+  passes (`research/journal/reviews/2026-12-29-fact-check.md`).
+- The version 3 edits add no new figure: they narrow the time scope and remove one sentence. The development side
+  checked each changed sentence against the data. This was not an independent reviewer:
+  - Wake Forest's 12-1 and Utah's 13-0 are the recaps' records, which include the conference title games.
+  - Wake Forest's only loss was to Miami (33-20), and it beat Miami 34-31 for the title.
+  - Utah's statistics cover 13 games. The last was the Big 12 title game on December 5; the statistics were
+    generated December 6.
+- The gates recheck every figure against its frozen source.
 
-**What was attempted (2026-12-31).**
-- Each of the two articles' 11 key sources was to be read in full, with robots.txt checked first.
-- **None could be reached.** All nine hosts are outside this session's network: `clemson.edu`, `clemsontigers.com`,
-  `clemson.world`, `en.wikipedia.org`, `theclemsoninsider.com`, `alcalde.texasexes.org`, `kut.org`, `statesman.com` and
-  `kvue.com`.
+**To approve**, add to each article's catalog entry (`research/journal/catalog.json`):
+```json
+"publication": {"approved_by": "owner", "approved": "<date>", "version": <2 or 3, as in the table>}
+```
+After #306 is merged, the next dashboard build publishes the approved articles at the Journal's address, with the
+disclosure.
+
+## Following issues (not delaying the first)
+
+| Article | Status | Next step |
+|---|---|---|
+| The Long Way to December (Texas Tech) | Hold | A corrected version once CFBD confirms the Texas Tech–Miami result (expected after the January 1 quota reset). The correction cites the CFBD-confirmed record with the right credit. |
+| Three Points of Evidence (Texas Tech) | Hold | The same correction. |
+| A Doorstop From California (Clemson) | Hold | A full source read in a browser (checklist below), plus the source-rights rule (owner decision 3). Four of its sources are on Clemson's Sidearm-hosted athletics site. |
+| The Brand Came Second (Texas) | Hold | A full source read in a browser, plus the source-rights rule. |
+
+## Historical source review (Doorstop and Brand)
+
+**What was attempted.**
+- Each of the 11 key sources was to be read in full, with robots.txt checked first.
+- None could be reached: all nine hosts are outside this session's network.
 - No network change was requested, and no other route was tried.
-- The research rests on search-service extracts, as Appendix B records. Two independent fact-check passes were run
-  against those extracts.
+- The research rests on search-service extracts, checked by two independent fact-check passes.
 
-**The full read: a person, in a browser, about 30 minutes.** The checklist is the claim list per source, generated
-from `research/journal/research/howards-rock.json` and `bevo.json`. For each claim, mark it supported, contradicted
-or not on the page.
+**The full read: a person, in a browser, about 30 minutes.** For each claim, mark it supported, contradicted or not on
+the page.
 
 | Article | Source | Claims to confirm |
 |---|---|---|
@@ -67,26 +101,16 @@ or not on the page.
 | Brand | kvue.com | the no-rebrand account |
 
 **On the result:**
-- **Every claim holds:** record the read in the research file (`access: "full read, <date>"`). The article needs no new
-  version.
+- **Every claim holds:** record the read in the research file (`access: "full read, <date>"`).
 - **Any discrepancy:** a corrected article version, re-checked and frozen in turn. The earlier version is never
   deleted.
-
-**Source rights (owner decision 3 in `docs/journal/MEDIA-ROADMAP.md`).** Two choices:
-- adopt the proposed rule: facts cited with a link need no per-publisher assessment when no expression is reproduced;
-- or assess each publisher.
-
-Under the proposed rule, both historical articles qualify after the full read. Clemson's athletics site is
-Sidearm-hosted, so the Sidearm permission request (`docs/commercial/PERMISSION-REQUESTS.md` §4) would settle it either
-way.
 
 ## Provenance correction found in this review
 
 - **What was wrong:** the citation builder labelled every Records Room game "CollegeFootballData.com (game data)",
   including results the Institute had only from an official calendar.
 - **Fix:** `src/cfb_journal/dossier.py` now credits the source that stated the result. When that source is an
-  official calendar, the citation names the calendar's host and carries its `result_source` URL (test:
-  `tests/journal/test_permanent_citations.py`).
-- **Frozen snapshots stay as recorded.** Snapshots are permanent and never rewritten. The three affected articles are
-  *The Long Way to December*, *Three Points of Evidence* and *Thirty-Three, Twice*, all cited the Texas Tech–Miami
-  record. Each is corrected by a new version, as the editorial standards require.
+  official calendar, the citation names the calendar's host and carries its `result_source` URL.
+- **Affected articles:** the Texas Tech–Miami record is cited by *The Long Way to December*, *Three Points of Evidence*
+  and *Thirty-Three, Twice*. Their frozen snapshots stay as recorded, and each is corrected by a new version.
+- **The first issue is unaffected.** None of its three articles cites an official-only result (checked above).

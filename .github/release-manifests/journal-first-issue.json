@@ -1,15 +1,42 @@
 {
-  "release": "Owner directive 2026-12-31 (Commercial Publication and Operational Transition), item 3: first Journal issue package for owner review; citation provenance credits the source that stated a result. No article published; frozen citations unchanged",
+  "release": "Owner directive 2026-12-31 (Commercial Publication and Operational Transition), item 3: first Journal issue package for owner review; citation provenance credits the source that stated a result. No article published. Realignment, Wake Forest and Utah prepared for publication approval (time-neutral versions 3); earlier versions and frozen citations unchanged",
   "head_ref": "feat/journal-first-issue",
   "added_files": {
     "research/journal/owner-review/E-first-issue.md": "First-issue package: article-level recommendations, proposed disclosure, historical source review"
   },
   "added_file_patterns": {},
-  "modified_additive_only": {},
+  "modified_additive_only": {
+    "research/journal/citations/how-utah-closed.json": "Freezes version 3 beside the unchanged version 2 snapshot",
+    "research/journal/citations/one-chance-in-ten-thousand.json": "Freezes version 3 beside the unchanged version 2 snapshot"
+  },
   "modified_exact": {
     "src/cfb_journal/dossier.py": {
       "sha256": "b22d2fd529f6cb688188862f736d34796725d68fab10b58401859827127fe0fa",
       "reason": "A Library game citation credits the source that stated the result (official calendar or CFBD)"
+    },
+    "research/journal/articles/how-utah-closed.md": {
+      "sha256": "c6722410b33ffcaa9928928f51efa94da4aa8462ab0fc9628cd3c9d704687255",
+      "reason": "Version 3: scoped to the regular season and Big 12 championship game for publication"
+    },
+    "research/journal/articles/one-chance-in-ten-thousand.md": {
+      "sha256": "5d1e9baf7802cb8c6ccd08330089c61d7d866755f10684903ffc60a4fd7d30ca",
+      "reason": "Version 3: scoped to the regular season and ACC championship game; stale \"One game remains\" removed"
+    },
+    "research/journal/catalog.json": {
+      "sha256": "4531a7294709f6553f48e100d905843287ae8d578f66e57a8721c5149ae79ca3",
+      "reason": "Records versions 3 of the two articles (earlier versions kept) and the owner-accepted disclosure policy"
+    },
+    "research/journal/prototype/how-utah-closed.html": {
+      "sha256": "50c5104b47b1ce8c28292a1486444a2f3eebf84e59fe68f44ded8b67f5703211",
+      "reason": "Preview rendered from version 3"
+    },
+    "research/journal/prototype/one-chance-in-ten-thousand.html": {
+      "sha256": "4585aa15dc015e5f42af4639a2f18f37208dcac558f5a73d5c2490835bed85ae",
+      "reason": "Preview rendered from version 3"
+    },
+    "research/journal/prototype/index.html": {
+      "sha256": "6abb7ebbae72c0ffa59c722344d67ee16d83c943b84ec74a8ec5236ad5508155",
+      "reason": "Preview index with the revised deks"
     }
   }
 }

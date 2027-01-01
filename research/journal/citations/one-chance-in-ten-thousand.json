@@ -347,6 +347,352 @@
      }
     }
    }
+  },
+  "3": {
+   "sha256": "6cbefb7d7610be88432607ac1350c4a84e6e05bbc8f36b4bd6c86d2be8e8fa72",
+   "frozen_at": "2027-01-01",
+   "sources": {
+    "championship-2026-Wake Forest": {
+     "id": "championship-2026-Wake Forest",
+     "kind": "championship",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "2026 ACC championship: Wake Forest",
+     "date": "2026",
+     "url": "https://landrumc16.github.io/College-Football-Analytics/knowledge/facts.json",
+     "locator": "championships[conference=ACC]",
+     "record_id": "urn:cfa:championship:2bbbc540-2a74-53d3-9c05-6e241a4e97f4@1",
+     "values": [
+      2026
+     ],
+     "facts": {
+      "champion": "Wake Forest",
+      "champion_id": "urn:cfa:organization:4e6f5085-ff98-5a5e-87a4-a69acca29b4e",
+      "conference": "ACC",
+      "conference_id": "urn:cfa:organization:16fcb662-fe86-5400-a796-0c3131784c24",
+      "ref": "urn:cfa:championship:2bbbc540-2a74-53d3-9c05-6e241a4e97f4@1",
+      "season": 2026,
+      "title_game": {
+       "away": "Wake Forest",
+       "home": "Miami (FL)"
+      }
+     }
+    },
+    "game-401858226-Wake Forest": {
+     "id": "game-401858226-Wake Forest",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Wake Forest 20, Miami 33",
+     "date": "2026-09-18",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401858226, team=Wake Forest]",
+     "record_id": "urn:cfa:game:1f49d309-1599-59ae-8013-aa0de1f1063f",
+     "values": [
+      20,
+      33,
+      2026,
+      13
+     ],
+     "facts": {
+      "opponent": "Miami",
+      "result": "L",
+      "site": "home",
+      "week": 3,
+      "season_type": "regular",
+      "points_for": 20,
+      "points_against": 33
+     }
+    },
+    "game-401858318-Wake Forest": {
+     "id": "game-401858318-Wake Forest",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Wake Forest 34, Miami 31",
+     "date": "2026-12-05",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401858318, team=Wake Forest]",
+     "record_id": "urn:cfa:game:78cd9c23-eacb-5f3f-baa1-908bbcf7e9bc",
+     "values": [
+      34,
+      31,
+      2026,
+      3
+     ],
+     "facts": {
+      "opponent": "Miami",
+      "result": "W",
+      "site": "neutral site",
+      "week": 14,
+      "season_type": "regular",
+      "points_for": 34,
+      "points_against": 31
+     }
+    },
+    "recap-2026-Wake Forest": {
+     "id": "recap-2026-Wake Forest",
+     "kind": "season_recap",
+     "institution": "College Football Analytics Institute",
+     "title": "Season Recap 2026: Wake Forest",
+     "date": "2026-12-31",
+     "url": "https://landrumc16.github.io/College-Football-Analytics/season-recaps/2026.json",
+     "locator": "schools[Wake Forest]",
+     "record_id": "season-recap:2026:Wake Forest",
+     "values": [
+      -2,
+      -1.5,
+      0.0,
+      0.0001,
+      0.0041,
+      0.1,
+      0.14,
+      0.142,
+      0.4,
+      0.49586776859504134,
+      0.5,
+      0.9,
+      0.92,
+      1,
+      1.5,
+      1.52,
+      2,
+      3.5,
+      4,
+      5,
+      5.67,
+      5.7,
+      6,
+      7.0,
+      7.03,
+      10,
+      12,
+      14,
+      14.2,
+      19.79,
+      19.8,
+      20,
+      24,
+      25,
+      25.9,
+      26,
+      28,
+      33,
+      40,
+      49.6,
+      50,
+      54,
+      58,
+      62,
+      90,
+      92,
+      100,
+      138,
+      217,
+      554,
+      2026
+     ],
+     "facts": {
+      "summary": [
+       "The 12-1 regular season was better than the preseason expectation of 5.7 wins (rated No. 58 before the season).",
+       "Against the program's previous 5 seasons (54% of regular-season games won), the record was better than its recent standard of 7.0 wins.",
+       "Relative team quality improved: No. 58 of 138 by model rating before the season, No. 12 at the end of the regular season.",
+       "Schedule difficulty: No. 62 of 138 by average opponent rating.",
+       "Postseason, counted separately: 0-0, 1 game still to play."
+      ],
+      "headline": "Successful: better than the preseason expectation and the program's recent standard.",
+      "context": {
+       "head_coach": "continuing",
+       "head_coaches_in_season": 1,
+       "returning_production": 0.142,
+       "roster_retention": 0.49586776859504134,
+       "transfers_in": 24,
+       "transfers_out": 25
+      },
+      "provenance": {
+       "preseason": "current_preseason",
+       "method": {
+        "current_preseason": "Calculated from the model's preseason ratings (the published season's priors) with the unchanged prediction function. It was not archived as a forecast before the season.",
+        "history_preseason": "Retrospective: preseason rating = 0.9847 + 0.4569 x the previous season's final rating, the carry-over prior of the historical walk-forward replay. Talent, returning-production and coaching terms were not part of that replay. No forecast was published for this season.",
+        "in_season": "Recalculated after each week from the results available at that point, with the unchanged rating and prediction functions. These are not archived forecasts."
+       }
+      },
+      "postseason": {
+       "games": [
+        {
+         "date": "2027-01-02T01:00:00Z",
+         "label": "Pasadena, Calif. , Rose Bowl Stadium (official school calendars)",
+         "opponent": "Texas",
+         "result": null
+        }
+       ],
+       "losses": 0,
+       "pending": 1,
+       "wins": 0
+      },
+      "context_notes": [
+       "The same head coach as the previous season (verified continuity record).",
+       "Returning production: 14% of the previous season's (PPA share).",
+       "Transfer portal: 24 in, 25 out.",
+       "These are context, not causes: no study here attributes the result to them. Injuries and availability are not recorded."
+      ]
+     }
+    },
+    "season-2023-Wake Forest": {
+     "id": "season-2023-Wake Forest",
+     "kind": "season_tally",
+     "institution": "College Football Analytics Institute (tally of CFBD game records)",
+     "title": "2023 season record from the Library's game records: Wake Forest",
+     "date": "2023",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2023.json.gz",
+     "locator": "rows[team=Wake Forest, season=2023]",
+     "record_id": null,
+     "derived_from": [
+      "urn:cfa:game:fd1fdf66-2ad5-5be3-8333-b3aceb5acd55",
+      "urn:cfa:game:d25a22d5-e125-54f3-b23e-79b905a97467",
+      "urn:cfa:game:80578c8f-c2fb-5306-b223-0161d8a5af08",
+      "urn:cfa:game:96c8d3be-4b55-5c38-bb2a-7deb48b9b865",
+      "urn:cfa:game:1cc3dec4-76a0-52b9-a2ae-4b3fa9f2cb47",
+      "urn:cfa:game:9902fac9-277b-5af3-b9fa-8409f7fcfbfb",
+      "urn:cfa:game:6c2190ee-0d5c-552c-b4b4-2597bf778e3a",
+      "urn:cfa:game:8f52daf9-3a2a-50a2-bab6-f2e8610cf484",
+      "urn:cfa:game:5b97925a-7af6-50d7-8195-100c4260c8c4",
+      "urn:cfa:game:747f6ab7-c049-5f7b-b68b-1a417f8ce191",
+      "urn:cfa:game:005842de-8eca-5df4-bdd5-fdb52a6bdb35",
+      "urn:cfa:game:972c693b-e47b-55a9-a3f0-9669d238fa89"
+     ],
+     "values": [
+      2023,
+      4,
+      8,
+      243,
+      326,
+      0,
+      0,
+      4,
+      8,
+      12
+     ],
+     "facts": {
+      "regular": [
+       4,
+       8
+      ],
+      "postseason": [
+       0,
+       0
+      ],
+      "points": [
+       243,
+       326
+      ],
+      "games": 12,
+      "conference": "ACC"
+     }
+    },
+    "season-2024-Wake Forest": {
+     "id": "season-2024-Wake Forest",
+     "kind": "season_tally",
+     "institution": "College Football Analytics Institute (tally of CFBD game records)",
+     "title": "2024 season record from the Library's game records: Wake Forest",
+     "date": "2024",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2024.json.gz",
+     "locator": "rows[team=Wake Forest, season=2024]",
+     "record_id": null,
+     "derived_from": [
+      "urn:cfa:game:852833fe-8c3c-5e74-9c43-881126c9a752",
+      "urn:cfa:game:883bfdd9-8436-5852-9b23-cccd4a9255b8",
+      "urn:cfa:game:4d8486b9-640a-5b71-b726-844f9081ba63",
+      "urn:cfa:game:5b71ff0b-a139-5297-93b2-1f3999626127",
+      "urn:cfa:game:7939aa0a-1f37-5dbe-a374-e21319278af1",
+      "urn:cfa:game:d6df53b2-18c7-572d-8953-6487888ad85e",
+      "urn:cfa:game:ca069f7a-a174-5269-a26b-dc1447df7816",
+      "urn:cfa:game:4e06826b-ac54-52a4-89b5-93b58378ef29",
+      "urn:cfa:game:512cdd09-9e2d-5d4d-b0e2-59e40be785d3",
+      "urn:cfa:game:be207622-cb41-51d5-969f-70e80d4415fe",
+      "urn:cfa:game:8de2bc9b-c0e3-58b9-ad03-c9475ee4a2bd",
+      "urn:cfa:game:d4350134-c326-5e11-a1ad-c48cf4874883"
+     ],
+     "values": [
+      2024,
+      4,
+      8,
+      308,
+      390,
+      0,
+      0,
+      4,
+      8,
+      12
+     ],
+     "facts": {
+      "regular": [
+       4,
+       8
+      ],
+      "postseason": [
+       0,
+       0
+      ],
+      "points": [
+       308,
+       390
+      ],
+      "games": 12,
+      "conference": "ACC"
+     }
+    },
+    "season-2025-Wake Forest": {
+     "id": "season-2025-Wake Forest",
+     "kind": "season_tally",
+     "institution": "College Football Analytics Institute (tally of CFBD game records)",
+     "title": "2025 season record from the Library's game records: Wake Forest",
+     "date": "2025",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2025.json.gz",
+     "locator": "rows[team=Wake Forest, season=2025]",
+     "record_id": null,
+     "derived_from": [
+      "urn:cfa:game:d82fc943-1b47-5783-b356-6dd6104dcd8d",
+      "urn:cfa:game:4f580f14-2955-5959-a524-a40d321bfd40",
+      "urn:cfa:game:91cd95f7-443d-5a5b-a025-5d672a1818cf",
+      "urn:cfa:game:2166abdf-6fd5-5df4-af1e-55c17579f5b7",
+      "urn:cfa:game:d6c00866-f3d8-551d-9ac3-5c48c17f35d4",
+      "urn:cfa:game:ecac29ae-b61e-5eb0-a3c2-c11e23f44444",
+      "urn:cfa:game:57c75b4f-b1a3-5933-a2cc-403b32628596",
+      "urn:cfa:game:2112e938-15f8-5e8f-95e9-700d871341e6",
+      "urn:cfa:game:be23ab6f-2567-5662-bab4-dd355be6588f",
+      "urn:cfa:game:3c9ccee5-f9cf-5538-a8e7-9e5e80aa976b",
+      "urn:cfa:game:d2a9ca4a-655d-532f-9a97-94810bd3cb5c",
+      "urn:cfa:game:3982c34c-166a-5e95-877e-7420698fd3f6",
+      "urn:cfa:game:b672cd5b-20eb-5ce0-97f2-71cb37e1c573"
+     ],
+     "values": [
+      2025,
+      8,
+      4,
+      322,
+      258,
+      1,
+      0,
+      9,
+      4,
+      13
+     ],
+     "facts": {
+      "regular": [
+       8,
+       4
+      ],
+      "postseason": [
+       1,
+       0
+      ],
+      "points": [
+       322,
+       258
+      ],
+      "games": 13,
+      "conference": "ACC"
+     }
+    }
+   }
   }
  }
 }
