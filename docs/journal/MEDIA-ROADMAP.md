@@ -57,9 +57,10 @@ An issue should carry at most two legend-versus-record pieces.
 5. Before release, a person, or an approved automated route, reads each historical article's key sources in full.
    Research read search extracts; the season articles are exempt.
 
-**Technical path:** the existing renderer (`src/cfb_journal/render.py`, the preview site) already produces the
-article pages. Publishing means adding approved articles to the deployed site behind a catalog status of owner
-approval. No new service or cost is involved.
+**Technical path (built 2026-12-31):** the production build runs the preview builder in publication mode
+(`docs/journal/PUBLICATION.md`). It publishes only owner-approved article versions, under the owner-approved disclosure.
+Publishing an issue is now only the approval records in the catalog, in a reviewed pull request. No new service or
+cost is involved.
 
 ## Stages and financial gates
 
