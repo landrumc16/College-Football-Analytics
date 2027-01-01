@@ -121,9 +121,10 @@ export default function TeamProfile({ team, rankings, poll, cfp, schedule, predi
   // comes from the report, the postseason finals from the published postseason games (verified facts when available).
   const postFinals = (postseason?.games || []).filter(g => g.completed && g.home_score != null && g.away_score != null && (g.home === team || g.away === team))
   const postWins = postFinals.filter(g => (g.home === team) === (g.home_score! > g.away_score!)).length
-  const recordText = !current ? 'Unavailable' : postFinals.length
+  const unscored = (postseason?.games || []).filter(g => g.completed && (g.home_score == null || g.away_score == null) && (g.home === team || g.away === team)).length
+  const recordText = (!current ? 'Unavailable' : postFinals.length
     ? `${current.wins + postWins}–${current.losses + postFinals.length - postWins} (postseason ${postWins}–${postFinals.length - postWins})`
-    : current.wins + '–' + current.losses
+    : current.wins + '–' + current.losses) + (current && unscored ? ` (${unscored === 1 ? 'one postseason result' : unscored + ' postseason results'} not shown on this site)` : '')
   return <section className="notice team-profile">
     <h2>Team Profile</h2><div className="profile-tools"><SchoolSearch label="Choose School" value={team} onChange={onChoose} onAsk={onAsk} schools={rankings.map(r => r.team).sort((a, b) => a.localeCompare(b))} /><button type="button" onClick={() => onCompare(team)} disabled={!team}>Compare This School</button>{onStats && <button type="button" onClick={() => onStats(team)} disabled={!team}>Offense &amp; Defense</button>}</div>
     {analyst}

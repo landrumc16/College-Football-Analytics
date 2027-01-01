@@ -42,8 +42,27 @@ The message runs with the AdSense script. The site's own PostHog consent prompt 
    - Written NCAA permission (`NCAA_COM_AUTHORIZED`) is optional: without it, NCAA.com is simply not used commercially.
    - Since 2026-12-31, official-calendar results that CFBD has not confirmed are withheld from the commercial copy:
      `results_withheld` in `fast-results.json`, and `result_withheld` or `pairings_withheld` in `postseason-2026.json`.
-     Their game-level scores are blanked. **Before activation, check in the browser how the app shows a completed
-     game whose score is withheld** (Home, Playoffs, Teams). The Institute site is unaffected.
+     Their game-level scores are blanked.
+   - **Derived information is withheld with the result (2026-12-31).** This covers:
+     - the Records Room catalog's copy of the result;
+     - later playoff games the result decides, and next-game pointers;
+     - the later-round chances (`cfp_advancement`);
+     - the bracket packet's matchup result;
+     - the school recap's postseason block and summary line;
+     - research notes that state the result.
+
+     The gateway then looks for every withheld result by its content, in any file and in any form. A restatement no
+     rule handles is unhandled, so the commercial copy fails closed. When the gateway changes a catalog file, it
+     restamps the Records Room manifest so the app keeps loading it.
+   - **Checked in the browser** on a build served with the commercial copy of the live site:
+     - Playoffs shows "Final (score not shown on this site)", never "Not yet played";
+     - a profile record says how many postseason results it leaves out;
+     - the recap's postseason line reads "Not shown on this site".
+
+     With the Institute copy, the same build shows every score unchanged.
+   - **Still unhandled, so the copy fails closed:** three College Poll Archive views (`hype-ranking-depth.json`,
+     `v10-research.json`, `v5-program-report-cards.json`), whose publisher is `unresolved`. These findings predate the
+     2026-12-31 changes.
 3. **Review submission:** the owner submits the site in AdSense, which checks the existing `google-adsense-account` meta tag.
 4. **Code activation (after approval):**
    - copy `ads/adsLoader.ts`, `ads/AdSlot.tsx`, `ads/placements.ts` and `ads/consentControls.ts` into `web/src` (consent controls into About & Privacy), and `ads/ads.txt` into `web/public`;

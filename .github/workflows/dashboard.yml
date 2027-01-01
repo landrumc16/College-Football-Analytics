@@ -728,6 +728,13 @@ jobs:
           assert research['promotion']['authorized'] is False
           print('Final V6 scenario/report identity and incumbent authority verified')
           PY_CHECK
+      - name: Publish the owner-approved Journal
+        run: |
+          # The Journal is built from its own frozen articles and citations (docs/journal/PUBLICATION.md), never from
+          # this run's data. Only owner-approved article versions are written; until the owner approves a publication
+          # policy and an article, nothing is. A failure withholds the Journal and never blocks the core publication.
+          rm -rf web/dist/journal
+          python -m cfb_journal.site web/dist/journal --published || { rm -rf web/dist/journal; echo "::warning::Journal withheld; core publication unaffected"; }
       - name: Publish V9 evidence from the exact final report
         run: |
           if cmp -s data/season-2026-report.json web/dist/season-report.json &&
