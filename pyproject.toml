@@ -9,7 +9,7 @@ requires-python = ">=3.11"
 description = "Reproducible college football model migration"
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "cryptography>=42", "pyyaml>=6"]
 research = ["pyarrow>=18"]
 ai-research = ["anthropic"]
 

@@ -1,0 +1,5 @@
+{
+  "about": "Keys whose signatures count as independent acceptance, read from the base revision only. role 'reviewer' signs receipts. A key is never valid for a name or holder listed in implementers. Revocation sets revoked_at, and the key is never reused. Changes to this file are in the governance scope. Initialization: the owner registers the first reviewer key by merging that change directly at its exact SHA, recorded in the pull request (docs/operations/ACCEPTANCE-RECEIPTS.md).",
+  "implementers": ["claude", "Claude", "claude-code"],
+  "keys": []
+}

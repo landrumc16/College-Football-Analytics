@@ -1,26 +1,64 @@
 name: Independent acceptance (high-impact scopes)
-# CFA-INDEPENDENT-ACCEPTANCE-PROTOCOL.md §1: a pull request that changes a high-impact scope needs an acceptance receipt,
-# signed by a registered independent reviewer, for that scope's exact reviewed state. Receipts are read from the separate
-# acceptance-receipts branch, so recording one never changes the reviewed revision. No secret is needed.
+# Plan D2. The workflow, the verifier (scripts/acceptance.py) and the policy (operations/acceptance/) always come from
+# the base branch: pull_request_target runs the base's definition, and the job checks out the base SHA. The candidate is
+# fetched as Git objects only (its integrated merge tree and head) and none of its code runs. No secret is used, and the
+# token is read-only. Receipts are read from the acceptance-receipts branch as data.
+# A passing result describes the integrated tree at the time of the run. The merge procedure re-runs this workflow
+# (workflow_dispatch with the pull request number) immediately before merging, because GitHub does not re-run it when
+# the base branch moves.
 on:
-  pull_request:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number to re-evaluate against the current base
+        required: true
 permissions:
   contents: read
+  pull-requests: read
+concurrency:
+  group: acceptance-${{ github.event.pull_request.number || inputs.pr }}
+  cancel-in-progress: true
 jobs:
   acceptance-bound:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Fetch the receipt store
+      - name: Resolve the pull request (base and integrated candidate)
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number || inputs.pr }}
         run: |
+          set -euo pipefail
+          info=$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR}")
+          echo "base=$(jq -r .base.sha <<<"$info")" >> "$GITHUB_OUTPUT"
+          echo "base_ref=$(jq -r .base.ref <<<"$info")" >> "$GITHUB_OUTPUT"
+          echo "mergeable=$(jq -r .mergeable <<<"$info")" >> "$GITHUB_OUTPUT"
+          echo "number=${PR}" >> "$GITHUB_OUTPUT"
+      - name: Check out the trusted base (verifier and policy)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.pr.outputs.base_ref }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch the candidate and receipts as data (nothing from them is executed)
+        id: cand
+        env:
+          PR: ${{ steps.pr.outputs.number }}
+        run: |
+          set -euo pipefail
+          url="https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --no-tags "$url" "+refs/pull/${PR}/merge:refs/candidate/merge" "+refs/pull/${PR}/head:refs/candidate/head" \
+            '+refs/pull/*/head:refs/reviewed/*' || { echo "candidate merge tree unavailable (conflict or closed): refusing"; exit 1; }
+          echo "merge=$(git rev-parse refs/candidate/merge)" >> "$GITHUB_OUTPUT"
           mkdir -p "$RUNNER_TEMP/receipts"
-          if git fetch -q origin acceptance-receipts 2>/dev/null; then
-            git --work-tree="$RUNNER_TEMP/receipts" checkout FETCH_HEAD -- . 2>/dev/null || true
-            git reset -q
+          if git fetch -q --no-tags "$url" "+refs/heads/acceptance-receipts:refs/receipts/store"; then
+            git archive refs/receipts/store | tar -x -C "$RUNNER_TEMP/receipts"
           fi
-      - run: python3 -m pip install -q cryptography
-      - name: Every touched high-impact scope has a valid receipt
-        run: python3 scripts/acceptance.py check "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}" "$RUNNER_TEMP/receipts"
+      - run: python3 -m pip install -q 'cryptography>=42'
+      - name: Every touched high-impact scope has a valid independent acceptance receipt
+        run: |
+          python3 scripts/acceptance.py check "${GITHUB_REPOSITORY}" "$(git rev-parse HEAD)" \
+            "${{ steps.cand.outputs.merge }}" "$RUNNER_TEMP/receipts"
