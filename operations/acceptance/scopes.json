@@ -1,0 +1,21 @@
+{
+  "about": "High-impact scopes (CFA-INDEPENDENT-ACCEPTANCE-PROTOCOL.md §9). A pull request that changes a file matching a scope needs a signed acceptance receipt whose scope digest equals that scope's digest at the pull request's head. Changing this file, the signer list or the receipt tool is itself in scope 'governance'.",
+  "scopes": {
+    "governance": ["operations/acceptance/scopes.json", "operations/acceptance/allowed_signers.json", "scripts/acceptance.py",
+                   ".github/workflows/acceptance-bound.yml", "scripts/verify_protected_changes.py"],
+    "frozen-engine": ["src/cfb_analytics/model.py", "src/cfb_analytics/pipeline.py", "src/cfb_analytics/predictions.py"],
+    "catalog-identity": ["src/cfa_knowledge/catalog.py", "src/cfa_knowledge/identity.py", "src/cfa_knowledge/intake.py",
+                         "src/cfa_knowledge/importers.py", "src/cfa_knowledge/filing.py", "src/cfa_knowledge/site_release.py",
+                         "src/cfa_knowledge/result_states.py"],
+    "results-release": ["src/cfb_analytics/rapid_results.py", "src/cfb_analytics/rapid_results_cli.py",
+                        "src/cfb_analytics/postseason.py", "src/cfb_analytics/publication_check.py",
+                        "src/cfb_analytics/quota_client.py", "src/cfb_analytics/due_games.py",
+                        "src/cfb_analytics/candidate_checks.py"],
+    "release-workflows": [".github/workflows/refresh-data.yml", ".github/workflows/dashboard.yml",
+                          ".github/workflows/records-room-stage2.yml", ".github/workflows/publication-check.yml",
+                          ".github/workflows/event-watcher.yml"],
+    "commercial": ["scripts/commercial_gateway.py", ".github/workflows/cloudflare-mirror.yml",
+                   "src/cfb_analytics/commercial_mode.py", "operations/source-rights.json", "operations/commercial-mode.json"],
+    "scenario-tests": ["tests/scenario.py", "tests/fixtures/scenario-2026-12-31/*", "tests/knowledge/conftest.py"]
+  }
+}

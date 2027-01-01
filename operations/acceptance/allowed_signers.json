@@ -1,0 +1,4 @@
+{
+  "about": "Public keys (Ed25519, raw, base64) of independent reviewers who may sign acceptance receipts. The implementer (Claude) never holds a matching private key. Adding or removing a signer is in scope 'governance' and needs a receipt signed by an already registered signer; the first signer is registered by the owner (bootstrap).",
+  "signers": []
+}

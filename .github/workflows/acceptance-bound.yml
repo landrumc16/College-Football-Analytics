@@ -1,0 +1,26 @@
+name: Independent acceptance (high-impact scopes)
+# CFA-INDEPENDENT-ACCEPTANCE-PROTOCOL.md §1: a pull request that changes a high-impact scope needs an acceptance receipt,
+# signed by a registered independent reviewer, for that scope's exact reviewed state. Receipts are read from the separate
+# acceptance-receipts branch, so recording one never changes the reviewed revision. No secret is needed.
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  acceptance-bound:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch the receipt store
+        run: |
+          mkdir -p "$RUNNER_TEMP/receipts"
+          if git fetch -q origin acceptance-receipts 2>/dev/null; then
+            git --work-tree="$RUNNER_TEMP/receipts" checkout FETCH_HEAD -- . 2>/dev/null || true
+            git reset -q
+          fi
+      - run: python3 -m pip install -q cryptography
+      - name: Every touched high-impact scope has a valid receipt
+        run: python3 scripts/acceptance.py check "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}" "$RUNNER_TEMP/receipts"
