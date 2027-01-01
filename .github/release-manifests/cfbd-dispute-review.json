@@ -1,0 +1,21 @@
+{
+  "release": "Owner direction (2026-12-30, Independent Data Acquisition): CFBD disagreements with independently verified official finals are reviewed with competing evidence preserved before any correction. model.py, pipeline.py and predictions.py unchanged",
+  "head_ref": "feat/cfbd-dispute-review",
+  "added_files": {},
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_analytics/rapid_results.py": {
+      "sha256": "836e95432cf8dff7cafbeee2d3fe3c0f1bcbfd401f588f7582aa17466c62d3a6",
+      "reason": "A CFBD score that disagrees with an independently verified final is reviewed, not assumed correct: the final is disputed with competing evidence kept and the independent score shown; it closes only when CFBD reports the independent score or two official publishers report CFBD's"
+    },
+    "src/cfb_analytics/ai_research.py": {
+      "sha256": "20f033f1d10c75354703a164bef52fac8e5d735b817c5dd86555a10912a4d9b4",
+      "reason": "Finals under CFBD review are re-read on the official calendars within the existing corroboration bounds; two official publishers stating either the shown or CFBD's score are published as evidence"
+    },
+    "src/cfb_analytics/independent_results.py": {
+      "sha256": "5bb4e95ab486acbc8c30ea3b1469f8a9829c59461c0a60451b0ecdb8227e769e",
+      "reason": "Lifecycle stages for the CFBD review and its two resolutions"
+    }
+  }
+}

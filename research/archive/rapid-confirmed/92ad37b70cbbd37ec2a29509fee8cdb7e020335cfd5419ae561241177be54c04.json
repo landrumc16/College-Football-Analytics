@@ -1,0 +1,71 @@
+{
+  "authoritative": false,
+  "id": "92ad37b70cbbd37ec2a29509fee8cdb7e020335cfd5419ae561241177be54c04",
+  "observation": {
+    "adapter": "official_feeds",
+    "away": "Liberty",
+    "away_score": 20,
+    "confirmation_tier": "two_source",
+    "conflicts": [],
+    "evidence": [
+      {
+        "family": "libertyflames.com",
+        "official_final": true,
+        "published_at": null,
+        "publisher": "https://libertyflames.com",
+        "url": "https://libertyflames.com/calendar.ashx/calendar.ics?sport_id=3",
+        "vetted": true
+      },
+      {
+        "family": "conferenceusa.com",
+        "official_final": true,
+        "published_at": null,
+        "publisher": "https://conferenceusa.com",
+        "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+        "vetted": true
+      }
+    ],
+    "game_id": 401874414,
+    "home": "New Mexico",
+    "home_score": 34,
+    "independent_families": [
+      "conferenceusa.com",
+      "libertyflames.com"
+    ],
+    "kind": "game_final",
+    "observed_at": "2026-12-30T22:43:23.114351+00:00",
+    "overtime": false,
+    "published_at": "2026-12-30T22:43:23.114351+00:00",
+    "source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+    "status": "final"
+  },
+  "result": {
+    "away": "Liberty",
+    "away_score": 20,
+    "basic_stats": {},
+    "game_id": 401874414,
+    "home": "New Mexico",
+    "home_score": 34,
+    "model_ingestion_allowed": true,
+    "observed_at": "2026-12-30T22:43:23.114351+00:00",
+    "reconciliation": {
+      "status": "awaiting_cfbd_statistics"
+    },
+    "score_confirmation": {
+      "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+      "publishers": [
+        "conferenceusa.com",
+        "libertyflames.com"
+      ],
+      "tier": "two_official_sources"
+    },
+    "source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+    "statistics_pending": true,
+    "statistics_source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+    "statistics_verified": false,
+    "status": "confirmed",
+    "verified_at": "2026-12-30T22:43:23.114351+00:00",
+    "verified_by": "two_official_sources"
+  },
+  "revision": 694
+}

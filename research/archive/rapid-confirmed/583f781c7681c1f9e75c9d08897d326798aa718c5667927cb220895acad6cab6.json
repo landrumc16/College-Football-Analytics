@@ -1,0 +1,81 @@
+{
+  "authoritative": false,
+  "id": "583f781c7681c1f9e75c9d08897d326798aa718c5667927cb220895acad6cab6",
+  "observation": {
+    "adapter": "official_feeds",
+    "away": "Wyoming",
+    "away_score": 34,
+    "confirmation_tier": "two_source",
+    "conflicts": [],
+    "evidence": [
+      {
+        "family": "tulanegreenwave.com",
+        "official_final": true,
+        "published_at": null,
+        "publisher": "https://tulanegreenwave.com",
+        "url": "https://tulanegreenwave.com/calendar.ashx/calendar.ics?sport_id=2",
+        "vetted": true
+      },
+      {
+        "family": "gowyo.com",
+        "official_final": true,
+        "published_at": null,
+        "publisher": "https://gowyo.com",
+        "url": "https://gowyo.com/calendar.ashx/calendar.ics?sport_id=2",
+        "vetted": true
+      },
+      {
+        "family": "theamerican.org",
+        "official_final": true,
+        "published_at": null,
+        "publisher": "https://theamerican.org",
+        "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+        "vetted": true
+      }
+    ],
+    "game_id": 401874415,
+    "home": "Tulane",
+    "home_score": 26,
+    "independent_families": [
+      "gowyo.com",
+      "theamerican.org",
+      "tulanegreenwave.com"
+    ],
+    "kind": "game_final",
+    "observed_at": "2026-12-30T22:43:23.114351+00:00",
+    "overtime": false,
+    "published_at": "2026-12-30T22:43:23.114351+00:00",
+    "source": "https://gowyo.com/calendar.ashx/calendar.ics?sport_id=2",
+    "status": "final"
+  },
+  "result": {
+    "away": "Wyoming",
+    "away_score": 34,
+    "basic_stats": {},
+    "game_id": 401874415,
+    "home": "Tulane",
+    "home_score": 26,
+    "model_ingestion_allowed": true,
+    "observed_at": "2026-12-30T22:43:23.114351+00:00",
+    "reconciliation": {
+      "status": "awaiting_cfbd_statistics"
+    },
+    "score_confirmation": {
+      "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+      "publishers": [
+        "gowyo.com",
+        "theamerican.org",
+        "tulanegreenwave.com"
+      ],
+      "tier": "two_official_sources"
+    },
+    "source": "https://gowyo.com/calendar.ashx/calendar.ics?sport_id=2",
+    "statistics_pending": true,
+    "statistics_source": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+    "statistics_verified": false,
+    "status": "confirmed",
+    "verified_at": "2026-12-30T22:43:23.114351+00:00",
+    "verified_by": "two_official_sources"
+  },
+  "revision": 695
+}

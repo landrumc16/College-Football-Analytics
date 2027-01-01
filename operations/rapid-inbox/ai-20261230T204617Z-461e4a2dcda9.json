@@ -1,0 +1,45 @@
+{
+  "batch_id": "ai-20261230T204617Z-461e4a2dcda9",
+  "observations": [
+    {
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Louisville",
+        "away_score": 17,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "gocards.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://gocards.com",
+            "url": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "theacc.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theacc.com",
+            "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874427,
+        "home": "Auburn",
+        "home_score": 61,
+        "independent_families": [
+          "gocards.com",
+          "theacc.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-30T20:46:17.959811+00:00",
+        "overtime": false,
+        "published_at": "2026-12-30T20:46:17.959811+00:00",
+        "source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+        "status": "final"
+      }
+    }
+  ]
+}

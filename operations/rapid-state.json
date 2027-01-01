@@ -50,7 +50,15 @@
     "ai-20261229T013933Z-d132ec63087c": "5571cb6af640201f45df311cb446d9b2259f5d696a082a8b400c5c5489f9a0a4",
     "ai-20261229T234836Z-00a59a3d2594": "d99c9754ba172c3b6c2e5a8267c4f06d2e3ce156735068da26024a52fb3d0a89",
     "ai-20261230T020936Z-a42ce2ff13af": "ff576d9493f0ad84776c858ed7b6bb33e8beb46cc751e2243c2a098b1899a017",
-    "ai-20261230T053929Z-bfecf7f12022": "544ab98560d445aced4043b625c951b233ce17a211c55f311de4ea22ce7265f7"
+    "ai-20261230T053929Z-bfecf7f12022": "544ab98560d445aced4043b625c951b233ce17a211c55f311de4ea22ce7265f7",
+    "ai-20261230T204617Z-461e4a2dcda9": "b28cd4818fa02dc52173c285a8ccadc2814bc51e139c3b48ac1650b454118e47",
+    "ai-20261230T224323Z-3a93790c0bbf": "526c75ee219135d7414809dce4d8c3d6dc27884c4490e39c63fc38542683e4b5",
+    "ai-20261231T040453Z-77e473ba700b": "bfa187723027da0ba58291e92f32b36d5506ec0ef05d592be8e83c1602dd6fba",
+    "ai-20261231T043321Z-fabb58c179b0": "72d5276d8ee8a71d2b9e9abad851405e14268c3ee7cba1abff4c98296e5fb4e0",
+    "ai-20261231T203104Z-1c223498dbea": "4884187c5f80759a2e81acdba9d4b835634f574b156c70988b8eb35c6c5a565d",
+    "ai-20261231T223810Z-6157c247d303": "c11b48d89d67acf5758c7a253b051ee38e868241fa77ebc0dab4fbd485c18726",
+    "ai-20270101T002945Z-ee0e90105dd0": "6edb003017a65d4d2693b7f4a3036c05849c48a9877ec0c256384bd83ff2adcc",
+    "ai-20270101T040722Z-5c74553a33db": "65130b3cd1f18c79346e0daabaf8747a0a4bb0cb21639a2dd62c3e5a69741f44"
   },
   "events": [
     {
@@ -332,14 +340,44 @@
       "game_id": 401874403,
       "home": "Tulsa",
       "home_score": 29,
-      "model_ingestion_allowed": false,
+      "independence_review": {
+        "decision": "verified_from_stored_evidence",
+        "entries": [
+          "entry:Kennesaw State",
+          "entry:Tulsa"
+        ],
+        "game_id": 401874403,
+        "observed_at": "2026-12-21T22:42:57.834406+00:00",
+        "reviewed_at": "2026-12-31T03:56:39.817941+00:00"
+      },
+      "model_ingestion_allowed": true,
       "observed_at": "2026-12-21T22:42:57.834406+00:00",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "score_confirmation": {
+        "applied_at": "2026-12-31T03:56:39.817941+00:00",
+        "basis": "stored_evidence",
+        "confirmed_at": "2026-12-21T22:42:57.834406+00:00",
+        "entries": [
+          "entry:Kennesaw State",
+          "entry:Tulsa"
+        ],
+        "publishers": [
+          "conferenceusa.com",
+          "ksuowls.com",
+          "theamerican.org",
+          "tulsahurricane.com"
+        ],
+        "tier": "two_official_sources"
+      },
       "source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
       "statistics_pending": true,
       "statistics_source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
       "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null
+      "status": "confirmed",
+      "verified_at": "2026-12-21T22:42:57.834406+00:00",
+      "verified_by": "two_official_sources"
     },
     {
       "away": "Buffalo",
@@ -348,14 +386,43 @@
       "game_id": 401874404,
       "home": "North Texas",
       "home_score": 44,
-      "model_ingestion_allowed": false,
+      "independence_review": {
+        "decision": "verified_from_stored_evidence",
+        "entries": [
+          "entry:Buffalo",
+          "entry:North Texas"
+        ],
+        "game_id": 401874404,
+        "observed_at": "2026-12-21T22:42:57.834406+00:00",
+        "reviewed_at": "2026-12-31T03:56:39.817941+00:00"
+      },
+      "model_ingestion_allowed": true,
       "observed_at": "2026-12-21T22:42:57.834406+00:00",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "score_confirmation": {
+        "applied_at": "2026-12-31T03:56:39.817941+00:00",
+        "basis": "stored_evidence",
+        "confirmed_at": "2026-12-21T22:42:57.834406+00:00",
+        "entries": [
+          "entry:Buffalo",
+          "entry:North Texas"
+        ],
+        "publishers": [
+          "getsomemaction.com",
+          "meangreensports.com",
+          "ubbulls.com"
+        ],
+        "tier": "two_official_sources"
+      },
       "source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
       "statistics_pending": true,
       "statistics_source": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
       "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null
+      "status": "confirmed",
+      "verified_at": "2026-12-21T22:42:57.834406+00:00",
+      "verified_by": "two_official_sources"
     },
     {
       "away": "South Alabama",
@@ -364,14 +431,44 @@
       "game_id": 401932016,
       "home": "Fresno State",
       "home_score": 38,
-      "model_ingestion_allowed": false,
+      "independence_review": {
+        "decision": "verified_from_stored_evidence",
+        "entries": [
+          "entry:Fresno State",
+          "entry:South Alabama"
+        ],
+        "game_id": 401932016,
+        "observed_at": "2026-12-21T22:42:57.834406+00:00",
+        "reviewed_at": "2026-12-31T03:56:39.817941+00:00"
+      },
+      "model_ingestion_allowed": true,
       "observed_at": "2026-12-21T22:42:57.834406+00:00",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "score_confirmation": {
+        "applied_at": "2026-12-31T03:56:39.817941+00:00",
+        "basis": "stored_evidence",
+        "confirmed_at": "2026-12-21T22:42:57.834406+00:00",
+        "entries": [
+          "entry:Fresno State",
+          "entry:South Alabama"
+        ],
+        "publishers": [
+          "gobulldogs.com",
+          "pac-12.com",
+          "sunbeltsports.org",
+          "usajaguars.com"
+        ],
+        "tier": "two_official_sources"
+      },
       "source": "https://gobulldogs.com/calendar.ashx/calendar.ics?sport_id=3",
       "statistics_pending": true,
       "statistics_source": "https://gobulldogs.com/calendar.ashx/calendar.ics?sport_id=3",
       "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null
+      "status": "confirmed",
+      "verified_at": "2026-12-21T22:42:57.834406+00:00",
+      "verified_by": "two_official_sources"
     },
     {
       "away": "UConn",
@@ -380,14 +477,42 @@
       "game_id": 401874405,
       "home": "Florida Atlantic",
       "home_score": 17,
-      "model_ingestion_allowed": false,
+      "independence_review": {
+        "decision": "verified_from_stored_evidence",
+        "entries": [
+          "entry:Florida Atlantic",
+          "entry:UConn"
+        ],
+        "game_id": 401874405,
+        "observed_at": "2026-12-21T22:42:57.834406+00:00",
+        "reviewed_at": "2026-12-31T03:56:39.817941+00:00"
+      },
+      "model_ingestion_allowed": true,
       "observed_at": "2026-12-21T22:42:57.834406+00:00",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "score_confirmation": {
+        "applied_at": "2026-12-31T03:56:39.817941+00:00",
+        "basis": "stored_evidence",
+        "confirmed_at": "2026-12-21T22:42:57.834406+00:00",
+        "entries": [
+          "entry:Florida Atlantic",
+          "entry:UConn"
+        ],
+        "publishers": [
+          "fausports.com",
+          "uconnhuskies.com"
+        ],
+        "tier": "two_official_sources"
+      },
       "source": "https://fausports.com/calendar.ashx/calendar.ics?sport_id=5",
       "statistics_pending": true,
       "statistics_source": "https://fausports.com/calendar.ashx/calendar.ics?sport_id=5",
       "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null
+      "status": "confirmed",
+      "verified_at": "2026-12-21T22:42:57.834406+00:00",
+      "verified_by": "two_official_sources"
     },
     {
       "away": "Cincinnati",
@@ -396,14 +521,42 @@
       "game_id": 401874406,
       "home": "Alabama",
       "home_score": 37,
-      "model_ingestion_allowed": false,
+      "independence_review": {
+        "decision": "verified_from_stored_evidence",
+        "entries": [
+          "entry:Alabama",
+          "entry:Cincinnati"
+        ],
+        "game_id": 401874406,
+        "observed_at": "2026-12-21T22:42:57.834406+00:00",
+        "reviewed_at": "2026-12-31T03:56:39.817941+00:00"
+      },
+      "model_ingestion_allowed": true,
       "observed_at": "2026-12-21T22:42:57.834406+00:00",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "score_confirmation": {
+        "applied_at": "2026-12-31T03:56:39.817941+00:00",
+        "basis": "stored_evidence",
+        "confirmed_at": "2026-12-21T22:42:57.834406+00:00",
+        "entries": [
+          "entry:Alabama",
+          "entry:Cincinnati"
+        ],
+        "publishers": [
+          "big12sports.com",
+          "rolltide.com"
+        ],
+        "tier": "two_official_sources"
+      },
       "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
       "statistics_pending": true,
       "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
       "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null
+      "status": "confirmed",
+      "verified_at": "2026-12-21T22:42:57.834406+00:00",
+      "verified_by": "two_official_sources"
     },
     {
       "away": "Indiana",
@@ -412,14 +565,42 @@
       "game_id": 401874295,
       "home": "BYU",
       "home_score": 31,
-      "model_ingestion_allowed": false,
+      "independence_review": {
+        "decision": "verified_from_stored_evidence",
+        "entries": [
+          "entry:BYU",
+          "entry:Indiana"
+        ],
+        "game_id": 401874295,
+        "observed_at": "2026-12-21T22:42:57.834406+00:00",
+        "reviewed_at": "2026-12-31T03:56:39.817941+00:00"
+      },
+      "model_ingestion_allowed": true,
       "observed_at": "2026-12-21T22:42:57.834406+00:00",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "score_confirmation": {
+        "applied_at": "2026-12-31T03:56:39.817941+00:00",
+        "basis": "stored_evidence",
+        "confirmed_at": "2026-12-21T22:42:57.834406+00:00",
+        "entries": [
+          "entry:BYU",
+          "entry:Indiana"
+        ],
+        "publishers": [
+          "big12sports.com",
+          "iuhoosiers.com"
+        ],
+        "tier": "two_official_sources"
+      },
       "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
       "statistics_pending": true,
       "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
       "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null
+      "status": "confirmed",
+      "verified_at": "2026-12-21T22:42:57.834406+00:00",
+      "verified_by": "two_official_sources"
     },
     {
       "away": "Iowa",
@@ -444,14 +625,43 @@
       "game_id": 401874297,
       "home": "Texas",
       "home_score": 44,
-      "model_ingestion_allowed": false,
+      "independence_review": {
+        "decision": "verified_from_stored_evidence",
+        "entries": [
+          "entry:Boise State",
+          "entry:Texas"
+        ],
+        "game_id": 401874297,
+        "observed_at": "2026-12-21T22:42:57.834406+00:00",
+        "reviewed_at": "2026-12-31T03:56:39.817941+00:00"
+      },
+      "model_ingestion_allowed": true,
       "observed_at": "2026-12-21T22:42:57.834406+00:00",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "score_confirmation": {
+        "applied_at": "2026-12-31T03:56:39.817941+00:00",
+        "basis": "stored_evidence",
+        "confirmed_at": "2026-12-21T22:42:57.834406+00:00",
+        "entries": [
+          "entry:Boise State",
+          "entry:Texas"
+        ],
+        "publishers": [
+          "broncosports.com",
+          "pac-12.com",
+          "texaslonghorns.com"
+        ],
+        "tier": "two_official_sources"
+      },
       "source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
       "statistics_pending": true,
       "statistics_source": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
       "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null
+      "status": "confirmed",
+      "verified_at": "2026-12-21T22:42:57.834406+00:00",
+      "verified_by": "two_official_sources"
     },
     {
       "away": "Texas Tech",
@@ -460,14 +670,43 @@
       "game_id": 401874298,
       "home": "Miami (FL)",
       "home_score": 35,
-      "model_ingestion_allowed": false,
+      "independence_review": {
+        "decision": "verified_from_stored_evidence",
+        "entries": [
+          "entry:Miami (FL)",
+          "entry:Texas Tech"
+        ],
+        "game_id": 401874298,
+        "observed_at": "2026-12-21T22:42:57.834406+00:00",
+        "reviewed_at": "2026-12-31T03:56:39.817941+00:00"
+      },
+      "model_ingestion_allowed": true,
       "observed_at": "2026-12-21T22:42:57.834406+00:00",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "score_confirmation": {
+        "applied_at": "2026-12-31T03:56:39.817941+00:00",
+        "basis": "stored_evidence",
+        "confirmed_at": "2026-12-21T22:42:57.834406+00:00",
+        "entries": [
+          "entry:Miami (FL)",
+          "entry:Texas Tech"
+        ],
+        "publishers": [
+          "big12sports.com",
+          "texastech.com",
+          "theacc.com"
+        ],
+        "tier": "two_official_sources"
+      },
       "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
       "statistics_pending": true,
       "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
       "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null
+      "status": "confirmed",
+      "verified_at": "2026-12-21T22:42:57.834406+00:00",
+      "verified_by": "two_official_sources"
     },
     {
       "away": "Appalachian State",
@@ -476,14 +715,44 @@
       "game_id": 401874407,
       "home": "Middle Tennessee",
       "home_score": 10,
-      "model_ingestion_allowed": false,
+      "independence_review": {
+        "decision": "verified_from_stored_evidence",
+        "entries": [
+          "entry:Appalachian State",
+          "entry:Middle Tennessee"
+        ],
+        "game_id": 401874407,
+        "observed_at": "2026-12-21T22:42:57.834406+00:00",
+        "reviewed_at": "2026-12-31T03:56:39.817941+00:00"
+      },
+      "model_ingestion_allowed": true,
       "observed_at": "2026-12-21T22:42:57.834406+00:00",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "score_confirmation": {
+        "applied_at": "2026-12-31T03:56:39.817941+00:00",
+        "basis": "stored_evidence",
+        "confirmed_at": "2026-12-21T22:42:57.834406+00:00",
+        "entries": [
+          "entry:Appalachian State",
+          "entry:Middle Tennessee"
+        ],
+        "publishers": [
+          "appstatesports.com",
+          "conferenceusa.com",
+          "goblueraiders.com",
+          "sunbeltsports.org"
+        ],
+        "tier": "two_official_sources"
+      },
       "source": "https://appstatesports.com/calendar.ashx/calendar.ics?sport_id=3",
       "statistics_pending": true,
       "statistics_source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
       "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null
+      "status": "confirmed",
+      "verified_at": "2026-12-21T22:42:57.834406+00:00",
+      "verified_by": "two_official_sources"
     },
     {
       "away": "Western Michigan",
@@ -556,14 +825,44 @@
       "game_id": 401874412,
       "home": "Jacksonville State",
       "home_score": 25,
-      "model_ingestion_allowed": false,
+      "independence_review": {
+        "decision": "verified_from_stored_evidence",
+        "entries": [
+          "entry:Jacksonville State",
+          "entry:Louisiana"
+        ],
+        "game_id": 401874412,
+        "observed_at": "2026-12-24T03:15:12.682310+00:00",
+        "reviewed_at": "2026-12-31T03:56:39.817941+00:00"
+      },
+      "model_ingestion_allowed": true,
       "observed_at": "2026-12-24T03:15:12.682310+00:00",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "score_confirmation": {
+        "applied_at": "2026-12-31T03:56:39.817941+00:00",
+        "basis": "stored_evidence",
+        "confirmed_at": "2026-12-24T03:15:12.682310+00:00",
+        "entries": [
+          "entry:Jacksonville State",
+          "entry:Louisiana"
+        ],
+        "publishers": [
+          "conferenceusa.com",
+          "jaxstatesports.com",
+          "ragincajuns.com",
+          "sunbeltsports.org"
+        ],
+        "tier": "two_official_sources"
+      },
       "source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
       "statistics_pending": true,
       "statistics_source": "https://ragincajuns.com/calendar.ashx/calendar.ics?sport_id=3",
       "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null
+      "status": "confirmed",
+      "verified_at": "2026-12-24T03:15:12.682310+00:00",
+      "verified_by": "two_official_sources"
     },
     {
       "away": "UTSA",
@@ -577,102 +876,6 @@
       "source": "https://goairforcefalcons.com/calendar.ashx/calendar.ics?sport_id=4",
       "statistics_pending": true,
       "statistics_source": "https://goairforcefalcons.com/calendar.ashx/calendar.ics?sport_id=4",
-      "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null
-    },
-    {
-      "away": "Stanford",
-      "away_score": 50,
-      "basic_stats": {},
-      "game_id": 401915245,
-      "home": "Oregon State",
-      "home_score": 35,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-24T04:09:40.981378+00:00",
-      "source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
-      "statistics_pending": true,
-      "statistics_source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
-      "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null
-    },
-    {
-      "away": "Liberty",
-      "away_score": 20,
-      "basic_stats": {},
-      "game_id": 401874414,
-      "home": "New Mexico",
-      "home_score": 34,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-24T05:44:33.465290+00:00",
-      "source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
-      "statistics_pending": true,
-      "statistics_source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
-      "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null
-    },
-    {
-      "away": "Wyoming",
-      "away_score": 34,
-      "basic_stats": {},
-      "game_id": 401874415,
-      "home": "Tulane",
-      "home_score": 26,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-24T23:00:38.555635+00:00",
-      "source": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
-      "statistics_pending": true,
-      "statistics_source": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
-      "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null
-    },
-    {
-      "away": "San Diego State",
-      "away_score": 25,
-      "basic_stats": {},
-      "game_id": 401874416,
-      "home": "UNLV",
-      "home_score": 47,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-25T03:29:47.457718+00:00",
-      "source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
-      "statistics_pending": true,
-      "statistics_source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
-      "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null
-    },
-    {
-      "away": "James Madison",
-      "away_score": 31,
-      "basic_stats": {},
-      "game_id": 401874418,
-      "home": "Pittsburgh",
-      "home_score": 17,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-26T22:50:44.506341+00:00",
-      "source": "https://jmusports.com/calendar.ashx/calendar.ics?sport_id=3",
-      "statistics_pending": true,
-      "statistics_source": "https://jmusports.com/calendar.ashx/calendar.ics?sport_id=3",
-      "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null
-    },
-    {
-      "away": "Illinois",
-      "away_score": 35,
-      "basic_stats": {},
-      "game_id": 401874419,
-      "home": "North Carolina",
-      "home_score": 14,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-26T23:43:38.246617+00:00",
-      "source": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3",
-      "statistics_pending": true,
-      "statistics_source": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3",
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
@@ -694,20 +897,207 @@
       "verified_at": null
     },
     {
+      "away": "Stanford",
+      "away_score": 50,
+      "basic_stats": {},
+      "game_id": 401915245,
+      "home": "Oregon State",
+      "home_score": 35,
+      "model_ingestion_allowed": true,
+      "observed_at": "2026-12-30T22:43:23.114351+00:00",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "score_confirmation": {
+        "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+        "publishers": [
+          "osubeavers.com",
+          "pac-12.com",
+          "theacc.com"
+        ],
+        "tier": "two_official_sources"
+      },
+      "source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "confirmed",
+      "verified_at": "2026-12-30T22:43:23.114351+00:00",
+      "verified_by": "two_official_sources"
+    },
+    {
+      "away": "Liberty",
+      "away_score": 20,
+      "basic_stats": {},
+      "game_id": 401874414,
+      "home": "New Mexico",
+      "home_score": 34,
+      "independence_review": {
+        "decision": "withdrawn",
+        "entries": [
+          "entry:Liberty"
+        ],
+        "game_id": 401874414,
+        "publishers": [
+          "conferenceusa.com",
+          "libertyflames.com"
+        ],
+        "reason": "the publishers carry one original entry (a school and its conference's copy of it)",
+        "reviewed_at": "2026-12-31T03:56:39.817941+00:00"
+      },
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-30T22:43:23.114351+00:00",
+      "source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
+    },
+    {
+      "away": "Wyoming",
+      "away_score": 34,
+      "basic_stats": {},
+      "game_id": 401874415,
+      "home": "Tulane",
+      "home_score": 26,
+      "model_ingestion_allowed": true,
+      "observed_at": "2026-12-30T22:43:23.114351+00:00",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "score_confirmation": {
+        "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+        "publishers": [
+          "gowyo.com",
+          "theamerican.org",
+          "tulanegreenwave.com"
+        ],
+        "tier": "two_official_sources"
+      },
+      "source": "https://gowyo.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_verified": false,
+      "status": "confirmed",
+      "verified_at": "2026-12-30T22:43:23.114351+00:00",
+      "verified_by": "two_official_sources"
+    },
+    {
+      "away": "San Diego State",
+      "away_score": 25,
+      "basic_stats": {},
+      "game_id": 401874416,
+      "home": "UNLV",
+      "home_score": 47,
+      "model_ingestion_allowed": true,
+      "observed_at": "2026-12-30T22:43:23.114351+00:00",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "score_confirmation": {
+        "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+        "publishers": [
+          "pac-12.com",
+          "unlvrebels.com"
+        ],
+        "tier": "two_official_sources"
+      },
+      "source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "confirmed",
+      "verified_at": "2026-12-30T22:43:23.114351+00:00",
+      "verified_by": "two_official_sources"
+    },
+    {
+      "away": "James Madison",
+      "away_score": 31,
+      "basic_stats": {},
+      "game_id": 401874418,
+      "home": "Pittsburgh",
+      "home_score": 17,
+      "model_ingestion_allowed": true,
+      "observed_at": "2026-12-30T22:43:23.114351+00:00",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "score_confirmation": {
+        "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+        "publishers": [
+          "jmusports.com",
+          "pittsburghpanthers.com",
+          "theacc.com"
+        ],
+        "tier": "two_official_sources"
+      },
+      "source": "https://jmusports.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_pending": true,
+      "statistics_source": "https://jmusports.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_verified": false,
+      "status": "confirmed",
+      "verified_at": "2026-12-30T22:43:23.114351+00:00",
+      "verified_by": "two_official_sources"
+    },
+    {
+      "away": "Illinois",
+      "away_score": 35,
+      "basic_stats": {},
+      "game_id": 401874419,
+      "home": "North Carolina",
+      "home_score": 14,
+      "model_ingestion_allowed": true,
+      "observed_at": "2026-12-30T22:43:23.114351+00:00",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "score_confirmation": {
+        "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+        "publishers": [
+          "fightingillini.com",
+          "goheels.com",
+          "theacc.com"
+        ],
+        "tier": "two_official_sources"
+      },
+      "source": "https://fightingillini.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_verified": false,
+      "status": "confirmed",
+      "verified_at": "2026-12-30T22:43:23.114351+00:00",
+      "verified_by": "two_official_sources"
+    },
+    {
       "away": "Marshall",
       "away_score": 41,
       "basic_stats": {},
       "game_id": 401874420,
       "home": "Central Michigan",
       "home_score": 24,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-27T01:55:28.334033+00:00",
-      "source": "https://herdzone.com/calendar.ashx/calendar.ics?sport_id=4",
+      "model_ingestion_allowed": true,
+      "observed_at": "2026-12-30T22:43:23.114351+00:00",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "score_confirmation": {
+        "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+        "publishers": [
+          "cmuchippewas.com",
+          "getsomemaction.com",
+          "herdzone.com",
+          "sunbeltsports.org"
+        ],
+        "tier": "two_official_sources"
+      },
+      "source": "https://cmuchippewas.com/calendar.ashx/calendar.ics?sport_id=3",
       "statistics_pending": true,
       "statistics_source": "https://herdzone.com/calendar.ashx/calendar.ics?sport_id=4",
       "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null
+      "status": "confirmed",
+      "verified_at": "2026-12-30T22:43:23.114351+00:00",
+      "verified_by": "two_official_sources"
     },
     {
       "away": "Minnesota",
@@ -716,14 +1106,26 @@
       "game_id": 401874422,
       "home": "UCF",
       "home_score": 24,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-27T03:49:38.883821+00:00",
-      "source": "https://gophersports.com/calendar.ashx/calendar.ics?sport_id=2",
+      "model_ingestion_allowed": true,
+      "observed_at": "2026-12-30T22:43:23.114351+00:00",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "score_confirmation": {
+        "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+        "publishers": [
+          "big12sports.com",
+          "gophersports.com"
+        ],
+        "tier": "two_official_sources"
+      },
+      "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
       "statistics_pending": true,
       "statistics_source": "https://gophersports.com/calendar.ashx/calendar.ics?sport_id=2",
       "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null
+      "status": "confirmed",
+      "verified_at": "2026-12-30T22:43:23.114351+00:00",
+      "verified_by": "two_official_sources"
     },
     {
       "away": "Army",
@@ -732,14 +1134,27 @@
       "game_id": 401874423,
       "home": "Virginia Tech",
       "home_score": 18,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-28T22:48:25.942562+00:00",
+      "model_ingestion_allowed": true,
+      "observed_at": "2026-12-30T22:43:23.114351+00:00",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "score_confirmation": {
+        "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+        "publishers": [
+          "goarmywestpoint.com",
+          "theacc.com",
+          "theamerican.org"
+        ],
+        "tier": "two_official_sources"
+      },
       "source": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
       "statistics_pending": true,
       "statistics_source": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
       "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null
+      "status": "confirmed",
+      "verified_at": "2026-12-30T22:43:23.114351+00:00",
+      "verified_by": "two_official_sources"
     },
     {
       "away": "Duke",
@@ -748,30 +1163,28 @@
       "game_id": 401915453,
       "home": "Arizona",
       "home_score": 24,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-29T01:39:33.229606+00:00",
-      "source": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5",
+      "model_ingestion_allowed": true,
+      "observed_at": "2026-12-30T22:43:23.114351+00:00",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "score_confirmation": {
+        "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+        "publishers": [
+          "arizonawildcats.com",
+          "big12sports.com",
+          "goduke.com",
+          "theacc.com"
+        ],
+        "tier": "two_official_sources"
+      },
+      "source": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3",
       "statistics_pending": true,
       "statistics_source": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5",
       "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null
-    },
-    {
-      "away": "East Carolina",
-      "away_score": 27,
-      "basic_stats": {},
-      "game_id": 401874424,
-      "home": "South Carolina",
-      "home_score": 35,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-29T23:48:36.228333+00:00",
-      "source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
-      "statistics_pending": true,
-      "statistics_source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
-      "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null
+      "status": "confirmed",
+      "verified_at": "2026-12-30T22:43:23.114351+00:00",
+      "verified_by": "two_official_sources"
     },
     {
       "away": "Oklahoma State",
@@ -780,14 +1193,27 @@
       "game_id": 401874425,
       "home": "Clemson",
       "home_score": 21,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-30T02:09:36.412042+00:00",
+      "model_ingestion_allowed": true,
+      "observed_at": "2026-12-30T22:43:23.114351+00:00",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "score_confirmation": {
+        "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+        "publishers": [
+          "big12sports.com",
+          "okstate.com",
+          "theacc.com"
+        ],
+        "tier": "two_official_sources"
+      },
       "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
       "statistics_pending": true,
       "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
       "statistics_verified": false,
-      "status": "provisional",
-      "verified_at": null
+      "status": "confirmed",
+      "verified_at": "2026-12-30T22:43:23.114351+00:00",
+      "verified_by": "two_official_sources"
     },
     {
       "away": "Houston",
@@ -796,17 +1222,169 @@
       "game_id": 401874426,
       "home": "Oregon",
       "home_score": 38,
-      "model_ingestion_allowed": false,
-      "observed_at": "2026-12-30T05:39:29.447308+00:00",
+      "model_ingestion_allowed": true,
+      "observed_at": "2026-12-30T22:43:23.114351+00:00",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "score_confirmation": {
+        "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+        "publishers": [
+          "big12sports.com",
+          "goducks.com",
+          "uhcougars.com"
+        ],
+        "tier": "two_official_sources"
+      },
       "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
       "statistics_pending": true,
       "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_verified": false,
+      "status": "confirmed",
+      "verified_at": "2026-12-30T22:43:23.114351+00:00",
+      "verified_by": "two_official_sources"
+    },
+    {
+      "away": "East Carolina",
+      "away_score": 27,
+      "basic_stats": {},
+      "game_id": 401874424,
+      "home": "South Carolina",
+      "home_score": 35,
+      "independence_review": {
+        "decision": "withdrawn",
+        "entries": [
+          "entry:East Carolina"
+        ],
+        "game_id": 401874424,
+        "publishers": [
+          "ecupirates.com",
+          "theamerican.org"
+        ],
+        "reason": "the publishers carry one original entry (a school and its conference's copy of it)",
+        "reviewed_at": "2026-12-31T04:33:50.070141+00:00"
+      },
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-31T04:33:21.922622+00:00",
+      "source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_pending": true,
+      "statistics_source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
+    },
+    {
+      "away": "Louisville",
+      "away_score": 17,
+      "basic_stats": {},
+      "game_id": 401874427,
+      "home": "Auburn",
+      "home_score": 61,
+      "independence_review": {
+        "decision": "withdrawn",
+        "entries": [
+          "entry:Louisville"
+        ],
+        "game_id": 401874427,
+        "publishers": [
+          "gocards.com",
+          "theacc.com"
+        ],
+        "reason": "the publishers carry one original entry (a school and its conference's copy of it)",
+        "reviewed_at": "2026-12-31T04:33:50.070141+00:00"
+      },
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-31T04:33:21.922622+00:00",
+      "source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_pending": true,
+      "statistics_source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
+    },
+    {
+      "away": "Florida",
+      "away_score": 18,
+      "basic_stats": {},
+      "game_id": 401874429,
+      "home": "Nebraska",
+      "home_score": 22,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-31T20:31:04.772762+00:00",
+      "source": "https://floridagators.com/calendar.ashx/calendar.ics?sport_id=24",
+      "statistics_pending": true,
+      "statistics_source": "https://floridagators.com/calendar.ashx/calendar.ics?sport_id=24",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
+    },
+    {
+      "away": "SMU",
+      "away_score": 0,
+      "basic_stats": {},
+      "game_id": 401874396,
+      "home": "UCLA",
+      "home_score": 30,
+      "model_ingestion_allowed": false,
+      "observed_at": "2026-12-31T22:38:10.047750+00:00",
+      "source": "https://smumustangs.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_pending": true,
+      "statistics_source": "https://smumustangs.com/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_verified": false,
+      "status": "provisional",
+      "verified_at": null
+    },
+    {
+      "away": "USC",
+      "away_score": 24,
+      "basic_stats": {},
+      "game_id": 401874430,
+      "home": "Ole Miss",
+      "home_score": 35,
+      "model_ingestion_allowed": true,
+      "observed_at": "2027-01-01T00:29:45.054315+00:00",
+      "reconciliation": {
+        "status": "awaiting_cfbd_statistics"
+      },
+      "score_confirmation": {
+        "confirmed_at": "2027-01-01T00:29:45.054315+00:00",
+        "entries": [
+          "entry:Ole Miss",
+          "entry:USC"
+        ],
+        "publishers": [
+          "bigten.org",
+          "olemisssports.com",
+          "usctrojans.com"
+        ],
+        "tier": "two_official_sources"
+      },
+      "source": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_pending": true,
+      "statistics_source": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+      "statistics_verified": false,
+      "status": "confirmed",
+      "verified_at": "2027-01-01T00:29:45.054315+00:00",
+      "verified_by": "two_official_sources"
+    },
+    {
+      "away": "Baylor",
+      "away_score": 28,
+      "basic_stats": {},
+      "game_id": 401874431,
+      "home": "Missouri",
+      "home_score": 31,
+      "model_ingestion_allowed": false,
+      "observed_at": "2027-01-01T04:07:22.821085+00:00",
+      "source": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
+      "statistics_pending": true,
+      "statistics_source": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
       "statistics_verified": false,
       "status": "provisional",
       "verified_at": null
     }
   ],
-  "generated_at": "2026-12-30T05:39:29.447308+00:00",
+  "generated_at": "2027-01-01T04:07:22.821085+00:00",
   "history": [
     {
       "authoritative": false,
@@ -27182,6 +27760,1764 @@
         "verified_at": null
       },
       "revision": 691
+    },
+    {
+      "authoritative": false,
+      "id": "45e6dd25dcd82ce3321d5504e7d6cea6ee767c60ddf396d7678a08f3790a7d24",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Louisville",
+        "away_score": 17,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "gocards.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://gocards.com",
+            "url": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "theacc.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theacc.com",
+            "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874427,
+        "home": "Auburn",
+        "home_score": 61,
+        "independent_families": [
+          "gocards.com",
+          "theacc.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-30T20:46:17.959811+00:00",
+        "overtime": false,
+        "published_at": "2026-12-30T20:46:17.959811+00:00",
+        "source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+        "status": "final"
+      },
+      "result": {
+        "away": "Louisville",
+        "away_score": 17,
+        "basic_stats": {},
+        "game_id": 401874427,
+        "home": "Auburn",
+        "home_score": 61,
+        "model_ingestion_allowed": true,
+        "observed_at": "2026-12-30T20:46:17.959811+00:00",
+        "reconciliation": {
+          "status": "awaiting_cfbd_statistics"
+        },
+        "score_confirmation": {
+          "confirmed_at": "2026-12-30T20:46:17.959811+00:00",
+          "publishers": [
+            "gocards.com",
+            "theacc.com"
+          ],
+          "tier": "two_official_sources"
+        },
+        "source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_pending": true,
+        "statistics_source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_verified": false,
+        "status": "confirmed",
+        "verified_at": "2026-12-30T20:46:17.959811+00:00",
+        "verified_by": "two_official_sources"
+      },
+      "revision": 692
+    },
+    {
+      "authoritative": false,
+      "id": "5c117f5f0c1cf48349a99bf453a3512d5edfe379345affba0514b692e7ffb9fe",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Stanford",
+        "away_score": 50,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "osubeavers.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://osubeavers.com",
+            "url": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "theacc.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theacc.com",
+            "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "pac-12.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://pac-12.com",
+            "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401915245,
+        "home": "Oregon State",
+        "home_score": 35,
+        "independent_families": [
+          "osubeavers.com",
+          "pac-12.com",
+          "theacc.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-30T22:43:23.114351+00:00",
+        "overtime": false,
+        "published_at": "2026-12-30T22:43:23.114351+00:00",
+        "source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      },
+      "result": {
+        "away": "Stanford",
+        "away_score": 50,
+        "basic_stats": {},
+        "game_id": 401915245,
+        "home": "Oregon State",
+        "home_score": 35,
+        "model_ingestion_allowed": true,
+        "observed_at": "2026-12-30T22:43:23.114351+00:00",
+        "reconciliation": {
+          "status": "awaiting_cfbd_statistics"
+        },
+        "score_confirmation": {
+          "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+          "publishers": [
+            "osubeavers.com",
+            "pac-12.com",
+            "theacc.com"
+          ],
+          "tier": "two_official_sources"
+        },
+        "source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_pending": true,
+        "statistics_source": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_verified": false,
+        "status": "confirmed",
+        "verified_at": "2026-12-30T22:43:23.114351+00:00",
+        "verified_by": "two_official_sources"
+      },
+      "revision": 693
+    },
+    {
+      "authoritative": false,
+      "id": "92ad37b70cbbd37ec2a29509fee8cdb7e020335cfd5419ae561241177be54c04",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Liberty",
+        "away_score": 20,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "libertyflames.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://libertyflames.com",
+            "url": "https://libertyflames.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "conferenceusa.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://conferenceusa.com",
+            "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874414,
+        "home": "New Mexico",
+        "home_score": 34,
+        "independent_families": [
+          "conferenceusa.com",
+          "libertyflames.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-30T22:43:23.114351+00:00",
+        "overtime": false,
+        "published_at": "2026-12-30T22:43:23.114351+00:00",
+        "source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      },
+      "result": {
+        "away": "Liberty",
+        "away_score": 20,
+        "basic_stats": {},
+        "game_id": 401874414,
+        "home": "New Mexico",
+        "home_score": 34,
+        "model_ingestion_allowed": true,
+        "observed_at": "2026-12-30T22:43:23.114351+00:00",
+        "reconciliation": {
+          "status": "awaiting_cfbd_statistics"
+        },
+        "score_confirmation": {
+          "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+          "publishers": [
+            "conferenceusa.com",
+            "libertyflames.com"
+          ],
+          "tier": "two_official_sources"
+        },
+        "source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_pending": true,
+        "statistics_source": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_verified": false,
+        "status": "confirmed",
+        "verified_at": "2026-12-30T22:43:23.114351+00:00",
+        "verified_by": "two_official_sources"
+      },
+      "revision": 694
+    },
+    {
+      "authoritative": false,
+      "id": "583f781c7681c1f9e75c9d08897d326798aa718c5667927cb220895acad6cab6",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Wyoming",
+        "away_score": 34,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "tulanegreenwave.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://tulanegreenwave.com",
+            "url": "https://tulanegreenwave.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "gowyo.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://gowyo.com",
+            "url": "https://gowyo.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "theamerican.org",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theamerican.org",
+            "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874415,
+        "home": "Tulane",
+        "home_score": 26,
+        "independent_families": [
+          "gowyo.com",
+          "theamerican.org",
+          "tulanegreenwave.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-30T22:43:23.114351+00:00",
+        "overtime": false,
+        "published_at": "2026-12-30T22:43:23.114351+00:00",
+        "source": "https://gowyo.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      },
+      "result": {
+        "away": "Wyoming",
+        "away_score": 34,
+        "basic_stats": {},
+        "game_id": 401874415,
+        "home": "Tulane",
+        "home_score": 26,
+        "model_ingestion_allowed": true,
+        "observed_at": "2026-12-30T22:43:23.114351+00:00",
+        "reconciliation": {
+          "status": "awaiting_cfbd_statistics"
+        },
+        "score_confirmation": {
+          "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+          "publishers": [
+            "gowyo.com",
+            "theamerican.org",
+            "tulanegreenwave.com"
+          ],
+          "tier": "two_official_sources"
+        },
+        "source": "https://gowyo.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_pending": true,
+        "statistics_source": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_verified": false,
+        "status": "confirmed",
+        "verified_at": "2026-12-30T22:43:23.114351+00:00",
+        "verified_by": "two_official_sources"
+      },
+      "revision": 695
+    },
+    {
+      "authoritative": false,
+      "id": "9f910762659b9bd878a428f73afff1956b02df6cf58efca3f03c52f341d60339",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "San Diego State",
+        "away_score": 25,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "unlvrebels.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://unlvrebels.com",
+            "url": "https://unlvrebels.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          },
+          {
+            "family": "pac-12.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://pac-12.com",
+            "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874416,
+        "home": "UNLV",
+        "home_score": 47,
+        "independent_families": [
+          "pac-12.com",
+          "unlvrebels.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-30T22:43:23.114351+00:00",
+        "overtime": false,
+        "published_at": "2026-12-30T22:43:23.114351+00:00",
+        "source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      },
+      "result": {
+        "away": "San Diego State",
+        "away_score": 25,
+        "basic_stats": {},
+        "game_id": 401874416,
+        "home": "UNLV",
+        "home_score": 47,
+        "model_ingestion_allowed": true,
+        "observed_at": "2026-12-30T22:43:23.114351+00:00",
+        "reconciliation": {
+          "status": "awaiting_cfbd_statistics"
+        },
+        "score_confirmation": {
+          "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+          "publishers": [
+            "pac-12.com",
+            "unlvrebels.com"
+          ],
+          "tier": "two_official_sources"
+        },
+        "source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_pending": true,
+        "statistics_source": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_verified": false,
+        "status": "confirmed",
+        "verified_at": "2026-12-30T22:43:23.114351+00:00",
+        "verified_by": "two_official_sources"
+      },
+      "revision": 696
+    },
+    {
+      "authoritative": false,
+      "id": "89c4750c5cc07e07e94abe82df8d95c5e091d2ec7dd64a774522e66e4daf261f",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "James Madison",
+        "away_score": 31,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "pittsburghpanthers.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://pittsburghpanthers.com",
+            "url": "https://pittsburghpanthers.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "jmusports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://jmusports.com",
+            "url": "https://jmusports.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "theacc.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theacc.com",
+            "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874418,
+        "home": "Pittsburgh",
+        "home_score": 17,
+        "independent_families": [
+          "jmusports.com",
+          "pittsburghpanthers.com",
+          "theacc.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-30T22:43:23.114351+00:00",
+        "overtime": false,
+        "published_at": "2026-12-30T22:43:23.114351+00:00",
+        "source": "https://jmusports.com/calendar.ashx/calendar.ics?sport_id=3",
+        "status": "final"
+      },
+      "result": {
+        "away": "James Madison",
+        "away_score": 31,
+        "basic_stats": {},
+        "game_id": 401874418,
+        "home": "Pittsburgh",
+        "home_score": 17,
+        "model_ingestion_allowed": true,
+        "observed_at": "2026-12-30T22:43:23.114351+00:00",
+        "reconciliation": {
+          "status": "awaiting_cfbd_statistics"
+        },
+        "score_confirmation": {
+          "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+          "publishers": [
+            "jmusports.com",
+            "pittsburghpanthers.com",
+            "theacc.com"
+          ],
+          "tier": "two_official_sources"
+        },
+        "source": "https://jmusports.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_pending": true,
+        "statistics_source": "https://jmusports.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_verified": false,
+        "status": "confirmed",
+        "verified_at": "2026-12-30T22:43:23.114351+00:00",
+        "verified_by": "two_official_sources"
+      },
+      "revision": 697
+    },
+    {
+      "authoritative": false,
+      "id": "e3722e155a9d8308510d35d22ed3053a81c5dba00859f40a4b301398017c37e8",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Illinois",
+        "away_score": 35,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "goheels.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://goheels.com",
+            "url": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "fightingillini.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://fightingillini.com",
+            "url": "https://fightingillini.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "theacc.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theacc.com",
+            "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874419,
+        "home": "North Carolina",
+        "home_score": 14,
+        "independent_families": [
+          "fightingillini.com",
+          "goheels.com",
+          "theacc.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-30T22:43:23.114351+00:00",
+        "overtime": false,
+        "published_at": "2026-12-30T22:43:23.114351+00:00",
+        "source": "https://fightingillini.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      },
+      "result": {
+        "away": "Illinois",
+        "away_score": 35,
+        "basic_stats": {},
+        "game_id": 401874419,
+        "home": "North Carolina",
+        "home_score": 14,
+        "model_ingestion_allowed": true,
+        "observed_at": "2026-12-30T22:43:23.114351+00:00",
+        "reconciliation": {
+          "status": "awaiting_cfbd_statistics"
+        },
+        "score_confirmation": {
+          "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+          "publishers": [
+            "fightingillini.com",
+            "goheels.com",
+            "theacc.com"
+          ],
+          "tier": "two_official_sources"
+        },
+        "source": "https://fightingillini.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_pending": true,
+        "statistics_source": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_verified": false,
+        "status": "confirmed",
+        "verified_at": "2026-12-30T22:43:23.114351+00:00",
+        "verified_by": "two_official_sources"
+      },
+      "revision": 698
+    },
+    {
+      "authoritative": false,
+      "id": "8dff08d0ad3bd1c04730363e766b5cd6e9407ed97d54e41a820b716d65a23586",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Marshall",
+        "away_score": 41,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "cmuchippewas.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://cmuchippewas.com",
+            "url": "https://cmuchippewas.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "herdzone.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://herdzone.com",
+            "url": "https://herdzone.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          },
+          {
+            "family": "getsomemaction.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://getsomemaction.com",
+            "url": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          },
+          {
+            "family": "sunbeltsports.org",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://sunbeltsports.org",
+            "url": "https://sunbeltsports.org/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874420,
+        "home": "Central Michigan",
+        "home_score": 24,
+        "independent_families": [
+          "cmuchippewas.com",
+          "getsomemaction.com",
+          "herdzone.com",
+          "sunbeltsports.org"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-30T22:43:23.114351+00:00",
+        "overtime": false,
+        "published_at": "2026-12-30T22:43:23.114351+00:00",
+        "source": "https://cmuchippewas.com/calendar.ashx/calendar.ics?sport_id=3",
+        "status": "final"
+      },
+      "result": {
+        "away": "Marshall",
+        "away_score": 41,
+        "basic_stats": {},
+        "game_id": 401874420,
+        "home": "Central Michigan",
+        "home_score": 24,
+        "model_ingestion_allowed": true,
+        "observed_at": "2026-12-30T22:43:23.114351+00:00",
+        "reconciliation": {
+          "status": "awaiting_cfbd_statistics"
+        },
+        "score_confirmation": {
+          "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+          "publishers": [
+            "cmuchippewas.com",
+            "getsomemaction.com",
+            "herdzone.com",
+            "sunbeltsports.org"
+          ],
+          "tier": "two_official_sources"
+        },
+        "source": "https://cmuchippewas.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_pending": true,
+        "statistics_source": "https://herdzone.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_verified": false,
+        "status": "confirmed",
+        "verified_at": "2026-12-30T22:43:23.114351+00:00",
+        "verified_by": "two_official_sources"
+      },
+      "revision": 699
+    },
+    {
+      "authoritative": false,
+      "id": "3171df4326a3d1fbf90b34477b77fbc8483926c3b472fd3c5fddd0a95f8fed6e",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Minnesota",
+        "away_score": 3,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "gophersports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://gophersports.com",
+            "url": "https://gophersports.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "big12sports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://big12sports.com",
+            "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874422,
+        "home": "UCF",
+        "home_score": 24,
+        "independent_families": [
+          "big12sports.com",
+          "gophersports.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-30T22:43:23.114351+00:00",
+        "overtime": false,
+        "published_at": "2026-12-30T22:43:23.114351+00:00",
+        "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      },
+      "result": {
+        "away": "Minnesota",
+        "away_score": 3,
+        "basic_stats": {},
+        "game_id": 401874422,
+        "home": "UCF",
+        "home_score": 24,
+        "model_ingestion_allowed": true,
+        "observed_at": "2026-12-30T22:43:23.114351+00:00",
+        "reconciliation": {
+          "status": "awaiting_cfbd_statistics"
+        },
+        "score_confirmation": {
+          "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+          "publishers": [
+            "big12sports.com",
+            "gophersports.com"
+          ],
+          "tier": "two_official_sources"
+        },
+        "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_pending": true,
+        "statistics_source": "https://gophersports.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_verified": false,
+        "status": "confirmed",
+        "verified_at": "2026-12-30T22:43:23.114351+00:00",
+        "verified_by": "two_official_sources"
+      },
+      "revision": 700
+    },
+    {
+      "authoritative": false,
+      "id": "21ef60ba9365c1b857125eb5b46afd5d453131426dbffaf9e6f02b743fc73e6f",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Army",
+        "away_score": 34,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "goarmywestpoint.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://goarmywestpoint.com",
+            "url": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "theacc.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theacc.com",
+            "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "theamerican.org",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theamerican.org",
+            "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874423,
+        "home": "Virginia Tech",
+        "home_score": 18,
+        "independent_families": [
+          "goarmywestpoint.com",
+          "theacc.com",
+          "theamerican.org"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-30T22:43:23.114351+00:00",
+        "overtime": false,
+        "published_at": "2026-12-30T22:43:23.114351+00:00",
+        "source": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      },
+      "result": {
+        "away": "Army",
+        "away_score": 34,
+        "basic_stats": {},
+        "game_id": 401874423,
+        "home": "Virginia Tech",
+        "home_score": 18,
+        "model_ingestion_allowed": true,
+        "observed_at": "2026-12-30T22:43:23.114351+00:00",
+        "reconciliation": {
+          "status": "awaiting_cfbd_statistics"
+        },
+        "score_confirmation": {
+          "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+          "publishers": [
+            "goarmywestpoint.com",
+            "theacc.com",
+            "theamerican.org"
+          ],
+          "tier": "two_official_sources"
+        },
+        "source": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_pending": true,
+        "statistics_source": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_verified": false,
+        "status": "confirmed",
+        "verified_at": "2026-12-30T22:43:23.114351+00:00",
+        "verified_by": "two_official_sources"
+      },
+      "revision": 701
+    },
+    {
+      "authoritative": false,
+      "id": "7a00b09f48777279e8d15a021f44c66a1db860032274869e845b332bf0189093",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Duke",
+        "away_score": 14,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "arizonawildcats.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://arizonawildcats.com",
+            "url": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "goduke.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://goduke.com",
+            "url": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5",
+            "vetted": true
+          },
+          {
+            "family": "theacc.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theacc.com",
+            "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "big12sports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://big12sports.com",
+            "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401915453,
+        "home": "Arizona",
+        "home_score": 24,
+        "independent_families": [
+          "arizonawildcats.com",
+          "big12sports.com",
+          "goduke.com",
+          "theacc.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-30T22:43:23.114351+00:00",
+        "overtime": false,
+        "published_at": "2026-12-30T22:43:23.114351+00:00",
+        "source": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3",
+        "status": "final"
+      },
+      "result": {
+        "away": "Duke",
+        "away_score": 14,
+        "basic_stats": {},
+        "game_id": 401915453,
+        "home": "Arizona",
+        "home_score": 24,
+        "model_ingestion_allowed": true,
+        "observed_at": "2026-12-30T22:43:23.114351+00:00",
+        "reconciliation": {
+          "status": "awaiting_cfbd_statistics"
+        },
+        "score_confirmation": {
+          "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+          "publishers": [
+            "arizonawildcats.com",
+            "big12sports.com",
+            "goduke.com",
+            "theacc.com"
+          ],
+          "tier": "two_official_sources"
+        },
+        "source": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_pending": true,
+        "statistics_source": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5",
+        "statistics_verified": false,
+        "status": "confirmed",
+        "verified_at": "2026-12-30T22:43:23.114351+00:00",
+        "verified_by": "two_official_sources"
+      },
+      "revision": 702
+    },
+    {
+      "authoritative": false,
+      "id": "93b354c1640771aad97e31de32e425146daae9840dea74d119eda3b4c0318ed9",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "East Carolina",
+        "away_score": 27,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "ecupirates.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://ecupirates.com",
+            "url": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "theamerican.org",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theamerican.org",
+            "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874424,
+        "home": "South Carolina",
+        "home_score": 35,
+        "independent_families": [
+          "ecupirates.com",
+          "theamerican.org"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-30T22:43:23.114351+00:00",
+        "overtime": false,
+        "published_at": "2026-12-30T22:43:23.114351+00:00",
+        "source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      },
+      "result": {
+        "away": "East Carolina",
+        "away_score": 27,
+        "basic_stats": {},
+        "game_id": 401874424,
+        "home": "South Carolina",
+        "home_score": 35,
+        "model_ingestion_allowed": true,
+        "observed_at": "2026-12-30T22:43:23.114351+00:00",
+        "reconciliation": {
+          "status": "awaiting_cfbd_statistics"
+        },
+        "score_confirmation": {
+          "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+          "publishers": [
+            "ecupirates.com",
+            "theamerican.org"
+          ],
+          "tier": "two_official_sources"
+        },
+        "source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_pending": true,
+        "statistics_source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_verified": false,
+        "status": "confirmed",
+        "verified_at": "2026-12-30T22:43:23.114351+00:00",
+        "verified_by": "two_official_sources"
+      },
+      "revision": 703
+    },
+    {
+      "authoritative": false,
+      "id": "0f393393853026816933a06363aab119079a738f28244ac15d870741a51972da",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Oklahoma State",
+        "away_score": 44,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "okstate.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://okstate.com",
+            "url": "https://okstate.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "theacc.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theacc.com",
+            "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "big12sports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://big12sports.com",
+            "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874425,
+        "home": "Clemson",
+        "home_score": 21,
+        "independent_families": [
+          "big12sports.com",
+          "okstate.com",
+          "theacc.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-30T22:43:23.114351+00:00",
+        "overtime": false,
+        "published_at": "2026-12-30T22:43:23.114351+00:00",
+        "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      },
+      "result": {
+        "away": "Oklahoma State",
+        "away_score": 44,
+        "basic_stats": {},
+        "game_id": 401874425,
+        "home": "Clemson",
+        "home_score": 21,
+        "model_ingestion_allowed": true,
+        "observed_at": "2026-12-30T22:43:23.114351+00:00",
+        "reconciliation": {
+          "status": "awaiting_cfbd_statistics"
+        },
+        "score_confirmation": {
+          "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+          "publishers": [
+            "big12sports.com",
+            "okstate.com",
+            "theacc.com"
+          ],
+          "tier": "two_official_sources"
+        },
+        "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_pending": true,
+        "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_verified": false,
+        "status": "confirmed",
+        "verified_at": "2026-12-30T22:43:23.114351+00:00",
+        "verified_by": "two_official_sources"
+      },
+      "revision": 704
+    },
+    {
+      "authoritative": false,
+      "id": "6c079dac8318a9b094a8b3219ccab12608ae2eed89bc47021fb3f3b6aaa12e58",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Houston",
+        "away_score": 16,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "goducks.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://goducks.com",
+            "url": "https://goducks.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "uhcougars.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://uhcougars.com",
+            "url": "https://uhcougars.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "big12sports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://big12sports.com",
+            "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874426,
+        "home": "Oregon",
+        "home_score": 38,
+        "independent_families": [
+          "big12sports.com",
+          "goducks.com",
+          "uhcougars.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-30T22:43:23.114351+00:00",
+        "overtime": false,
+        "published_at": "2026-12-30T22:43:23.114351+00:00",
+        "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      },
+      "result": {
+        "away": "Houston",
+        "away_score": 16,
+        "basic_stats": {},
+        "game_id": 401874426,
+        "home": "Oregon",
+        "home_score": 38,
+        "model_ingestion_allowed": true,
+        "observed_at": "2026-12-30T22:43:23.114351+00:00",
+        "reconciliation": {
+          "status": "awaiting_cfbd_statistics"
+        },
+        "score_confirmation": {
+          "confirmed_at": "2026-12-30T22:43:23.114351+00:00",
+          "publishers": [
+            "big12sports.com",
+            "goducks.com",
+            "uhcougars.com"
+          ],
+          "tier": "two_official_sources"
+        },
+        "source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_pending": true,
+        "statistics_source": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_verified": false,
+        "status": "confirmed",
+        "verified_at": "2026-12-30T22:43:23.114351+00:00",
+        "verified_by": "two_official_sources"
+      },
+      "revision": 705
+    },
+    {
+      "authoritative": false,
+      "id": "50093b04497b5ee70f944b7e62af301d67f53b932c36cf58511eca1b685cb7d0",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Louisville",
+        "away_score": 17,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "gocards.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://gocards.com",
+            "url": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "theacc.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theacc.com",
+            "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874427,
+        "home": "Auburn",
+        "home_score": 61,
+        "independent_families": [
+          "gocards.com",
+          "theacc.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-31T04:04:53.611199+00:00",
+        "overtime": false,
+        "published_at": "2026-12-31T04:04:53.611199+00:00",
+        "source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+        "status": "final"
+      },
+      "result": {
+        "away": "Louisville",
+        "away_score": 17,
+        "basic_stats": {},
+        "game_id": 401874427,
+        "home": "Auburn",
+        "home_score": 61,
+        "independence_review": {
+          "decision": "withdrawn",
+          "entries": [
+            "entry:Louisville"
+          ],
+          "game_id": 401874427,
+          "publishers": [
+            "gocards.com",
+            "theacc.com"
+          ],
+          "reason": "the publishers carry one original entry (a school and its conference's copy of it)",
+          "reviewed_at": "2026-12-31T04:05:18.111766+00:00"
+        },
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-31T04:04:53.611199+00:00",
+        "source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_pending": true,
+        "statistics_source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 707
+    },
+    {
+      "authoritative": false,
+      "id": "0a16f9211b83b8e6c922f4d9bf0c9261ff94581329a6e042e1fa8065015bb30f",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "East Carolina",
+        "away_score": 27,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "ecupirates.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://ecupirates.com",
+            "url": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "theamerican.org",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theamerican.org",
+            "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874424,
+        "home": "South Carolina",
+        "home_score": 35,
+        "independent_families": [
+          "ecupirates.com",
+          "theamerican.org"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-31T04:33:21.922622+00:00",
+        "overtime": false,
+        "published_at": "2026-12-31T04:33:21.922622+00:00",
+        "source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+        "status": "final"
+      },
+      "result": {
+        "away": "East Carolina",
+        "away_score": 27,
+        "basic_stats": {},
+        "game_id": 401874424,
+        "home": "South Carolina",
+        "home_score": 35,
+        "independence_review": {
+          "decision": "withdrawn",
+          "entries": [
+            "entry:East Carolina"
+          ],
+          "game_id": 401874424,
+          "publishers": [
+            "ecupirates.com",
+            "theamerican.org"
+          ],
+          "reason": "the publishers carry one original entry (a school and its conference's copy of it)",
+          "reviewed_at": "2026-12-31T04:33:50.070141+00:00"
+        },
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-31T04:33:21.922622+00:00",
+        "source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_pending": true,
+        "statistics_source": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 709
+    },
+    {
+      "authoritative": false,
+      "id": "3a4868f2c293425b7c82c4cb3d6ef561c5ce8143d470a7efff355e8379c98cde",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Louisville",
+        "away_score": 17,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "gocards.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://gocards.com",
+            "url": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "theacc.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theacc.com",
+            "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874427,
+        "home": "Auburn",
+        "home_score": 61,
+        "independent_families": [
+          "gocards.com",
+          "theacc.com"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-31T04:33:21.922622+00:00",
+        "overtime": false,
+        "published_at": "2026-12-31T04:33:21.922622+00:00",
+        "source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+        "status": "final"
+      },
+      "result": {
+        "away": "Louisville",
+        "away_score": 17,
+        "basic_stats": {},
+        "game_id": 401874427,
+        "home": "Auburn",
+        "home_score": 61,
+        "independence_review": {
+          "decision": "withdrawn",
+          "entries": [
+            "entry:Louisville"
+          ],
+          "game_id": 401874427,
+          "publishers": [
+            "gocards.com",
+            "theacc.com"
+          ],
+          "reason": "the publishers carry one original entry (a school and its conference's copy of it)",
+          "reviewed_at": "2026-12-31T04:33:50.070141+00:00"
+        },
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-31T04:33:21.922622+00:00",
+        "source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_pending": true,
+        "statistics_source": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 710
+    },
+    {
+      "authoritative": false,
+      "id": "9acababad11e976697726b1cc2248cf3d46b6ffb643b861a22c8cda2ebfe4f02",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Florida",
+        "away_score": 18,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "floridagators.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://floridagators.com",
+            "upstream": "Florida",
+            "url": "https://floridagators.com/calendar.ashx/calendar.ics?sport_id=24",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874429,
+        "home": "Nebraska",
+        "home_score": 22,
+        "independent_families": [
+          "entry:Florida"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-31T20:31:04.772762+00:00",
+        "overtime": false,
+        "published_at": "2026-12-31T20:31:04.772762+00:00",
+        "source": "https://floridagators.com/calendar.ashx/calendar.ics?sport_id=24",
+        "status": "final"
+      },
+      "result": {
+        "away": "Florida",
+        "away_score": 18,
+        "basic_stats": {},
+        "game_id": 401874429,
+        "home": "Nebraska",
+        "home_score": 22,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-31T20:31:04.772762+00:00",
+        "source": "https://floridagators.com/calendar.ashx/calendar.ics?sport_id=24",
+        "statistics_pending": true,
+        "statistics_source": "https://floridagators.com/calendar.ashx/calendar.ics?sport_id=24",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 712
+    },
+    {
+      "authoritative": false,
+      "id": "428162e9c463a8e9ff84a3757c7e632620d8fdc6c7e8be98c48e384a4c89fb79",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "SMU",
+        "away_score": 0,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "smumustangs.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://smumustangs.com",
+            "upstream": "SMU",
+            "url": "https://smumustangs.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "theacc.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://theacc.com",
+            "upstream": "SMU",
+            "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874396,
+        "home": "UCLA",
+        "home_score": 30,
+        "independent_families": [
+          "entry:SMU"
+        ],
+        "kind": "game_final",
+        "observed_at": "2026-12-31T22:38:10.047750+00:00",
+        "overtime": false,
+        "published_at": "2026-12-31T22:38:10.047750+00:00",
+        "source": "https://smumustangs.com/calendar.ashx/calendar.ics?sport_id=3",
+        "status": "final"
+      },
+      "result": {
+        "away": "SMU",
+        "away_score": 0,
+        "basic_stats": {},
+        "game_id": 401874396,
+        "home": "UCLA",
+        "home_score": 30,
+        "model_ingestion_allowed": false,
+        "observed_at": "2026-12-31T22:38:10.047750+00:00",
+        "source": "https://smumustangs.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_pending": true,
+        "statistics_source": "https://smumustangs.com/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 713
+    },
+    {
+      "authoritative": false,
+      "id": "8a5ae479f98d029290d68bbb424ced8fde15d1d7b023cc886df65c19d925c0fe",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "USC",
+        "away_score": 24,
+        "confirmation_tier": "two_source",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "olemisssports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://olemisssports.com",
+            "upstream": "Ole Miss",
+            "url": "https://olemisssports.com/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          },
+          {
+            "family": "usctrojans.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://usctrojans.com",
+            "upstream": "USC",
+            "url": "https://usctrojans.com/calendar.ashx/calendar.ics?sport_id=2",
+            "vetted": true
+          },
+          {
+            "family": "bigten.org",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://bigten.org",
+            "upstream": "USC",
+            "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874430,
+        "home": "Ole Miss",
+        "home_score": 35,
+        "independent_families": [
+          "entry:Ole Miss",
+          "entry:USC"
+        ],
+        "kind": "game_final",
+        "observed_at": "2027-01-01T00:29:45.054315+00:00",
+        "overtime": false,
+        "published_at": "2027-01-01T00:29:45.054315+00:00",
+        "source": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+        "status": "final"
+      },
+      "result": {
+        "away": "USC",
+        "away_score": 24,
+        "basic_stats": {},
+        "game_id": 401874430,
+        "home": "Ole Miss",
+        "home_score": 35,
+        "model_ingestion_allowed": true,
+        "observed_at": "2027-01-01T00:29:45.054315+00:00",
+        "reconciliation": {
+          "status": "awaiting_cfbd_statistics"
+        },
+        "score_confirmation": {
+          "confirmed_at": "2027-01-01T00:29:45.054315+00:00",
+          "entries": [
+            "entry:Ole Miss",
+            "entry:USC"
+          ],
+          "publishers": [
+            "bigten.org",
+            "olemisssports.com",
+            "usctrojans.com"
+          ],
+          "tier": "two_official_sources"
+        },
+        "source": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_pending": true,
+        "statistics_source": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+        "statistics_verified": false,
+        "status": "confirmed",
+        "verified_at": "2027-01-01T00:29:45.054315+00:00",
+        "verified_by": "two_official_sources"
+      },
+      "revision": 714
+    },
+    {
+      "authoritative": false,
+      "id": "24793908e235817bf928b5f8ae345bff420c8eaa77799cb9bbb8036f5c87a0b0",
+      "observation": {
+        "adapter": "official_feeds",
+        "away": "Baylor",
+        "away_score": 28,
+        "confirmation_tier": "official",
+        "conflicts": [],
+        "evidence": [
+          {
+            "family": "baylorbears.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://baylorbears.com",
+            "upstream": "Baylor",
+            "url": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          },
+          {
+            "family": "big12sports.com",
+            "official_final": true,
+            "published_at": null,
+            "publisher": "https://big12sports.com",
+            "upstream": "Baylor",
+            "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+            "vetted": true
+          }
+        ],
+        "game_id": 401874431,
+        "home": "Missouri",
+        "home_score": 31,
+        "independent_families": [
+          "entry:Baylor"
+        ],
+        "kind": "game_final",
+        "observed_at": "2027-01-01T04:07:22.821085+00:00",
+        "overtime": false,
+        "published_at": "2027-01-01T04:07:22.821085+00:00",
+        "source": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
+        "status": "final"
+      },
+      "result": {
+        "away": "Baylor",
+        "away_score": 28,
+        "basic_stats": {},
+        "game_id": 401874431,
+        "home": "Missouri",
+        "home_score": 31,
+        "model_ingestion_allowed": false,
+        "observed_at": "2027-01-01T04:07:22.821085+00:00",
+        "source": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_pending": true,
+        "statistics_source": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
+        "statistics_verified": false,
+        "status": "provisional",
+        "verified_at": null
+      },
+      "revision": 715
+    }
+  ],
+  "independence_reviews": [
+    {
+      "decision": "verified_from_stored_evidence",
+      "entries": [
+        "entry:Kennesaw State",
+        "entry:Tulsa"
+      ],
+      "game_id": 401874403,
+      "observed_at": "2026-12-21T22:42:57.834406+00:00",
+      "reviewed_at": "2026-12-31T03:56:39.817941+00:00"
+    },
+    {
+      "decision": "verified_from_stored_evidence",
+      "entries": [
+        "entry:Buffalo",
+        "entry:North Texas"
+      ],
+      "game_id": 401874404,
+      "observed_at": "2026-12-21T22:42:57.834406+00:00",
+      "reviewed_at": "2026-12-31T03:56:39.817941+00:00"
+    },
+    {
+      "decision": "verified_from_stored_evidence",
+      "entries": [
+        "entry:Fresno State",
+        "entry:South Alabama"
+      ],
+      "game_id": 401932016,
+      "observed_at": "2026-12-21T22:42:57.834406+00:00",
+      "reviewed_at": "2026-12-31T03:56:39.817941+00:00"
+    },
+    {
+      "decision": "verified_from_stored_evidence",
+      "entries": [
+        "entry:Florida Atlantic",
+        "entry:UConn"
+      ],
+      "game_id": 401874405,
+      "observed_at": "2026-12-21T22:42:57.834406+00:00",
+      "reviewed_at": "2026-12-31T03:56:39.817941+00:00"
+    },
+    {
+      "decision": "verified_from_stored_evidence",
+      "entries": [
+        "entry:Alabama",
+        "entry:Cincinnati"
+      ],
+      "game_id": 401874406,
+      "observed_at": "2026-12-21T22:42:57.834406+00:00",
+      "reviewed_at": "2026-12-31T03:56:39.817941+00:00"
+    },
+    {
+      "decision": "verified_from_stored_evidence",
+      "entries": [
+        "entry:BYU",
+        "entry:Indiana"
+      ],
+      "game_id": 401874295,
+      "observed_at": "2026-12-21T22:42:57.834406+00:00",
+      "reviewed_at": "2026-12-31T03:56:39.817941+00:00"
+    },
+    {
+      "decision": "verified_from_stored_evidence",
+      "entries": [
+        "entry:Boise State",
+        "entry:Texas"
+      ],
+      "game_id": 401874297,
+      "observed_at": "2026-12-21T22:42:57.834406+00:00",
+      "reviewed_at": "2026-12-31T03:56:39.817941+00:00"
+    },
+    {
+      "decision": "verified_from_stored_evidence",
+      "entries": [
+        "entry:Miami (FL)",
+        "entry:Texas Tech"
+      ],
+      "game_id": 401874298,
+      "observed_at": "2026-12-21T22:42:57.834406+00:00",
+      "reviewed_at": "2026-12-31T03:56:39.817941+00:00"
+    },
+    {
+      "decision": "verified_from_stored_evidence",
+      "entries": [
+        "entry:Appalachian State",
+        "entry:Middle Tennessee"
+      ],
+      "game_id": 401874407,
+      "observed_at": "2026-12-21T22:42:57.834406+00:00",
+      "reviewed_at": "2026-12-31T03:56:39.817941+00:00"
+    },
+    {
+      "decision": "verified_from_stored_evidence",
+      "entries": [
+        "entry:Jacksonville State",
+        "entry:Louisiana"
+      ],
+      "game_id": 401874412,
+      "observed_at": "2026-12-24T03:15:12.682310+00:00",
+      "reviewed_at": "2026-12-31T03:56:39.817941+00:00"
+    },
+    {
+      "decision": "withdrawn",
+      "entries": [
+        "entry:Louisville"
+      ],
+      "game_id": 401874427,
+      "publishers": [
+        "gocards.com",
+        "theacc.com"
+      ],
+      "reason": "the publishers carry one original entry (a school and its conference's copy of it)",
+      "reviewed_at": "2026-12-31T03:56:39.817941+00:00"
+    },
+    {
+      "decision": "withdrawn",
+      "entries": [
+        "entry:Liberty"
+      ],
+      "game_id": 401874414,
+      "publishers": [
+        "conferenceusa.com",
+        "libertyflames.com"
+      ],
+      "reason": "the publishers carry one original entry (a school and its conference's copy of it)",
+      "reviewed_at": "2026-12-31T03:56:39.817941+00:00"
+    },
+    {
+      "decision": "withdrawn",
+      "entries": [
+        "entry:East Carolina"
+      ],
+      "game_id": 401874424,
+      "publishers": [
+        "ecupirates.com",
+        "theamerican.org"
+      ],
+      "reason": "the publishers carry one original entry (a school and its conference's copy of it)",
+      "reviewed_at": "2026-12-31T03:56:39.817941+00:00"
+    },
+    {
+      "decision": "withdrawn",
+      "entries": [
+        "entry:Louisville"
+      ],
+      "game_id": 401874427,
+      "publishers": [
+        "gocards.com",
+        "theacc.com"
+      ],
+      "reason": "the publishers carry one original entry (a school and its conference's copy of it)",
+      "reviewed_at": "2026-12-31T04:05:18.111766+00:00"
+    },
+    {
+      "decision": "withdrawn",
+      "entries": [
+        "entry:East Carolina"
+      ],
+      "game_id": 401874424,
+      "publishers": [
+        "ecupirates.com",
+        "theamerican.org"
+      ],
+      "reason": "the publishers carry one original entry (a school and its conference's copy of it)",
+      "reviewed_at": "2026-12-31T04:33:50.070141+00:00"
+    },
+    {
+      "decision": "withdrawn",
+      "entries": [
+        "entry:Louisville"
+      ],
+      "game_id": 401874427,
+      "publishers": [
+        "gocards.com",
+        "theacc.com"
+      ],
+      "reason": "the publishers carry one original entry (a school and its conference's copy of it)",
+      "reviewed_at": "2026-12-31T04:33:50.070141+00:00"
     }
   ],
   "processed_batch_ids": [
@@ -27235,8 +29571,16 @@
     "ai-20261229T013933Z-d132ec63087c",
     "ai-20261229T234836Z-00a59a3d2594",
     "ai-20261230T020936Z-a42ce2ff13af",
-    "ai-20261230T053929Z-bfecf7f12022"
+    "ai-20261230T053929Z-bfecf7f12022",
+    "ai-20261230T204617Z-461e4a2dcda9",
+    "ai-20261230T224323Z-3a93790c0bbf",
+    "ai-20261231T040453Z-77e473ba700b",
+    "ai-20261231T043321Z-fabb58c179b0",
+    "ai-20261231T203104Z-1c223498dbea",
+    "ai-20261231T223810Z-6157c247d303",
+    "ai-20270101T002945Z-ee0e90105dd0",
+    "ai-20270101T040722Z-5c74553a33db"
   ],
-  "revision": 691,
+  "revision": 715,
   "schema_version": 1
 }

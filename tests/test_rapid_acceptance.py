@@ -34,17 +34,23 @@ def test_free_calendars_research_due_games_with_bounded_requests(result):
     assert set(r['tiers']) <= {'official', 'two_source'}
 
 
-def test_provisional_results_match_cfbd_and_update_records_without_model_ingestion(result):
+def test_official_results_match_cfbd_and_update_records_before_cfbd(result):
+    """Two-official-source finals are authoritative without CFBD; single-source finals stay provisional. Every one of
+    them agrees with CFBD's later results."""
     p = result['provisional']
     assert p['disagree_with_cfbd'] == 0 and p['agree_with_cfbd'] == p['events']
-    assert p['statuses'] == ['provisional'] and p['model_ingestion_allowed'] == 0
+    assert set(p['statuses']) <= {'provisional', 'confirmed'}
+    assert p['independently_verified'] == p['score_confirmed_by_two_official_sources'] == p['model_ingestion_allowed'] > 0
+    assert p['statistics_pending'] == p['events']                    # scores only: statistics still come from CFBD
     assert p['fbs_records_updated_provisionally'] >= p['events']
 
 
 def test_cfbd_reconciliation_confirms_and_archives_every_final(result):
     r = result['reconciled']
     assert r['statuses'] == {'confirmed': result['provisional']['events']} and not r['still_provisional']
-    assert r['model_ingestion_allowed'] == r['archive_files'] == result['provisional']['events']
+    assert r['model_ingestion_allowed'] == result['provisional']['events']
+    # One permanent record per CFBD reconciliation, plus one per independent verification that preceded it.
+    assert r['archive_files'] == result['provisional']['events'] + result['provisional']['independently_verified']
 
 
 def test_duplicates_recovery_conflicts_and_corrections(result):

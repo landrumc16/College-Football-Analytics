@@ -44,19 +44,28 @@
       "eligibility_basis": "public_fact_terms_unread"
     },
     "Official athletics calendars": {
-      "class": "unrestricted_fact",
+      "class": "research_only",
       "facts": "Final scores and kickoff times of public games",
       "expression": "None used: we publish the score and a link to the school's own page",
       "automated_acquisition": "Public ICS/RSS calendar feeds, published for automated subscription; robots.txt checked, paced reads (operations/official-feeds.json)",
-      "contract": "Site terms (most are Sidearm Sports sites) not read; not reachable from the review environment",
+      "contract": "Sidearm Sports terms of service (read 2026-12-31; every verified school and conference calendar is a Sidearm site): content \"intended for your personal, noncommercial use\" (2.1); \"The Services shall be used only in a noncommercial manner\" (4.2); no reproduction or distribution of content. Game results are facts, and no expression is used, but the contract binds the Institute as the user of the service, and passing a result through the Institute does not lift that restriction.",
       "database_redistribution": "Not applicable: individual results",
-      "internal_policy": "Provisional until CFBD confirms; precautionary review of the Sidearm terms",
+      "internal_policy": "A final stated by two independent official publishers is authoritative (docs/SCORE-CONFIRMATION.md); one publisher stays provisional. Precautionary review of the Sidearm terms",
       "legal_question": "Q4",
       "terms": {
-        "status": "unreadable",
-        "note": "2026-12-29: sidearmsports.com does not resolve from this environment; no terms text has been read"
+        "status": "read",
+        "read": "2026-12-31, discovery phase 2 (run 52997950161), https://sidearmsports.com/terms-of-service; every Sidearm conference site links to it",
+        "automated_access": "No clause names robots, spiders, scraping, crawling or automated access.",
+        "use_clauses": [
+          "2.1 The contents of the Services, including our Web Sites, are intended for your personal, noncommercial use.",
+          "You may not modify, publish, transmit, participate in the transfer or sale of, reproduce (except as provided in Section 2.3), create new works from, distribute, perform, display, or in any way exploit, any of the Content or the Services (including software) in whole or in part.",
+          "4.2 The Services shall be used only in a noncommercial manner."
+        ],
+        "consequence": "Collection under robots.txt is not restricted. Commercial use is: under the eligibility basis \"public_fact_terms_unread\" (\"a reading that finds a restriction changes the class\"), the class became research_only on 2026-12-31. The Institute keeps and uses these results; the commercial copy shows a result only when a commercially authorized source confirms it (publication rule official-result-confirmed-by-cfbd). Q4 stays open: written permission or a legal reading that the clauses do not reach stated facts would change the class back, by owner decision.",
+        "excerpts_file": "research/discovery/uncovered-programs-2026-12-31-phase-2.json",
+        "note": "2026-12-31: Sidearm terms read (run 52997950161): no automated-access clause; noncommercial-use clauses 2.1 and 4.2. Class research_only from 2026-12-31 under the eligibility-basis rule."
       },
-      "eligibility_basis": "public_fact_terms_unread"
+      "eligibility_basis": "research_only"
     },
     "SportsDataverse": {
       "class": "commercially_authorized",
@@ -125,6 +134,37 @@
         "note": "Terms read: noncommercial use only"
       },
       "eligibility_basis": "research_only"
+    },
+    "Official conference box scores": {
+      "class": "unresolved",
+      "facts": "Team and individual game statistics, scoring summaries, drive charts and play-by-play",
+      "expression": "None used: nothing has been acquired for use or published",
+      "automated_acquisition": "Investigation only (owner-authorized, 2026-12-30): robots.txt permits /boxscore.aspx with a 5-second crawl delay on themw.com, sunbeltsports.org and getsomemaction.com; theamerican.org and bigten.org returned HTTP 403 to the declared crawler, and the MAC calendar page did too. Not bypassed. Not enabled for automated acquisition",
+      "contract": "Sidearm Sports terms not read: sidearmsports.com is not reachable from the review environment",
+      "database_redistribution": "Unknown: a compiled statistics database may carry its own rights; no bulk copy is kept",
+      "internal_policy": "Owner-approved development (2026-12-30): official_box_scores.py parses with official definitions and refuses any acquisition until this entry records read terms and a permitting class. Investigation samples stay outside the repository; individual statistics need their own flags below",
+      "legal_question": "Q5",
+      "domains": [],
+      "terms": {
+        "status": "read",
+        "read": "2026-12-31, discovery phase 2 (run 52997950161), https://sidearmsports.com/terms-of-service; every Sidearm conference site links to it",
+        "automated_access": "No clause names robots, spiders, scraping, crawling or automated access.",
+        "use_clauses": [
+          "2.1 The contents of the Services, including our Web Sites, are intended for your personal, noncommercial use.",
+          "You may not modify, publish, transmit, participate in the transfer or sale of, reproduce (except as provided in Section 2.3), create new works from, distribute, perform, display, or in any way exploit, any of the Content or the Services (including software) in whole or in part.",
+          "4.2 The Services shall be used only in a noncommercial manner."
+        ],
+        "consequence": "Collection under robots.txt is not restricted by these terms. Commercial use of the services is: whether stating game results (facts) learned from a Sidearm-hosted site in an advertising-supported product is consistent with 4.2 is an owner/legal decision (Q4). Until decided, the eligibility basis is unchanged and no commercial publication rule is loosened.",
+        "excerpts_file": "research/discovery/uncovered-programs-2026-12-31-phase-2.json",
+        "note": "2026-12-31: Sidearm terms read by the discovery collector (run 52997950161). No automated-access clause; personal, noncommercial use and no reproduction or distribution of content (2.1, 4.2). Eligibility basis unchanged pending the owner decision (Q4)."
+      },
+      "eligibility_basis": "unresolved",
+      "scope": "Box-score pages (/boxscore.aspx) on themw.com, sunbeltsports.org, getsomemaction.com, theamerican.org and bigten.org; their calendar feeds stay under 'Official athletics calendars'",
+      "individual_statistics": {
+        "research": false,
+        "commercial": false,
+        "note": "Owner approved future inclusion in the Master Knowledge Library (2026-12-30), subject to source permissions, privacy safeguards and separate research and commercial eligibility; each flag stays false until those are recorded"
+      }
     }
   },
   "products": {
@@ -145,13 +185,19 @@
     "Q1": "Do the AP and the USA TODAY/AFCA owners claim rights in the published poll ranks (as distinct from their articles) that would restrict an advertising-supported site from showing ranks acquired through a licensed data provider? Industry practice is wide republication with attribution; this is a working assumption, not a confirmed position.",
     "Q2": "Do College Poll Archive's terms permit automated reading and commercial display of factual poll ranks?",
     "Q3": "Does the College Football Playoff restrict automated reading of its rankings and bracket pages, or commercial reporting of the announced results?",
-    "Q4": "Do the Sidearm Sports terms on school athletics sites restrict automated reading of public calendar feeds for factual scores on an advertising-supported site?"
+    "Q4": "Do the Sidearm Sports terms on school athletics sites restrict automated reading of public calendar feeds for factual scores on an advertising-supported site?",
+    "Q5": "Do the Sidearm Sports terms and the conferences permit automated reading of public box-score pages for Institute research, and separately for advertising-supported display of the team statistics (and, if ever, individual statistics) derived from them?"
   },
   "publication_rules": [
     {
       "id": "poll-reconciled-by-cfbd",
       "applies_to": "poll snapshot (a JSON object with poll_weeks)",
       "rule": "For each poll (ap, coaches, cfp): if its {poll}_publisher is not commercially eligible and {poll}_verification is cfbd_reconciled, the published ranks are exactly CFBD's (poll_refresh.reconcile_with_cfbd keeps a free publication only when every row agrees, and otherwise replaces it with CFBD's), so the commercial copy credits CollegeFootballData. Otherwise the commercial copy withholds that poll: its list becomes empty and {poll}_withheld gives the reason. Institute data is never changed."
+    },
+    {
+      "id": "official-result-confirmed-by-cfbd",
+      "applies_to": "game results (fast-results events; postseason games[].result)",
+      "rule": "A result whose provenance names an ineligible publisher (official athletics calendars since 2026-12-31) is shown in the commercial copy only when a commercially authorized source confirmed the same score: an event whose source is CFBD, confirmed or corrected, with no statistics taken from the official feed, keeps its score and has its first-report provenance credited to that source. Otherwise the event is withheld (results_withheld lists it), and a postseason result is withheld with its game-level scores. Institute data is never changed."
     }
   ],
   "eligibility_bases": {
@@ -159,5 +205,293 @@
     "public_fact_terms_unread": "Working classification only, by owner direction: public facts reported in our own presentation. The publisher's terms have NOT been read, and their inaccessibility or the publisher's silence is not treated as permission. The linked legal question stays open; a reading that finds a restriction changes the class.",
     "research_only": "Terms read and restrictive: Institute research only.",
     "unresolved": "Terms unread and no fact basis relied on: not published commercially."
+  },
+  "independence": {
+    "purpose": "Which reports count as independent confirmation of a final score (owner direction, 2026-12-31). Independence counts original data entries, not websites. Applied by ai_research.source_key, rapid_results.score_confirmation and source_independence.py.",
+    "reviewed": "2026-12-31",
+    "classes": {
+      "school_entry": {
+        "independent": true,
+        "counts_as": "entry:<school>",
+        "rule": "A school's own athletics calendar is its own schedule entry, entered by that school. The two opponents' entries are independent of each other."
+      },
+      "conference_copy_of_member_entry": {
+        "independent": false,
+        "counts_as": "entry:<member school>",
+        "rule": "A Sidearm conference calendar republishes each member's own entry. It adds no independence beyond that member's entry; it can stand in for the member when the member's own calendar is not read.",
+        "evidence": [
+          "theacc.com, 2026-12-31: '[L] Football Louisville vs  Auburn', 'L 17-61', with Louisville's radio (93.9 The Ville) and Louisville's ticket link",
+          "sunbeltsports.org: 'Marshall vs Central Michigan W 41-24'; getsomemaction.com: 'Central Michigan vs Marshall L 24-41' (each conference copies its own member)",
+          "Same member-perspective format on themw.com, pac-12.com and getsomemaction.com; big12sports.com, conferenceusa.com and theamerican.org returned HTTP 403 to this check and were not examined"
+        ]
+      },
+      "conference_copy_ambiguous": {
+        "independent": false,
+        "counts_as": null,
+        "rule": "Stored evidence from a conference calendar where both teams are members cannot be attributed to one entry and is not counted."
+      },
+      "news_syndication": {
+        "independent": "one per upstream family",
+        "rule": "Associated Press stories and their syndicators count once (ai_research.AP_SYNDICATORS); attributed AP stories count as AP."
+      },
+      "espn_family": {
+        "independent": "one family",
+        "rule": "ESPN pages, ESPN mirrors and CFBD (ESPN-derived) are one family; CFBD is never an independent confirmation of an ESPN report."
+      },
+      "ncaa": {
+        "independent": "separate family, research use only",
+        "rule": "NCAA.com scores count as their own family for research; not used commercially."
+      }
+    },
+    "open_questions": [
+      "Whether a school's Sidearm schedule entry and CFBD/ESPN share an upstream (for example the official stat-crew file) has not been established; the two are treated as independent families as before.",
+      "School sites on other platforms (WMT and similar) were not examined: they are outside this environment's network and have no verified calendar."
+    ],
+    "upstream": {
+      "reviewed": "2026-12-31",
+      "final_scores": "Each school enters its own result in its own calendar, written from its own side (W/L, its own score first, its own radio and tickets): two schools' entries are separate human entries even when both reflect the same scoreboard. A conference calendar copies its member's entry.",
+      "statistics": "Box scores, play-by-play and live statistics on official sites most likely share one upstream: the host school's official stat-crew file. Evidence: Pac-12 and Sun Belt pages link StatBroadcast live statistics (statbroadcast.com/broadcast/?id=...), and Sidearm team records carry a statcrew_team_id field. Two official box scores of one game are therefore one source, not two.",
+      "cfbd_espn": "Not established. CFBD republishes ESPN data; whether ESPN's statistics derive from the same stat-crew file is unknown and stays unknown. CFBD/ESPN remain one family, counted separately from the schools for final scores only.",
+      "school_news": "Official recaps, RSS items and athletic-department announcements are written by the same school office as its calendar: the same entry, never a second source."
+    }
+  },
+  "coverage": {
+    "purpose": "Why a program lacks its own official entry, with technical, permission and network limitations recorded separately (owner direction, 2026-12-31). Generated directory: operations/source-coverage.json (cfb_analytics.source_coverage). An unknown cause stays unknown.",
+    "reviewed": "2026-12-31",
+    "conferences": {
+      "SEC": {
+        "technical": "No calendar feed configured: secsports.com is not a Sidearm site; an HTML all-teams schedule page exists (/all-teams-schedule), no ICS found.",
+        "permission": "robots.txt allows general crawlers (User-agent *) but disallows anthropic-ai, ChatGPT-User, CCBot and other AI agents. This session therefore read no SEC content beyond robots.txt (one home-page request was made before the rule was read; it was discarded). Whether the institution's own identified crawler may read the schedule page is an owner decision.",
+        "network": "Reachable from this session and from GitHub Actions.",
+        "terms": {
+          "status": "read",
+          "read": "2026-12-31, discovery phase 3 (run 53030129336): secsports.com links to https://disneytermsofuse.com/english/",
+          "automated_access": "Prohibited: \"access, monitor, copy or extract the Disney Products using a robot, spider, script, or other automated means, including ... data mining or web scraping\".",
+          "commercial_use": "Prohibited: \"use the Disney Products for any commercial or business-related use\"; \"for your personal, noncommercial use\".",
+          "consequence": "No automated acquisition from SEC Network / secsports.com sites, for any purpose. SEC member schools stay without an own entry unless their own sites (non-Disney) are authorized."
+        }
+      },
+      "Big Ten": {
+        "technical": "Sidearm calendar configured; no Big Ten claims appear in the current production state, even for games that needed one (Iowa at Tennessee, Virginia at Northwestern, Arizona State at Washington).",
+        "permission": "Robots.txt allows the calendar path.",
+        "network": "HTTP 403 to this session and to the box-score investigation (2026-12-30). Whether GitHub Actions is refused too is not established from the logs available. Not bypassed.",
+        "calendar_check": {
+          "run": "52997950161 (discovery phase 2, 2026-12-31)",
+          "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+          "football_events": 36,
+          "with_result": 0,
+          "results_present": false,
+          "evidence": "research/discovery/uncovered-programs-2026-12-31-phase-2.json"
+        }
+      },
+      "Mountain West": {
+        "technical": "Sidearm calendar configured and readable from this session (2026-12-31); no claims in the current production state, which holds only recent games, none needing it.",
+        "permission": "Robots.txt allows the calendar path.",
+        "network": "Reachable.",
+        "calendar_check": {
+          "run": "52997950161 (discovery phase 2, 2026-12-31)",
+          "url": "https://themw.com/calendar.ashx/calendar.ics?sport_id=4",
+          "football_events": 15,
+          "with_result": 0,
+          "results_present": false,
+          "evidence": "research/discovery/uncovered-programs-2026-12-31-phase-2.json"
+        }
+      },
+      "Independent": {
+        "technical": "Notre Dame has no conference calendar.",
+        "permission": "n/a",
+        "network": "n/a"
+      }
+    },
+    "schools": {
+      "Arkansas": {
+        "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+        "permission": "Not reviewed for any other feed.",
+        "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+        "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script."
+      },
+      "Auburn": {
+        "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+        "permission": "Not reviewed for any other feed.",
+        "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+        "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script."
+      },
+      "Kentucky": {
+        "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+        "permission": "Not reviewed for any other feed.",
+        "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+        "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script."
+      },
+      "LSU": {
+        "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+        "permission": "Not reviewed for any other feed.",
+        "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+        "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script."
+      },
+      "Missouri": {
+        "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+        "permission": "Not reviewed for any other feed.",
+        "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+        "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script."
+      },
+      "South Carolina": {
+        "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+        "permission": "Not reviewed for any other feed.",
+        "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+        "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script."
+      },
+      "Texas A&M": {
+        "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+        "permission": "Not reviewed for any other feed.",
+        "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+        "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script."
+      },
+      "Vanderbilt": {
+        "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+        "permission": "Not reviewed for any other feed.",
+        "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+        "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script."
+      },
+      "Notre Dame": {
+        "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+        "permission": "Not reviewed for any other feed.",
+        "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+        "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script."
+      },
+      "Iowa": {
+        "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+        "permission": "Not reviewed for any other feed.",
+        "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+        "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script."
+      },
+      "Nebraska": {
+        "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+        "permission": "Not reviewed for any other feed.",
+        "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+        "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script."
+      },
+      "Northwestern": {
+        "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+        "permission": "Not reviewed for any other feed.",
+        "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+        "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script."
+      },
+      "Penn State": {
+        "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+        "permission": "Not reviewed for any other feed.",
+        "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+        "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script."
+      },
+      "Purdue": {
+        "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+        "permission": "Not reviewed for any other feed.",
+        "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+        "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script."
+      },
+      "UCLA": {
+        "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+        "permission": "Not reviewed for any other feed.",
+        "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+        "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script."
+      },
+      "New Mexico": {
+        "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+        "permission": "Not reviewed for any other feed.",
+        "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+        "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script."
+      },
+      "San José State": {
+        "technical": "No verified school calendar: discover_official_feeds.py (2026-11-28, GitHub Actions) tried only the Sidearm calendar path; the site runs another platform.",
+        "permission": "Not reviewed for any other feed.",
+        "network": "Not reachable from this session (not on the network allowlist); reachable from GitHub Actions.",
+        "alternatives": "Opponent's own entry (one entry per game); CFBD. A non-Sidearm calendar path would need one discovery run on GitHub Actions with the existing robots.txt-checked script."
+      }
+    }
+  },
+  "discovery": {
+    "purpose": "Authorized zero-cost discovery beyond school and conference calendars, evaluated 2026-12-31. Limitations are recorded separately; nothing here is enabled by this review.",
+    "candidates": [
+      {
+        "source": "School RSS feeds and official game recaps",
+        "status": "in use (announcements, 2026-12-01)",
+        "independence": "same entry as the school's calendar",
+        "technical": "Verified for every Sidearm school; posts often appear after the game, timing not yet measured against the calendar result",
+        "permission": "robots.txt-checked",
+        "network": "GitHub Actions only"
+      },
+      {
+        "source": "Athletic department announcements and conference press releases",
+        "status": "read through the same RSS feeds",
+        "independence": "school: same entry; conference: copy of its member, except where the conference organizes the game (championship games), where the stat file is still the host's",
+        "technical": "Narrative text; facts must be extracted and matched",
+        "permission": "robots.txt-checked",
+        "network": "GitHub Actions only"
+      },
+      {
+        "source": "Bowl organizations",
+        "status": "not added",
+        "independence": "unknown (likely copies the stat file or the schools)",
+        "technical": "One site per bowl, no common feed found",
+        "permission": "terms unreviewed",
+        "network": "not on this session's allowlist"
+      },
+      {
+        "source": "College Football Playoff",
+        "status": "in use for selections (cfp_selections)",
+        "independence": "authoritative for its own bracket; scores not independent of the schools' stat file",
+        "technical": "Bracket pages",
+        "permission": "in use under the 2026-12 review",
+        "network": "HTTP 403 to this session; read from GitHub Actions"
+      },
+      {
+        "source": "NCAA.com and NCAA statistics",
+        "status": "research use only (PR #105 determination)",
+        "independence": "separate family; statistics likely from the same stat-crew files",
+        "technical": "Scoreboard and ranking pages",
+        "permission": "robots.txt disallows ClaudeBot, Claude-Web, anthropic-ai and other AI agents: this session reads none of it; production use stays as determined",
+        "network": "reachable"
+      },
+      {
+        "source": "SEC schedule page",
+        "status": "not used",
+        "independence": "expected to copy member entries (unverified)",
+        "technical": "HTML page, no ICS",
+        "permission": "robots.txt disallows AI agents; owner decision for the institution's crawler",
+        "network": "reachable"
+      },
+      {
+        "source": "Online search",
+        "status": "research leads only",
+        "independence": "never a verification source",
+        "technical": "No free automated search API; this session's search tool is interactive",
+        "permission": "n/a",
+        "network": "n/a"
+      }
+    ],
+    "runs": [
+      {
+        "run": "52987147150",
+        "date": "2026-12-31",
+        "rule": "skipped any site whose robots.txt disallows a named AI agent",
+        "requests": 70,
+        "summary": "research/discovery/run-52987147150-summary.json"
+      },
+      {
+        "run": "52997950161",
+        "date": "2026-12-31",
+        "rule": "owner clarification: the collector's own robots group, else '*'; AI-agent groups recorded; terms read before content",
+        "requests": 108,
+        "summary": "research/discovery/uncovered-programs-2026-12-31-phase-2.json",
+        "code": "branch discovery/uncovered-programs-2026-12-31 at 4cae71c3 (src/cfb_analytics/source_discovery.py)"
+      },
+      {
+        "run": "53030129336",
+        "date": "2026-12-31",
+        "rule": "phase 2 rule; Coaches Poll feed check, general contact routes, SEC terms",
+        "requests": 31,
+        "summary": "research/discovery/operational-transition-2026-12-31-phase-3.json",
+        "code": "branch discovery/uncovered-programs-2026-12-31 at f77aff71"
+      }
+    ]
   }
 }

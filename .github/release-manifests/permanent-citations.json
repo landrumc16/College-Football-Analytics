@@ -1,0 +1,37 @@
+{
+  "release": "Owner directive 2026-12-31 (Source Access Clarification and Operational Closure), item 3: permanent Journal citations. Records Room release protections unchanged; prediction methodology unchanged",
+  "head_ref": "feat/permanent-citations",
+  "added_files": {
+    "src/cfb_journal/citations.py": "Permanent citation snapshots per article version"
+  },
+  "added_file_patterns": {
+    "research/journal/citations/": "Frozen sources of each article version, keyed by content digest"
+  },
+  "modified_additive_only": {},
+  "modified_exact": {
+    "src/cfb_journal/__main__.py": {
+      "sha256": "194c6ff7f51e5df712a8aeddd8e3a290ad125ffd42232e10a16fd0b9dabba42a",
+      "reason": "A new article version is frozen with the sources it was written from (digest moved to citations.py)"
+    },
+    "src/cfb_journal/gates.py": {
+      "sha256": "00d6aa41532b7e5d821ba5ee75ad5ece2d8e90875e910b3e81a986cfdc37fbb9",
+      "reason": "sources_for reads the frozen sources of an article version when they exist"
+    },
+    "research/journal/prototype/the-crisis-counted.html": {
+      "sha256": "d6f2aa61811c1ac7a61e4977be96fa355195bf9fb6925fbc9b5b2eda40def15b",
+      "reason": "Re-rendered from the frozen sources of its current version (record versions as written)"
+    },
+    "research/journal/prototype/the-long-way-to-december.html": {
+      "sha256": "4ae8994b4c54c90eff718b3e347efac11bbd501b7fce06a6a5e15968600038a5",
+      "reason": "Re-rendered from the frozen sources of its current version (record versions as written)"
+    },
+    "research/journal/prototype/thirty-three-twice.html": {
+      "sha256": "7976e4a35b12c836bbe1b7003405682a1154b15810ab6f0199cc4bc73e1b6c9d",
+      "reason": "Re-rendered from the frozen sources of its current version (record versions as written)"
+    },
+    "research/journal/prototype/three-points-of-evidence.html": {
+      "sha256": "fda5bbd28f2e2d495bbc817bb84f397f852b255724deccd7f23a19eea41ba450",
+      "reason": "Re-rendered from the frozen sources of its current version (record versions as written)"
+    }
+  }
+}

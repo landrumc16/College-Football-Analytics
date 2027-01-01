@@ -1,0 +1,471 @@
+{
+ "slug": "the-crisis-counted",
+ "versions": {
+  "3": {
+   "sha256": "ea8bd1973138aa0f70d9153b2e3c68b3dc4ce07c4aadf704f79b079079ddedb3",
+   "frozen_at": "2026-12-30",
+   "note": "Frozen 2026-12-31 from commit c11ffdb1a1bc, where this version entered the catalog",
+   "sources": {
+    "reform-1905/college-deaths": {
+     "id": "reform-1905/college-deaths",
+     "kind": "research_claim",
+     "status": "interpretation",
+     "basis": null,
+     "text": "Watterson argues that the 1905 death tallies were not limited to college players, and that few of the dead played for colleges.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1905
+     ],
+     "sources": [
+      {
+       "institution": "North American Society for Sport History (Journal of Sport History, vol. 27, no. 2)",
+       "title": "The Gridiron Crisis of 1905: Was It Really a Crisis?",
+       "date": "Summer 2000",
+       "url": "https://digital.la84.org/digital/api/collection/p17103coll10/id/1554/download",
+       "locator": "pp. 291-298 (research note)",
+       "kind": "scholarly",
+       "restriction": "RESEARCH",
+       "publisher": "North American Society for Sport History",
+       "access": "search extract (manual study)",
+       "author": "John S. Watterson",
+       "id": "watterson-2000",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:reform-1905#college-deaths",
+     "record": "research/journal/research/reform-1905.json"
+    },
+    "reform-1905/constitution": {
+     "id": "reform-1905/constitution",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "official_record",
+     "text": "The association's constitution and bylaws were issued on March 31, 1906, the date the NCAA gives as its birth.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      31,
+      1906
+     ],
+     "sources": [
+      {
+       "institution": "NCAA (The NCAA News)",
+       "title": "NCAA born from need to bridge football and higher education (The NCAA Century Series, Part I: 1900-39)",
+       "date": "1999-11-08",
+       "url": "https://ncaanewsarchive.s3.amazonaws.com/1999/19991108/active/3623n27.html",
+       "locator": "sections: 'One human life is too big a price' and 'Taking control of college sports'",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "NCAA",
+       "access": "direct read",
+       "author": "Kay Hawes",
+       "id": "ncaa-news-1999",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:reform-1905#constitution",
+     "record": "research/journal/research/reform-1905.json"
+    },
+    "reform-1905/deaths-1909": {
+     "id": "reform-1905/deaths-1909",
+     "kind": "research_claim",
+     "status": "disputed",
+     "basis": null,
+     "text": "Counts of football deaths in 1909 differ: the NCAA's history gives 33, other tallies 26 to 32; the rules changed again soon after.",
+     "variants": [
+      {
+       "source": "ncaa-news-1999",
+       "says": "33 players killed"
+      },
+      {
+       "source": "gwu",
+       "says": "lower contemporary tallies, from 26 to 32"
+      }
+     ],
+     "quote": null,
+     "values": [
+      1909,
+      33,
+      26,
+      32
+     ],
+     "sources": [
+      {
+       "institution": "NCAA (The NCAA News)",
+       "title": "NCAA born from need to bridge football and higher education (The NCAA Century Series, Part I: 1900-39)",
+       "date": "1999-11-08",
+       "url": "https://ncaanewsarchive.s3.amazonaws.com/1999/19991108/active/3623n27.html",
+       "locator": "sections: 'One human life is too big a price' and 'Taking control of college sports'",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "NCAA",
+       "access": "direct read",
+       "author": "Kay Hawes",
+       "id": "ncaa-news-1999",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "George Washington University Law School, Scholarly Commons",
+       "title": "Faculty publication on the history of football safety (article 1425)",
+       "date": "n.d.",
+       "url": "https://scholarship.law.gwu.edu/cgi/viewcontent.cgi?article=1425&context=faculty_publications",
+       "locator": "article",
+       "kind": "scholarly",
+       "restriction": "RESEARCH",
+       "publisher": "George Washington University",
+       "access": "search extract (independent fact-check, 2026-12-30)",
+       "id": "gwu",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "NPR",
+       "title": "When Football's Deadly Brutality Outraged America",
+       "date": "2009-11-18",
+       "url": "https://www.npr.org/2009/11/18/120502601/when-footballs-deadly-brutality-outraged-america",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "NPR",
+       "access": "search extract (independent fact-check, 2026-12-30)",
+       "id": "npr-2009",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:reform-1905#deaths-1909",
+     "record": "research/journal/research/reform-1905.json"
+    },
+    "reform-1905/maxwell-legend": {
+     "id": "reform-1905/maxwell-legend",
+     "kind": "research_claim",
+     "status": "folklore",
+     "basis": null,
+     "text": "A popular legend holds that a photograph or report of the Swarthmore lineman Bob Maxwell's injuries in a 1905 game against Penn moved Roosevelt to act.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1905
+     ],
+     "sources": [
+      {
+       "institution": "North American Society for Sport History (Journal of Sport History, vol. 27, no. 2)",
+       "title": "The Gridiron Crisis of 1905: Was It Really a Crisis?",
+       "date": "Summer 2000",
+       "url": "https://digital.la84.org/digital/api/collection/p17103coll10/id/1554/download",
+       "locator": "pp. 291-298 (research note)",
+       "kind": "scholarly",
+       "restriction": "RESEARCH",
+       "publisher": "North American Society for Sport History",
+       "access": "search extract (manual study)",
+       "author": "John S. Watterson",
+       "id": "watterson-2000",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:reform-1905#maxwell-legend",
+     "record": "research/journal/research/reform-1905.json"
+    },
+    "reform-1905/meetings": {
+     "id": "reform-1905/meetings",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "official_record",
+     "text": "New York University's chancellor, Henry MacCracken, called a meeting on December 9, 1905, attended by 13 schools; at a second meeting on December 28, with 62 schools represented, the schools formed the Intercollegiate Athletic Association of the United States.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      9,
+      1905,
+      13,
+      28,
+      62
+     ],
+     "sources": [
+      {
+       "institution": "NCAA (The NCAA News)",
+       "title": "NCAA born from need to bridge football and higher education (The NCAA Century Series, Part I: 1900-39)",
+       "date": "1999-11-08",
+       "url": "https://ncaanewsarchive.s3.amazonaws.com/1999/19991108/active/3623n27.html",
+       "locator": "sections: 'One human life is too big a price' and 'Taking control of college sports'",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "NCAA",
+       "access": "direct read",
+       "author": "Kay Hawes",
+       "id": "ncaa-news-1999",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:reform-1905#meetings",
+     "record": "research/journal/research/reform-1905.json"
+    },
+    "reform-1905/rename": {
+     "id": "reform-1905/rename",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "official_record",
+     "text": "By 1909 the association had 67 members, and in 1910 it renamed itself the National Collegiate Athletic Association.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1909,
+      67,
+      1910
+     ],
+     "sources": [
+      {
+       "institution": "NCAA (The NCAA News)",
+       "title": "NCAA born from need to bridge football and higher education (The NCAA Century Series, Part I: 1900-39)",
+       "date": "1999-11-08",
+       "url": "https://ncaanewsarchive.s3.amazonaws.com/1999/19991108/active/3623n27.html",
+       "locator": "sections: 'One human life is too big a price' and 'Taking control of college sports'",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "NCAA",
+       "access": "direct read",
+       "author": "Kay Hawes",
+       "id": "ncaa-news-1999",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:reform-1905#rename",
+     "record": "research/journal/research/reform-1905.json"
+    },
+    "reform-1905/rules-1906": {
+     "id": "reform-1905/rules-1906",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "official_record",
+     "text": "The reformed rules committee approved the forward pass, required at least six men on the offensive line to end mass-momentum plays, and raised the distance for a first down to 10 yards.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      10
+     ],
+     "sources": [
+      {
+       "institution": "NCAA (The NCAA News)",
+       "title": "NCAA born from need to bridge football and higher education (The NCAA Century Series, Part I: 1900-39)",
+       "date": "1999-11-08",
+       "url": "https://ncaanewsarchive.s3.amazonaws.com/1999/19991108/active/3623n27.html",
+       "locator": "sections: 'One human life is too big a price' and 'Taking control of college sports'",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "NCAA",
+       "access": "direct read",
+       "author": "Kay Hawes",
+       "id": "ncaa-news-1999",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:reform-1905#rules-1906",
+     "record": "research/journal/research/reform-1905.json"
+    },
+    "reform-1905/threat": {
+     "id": "reform-1905/threat",
+     "kind": "research_claim",
+     "status": "disputed",
+     "basis": null,
+     "text": "Whether Roosevelt threatened to outlaw football is disputed: the NCAA's history says he did, while the historian John Watterson argues the episode was not a national political crisis in which the president threatened to shut the game down.",
+     "variants": [
+      {
+       "source": "ncaa-news-1999",
+       "says": "reform the game or it will be outlawed, perhaps by executive order"
+      },
+      {
+       "source": "watterson-2000",
+       "says": "not a national political crisis in which Roosevelt threatened to shut down college football"
+      }
+     ],
+     "quote": null,
+     "values": [],
+     "sources": [
+      {
+       "institution": "NCAA (The NCAA News)",
+       "title": "NCAA born from need to bridge football and higher education (The NCAA Century Series, Part I: 1900-39)",
+       "date": "1999-11-08",
+       "url": "https://ncaanewsarchive.s3.amazonaws.com/1999/19991108/active/3623n27.html",
+       "locator": "sections: 'One human life is too big a price' and 'Taking control of college sports'",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "NCAA",
+       "access": "direct read",
+       "author": "Kay Hawes",
+       "id": "ncaa-news-1999",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "North American Society for Sport History (Journal of Sport History, vol. 27, no. 2)",
+       "title": "The Gridiron Crisis of 1905: Was It Really a Crisis?",
+       "date": "Summer 2000",
+       "url": "https://digital.la84.org/digital/api/collection/p17103coll10/id/1554/download",
+       "locator": "pp. 291-298 (research note)",
+       "kind": "scholarly",
+       "restriction": "RESEARCH",
+       "publisher": "North American Society for Sport History",
+       "access": "search extract (manual study)",
+       "author": "John S. Watterson",
+       "id": "watterson-2000",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:reform-1905#threat",
+     "record": "research/journal/research/reform-1905.json"
+    },
+    "reform-1905/toll": {
+     "id": "reform-1905/toll",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "official_record",
+     "text": "The NCAA's own history says the 1905 season produced 18 deaths and 149 serious injuries.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      1905,
+      18,
+      149
+     ],
+     "sources": [
+      {
+       "institution": "NCAA (The NCAA News)",
+       "title": "NCAA born from need to bridge football and higher education (The NCAA Century Series, Part I: 1900-39)",
+       "date": "1999-11-08",
+       "url": "https://ncaanewsarchive.s3.amazonaws.com/1999/19991108/active/3623n27.html",
+       "locator": "sections: 'One human life is too big a price' and 'Taking control of college sports'",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "NCAA",
+       "access": "direct read",
+       "author": "Kay Hawes",
+       "id": "ncaa-news-1999",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:reform-1905#toll",
+     "record": "research/journal/research/reform-1905.json"
+    },
+    "reform-1905/toll-variants": {
+     "id": "reform-1905/toll-variants",
+     "kind": "research_claim",
+     "status": "disputed",
+     "basis": null,
+     "text": "Other counts differ: Harvard Magazine's summary gives 18 killed and 159 seriously injured, and contemporary newspaper tallies of deaths ranged from 19 to 25.",
+     "variants": [
+      {
+       "source": "ncaa-news-1999",
+       "says": "18 deaths and 149 serious injuries"
+      },
+      {
+       "source": "harvard-mag-2003",
+       "says": "18 killed and 159 seriously injured"
+      },
+      {
+       "source": "watterson-2000",
+       "says": "contemporary newspaper tallies of 1905 deaths ranged from 19 to 25"
+      }
+     ],
+     "quote": null,
+     "values": [
+      18,
+      149,
+      159,
+      19,
+      25
+     ],
+     "sources": [
+      {
+       "institution": "NCAA (The NCAA News)",
+       "title": "NCAA born from need to bridge football and higher education (The NCAA Century Series, Part I: 1900-39)",
+       "date": "1999-11-08",
+       "url": "https://ncaanewsarchive.s3.amazonaws.com/1999/19991108/active/3623n27.html",
+       "locator": "sections: 'One human life is too big a price' and 'Taking control of college sports'",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "NCAA",
+       "access": "direct read",
+       "author": "Kay Hawes",
+       "id": "ncaa-news-1999",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "Harvard Magazine",
+       "title": "First and 100",
+       "date": "2003-09",
+       "url": "https://www.harvardmagazine.com/2003/09/first-and-100-html",
+       "locator": "article",
+       "kind": "news",
+       "restriction": "NEWS",
+       "publisher": "Harvard Magazine",
+       "access": "search extract (manual study)",
+       "id": "harvard-mag-2003",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      },
+      {
+       "institution": "North American Society for Sport History (Journal of Sport History, vol. 27, no. 2)",
+       "title": "The Gridiron Crisis of 1905: Was It Really a Crisis?",
+       "date": "Summer 2000",
+       "url": "https://digital.la84.org/digital/api/collection/p17103coll10/id/1554/download",
+       "locator": "pp. 291-298 (research note)",
+       "kind": "scholarly",
+       "restriction": "RESEARCH",
+       "publisher": "North American Society for Sport History",
+       "access": "search extract (manual study)",
+       "author": "John S. Watterson",
+       "id": "watterson-2000",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:reform-1905#toll-variants",
+     "record": "research/journal/research/reform-1905.json"
+    },
+    "reform-1905/white-house": {
+     "id": "reform-1905/white-house",
+     "kind": "research_claim",
+     "status": "established",
+     "basis": "official_record",
+     "text": "On October 9, 1905, President Theodore Roosevelt called representatives of Harvard, Yale and Princeton to the White House to discuss the game.",
+     "variants": [],
+     "quote": null,
+     "values": [
+      9,
+      1905
+     ],
+     "sources": [
+      {
+       "institution": "NCAA (The NCAA News)",
+       "title": "NCAA born from need to bridge football and higher education (The NCAA Century Series, Part I: 1900-39)",
+       "date": "1999-11-08",
+       "url": "https://ncaanewsarchive.s3.amazonaws.com/1999/19991108/active/3623n27.html",
+       "locator": "sections: 'One human life is too big a price' and 'Taking control of college sports'",
+       "kind": "official",
+       "restriction": "OFFICIAL",
+       "publisher": "NCAA",
+       "access": "direct read",
+       "author": "Kay Hawes",
+       "id": "ncaa-news-1999",
+       "register": "not_in_register",
+       "rights": "unassessed"
+      }
+     ],
+     "record_id": "journal-research:reform-1905#white-house",
+     "record": "research/journal/research/reform-1905.json"
+    }
+   }
+  }
+ }
+}

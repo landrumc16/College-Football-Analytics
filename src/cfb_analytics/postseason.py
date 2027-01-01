@@ -175,13 +175,18 @@ def apply_rapid(doc, fast):
     games = []
     for g in doc.get("games", []):
         e = events.get(str(g["game_id"]))
-        if (e and not g.get("completed") and e.get("home") == g["home"] and e.get("away") == g["away"]
+        # A result this step applied earlier ("result" present) follows its event: a provisional final that was
+        # later verified must not stay provisional (2026-12-31: 23 verified bowl finals still read "Provisional
+        # Final"). A final from the retained CFBD calendar (completed, no rapid result) is never replaced.
+        if (e and (not g.get("completed") or "result" in g) and e.get("home") == g["home"] and e.get("away") == g["away"]
                 and e.get("status") in ("provisional", "confirmed", "corrected")
                 and isinstance(e.get("home_score"), int) and isinstance(e.get("away_score"), int)):
             g = dict(g, completed=True, home_score=e["home_score"], away_score=e["away_score"],
                      result={"status": e["status"], "label": (e.get("display") or {}).get("label"),
                              "source": e.get("source"), "observed_at": e.get("observed_at"),
-                             "verified": bool(e.get("model_ingestion_allowed"))})
+                             "verified": bool(e.get("model_ingestion_allowed")),
+                             "score_confirmation": e.get("score_confirmation"), "verified_by": e.get("verified_by"),
+                             "statistics_pending": e.get("statistics_pending")})
         games.append(g)
     return dict(doc, games=games, cfp_advancement=cfp_advancement(games, _load(REPORT)))
 

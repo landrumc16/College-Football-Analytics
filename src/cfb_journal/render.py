@@ -39,6 +39,16 @@ section.notes li{margin:0 0 .8em}.back{text-decoration:none;margin-left:.3em}
 """
 
 
+def consulted(source_date, article_date):
+    """The date of the version an article cites. A living dataset (a season recap, team statistics) is dated by its last
+    rebuild; an article cannot have consulted a rebuild published after it was written, so the date is capped at the
+    article's own date. Rebuilding a dataset therefore never changes an article that was accepted earlier."""
+    text = str(source_date or "n.d.")
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(article_date or "")):
+        return min(text, article_date)
+    return text
+
+
 def _page(title, inner):
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" '
             f'content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>'
@@ -126,7 +136,7 @@ def article_html(meta, pool, history=(), prefix=""):
         notes.append(
             f'<li id="{prefix}note-{n}">{label}{html.escape(cite["supports"])}. '
             f'<span class="meta">Source:</span> {html.escape(src["institution"])}, <cite>{html.escape(src["title"])}</cite>, '
-            f'{html.escape(str(src.get("date") or "n.d."))}. <a href="{html.escape(src["url"])}">{html.escape(src["url"])}</a>, '
+            f'{html.escape(consulted(src.get("date"), meta.get("date")))}. <a href="{html.escape(src["url"])}">{html.escape(src["url"])}</a>, '
             f'{html.escape(src["locator"])}.{rid}{caveat} {backs}</li>')
     voice = VOICES["voices"][meta["voice"]]
     rule = "disclosure_research" if meta.get("research") else "disclosure"

@@ -61,7 +61,10 @@ def test_replaying_every_current_artifact_changes_nothing(cat, tmp_path):
     # Official-source provisional finals the CFBD snapshots do not yet show are filed as results (issue #230); every
     # other verified event matches a filed final. Nothing else (no identity case, no conflict, no new game) happens.
     fast = json.loads((ROOT / "web/public/fast-results.json").read_bytes())
-    provisional = sum(e["status"] == "provisional" for e in fast["events"])
+    # Since the independent final-score authority (docs/SCORE-CONFIRMATION.md), a final verified by two official
+    # publishers and still awaiting CFBD is filed the same way.
+    provisional = sum(e["status"] == "provisional" or (e.get("verified_by") == "two_official_sources"
+                      and (e.get("reconciliation") or {}).get("status") == "awaiting_cfbd_statistics") for e in fast["events"])
     assert set(outcomes["rapid_results"]) <= {"unchanged", "result"}
     assert outcomes["rapid_results"].get("result", 0) == provisional
     again = Intake(cat).fast_results(fast)["outcomes"]

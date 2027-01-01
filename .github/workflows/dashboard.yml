@@ -797,6 +797,22 @@ jobs:
           path: web/mobile-evidence/*.png
           if-no-files-found: warn
           retention-days: 14
+      - name: Publish school intelligence pages and share cards from the final deployed data
+        run: |
+          # Crawlable per-school pages and 1200x630 share cards, built only from files already in web/dist plus the
+          # forecast ledger (no new data or model). Cards use the Chromium installed for the browser smoke above, and
+          # pages reference only cards that rendered. A failure withholds them and never blocks the core publication.
+          rm -rf "$RUNNER_TEMP/cards"
+          if ! { python -m cfb_analytics.share_cards html --site web/dist --out "$RUNNER_TEMP/cards" &&
+                 node scripts/render_share_cards.mjs "$RUNNER_TEMP/cards" web/dist/cards; }; then
+            rm -rf web/dist/cards
+            echo "::warning::share cards unavailable; school pages publish without them"
+          fi
+          if ! python -m cfb_analytics.school_pages --site web/dist; then
+            rm -rf web/dist/schools web/dist/schools.html web/dist/cards
+            cp web/public/sitemap.xml web/dist/sitemap.xml
+            echo "::warning::school pages unavailable; core report publication remains independent"
+          fi
       - name: Publish automatic monitoring status for the Data status footer
         # Watcher state and the freshness monitor's open alerts, served next to the app (the site contacts no third
         # party). The monitor redeploys whenever its alerts change. Never blocks a deployment.

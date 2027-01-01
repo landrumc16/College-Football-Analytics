@@ -1,9 +1,613 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T12:17:37.487198+00:00",
- "journal_commit": "400f3b556f550c9b826a19c8ef629cc7c8df0ce4",
+ "generated_at": "2027-01-01T03:12:28.363086+00:00",
+ "journal_commit": "6b0c921ae6f4afc7ab200bc310064ecadf52b52d",
  "governance_tree": "60b59a7deaa3712f62ec46dccbeca7cd1c72ea68",
  "notes": [
+  {
+   "id": "C-20261231T2012Z-Q-060",
+   "headline": "Whether conference moves or strength changes drove FBS conferences apart, 2023-2026, is not determined",
+   "summary": "The gap between stronger and weaker FBS conferences looked wider in 2026 than in 2023 (2025 not examined), but the change is within sampling uncertainty. Point estimates credit conference moves with less than a fifth of it under most settings, yet the uncertainty is wide enough that moves could explain little or all of it.",
+   "question": "Is the 2024-2026 rise in between-conference strength spread explained by membership composition: recompute 2026 conference means using 2026 ratings but 2023 conference membership (teams in FBS both years), and compare the noise-corrected spread with the actual 2026 value, at rating penalties 0.01, 1.0 and 3.0, FBS-vs-FBS regular season, 2025 excluded? Preregister; league level only; report both orders of the comparison.",
+   "categories": [
+    "matchup",
+    "history"
+   ],
+   "teams": [],
+   "scope": "league",
+   "period": "2023–2026 seasons",
+   "finished_at": "2026-12-31T20:10:54Z",
+   "verdict": "inconclusive",
+   "confidence": "moderate",
+   "verification": "Reviewed with qualifications",
+   "reviewed_at": "2027-01-01T00:11:25.825071+00:00",
+   "qualifications": [
+    "Qualified. The arithmetic reproduces and the inconclusive verdict follows the preregistered rule. But the summary's lead, 'conference moves were not the main reason ... changes in team strength were', is not supported once sampling uncertainty is counted: the rise itself is not clearly beyond noise, and the composition share's intervals span most of the possible range in both orders. Publication revised.",
+    "Summary lead: replace with 'the split between conference moves and strength changes is not determined'; the rise's CI includes zero at penalties 1.0 and 3.0 and the composition shares' CIs run from about 0 to above 1 [D, review_checks.json].",
+    "Add to evidence_against: game-bootstrap uncertainty of the rise and of both shares [D, review_checks.json]."
+   ],
+   "claims": [
+    {
+     "text": "For 129 common FBS teams, the 2023-to-2026 rise in team-weighted between-conference variance of mean ridge ratings was 55.434, 21.078 and 6.323 at penalties 0.01, 1.0 and 3.0; composition shares were 0.104, 0.134 and 0.17 (order A) and 0.038, 0.179 and 0.561 (order B), so the preregistered verdict is inconclusive.",
+     "label": "Pattern in the data",
+     "period": "2023–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "22 of the 129 common teams were in a different conference in 2026 than in 2023.",
+     "label": "Pattern in the data",
+     "period": "2023–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "Why conference strength levels diverged within largely stable memberships (recruiting, transfers, coaching, or rating noise) is unknown.",
+     "label": "Open question",
+     "period": "2023–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "U"
+     ]
+    }
+   ],
+   "method": "composition.py imports games(), ridge() and conf() from C-20261230T1212Z-Q-056/schedule.py (not its output), fits 2023 and 2026 ridge ratings at three penalties, and for 129 teams in FBS conferences in both years computes team-weighted variances of conference mean ratings under each combination of ratings (2023, 2026) and membership (2023, 2026), conferences with 6+ common teams. No team names are written.",
+   "limitations": [
+    "At penalty 3.0, order B gives a composition share of 0.56 [D].",
+    "Teams new to FBS or independent in either year are excluded [D].",
+    "2023 and 2026 ratings come from separate fits whose scales can differ [I]."
+   ],
+   "open_questions": [
+    "Sources of within-conference strength change since 2023."
+   ],
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261231T2012Z-Q-060.json",
+   "version": 1
+  },
+  {
+   "id": "C-20261231T1212Z-Q-057-S1",
+   "headline": "FBS conferences were about as far apart in strength in 2026 as in the most spread-out recent seasons",
+   "summary": "After correcting for rating noise, the gap between stronger and weaker FBS conferences' average team strength in 2026 was at or near the top of the 2016-2024 range (2025 not examined), close to 2017 and 2024. The differences among those seasons are within sampling uncertainty, so a clear widening in 2026 is not shown.",
+   "question": "Did the spread of FBS conference-average strength (between-conference SD of mean ridge rating, FBS-vs-FBS regular season) rise from 2016-2024 to 2026, and is any rise robust to rating penalty and to a split-half noise correction, 2025 excluded? Preregister; league level only.",
+   "categories": [
+    "matchup",
+    "history"
+   ],
+   "teams": [],
+   "scope": "league",
+   "period": "2016–2026 seasons",
+   "finished_at": "2026-12-31T12:10:38Z",
+   "verdict": "inconclusive",
+   "confidence": "moderate",
+   "verification": "Reviewed with qualifications",
+   "reviewed_at": "2026-12-31T16:11:57.810495+00:00",
+   "qualifications": [
+    "Qualified. The inconclusive verdict follows the preregistered rule. But the publication says conference strength was further apart 'in 2024 and 2026 than in any season from 2016 to 2023'; 2017 is level with 2024 on the corrected measure, and sampling uncertainty (about +/-1.5 points) is larger than the differences among 2017, 2024 and 2026. Publication revised.",
+    "Summary and publication: 2017 (7.36 at penalty 1.0; 4.84 at 3.0) is level with 2024 (7.40; 4.87); 'further apart than in any season from 2016 to 2023' does not hold.",
+    "Add: game-bootstrap CIs for the spread are about +/-1.5 points per season; 2026 vs 2024 difference CI -1.29 to +1.90, 2026 vs 2017 -1.21 to +1.91 [D, review_checks.json]."
+   ],
+   "claims": [
+    {
+     "text": "The noise-corrected, team-weighted SD of FBS conference mean ridge ratings was 11.475 (penalty 0.01), 7.848 (1.0) and 4.859 (3.0) in 2026, against 2016-2024 maxima of 10.01, 7.399 and 4.868; the preregistered verdict is inconclusive.",
+     "label": "Pattern in the data",
+     "period": "2016–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "Split-half reliability of 2026 conference means was 0.965, 0.95 and 0.932 at the three penalties; 2026 had 188 cross-conference FBS games against 195 to 211 in other full seasons.",
+     "label": "Pattern in the data",
+     "period": "2016–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "At penalty 1.0 the corrected spread was 6.163 in 2023, 7.399 in 2024 and 7.848 in 2026.",
+     "label": "Pattern in the data",
+     "period": "2016–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "Whether the divergence reflects realignment composition or changes in team strength within conferences is not separated here.",
+     "label": "Open question",
+     "period": "2016–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "U"
+     ]
+    }
+   ],
+   "method": "conf_spread.py imports games(), ridge() and conf() from C-20261230T1212Z-Q-056/schedule.py (not its output), fits per-season ridge ratings at three penalties, computes team-weighted SDs of conference mean ratings, and corrects them with split-half reliability (20 random game half-splits per season, Spearman-Brown). No team names are written.",
+   "limitations": [
+    "2024 is level with 2026 at the strongest penalty, so the 2026 increase over 2024 is not robust [D].",
+    "Ten conferences give a noisy correlation for the reliability correction [I]."
+   ],
+   "open_questions": [
+    "Composition versus within-conference change as the cause of divergence."
+   ],
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261231T1212Z-Q-057-S1.json",
+   "version": 1
+  },
+  {
+   "id": "C-20261231T0808Z-Q-059",
+   "headline": "2026 non-conference FBS games were no more lopsided than usual",
+   "summary": "The average strength gap in 2026 FBS non-conference games was within the range of 2016-2024 (2025 not examined). There was a slight tendency, seen since 2022, for stronger teams to play weaker non-conference opponents, but in 2026 it was within normal variation and did not make the average game more one-sided.",
+   "question": "Were 2026 FBS non-conference games between teams of more unequal strength than in 2016-2024: mean absolute full-season ridge rating gap (penalty 1.0) in FBS-vs-FBS non-conference regular-season games, and the correlation between a team's own rating and its non-conference opponents' mean rating, 2025 excluded? Preregister; league level only.",
+   "categories": [
+    "matchup",
+    "history"
+   ],
+   "teams": [],
+   "scope": "league",
+   "period": "2016–2026 seasons",
+   "finished_at": "2026-12-31T08:40:00+00:00",
+   "verdict": "contradicted",
+   "confidence": "moderate",
+   "verification": "Reviewed with qualifications",
+   "reviewed_at": "2026-12-31T20:09:42.723361+00:00",
+   "qualifications": [
+    "Qualified. The preregistered verdict (non-conference games not more lopsided) reproduces. The descriptive secondary on scheduling is weaker than the summary implies: the 2026 correlation is the most negative at every penalty but within sampling uncertainty of earlier seasons, so 'stronger teams increasingly scheduled weaker opponents' should be read as a tentative tendency.",
+    "Summary and claim 2: the 2026 correlation is the most negative of ten seasons at each penalty but only marginally (e.g. -0.093 against an earlier minimum of -0.09 at penalty 0.01), and its team-bootstrap interval includes zero at penalties 0.01 and 1.0 [D, review.json]."
+   ],
+   "claims": [
+    {
+     "text": "The mean absolute full-season rating gap (ridge, penalty 1.0) in FBS-vs-FBS non-conference regular-season games was 13.750 points in 2026 (188 games; bootstrap CI 12.252 to 15.256), against 12.701 to 15.017 in 2016-2024; at penalties 0.01 and 3.0 it was 17.168 and 10.553 against maxima of 17.891 and 12.187; the preregistered verdict is contradicted.",
+     "label": "Pattern in the data",
+     "period": "2016–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "The across-team correlation between a team's rating and its non-conference FBS opponents' mean rating was -0.158 in 2026 at penalty 1.0 (-0.093 at 0.01, -0.201 at 3.0), against -0.125 to +0.125 in 2016-2024; it was negative in 2022, 2023 and 2024 (-0.083, -0.070, -0.125).",
+     "label": "Pattern in the data",
+     "period": "2016–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "Why stronger FBS teams have increasingly scheduled weaker non-conference opponents since 2022 is unknown; no scheduling policy facts are used or verified here.",
+     "label": "Open question",
+     "period": "2016–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "U"
+     ]
+    }
+   ],
+   "method": "nonconf_gap.py reuses games() and ridge() from the Q-025-S1 replay, fits full-season ratings per season at penalties 0.01, 1.0 and 3.0, and computes the mean absolute rating gap in non-conference and conference FBS-vs-FBS games and the across-team correlation between own rating and non-conference opponents' mean rating; 2026 game bootstrap at penalty 1.0 (2,000 reps, seed 20261231).",
+   "limitations": [
+    "The correlation result is a preregistered secondary, not the deciding test, and with about 120 teams a correlation of -0.16 has a wide interval (not computed) [I].",
+    "Full-season ratings include the non-conference games themselves, so the gap and the correlation are not pregame measures [I]."
+   ],
+   "open_questions": [
+    "Uncertainty and causes of the negative own-rating vs non-conference-opponent correlation since 2022."
+   ],
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261231T0808Z-Q-059.json",
+   "version": 1
+  },
+  {
+   "id": "C-20261231T0412Z-Q-057",
+   "headline": "How much conference moves drove more unequal 2026 FBS schedules depends on how it is measured",
+   "summary": "Giving each team its 2023 conference-mates but 2026 team strengths suggests conference moves explain only about 14-27% of the rise in schedule inequality from 2023 to 2026 (2025 not examined). Measuring the other way round, with 2023 strengths and 2026 conferences, gives 21-95%. Conference moves and shifts in team strength are tangled together, so their separate shares are not known.",
+   "question": "Holding conference membership fixed at 2023 (teams' 2023 conference-mates), how much would 2026 FBS schedule-strength variance have risen from 2023 using 2026 ratings, compared with the actual 2026 conference structure, at rating penalties 0.01, 1.0 and 3.0, FBS-vs-FBS regular season, 2025 excluded? Preregister; league level only.",
+   "categories": [
+    "matchup",
+    "history"
+   ],
+   "teams": [],
+   "scope": "league",
+   "period": "2023–2026 seasons",
+   "finished_at": "2026-12-31T04:11:20Z",
+   "verdict": "contradicted",
+   "confidence": "moderate",
+   "verification": "Reviewed with qualifications",
+   "reviewed_at": "2026-12-31T08:10:23.651623+00:00",
+   "qualifications": [
+    "Qualified. The arithmetic reproduces and the preregistered rule, which fixed one order of the counterfactual, gives contradicted as filed. But the reverse order yields a realignment share of 0.44 at the central penalty and 0.95 at the strongest, so the summary's conclusion that realignment 'explains only a minority' and that 'most of the rise came from conferences pulling apart or non-conference scheduling' depends on the order of the decomposition. Publication revised.",
+    "Summary and claim 1: realignment's share is order-dependent: 0.136/0.189/0.267 holding 2026 ratings, 0.210/0.438/0.951 holding 2023 ratings (penalties 0.01/1.0/3.0) [D, review_checks.json].",
+    "Remove 'Most of the rise came from conferences pulling apart in strength or from non-conference scheduling, not from teams changing conference': not identified when the reverse decomposition attributes up to 0.95 to realignment."
+   ],
+   "claims": [
+    {
+     "text": "For 129 FBS teams in both 2023 and 2026, the variance of mates-average schedule strength was 23.82 in 2023 and 38.928 in 2026 at penalty 1.0, and 36.067 with 2026 ratings and 2023 conference-mates; realignment's share of the rise was 0.136, 0.189 and 0.267 at penalties 0.01, 1.0 and 3.0, so the preregistered verdict is contradicted.",
+     "label": "Pattern in the data",
+     "period": "2023–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "Post-hoc, with each variance divided by the season's rating variance, realignment's share was 0.183, 0.21 and 0.241, and the relative variance still rose from 0.1992 to 0.3066 at penalty 1.0.",
+     "label": "Pattern in the data",
+     "period": "2023–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "22 of the 129 common teams had a different conference in 2026 than in 2023.",
+     "label": "Pattern in the data",
+     "period": "2023–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "Whether the remaining rise reflects real divergence in conference strength or estimation noise in 2026 ratings (fewer cross-conference games) is unknown.",
+     "label": "Open question",
+     "period": "2023–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "U"
+     ]
+    }
+   ],
+   "method": "counterfactual.py imports games(), ridge() and conf() from C-20261230T1212Z-Q-056/schedule.py (not its output). For 129 teams FBS in both seasons, in a 2023 conference and with 6+ FBS games each season, schedule strength is computed in mates-average form (conference part: mean rating of all conference-mates, weighted by the team's conference game share; non-conference part: mean rating of actual non-conference FBS opponents). V23 uses 2023 ratings and structure, V26 2026 ratings and structure, Vcf 2026 ratings with 2023 conference-mates and 2026 game counts. Post-hoc (not preregistered): posthoc_scale.py divides each variance by that season's rating variance.",
+   "limitations": [
+    "Mates-average schedule strength assumes each team faces its conference-mates equally; unbalanced conference schedules are not modelled [I].",
+    "2026 had the fewest cross-conference FBS games of any full season (desk A review of C-20261230T1212Z-Q-056), which can spread conference rating levels by noise [I].",
+    "Teams that joined FBS or were independent in 2023 are excluded from the common set [D]."
+   ],
+   "open_questions": [
+    "Real divergence in conference strength versus rating noise as the source of the remaining rise."
+   ],
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261231T0412Z-Q-057.json",
+   "version": 1
+  },
+  {
+   "id": "C-20261231T0008Z-Q-058",
+   "headline": "A replay model's weekly home-field estimate went most wrong early in the season, 2017-2024",
+   "summary": "In a replay model working from each season's results so far, swapping its week-by-week home-field estimate for a fixed value from earlier seasons improved weeks 5-8 margin forecasts by about 0.1 point a game and later weeks by almost nothing. The weekly estimate ran high early, when few games had been played. One season accounts for much of the gap. This concerns a replay model, not the site's forecasts.",
+   "question": "In the no-prior replay, does fixing the home edge at the previous seasons' pooled full-season value (instead of refitting it each week) reduce weeks 5-8 margin error more than weeks 9-14, 2017-2024 test seasons regular season, 2025 excluded? Preregister with a block bootstrap.",
+   "categories": [
+    "accountability",
+    "matchup"
+   ],
+   "teams": [],
+   "scope": "league",
+   "period": "2016–2024 seasons",
+   "finished_at": "2026-12-31T00:40:00+00:00",
+   "verdict": "supported",
+   "confidence": "low",
+   "verification": "Independently reviewed",
+   "reviewed_at": "2026-12-31T12:09:20.570141+00:00",
+   "qualifications": [],
+   "claims": [
+    {
+     "text": "Over 2017-2024 weeks 5-14 of the no-prior replay, replacing the weekly home edge with the mean full-season edge of earlier seasons changed absolute margin error by -0.1146 points per game in weeks 5-8 and -0.0201 in weeks 9-14; the difference -0.0945 (block-bootstrap CI -0.1850 to -0.0135) gives the preregistered verdict supported.",
+     "label": "Pattern in the data",
+     "period": "2016–2024 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "The replay's mean in-season home edge at true home sites was 4.237 points in weeks 5-8 and 3.360 in weeks 9-14; the fixed edges used were 2.824 to 3.271.",
+     "label": "Pattern in the data",
+     "period": "2016–2024 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "The weeks 5-8 gain exceeded the weeks 9-14 gain in 6 of 8 test seasons; the largest weeks 5-8 gain was in 2024 (-0.3875).",
+     "label": "Pattern in the data",
+     "period": "2016–2024 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "Whether the production model's early-season home edge shows the same pattern is unknown.",
+     "label": "Open question",
+     "period": "2016–2024 seasons",
+     "teams": [],
+     "evidence": [
+      "U"
+     ]
+    }
+   ],
+   "method": "early_late.py reuses the no-prior replay's run() (patched only to keep the in-season home edge and rating difference), sets each test season's fixed edge to the mean full-season home edge of all earlier retained seasons, and compares absolute errors by week band; (season, week) block bootstrap within each band, 2,000 reps, seed 20261231.",
+   "limitations": [
+    "One season (2024) supplies a large share of the early gain [D].",
+    "The interval's upper bound (-0.0135) is close to zero [D]."
+   ],
+   "open_questions": [
+    "Why the early weekly home edge was especially inflated in 2024."
+   ],
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261231T0008Z-Q-058.json",
+   "version": 1
+  },
+  {
+   "id": "C-20261230T2012Z-Q-056-S1",
+   "headline": "The rise in FBS schedule inequality since 2023 showed up in conference games, not non-conference ones",
+   "summary": "However it is measured, the growing gap between the toughest and easiest FBS schedules from 2023 to 2026 appeared in who teams played in conference, with non-conference scheduling adding almost nothing, and most of it appeared by 2024 (2025 not examined). Conference games make up most of every schedule, so this does not by itself show that realignment caused it.",
+   "question": "Decompose the 2026 increase in FBS schedule-strength spread (relative to 2023): how much comes from conference membership changes (teams' conference-mates) versus non-conference scheduling, by recomputing 2026 schedule strength with each team's 2023 conference-mates' 2026 ratings, FBS-vs-FBS regular season, 2025 excluded? Preregister.",
+   "categories": [
+    "matchup",
+    "history"
+   ],
+   "teams": [],
+   "scope": "league",
+   "period": "2023–2026 seasons",
+   "finished_at": "2026-12-30T20:10:47Z",
+   "verdict": "supported",
+   "confidence": "moderate",
+   "verification": "Reviewed with qualifications",
+   "reviewed_at": "2026-12-31T00:10:24.591277+00:00",
+   "qualifications": [
+    "Qualified. The arithmetic reproduces and the preregistered rule was applied as written. But the high conference share of the rise largely restates that conference opponents already account for nearly all of the variance (0.97-0.98 in 2023), so it says little about realignment or scheduling as causes; and the 'largest conference moves' wording is an unsupported historical characterisation (retained labels show 14-15 moves in each of the three most recent transitions). Publication revised.",
+    "Summary and claim 1: conference-opponent strength already carried 0.972-0.984 of the variance level in 2023, so its 0.957-0.997 share of the rise is close to its baseline share and does not by itself point to realignment [D, review_checks.json].",
+    "Summary: remove 'the first season after the largest conference moves'; retained team_conf labels show 15 changes for 2023-24 against 14 for both 2022-23 and 2024-26 [D, review_checks.json]."
+   ],
+   "claims": [
+    {
+     "text": "Splitting each FBS team's mean opponent rating into conference and non-conference parts, the 2023-to-2026 increase in its across-team variance was 41.955, 16.473 and 5.142 at rating penalties 0.01, 1.0 and 3.0, with conference-part shares of 0.957, 0.973 and 0.997; the preregistered verdict is supported.",
+     "label": "Pattern in the data",
+     "period": "2023–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "From 2023 to 2024 the variance rose by 16.41, 9.773 and 4.904 at the same penalties, with conference shares 0.916, 0.902 and 0.886.",
+     "label": "Pattern in the data",
+     "period": "2023–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "Whether the conference-driven rise reflects realignment itself (who is in each conference) or changes in team strength within stable conferences is not separated by this decomposition.",
+     "label": "Open question",
+     "period": "2023–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "U"
+     ]
+    }
+   ],
+   "method": "decompose.py imports games(), ridge() and conf() from C-20261230T1212Z-Q-056/schedule.py (not its output), fits per-season ridge ratings on FBS-vs-FBS games at penalties 0.01, 1.0 and 3.0, splits each team's mean opponent rating into game-weighted conference and non-conference parts (teams with 6+ FBS games; FBS Independents count as non-conference), and attributes the variance change to the conference part's variance plus the covariance term. No team names are written.",
+   "limitations": [
+    "The size of the 2026 rise depends strongly on the penalty (desk A review of C-20261230T1212Z-Q-056) [D].",
+    "The decomposition attributes variance to game types, not to realignment as such; a conference with stable membership whose members diverged in strength would also count as conference-driven [I]."
+   ],
+   "open_questions": [
+    "Realignment versus within-conference strength divergence as the source.",
+    "2025 (reserved) is not examined, so the 2024-to-2026 path is incomplete."
+   ],
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261230T2012Z-Q-056-S1.json",
+   "version": 1
+  },
+  {
+   "id": "C-20261230T1608Z-Q-055-S1",
+   "headline": "A fixed home-field edge beat a season-to-date estimate in a replay model's forecasts, 2021-2024",
+   "summary": "In a replay model working from each season's results so far, using a fixed home-field edge of about 2.9 points, taken from earlier seasons, instead of re-estimating it each week made margin forecasts slightly more accurate in 2021-2024, by about 0.09 points of average error. The weekly estimate tended to run high. This concerns a replay model, not the site's forecasts.",
+   "question": "Out of sample (fit on 2016-2020, test on 2021-2024 regular season, weeks 5-14), does capping or shrinking the no-prior replay's in-season home edge toward its full-season value reduce margin error, 2025 excluded? Preregister with a joint bootstrap.",
+   "categories": [
+    "accountability",
+    "matchup"
+   ],
+   "teams": [],
+   "scope": "league",
+   "period": "2016–2026 seasons",
+   "finished_at": "2026-12-30T16:45:00+00:00",
+   "verdict": "supported",
+   "confidence": "moderate",
+   "verification": "Independently reviewed",
+   "reviewed_at": "2026-12-31T04:09:45.409413+00:00",
+   "qualifications": [],
+   "claims": [
+    {
+     "text": "In the no-prior replay, replacing the in-season home edge with the 2016-2020 mean full-season home edge (2.902 points; lambda 0 chosen on 2016-2020) changed mean absolute margin error on 2,130 weeks 5-14 FBS-vs-FBS games of 2021-2024 by -0.0864 (12.9495 to 12.8631; joint-bootstrap CI -0.1470 to -0.0267); the preregistered verdict is supported.",
+     "label": "Pattern in the data",
+     "period": "2016–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "Test-season changes by lambda were -0.0864 (0), -0.0730 (0.25), -0.0540 (0.5) and -0.0299 (0.75); lambda 0 was chosen in 75.4% of bootstrap reps.",
+     "label": "Pattern in the data",
+     "period": "2016–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "The replay's mean in-season home edge at true home sites was 3.988 points in 2021-2024; in 2026 a fixed edge would have changed MAE by -0.0995 (descriptive).",
+     "label": "Pattern in the data",
+     "period": "2016–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "Whether the production model's home-edge setting has the same problem is unknown.",
+     "label": "Open question",
+     "period": "2016–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "U"
+     ]
+    }
+   ],
+   "method": "home_shrink.py reuses the no-prior replay's run() (patched only to keep the in-season home edge and rating difference), sets the shrinkage target H0 to the mean full-season home edge of 2016-2020, chooses lambda in {0, 0.25, 0.5, 0.75, 1} by training MAE, and evaluates on 2021-2024; joint (season, week) block bootstrap of training and test games with lambda re-chosen each rep (H0 fixed), 2,000 reps, seed 20261230.",
+   "limitations": [
+    "The gain is under 1% of mean absolute error [D].",
+    "H0 is fixed from training seasons in the bootstrap, so its own uncertainty is not included [I].",
+    "This concerns the replay's in-season home-edge estimate; a model with a prior or a fixed edge may not have the same issue [I]."
+   ],
+   "open_questions": [
+    "Whether the production model's home edge is set in-season or fixed, and whether it overstates home advantage."
+   ],
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261230T1608Z-Q-055-S1.json",
+   "version": 1
+  },
+  {
+   "id": "C-20261230T1212Z-Q-056",
+   "headline": "2026 FBS schedules may have been more unequal than in recent seasons; the size depends on the method",
+   "summary": "By one measure, the gap between the toughest and easiest FBS schedules was wider in 2026 than in any season from 2016 to 2024 (2025 not examined), with most of it between conferences. With methods that discount noisy ratings the difference shrinks or disappears, partly because 2026 had fewer games between conferences to compare them. Whether schedules really grew more unequal is open.",
+   "question": "How strongly did FBS teams' 2026 schedule strength (mean opponent ridge rating, FBS-vs-FBS regular season, penalty 0.01) vary across teams compared with 2016-2024, and did the spread of schedule strength widen after 2024 conference realignment? Preregister; 2025 excluded; league-level only.",
+   "categories": [
+    "matchup",
+    "history"
+   ],
+   "teams": [],
+   "scope": "league",
+   "period": "2016–2026 seasons",
+   "finished_at": "2026-12-30T12:11:09Z",
+   "verdict": "supported",
+   "confidence": "moderate",
+   "verification": "Reviewed with qualifications",
+   "reviewed_at": "2026-12-30T16:10:23.658695+00:00",
+   "qualifications": [
+    "Qualified. The result reproduces and follows its preregistered rule at the chosen penalty. But the size of the 2026 widening depends strongly on that near-zero penalty, which amplifies rating noise in a season with unusually few cross-conference games: with moderate shrinkage 2026 is only marginally the widest and with stronger shrinkage it is not. 'Far more unequal than in any season' overstates what the data show. Publication revised.",
+    "Claim 1 and summary: the 2026 schedule-strength SD is 9.267 at penalty 0.01 but 6.371 at 1.0 (2016-2024 max 6.021) and 4.014 at 3.0 (max 4.164); the widening is not robust to rating shrinkage [D, review_checks.json].",
+    "Add to evidence_against: 2026 had the fewest cross-conference FBS games of any full season (188 against 197-212), which inflates the noise in near-unpenalised ratings [D, review_checks.json]."
+   ],
+   "claims": [
+    {
+     "text": "Across 138 FBS teams with six or more FBS-vs-FBS games, the SD of mean opponent ridge rating was 9.267 points in 2026 (game-bootstrap CI 8.592 to 11.809) against 6.158 (2021) to 7.932 (2017) in 2016-2024; the preregistered verdict is supported.",
+     "label": "Pattern in the data",
+     "period": "2016–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "The ratio of schedule-strength SD to team-rating SD was 0.632 in 2026 against 0.457 to 0.559; the between-conference share of schedule-strength variance was 0.938 against 0.811 to 0.898.",
+     "label": "Pattern in the data",
+     "period": "2016–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "Schedule-strength SD was 6.627 in 2023 and 7.767 in 2024, the highest before 2026 apart from 2017 (7.932).",
+     "label": "Pattern in the data",
+     "period": "2016–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "How much of the 2026 widening comes from realignment rather than non-conference scheduling or new FBS members is unknown.",
+     "label": "Open question",
+     "period": "2016–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "U"
+     ]
+    }
+   ],
+   "method": "schedule.py imports games() and ridge() from C-20261223T1608Z-Q-025-S1/replay.py (not its output), fits per-season ridge ratings (penalty 0.01, home edge fitted) on FBS-vs-FBS games, computes each team's mean FBS-opponent rating (teams with 6+ FBS games), and reports the SD across teams, its ratio to the SD of ratings, and the between-conference share of its variance; game bootstrap for 2026 refitting ratings (2,000 reps, seed 20261230; indicative because resampling adds rating noise). No team names are written.",
+   "limitations": [
+    "The bootstrap refits ratings on resampled games, which adds noise and can widen the interval [I].",
+    "2026 covers weeks 1-14 only, while earlier seasons include conference championship games [D]."
+   ],
+   "open_questions": [
+    "The causes of the wider 2026 schedule-strength spread.",
+    "Whether it persists in 2027."
+   ],
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261230T1212Z-Q-056.json",
+   "version": 1
+  },
+  {
+   "id": "C-20261230T0808Z-Q-055",
+   "headline": "Big 2026 home favourites won less often, but a too-large home edge was not unique to 2026",
+   "summary": "In a replay model working from each season's results so far, home teams forecast to win by 10 or more won about 77% of 2026 games, the lowest share since 2016 (2025 not examined), and fell short of the forecast by about 3 points, close to the worst earlier season. The replay tends to overstate home edge in most seasons, so this is not only a 2026 issue.",
+   "question": "Did 2026 home favourites of 10+ points (no-prior replay, weeks 5-14, FBS-vs-FBS regular season) lose more often than in 2016-2024 because the replay's home edge was too large for 2026, i.e. is the 2026 mean residual of home favourites negative beyond 2016-2024, and does it vanish if the home edge is refitted on 2026 games only? Preregister; 2025 excluded.",
+   "categories": [
+    "matchup",
+    "accountability"
+   ],
+   "teams": [],
+   "scope": "league",
+   "period": "2016–2026 seasons",
+   "finished_at": "2026-12-30T08:45:00+00:00",
+   "verdict": "contradicted",
+   "confidence": "moderate",
+   "verification": "Independently reviewed",
+   "reviewed_at": "2026-12-30T20:09:20.618257+00:00",
+   "qualifications": [],
+   "claims": [
+    {
+     "text": "In the no-prior replay, 2026 home favourites of 10+ points (weeks 5-14) had a mean residual of -2.740 points (193 games; week-block CI -5.226 to -0.232), against season means of -3.107 (2022) to +2.814 (2017) in 2016-2024; the preregistered verdict is contradicted.",
+     "label": "Pattern in the data",
+     "period": "2016–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "2026 home favourites of 10+ won 0.767 of their games against 0.798 to 0.885 in 2016-2024; road favourites of 10+ won all 20 of theirs in 2026.",
+     "label": "Pattern in the data",
+     "period": "2016–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "The replay's mean in-season home edge (weeks 5-14) exceeded the full-season fit by 1.29 points in 2026; in 2016-2024 the gap ranged from -0.45 to 1.58. Road favourites of 10+ beat the forecast in 8 of 9 seasons 2016-2024 and in 2026 (+5.049).",
+     "label": "Pattern in the data",
+     "period": "2016–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "D"
+     ]
+    },
+    {
+     "text": "Why 2026 home favourites won less often than in earlier seasons, beyond the replay's usual home-edge bias, is unknown.",
+     "label": "Open question",
+     "period": "2016–2026 seasons",
+     "teams": [],
+     "evidence": [
+      "U"
+     ]
+    }
+   ],
+   "method": "favourites.py reuses the no-prior replay's run() (patched only to keep predicted margin, site flag, margin and home edge), selects 10+ point favourites at true home sites by side, averages residuals from the favourite's side per season, compares the mean in-season home edge (weeks 5-14) with a full-season fit, and bootstraps 2026 home favourites over week blocks (2,000 reps, seed 20261230).",
+   "limitations": [
+    "The 2026 value is close to the earlier minimum and its interval excludes zero; with only nine reference seasons the range is narrow [D].",
+    "Road favourites of 10+ are few (20 to 57 per season), so their residuals are noisy [D]."
+   ],
+   "open_questions": [
+    "Whether a smaller in-season home edge would improve the replay across seasons (it overstates the edge in most seasons)."
+   ],
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261230T0808Z-Q-055.json",
+   "version": 1
+  },
   {
    "id": "C-20261230T0412Z-Q-054",
    "headline": "Recruiting talent sharpened late-season forecasts most when ratings were stale, 2022-2024",
@@ -59,7 +663,7 @@
    "open_questions": [
     "Why the weekly gain differs between this ridge (penalty 1.0) and the earlier replay (penalty 3.0)."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261230T0412Z-Q-054.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261230T0412Z-Q-054.json",
    "version": 1
   },
   {
@@ -139,7 +743,7 @@
    "open_questions": [
     "Why 2026 was hard to predict despite the most reliable early ratings of the ten seasons."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261230T0008Z-Q-053.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261230T0008Z-Q-053.json",
    "version": 1
   },
   {
@@ -201,7 +805,7 @@
    "open_questions": [
     "Whether the gain survives against weekly-updated ratings in weeks 8-14 (C-20261226T0414Z-Q-036-S1 suggests it shrinks)."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261229T2012Z-Q-052.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261229T2012Z-Q-052.json",
    "version": 1
   },
   {
@@ -271,7 +875,7 @@
    "open_questions": [
     "The cause of the general rise in 2026 upsets in mismatches."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261229T1608Z-Q-051.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261229T1608Z-Q-051.json",
    "version": 1
   },
   {
@@ -340,7 +944,7 @@
     "Returning production's role (now private).",
     "What drove the weaker 2026 within-season predictability, given departures were not unusually large."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261229T1215Z-Q-050.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261229T1215Z-Q-050.json",
    "version": 1
   },
   {
@@ -407,7 +1011,7 @@
    "open_questions": [
     "What made 2026 hard to predict in the season-to-date replay, if not late-season breaks or conference moves."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261229T0808Z-Q-049-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261229T0808Z-Q-049-S1.json",
    "version": 1
   },
   {
@@ -468,7 +1072,7 @@
    "open_questions": [
     "Why 2026's largest misses came later in the season (late-season form changes, motivation or scheduling)."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261229T0412Z-Q-049.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261229T0412Z-Q-049.json",
    "version": 1
   },
   {
@@ -539,7 +1143,7 @@
    "open_questions": [
     "Whether conference margins narrowed because of realignment, scheduling or play, and whether scaling by scoring removes the trend."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261229T0008Z-Q-048.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261229T0008Z-Q-048.json",
    "version": 1
   },
   {
@@ -611,7 +1215,7 @@
    "open_questions": [
     "The cause of more upsets in lopsided-looking 2026 games (Q-049 queued)."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261228T2012Z-Q-047.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261228T2012Z-Q-047.json",
    "version": 1
   },
   {
@@ -673,7 +1277,7 @@
    "open_questions": [
     "The cause of the replay's 2026 confident-forecast failures."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261228T1608Z-Q-046.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261228T1608Z-Q-046.json",
    "version": 1
   },
   {
@@ -730,7 +1334,7 @@
    "open_questions": [
     "Why confident 2026 forecasts failed more often; Q-046 (within-season stability of team form) is queued."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261228T1212Z-Q-044-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261228T1212Z-Q-044-S1.json",
    "version": 1
   },
   {
@@ -800,7 +1404,7 @@
    "open_questions": [
     "The source of the smaller 2026 spread of margin per game (schedules, FCS games)."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261228T0808Z-Q-045-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261228T0808Z-Q-045-S1.json",
    "version": 1
   },
   {
@@ -868,7 +1472,7 @@
     "Cause of the high 2026 non-conference home edge.",
     "Whether it persists in later seasons."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261227T2012Z-Q-043-S1-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261227T2012Z-Q-043-S1-S1.json",
    "version": 1
   },
   {
@@ -941,7 +1545,7 @@
     "Source of the 2026 non-conference home edge (scheduling vs advantage).",
     "Whether the conference-game edge is rising slowly."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261227T1212Z-Q-043-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261227T1212Z-Q-043-S1.json",
    "version": 1
   },
   {
@@ -1021,7 +1625,7 @@
    "open_questions": [
     "Whether the post-2021 rise in home edge is real or schedule composition."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261227T0808Z-Q-043.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261227T0808Z-Q-043.json",
    "version": 1
   },
   {
@@ -1094,7 +1698,7 @@
    "open_questions": [
     "Seconds per play across seasons, pending a check of drive_secs from 2021 onward."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261227T0008Z-Q-041.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261227T0008Z-Q-041.json",
    "version": 1
   },
   {
@@ -1172,7 +1776,7 @@
     "Causes of the 2026 decline in explosive runs and drives per game.",
     "Whether 2025 (reserved) already showed the shift."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261226T2014Z-Q-040-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261226T2014Z-Q-040-S1.json",
    "version": 1
   },
   {
@@ -1261,7 +1865,7 @@
    "open_questions": [
     "Causes of the 2026 drop in scoring and rushing explosives."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261226T1608Z-Q-040.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261226T1608Z-Q-040.json",
    "version": 1
   },
   {
@@ -1326,7 +1930,7 @@
     "Weeks 1-3 (no replay gaps).",
     "Whether a week-specific talent weight would do better."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261226T0414Z-Q-036-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261226T0414Z-Q-036-S1.json",
    "version": 1
   },
   {
@@ -1402,7 +2006,7 @@
    "open_questions": [
     "Half-by-half residuals against a pregame gap need quarter scores for seasons with replay gaps (2017-2024), not retained."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261226T0008Z-Q-037-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261226T0008Z-Q-037-S1.json",
    "version": 1
   },
   {
@@ -1480,7 +2084,7 @@
     "Whether a talent term helps the production model, which is protected and not tested here.",
     "Whether a talent term helps more early in the season (weeks 1-3 have no replay gaps)."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261225T2014Z-Q-036.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261225T2014Z-Q-036.json",
    "version": 1
   },
   {
@@ -1557,7 +2161,7 @@
    "open_questions": [
     "Whether the residual differs by era once more seasons (2026 onward, with archived forecasts) accumulate."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261225T1608Z-Q-037.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261225T1608Z-Q-037.json",
    "version": 1
   },
   {
@@ -1640,7 +2244,7 @@
    "open_questions": [
     "Whether the production model under-weights talent the same way (per-game production forecasts not retained)."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261225T0808Z-Q-034-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261225T0808Z-Q-034-S1.json",
    "version": 1
   },
   {
@@ -1720,7 +2324,7 @@
    "open_questions": [
     "Whether the link between talent and fewer return touchdowns allowed replicates in another period (2026 alone is too small)."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261225T0008Z-Q-035.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261225T0008Z-Q-035.json",
    "version": 1
   },
   {
@@ -1795,7 +2399,7 @@
    "open_questions": [
     "Production model's weeks 1-4 accuracy (owner replay request of 2026-12-17)."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261224T0808Z-Q-025-S1-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261224T0808Z-Q-025-S1-S1.json",
    "version": 1
   },
   {
@@ -1878,7 +2482,7 @@
     "Whether the production model's gaps carry the same power-versus-Group-of-Five residual.",
     "Why the edge concentrates in small-gap games (12 games)."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261224T0412Z-Q-029-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261224T0412Z-Q-029-S1.json",
    "version": 1
   },
   {
@@ -1948,7 +2552,7 @@
     "Departure reasons for off-season changes (hired away, fired after the season, retired) are not retained.",
     "Whether coordinator and player departures accompany strong-offense coaching losses."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261223T2012Z-Q-002-S2-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261223T2012Z-Q-002-S2-S1.json",
    "version": 1
   },
   {
@@ -2031,7 +2635,7 @@
     "The production model's weeks 1-4 accuracy (needs the owner's model replay, escalated 2026-12-17).",
     "Why 2026 weeks 5-14 were harder to call than 2016-2024's in this replay."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261223T1608Z-Q-025-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261223T1608Z-Q-025-S1.json",
    "version": 1
   },
   {
@@ -2113,7 +2717,7 @@
     "Reasons for off-season departures (hired away, retired, fired after the season) are not retained.",
     "Whether an in-season change helps the next staff or simply follows an unusually bad season."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261223T0808Z-Q-002-S2.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261223T0808Z-Q-002-S2.json",
    "version": 1
   },
   {
@@ -2221,7 +2825,7 @@
     "Part 3 box-score markers and half-time leads for all four games, once official box data are readable or retained.",
     "Classification of each miss (understood, misunderstood, not foreseeable) needs those markers."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261223T0008Z-Q-006-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261223T0008Z-Q-006-S1.json",
    "version": 1
   },
   {
@@ -2298,7 +2902,7 @@
    "open_questions": [
     "Whether recovery reflects the staff or selection on staying two seasons [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261222T1208Z-Q-003-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261222T1208Z-Q-003-S1.json",
    "version": 1
   },
   {
@@ -2393,7 +2997,7 @@
     "Iowa's 2024 starting quarterback(s) and their availability by game.",
     "What improved Iowa's passing efficiency from 2024 to 2026."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261222T0810Z-Q-019.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261222T0810Z-Q-019.json",
    "version": 1
   },
   {
@@ -2466,7 +3070,7 @@
    "open_questions": [
     "The same split with yardage-matched explosive thresholds for runs and passes [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261222T0408Z-Q-012-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261222T0408Z-Q-012-S1.json",
    "version": 1
   },
   {
@@ -2527,7 +3131,7 @@
    "open_questions": [
     "Why extreme pass-heavy offenses fared better than expected against top pass rushes (protection, release time) is not observable in the retained rows."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261222T0011Z-Q-013-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261222T0011Z-Q-013-S1.json",
    "version": 1
   },
   {
@@ -2595,7 +3199,7 @@
    "open_questions": [
     "Whether reaching year 3 selection explains the modest extra link for new staffs."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261221T1609Z-Q-004-S2.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261221T1609Z-Q-004-S2.json",
    "version": 1
   },
   {
@@ -2663,7 +3267,7 @@
    "open_questions": [
     "Retention factors beyond on-field performance are not modelled."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261221T0810Z-Q-004-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261221T0810Z-Q-004-S1.json",
    "version": 1
   },
   {
@@ -2737,7 +3341,7 @@
     "Cause and extent of drive_plays exceeding plays in about 24% of retained team-game rows (escalated 2026-12-21).",
     "A same-pairs comparison using game-state-adjusted tempo."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261221T0010Z-Q-001-S2.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261221T0010Z-Q-001-S2.json",
    "version": 1
   },
   {
@@ -2795,7 +3399,7 @@
    "open_questions": [
     "Whether opponent-adjusted unit edges behave differently in toss-ups [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261220T2008Z-Q-011-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261220T2008Z-Q-011-S1.json",
    "version": 1
   },
   {
@@ -2868,7 +3472,7 @@
    "open_questions": [
     "The role of incoming transfers by talent level, which four-class recruiting talent does not include [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261220T1208Z-Q-017-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261220T1208Z-Q-017-S1.json",
    "version": 1
   },
   {
@@ -2951,7 +3555,7 @@
    "open_questions": [
     "Whether a small staff finishing effect exists across seasons can be tested independently only on 2027+ seasons [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261220T0408Z-Q-016.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261220T0408Z-Q-016.json",
    "version": 1
   },
   {
@@ -3022,7 +3626,7 @@
    "open_questions": [
     "Whether the conference-level residual pattern is a model bias or a reconstruction artefact needs the replay's own season-end ratings (not retained)."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261220T0009Z-Q-029.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261220T0009Z-Q-029.json",
    "version": 1
   },
   {
@@ -3100,7 +3704,7 @@
    "open_questions": [
     "Whether multi-season pooling (several seasons of trips) reveals a persistent red-zone finishing skill beyond efficiency [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261219T1208Z-Q-015.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261219T1208Z-Q-015.json",
    "version": 1
   },
   {
@@ -3169,7 +3773,7 @@
    "open_questions": [
     "Whether interception rates (as distinct from fumbles) carry predictable signal is untested; the retained rows hold total turnovers only."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261219T0809Z-Q-018-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261219T0809Z-Q-018-S1.json",
    "version": 1
   },
   {
@@ -3247,7 +3851,7 @@
    "open_questions": [
     "Persistence of true early-down success versus third-down conversion with play-level down data [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261219T0408Z-Q-014.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261219T0408Z-Q-014.json",
    "version": 1
   },
   {
@@ -3317,7 +3921,7 @@
    "open_questions": [
     "Why the weight shifted between eras (2016-2020 vs 2021-2026) is untested."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261219T0010Z-Q-021.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261219T0010Z-Q-021.json",
    "version": 1
   },
   {
@@ -3435,7 +4039,7 @@
     "2027 membership of the ACC, Big Ten, Big 12, MAC, CUSA, Pac-12 and independents on official pages [U].",
     "2027 FBS postseason eligibility of transitioning programs [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261217T0408Z-Q-027.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261217T0408Z-Q-027.json",
    "version": 1
   },
   {
@@ -3516,7 +4120,7 @@
     "How much of the movement toward talent is new talent arriving (recruits, transfers) versus development of returning players [U].",
     "Whether the pattern holds in the 2025-2026 transfer-portal era, which this design cannot reach [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261216T1208Z-Q-017.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261216T1208Z-Q-017.json",
    "version": 1
   },
   {
@@ -3602,7 +4206,7 @@
     "A direct early-down test needs play-level down data, which the retained team-game rows lack.",
     "Whether sack havoc and stuff havoc act differently on struggling offenses is untested (combined here)."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261216T0812Z-Q-020.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261216T0812Z-Q-020.json",
    "version": 1
   },
   {
@@ -3688,7 +4292,7 @@
     "Early-down dropback share interaction [U].",
     "Whether the era difference (2016-2020 vs later) is real or noise [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261216T0408Z-Q-013.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261216T0408Z-Q-013.json",
    "version": 1
   },
   {
@@ -3768,7 +4372,7 @@
     "Whether the underdog explosive route is mainly passing or rushing explosives is untested.",
     "How much of underdog wins with neither edge is turnovers or special teams is unmeasured here."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261216T0010Z-Q-012.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261216T0010Z-Q-012.json",
    "version": 1
   },
   {
@@ -3886,7 +4490,7 @@
     "Share of forecast misses due to field position and special teams [U].",
     "Whether the turnover component of misses is forecastable pregame or behaves as noise [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261215T2010Z-Q-018.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261215T2010Z-Q-018.json",
    "version": 1
   },
   {
@@ -3958,7 +4562,7 @@
     "Whether an opponent-adjusted unit edge, or a large-mismatch threshold, adds beyond overall efficiency is untested.",
     "Whether the validation-season variation in T1 (0.07 to 0.22) reflects a real change or noise is not assessed."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261215T1613Z-Q-011.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261215T1613Z-Q-011.json",
    "version": 1
   },
   {
@@ -4033,7 +4637,7 @@
    "open_questions": [
     "Whether game-state-adjusted all-game run share (as in Q-007) predicts next-season close-game share better than raw full-season share is [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261215T1212Z-Q-001-S1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261215T1212Z-Q-001-S1.json",
    "version": 1
   },
   {
@@ -4102,7 +4706,7 @@
     "Iowa is not in the institution directory: bigten.org returned an advertising interstitial on every route tried (3 requests), so no official conference page linking hawkeyesports.com to Iowa was read.",
     "Lester's start year as Iowa coordinator (reported 2024 at P level) is not verified."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261215T0810Z-Q-009-N1.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261215T0810Z-Q-009-N1.json",
    "version": 1
   },
   {
@@ -4190,7 +4794,7 @@
     "The cause of Iowa's shift (offensive coordinator, quarterback, line personnel) is [U]; Iowa's 2026 offensive coordinator remains unverified at V level.",
     "Whether the shift persists in Iowa's 2026 CFP game is for evaluation only (R-POST), after the game."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261215T0412Z-Q-007.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261215T0412Z-Q-007.json",
    "version": 1
   },
   {
@@ -4266,7 +4870,7 @@
     "Whether year-3 tempo holds the year-2 level for new staffs is [U] (needs year 3 <= 2024; untested).",
     "How much of the continuing-coach swings are coordinator changes is [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261214T2013Z-Q-005.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261214T2013Z-Q-005.json",
    "version": 1
   },
   {
@@ -4341,7 +4945,7 @@
     "Returning defensive production and defensive-coordinator continuity are not held; whether either explains run-defense persistence better than blue-chip share is [U].",
     "Whether the -8 year-1 run-defense level cost recovers in year 2 under the same staff was not tested here."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261214T1610Z-Q-003.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261214T1610Z-Q-003.json",
    "version": 1
   },
   {
@@ -4421,7 +5025,7 @@
     "Defensive selection: whether adding regular-season defensive quality to the survival model changes the gain is [U] (season_table yields offense only).",
     "Voluntary departures of successful coaches cannot be separated from firings without coach identities [U]."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261214T0815Z-Q-004.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261214T0815Z-Q-004.json",
    "version": 1
   },
   {
@@ -4525,7 +5129,7 @@
     "Whether a game-state model with possession-level margins (no play-by-play held) would reduce the noise share is [U].",
     "Q-001 cannot test 2025->2026 stability because 2025 game-level results are reserved; the newest same-coach pair here is 2023->2024."
    ],
-   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/400f3b556f550c9b826a19c8ef629cc7c8df0ce4/research/autonomous/cycles/C-20261214T0202Z-Q-001.json",
+   "record_url": "https://github.com/landrumc16/cfb-research-journal/blob/6b0c921ae6f4afc7ab200bc310064ecadf52b52d/research/autonomous/cycles/C-20261214T0202Z-Q-001.json",
    "version": 1
   }
  ],
@@ -4600,11 +5204,11 @@
    "reason": "fails the governance checker: data: data/knowledge/acquired/games-2015.json does not exist"
   },
   {
-   "id": "C-20261230T0808Z-Q-055",
+   "id": "C-20261231T1608Z-Q-061",
    "reason": "awaiting independent review (researcher_finding)"
   },
   {
-   "id": "C-20261230T1212Z-Q-056",
+   "id": "C-20270101T0008Z-Q-062",
    "reason": "awaiting independent review (researcher_finding)"
   }
  ],

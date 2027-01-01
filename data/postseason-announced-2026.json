@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-30T04:29:40.718608+00:00",
+ "retrieved_at": "2026-12-31T23:53:34.614905+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -20,15 +20,23 @@
    "sources": [
     {
      "publisher": "https://goarmywestpoint.com",
-     "url": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Army"
     },
     {
      "publisher": "https://navysports.com",
-     "url": "https://navysports.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://navysports.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Navy"
     },
     {
      "publisher": "https://theamerican.org",
-     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Navy"
+    },
+    {
+     "publisher": "https://theamerican.org",
+     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Army"
     }
    ]
   },
@@ -43,19 +51,23 @@
    "sources": [
     {
      "publisher": "https://ksuowls.com",
-     "url": "https://ksuowls.com/calendar.ashx/calendar.ics?sport_id=20"
+     "url": "https://ksuowls.com/calendar.ashx/calendar.ics?sport_id=20",
+     "entry": "Kennesaw State"
     },
     {
      "publisher": "https://tulsahurricane.com",
-     "url": "https://tulsahurricane.com/calendar.ashx/calendar.ics?sport_id=1"
+     "url": "https://tulsahurricane.com/calendar.ashx/calendar.ics?sport_id=1",
+     "entry": "Tulsa"
     },
     {
      "publisher": "https://theamerican.org",
-     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Tulsa"
     },
     {
      "publisher": "https://conferenceusa.com",
-     "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Kennesaw State"
     }
    ]
   },
@@ -70,15 +82,18 @@
    "sources": [
     {
      "publisher": "https://ubbulls.com",
-     "url": "https://ubbulls.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://ubbulls.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Buffalo"
     },
     {
      "publisher": "https://meangreensports.com",
-     "url": "https://meangreensports.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://meangreensports.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "North Texas"
     },
     {
      "publisher": "https://getsomemaction.com",
-     "url": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Buffalo"
     }
    ]
   },
@@ -93,19 +108,23 @@
    "sources": [
     {
      "publisher": "https://gobulldogs.com",
-     "url": "https://gobulldogs.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://gobulldogs.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Fresno State"
     },
     {
      "publisher": "https://usajaguars.com",
-     "url": "https://usajaguars.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://usajaguars.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "South Alabama"
     },
     {
      "publisher": "https://pac-12.com",
-     "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Fresno State"
     },
     {
      "publisher": "https://sunbeltsports.org",
-     "url": "https://sunbeltsports.org/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://sunbeltsports.org/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "South Alabama"
     }
    ]
   },
@@ -120,15 +139,18 @@
    "sources": [
     {
      "publisher": "https://fausports.com",
-     "url": "https://fausports.com/calendar.ashx/calendar.ics?sport_id=5"
+     "url": "https://fausports.com/calendar.ashx/calendar.ics?sport_id=5",
+     "entry": "Florida Atlantic"
     },
     {
      "publisher": "https://uconnhuskies.com",
-     "url": "https://uconnhuskies.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://uconnhuskies.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "UConn"
     },
     {
      "publisher": "https://theamerican.org",
-     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Florida Atlantic"
     }
    ]
   },
@@ -143,11 +165,13 @@
    "sources": [
     {
      "publisher": "https://rolltide.com",
-     "url": "https://rolltide.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://rolltide.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Alabama"
     },
     {
      "publisher": "https://big12sports.com",
-     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Cincinnati"
     }
    ]
   },
@@ -162,26 +186,39 @@
    "sources": [
     {
      "publisher": "https://iuhoosiers.com",
-     "url": "https://iuhoosiers.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://iuhoosiers.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Indiana"
     },
     {
      "publisher": "https://big12sports.com",
-     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "BYU"
+    },
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Indiana"
     }
    ]
   },
   {
-   "home": "Iowa",
-   "away": "Tennessee",
-   "neutral_site": true,
+   "home": "Tennessee",
+   "away": "Iowa",
+   "neutral_site": false,
    "start_date": "2026-12-19T17:00:00Z",
    "venue": "Knoxville, Tenn., Neyland Stadium",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://utsports.com",
-     "url": "https://utsports.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://utsports.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Tennessee"
+    },
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Iowa"
     }
    ]
   },
@@ -196,15 +233,18 @@
    "sources": [
     {
      "publisher": "https://broncosports.com",
-     "url": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://broncosports.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Boise State"
     },
     {
      "publisher": "https://texaslonghorns.com",
-     "url": "https://texaslonghorns.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://texaslonghorns.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Texas"
     },
     {
      "publisher": "https://pac-12.com",
-     "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Boise State"
     }
    ]
   },
@@ -219,15 +259,18 @@
    "sources": [
     {
      "publisher": "https://texastech.com",
-     "url": "https://texastech.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://texastech.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Texas Tech"
     },
     {
      "publisher": "https://theacc.com",
-     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Miami (FL)"
     },
     {
      "publisher": "https://big12sports.com",
-     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Texas Tech"
     }
    ]
   },
@@ -242,19 +285,23 @@
    "sources": [
     {
      "publisher": "https://appstatesports.com",
-     "url": "https://appstatesports.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://appstatesports.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Appalachian State"
     },
     {
      "publisher": "https://goblueraiders.com",
-     "url": "https://goblueraiders.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://goblueraiders.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Middle Tennessee"
     },
     {
      "publisher": "https://conferenceusa.com",
-     "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Middle Tennessee"
     },
     {
      "publisher": "https://sunbeltsports.org",
-     "url": "https://sunbeltsports.org/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://sunbeltsports.org/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Appalachian State"
     }
    ]
   },
@@ -269,19 +316,23 @@
    "sources": [
     {
      "publisher": "https://txst.com",
-     "url": "https://txst.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://txst.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Texas State"
     },
     {
      "publisher": "https://wmubroncos.com",
-     "url": "https://wmubroncos.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://wmubroncos.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Western Michigan"
     },
     {
      "publisher": "https://getsomemaction.com",
-     "url": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Western Michigan"
     },
     {
      "publisher": "https://pac-12.com",
-     "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Texas State"
     }
    ]
   },
@@ -296,7 +347,8 @@
    "sources": [
     {
      "publisher": "https://getsomemaction.com",
-     "url": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Miami (FL)"
     }
    ]
   },
@@ -311,15 +363,18 @@
    "sources": [
     {
      "publisher": "https://bluehens.com",
-     "url": "https://bluehens.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://bluehens.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Delaware"
     },
     {
      "publisher": "https://miamiredhawks.com",
-     "url": "https://miamiredhawks.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://miamiredhawks.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Miami (OH)"
     },
     {
      "publisher": "https://conferenceusa.com",
-     "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Delaware"
     }
    ]
   },
@@ -334,19 +389,23 @@
    "sources": [
     {
      "publisher": "https://gseagles.com",
-     "url": "https://gseagles.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://gseagles.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Georgia Southern"
     },
     {
      "publisher": "https://utrockets.com",
-     "url": "https://utrockets.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://utrockets.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Toledo"
     },
     {
      "publisher": "https://getsomemaction.com",
-     "url": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Toledo"
     },
     {
      "publisher": "https://sunbeltsports.org",
-     "url": "https://sunbeltsports.org/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://sunbeltsports.org/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Georgia Southern"
     }
    ]
   },
@@ -361,11 +420,18 @@
    "sources": [
     {
      "publisher": "https://gohuskies.com",
-     "url": "https://gohuskies.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://gohuskies.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Washington"
     },
     {
      "publisher": "https://big12sports.com",
-     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Arizona State"
+    },
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Washington"
     }
    ]
   },
@@ -380,19 +446,23 @@
    "sources": [
     {
      "publisher": "https://jaxstatesports.com",
-     "url": "https://jaxstatesports.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://jaxstatesports.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Jacksonville State"
     },
     {
      "publisher": "https://ragincajuns.com",
-     "url": "https://ragincajuns.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://ragincajuns.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Louisiana"
     },
     {
      "publisher": "https://conferenceusa.com",
-     "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Jacksonville State"
     },
     {
      "publisher": "https://sunbeltsports.org",
-     "url": "https://sunbeltsports.org/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://sunbeltsports.org/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Louisiana"
     }
    ]
   },
@@ -407,15 +477,18 @@
    "sources": [
     {
      "publisher": "https://goairforcefalcons.com",
-     "url": "https://goairforcefalcons.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://goairforcefalcons.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Air Force"
     },
     {
      "publisher": "https://theamerican.org",
-     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "UTSA"
     },
     {
      "publisher": "https://themw.com",
-     "url": "https://themw.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://themw.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Air Force"
     }
    ]
   },
@@ -430,15 +503,18 @@
    "sources": [
     {
      "publisher": "https://osubeavers.com",
-     "url": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://osubeavers.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Oregon State"
     },
     {
      "publisher": "https://theacc.com",
-     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Stanford"
     },
     {
      "publisher": "https://pac-12.com",
-     "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Oregon State"
     }
    ]
   },
@@ -453,15 +529,18 @@
    "sources": [
     {
      "publisher": "https://libertyflames.com",
-     "url": "https://libertyflames.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://libertyflames.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Liberty"
     },
     {
      "publisher": "https://conferenceusa.com",
-     "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://conferenceusa.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Liberty"
     },
     {
      "publisher": "https://themw.com",
-     "url": "https://themw.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://themw.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "New Mexico"
     }
    ]
   },
@@ -476,19 +555,23 @@
    "sources": [
     {
      "publisher": "https://tulanegreenwave.com",
-     "url": "https://tulanegreenwave.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://tulanegreenwave.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Tulane"
     },
     {
      "publisher": "https://gowyo.com",
-     "url": "https://gowyo.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://gowyo.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Wyoming"
     },
     {
      "publisher": "https://theamerican.org",
-     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Tulane"
     },
     {
      "publisher": "https://themw.com",
-     "url": "https://themw.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://themw.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Wyoming"
     }
    ]
   },
@@ -503,15 +586,18 @@
    "sources": [
     {
      "publisher": "https://unlvrebels.com",
-     "url": "https://unlvrebels.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://unlvrebels.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "UNLV"
     },
     {
      "publisher": "https://themw.com",
-     "url": "https://themw.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://themw.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "UNLV"
     },
     {
      "publisher": "https://pac-12.com",
-     "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://pac-12.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "San Diego State"
     }
    ]
   },
@@ -522,11 +608,17 @@
    "start_date": "2026-12-26T17:00:00Z",
    "venue": "Bronx, N.Y. / Bad Boy Mowers Pinstripe Bowl",
    "label": "",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://theacc.com",
-     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Virginia"
+    },
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Northwestern"
     }
    ]
   },
@@ -541,19 +633,23 @@
    "sources": [
     {
      "publisher": "https://jmusports.com",
-     "url": "https://jmusports.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://jmusports.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "James Madison"
     },
     {
      "publisher": "https://pittsburghpanthers.com",
-     "url": "https://pittsburghpanthers.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://pittsburghpanthers.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Pittsburgh"
     },
     {
      "publisher": "https://theacc.com",
-     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Pittsburgh"
     },
     {
      "publisher": "https://sunbeltsports.org",
-     "url": "https://sunbeltsports.org/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://sunbeltsports.org/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "James Madison"
     }
    ]
   },
@@ -568,15 +664,23 @@
    "sources": [
     {
      "publisher": "https://fightingillini.com",
-     "url": "https://fightingillini.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://fightingillini.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Illinois"
     },
     {
      "publisher": "https://goheels.com",
-     "url": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://goheels.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "North Carolina"
     },
     {
      "publisher": "https://theacc.com",
-     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "North Carolina"
+    },
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Illinois"
     }
    ]
   },
@@ -591,19 +695,23 @@
    "sources": [
     {
      "publisher": "https://cmuchippewas.com",
-     "url": "https://cmuchippewas.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://cmuchippewas.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Central Michigan"
     },
     {
      "publisher": "https://herdzone.com",
-     "url": "https://herdzone.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://herdzone.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Marshall"
     },
     {
      "publisher": "https://getsomemaction.com",
-     "url": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Central Michigan"
     },
     {
      "publisher": "https://sunbeltsports.org",
-     "url": "https://sunbeltsports.org/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://sunbeltsports.org/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Marshall"
     }
    ]
   },
@@ -618,11 +726,18 @@
    "sources": [
     {
      "publisher": "https://gophersports.com",
-     "url": "https://gophersports.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://gophersports.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Minnesota"
     },
     {
      "publisher": "https://big12sports.com",
-     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "UCF"
+    },
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Minnesota"
     }
    ]
   },
@@ -637,15 +752,18 @@
    "sources": [
     {
      "publisher": "https://goarmywestpoint.com",
-     "url": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://goarmywestpoint.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Army"
     },
     {
      "publisher": "https://theacc.com",
-     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Virginia Tech"
     },
     {
      "publisher": "https://theamerican.org",
-     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Army"
     }
    ]
   },
@@ -660,19 +778,23 @@
    "sources": [
     {
      "publisher": "https://arizonawildcats.com",
-     "url": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://arizonawildcats.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Arizona"
     },
     {
      "publisher": "https://goduke.com",
-     "url": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5"
+     "url": "https://goduke.com/calendar.ashx/calendar.ics?sport_id=5",
+     "entry": "Duke"
     },
     {
      "publisher": "https://theacc.com",
-     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Duke"
     },
     {
      "publisher": "https://big12sports.com",
-     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Arizona"
     }
    ]
   },
@@ -683,15 +805,17 @@
    "start_date": "2026-12-29T19:00:00Z",
    "venue": "Birmingham, Ala., Protective Stadium",
    "label": "",
-   "status": "verified",
+   "status": "pending",
    "sources": [
     {
      "publisher": "https://ecupirates.com",
-     "url": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://ecupirates.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "East Carolina"
     },
     {
      "publisher": "https://theamerican.org",
-     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://theamerican.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "East Carolina"
     }
    ]
   },
@@ -706,15 +830,34 @@
    "sources": [
     {
      "publisher": "https://okstate.com",
-     "url": "https://okstate.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://okstate.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Oklahoma State"
     },
     {
      "publisher": "https://theacc.com",
-     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Clemson"
     },
     {
      "publisher": "https://big12sports.com",
-     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Oklahoma State"
+    }
+   ]
+  },
+  {
+   "home": "Kentucky",
+   "away": "Penn State",
+   "neutral_site": true,
+   "start_date": "2026-12-30T00:00:00Z",
+   "venue": "",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Penn State"
     }
    ]
   },
@@ -729,11 +872,18 @@
    "sources": [
     {
      "publisher": "https://uhcougars.com",
-     "url": "https://uhcougars.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://uhcougars.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Houston"
     },
     {
      "publisher": "https://big12sports.com",
-     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Houston"
+    },
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Oregon"
     }
    ]
   },
@@ -744,15 +894,17 @@
    "start_date": "2026-12-30T16:30:00Z",
    "venue": "Jacksonville, Fla.",
    "label": "",
-   "status": "verified",
+   "status": "pending",
    "sources": [
     {
      "publisher": "https://gocards.com",
-     "url": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://gocards.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Louisville"
     },
     {
      "publisher": "https://theacc.com",
-     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Louisville"
     }
    ]
   },
@@ -767,15 +919,18 @@
    "sources": [
     {
      "publisher": "https://utahutes.com",
-     "url": "https://utahutes.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://utahutes.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Utah"
     },
     {
      "publisher": "https://theacc.com",
-     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Miami (FL)"
     },
     {
      "publisher": "https://big12sports.com",
-     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Utah"
     }
    ]
   },
@@ -786,11 +941,17 @@
    "start_date": "2026-12-31T17:00:00Z",
    "venue": "Tampa, Fla. / Raymond James Stadium",
    "label": "ReliaQuest Bowl",
-   "status": "pending",
+   "status": "verified",
    "sources": [
     {
      "publisher": "https://floridagators.com",
-     "url": "https://floridagators.com/calendar.ashx/calendar.ics?sport_id=24"
+     "url": "https://floridagators.com/calendar.ashx/calendar.ics?sport_id=24",
+     "entry": "Florida"
+    },
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Nebraska"
     }
    ]
   },
@@ -805,11 +966,18 @@
    "sources": [
     {
      "publisher": "https://smumustangs.com",
-     "url": "https://smumustangs.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://smumustangs.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "SMU"
     },
     {
      "publisher": "https://theacc.com",
-     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "SMU"
+    },
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "UCLA"
     }
    ]
   },
@@ -824,11 +992,18 @@
    "sources": [
     {
      "publisher": "https://olemisssports.com",
-     "url": "https://olemisssports.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://olemisssports.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Ole Miss"
     },
     {
      "publisher": "https://usctrojans.com",
-     "url": "https://usctrojans.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://usctrojans.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "USC"
+    },
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "USC"
     }
    ]
   },
@@ -839,15 +1014,33 @@
    "start_date": "2027-01-01T00:30:00Z",
    "venue": "Houston, Texas",
    "label": "",
-   "status": "verified",
+   "status": "pending",
    "sources": [
     {
      "publisher": "https://baylorbears.com",
-     "url": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://baylorbears.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Baylor"
     },
     {
      "publisher": "https://big12sports.com",
-     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Baylor"
+    }
+   ]
+  },
+  {
+   "home": "Iowa",
+   "away": "Notre Dame",
+   "neutral_site": true,
+   "start_date": "2027-01-01T16:00:00Z",
+   "venue": "AT&T Stadium | Arlington, TX",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Iowa"
     }
    ]
   },
@@ -862,7 +1055,8 @@
    "sources": [
     {
      "publisher": "https://big12sports.com",
-     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "BYU"
     }
    ]
   },
@@ -877,15 +1071,18 @@
    "sources": [
     {
      "publisher": "https://texaslonghorns.com",
-     "url": "https://texaslonghorns.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://texaslonghorns.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Texas"
     },
     {
      "publisher": "https://godeacs.com",
-     "url": "https://godeacs.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://godeacs.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Wake Forest"
     },
     {
      "publisher": "https://theacc.com",
-     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Wake Forest"
     }
    ]
   },
@@ -900,11 +1097,18 @@
    "sources": [
     {
      "publisher": "https://soonersports.com",
-     "url": "https://soonersports.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://soonersports.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Oklahoma"
     },
     {
      "publisher": "https://uwbadgers.com",
-     "url": "https://uwbadgers.com/calendar.ashx/calendar.ics?sport_id=1"
+     "url": "https://uwbadgers.com/calendar.ashx/calendar.ics?sport_id=1",
+     "entry": "Wisconsin"
+    },
+    {
+     "publisher": "https://bigten.org",
+     "url": "https://bigten.org/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Wisconsin"
     }
    ]
   },
@@ -915,15 +1119,17 @@
    "start_date": "2027-01-02T20:30:00Z",
    "venue": "Dallas, Texas, Gerald J. Ford Stadium",
    "label": "",
-   "status": "verified",
+   "status": "pending",
    "sources": [
     {
      "publisher": "https://latechsports.com",
-     "url": "https://latechsports.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://latechsports.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Louisiana Tech"
     },
     {
      "publisher": "https://sunbeltsports.org",
-     "url": "https://sunbeltsports.org/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://sunbeltsports.org/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Louisiana Tech"
     }
    ]
   },
@@ -938,19 +1144,23 @@
    "sources": [
     {
      "publisher": "https://gobison.com",
-     "url": "https://gobison.com/calendar.ashx/calendar.ics?sport_id=2"
+     "url": "https://gobison.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "North Dakota State"
     },
     {
      "publisher": "https://ohiobobcats.com",
-     "url": "https://ohiobobcats.com/calendar.ashx/calendar.ics?sport_id=3"
+     "url": "https://ohiobobcats.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Ohio"
     },
     {
      "publisher": "https://getsomemaction.com",
-     "url": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://getsomemaction.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Ohio"
     },
     {
      "publisher": "https://themw.com",
-     "url": "https://themw.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://themw.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "North Dakota State"
     }
    ]
   },
@@ -961,15 +1171,38 @@
    "start_date": "2027-01-03T00:30:00Z",
    "venue": "Memphis, Tenn.",
    "label": "",
-   "status": "verified",
+   "status": "pending",
    "sources": [
     {
      "publisher": "https://cyclones.com",
-     "url": "https://cyclones.com/calendar.ashx/calendar.ics?sport_id=1"
+     "url": "https://cyclones.com/calendar.ashx/calendar.ics?sport_id=1",
+     "entry": "Iowa State"
     },
     {
      "publisher": "https://big12sports.com",
-     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4"
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Iowa State"
+    }
+   ]
+  },
+  {
+   "home": "Notre Dame",
+   "away": "Utah",
+   "neutral_site": true,
+   "start_date": "2027-01-16T00:30:00Z",
+   "venue": "New Orleans, La. / Caesars Superdome",
+   "label": "",
+   "status": "pending",
+   "sources": [
+    {
+     "publisher": "https://utahutes.com",
+     "url": "https://utahutes.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Utah"
+    },
+    {
+     "publisher": "https://big12sports.com",
+     "url": "https://big12sports.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Utah"
     }
    ]
   }

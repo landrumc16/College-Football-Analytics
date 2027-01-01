@@ -1,0 +1,668 @@
+{
+ "schema": "v10-data-quality-exposure/1",
+ "integrity_report": "research/retrospective/data-integrity.json",
+ "integrity_sha256": "f87edcb234aa92362a22a0c664b3554371eca64abe5fed70faec8ef8ba7f7fbd",
+ "integrity_generated_at": "2026-12-30T22:20:51+00:00",
+ "material_share": 0.01,
+ "material_size": {
+  "epa_missing": "at least 5% of the team-game's plays without EPA",
+  "drive_points_exceed_score": "drive points exceed the final score by a touchdown or more"
+ },
+ "note": "Recorded discrepancies, not proven errors. Committed study results are unchanged; corrections are new versions. Lookup per metric: data_integrity.limitations(metric, report).",
+ "material": [
+  "R2",
+  "R3",
+  "R15"
+ ],
+ "studies": [
+  {
+   "id": "R1",
+   "title": "Momentum and Future Performance",
+   "reads": "last-four-game EPA trend beside the rating gap",
+   "metrics": [
+    "epa",
+    "results"
+   ],
+   "seasons": [
+    2016,
+    2026
+   ],
+   "checks": [
+    "epa_missing",
+    "independent_final_conflict",
+    "no_play_by_play",
+    "play_by_play_gap",
+    "score_pair_mismatch"
+   ],
+   "affected_team_games": 1648,
+   "team_games": 19068,
+   "affected_share": 0.08643,
+   "material_size_team_games": 118,
+   "material_size_share": 0.00619,
+   "material_size_team_seasons": 113,
+   "by_check": {
+    "epa_missing": 1598,
+    "no_play_by_play": 50
+   },
+   "material_size_by_check": {
+    "epa_missing": 68,
+    "no_play_by_play": 50
+   },
+   "material_size_by_season": {
+    "2016": 34,
+    "2017": 16,
+    "2018": 7,
+    "2019": 3,
+    "2020": 5,
+    "2021": 13,
+    "2022": 6,
+    "2023": 7,
+    "2024": 12,
+    "2025": 7,
+    "2026": 8
+   },
+   "definition_differences": [
+    "sacks"
+   ],
+   "unresolved_conflicts": 0,
+   "ratings_input_findings": [],
+   "material": false,
+   "action": "none: exposure below the materiality threshold"
+  },
+  {
+   "id": "R2",
+   "title": "Opponent-Adjusted Offense and Defense",
+   "reads": "opponent-adjusted EPA, success rate, points per drive, red zone, sacks",
+   "metrics": [
+    "epa",
+    "success_rate",
+    "points_per_drive",
+    "red_zone",
+    "plays",
+    "results"
+   ],
+   "seasons": [
+    2016,
+    2026
+   ],
+   "checks": [
+    "drive_points_exceed_score",
+    "epa_missing",
+    "independent_final_conflict",
+    "no_drives",
+    "no_play_by_play",
+    "play_by_play_gap",
+    "score_pair_mismatch"
+   ],
+   "affected_team_games": 2045,
+   "team_games": 19068,
+   "affected_share": 0.10725,
+   "material_size_team_games": 388,
+   "material_size_share": 0.02035,
+   "material_size_team_seasons": 323,
+   "by_check": {
+    "drive_points_exceed_score": 475,
+    "epa_missing": 1598,
+    "no_drives": 50,
+    "no_play_by_play": 50
+   },
+   "material_size_by_check": {
+    "drive_points_exceed_score": 274,
+    "epa_missing": 68,
+    "no_drives": 50,
+    "no_play_by_play": 50
+   },
+   "material_size_by_season": {
+    "2016": 39,
+    "2017": 20,
+    "2018": 7,
+    "2019": 5,
+    "2020": 8,
+    "2021": 51,
+    "2022": 55,
+    "2023": 19,
+    "2024": 24,
+    "2025": 91,
+    "2026": 69
+   },
+   "definition_differences": [
+    "plays",
+    "red_zone",
+    "rushing_attempts",
+    "sacks"
+   ],
+   "unresolved_conflicts": 0,
+   "ratings_input_findings": [],
+   "material": true,
+   "action": "sensitivity re-run excluding the affected team-games, registered as a new version beside the original result",
+   "sensitivity": {
+    "file": "research/v10/sensitivity/R2-data-quality-1.json",
+    "rows_excluded": 1575,
+    "conclusion_changed": false,
+    "finding_changed": true
+   }
+  },
+  {
+   "id": "R3",
+   "title": "Upset Characteristics",
+   "reads": "underdog traits from the adjusted measures",
+   "metrics": [
+    "epa",
+    "success_rate",
+    "points_per_drive",
+    "red_zone",
+    "plays",
+    "results"
+   ],
+   "seasons": [
+    2016,
+    2026
+   ],
+   "checks": [
+    "drive_points_exceed_score",
+    "epa_missing",
+    "independent_final_conflict",
+    "no_drives",
+    "no_play_by_play",
+    "play_by_play_gap",
+    "score_pair_mismatch"
+   ],
+   "affected_team_games": 2045,
+   "team_games": 19068,
+   "affected_share": 0.10725,
+   "material_size_team_games": 388,
+   "material_size_share": 0.02035,
+   "material_size_team_seasons": 323,
+   "by_check": {
+    "drive_points_exceed_score": 475,
+    "epa_missing": 1598,
+    "no_drives": 50,
+    "no_play_by_play": 50
+   },
+   "material_size_by_check": {
+    "drive_points_exceed_score": 274,
+    "epa_missing": 68,
+    "no_drives": 50,
+    "no_play_by_play": 50
+   },
+   "material_size_by_season": {
+    "2016": 39,
+    "2017": 20,
+    "2018": 7,
+    "2019": 5,
+    "2020": 8,
+    "2021": 51,
+    "2022": 55,
+    "2023": 19,
+    "2024": 24,
+    "2025": 91,
+    "2026": 69
+   },
+   "definition_differences": [
+    "plays",
+    "red_zone",
+    "rushing_attempts",
+    "sacks"
+   ],
+   "unresolved_conflicts": 0,
+   "ratings_input_findings": [],
+   "material": true,
+   "action": "sensitivity re-run excluding the affected team-games, registered as a new version beside the original result",
+   "sensitivity": {
+    "file": "research/v10/sensitivity/R3-data-quality-1.json",
+    "rows_excluded": 1575,
+    "conclusion_changed": false,
+    "finding_changed": true
+   }
+  },
+  {
+   "id": "R4",
+   "title": "Championship-Caliber Profiles",
+   "reads": "mid-season adjusted EPA units and AP finish",
+   "metrics": [
+    "epa",
+    "results"
+   ],
+   "seasons": [
+    2016,
+    2026
+   ],
+   "checks": [
+    "epa_missing",
+    "independent_final_conflict",
+    "no_play_by_play",
+    "play_by_play_gap",
+    "score_pair_mismatch"
+   ],
+   "affected_team_games": 1648,
+   "team_games": 19068,
+   "affected_share": 0.08643,
+   "material_size_team_games": 118,
+   "material_size_share": 0.00619,
+   "material_size_team_seasons": 113,
+   "by_check": {
+    "epa_missing": 1598,
+    "no_play_by_play": 50
+   },
+   "material_size_by_check": {
+    "epa_missing": 68,
+    "no_play_by_play": 50
+   },
+   "material_size_by_season": {
+    "2016": 34,
+    "2017": 16,
+    "2018": 7,
+    "2019": 3,
+    "2020": 5,
+    "2021": 13,
+    "2022": 6,
+    "2023": 7,
+    "2024": 12,
+    "2025": 7,
+    "2026": 8
+   },
+   "definition_differences": [
+    "sacks"
+   ],
+   "unresolved_conflicts": 0,
+   "ratings_input_findings": [],
+   "material": false,
+   "action": "none: exposure below the materiality threshold"
+  },
+  {
+   "id": "R5",
+   "title": "Turnover and Close-Game Sustainability",
+   "reads": "turnover margin and close-game records",
+   "metrics": [
+    "results"
+   ],
+   "seasons": [
+    2016,
+    2026
+   ],
+   "checks": [
+    "independent_final_conflict",
+    "score_pair_mismatch"
+   ],
+   "affected_team_games": 0,
+   "team_games": 19068,
+   "affected_share": 0.0,
+   "material_size_team_games": 0,
+   "material_size_share": 0.0,
+   "material_size_team_seasons": 0,
+   "by_check": {},
+   "material_size_by_check": {},
+   "material_size_by_season": {},
+   "definition_differences": [],
+   "unresolved_conflicts": 0,
+   "ratings_input_findings": [],
+   "material": false,
+   "action": "none: exposure below the materiality threshold"
+  },
+  {
+   "id": "R6",
+   "title": "Matchup Compatibility",
+   "reads": "pass and rush vulnerability interactions",
+   "metrics": [
+    "epa",
+    "success_rate",
+    "plays",
+    "results"
+   ],
+   "seasons": [
+    2016,
+    2026
+   ],
+   "checks": [
+    "epa_missing",
+    "independent_final_conflict",
+    "no_play_by_play",
+    "play_by_play_gap",
+    "score_pair_mismatch"
+   ],
+   "affected_team_games": 1648,
+   "team_games": 19068,
+   "affected_share": 0.08643,
+   "material_size_team_games": 118,
+   "material_size_share": 0.00619,
+   "material_size_team_seasons": 113,
+   "by_check": {
+    "epa_missing": 1598,
+    "no_play_by_play": 50
+   },
+   "material_size_by_check": {
+    "epa_missing": 68,
+    "no_play_by_play": 50
+   },
+   "material_size_by_season": {
+    "2016": 34,
+    "2017": 16,
+    "2018": 7,
+    "2019": 3,
+    "2020": 5,
+    "2021": 13,
+    "2022": 6,
+    "2023": 7,
+    "2024": 12,
+    "2025": 7,
+    "2026": 8
+   },
+   "definition_differences": [
+    "plays",
+    "rushing_attempts",
+    "sacks"
+   ],
+   "unresolved_conflicts": 0,
+   "ratings_input_findings": [],
+   "material": false,
+   "action": "none: exposure below the materiality threshold"
+  },
+  {
+   "id": "R7",
+   "title": "Emerging Programs",
+   "reads": "team-season records",
+   "metrics": [
+    "results"
+   ],
+   "seasons": [
+    2016,
+    2025
+   ],
+   "checks": [
+    "independent_final_conflict",
+    "score_pair_mismatch"
+   ],
+   "affected_team_games": 0,
+   "team_games": 17266,
+   "affected_share": 0.0,
+   "material_size_team_games": 0,
+   "material_size_share": 0.0,
+   "material_size_team_seasons": 0,
+   "by_check": {},
+   "material_size_by_check": {},
+   "material_size_by_season": {},
+   "definition_differences": [],
+   "unresolved_conflicts": 0,
+   "ratings_input_findings": [],
+   "material": false,
+   "action": "none: exposure below the materiality threshold"
+  },
+  {
+   "id": "R8",
+   "title": "Regression and Decline",
+   "reads": "team-season records",
+   "metrics": [
+    "results"
+   ],
+   "seasons": [
+    2016,
+    2025
+   ],
+   "checks": [
+    "independent_final_conflict",
+    "score_pair_mismatch"
+   ],
+   "affected_team_games": 0,
+   "team_games": 17266,
+   "affected_share": 0.0,
+   "material_size_team_games": 0,
+   "material_size_share": 0.0,
+   "material_size_team_seasons": 0,
+   "by_check": {},
+   "material_size_by_check": {},
+   "material_size_by_season": {},
+   "definition_differences": [],
+   "unresolved_conflicts": 0,
+   "ratings_input_findings": [],
+   "material": false,
+   "action": "none: exposure below the materiality threshold"
+  },
+  {
+   "id": "R9",
+   "title": "Calibration",
+   "reads": "rating-gap probabilities against outcomes",
+   "metrics": [
+    "results"
+   ],
+   "seasons": [
+    2016,
+    2026
+   ],
+   "checks": [
+    "independent_final_conflict",
+    "score_pair_mismatch"
+   ],
+   "affected_team_games": 0,
+   "team_games": 19068,
+   "affected_share": 0.0,
+   "material_size_team_games": 0,
+   "material_size_share": 0.0,
+   "material_size_team_seasons": 0,
+   "by_check": {},
+   "material_size_by_check": {},
+   "material_size_by_season": {},
+   "definition_differences": [],
+   "unresolved_conflicts": 0,
+   "ratings_input_findings": [],
+   "material": false,
+   "action": "none: exposure below the materiality threshold"
+  },
+  {
+   "id": "R10",
+   "title": "Home-Field Advantage",
+   "reads": "margins by site",
+   "metrics": [
+    "results"
+   ],
+   "seasons": [
+    2016,
+    2026
+   ],
+   "checks": [
+    "independent_final_conflict",
+    "score_pair_mismatch"
+   ],
+   "affected_team_games": 0,
+   "team_games": 19068,
+   "affected_share": 0.0,
+   "material_size_team_games": 0,
+   "material_size_share": 0.0,
+   "material_size_team_seasons": 0,
+   "by_check": {},
+   "material_size_by_check": {},
+   "material_size_by_season": {},
+   "definition_differences": [],
+   "unresolved_conflicts": 0,
+   "ratings_input_findings": [],
+   "material": false,
+   "action": "none: exposure below the materiality threshold"
+  },
+  {
+   "id": "R11",
+   "title": "Preseason Expectation vs Outcome",
+   "reads": "preseason AP rank against records",
+   "metrics": [
+    "results"
+   ],
+   "seasons": [
+    2016,
+    2025
+   ],
+   "checks": [
+    "independent_final_conflict",
+    "score_pair_mismatch"
+   ],
+   "affected_team_games": 0,
+   "team_games": 17266,
+   "affected_share": 0.0,
+   "material_size_team_games": 0,
+   "material_size_share": 0.0,
+   "material_size_team_seasons": 0,
+   "by_check": {},
+   "material_size_by_check": {},
+   "material_size_by_season": {},
+   "definition_differences": [],
+   "unresolved_conflicts": 0,
+   "ratings_input_findings": [],
+   "material": false,
+   "action": "none: exposure below the materiality threshold"
+  },
+  {
+   "id": "R12",
+   "title": "Poll Movement",
+   "reads": "AP movement against results",
+   "metrics": [
+    "results"
+   ],
+   "seasons": [
+    2016,
+    2026
+   ],
+   "checks": [
+    "independent_final_conflict",
+    "score_pair_mismatch"
+   ],
+   "affected_team_games": 0,
+   "team_games": 19068,
+   "affected_share": 0.0,
+   "material_size_team_games": 0,
+   "material_size_share": 0.0,
+   "material_size_team_seasons": 0,
+   "by_check": {},
+   "material_size_by_check": {},
+   "material_size_by_season": {},
+   "definition_differences": [],
+   "unresolved_conflicts": 0,
+   "ratings_input_findings": [],
+   "material": false,
+   "action": "none: exposure below the materiality threshold"
+  },
+  {
+   "id": "R13",
+   "title": "Model vs Closing Line",
+   "reads": "model and closing-line margins",
+   "metrics": [
+    "results"
+   ],
+   "seasons": [
+    2016,
+    2026
+   ],
+   "checks": [
+    "independent_final_conflict",
+    "score_pair_mismatch"
+   ],
+   "affected_team_games": 0,
+   "team_games": 19068,
+   "affected_share": 0.0,
+   "material_size_team_games": 0,
+   "material_size_share": 0.0,
+   "material_size_team_seasons": 0,
+   "by_check": {},
+   "material_size_by_check": {},
+   "material_size_by_season": {},
+   "definition_differences": [],
+   "unresolved_conflicts": 0,
+   "ratings_input_findings": [],
+   "material": false,
+   "action": "none: exposure below the materiality threshold"
+  },
+  {
+   "id": "R14",
+   "title": "Personnel Effects",
+   "reads": "returning production against records",
+   "metrics": [
+    "results"
+   ],
+   "seasons": [
+    2016,
+    2025
+   ],
+   "checks": [
+    "independent_final_conflict",
+    "score_pair_mismatch"
+   ],
+   "affected_team_games": 0,
+   "team_games": 17266,
+   "affected_share": 0.0,
+   "material_size_team_games": 0,
+   "material_size_share": 0.0,
+   "material_size_team_seasons": 0,
+   "by_check": {},
+   "material_size_by_check": {},
+   "material_size_by_season": {},
+   "definition_differences": [],
+   "unresolved_conflicts": 0,
+   "ratings_input_findings": [],
+   "material": false,
+   "action": "none: exposure below the materiality threshold"
+  },
+  {
+   "id": "R15",
+   "title": "Combined Opponent-Adjusted Measures (Prospective)",
+   "reads": "combined adjusted measures (prospective, 2027 rows)",
+   "metrics": [
+    "epa",
+    "success_rate",
+    "points_per_drive",
+    "red_zone",
+    "plays",
+    "results"
+   ],
+   "seasons": [
+    2016,
+    2026
+   ],
+   "checks": [
+    "drive_points_exceed_score",
+    "epa_missing",
+    "independent_final_conflict",
+    "no_drives",
+    "no_play_by_play",
+    "play_by_play_gap",
+    "score_pair_mismatch"
+   ],
+   "affected_team_games": 2045,
+   "team_games": 19068,
+   "affected_share": 0.10725,
+   "material_size_team_games": 388,
+   "material_size_share": 0.02035,
+   "material_size_team_seasons": 323,
+   "by_check": {
+    "drive_points_exceed_score": 475,
+    "epa_missing": 1598,
+    "no_drives": 50,
+    "no_play_by_play": 50
+   },
+   "material_size_by_check": {
+    "drive_points_exceed_score": 274,
+    "epa_missing": 68,
+    "no_drives": 50,
+    "no_play_by_play": 50
+   },
+   "material_size_by_season": {
+    "2016": 39,
+    "2017": 20,
+    "2018": 7,
+    "2019": 5,
+    "2020": 8,
+    "2021": 51,
+    "2022": 55,
+    "2023": 19,
+    "2024": 24,
+    "2025": 91,
+    "2026": 69
+   },
+   "definition_differences": [
+    "plays",
+    "red_zone",
+    "rushing_attempts",
+    "sacks"
+   ],
+   "unresolved_conflicts": 0,
+   "ratings_input_findings": [],
+   "material": true,
+   "action": "sensitivity re-run excluding the affected team-games, registered as a new version beside the original result"
+  }
+ ]
+}

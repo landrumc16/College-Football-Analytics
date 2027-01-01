@@ -94,6 +94,16 @@ def main():
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     output = args.output or Path("data") / f"cfbd-{args.season}-games.json"
+    if os.getenv("CFBD_WITHHOLD") == "true":
+        # Independent results (owner direction, 2026-12-30): recalculate from independently verified official finals
+        # applied to the retained snapshot, with no CFBD request. CFBD's statistics come with the daily baseline.
+        if not output.exists():
+            raise SystemExit("No retained CFBD snapshot to complete with independently verified finals")
+        print(json.dumps({"retained": str(output), "reason": "independent_results"}))
+        if os.getenv("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                out.write("retained=true\n")
+        return
     try:
         print(json.dumps(refresh(args.season, output, os.getenv("CFBD_API_KEY", ""))))
     except QuotaUnavailable as error:

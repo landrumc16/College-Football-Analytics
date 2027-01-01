@@ -36,8 +36,9 @@ def evidence(sid):
     s = _study(sid)
     if not s:
         return {'study': sid, 'status': 'study unavailable', 'finding': None}
+    from .lab.runner import data_quality_notes      # material data-quality limitation, stated wherever used
     return {'study': sid, 'title': s['title'], 'status': SUPPORTED if s['conclusion'] == 'supported' else DESCRIPTIVE,
-            'conclusion': s['conclusion'], 'finding': s['finding']}
+            'conclusion': s['conclusion'], 'finding': s['finding'], 'limitations': data_quality_notes().get(sid, [])}
 
 
 def _q(team):

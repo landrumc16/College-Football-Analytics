@@ -76,6 +76,21 @@ Rules for status labels:
 
 **Corrections preserve history.** A new version is recorded whenever the article's text or citations change. Each version keeps its revision note and a snapshot of its citations. Earlier versions are never deleted, and published pages show the revision history.
 
+**Citations are permanent (2026-12-31).** Each article version cites the exact record versions it was researched and
+written from.
+- When a build records a new version, its cited sources, and every source carrying a quotation, are frozen in
+  `research/journal/citations/<slug>.json` under the version's content digest.
+- From then on, the gates, the renderer and every collection read that version's sources from the snapshot. A Library
+  record that later gains a version therefore changes nothing in an existing article, and Institute data refreshes
+  never require historical articles to be regenerated.
+- A correction is a new article version. It is researched against current data and frozen in turn. Snapshots are
+  never rewritten.
+- The snapshot is the accessible evidence for the version: identifiers with their `@version`, values and facts as
+  consulted, and the public URL and locator.
+- The 22 versions current on 2026-12-31 were frozen from the repository at the commit where each version entered the
+  catalog. That restored the Texas Tech–Miami record they cite to `@2`. Earlier versions predate pinning; their
+  history entries are unchanged.
+
 ## 5. What is never written
 
 - **Quotations.** No invented quotations, interviews or eyewitness accounts. A quotation must be a verbatim quote field of a cited source, a title or a declared term; anything else fails.
