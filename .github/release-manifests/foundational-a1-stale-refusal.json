@@ -1,17 +1,21 @@
 {
- "release": "Foundational remediation A1 (owner authorization 2027-01-01, audit \u00a77): a verified final is filed when a later-retrieved snapshot is incomplete; retrieval time alone is not superior evidence. No model, prediction or rating change.",
+ "release": "Foundational remediation A1 (owner authorizations 2027-01-01, independent review corrective directive): a verified final is filed when a later-retrieved snapshot is incomplete, under an invariant the catalog enforces; a contrary final against an accepted one is adjudicated, never silently replaced; a pregame forecast follows its game across identifiers. No model, prediction or rating change.",
  "head_ref": "fix/scenario-fixtures",
  "added_files": {},
  "added_file_patterns": {},
  "modified_additive_only": {},
  "modified_exact": {
   "src/cfa_knowledge/catalog.py": {
-   "sha256": "1353d202d772140f84654e659090fdd95a0ad992c03c42bd4eb62032e0bfbeeb",
-   "reason": "put(reports_absent_state): an older observation may report a state the later-retrieved current version lacks; recorded in the control log"
+   "sha256": "e08d990c904a55651c8acfc319469aedb3899a85a1c3afad7d4bc72e82ce32d6",
+   "reason": "put(reports_absent_state): the stale-observation exception, validated inside the transaction (game, never-completed record, final with scores, identity and schedule unchanged); observation order checked against the newest observation of any version; newest_observation"
   },
   "src/cfa_knowledge/intake.py": {
-   "sha256": "39f1fd8108347a3c7041f1271608d9a4e8155a020d41f1cf35f5d39f849a447a",
-   "reason": "Sets reports_absent_state only when the incoming version reports a final the current version lacks"
+   "sha256": "f4a9eab15469fbdc67104d2f401431f6b7ac4e09d214ef94e0fb39933ed6374b",
+   "reason": "Retries a refused older final on an open game with only its result fields and the exception request; routes a contrary final against an accepted one to a conflict case unless correction authority applies; per-event fast_results outcomes; a single publisher's matching final never downgrades a provider final"
+  },
+  "src/cfb_analytics/postseason.py": {
+   "sha256": "6fa30292d6fee7f18d97a274f7d70aa067050f2c1e53ca6a8e50c9d7acc962c2",
+   "reason": "keep_pregame carries a forecast across identifiers (same two teams within a day, exactly one earlier row)"
   }
  }
 }

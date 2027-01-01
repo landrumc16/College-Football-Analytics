@@ -156,13 +156,46 @@ FAST = Path("web/public/fast-results.json")
 CFP_ROUND = re.compile(r"\b(CFP|College Football Playoff) (First Round|Quarterfinal|Semifinal|National Championship)\b", re.I)
 
 
+def _pairing(g):
+    """A game's identity across identifiers: the two teams and the kickoff day (UTC)."""
+    day = str(g.get("start_date") or "")[:10]
+    return frozenset((g.get("home"), g.get("away"))), day
+
+
 def keep_pregame(doc, previous):
     """A completed game keeps the forecast published before it was played. `public` computes forecasts only for games
-    not yet completed, so without this a final would erase its own archived pregame prediction (issue #230)."""
-    before = {str(g["game_id"]): g.get("prediction") for g in (previous or {}).get("games", []) if g.get("prediction")}
-    games = [dict(g, prediction=before[str(g["game_id"])]) if g.get("completed") and not g.get("prediction")
-             and str(g["game_id"]) in before else g for g in doc.get("games", [])]
+    not yet completed, so without this a final would erase its own archived pregame prediction (issue #230).
+
+    The forecast follows the game across identifiers: a game first published from an official calendar
+    ("calendar-2026-Utah-Miami-(FL)-2026-12-31") and later under its provider ID keeps the calendar row's forecast. This
+    matches the same two teams within one day of the same kickoff, and only when exactly one earlier row matches."""
+    prior = [g for g in (previous or {}).get("games", []) if g.get("prediction")]
+    before = {str(g["game_id"]): g["prediction"] for g in prior}
+
+    def carried(g):
+        if str(g["game_id"]) in before:
+            return before[str(g["game_id"])]
+        teams, day = _pairing(g)
+        if not day:
+            return None
+        near = {day, *(str(d) for d in _adjacent_days(day))}
+        matches = [p for p in prior if _pairing(p)[0] == teams and _pairing(p)[1] in near and str(p["game_id"]) != str(g["game_id"])]
+        return matches[0]["prediction"] if len(matches) == 1 else None
+
+    games = []
+    for g in doc.get("games", []):
+        if g.get("completed") and not g.get("prediction"):
+            forecast = carried(g)
+            if forecast:
+                g = dict(g, prediction=forecast)
+        games.append(g)
     return dict(doc, games=games)
+
+
+def _adjacent_days(day):
+    from datetime import date, timedelta
+    d = date.fromisoformat(day)
+    return (d - timedelta(days=1)).isoformat(), (d + timedelta(days=1)).isoformat()
 
 
 def apply_rapid(doc, fast):

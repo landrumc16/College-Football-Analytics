@@ -2,7 +2,8 @@
 
 Scenario tests assert a particular state of the 2026 postseason (a first-round game still to play, a conditional
 quarterfinal, a provisional official-source final). The live files move on as CFBD confirms results, so those tests read
-these frozen copies, taken from main on 2027-01-01 before the first post-reset refresh. Tests that validate the data
+these frozen copies: the exact bytes of main at 8bf20640 (2027-01-01 04:10 UTC), recorded with their sha256 and Git
+blob IDs in fixtures/scenario-2026-12-31/MANIFEST.json and checked by tests/test_scenario_provenance.py. Tests that validate the data
 about to be published keep reading the live files: nothing here replaces them.
 """
 from __future__ import annotations

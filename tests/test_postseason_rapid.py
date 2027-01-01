@@ -228,6 +228,25 @@ def test_cfbd_refresh_keeps_the_pregame_forecast_on_a_completed_game():
     assert out['games'][0]['prediction'] == {'home_margin': 3.0} and 'prediction' not in out['games'][1]
 
 
+def test_the_pregame_forecast_follows_a_game_from_its_calendar_identity_to_its_provider_identity():
+    """The review's Miami-Utah reconstruction: the quarterfinal was forecast under its official-calendar ID; once the
+    provider lists it as 401874299 and it is final, the public row must keep that forecast."""
+    import scenario
+    previous = scenario.load('web/public/postseason-2026.json')
+    cal = next(g for g in previous['games'] if g['game_id'] == 'calendar-2026-Utah-Miami-(FL)-2026-12-31')
+    assert cal['prediction']
+    numeric = {'game_id': 401874299, 'home': cal['home'], 'away': cal['away'], 'start_date': '2026-12-31T00:30:00.000Z',
+               'completed': True, 'home_score': 18, 'away_score': 35}
+    out = ps.keep_pregame({'games': [numeric]}, previous)
+    assert out['games'][0]['prediction'] == cal['prediction']
+    # Ambiguity is never resolved by guessing: two earlier rows for the same pairing carry nothing.
+    twice = {'games': previous['games'] + [dict(cal, game_id='calendar-duplicate', start_date='2027-01-01T00:30:00Z')]}
+    assert 'prediction' not in ps.keep_pregame({'games': [numeric]}, twice)['games'][0]
+    # Another pairing, or the same pairing a week away, is not this game.
+    assert 'prediction' not in ps.keep_pregame({'games': [dict(numeric, away='Texas')]}, previous)['games'][0]
+    assert 'prediction' not in ps.keep_pregame({'games': [dict(numeric, start_date='2027-01-09T00:30:00Z')]}, previous)['games'][0]
+
+
 def test_apply_rapid_command_needs_no_cfbd_and_audit_accepts_postseason_results(tmp_path, monkeypatch):
     public = tmp_path / 'postseason.json'
     public.write_text(json.dumps(pristine()))

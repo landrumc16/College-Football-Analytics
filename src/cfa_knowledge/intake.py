@@ -131,12 +131,19 @@ class Intake:
         if completed and result_status:
             core.update(result_status=result_status, result_source=result_source)
         elif completed and old and old.get("result_status") and source == "cfbd":
-            # The provider's own final for a game first filed from official sources: confirmed when scores agree; a
-            # different score is a correction, filed as a new version with the earlier one kept.
+            # The provider's own final for a game first filed from official sources: confirmed when scores agree. A
+            # different score against an accepted official final is a conflict case (_correction_authorized); against a
+            # provisional single-publisher final it is a correction, filed as a new version with the earlier one kept.
             core.update(result_status="confirmed", result_source="https://api.collegefootballdata.com/games")
-        if old and old.get("result_status") in {"confirmed", "corrected"} and core.get("result_status") == "provisional" \
+        if old and old.get("completed") and core.get("result_status") == "provisional" \
                 and (old.get("home_score"), old.get("away_score")) == (core["home_score"], core["away_score"]):
-            core["result_status"], core["result_source"] = old["result_status"], old.get("result_source")
+            # A stronger standing is never downgraded by a single publisher's matching final: a confirmed or corrected
+            # official final, or the provider's own final (no result_status), keeps its standing.
+            if old.get("result_status") in {"confirmed", "corrected"}:
+                core["result_status"], core["result_source"] = old["result_status"], old.get("result_source")
+            elif old.get("result_status") is None:
+                core.pop("result_status", None)
+                core.pop("result_source", None)
         label = g.get("label") or None
         payload = dict(old or {"season_type": season_type or ("regular" if (g.get("week") or 0) <= 16 else "postseason"),
                                "label": label, "round": cfp_round(label), "venue": g.get("venue"),
@@ -144,6 +151,15 @@ class Intake:
         outcome = self._classify(old, payload)
         if outcome == "unchanged":
             return outcome
+        if outcome == "correction" and not self._correction_authorized(old, core, source):
+            newest = self.catalog.newest_observation(rid)
+            if newest and observed and observed < newest:
+                return "stale_refused"           # an older different final: refused as before, no case opened
+            # A different final against an accepted one is never an automatic replacement (docs/SCORE-CONFIRMATION.md:
+            # "A later different report against a verified final marks it disputed and never replaces it"). It opens a
+            # conflict case; the accepted record stands until adjudication.
+            self._conflict(rid, g, observed, source, old)
+            return "conflict"
         if old and old.get("completed") and not completed:
             # A snapshot that has not caught up (e.g. CFBD after a rapid result) never withdraws a filed final.
             getattr(self, "held", []).append({"provider_game_id": g["game_id"], "reason": "filed final not withdrawn by a snapshot that lacks it"})
@@ -151,7 +167,7 @@ class Intake:
         facets = current["facets"] if old else {"school": sorted({home, away}), "game": [rid], "season": [str(season)]}
         facets = {k: v for k, v in facets.items() if k not in {"information_type", "source"}}
         title = current["title"] if old else f"{g['away']} {'vs.' if core['neutral_site'] else 'at'} {g['home']}"
-        result, error = self._file({"record_id": rid, "kind": "game", "title": title, "payload": payload, "source_ids": [source],
+        envelope = {"record_id": rid, "kind": "game", "title": title, "payload": payload, "source_ids": [source],
                                     "facets": facets, "aliases": [] if old else [{"namespace": "cfbd-game", "key": str(g["game_id"])}],
                                     "links": [] if old else [{"predicate": "belongs_to_season", "target": season_id,
                                                               "version": self.catalog.resolve(season_id)["version"], "dependency": False}],
@@ -159,10 +175,14 @@ class Intake:
                                                     if completed else "provisional",
                                     "provenance": "official_reported" if source == "school-calendars" else "observed",
                                     "observed_at": observed, "event_at": core["start_date"],
-                                    # A final for a game the current version still shows unplayed: the current version's
-                                    # later retrieval is not superior evidence of the result (owner decision 2027-01-01).
-                                    "reports_absent_state": bool(completed and old and not old.get("completed")),
-                                    "expected_version": current["version"] if old else 0})
+                                    "expected_version": current["version"] if old else 0}
+        result, error = self._file(envelope)
+        if not result and "stale observation" in error and completed and old and not old.get("completed"):
+            # An older final for a game the current version, retrieved later, still shows unplayed: retrieval time alone is
+            # not superior evidence (owner decision 2027-01-01). Only the result is taken from the older observation; the
+            # current schedule information is kept. The catalog checks the exception itself (Catalog.put).
+            result, error = self._file({**envelope, "reports_absent_state": True,
+                                        "payload": {**old, **{k: payload.get(k) for k in Catalog.RESULT_FIELDS if k in payload}}})
         if result:
             return outcome
         if "stale observation" in error:
@@ -172,6 +192,23 @@ class Intake:
             return "conflict"
         getattr(self, "held", []).append({"provider_game_id": g["game_id"], "reason": error})
         return "held_for_review"
+
+    @staticmethod
+    def _correction_authorized(old, new, source):
+        """Whether a different final may replace the accepted one without adjudication:
+          * an explicitly corrected result (status "corrected": the rapid pipeline's corroborated correction, re-read
+            and confirmed by independent official entries);
+          * the provider revising its own unreviewed final (no official-source standing on either version);
+          * a provisional (single-publisher) final superseded by a stronger result (confirmed, corrected or provider).
+        Every other difference is a conflict."""
+        standing = old.get("result_status")
+        if new.get("result_status") == "corrected":
+            return True
+        if standing is None:
+            return source == "cfbd" and new.get("result_status") is None
+        if standing == "provisional":
+            return new.get("result_status") == "confirmed" or source == "cfbd"
+        return False
 
     def _conflict(self, rid, g, observed, source, old):
         cid = cfa_id("conflict_case", f"intake/{g['game_id']}/{observed}/{source}")
@@ -248,21 +285,24 @@ class Intake:
         the library already knows, independently of CFBD availability. A result for a game the library does not list is
         held (never a new game: phantom games are not created from a score), and an observation older than the filed
         version is refused by the catalog (stale), so older information never replaces a newer verified record."""
-        rows, outcomes = [], Counter()
+        rows, outcomes, per_event = [], Counter(), {}
         for e in doc.get("events", []):
             status = self.RESULT_STATUSES.get(e.get("status"))
             if not status:
                 outcomes["not_filed_" + str(e.get("status"))] += 1
+                per_event[e.get("game_id")] = "not_filed_" + str(e.get("status"))
                 continue
             rid = cfa_id("game", f"cfbd-game/{e['game_id']}")
             current = self.catalog.resolve(rid)
             if not current["available"]:
                 outcomes["unknown_game_held"] += 1
+                per_event[e["game_id"]] = "unknown_game_held"
                 continue
             p = current["payload"]
             if (e.get("home") or e.get("away")) and \
                     (self.ids.school(e.get("home") or ""), self.ids.school(e.get("away") or "")) != (p.get("home_id"), p.get("away_id")):
                 outcomes["identity_mismatch_held"] += 1
+                per_event[e["game_id"]] = "identity_mismatch_held"
                 continue
             rows.append(({**{k: p.get(k) for k in GAME_FIELDS}, "game_id": e["game_id"], "completed": True, "label": p.get("label"),
                           "home": p.get("home"), "away": p.get("away"),
@@ -273,11 +313,13 @@ class Intake:
         with self.catalog.transaction():
             for row, status, url in rows:
                 source = "cfbd" if "collegefootballdata.com" in (url or "") else "school-calendars"
-                outcomes[self._game(row, season, row["observed_at"] or observed, source, cfa_id("season", f"football/{season}"), None,
-                                    result_status=status, result_source=url)] += 1
+                outcome = self._game(row, season, row["observed_at"] or observed, source, cfa_id("season", f"football/{season}"), None,
+                                     result_status=status, result_source=url)
+                outcomes[outcome] += 1
+                per_event[row["game_id"]] = outcome
             receipt = self._receipt(mechanism, "cfa-operations", "web/public/fast-results.json", observed, outcomes, len(rows), 0.0,
                                     {"revision": doc.get("revision"), "held": self.held[:200]})
-        return {"mechanism": mechanism, "observed_at": observed, "outcomes": dict(outcomes), "receipt": receipt}
+        return {"mechanism": mechanism, "observed_at": observed, "outcomes": dict(outcomes), "events": per_event, "receipt": receipt}
 
     # ------------------------------------------------------------------------------------------------ rankings / selection
     def polls(self, snap, mechanism="poll_refresh"):
