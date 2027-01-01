@@ -64,6 +64,13 @@ the postseason, so neither article goes stale as the playoff continues.
 ```json
 "publication": {"approved_by": "owner", "approved": "<date>", "version": <2 or 3, as in the table>}
 ```
+For *The Games Realignment Moved*, add `"lead": true` so it leads the front page (otherwise the newest story leads).
+
+A publication-mode rendering of this issue, with the three approvals simulated in a scratch copy only, was checked on
+2027-01-01:
+- Realignment leads, and each story appears once.
+- Only the three writers with stories are listed.
+- Each article carries the approved disclosure twice, with no draft wording, no preview label and no noindex.
 After #306 is merged, the next dashboard build publishes the approved articles at the Journal's address, with the
 disclosure.
 
