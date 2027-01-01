@@ -70,7 +70,7 @@ try {
   await scenario.getByRole('button',{name:'Reset to Baseline',exact:true}).click()
   await page.waitForFunction(baseline=>{const s=document.querySelector('[aria-label="Playoff what-if scenarios"]');return s.querySelector('.table-wrap[aria-busy="false"]')&&s.querySelector('tbody').innerText===baseline},baseline)
   assert.equal(await scenario.locator('tbody').innerText(),baseline,'Reset must exactly restore seeded baseline')
-  let benchmark=null,benchmarkSamples=null
+  let benchmark=null,benchmarkSamples=null,calibrationMs=null
   if(width===390){
    const cdp=await context.newCDPSession(page);await cdp.send('Emulation.setCPUThrottlingRate',{rate:4})
    // Median of five runs against the same predeclared 3,000 ms budget (unchanged). Fifteen CI runs of identical code
@@ -81,13 +81,21 @@ try {
    benchmark=runs[2]
    benchmarkSamples=runs.map(r=>Math.round(r.milliseconds))
    console.log(`4x CPU benchmark samples (ms): ${benchmarkSamples.join(', ')}; median ${Math.round(benchmark.milliseconds)}; runner CPU: ${cpus()[0]?.model ?? 'unknown'} x${cpus().length}`)
+   // Calibration (log-only; the budget assertion below is unchanged): a fixed, app-independent workload timed under the same
+   // throttle, so the benchmark can later be expressed relative to this runner's speed. See docs/operations/PERFORMANCE-NORMALIZATION.md.
+   const calib=[];for(let i=0;i<5;i++)calib.push(await page.evaluate(()=>{const t=performance.now();let x=0x9e3779b9,s=0;const a=new Float64Array(100000)
+    for(let r=0;r<2;r++){for(let j=0;j<a.length;j++){x^=x<<13;x^=x>>>17;x^=x<<5;a[j]=(x>>>0)/4294967296}const b=Array.from(a).sort((p,q)=>p-q);s+=b[1000]
+     const o={};for(let j=0;j<20000;j++)o['k'+(j%977)]=(o['k'+(j%977)]||0)+a[j];s+=JSON.parse(JSON.stringify(o)).k1}
+    return{ms:performance.now()-t,check:s}}))
+   calib.sort((a,b)=>a.ms-b.ms);calibrationMs=Math.round(calib[2].ms)
+   console.log(`4x CPU calibration samples (ms): ${calib.map(c=>Math.round(c.ms)).join(', ')}; median ${calibrationMs}; benchmark/calibration ${(benchmark.milliseconds/calibrationMs).toFixed(3)}`)
    await cdp.send('Emulation.setCPUThrottlingRate',{rate:1})
    assert.ok(benchmark.milliseconds<=3000,`Predeclared 4x CPU budget exceeded: ${benchmark.milliseconds} ms`)
    assert.deepEqual(benchmark.teams,fixture.cases[0].teams)
   }
   const scroll=await page.evaluate(()=>({page:document.documentElement.scrollWidth,viewport:innerWidth}))
   assert.ok(scroll.page<=scroll.viewport+1,JSON.stringify(scroll));assert.deepEqual(errors,[])
-  results.push({width,crossPageContext:'exact',scenarioReset:'exact',benchmarkMs4x:benchmark?.milliseconds??null,benchmarkSamplesMs4x:benchmarkSamples,runnerCpu:cpus()[0]?.model??null,overflow:false,pageErrors:errors})
+  results.push({width,crossPageContext:'exact',scenarioReset:'exact',benchmarkMs4x:benchmark?.milliseconds??null,benchmarkSamplesMs4x:benchmarkSamples,calibrationMs4x:calibrationMs,runnerCpu:cpus()[0]?.model??null,overflow:false,pageErrors:errors})
   await context.close()
  }
  await writeFile('web/v6-evidence/results.json',JSON.stringify(results,null,2)+'\n')
