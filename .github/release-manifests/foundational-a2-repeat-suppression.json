@@ -1,0 +1,10 @@
+{
+ "release": "Foundational remediation A2 (owner authorization 2027-01-01): a refresh that already failed a deterministic stage is not re-acquired for unchanged code; unrelated data commits do not authorize repeated CFBD acquisition. No model, prediction or rating change.",
+ "head_ref": "fix/refresh-suppression",
+ "added_files": {
+  "src/cfb_analytics/refresh_suppression.py": "Repeated-failure gate run before acquisition: code fingerprint, deterministic-stage classification, due-game, person, probe and transient exceptions"
+ },
+ "added_file_patterns": {},
+ "modified_additive_only": {},
+ "modified_exact": {}
+}

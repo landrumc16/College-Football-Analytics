@@ -62,7 +62,7 @@ jobs:
     if: inputs.rapid_only != true
     runs-on: ubuntu-latest
     outputs:
-      run_refresh: ${{ steps.decide.outputs.run_refresh }}
+      run_refresh: ${{ steps.decide.outputs.run_refresh == 'true' && steps.repeat.outputs.acquire != 'false' && 'true' || 'false' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -77,6 +77,17 @@ jobs:
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
         run: PYTHONPATH=src python -m cfb_analytics.game_completion_gate
+      - name: Do not re-acquire for a refresh that already failed deterministically with unchanged code (plan A2)
+        # Official-source finals keep publishing through rapid_publication (no CFBD request). A suppressed run spends no
+        # CFBD request and changes nothing; the reason is in the step summary. The gate never blocks on its own failure.
+        id: repeat
+        if: steps.decide.outputs.run_refresh == 'true' && inputs.independent_results != true
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          ACTOR: ${{ github.triggering_actor }}
+          GITHUB_TOKEN: ${{ github.token }}
+          SEASON: ${{ github.event.inputs.season || '2026' }}
+        run: PYTHONPATH=src python -m cfb_analytics.refresh_suppression || echo "acquire=true" >> "$GITHUB_OUTPUT"
   refresh:
     needs: game_day_gate
     if: needs.game_day_gate.outputs.run_refresh == 'true'
