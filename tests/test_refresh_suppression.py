@@ -5,8 +5,6 @@ import json
 from datetime import datetime, timedelta
 from pathlib import Path
 
-import yaml
-
 from cfb_analytics import refresh_suppression as rs
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -149,16 +147,21 @@ def test_the_fingerprint_ignores_data_and_follows_code():
     assert set(rs.CODE_PATHS) == {"src", "tests", "scripts", "pyproject.toml", ".github/workflows/refresh-data.yml"}
 
 
+def _step(flow, name):
+    """The text of one workflow step, from its '- name:' line to the next step or job."""
+    start = flow.index(f"      - name: {name}\n")
+    rest = flow[start + 1:]
+    ends = [i for i in (rest.find("\n      - "), rest.find("\n  rapid_publication:"), rest.find("\n  refresh:")) if i >= 0]
+    return flow[start:start + 1 + min(ends)]
+
+
 def test_the_workflow_records_every_refresh_monitors_while_suppressed_and_retains_rejected_candidates():
-    flow = yaml.safe_load((ROOT / ".github/workflows/refresh-data.yml").read_text())
-    gate = {s.get("id") or s.get("name"): s for s in flow["jobs"]["game_day_gate"]["steps"]}
-    assert "steps.repeat.outputs.acquire != 'false'" in flow["jobs"]["game_day_gate"]["outputs"]["run_refresh"]
-    keep = gate["Keep monitoring while acquisition is suppressed"]
-    assert "steps.repeat.outputs.acquire == 'false'" in keep["if"] and "watch_keeper" in keep["run"]
-    steps = {s.get("name"): s for s in flow["jobs"]["refresh"]["steps"]}
-    rec = steps["Record the refresh outcome in the incident record (plan A2)"]
-    assert rec["if"].startswith("always()") and rec["run"].endswith("refresh_suppression record")
-    assert "--junitxml" in steps["Validate exactly the data about to be published"]["run"]
-    keepfiles = steps["Retain the rejected candidate for diagnosis (plan A2)"]
-    assert keepfiles["if"] == "failure()" and "knowledge/acquired" not in keepfiles["with"]["path"]
-    assert keepfiles["with"]["retention-days"] <= 14
+    flow = (ROOT / ".github/workflows/refresh-data.yml").read_text()
+    assert "steps.repeat.outputs.acquire != 'false'" in flow.split("  refresh:\n")[0]
+    keep = _step(flow, "Keep monitoring while acquisition is suppressed")
+    assert "if: steps.repeat.outputs.acquire == 'false'" in keep and "cfb_analytics.watch_keeper" in keep
+    rec = _step(flow, "Record the refresh outcome in the incident record (plan A2)")
+    assert "if: always()" in rec and "refresh_suppression record" in rec and "JOB_STATUS: ${{ job.status }}" in rec
+    assert 'pytest -q --junitxml "$RUNNER_TEMP/validate.xml"' in _step(flow, "Validate exactly the data about to be published")
+    kept = _step(flow, "Retain the rejected candidate for diagnosis (plan A2)")
+    assert "if: failure()" in kept and "retention-days: 14" in kept and "knowledge/acquired\n" not in kept.split("path:")[1]
