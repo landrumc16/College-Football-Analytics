@@ -77,9 +77,10 @@ jobs:
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
         run: PYTHONPATH=src python -m cfb_analytics.game_completion_gate
-      - name: Do not re-acquire for a refresh that already failed deterministically with unchanged code (plan A2)
-        # Official-source finals keep publishing through rapid_publication (no CFBD request). A suppressed run spends no
-        # CFBD request and changes nothing; the reason is in the step summary. The gate never blocks on its own failure.
+      - name: Do not re-acquire for a confirmed deterministic refresh incident with unchanged code (plan A2)
+        # The incident record (operations/refresh-incident.json on the shared-ledger branch) survives skipped runs and
+        # unrelated commits; see refresh_suppression.py. Official-source finals keep publishing through rapid_publication
+        # (no CFBD request). A suppressed run spends no CFBD request. The gate never suppresses on its own failure.
         id: repeat
         if: steps.decide.outputs.run_refresh == 'true' && inputs.independent_results != true
         env:
@@ -88,6 +89,13 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           SEASON: ${{ github.event.inputs.season || '2026' }}
         run: PYTHONPATH=src python -m cfb_analytics.refresh_suppression || echo "acquire=true" >> "$GITHUB_OUTPUT"
+      - name: Keep monitoring while acquisition is suppressed
+        # The refresh job (which normally runs the watch keeper) is skipped; freshness monitoring must continue.
+        if: steps.repeat.outputs.acquire == 'false' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: PYTHONPATH=src python -m cfb_analytics.watch_keeper
   refresh:
     needs: game_day_gate
     if: needs.game_day_gate.outputs.run_refresh == 'true'
@@ -310,7 +318,22 @@ jobs:
       - name: Validate exactly the data about to be published
         # Runs on the refreshed snapshot, report and derived files, so a bad refresh is never committed. The
         # dashboard build skips its duplicate run for this exact validated commit (see dashboard.yml).
-        run: python -m pytest -q
+        run: python -m pytest -q --junitxml "$RUNNER_TEMP/validate.xml"
+      - name: Retain the rejected candidate for diagnosis (plan A2)
+        # Only files of the class this job commits publicly on success (the CFBD-derived snapshot and the report), plus
+        # the test report; never data/knowledge/acquired (private store, B6). Expires after 14 days.
+        if: failure()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: rejected-refresh-${{ github.run_id }}
+          retention-days: 14
+          if-no-files-found: ignore
+          path: |
+            data/cfbd-*-games.json
+            data/cfbd-*-postseason.json
+            data/season-*-report.json
+            ${{ runner.temp }}/validate.xml
       - name: Commit changed snapshot
         run: |
           git config user.name 'github-actions[bot]'
@@ -361,6 +384,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: PYTHONPATH=src python -m cfb_analytics.watch_keeper
+      - name: Record the refresh outcome in the incident record (plan A2)
+        if: always() && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          JOB_STATUS: ${{ job.status }}
+          JUNIT: ${{ runner.temp }}/validate.xml
+          SEASON: ${{ github.event.inputs.season || '2026' }}
+        run: PYTHONPATH=src python -m cfb_analytics.refresh_suppression record
 
   rapid_publication:
     if: inputs.rapid_only == true && github.ref == 'refs/heads/main'
