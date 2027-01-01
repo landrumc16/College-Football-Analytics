@@ -118,7 +118,8 @@ def collect(published=False):
         items.append({"meta": meta, "pool": gates.sources_for(meta, cache), "words": n,
                       "minutes": reading_minutes(meta), "format": format_name(n), "topics": topics_for(meta),
                       "history": versions if len(versions) > 1 else (),
-                      "kind": "History" if meta.get("research") else "Season analysis"})
+                      "kind": "History" if meta.get("research") else "Season analysis",
+                      "lead": bool(((catalog.get(meta["slug"]) or {}).get("publication") or {}).get("lead"))})
     items.sort(key=lambda i: (i["meta"]["date"], i["meta"]["slug"]), reverse=True)
     return items
 
@@ -157,6 +158,8 @@ def _ld_json(ld):
 
 
 def _shell(title, description, body, depth=0, canonical=None, extra="", page="home"):
+    # Published: the owner-approved disclosure ("This article ...") is the footer of each article page only.
+    disclosure = MODE["disclosure"] if page == "article" else None
     up = "../" * depth
     nav = "".join(f'<a href="{up}{href}"{CURRENT if key == page else ""}>{label}</a>'
                   for key, href, label in [("home", "index.html", "Journal"), ("schools", "schools.html", "Schools"),
@@ -168,7 +171,7 @@ def _shell(title, description, body, depth=0, canonical=None, extra="", page="ho
             f'<span>The College Football</span> Journal</a>'
             + ('' if MODE["published"] else '<span class="preview-flag">Preview · not published</span>')
             + f'</div><nav aria-label="Journal">{nav}</nav></header><main id="main">{body}</main>'
-            + (f'<footer class="foot"><p>{html.escape(MODE["disclosure"])}</p></footer>' if MODE["published"] else
+            + ((f'<footer class="foot"><p>{html.escape(disclosure)}</p></footer>' if disclosure else '') if MODE["published"] else
                '<footer class="foot"><p>The College Football Journal is written by an AI editorial system from researched, '
                'footnoted and independently checked sources. Preview for owner review; not published.</p></footer>')
             + f'<script src="{up}journal.js" defer></script></body></html>')
@@ -231,10 +234,16 @@ def article_page(item, items, base):
 def front(items):
     by_slug = {i["meta"]["slug"]: i for i in items}
     featured = [by_slug[s] for s in FEATURED if s in by_slug] or items[:3]   # published issue: newest stories lead
+    if MODE["published"]:                                  # the owner may mark one approved article as the issue's lead
+        featured = ([i for i in items if i["lead"]][:1] + [f for f in featured if not f["lead"]])[:3]
     lead, rest = featured[0], featured[1:]
+    shown = {f["meta"]["slug"] for f in featured} if MODE["published"] else set()
+    latest = [i for i in items if i["meta"]["slug"] not in shown]      # published: no story twice on one page
     schools = sorted({s for i in items for s in i["meta"]["subjects"]})
     topic_counts = [(n, s, sum(1 for i in items if s in {t[1] for t in i["topics"]})) for n, s, _ in TOPICS]
     voices = gates.VOICES["voices"]
+    if MODE["published"]:                                  # only writers with a published article
+        voices = {k: v for k, v in voices.items() if any(i["meta"]["voice"] == k for i in items)}
     body = ('<section class="hero" aria-label="Featured">' + card(lead, lead=True) +
             '<div class="hero-side">' + "".join(card(f) for f in rest) + '</div></section>'
             '<section class="mine" aria-labelledby="mine-h"><div class="mine-head"><h2 id="mine-h">Your school</h2>'
@@ -242,14 +251,14 @@ def front(items):
             + "".join(f'<option>{html.escape(s)}</option>' for s in schools) +
             '</select></label></div><div id="mine-list" class="grid"></div>'
             '<p id="mine-empty" class="muted" hidden>No stories about this school yet. The newsroom adds schools as research is completed.</p></section>'
-            '<section aria-labelledby="latest-h"><h2 id="latest-h">Latest stories</h2><div class="grid">'
-            + "".join(card(i) for i in items) + '</div></section>'
+            + ('<section aria-labelledby="latest-h"><h2 id="latest-h">Latest stories</h2><div class="grid">'
+               + "".join(card(i) for i in latest) + '</div></section>' if latest else '') +
             '<section aria-labelledby="topics-h"><h2 id="topics-h">Topics</h2><p class="chips">'
             + "".join(f'<a class="chip" href="topics.html#{s}">{html.escape(n)} <span>{c}</span></a>' for n, s, c in topic_counts if c) +
             '</p></section><section aria-labelledby="voices-h"><h2 id="voices-h">The writers</h2><div class="voices">'
             + "".join(f'<a class="voice-card" href="voices.html#{k}"><strong>{html.escape(v["name"])}</strong>'
                       f'<span>{html.escape(v["beat"])}</span></a>' for k, v in voices.items()) + '</div></section>')
-    return _shell("The College Football Journal (preview)",
+    return _shell("The College Football Journal" + ("" if MODE["published"] else " (preview)"),
                   "Original college football history and analysis: researched, footnoted and checked.", body)
 
 

@@ -20,6 +20,7 @@ Approvals are recorded in `research/journal/catalog.json`, in a reviewed pull re
    ```json
    "publication": {"approved_by": "owner", "approved": "YYYY-MM-DD", "version": <the version approved>}
    ```
+   Add `"lead": true` to the one article that should lead the front page. Otherwise the newest approved stories lead.
 
 An article is published only if all of these hold:
 - it passes every gate;
@@ -53,3 +54,10 @@ not count. Articles waiting for a source-rights decision (`MEDIA-ROADMAP.md`) ar
 - an approval of another version does not count;
 - published pages are indexable and carry the disclosure;
 - unapproved stories are absent, even from the search index.
+
+**The published front page (2027-01-01).**
+- Each story appears once: "Latest stories" leaves out the stories already featured, and is dropped when nothing is
+  left.
+- The writers section lists only writers with a published story, and the title carries no "(preview)".
+- The approved disclosure begins "This article", so it is printed on article pages only: in the article and in the
+  footer. Index pages carry no footer text.
