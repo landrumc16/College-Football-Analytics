@@ -371,6 +371,376 @@
      }
     }
    }
+  },
+  "3": {
+   "sha256": "e3b54a27c8ca5e86e526a74a29cb0b08e3258e36fc84025db84cbdb7b17c35e5",
+   "frozen_at": "2027-01-01",
+   "sources": {
+    "membership-Oklahoma": {
+     "id": "membership-Oklahoma",
+     "kind": "membership",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS conference membership by season, 2016-2026: Oklahoma",
+     "date": "2026",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/fbs-membership.json",
+     "locator": "<season>[Oklahoma]",
+     "record_id": "urn:cfa:membership_series:cbc46812-24d9-5bb0-9d5c-080395c7c794",
+     "values": [
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+     ],
+     "facts": {
+      "by_season": {
+       "2016": "Big 12",
+       "2017": "Big 12",
+       "2018": "Big 12",
+       "2019": "Big 12",
+       "2020": "Big 12",
+       "2021": "Big 12",
+       "2022": "Big 12",
+       "2023": "Big 12",
+       "2024": "SEC",
+       "2025": "SEC",
+       "2026": "SEC"
+      }
+     }
+    },
+    "membership-Oklahoma State": {
+     "id": "membership-Oklahoma State",
+     "kind": "membership",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS conference membership by season, 2016-2026: Oklahoma State",
+     "date": "2026",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/fbs-membership.json",
+     "locator": "<season>[Oklahoma State]",
+     "record_id": "urn:cfa:membership_series:0bddf803-c2da-5c35-a5c9-d23cfd00c0d7",
+     "values": [
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+     ],
+     "facts": {
+      "by_season": {
+       "2016": "Big 12",
+       "2017": "Big 12",
+       "2018": "Big 12",
+       "2019": "Big 12",
+       "2020": "Big 12",
+       "2021": "Big 12",
+       "2022": "Big 12",
+       "2023": "Big 12",
+       "2024": "Big 12",
+       "2025": "Big 12",
+       "2026": "Big 12"
+      }
+     }
+    },
+    "membership-Texas": {
+     "id": "membership-Texas",
+     "kind": "membership",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS conference membership by season, 2016-2026: Texas",
+     "date": "2026",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/fbs-membership.json",
+     "locator": "<season>[Texas]",
+     "record_id": "urn:cfa:membership_series:bf60c9fe-8bdd-5061-96d2-160e11a1e38d",
+     "values": [
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+     ],
+     "facts": {
+      "by_season": {
+       "2016": "Big 12",
+       "2017": "Big 12",
+       "2018": "Big 12",
+       "2019": "Big 12",
+       "2020": "Big 12",
+       "2021": "Big 12",
+       "2022": "Big 12",
+       "2023": "Big 12",
+       "2024": "SEC",
+       "2025": "SEC",
+       "2026": "SEC"
+      }
+     }
+    },
+    "membership-Texas A&M": {
+     "id": "membership-Texas A&M",
+     "kind": "membership",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS conference membership by season, 2016-2026: Texas A&M",
+     "date": "2026",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/fbs-membership.json",
+     "locator": "<season>[Texas A&M]",
+     "record_id": "urn:cfa:membership_series:04d692ae-0d5c-5147-9576-13051581f85b",
+     "values": [
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+     ],
+     "facts": {
+      "by_season": {
+       "2016": "SEC",
+       "2017": "SEC",
+       "2018": "SEC",
+       "2019": "SEC",
+       "2020": "SEC",
+       "2021": "SEC",
+       "2022": "SEC",
+       "2023": "SEC",
+       "2024": "SEC",
+       "2025": "SEC",
+       "2026": "SEC"
+      }
+     }
+    },
+    "series-Oklahoma-Oklahoma State": {
+     "id": "series-Oklahoma-Oklahoma State",
+     "kind": "series",
+     "institution": "College Football Analytics Institute (from CFBD game records)",
+     "title": "Oklahoma vs. Oklahoma State: every meeting in the Library's game records, 2016-2026",
+     "date": "2016-2026",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games",
+     "locator": "rows[team=Oklahoma, opp=Oklahoma State], seasons 2016-2026",
+     "record_id": null,
+     "derived_from": [
+      "urn:cfa:game:4dd796bf-7e90-5b10-b1c5-dfebf555ee7c",
+      "urn:cfa:game:62885346-a736-52e7-a5f5-917e0c32a30d",
+      "urn:cfa:game:230f7428-6ab6-5bf2-b12d-c73952f3c2f2",
+      "urn:cfa:game:e82bd96b-bf6c-58b1-bad3-c1114e1b2fd7",
+      "urn:cfa:game:1ccdfccd-756f-56b1-a231-5f7738661810",
+      "urn:cfa:game:14e7749b-1777-578a-bfb8-a70d05fb4ef5",
+      "urn:cfa:game:366df8d9-028f-5bdf-9478-cf68f7bbfb02",
+      "urn:cfa:game:b6da012a-5b8c-50d4-83a2-399775c45557"
+     ],
+     "values": [
+      8,
+      6,
+      2,
+      2016,
+      2026,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      38,
+      62,
+      48,
+      34,
+      41,
+      33,
+      28,
+      24,
+      20,
+      52,
+      47,
+      16,
+      13,
+      37,
+      13,
+      27,
+      308,
+      225,
+      18,
+      10,
+      1,
+      18,
+      28,
+      4,
+      15,
+      3,
+      2024,
+      2025,
+      2026
+     ],
+     "facts": {
+      "meetings": [
+       [
+        "2016-12-03",
+        38,
+        20,
+        "home"
+       ],
+       [
+        "2017-11-04",
+        62,
+        52,
+        "away"
+       ],
+       [
+        "2018-11-10",
+        48,
+        47,
+        "home"
+       ],
+       [
+        "2019-12-01",
+        34,
+        16,
+        "away"
+       ],
+       [
+        "2020-11-22",
+        41,
+        13,
+        "home"
+       ],
+       [
+        "2021-11-28",
+        33,
+        37,
+        "away"
+       ],
+       [
+        "2022-11-20",
+        28,
+        13,
+        "home"
+       ],
+       [
+        "2023-11-04",
+        24,
+        27,
+        "away"
+       ]
+      ],
+      "seasons_met": [
+       2016,
+       2017,
+       2018,
+       2019,
+       2020,
+       2021,
+       2022,
+       2023
+      ],
+      "seasons_without": [
+       2024,
+       2025,
+       2026
+      ]
+     }
+    },
+    "series-Texas-Texas A&M": {
+     "id": "series-Texas-Texas A&M",
+     "kind": "series",
+     "institution": "College Football Analytics Institute (from CFBD game records)",
+     "title": "Texas vs. Texas A&M: every meeting in the Library's game records, 2016-2026",
+     "date": "2016-2026",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games",
+     "locator": "rows[team=Texas, opp=Texas A&M], seasons 2016-2026",
+     "record_id": null,
+     "derived_from": [
+      "urn:cfa:game:1046dd28-a599-5759-9ac4-bc55c7d04798",
+      "urn:cfa:game:d59f150b-b6d7-518a-8d73-00c71122081a",
+      "urn:cfa:game:d715b6f3-da4c-56e9-9db3-d7484d308aa3"
+     ],
+     "values": [
+      3,
+      3,
+      0,
+      2016,
+      2026,
+      2024,
+      2025,
+      2026,
+      17,
+      27,
+      16,
+      7,
+      17,
+      6,
+      60,
+      30,
+      10,
+      10,
+      10,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+     ],
+     "facts": {
+      "meetings": [
+       [
+        "2024-12-01",
+        17,
+        7,
+        "away"
+       ],
+       [
+        "2025-11-29",
+        27,
+        17,
+        "home"
+       ],
+       [
+        "2026-11-28",
+        16,
+        6,
+        "away"
+       ]
+      ],
+      "seasons_met": [
+       2024,
+       2025,
+       2026
+      ],
+      "seasons_without": [
+       2016,
+       2017,
+       2018,
+       2019,
+       2020,
+       2021,
+       2022,
+       2023
+      ]
+     }
+    }
+   }
   }
  }
 }

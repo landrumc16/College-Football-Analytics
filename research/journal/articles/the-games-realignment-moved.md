@@ -26,7 +26,7 @@
    "Oklahoma State"
   ]
  ],
- "date": "2026-12-29",
+ "date": "2027-01-01",
  "angle": "realignment and in-state rivalries",
  "citations": {
   "mtex": {
@@ -64,7 +64,7 @@
    "why": "Future scheduling is outside the Library; an official athletics release would settle it."
   }
  ],
- "revision_note": "Corrected after independent fact-check: no claim about meetings before 2016; the schedule change described as coinciding with the conference move, not caused by it; margins stated. Wording tightened after the second-pass fact-check.",
+ "revision_note": "Corrected after the independent review of 2027-01-01: Texas and Texas A&M shared conferences before 2016, so the 2024 meeting is described as their first season together in the SEC; \"every year since\" replaced by the three seasons recorded; newsroom-process sentence and an unsupported closing generalisation removed.",
  "reviews": [
   {
    "kind": "blind editorial evaluation (first draft)",
@@ -81,10 +81,10 @@ A conference is drawn on paper. A rivalry is drawn on a map, between neighbours.
 
 In 2024, Texas and Oklahoma left the Big 12 for the SEC.[^mtex][^mou] Their in-state neighbours stayed where they were: Texas A&M had been in the SEC throughout, and Oklahoma State remained in the Big 12.[^mtam][^mosu] In two neighbouring states the same season brought opposite results.
 
-In Texas, a game appeared. From 2016 through 2023 the Library records no meeting between Texas and Texas A&M.[^tt] In the first season the two shared a conference, they played, and they have played every year since: 2024, 2025 and 2026. Texas won all three, 17-7, 27-17 and 16-6, each by 10 points, for a combined 60-30.[^tt]
+In Texas, a game appeared. From 2016 through 2023 the Library records no meeting between Texas and Texas A&M.[^tt] In 2024, their first season together in the SEC, they played, and they played again in 2025 and 2026. Texas won all three, 17-7, 27-17 and 16-6, each by 10 points, for a combined 60-30.[^tt]
 
 In Oklahoma, a game disappeared. Oklahoma and Oklahoma State met in every season from 2016 through 2023, and Oklahoma won six of the eight.[^oo] In 2024, 2025 and 2026 the Library records no meeting at all.[^oo] The change in each state coincided with the conference move; whether the move alone decided either schedule is a question for the schools' own records.
 
-Much of what a rivalry means lies outside a scoreboard archive that begins in 2016. How old these two games are, what their followers call them and what they meant before 2016 are not in the Library's verified records, and so they are not told here.[^tt][^oo] They are filed as research requests, to be answered from university and conference archives.
+Much of what a rivalry means lies outside a scoreboard archive that begins in 2016. How old these two games are, what their followers call them and what they meant before 2016 are not in the Library's verified records, and so they are not told here.[^tt][^oo]
 
-The record still shows something plain. A game can mean a great deal to two places and still depend on a schedule. In 2024 one state gained a game, and the other lost one.[^tt][^oo]
+The record still shows something plain. In 2024 one state gained a game, and the other lost one.[^tt][^oo]

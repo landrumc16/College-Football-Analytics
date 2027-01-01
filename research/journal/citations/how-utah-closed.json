@@ -712,6 +712,1428 @@
      }
     }
    }
+  },
+  "3": {
+   "sha256": "1853310e9f62b849d62bdf819c0d0e4bd5d604917e06d4f5457661d523a38455",
+   "frozen_at": "2027-01-01",
+   "sources": {
+    "championship-2026-Utah": {
+     "id": "championship-2026-Utah",
+     "kind": "championship",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "2026 Big 12 championship: Utah",
+     "date": "2026",
+     "url": "https://landrumc16.github.io/College-Football-Analytics/knowledge/facts.json",
+     "locator": "championships[conference=Big 12]",
+     "record_id": "urn:cfa:championship:05aae85c-735d-570b-8a2b-28d728055ae1@1",
+     "values": [
+      2026
+     ],
+     "facts": {
+      "champion": "Utah",
+      "champion_id": "urn:cfa:organization:19b104bd-82fb-5626-8227-c41730132ac0",
+      "conference": "Big 12",
+      "conference_id": "urn:cfa:organization:c6f3ed0f-a99d-5e39-bda4-dc4de6797589",
+      "ref": "urn:cfa:championship:05aae85c-735d-570b-8a2b-28d728055ae1@1",
+      "season": 2026,
+      "title_game": {
+       "away": "Texas Tech",
+       "home": "Utah"
+      }
+     }
+    },
+    "game-401856833-Utah": {
+     "id": "game-401856833-Utah",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Utah 27, Colorado 24",
+     "date": "2026-10-18",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401856833, team=Utah]",
+     "record_id": "urn:cfa:game:7690179a-7b6a-5b79-b872-53b389e13272",
+     "values": [
+      27,
+      24,
+      2026,
+      3
+     ],
+     "facts": {
+      "opponent": "Colorado",
+      "result": "W",
+      "site": "away",
+      "week": 7,
+      "season_type": "regular",
+      "points_for": 27,
+      "points_against": 24
+     }
+    },
+    "game-401856837-Utah": {
+     "id": "game-401856837-Utah",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Utah 21, Houston 13",
+     "date": "2026-10-25",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401856837, team=Utah]",
+     "record_id": "urn:cfa:game:4eaaee70-f641-5375-8c48-e5cf08caae16",
+     "values": [
+      21,
+      13,
+      2026,
+      8
+     ],
+     "facts": {
+      "opponent": "Houston",
+      "result": "W",
+      "site": "home",
+      "week": 8,
+      "season_type": "regular",
+      "points_for": 21,
+      "points_against": 13
+     }
+    },
+    "game-401856849-Utah": {
+     "id": "game-401856849-Utah",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Utah 28, BYU 20",
+     "date": "2026-11-07",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401856849, team=Utah]",
+     "record_id": "urn:cfa:game:aa59bca9-837d-5faf-9dbd-b141a76dde61",
+     "values": [
+      28,
+      20,
+      2026,
+      8
+     ],
+     "facts": {
+      "opponent": "BYU",
+      "result": "W",
+      "site": "home",
+      "week": 10,
+      "season_type": "regular",
+      "points_for": 28,
+      "points_against": 20
+     }
+    },
+    "game-401856864-Utah": {
+     "id": "game-401856864-Utah",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Utah 40, Arizona 39",
+     "date": "2026-11-15",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401856864, team=Utah]",
+     "record_id": "urn:cfa:game:f953ea6d-6566-5f7d-92f1-b9e619cc05c5",
+     "values": [
+      40,
+      39,
+      2026,
+      1
+     ],
+     "facts": {
+      "opponent": "Arizona",
+      "result": "W",
+      "site": "away",
+      "week": 11,
+      "season_type": "regular",
+      "points_for": 40,
+      "points_against": 39
+     }
+    },
+    "game-401869533-Utah": {
+     "id": "game-401869533-Utah",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Utah 34, Texas Tech 33",
+     "date": "2026-12-05",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401869533, team=Utah]",
+     "record_id": "urn:cfa:game:1713a5a7-4fd0-50a0-b737-a97bf6a09228",
+     "values": [
+      34,
+      33,
+      2026,
+      1
+     ],
+     "facts": {
+      "opponent": "Texas Tech",
+      "result": "W",
+      "site": "neutral site",
+      "week": 14,
+      "season_type": "regular",
+      "points_for": 34,
+      "points_against": 33
+     }
+    },
+    "recap-2026-Utah": {
+     "id": "recap-2026-Utah",
+     "kind": "season_recap",
+     "institution": "College Football Analytics Institute",
+     "title": "Season Recap 2026: Utah",
+     "date": "2026-12-31",
+     "url": "https://landrumc16.github.io/College-Football-Analytics/season-recaps/2026.json",
+     "locator": "schools[Utah]",
+     "record_id": "season-recap:2026:Utah",
+     "values": [
+      0,
+      0.0062,
+      0.0086,
+      0.01,
+      0.5,
+      0.5258620689655172,
+      0.53,
+      0.6,
+      0.679,
+      0.68,
+      0.7,
+      0.9,
+      1,
+      1.5,
+      2,
+      3,
+      3.4,
+      3.44,
+      5,
+      9,
+      9.02,
+      9.18,
+      9.2,
+      10,
+      10.3,
+      10.35,
+      13,
+      17,
+      18,
+      18.4,
+      19,
+      20.7,
+      20.73,
+      21,
+      24,
+      37,
+      43,
+      50,
+      52.6,
+      53,
+      60,
+      67.9,
+      68,
+      69,
+      70,
+      90,
+      100,
+      138,
+      264,
+      503,
+      2026
+     ],
+     "facts": {
+      "summary": [
+       "The 13-0 regular season was better than the preseason expectation of 9.2 wins (rated No. 21 before the season).",
+       "Against the program's previous 5 seasons (69% of regular-season games won), the record was better than its recent standard of 9.0 wins.",
+       "Relative team quality improved: No. 21 of 138 by model rating before the season, No. 9 at the end of the regular season.",
+       "Schedule difficulty: No. 37 of 138 by average opponent rating.",
+       "Postseason, counted separately: 0-0, 1 game still to play."
+      ],
+      "headline": "Successful: better than the preseason expectation and the program's recent standard.",
+      "context": {
+       "head_coach": "new",
+       "head_coaches_in_season": 1,
+       "returning_production": 0.679,
+       "roster_retention": 0.5258620689655172,
+       "transfers_in": 17,
+       "transfers_out": 24
+      },
+      "provenance": {
+       "preseason": "current_preseason",
+       "method": {
+        "current_preseason": "Calculated from the model's preseason ratings (the published season's priors) with the unchanged prediction function. It was not archived as a forecast before the season.",
+        "history_preseason": "Retrospective: preseason rating = 0.9847 + 0.4569 x the previous season's final rating, the carry-over prior of the historical walk-forward replay. Talent, returning-production and coaching terms were not part of that replay. No forecast was published for this season.",
+        "in_season": "Recalculated after each week from the results available at that point, with the unchanged rating and prediction functions. These are not archived forecasts."
+       }
+      },
+      "postseason": {
+       "games": [
+        {
+         "date": "2026-12-31T00:30:00Z",
+         "label": "Glendale, Ariz. / State Farm Stadium (official school calendars)",
+         "opponent": "Miami (FL)",
+         "result": null
+        }
+       ],
+       "losses": 0,
+       "pending": 1,
+       "wins": 0
+      },
+      "context_notes": [
+       "First season under a new head coach (verified continuity record).",
+       "Returning production: 68% of the previous season's (PPA share).",
+       "Transfer portal: 17 in, 24 out.",
+       "These are context, not causes: no study here attributes the result to them. Injuries and availability are not recorded."
+      ]
+     }
+    },
+    "stats-2026-Utah": {
+     "id": "stats-2026-Utah",
+     "kind": "team_stats",
+     "institution": "College Football Analytics Institute (from CFBD play data)",
+     "title": "2026 team statistics, regular season: Utah",
+     "date": "2026-12-06",
+     "url": "https://landrumc16.github.io/College-Football-Analytics/v8-team-stats.json",
+     "locator": "teams[Utah]",
+     "record_id": null,
+     "derived_from": [
+      "published dataset v8-team-stats.json (play-level CFBD data, private store)"
+     ],
+     "values": [
+      0,
+      0.0276,
+      0.03,
+      0.05,
+      0.06,
+      0.0649,
+      0.09,
+      0.0932,
+      0.0949,
+      0.0975,
+      0.1,
+      0.1041,
+      0.116,
+      0.12,
+      0.127,
+      0.13,
+      0.1594,
+      0.16,
+      0.19,
+      0.1947,
+      0.198,
+      0.2,
+      0.2759,
+      0.28,
+      0.2959,
+      0.3,
+      0.3275,
+      0.33,
+      0.36,
+      0.3609,
+      0.367,
+      0.37,
+      0.4,
+      0.4164,
+      0.42,
+      0.46,
+      0.4615,
+      0.4865,
+      0.4874,
+      0.49,
+      0.4987,
+      0.5,
+      0.51,
+      0.5143,
+      0.515,
+      0.52,
+      0.7,
+      0.7049,
+      1,
+      1.5,
+      1.54,
+      1.5443,
+      2,
+      2.8,
+      3,
+      3.087,
+      3.09,
+      3.1,
+      4,
+      4.2857,
+      4.29,
+      4.3,
+      4.7,
+      4.7099,
+      4.71,
+      5,
+      5.18,
+      5.1803,
+      5.2,
+      5.69,
+      5.6933,
+      5.7,
+      6.0,
+      6.01,
+      6.0133,
+      6.45,
+      6.5,
+      7,
+      8,
+      8.1568,
+      8.16,
+      8.2,
+      9,
+      9.3,
+      9.5,
+      9.8,
+      10,
+      10.4,
+      11,
+      11.6,
+      12,
+      12.7,
+      13,
+      14,
+      15,
+      15.9,
+      16,
+      18,
+      19,
+      19.5,
+      19.8,
+      20,
+      22,
+      23,
+      24,
+      27,
+      27.6,
+      28,
+      29.6,
+      30,
+      31,
+      32,
+      32.8,
+      33,
+      34,
+      35,
+      36,
+      36.1,
+      36.7,
+      37,
+      41.6,
+      42,
+      44,
+      46,
+      46.2,
+      47,
+      48,
+      48.6,
+      48.7,
+      49,
+      49.9,
+      50,
+      51,
+      51.4,
+      51.5,
+      52,
+      53,
+      56,
+      60,
+      61,
+      64,
+      65,
+      66,
+      70,
+      70.5,
+      72,
+      84,
+      87,
+      88,
+      92,
+      94,
+      97,
+      99,
+      113,
+      117,
+      138,
+      158,
+      161,
+      167,
+      188,
+      293,
+      370,
+      375,
+      400,
+      697,
+      701,
+      747,
+      753
+     ],
+     "facts": {
+      "metrics": {
+       "offense.epa": {
+        "label": "Expected points added per play",
+        "raw": 0.2959,
+        "rank": 7,
+        "adjusted_rank": 4,
+        "n": 747.0
+       },
+       "offense.expl": {
+        "label": "Explosive play rate",
+        "raw": 0.1594,
+        "rank": 5,
+        "adjusted_rank": 1,
+        "n": 753.0
+       },
+       "offense.late": {
+        "label": "Close-game 4th-quarter success rate",
+        "raw": 0.4615,
+        "rank": 18,
+        "adjusted_rank": 18,
+        "n": 117.0
+       },
+       "offense.pass_expl": {
+        "label": "Explosive pass rate (20+ yards)",
+        "raw": 0.127,
+        "rank": 27,
+        "adjusted_rank": 22,
+        "n": 370.0
+       },
+       "offense.pass_sr": {
+        "label": "Passing success rate",
+        "raw": 0.4865,
+        "rank": 14,
+        "adjusted_rank": 16,
+        "n": 370.0
+       },
+       "offense.pass_ypd": {
+        "label": "Yards per dropback",
+        "raw": 8.1568,
+        "rank": 19,
+        "adjusted_rank": 16,
+        "n": 370.0
+       },
+       "offense.ppd": {
+        "label": "Points per drive",
+        "raw": 3.087,
+        "rank": 12,
+        "adjusted_rank": 8,
+        "n": 161.0
+       },
+       "offense.rush_expl": {
+        "label": "Explosive run rate (10+ yards)",
+        "raw": 0.1947,
+        "rank": 3,
+        "adjusted_rank": 1,
+        "n": 375.0
+       },
+       "offense.rush_sr": {
+        "label": "Rushing success rate",
+        "raw": 0.4987,
+        "rank": 11,
+        "adjusted_rank": 5,
+        "n": 375.0
+       },
+       "offense.rush_ypc": {
+        "label": "Yards per carry",
+        "raw": 6.0133,
+        "rank": 8,
+        "adjusted_rank": 4,
+        "n": 375.0
+       },
+       "offense.rz_pts": {
+        "label": "Points per red-zone trip",
+        "raw": 5.1803,
+        "rank": 48,
+        "adjusted_rank": 28,
+        "n": 61.0
+       },
+       "offense.rz_td": {
+        "label": "Red-zone touchdown rate",
+        "raw": 0.7049,
+        "rank": 19,
+        "adjusted_rank": 15,
+        "n": 61.0
+       },
+       "offense.sack": {
+        "label": "Sack rate",
+        "raw": 0.0649,
+        "rank": 88,
+        "adjusted_rank": 99,
+        "n": 370.0
+       },
+       "offense.sr": {
+        "label": "Success rate",
+        "raw": 0.4874,
+        "rank": 14,
+        "adjusted_rank": 11,
+        "n": 753.0
+       },
+       "offense.stuff": {
+        "label": "Run stuff rate (no gain or loss)",
+        "raw": 0.2,
+        "rank": 113,
+        "adjusted_rank": 97,
+        "n": 375.0
+       },
+       "offense.third": {
+        "label": "Third-down conversion rate",
+        "raw": 0.515,
+        "rank": 7,
+        "adjusted_rank": 7,
+        "n": 167.0
+       },
+       "offense.to": {
+        "label": "Turnovers per drive",
+        "raw": 0.0932,
+        "rank": 66,
+        "adjusted_rank": 84,
+        "n": 161.0
+       },
+       "offense.ypp": {
+        "label": "Yards per play",
+        "raw": 7.0,
+        "rank": 8,
+        "adjusted_rank": 4,
+        "n": 753.0
+       },
+       "defense.epa": {
+        "label": "Expected points added per play",
+        "raw": 0.0276,
+        "rank": 31,
+        "adjusted_rank": 23,
+        "n": 697.0
+       },
+       "defense.expl": {
+        "label": "Explosive play rate",
+        "raw": 0.1041,
+        "rank": 47,
+        "adjusted_rank": 30,
+        "n": 701.0
+       },
+       "defense.late": {
+        "label": "Close-game 4th-quarter success rate",
+        "raw": 0.2759,
+        "rank": 4,
+        "adjusted_rank": 5,
+        "n": 87.0
+       },
+       "defense.pass_expl": {
+        "label": "Explosive pass rate (20+ yards)",
+        "raw": 0.0975,
+        "rank": 65,
+        "adjusted_rank": 52,
+        "n": 400.0
+       },
+       "defense.pass_sr": {
+        "label": "Passing success rate",
+        "raw": 0.3275,
+        "rank": 3,
+        "adjusted_rank": 2,
+        "n": 400.0
+       },
+       "defense.pass_ypd": {
+        "label": "Yards per dropback",
+        "raw": 6.45,
+        "rank": 56,
+        "adjusted_rank": 32,
+        "n": 400.0
+       },
+       "defense.ppd": {
+        "label": "Points per drive",
+        "raw": 1.5443,
+        "rank": 24,
+        "adjusted_rank": 18,
+        "n": 158.0
+       },
+       "defense.rush_expl": {
+        "label": "Explosive run rate (10+ yards)",
+        "raw": 0.116,
+        "rank": 42,
+        "adjusted_rank": 34,
+        "n": 293.0
+       },
+       "defense.rush_sr": {
+        "label": "Rushing success rate",
+        "raw": 0.4164,
+        "rank": 60,
+        "adjusted_rank": 44,
+        "n": 293.0
+       },
+       "defense.rush_ypc": {
+        "label": "Yards per carry",
+        "raw": 4.7099,
+        "rank": 56,
+        "adjusted_rank": 48,
+        "n": 293.0
+       },
+       "defense.rz_pts": {
+        "label": "Points per red-zone trip",
+        "raw": 4.2857,
+        "rank": 22,
+        "adjusted_rank": 19,
+        "n": 35.0
+       },
+       "defense.rz_td": {
+        "label": "Red-zone touchdown rate",
+        "raw": 0.5143,
+        "rank": 33,
+        "adjusted_rank": 20,
+        "n": 35.0
+       },
+       "defense.sack": {
+        "label": "Sack rate",
+        "raw": 0.05,
+        "rank": 94,
+        "adjusted_rank": 92,
+        "n": 400.0
+       },
+       "defense.sr": {
+        "label": "Success rate",
+        "raw": 0.3609,
+        "rank": 13,
+        "adjusted_rank": 11,
+        "n": 701.0
+       },
+       "defense.stuff": {
+        "label": "Run stuff rate (no gain or loss)",
+        "raw": 0.198,
+        "rank": 35,
+        "adjusted_rank": 32,
+        "n": 293.0
+       },
+       "defense.third": {
+        "label": "Third-down conversion rate",
+        "raw": 0.367,
+        "rank": 53,
+        "adjusted_rank": 32,
+        "n": 188.0
+       },
+       "defense.to": {
+        "label": "Turnovers per drive",
+        "raw": 0.0949,
+        "rank": 66,
+        "adjusted_rank": 64,
+        "n": 158.0
+       },
+       "defense.ypp": {
+        "label": "Yards per play",
+        "raw": 5.6933,
+        "rank": 72,
+        "adjusted_rank": 60,
+        "n": 701.0
+       }
+      },
+      "fbs_teams": 138,
+      "method": {
+       "adjusted": "weighted ridge: game value = mean + offense + defense + home field; schedule counted once; shrinkage by sample size; FCS games excluded",
+       "garbage_time": "efficiency excludes plays when the margin exceeds 38 (Q2), 28 (Q3) or 22 (Q4)",
+       "power": "games against ACC, Big Ten, Big 12, SEC and Notre Dame (Pac-12 through 2023)",
+       "trend": "last 4 games versus earlier games, opponent-adjusted; labelled only beyond 1.645 standard errors",
+       "volatility": "standard deviation of opponent-adjusted game values (5+ games)"
+      }
+     }
+    }
+   }
+  },
+  "4": {
+   "sha256": "b93e9b915b92078d796d130f69d36cf309afe70b4746ce6233934afba04f6dbc",
+   "frozen_at": "2027-01-01",
+   "sources": {
+    "championship-2026-Utah": {
+     "id": "championship-2026-Utah",
+     "kind": "championship",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "2026 Big 12 championship: Utah",
+     "date": "2026",
+     "url": "https://landrumc16.github.io/College-Football-Analytics/knowledge/facts.json",
+     "locator": "championships[conference=Big 12]",
+     "record_id": "urn:cfa:championship:05aae85c-735d-570b-8a2b-28d728055ae1@1",
+     "values": [
+      2026
+     ],
+     "facts": {
+      "champion": "Utah",
+      "champion_id": "urn:cfa:organization:19b104bd-82fb-5626-8227-c41730132ac0",
+      "conference": "Big 12",
+      "conference_id": "urn:cfa:organization:c6f3ed0f-a99d-5e39-bda4-dc4de6797589",
+      "ref": "urn:cfa:championship:05aae85c-735d-570b-8a2b-28d728055ae1@1",
+      "season": 2026,
+      "title_game": {
+       "away": "Texas Tech",
+       "home": "Utah"
+      }
+     }
+    },
+    "game-401856833-Utah": {
+     "id": "game-401856833-Utah",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Utah 27, Colorado 24",
+     "date": "2026-10-18",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401856833, team=Utah]",
+     "record_id": "urn:cfa:game:7690179a-7b6a-5b79-b872-53b389e13272",
+     "values": [
+      27,
+      24,
+      2026,
+      3
+     ],
+     "facts": {
+      "opponent": "Colorado",
+      "result": "W",
+      "site": "away",
+      "week": 7,
+      "season_type": "regular",
+      "points_for": 27,
+      "points_against": 24
+     }
+    },
+    "game-401856837-Utah": {
+     "id": "game-401856837-Utah",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Utah 21, Houston 13",
+     "date": "2026-10-25",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401856837, team=Utah]",
+     "record_id": "urn:cfa:game:4eaaee70-f641-5375-8c48-e5cf08caae16",
+     "values": [
+      21,
+      13,
+      2026,
+      8
+     ],
+     "facts": {
+      "opponent": "Houston",
+      "result": "W",
+      "site": "home",
+      "week": 8,
+      "season_type": "regular",
+      "points_for": 21,
+      "points_against": 13
+     }
+    },
+    "game-401856849-Utah": {
+     "id": "game-401856849-Utah",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Utah 28, BYU 20",
+     "date": "2026-11-07",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401856849, team=Utah]",
+     "record_id": "urn:cfa:game:aa59bca9-837d-5faf-9dbd-b141a76dde61",
+     "values": [
+      28,
+      20,
+      2026,
+      8
+     ],
+     "facts": {
+      "opponent": "BYU",
+      "result": "W",
+      "site": "home",
+      "week": 10,
+      "season_type": "regular",
+      "points_for": 28,
+      "points_against": 20
+     }
+    },
+    "game-401856864-Utah": {
+     "id": "game-401856864-Utah",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Utah 40, Arizona 39",
+     "date": "2026-11-15",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401856864, team=Utah]",
+     "record_id": "urn:cfa:game:f953ea6d-6566-5f7d-92f1-b9e619cc05c5",
+     "values": [
+      40,
+      39,
+      2026,
+      1
+     ],
+     "facts": {
+      "opponent": "Arizona",
+      "result": "W",
+      "site": "away",
+      "week": 11,
+      "season_type": "regular",
+      "points_for": 40,
+      "points_against": 39
+     }
+    },
+    "game-401869533-Utah": {
+     "id": "game-401869533-Utah",
+     "kind": "game",
+     "institution": "CollegeFootballData.com (game data), filed in the Institute's Master Knowledge Library",
+     "title": "FBS game record, 2026: Utah 34, Texas Tech 33",
+     "date": "2026-12-05",
+     "url": "https://github.com/landrumc16/College-Football-Analytics/blob/main/research/v8/team-games/2026.json.gz",
+     "locator": "rows[game_id=401869533, team=Utah]",
+     "record_id": "urn:cfa:game:1713a5a7-4fd0-50a0-b737-a97bf6a09228",
+     "values": [
+      34,
+      33,
+      2026,
+      1
+     ],
+     "facts": {
+      "opponent": "Texas Tech",
+      "result": "W",
+      "site": "neutral site",
+      "week": 14,
+      "season_type": "regular",
+      "points_for": 34,
+      "points_against": 33
+     }
+    },
+    "recap-2026-Utah": {
+     "id": "recap-2026-Utah",
+     "kind": "season_recap",
+     "institution": "College Football Analytics Institute",
+     "title": "Season Recap 2026: Utah",
+     "date": "2026-12-31",
+     "url": "https://landrumc16.github.io/College-Football-Analytics/season-recaps/2026.json",
+     "locator": "schools[Utah]",
+     "record_id": "season-recap:2026:Utah",
+     "values": [
+      0,
+      0.0062,
+      0.0086,
+      0.01,
+      0.5,
+      0.5258620689655172,
+      0.53,
+      0.6,
+      0.679,
+      0.68,
+      0.7,
+      0.9,
+      1,
+      1.5,
+      2,
+      3,
+      3.4,
+      3.44,
+      5,
+      9,
+      9.02,
+      9.18,
+      9.2,
+      10,
+      10.3,
+      10.35,
+      13,
+      17,
+      18,
+      18.4,
+      19,
+      20.7,
+      20.73,
+      21,
+      24,
+      37,
+      43,
+      50,
+      52.6,
+      53,
+      60,
+      67.9,
+      68,
+      69,
+      70,
+      90,
+      100,
+      138,
+      264,
+      503,
+      2026
+     ],
+     "facts": {
+      "summary": [
+       "The 13-0 regular season was better than the preseason expectation of 9.2 wins (rated No. 21 before the season).",
+       "Against the program's previous 5 seasons (69% of regular-season games won), the record was better than its recent standard of 9.0 wins.",
+       "Relative team quality improved: No. 21 of 138 by model rating before the season, No. 9 at the end of the regular season.",
+       "Schedule difficulty: No. 37 of 138 by average opponent rating.",
+       "Postseason, counted separately: 0-0, 1 game still to play."
+      ],
+      "headline": "Successful: better than the preseason expectation and the program's recent standard.",
+      "context": {
+       "head_coach": "new",
+       "head_coaches_in_season": 1,
+       "returning_production": 0.679,
+       "roster_retention": 0.5258620689655172,
+       "transfers_in": 17,
+       "transfers_out": 24
+      },
+      "provenance": {
+       "preseason": "current_preseason",
+       "method": {
+        "current_preseason": "Calculated from the model's preseason ratings (the published season's priors) with the unchanged prediction function. It was not archived as a forecast before the season.",
+        "history_preseason": "Retrospective: preseason rating = 0.9847 + 0.4569 x the previous season's final rating, the carry-over prior of the historical walk-forward replay. Talent, returning-production and coaching terms were not part of that replay. No forecast was published for this season.",
+        "in_season": "Recalculated after each week from the results available at that point, with the unchanged rating and prediction functions. These are not archived forecasts."
+       }
+      },
+      "postseason": {
+       "games": [
+        {
+         "date": "2026-12-31T00:30:00Z",
+         "label": "Glendale, Ariz. / State Farm Stadium (official school calendars)",
+         "opponent": "Miami (FL)",
+         "result": null
+        }
+       ],
+       "losses": 0,
+       "pending": 1,
+       "wins": 0
+      },
+      "context_notes": [
+       "First season under a new head coach (verified continuity record).",
+       "Returning production: 68% of the previous season's (PPA share).",
+       "Transfer portal: 17 in, 24 out.",
+       "These are context, not causes: no study here attributes the result to them. Injuries and availability are not recorded."
+      ]
+     }
+    },
+    "stats-2026-Utah": {
+     "id": "stats-2026-Utah",
+     "kind": "team_stats",
+     "institution": "College Football Analytics Institute (from CFBD play data)",
+     "title": "2026 team statistics, regular season: Utah",
+     "date": "2026-12-06",
+     "url": "https://landrumc16.github.io/College-Football-Analytics/v8-team-stats.json",
+     "locator": "teams[Utah]",
+     "record_id": null,
+     "derived_from": [
+      "published dataset v8-team-stats.json (play-level CFBD data, private store)"
+     ],
+     "values": [
+      0,
+      0.0276,
+      0.03,
+      0.05,
+      0.06,
+      0.0649,
+      0.09,
+      0.0932,
+      0.0949,
+      0.0975,
+      0.1,
+      0.1041,
+      0.116,
+      0.12,
+      0.127,
+      0.13,
+      0.1594,
+      0.16,
+      0.19,
+      0.1947,
+      0.198,
+      0.2,
+      0.2759,
+      0.28,
+      0.2959,
+      0.3,
+      0.3275,
+      0.33,
+      0.36,
+      0.3609,
+      0.367,
+      0.37,
+      0.4,
+      0.4164,
+      0.42,
+      0.46,
+      0.4615,
+      0.4865,
+      0.4874,
+      0.49,
+      0.4987,
+      0.5,
+      0.51,
+      0.5143,
+      0.515,
+      0.52,
+      0.7,
+      0.7049,
+      1,
+      1.5,
+      1.54,
+      1.5443,
+      2,
+      2.8,
+      3,
+      3.087,
+      3.09,
+      3.1,
+      4,
+      4.2857,
+      4.29,
+      4.3,
+      4.7,
+      4.7099,
+      4.71,
+      5,
+      5.18,
+      5.1803,
+      5.2,
+      5.69,
+      5.6933,
+      5.7,
+      6.0,
+      6.01,
+      6.0133,
+      6.45,
+      6.5,
+      7,
+      8,
+      8.1568,
+      8.16,
+      8.2,
+      9,
+      9.3,
+      9.5,
+      9.8,
+      10,
+      10.4,
+      11,
+      11.6,
+      12,
+      12.7,
+      13,
+      14,
+      15,
+      15.9,
+      16,
+      18,
+      19,
+      19.5,
+      19.8,
+      20,
+      22,
+      23,
+      24,
+      27,
+      27.6,
+      28,
+      29.6,
+      30,
+      31,
+      32,
+      32.8,
+      33,
+      34,
+      35,
+      36,
+      36.1,
+      36.7,
+      37,
+      41.6,
+      42,
+      44,
+      46,
+      46.2,
+      47,
+      48,
+      48.6,
+      48.7,
+      49,
+      49.9,
+      50,
+      51,
+      51.4,
+      51.5,
+      52,
+      53,
+      56,
+      60,
+      61,
+      64,
+      65,
+      66,
+      70,
+      70.5,
+      72,
+      84,
+      87,
+      88,
+      92,
+      94,
+      97,
+      99,
+      113,
+      117,
+      138,
+      158,
+      161,
+      167,
+      188,
+      293,
+      370,
+      375,
+      400,
+      697,
+      701,
+      747,
+      753
+     ],
+     "facts": {
+      "metrics": {
+       "offense.epa": {
+        "label": "Expected points added per play",
+        "raw": 0.2959,
+        "rank": 7,
+        "adjusted_rank": 4,
+        "n": 747.0
+       },
+       "offense.expl": {
+        "label": "Explosive play rate",
+        "raw": 0.1594,
+        "rank": 5,
+        "adjusted_rank": 1,
+        "n": 753.0
+       },
+       "offense.late": {
+        "label": "Close-game 4th-quarter success rate",
+        "raw": 0.4615,
+        "rank": 18,
+        "adjusted_rank": 18,
+        "n": 117.0
+       },
+       "offense.pass_expl": {
+        "label": "Explosive pass rate (20+ yards)",
+        "raw": 0.127,
+        "rank": 27,
+        "adjusted_rank": 22,
+        "n": 370.0
+       },
+       "offense.pass_sr": {
+        "label": "Passing success rate",
+        "raw": 0.4865,
+        "rank": 14,
+        "adjusted_rank": 16,
+        "n": 370.0
+       },
+       "offense.pass_ypd": {
+        "label": "Yards per dropback",
+        "raw": 8.1568,
+        "rank": 19,
+        "adjusted_rank": 16,
+        "n": 370.0
+       },
+       "offense.ppd": {
+        "label": "Points per drive",
+        "raw": 3.087,
+        "rank": 12,
+        "adjusted_rank": 8,
+        "n": 161.0
+       },
+       "offense.rush_expl": {
+        "label": "Explosive run rate (10+ yards)",
+        "raw": 0.1947,
+        "rank": 3,
+        "adjusted_rank": 1,
+        "n": 375.0
+       },
+       "offense.rush_sr": {
+        "label": "Rushing success rate",
+        "raw": 0.4987,
+        "rank": 11,
+        "adjusted_rank": 5,
+        "n": 375.0
+       },
+       "offense.rush_ypc": {
+        "label": "Yards per carry",
+        "raw": 6.0133,
+        "rank": 8,
+        "adjusted_rank": 4,
+        "n": 375.0
+       },
+       "offense.rz_pts": {
+        "label": "Points per red-zone trip",
+        "raw": 5.1803,
+        "rank": 48,
+        "adjusted_rank": 28,
+        "n": 61.0
+       },
+       "offense.rz_td": {
+        "label": "Red-zone touchdown rate",
+        "raw": 0.7049,
+        "rank": 19,
+        "adjusted_rank": 15,
+        "n": 61.0
+       },
+       "offense.sack": {
+        "label": "Sack rate",
+        "raw": 0.0649,
+        "rank": 88,
+        "adjusted_rank": 99,
+        "n": 370.0
+       },
+       "offense.sr": {
+        "label": "Success rate",
+        "raw": 0.4874,
+        "rank": 14,
+        "adjusted_rank": 11,
+        "n": 753.0
+       },
+       "offense.stuff": {
+        "label": "Run stuff rate (no gain or loss)",
+        "raw": 0.2,
+        "rank": 113,
+        "adjusted_rank": 97,
+        "n": 375.0
+       },
+       "offense.third": {
+        "label": "Third-down conversion rate",
+        "raw": 0.515,
+        "rank": 7,
+        "adjusted_rank": 7,
+        "n": 167.0
+       },
+       "offense.to": {
+        "label": "Turnovers per drive",
+        "raw": 0.0932,
+        "rank": 66,
+        "adjusted_rank": 84,
+        "n": 161.0
+       },
+       "offense.ypp": {
+        "label": "Yards per play",
+        "raw": 7.0,
+        "rank": 8,
+        "adjusted_rank": 4,
+        "n": 753.0
+       },
+       "defense.epa": {
+        "label": "Expected points added per play",
+        "raw": 0.0276,
+        "rank": 31,
+        "adjusted_rank": 23,
+        "n": 697.0
+       },
+       "defense.expl": {
+        "label": "Explosive play rate",
+        "raw": 0.1041,
+        "rank": 47,
+        "adjusted_rank": 30,
+        "n": 701.0
+       },
+       "defense.late": {
+        "label": "Close-game 4th-quarter success rate",
+        "raw": 0.2759,
+        "rank": 4,
+        "adjusted_rank": 5,
+        "n": 87.0
+       },
+       "defense.pass_expl": {
+        "label": "Explosive pass rate (20+ yards)",
+        "raw": 0.0975,
+        "rank": 65,
+        "adjusted_rank": 52,
+        "n": 400.0
+       },
+       "defense.pass_sr": {
+        "label": "Passing success rate",
+        "raw": 0.3275,
+        "rank": 3,
+        "adjusted_rank": 2,
+        "n": 400.0
+       },
+       "defense.pass_ypd": {
+        "label": "Yards per dropback",
+        "raw": 6.45,
+        "rank": 56,
+        "adjusted_rank": 32,
+        "n": 400.0
+       },
+       "defense.ppd": {
+        "label": "Points per drive",
+        "raw": 1.5443,
+        "rank": 24,
+        "adjusted_rank": 18,
+        "n": 158.0
+       },
+       "defense.rush_expl": {
+        "label": "Explosive run rate (10+ yards)",
+        "raw": 0.116,
+        "rank": 42,
+        "adjusted_rank": 34,
+        "n": 293.0
+       },
+       "defense.rush_sr": {
+        "label": "Rushing success rate",
+        "raw": 0.4164,
+        "rank": 60,
+        "adjusted_rank": 44,
+        "n": 293.0
+       },
+       "defense.rush_ypc": {
+        "label": "Yards per carry",
+        "raw": 4.7099,
+        "rank": 56,
+        "adjusted_rank": 48,
+        "n": 293.0
+       },
+       "defense.rz_pts": {
+        "label": "Points per red-zone trip",
+        "raw": 4.2857,
+        "rank": 22,
+        "adjusted_rank": 19,
+        "n": 35.0
+       },
+       "defense.rz_td": {
+        "label": "Red-zone touchdown rate",
+        "raw": 0.5143,
+        "rank": 33,
+        "adjusted_rank": 20,
+        "n": 35.0
+       },
+       "defense.sack": {
+        "label": "Sack rate",
+        "raw": 0.05,
+        "rank": 94,
+        "adjusted_rank": 92,
+        "n": 400.0
+       },
+       "defense.sr": {
+        "label": "Success rate",
+        "raw": 0.3609,
+        "rank": 13,
+        "adjusted_rank": 11,
+        "n": 701.0
+       },
+       "defense.stuff": {
+        "label": "Run stuff rate (no gain or loss)",
+        "raw": 0.198,
+        "rank": 35,
+        "adjusted_rank": 32,
+        "n": 293.0
+       },
+       "defense.third": {
+        "label": "Third-down conversion rate",
+        "raw": 0.367,
+        "rank": 53,
+        "adjusted_rank": 32,
+        "n": 188.0
+       },
+       "defense.to": {
+        "label": "Turnovers per drive",
+        "raw": 0.0949,
+        "rank": 66,
+        "adjusted_rank": 64,
+        "n": 158.0
+       },
+       "defense.ypp": {
+        "label": "Yards per play",
+        "raw": 5.6933,
+        "rank": 72,
+        "adjusted_rank": 60,
+        "n": 701.0
+       }
+      },
+      "fbs_teams": 138,
+      "method": {
+       "adjusted": "weighted ridge: game value = mean + offense + defense + home field; schedule counted once; shrinkage by sample size; FCS games excluded",
+       "garbage_time": "efficiency excludes plays when the margin exceeds 38 (Q2), 28 (Q3) or 22 (Q4)",
+       "power": "games against ACC, Big Ten, Big 12, SEC and Notre Dame (Pac-12 through 2023)",
+       "trend": "last 4 games versus earlier games, opponent-adjusted; labelled only beyond 1.645 standard errors",
+       "volatility": "standard deviation of opponent-adjusted game values (5+ games)"
+      }
+     }
+    }
+   }
   }
  }
 }

@@ -3,7 +3,7 @@
  "slug": "one-chance-in-ten-thousand",
  "title": "One Chance in Ten Thousand: How Far Wake Forest Outran Its Preseason Rating",
  "voice": "investigator",
- "dek": "Run the model's preseason ratings for Wake Forest through its prediction formula and they give almost no chance of twelve wins. The ACC champion's season, measured against that expectation.",
+ "dek": "Run the model's preseason ratings for Wake Forest through its prediction formula and they give almost no chance of twelve wins. The ACC champion's season through its title game, measured against that expectation.",
  "subjects": [
   "Wake Forest",
   "Miami (FL)"
@@ -11,12 +11,12 @@
  "dossiers": [
   "Wake Forest"
  ],
- "date": "2026-12-29",
+ "date": "2027-01-01",
  "angle": "forecast versus result: the largest overperformance among major-conference champions",
  "citations": {
   "recap": {
    "source": "recap-2026-Wake Forest",
-   "supports": "Preseason ratings: No. 58 of 138, implying 5.67 wins (standard deviation 1.52) and an average margin of -1.5, with a 0.0001 chance of at least the actual record (calculated afterwards, not archived before the season). Result: 12-1, 554 points scored and 217 allowed, average margin 25.9; No. 12 at the end of the regular season. Five-season standard 7.0 wins (54% of games). Returning production 14%; 24 transfers in and 25 out. One postseason game pending, against Texas at the Rose Bowl Stadium"
+   "supports": "Preseason ratings: No. 58 of 138, implying 5.67 wins (standard deviation 1.52) and an average margin of -1.5, with a 0.0001 chance of at least the actual record (calculated afterwards, not archived before the season). Result: 12-1, 554 points scored and 217 allowed, average margin 25.9; No. 12 at the end of the regular season. Five-season standard 7.0 wins (54% of games). Returning production 14%; 24 transfers in and 25 out"
   },
   "s23": {
    "source": "season-2023-Wake Forest",
@@ -43,7 +43,7 @@
    "supports": "Wake Forest won the 2026 ACC championship; the title game was against Miami (FL)"
   }
  },
- "revision_note": "Corrected after independent fact-check: preseason expectation labelled as recalculated, not archived; unsupported claims about how the rating was built removed; comparison with the five-season standard corrected; remaining game described as the recap records it. Wording tightened after the second-pass fact-check.",
+ "revision_note": "Corrected after the independent review of 2027-01-01: the recap citation no longer states the pending postseason game; the five-season standard is described as the recap computes it (the 54% rate applied to a 13-game season); the baseline comparison names the standard it means; the roster sentence says only what the figures support.",
  "reviews": [
   {
    "kind": "blind editorial evaluation (first draft)",
@@ -58,16 +58,16 @@
 ---
 The model's preseason ratings put Wake Forest at No. 58 of 138. Run through the prediction formula, they imply 5.67 wins and an average margin of -1.5 points a game.[^recap] The chance they assign to a record as good as the one Wake Forest produced is 0.0001: one in ten thousand.[^recap] These figures were calculated afterwards from the ratings the model held before the season, not archived as a forecast in advance, and they are read here in that light.[^recap]
 
-Wake Forest went 12-1 and won the ACC.[^recap][^champ]
+Wake Forest went 12-1 through the ACC championship game and won the conference.[^recap][^champ]
 
 **How far outside the expectation.** The spread around 5.67 wins was a standard deviation of 1.52.[^recap] Twelve wins sits more than four standard deviations above it. Wake Forest's average margin was 25.9 points; it scored 554 and allowed 217.[^recap] By the end of the regular season the model had moved it from No. 58 to No. 12.[^recap]
 
-**Against its own history.** The expectation sat below the program's own recent standard. Over the previous five seasons Wake Forest won 54% of its regular-season games, about 7.0 a year.[^recap] It went 4-8 in both 2023 and 2024, then 8-4 with a bowl win in 2025.[^s23][^s24][^s25] Even the higher of those two baselines falls five wins short of twelve.[^recap]
+**Against its own history.** The expectation sat below the program's own recent standard. Over the previous five seasons Wake Forest won 54% of its regular-season games. Applied to a 13-game season, that rate is about 7.0 wins.[^recap] It went 4-8 in both 2023 and 2024, then 8-4 with a bowl win in 2025.[^s23][^s24][^s25] Even that standard of 7.0 wins falls five short of twelve.[^recap]
 
-**The one loss, and the answer to it.** Miami beat Wake Forest 33-20 in September.[^miami1] The teams met again for the conference title in December, and Wake Forest won 34-31.[^miami2][^champ] The only team to beat Wake Forest all season was the one it beat for the championship.
+**The one loss, and the answer to it.** Miami beat Wake Forest 33-20 in September.[^miami1] The teams met again for the conference title in December, and Wake Forest won 34-31.[^miami2][^champ] Through the championship game, the only team to beat Wake Forest was the one it beat for the title.
 
-**What the evidence does not show.** It does not show why. The Library's context records say Wake Forest returned only 14% of its production and moved 24 players in and 25 out through the transfer portal.[^recap] Those figures say the roster changed a great deal. They do not say how the change produced twelve wins, and no Institute study connects them to the result. Injuries and availability are not recorded.
+**What the evidence does not show.** It does not show why. The Library's context records say Wake Forest returned only 14% of its production and moved 24 players in and 25 out through the transfer portal.[^recap] Those figures describe a roster with little returning production. They do not say how the change produced twelve wins, and no Institute study connects them to the result. Injuries and availability are not recorded.
 
 **What it does show about the model.** A rating that assigns one chance in ten thousand to something that then happens has missed information, been unlucky, or both. The Library cannot yet say which.[^recap]
 
-One game remains, against Texas at the Rose Bowl Stadium.[^recap]
+This account covers the regular season and the ACC championship game. The postseason is not part of it.

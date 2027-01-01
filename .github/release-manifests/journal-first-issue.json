@@ -1,0 +1,51 @@
+{
+  "release": "Owner directive 2026-12-31 (Commercial Publication and Operational Transition), item 3: first Journal issue package for owner review; citation provenance credits the source that stated a result. No article published. Realignment, Wake Forest and Utah prepared for publication approval (time-neutral versions 3); earlier versions and frozen citations unchanged",
+  "head_ref": "feat/journal-first-issue",
+  "added_files": {
+    "research/journal/owner-review/E-first-issue.md": "First-issue package: article-level recommendations, proposed disclosure, historical source review"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {
+    "research/journal/citations/how-utah-closed.json": "Freezes the new version beside the unchanged earlier snapshots",
+    "research/journal/citations/one-chance-in-ten-thousand.json": "Freezes the new version beside the unchanged earlier snapshots",
+    "research/journal/citations/the-games-realignment-moved.json": "Freezes the new version beside the unchanged earlier snapshots"
+  },
+  "modified_exact": {
+    "src/cfb_journal/dossier.py": {
+      "sha256": "b22d2fd529f6cb688188862f736d34796725d68fab10b58401859827127fe0fa",
+      "reason": "A Library game citation credits the source that stated the result (official calendar or CFBD)"
+    },
+    "research/journal/articles/how-utah-closed.md": {
+      "sha256": "585d93a21ce0fd588cebb8359b80dcb8aa08dc2d51f1bdc292e3673036e93704",
+      "reason": "Version 4: scoped to the regular season and title game; independent-review corrections (retitled, descriptive heads, passing measures)"
+    },
+    "research/journal/articles/one-chance-in-ten-thousand.md": {
+      "sha256": "9fc4a6714e025b04dcefad950a6356e2974cb34a4de5ce88a9dc8b98bd8df3f4",
+      "reason": "Version 4: scoped to the regular season and title game; independent-review corrections (postseason clause removed from the recap citation, five-season standard)"
+    },
+    "research/journal/catalog.json": {
+      "sha256": "0b5a39643f6b4a8754c1a1ddc9635f3bf59a68f9e45a4e9f5a69b674af8e4656",
+      "reason": "Versions 3 and 4 appended; owner-accepted disclosure recorded as publication_policy"
+    },
+    "research/journal/prototype/how-utah-closed.html": {
+      "sha256": "0bfc8c2ad57a43c31ee0c6a56c23b1e13851a1563c5ecbcaa58f49ac84999170",
+      "reason": "Preview rendered from version 3"
+    },
+    "research/journal/prototype/one-chance-in-ten-thousand.html": {
+      "sha256": "ee4db8ed961c43f2506106e7376100f005d7434ed625adb6440a921e033f5899",
+      "reason": "Preview rendered from version 3"
+    },
+    "research/journal/prototype/index.html": {
+      "sha256": "4c8b162c6547ab0d9a2cf3b3ca40d2048299a150fad5fcd531047fd76c3fe124",
+      "reason": "Preview index with the revised deks"
+    },
+    "research/journal/articles/the-games-realignment-moved.md": {
+      "sha256": "7655407e56d3afa462aa79f73aceb7892d8fd2c05d416187c5afa648098a4751",
+      "reason": "Version 3: independent-review corrections (first season together in the SEC; no stale \"every year since\")"
+    },
+    "research/journal/prototype/the-games-realignment-moved.html": {
+      "sha256": "ca562fd3d6dabf2f7590f02e58211750537ba403e1417094d9fc8cb9a28cdb63",
+      "reason": "Preview regenerated for version 3"
+    }
+  }
+}
