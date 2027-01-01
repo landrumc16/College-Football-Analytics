@@ -117,9 +117,13 @@ The gate respects each source's access conditions. Technical accessibility is no
 
 ## 7. Disclosure
 
-Every article ends with this disclosure:
+Every published article carries the owner-approved disclosure (2027-01-01), recorded as the catalog's
+`publication_policy` and printed by the renderer in publication mode:
 
-> Written by the College Football Journal's AI editorial system in the house voice of {voice}, from the Institute's verified records. Every factual statement is footnoted and was checked by a separate reviewer before publication.
+> This article was produced by an AI editorial writer for the College Football Journal, drawing on documented
+> research and verified sources. Supporting references are provided for independent review.
+
+Preview builds show a draft "How this was written" line instead; it is never published.
 
 A voice is a house style, not a person. Bylines never imply that a real writer wrote or endorsed an article.
 

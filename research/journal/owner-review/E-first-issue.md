@@ -16,22 +16,24 @@ the footer. Recording the policy publishes nothing on its own: each article stil
 
 ## The initial issue: three articles ready for final approval
 
-Each article has completed its final editorial review and its source-eligibility review. Each passes every
-machine gate (`python -m cfb_journal`, 2027-01-01).
+Each article has been through an independent editorial review (below) and its source-eligibility review, and has
+been corrected for the review's findings. Each passes every machine gate (`python -m cfb_journal`, 2027-01-01).
 
 | Article | Voice | Version to approve | Digest (first 12) | Sources |
 |---|---|---|---|---|
-| **The Games Realignment Moved** (lead) | Folklorist | **2** | `45333ca8e18b` | 4 membership records and 2 series tallies, all from CFBD records |
-| **One Chance in Ten Thousand** | Investigator | **3** (new) | `6cbefb7d7610` | The Institute's season recap; 3 season tallies and 3 game records, all from CFBD records |
-| **How Utah Closed** | Strategist | **3** (new) | `1853310e9f62` | The Institute's season recap; team statistics from CFBD play data; 6 game records from CFBD |
+| **The Games Realignment Moved** (lead) | Folklorist | **3** (new) | `e3b54a27c8ca` | 4 membership records and 2 series tallies, all from CFBD records |
+| **One Chance in Ten Thousand** | Investigator | **4** (new) | `575a02335034` | The Institute's season recap; 3 season tallies and 3 game records, all from CFBD records |
+| **Utah's Thirteen Wins** (formerly *How Utah Closed*; same slug) | Strategist | **4** (new) | `b93e9b915b92` | The Institute's season recap; team statistics from CFBD play data; 6 game records from CFBD |
 
 **Source eligibility.**
 - Every cited record is from CollegeFootballData.com (`commercially_authorized` in `operations/source-rights.json`)
   or is the Institute's own analysis of those records.
-- Each cited game was checked in the Records Room: every one carries no official-calendar `result_source`, so each
-  result came from CFBD. The Utah–Texas Tech title game is also confirmed from the CFBD API.
+- Each cited 2026 game was checked in the Records Room (`facts.json`, which holds 2026 only): none carries an
+  official-calendar `result_source`, so each result came from CFBD. The 2016–2025 games cited by Realignment and the
+  Wake Forest season tallies come from the CFBD team-game files, whose records carry numeric CFBD game ids. The
+  Utah–Texas Tech title game is also confirmed from the CFBD API.
 - No citation depends on an official athletics calendar, NCAA.com, a Sidearm-hosted site or any `research_only` or
-  `unresolved` publisher.
+  `unresolved` publisher. The one exception the independent review found (W1 below) is removed in version 4.
 
 **Time-sensitive information updated (versions 3).** Both season articles are now scoped explicitly to the regular
 season and the conference championship game, the span their records and statistics cover. No sentence depends on
@@ -46,23 +48,44 @@ the postseason, so neither article goes stale as the playoff continues.
   - "13-0 and won the Big 12" now reads "13-0 through the Big 12 championship game".
   - The statistics are marked as running through the championship game.
   - It closes with the same scope sentence.
-- *The Games Realignment Moved* needs no change. Its statements ("played every year since: 2024, 2025 and 2026") stay
-  true until the 2027 season is played.
+- *The Games Realignment Moved* (version 3) now says the two "played again in 2025 and 2026" instead of "every year
+  since", so it does not go stale when the 2027 game is played.
 
 **Editorial checks.**
 - Versions 2 of all three passed a blind editorial evaluation and an independent fact and citation check in two
   passes (`research/journal/reviews/2026-12-29-fact-check.md`).
-- The version 3 edits add no new figure: they narrow the time scope and remove one sentence. The development side
-  checked each changed sentence against the data. This was not an independent reviewer:
-  - Wake Forest's 12-1 and Utah's 13-0 are the recaps' records, which include the conference title games.
-  - Wake Forest's only loss was to Miami (33-20), and it beat Miami 34-31 for the title.
-  - Utah's statistics cover 13 games. The last was the Big 12 title game on December 5; the statistics were
-    generated December 6.
-- The gates recheck every figure against its frozen source.
+- **Independent review of the revised versions (2027-01-01).** A separate agent, which had not written or edited the
+  articles, reviewed Realignment v2, Wake Forest v3 and Utah v3. It re-derived every figure from the underlying data,
+  fetched every cited URL (all HTTP 200, byte-identical to the local copies), and recomputed the digests. Its verdicts
+  were FAIL, FAIL and PASS WITH NOTES. Every finding was addressed in the new versions:
+
+| Finding | Article | What the review found | Resolution |
+|---|---|---|---|
+| R1 (blocking) | Realignment | "the first season the two shared a conference" is false: Texas and Texas A&M shared the Big 12 (1996–2011) and the SWC | "In 2024, their first season together in the SEC" |
+| R2 | Realignment | "every year since" goes stale after 2027 | "played again in 2025 and 2026" |
+| R3 | Realignment | a sentence narrated newsroom process | removed |
+| R4 | Realignment | "A game can mean a great deal to two places…" unsupported | removed |
+| W1 (blocking) | Wake Forest | the recap footnote still stated the pending Rose Bowl game (from an official calendar; stale at kickoff) | removed from the citation |
+| W2 | Wake Forest | "about 7.0 a year" wrong: 33 wins in 2021–25 is 6.6 a year; 7.0 is the 54% rate over 13 games | described as the recap computes it |
+| W3 | Wake Forest | "the higher of those two baselines" had an unclear antecedent | "that standard of 7.0 wins" |
+| W4 | Wake Forest | "the roster changed a great deal" half-supported (49 transfers is near the FBS median) | "a roster with little returning production" |
+| U1 | Utah | "the Library does not break it down by game" is false | removed |
+| U2 | Utah | 94th in defensive sack rate is not "ordinary" | "its pass rush ranked in the bottom third" |
+| U3 | Utah | "strongest against the pass" selective (56th yards per dropback, 65th explosive passes) | both measures added, cited |
+| U4, U5 | Utah | the title rested on the small late-game sample and implied a finished season | retitled *Utah's Thirteen Wins: An Explosive Run Game and a Defense Hard to Pass Against* |
+| U6 | Utah | causal heads ("depended on", "the cost", "Big gains and lost downs arrived together") | recast as description; the sentence removed |
+| X2 | this package | claimed no postseason dependence (contradicted by W1) and described the game check imprecisely | corrected above |
+
+- The review confirmed every other number, rank, score and record, the scope statements (12-1 and 13-0 through the
+  title games; Utah's statistics reproduce from 13 games, not 12), and the disclosure wording. Not re-derived: the
+  0.0001 probability and the 5.67 and 9.18 expected wins, which are the recap's published values.
+- The version 3 and 4 corrections add no new source and only one new figure (Utah's 56th and 65th passing ranks, from
+  the statistics already cited). They were checked by the development side against the review, not re-reviewed
+  independently. The gates recheck every figure against its frozen source.
 
 **To approve**, add to each article's catalog entry (`research/journal/catalog.json`):
 ```json
-"publication": {"approved_by": "owner", "approved": "<date>", "version": <2 or 3, as in the table>}
+"publication": {"approved_by": "owner", "approved": "<date>", "version": <3 or 4, as in the table>}
 ```
 For *The Games Realignment Moved*, add `"lead": true` so it leads the front page (otherwise the newest story leads).
 
@@ -121,3 +144,11 @@ the page.
 - **Affected articles:** the Texas Tech–Miami record is cited by *The Long Way to December*, *Three Points of Evidence*
   and *Thirty-Three, Twice*. Their frozen snapshots stay as recorded, and each is corrected by a new version.
 - **The first issue is unaffected.** None of its three articles cites an official-only result (checked above).
+
+## Full digests (version to approve)
+
+| Slug | Version | sha256 |
+|---|---|---|
+| the-games-realignment-moved | 3 | `e3b54a27c8ca5e86e526a74a29cb0b08e3258e36fc84025db84cbdb7b17c35e5` |
+| one-chance-in-ten-thousand | 4 | `575a02335034c499e2e077b3f7a316b49a762b2be769f6e97d9261ad19ca0473` |
+| how-utah-closed | 4 | `b93e9b915b92078d796d130f69d36cf309afe70b4746ce6233934afba04f6dbc` |

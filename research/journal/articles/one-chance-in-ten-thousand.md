@@ -16,7 +16,7 @@
  "citations": {
   "recap": {
    "source": "recap-2026-Wake Forest",
-   "supports": "Preseason ratings: No. 58 of 138, implying 5.67 wins (standard deviation 1.52) and an average margin of -1.5, with a 0.0001 chance of at least the actual record (calculated afterwards, not archived before the season). Result: 12-1, 554 points scored and 217 allowed, average margin 25.9; No. 12 at the end of the regular season. Five-season standard 7.0 wins (54% of games). Returning production 14%; 24 transfers in and 25 out. One postseason game pending, against Texas at the Rose Bowl Stadium"
+   "supports": "Preseason ratings: No. 58 of 138, implying 5.67 wins (standard deviation 1.52) and an average margin of -1.5, with a 0.0001 chance of at least the actual record (calculated afterwards, not archived before the season). Result: 12-1, 554 points scored and 217 allowed, average margin 25.9; No. 12 at the end of the regular season. Five-season standard 7.0 wins (54% of games). Returning production 14%; 24 transfers in and 25 out"
   },
   "s23": {
    "source": "season-2023-Wake Forest",
@@ -43,7 +43,7 @@
    "supports": "Wake Forest won the 2026 ACC championship; the title game was against Miami (FL)"
   }
  },
- "revision_note": "Made time-neutral for publication: the account is scoped to the regular season and the ACC championship game, so no sentence depends on the postseason (\"One game remains\" and \"all season\" removed).",
+ "revision_note": "Corrected after the independent review of 2027-01-01: the recap citation no longer states the pending postseason game; the five-season standard is described as the recap computes it (the 54% rate applied to a 13-game season); the baseline comparison names the standard it means; the roster sentence says only what the figures support.",
  "reviews": [
   {
    "kind": "blind editorial evaluation (first draft)",
@@ -62,11 +62,11 @@ Wake Forest went 12-1 through the ACC championship game and won the conference.[
 
 **How far outside the expectation.** The spread around 5.67 wins was a standard deviation of 1.52.[^recap] Twelve wins sits more than four standard deviations above it. Wake Forest's average margin was 25.9 points; it scored 554 and allowed 217.[^recap] By the end of the regular season the model had moved it from No. 58 to No. 12.[^recap]
 
-**Against its own history.** The expectation sat below the program's own recent standard. Over the previous five seasons Wake Forest won 54% of its regular-season games, about 7.0 a year.[^recap] It went 4-8 in both 2023 and 2024, then 8-4 with a bowl win in 2025.[^s23][^s24][^s25] Even the higher of those two baselines falls five wins short of twelve.[^recap]
+**Against its own history.** The expectation sat below the program's own recent standard. Over the previous five seasons Wake Forest won 54% of its regular-season games. Applied to a 13-game season, that rate is about 7.0 wins.[^recap] It went 4-8 in both 2023 and 2024, then 8-4 with a bowl win in 2025.[^s23][^s24][^s25] Even that standard of 7.0 wins falls five short of twelve.[^recap]
 
 **The one loss, and the answer to it.** Miami beat Wake Forest 33-20 in September.[^miami1] The teams met again for the conference title in December, and Wake Forest won 34-31.[^miami2][^champ] Through the championship game, the only team to beat Wake Forest was the one it beat for the title.
 
-**What the evidence does not show.** It does not show why. The Library's context records say Wake Forest returned only 14% of its production and moved 24 players in and 25 out through the transfer portal.[^recap] Those figures say the roster changed a great deal. They do not say how the change produced twelve wins, and no Institute study connects them to the result. Injuries and availability are not recorded.
+**What the evidence does not show.** It does not show why. The Library's context records say Wake Forest returned only 14% of its production and moved 24 players in and 25 out through the transfer portal.[^recap] Those figures describe a roster with little returning production. They do not say how the change produced twelve wins, and no Institute study connects them to the result. Injuries and availability are not recorded.
 
 **What it does show about the model.** A rating that assigns one chance in ten thousand to something that then happens has missed information, been unlucky, or both. The Library cannot yet say which.[^recap]
 
