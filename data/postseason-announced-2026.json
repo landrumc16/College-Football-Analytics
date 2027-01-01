@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "retrieved_at": "2026-12-31T23:53:34.614905+00:00",
+ "retrieved_at": "2027-01-01T19:39:14.524214+00:00",
  "window": [
   "2026-12-07",
   "2027-01-31"
@@ -1061,32 +1061,6 @@
    ]
   },
   {
-   "home": "Texas",
-   "away": "Wake Forest",
-   "neutral_site": true,
-   "start_date": "2027-01-02T01:00:00Z",
-   "venue": "Pasadena, Calif. , Rose Bowl Stadium",
-   "label": "",
-   "status": "verified",
-   "sources": [
-    {
-     "publisher": "https://texaslonghorns.com",
-     "url": "https://texaslonghorns.com/calendar.ashx/calendar.ics?sport_id=2",
-     "entry": "Texas"
-    },
-    {
-     "publisher": "https://godeacs.com",
-     "url": "https://godeacs.com/calendar.ashx/calendar.ics?sport_id=4",
-     "entry": "Wake Forest"
-    },
-    {
-     "publisher": "https://theacc.com",
-     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
-     "entry": "Wake Forest"
-    }
-   ]
-  },
-  {
    "home": "Oklahoma",
    "away": "Wisconsin",
    "neutral_site": true,
@@ -1116,7 +1090,7 @@
    "home": "Louisiana Tech",
    "away": "Memphis",
    "neutral_site": true,
-   "start_date": "2027-01-02T20:30:00Z",
+   "start_date": "2027-01-02T21:00:00Z",
    "venue": "Dallas, Texas, Gerald J. Ford Stadium",
    "label": "",
    "status": "pending",
@@ -1130,6 +1104,32 @@
      "publisher": "https://sunbeltsports.org",
      "url": "https://sunbeltsports.org/calendar.ashx/calendar.ics?sport_id=4",
      "entry": "Louisiana Tech"
+    }
+   ]
+  },
+  {
+   "home": "Texas",
+   "away": "Wake Forest",
+   "neutral_site": true,
+   "start_date": "2027-01-02T21:00:00Z",
+   "venue": "Pasadena, Calif. , Rose Bowl Stadium",
+   "label": "",
+   "status": "verified",
+   "sources": [
+    {
+     "publisher": "https://texaslonghorns.com",
+     "url": "https://texaslonghorns.com/calendar.ashx/calendar.ics?sport_id=2",
+     "entry": "Texas"
+    },
+    {
+     "publisher": "https://godeacs.com",
+     "url": "https://godeacs.com/calendar.ashx/calendar.ics?sport_id=4",
+     "entry": "Wake Forest"
+    },
+    {
+     "publisher": "https://theacc.com",
+     "url": "https://theacc.com/calendar.ashx/calendar.ics?sport_id=3",
+     "entry": "Wake Forest"
     }
    ]
   },
