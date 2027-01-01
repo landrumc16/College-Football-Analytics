@@ -15,7 +15,13 @@ import pytest
 from cfb_analytics import ai_research as ar, official_feeds as of, postseason as ps, rapid_results, rapid_results_cli
 from cfb_analytics import playoff_paths, integrity_audit, quota_client
 
-ROOT = Path(__file__).resolve().parents[1]
+import tempfile
+
+import scenario
+
+# The December 2026 postseason, frozen (tests/scenario.py): every file this module reads comes from the repository
+# except the postseason inputs, which stay as they were before CFBD confirmed the games these tests replay.
+ROOT = scenario.overlay(Path(tempfile.mkdtemp(prefix='scenario-')) / 'root')
 REPORT = json.loads((ROOT / 'data/season-2026-report.json').read_text())
 FBS = ps.fbs_teams(REPORT)
 REGISTRY = json.loads((ROOT / 'operations/rapid-sources.json').read_text())

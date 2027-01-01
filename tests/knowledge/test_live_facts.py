@@ -19,7 +19,11 @@ from cfa_knowledge.intake import Intake
 from cfa_knowledge.publish import publish
 from cfa_knowledge.site_release import integrity, regressions, release
 
-BASE = datetime.now(timezone.utc) - timedelta(days=1)
+import scenario
+
+# Scenario tests run on the frozen December 31 inputs, so their clock starts just after the newest observation in
+# them. It is fixed: the live data moving on never makes these observations stale.
+BASE = datetime.fromisoformat(scenario.latest_observation()) + timedelta(minutes=1)
 
 
 def T(minutes):
@@ -37,9 +41,10 @@ def zero_cfbd_quota(monkeypatch):
 
 
 @pytest.fixture
-def cat(populated_root, tmp_path):
+def cat(scenario_populated_root, tmp_path):
+    """A copy of the catalog built from the frozen December 31 scenario, which still has postseason games to play."""
     from .conftest import catalog_copy
-    return catalog_copy(populated_root, tmp_path / "catalog")
+    return catalog_copy(scenario_populated_root, tmp_path / "catalog")
 
 
 @pytest.fixture(scope="module")
@@ -124,7 +129,7 @@ def test_disputed_unknown_and_mismatched_results_are_never_filed(cat):
 def test_a_lagging_cfbd_snapshot_does_not_withdraw_an_official_final(cat):
     g, = scheduled(cat)
     Intake(cat).fast_results(feed(event(g, 31, 21, T(0))))
-    post = json.loads((ROOT / "data/cfbd-2026-postseason.json").read_bytes())
+    post = scenario.load("data/cfbd-2026-postseason.json")
     row = next(r for r in post["games"] if r["game_id"] == g["provider_game_id"])
     lagging = Intake(cat).games({**post, "retrieved_at": T(20), "games": [dict(row, completed=False, home_score=None, away_score=None)]},
                                 mechanism="cfbd_postseason")

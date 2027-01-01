@@ -26,6 +26,18 @@ def built(tmp_path_factory):
 
 
 @pytest.fixture(scope="module")
+def scenario_built(tmp_path_factory, scenario_populated_root):
+    """As `built`, from the frozen December 31 inputs (tests/scenario.py): Texas Tech's first-round game still ahead.
+    A copy of the session's scenario catalog, published once."""
+    from .conftest import catalog_copy
+    root = tmp_path_factory.mktemp("kb-scenario")
+    catalog = catalog_copy(scenario_populated_root, root / "catalog")
+    receipt = publish(catalog, root / "pub")
+    return {"root": root, "catalog": catalog, "receipt": receipt,
+            "facts": json.loads((root / "pub" / "facts.json").read_bytes())}
+
+
+@pytest.fixture(scope="module")
 def ids():
     return Identities(load_registry())
 
@@ -61,8 +73,8 @@ def test_publication_reads_back_and_covers_the_outbox(built):
     assert second["generation"] == 2 and second["outbox_entries_covered"] == 0
 
 
-def test_shared_selector_and_structured_cfp_round(built, ids):
-    f = built["facts"]
+def test_shared_selector_and_structured_cfp_round(scenario_built, ids):
+    f = scenario_built["facts"]
     games = {g["id"]: g for g in f["games"]}
     tt = f["by_school"][ids.require("Texas Tech")]
     game = games[tt["next_game"]]
@@ -112,8 +124,8 @@ def test_backup_restore_export_and_tamper_detection(built, tmp_path):
         restore(tmp_path / "backup", tmp_path / "restored-2")
 
 
-def test_eight_lifecycles_publish_without_analytics(built, tmp_path):
-    backup(built["catalog"], tmp_path / "b")
+def test_eight_lifecycles_publish_without_analytics(scenario_built, tmp_path):
+    backup(scenario_built["catalog"], tmp_path / "b")
     result = run_on_copy(tmp_path / "b")
     assert result["verify"]
     events = {r["event"]: r for r in result["receipts"]}
@@ -128,7 +140,7 @@ def test_eight_lifecycles_publish_without_analytics(built, tmp_path):
             # The demonstration records a Texas Tech loss, so Texas Tech has no next game once the quarterfinal pairing
             # names the winner; a conditional quarterfinal still listing Texas Tech is the only other valid answer.
             nxt = observed.pop("texas_tech_next_game")
-            facts = json.loads((built["root"] / "pub" / "facts.json").read_bytes())
+            facts = json.loads((scenario_built["root"] / "pub" / "facts.json").read_bytes())
             assert nxt is None or any(g["id"] == nxt and g.get("participation") == "conditional" for g in facts["games"]), nxt
         assert all(v not in (False, None) for v in observed.values()), (event, observed)
     assert events["kickoff_changed"]["observed"]["official_forecast_flagged_update_pending"] is True
