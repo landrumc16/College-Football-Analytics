@@ -90,6 +90,13 @@ earlier smoke-test and Kokoro runs also hold audio. Removing them needs the owne
   that, the archive is the only source, and the public audition runs can then be removed with the owner's approval.
 Full recordings were only ever printed encrypted.
 
+**Owner listening package (2027-01-01).** `mode: listening-package` builds the six full-length article recordings into one
+accessible package and commits it to the private store's `listening-package` branch, never to this repository or a
+workflow artifact. Each recording is accepted only if its sha256 matches its production receipt. The package holds an
+MP3 and the lossless FLAC of each recording, a plain-text transcript of each, and an `index.html` with labelled players,
+a table of the recordings, full transcripts and the synthetic-voice notice (`scripts/voice_listening_package.py`).
+To listen, download the branch as a ZIP from the private repository and open `index.html`.
+
 ## Pronunciation in the Master Knowledge Library (finding, not built)
 
 The Records Room already registers `person_alias`, `organization_alias`, `terminology_alias` and `venue` records. A
