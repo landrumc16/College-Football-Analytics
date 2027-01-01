@@ -1,0 +1,243 @@
+{
+ "about": "Actual refresh-data.yml runs of 2026-12-31 to 2027-01-01 (newest first): run IDs, SHAs, refresh job outcome, failed steps, and the code fingerprint (refresh_suppression.fingerprint) at each SHA. games: the retained postseason snapshot's games from Dec 31 to Jan 3, marked resolved where an official-source final was filed.",
+ "runs": [
+  {
+   "actor": "github-actions[bot]",
+   "created_at": "2027-01-01T20:40:53Z",
+   "event": "workflow_dispatch",
+   "head_sha": "394265a60ea87aa04547ab96ba11aeeb9f7e53cc",
+   "id": 53196646425,
+   "refresh": {
+    "conclusion": "failure",
+    "failed_steps": [
+     "Validate exactly the data about to be published"
+    ]
+   },
+   "fingerprint": "cf11aa37929ff9de54caf24f57faf8211bf74269a4db8bbce41775b9c48a51d3"
+  },
+  {
+   "actor": "landrumc16",
+   "created_at": "2027-01-01T18:53:52Z",
+   "event": "schedule",
+   "head_sha": "bfa4afe7fe5275657cfc016680e8dc35f6b4277b",
+   "id": 53183738270,
+   "refresh": {
+    "conclusion": "failure",
+    "failed_steps": [
+     "Validate exactly the data about to be published"
+    ]
+   },
+   "fingerprint": "cf11aa37929ff9de54caf24f57faf8211bf74269a4db8bbce41775b9c48a51d3"
+  },
+  {
+   "actor": "github-actions[bot]",
+   "created_at": "2027-01-01T15:54:36Z",
+   "event": "workflow_dispatch",
+   "head_sha": "d2025daa4dcdc4b594165b556db1e54498c847df",
+   "id": 53161917764,
+   "refresh": {
+    "conclusion": "failure",
+    "failed_steps": [
+     "Validate exactly the data about to be published"
+    ]
+   },
+   "fingerprint": "cf11aa37929ff9de54caf24f57faf8211bf74269a4db8bbce41775b9c48a51d3"
+  },
+  {
+   "actor": "github-actions[bot]",
+   "created_at": "2027-01-01T15:34:06Z",
+   "event": "workflow_dispatch",
+   "head_sha": "a997b903125cac9171360309a80fd05f317d2f03",
+   "id": 53159490366,
+   "refresh": {
+    "conclusion": "failure",
+    "failed_steps": [
+     "Validate exactly the data about to be published"
+    ]
+   },
+   "fingerprint": "cf11aa37929ff9de54caf24f57faf8211bf74269a4db8bbce41775b9c48a51d3"
+  },
+  {
+   "actor": "github-actions[bot]",
+   "created_at": "2027-01-01T15:33:32Z",
+   "event": "workflow_dispatch",
+   "head_sha": "9d668fb7a31578e6b5773c4ca17ae8eba7f4bb06",
+   "id": 53159427629,
+   "refresh": {
+    "conclusion": "failure",
+    "failed_steps": [
+     "Validate exactly the data about to be published"
+    ]
+   },
+   "fingerprint": "cf11aa37929ff9de54caf24f57faf8211bf74269a4db8bbce41775b9c48a51d3"
+  },
+  {
+   "actor": "github-actions[bot]",
+   "created_at": "2027-01-01T10:04:53Z",
+   "event": "workflow_dispatch",
+   "head_sha": "e674810cead73fb57329bc2b3f0f9a124a8cbb07",
+   "id": 53123184816,
+   "refresh": {
+    "conclusion": "failure",
+    "failed_steps": [
+     "Validate exactly the data about to be published"
+    ]
+   },
+   "fingerprint": "37cfe6911c14ca861f40aade618ce9fb118ff043d5b1fd6c3c1acd16a037d9ed"
+  },
+  {
+   "actor": "github-actions[bot]",
+   "created_at": "2027-01-01T09:44:26Z",
+   "event": "workflow_dispatch",
+   "head_sha": "b517a5005949262bc5e463249a6e4aed19eae501",
+   "id": 53121054012,
+   "refresh": {
+    "conclusion": "failure",
+    "failed_steps": [
+     "Validate exactly the data about to be published"
+    ]
+   },
+   "fingerprint": "37cfe6911c14ca861f40aade618ce9fb118ff043d5b1fd6c3c1acd16a037d9ed"
+  },
+  {
+   "actor": "github-actions[bot]",
+   "created_at": "2027-01-01T04:15:20Z",
+   "event": "workflow_dispatch",
+   "head_sha": "8bf206404dc028de8d3f64fb4f4d4442768caee6",
+   "id": 53087142310,
+   "refresh": {
+    "conclusion": "failure",
+    "failed_steps": [
+     "Validate exactly the data about to be published"
+    ]
+   },
+   "fingerprint": "0170473bec1e9669c583af158e19f61315c47e57a7f610ecbbef88ab7202171f"
+  },
+  {
+   "actor": "github-actions[bot]",
+   "created_at": "2027-01-01T04:07:37Z",
+   "event": "workflow_dispatch",
+   "head_sha": "03701d305617e34d49e91ab84e321eaf7fd29e70",
+   "id": 53086330953,
+   "refresh": {
+    "conclusion": "failure",
+    "failed_steps": [
+     "Validate exactly the data about to be published"
+    ]
+   },
+   "fingerprint": "0170473bec1e9669c583af158e19f61315c47e57a7f610ecbbef88ab7202171f"
+  },
+  {
+   "actor": "github-actions[bot]",
+   "created_at": "2027-01-01T04:07:34Z",
+   "event": "workflow_dispatch",
+   "head_sha": "03701d305617e34d49e91ab84e321eaf7fd29e70",
+   "id": 53086325814,
+   "refresh": {
+    "conclusion": "skipped",
+    "failed_steps": []
+   },
+   "fingerprint": "0170473bec1e9669c583af158e19f61315c47e57a7f610ecbbef88ab7202171f"
+  },
+  {
+   "actor": "github-actions[bot]",
+   "created_at": "2027-01-01T03:54:46Z",
+   "event": "workflow_dispatch",
+   "head_sha": "6448a31dc621f808b47ea9f3b2ba758f9406736d",
+   "id": 53085026995,
+   "refresh": {
+    "conclusion": "failure",
+    "failed_steps": [
+     "Validate exactly the data about to be published"
+    ]
+   },
+   "fingerprint": "0170473bec1e9669c583af158e19f61315c47e57a7f610ecbbef88ab7202171f"
+  },
+  {
+   "actor": "github-actions[bot]",
+   "created_at": "2027-01-01T00:29:52Z",
+   "event": "workflow_dispatch",
+   "head_sha": "bcdf96537e8757f14ad658b8ef66a2a0326ee0e9",
+   "id": 53062444429,
+   "refresh": {
+    "conclusion": "skipped",
+    "failed_steps": []
+   },
+   "fingerprint": "0170473bec1e9669c583af158e19f61315c47e57a7f610ecbbef88ab7202171f"
+  },
+  {
+   "actor": "github-actions[bot]",
+   "created_at": "2026-12-31T22:38:20Z",
+   "event": "workflow_dispatch",
+   "head_sha": "4af4b0a6c5f408deb05a27c43b6d6a0c51354e8b",
+   "id": 53049723536,
+   "refresh": {
+    "conclusion": "skipped",
+    "failed_steps": []
+   },
+   "fingerprint": "0170473bec1e9669c583af158e19f61315c47e57a7f610ecbbef88ab7202171f"
+  },
+  {
+   "actor": "github-actions[bot]",
+   "created_at": "2026-12-31T20:31:10Z",
+   "event": "workflow_dispatch",
+   "head_sha": "db98c7036ec681f14f48189fc89d1779049f45af",
+   "id": 53033773487,
+   "refresh": {
+    "conclusion": "skipped",
+    "failed_steps": []
+   },
+   "fingerprint": "5efc86158cddf88654f9d8f58a0a511b1e62bba2d0f19b979c0329df26c54f90"
+  }
+ ],
+ "games": [
+  {
+   "game_id": 401874429,
+   "start_date": "2026-12-31T17:00:00.000Z",
+   "completed": false,
+   "resolved": true
+  },
+  {
+   "game_id": 401874396,
+   "start_date": "2026-12-31T19:00:00.000Z",
+   "completed": false,
+   "resolved": true
+  },
+  {
+   "game_id": 401874430,
+   "start_date": "2026-12-31T20:45:00.000Z",
+   "completed": false,
+   "resolved": true
+  },
+  {
+   "game_id": 401874431,
+   "start_date": "2027-01-01T00:30:00.000Z",
+   "completed": false,
+   "resolved": true
+  },
+  {
+   "game_id": 401874432,
+   "start_date": "2027-01-02T17:00:00.000Z",
+   "completed": false,
+   "resolved": false
+  },
+  {
+   "game_id": 401874433,
+   "start_date": "2027-01-02T20:30:00.000Z",
+   "completed": false,
+   "resolved": false
+  },
+  {
+   "game_id": 401923399,
+   "start_date": "2027-01-02T21:30:00.000Z",
+   "completed": false,
+   "resolved": false
+  },
+  {
+   "game_id": 401874395,
+   "start_date": "2027-01-03T00:30:00.000Z",
+   "completed": false,
+   "resolved": false
+  }
+ ]
+}

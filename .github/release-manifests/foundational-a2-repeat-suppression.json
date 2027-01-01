@@ -1,0 +1,10 @@
+{
+ "release": "Foundational remediation A2 (owner authorization 2027-01-01; corrected after independent review of fee9f967): a durable refresh incident record on the shared-ledger branch suppresses repeated CFBD acquisition only for a confirmed deterministic failure with unchanged code; overdue, provisional and correction games, a daily probe and owner runs stay eligible; an incident clears only after live readback. No model, prediction or rating change.",
+ "head_ref": "fix/refresh-suppression",
+ "added_files": {
+  "src/cfb_analytics/refresh_suppression.py": "Durable incident record (suspected, confirmed, recovering, cleared), pre-acquisition gate and post-run recorder"
+ },
+ "added_file_patterns": {},
+ "modified_additive_only": {},
+ "modified_exact": {}
+}

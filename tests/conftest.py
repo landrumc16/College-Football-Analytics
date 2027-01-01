@@ -4,7 +4,11 @@ On Nov 30, 2026 watcher simulations reached NCAA.com through the adaptive poll m
 turning the 34-second suite into ~20 minutes on GitHub runners. Tests that exercise the fetcher replace these stubs
 with their own fakes via monkeypatch.
 """
+import sys
 import urllib.robotparser
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))   # shared helpers such as scenario.py
 
 import pytest
 
