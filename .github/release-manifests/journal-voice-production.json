@@ -1,0 +1,16 @@
+{
+  "release": "Owner directive 2027-01-01 (Production Recovery and Commercial Publication), item 4: preserve the six owner-selected voices and completed recordings; voice production reads the private voice archive before the workflow artifacts expire (2027-03-30). No casting change, no recurring production, no schedule.",
+  "head_ref": "feat/journal-voice-production",
+  "added_files": {
+    "src/cfb_journal/voice_production.py": "Owner-selected cast production: checked references, model revisions, similarity measures (workflow_dispatch only)",
+    "research/journal/audio/production/bard--article.json": "Receipt of the completed full-article recording (measurements only; no audio)",
+    "research/journal/audio/production/chronicler--article.json": "Receipt of the completed full-article recording (measurements only; no audio)",
+    "research/journal/audio/production/folklorist--article.json": "Receipt of the completed full-article recording (measurements only; no audio)",
+    "research/journal/audio/production/investigator--article.json": "Receipt of the completed full-article recording (measurements only; no audio)",
+    "research/journal/audio/production/old_sportswriter--article.json": "Receipt of the completed full-article recording (measurements only; no audio)",
+    "research/journal/audio/production/strategist--article.json": "Receipt of the completed full-article recording (measurements only; no audio)"
+  },
+  "added_file_patterns": {},
+  "modified_additive_only": {},
+  "modified_exact": {}
+}

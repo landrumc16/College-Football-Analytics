@@ -1,6 +1,8 @@
 # Journal voice casting (2026-12-30)
 
-**Status.** The auditions are produced; the casting decision is the owner's.
+**Update (2026-12-30): the owner has chosen the cast.** Selections, full recordings and results are in `docs/journal/VOICE-PRODUCTION.md`.
+
+**Status at casting.** The auditions are produced; the casting decision is the owner's.
 - *Experiment, not production.* Nothing is published or distributed, and nothing was paid for.
 - *The previous Kokoro voices are rejected for production.* The owner found them too young, lacking authority and character, partly British, and differentiated only by pitch and speed.
 

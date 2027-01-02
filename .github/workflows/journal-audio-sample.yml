@@ -13,11 +13,20 @@ on:
         description: 'Script to narrate (mode=sample)'
         default: 'research/journal/audio/storybook-001-the-brand-came-second.md'
       mode:
-        description: 'sample, casting, or casting-smoke (one sentence per audition)'
+        description: 'sample, casting, casting-smoke (one sentence per audition), voice-experiment, voice-article or voice-archive-check'
         default: 'sample'
+      reference_source:
+        description: 'Where voice-* modes read the selected auditions: archive (private voice archive) or artifacts (until 2027-03-30)'
+        default: 'archive'
       engines:
         description: 'Casting engines to run, comma-separated'
         default: 'maya1,qwen3,qwen3alt,kokoro'
+      personas:
+        description: 'JSON list of cast members (voice-experiment, voice-article)'
+        default: '["old_sportswriter","chronicler","bard","folklorist","strategist","investigator"]'
+      maya_gguf:
+        description: 'Maya1 precision for voice-article: q4_k_m, q8_0 or f16'
+        default: 'q8_0'
 
 permissions:
   contents: read
@@ -146,3 +155,146 @@ jobs:
           name: casting-kokoro-roster
           path: casting/
           retention-days: 90
+
+  # The owner-selected cast (operations/journal/voice-cast.json). Audio leaves the runner only encrypted.
+  # Verifies the six selected auditions in the private voice archive: checksums only, no model, no audio output.
+  archive-check:
+    if: inputs.mode == 'voice-archive-check'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the cast in the private voice archive
+        env:
+          TOKEN: ${{ secrets.CFBD_SNAPSHOT_TOKEN }}
+          STORE: ${{ vars.CFBD_SNAPSHOT_REPO || 'landrumc16/cfb-analytics-private-data' }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo 'Private store not configured'; exit 1; fi
+          git clone -q --depth 1 --branch voice-archive "https://x-access-token:${TOKEN}@github.com/${STORE}.git" "$RUNNER_TEMP/voice-archive" 2>&1 | sed "s/${TOKEN}/***/g"
+          python3 -m pip install -q soundfile
+          python3 scripts/voice_archive_refs.py "$RUNNER_TEMP/voice-archive"
+
+  voice:
+    if: startsWith(inputs.mode, 'voice-') && inputs.mode != 'voice-archive-check'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: read
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        persona: ${{ fromJSON(inputs.personas) }}
+    env:
+      PERSONA: ${{ matrix.persona }}
+      MODE: ${{ inputs.mode }}
+      MAYA_GGUF: ${{ inputs.maya_gguf }}
+      MAYA_GGUF_DIR: /home/runner/gguf
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Read the cast
+        id: cast
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          c = json.load(open("operations/journal/voice-cast.json"))["cast"][os.environ["PERSONA"]]
+          print("engine=" + ("maya1" if c["engine"] == "maya1" else "qwen3"))
+          print("run=" + str(c["reference"]["run"]))
+          print("artifact=" + c["reference"]["artifact"])
+          PY
+      - name: Fetch the cast from the private voice archive
+        if: inputs.reference_source != 'artifacts'
+        env:
+          TOKEN: ${{ secrets.CFBD_SNAPSHOT_TOKEN }}
+          STORE: ${{ vars.CFBD_SNAPSHOT_REPO || 'landrumc16/cfb-analytics-private-data' }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo 'Private store not configured'; exit 1; fi
+          git clone -q --depth 1 --branch voice-archive "https://x-access-token:${TOKEN}@github.com/${STORE}.git" "$RUNNER_TEMP/voice-archive" 2>&1 | sed "s/${TOKEN}/***/g"
+          python scripts/voice_archive_refs.py "$RUNNER_TEMP/voice-archive" "$PERSONA"
+          rm -rf "$RUNNER_TEMP/voice-archive"
+      # Fallback until the artifacts expire (2027-03-30): the audition runs recorded in voice-cast.json.
+      - name: Fetch the selected audition
+        if: inputs.reference_source == 'artifacts'
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.cast.outputs.artifact }}
+          run-id: ${{ steps.cast.outputs.run }}
+          github-token: ${{ github.token }}
+          path: reference
+      - name: Fetch the other auditions for comparison
+        if: inputs.reference_source == 'artifacts'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: casting-*-*
+          run-id: ${{ steps.cast.outputs.run }}
+          github-token: ${{ github.token }}
+          path: peers
+      - name: Install open-weight tools
+        env:
+          ENGINE: ${{ steps.cast.outputs.engine }}
+        run: |
+          lscpu | grep -E 'Model name|^CPU\(s\)|Thread'; free -g | sed -n 2p
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg sox
+          T='torch==2.6.0 torchaudio==2.6.0'
+          X='--extra-index-url https://download.pytorch.org/whl/cpu'
+          python -m pip install -q $T --index-url https://download.pytorch.org/whl/cpu
+          if [ "$ENGINE" = maya1 ]; then
+            python -m pip install -q -e . "transformers==4.51.3" snac==1.2.1 sentencepiece protobuf llama-cpp-python $T $X
+          else
+            python -m pip install -q -e . qwen-tts $T $X
+          fi
+          python -m pip install -q librosa==0.11.0 openai-whisper==20250625 speechbrain==1.0.3 soundfile $T $X
+          python -m pip list 2>/dev/null | grep -iE "^(torch|torchaudio|transformers|qwen|snac|llama|speechbrain|numpy|huggingface)" || true
+      - name: Convert Maya1 for llama.cpp
+        if: steps.cast.outputs.engine == 'maya1'
+        run: |
+          mkdir -p "$MAYA_GGUF_DIR"
+          git clone -q --depth 1 https://github.com/ggml-org/llama.cpp /home/runner/llama.cpp
+          git -C /home/runner/llama.cpp log -1 --format='llama.cpp %H'
+          python - <<'PY'
+          import json
+          from huggingface_hub import snapshot_download
+          pin = json.load(open("operations/journal/voice-cast.json"))["revisions"]["maya-research/maya1"]
+          snapshot_download("maya-research/maya1", revision=pin, local_dir="/home/runner/maya1",
+                            allow_patterns=["*.json", "*.safetensors", "*.txt", "*.jinja"])
+          PY
+          df -h / | tail -1
+          PYTHONPATH=/home/runner/llama.cpp/gguf-py python /home/runner/llama.cpp/convert_hf_to_gguf.py /home/runner/maya1 \
+            --outtype f16 --outfile "$MAYA_GGUF_DIR/f16.gguf" 2>&1 | tail -5
+          python - <<'PY'
+          import os
+          import llama_cpp as L
+          d = os.environ["MAYA_GGUF_DIR"]
+          want = [os.environ["MAYA_GGUF"]]
+          for q in want:
+              if q == "f16":
+                  continue
+              p = L.llama_model_quantize_default_params()
+              p.ftype = {"q8_0": L.LLAMA_FTYPE_MOSTLY_Q8_0, "q4_k_m": L.LLAMA_FTYPE_MOSTLY_Q4_K_M}[q]
+              p.nthread = 4
+              assert L.llama_model_quantize(f"{d}/f16.gguf".encode(), f"{d}/{q}.gguf".encode(), p) == 0
+          PY
+          ls -l "$MAYA_GGUF_DIR"
+      - name: Synthesize
+        run: |
+          sudo fallocate -l 12G /voice-swap && sudo chmod 600 /voice-swap && sudo mkswap /voice-swap && sudo swapon /voice-swap || true
+          free -g
+          # Passages are saved as they finish. If the process is stopped (75) or killed, it resumes; the kernel is told to
+          # stop it before the runner itself.
+          failures=0
+          while true; do
+            code=0
+            (echo 1000 > /proc/self/oom_score_adj; exec nice -n 10 /usr/bin/time -v python -m cfb_journal.voice_production "${MODE#voice-}" "$PERSONA" reference out) || code=$?
+            [ "$code" = 0 ] && break
+            [ "$code" = 75 ] || failures=$((failures + 1))
+            [ "$failures" -lt 3 ] || exit "$code"
+          done
+      - name: Print the sealed review copy
+        if: always()
+        run: |
+          [ -f "out/$PERSONA--article.json" ] || cp -r parts out/ 2>/dev/null || true
+          mkdir -p out/original && cp reference/*.wav reference/*.json out/original/ && (cd out/original && for f in *.wav; do ffmpeg -loglevel error -y -i "$f" "${f%.wav}.flac" && sha256sum "$f" >> wav.sha256 && rm "$f"; done)
+          scripts/seal_audio_review.sh out operations/journal/audio-review-public-key.pem "$PERSONA"
