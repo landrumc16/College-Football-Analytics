@@ -25,9 +25,18 @@ const clockFor = async () => {
   const fbsGames = games.filter(g => (fbs.has(g.home) || fbs.has(g.away)) && Number.isFinite(kick(g)));
   const lastFinal = Math.max(0, ...fbsGames.filter(g => g.completed).map(kick));
   const nextUnrecorded = Math.min(...fbsGames.filter(g => !g.completed && kick(g) > lastFinal).map(kick));
-  return Math.min(Date.now(), Number.isFinite(nextUnrecorded) ? nextUnrecorded - 60_000 : Date.now());
+  // Likewise before the staged ratings inputs pass the footer's staleness threshold (dataFreshness.ts STALE_HOURS = 26):
+  // the fresh state. The delayed state is measured separately below (delayedNow), against the same limit.
+  const inputs = Date.parse(JSON.parse(original).data_freshness?.ratings_inputs_verified_at || '');
+  const fresh = Number.isFinite(inputs) ? inputs + 26 * 3_600_000 - 60_000 : Date.now();
+  return Math.min(Date.now(), Number.isFinite(nextUnrecorded) ? nextUnrecorded - 60_000 : Date.now(), fresh);
 };
 const fixedNow = await clockFor();
+// The delayed state, just as deterministic: five minutes after the staged ratings inputs pass the 26-hour threshold, so
+// the footer legitimately reports the model-rankings delay (with any other delay that applies at that moment). Home
+// must still fit two phone screens, with the delay named in the Data Status line (independent re-review, 2027-01-01).
+const inputsAt = Date.parse(JSON.parse(original).data_freshness?.ratings_inputs_verified_at || '');
+const delayedNow = Number.isFinite(inputsAt) ? inputsAt + 26 * 3_600_000 + 5 * 60_000 : null;
 // Works before and after Selection Sunday: start from the pre-selection shape whichever the staged report holds.
 const staged = JSON.parse(original);
 const { official_cfp_selections: _o, archived_projected_bracket: archivedBracket, ...report } = staged;
@@ -88,6 +97,23 @@ try {
     assert.doesNotMatch(homeText, /PROJECTED|outside the projected field|Projection unavailable/);
     await watch.getByRole('button', { name: /Official Bracket/ }).waitFor();
     if (width < 768) assert.ok(await homeHeight() <= 1688, `post-selection Home within two phone screens (${await homeHeight()}px)`);
+    if (width < 768) {
+      // The delayed state on the same page: the clock moves past the inputs' staleness threshold and Home reloads.
+      assert.ok(delayedNow, 'the staged report needs ratings_inputs_verified_at for the delayed-state check');
+      const fresh = await homeHeight();
+      await page.clock.setFixedTime(delayedNow);
+      await page.reload({ waitUntil: 'networkidle' });
+      await watch.getByText('OFFICIAL CFP FIELD · TOP SEEDS').waitFor();
+      const status = await page.locator('.data-status summary').innerText();
+      assert.match(status, /Delayed/, `the delay is stated, not hidden: ${status}`);
+      assert.match(status, /Rankings/, `the model-rankings delay is named: ${status}`);
+      const delayed = await homeHeight();
+      assert.ok(delayed <= 1688, `delayed-state Home within two phone screens (${delayed}px; ${status})`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 1, 'no horizontal overflow when delayed');
+      await page.locator('.data-status summary').click();
+      assert.match(await page.locator('.data-status').innerText(), /Model rankings and projections:.*\(update delayed\)/s);
+      console.log(`${width}px (${mode}): Home ${fresh}px fresh, ${delayed}px delayed ("${status}")`);
+    }
     // Playoffs > CFP Projections: the official field, seeds and first round; the projection only as an archived record.
     await openDestination(page, 'Playoffs'); await chooseSection(page, 'Playoffs sections', 'CFP Projections');
     await page.getByRole('heading', { name: 'Official 12-Team CFP Field', exact: true }).waitFor();

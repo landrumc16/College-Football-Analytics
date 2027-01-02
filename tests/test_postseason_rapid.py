@@ -15,7 +15,13 @@ import pytest
 from cfb_analytics import ai_research as ar, official_feeds as of, postseason as ps, rapid_results, rapid_results_cli
 from cfb_analytics import playoff_paths, integrity_audit, quota_client
 
-ROOT = Path(__file__).resolve().parents[1]
+import tempfile
+
+import scenario
+
+# The December 2026 postseason, frozen (tests/scenario.py): every file this module reads comes from the repository
+# except the postseason inputs, which stay as they were before CFBD confirmed the games these tests replay.
+ROOT = scenario.overlay(Path(tempfile.mkdtemp(prefix='scenario-')) / 'root')
 REPORT = json.loads((ROOT / 'data/season-2026-report.json').read_text())
 FBS = ps.fbs_teams(REPORT)
 REGISTRY = json.loads((ROOT / 'operations/rapid-sources.json').read_text())
@@ -222,6 +228,25 @@ def test_cfbd_refresh_keeps_the_pregame_forecast_on_a_completed_game():
     assert out['games'][0]['prediction'] == {'home_margin': 3.0} and 'prediction' not in out['games'][1]
 
 
+def test_the_pregame_forecast_follows_a_game_from_its_calendar_identity_to_its_provider_identity():
+    """The review's Miami-Utah reconstruction: the quarterfinal was forecast under its official-calendar ID; once the
+    provider lists it as 401874299 and it is final, the public row must keep that forecast."""
+    import scenario
+    previous = scenario.load('web/public/postseason-2026.json')
+    cal = next(g for g in previous['games'] if g['game_id'] == 'calendar-2026-Utah-Miami-(FL)-2026-12-31')
+    assert cal['prediction']
+    numeric = {'game_id': 401874299, 'home': cal['home'], 'away': cal['away'], 'start_date': '2026-12-31T00:30:00.000Z',
+               'completed': True, 'home_score': 18, 'away_score': 35}
+    out = ps.keep_pregame({'games': [numeric]}, previous)
+    assert out['games'][0]['prediction'] == cal['prediction']
+    # Ambiguity is never resolved by guessing: two earlier rows for the same pairing carry nothing.
+    twice = {'games': previous['games'] + [dict(cal, game_id='calendar-duplicate', start_date='2027-01-01T00:30:00Z')]}
+    assert 'prediction' not in ps.keep_pregame({'games': [numeric]}, twice)['games'][0]
+    # Another pairing, or the same pairing a week away, is not this game.
+    assert 'prediction' not in ps.keep_pregame({'games': [dict(numeric, away='Texas')]}, previous)['games'][0]
+    assert 'prediction' not in ps.keep_pregame({'games': [dict(numeric, start_date='2027-01-09T00:30:00Z')]}, previous)['games'][0]
+
+
 def test_apply_rapid_command_needs_no_cfbd_and_audit_accepts_postseason_results(tmp_path, monkeypatch):
     public = tmp_path / 'postseason.json'
     public.write_text(json.dumps(pristine()))
@@ -288,3 +313,45 @@ def test_a_rapid_result_applied_earlier_follows_its_later_verification():
     # A final from the retained CFBD calendar (no rapid result) is never replaced by a rapid event.
     cfbd = {'games': [dict(game, completed=True, home_score=30, away_score=23)]}
     assert ps.apply_rapid(cfbd, {'events': [verified]})['games'][0] == cfbd['games'][0]
+
+
+def _forecast_rows():
+    a_home = {'game_id': 'calendar-A-B', 'home': 'Alpha', 'away': 'Beta', 'start_date': '2026-12-31T00:30:00Z', 'completed': False,
+              'prediction': {'home_margin': 7.0, 'home_win_probability': 0.7, 'predicted_winner': 'Alpha'}}
+    final = {'game_id': 9, 'home': 'Beta', 'away': 'Alpha', 'start_date': '2027-01-01T00:30:00Z', 'completed': True,
+             'home_score': 10, 'away_score': 20}
+    return a_home, final
+
+
+def test_a_carried_forecast_keeps_its_team_when_the_rows_list_the_teams_in_the_opposite_order():
+    """Independent review counterexample: an Alpha-home forecast (+7, 0.70) copied to a Beta-home row the next day gave
+    Alpha's forecast to Beta. The forecast belongs to Alpha: Beta's home margin is -7 and its probability 0.30."""
+    a_home, final = _forecast_rows()
+    out = ps.keep_pregame({'games': [final]}, {'games': [a_home]})['games'][0]
+    assert out['prediction'] == {'home_margin': -7.0, 'home_win_probability': 0.3, 'predicted_winner': 'Alpha'}
+    assert out['prediction_carried_from'] == {'game_id': 'calendar-A-B', 'orientation_reversed': True}
+    assert a_home['prediction'] == {'home_margin': 7.0, 'home_win_probability': 0.7, 'predicted_winner': 'Alpha'}  # original kept
+    same = ps.keep_pregame({'games': [dict(final, home='Alpha', away='Beta')]}, {'games': [a_home]})['games'][0]
+    assert same['prediction'] == a_home['prediction'] and same['prediction_carried_from']['orientation_reversed'] is False
+    # The same identifier listed in the opposite order is transformed the same way.
+    flipped = ps.keep_pregame({'games': [dict(final, game_id='calendar-A-B')]}, {'games': [a_home]})['games'][0]
+    assert flipped['prediction']['home_margin'] == -7.0 and flipped['prediction']['predicted_winner'] == 'Alpha'
+
+
+def test_a_carried_forecast_abstains_on_any_plausible_competing_row():
+    a_home, final = _forecast_rows()
+    no_forecast = {**a_home, 'game_id': 'calendar-A-B-2', 'prediction': None}
+    no_forecast.pop('prediction')
+    # A second plausible earlier row without a forecast still makes the identity ambiguous.
+    assert 'prediction' not in ps.keep_pregame({'games': [final]}, {'games': [a_home, no_forecast]})['games'][0]
+    # A competing current row for the same pairing.
+    other = dict(final, game_id=10)
+    assert all('prediction' not in g for g in ps.keep_pregame({'games': [final, other]}, {'games': [a_home]})['games'])
+    # The earlier row is within a day of another current row that is not this game's plausible match.
+    # (Dec 30 and Jan 1 are two days apart, so neither row is the other's match, but the Dec 31 row matches both.)
+    early = dict(final, start_date='2026-12-30T00:30:00Z')
+    later = dict(final, game_id=11, start_date='2027-01-01T00:30:00Z', completed=False)
+    assert 'prediction' not in ps.keep_pregame({'games': [early, later]}, {'games': [a_home]})['games'][0]
+    # A two-day reschedule is not carried automatically; an earlier row with no forecast carries nothing.
+    assert 'prediction' not in ps.keep_pregame({'games': [dict(final, start_date='2027-01-02T01:00:00Z')]}, {'games': [a_home]})['games'][0]
+    assert 'prediction' not in ps.keep_pregame({'games': [final]}, {'games': [no_forecast]})['games'][0]

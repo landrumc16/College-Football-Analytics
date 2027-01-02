@@ -54,8 +54,13 @@ def _by_kind(catalog, kinds, records):
 
 
 def build_facts(catalog, season, records=None):
-    cur = _by_kind(catalog, [*ESSENTIAL_KINDS, "forecast"], records)
+    cur = _by_kind(catalog, [*ESSENTIAL_KINDS, "forecast", "conflict_case"], records)
     forecasts = cur["forecast"]
+    # Open conflict cases per game: the accepted score stays published, marked under review until the case is resolved.
+    open_cases = {}
+    for c in cur["conflict_case"]:
+        if c["payload"].get("status") == "open" and c["payload"].get("game_id"):
+            open_cases.setdefault(c["payload"]["game_id"], []).append(ref(c))
     orgs = {r["record_id"]: r for r in cur["organization"]}
     fbs = {rid for rid, r in orgs.items() if r["payload"].get("division") == "FBS"}
     # Current-season conference memberships; historical engine-input rows (membership documents) carry no program_id.
@@ -95,6 +100,9 @@ def build_facts(catalog, season, records=None):
             "participation", "condition", "result_status", "result_source")},
             "display_label": display_label(p), "verification": g["verification"], "synthetic": g["synthetic"],
             "schedule_note": p.get("schedule_note")}
+        if g["record_id"] in open_cases:
+            # Scores of the competing claims stay in the case records: only the state and the case references are public.
+            item["review"] = {"status": "under_review", "cases": sorted(open_cases[g["record_id"]])}
         f = latest_forecast.get(g["record_id"])
         if f and not p["completed"]:
             fp = f["payload"]

@@ -156,13 +156,79 @@ FAST = Path("web/public/fast-results.json")
 CFP_ROUND = re.compile(r"\b(CFP|College Football Playoff) (First Round|Quarterfinal|Semifinal|National Championship)\b", re.I)
 
 
+def _pairing(g):
+    """A game's identity across identifiers: the two teams and the kickoff day (UTC)."""
+    day = str(g.get("start_date") or "")[:10]
+    return frozenset((g.get("home"), g.get("away"))), day
+
+
 def keep_pregame(doc, previous):
     """A completed game keeps the forecast published before it was played. `public` computes forecasts only for games
-    not yet completed, so without this a final would erase its own archived pregame prediction (issue #230)."""
-    before = {str(g["game_id"]): g.get("prediction") for g in (previous or {}).get("games", []) if g.get("prediction")}
-    games = [dict(g, prediction=before[str(g["game_id"])]) if g.get("completed") and not g.get("prediction")
-             and str(g["game_id"]) in before else g for g in doc.get("games", [])]
+    not yet completed, so without this a final would erase its own archived pregame prediction (issue #230).
+
+    The forecast follows the game across identifiers: a game first published from an official calendar
+    ("calendar-2026-Utah-Miami-(FL)-2026-12-31") and later under its provider ID keeps the calendar row's forecast.
+    Invariants (independent review, 2027-01-01):
+      * identity must be unique across every plausible row, with or without a forecast, in the earlier and the current
+        file: the same two teams within one day of the same kickoff. Any ambiguity abstains;
+      * the forecast belongs to a team, not to a position: when the rows list the teams in the opposite home/away order,
+        the home-relative fields are transformed (margin negated, probability complemented) and the predicted winner is
+        unchanged. The earlier row's own forecast is never modified, and the carried forecast names its origin;
+      * a move of more than one day is never carried automatically (no evidence that it is the same game)."""
+    earlier = list((previous or {}).get("games", []))
+    current = list(doc.get("games", []))
+    before = {str(g["game_id"]): g for g in earlier}
+
+    def plausible(rows, g):
+        teams, day = _pairing(g)
+        if not day:
+            return []
+        near = {day, *(str(d) for d in _adjacent_days(day))}
+        return [p for p in rows if str(p["game_id"]) != str(g["game_id"]) and _pairing(p)[0] == teams and _pairing(p)[1] in near]
+
+    def carried(g):
+        same = before.get(str(g["game_id"]))
+        if same is not None:
+            if not same.get("prediction"):
+                return None
+            if (same.get("home"), same.get("away")) == (g.get("away"), g.get("home")) and g.get("home") and g.get("home") != g.get("away"):
+                return _oriented(same, g)   # the same identifier listed in the opposite order
+            return {"prediction": same["prediction"]}
+        matches = plausible(earlier, g)
+        if len(matches) != 1 or plausible(current, g) or not matches[0].get("prediction"):
+            return None                     # no, several, or a competing current row: identity is not unique
+        source = matches[0]
+        if [x for x in plausible(current, source) if str(x["game_id"]) != str(g["game_id"])]:
+            return None                     # the earlier row could belong to another current row
+        return _oriented(source, g)
+
+    games = []
+    for g in current:
+        if g.get("completed") and not g.get("prediction"):
+            forecast = carried(g)
+            if forecast:
+                g = dict(g, **forecast)
+        games.append(g)
     return dict(doc, games=games)
+
+
+def _oriented(source, g):
+    """The source row's forecast for game g, in g's home/away orientation, with its origin."""
+    p = source["prediction"]
+    if (source.get("home"), source.get("away")) == (g.get("home"), g.get("away")):
+        prediction, reversed_ = dict(p), False
+    elif (source.get("home"), source.get("away")) == (g.get("away"), g.get("home")):
+        prediction = dict(p, home_margin=round(-p["home_margin"], 2), home_win_probability=round(1 - p["home_win_probability"], 4))
+        reversed_ = True
+    else:
+        return None
+    return {"prediction": prediction, "prediction_carried_from": {"game_id": source["game_id"], "orientation_reversed": reversed_}}
+
+
+def _adjacent_days(day):
+    from datetime import date, timedelta
+    d = date.fromisoformat(day)
+    return (d - timedelta(days=1)).isoformat(), (d + timedelta(days=1)).isoformat()
 
 
 def apply_rapid(doc, fast):

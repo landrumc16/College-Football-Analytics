@@ -163,4 +163,18 @@ results.push('monitor status: active/interrupted monitoring and critical alerts 
   assert.equal(by(f(report, polls, new Date('2026-11-22T20:00:00Z')))['Provisional rating inputs'], undefined)
   results.push('provisional ratings inputs are disclosed by game')
 }
+// The collapsed Data Status line (A1 frontend acceptance): one area reads as the summary; several name every area briefly.
+{
+  const h = m.exports.statusHeadline
+  const item = (area, state) => ({ area, text: '', state })
+  assert.equal(h([item('Scores and records', 'current')]), 'all current')
+  assert.equal(h([item('Detailed team statistics', 'delayed'), item('Scores and records', 'current')]), 'Detailed team statistics update delayed')
+  const two = [item('Detailed team statistics', 'delayed'), item('Model rankings and projections', 'delayed')]
+  assert.equal(h(two), 'Updates delayed: statistics, rankings')
+  assert.ok(h(two).length <= m.exports.statusSummary([two[0]]).length, 'two delays are no longer than one')
+  assert.equal(h([...two, item('CFP rankings', 'awaiting')]), 'Attention needed: statistics, rankings, CFP rankings')
+  assert.equal(h([item('Live monitoring', 'delayed'), item('Publishing', 'delayed')]), 'Updates delayed: monitoring, publishing')
+  assert.equal(h([item('Something new', 'unavailable'), item('Other', 'unavailable')]), 'Unavailable: something new, other')
+  results.push('the collapsed status line names every flagged area on one line')
+}
 console.log(JSON.stringify({ status: 'PASS', cases: results.length, results }, null, 2))

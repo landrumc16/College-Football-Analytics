@@ -139,7 +139,8 @@ def test_independently_verified_finals_are_labelled_as_such(tmp_path):
     for name in ("v5-program-report-cards.json", "v6-program-context.json", "sitemap.xml"):
         shutil.copy(ROOT / "web/public" / name, tmp_path / name)
     shutil.copy(ROOT / "data/season-2026-report.json", tmp_path / "season-report.json")
-    post = json.loads((ROOT / "web/public/postseason-2026.json").read_text())
+    import scenario   # a provisional official-source final, as on December 31 (tests/scenario.py)
+    post = scenario.load("web/public/postseason-2026.json")
     game = next(g for g in post["games"] if (g.get("result") or {}).get("status") == "provisional")
     game["result"].update(status="confirmed", verified_by="two_official_sources", statistics_pending=True,
                           score_confirmation={"tier": "two_official_sources", "publishers": ["a.edu", "b.com"],

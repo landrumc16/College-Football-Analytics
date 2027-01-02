@@ -37,7 +37,7 @@ import PostseasonGames from './Postseason'
 import { playoffGameLine, scheduledPlayoffGames, seeded, usePostseason } from './nextGame'
 import { officialFromFacts, pollFromFacts, useKnowledge } from './knowledge'
 import RecordsRoom from './RecordsRoom'
-import { freshness, freshnessWarningText, scoresCheckedAt, statisticsCheckedAt, statusSummary, type FreshnessItem, type MonitorStatus } from './dataFreshness'
+import { freshness, freshnessWarningText, scoresCheckedAt, statisticsCheckedAt, statusHeadline, type FreshnessItem, type MonitorStatus } from './dataFreshness'
 import { loadMonitorStatus } from './monitorStatus'
 import ApplicationHealth from './ApplicationHealth'
 import { Explain, StatExplain, Takeaway } from './StatExplain'
@@ -463,7 +463,7 @@ export function App() {
 
 /** Per-area data freshness: one quiet line (naming only areas that need attention), details on demand. */
 function DataStatus({ items }: { items: FreshnessItem[] }) {
-  return <details className="data-status"><summary>Data Status: {titleCase(statusSummary(items))}</summary>
+  return <details className="data-status"><summary>Data Status: {titleCase(statusHeadline(items))}</summary>
     <ul aria-label="Data status">{items.map(f => <li key={f.area} data-state={f.state}><strong>{f.area}:</strong> {f.text}</li>)}</ul></details>
 }
 

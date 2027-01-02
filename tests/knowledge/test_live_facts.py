@@ -19,7 +19,11 @@ from cfa_knowledge.intake import Intake
 from cfa_knowledge.publish import publish
 from cfa_knowledge.site_release import integrity, regressions, release
 
-BASE = datetime.now(timezone.utc) - timedelta(days=1)
+import scenario
+
+# Scenario tests run on the frozen December 31 inputs, so their clock starts just after the newest observation in
+# them. It is fixed: the live data moving on never makes these observations stale.
+BASE = datetime.fromisoformat(scenario.latest_observation()) + timedelta(minutes=1)
 
 
 def T(minutes):
@@ -37,9 +41,10 @@ def zero_cfbd_quota(monkeypatch):
 
 
 @pytest.fixture
-def cat(populated_root, tmp_path):
+def cat(scenario_populated_root, tmp_path):
+    """A copy of the catalog built from the frozen December 31 scenario, which still has postseason games to play."""
     from .conftest import catalog_copy
-    return catalog_copy(populated_root, tmp_path / "catalog")
+    return catalog_copy(scenario_populated_root, tmp_path / "catalog")
 
 
 @pytest.fixture(scope="module")
@@ -104,7 +109,14 @@ def test_confirmation_correction_and_no_downgrade(cat):
     again = Intake(cat).fast_results(feed(event(g, 31, 21, T(40))))
     assert again["outcomes"] == {"unchanged": 1} and game(cat, g)["payload"]["result_status"] == "confirmed"
     before = game(cat, g)
-    corrected = Intake(cat).fast_results(feed(event(g, 31, 24, T(60), status="corrected", source=cfbd)))
+    # A bare "corrected" label is not authority (independent re-review): a conflict, the confirmed final stands.
+    bare = Intake(cat).fast_results(feed(event(g, 31, 24, T(50), status="corrected", source=cfbd)))
+    assert bare["outcomes"] == {"corrected_without_evidence": 1, "conflict": 1} and game(cat, g)["version"] == before["version"]
+    # The rapid review's correction evidence (CFBD and two official publishers agree) is.
+    evidence = {"reconciliation": {"status": "official_sources_agree_with_cfbd"},
+                "competing_evidence": [{"source": "cfbd", "url": cfbd, "home_score": 31, "away_score": 24},
+                                       {"source": "official", "home_score": 31, "away_score": 24, "publishers": ["a.edu", "b.edu"]}]}
+    corrected = Intake(cat).fast_results(feed(dict(event(g, 31, 24, T(60), status="corrected", source=cfbd), **evidence)))
     assert corrected["outcomes"] == {"correction": 1}
     after = game(cat, g)
     assert after["version"] == before["version"] + 1 and after["payload"]["away_score"] == 24
@@ -124,11 +136,37 @@ def test_disputed_unknown_and_mismatched_results_are_never_filed(cat):
 def test_a_lagging_cfbd_snapshot_does_not_withdraw_an_official_final(cat):
     g, = scheduled(cat)
     Intake(cat).fast_results(feed(event(g, 31, 21, T(0))))
-    post = json.loads((ROOT / "data/cfbd-2026-postseason.json").read_bytes())
+    post = scenario.load("data/cfbd-2026-postseason.json")
     row = next(r for r in post["games"] if r["game_id"] == g["provider_game_id"])
     lagging = Intake(cat).games({**post, "retrieved_at": T(20), "games": [dict(row, completed=False, home_score=None, away_score=None)]},
                                 mechanism="cfbd_postseason")
     assert lagging["outcomes"] == {"held_for_review": 1} and game(cat, g)["payload"]["completed"]
+
+
+def test_a_verified_final_is_filed_though_an_incomplete_snapshot_was_retrieved_later(cat):
+    """Owner decision 2027-01-01: retrieval time alone is not superior evidence. An incomplete snapshot retrieved after
+    an official final was observed (the January 1 rebuild refused 35 such finals) does not make the final unfileable."""
+    g, = scheduled(cat)
+    post = scenario.load("data/cfbd-2026-postseason.json")
+    row = next(r for r in post["games"] if r["game_id"] == g["provider_game_id"])
+    later = Intake(cat).games({**post, "retrieved_at": T(30), "games": [dict(row, completed=False, home_score=None,
+                                                                              away_score=None, start_date=row["start_date"][:11] + "23:59:00.000Z")]},
+                              mechanism="cfbd_postseason")
+    assert later["outcomes"] == {"kickoff_change": 1}   # a newer version, still unplayed
+    filed = Intake(cat).fast_results(feed(event(g, 24, 17, T(10), status="confirmed"), at=T(31)))
+    assert filed["outcomes"] == {"result": 1}
+    payload = game(cat, g)["payload"]
+    assert payload["completed"] and (payload["home_score"], payload["away_score"]) == (24, 17)
+    assert any(e["action"] == "older_observation_reports_absent_state" for e in cat.control_events())
+
+
+def test_the_incomplete_snapshot_exception_never_lets_an_older_final_replace_a_newer_final(cat):
+    g, = scheduled(cat)
+    Intake(cat).fast_results(feed(event(g, 31, 21, T(20), status="confirmed")))
+    older = Intake(cat).fast_results(feed(event(g, 30, 21, T(10), status="confirmed"), at=T(21)))
+    assert older["outcomes"] == {"stale_refused": 1}
+    assert (game(cat, g)["payload"]["home_score"], game(cat, g)["payload"]["away_score"]) == (31, 21)
+    assert not any(e["action"] == "older_observation_reports_absent_state" for e in cat.control_events())
 
 
 def _generation(cat, tmp_path, name):

@@ -1,0 +1,25 @@
+{
+ "release": "Foundational remediation A1 (owner authorizations 2027-01-01, independent review corrective directive): a verified final is filed when a later-retrieved snapshot is incomplete, under an invariant the catalog enforces; a contrary final against an accepted one is adjudicated, never silently replaced; a pregame forecast follows its game across identifiers. No model, prediction or rating change.",
+ "head_ref": "fix/scenario-fixtures",
+ "added_files": {},
+ "added_file_patterns": {},
+ "modified_additive_only": {},
+ "modified_exact": {
+  "src/cfa_knowledge/catalog.py": {
+   "sha256": "126ac6692dd0a967fa2bb83c818cecf1600b1c4c44d4e7bacba2e339958ac732",
+   "reason": "Stale exception enforced in the transaction; newest-observation order; result_origin and source_ids read filed provenance"
+  },
+  "src/cfa_knowledge/intake.py": {
+   "sha256": "48a294d7e091df5b87747834efc48b2f7a6af3ed164bcf4aba5e88de63abf4e6",
+   "reason": "Correction authority from evidence and filed provenance (never a status label), exact-host attribution, adjudication decisions with evidence, case closure; stale exception retry; no-downgrade"
+  },
+  "src/cfb_analytics/postseason.py": {
+   "sha256": "b52f8813060c2e2fe9a441cbfa951e60e869325ad36684e0e0c8e9a4351ab936",
+   "reason": "keep_pregame carries a forecast only on unique identity across all plausible rows, transformed to the row's home/away orientation"
+  },
+  "src/cfa_knowledge/publish.py": {
+   "reason": "An open conflict case is published on its game as review: under_review (case references only); the accepted score stays",
+   "sha256": "2da669ecd7a8dfbcef779814027fc9364d6692e6e73f7e130b4a7bc46188abf3"
+  }
+ }
+}

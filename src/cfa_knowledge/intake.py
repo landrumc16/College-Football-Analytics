@@ -16,7 +16,9 @@ import hashlib
 import json
 import time
 from collections import Counter
+from datetime import datetime
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from .catalog import Catalog
 from .filing import FilingService
@@ -24,6 +26,30 @@ from .identity import Identities, cfa_id, load_registry
 from .importers import ROOT, cfp_round, quarterfinal_bracket
 
 GAME_FIELDS = ("home", "away", "neutral_site", "start_date", "completed", "home_score", "away_score", "week")
+CFBD_HOST = "api.collegefootballdata.com"
+ADJUDICATORS = {"owner", "librarian"}
+
+
+def _host(url):
+    try:
+        return (urlsplit(str(url or "")).hostname or "").lower()
+    except ValueError:
+        return ""
+
+
+def correction_evidence(event, home_score, away_score):
+    """Whether a rapid-results event carries the evidence rapid_results.review records when it closes a dispute as
+    corrected: the reconciliation outcome "official_sources_agree_with_cfbd", a CFBD report of this score from the
+    provider's host, and an official report of this score from at least two distinct publishers. The status label is
+    never evidence on its own."""
+    if not isinstance(event, dict) or (event.get("reconciliation") or {}).get("status") != "official_sources_agree_with_cfbd":
+        return False
+    score = (home_score, away_score)
+    ev = [x for x in event.get("competing_evidence") or [] if isinstance(x, dict) and (x.get("home_score"), x.get("away_score")) == score]
+    provider = any(x.get("source") == "cfbd" and _host(x.get("url")) == CFBD_HOST for x in ev)
+    publishers = {str(p).strip().lower() for x in ev if x.get("source") == "official"
+                  for p in (x.get("publishers") or []) if isinstance(p, str) and p.strip()}
+    return provider and len(publishers) >= 2
 
 
 class Interrupted(RuntimeError):
@@ -106,7 +132,7 @@ class Intake:
         season_id = self._season(season)  # its own commit: reads inside the artifact transaction must see it
         with self.catalog.transaction():
             for g in snapshot["games"]:
-                outcome = self._game(g, season, observed, source, season_id, snapshot.get("season_type"))
+                outcome = self._game(g, season, observed, source, season_id, snapshot.get("season_type"), provider=source == "cfbd")
                 outcomes[outcome] += 1
                 if outcome not in {"unchanged", "stale_refused", "conflict", "held_for_review", "identity_case"}:
                     filed += 1
@@ -116,7 +142,10 @@ class Intake:
                                     round(time.monotonic() - started, 3), {"season": season, "changes": events[:200], "held": self.held[:200]})
         return {"mechanism": mechanism, "observed_at": observed, "outcomes": dict(outcomes), "receipt": receipt}
 
-    def _game(self, g, season, observed, source, season_id, season_type, result_status=None, result_source=None):
+    def _game(self, g, season, observed, source, season_id, season_type, result_status=None, result_source=None, provider=False,
+              evidence=None):
+        """One game row. provider: the row comes from a provider snapshot acquisition (Intake.games with the CFBD source),
+        the only path that can carry the provider's own authority. evidence: the rapid-results event, for corrections."""
         home, away = self.ids.school(g["home"]), self.ids.school(g["away"])
         if not home or not away:
             return "identity_case"
@@ -130,13 +159,20 @@ class Intake:
                 "away_score": g.get("away_score") if completed else None}
         if completed and result_status:
             core.update(result_status=result_status, result_source=result_source)
-        elif completed and old and old.get("result_status") and source == "cfbd":
-            # The provider's own final for a game first filed from official sources: confirmed when scores agree; a
-            # different score is a correction, filed as a new version with the earlier one kept.
+        elif completed and old and old.get("result_status") and provider:
+            # The provider's own final for a game first filed from official sources: confirmed when scores agree. A
+            # different score against an accepted official final is a conflict case (_correction_authorized); against a
+            # provisional single-publisher final it is a correction, filed as a new version with the earlier one kept.
             core.update(result_status="confirmed", result_source="https://api.collegefootballdata.com/games")
-        if old and old.get("result_status") in {"confirmed", "corrected"} and core.get("result_status") == "provisional" \
+        if old and old.get("completed") and core.get("result_status") == "provisional" \
                 and (old.get("home_score"), old.get("away_score")) == (core["home_score"], core["away_score"]):
-            core["result_status"], core["result_source"] = old["result_status"], old.get("result_source")
+            # A stronger standing is never downgraded by a single publisher's matching final: a confirmed or corrected
+            # official final, or the provider's own final (no result_status), keeps its standing.
+            if old.get("result_status") in {"confirmed", "corrected"}:
+                core["result_status"], core["result_source"] = old["result_status"], old.get("result_source")
+            elif old.get("result_status") is None:
+                core.pop("result_status", None)
+                core.pop("result_source", None)
         label = g.get("label") or None
         payload = dict(old or {"season_type": season_type or ("regular" if (g.get("week") or 0) <= 16 else "postseason"),
                                "label": label, "round": cfp_round(label), "venue": g.get("venue"),
@@ -144,6 +180,15 @@ class Intake:
         outcome = self._classify(old, payload)
         if outcome == "unchanged":
             return outcome
+        if outcome == "correction" and not self._correction_authorized(rid, old, core, provider, evidence):
+            newest = self.catalog.newest_observation(rid)
+            if newest and observed and observed < newest:
+                return "stale_refused"           # an older different final: refused as before, no case opened
+            # A different final against an accepted one is never an automatic replacement (docs/SCORE-CONFIRMATION.md:
+            # "A later different report against a verified final marks it disputed and never replaces it"). It opens a
+            # conflict case; the accepted record stands until adjudication.
+            self._conflict(rid, g, observed, source, old)
+            return "conflict"
         if old and old.get("completed") and not completed:
             # A snapshot that has not caught up (e.g. CFBD after a rapid result) never withdraws a filed final.
             getattr(self, "held", []).append({"provider_game_id": g["game_id"], "reason": "filed final not withdrawn by a snapshot that lacks it"})
@@ -151,16 +196,27 @@ class Intake:
         facets = current["facets"] if old else {"school": sorted({home, away}), "game": [rid], "season": [str(season)]}
         facets = {k: v for k, v in facets.items() if k not in {"information_type", "source"}}
         title = current["title"] if old else f"{g['away']} {'vs.' if core['neutral_site'] else 'at'} {g['home']}"
-        result, error = self._file({"record_id": rid, "kind": "game", "title": title, "payload": payload, "source_ids": [source],
+        envelope = {"record_id": rid, "kind": "game", "title": title, "payload": payload, "source_ids": [source],
                                     "facets": facets, "aliases": [] if old else [{"namespace": "cfbd-game", "key": str(g["game_id"])}],
                                     "links": [] if old else [{"predicate": "belongs_to_season", "target": season_id,
                                                               "version": self.catalog.resolve(season_id)["version"], "dependency": False}],
                                     "verification": ("provisional" if core.get("result_status") == "provisional" else "verified")
                                                     if completed else "provisional",
-                                    "provenance": "official_reported" if source == "school-calendars" else "observed",
+                                    # "observed" only for a provider snapshot: result_origin reads it as the provider's own filing.
+                                    "provenance": "official_reported" if source == "school-calendars" else "observed" if provider else "derived",
                                     "observed_at": observed, "event_at": core["start_date"],
-                                    "expected_version": current["version"] if old else 0})
+                                    "expected_version": current["version"] if old else 0}
+        result, error = self._file(envelope)
+        if not result and "stale observation" in error and completed and old and not old.get("completed"):
+            # An older final for a game the current version, retrieved later, still shows unplayed: retrieval time alone is
+            # not superior evidence (owner decision 2027-01-01). Only the result is taken from the older observation; the
+            # current schedule information is kept. The catalog checks the exception itself (Catalog.put).
+            result, error = self._file({**envelope, "reports_absent_state": True,
+                                        "payload": {**old, **{k: payload.get(k) for k in Catalog.RESULT_FIELDS if k in payload}}})
         if result:
+            if completed and outcome in ("correction", "confirmation", "result"):
+                self._close_cases(rid, payload, {"authority": "provider" if provider else "rapid_evidence" if evidence else source,
+                                                 "observed_at": observed, "source": result_source or source})
             return outcome
         if "stale observation" in error:
             return "stale_refused"
@@ -169,6 +225,101 @@ class Intake:
             return "conflict"
         getattr(self, "held", []).append({"provider_game_id": g["game_id"], "reason": error})
         return "held_for_review"
+
+    def _correction_authorized(self, rid, old, new, provider, evidence):
+        """Whether a different final may replace the accepted one without adjudication. Authority comes from evidence
+        and filed provenance, never from a status label:
+          * a rapid-results correction carrying its evidence (correction_evidence: CFBD plus two official publishers);
+          * the provider revising its own final: this row is a provider snapshot, and the stored version that filed the
+            current score was itself a provider snapshot filing (Catalog.result_origin), with no official standing;
+          * a provisional (single-publisher) final superseded by the provider's snapshot.
+        Everything else, including any uncertainty about who filed the standing result, is a conflict (adjudication)."""
+        if new.get("result_status") == "corrected" and correction_evidence(evidence, new.get("home_score"), new.get("away_score")):
+            return True
+        standing = old.get("result_status")
+        if standing == "provisional":
+            return provider
+        if standing is None and provider and new.get("result_status") is None:
+            origin = self.catalog.result_origin(rid)
+            return bool(origin) and origin["sources"] == ["cfbd"] and origin["provenance"] == "observed"
+        return False
+
+    def _open_cases(self, rid):
+        return [c for c in self.catalog.current(["conflict_case"]) if c["payload"].get("game_id") == rid
+                and c["payload"].get("status") == "open"]
+
+    def _close_cases(self, rid, payload, resolution):
+        """Close the open conflict cases of a game whose claims the accepted result now matches, recording the authority
+        and evidence. A case whose claims the accepted result does not match stays open."""
+        score = (payload.get("home_score"), payload.get("away_score"))
+        for case in self._open_cases(rid):
+            p = case["payload"]
+            if not any((c.get("home_score"), c.get("away_score")) == score for c in p.get("claims", [])):
+                continue
+            self._file({"record_id": case["record_id"], "kind": "conflict_case", "title": case["title"],
+                        "payload": {**p, "status": "resolved", "resolution": {**resolution, "accepted": list(score)}},
+                        "source_ids": self.catalog.source_ids(case["record_id"]), "facets": case["facets"], "verification": "verified",
+                        "observed_at": resolution.get("observed_at"), "expected_version": case["version"]})
+
+    # ------------------------------------------------------------------------------------------------ adjudication
+    def adjudications(self, doc, mechanism="score_adjudication"):
+        """Apply reviewed adjudication decisions (operations/score-adjudications.json): the only path by which a person
+        resolves a conflict case. Each decision must name an open case, choose one of its claims, be made by an
+        authorized adjudicator (owner or librarian) at a timezone-aware time not older than the game's newest observation,
+        and cite at least one https evidence URL. Applying a decision files the chosen result (corrected when it differs
+        from the accepted one), closes the case with the decision and evidence, and keeps every earlier version.
+        Reapplying is idempotent. Returns per-decision outcomes."""
+        out = {}
+        with self.catalog.transaction():
+            for d in (doc or {}).get("decisions", []):
+                out[d.get("case_id")] = self._adjudicate(d)
+        return out
+
+    def _adjudicate(self, d):
+        case = self.catalog.resolve(d.get("case_id") or "")
+        if not case["available"] or case["kind"] != "conflict_case":
+            return "refused: unknown case"
+        p = case["payload"]
+        if p.get("status") != "open":
+            return "already_resolved" if (p.get("resolution") or {}).get("decision_id") == d.get("decision_id") else "refused: case not open"
+        if d.get("authority") not in ADJUDICATORS or not str(d.get("decided_by") or "").strip() or not str(d.get("decision_id") or "").strip():
+            return "refused: authority"
+        try:
+            at = datetime.fromisoformat(str(d.get("decided_at")).replace("Z", "+00:00"))
+        except ValueError:
+            return "refused: decided_at"
+        if at.tzinfo is None:
+            return "refused: decided_at"
+        evidence = d.get("evidence")
+        if not isinstance(evidence, list) or not evidence or not all(
+                isinstance(e, dict) and _host(e.get("url")) and str(e.get("url")).startswith("https://") for e in evidence):
+            return "refused: evidence"
+        score = d.get("accepted") or {}
+        accepted = (score.get("home_score"), score.get("away_score"))
+        if not any((c.get("home_score"), c.get("away_score")) == accepted for c in p.get("claims", [])):
+            return "refused: accepted score is not one of the case's claims"
+        rid = p["game_id"]
+        game = self.catalog.resolve(rid)
+        newest = self.catalog.newest_observation(rid)
+        if newest and datetime.fromisoformat(newest.replace("Z", "+00:00")) > at:
+            return "refused: newer observations since the decision (re-adjudicate)"
+        g = game["payload"]
+        resolution = {"authority": d["authority"], "decided_by": d["decided_by"], "decision_id": d["decision_id"],
+                      "evidence": evidence, "observed_at": at.isoformat()}
+        if (g.get("home_score"), g.get("away_score")) != accepted:
+            result, error = self._file({
+                "record_id": rid, "kind": "game", "title": game["title"], "source_ids": self.catalog.source_ids(rid), "facets": game["facets"],
+                "payload": {**g, "completed": True, "home_score": accepted[0], "away_score": accepted[1],
+                            "result_status": "corrected", "result_source": f"adjudication:{d['decision_id']}"},
+                "verification": "verified", "provenance": "derived", "observed_at": at.isoformat(), "event_at": g.get("start_date"),
+                "expected_version": game["version"]})
+            if not result:
+                return f"refused: {error}"
+        self._file({"record_id": case["record_id"], "kind": "conflict_case", "title": case["title"],
+                    "payload": {**p, "status": "resolved", "resolution": {**resolution, "accepted": list(accepted)}},
+                    "source_ids": self.catalog.source_ids(case["record_id"]), "facets": case["facets"], "verification": "verified",
+                    "observed_at": at.isoformat(), "expected_version": case["version"]})
+        return "applied"
 
     def _conflict(self, rid, g, observed, source, old):
         cid = cfa_id("conflict_case", f"intake/{g['game_id']}/{observed}/{source}")
@@ -245,36 +396,47 @@ class Intake:
         the library already knows, independently of CFBD availability. A result for a game the library does not list is
         held (never a new game: phantom games are not created from a score), and an observation older than the filed
         version is refused by the catalog (stale), so older information never replaces a newer verified record."""
-        rows, outcomes = [], Counter()
+        rows, outcomes, per_event = [], Counter(), {}
         for e in doc.get("events", []):
             status = self.RESULT_STATUSES.get(e.get("status"))
+            if status == "corrected" and not correction_evidence(e, e.get("home_score"), e.get("away_score")):
+                # A "corrected" label without the review's evidence is a single claim: filed (or refused) as provisional.
+                outcomes["corrected_without_evidence"] += 1
+                status = "provisional"
             if not status:
                 outcomes["not_filed_" + str(e.get("status"))] += 1
+                per_event[e.get("game_id")] = "not_filed_" + str(e.get("status"))
                 continue
             rid = cfa_id("game", f"cfbd-game/{e['game_id']}")
             current = self.catalog.resolve(rid)
             if not current["available"]:
                 outcomes["unknown_game_held"] += 1
+                per_event[e["game_id"]] = "unknown_game_held"
                 continue
             p = current["payload"]
             if (e.get("home") or e.get("away")) and \
                     (self.ids.school(e.get("home") or ""), self.ids.school(e.get("away") or "")) != (p.get("home_id"), p.get("away_id")):
                 outcomes["identity_mismatch_held"] += 1
+                per_event[e["game_id"]] = "identity_mismatch_held"
                 continue
             rows.append(({**{k: p.get(k) for k in GAME_FIELDS}, "game_id": e["game_id"], "completed": True, "label": p.get("label"),
                           "home": p.get("home"), "away": p.get("away"),
                           "home_score": e["home_score"], "away_score": e["away_score"], "observed_at": e.get("observed_at")},
-                         status, e.get("source")))
+                         status, e.get("source"), e))
         observed = doc.get("generated_at")
         self.held = []
         with self.catalog.transaction():
-            for row, status, url in rows:
-                source = "cfbd" if "collegefootballdata.com" in (url or "") else "school-calendars"
-                outcomes[self._game(row, season, row["observed_at"] or observed, source, cfa_id("season", f"football/{season}"), None,
-                                    result_status=status, result_source=url)] += 1
+            for row, status, url, event in rows:
+                # Attribution by exact provider host, never a substring. A rapid event never carries provider authority
+                # (provider=False): it is a first-party reconciliation, filed as derived.
+                source = "cfbd" if _host(url) == CFBD_HOST else "school-calendars"
+                outcome = self._game(row, season, row["observed_at"] or observed, source, cfa_id("season", f"football/{season}"), None,
+                                     result_status=status, result_source=url, evidence=event if status == "corrected" else None)
+                outcomes[outcome] += 1
+                per_event[row["game_id"]] = outcome
             receipt = self._receipt(mechanism, "cfa-operations", "web/public/fast-results.json", observed, outcomes, len(rows), 0.0,
                                     {"revision": doc.get("revision"), "held": self.held[:200]})
-        return {"mechanism": mechanism, "observed_at": observed, "outcomes": dict(outcomes), "receipt": receipt}
+        return {"mechanism": mechanism, "observed_at": observed, "outcomes": dict(outcomes), "events": per_event, "receipt": receipt}
 
     # ------------------------------------------------------------------------------------------------ rankings / selection
     def polls(self, snap, mechanism="poll_refresh"):
@@ -431,6 +593,10 @@ def run(catalog: Catalog, root: Path, season=2026, publish_dir=None, programs=Fa
         doc = json.loads(path.read_bytes())
         receipts.append(getattr(intake, method)(doc, mechanism=mechanism) if method != "games"
                         else intake.games(doc, mechanism=mechanism, artifact=str(path)))
+    decisions = Path(root) / "operations/score-adjudications.json"
+    if decisions.exists():       # reviewed adjudications of open conflict cases (the only human resolution path)
+        applied = intake.adjudications(json.loads(decisions.read_bytes()))
+        receipts.append({"mechanism": "score_adjudication", "outcomes": dict(Counter(applied.values())), "decisions": applied})
     from .conditionals import resolve as resolve_conditionals
     conditionals = resolve_conditionals(catalog, season)
     publication = None

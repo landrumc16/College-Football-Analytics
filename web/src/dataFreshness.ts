@@ -171,6 +171,22 @@ export function freshness(report: Report, polls: Polls, now: Date, status?: Moni
   return items
 }
 
+const SHORT_AREA: Record<string, string> = { 'Scores and records': 'scores', 'Model rankings and projections': 'rankings',
+  'Detailed team statistics': 'statistics', 'Provisional rating inputs': 'rating inputs', 'Live monitoring': 'monitoring',
+  'CFP rankings': 'CFP rankings', 'AP and Coaches polls': 'polls', Publishing: 'publishing' }
+
+/** The collapsed Data Status line. One area needing attention reads exactly as statusSummary. Several fit on one phone
+ *  line by naming each area briefly ("Updates delayed: statistics, rankings"); every area and its full explanation stay
+ *  in the expanded list, and the line still names every area that needs attention. */
+export function statusHeadline(items: FreshnessItem[]): string {
+  const flagged = items.filter(i => i.state !== 'current')
+  if (flagged.length <= 1) return statusSummary(items)
+  const short = (i: FreshnessItem) => SHORT_AREA[i.area] ?? i.area.toLowerCase()
+  const states = new Set(flagged.map(i => i.area === 'Live monitoring' ? 'delayed' : i.state))
+  const head = states.size > 1 ? 'Attention needed' : { delayed: 'Updates delayed', awaiting: 'Awaiting verification', unavailable: 'Unavailable', current: '' }[[...states][0]]
+  return `${head}: ${flagged.map(short).join(', ')}`
+}
+
 /** One-line summary: "all current", or the areas that are delayed, awaiting verification or unavailable. */
 export function statusSummary(items: FreshnessItem[]): string {
   const label: Record<FreshnessState, string> = { current: '', delayed: 'update delayed', awaiting: 'awaiting verification', unavailable: 'unavailable' }

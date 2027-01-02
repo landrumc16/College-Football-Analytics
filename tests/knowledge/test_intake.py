@@ -27,6 +27,12 @@ def T(seconds):
     return (_newest_artifact() + timedelta(seconds=seconds)).isoformat()
 
 
+def ST(seconds):
+    """Observation times just after the frozen scenario's newest observation (tests/scenario.py)."""
+    import scenario
+    return (datetime.fromisoformat(scenario.latest_observation()) + timedelta(seconds=seconds)).isoformat()
+
+
 def artifact(rel):
     return json.loads((ROOT / rel).read_bytes())
 
@@ -53,25 +59,51 @@ def test_replaying_every_current_artifact_changes_nothing(cat, tmp_path):
     # other tests read (their scheduled games become finals as the real season goes on).
     from .conftest import catalog_copy
     cat = catalog_copy(cat.path.parent, tmp_path / "copy")
+    expectations = replay_expectations(cat, json.loads((ROOT / "web/public/fast-results.json").read_bytes()))
     before = cat.fingerprint()
     result = run(cat, ROOT, publish_dir=tmp_path / "pub")
     outcomes = {r["mechanism"]: r["outcomes"] for r in result["receipts"]}
     assert set(outcomes["cfbd_refresh"]) <= {"unchanged", "held_for_review"} and outcomes["cfbd_refresh"]["held_for_review"] == 1
     assert set(outcomes["poll_refresh"]) == {"unchanged"} and outcomes["cfp_selections"] == {"unchanged": 1}
-    # Official-source provisional finals the CFBD snapshots do not yet show are filed as results (issue #230); every
-    # other verified event matches a filed final. Nothing else (no identity case, no conflict, no new game) happens.
+    # Each event is checked against its own game's state before the replay (no aggregate allowance):
+    #   * an open game becomes a result (issue #230; owner decision 2027-01-01: a later-retrieved snapshot that lacks the
+    #     final is not superior evidence);
+    #   * a final with the same score is unchanged, or refused as stale only when the event is older than that game's
+    #     newest observation (a newer CFBD snapshot already records it);
+    #   * nothing else happens: no conflict, identity case, held game or new game.
     fast = json.loads((ROOT / "web/public/fast-results.json").read_bytes())
-    # Since the independent final-score authority (docs/SCORE-CONFIRMATION.md), a final verified by two official
-    # publishers and still awaiting CFBD is filed the same way.
-    provisional = sum(e["status"] == "provisional" or (e.get("verified_by") == "two_official_sources"
-                      and (e.get("reconciliation") or {}).get("status") == "awaiting_cfbd_statistics") for e in fast["events"])
-    assert set(outcomes["rapid_results"]) <= {"unchanged", "result"}
-    assert outcomes["rapid_results"].get("result", 0) == provisional
-    again = Intake(cat).fast_results(fast)["outcomes"]
-    assert set(again) <= {"unchanged"}  # replaying the same artifact files nothing twice
+    fast_out = next(r for r in result["receipts"] if r["mechanism"] == "rapid_results")
+    assert expectations and fast_out["events"] == expectations, {
+        g: (fast_out["events"].get(g), want) for g, want in expectations.items() if fast_out["events"].get(g) != want}
+    again = Intake(cat).fast_results(fast)["events"]
+    # Replaying the same artifact files nothing twice: every filed result is now unchanged, every refusal repeats.
+    assert again == {g: ("unchanged" if o in {"result", "confirmation"} else o) for g, o in fast_out["events"].items()}
     assert result["publication"]["verified_readback"]
     records = {k: v for k, v in cat.verify()["counts"].items() if k == "records"}
     assert records and cat.verify()["ok"] and before != cat.fingerprint()  # only run receipts were added
+
+
+def replay_expectations(cat, fast):
+    """The outcome each rapid event must have, from its own game's state in CAT (independent of Intake's code path)."""
+    out = {}
+    for e in fast["events"]:
+        if e.get("status") not in Intake.RESULT_STATUSES:
+            out[e["game_id"]] = f"not_filed_{e.get('status')}"
+            continue
+        rec = game(cat, e["game_id"])
+        assert rec["available"], f"rapid event for a game the library does not list: {e['game_id']}"
+        p = rec["payload"]
+        if not p["completed"]:
+            out[e["game_id"]] = "result"
+            continue
+        assert (p["home_score"], p["away_score"]) == (e["home_score"], e["away_score"]), f"live score conflict: {e['game_id']}"
+        standing = p.get("result_status") or "confirmed"       # a provider final without official standing
+        claimed = Intake.RESULT_STATUSES[e["status"]]
+        if claimed == "provisional" and standing in {"confirmed", "corrected"}:
+            claimed = standing                                  # a confirmed final is never downgraded
+        older = (e.get("observed_at") or "") < (cat.newest_observation(rec["record_id"]) or "")
+        out[e["game_id"]] = "unchanged" if claimed == standing else ("stale_refused" if older else "confirmation")
+    return out
 
 
 def test_correction_then_stale_then_conflict(cat):
@@ -88,12 +120,21 @@ def test_correction_then_stale_then_conflict(cat):
     assert len(cases) == 1 and cases[0]["payload"]["status"] == "open"
 
 
-def test_missed_runs_catch_up_and_retries_are_idempotent(cat):
-    post = artifact("data/cfbd-2026-postseason.json")
+@pytest.fixture
+def scenario_cat(tmp_path, scenario_populated_root):
+    """The frozen December 31 scenario (tests/scenario.py), in which the bowl UPCOMING is still to be played."""
+    from .conftest import catalog_copy
+    return catalog_copy(scenario_populated_root, tmp_path / "intake-scenario")   # each test its own copy
+
+
+def test_missed_runs_catch_up_and_retries_are_idempotent(scenario_cat):
+    import scenario
+    cat = scenario_cat
+    post = scenario.load("data/cfbd-2026-postseason.json")
     intake = Intake(cat)
     original = game(cat, UPCOMING)
     # Refreshes were missed; the next artifact carries everything that changed meanwhile (here, a moved kickoff).
-    later = one_game(post, UPCOMING, T(5), start_date="2026-12-12T18:00:00.000Z")
+    later = one_game(post, UPCOMING, ST(5), start_date="2026-12-12T18:00:00.000Z")
     first = intake.games(later, mechanism="cfbd_postseason")
     assert first["outcomes"] == {"kickoff_change": 1}
     current = game(cat, UPCOMING)
@@ -112,7 +153,14 @@ def test_results_and_future_claims(cat):
     assert "future observation" in receipt["held"][0]["reason"]
 
 
-def test_dependent_forecasts_are_marked_update_pending(cat):
+def test_dependent_forecasts_are_marked_update_pending(scenario_populated_root, tmp_path):
+    """Self-contained (the review found it depended on the missed-run test's kickoff change): its own copy, its own change."""
+    import scenario
+    from .conftest import catalog_copy
+    cat = catalog_copy(scenario_populated_root, tmp_path / "own")
+    post = scenario.load("data/cfbd-2026-postseason.json")
+    moved = Intake(cat).games(one_game(post, UPCOMING, ST(5), start_date="2026-12-12T18:00:00.000Z"), mechanism="cfbd_postseason")
+    assert moved["outcomes"] == {"kickoff_change": 1}
     pinned = [f for f in cat.current(["forecast"]) if f["stale_dependencies"]]
     assert any(d["record_id"] == game(cat, UPCOMING)["record_id"] for f in pinned for d in f["stale_dependencies"])
 
@@ -161,14 +209,16 @@ def test_ranking_revision_and_unknown_names(cat):
     assert out["identity_case"] == 1  # never guessed; the whole release waits for review
 
 
-def test_a_lagging_snapshot_never_withdraws_a_confirmed_final(cat):
-    post = artifact("data/cfbd-2026-postseason.json")
+def test_a_lagging_snapshot_never_withdraws_a_confirmed_final(scenario_cat):
+    import scenario   # needs a postseason game still to play: the frozen December 31 scenario always has one
+    cat = scenario_cat
+    post = scenario.load("data/cfbd-2026-postseason.json")
     gid = next(g["game_id"] for g in post["games"] if not g.get("completed") and g["game_id"] != UPCOMING
                and game(cat, g["game_id"])["available"])
-    confirmed = {"generated_at": T(10), "revision": 1, "events": [{"game_id": gid, "home_score": 27, "away_score": 24,
-                                                                    "observed_at": T(10), "status": "confirmed"}]}
+    confirmed = {"generated_at": ST(10), "revision": 1, "events": [{"game_id": gid, "home_score": 27, "away_score": 24,
+                                                                    "observed_at": ST(10), "status": "confirmed"}]}
     assert Intake(cat).fast_results(confirmed)["outcomes"] == {"result": 1}
-    lagging = Intake(cat).games(one_game(post, gid, T(11)), mechanism="cfbd_postseason")  # CFBD has not reported it yet
+    lagging = Intake(cat).games(one_game(post, gid, ST(11)), mechanism="cfbd_postseason")  # CFBD has not reported it yet
     assert lagging["outcomes"] == {"held_for_review": 1}
     current = game(cat, gid)["payload"]
     assert current["completed"] and (current["home_score"], current["away_score"]) == (27, 24)

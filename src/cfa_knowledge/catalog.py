@@ -296,7 +296,19 @@ class Catalog:
     def put(self, record_id, kind, cabinet, title, payload, source_ids, facets, links=None, epistemic="fact",
             verification="provisional", valid_from=None, event_at=None, observed_at=None, expected_version=0,
             observation_key=None, scope="facts", synthetic=False, fail_before_commit=False, provenance=None,
-            aliases=None):
+            aliases=None, reports_absent_state=False):
+        """`reports_absent_state` requests the one exception to observation order (owner decision 2027-01-01: retrieval
+        time alone is not superior evidence): an older observation of a game's final result, where the current version was
+        retrieved later but still shows the game unplayed. The catalog does not take the caller's word for it. Inside
+        this transaction it requires that:
+          * the record is a game;
+          * the current version is not completed, and no version of the record was ever completed;
+          * the incoming version is completed with both scores;
+          * identity and schedule fields (everything except RESULT_FIELDS) equal the current version's, so an older
+            observation never rolls back schedule information.
+        Otherwise the request is refused as stale. Each use is written to the control log in the same transaction, and
+        every earlier version is kept. Observation order is checked against the newest observation of any version, so
+        once the exception is used, later files must still be newer than everything the record has seen."""
         links = [] if links is None else links
         aliases = [] if aliases is None else aliases
         if not isinstance(record_id, str) or not record_id.startswith("urn:cfa:") or len(record_id) > 200:
@@ -342,6 +354,7 @@ class Catalog:
                     if old["input_hash"] != input_hash:
                         raise ValueError("idempotency key collision")
                     return {"record_id": old["record_id"], "version": old["version"], "duplicate": True}
+            absent_state_exception = None
             old = c.execute("SELECT * FROM records WHERE id=?", (record_id,)).fetchone()
             current = old["current_version"] if old else 0
             if type(expected_version) is not int or expected_version != current:
@@ -353,8 +366,11 @@ class Catalog:
             if old and observed_at:
                 prev = c.execute("SELECT observed_at, sha256 FROM versions WHERE record_id=? AND version=?",
                                  (record_id, current)).fetchone()
-                if prev["observed_at"] and observed_at < prev["observed_at"]:
-                    raise ValueError("stale observation cannot overwrite new information")
+                newest = c.execute("SELECT MAX(observed_at) AS t FROM versions WHERE record_id=?", (record_id,)).fetchone()["t"]
+                if newest and observed_at < newest:
+                    if not (reports_absent_state and self._absent_state_allowed(c, record_id, kind, current, prev, payload)):
+                        raise ValueError("stale observation cannot overwrite new information")
+                    absent_state_exception = (newest, observed_at)
                 if prev["observed_at"] and observed_at == prev["observed_at"] and kind == "game":
                     prior = json.loads(self._raw(c, record_id, current, prev["sha256"]))
                     if any(prior.get(k) != payload.get(k) for k in ["home_id", "away_id", "home_score", "away_score", "completed"]):
@@ -410,6 +426,10 @@ class Catalog:
                 c.execute("INSERT INTO observations VALUES(?,?,?,?)", (observation_key, input_hash, record_id, version))
             if fail_before_commit:
                 raise RuntimeError("controlled interruption before atomic catalog commit")
+            if absent_state_exception:
+                c.execute("INSERT INTO control(record_id,action,at,reason) VALUES(?,?,?,?)",
+                          (record_id, "older_observation_reports_absent_state", now(),
+                           f"current observed {absent_state_exception[0]}; filed observation {absent_state_exception[1]}"))
             return {"record_id": record_id, "version": version, "sha256": h, "known_at": known, "duplicate": False}
 
     # ------------------------------------------------------------------ retrieval
@@ -575,6 +595,52 @@ class Catalog:
             c.execute("INSERT INTO control(record_id,action,at,reason) VALUES(?,?,?,?)", (record_id, "withdraw", t, reason))
             c.execute("INSERT INTO outbox(topic,record_id,version,at,payload) VALUES(?,?,?,?,?)",
                       ("record.withdrawn", record_id, None, t, canonical({"reason": reason}).decode()))
+
+    def newest_observation(self, record_id):
+        """The newest observation time of any version of the record (the reference for observation order)."""
+        with self.connect() as c:
+            return c.execute("SELECT MAX(observed_at) AS t FROM versions WHERE record_id=?", (record_id,)).fetchone()["t"]
+
+    def source_ids(self, record_id):
+        """The source ids of the record's current version."""
+        with self.connect() as c:
+            row = c.execute("SELECT v.sources FROM versions v JOIN records r ON r.id=v.record_id AND r.current_version=v.version "
+                            "WHERE r.id=?", (record_id,)).fetchone()
+        return json.loads(row["sources"]) if row else []
+
+    def result_origin(self, record_id):
+        """Filed provenance of the current game result: the sources and provenance of the earliest version in the
+        unbroken run of latest versions that already carried the current score. Answers "who actually filed this
+        final", from stored versions, never from status fields on the payload."""
+        with self.connect() as c:
+            rows = c.execute("SELECT version, sources, provenance FROM versions WHERE record_id=? ORDER BY version DESC",
+                             (record_id,)).fetchall()
+        if not rows:
+            return None
+        key = lambda p: (bool(p.get("completed")), p.get("home_score"), p.get("away_score"))
+        current = key(self.resolve(record_id)["payload"])
+        origin = None
+        for row in rows:
+            payload = self.resolve(record_id, version=row["version"])
+            if not payload["available"] or key(payload["payload"]) != current:
+                break
+            origin = {"version": row["version"], "sources": json.loads(row["sources"]), "provenance": row["provenance"]}
+        return origin
+
+    RESULT_FIELDS = ("completed", "home_score", "away_score", "result_status", "result_source")
+
+    def _absent_state_allowed(self, c, record_id, kind, current, prev, payload):
+        """The stale-observation exception's invariant, checked against stored versions (see put)."""
+        if kind != "game" or not payload.get("completed") or payload.get("home_score") is None or payload.get("away_score") is None:
+            return False
+        prior = json.loads(self._raw(c, record_id, current, prev["sha256"]))
+        if prior.get("completed"):
+            return False
+        for row in c.execute("SELECT version, sha256 FROM versions WHERE record_id=?", (record_id,)).fetchall():
+            if json.loads(self._raw(c, record_id, row["version"], row["sha256"])).get("completed"):
+                return False                     # a final was filed once: a different final is a conflict, not absence
+        keys = (set(prior) | set(payload)) - set(self.RESULT_FIELDS)
+        return all(prior.get(k) == payload.get(k) for k in keys)
 
     def record_control(self, record_id, action, reason):
         """Append a control event (rejection receipt, review decision) inside any open transaction."""
