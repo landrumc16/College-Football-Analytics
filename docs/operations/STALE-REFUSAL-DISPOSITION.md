@@ -45,12 +45,33 @@ would have dropped these finals from the Records Room.
   result fields.
 - **A different final against an accepted final is adjudicated, never silently replaced.** This follows
   `docs/SCORE-CONFIRMATION.md`: "A later different report against a verified final marks it disputed and never replaces
-  it". It opens a `conflict_case`, and the accepted record stands. Correction authority is limited to these cases:
-  - a `corrected` result (the rapid pipeline's corroborated correction);
-  - the provider revising its own unreviewed final;
-  - a stronger result superseding a single-publisher provisional final.
+  it". It opens a `conflict_case`, and the accepted record stands.
+- **Correction authority comes from evidence and filed provenance, never from a status label** (second corrective
+  directive). These are the only ways to replace an accepted final (`Intake._correction_authorized`):
+  - **Rapid correction evidence.** A rapid-results event whose evidence is the rapid review's
+    (`intake.correction_evidence`): the reconciliation outcome `official_sources_agree_with_cfbd`, a CFBD report of the
+    new score from `api.collegefootballdata.com`, and an official report of the new score from at least two distinct
+    publishers. A `corrected` label without that evidence is filed as a provisional claim: a conflict against an
+    accepted final, with the outcome `corrected_without_evidence` counted.
+  - **The provider revising its own final.** The incoming row is a provider snapshot (`Intake.games` with the CFBD
+    source), and the stored version that filed the current score was itself a provider snapshot filing:
+    `Catalog.result_origin` returns sources `["cfbd"]` and provenance `observed`. Rapid events are filed as `derived`
+    and never carry provider authority. Attribution uses the exact host, never a substring.
+  - **A provider snapshot superseding a single-publisher provisional final.**
+  - **An adjudication decision** (`operations/score-adjudications.json`, applied by `Intake.adjudications`). It must:
+    - name an open case;
+    - choose one of the case's claims;
+    - come from an owner or librarian adjudicator, with a decision ID;
+    - be dated with a timezone-aware time no older than the game's newest observation (otherwise re-adjudicate);
+    - cite https evidence.
 
-  An older different final is refused as stale, as before.
+  Any other difference, including uncertainty about who filed the standing result, is a conflict. An older different
+  final is refused as stale, as before.
+- **A dispute is published.** While a game has an open case, `facts.json` keeps the accepted score and adds
+  `review: {status: under_review, cases: [...]}`. The competing scores stay in the case records. The application labels
+  the final "final under review", and the commercial copy keeps the marker. An authorized change closes the cases whose
+  claims it matches, recording the authority and evidence; every earlier version is kept. Reapplying a decision reports
+  `already_resolved`, and republication is unchanged.
 - **A stronger standing is never downgraded.** A single publisher's matching final leaves a confirmed or corrected
   official final, or the provider's own final, unchanged. This was found while replaying the simulated post-reset
   refresh (`scripts/simulate_postreset_refresh.py`): a newer provisional event was being classified as a
@@ -58,8 +79,17 @@ would have dropped these finals from the Records Room.
 - **Provisional filing is separate:** a provisional final stays `provisional`, with catalog verification `provisional`
   and model ingestion off.
 - **A pregame forecast follows its game across identifiers** (`postseason.keep_pregame`). An example is the Miami–Utah
-  quarterfinal, forecast under `calendar-2026-Utah-Miami-(FL)-2026-12-31` and completed as 401874299. The match needs
-  the same two teams, within a day of the same kickoff, and exactly one earlier row.
+  quarterfinal, forecast under `calendar-2026-Utah-Miami-(FL)-2026-12-31` and completed as 401874299. Three rules:
+  - **Identity must be unique across every plausible row,** earlier and current, with or without a forecast: the same
+    two teams within a day of the same kickoff. Any ambiguity abstains.
+  - **The forecast belongs to a team.** When the rows list the teams in the opposite home/away order, the home margin is
+    negated and the home win probability complemented; the predicted winner is unchanged. The carried row records
+    `prediction_carried_from`, and the earlier row is never modified.
+  - **A move of more than a day is never carried automatically.** No prediction formula changed.
+- **Frontend.** When several areas are delayed, the collapsed Data Status line names them briefly on one phone line
+  ("Updates delayed: rankings, statistics"); the expanded list keeps every explanation. `official-selections.mjs`
+  measures Home in the fresh state and, on the same page, in the delayed state (five minutes after the inputs' 26-hour
+  threshold), both against the unchanged 1,688 px limit. Local Chromium, 375 px: 1,687 px in both states.
 
 **Tests.**
 - `tests/knowledge/test_a1_integrity.py`:

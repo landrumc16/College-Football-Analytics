@@ -326,3 +326,18 @@ def test_a_withheld_result_restated_in_an_unknown_form_fails_closed(tmp_path):
     report = gw.run(site, apply=True)
     assert not report["clean"]
     assert [(u["file"], u["publisher"]) for u in report["unhandled"]] == [("new-packet.json", "withheld result restated")]
+
+
+def test_the_commercial_copy_keeps_a_pending_score_review():
+    """A1 dispute propagation: a Records Room game under review stays marked under review in the commercial copy, and a
+    withheld official-only result stays withheld (the review carries no competing scores)."""
+    rights = gw.load_rights()
+    blocked = gw.ineligible_publishers(rights)
+    review = {"status": "under_review", "cases": ["urn:cfa:conflict_case:y@1"]}
+    doc = {"games": [{"id": "urn:cfa:game:x", "provider_game_id": 1, "home": "A", "away": "B", "completed": True, "home_score": 29,
+                      "away_score": 23, "result_status": "confirmed", "result_source": "https://api.collegefootballdata.com/games",
+                      "verification": "verified", "review": review}]}
+    out = gw.transform(doc, blocked, gw.eligible_domains(rights))
+    out = out[0] if isinstance(out, tuple) else out
+    assert out["games"][0]["review"] == review and out["games"][0]["home_score"] == 29
+    assert set(review) == {"status", "cases"}

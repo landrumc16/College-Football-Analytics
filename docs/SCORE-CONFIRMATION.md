@@ -17,6 +17,16 @@ later and reconciles. The goal is independence from any single data provider.
 
 `python -m cfb_analytics.independent_results status` counts the published finals at each stage.
 
+## Records Room conflicts and adjudication (2027-01-02)
+In the Records Room catalog, a final that contradicts an accepted final opens a conflict case. The accepted score stays
+published, marked `review: under_review`, until one of these resolves it:
+- rapid correction evidence (CFBD and two official publishers agreeing on the new score);
+- the provider revising a final it filed itself;
+- a reviewed adjudication in `operations/score-adjudications.json`, with an owner or librarian decision that cites
+  evidence.
+
+A status label is never authority. Details are in `docs/operations/STALE-REFUSAL-DISPOSITION.md`.
+
 ## Score verification is not statistical completeness
 
 | | Provisional | Independently verified | CFBD reconciled |

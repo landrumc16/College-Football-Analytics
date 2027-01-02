@@ -13,6 +13,8 @@ export type FactGame = {
   label: string | null; display_label: string | null; competition: string | null; round: string | null; home_seed: number | null; away_seed: number | null
   venue: string | null; participation?: string | null; condition?: string | null; verification: string; synthetic: boolean; schedule_note?: string | null
   forecast?: { ref: string; home_win_probability: number; home_margin: number; predicted_winner: string; issued_at: string; update_pending: boolean }
+  // An open conflict case: the accepted score is shown, labelled as under review, until the case is resolved.
+  review?: { status: 'under_review'; cases: string[] }
 }
 type Entry = { rank: number; team: string; team_id: string; points?: number; record?: string }
 type Release = { ref: string; poll: string; season: number; week: number; published_at: string | null; entries: Entry[]; synthetic: boolean; verification_note?: string | null }
@@ -81,7 +83,7 @@ export function useKnowledge(): Knowledge | null | undefined {
 
 const asPostseasonGame = (g: FactGame): PostseasonGame & { round: string | null; home_seed: number | null; away_seed: number | null; record: string } => ({
   game_id: g.provider_game_id ?? g.id, home: g.home, away: g.away, neutral_site: g.neutral_site, start_date: g.start_date,
-  label: [g.display_label, g.participation === 'conditional' ? 'if advancing' : null].filter(Boolean).join(' · ') || 'Postseason',
+  label: [g.display_label, g.participation === 'conditional' ? 'if advancing' : null, g.completed && g.review ? 'final under review' : null].filter(Boolean).join(' · ') || 'Postseason',
   completed: g.completed, home_score: g.home_score, away_score: g.away_score,
   ...(g.forecast ? { prediction: { home_margin: g.forecast.home_margin, home_win_probability: g.forecast.home_win_probability, predicted_winner: g.forecast.predicted_winner } } : {}),
   round: g.round, home_seed: g.home_seed, away_seed: g.away_seed, record: g.ref })

@@ -135,12 +135,148 @@ def test_a_contrary_later_final_against_an_accepted_one_is_adjudicated_not_repla
                                               "away_score": 23, "observed_at": "2027-01-01T13:05:00+00:00", "status": "provisional",
                                               "source": "https://example-school.edu/calendar.ics"}]}
     assert Intake(cat).fast_results(one)["events"] == {gid: "conflict"} and game(cat, gid)["payload"]["home_score"] == 29
-    # An explicitly corrected result (the rapid pipeline's corroborated correction) is the correction authority.
-    fixed = {**one, "events": [{**one["events"][0], "home_score": 30, "status": "corrected", "observed_at": "2027-01-01T13:10:00+00:00"}]}
+    # A "corrected" label alone is not authority (re-review counterexample: it replaced 29-23 with 31-23). It is a
+    # single unsupported claim: refused as a conflict, and the accepted score stands.
+    bare = {**one, "events": [{**one["events"][0], "status": "corrected", "observed_at": "2027-01-01T13:10:00+00:00"}]}
+    out = Intake(cat).fast_results(bare)
+    assert out["events"] == {gid: "conflict"} and out["outcomes"]["corrected_without_evidence"] == 1
+    assert game(cat, gid)["version"] == accepted["version"] and game(cat, gid)["payload"]["home_score"] == 29
+    # The rapid pipeline's real correction carries its evidence (CFBD and two official publishers agree on 30-23): it is
+    # the correction authority, closes the case whose claim it matches, and keeps the earlier version.
+    fixed = {**one, "events": [corrected_event(one["events"][0], 30, 23, "2027-01-01T13:20:00+00:00")]}
     assert Intake(cat).fast_results(fixed)["events"] == {gid: "correction"}
     now = game(cat, gid)
-    assert now["payload"]["home_score"] == 30 and now["version"] == accepted["version"] + 1
+    assert now["payload"]["home_score"] == 30 and now["payload"]["result_status"] == "corrected"
     assert cat.resolve(now["record_id"], version=accepted["version"])["payload"]["home_score"] == 29   # history kept
+    states = {c["payload"]["claims"][1]["home_score"]: c["payload"] for c in cat.current(["conflict_case"])
+              if c["payload"]["game_id"] == accepted["record_id"]}
+    assert states[30]["status"] == "resolved" and states[30]["resolution"]["authority"] == "rapid_evidence"
+    assert states[31]["status"] == "open"                      # 31-23 was never supported: still under review
+
+
+def corrected_event(base, home, away, at, publishers=("a.edu", "b.edu"), cfbd_host="api.collegefootballdata.com"):
+    """A corrected rapid event shaped as rapid_results.review writes it when two official publishers agree with CFBD."""
+    return {**base, "home_score": home, "away_score": away, "status": "corrected", "observed_at": at,
+            "source": f"https://{cfbd_host}/games",
+            "reconciliation": {"status": "official_sources_agree_with_cfbd", "opened_at": at, "resolved_at": at},
+            "competing_evidence": [{"home_score": home, "away_score": away, "source": "cfbd", "url": f"https://{cfbd_host}/games", "observed_at": at},
+                                   {"home_score": home, "away_score": away, "source": "official", "url": "https://a.edu/calendar.ics",
+                                    "observed_at": at, "publishers": list(publishers)}]}
+
+
+@pytest.mark.parametrize("change, why", [
+    (dict(publishers=("a.edu",)), "one publisher"),
+    (dict(publishers=("a.edu", " A.EDU ")), "the same publisher twice"),
+    (dict(cfbd_host="api.collegefootballdata.com.evil.example"), "a look-alike provider host"),
+])
+def test_incomplete_correction_evidence_is_not_authority(cat, change, why):
+    Intake(cat).fast_results(scenario.load("web/public/fast-results.json"))
+    gid, rec = 401874403, game(cat, 401874403)
+    p = rec["payload"]
+    claim = corrected_event({"game_id": gid, "home": p["home"], "away": p["away"]}, 30, 23, "2027-01-01T13:20:00+00:00", **change)
+    assert Intake(cat).fast_results({"generated_at": claim["observed_at"], "events": [claim]})["events"] == {gid: "conflict"}, why
+    assert game(cat, gid)["payload"]["home_score"] == 29
+
+
+def test_a_different_score_in_the_evidence_is_not_authority(cat):
+    Intake(cat).fast_results(scenario.load("web/public/fast-results.json"))
+    gid, p = 401874403, game(cat, 401874403)["payload"]
+    claim = corrected_event({"game_id": gid, "home": p["home"], "away": p["away"]}, 30, 23, "2027-01-01T13:20:00+00:00")
+    claim["competing_evidence"][1]["home_score"] = 31           # the publishers reported another score
+    assert Intake(cat).fast_results({"generated_at": claim["observed_at"], "events": [claim]})["events"] == {gid: "conflict"}
+
+
+def test_same_provider_authority_follows_filed_provenance_not_an_absent_status(cat):
+    """Re-review counterexample: a school-calendars final with no status, then a later different CFBD final, was taken
+    as the provider revising its own final."""
+    post = scenario.load("data/cfbd-2026-postseason.json")
+    gid = 401874296
+    snap = next(r for r in post["games"] if r["game_id"] == gid)
+    Intake(cat).games({**post, "retrieved_at": "2027-01-01T13:00:00+00:00", "games": [dict(snap, completed=True, home_score=24, away_score=25)]},
+                      mechanism="school_calendar_listing", source="school-calendars")
+    assert cat.result_origin(game(cat, gid)["record_id"])["sources"] == ["school-calendars"]
+    out = Intake(cat).games({**post, "retrieved_at": "2027-01-01T14:00:00+00:00", "games": [dict(snap, completed=True, home_score=27, away_score=25)]},
+                            mechanism="cfbd_postseason")
+    assert out["outcomes"] == {"conflict": 1} and game(cat, gid)["payload"]["home_score"] == 24
+    # The provider genuinely revising a final it filed itself remains possible (positive control).
+    other = next(r for r in post["games"] if r["game_id"] == 401874404)
+    first = Intake(cat).games({**post, "retrieved_at": "2027-01-01T13:00:00+00:00", "games": [dict(other, completed=True, home_score=14, away_score=10)]},
+                              mechanism="cfbd_postseason")
+    assert first["outcomes"] in ({"result": 1}, {"correction": 1}, {"update": 1}), first
+    origin = cat.result_origin(game(cat, 401874404)["record_id"])
+    assert origin["sources"] == ["cfbd"] and origin["provenance"] == "observed"
+    revised = Intake(cat).games({**post, "retrieved_at": "2027-01-01T14:00:00+00:00", "games": [dict(other, completed=True, home_score=17, away_score=10)]},
+                                mechanism="cfbd_postseason")
+    assert revised["outcomes"] == {"correction": 1} and game(cat, 401874404)["payload"]["home_score"] == 17
+
+
+def test_a_rapid_event_never_carries_provider_authority_and_attribution_is_by_exact_host(cat):
+    post = scenario.load("data/cfbd-2026-postseason.json")
+    other = next(r for r in post["games"] if r["game_id"] == 401874404)
+    Intake(cat).games({**post, "retrieved_at": "2027-01-01T13:00:00+00:00", "games": [dict(other, completed=True, home_score=14, away_score=10)]},
+                      mechanism="cfbd_postseason")
+    rec = game(cat, 401874404)
+    look_alike = {"game_id": 401874404, "home": other["home"], "away": other["away"], "home_score": 21, "away_score": 10,
+                  "observed_at": "2027-01-01T14:00:00+00:00", "status": "confirmed",
+                  "source": "https://example.org/api.collegefootballdata.com/games"}
+    assert Intake(cat).fast_results({"generated_at": "2027-01-01T14:00:00+00:00", "events": [look_alike]})["events"] == {401874404: "conflict"}
+    assert game(cat, 401874404)["version"] == rec["version"]
+    provider_url = dict(look_alike, source="https://api.collegefootballdata.com/games", observed_at="2027-01-01T14:05:00+00:00")
+    assert Intake(cat).fast_results({"generated_at": "2027-01-01T14:05:00+00:00", "events": [provider_url]})["events"] == {401874404: "conflict"}
+
+
+def _publish(cat, out):
+    from cfa_knowledge.publish import publish
+    publish(cat, out)
+    facts = json.loads((out / "facts.json").read_bytes())
+    return {g["provider_game_id"]: g for g in facts["games"]}, (out / "facts.json").read_bytes()
+
+
+def _case(cat, rid):
+    return next(c for c in cat.current(["conflict_case"]) if c["payload"]["game_id"] == rid and c["payload"]["status"] == "open")
+
+
+def test_an_open_case_is_published_as_under_review_and_adjudication_resolves_it_with_evidence(cat, tmp_path):
+    Intake(cat).fast_results(scenario.load("web/public/fast-results.json"))
+    gid, rec = 401874403, game(cat, 401874403)
+    post = scenario.load("data/cfbd-2026-postseason.json")
+    row = next(r for r in post["games"] if r["game_id"] == gid)
+    before, _ = _publish(cat, tmp_path / "g1")
+    assert (before[gid]["home_score"], before[gid].get("review")) == (29, None)
+    Intake(cat).games({**post, "retrieved_at": "2027-01-01T13:00:00+00:00", "games": [dict(row, completed=True, home_score=30, away_score=23)]},
+                      mechanism="cfbd_postseason")
+    case = _case(cat, rec["record_id"])
+    during, _ = _publish(cat, tmp_path / "g2")
+    # The accepted score stays published, marked under review; the competing score is not published.
+    assert (during[gid]["home_score"], during[gid]["verification"]) == (29, "verified")
+    assert during[gid]["review"] == {"status": "under_review", "cases": [f"{case['record_id']}@{case['version']}"]}
+    decision = {"decision_id": "adj-2027-001", "case_id": case["record_id"], "accepted": {"home_score": 30, "away_score": 23},
+                "authority": "owner", "decided_by": "owner", "decided_at": "2027-01-01T15:00:00+00:00",
+                "evidence": [{"url": "https://a.edu/boxscore/401874403", "publisher": "a.edu", "observed_at": "2027-01-01T14:50:00+00:00"}]}
+    refusals = {
+        "refused: authority": dict(decision, authority="implementer"),
+        "refused: evidence": dict(decision, evidence=[{"url": "http://a.edu/x"}]),
+        "refused: decided_at": dict(decision, decided_at="2027-01-01T15:00:00"),
+        "refused: accepted score is not one of the case's claims": dict(decision, accepted={"home_score": 44, "away_score": 0}),
+        "refused: newer observations since the decision (re-adjudicate)": dict(decision, decided_at="2027-01-01T12:00:00+00:00"),
+        "refused: unknown case": dict(decision, case_id="cfa:conflict_case:nope"),
+    }
+    for expected, d in refusals.items():
+        assert Intake(cat).adjudications({"decisions": [d]}) == {d["case_id"]: expected}
+        assert game(cat, gid)["version"] == rec["version"]
+    assert Intake(cat).adjudications({"decisions": [decision]}) == {case["record_id"]: "applied"}
+    now = game(cat, gid)
+    assert (now["payload"]["home_score"], now["payload"]["result_status"], now["payload"]["result_source"]) == (30, "corrected", "adjudication:adj-2027-001")
+    closed = cat.resolve(case["record_id"])["payload"]
+    assert closed["status"] == "resolved" and closed["resolution"]["evidence"] == decision["evidence"]
+    assert cat.resolve(case["record_id"], version=case["version"])["payload"]["status"] == "open"     # history kept
+    assert cat.resolve(rec["record_id"], version=rec["version"])["payload"]["home_score"] == 29
+    # Idempotent: reapplying changes nothing, and republication is byte-identical.
+    after, first = _publish(cat, tmp_path / "g3")
+    assert Intake(cat).adjudications({"decisions": [decision]}) == {case["record_id"]: "already_resolved"}
+    again, second = _publish(cat, tmp_path / "g4")
+    assert (after[gid]["home_score"], after[gid].get("review")) == (30, None)
+    assert json.loads(first)["games"] == json.loads(second)["games"]
 
 
 def test_a_provider_final_may_supersede_a_single_publisher_provisional_final(cat):
@@ -171,3 +307,16 @@ def test_a_single_publishers_matching_final_never_downgrades_a_provider_final(ca
              "source": "https://example-school.edu/calendar.ics"}]}
     assert Intake(cat).fast_results(newer)["events"] == {401874296: "unchanged"}
     assert game(cat, 401874296)["version"] == before["version"] and game(cat, 401874296)["verification"] == "verified"
+
+
+def test_the_authority_check_itself_refuses_a_corrected_label_without_evidence(cat):
+    """Defence in depth: fast_results already files an unsupported "corrected" label as provisional; the authority check
+    refuses it on its own as well, so no other caller can rely on the label."""
+    Intake(cat).fast_results(scenario.load("web/public/fast-results.json"))
+    rec = game(cat, 401874403)
+    new = {**rec["payload"], "home_score": 30, "result_status": "corrected"}
+    intake = Intake(cat)
+    assert intake._correction_authorized(rec["record_id"], rec["payload"], new, provider=False, evidence=None) is False
+    assert intake._correction_authorized(rec["record_id"], rec["payload"], new, provider=True, evidence={"status": "corrected"}) is False
+    good = corrected_event({"game_id": 401874403}, 30, rec["payload"]["away_score"], "2027-01-01T13:20:00+00:00")
+    assert intake._correction_authorized(rec["record_id"], rec["payload"], new, provider=False, evidence=good) is True

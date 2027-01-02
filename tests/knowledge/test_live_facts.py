@@ -109,7 +109,14 @@ def test_confirmation_correction_and_no_downgrade(cat):
     again = Intake(cat).fast_results(feed(event(g, 31, 21, T(40))))
     assert again["outcomes"] == {"unchanged": 1} and game(cat, g)["payload"]["result_status"] == "confirmed"
     before = game(cat, g)
-    corrected = Intake(cat).fast_results(feed(event(g, 31, 24, T(60), status="corrected", source=cfbd)))
+    # A bare "corrected" label is not authority (independent re-review): a conflict, the confirmed final stands.
+    bare = Intake(cat).fast_results(feed(event(g, 31, 24, T(50), status="corrected", source=cfbd)))
+    assert bare["outcomes"] == {"corrected_without_evidence": 1, "conflict": 1} and game(cat, g)["version"] == before["version"]
+    # The rapid review's correction evidence (CFBD and two official publishers agree) is.
+    evidence = {"reconciliation": {"status": "official_sources_agree_with_cfbd"},
+                "competing_evidence": [{"source": "cfbd", "url": cfbd, "home_score": 31, "away_score": 24},
+                                       {"source": "official", "home_score": 31, "away_score": 24, "publishers": ["a.edu", "b.edu"]}]}
+    corrected = Intake(cat).fast_results(feed(dict(event(g, 31, 24, T(60), status="corrected", source=cfbd), **evidence)))
     assert corrected["outcomes"] == {"correction": 1}
     after = game(cat, g)
     assert after["version"] == before["version"] + 1 and after["payload"]["away_score"] == 24

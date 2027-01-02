@@ -1,0 +1,4 @@
+{
+  "about": "Reviewed adjudications of open score conflict cases (Intake.adjudications). The only path by which a person resolves a conflict case. Each decision: decision_id, case_id (the conflict_case record id), accepted {home_score, away_score} (one of the case's claims), authority (owner or librarian), decided_by, decided_at (timezone-aware, not older than the game's newest observation), evidence [{url (https), publisher, observed_at}]. Added only through a reviewed pull request. See docs/SCORE-CONFIRMATION.md.",
+  "decisions": []
+}

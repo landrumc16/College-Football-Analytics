@@ -601,6 +601,32 @@ class Catalog:
         with self.connect() as c:
             return c.execute("SELECT MAX(observed_at) AS t FROM versions WHERE record_id=?", (record_id,)).fetchone()["t"]
 
+    def source_ids(self, record_id):
+        """The source ids of the record's current version."""
+        with self.connect() as c:
+            row = c.execute("SELECT v.sources FROM versions v JOIN records r ON r.id=v.record_id AND r.current_version=v.version "
+                            "WHERE r.id=?", (record_id,)).fetchone()
+        return json.loads(row["sources"]) if row else []
+
+    def result_origin(self, record_id):
+        """Filed provenance of the current game result: the sources and provenance of the earliest version in the
+        unbroken run of latest versions that already carried the current score. Answers "who actually filed this
+        final", from stored versions, never from status fields on the payload."""
+        with self.connect() as c:
+            rows = c.execute("SELECT version, sources, provenance FROM versions WHERE record_id=? ORDER BY version DESC",
+                             (record_id,)).fetchall()
+        if not rows:
+            return None
+        key = lambda p: (bool(p.get("completed")), p.get("home_score"), p.get("away_score"))
+        current = key(self.resolve(record_id)["payload"])
+        origin = None
+        for row in rows:
+            payload = self.resolve(record_id, version=row["version"])
+            if not payload["available"] or key(payload["payload"]) != current:
+                break
+            origin = {"version": row["version"], "sources": json.loads(row["sources"]), "provenance": row["provenance"]}
+        return origin
+
     RESULT_FIELDS = ("completed", "home_score", "away_score", "result_status", "result_source")
 
     def _absent_state_allowed(self, c, record_id, kind, current, prev, payload):

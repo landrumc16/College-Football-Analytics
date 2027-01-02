@@ -15,7 +15,7 @@ import scenario
 
 from cfa_knowledge.identity import Identities, cfa_id, load_registry
 from cfa_knowledge.importers import ROOT
-from cfa_knowledge.intake import Intake
+from cfa_knowledge.intake import Intake, correction_evidence
 
 
 def problems(cat, fast, postseason):
@@ -33,8 +33,12 @@ def problems(cat, fast, postseason):
         p = rec["payload"]
         if (ids.school(e.get("home") or ""), ids.school(e.get("away") or "")) != (p["home_id"], p["away_id"]):
             out.append(f"rapid result teams differ from the library game: {e['game_id']}")
-        elif p["completed"] and (p["home_score"], p["away_score"]) != (e["home_score"], e["away_score"]) and e["status"] != "corrected":
+        elif p["completed"] and (p["home_score"], p["away_score"]) != (e["home_score"], e["away_score"]) \
+                and not (e["status"] == "corrected" and correction_evidence(e, e["home_score"], e["away_score"])):
+            # A "corrected" label is not authority: only the review's evidence is (intake.correction_evidence).
             out.append(f"rapid result contradicts the accepted final without correction authority: {e['game_id']}")
+        if e.get("status") == "corrected" and not correction_evidence(e, e.get("home_score"), e.get("away_score")):
+            out.append(f"rapid result labelled corrected without correction evidence: {e['game_id']}")
     days = Counter()
     for g in postseason.get("games", []):
         day = str(g.get("start_date") or "")[:10]
@@ -74,3 +78,17 @@ def test_a_broken_live_candidate_is_rejected_while_the_frozen_scenario_stays_val
     assert any(p.startswith("duplicate postseason game") for p in problems(cat, fast, doubled))
     frozen = Catalog(scenario_populated_root / "catalog.sqlite", scenario_populated_root / "objects", durable=False)
     assert problems(frozen, scenario.load("web/public/fast-results.json"), scenario.load("web/public/postseason-2026.json")) == []
+
+
+def test_an_unsupported_correction_label_is_rejected_by_the_candidate_check(populated_root):
+    """Independent re-review counterexample: an event carrying only the game, teams, score, time and status corrected
+    passed this check. It must not."""
+    from cfa_knowledge import Catalog
+    cat = Catalog(populated_root / "catalog.sqlite", populated_root / "objects", durable=False)
+    fast, post = live()
+    target = next(e for e in fast["events"] if e.get("status") in ("confirmed", "provisional"))
+    bare = copy.deepcopy(fast)
+    next(e for e in bare["events"] if e["game_id"] == target["game_id"]).update(
+        status="corrected", home_score=target["home_score"] + 2)
+    found = problems(cat, bare, post)
+    assert f"rapid result labelled corrected without correction evidence: {target['game_id']}" in found
